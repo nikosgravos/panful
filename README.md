@@ -2,7 +2,7 @@
 
 The daily pan. Type one answer to a broad prompt ("Name an animal") before you see any filters. Six hidden filters are then revealed one at a time, and your answer survives every one it fits. Before each shake you see the next filter's label and a hint (not the exact cutoff) and decide: **hold**, or **re-pan** by typing any answer that fits every filter revealed so far. You never see a list of answers; close misspellings are autocorrected and you confirm. Every move is timed, and running out of time holds your answer. Re-pans are unlimited but cost you: survive all six with no re-pans for a **Golden Pan**, 1–2 for a **Silver Pan**, 3 or more for a **Copper Pan**. The sixth filter is always the **Claim Jumper**: it knocks out the most-picked surviving answer. Get knocked out and it's **Fool's Gold**.
 
-The pixel-art scene fills the whole window. On phones the game is one column; on wide screens the slip and filter track sit left of the pan and your moves sit right of it.
+The pixel-art scene (a canyon river at sunset) fills the whole window. The mascot, Nugs the gold nugget, sits in the pan and reacts to how your pan is going; it is also the site icon (`public/favicon.svg`). On phones the game is one column; on wide screens the slip and filter track sit left of the pan and your moves sit right of it.
 
 Client-only demo, deployed to GitHub Pages at `https://nikosgravos.github.io/sieve/`.
 
