@@ -1,122 +1,96 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import './App.css'
+import { useEffect, useReducer, useState } from 'react'
+import { TODAY } from './content'
+import { GameRuleError, commitAnswer, isOver, repan, revealNext, startGame, type GameState } from './engine'
+import type { SceneVariant } from './scene/drawScene'
+import { Scene } from './scene/Scene'
+import { Pan } from './screens/Pan'
+import { Result } from './screens/Result'
+import { Shake } from './screens/Shake'
+import { Title } from './screens/Title'
+import { Stage } from './ui/Stage'
+import { Toast } from './ui/Toast'
 
-function App() {
-  const [count, setCount] = useState(0)
+// Screen state machine: title → pan → shake ×N → result → title.
 
-  return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.tsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
+type Screen = 'title' | 'pan' | 'shake' | 'result'
 
-      <div className="ticks"></div>
-
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
-  )
+interface AppState {
+  screen: Screen
+  game: GameState
 }
 
-export default App
+type Action =
+  | { type: 'start' }
+  | { type: 'commit'; answerId: string }
+  // `at` = reveals seen when the button was pressed, so a double click can't skip a reveal.
+  | { type: 'hold'; at: number }
+  | { type: 'repan'; at: number; answerId: string }
+  | { type: 'finish' }
+  | { type: 'camp' }
+
+const ctx = TODAY
+
+function reducer(state: AppState, action: Action): AppState {
+  const { screen, game } = state
+  try {
+    switch (action.type) {
+      case 'start':
+        return { screen: 'pan', game: startGame(ctx) }
+      case 'commit':
+        // Dropping it in locks the answer and shakes the first filter.
+        return screen === 'pan' ? { screen: 'shake', game: revealNext(commitAnswer(game, ctx, action.answerId), ctx) } : state
+      case 'hold':
+        return screen === 'shake' && game.revealed === action.at ? { screen, game: revealNext(game, ctx) } : state
+      case 'repan':
+        return screen === 'shake' && game.revealed === action.at ? { screen, game: revealNext(repan(game, ctx, action.answerId), ctx) } : state
+      case 'finish':
+        return screen === 'shake' && isOver(game) ? { screen: 'result', game } : state
+      case 'camp':
+        return { screen: 'title', game: startGame(ctx) }
+    }
+  } catch (e) {
+    // The UI only offers legal moves; anything else (a stale click) is ignored.
+    if (e instanceof GameRuleError) return state
+    throw e
+  }
+}
+
+const SCENE_FOR: Record<Screen, SceneVariant> = { title: 'title', pan: 'pan', shake: 'shake', result: 'result' }
+
+export default function App() {
+  const [{ screen, game }, dispatch] = useReducer(reducer, { screen: 'title', game: startGame(ctx) })
+  const [toast, setToast] = useState<string | null>(null)
+
+  useEffect(() => {
+    if (!toast) return
+    const id = window.setTimeout(() => setToast(null), 1800)
+    return () => window.clearTimeout(id)
+  }, [toast])
+
+  return (
+    <Stage>
+      <div style={{ position: 'absolute', inset: 0 }}>
+        <Scene variant={SCENE_FOR[screen]} outcome={game.status === 'golden' ? 'gold' : 'fool'} />
+      </div>
+
+      {screen === 'title' && (
+        <>
+          <Title puzzle={ctx.puzzle} onStart={() => dispatch({ type: 'start' })} onSoon={(feature) => setToast(`${feature.toUpperCase()} · COMING SOON`)} />
+          <Toast message={toast} />
+        </>
+      )}
+      {screen === 'pan' && <Pan ctx={ctx} onCommit={(answerId) => dispatch({ type: 'commit', answerId })} />}
+      {screen === 'shake' && (
+        <Shake
+          key={game.revealed}
+          ctx={ctx}
+          game={game}
+          onHold={() => dispatch({ type: 'hold', at: game.revealed })}
+          onRepan={(answerId) => dispatch({ type: 'repan', at: game.revealed, answerId })}
+          onFinish={() => dispatch({ type: 'finish' })}
+        />
+      )}
+      {screen === 'result' && <Result ctx={ctx} game={game} onBack={() => dispatch({ type: 'camp' })} />}
+    </Stage>
+  )
+}

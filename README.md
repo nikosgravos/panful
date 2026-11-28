@@ -1,75 +1,36 @@
-# React + TypeScript + Vite
+# SIEVE
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+The daily pan. Name one answer to a broad prompt ("Name an animal") before you see any filters. Six hidden filters are then revealed one at a time, and your answer survives every one it fits. Once per game you can **re-pan** between shakes to a new answer that fits every filter revealed so far. The sixth filter is always the **Claim Jumper**: it knocks out the most-picked surviving answer. Survive all six for a **Golden Pan**; get knocked out and it's **Fool's Gold**.
 
-Currently, two official plugins are available:
+Client-only demo, deployed to GitHub Pages at `https://nikosgravos.github.io/sieve/`.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Scripts
 
-## React Compiler
+| Command | What it does |
+|---|---|
+| `npm run dev` | Dev server at `http://localhost:5173/sieve/` |
+| `npm test` | Engine and content unit tests (Vitest) |
+| `npm run lint` | ESLint |
+| `npm run build` | Type-check and build to `dist/` |
+| `npm run preview` | Serve the production build |
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Pushing to `master` runs lint, tests and the build, then deploys through `.github/workflows/deploy.yml`.
 
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## Layout
 
 ```
-
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+src/
+  engine/    pure TS game rules (no React): filters, survival, re-pan rule, Claim Jumper, stats, share text
+  content/   animals.ts (tagged answer pool) and puzzles.json (puzzles + mock pick distribution)
+  scene/     drawScene.ts (pixel-art canvas renderer) and Scene.tsx
+  ui/        Icon, HUD, chips, pixel-border helpers, the scaled phone Stage
+  screens/   Title, Pan, Shake, Result
+  App.tsx    screen state machine: title → pan → shake ×6 → result
+design/      the approved UI design files and HANDOFF.md brief
 ```
+
+## Adding a puzzle
+
+Add an entry to `src/content/puzzles.json`. A puzzle has six filters; the last must be the Claim Jumper (`{ "op": "notMostPicked" }`). Tag tests look like `{ "tag": "legs", "op": "==", "value": 4 }` (ops: `==`, `!=`, `<`, `<=`, `>`, `>=`, `includes`). Receipts can use `{answer}` and any tag name, e.g. `{letters}`. `picks` is the mock share of players per answer id. Puzzles are validated when the app loads; `src/content/content.test.ts` shows how to pin down a puzzle's expected outcomes.
+
+Tags in `src/content/animals.ts` marked `// verify` are borderline calls worth a second look.
