@@ -2,16 +2,19 @@ import { useEffect, useRef } from 'react'
 import { useReducedMotion } from '../ui/hooks'
 import { createSceneRenderer, sceneLabel, type SceneOutcome, type SceneRenderer, type SceneVariant } from './drawScene'
 
-const FRAME_MS = 83 // ~12 fps, as in the design
-/** CSS pixels per art pixel. Grows on very large screens to keep the buffer cheap to draw. */
-const pixelSize = (w: number) => Math.max(2, Math.ceil(w / 1200))
+/** Frames per second: smooth motion while keeping the software renderer cheap. */
+const FPS = 30
+const FPS_REDUCED = 15
+/** The art buffer is near screen resolution, capped at this many pixels on large screens. */
+const MAX_PIXELS = 900_000
+const pixelSize = (w: number, h: number) => Math.max(1, Math.sqrt((w * h) / MAX_PIXELS))
 
 export interface SceneProps {
   variant?: SceneVariant
   outcome?: SceneOutcome
 }
 
-/** The animated pixel-art background. Fills its parent at any size. */
+/** The animated scene. Fills its parent at any size. */
 export function Scene({ variant = 'title', outcome = 'gold' }: SceneProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const rendererRef = useRef<SceneRenderer | null>(null)
@@ -23,9 +26,9 @@ export function Scene({ variant = 'title', outcome = 'gold' }: SceneProps) {
     if (!cv) return
     const fit = () => {
       const { width, height } = cv.getBoundingClientRect()
-      const ps = pixelSize(width)
-      cv.width = Math.max(4, Math.ceil(width / ps))
-      cv.height = Math.max(4, Math.ceil(height / ps))
+      const ps = pixelSize(width, height)
+      cv.width = Math.max(4, Math.round(width / ps))
+      cv.height = Math.max(4, Math.round(height / ps))
     }
     fit()
     const ro = new ResizeObserver(fit)
@@ -39,22 +42,21 @@ export function Scene({ variant = 'title', outcome = 'gold' }: SceneProps) {
     // One renderer per mounted canvas, so the clock and cached background survive prop changes.
     rendererRef.current ??= createSceneRenderer()
     const renderer = rendererRef.current
-    let dead = false
-    let timer: number | undefined
-    const loop = () => {
-      if (dead) return
+    const interval = 1000 / (reducedMotion ? FPS_REDUCED : FPS)
+    let raf = 0
+    let last = -Infinity
+    const frame = (now: number) => {
+      raf = requestAnimationFrame(frame)
+      if (now - last < interval - 2) return
+      last = now
       try {
         renderer.draw(cv, { variant, outcome, reducedMotion })
       } catch (e) {
         if (import.meta.env.DEV) console.error(e)
       }
-      timer = window.setTimeout(loop, FRAME_MS)
     }
-    loop()
-    return () => {
-      dead = true
-      window.clearTimeout(timer)
-    }
+    raf = requestAnimationFrame(frame)
+    return () => cancelAnimationFrame(raf)
   }, [variant, outcome, reducedMotion])
 
   return (

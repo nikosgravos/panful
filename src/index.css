@@ -92,12 +92,12 @@ input:focus-visible {
 }
 
 /* "Your nugget" tag, just above the pan. The scene is bottom-anchored on tall
-   screens (pan at 100% - 1.092 × width) and height-fitted on wide ones (49.5%). */
+   screens (100% - 1.215 × width) and height-fitted on wide ones (43.8%). */
 .nugget {
   position: absolute;
   left: 0;
   right: 0;
-  top: max(49.5%, calc(100% - 109.2vw));
+  top: max(43.8%, calc(100% - 121.5vw));
   display: flex;
   flex-direction: column;
   align-items: center;
