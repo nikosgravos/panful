@@ -2,37 +2,41 @@ import { useEffect, useRef } from 'react'
 import { useReducedMotion } from '../ui/hooks'
 import { createSceneRenderer, sceneLabel, type SceneOutcome, type SceneRenderer, type SceneVariant } from './drawScene'
 
-/** Frames per second: smooth motion while keeping the software renderer cheap. */
+/** Frames per second: smooth motion while keeping the renderer cheap. */
 const FPS = 30
 const FPS_REDUCED = 15
-/** The art buffer is near screen resolution, capped at this many pixels on large screens. */
-const MAX_PIXELS = 900_000
-const pixelSize = (w: number, h: number) => Math.max(1, Math.sqrt((w * h) / MAX_PIXELS))
+/** Target art height in pixels: every screen shows the scene at about this resolution. */
+const ART_HEIGHT = 220
+/** Whole screen pixels per art pixel, so every art pixel is the same crisp block. */
+const pixelSize = (h: number) => Math.max(2, Math.round(h / ART_HEIGHT))
 
 export interface SceneProps {
   variant?: SceneVariant
   outcome?: SceneOutcome
 }
 
-/** The animated scene. Fills its parent at any size. */
+/** The animated pixel-art scene. Fills its parent at any size. */
 export function Scene({ variant = 'title', outcome = 'gold' }: SceneProps) {
+  const boxRef = useRef<HTMLDivElement>(null)
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const rendererRef = useRef<SceneRenderer | null>(null)
   const reducedMotion = useReducedMotion()
 
-  // Match the canvas buffer to its on-screen size.
+  // Size the art buffer from the box, and the canvas to an exact multiple of it.
   useEffect(() => {
-    const cv = canvasRef.current
-    if (!cv) return
+    const box = boxRef.current, cv = canvasRef.current
+    if (!box || !cv) return
     const fit = () => {
-      const { width, height } = cv.getBoundingClientRect()
-      const ps = pixelSize(width, height)
-      cv.width = Math.max(4, Math.round(width / ps))
-      cv.height = Math.max(4, Math.round(height / ps))
+      const { width, height } = box.getBoundingClientRect()
+      const ps = pixelSize(height)
+      cv.width = Math.max(4, Math.ceil(width / ps))
+      cv.height = Math.max(4, Math.ceil(height / ps))
+      cv.style.width = `${cv.width * ps}px`
+      cv.style.height = `${cv.height * ps}px`
     }
     fit()
     const ro = new ResizeObserver(fit)
-    ro.observe(cv)
+    ro.observe(box)
     return () => ro.disconnect()
   }, [])
 
@@ -60,8 +64,8 @@ export function Scene({ variant = 'title', outcome = 'gold' }: SceneProps) {
   }, [variant, outcome, reducedMotion])
 
   return (
-    <div role="img" aria-label={sceneLabel(variant)} style={{ position: 'absolute', inset: 0, overflow: 'hidden', background: '#0d5460' }}>
-      <canvas ref={canvasRef} style={{ display: 'block', width: '100%', height: '100%', imageRendering: 'pixelated' }} />
+    <div ref={boxRef} role="img" aria-label={sceneLabel(variant)} style={{ position: 'absolute', inset: 0, overflow: 'hidden', background: '#0d5460' }}>
+      <canvas ref={canvasRef} style={{ position: 'absolute', left: 0, bottom: 0, display: 'block', imageRendering: 'pixelated' }} />
     </div>
   )
 }

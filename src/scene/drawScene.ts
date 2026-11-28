@@ -1,12 +1,12 @@
 // Scene renderer: a gold-rush canyon river at sunset, with Nugs the prospector nugget.
-import { NUGS_PALETTE, NUGS_SPRITE } from './nugs'
-
 //
-// Everything is placed in 130×281 design units and mapped to the buffer with a uniform scale
-// `u`. The buffer is close to screen resolution, so shapes read as smooth while the 8×8 Bayer
-// dithering stays as fine texture. Endless layers (sky, mesas, river, clouds) and the canyon
-// walls stretch to the full width. The static background is cached per variant and size;
-// everything that moves is drawn each frame from continuous functions of time.
+// Pixel art on one grid: the buffer is a low, fixed art resolution (about 210–260 pixels
+// tall) and Nugs is drawn 1:1, so every prop, the pan and Nugs share the same pixel scale.
+// Props are hand-made sprites (sprites.ts) in Nugs' style; big shapes (sky, mesas, canyon,
+// river, pan) are drawn on the same grid. Shading uses per-pixel random dithering.
+// Layout uses 130×281 design units mapped with a uniform scale `u` (about 0.75 px/unit).
+import { NUGS_PALETTE, NUGS_SPRITE } from './nugs'
+import * as SP from './sprites'
 
 export type SceneVariant = 'title' | 'pan' | 'shake' | 'result'
 export type SceneOutcome = 'gold' | 'fool'
@@ -29,20 +29,23 @@ interface Mask {
 }
 
 const SLOW_WATER = 0.25
-/** 8×8 Bayer matrix: 64 threshold levels for smooth dithered gradients. */
-const BAYER = [
-  0, 32, 8, 40, 2, 34, 10, 42, 48, 16, 56, 24, 50, 18, 58, 26,
-  12, 44, 4, 36, 14, 46, 6, 38, 60, 28, 52, 20, 62, 30, 54, 22,
-  3, 35, 11, 43, 1, 33, 9, 41, 51, 19, 59, 27, 49, 17, 57, 25,
-  15, 47, 7, 39, 13, 45, 5, 37, 63, 31, 55, 23, 61, 29, 53, 21,
-]
 const SKY = ['#4a2350', '#7a2c5c', '#b83d5a', '#d4505a', '#ea7352', '#f59a58', '#fbbf6a', '#ffdf8c']
 const RIVER = ['#2aa7a8', '#1f8f97', '#187a86', '#126673', '#0d5460', '#0a4450', '#083a45']
+const INK = '#1e120a'
+const LEAVES: readonly SP.Sprite[] = [['.GG.', 'GggG', '.GG.'], ['.DD.', 'DMMD', '.DD.']]
+const LEAF_PALETTE = { D: '#9a5a08', M: '#c97a0e', G: '#4f7f42', g: '#7aa85a' }
 
 export function sceneLabel(variant: SceneVariant): string {
   return variant === 'title'
-    ? 'Sunset canyon: Nugs, a gold nugget prospector in a cowboy hat, waves from a cart of gold beside a mine and a river'
+    ? 'Sunset canyon: Nugs, a gold nugget prospector in a cowboy hat, rides a cart of gold beside a mine and a river'
     : 'Sunset river: Nugs, a gold nugget prospector in a cowboy hat, sits in a gold pan'
+}
+
+/** Stable per-pixel random value in [0, 1): the dithering threshold. */
+function noise(x: number, y: number): number {
+  let h = (Math.imul(x | 0, 374761393) + Math.imul(y | 0, 668265263)) | 0
+  h = Math.imul(h ^ (h >>> 13), 1274126177)
+  return ((h ^ (h >>> 16)) >>> 0) / 4294967296
 }
 
 export function createSceneRenderer() {
@@ -61,20 +64,18 @@ export function createSceneRenderer() {
     if (!img || img.width !== W || img.height !== H) { img = ctx.createImageData(W, H); buf = new Uint32Array(img.data.buffer); bgKey = '' }
     const t = (performance.now() - t0) / 1000
     const tw = reducedMotion ? t * SLOW_WATER : t
+    const calm = reducedMotion ? 0 : 1
 
-    // Design space → buffer: uniform scale, centered horizontally, anchored to the bottom.
+    // Design space → art pixels: uniform scale, centered horizontally, anchored to the bottom.
     const u = Math.min(W / 130, H / 281)
     const ox = W / 2 - 65 * u, oy = H - 281 * u
-    const X = (x: number) => ox + x * u
-    const Y = (y: number) => oy + y * u
-    const line = Math.max(1, Math.floor(u * 0.6))
+    const X = (x: number) => Math.round(ox + x * u)
+    const Y = (y: number) => Math.round(oy + y * u)
 
-    // ---- drawing primitives ------------------------------------------------------------
+    // ---- primitives (all on the art grid) --------------------------------------------------
     const col = (h: string) => { if (C[h] === undefined) C[h] = (0xff000000 | (parseInt(h.slice(5, 7), 16) << 16) | (parseInt(h.slice(3, 5), 16) << 8) | parseInt(h.slice(1, 3), 16)) >>> 0; return C[h] }
-    const dith = (x: number, y: number, f: number) => f * 64 > BAYER[((y & 7) * 8) + (x & 7)]
+    const dith = (x: number, y: number, f: number) => f > noise(x, y)
     const hash = (n: number) => { const s = Math.sin(n * 12.9898 + 78.233) * 43758.5453; return s - Math.floor(s) }
-    const rng = (a: number) => () => { a |= 0; a = (a + 0x6D2B79F5) | 0; let q = Math.imul(a ^ (a >>> 15), 1 | a); q = (q + Math.imul(q ^ (q >>> 7), 61 | q)) ^ q; return ((q ^ (q >>> 14)) >>> 0) / 4294967296 }
-    /** Blend two packed colors (0–1 toward b). */
     const mix = (a: number, b: number, f: number) => {
       const r = (a & 255) + ((b & 255) - (a & 255)) * f, g = ((a >> 8) & 255) + (((b >> 8) & 255) - ((a >> 8) & 255)) * f, bl = ((a >> 16) & 255) + (((b >> 16) & 255) - ((a >> 16) & 255)) * f
       return (0xff000000 | (Math.round(bl) << 16) | (Math.round(g) << 8) | Math.round(r)) >>> 0
@@ -85,30 +86,22 @@ export function createSceneRenderer() {
       const cc = col(c), x0 = Math.round(x), y0 = Math.round(y), x1 = Math.max(x0 + 1, Math.round(x + w)), y1 = Math.max(y0 + 1, Math.round(y + h))
       for (let j = y0; j < y1; j++) for (let i = x0; i < x1; i++) px(i, j, cc)
     }
-    /** A line of thickness `w` buffer pixels. */
-    const seg = (x0: number, y0: number, x1: number, y1: number, c: string, w = line) => {
-      const n = Math.max(1, Math.ceil(Math.hypot(x1 - x0, y1 - y0)))
-      for (let i = 0; i <= n; i++) rect(x0 + (x1 - x0) * i / n - w / 2, y0 + (y1 - y0) * i / n - w / 2, w, w, c)
+    /** 1px line. */
+    const seg = (x0: number, y0: number, x1: number, y1: number, c: string) => {
+      const cc = col(c), n = Math.max(1, Math.ceil(Math.max(Math.abs(x1 - x0), Math.abs(y1 - y0))))
+      for (let i = 0; i <= n; i++) px(Math.round(x0 + (x1 - x0) * i / n), Math.round(y0 + (y1 - y0) * i / n), cc)
     }
-    /** Filled circle. */
-    const disc = (cx: number, cy: number, r: number, c: string) => {
-      const cc = col(c), R = Math.max(0.5, r)
-      for (let j = Math.floor(-R); j <= R; j++) for (let i = Math.floor(-R); i <= R; i++) if (i * i + j * j <= R * R + 0.25) px(cx + i, cy + j, cc)
-    }
-    /** Round-capped stroke along a polyline; the radius tapers linearly from r0 to r1. */
-    const brush = (pts: Pt[], r0: number, c: string, r1 = r0) => {
-      let total = 0
-      for (let i = 1; i < pts.length; i++) total += Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1])
-      let d = 0
-      for (let i = 1; i < pts.length; i++) {
-        const [ax, ay] = pts[i - 1], [bx, by] = pts[i], L = Math.hypot(bx - ax, by - ay), n = Math.max(1, Math.ceil(L * 1.5))
-        for (let k = 0; k <= n; k++) { const f = k / n; disc(ax + (bx - ax) * f, ay + (by - ay) * f, r0 + (r1 - r0) * ((d + L * f) / (total || 1)), c) }
-        d += L
+    /** A sprite with its top-left at (x, y); `sway` shears rows (the top moves most). */
+    const spr = (rows: SP.Sprite, x: number, y: number, palette: Readonly<Record<string, string>> = SP.PROP_PALETTE, sway = 0) => {
+      const x0 = Math.round(x), y0 = Math.round(y), n = rows.length
+      for (let j = 0; j < n; j++) {
+        const row = rows[j], dx = Math.round(sway * (n - 1 - j) / Math.max(1, n - 1))
+        for (let i = 0; i < row.length; i++) { const ch = row[i]; if (ch !== '.') px(x0 + i + dx, y0 + j, col(palette[ch])) }
       }
-      if (pts.length === 1) disc(pts[0][0], pts[0][1], r0, c)
     }
-    /** An outlined stroke: the outline goes down first so overlapping strokes join seamlessly. */
-    const stroke = (pts: Pt[], r: number, fill: string, ink: string, r1 = r) => { brush(pts, r + line, ink, r1 + line); brush(pts, r, fill, r1) }
+    /** A sprite anchored at its bottom center. */
+    const sprAt = (rows: SP.Sprite, cx: number, bottom: number, palette: Readonly<Record<string, string>> = SP.PROP_PALETTE, sway = 0) =>
+      spr(rows, Math.round(cx) - Math.floor(rows[0].length / 2), Math.round(bottom) - rows.length + 1, palette, sway)
     const inPoly = (P: Pt[], x: number, y: number) => { let s = false; for (let i = 0, j = P.length - 1; i < P.length; j = i++) { const a = P[i], b = P[j]; if ((a[1] > y) !== (b[1] > y) && x < (b[0] - a[0]) * (y - a[1]) / (b[1] - a[1]) + a[0]) s = !s } return s }
     const box = (x0: number, y0: number, x1: number, y1: number) => {
       x0 = Math.max(-1, Math.floor(x0) - 1); y0 = Math.max(-1, Math.floor(y0) - 1); x1 = Math.min(W, Math.ceil(x1) + 1); y1 = Math.min(H, Math.ceil(y1) + 1)
@@ -122,7 +115,6 @@ export function createSceneRenderer() {
       for (let j = 0; j < M.h; j++) for (let i = 0; i < M.w; i++) if (inPoly(P, M.x0 + i + 0.5, M.y0 + j + 0.5)) M.m[j * M.w + i] = 1
       return M
     }
-    /** Ellipse mask computed directly (fast enough to rebuild every frame). */
     const ellM = (cx: number, cy: number, rx: number, ry: number, rot = 0): Mask => {
       const R = Math.max(rx, ry), M = box(cx - R, cy - R, cx + R, cy + R), cs = Math.cos(rot), sn = Math.sin(rot)
       for (let j = 0; j < M.h; j++) for (let i = 0; i < M.w; i++) {
@@ -136,476 +128,316 @@ export function createSceneRenderer() {
     const fillM = (M: Mask, c: number) => each(M, (x, y) => px(x, y, c))
     const lineM = (M: Mask, c: number, f?: (x: number, y: number) => boolean) => { for (let j = -1; j <= M.h; j++) for (let i = -1; i <= M.w; i++) { const x = M.x0 + i, y = M.y0 + j; if (!has(M, x, y) && (has(M, x - 1, y) || has(M, x + 1, y) || has(M, x, y - 1) || has(M, x, y + 1)) && (!f || f(x, y))) px(x, y, c) } }
     const poly = (P: Pt[], c: string, o?: string) => { const M = mask(P); fillM(M, col(c)); if (o) lineM(M, col(o)); return M }
-    const fillEll = (cx: number, cy: number, rx: number, ry: number, c: string, o?: string, rot = 0) => { const M = ellM(cx, cy, rx, ry, rot); fillM(M, col(c)); if (o) lineM(M, col(o)); return M }
-    /** Ellipse outline traced point by point; `keep` filters (e.g. dashes, fading). */
+    const blob = (cx: number, cy: number, rx: number, ry: number, c: string, o?: string) => { const M = ellM(cx, cy, rx, ry); fillM(M, col(c)); if (o) lineM(M, col(o)); return M }
+    /** Dashed or faded ellipse outline, one pixel wide. */
     const ring = (cx: number, cy: number, rx: number, ry: number, c: string, keep?: (x: number, y: number, a: number) => boolean) => {
-      const cc = col(c), n = Math.ceil(Math.PI * 2 * Math.max(rx, ry))
-      for (let k = 0; k < n; k++) { const a = k / n * Math.PI * 2, x = cx + Math.cos(a) * rx, y = cy + Math.sin(a) * ry; if (!keep || keep(Math.floor(x), Math.floor(y), a)) px(x, y, cc) }
+      const cc = col(c), n = Math.ceil(Math.PI * 2 * Math.max(rx, ry) * 1.5)
+      for (let k = 0; k < n; k++) { const a = k / n * Math.PI * 2, x = Math.round(cx + Math.cos(a) * rx), y = Math.round(cy + Math.sin(a) * ry); if (!keep || keep(x, y, a)) px(x, y, cc) }
     }
-    /** Dithered disc that fades out toward its edge. */
+    /** Randomly dithered glow that fades toward its edge. */
     const glow = (cx: number, cy: number, r: number, c: string, strength = 0.6) => {
-      const cc = col(c)
-      for (let j = -r; j <= r; j++) for (let i = -r; i <= r; i++) { const d = Math.hypot(i, j) / r; if (d < 1 && dith(Math.floor(cx + i), Math.floor(cy + j), (1 - d) * strength)) px(cx + i, cy + j, cc) }
+      const cc = col(c), R = Math.ceil(r)
+      for (let j = -R; j <= R; j++) for (let i = -R; i <= R; i++) { const d = Math.hypot(i, j) / r, x = Math.round(cx) + i, y = Math.round(cy) + j; if (d < 1 && dith(x, y, (1 - d) * strength)) px(x, y, cc) }
     }
-    const at = (x0: number, y0: number, pts: Pt[], k = u): Pt[] => pts.map((p) => [x0 + p[0] * k, y0 + p[1] * k])
-    /** A four-point twinkle; `ph` 0–1 through its cycle, visible for the first sixth. */
-    const sparkle = (x: number, y: number, ph: number, big = 1) => {
-      if (ph > 0.16) return
-      const k = Math.sin(ph / 0.16 * Math.PI), a = Math.max(1, k * 3 * u * big)
-      disc(x, y, Math.max(0.5, k * 0.6 * u * big), '#ffffff')
-      for (let i = 1; i <= a; i++) { const c = col(i > a * 0.6 ? '#ffe9a8' : '#fff7d6'); px(x - i, y, c); px(x + i, y, c); px(x, y - i, c); px(x, y + i, c) }
+    /** A twinkle: a small cross that grows, then shrinks. */
+    const sparkle = (x: number, y: number, ph: number) => {
+      if (ph > 0.18) return
+      const a = ph < 0.06 || ph > 0.12 ? 1 : 2
+      x = Math.round(x); y = Math.round(y)
+      px(x, y, col('#ffffff'))
+      for (let i = 1; i <= a; i++) { const c = col(i === 1 ? '#fff7d6' : '#ffe9a8'); px(x - i, y, c); px(x + i, y, c); px(x, y - i, c); px(x, y + i, c) }
     }
+    /** Nugs (the 16×16 sprite in nugs.ts), bottom center at (bx, by); `sway` wobbles the top. */
+    const nugs = (bx: number, by: number, sway: number) => sprAt(NUGS_SPRITE, bx, by, NUGS_PALETTE, sway)
 
     const title = v === 'title'
-    const hz = Math.round(Y(title ? 118 : 78))
-    const sand = hz + 7 * u
-    const sunX = X(96), sunY = hz - (title ? 40 : 26) * u
+    const hz = Y(title ? 118 : 78)
+    const sand = hz + Math.round(6 * u)
+    const sunX = X(96), sunY = hz - Math.round((title ? 40 : 26) * u)
     const key = `${v}:${W}x${H}`
 
-    // ---- cached background ---------------------------------------------------------------
+    // ---- cached background -----------------------------------------------------------------
     if (bgKey !== key) {
       const nbg = new Uint32Array(W * H); tgt = nbg
-      const SK = SKY.map(col)
-      for (let y = 0; y < hz; y++) { const p = Math.pow(y / hz, 0.85) * (SK.length - 1), i = Math.min(SK.length - 2, Math.floor(p)), f = p - i; for (let x = 0; x < W; x++) nbg[y * W + x] = dith(x, y, f) ? SK[i + 1] : SK[i] }
-
-      // Faint sun rays fanning across the sky.
-      for (let y = 0; y < hz; y++) for (let x = 0; x < W; x++) {
-        const dx = x - sunX, dy = y - sunY, d = Math.hypot(dx, dy) / u
-        if (d < 16 || d > 48) continue
-        const ray = Math.sin(Math.atan2(dy, dx) * 14)
-        if (ray > 0.5 && dith(x, y, (ray - 0.5) * 0.7 * (1 - d / 48))) nbg[y * W + x] = mix(nbg[y * W + x], col('#ffe2a8'), 0.45)
-      }
-      // Sun: soft halo, warm disc, and thin cloud bands across its lower half.
-      const R0 = 30 * u
-      for (let y = Math.floor(sunY - R0); y <= sunY + R0 && y < hz; y++) for (let x = Math.floor(sunX - R0); x <= sunX + R0; x++) {
-        const d = Math.hypot(x + 0.5 - sunX, y + 0.5 - sunY) / u
-        if (d < 9) px(x, y, col(d < 6 && y < sunY - u ? '#fffbe6' : '#fff3c4'))
-        else if (d < 12) px(x, y, col('#ffe08a'))
-        else if (d < 18 && dith(x, y, 0.55 - (d - 12) / 15)) px(x, y, col('#ffd27a'))
-        else if (d < 30 && dith(x, y, 0.25 - (d - 18) / 50)) px(x, y, col('#ffbf7a'))
-      }
-      for (const [dy, h] of [[3, 1.2], [6, 1.4], [8.6, 1]]) rect(sunX - 12 * u, sunY + dy * u, 24 * u, h * u, '#f59a58')
       const skyFlag = new Uint8Array(W * H)
-      for (let i = 0; i < W * hz && i < W * H; i++) skyFlag[i] = 1
+      const SK = SKY.map(col)
+      for (let y = 0; y < hz; y++) {
+        const p = Math.pow(y / hz, 0.85) * (SK.length - 1), i = Math.min(SK.length - 2, Math.floor(p)), f = p - i
+        for (let x = 0; x < W; x++) { nbg[y * W + x] = dith(x, y, f) ? SK[i + 1] : SK[i]; skyFlag[y * W + x] = 1 }
+      }
+      // Sun: disc, warm ring, dithered halo, three cloud bands across its lower half.
+      const sr = Math.max(5, Math.round(9 * u))
+      for (let y = sunY - sr * 3; y <= sunY + sr * 3 && y < hz; y++) for (let x = sunX - sr * 3; x <= sunX + sr * 3; x++) {
+        const d = Math.hypot(x + 0.5 - sunX, y + 0.5 - sunY) / sr
+        if (d < 1) px(x, y, col(d < 0.65 && y < sunY ? '#fffbe6' : '#fff3c4'))
+        else if (d < 1.3) px(x, y, col('#ffe08a'))
+        else if (d < 2 && dith(x, y, 0.55 - (d - 1.3) * 0.7)) px(x, y, col('#ffd27a'))
+        else if (d < 3 && dith(x, y, 0.2 - (d - 2) * 0.2)) px(x, y, col('#ffbf7a'))
+      }
+      for (const dy of [0.35, 0.62, 0.86]) rect(sunX - sr - 1, sunY + Math.round(dy * sr), sr * 2 + 3, 1, '#f59a58')
 
-      // Three mesa layers, tiled across the width; farther = paler and dithered into the sky.
+      // Mesas: three flat-shaded layers tiled across the width, lit along their tops.
       const tile = 130 * u
+      const at = (bx: number, pts: Pt[]): Pt[] => pts.map((p) => [bx + p[0] * u, hz + p[1] * u])
       for (let k = Math.floor(-ox / tile) - 1; ox + k * tile < W; k++) {
         const bx = ox + k * tile
-        const far = mask(at(bx, hz, [[0, 0], [0, -16], [10, -17], [13, -24], [27, -24], [30, -15], [52, -14], [55, -28], [70, -28], [73, -14], [104, -13], [107, -21], [120, -21], [123, -16], [130, -16], [130, 0]]))
-        each(far, (x, y) => { px(x, y, col(dith(x, y, 0.5) ? '#e7998e' : '#d98493')); skyFlag[y * W + x] = 0 })
-        each(mask(at(bx, hz, [[0, 0], [0, -10], [14, -11], [18, -19], [34, -19], [38, -9], [60, -8], [64, -23], [84, -23], [88, -8], [130, -9], [130, 0]])), (x, y) => {
-          const b = Math.floor((hz - y) / u) % 5
-          px(x, y, col(b === 0 && dith(x, y, 0.5) ? '#b45e7a' : b === 3 && dith(x, y, 0.35) ? '#d98a96' : '#c86c86')); skyFlag[y * W + x] = 0
-        })
-        for (const [a, b, c2] of [[18, 34, -19], [64, 84, -23]]) { rect(bx + a * u, hz + c2 * u, (b - a) * u, 1.2 * u, '#e8a0a6'); poly(at(bx, hz, [[b - 4, c2], [b, c2], [b + 4, -8], [b - 1, -8]]), '#a8557a') }
-        const near = mask(at(bx, hz, [[0, 0], [0, -4], [22, -5], [26, -14], [44, -14], [47, -4], [96, -4], [100, -16], [118, -16], [121, -5], [130, -5], [130, 0]]))
-        each(near, (x, y) => { const b = Math.floor((hz - y) / u) % 4; px(x, y, col(b === 1 && dith(x, y, 0.45) ? '#7a3558' : hash(x * 17 + y * 5) > 0.96 ? '#a8557a' : '#8f4166')); skyFlag[y * W + x] = 0 })
-        lineM(near, col('#5e2848'), (_x, y) => y < hz - 4.5 * u)
-        poly(at(bx, hz, [[26, -14], [44, -14], [45, -12], [27, -12]]), '#b85f80')
-        poly(at(bx, hz, [[100, -16], [118, -16], [119, -14], [101, -14]]), '#b85f80')
-        poly(at(bx, hz, [[40, -14], [44, -14], [47, -4], [43, -4]]), '#6e2f50')
-        poly(at(bx, hz, [[114, -16], [118, -16], [121, -5], [117, -5]]), '#6e2f50')
+        each(mask(at(bx, [[0, 0], [0, -16], [10, -17], [13, -24], [27, -24], [30, -15], [52, -14], [55, -28], [70, -28], [73, -14], [104, -13], [107, -21], [120, -21], [123, -16], [130, -16], [130, 0]])), (x, y) => { px(x, y, col(dith(x, y, 0.5) ? '#e7998e' : '#d98493')); skyFlag[y * W + x] = 0 })
+        const mid = mask(at(bx, [[0, 0], [0, -10], [14, -11], [18, -19], [34, -19], [38, -9], [60, -8], [64, -23], [84, -23], [88, -8], [130, -9], [130, 0]]))
+        each(mid, (x, y) => { px(x, y, col(has(mid, x, y - 1) ? '#c86c86' : '#e8a0a6')); skyFlag[y * W + x] = 0 })
+        for (const [b, c2] of [[34, -19], [84, -23]]) each(mask(at(bx, [[b - 4, c2], [b, c2], [b + 4, -8], [b - 1, -8]])), (x, y) => { if (has(mid, x, y - 1)) px(x, y, col('#a8557a')) })
+        const near = mask(at(bx, [[0, 0], [0, -4], [22, -5], [26, -14], [44, -14], [47, -4], [96, -4], [100, -16], [118, -16], [121, -5], [130, -5], [130, 0]]))
+        each(near, (x, y) => { px(x, y, col(has(near, x, y - 1) ? (dith(x, y, 0.12) ? '#a8557a' : '#8f4166') : '#b85f80')); skyFlag[y * W + x] = 0 })
+        for (const [a, b] of [[40, 44], [114, 118]]) each(mask(at(bx, [[a, -14], [b, -14], [b + 3, -4], [a + 3, -4]])), (x, y) => { if (has(near, x, y) && has(near, x, y - 1)) px(x, y, col('#6e2f50')) })
       }
 
-      // Canyon walls pinned to the screen edges: strata, rock grain, lit faces, clefts, cracks.
+      // Canyon walls pinned to the screen edges: strata, lit faces, shadowed clefts, outline.
       const s = title ? 1 : 0.55
-      const cliff = (x0: number, pts: Pt[], lit: Pt[][], dark: Pt[][], cracks: Pt[][]) => {
+      const cliff = (x0: number, pts: Pt[], lit: Pt[][], dark: Pt[][]) => {
         const map = (T: Pt[]) => T.map((p): Pt => [x0 + p[0] * u, hz + p[1] * s * u])
         const M = mask(map(pts))
         each(M, (x, y) => {
-          const b = (Math.floor((y - hz) / u) + 700) % 9
-          let c = '#c4562e'
-          if (b < 2 && dith(x, y, 0.65)) c = '#a8442a'
-          else if (b === 4 && dith(x, y, 0.5)) c = '#d9763f'
-          else if (b === 6) c = dith(x, y, 0.3) ? '#b24c2c' : c
-          const g = hash(x * 13 + y * 7)
-          if (g > 0.965) c = '#e08a52'; else if (g < 0.03) c = '#8f3a28'
+          const b = (hz + 1000 - y) % 7
+          let c = b === 0 ? '#a8442a' : b === 3 && dith(x, y, 0.5) ? '#d9763f' : '#c4562e'
+          if (noise(x * 3, y * 5) > 0.95) c = '#8f3a28'
           px(x, y, col(c)); skyFlag[y * W + x] = 0
         })
-        lit.forEach((T) => each(mask(map(T)), (x, y) => { if (has(M, x, y)) px(x, y, col(dith(x, y, 0.8) ? '#e8955a' : '#d9763f')) }))
-        dark.forEach((T) => each(mask(map(T)), (x, y) => { if (has(M, x, y) && dith(x, y, 0.75)) px(x, y, col('#7e3226')) }))
-        cracks.forEach((T) => { const P = map(T); for (let i = 1; i < P.length; i++) seg(P[i - 1][0], P[i - 1][1], P[i][0], P[i][1], '#6a2a20', Math.max(1, Math.round(u * 0.4))) })
+        lit.forEach((T) => each(mask(map(T)), (x, y) => { if (has(M, x, y)) px(x, y, col(dith(x, y, 0.85) ? '#e8955a' : '#d9763f')) }))
+        dark.forEach((T) => each(mask(map(T)), (x, y) => { if (has(M, x, y)) px(x, y, col(dith(x, y, 0.75) ? '#7e3226' : '#a8442a')) }))
         lineM(M, col('#3a1a1e'))
       }
       cliff(0, [[-2, 4], [-2, -92], [8, -96], [14, -88], [20, -90], [26, -70], [24, -58], [30, -44], [28, -30], [34, -14], [38, 4]],
         [[[8, -96], [14, -88], [11, -74]], [[20, -90], [26, -70], [21, -72]], [[24, -58], [30, -44], [25, -46]], [[28, -30], [34, -14], [29, -16]]],
-        [[[-2, -70], [10, -60], [-2, -40]], [[-2, -22], [12, -10], [-2, 2]], [[14, -52], [20, -40], [12, -36]]],
-        [[[6, -84], [9, -76], [7, -66]], [[17, -30], [20, -22], [18, -12]]])
+        [[[-2, -70], [10, -60], [-2, -40]], [[-2, -22], [12, -10], [-2, 2]], [[14, -52], [20, -40], [12, -36]]])
       cliff(W - 130 * u, [[132, 4], [132, -74], [123, -78], [117, -68], [111, -66], [107, -48], [109, -34], [103, -18], [100, 4]],
         [[[132, -74], [123, -78], [126, -60]], [[132, -40], [122, -30], [132, -20]]],
-        [[[117, -68], [111, -66], [114, -54]], [[107, -48], [109, -34], [112, -44]], [[118, -26], [124, -14], [116, -10]]],
-        [[[121, -58], [118, -48], [120, -38]]])
+        [[[117, -68], [111, -66], [114, -54]], [[107, -48], [109, -34], [112, -44]], [[118, -26], [124, -14], [116, -10]]])
 
-      // Sandbank with pebbles and a wet edge.
+      // Sandbank: two tones, a wet lower edge and scattered pebbles.
       for (let y = hz; y < sand; y++) for (let x = 0; x < W; x++) {
-        let c = '#e0b46c'
-        if (y > hz + 3.5 * u && dith(x, y, 0.5)) c = '#c99a55'
-        if (y > hz + 5.5 * u) c = dith(x, y, 0.7) ? '#a8824a' : '#c99a55'
-        const h = hash(x * 31 + y * 7)
-        if (h > 0.94) c = '#b9874a'; else if (h > 0.92) c = '#f0cf8c'
+        let c = y >= sand - 2 ? (dith(x, y, 0.6) ? '#a8824a' : '#c99a55') : dith(x, y, (y - hz) / (sand - hz) * 0.6) ? '#c99a55' : '#e0b46c'
+        const h = noise(x * 7, y * 11)
+        if (h > 0.96) c = '#8a6a3a'; else if (h > 0.93) c = '#f0cf8c'
         px(x, y, col(c))
       }
-      // Cacti: three limbs as one outlined shape, ribs, spines, a bloom.
-      const cactus = (x: number, h: number, k: number) => {
-        const base = hz + 1.4 * u, r = 1.5 * k * u, ra = 1.1 * k * u, top = base - h * k * u
-        const yl = base - h * 0.42 * k * u, yr = base - h * 0.27 * k * u, xl = x - 4.2 * k * u, xr = x + 3.8 * k * u
-        const limbs: [Pt[], number][] = [[[[x, base], [x, top + r]], r], [[[x, yl], [xl, yl], [xl, base - h * 0.8 * k * u]], ra], [[[x, yr], [xr, yr], [xr, base - h * 0.6 * k * u]], ra]]
-        for (const [p, rr] of limbs) brush(p, rr + line, '#1e3320')
-        for (const [p, rr] of limbs) brush(p, rr, '#3f6b3a')
-        const ribs: [Pt[], number][] = [[[[x, base], [x, top + r]], r], [[[x - r, yl], [xl, yl], [xl, base - h * 0.8 * k * u]], ra], [[[x + r, yr], [xr, yr], [xr, base - h * 0.6 * k * u]], ra]]
-        const shift = (p: Pt[], dx: number, dy: number) => p.map(([a, b]): Pt => [a + dx, b + dy])
-        for (const [p, rr] of ribs) brush(shift(p, rr * 0.5, rr * 0.15), rr * 0.3, '#2c4f2a')
-        for (const [p, rr] of ribs) brush(shift(p, -rr * 0.45, -rr * 0.2), rr * 0.28, '#6a9a52')
-        for (const [p, rr] of ribs) brush(shift(p, -rr * 0.55, -rr * 0.3), rr * 0.1, '#9cc47a')
-        for (const [p, rr] of limbs) for (let i = 1; i < p.length; i++) {
-          const [ax, ay] = p[i - 1], [bx2, by2] = p[i], L = Math.hypot(bx2 - ax, by2 - ay), nx = -(by2 - ay) / (L || 1), ny = (bx2 - ax) / (L || 1)
-          for (let d = rr * 1.2; d < L; d += 1.8 * u) for (const sd of [-1, 1]) px(ax + (bx2 - ax) * d / L + nx * sd * (rr + line), ay + (by2 - ay) * d / L + ny * sd * (rr + line), col('#e6efc4'))
-        }
-        disc(x, top + r * 0.1, r * 0.55, '#c0406a'); disc(x - r * 0.15, top, r * 0.3, '#f08aa0')
-      }
-      if (title) { cactus(X(94), 15, 1); cactus(X(86.5), 7.5, 0.6) } else { cactus(X(48), 9, 0.6); cactus(W - 36 * u, 10, 0.6) }
-      // Dry grass tufts.
-      for (let k = 0; k < Math.round(W / (6 * u)); k++) {
-        const gx = hash(k * 3.1) * W, gy = hz + (0.5 + hash(k * 5.7) * 2) * u
-        if (hash(k * 1.3) > 0.55) for (let i = -1; i <= 1; i++) seg(gx, gy, gx + i * 1.2 * u, gy - (1.6 + hash(k + i) * 1.4) * u, i ? '#b59a4a' : '#8a7a3a', Math.max(1, Math.round(u * 0.4)))
+      // Dry grass.
+      for (let k = 0; k < Math.round(W / 5); k++) {
+        if (hash(k * 1.3) < 0.6) continue
+        const gx = Math.round(hash(k * 3.1) * W), gy = hz + 1 + Math.round(hash(k * 5.7) * 2)
+        px(gx, gy - 1, col('#8a7a3a')); px(gx - 1, gy - 2, col('#b59a4a')); px(gx + 1, gy - 2, col('#b59a4a')); px(gx, gy - 3, col('#b59a4a'))
       }
 
-      if (!title) {
-        // A prospector's camp on the far bank: canvas tent and a log ring (the fire is animated).
-        const tx = X(20), tb = hz + 2 * u
-        poly([[tx - 7 * u, tb], [tx, tb - 8.5 * u], [tx + 7 * u, tb]], '#e8d3a8', '#3a2414')
-        each(mask([[tx, tb - 8.5 * u], [tx + 7 * u, tb], [tx + 1.2 * u, tb]]), (x, y) => { if (dith(x, y, 0.55)) px(x, y, col('#c8ad7c')) })
-        poly([[tx - 1.6 * u, tb], [tx, tb - 4.6 * u], [tx + 1.8 * u, tb]], '#2a1a10')
-        seg(tx, tb - 8.5 * u, tx, tb - 10 * u, '#5e3a1a'); seg(tx - 7 * u, tb, tx - 9 * u, tb + 0.6 * u, '#5e3a1a', 1); seg(tx + 7 * u, tb, tx + 9 * u, tb + 0.6 * u, '#5e3a1a', 1)
-        const fx = X(31), fb = hz + 2.4 * u
-        stroke([[fx - 2.4 * u, fb + 0.4 * u], [fx + 2.4 * u, fb - 0.4 * u]], 0.5 * u, '#6a4020', '#1e120a')
-        stroke([[fx - 2.2 * u, fb - 0.5 * u], [fx + 2.2 * u, fb + 0.5 * u]], 0.5 * u, '#7a4c22', '#1e120a')
-        for (let k = 0; k < 6; k++) { const a = k / 6 * Math.PI * 2; disc(fx + Math.cos(a) * 3.2 * u, fb + 0.6 * u + Math.sin(a) * 0.9 * u, 0.6 * u, k % 2 ? '#8a8070' : '#6a6050') }
+      // Plants and camp on the bank.
+      if (title) {
+        sprAt(SP.CACTUS, X(96), hz + 2); sprAt(SP.BARREL_CACTUS, X(87), hz + 2)
+      } else {
+        sprAt(SP.TENT, X(20), hz + 2)
+        sprAt(SP.LOGS, X(31), hz + 3)
+        sprAt(SP.BARREL_CACTUS, X(48), hz + 2)
+        sprAt(SP.CACTUS, W - Math.round(28 * u), hz + 2)
       }
 
-      // River: deep gradient, a soft reflection of the bank and mesas, rocks and reeds.
+      // River: deep gradient and a soft reflection of everything that isn't sky.
       const RV = RIVER.map(col)
-      for (let y = Math.floor(sand); y < H; y++) { const p = (y - sand) / (H - sand) * (RV.length - 1), i = Math.min(RV.length - 2, Math.max(0, Math.floor(p))), f = p - i; for (let x = 0; x < W; x++) nbg[y * W + x] = dith(x, y, f) ? RV[i + 1] : RV[i] }
-      const reflH = Math.min(26 * u, H - sand)
-      for (let y = Math.ceil(sand); y < sand + reflH; y++) {
-        const d = y - sand, srcY = Math.floor(sand - 1 - d * 1.7), wob = Math.round(Math.sin(d / u * 2.3) * u * 0.8)
+      for (let y = sand; y < H; y++) { const p = (y - sand) / (H - sand) * (RV.length - 1), i = Math.min(RV.length - 2, Math.max(0, Math.floor(p))), f = p - i; for (let x = 0; x < W; x++) nbg[y * W + x] = dith(x, y, f) ? RV[i + 1] : RV[i] }
+      const reflH = Math.min(Math.round(22 * u), H - sand)
+      for (let y = sand; y < sand + reflH; y++) {
+        const d = y - sand, srcY = sand - 1 - Math.floor(d * 1.6), wob = Math.round(Math.sin(d * 1.7))
         if (srcY < 0) continue
-        const fade = 1 - d / reflH
         for (let x = 0; x < W; x++) {
-          if (!dith(x, y, fade * 0.9)) continue
-          const sx2 = Math.min(W - 1, Math.max(0, x + wob)), src = nbg[srcY * W + sx2]
-          if (skyFlag[srcY * W + sx2]) continue
-          nbg[y * W + x] = mix(nbg[y * W + x], src, 0.38)
+          const sx2 = Math.min(W - 1, Math.max(0, x + wob))
+          if (skyFlag[srcY * W + sx2] || !dith(x, y, (1 - d / reflH) * 0.85)) continue
+          nbg[y * W + x] = mix(nbg[y * W + x], nbg[srcY * W + sx2], 0.4)
         }
       }
-      const rock = (x: number, y: number, r: number, seed: number) => {
-        const rr = rng(seed), P: Pt[] = []
-        for (let k = 0; k < 9; k++) { const a = k / 9 * Math.PI * 2 + rr() * 0.4, q = r * (0.78 + rr() * 0.3); P.push([x + Math.cos(a) * q * 1.3, y + Math.sin(a) * q * 0.7]) }
-        const M = mask(P)
-        each(M, (xx, yy) => { const l = -(xx - x) * 0.5 - (yy - y) * 1; px(xx, yy, col(l > r * 0.5 ? '#a89c86' : l > r * 0.1 ? (dith(xx, yy, 0.5) ? '#9a8e78' : '#7d7363') : l < -r * 0.5 ? '#4a4038' : '#665c50')) })
-        lineM(M, col('#2a2420'))
-        ring(x, y + r * 0.55, r * 1.45, r * 0.45, '#dffff6', (xx, yy, a) => a < Math.PI && !has(M, xx, yy) && dith(xx, yy, 0.6))
+      // Rocks with a foam collar, and reeds at the water's edge away from the middle.
+      const rock = (sprite: SP.Sprite, x: number, y: number) => {
+        sprAt(sprite, x, y)
+        const w = sprite[0].length, left = x - Math.floor(w / 2)
+        for (let i = -1; i <= w; i++) if (dith(left + i, y + 1, 0.7)) px(left + i, y + 1, col('#dffff6'))
       }
-      rock(X(10), sand + 9 * u, 4 * u, 11); rock(W - 14 * u, sand + 14 * u, 5 * u, 23); rock(X(30), sand + 22 * u, 2.5 * u, 37)
-      // Reeds and cattails at the water's edge, away from the middle of the view.
-      for (let k = 0; k < Math.max(4, Math.round(W / (26 * u))); k++) {
-        const rx = hash(k * 9.1 + 2) * W
-        if (Math.abs(rx - W / 2) < 34 * u) continue
-        const ry = sand + (0.5 + hash(k * 4.4) * 2) * u
-        for (let i = 0; i < 5; i++) {
-          const lean = (i - 2) * 0.9 * u + (hash(k * 7 + i) - 0.5) * u, h = (5 + hash(k * 3 + i) * 4) * u
-          brush([[rx + i * 0.8 * u, ry], [rx + i * 0.8 * u + lean, ry - h]], Math.max(0.5, 0.35 * u), i % 2 ? '#5f8a3a' : '#3f6b2a', 0.15 * u)
-          if (i === 1 || i === 3) stroke([[rx + i * 0.8 * u + lean * 0.8, ry - h * 0.82], [rx + i * 0.8 * u + lean * 0.9, ry - h * 0.62]], 0.55 * u, '#7a4a22', '#2a1a10')
-        }
+      rock(SP.ROCK, X(10), sand + Math.round(10 * u)); rock(SP.ROCK, W - Math.round(14 * u), sand + Math.round(16 * u)); rock(SP.STONE, X(30), sand + Math.round(24 * u))
+      for (let k = 0; k < Math.max(4, Math.round(W / 28)); k++) {
+        const rx = Math.round(hash(k * 9.1 + 2) * W)
+        if (Math.abs(rx - W / 2) < 30 * u) continue
+        sprAt(SP.REEDS, rx, sand + 1 + Math.round(hash(k * 4.4) * 2))
       }
 
       if (title) {
-        const R = (x: number, dy: number, w: number, h: number, c: string) => rect(X(x), hz + dy * u, w * u, h * u, c)
-        const P = (x: number, dy: number): Pt => [X(x), hz + dy * u]
-        /** An outlined plank: fill, a lit top edge, wood grain and a dark outline. */
-        const plank = (x: number, dy: number, w: number, h: number, fill: string, lit: string) => {
-          R(x - 0.4, dy - 0.4, w + 0.8, h + 0.8, '#1a0f0b'); R(x, dy, w, h, fill); R(x, dy, w, Math.min(h, 0.7), lit)
-          for (let k = 1; k * 3.2 < Math.max(w, h); k++) { const vertical = h > w; if (hash(k * 9 + x) > 0.35) R(vertical ? x + w * 0.55 : x + k * 3.2, vertical ? dy + k * 3.2 : dy + h * 0.55, vertical ? 0.4 : 1.4, vertical ? 1.4 : 0.4, '#4a2e16') }
-        }
-        // Mine: a rocky mouth, darkness that deepens inward, a timber frame with braces.
-        poly([P(5, 1.5), P(6, -21), P(10, -27), P(20, -29), P(30, -26), P(35, -20), P(36, 1.5)], '#8f3a28', '#3a1a1e')
-        each(mask([P(7, 1), P(8, -20), P(11, -25), P(20, -27), P(29, -24), P(33, -19), P(34, 1)]), (x, y) => { if (dith(x, y, 0.5)) px(x, y, col('#a8442a')) })
-        for (let k = 0; k < 9; k++) { const rx = 6 + hash(k * 4.3) * 28, ry = -1 - hash(k * 2.1) * 26; disc(X(rx), hz + ry * u, (0.6 + hash(k) * 0.8) * u, hash(k * 7) > 0.5 ? '#c4562e' : '#7e3226') }
-        each(mask([P(11, 1), P(11, -19), P(29, -19), P(29, 1)]), (x, y) => { const d = (x - X(20)) / (9 * u); px(x, y, col(Math.abs(d) > 0.7 && dith(x, y, 0.6) ? '#2a1a14' : Math.abs(d) > 0.45 && dith(x, y, 0.5) ? '#1a0f0b' : '#0b0605')) })
-        plank(9, -20, 2.6, 21, '#7a4c22', '#9c6a35'); plank(28.4, -20, 2.6, 21, '#7a4c22', '#9c6a35')
-        plank(7.5, -23, 25, 3, '#8a5a2a', '#b07a40')
-        stroke([P(11.5, -18.5), P(14.5, -21.5)], 0.45 * u, '#7a4c22', '#1a0f0b'); stroke([P(28.5, -18.5), P(25.5, -21.5)], 0.45 * u, '#7a4c22', '#1a0f0b')
-        stroke([P(31, -21.5), P(34.5, -21.5), P(34.5, -20)], 0.3 * u, '#5a5f64', '#1a0f0b')
-        // Rails.
-        for (let x = 14; x < 112; x += 3) plank(x, 3.2, 1.6, 1.2, '#5e3a1a', '#7a4c22')
-        for (const ry of [2.2, 4.6]) { R(14, ry - 0.3, 98, 1.1, '#2a2a30'); R(14, ry - 0.3, 98, 0.45, '#c9d0d4'); R(14, ry + 0.15, 98, 0.45, '#8a9196') }
-        // Ore cart.
-        const CM = poly([P(47.5, -8.5), P(70.5, -8.5), P(67.5, 1.6), P(50.5, 1.6)], '#6a4630', '#1a0f0b')
-        each(CM, (x, y) => { const b = Math.floor((y - (hz - 8.5 * u)) / (2.5 * u)); if ((y - (hz - 8.5 * u)) % (2.5 * u) < Math.max(1, u * 0.45) && b > 0) px(x, y, col('#3a2414')); else if (b % 2 && dith(x, y, 0.25)) px(x, y, col('#5a3a26')) })
-        for (const bx2 of [51.5, 66]) { R(bx2, -8.5, 1.3, 10, '#6a6f74'); R(bx2, -8.5, 0.45, 10, '#a8afb4'); for (const ry of [-7, -3.5, 0]) disc(X(bx2 + 0.65), hz + ry * u, 0.35 * u, '#d8dee2') }
-        R(47, -9.4, 24, 1.5, '#8a8f94'); R(47, -9.4, 24, 0.5, '#c9d0d4'); R(47, -8.1, 24, 0.3, '#3a3f44')
-        const heap = mask([P(48, -9), P(50, -11.5), P(53, -12.2), P(56, -14.4), P(59.5, -14.8), P(63, -13.2), P(66.5, -12.4), P(69, -10.6), P(70, -9)])
-        each(heap, (x, y) => { const l = -(x - X(58)) * 0.5 - (y - (hz - 12 * u)) * 0.9; px(x, y, col(l > 2.5 * u ? '#ffe98a' : l < -1.5 * u && dith(x, y, 0.5) ? '#c97a0e' : '#f2b325')) })
-        lineM(heap, col('#3a2008'), (_x, y) => y < hz - 9.2 * u)
-        for (let k = 0; k < 10; k++) { const nx = 49.5 + hash(k * 3.7) * 19, ny = -10 - hash(k * 5.3) * 3.2; if (has(heap, Math.round(X(nx)), Math.round(hz + ny * u))) { disc(X(nx), hz + ny * u, 0.75 * u, '#c97a0e'); disc(X(nx) - 0.25 * u, hz + (ny - 0.25) * u, 0.45 * u, '#ffe98a') } }
-        for (const wx of [54, 64]) {
-          const cx2 = X(wx), cy2 = hz + 2.4 * u
-          disc(cx2, cy2, 3 * u + line, '#0d0706'); disc(cx2, cy2, 3 * u, '#4a4f54'); disc(cx2, cy2, 2.2 * u, '#2a1a14')
-          for (let k = 0; k < 6; k++) { const a = k / 6 * Math.PI; seg(cx2 - Math.cos(a) * 2.1 * u, cy2 - Math.sin(a) * 2.1 * u, cx2 + Math.cos(a) * 2.1 * u, cy2 + Math.sin(a) * 2.1 * u, '#8a5a2a', Math.max(1, Math.round(u * 0.4))) }
-          disc(cx2, cy2, 0.8 * u, '#8a8f94'); disc(cx2 - 0.2 * u, cy2 - 0.2 * u, 0.35 * u, '#d8dee2')
-          ring(cx2, cy2, 2.7 * u, 2.7 * u, '#8a9196', (_x, _y, a) => a > Math.PI * 1.05 && a < Math.PI * 1.6)
-        }
-        // Pickaxe leaning on the cart.
-        {
-          const b0 = P(73, 1.5), t1 = P(76.5, -11.5)
-          const L = Math.hypot(t1[0] - b0[0], t1[1] - b0[1]), ux = (t1[0] - b0[0]) / L, uy = (t1[1] - b0[1]) / L, nx = -uy, ny = ux
-          const headPt = (sv: number): Pt => [t1[0] + nx * sv * 6.5 * u + ux * ((1 - sv * sv) * 1.3 - 0.4) * u, t1[1] + ny * sv * 6.5 * u + uy * ((1 - sv * sv) * 1.3 - 0.4) * u]
-          const half = (sign: number) => Array.from({ length: 9 }, (_, i) => headPt(sign * i / 8))
-          stroke([b0, [t1[0] + ux * 0.6 * u, t1[1] + uy * 0.6 * u]], 0.55 * u, '#8a5a2a', '#2a1a10')
-          brush([[b0[0] - nx * 0.25 * u, b0[1] - ny * 0.25 * u], [t1[0] - nx * 0.25 * u, t1[1] - ny * 0.25 * u]], 0.18 * u, '#b07a40')
-          for (const sg of [-1, 1]) brush(half(sg), 1.05 * u + line, '#24282c', 0.2 * u + line)
-          for (const sg of [-1, 1]) brush(half(sg), 1.05 * u, '#8a9196', 0.2 * u)
-          for (const sg of [-1, 1]) brush(half(sg).map(([a, b]): Pt => [a + ux * 0.45 * u, b + uy * 0.45 * u]), 0.35 * u, '#d8dee2', 0.08 * u)
-          disc(t1[0], t1[1], 1.1 * u + line, '#24282c'); disc(t1[0], t1[1], 1.1 * u, '#5a5f64'); disc(t1[0] - 0.3 * u, t1[1] - 0.3 * u, 0.4 * u, '#a8afb4')
-        }
-        // Shovel stuck in the sand.
-        {
-          const b0 = P(44.5, -1), t1 = P(42.6, -14)
-          const L = Math.hypot(t1[0] - b0[0], t1[1] - b0[1]), ux = (t1[0] - b0[0]) / L, uy = (t1[1] - b0[1]) / L, nx = -uy, ny = ux
-          const Q = (a: number, b: number): Pt => [b0[0] + nx * a * u + ux * b * u, b0[1] + ny * a * u + uy * b * u]
-          stroke([Q(0, 0), t1], 0.45 * u, '#8a5a2a', '#2a1a10')
-          brush([Q(-0.2, 0.5), [t1[0] - nx * 0.2 * u, t1[1] - ny * 0.2 * u]], 0.15 * u, '#b07a40')
-          const grip = Array.from({ length: 13 }, (_, i) => { const a = i / 12 * Math.PI * 2; return [t1[0] + nx * Math.cos(a) * 1.3 * u + ux * (1.2 + Math.sin(a) * 1) * u, t1[1] + ny * Math.cos(a) * 1.3 * u + uy * (1.2 + Math.sin(a) * 1) * u] as Pt })
-          brush(grip, 0.3 * u + line, '#2a1a10'); brush(grip, 0.3 * u, '#8a5a2a')
-          const blade = poly([Q(-2.2, 0), Q(2.2, 0), Q(2.4, -3), Q(0, -5.4), Q(-2.4, -3)], '#8a8f94', '#24282c')
-          each(blade, (x, y) => { if ((x - b0[0]) * nx + (y - b0[1]) * ny < -0.4 * u && dith(x, y, 0.7)) px(x, y, col('#c9d0d4')) })
-          stroke([Q(0, -0.6), Q(0, 1.4)], 0.6 * u, '#6a6f74', '#24282c')
-          each(ellM(b0[0], hz + 1.3 * u, 3.4 * u, 1.2 * u), (x, y) => px(x, y, col(dith(x, y, 0.5) ? '#c99a55' : '#e0b46c')))
-        }
+        const rail = hz + Math.round(2 * u)
+        // Mine: rocky mouth, deepening dark, timber posts and lintel.
+        const mx0 = X(8), mx1 = X(31), mtop = hz - Math.round(22 * u)
+        poly([[mx0 - 3, rail + 1], [mx0 - 2, mtop - 1], [mx0 + 2, mtop - 5], [(mx0 + mx1) / 2, mtop - 7], [mx1 - 1, mtop - 5], [mx1 + 3, mtop], [mx1 + 4, rail + 1]], '#8f3a28', '#3a1a1e')
+        for (let y = mtop + 2; y <= rail; y++) for (let x = mx0 + 2; x < mx1 - 1; x++) { const d = Math.abs(x - (mx0 + mx1) / 2) / ((mx1 - mx0) / 2); px(x, y, col(d > 0.75 && dith(x, y, 0.7) ? '#2a1a14' : d > 0.5 && dith(x, y, 0.5) ? '#1a0f0b' : '#0b0605')) }
+        for (const p0 of [mx0, mx1 - 3]) { rect(p0 - 1, mtop + 1, 5, rail - mtop + 1, INK); rect(p0, mtop + 2, 3, rail - mtop - 1, '#8a5a2a'); rect(p0, mtop + 2, 1, rail - mtop - 1, '#b07a40') }
+        rect(mx0 - 2, mtop - 2, mx1 - mx0 + 5, 5, INK); rect(mx0 - 1, mtop - 1, mx1 - mx0 + 3, 3, '#8a5a2a'); rect(mx0 - 1, mtop - 1, mx1 - mx0 + 3, 1, '#b07a40')
+        // Rails and sleepers.
+        for (let x = X(12); x < X(112); x += 3) { rect(x - 1, rail, 3, 2, INK); px(x, rail, col('#8a5a2a')) }
+        rect(X(12), rail - 1, X(112) - X(12), 1, '#c9d0d4'); rect(X(12), rail + 2, X(112) - X(12), 1, '#8a9196')
+        // Tools and the lantern.
+        sprAt(SP.SHOVEL, X(43), rail + 1)
+        sprAt(SP.PICKAXE, X(76), rail)
+        seg(mx1 + 4, mtop + 1, mx1 + 4, mtop + 2, INK)
+        sprAt(SP.LANTERN, mx1 + 4, mtop + 10)
       }
-      const nsk = new Uint8Array(W * H)
-      for (let i = 0; i < W * hz && i < W * H; i++) nsk[i] = skyFlag[i]
-      bg = nbg; sk = nsk; bgKey = key; tgt = buf
+      bg = nbg; sk = skyFlag; bgKey = key; tgt = buf
     }
 
     buf.set(bg)
     const pxS = (x: number, y: number, c: number) => { x = Math.floor(x); y = Math.floor(y); if (x >= 0 && y >= 0 && x < W && y < H && sk[y * W + x]) buf[y * W + x] = c }
 
-    // ---- sky life: stars, clouds, birds ---------------------------------------------------
-    const starCount = Math.round(18 * W / (130 * u))
-    for (let k = 0; k < starCount; k++) {
-      const sx = hash(k * 7.7) * W, sy = hash(k * 3.3) * hz * 0.28, tw2 = Math.sin(t * (1 + hash(k) * 2) + k)
-      if (tw2 > -0.3) pxS(sx, sy, col(tw2 > 0.6 ? '#ffe3cc' : '#d8a0c0'))
-    }
+    // ---- sky life --------------------------------------------------------------------------
+    for (let k = 0; k < Math.round(W / 6); k++) if (Math.sin(t * (1 + hash(k) * 2) + k) > -0.2) pxS(hash(k * 7.7) * W, hash(k * 3.3) * hz * 0.3, col(hash(k * 2) > 0.7 ? '#ffe3cc' : '#d8a0c0'))
     const nClouds = Math.max(4, Math.round(4 * W / (130 * u)))
-    const cloudC = ['#fff0de', '#ffd9c0', '#f6b99a', '#e8968a'].map(col)
     for (let k = 0; k < nClouds; k++) {
-      const y = Y(10 + hash(k + 3) * 32); if (y > hz - 22 * u) continue
-      const span = W + 60 * u, sc = 0.8 + hash(k + 8) * 0.6
-      const x = ((hash(k + 1) * span + t * (1.2 + (k % 4) * 0.5) * u) % span) - 30 * u
-      for (const b of [[0, 0, 5], [6, -3, 6.5], [13, -1, 5], [19, 1, 3.5], [5, 1.5, 5], [-5, 1.5, 3.5]]) {
-        const r = b[2] * u * sc, bx = x + b[0] * u * sc, by = y + b[1] * u * sc
+      const cy = Y(12 + hash(k + 3) * 30); if (cy > hz - 18 * u) continue
+      const span = W + 50, sc = (0.75 + hash(k + 8) * 0.55) * u
+      const cx = Math.floor(((hash(k + 1) * span + t * (1 + (k % 4) * 0.4)) % span) - 25)
+      for (const [dx, dy, r0] of [[0, 0, 5], [6, -3, 6.5], [13, -1, 5], [19, 1, 3.5], [-5, 1.5, 3.5]]) {
+        const r = r0 * sc, bx = cx + dx * sc, by = cy + dy * sc
         for (let j = Math.floor(-r); j <= r; j++) {
-          const yy = Math.round(by + j), rel = (yy - y) / u
-          if (rel > 3.5 * sc) continue
-          const c = rel < -2.5 * sc ? cloudC[0] : rel < 0 ? cloudC[1] : rel < 2 * sc ? -1 : cloudC[3]
+          const yy = Math.round(by + j), rel = (yy - cy) / sc
+          if (rel > 3) continue
           const w = Math.sqrt(Math.max(0, r * r - j * j))
-          for (let i = Math.floor(-w); i <= w; i++) { const xx = Math.round(bx + i); pxS(xx, yy, c === -1 ? (dith(xx, yy, 0.5) ? cloudC[2] : cloudC[3]) : c) }
+          const c = col(rel < -3 ? '#fff0de' : rel < 0 ? '#ffd9c0' : rel < 2 ? '#f6b99a' : '#e8968a')
+          for (let i = Math.floor(-w); i <= w; i++) pxS(Math.round(bx + i), yy, c)
         }
       }
     }
     for (let k = 0; k < 3; k++) {
-      const span = W + 40 * u
-      const bx = ((hash(k + 20) * span + t * (4 + k) * u) % span) - 20 * u, by = Y(20 + k * 7 + Math.sin(t * 0.8 + k) * 2)
-      if (by > hz - 6 * u) continue
-      const flap = Math.sin(t * 7 + k * 2), w = 2.2 * u
-      brush([[bx - w, by - flap * 0.9 * u], [bx - w * 0.45, by - flap * 0.2 * u - 0.3 * u], [bx, by]], Math.max(0.5, u * 0.3), '#4a2350')
-      brush([[bx, by], [bx + w * 0.45, by - flap * 0.2 * u - 0.3 * u], [bx + w, by - flap * 0.9 * u]], Math.max(0.5, u * 0.3), '#4a2350')
+      const span = W + 20
+      const bx = Math.floor(((hash(k + 20) * span + t * (3 + k)) % span) - 10), by = Y(18 + k * 7) + Math.round(Math.sin(t * 0.8 + k))
+      if (by < hz - 4) spr(SP.BIRD[Math.floor(t * 4 + k) % 2], bx, by, { O: '#4a2350' })
     }
 
-    // ---- river life: sun glitter, streaks, foam, drifting leaves ---------------------------
-    const glitterStep = Math.max(2, Math.round(u * 0.8))
-    for (let y = Math.floor(hz + 8 * u); y < hz + 60 * u && y < H; y += glitterStep) {
-      const depth = (y - hz) / u
-      const w = Math.max(1.5, 20 - depth / 2.6) * u
-      const x0 = sunX - w / 2 + Math.sin(tw * 2 + y * 0.7 / u) * 2.5 * u
-      const c = col(depth < 20 ? '#ffe08a' : '#ffd27a')
-      for (let i = 0; i < w; i++) if (dith(Math.floor(x0 + i), y, 0.6 - depth / 120)) px(x0 + i, y, c)
+    // ---- river life ------------------------------------------------------------------------
+    for (let y = hz + Math.round(7 * u); y < hz + 55 * u && y < H; y += 2) {
+      const depth = (y - hz) / u, w = Math.max(2, (20 - depth / 2.6) * u)
+      const x0 = Math.round(sunX - w / 2 + Math.sin(tw * 2 + y * 0.9) * 2)
+      for (let i = 0; i < w; i++) if (dith(x0 + i, y, 0.65 - depth / 100)) px(x0 + i, y, col(depth < 18 ? '#ffe08a' : '#ffd27a'))
     }
-    const step = Math.max(3, Math.round(2 * u))
-    for (let y = Math.floor(hz + 9 * u); y < H; y += step) {
+    for (let y = sand + 2; y < H; y += 3) {
       const n = 1 + Math.floor(hash(y) * 3 * W / (130 * u))
-      const c = col(y < hz + 30 * u ? '#9ff0e2' : y < hz + 70 * u ? '#7fe3d6' : '#3fb3b0')
+      const c = col(y < hz + 25 * u ? '#9ff0e2' : y < hz + 60 * u ? '#7fe3d6' : '#3fb3b0')
       for (let k = 0; k < n; k++) {
-        const sp = (0.5 + hash(y * 7 + k)) * (y % 2 ? 6 : -6) * u
-        const L = (2 + hash(y + k * 13) * 6) * u * (0.75 + 0.25 * Math.sin(tw * 1.3 + k + y))
-        const x0 = (((hash(y * 3 + k) * W + tw * sp) % W) + W) % W
+        const sp = (0.5 + hash(y * 7 + k)) * (y % 2 ? 4 : -4)
+        const L = 2 + Math.floor(hash(y + k * 13) * 4)
+        const x0 = Math.floor((((hash(y * 3 + k) * W + tw * sp) % W) + W) % W)
         for (let i = 0; i < L; i++) px((x0 + i) % W, y, c)
       }
     }
-    const foam = col('#dffff6')
-    for (let x = 0; x < W; x++) if (Math.sin(x / (2.2 * u) + tw * 2.2 + Math.sin(x / (9 * u)) * 3) > 0.35) px(x, sand + (Math.sin(x / (5 * u) + tw * 2) > 0.3 ? line : 0), foam)
+    for (let x = 0; x < W; x++) if (Math.sin(x / 2.2 + tw * 2 + Math.sin(x / 9) * 3) > 0.4) px(x, sand, col('#dffff6'))
+
     if (!title) {
+      // Drifting leaves, the campfire and its smoke.
       for (let k = 0; k < 2; k++) {
-        const span = W + 20 * u, lx = ((hash(k + 40) * span + tw * (2.5 + k) * u) % span) - 10 * u, ly = sand + (20 + k * 42) * u + Math.sin(tw * 1.5 + k) * u
-        fillEll(lx, ly, 2 * u, 0.8 * u, k ? '#c97a0e' : '#a8b84a', '#3a2a10', Math.sin(tw + k) * 0.3)
-        seg(lx - 2 * u, ly, lx + 1.6 * u, ly, k ? '#9a5a08' : '#6a7a2a', Math.max(1, Math.floor(u * 0.3)))
+        const span = W + 10, lx = Math.floor(((hash(k + 40) * span + tw * (1.5 + k)) % span) - 5), ly = sand + Math.round((22 + k * 46) * u)
+        spr(LEAVES[k], lx, ly, LEAF_PALETTE)
       }
-      // Campfire with smoke curling up.
-      const fx = X(31), fb = hz + 2 * u
-      glow(fx, fb - 2 * u, Math.round(7 * u), '#ffbf7a', 0.5)
-      for (let k = 0; k < 6; k++) {
-        const ph = (t * 0.22 + k / 6) % 1, sx2 = fx + Math.sin(ph * 5 + t * 0.7) * 2.5 * u + ph * 7 * u, sy2 = fb - (5 + ph * 20) * u, r = (1 + ph * 2.6) * u
-        for (let j = Math.floor(-r); j <= r; j++) for (let i = Math.floor(-r); i <= r; i++) if (i * i + j * j <= r * r && dith(Math.floor(sx2 + i), Math.floor(sy2 + j), (1 - ph) * 0.45)) px(sx2 + i, sy2 + j, col(ph < 0.3 ? '#c8b8b0' : '#e8c8c0'))
+      const fx = X(31), fb = hz + 3
+      glow(fx, fb - 4, 7, '#ffbf7a', 0.45)
+      for (let k = 0; k < 5; k++) {
+        const ph = (t * 0.2 + k / 5) % 1, sx2 = fx + Math.sin(ph * 5 + t * 0.6) * 2 + ph * 6, sy2 = fb - 7 - ph * 18, r = 1 + ph * 2.5
+        for (let j = Math.floor(-r); j <= r; j++) for (let i = Math.floor(-r); i <= r; i++) { const x = Math.round(sx2) + i, y = Math.round(sy2) + j; if (i * i + j * j <= r * r && dith(x, y, (1 - ph) * 0.5)) px(x, y, col(ph < 0.35 ? '#c8b8b0' : '#e8c8c0')) }
       }
-      const flame = (h: number, r: number, c: string, ph: number) => brush([[fx, fb], [fx + Math.sin(t * 7 + ph) * 0.6 * u, fb - h * 0.5], [fx + Math.sin(t * 9 + ph) * 0.9 * u, fb - h]], r, c, 0.2 * u)
-      const fl = 1 + Math.sin(t * 11) * 0.12 + Math.sin(t * 17) * 0.08
-      flame(5.5 * u * fl, 1.8 * u, '#e8553a', 0); flame(4.2 * u * fl, 1.3 * u, '#f59a58', 1); flame(2.6 * u * fl, 0.8 * u, '#ffe08a', 2)
+      sprAt(SP.FLAMES[Math.floor(t * 8) % 3], fx, fb - 2)
     }
 
     if (title) {
-      // Lantern by the mine, flickering, and Nugs waving from the cart.
-      const lx = X(34.5), ly = hz - 15.6 * u, flick = 0.88 + Math.sin(t * 11) * 0.07 + Math.sin(t * 5.3) * 0.05
-      glow(lx, ly, Math.round(10 * u * flick), '#ffd27a', 0.55)
-      seg(lx, hz - 20 * u, lx, ly - 3.6 * u, '#2a1a10', Math.max(1, Math.round(u * 0.35)))
-      brush(Array.from({ length: 9 }, (_, i): Pt => { const a = Math.PI + i / 8 * Math.PI; return [lx + Math.cos(a) * 1.2 * u, ly - 3 * u + Math.sin(a) * 0.9 * u] }), Math.max(0.5, u * 0.2), '#2a1a10')
-      poly([[lx - 1.5 * u, ly - 2.4 * u], [lx + 1.5 * u, ly - 2.4 * u], [lx + 0.8 * u, ly - 3.3 * u], [lx - 0.8 * u, ly - 3.3 * u]], '#5a3a26', '#1a0f0b')
-      rect(lx - 1.25 * u, ly - 2.4 * u, 2.5 * u, 3.2 * u, '#1a0f0b')
-      rect(lx - 1 * u, ly - 2.2 * u, 2 * u, 2.8 * u, '#ffe08a')
-      disc(lx, ly - 0.5 * u, 0.55 * u * flick, '#fff7d6'); disc(lx, ly - 0.15 * u, 0.4 * u, '#f59a58')
-      rect(lx - 0.15 * u, ly - 2.2 * u, Math.max(1, 0.3 * u), 2.8 * u, '#3a2414')
-      rect(lx - 1.6 * u, ly + 0.8 * u, 3.2 * u, 0.8 * u, '#5a3a26'); rect(lx - 1.6 * u, ly + 1.5 * u, 3.2 * u, Math.max(1, 0.3 * u), '#1a0f0b')
-      nugs(X(58.5), hz - 11 * u, Math.max(1, Math.round(u * 0.8)), reducedMotion ? 0 : Math.sin(t * 1.6) * 0.06, reducedMotion ? 0 : Math.sin(t * 3.2) * 0.025)
-      sparkle(X(52), hz - 10.5 * u, (t % 2.2) / 2.2)
-      sparkle(X(66.5), hz - 11 * u, ((t + 1.1) % 2.6) / 2.6)
+      // Lantern glow, and Nugs riding the cart's load.
+      const mx1 = X(31), mtop = hz - Math.round(22 * u)
+      glow(mx1 + 4, mtop + 7, 8 + Math.sin(t * 9) * 0.8, '#ffd27a', 0.45)
+      const rail = hz + Math.round(2 * u), cx = X(59), cartTop = rail - 11
+      spr(SP.HEAP, cx - 11, cartTop - 4)
+      nugs(cx, cartTop + 2, calm * Math.sin(t * 1.6) * 1.2)
+      spr(SP.CART, cx - 12, cartTop)
+      for (const wx of [cx - 7, cx + 6]) sprAt(SP.WHEEL, wx, rail + 1)
+      sparkle(cx - 9, cartTop - 2, (t % 2.2) / 2.2)
+      sparkle(cx + 9, cartTop - 3, ((t + 1.1) % 2.6) / 2.6)
       ctx.putImageData(img, 0, 0)
       return
     }
 
-    // ---- the pan ----------------------------------------------------------------------------
+    // ---- the pan -------------------------------------------------------------------------------
     // The pan floats in the river. Shaking = the pan rocks, water sloshes, ripples spread,
-    // and splashes and gravel fly. All of it eased with sines, so it reads as one motion.
+    // and drops and stones fly.
     const cx = X(65), cy = Y(166)
     const shaking = v === 'shake' && out !== 'fool' && !reducedMotion
     const sw = t * 8
-    const tilt = shaking ? Math.sin(sw) * 0.08 : reducedMotion ? 0 : Math.sin(t * 1.3) * 0.015
-    const pcx = cx + (shaking ? Math.sin(sw) * 2 * u : 0)
-    const pcy = cy - (shaking ? (1 - Math.cos(sw * 2)) * u : reducedMotion ? 0 : Math.sin(t * 1.6) * 0.8 * u)
-    const slosh = shaking ? -Math.sin(sw - 0.8) * 7 * u : Math.sin(tw * 1.1) * u
+    const tilt = shaking ? Math.sin(sw) * 0.09 : 0
+    const pcx = cx + (shaking ? Math.round(Math.sin(sw) * 1.5) : 0)
+    const pcy = cy - (shaking ? Math.round(1 - Math.cos(sw * 2)) : Math.round(calm * Math.sin(t * 1.6) * 0.6))
+    const slosh = shaking ? -Math.sin(sw - 0.8) * 6 * u : Math.sin(tw * 1.1) * u
     const cs = Math.cos(tilt), sn = Math.sin(tilt)
     const rp = (dx: number, dy: number): Pt => [pcx + dx * cs - dy * sn, pcy + dx * sn + dy * cs]
     const localY = (x: number, y: number) => -(x - pcx) * sn + (y - pcy) * cs
+    const RX = Math.round(46 * u), RY = Math.round(19 * u)
 
-    // Ripple rings spreading from the pan (faster while shaking), fading with distance.
     for (let k = 0; k < 3; k++) {
-      const ph = ((shaking ? tw * 0.7 : tw * 0.3) + k / 3) % 1, rx = (50 + ph * 36) * u
-      ring(cx, cy + 8 * u, rx, rx * 0.36, ph < 0.5 ? '#9ff0e2' : '#5fd0c4', (x, y, a) => dith(x, y, (1 - ph) * 0.95) && Math.sin(a * 22 + k) > -0.4)
+      const ph = ((shaking ? tw * 0.7 : tw * 0.3) + k / 3) % 1, rx = RX + 4 + ph * 30 * u
+      ring(cx, cy + Math.round(8 * u), rx, rx * 0.36, ph < 0.5 ? '#9ff0e2' : '#5fd0c4', (x, y, a) => dith(x, y, (1 - ph) * 0.95) && Math.sin(a * 18 + k) > -0.3)
     }
-    each(ellM(cx, cy + 12 * u, 52 * u, 15 * u), (x, y) => { if (dith(x, y, 0.55)) px(x, y, col('#08343e')) })
+    each(ellM(cx, cy + Math.round(10 * u), RX + 5, RY - 2), (x, y) => { if (dith(x, y, 0.5)) px(x, y, col('#08343e')) })
 
-    // Pan body: outer wall, rim, basin with riffles, a pool of water.
-    fillEll(pcx, pcy + 4 * u, 46 * u, 19 * u, '#3e454b', '#141018', tilt)
-    const rimM = fillEll(pcx, pcy, 46 * u, 19 * u, '#6b737a', '#1e1418', tilt)
-    each(rimM, (x, y) => { const ly = localY(x, y) / (19 * u); if (ly < -0.55 && dith(x, y, 0.6)) px(x, y, col('#8a9298')) })
-    const basin = ellM(pcx, pcy - 1.2 * u, 40 * u, 15.5 * u, tilt)
-    each(basin, (x, y) => {
-      const ly = localY(x, y) / (15.5 * u)
-      let c = '#b8c0c5'
-      if (ly > -0.45) c = dith(x, y, 0.5) ? '#a6aeb4' : '#b8c0c5'
-      if (ly > 0.1) c = '#9ea7ad'
-      if (ly > 0.55) c = dith(x, y, 0.6) ? '#848d93' : '#9ea7ad'
-      px(x, y, col(c))
-    })
-    lineM(basin, col('#e8edf0'), (x, y) => localY(x, y) < -9 * u)
-    lineM(basin, col('#4a5157'), (x, y) => localY(x, y) > 9 * u)
-    for (const k of [0.84, 0.7]) lineM(ellM(pcx, pcy - 1.2 * u, 40 * u * k, 15.5 * u * k, tilt), col('#7a838a'), (x, y) => localY(x, y) > 2 * u && has(basin, x, y))
-    const pool = ellM(pcx + slosh * cs, pcy + u + slosh * sn, 29 * u, 9.5 * u, tilt)
-    each(pool, (x, y) => { if (has(basin, x, y)) px(x, y, col(dith(x, y, 0.55) ? '#3fb3b0' : '#5fc8c0')) })
-    lineM(pool, col('#bff5ea'), (x, y) => has(basin, x, y) && y < pcy - 2 * u + slosh * sn)
-    for (let k = 0; k < 3; k++) { const [gx, gy] = rp((-14 + k * 13) * u + slosh * 0.6, (-2 + (k % 2) * 4) * u); const ph = (t * 0.8 + k * 0.33) % 1; if (ph < 0.5) seg(gx - Math.sin(ph * Math.PI) * 2 * u, gy, gx + Math.sin(ph * Math.PI) * 2 * u, gy, '#dffff6', 1) }
+    // Pan: outer wall, rim with a highlight, basin with two riffles, a pool of water.
+    blob(pcx, pcy + 3, RX, RY, '#3e454b', INK)
+    const rimM = ellM(pcx, pcy, RX, RY, tilt)
+    each(rimM, (x, y) => px(x, y, col(localY(x, y) < -RY * 0.55 ? '#8a9298' : '#6b737a')))
+    lineM(rimM, col(INK))
+    const BX = RX - Math.max(3, Math.round(6 * u)), BY = RY - Math.max(2, Math.round(3.5 * u))
+    const basin = ellM(pcx, pcy - 1, BX, BY, tilt)
+    each(basin, (x, y) => { const ly = localY(x, y) / BY; px(x, y, col(ly < -0.4 ? '#b8c0c5' : ly < 0.2 ? (dith(x, y, 0.5) ? '#a6aeb4' : '#b8c0c5') : ly < 0.6 ? '#9ea7ad' : '#848d93')) })
+    lineM(basin, col('#4a5157'), (x, y) => localY(x, y) > BY * 0.4)
+    lineM(basin, col('#e8edf0'), (x, y) => localY(x, y) < -BY * 0.5)
+    for (const k of [0.82, 0.66]) lineM(ellM(pcx, pcy - 1, BX * k, BY * k, tilt), col('#7a838a'), (x, y) => localY(x, y) > 2 && has(basin, x, y))
+    const pool = ellM(pcx + slosh * cs, pcy + 1 + slosh * sn, Math.round(29 * u), Math.round(9.5 * u), tilt)
+    each(pool, (x, y) => { if (has(basin, x, y)) px(x, y, col(dith(x, y, 0.5) ? '#3fb3b0' : '#5fc8c0')) })
+    lineM(pool, col('#bff5ea'), (x, y) => has(basin, x, y) && y < pcy - 1 + slosh * sn)
 
-    // Gravel in the pan.
-    const pebble = (x: number, y: number, s: number, seed: number) => {
-      const r = rng(seed); const n = 7 + Math.floor(r() * 3); const P: Pt[] = []
-      for (let k = 0; k < n; k++) { const a = k / n * Math.PI * 2 + r() * 0.5, q = s * (0.75 + r() * 0.3); P.push([x + Math.cos(a) * q * 1.2, y + Math.sin(a) * q * 0.8]) }
-      const M = mask(P)
-      each(M, (xx, yy) => { const l = -(xx - x) * 0.4 - (yy - y); px(xx, yy, col(l > s * 0.35 ? '#b4a88f' : l > 0 ? (dith(xx, yy, 0.5) ? '#9a8e78' : '#8d8270') : l < -s * 0.4 ? '#5e554a' : '#7d7363')) })
-      lineM(M, col('#2a2420'))
-    }
-    const jig = (k: number) => (shaking ? Math.sin(sw * 1.3 + k) * 1.2 * u : 0)
-    const gravel = v === 'pan' ? [[-26, -4, 3, 1], [-15, 5, 3.4, 2], [16, -6, 3, 3], [24, 3, 3, 4], [31, -3, 2.4, 5], [-32, 2, 2.4, 6], [10, 6, 2.5, 7], [-22, -8, 2, 8], [27, -9, 2, 9]] : [[-26, -2, 3, 1], [24, 2, 3, 4], [-16, 5, 2.5, 2], [30, -5, 2.5, 5]]
-    for (const p of gravel) { const [gx, gy] = rp(p[0] * u + jig(p[3]), p[1] * u - Math.abs(jig(p[3] + 2))); pebble(gx, gy, p[2] * u, p[3] * 17) }
+    const gravel = v === 'pan' ? [[-26, -4], [-15, 5], [16, -6], [24, 3], [31, -3], [-32, 2], [10, 6], [-22, -8], [27, -9]] : [[-26, -2], [24, 2], [-16, 5], [30, -5]]
+    gravel.forEach(([gx, gy], k) => { const j = shaking ? Math.round(Math.sin(sw * 1.3 + k)) : 0; const [x, y] = rp(gx * u + j, gy * u - Math.abs(j)); sprAt(SP.PEBBLE, x, y + 1) })
 
     if (shaking) {
-      // Droplets and a few stones thrown out in smooth arcs.
       for (let k = 0; k < 8; k++) {
         const ph = (t * 0.8 + k / 8) % 1, dir = k % 2 ? 1 : -1
-        const x = cx + dir * (30 + ph * 42) * u, y = cy - (4 + Math.sin(ph * Math.PI) * 36 - ph * ph * 22) * u
-        if (k % 3 === 0) pebble(x, y, (1.8 + (k % 2) * 0.8) * u, k * 17 + 3)
-        else { disc(x, y, 0.8 * u * (1 - ph * 0.5), '#bff5ea'); disc(x - 0.25 * u, y - 0.25 * u, 0.3 * u, '#ffffff') }
+        const x = cx + dir * (RX - 6 + ph * 32 * u), y = cy - (4 + Math.sin(ph * Math.PI) * 30 - ph * ph * 18) * u
+        if (k % 3 === 0) sprAt(SP.PEBBLE, x, y)
+        else { px(x, y, col('#bff5ea')); px(x + 1, y, col('#dffff6')); px(x, y + 1, col('#9ff0e2')) }
       }
-      // Water sheets lifting off whichever rim dips.
       for (const side of [-1, 1]) {
         const lift = Math.max(0, Math.sin(sw) * side)
-        if (lift < 0.25) continue
-        const [rx, ry] = rp(side * 44 * u, 0)
-        for (let i = 0; i < 6; i++) {
-          const a = (i / 5 - 0.5) * 1.2, len = (3 + lift * 9) * u
-          brush([[rx, ry], [rx + side * Math.cos(a) * len * 0.8, ry - Math.abs(Math.sin(a + 0.9)) * len]], Math.max(0.5, 0.45 * u * lift), i % 2 ? '#dffff6' : '#9ff0e2', 0.15 * u)
-        }
+        if (lift < 0.3) continue
+        const [rx, ry] = rp(side * (RX - 2), 0)
+        for (let i = 0; i < 4; i++) { const a = (i / 3 - 0.5) * 1.1, len = 2 + lift * 7; seg(rx, ry, rx + side * Math.cos(a) * len * 0.8, ry - Math.abs(Math.sin(a + 0.9)) * len, i % 2 ? '#dffff6' : '#9ff0e2') }
       }
     }
 
-    // ---- Nugs and the outcome -----------------------------------------------------------
-    const k = Math.max(2, Math.round(u * 1.4))
-    const [nbx, nby] = rp(0, 2 * u)
-    const calm = reducedMotion ? 0 : 1
+    // ---- Nugs and the outcome ----------------------------------------------------------------
+    const [nbx, nby] = rp(0, Math.round(2 * u))
     if (v === 'result' && out === 'gold') {
-      const hop = calm * Math.pow(Math.abs(Math.sin(t * 2.6)), 1.5) * 5 * u
-      glow(nbx, nby - 8 * k - hop, Math.round(13 * k), '#ffd27a', 0.5)
-      nugs(nbx, nby - hop, k, calm * Math.sin(t * 2.6) * 0.05, calm * Math.sin(t * 5.2) * 0.03)
-      for (let i = 0; i < 6; i++) { const a = t * 1.2 + i / 6 * Math.PI * 2; sparkle(nbx + Math.cos(a) * 12 * k, nby - 8 * k - hop + Math.sin(a) * 8 * k, ((t * 1.3 + i * 0.37) % 1.2) / 1.2, 1.3) }
+      const hop = Math.round(calm * Math.pow(Math.abs(Math.sin(t * 2.6)), 1.5) * 4)
+      glow(nbx, nby - 8 - hop, 15, '#ffd27a', 0.5)
+      nugs(nbx, nby - hop, calm * Math.sin(t * 2.6) * 1.2)
+      for (let i = 0; i < 6; i++) { const a = t * 1.2 + i / 6 * Math.PI * 2; sparkle(nbx + Math.cos(a) * 15, nby - 8 - hop + Math.sin(a) * 10, ((t * 1.3 + i * 0.37) % 1.2) / 1.2) }
       if (!reducedMotion) {
-        const n = Math.round(26 * W / (130 * u))
-        for (let i = 0; i < n; i++) {
-          const x = hash(i + 1) * (W - 4 * u), spd = (28 + hash(i + 5) * 28) * u
-          const y = ((t * spd + hash(i + 9) * H) % (H + 10 * u)) - 5 * u
-          const spin = Math.cos(t * 5 + i), w = Math.max(0.4, Math.abs(spin)) * 1.6 * u
-          fillEll(x, y, w, 1.6 * u, spin > 0 ? '#f2b325' : '#c97a0e', '#8a5208')
-          if (spin > 0.3) disc(x - w * 0.35, y - 0.5 * u, 0.45 * u, '#fff3c4')
+        for (let i = 0; i < Math.round(W / 4); i++) {
+          const x = hash(i + 1) * (W - 4), spd = 22 + hash(i + 5) * 22
+          const y = ((t * spd + hash(i + 9) * H) % (H + 8)) - 4
+          sprAt(SP.COIN[Math.floor(t * 10 + i) % 4], x, y)
         }
       }
     } else if (out === 'fool') {
-      nugs(nbx, nby, k, calm * Math.sin(t * 0.9) * 0.03, 0)
+      nugs(nbx, nby, calm * Math.sin(t * 0.9) * 0.8)
       // A small rain cloud over Nugs.
-      const ccx = nbx + 9 * k * 0.9 + Math.sin(t * 0.8) * 1.5 * u, ccy = nby - 19 * k
-      for (const b of [[-5, 0.6, 3.6], [0, -1.2, 4.6], [5.2, 0.4, 3.6]]) fillEll(ccx + b[0] * u, ccy + b[1] * u, b[2] * u, b[2] * 0.75 * u, '#9a9aa8', '#4a4a5a')
-      rect(ccx - 7.4 * u, ccy + 0.8 * u, 15 * u, 2.2 * u, '#7a7a8a')
-      for (let i = 0; i < 5; i++) { const ph = (t * 1.6 + i / 5) % 1; seg(ccx - 6 * u + i * 3 * u, ccy + (3.4 + ph * 8) * u, ccx - 6.5 * u + i * 3 * u, ccy + (4.8 + ph * 8) * u, '#9ff0e2', Math.max(1, Math.floor(u * 0.4))) }
+      const ccx = nbx + 9 + Math.round(Math.sin(t * 0.8)), ccy = nby - 26
+      blob(ccx - 4, ccy + 1, 4, 3, '#9a9aa8', '#4a4a5a'); blob(ccx + 4, ccy + 1, 4, 3, '#9a9aa8', '#4a4a5a'); blob(ccx, ccy - 1, 5, 4, '#9a9aa8', '#4a4a5a')
+      rect(ccx - 7, ccy + 2, 15, 2, '#7a7a8a')
+      for (let i = 0; i < 5; i++) { const fall = Math.floor(((t * 1.6 + i / 5) % 1) * 8); px(ccx - 6 + i * 3, ccy + 5 + fall, col('#9ff0e2')); px(ccx - 6 + i * 3, ccy + 6 + fall, col('#9ff0e2')) }
     } else if (shaking) {
-      nugs(nbx, nby - Math.abs(Math.sin(sw)) * 1.2 * u, k, tilt * 1.6 + Math.sin(sw * 0.5) * 0.04, Math.sin(sw * 2) * 0.03)
+      nugs(nbx, nby - Math.round(Math.abs(Math.sin(sw))), tilt * 18 + Math.sin(sw * 0.5) * 0.6)
     } else {
-      nugs(nbx, nby, k, calm * Math.sin(t * 1.4) * 0.04, calm * Math.sin(t * 2.8) * 0.02)
+      nugs(nbx, nby, calm * Math.sin(t * 1.4) * 1.1)
     }
     ctx.putImageData(img, 0, 0)
-
-    /**
-     * Draws Nugs (the 16×16 sprite in nugs.ts) with its bottom center at (bx, by), each sprite
-     * pixel k×k buffer pixels, rocked by `rot` radians and squashed by `squash` (a wobble).
-     */
-    function nugs(bx: number, by: number, k: number, rot: number, squash: number) {
-      const sx = k * (1 + squash), sy = k * (1 - squash), cs2 = Math.cos(rot), sn2 = Math.sin(rot)
-      const R = 17 * k
-      for (let j = Math.floor(-R); j <= 2; j++) for (let i = Math.floor(-R * 0.7); i <= R * 0.7; i++) {
-        // Inverse-rotate around the bottom center, then sample the sprite (nearest pixel).
-        const lx = (i * cs2 + j * sn2) / sx + 8, ly = (-i * sn2 + j * cs2) / sy + 16
-        const gx = Math.floor(lx), gy = Math.floor(ly)
-        if (gx < 0 || gy < 0 || gx > 15 || gy > 15) continue
-        const ch = NUGS_SPRITE[gy][gx]
-        if (ch !== '.') px(bx + i, by + j, col(NUGS_PALETTE[ch]))
-      }
-    }
   }
 
   return { draw }
