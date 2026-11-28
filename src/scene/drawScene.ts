@@ -79,6 +79,25 @@ export function createSceneRenderer() {
       const n = Math.max(1, Math.ceil(Math.hypot(x1 - x0, y1 - y0)))
       for (let i = 0; i <= n; i++) rect(x0 + (x1 - x0) * i / n - w / 2, y0 + (y1 - y0) * i / n - w / 2, w, w, c)
     }
+    /** Filled circle. */
+    const disc = (cx: number, cy: number, r: number, c: string) => {
+      const cc = col(c), R = Math.max(0.5, r)
+      for (let j = Math.floor(-R); j <= R; j++) for (let i = Math.floor(-R); i <= R; i++) if (i * i + j * j <= R * R + 0.25) px(cx + i, cy + j, cc)
+    }
+    /** Round-capped stroke along a polyline; the radius tapers linearly from r0 to r1. */
+    const brush = (pts: Pt[], r0: number, c: string, r1 = r0) => {
+      let total = 0
+      for (let i = 1; i < pts.length; i++) total += Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1])
+      let d = 0
+      for (let i = 1; i < pts.length; i++) {
+        const [ax, ay] = pts[i - 1], [bx, by] = pts[i], L = Math.hypot(bx - ax, by - ay), n = Math.max(1, Math.ceil(L * 2))
+        for (let k = 0; k <= n; k++) { const f = k / n; disc(ax + (bx - ax) * f, ay + (by - ay) * f, r0 + (r1 - r0) * ((d + L * f) / (total || 1)), c) }
+        d += L
+      }
+      if (pts.length === 1) disc(pts[0][0], pts[0][1], r0, c)
+    }
+    /** An outlined stroke: the outline goes down first so overlapping strokes join seamlessly. */
+    const stroke = (pts: Pt[], r: number, fill: string, ink: string, r1 = r) => { brush(pts, r + line, ink, r1 + line); brush(pts, r, fill, r1) }
     const inPoly = (P: Pt[], x: number, y: number) => { let s = false; for (let i = 0, j = P.length - 1; i < P.length; j = i++) { const a = P[i], b = P[j]; if ((a[1] > y) !== (b[1] > y) && x < (b[0] - a[0]) * (y - a[1]) / (b[1] - a[1]) + a[0]) s = !s } return s }
     const mask = (P: Pt[]): Mask => {
       let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9
@@ -142,9 +161,14 @@ export function createSceneRenderer() {
         const bx = ox + k * tile
         const far = mask(at(bx, hz, [[0, 0], [0, -16], [10, -17], [13, -24], [27, -24], [30, -15], [52, -14], [55, -28], [70, -28], [73, -14], [104, -13], [107, -21], [120, -21], [123, -16], [130, -16], [130, 0]]))
         each(far, (x, y) => px(x, y, col(dith(x, y, 0.5) ? '#e7998e' : '#d98493')))
-        poly(at(bx, hz, [[0, 0], [0, -10], [14, -11], [18, -19], [34, -19], [38, -9], [60, -8], [64, -23], [84, -23], [88, -8], [130, -9], [130, 0]]), '#c86c86')
+        each(mask(at(bx, hz, [[0, 0], [0, -10], [14, -11], [18, -19], [34, -19], [38, -9], [60, -8], [64, -23], [84, -23], [88, -8], [130, -9], [130, 0]])), (x, y) => {
+          const b = Math.floor((hz - y) / u) % 5
+          px(x, y, col(b === 0 && dith(x, y, 0.5) ? '#b45e7a' : b === 3 && dith(x, y, 0.35) ? '#d98a96' : '#c86c86'))
+        })
         for (const [a, b, c2] of [[18, 34, -19], [64, 84, -23]]) { rect(bx + a * u, hz + c2 * u, (b - a) * u, 1.2 * u, '#e8a0a6'); poly(at(bx, hz, [[b - 4, c2], [b, c2], [b + 4, -8], [b - 1, -8]]), '#a8557a') }
-        poly(at(bx, hz, [[0, 0], [0, -4], [22, -5], [26, -14], [44, -14], [47, -4], [96, -4], [100, -16], [118, -16], [121, -5], [130, -5], [130, 0]]), '#8f4166')
+        const near = mask(at(bx, hz, [[0, 0], [0, -4], [22, -5], [26, -14], [44, -14], [47, -4], [96, -4], [100, -16], [118, -16], [121, -5], [130, -5], [130, 0]]))
+        each(near, (x, y) => { const b = Math.floor((hz - y) / u) % 4; px(x, y, col(b === 1 && dith(x, y, 0.45) ? '#7a3558' : hash(x * 17 + y * 5) > 0.96 ? '#a8557a' : '#8f4166')) })
+        lineM(near, col('#5e2848'), (_x, y) => y < hz - 4.5 * u)
         poly(at(bx, hz, [[26, -14], [44, -14], [45, -12], [27, -12]]), '#b85f80')
         poly(at(bx, hz, [[100, -16], [118, -16], [119, -14], [101, -14]]), '#b85f80')
         poly(at(bx, hz, [[40, -14], [44, -14], [47, -4], [43, -4]]), '#6e2f50')
@@ -162,6 +186,8 @@ export function createSceneRenderer() {
           if (b < 2 && dith(x, y, 0.65)) c = '#a8442a'
           else if (b === 4 && dith(x, y, 0.5)) c = '#d9763f'
           else if (b === 6) c = dith(x, y, 0.3) ? '#b24c2c' : c
+          const g = hash(x * 13 + y * 7)
+          if (g > 0.965) c = '#e08a52'; else if (g < 0.03) c = '#8f3a28'
           px(x, y, col(c))
         })
         lit.forEach((T) => each(mask(map(T)), (x, y) => { if (has(M, x, y)) px(x, y, col(dith(x, y, 0.8) ? '#e8955a' : '#d9763f')) }))
@@ -190,13 +216,32 @@ export function createSceneRenderer() {
       }
       // Cacti and dry grass on the bank.
       const cactus = (x: number, h: number, k: number) => {
-        const base = hz + 1 * u, w = 2.4 * k * u
-        rect(x - w / 2, base - h * k * u, w, h * k * u, '#3f6b3a')
-        rect(x - w / 2 + line, base - h * k * u + line, line, h * k * u - line, '#6a9a52')
-        rect(x - w / 2 - 3.5 * k * u, base - h * 0.62 * k * u, 1.8 * k * u, 1.5 * k * u, '#3f6b3a'); rect(x - w / 2 - 3.5 * k * u, base - h * 0.95 * k * u, 1.8 * k * u, h * 0.35 * k * u, '#3f6b3a')
-        rect(x + w / 2, base - h * 0.45 * k * u, 3 * k * u, 1.5 * k * u, '#3f6b3a'); rect(x + w / 2 + 1.4 * k * u, base - h * 0.75 * k * u, 1.6 * k * u, h * 0.32 * k * u, '#3f6b3a')
+        const base = hz + 1.4 * u, r = 1.5 * k * u, ra = 1.1 * k * u, top = base - h * k * u
+        const yl = base - h * 0.42 * k * u, yr = base - h * 0.27 * k * u, xl = x - 4.2 * k * u, xr = x + 3.8 * k * u
+        const limbs: [Pt[], number][] = [
+          [[[x, base], [x, top + r]], r],
+          [[[x, yl], [xl, yl], [xl, base - h * 0.8 * k * u]], ra],
+          [[[x, yr], [xr, yr], [xr, base - h * 0.6 * k * u]], ra],
+        ]
+        for (const [p, rr] of limbs) brush(p, rr + line, '#1e3320')
+        for (const [p, rr] of limbs) brush(p, rr, '#3f6b3a')
+        // Ribs: arms start at the trunk's edge so the stripes don't cross the trunk.
+        const ribs: [Pt[], number][] = [
+          [[[x, base], [x, top + r]], r],
+          [[[x - r, yl], [xl, yl], [xl, base - h * 0.8 * k * u]], ra],
+          [[[x + r, yr], [xr, yr], [xr, base - h * 0.6 * k * u]], ra],
+        ]
+        const shift = (p: Pt[], dx: number, dy: number) => p.map(([a, b]): Pt => [a + dx, b + dy])
+        for (const [p, rr] of ribs) brush(shift(p, rr * 0.5, rr * 0.15), rr * 0.3, '#2c4f2a')
+        for (const [p, rr] of ribs) brush(shift(p, -rr * 0.45, -rr * 0.2), rr * 0.28, '#6a9a52')
+        for (const [p, rr] of ribs) brush(shift(p, -rr * 0.55, -rr * 0.3), rr * 0.1, '#9cc47a')
+        for (const [p, rr] of limbs) for (let i = 1; i < p.length; i++) {
+          const [ax, ay] = p[i - 1], [bx2, by2] = p[i], L = Math.hypot(bx2 - ax, by2 - ay), nx = -(by2 - ay) / (L || 1), ny = (bx2 - ax) / (L || 1)
+          for (let d = rr * 1.2; d < L; d += 1.8 * u) for (const sd of [-1, 1]) px(ax + (bx2 - ax) * d / L + nx * sd * (rr + line), ay + (by2 - ay) * d / L + ny * sd * (rr + line), col('#e6efc4'))
+        }
+        disc(x, top + r * 0.1, r * 0.55, '#c0406a'); disc(x - r * 0.15, top, r * 0.3, '#f08aa0')
       }
-      if (title) { cactus(X(92), 14, 1); cactus(X(41), 7, 0.7) } else { cactus(X(44), 9, 0.6); cactus(W - 36 * u, 10, 0.6) }
+      if (title) { cactus(X(94), 15, 1); cactus(X(86.5), 7.5, 0.6) } else { cactus(X(44), 9, 0.6); cactus(W - 36 * u, 10, 0.6) }
       for (let k = 0; k < Math.round(W / (6 * u)); k++) {
         const gx = hash(k * 3.1) * W, gy = hz + (0.5 + hash(k * 5.7) * 2) * u
         if (hash(k * 1.3) > 0.55) for (let i = -1; i <= 1; i++) seg(gx, gy, gx + i * 1.2 * u, gy - (1.6 + hash(k + i) * 1.4) * u, i ? '#b59a4a' : '#8a7a3a', Math.max(1, Math.round(u * 0.4)))
@@ -216,32 +261,73 @@ export function createSceneRenderer() {
 
       if (title) {
         const R = (x: number, dy: number, w: number, h: number, c: string) => rect(X(x), hz + dy * u, w * u, h * u, c)
-        // Mine entrance: timber frame, darkness, a hook for the lantern.
-        R(8, -22, 24, 23, '#5e3a1a')
-        R(10, -20, 20, 21, '#1a0f0b'); R(12, -18, 16, 19, '#0d0706')
-        R(8, -24, 26, 3, '#9c6a35'); R(8, -21.5, 26, 1, '#5e3a1a')
-        R(8, -22, 2.5, 23, '#7a4c22'); R(29.5, -22, 2.5, 23, '#7a4c22')
-        R(8.5, -22, 0.8, 23, '#9c6a35'); R(30, -22, 0.8, 23, '#9c6a35')
-        R(33, -18, 0.6, 3, '#3a2414')
-        // Rails and sleepers.
-        for (let x = 12; x < 112; x += 3) R(x, 3, 1.6, 1.4, '#4a2e16')
-        R(12, 2.4, 100, 0.8, '#9aa3a8'); R(12, 4.8, 100, 0.8, '#9aa3a8')
-        // Ore cart with planks, a heap of gold and spoked wheels.
-        poly(at(X(0), hz, [[48, -8], [70, -8], [67, 2], [51, 2]]), '#5a3a26', '#1a0f0b')
-        R(49, -5.2, 20, 0.7, '#3a2414'); R(50, -2.2, 18, 0.7, '#3a2414')
-        R(48.5, -8, 21, 1.4, '#8a8f94'); R(52, -8, 1, 10, '#6a6f74'); R(65, -8, 1, 10, '#6a6f74')
-        poly(at(X(0), hz, [[49, -8], [52, -12], [55, -11], [58, -14], [62, -12], [66, -13], [69, -8]]), '#f2b325', '#3a2008')
-        for (const [x, y, c] of [[52, -10, '#ffe98a'], [55, -10, '#ffe98a'], [60, -12, '#ffe98a'], [64, -11, '#c97a0e'], [57, -9, '#c97a0e'], [67, -9.5, '#ffe98a']] as const) R(x, y, 1.2, 1, c)
-        for (const wx of [54, 64]) {
-          poly(ell(X(wx), hz + 2.5 * u, 2.6 * u, 2.6 * u, 0, 14), '#2a1a14', '#0d0706')
-          seg(X(wx) - 2 * u, hz + 2.5 * u, X(wx) + 2 * u, hz + 2.5 * u, '#7a4c22'); seg(X(wx), hz + 0.5 * u, X(wx), hz + 4.5 * u, '#7a4c22')
-          rect(X(wx) - 0.5 * u, hz + 2 * u, u, u, '#c9a070')
+        const P = (x: number, dy: number): Pt => [X(x), hz + dy * u]
+        /** An outlined plank: fill, a lit top edge, wood grain and a dark outline. */
+        const plank = (x: number, dy: number, w: number, h: number, fill: string, lit: string) => {
+          R(x - 0.4, dy - 0.4, w + 0.8, h + 0.8, '#1a0f0b'); R(x, dy, w, h, fill); R(x, dy, w, Math.min(h, 0.7), lit)
+          for (let k = 1; k * 3.2 < Math.max(w, h); k++) { const vertical = h > w; if (hash(k * 9 + x) > 0.35) R(vertical ? x + w * 0.55 : x + k * 3.2, vertical ? dy + k * 3.2 : dy + h * 0.55, vertical ? 0.4 : 1.4, vertical ? 1.4 : 0.4, '#4a2e16') }
         }
-        // Pickaxe and a shovel leaning on the cart.
-        seg(X(72), hz + 2 * u, X(77), hz - 11 * u, '#7a4c22', Math.max(1, Math.round(u * 0.8)))
-        poly(at(X(0), hz, [[73.5, -10], [77, -12.6], [81, -11.6], [80.5, -10.8], [77.2, -11.4], [74.4, -9.4]]), '#9aa3a8', '#4a5258')
-        seg(X(46), hz + 2 * u, X(43), hz - 12 * u, '#7a4c22', Math.max(1, Math.round(u * 0.7)))
-        poly(at(X(0), hz, [[41.5, -15.5], [44, -15.5], [44.4, -11.5], [41.2, -11.5]]), '#8a8f94', '#4a5258')
+
+        // Mine: a rocky mouth, darkness that deepens inward, a timber frame with a brace.
+        poly([P(5, 1.5), P(6, -21), P(10, -27), P(20, -29), P(30, -26), P(35, -20), P(36, 1.5)], '#8f3a28', '#3a1a1e')
+        each(mask([P(7, 1), P(8, -20), P(11, -25), P(20, -27), P(29, -24), P(33, -19), P(34, 1)]), (x, y) => { if (dith(x, y, 0.5)) px(x, y, col('#a8442a')) })
+        for (let k = 0; k < 9; k++) { const rx = 6 + hash(k * 4.3) * 28, ry = -1 - hash(k * 2.1) * 26; disc(X(rx), hz + ry * u, (0.6 + hash(k) * 0.8) * u, hash(k * 7) > 0.5 ? '#c4562e' : '#7e3226') }
+        each(mask([P(11, 1), P(11, -19), P(29, -19), P(29, 1)]), (x, y) => { const d = (x - X(20)) / (9 * u); px(x, y, col(Math.abs(d) > 0.7 && dith(x, y, 0.6) ? '#2a1a14' : Math.abs(d) > 0.45 && dith(x, y, 0.5) ? '#1a0f0b' : '#0b0605')) })
+        plank(9, -20, 2.6, 21, '#7a4c22', '#9c6a35'); plank(28.4, -20, 2.6, 21, '#7a4c22', '#9c6a35')
+        plank(7.5, -23, 25, 3, '#8a5a2a', '#b07a40')
+        stroke([P(11.5, -18.5), P(14.5, -21.5)], 0.45 * u, '#7a4c22', '#1a0f0b'); stroke([P(28.5, -18.5), P(25.5, -21.5)], 0.45 * u, '#7a4c22', '#1a0f0b')
+        stroke([P(31, -21.5), P(34.5, -21.5), P(34.5, -20)], 0.3 * u, '#5a5f64', '#1a0f0b')
+
+        // Rails: sleepers, then two steel rails with a highlight, running into the mine.
+        for (let x = 14; x < 112; x += 3) plank(x, 3.2, 1.6, 1.2, '#5e3a1a', '#7a4c22')
+        for (const ry of [2.2, 4.6]) { R(14, ry - 0.3, 98, 1.1, '#2a2a30'); R(14, ry - 0.3, 98, 0.45, '#c9d0d4'); R(14, ry + 0.15, 98, 0.45, '#8a9196') }
+
+        // Ore cart: tapered steel-banded body with planks, a heaped load of nuggets, spoked wheels.
+        const cart = [P(47.5, -8.5), P(70.5, -8.5), P(67.5, 1.6), P(50.5, 1.6)]
+        const CM = poly(cart, '#6a4630', '#1a0f0b')
+        each(CM, (x, y) => { const b = Math.floor((y - (hz - 8.5 * u)) / (2.5 * u)); if ((y - (hz - 8.5 * u)) % (2.5 * u) < Math.max(1, u * 0.45) && b > 0) px(x, y, col('#3a2414')); else if (b % 2 && dith(x, y, 0.25)) px(x, y, col('#5a3a26')) })
+        for (const bx2 of [51.5, 66]) { R(bx2, -8.5, 1.3, 10, '#6a6f74'); R(bx2, -8.5, 0.45, 10, '#a8afb4'); for (const ry of [-7, -3.5, 0]) disc(X(bx2 + 0.65), hz + ry * u, 0.35 * u, '#d8dee2') }
+        R(47, -9.4, 24, 1.5, '#8a8f94'); R(47, -9.4, 24, 0.5, '#c9d0d4'); R(47, -8.1, 24, 0.3, '#3a3f44')
+        const heap = mask([P(48, -9), P(50, -11.5), P(53, -12.2), P(56, -14.4), P(59.5, -14.8), P(63, -13.2), P(66.5, -12.4), P(69, -10.6), P(70, -9)])
+        each(heap, (x, y) => { const l = -(x - X(58)) * 0.5 - (y - (hz - 12 * u)) * 0.9; px(x, y, col(l > 2.5 * u ? '#ffe98a' : l < -1.5 * u && dith(x, y, 0.5) ? '#c97a0e' : '#f2b325')) })
+        lineM(heap, col('#3a2008'), (_x, y) => y < hz - 9.2 * u)
+        for (let k = 0; k < 10; k++) { const nx = 49.5 + hash(k * 3.7) * 19, ny = -10 - hash(k * 5.3) * 3.2; if (has(heap, Math.round(X(nx)), Math.round(hz + ny * u))) { disc(X(nx), hz + ny * u, 0.75 * u, '#c97a0e'); disc(X(nx) - 0.25 * u, hz + (ny - 0.25) * u, 0.45 * u, '#ffe98a') } }
+        for (const wx of [54, 64]) {
+          const cx2 = X(wx), cy2 = hz + 2.4 * u
+          disc(cx2, cy2, 3 * u + line, '#0d0706'); disc(cx2, cy2, 3 * u, '#4a4f54'); disc(cx2, cy2, 2.2 * u, '#2a1a14')
+          for (let k = 0; k < 6; k++) { const a = k / 6 * Math.PI; seg(cx2 - Math.cos(a) * 2.1 * u, cy2 - Math.sin(a) * 2.1 * u, cx2 + Math.cos(a) * 2.1 * u, cy2 + Math.sin(a) * 2.1 * u, '#8a5a2a', Math.max(1, Math.round(u * 0.4))) }
+          disc(cx2, cy2, 0.8 * u, '#8a8f94'); disc(cx2 - 0.2 * u, cy2 - 0.2 * u, 0.35 * u, '#d8dee2')
+          for (let k = 0; k < 10; k++) { const a = -2.4 + k * 0.12; px(cx2 + Math.cos(a) * 2.7 * u, cy2 + Math.sin(a) * 2.7 * u, col('#8a9196')) }
+        }
+
+        // Pickaxe leaning on the cart: one handle, a curved head with tapered points and a collar.
+        {
+          const b0 = P(73, 1.5), t1 = P(76.5, -11.5)
+          const L = Math.hypot(t1[0] - b0[0], t1[1] - b0[1]), ux = (t1[0] - b0[0]) / L, uy = (t1[1] - b0[1]) / L, nx = -uy, ny = ux
+          const headPt = (sv: number): Pt => [t1[0] + nx * sv * 6.5 * u + ux * ((1 - sv * sv) * 1.3 - 0.4) * u, t1[1] + ny * sv * 6.5 * u + uy * ((1 - sv * sv) * 1.3 - 0.4) * u]
+          const half = (sign: number) => Array.from({ length: 9 }, (_, i) => headPt(sign * i / 8))
+          stroke([b0, [t1[0] + ux * 0.6 * u, t1[1] + uy * 0.6 * u]], 0.55 * u, '#8a5a2a', '#2a1a10')
+          brush([[b0[0] - nx * 0.25 * u, b0[1] - ny * 0.25 * u], [t1[0] - nx * 0.25 * u, t1[1] - ny * 0.25 * u]], 0.18 * u, '#b07a40')
+          for (const sg of [-1, 1]) brush(half(sg), 1.05 * u + line, '#24282c', 0.2 * u + line)
+          for (const sg of [-1, 1]) brush(half(sg), 1.05 * u, '#8a9196', 0.2 * u)
+          for (const sg of [-1, 1]) brush(half(sg).map(([a, b]): Pt => [a + ux * 0.45 * u, b + uy * 0.45 * u]), 0.35 * u, '#d8dee2', 0.08 * u)
+          disc(t1[0], t1[1], 1.1 * u + line, '#24282c'); disc(t1[0], t1[1], 1.1 * u, '#5a5f64'); disc(t1[0] - 0.3 * u, t1[1] - 0.3 * u, 0.4 * u, '#a8afb4')
+        }
+        // Shovel stuck in the sand: handle with a D-grip, socket, pointed blade.
+        {
+          const b0 = P(44.5, -1), t1 = P(42.6, -14)
+          const L = Math.hypot(t1[0] - b0[0], t1[1] - b0[1]), ux = (t1[0] - b0[0]) / L, uy = (t1[1] - b0[1]) / L, nx = -uy, ny = ux
+          const Q = (a: number, b: number): Pt => [b0[0] + nx * a * u + ux * b * u, b0[1] + ny * a * u + uy * b * u]
+          stroke([Q(0, 0), t1], 0.45 * u, '#8a5a2a', '#2a1a10')
+          brush([Q(-0.2, 0.5), [t1[0] - nx * 0.2 * u, t1[1] - ny * 0.2 * u]], 0.15 * u, '#b07a40')
+          const grip = Array.from({ length: 13 }, (_, i) => { const a = i / 12 * Math.PI * 2; return [t1[0] + nx * Math.cos(a) * 1.3 * u + ux * (1.2 + Math.sin(a) * 1) * u, t1[1] + ny * Math.cos(a) * 1.3 * u + uy * (1.2 + Math.sin(a) * 1) * u] as Pt })
+          brush(grip, 0.3 * u + line, '#2a1a10'); brush(grip, 0.3 * u, '#8a5a2a')
+          const blade = poly([Q(-2.2, 0), Q(2.2, 0), Q(2.4, -3), Q(0, -5.4), Q(-2.4, -3)], '#8a8f94', '#24282c')
+          each(blade, (x, y) => { if ((x - b0[0]) * nx + (y - b0[1]) * ny < -0.4 * u && dith(x, y, 0.7)) px(x, y, col('#c9d0d4')) })
+          stroke([Q(0, -0.6), Q(0, 1.4)], 0.6 * u, '#6a6f74', '#24282c')
+          // Sand heaped around the buried tip.
+          each(mask(ell(b0[0], hz + 1.3 * u, 3.4 * u, 1.2 * u, 0, 16)), (x, y) => px(x, y, col(dith(x, y, 0.5) ? '#c99a55' : '#e0b46c')))
+        }
       }
       const nsk = new Uint8Array(W * H)
       for (let i = 0; i < W * H; i++) nsk[i] = (Math.floor(i / W) < hz && skySet.has(nbg[i])) ? 1 : 0
@@ -304,10 +390,17 @@ export function createSceneRenderer() {
 
     if (title) {
       // Lantern by the mine, flickering, and Nugs waving from the cart.
-      const lx = X(33.3), ly = hz - 15 * u, flick = 0.85 + Math.sin(t * 11) * 0.08 + Math.sin(t * 5.3) * 0.07
-      glow(lx, ly, Math.round(9 * u * flick), '#ffd27a', 0.55)
-      rect(lx - 1.2 * u, ly - 1.6 * u, 2.4 * u, 3.2 * u, '#3a2414'); rect(lx - 0.7 * u, ly - 1 * u, 1.4 * u, 2 * u, '#ffe08a')
-      nugs(X(58.5), hz - 15.5 * u - Math.abs(Math.sin(t * 2)) * u, 0.62 * u, 'wave')
+      const lx = X(34.5), ly = hz - 15.6 * u, flick = 0.85 + Math.sin(t * 11) * 0.08 + Math.sin(t * 5.3) * 0.07
+      glow(lx, ly, Math.round(10 * u * flick), '#ffd27a', 0.55)
+      seg(lx, hz - 20 * u, lx, ly - 3.6 * u, '#2a1a10', Math.max(1, Math.round(u * 0.35)))
+      brush(Array.from({ length: 9 }, (_, i): Pt => { const a = Math.PI + i / 8 * Math.PI; return [lx + Math.cos(a) * 1.2 * u, ly - 3 * u + Math.sin(a) * 0.9 * u] }), Math.max(0.5, u * 0.2), '#2a1a10')
+      poly([[lx - 1.5 * u, ly - 2.4 * u], [lx + 1.5 * u, ly - 2.4 * u], [lx + 0.8 * u, ly - 3.3 * u], [lx - 0.8 * u, ly - 3.3 * u]], '#5a3a26', '#1a0f0b')
+      rect(lx - 1.25 * u, ly - 2.4 * u, 2.5 * u, 3.2 * u, '#1a0f0b')
+      rect(lx - 1 * u, ly - 2.2 * u, 2 * u, 2.8 * u, flick > 0.86 ? '#ffe9a8' : '#ffe08a')
+      disc(lx, ly - 0.5 * u, 0.55 * u * flick, '#fff7d6'); disc(lx, ly - 0.15 * u, 0.4 * u, '#f59a58')
+      rect(lx - 0.15 * u, ly - 2.2 * u, Math.max(1, 0.3 * u), 2.8 * u, '#3a2414')
+      rect(lx - 1.6 * u, ly + 0.8 * u, 3.2 * u, 0.8 * u, '#5a3a26'); rect(lx - 1.6 * u, ly + 1.5 * u, 3.2 * u, Math.max(1, 0.3 * u), '#1a0f0b')
+            nugs(X(58.5), hz - 15.5 * u - Math.abs(Math.sin(t * 2)) * u, 0.62 * u, 'wave')
       sparkle(Math.round(X(52)), Math.round(hz - 10 * u), (t % 2.2) / 2.2)
       sparkle(Math.round(X(66)), Math.round(hz - 11 * u), ((t + 1.1) % 2.6) / 2.6)
       ctx.putImageData(img, 0, 0)
