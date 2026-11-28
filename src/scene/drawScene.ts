@@ -1,7 +1,9 @@
 // Scene renderer: a gold-rush canyon river at sunset, with Nugs the prospector nugget.
+import { NUGS_PALETTE, NUGS_SPRITE } from './nugs'
+
 //
 // Everything is placed in 130×281 design units and mapped to the buffer with a uniform scale
-// `u`. The buffer is close to screen resolution, so shapes read as smooth while the 4×4 Bayer
+// `u`. The buffer is close to screen resolution, so shapes read as smooth while the 8×8 Bayer
 // dithering stays as fine texture. Endless layers (sky, mesas, river, clouds) and the canyon
 // walls stretch to the full width. The static background is cached per variant and size;
 // everything that moves is drawn each frame from continuous functions of time.
@@ -25,16 +27,17 @@ interface Mask {
   h: number
   m: Uint8Array
 }
-type Mood = 'idle' | 'wave' | 'nervous' | 'joy' | 'sad'
 
 const SLOW_WATER = 0.25
-const BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5]
+/** 8×8 Bayer matrix: 64 threshold levels for smooth dithered gradients. */
+const BAYER = [
+  0, 32, 8, 40, 2, 34, 10, 42, 48, 16, 56, 24, 50, 18, 58, 26,
+  12, 44, 4, 36, 14, 46, 6, 38, 60, 28, 52, 20, 62, 30, 54, 22,
+  3, 35, 11, 43, 1, 33, 9, 41, 51, 19, 59, 27, 49, 17, 57, 25,
+  15, 47, 7, 39, 13, 45, 5, 37, 63, 31, 55, 23, 61, 29, 53, 21,
+]
 const SKY = ['#4a2350', '#7a2c5c', '#b83d5a', '#d4505a', '#ea7352', '#f59a58', '#fbbf6a', '#ffdf8c']
 const RIVER = ['#2aa7a8', '#1f8f97', '#187a86', '#126673', '#0d5460', '#0a4450', '#083a45']
-const GOLD_PAL = { light: '#ffe98a', mid: '#f2b325', dark: '#c97a0e', deep: '#9a5a08', line: '#3a2008', shine: '#fffbe0' }
-const FOOL_PAL = { light: '#e6e09a', mid: '#bdb45a', dark: '#8a8230', deep: '#6f6a22', line: '#2a2a10', shine: '#f4f1c8' }
-const HAT = { lit: '#a8743c', mid: '#7a4c22', dark: '#5a3618', band: '#2e1c10', line: '#1e120a' }
-const STACHE = { mid: '#6a4020', lit: '#9c6a35', line: '#1e120a' }
 
 export function sceneLabel(variant: SceneVariant): string {
   return variant === 'title'
@@ -68,7 +71,7 @@ export function createSceneRenderer() {
 
     // ---- drawing primitives ------------------------------------------------------------
     const col = (h: string) => { if (C[h] === undefined) C[h] = (0xff000000 | (parseInt(h.slice(5, 7), 16) << 16) | (parseInt(h.slice(3, 5), 16) << 8) | parseInt(h.slice(1, 3), 16)) >>> 0; return C[h] }
-    const dith = (x: number, y: number, f: number) => f * 16 > BAYER[((y & 3) * 4) + (x & 3)]
+    const dith = (x: number, y: number, f: number) => f * 64 > BAYER[((y & 7) * 8) + (x & 7)]
     const hash = (n: number) => { const s = Math.sin(n * 12.9898 + 78.233) * 43758.5453; return s - Math.floor(s) }
     const rng = (a: number) => () => { a |= 0; a = (a + 0x6D2B79F5) | 0; let q = Math.imul(a ^ (a >>> 15), 1 | a); q = (q + Math.imul(q ^ (q >>> 7), 61 | q)) ^ q; return ((q ^ (q >>> 14)) >>> 0) / 4294967296 }
     /** Blend two packed colors (0–1 toward b). */
@@ -473,7 +476,7 @@ export function createSceneRenderer() {
       disc(lx, ly - 0.5 * u, 0.55 * u * flick, '#fff7d6'); disc(lx, ly - 0.15 * u, 0.4 * u, '#f59a58')
       rect(lx - 0.15 * u, ly - 2.2 * u, Math.max(1, 0.3 * u), 2.8 * u, '#3a2414')
       rect(lx - 1.6 * u, ly + 0.8 * u, 3.2 * u, 0.8 * u, '#5a3a26'); rect(lx - 1.6 * u, ly + 1.5 * u, 3.2 * u, Math.max(1, 0.3 * u), '#1a0f0b')
-      nugs(X(58.5), hz - 15 * u - Math.abs(Math.sin(t * 2)) * 0.8 * u, 0.6 * u, 'wave')
+      nugs(X(58.5), hz - 11 * u, Math.max(1, Math.round(u * 0.8)), reducedMotion ? 0 : Math.sin(t * 1.6) * 0.06, reducedMotion ? 0 : Math.sin(t * 3.2) * 0.025)
       sparkle(X(52), hz - 10.5 * u, (t % 2.2) / 2.2)
       sparkle(X(66.5), hz - 11 * u, ((t + 1.1) % 2.6) / 2.6)
       ctx.putImageData(img, 0, 0)
@@ -555,118 +558,53 @@ export function createSceneRenderer() {
     }
 
     // ---- Nugs and the outcome -----------------------------------------------------------
-    const [mx, my] = rp(0, -7 * u)
+    const k = Math.max(2, Math.round(u * 1.4))
+    const [nbx, nby] = rp(0, 2 * u)
+    const calm = reducedMotion ? 0 : 1
     if (v === 'result' && out === 'gold') {
-      const by = reducedMotion ? -6 * u : -Math.pow(Math.abs(Math.sin(t * 3.5)), 0.8) * 16 * u - 4 * u
-      glow(mx, my + by, Math.round(24 * u), '#ffd27a', 0.5)
-      nugs(mx, my + by, 1.1 * u, 'joy')
-      for (let k = 0; k < 6; k++) { const a = t * 1.5 + k / 6 * Math.PI * 2; sparkle(mx + Math.cos(a) * 24 * u, my + by + Math.sin(a) * 15 * u, ((t * 1.3 + k * 0.37) % 1.2) / 1.2, 1.3) }
+      const hop = calm * Math.pow(Math.abs(Math.sin(t * 2.6)), 1.5) * 5 * u
+      glow(nbx, nby - 8 * k - hop, Math.round(13 * k), '#ffd27a', 0.5)
+      nugs(nbx, nby - hop, k, calm * Math.sin(t * 2.6) * 0.05, calm * Math.sin(t * 5.2) * 0.03)
+      for (let i = 0; i < 6; i++) { const a = t * 1.2 + i / 6 * Math.PI * 2; sparkle(nbx + Math.cos(a) * 12 * k, nby - 8 * k - hop + Math.sin(a) * 8 * k, ((t * 1.3 + i * 0.37) % 1.2) / 1.2, 1.3) }
       if (!reducedMotion) {
         const n = Math.round(26 * W / (130 * u))
-        for (let k = 0; k < n; k++) {
-          const x = hash(k + 1) * (W - 4 * u), spd = (28 + hash(k + 5) * 28) * u
-          const y = ((t * spd + hash(k + 9) * H) % (H + 10 * u)) - 5 * u
-          const spin = Math.cos(t * 5 + k), w = Math.max(0.4, Math.abs(spin)) * 1.6 * u
+        for (let i = 0; i < n; i++) {
+          const x = hash(i + 1) * (W - 4 * u), spd = (28 + hash(i + 5) * 28) * u
+          const y = ((t * spd + hash(i + 9) * H) % (H + 10 * u)) - 5 * u
+          const spin = Math.cos(t * 5 + i), w = Math.max(0.4, Math.abs(spin)) * 1.6 * u
           fillEll(x, y, w, 1.6 * u, spin > 0 ? '#f2b325' : '#c97a0e', '#8a5208')
           if (spin > 0.3) disc(x - w * 0.35, y - 0.5 * u, 0.45 * u, '#fff3c4')
         }
       }
     } else if (out === 'fool') {
-      nugs(mx, my, 0.95 * u, 'sad')
+      nugs(nbx, nby, k, calm * Math.sin(t * 0.9) * 0.03, 0)
       // A small rain cloud over Nugs.
-      const ccx = mx + 10 * u + Math.sin(t * 0.8) * 1.5 * u, ccy = my - 20 * u
+      const ccx = nbx + 9 * k * 0.9 + Math.sin(t * 0.8) * 1.5 * u, ccy = nby - 19 * k
       for (const b of [[-5, 0.6, 3.6], [0, -1.2, 4.6], [5.2, 0.4, 3.6]]) fillEll(ccx + b[0] * u, ccy + b[1] * u, b[2] * u, b[2] * 0.75 * u, '#9a9aa8', '#4a4a5a')
       rect(ccx - 7.4 * u, ccy + 0.8 * u, 15 * u, 2.2 * u, '#7a7a8a')
-      for (let k = 0; k < 5; k++) { const ph = (t * 1.6 + k / 5) % 1; seg(ccx - 6 * u + k * 3 * u, ccy + (3.4 + ph * 8) * u, ccx - 6.5 * u + k * 3 * u, ccy + (4.8 + ph * 8) * u, '#9ff0e2', Math.max(1, Math.floor(u * 0.4))) }
+      for (let i = 0; i < 5; i++) { const ph = (t * 1.6 + i / 5) % 1; seg(ccx - 6 * u + i * 3 * u, ccy + (3.4 + ph * 8) * u, ccx - 6.5 * u + i * 3 * u, ccy + (4.8 + ph * 8) * u, '#9ff0e2', Math.max(1, Math.floor(u * 0.4))) }
+    } else if (shaking) {
+      nugs(nbx, nby - Math.abs(Math.sin(sw)) * 1.2 * u, k, tilt * 1.6 + Math.sin(sw * 0.5) * 0.04, Math.sin(sw * 2) * 0.03)
     } else {
-      nugs(mx, my - (shaking ? Math.abs(Math.sin(sw + 0.6)) * 3 * u : 0), 0.95 * u, v === 'shake' ? 'nervous' : 'idle')
+      nugs(nbx, nby, k, calm * Math.sin(t * 1.4) * 0.04, calm * Math.sin(t * 2.8) * 0.02)
     }
     ctx.putImageData(img, 0, 0)
 
     /**
-     * Nugs, the prospector: a lumpy gold nugget in a cowboy hat, with small eyes in the brim's
-     * shadow and a handlebar mustache. (x, y) is the body's center; s is pixels per mascot unit.
+     * Draws Nugs (the 16×16 sprite in nugs.ts) with its bottom center at (bx, by), each sprite
+     * pixel k×k buffer pixels, rocked by `rot` radians and squashed by `squash` (a wobble).
      */
-    function nugs(x: number, y: number, s: number, mood: Mood) {
-      const P = mood === 'sad' ? FOOL_PAL : GOLD_PAL
-      const ink = '#1e120a'
-      const lw = Math.max(1, Math.round(s * 0.55))
-
-      // Arms only when gesturing.
-      const arm = (fromX: number, fromY: number, toX: number, toY: number) => {
-        stroke([[x + fromX * s, y + fromY * s], [x + toX * s, y + toY * s]], 1.25 * s, P.mid, P.line)
-        disc(x + toX * s, y + toY * s, 1.6 * s + line, P.line); disc(x + toX * s, y + toY * s, 1.6 * s, P.mid)
+    function nugs(bx: number, by: number, k: number, rot: number, squash: number) {
+      const sx = k * (1 + squash), sy = k * (1 - squash), cs2 = Math.cos(rot), sn2 = Math.sin(rot)
+      const R = 17 * k
+      for (let j = Math.floor(-R); j <= 2; j++) for (let i = Math.floor(-R * 0.7); i <= R * 0.7; i++) {
+        // Inverse-rotate around the bottom center, then sample the sprite (nearest pixel).
+        const lx = (i * cs2 + j * sn2) / sx + 8, ly = (-i * sn2 + j * cs2) / sy + 16
+        const gx = Math.floor(lx), gy = Math.floor(ly)
+        if (gx < 0 || gy < 0 || gx > 15 || gy > 15) continue
+        const ch = NUGS_SPRITE[gy][gx]
+        if (ch !== '.') px(bx + i, by + j, col(NUGS_PALETTE[ch]))
       }
-      if (mood === 'wave') { const w = Math.sin(t * 6); arm(7, 1, 12 + w * 0.8, -4.5 - Math.abs(w) * 0.8) }
-      if (mood === 'joy') { const w = Math.sin(t * 7) * 0.8; arm(-7, 0, -12, -6 + w); arm(7, 0, 12, -6 - w) }
-
-      // Body: a lumpy nugget lit from the top-left, with facets and a shine.
-      const R = [1, 0.93, 1.04, 0.95, 1.02, 0.9, 1, 0.95, 1.05, 0.92, 1, 0.97]
-      const squash = mood === 'joy' ? 1 + Math.sin(t * 7) * 0.035 : mood === 'nervous' ? 1 + Math.sin(t * 16) * 0.025 : 1
-      const body: Pt[] = R.map((r, k): Pt => { const a = k / R.length * Math.PI * 2 - Math.PI / 2; return [x + Math.cos(a) * 10 * s * r * squash, y + Math.sin(a) * 8.6 * s * r / squash] })
-      const M = mask(body)
-      // Hat placement (it pops up for joy, slumps for sad, jitters when nervous).
-      const hx = x + 0.4 * s
-      let hy = y - 6.4 * s, hr = -0.12
-      if (mood === 'joy') { hy -= (3.5 + Math.abs(Math.sin(t * 7)) * 2) * s; hr = Math.sin(t * 7) * 0.2 }
-      if (mood === 'sad') { hy += 2.4 * s; hr = 0.06 }
-      if (mood === 'nervous') { hy -= Math.abs(Math.sin(t * 16)) * 0.6 * s; hr = -0.12 + Math.sin(t * 16) * 0.05 }
-      if (mood === 'wave') hr = -0.16 + Math.sin(t * 2) * 0.03
-      each(M, (xx, yy) => {
-        const dx = (xx - x) / (10 * s), dy = (yy - y) / (8.6 * s), l = -dx * 0.6 - dy * 0.8
-        let c = P.mid
-        if (l > 0.5) c = P.light
-        else if (l > 0.28) c = dith(xx, yy, 0.5) ? P.light : P.mid
-        else if (l < -0.62) c = P.deep
-        else if (l < -0.42) c = dith(xx, yy, 0.5) ? P.dark : P.mid
-        else if (l < -0.3 && dith(xx, yy, 0.25)) c = P.dark
-        // The brim's shadow across the top of the face.
-        if (mood !== 'joy' && yy > hy + 1.2 * s && yy < hy + 4.4 * s && dith(xx, yy, yy < hy + 2.8 * s ? 0.7 : 0.35)) c = P.deep
-        px(xx, yy, col(c))
-      })
-      seg(x + 6.5 * s, y - 3 * s, x + 8.5 * s, y + 1 * s, P.dark, lw)
-      seg(x + 2 * s, y + 7.6 * s, x + 6 * s, y + 5.4 * s, P.deep, lw)
-      seg(x - 7.6 * s, y + 0.5 * s, x - 6.4 * s, y + 4.5 * s, P.light, lw)
-      fillEll(x - 5.6 * s, y - 1 * s, 1.4 * s, 0.8 * s, P.shine, undefined, -0.6)
-      lineM(M, col(P.line))
-
-      // Eyes: small and steady, under the brim.
-      const ey = y - 1.2 * s
-      const blink = mood === 'idle' || mood === 'wave' ? (t + x * 0.01) % 4.2 < 0.12 : false
-      for (const ex of [-3.1, 3.4]) {
-        const ex2 = x + ex * s
-        if (mood === 'joy') { brush([[ex2 - 1.3 * s, ey + 0.5 * s], [ex2, ey - 0.6 * s], [ex2 + 1.3 * s, ey + 0.5 * s]], Math.max(0.5, s * 0.35), ink); continue }
-        if (blink || mood === 'sad') { seg(ex2 - 1.1 * s, ey + (mood === 'sad' ? 0.4 * s : 0), ex2 + 1.1 * s, ey, ink, lw); continue }
-        const big = mood === 'nervous' ? 1.3 : 1
-        fillEll(ex2, ey, 0.85 * s * big, 1.1 * s * big, ink)
-        disc(ex2 - 0.3 * s, ey - 0.45 * s, Math.max(0.5, 0.3 * s), '#fff3c4')
-      }
-
-      // Handlebar mustache: two tapered lobes, tips curling up for joy and drooping when sad.
-      const tip = mood === 'joy' ? -1.6 : mood === 'sad' ? 2.6 : mood === 'nervous' ? 0.6 + Math.sin(t * 16) * 0.3 : 1
-      const lobe = (sg: number): Pt[] => [[x + sg * 0.2 * s, y + 1.6 * s], [x + sg * 2.4 * s, y + 1.5 * s], [x + sg * 4.4 * s, y + 2.2 * s], [x + sg * 5.6 * s, y + (2.6 + tip) * s]]
-      if (mood === 'joy') { fillEll(x, y + 4 * s, 2.6 * s, 1.4 * s, '#5a1a10', ink); rect(x - 2 * s, y + 3 * s, 4 * s, 0.9 * s, '#fff7e6') }
-      for (const sg of [-1, 1]) brush(lobe(sg), 1.35 * s + line, STACHE.line, 0.35 * s + line)
-      for (const sg of [-1, 1]) brush(lobe(sg), 1.35 * s, STACHE.mid, 0.35 * s)
-      for (const sg of [-1, 1]) brush(lobe(sg).map(([a, b]): Pt => [a, b - 0.5 * s]), 0.45 * s, STACHE.lit, 0.12 * s)
-
-      // Cowboy hat: a wide brim, then the crown with a pinch, then the band.
-      const hc = Math.cos(hr), hs = Math.sin(hr)
-      const H2 = (a: number, b: number): Pt => [hx + a * s * hc - b * s * hs, hy + a * s * hs + b * s * hc]
-      const brim = ellM(hx, hy + 0.4 * s, 11.8 * s, 2.5 * s, hr)
-      each(brim, (xx, yy) => { const ly = (-(xx - hx) * hs + (yy - hy - 0.4 * s) * hc) / (2.5 * s); px(xx, yy, col(ly < -0.25 ? HAT.lit : ly > 0.45 ? HAT.dark : HAT.mid)) })
-      lineM(brim, col(HAT.line))
-      const crown = mask([H2(-5.6, 0.2), H2(-5.2, -4.6), H2(-4, -6.6), H2(-1.8, -7.2), H2(0, -6.2), H2(1.8, -7.2), H2(4, -6.6), H2(5.2, -4.6), H2(5.6, 0.2)])
-      each(crown, (xx, yy) => {
-        const lx = ((xx - hx) * hc + (yy - hy) * hs) / s
-        px(xx, yy, col(lx < -3.2 ? HAT.lit : lx > 3.2 ? (dith(xx, yy, 0.6) ? HAT.dark : HAT.mid) : HAT.mid))
-      })
-      lineM(crown, col(HAT.line))
-      brush([H2(0, -6), H2(0.2, -4.4)], Math.max(0.5, 0.3 * s), HAT.dark)
-      poly([H2(-5.5, -1.7), H2(5.5, -1.7), H2(5.6, -0.2), H2(-5.6, -0.2)], HAT.band)
-
-      // Mood extras.
-      if (mood === 'nervous') { const ph = (t * 1.1) % 1; fillEll(x + 9 * s, y - (3 - ph * 5) * s, 0.8 * s, 1.15 * s, '#bff5ea', '#3fb3b0') }
     }
   }
 
