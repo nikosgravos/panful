@@ -1,4 +1,4 @@
-import { useEffect, useReducer, useState } from 'react'
+import { useReducer } from 'react'
 import { TODAY } from './content'
 import { GameRuleError, commitAnswer, isOver, repan, revealNext, startGame, type GameState } from './engine'
 import type { SceneVariant } from './scene/drawScene'
@@ -7,7 +7,6 @@ import { Pan } from './screens/Pan'
 import { Result } from './screens/Result'
 import { Shake } from './screens/Shake'
 import { Title } from './screens/Title'
-import { Toast } from './ui/Toast'
 
 // Screen state machine: title → pan → shake ×N → result → title.
 
@@ -58,26 +57,14 @@ const SCENE_FOR: Record<Screen, SceneVariant> = { title: 'title', pan: 'pan', sh
 
 export default function App() {
   const [{ screen, game }, dispatch] = useReducer(reducer, { screen: 'title', game: startGame(ctx) })
-  const [toast, setToast] = useState<string | null>(null)
-
-  useEffect(() => {
-    if (!toast) return
-    const id = window.setTimeout(() => setToast(null), 1800)
-    return () => window.clearTimeout(id)
-  }, [toast])
 
   return (
     <div className="layout">
       <div className="layout-scene">
         <Scene variant={SCENE_FOR[screen]} outcome={game.status === 'survived' ? 'gold' : 'fool'} />
       </div>
-      <div className="layout-ui">
-        {screen === 'title' && (
-          <>
-            <Title puzzle={ctx.puzzle} onStart={() => dispatch({ type: 'start' })} onSoon={(feature) => setToast(`${feature.toUpperCase()} · COMING SOON`)} />
-            <Toast message={toast} />
-          </>
-        )}
+      <div className="layout-ui" key={screen}>
+        {screen === 'title' && <Title puzzle={ctx.puzzle} onStart={() => dispatch({ type: 'start' })} />}
         {screen === 'pan' && <Pan ctx={ctx} onCommit={(answerId) => dispatch({ type: 'commit', answerId })} />}
         {screen === 'shake' && (
           <Shake

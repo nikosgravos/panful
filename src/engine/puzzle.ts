@@ -1,5 +1,5 @@
 import { evaluateTagTest, isClaimTest } from './filters'
-import type { Answer, FilterCategory, Puzzle } from './types'
+import type { Answer, Puzzle } from './types'
 
 export const FILTER_COUNT = 6
 
@@ -73,13 +73,18 @@ export function fitsFilter(ctx: PuzzleContext, answerId: string, k: number): boo
   return evaluateTagTest(answer, filter.test)
 }
 
+/** Index of the first of the first `count` filters the answer fails, or -1 if it passes them all. */
+export function firstMiss(ctx: PuzzleContext, answerId: string, count: number): number {
+  for (let k = 0; k < count; k++) if (!fitsFilter(ctx, answerId, k)) return k
+  return -1
+}
+
 /** Does the answer pass every one of the first `count` filters? */
 export function fitsFirst(ctx: PuzzleContext, answerId: string, count: number): boolean {
   for (let k = 0; k < count; k++) if (!fitsFilter(ctx, answerId, k)) return false
   return ctx.byId.has(answerId)
 }
 
-const CATEGORIES: readonly FilterCategory[] = ['body', 'where', 'diet', 'letters', 'size', 'claim']
 const OPS = ['==', '!=', '<', '<=', '>', '>=', 'includes', 'notMostPicked']
 
 /**
@@ -93,13 +98,12 @@ export function validatePuzzle(puzzle: Puzzle, pool: readonly Answer[]): string[
   if (ids.size !== pool.length) problems.push('pool has duplicate ids')
   if (puzzle.filters.length !== FILTER_COUNT) problems.push(`expected ${FILTER_COUNT} filters, got ${puzzle.filters.length}`)
   puzzle.filters.forEach((f, k) => {
-    if (!CATEGORIES.includes(f.category)) problems.push(`filter ${k + 1}: unknown category "${f.category}"`)
+    if (!f.label?.trim()) problems.push(`filter ${k + 1}: missing label`)
     if (!OPS.includes(f.test.op)) problems.push(`filter ${k + 1}: unknown op "${f.test.op}"`)
     const last = k === puzzle.filters.length - 1
     const claim = isClaimTest(f.test)
     if (last && !claim) problems.push('the last filter must be the Claim Jumper')
     if (!last && claim) problems.push(`filter ${k + 1}: only the last filter can be the Claim Jumper`)
-    if (claim !== (f.category === 'claim')) problems.push(`filter ${k + 1}: category "claim" must go with the Claim Jumper test`)
     if (!f.hint?.trim()) problems.push(`filter ${k + 1}: missing hint`)
   })
   for (const [id, share] of Object.entries(puzzle.picks)) {

@@ -1,8 +1,8 @@
 # SIEVE
 
-The daily pan. Name one answer to a broad prompt ("Name an animal") before you see any filters. Six hidden filters are then revealed one at a time, and your answer survives every one it fits. Before each shake you see a hint of the next filter (its category, not the exact cutoff) and decide: **hold**, or **re-pan** to any answer that fits every filter revealed so far. Re-pans are unlimited but cost you: survive all six with no re-pans for a **Golden Pan**, 1–2 for a **Silver Pan**, 3 or more for a **Copper Pan**. The sixth filter is always the **Claim Jumper**: it knocks out the most-picked surviving answer. Get knocked out and it's **Fool's Gold**.
+The daily pan. Type one answer to a broad prompt ("Name an animal") before you see any filters. Six hidden filters are then revealed one at a time, and your answer survives every one it fits. Before each shake you see the next filter's label and a hint (not the exact cutoff) and decide: **hold**, or **re-pan** by typing any answer that fits every filter revealed so far. You never see a list of answers; close misspellings are autocorrected and you confirm. Every move is timed, and running out of time holds your answer. Re-pans are unlimited but cost you: survive all six with no re-pans for a **Golden Pan**, 1–2 for a **Silver Pan**, 3 or more for a **Copper Pan**. The sixth filter is always the **Claim Jumper**: it knocks out the most-picked surviving answer. Get knocked out and it's **Fool's Gold**.
 
-On phones the game fills the screen; on wide screens the scene sits in the middle with the slip and filter track on the left and your moves on the right.
+The pixel-art scene fills the whole window. On phones the game is one column; on wide screens the slip and filter track sit left of the pan and your moves sit right of it.
 
 Client-only demo, deployed to GitHub Pages at `https://nikosgravos.github.io/sieve/`.
 
@@ -33,6 +33,6 @@ design/      the approved UI design files and HANDOFF.md brief
 
 ## Adding a puzzle
 
-Add an entry to `src/content/puzzles.json`. A puzzle has six filters; the last must be the Claim Jumper (`{ "op": "notMostPicked" }`). Tag tests look like `{ "tag": "legs", "op": "==", "value": 4 }` (ops: `==`, `!=`, `<`, `<=`, `>`, `>=`, `includes`). Receipts can use `{answer}` and any tag name, e.g. `{letters}`. `picks` is the mock share of players per answer id. Puzzles are validated when the app loads; `src/content/content.test.ts` shows how to pin down a puzzle's expected outcomes.
+Add an entry to `src/content/puzzles.json` (number them from 1). A puzzle has six filters, each with a free-text `label`, the `text` revealed on the slip, a `hint` shown beforehand, a `test` and a `receipt`; the last must be the Claim Jumper (`{ "op": "notMostPicked" }`). Tag tests look like `{ "tag": "legs", "op": "==", "value": 4 }` (ops: `==`, `!=`, `<`, `<=`, `>`, `>=`, `includes`). Receipts can use `{answer}` and any tag name, e.g. `{letters}`. `picks` is the mock share of players per answer id. Puzzles are validated when the app loads; `src/content/content.test.ts` shows how to pin down a puzzle's expected outcomes.
 
 Tags in `src/content/animals.ts` marked `// verify` are borderline calls worth a second look.

@@ -36,6 +36,7 @@ describe('animal pool', () => {
 describe('demo puzzle: Name an animal', () => {
   it('is valid', () => {
     expect(PUZZLES[0].prompt).toBe('Name an animal')
+    expect(PUZZLES[0].number).toBe(1)
     expect(validatePuzzle(ctx.puzzle, ctx.pool)).toEqual([])
   })
 
@@ -45,7 +46,7 @@ describe('demo puzzle: Name an animal', () => {
   })
 
   it('reveals the filters in the order of the brief', () => {
-    expect(ctx.puzzle.filters.map((f) => f.category)).toEqual(['body', 'where', 'diet', 'letters', 'size', 'claim'])
+    expect(ctx.puzzle.filters.map((f) => f.label)).toEqual(['Body', 'Habitat', 'Diet', 'Name', 'Size', 'Claim Jumper'])
   })
 
   it('makes elephant the most-picked answer, overall and among survivors of filters 1–5', () => {

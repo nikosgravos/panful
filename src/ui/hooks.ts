@@ -43,3 +43,6 @@ function subscribeClock(onTick: () => void) {
 export function useNow(): number {
   return useSyncExternalStore(subscribeClock, () => now, () => now)
 }
+
+/** Mouse or trackpad: safe to autofocus inputs without popping up a touch keyboard. */
+export const FINE_POINTER = typeof window !== 'undefined' && window.matchMedia('(pointer: fine)').matches

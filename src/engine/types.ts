@@ -12,8 +12,6 @@ export interface Answer {
   tags: Tags
 }
 
-export type FilterCategory = 'body' | 'where' | 'diet' | 'letters' | 'size' | 'claim'
-
 export type CompareOp = '==' | '!=' | '<' | '<=' | '>' | '>=' | 'includes'
 
 /** A predicate on one tag, e.g. `{ tag: 'legs', op: '==', value: 4 }`. */
@@ -31,11 +29,10 @@ export interface ClaimTest {
 export type FilterTest = TagTest | ClaimTest
 
 export interface Filter {
-  category: FilterCategory
-  /** Shown on the assay slip, e.g. "…has four legs". */
+  /** Free-text name for the filter, e.g. "Diet". Shown before the shake with the hint. */
+  label: string
+  /** Shown on the assay slip once revealed, e.g. "…has four legs". */
   text: string
-  /** Short label for the re-pan picker, e.g. "FOUR LEGS". */
-  short: string
   /** Shown before the shake: what the filter is about, without the exact cutoff. */
   hint: string
   test: FilterTest

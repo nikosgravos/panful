@@ -1,59 +1,49 @@
-import type { FilterCategory } from '../engine'
-import { Icon } from './Icon'
-import { inset, ring } from './pixel'
-
-export type PipState = 'done' | 'next' | 'ahead' | 'out'
-
-export interface Pip {
-  kind: FilterCategory
-  state: PipState
-}
-
-const PIP_STYLE: Record<PipState, { bg: string; fg: string; ring: string }> = {
-  done: { bg: '#f2b325', fg: '#2a1a14', ring: '#3a1a1e' },
-  next: { bg: '#2a1a14', fg: '#ffd34d', ring: '#ffd34d' },
-  ahead: { bg: '#1a0f0b', fg: '#b9a07a', ring: '#5e3a1a' },
-  out: { bg: '#3a1a1e', fg: '#ffb3a6', ring: '#ffb3a6' },
-}
-
-const PIP_WORD: Record<PipState, string> = { done: 'survived', next: 'next', ahead: 'hidden', out: 'knocked out' }
+import { TIER_NAME, tierForRepans } from '../engine'
+import { FONT, inset, label } from './pixel'
+import { TIER_COLOR } from './tiers'
 
 export interface HudProps {
-  gold: number
   total: number
-  pips: readonly Pip[]
-  label: string
+  /** Filters revealed so far. */
+  revealed: number
+  /** Whether the last revealed filter knocked the answer out. */
+  knockedOut: boolean
   repans: number
 }
 
-/** Top bar shared by the Pan and Shake screens: gold count, six filter pips, re-pans used. */
-export function Hud({ gold, total, pips, label, repans }: HudProps) {
-  const pipSummary = pips.map((p, i) => `filter ${i + 1} ${p.kind}: ${PIP_WORD[p.state]}`).join(', ')
+/** Progress through the six filters, and the tier you're on track for. */
+export function Hud({ total, revealed, knockedOut, repans }: HudProps) {
+  const tier = knockedOut ? 'fool' : tierForRepans(repans)
   return (
-    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: 8, margin: '0 -3px 2px' }}>
-      <div style={{ width: 78, display: 'flex', flexDirection: 'column', gap: 2, padding: '6px 8px', boxSizing: 'border-box', background: '#2a1a14', boxShadow: ring(2, '#f2b325') }}>
-        <span style={{ fontSize: 11, letterSpacing: 2, color: '#e8d3a8' }}>GOLD</span>
-        <span style={{ fontSize: 22, fontWeight: 700, color: '#ffd34d' }}>
-          {gold}/{total}
-        </span>
-      </div>
-      <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 6, paddingTop: 4 }}>
-        <div role="img" aria-label={pipSummary} style={{ display: 'flex', gap: 3 }}>
-          {pips.map((p, i) => {
-            const s = PIP_STYLE[p.state]
-            return (
-              <span key={i} style={{ width: 26, height: 26, display: 'flex', alignItems: 'center', justifyContent: 'center', background: s.bg, color: s.fg, boxShadow: inset(2, s.ring) }}>
-                <Icon kind={p.kind} size={14} />
-              </span>
-            )
-          })}
-        </div>
-        <span style={{ padding: '2px 6px', background: '#2a1a14', fontSize: 11, letterSpacing: 1, color: '#fbe8c0' }}>{label}</span>
-      </div>
-      <div style={{ width: 78, display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: 2, padding: '6px 8px', boxSizing: 'border-box', background: '#2a1a14', boxShadow: ring(2, '#2bb3a8') }}>
-        <span style={{ fontSize: 11, letterSpacing: 1, color: '#e8d3a8', whiteSpace: 'nowrap' }}>RE-PANS</span>
-        <span style={{ fontSize: 22, fontWeight: 700, color: '#bff5ea' }}>{repans}</span>
-      </div>
+    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8, padding: '8px 10px', background: '#1a0f0bd9', boxShadow: inset(2, '#5e3a1a') }}>
+      <ol aria-label={`Filter ${Math.max(revealed, 1)} of ${total}`} style={{ display: 'flex', gap: 4, margin: 0, padding: 0, listStyle: 'none' }}>
+        {Array.from({ length: total }, (_, i) => {
+          const done = i < revealed
+          const out = knockedOut && i === revealed - 1
+          const next = i === revealed && !knockedOut
+          return (
+            <li
+              key={i}
+              style={{
+                width: 24,
+                height: 24,
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                fontFamily: FONT.ui,
+                fontSize: 13,
+                fontWeight: 600,
+                background: out ? '#a1301f' : done ? '#f2b325' : '#2a1a14',
+                color: out ? '#fbe8c0' : done ? '#2a1a14' : next ? '#ffd34d' : '#8a7458',
+                boxShadow: inset(2, out ? '#ffb3a6' : done ? '#3a1a1e' : next ? '#ffd34d' : '#5e3a1a'),
+              }}
+            >
+              {i + 1}
+            </li>
+          )
+        })}
+      </ol>
+      <span style={{ ...label(TIER_COLOR[tier], 12), textAlign: 'right' }}>{knockedOut ? 'Knocked out' : TIER_NAME[tier]}</span>
     </div>
   )
 }

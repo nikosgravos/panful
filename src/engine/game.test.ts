@@ -51,7 +51,7 @@ describe('survival', () => {
     expect(s).toMatchObject({ status: 'knocked-out', revealed: 4 })
     const sum = summarize(s, ctx)
     expect(sum).toMatchObject({ tier: 'fool', gold: 3, knockedOutAt: 4 })
-    expect(sum.knockedOutBy?.category).toBe('letters')
+    expect(sum.knockedOutBy?.label).toBe('Name')
   })
 
   it('stops at a knockout: no more reveals', () => {
@@ -160,7 +160,7 @@ describe('Claim Jumper', () => {
     expect(s.log.slice(0, 5).every((e) => e.type === 'reveal' && e.survived)).toBe(true)
     expect(s.status).toBe('knocked-out')
     expect(summarize(s, ctx)).toMatchObject({ tier: 'fool', gold: 5, knockedOutAt: 6 })
-    expect(summarize(s, ctx).knockedOutBy?.category).toBe('claim')
+    expect(summarize(s, ctx).knockedOutBy?.label).toBe('Claim Jumper')
   })
 
   it('lets the other survivors through', () => {

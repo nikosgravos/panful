@@ -1,15 +1,11 @@
 import { useEffect, useRef, useState } from 'react'
-import { TIER_NAME, fillReceipt, isClaimFilter, percent, poolFunnel, shareMarks, shareText, struckGoldShare, summarize, type GameState, type PuzzleContext } from '../engine'
-import { FilterTrack } from '../ui/FilterTrack'
+import { SHARE_EMOJI, TIER_NAME, fillReceipt, isClaimFilter, percent, poolFunnel, shareMarks, shareText, struckGoldShare, summarize, type GameState, type PuzzleContext } from '../engine'
 import { numberWord, untilMidnight } from '../ui/format'
 import { useNow } from '../ui/hooks'
-import { Icon } from '../ui/Icon'
-import { FONT, buttonReset, drop, goldButton, ring, shadow } from '../ui/pixel'
+import { FONT, darkButton, goldButton, label, parchment, walnut } from '../ui/pixel'
 import { shareOrCopy } from '../ui/share'
 import { TIER_COLOR } from '../ui/tiers'
-
-// Ported from design/Result.dc.html: tier (Golden / Silver / Copper Pan or Fool's Gold), pool funnel,
-// claim ticket, share. Renders into the layout's top / gap / bottom slots.
+import { Track } from '../ui/Track'
 
 export interface ResultProps {
   ctx: PuzzleContext
@@ -20,107 +16,82 @@ export interface ResultProps {
 export function Result({ ctx, game, onBack }: ResultProps) {
   const { puzzle } = ctx
   const now = useNow()
-  const [shareLabel, setShareLabel] = useState<'SHARE' | 'COPIED' | 'COPY FAILED'>('SHARE')
+  const [copied, setCopied] = useState<'Copied' | 'Copy failed' | null>(null)
   const sectionRef = useRef<HTMLElement>(null)
 
   useEffect(() => {
     sectionRef.current?.focus({ preventScroll: true })
   }, [])
   useEffect(() => {
-    if (shareLabel === 'SHARE') return
-    const id = window.setTimeout(() => setShareLabel('SHARE'), 2500)
+    if (!copied) return
+    const id = window.setTimeout(() => setCopied(null), 2500)
     return () => window.clearTimeout(id)
-  }, [shareLabel])
+  }, [copied])
 
   const sum = summarize(game, ctx)
   const tier = sum.tier ?? 'fool'
-  const gold = tier !== 'fool' // survived all six, whatever the tier
-  const repans = sum.repans
-  const repansText = (upper: boolean) => {
-    const t = repans === 0 ? 'no re-pans' : `${upper ? repans : numberWord(repans)} re-pan${repans === 1 ? '' : 's'}`
-    return upper ? t.toUpperCase() : t
-  }
+  const survived = tier !== 'fool'
   const total = puzzle.filters.length
   const goldPct = percent(struckGoldShare(ctx))
-  const byClaim = !gold && sum.knockedOutBy !== null && isClaimFilter(sum.knockedOutBy)
-  const survivedBeforeKo = (sum.knockedOutAt ?? 1) - 1
-  const tierColor = TIER_COLOR[tier]
-  const marks = shareMarks(game, ctx)
+  const byClaim = !survived && sum.knockedOutBy !== null && isClaimFilter(sum.knockedOutBy)
+  const repansText = sum.repans === 0 ? 'no re-pans' : `${numberWord(sum.repans)} re-pan${sum.repans === 1 ? '' : 's'}`
 
-  const line = gold
-    ? `SURVIVED ${total} OF ${total} · ${repansText(true)}`
-    : byClaim
-      ? `CLAIM-JUMPED ON SHAKE ${sum.knockedOutAt}`
-      : `KNOCKED OUT ON SHAKE ${sum.knockedOutAt}`
-  const flavor = tier === 'golden' ? `Only ${goldPct}% of panners struck gold today.` : gold ? `Made it through with ${repansText(false)}. Hold your nerve for gold.` : sum.knockedOutBy && sum.answer ? fillReceipt(sum.knockedOutBy.receipt, sum.answer) : ''
-  const rowLabel = gold
-    ? `Survived all ${numberWord(total)} filters with ${repansText(false)}`
-    : survivedBeforeKo === 0
-      ? 'Knocked out by the first filter'
-      : `Survived ${numberWord(survivedBeforeKo)} filter${survivedBeforeKo === 1 ? '' : 's'}, then ${byClaim ? 'claim-jumped' : 'knocked out'}`
-  const ticketLine = gold ? `${TIER_NAME[tier].toUpperCase()} · ${goldPct}% STRUCK GOLD` : `FOOL'S GOLD · BUSTED AT #${sum.knockedOutAt}`
+  const line = survived ? `Survived ${total} of ${total} · ${repansText}` : byClaim ? `Claim-jumped on shake ${sum.knockedOutAt}` : `Knocked out on shake ${sum.knockedOutAt}`
+  const flavor =
+    tier === 'golden'
+      ? `Only ${goldPct}% of panners struck gold today.`
+      : survived
+        ? `Made it through with ${repansText}. Hold your nerve for gold.`
+        : sum.knockedOutBy && sum.answer
+          ? fillReceipt(sum.knockedOutBy.receipt, sum.answer)
+          : ''
+  const marks = shareMarks(game, ctx)
 
   const share = async () => {
     const result = await shareOrCopy(shareText(game, ctx))
-    if (result === 'copied') setShareLabel('COPIED')
-    else if (result === 'failed') setShareLabel('COPY FAILED')
+    if (result === 'copied') setCopied('Copied')
+    else if (result === 'failed') setCopied('Copy failed')
   }
 
   return (
     <>
       <div className="layout-col layout-top">
-      <section
-        ref={sectionRef}
-        tabIndex={-1}
-        aria-label="Your result"
-        style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 8, padding: '16px 16px 18px', textAlign: 'center', background: '#2a1a14', outline: 'none', boxShadow: shadow(ring(3, tierColor), drop()) }}
-      >
-        <span style={{ fontSize: 11, letterSpacing: 2, color: '#e8d3a8' }}>
-          PAN #{puzzle.number} · {puzzle.prompt.toUpperCase()}
-        </span>
-        <h1 style={{ margin: '4px 0 0', fontFamily: FONT.rye, fontWeight: 400, fontSize: 44, lineHeight: 1, color: tierColor, textShadow: '3px 3px 0 #1a0f0b' }}>{TIER_NAME[tier]}</h1>
-        <p style={{ margin: 0, fontFamily: FONT.elite, fontSize: 26, color: '#fbe8c0' }}>“{sum.answer?.name}”</p>
-        <p style={{ margin: 0, fontSize: 13, letterSpacing: 1, color: '#bff5ea' }}>{line}</p>
-        <p style={{ margin: 0, fontFamily: FONT.elite, fontSize: 15, lineHeight: 1.4, color: '#e8d3a8' }}>{flavor}</p>
-        <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 4, marginTop: 4, paddingTop: 10, borderTop: '2px dashed #5e3a1a', alignSelf: 'stretch' }}>
-          <span style={{ fontSize: 11, letterSpacing: 2, color: '#e8d3a8' }}>THE POOL</span>
-          <span style={{ fontSize: 13, color: '#ffd34d' }}>{poolFunnel(ctx).join(' › ')}</span>
-        </div>
-      </section>
-      <FilterTrack ctx={ctx} game={game} className="desktop-only" />
+        <section ref={sectionRef} tabIndex={-1} aria-label="Your result" style={{ ...walnut(TIER_COLOR[tier]), display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 8, padding: '18px 16px', textAlign: 'center', outline: 'none' }}>
+          <span style={label('#e8d3a8')}>
+            Pan #{puzzle.number} · {puzzle.prompt}
+          </span>
+          <h1 style={{ margin: '4px 0 0', fontFamily: FONT.rye, fontWeight: 400, fontSize: 46, lineHeight: 1, color: TIER_COLOR[tier], textShadow: '3px 3px 0 #1a0f0b' }}>{TIER_NAME[tier]}</h1>
+          <p style={{ margin: 0, fontFamily: FONT.elite, fontSize: 26, color: '#fbe8c0' }}>“{sum.answer?.name}”</p>
+          <p style={{ ...label('#bff5ea', 13), margin: 0 }}>{line}</p>
+          <p style={{ margin: 0, fontFamily: FONT.elite, fontSize: 16, lineHeight: 1.4, color: '#e8d3a8' }}>{flavor}</p>
+          <p style={{ ...label('#ffd34d', 13), margin: '4px 0 0', paddingTop: 10, borderTop: '2px dashed #5e3a1a', alignSelf: 'stretch' }}>Pool {poolFunnel(ctx).join(' › ')}</p>
+        </section>
+        <Track ctx={ctx} game={game} />
       </div>
 
       <div className="layout-gap" />
 
       <div className="layout-col layout-bottom">
-        <section aria-label="Claim ticket" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 10, padding: '14px 16px', background: '#f3dfb4', color: '#3a1a1e', boxShadow: shadow(ring(3, '#7a4c22'), drop()) }}>
-          <div style={{ alignSelf: 'stretch', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-            <span style={{ fontSize: 11, letterSpacing: 3, color: '#7a4c22' }}>CLAIM TICKET</span>
-            <span style={{ fontSize: 11, letterSpacing: 1, color: '#7a4c22' }}>NO. {puzzle.number}</span>
-          </div>
-          <p style={{ margin: 0, fontFamily: FONT.elite, fontSize: 16, color: '#3a1a1e' }}>
-            SIEVE #{puzzle.number} · {puzzle.prompt}
+        <section aria-label="Claim ticket" style={{ ...parchment, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 8, padding: '14px 16px' }}>
+          <span style={label('#7a4c22')}>
+            Claim ticket · SIEVE #{puzzle.number}
+          </span>
+          <p aria-label={line} style={{ margin: 0, fontSize: 26, letterSpacing: 2, lineHeight: 1.2, textAlign: 'center' }}>
+            {marks.map((m) => SHARE_EMOJI[m]).join('')}
           </p>
-          <div role="img" aria-label={rowLabel} style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: 6, color: '#2bb3a8' }}>
-            {marks.map((m, i) => (
-              <Icon key={i} kind={m} size={marks.length > 8 ? 22 : 28} />
-            ))}
-          </div>
-          <p style={{ margin: 0, fontSize: 12, letterSpacing: 1, color: '#3a1a1e' }}>{ticketLine}</p>
+          <span style={label('#3a1a1e')}>
+            {TIER_NAME[tier]} · {goldPct}% struck gold
+          </span>
         </section>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: 14 }}>
-          <button type="button" onClick={share} aria-live="polite" style={{ ...goldButton, fontSize: 14 }}>
-            {shareLabel}
+          <button type="button" onClick={share} aria-live="polite" style={goldButton}>
+            {copied ?? 'Share'}
           </button>
-          <button
-            type="button"
-            onClick={onBack}
-            style={{ ...buttonReset, height: 52, display: 'flex', alignItems: 'center', justifyContent: 'center', background: '#1a0f0b', color: '#fbe8c0', fontSize: 13, letterSpacing: 1, boxShadow: ring(3, '#e8d3a8') }}
-          >
-            BACK TO CAMP
+          <button type="button" onClick={onBack} style={darkButton}>
+            Back to camp
           </button>
         </div>
-        <p style={{ margin: 0, alignSelf: 'center', padding: '2px 8px', background: '#0a2a2f', fontSize: 11, letterSpacing: 1, color: '#bff5ea' }}>NEXT PAN IN {untilMidnight(now)}</p>
+        <p style={{ ...label('#bff5ea'), margin: 0, alignSelf: 'center', padding: '3px 8px', background: '#0a2a2fcc' }}>Next pan in {untilMidnight(now)}</p>
       </div>
     </>
   )

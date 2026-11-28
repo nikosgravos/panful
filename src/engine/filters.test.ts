@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { countLetters, makeAnswer, resolveAnswer, suggestAnswers } from './answers'
+import { countLetters, makeAnswer, matchTyped, resolveAnswer } from './answers'
 import { evaluateTagTest, fillReceipt } from './filters'
 import { ZOO } from './testFixture'
 
@@ -54,15 +54,6 @@ describe('answers', () => {
     expect(resolveAnswer(ZOO, 'unicorn')).toBeNull()
     expect(resolveAnswer(ZOO, '   ')).toBeNull()
   })
-
-  it('suggests prefix matches, and nothing once the input is exact', () => {
-    expect(suggestAnswers(ZOO, 'gi').map((a) => a.name)).toEqual(['Giraffe'])
-    expect(suggestAnswers(ZOO, 'giraffe')).toEqual([])
-    expect(suggestAnswers(ZOO, '')).toEqual([])
-    expect(suggestAnswers(ZOO, 'hip').map((a) => a.name)).toEqual(['Hippopotamus'])
-    expect(suggestAnswers(ZOO, 'gn').map((a) => a.name)).toEqual(['Wildebeest'])
-    expect(suggestAnswers(ZOO, 'o', 1)).toHaveLength(1)
-  })
 })
 
 describe('fillReceipt', () => {
@@ -70,5 +61,36 @@ describe('fillReceipt', () => {
     expect(fillReceipt('“{answer}” has only {letters} letters.', okapi)).toBe('“Okapi” has only 5 letters.')
     expect(fillReceipt('{answer} lives in {regions}.', okapi)).toBe('Okapi lives in africa.')
     expect(fillReceipt('Keeps {unknown} as is.', okapi)).toBe('Keeps {unknown} as is.')
+  })
+})
+
+describe('matchTyped (autocorrect)', () => {
+  it('matches exact names and aliases as exact', () => {
+    expect(matchTyped(ZOO, 'Giraffe')).toEqual({ answer: ZOO[2], exact: true })
+    expect(matchTyped(ZOO, 'hippo')?.exact).toBe(true)
+  })
+
+  it('corrects typos and swapped letters', () => {
+    expect(matchTyped(ZOO, 'girafe')?.answer.id).toBe('giraffe')
+    expect(matchTyped(ZOO, 'giarffe')?.answer.id).toBe('giraffe')
+    expect(matchTyped(ZOO, 'elefant')?.answer.id).toBe('elephant')
+    expect(matchTyped(ZOO, 'hipopotamus')).toMatchObject({ exact: false, answer: { id: 'hippopotamus' } })
+  })
+
+  it('completes the start of a single name', () => {
+    expect(matchTyped(ZOO, 'eleph')?.answer.id).toBe('elephant')
+    expect(matchTyped(ZOO, 'wilde')?.answer.id).toBe('wildebeest')
+  })
+
+  it('gives up on anything not close to the pool', () => {
+    expect(matchTyped(ZOO, 'unicorn')).toBeNull()
+    expect(matchTyped(ZOO, 'xq')).toBeNull()
+    expect(matchTyped(ZOO, 'cat')).toBeNull()
+  })
+
+  it('breaks ties with the preference', () => {
+    // "tigon" is 2 typos from both Tiger and Lion.
+    expect(matchTyped(ZOO, 'tigon', (a) => a.id === 'tiger')?.answer.id).toBe('tiger')
+    expect(matchTyped(ZOO, 'tigon', (a) => a.id === 'lion')?.answer.id).toBe('lion')
   })
 })

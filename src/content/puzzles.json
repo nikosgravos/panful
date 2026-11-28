@@ -1,14 +1,13 @@
 [
   {
-    "id": "pan-142",
-    "number": 142,
+    "id": "pan-1",
+    "number": 1,
     "prompt": "Name an animal",
     "poolId": "animals",
     "filters": [
       {
-        "category": "body",
+        "label": "Body",
         "text": "…has four legs",
-        "short": "FOUR LEGS",
         "hint": "Something about its body",
         "test": {
           "tag": "legs",
@@ -18,9 +17,8 @@
         "receipt": "{answer} doesn't walk on four legs."
       },
       {
-        "category": "where",
+        "label": "Habitat",
         "text": "…found in the wild in Africa",
-        "short": "AFRICA",
         "hint": "Something about where it lives",
         "test": {
           "tag": "regions",
@@ -30,9 +28,8 @@
         "receipt": "{answer} isn't found in the wild in Africa."
       },
       {
-        "category": "diet",
+        "label": "Diet",
         "text": "…doesn't eat meat",
-        "short": "NO MEAT",
         "hint": "Something about what it eats",
         "test": {
           "tag": "diet",
@@ -42,9 +39,8 @@
         "receipt": "{answer} eats meat. Only plant-eaters stay in the pan."
       },
       {
-        "category": "letters",
+        "label": "Name",
         "text": "…has a name with 7+ letters",
-        "short": "7+ LETTERS",
         "hint": "Something about its name",
         "test": {
           "tag": "letters",
@@ -54,9 +50,8 @@
         "receipt": "“{answer}” has only {letters} letters."
       },
       {
-        "category": "size",
+        "label": "Size",
         "text": "…is heavier than a grand piano (~500 kg)",
-        "short": "OVER 500 KG",
         "hint": "Something about how heavy it is",
         "test": {
           "tag": "massKg",
@@ -66,9 +61,8 @@
         "receipt": "{answer} is lighter than a grand piano."
       },
       {
-        "category": "claim",
+        "label": "Claim Jumper",
         "text": "…is not the most-picked surviving answer today",
-        "short": "NOT TOP PICK",
         "hint": "The Claim Jumper takes the most-picked answer still in the pan",
         "test": {
           "op": "notMostPicked"

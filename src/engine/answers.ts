@@ -46,14 +46,53 @@ export function resolveAnswer(pool: readonly Answer[], text: string): Answer | n
   return null
 }
 
+/** Edit distance with adjacent swaps ("giarffe" → "giraffe" is 1). */
+export function typoDistance(a: string, b: string): number {
+  const d: number[][] = Array.from({ length: a.length + 1 }, (_, i) => [i, ...Array<number>(b.length).fill(0)])
+  for (let j = 1; j <= b.length; j++) d[0][j] = j
+  for (let i = 1; i <= a.length; i++) {
+    for (let j = 1; j <= b.length; j++) {
+      const cost = a[i - 1] === b[j - 1] ? 0 : 1
+      d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + cost)
+      if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) d[i][j] = Math.min(d[i][j], d[i - 2][j - 2] + 1)
+    }
+  }
+  return d[a.length][b.length]
+}
+
+/** How many typos a word of this length may contain and still be autocorrected. */
+const allowedTypos = (len: number) => (len <= 4 ? 1 : len <= 8 ? 2 : 3)
+
+export interface TypedMatch {
+  answer: Answer
+  /** `false` when the input was autocorrected (a typo, or the start of a single name). */
+  exact: boolean
+}
+
 /**
- * Autocomplete chips: answers whose name (or, after those, an alias) starts with the input.
- * Empty when the input is blank or already names a pool answer, as in the design.
+ * Matches what the player typed to a pool answer: exactly, else by a unique prefix
+ * ("eleph" → Elephant), else by the closest spelling within a few typos ("girafe" → Giraffe).
+ * `prefer` breaks ties between equally close answers (e.g. ones that fit the filters so far).
  */
-export function suggestAnswers(pool: readonly Answer[], text: string, limit = 4): Answer[] {
+export function matchTyped(pool: readonly Answer[], text: string, prefer?: (a: Answer) => boolean): TypedMatch | null {
+  const exact = resolveAnswer(pool, text)
+  if (exact) return { answer: exact, exact: true }
   const q = normalize(text)
-  if (!q || resolveAnswer(pool, text)) return []
-  const byName = pool.filter((a) => normalize(a.name).startsWith(q))
-  const byAlias = pool.filter((a) => !byName.includes(a) && a.aliases.some((al) => normalize(al).startsWith(q)))
-  return [...byName, ...byAlias].slice(0, limit)
+  if (q.length < 3) return null
+
+  const prefixed = pool.filter((a) => keysOf(a).some((k) => k.startsWith(q)))
+  if (prefixed.length === 1) return { answer: prefixed[0], exact: false }
+
+  let best: Answer | null = null
+  let bestScore = Infinity
+  for (const a of pool) {
+    const d = Math.min(...keysOf(a).map((k) => typoDistance(q, k)))
+    if (d > allowedTypos(q.length)) continue
+    const score = d * 2 + (prefer && !prefer(a) ? 1 : 0)
+    if (score < bestScore) {
+      best = a
+      bestScore = score
+    }
+  }
+  return best ? { answer: best, exact: false } : null
 }
