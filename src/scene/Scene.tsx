@@ -6,9 +6,9 @@ import { createSceneRenderer, sceneLabel, type SceneOutcome, type SceneRenderer,
 const FPS = 30
 const FPS_REDUCED = 15
 /** Target art height in pixels: every screen shows the scene at about this resolution. */
-const ART_HEIGHT = 220
+const ART_HEIGHT = 440
 /** Whole screen pixels per art pixel, so every art pixel is the same crisp block. */
-const pixelSize = (h: number) => Math.max(2, Math.round(h / ART_HEIGHT))
+const pixelSize = (h: number) => Math.max(1, Math.round(h / ART_HEIGHT))
 
 export interface SceneProps {
   variant?: SceneVariant
