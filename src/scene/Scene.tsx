@@ -9,7 +9,7 @@ export interface SceneProps {
   outcome?: SceneOutcome
 }
 
-/** The animated pixel-art background. Fills a 390×844 artboard. */
+/** The animated pixel-art background. Fills its parent (a 130:281 portrait box). */
 export function Scene({ variant = 'title', outcome = 'gold' }: SceneProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const rendererRef = useRef<SceneRenderer | null>(null)
@@ -40,8 +40,8 @@ export function Scene({ variant = 'title', outcome = 'gold' }: SceneProps) {
   }, [variant, outcome, reducedMotion])
 
   return (
-    <div role="img" aria-label={sceneLabel(variant)} style={{ position: 'relative', width: 390, height: 844, overflow: 'hidden', background: '#0d5460' }}>
-      <canvas ref={canvasRef} width={SCENE_W} height={SCENE_H} style={{ display: 'block', width: 390, height: 844, imageRendering: 'pixelated' }} />
+    <div role="img" aria-label={sceneLabel(variant)} style={{ position: 'relative', width: '100%', height: '100%', overflow: 'hidden', background: '#0d5460' }}>
+      <canvas ref={canvasRef} width={SCENE_W} height={SCENE_H} style={{ display: 'block', width: '100%', height: '100%', imageRendering: 'pixelated' }} />
     </div>
   )
 }

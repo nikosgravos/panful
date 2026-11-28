@@ -56,7 +56,7 @@ describe('demo puzzle: Name an animal', () => {
 
   it('leaves giraffe, rhinoceros and hippopotamus as the Golden Pan answers', () => {
     expect([...ctx.survivors[6]].sort()).toEqual(['giraffe', 'hippopotamus', 'rhinoceros'])
-    for (const id of ['giraffe', 'rhinoceros', 'hippopotamus']) expect(playHolding(id).status).toBe('golden')
+    for (const id of ['giraffe', 'rhinoceros', 'hippopotamus']) expect(playHolding(id).status).toBe('survived')
   })
 
   it('claim-jumps elephant on shake 6', () => {

@@ -1,6 +1,8 @@
 # SIEVE
 
-The daily pan. Name one answer to a broad prompt ("Name an animal") before you see any filters. Six hidden filters are then revealed one at a time, and your answer survives every one it fits. Once per game you can **re-pan** between shakes to a new answer that fits every filter revealed so far. The sixth filter is always the **Claim Jumper**: it knocks out the most-picked surviving answer. Survive all six for a **Golden Pan**; get knocked out and it's **Fool's Gold**.
+The daily pan. Name one answer to a broad prompt ("Name an animal") before you see any filters. Six hidden filters are then revealed one at a time, and your answer survives every one it fits. Before each shake you see a hint of the next filter (its category, not the exact cutoff) and decide: **hold**, or **re-pan** to any answer that fits every filter revealed so far. Re-pans are unlimited but cost you: survive all six with no re-pans for a **Golden Pan**, 1–2 for a **Silver Pan**, 3 or more for a **Copper Pan**. The sixth filter is always the **Claim Jumper**: it knocks out the most-picked surviving answer. Get knocked out and it's **Fool's Gold**.
+
+On phones the game fills the screen; on wide screens the scene sits in the middle with the slip and filter track on the left and your moves on the right.
 
 Client-only demo, deployed to GitHub Pages at `https://nikosgravos.github.io/sieve/`.
 

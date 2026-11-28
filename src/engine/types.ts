@@ -36,6 +36,8 @@ export interface Filter {
   text: string
   /** Short label for the re-pan picker, e.g. "FOUR LEGS". */
   short: string
+  /** Shown before the shake: what the filter is about, without the exact cutoff. */
+  hint: string
   test: FilterTest
   /** One line explaining a knockout. `{answer}` is the answer's name; `{tag}` is that tag's value. */
   receipt: string
@@ -54,7 +56,8 @@ export interface Puzzle {
   picks: Readonly<Record<string, number>>
 }
 
-export type GameStatus = 'commit' | 'panning' | 'knocked-out' | 'golden'
+/** `survived` = through all six filters; the tier then depends on re-pans used. */
+export type GameStatus = 'commit' | 'panning' | 'knocked-out' | 'survived'
 
 export type GameEvent =
   | { type: 'reveal'; filterIndex: number; answerId: string; survived: boolean }
@@ -67,6 +70,7 @@ export interface GameState {
   answerId: string | null
   /** How many filters have been revealed (0–6). */
   revealed: number
-  repansLeft: number
+  /** Re-pans used so far. Unlimited, but each one lowers the final tier. */
+  repans: number
   log: readonly GameEvent[]
 }

@@ -7,7 +7,6 @@ import { Pan } from './screens/Pan'
 import { Result } from './screens/Result'
 import { Shake } from './screens/Shake'
 import { Title } from './screens/Title'
-import { Stage } from './ui/Stage'
 import { Toast } from './ui/Toast'
 
 // Screen state machine: title → pan → shake ×N → result → title.
@@ -68,29 +67,30 @@ export default function App() {
   }, [toast])
 
   return (
-    <Stage>
-      <div style={{ position: 'absolute', inset: 0 }}>
-        <Scene variant={SCENE_FOR[screen]} outcome={game.status === 'golden' ? 'gold' : 'fool'} />
+    <div className="layout">
+      <div className="layout-scene">
+        <Scene variant={SCENE_FOR[screen]} outcome={game.status === 'survived' ? 'gold' : 'fool'} />
       </div>
-
-      {screen === 'title' && (
-        <>
-          <Title puzzle={ctx.puzzle} onStart={() => dispatch({ type: 'start' })} onSoon={(feature) => setToast(`${feature.toUpperCase()} · COMING SOON`)} />
-          <Toast message={toast} />
-        </>
-      )}
-      {screen === 'pan' && <Pan ctx={ctx} onCommit={(answerId) => dispatch({ type: 'commit', answerId })} />}
-      {screen === 'shake' && (
-        <Shake
-          key={game.revealed}
-          ctx={ctx}
-          game={game}
-          onHold={() => dispatch({ type: 'hold', at: game.revealed })}
-          onRepan={(answerId) => dispatch({ type: 'repan', at: game.revealed, answerId })}
-          onFinish={() => dispatch({ type: 'finish' })}
-        />
-      )}
-      {screen === 'result' && <Result ctx={ctx} game={game} onBack={() => dispatch({ type: 'camp' })} />}
-    </Stage>
+      <div className="layout-ui">
+        {screen === 'title' && (
+          <>
+            <Title puzzle={ctx.puzzle} onStart={() => dispatch({ type: 'start' })} onSoon={(feature) => setToast(`${feature.toUpperCase()} · COMING SOON`)} />
+            <Toast message={toast} />
+          </>
+        )}
+        {screen === 'pan' && <Pan ctx={ctx} onCommit={(answerId) => dispatch({ type: 'commit', answerId })} />}
+        {screen === 'shake' && (
+          <Shake
+            key={game.revealed}
+            ctx={ctx}
+            game={game}
+            onHold={() => dispatch({ type: 'hold', at: game.revealed })}
+            onRepan={(answerId) => dispatch({ type: 'repan', at: game.revealed, answerId })}
+            onFinish={() => dispatch({ type: 'finish' })}
+          />
+        )}
+        {screen === 'result' && <Result ctx={ctx} game={game} onBack={() => dispatch({ type: 'camp' })} />}
+      </div>
+    </div>
   )
 }

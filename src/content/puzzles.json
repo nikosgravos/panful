@@ -9,42 +9,70 @@
         "category": "body",
         "text": "…has four legs",
         "short": "FOUR LEGS",
-        "test": { "tag": "legs", "op": "==", "value": 4 },
+        "hint": "Something about its body",
+        "test": {
+          "tag": "legs",
+          "op": "==",
+          "value": 4
+        },
         "receipt": "{answer} doesn't walk on four legs."
       },
       {
         "category": "where",
         "text": "…found in the wild in Africa",
         "short": "AFRICA",
-        "test": { "tag": "regions", "op": "includes", "value": "africa" },
+        "hint": "Something about where it lives",
+        "test": {
+          "tag": "regions",
+          "op": "includes",
+          "value": "africa"
+        },
         "receipt": "{answer} isn't found in the wild in Africa."
       },
       {
         "category": "diet",
         "text": "…doesn't eat meat",
         "short": "NO MEAT",
-        "test": { "tag": "diet", "op": "==", "value": "herbivore" },
+        "hint": "Something about what it eats",
+        "test": {
+          "tag": "diet",
+          "op": "==",
+          "value": "herbivore"
+        },
         "receipt": "{answer} eats meat. Only plant-eaters stay in the pan."
       },
       {
         "category": "letters",
         "text": "…has a name with 7+ letters",
         "short": "7+ LETTERS",
-        "test": { "tag": "letters", "op": ">=", "value": 7 },
+        "hint": "Something about its name",
+        "test": {
+          "tag": "letters",
+          "op": ">=",
+          "value": 7
+        },
         "receipt": "“{answer}” has only {letters} letters."
       },
       {
         "category": "size",
         "text": "…is heavier than a grand piano (~500 kg)",
         "short": "OVER 500 KG",
-        "test": { "tag": "massKg", "op": ">", "value": 500 },
+        "hint": "Something about how heavy it is",
+        "test": {
+          "tag": "massKg",
+          "op": ">",
+          "value": 500
+        },
         "receipt": "{answer} is lighter than a grand piano."
       },
       {
         "category": "claim",
         "text": "…is not the most-picked surviving answer today",
         "short": "NOT TOP PICK",
-        "test": { "op": "notMostPicked" },
+        "hint": "The Claim Jumper takes the most-picked answer still in the pan",
+        "test": {
+          "op": "notMostPicked"
+        },
         "receipt": "It survived five filters. Then everyone else picked it too."
       }
     ],

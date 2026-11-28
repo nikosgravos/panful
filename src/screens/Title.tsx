@@ -1,11 +1,11 @@
 import { useState } from 'react'
-import { REPANS_PER_GAME, type Puzzle } from '../engine'
+import type { Puzzle } from '../engine'
 import { formatPanDate } from '../ui/format'
 import { useNow } from '../ui/hooks'
 import { Icon, type IconKind } from '../ui/Icon'
 import { FONT, buttonReset, drop, key, ring, shadow } from '../ui/pixel'
 
-// Ported from design/Main.dc.html.
+// Ported from design/Main.dc.html. Renders into the layout's top / gap / bottom slots.
 
 export interface TitleProps {
   puzzle: Puzzle
@@ -41,19 +41,20 @@ const smallButton = {
 export function Title({ puzzle, onStart, onSoon }: TitleProps) {
   const [howOpen, setHowOpen] = useState(false)
   const now = useNow()
+  const filters = puzzle.filters.length
 
   return (
-    <div style={{ position: 'absolute', inset: 0 }}>
-      <div style={{ position: 'absolute', top: 16, left: 16, right: 16, display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
+    <>
+      <div className="corner" style={{ left: 16 }}>
         <SquareButton label="Menu" kind="menu" onClick={() => onSoon('Menu')} />
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-          <SquareButton label="Sound" kind="sound" onClick={() => onSoon('Sound')} />
-          <SquareButton label="Settings" kind="gear" onClick={() => onSoon('Settings')} />
-          <SquareButton label="Your stats" kind="stats" onClick={() => onSoon('Stats')} />
-        </div>
+      </div>
+      <div className="corner" style={{ right: 16, display: 'flex', flexDirection: 'column', gap: 10 }}>
+        <SquareButton label="Sound" kind="sound" onClick={() => onSoon('Sound')} />
+        <SquareButton label="Settings" kind="gear" onClick={() => onSoon('Settings')} />
+        <SquareButton label="Your stats" kind="stats" onClick={() => onSoon('Stats')} />
       </div>
 
-      <div style={{ position: 'absolute', top: 74, left: 0, right: 0, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 16 }}>
+      <div className="layout-col layout-top title-top">
         <h1
           style={{
             margin: 0,
@@ -70,12 +71,11 @@ export function Title({ puzzle, onStart, onSoon }: TitleProps) {
         </h1>
         <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 6, padding: '8px 16px', background: '#2a1a14', boxShadow: shadow(ring(3, '#f2b325'), drop('#1a0f0b', 7)) }}>
           <p style={{ margin: 0, fontSize: 14, letterSpacing: 6, color: '#ffd34d' }}>THE DAILY PAN</p>
-          <p style={{ margin: 0, fontSize: 11, letterSpacing: 1, color: '#fbe8c0' }}>
-            1 answer · {puzzle.filters.length} hidden filters · {REPANS_PER_GAME} re-pan
-          </p>
+          <p style={{ margin: 0, fontSize: 11, letterSpacing: 1, color: '#fbe8c0' }}>1 answer · {filters} filters · re-pan anytime</p>
         </div>
         <button
           type="button"
+          className="mobile-only"
           onClick={() => setHowOpen(!howOpen)}
           aria-expanded={howOpen}
           aria-controls="how-to-pan"
@@ -83,22 +83,21 @@ export function Title({ puzzle, onStart, onSoon }: TitleProps) {
         >
           {howOpen ? 'CLOSE' : 'HOW TO PLAY'}
         </button>
-      </div>
-
-      {howOpen && (
-        <div id="how-to-pan" style={{ position: 'absolute', top: 316, left: 24, right: 24, zIndex: 3, padding: '16px 18px', background: '#f3dfb4', color: '#3a1a1e', boxShadow: shadow(ring(3, '#7a4c22'), drop()) }}>
+        <div id="how-to-pan" className="how-panel" data-open={howOpen} style={{ padding: '16px 18px', background: '#f3dfb4', color: '#3a1a1e', boxShadow: shadow(ring(3, '#7a4c22'), drop()) }}>
           <p style={{ margin: '0 0 10px', fontSize: 12, letterSpacing: 3, color: '#7a4c22' }}>HOW TO PAN</p>
           <ol style={{ margin: 0, paddingLeft: 20, display: 'flex', flexDirection: 'column', gap: 6, fontFamily: FONT.elite, fontSize: 15, lineHeight: 1.4 }}>
             <li>Name one thing. You lock it in before you see a single filter.</li>
             <li>Six filters shake the pan. Your answer survives every one it fits.</li>
-            <li>Once per pan, re-pan to a new answer that fits every filter so far.</li>
+            <li>Before each shake you get a hint of what's coming. Hold, or re-pan to any answer that fits every filter so far.</li>
+            <li>Re-pans are unlimited, but they cost you: none for a Golden Pan, 1–2 for Silver, 3+ for Copper.</li>
             <li>The last shake is the Claim Jumper. It takes the most-picked survivor.</li>
-            <li>Survive all six for a Golden Pan.</li>
           </ol>
         </div>
-      )}
+      </div>
 
-      <div style={{ position: 'absolute', top: 552, left: 24, right: 24, display: 'flex', flexDirection: 'column', gap: 16 }}>
+      <div className="layout-gap" />
+
+      <div className="layout-col layout-bottom" style={{ paddingTop: 14 }}>
         <button
           type="button"
           onClick={() => onSoon('Gold Rush Party')}
@@ -134,8 +133,8 @@ export function Title({ puzzle, onStart, onSoon }: TitleProps) {
           START PANNING
         </button>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: 11, letterSpacing: 1, color: '#bff5ea' }}>
-          <span>PAN #{puzzle.number}</span>
-          <span>{formatPanDate(now)}</span>
+          <span style={{ padding: '2px 4px', background: '#0a2a2f' }}>PAN #{puzzle.number}</span>
+          <span style={{ padding: '2px 4px', background: '#0a2a2f' }}>{formatPanDate(now)}</span>
         </div>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, minmax(0, 1fr))', gap: 12 }}>
           <button type="button" style={smallButton} onClick={() => onSoon('Archive')}>
@@ -149,6 +148,6 @@ export function Title({ puzzle, onStart, onSoon }: TitleProps) {
           </button>
         </div>
       </div>
-    </div>
+    </>
   )
 }

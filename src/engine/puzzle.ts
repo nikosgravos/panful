@@ -2,7 +2,6 @@ import { evaluateTagTest, isClaimTest } from './filters'
 import type { Answer, FilterCategory, Puzzle } from './types'
 
 export const FILTER_COUNT = 6
-export const REPANS_PER_GAME = 1
 
 /**
  * A puzzle bound to its answer pool, with survivors precomputed.
@@ -101,6 +100,7 @@ export function validatePuzzle(puzzle: Puzzle, pool: readonly Answer[]): string[
     if (last && !claim) problems.push('the last filter must be the Claim Jumper')
     if (!last && claim) problems.push(`filter ${k + 1}: only the last filter can be the Claim Jumper`)
     if (claim !== (f.category === 'claim')) problems.push(`filter ${k + 1}: category "claim" must go with the Claim Jumper test`)
+    if (!f.hint?.trim()) problems.push(`filter ${k + 1}: missing hint`)
   })
   for (const [id, share] of Object.entries(puzzle.picks)) {
     if (!ids.has(id)) problems.push(`picks: "${id}" is not in the pool`)

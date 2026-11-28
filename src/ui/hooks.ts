@@ -43,27 +43,3 @@ function subscribeClock(onTick: () => void) {
 export function useNow(): number {
   return useSyncExternalStore(subscribeClock, () => now, () => now)
 }
-
-// The design is a 390×844 phone artboard.
-export const ARTBOARD_W = 390
-export const ARTBOARD_H = 844
-
-/**
- * Scale for the phone column: the largest whole number that fits the window,
- * or a fractional fit when even 1× doesn't (small phones, short windows).
- */
-function computeScale(): number {
-  const fit = Math.min(window.innerWidth / ARTBOARD_W, window.innerHeight / ARTBOARD_H)
-  return fit >= 1 ? Math.floor(fit) : fit
-}
-
-export function useArtboardScale(): number {
-  return useSyncExternalStore(
-    (onChange) => {
-      window.addEventListener('resize', onChange)
-      return () => window.removeEventListener('resize', onChange)
-    },
-    computeScale,
-    () => 1,
-  )
-}

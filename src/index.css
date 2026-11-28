@@ -41,15 +41,202 @@ input:focus-visible {
   outline-offset: 0;
 }
 
-/* The phone column, centered in the window (see Stage.tsx). */
-.stage {
+/* ---------------------------------------------------------------------------
+   Responsive game layout (see App.tsx).
+
+   Phone (default): the scene covers the screen behind one column. The top slot
+   sits at the top, the bottom slot at the bottom, and the pan shows in between.
+   Wide screens: the scene is a centered portrait stage, with the top slot in a
+   panel on its left and the bottom slot in a panel on its right.
+   --------------------------------------------------------------------------- */
+
+.layout {
+  /* Scene box: covers the viewport, anchored to the bottom so the pan stays in view. */
+  --scene-w: max(100vw, calc(100dvh * 130 / 281));
+  --scene-h: calc(var(--scene-w) * 281 / 130);
   position: fixed;
   inset: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
   overflow: hidden;
-  background: #1a0f0b;
+  background: #0d5460;
+  font-family: 'Silkscreen', monospace;
+  color: #fbe8c0;
+}
+
+.layout-scene {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: var(--scene-w);
+  height: var(--scene-h);
+  transform: translateX(-50%);
+}
+
+.layout-ui {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+  overflow-y: auto;
+  padding: max(14px, env(safe-area-inset-top)) 16px max(20px, env(safe-area-inset-bottom));
+}
+
+.layout-col {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 400px;
+  margin: 0 auto;
+  padding: 0 3px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.layout-gap {
+  flex: 1 0 24px;
+}
+
+/* "YOUR NUGGET" tag: sits just above the pan, wherever the scene puts it. */
+.nugget {
+  position: absolute;
+  left: 50%;
+  top: calc(100% - var(--scene-h) * 0.505);
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  pointer-events: none;
+}
+
+.desktop-only {
+  display: none !important;
+}
+
+/* Title: the How to pan card floats over the scene on phones. */
+.how-panel {
+  position: absolute;
+  top: 316px;
+  left: 50%;
+  z-index: 3;
+  width: min(342px, calc(100% - 48px));
+  box-sizing: border-box;
+  transform: translateX(-50%);
+}
+
+.how-panel[data-open='false'] {
+  display: none;
+}
+
+.title-top {
+  padding-top: 60px;
+  align-items: center;
+}
+
+/* Corner buttons on the title screen. */
+.corner {
+  position: absolute;
+  top: max(16px, env(safe-area-inset-top));
+  z-index: 2;
+}
+
+.toast {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 58%;
+  z-index: 5;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+}
+
+@media (min-width: 1100px) and (min-height: 600px) {
+  .layout {
+    --stage-h: min(calc(100dvh - 48px), 900px);
+    --stage-w: calc(var(--stage-h) * 130 / 281);
+    --scene-h: var(--stage-h);
+    background: #1a0f0b;
+  }
+
+  .layout-scene {
+    top: 50%;
+    bottom: auto;
+    width: var(--stage-w);
+    height: var(--stage-h);
+    transform: translate(-50%, -50%);
+    box-shadow: 0 -4px 0 #3a1a1e, 0 4px 0 #3a1a1e, -4px 0 0 #3a1a1e, 4px 0 0 #3a1a1e, 0 12px 0 -4px #000;
+  }
+
+  .layout-ui {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) var(--stage-w) minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr);
+    align-items: center;
+    column-gap: 48px;
+    padding: 24px;
+    overflow: hidden;
+  }
+
+  .layout-col {
+    max-height: 100%;
+    margin: 0;
+    padding: 6px 6px 14px;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: #7a4c22 #1a0f0b;
+  }
+
+  .layout-top {
+    grid-column: 1;
+    grid-row: 1;
+    justify-self: end;
+  }
+
+  .layout-gap {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .layout-bottom {
+    grid-column: 3;
+    grid-row: 1;
+    justify-self: start;
+  }
+
+  .nugget {
+    top: calc(50% - var(--stage-h) * 0.005);
+  }
+
+  .desktop-only {
+    display: flex !important;
+  }
+
+  .mobile-only {
+    display: none !important;
+  }
+
+  .how-panel,
+  .how-panel[data-open='false'] {
+    display: block;
+    position: static;
+    width: auto;
+    transform: none;
+  }
+
+  .title-top {
+    padding-top: 0;
+  }
+
+  .corner {
+    top: 24px;
+  }
+
+  .toast {
+    top: auto;
+    bottom: 40px;
+  }
 }
 
 /* The assay stamp lands on each reveal. */

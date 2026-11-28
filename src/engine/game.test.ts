@@ -9,6 +9,7 @@ import {
   revealNext,
   startGame,
   summarize,
+  tierForRepans,
 } from './game'
 import { zooContext } from './testFixture'
 import type { GameState } from './types'
@@ -24,7 +25,7 @@ const reveal = (s: GameState, times: number) => {
 describe('survival', () => {
   it('starts in the commit phase with one re-pan', () => {
     const s = startGame(ctx)
-    expect(s).toMatchObject({ status: 'commit', answerId: null, revealed: 0, repansLeft: 1, log: [] })
+    expect(s).toMatchObject({ status: 'commit', answerId: null, revealed: 0, repans: 0, log: [] })
   })
 
   it('only commits pool answers, and only once', () => {
@@ -38,9 +39,9 @@ describe('survival', () => {
 
   it('an answer that fits every filter strikes gold', () => {
     const s = reveal(commit('giraffe'), 6)
-    expect(s.status).toBe('golden')
+    expect(s.status).toBe('survived')
     expect(s.log.every((e) => e.type === 'reveal' && e.survived)).toBe(true)
-    expect(summarize(s, ctx)).toMatchObject({ outcome: 'gold', gold: 6, repansUsed: 0, knockedOutAt: null })
+    expect(summarize(s, ctx)).toMatchObject({ tier: 'golden', gold: 6, repans: 0, knockedOutAt: null })
   })
 
   it('survives each filter it fits and is knocked out by the first it fails', () => {
@@ -49,7 +50,7 @@ describe('survival', () => {
     s = revealNext(s, ctx) // "7+ letters": Zebra has 5
     expect(s).toMatchObject({ status: 'knocked-out', revealed: 4 })
     const sum = summarize(s, ctx)
-    expect(sum).toMatchObject({ outcome: 'fool', gold: 3, knockedOutAt: 4 })
+    expect(sum).toMatchObject({ tier: 'fool', gold: 3, knockedOutAt: 4 })
     expect(sum.knockedOutBy?.category).toBe('letters')
   })
 
@@ -81,14 +82,28 @@ describe('re-pan rule', () => {
     expect(checkRepan(s, ctx, 'okapi')).toEqual({ ok: true })
   })
 
-  it('is allowed once per game', () => {
-    let s = reveal(commit('zebra'), 3)
-    s = repan(s, ctx, 'giraffe')
-    expect(s).toMatchObject({ answerId: 'giraffe', repansLeft: 0 })
-    expect(checkRepan(s, ctx, 'elephant')).toEqual({ ok: false, reason: 'no-repans-left' })
+  it('is unlimited: before every shake, and more than once before the same shake', () => {
+    let s = revealNext(commit('zebra'), ctx)
+    s = repan(s, ctx, 'lion') // fits "four legs"
+    s = repan(s, ctx, 'okapi') // a second re-pan before the same shake
+    expect(s).toMatchObject({ answerId: 'okapi', repans: 2 })
     s = revealNext(s, ctx)
-    expect(checkRepan(s, ctx, 'elephant')).toEqual({ ok: false, reason: 'no-repans-left' })
-    expect(() => repan(s, ctx, 'elephant')).toThrow(GameRuleError)
+    s = repan(s, ctx, 'giraffe')
+    s = revealNext(s, ctx)
+    expect(checkRepan(s, ctx, 'elephant')).toEqual({ ok: true })
+    expect(s.repans).toBe(3)
+  })
+
+  it('lowers the final tier: 0 re-pans gold, 1–2 silver, 3+ copper', () => {
+    expect([0, 1, 2, 3, 7].map(tierForRepans)).toEqual(['golden', 'silver', 'silver', 'copper', 'copper'])
+    let s = revealNext(commit('zebra'), ctx)
+    expect(summarize(s, ctx).onTrackFor).toBe('golden')
+    s = repan(s, ctx, 'okapi')
+    s = repan(s, ctx, 'elephant')
+    s = repan(s, ctx, 'giraffe')
+    expect(summarize(s, ctx).onTrackFor).toBe('copper')
+    s = reveal(s, 5)
+    expect(summarize(s, ctx)).toMatchObject({ tier: 'copper', gold: 6, repans: 3 })
   })
 
   it('happens only before a reveal, never after a knockout', () => {
@@ -124,17 +139,17 @@ describe('re-pan rule', () => {
     let s = reveal(commit('zebra'), 3)
     s = repan(s, ctx, 'giraffe')
     s = reveal(s, 3)
-    expect(s.status).toBe('golden')
+    expect(s.status).toBe('survived')
     expect(s.log.map((e) => e.type)).toEqual(['reveal', 'reveal', 'reveal', 'repan', 'reveal', 'reveal', 'reveal'])
     expect(s.log[3]).toEqual({ type: 'repan', from: 'zebra', to: 'giraffe', afterReveal: 3 })
-    expect(summarize(s, ctx)).toMatchObject({ outcome: 'gold', gold: 6, repansUsed: 1 })
+    expect(summarize(s, ctx)).toMatchObject({ tier: 'silver', gold: 6, repans: 1 })
     expect(summarize(s, ctx).answer?.id).toBe('giraffe')
   })
 
   it('lists only answers that fit the revealed filters, minus the current one', () => {
     const s = reveal(commit('zebra'), 3)
     expect(repanOptions(s, ctx).map((a) => a.id)).toEqual(['giraffe', 'elephant', 'hippopotamus', 'okapi', 'wildebeest'])
-    expect(repanOptions(repan(s, ctx, 'okapi'), ctx)).toEqual([])
+    expect(repanOptions(repan(s, ctx, 'okapi'), ctx).map((a) => a.id)).toEqual(['zebra', 'giraffe', 'elephant', 'hippopotamus', 'wildebeest'])
     expect(repanOptions(reveal(commit('zebra'), 4), ctx)).toEqual([])
   })
 })
@@ -144,18 +159,18 @@ describe('Claim Jumper', () => {
     const s = reveal(commit('elephant'), 6)
     expect(s.log.slice(0, 5).every((e) => e.type === 'reveal' && e.survived)).toBe(true)
     expect(s.status).toBe('knocked-out')
-    expect(summarize(s, ctx)).toMatchObject({ outcome: 'fool', gold: 5, knockedOutAt: 6 })
+    expect(summarize(s, ctx)).toMatchObject({ tier: 'fool', gold: 5, knockedOutAt: 6 })
     expect(summarize(s, ctx).knockedOutBy?.category).toBe('claim')
   })
 
   it('lets the other survivors through', () => {
-    expect(reveal(commit('giraffe'), 6).status).toBe('golden')
-    expect(reveal(commit('hippopotamus'), 6).status).toBe('golden')
+    expect(reveal(commit('giraffe'), 6).status).toBe('survived')
+    expect(reveal(commit('hippopotamus'), 6).status).toBe('survived')
   })
 
   it('can be dodged by re-panning before the last shake', () => {
     let s = reveal(commit('elephant'), 5)
     s = repan(s, ctx, 'hippopotamus')
-    expect(revealNext(s, ctx).status).toBe('golden')
+    expect(revealNext(s, ctx).status).toBe('survived')
   })
 })

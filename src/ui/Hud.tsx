@@ -26,11 +26,11 @@ export interface HudProps {
   repans: number
 }
 
-/** Top bar shared by the Pan and Shake screens: gold count, six filter pips, re-pans left. */
+/** Top bar shared by the Pan and Shake screens: gold count, six filter pips, re-pans used. */
 export function Hud({ gold, total, pips, label, repans }: HudProps) {
   const pipSummary = pips.map((p, i) => `filter ${i + 1} ${p.kind}: ${PIP_WORD[p.state]}`).join(', ')
   return (
-    <div style={{ position: 'absolute', top: 14, left: 16, right: 16, display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: 8 }}>
+    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: 8, margin: '0 -3px 2px' }}>
       <div style={{ width: 78, display: 'flex', flexDirection: 'column', gap: 2, padding: '6px 8px', boxSizing: 'border-box', background: '#2a1a14', boxShadow: ring(2, '#f2b325') }}>
         <span style={{ fontSize: 11, letterSpacing: 2, color: '#e8d3a8' }}>GOLD</span>
         <span style={{ fontSize: 22, fontWeight: 700, color: '#ffd34d' }}>

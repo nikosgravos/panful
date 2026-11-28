@@ -1,6 +1,7 @@
 import { useEffect, useEffectEvent, useRef, useState, type FormEvent } from 'react'
-import { REPANS_PER_GAME, resolveAnswer, suggestAnswers, type PuzzleContext } from '../engine'
+import { resolveAnswer, suggestAnswers, type PuzzleContext } from '../engine'
 import { Chip } from '../ui/Chip'
+import { NextCutoff } from '../ui/FilterTrack'
 import { Hud } from '../ui/Hud'
 import { Icon } from '../ui/Icon'
 import { CATEGORY_GRID_LABEL } from '../ui/labels'
@@ -57,26 +58,35 @@ export function Pan({ ctx, onCommit }: PanProps) {
   }
 
   return (
-    <div style={{ position: 'absolute', inset: 0 }}>
-      <Hud gold={0} total={puzzle.filters.length} pips={puzzle.filters.map((f) => ({ kind: f.category, state: 'ahead' }))} label={`${puzzle.filters.length} SHAKES AHEAD`} repans={REPANS_PER_GAME} />
+    <>
+      <div className="layout-col layout-top">
+        <Hud gold={0} total={puzzle.filters.length} pips={puzzle.filters.map((f, i) => ({ kind: f.category, state: i === 0 ? 'next' : 'ahead' }))} label={`${puzzle.filters.length} SHAKES AHEAD`} repans={0} />
 
-      <section aria-labelledby="prompt" style={{ position: 'absolute', top: 108, left: 19, right: 19, display: 'flex', flexDirection: 'column', gap: 10, padding: '18px 18px 16px', background: '#2a1a14', boxShadow: shadow(ring(3, '#f2b325'), drop()) }}>
-        <span style={{ fontSize: 11, letterSpacing: 3, color: '#2bb3a8' }}>PAN #{puzzle.number} · PROSPECT</span>
-        <h1 id="prompt" style={{ margin: 0, fontFamily: FONT.rye, fontWeight: 400, fontSize: 34, lineHeight: 1.1, color: '#fbe8c0' }}>
-          {puzzle.prompt}
-        </h1>
-        <p style={{ margin: 0, fontFamily: FONT.elite, fontSize: 15, lineHeight: 1.4, color: '#e8d3a8' }}>Six filters are hidden. Pick one answer that can survive them all.</p>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(6, minmax(0, 1fr))', gap: 4, paddingTop: 12, borderTop: '2px dashed #5e3a1a' }}>
-          {puzzle.filters.map((f, i) => (
-            <div key={i} style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 5, color: '#ffd34d' }}>
-              <Icon kind={f.category} size={18} />
-              <span style={{ fontSize: 11, color: '#e8d3a8' }}>{CATEGORY_GRID_LABEL[f.category]}</span>
-            </div>
-          ))}
-        </div>
-      </section>
+        <section aria-labelledby="prompt" style={{ display: 'flex', flexDirection: 'column', gap: 10, padding: '18px 18px 16px', background: '#2a1a14', boxShadow: shadow(ring(3, '#f2b325'), drop()) }}>
+          <span style={{ fontSize: 11, letterSpacing: 3, color: '#2bb3a8' }}>PAN #{puzzle.number} · PROSPECT</span>
+          <h1 id="prompt" style={{ margin: 0, fontFamily: FONT.rye, fontWeight: 400, fontSize: 34, lineHeight: 1.1, color: '#fbe8c0' }}>
+            {puzzle.prompt}
+          </h1>
+          <p style={{ margin: 0, fontFamily: FONT.elite, fontSize: 15, lineHeight: 1.4, color: '#e8d3a8' }}>Six filters are hidden. Pick one answer that can survive them all.</p>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(6, minmax(0, 1fr))', gap: 4, paddingTop: 12, borderTop: '2px dashed #5e3a1a' }}>
+            {puzzle.filters.map((f, i) => (
+              <div key={i} style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 5, color: '#ffd34d' }}>
+                <Icon kind={f.category} size={18} />
+                <span style={{ fontSize: 11, color: '#e8d3a8' }}>{CATEGORY_GRID_LABEL[f.category]}</span>
+              </div>
+            ))}
+          </div>
+          <span style={{ marginTop: 4, fontSize: 11, letterSpacing: 3, color: '#2bb3a8' }}>FIRST SHAKE</span>
+          <NextCutoff filter={puzzle.filters[0]} index={0} total={puzzle.filters.length} />
+        </section>
+      </div>
 
-      <div style={{ position: 'absolute', left: 16, right: 16, bottom: 20, display: 'flex', flexDirection: 'column', gap: 12 }}>
+      <div className="layout-gap" />
+
+      <div className="layout-col layout-bottom" style={{ gap: 12 }}>
+        <p className="desktop-only" style={{ margin: 0, fontFamily: FONT.elite, fontSize: 16, lineHeight: 1.4, color: '#e8d3a8' }}>
+          Type one answer and drop it into the pan. Before every shake you'll see a hint of the next filter and can re-pan, but each re-pan lowers your final tier.
+        </p>
         {chips.length > 0 && (
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, padding: '0 3px' }}>
             {chips.map((c) => (
@@ -131,6 +141,6 @@ export function Pan({ ctx, onCommit }: PanProps) {
           </button>
         </form>
       </div>
-    </div>
+    </>
   )
 }

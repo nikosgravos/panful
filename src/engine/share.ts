@@ -1,4 +1,5 @@
 import { isClaimFilter } from './filters'
+import { TIER_NAME, tierForRepans } from './game'
 import type { PuzzleContext } from './puzzle'
 import { percent, poolFunnel, struckGoldShare } from './stats'
 import type { GameState } from './types'
@@ -32,7 +33,7 @@ export function shareMarks(state: GameState, ctx: PuzzleContext): ShareMark[] {
 export function shareText(state: GameState, ctx: PuzzleContext): string {
   const { puzzle } = ctx
   const row = shareMarks(state, ctx).map((m) => SHARE_EMOJI[m]).join('')
-  const tier = state.status === 'golden' ? 'GOLDEN PAN' : "FOOL'S GOLD"
+  const tier = TIER_NAME[state.status === 'survived' ? tierForRepans(state.repans) : 'fool'].toUpperCase()
   const funnel = poolFunnel(ctx)
   return [
     `SIEVE #${puzzle.number} · ${puzzle.prompt}`,
