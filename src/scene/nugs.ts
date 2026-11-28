@@ -32,3 +32,34 @@ export const NUGS_PALETTE: Readonly<Record<string, string>> = {
   E: '#1e120a', // eyes
   K: '#6a4020', // mustache
 }
+
+/** One Nugs per finish. Same layout as the golden sprite; colors and a few pixels change. */
+export type NugsVariant = 'golden' | 'silver' | 'copper' | 'fool'
+
+export interface NugsLook {
+  sprite: readonly string[]
+  palette: Readonly<Record<string, string>>
+}
+
+/** The golden sprite with some rows swapped out. */
+const withRows = (rows: Record<number, string>): readonly string[] => NUGS_SPRITE.map((r, i) => rows[i] ?? r)
+
+export const NUGS: Readonly<Record<NugsVariant, NugsLook>> = {
+  // Golden Pan: exactly the favicon.
+  golden: { sprite: NUGS_SPRITE, palette: NUGS_PALETTE },
+  // Silver Pan: polished silver, a grey hat and mustache, a bright glint on the brow.
+  silver: {
+    sprite: withRows({ 8: '.OSLDDDDDDDDDDO.' }),
+    palette: { ...NUGS_PALETTE, h: '#8a9196', H: '#5a6168', B: '#24282c', L: '#f4f6f8', M: '#c9d0d4', D: '#8a9196', K: '#4a4f54', S: '#ffffff' },
+  },
+  // Copper Pan: warm copper with two spots of green patina.
+  copper: {
+    sprite: withRows({ 12: 'OMMMMMMMMPMMDDDO', 13: '.ODMMPMMMMMDDDO.' }),
+    palette: { ...NUGS_PALETTE, L: '#f6b088', M: '#d07a42', D: '#8f4a22', K: '#5a2e18', P: '#5fb39a' },
+  },
+  // Fool's Gold: dull pyrite, a faded hat, and a mustache that droops.
+  fool: {
+    sprite: withRows({ 12: 'OMKKMMMMMMMMKKDO' }),
+    palette: { ...NUGS_PALETTE, h: '#8a7a52', H: '#6a5a3a', L: '#e6e09a', M: '#bdb45a', D: '#8a8230', K: '#4a4420' },
+  },
+}

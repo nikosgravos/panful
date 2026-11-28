@@ -194,6 +194,17 @@ input:focus-visible {
   }
 }
 
+/* Nugs on the result card bobs gently. */
+@keyframes nugs-bob {
+  0%, 100% { transform: translateY(0) rotate(-2deg); }
+  50% { transform: translateY(-4px) rotate(2deg); }
+}
+
+.nugs-badge {
+  animation: nugs-bob 2.4s ease-in-out infinite;
+  transform-origin: 50% 100%;
+}
+
 /* The assay stamp lands on each reveal. */
 @keyframes stamp-in {
   from {
@@ -213,6 +224,7 @@ input:focus-visible {
 @media (prefers-reduced-motion: reduce) {
   .layout-col,
   .nugget,
+  .nugs-badge,
   .stamp {
     animation: none;
   }

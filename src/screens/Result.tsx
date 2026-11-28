@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { SHARE_EMOJI, TIER_NAME, fillReceipt, isClaimFilter, percent, poolFunnel, shareMarks, shareText, struckGoldShare, summarize, type GameState, type PuzzleContext } from '../engine'
 import { numberWord, untilMidnight } from '../ui/format'
 import { useNow } from '../ui/hooks'
+import { NugsBadge } from '../ui/NugsBadge'
 import { FONT, darkButton, goldButton, label, parchment, walnut } from '../ui/pixel'
 import { shareOrCopy } from '../ui/share'
 import { TIER_COLOR } from '../ui/tiers'
@@ -60,7 +61,8 @@ export function Result({ ctx, game, onBack }: ResultProps) {
           <span style={label('#e8d3a8')}>
             Pan #{puzzle.number} · {puzzle.prompt}
           </span>
-          <h1 style={{ margin: '4px 0 0', fontFamily: FONT.rye, fontWeight: 400, fontSize: 46, lineHeight: 1, color: TIER_COLOR[tier], textShadow: '3px 3px 0 #1a0f0b' }}>{TIER_NAME[tier]}</h1>
+          <NugsBadge variant={tier} size={72} label={`Nugs as ${TIER_NAME[tier]}`} />
+          <h1 style={{ margin: '0', fontFamily: FONT.rye, fontWeight: 400, fontSize: 46, lineHeight: 1, color: TIER_COLOR[tier], textShadow: '3px 3px 0 #1a0f0b' }}>{TIER_NAME[tier]}</h1>
           <p style={{ margin: 0, fontFamily: FONT.elite, fontSize: 26, color: '#fbe8c0' }}>“{sum.answer?.name}”</p>
           <p style={{ ...label('#bff5ea', 13), margin: 0 }}>{line}</p>
           <p style={{ margin: 0, fontFamily: FONT.elite, fontSize: 16, lineHeight: 1.4, color: '#e8d3a8' }}>{flavor}</p>

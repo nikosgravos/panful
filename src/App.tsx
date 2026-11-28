@@ -1,6 +1,6 @@
 import { useReducer } from 'react'
 import { TODAY } from './content'
-import { GameRuleError, commitAnswer, isOver, repan, revealNext, startGame, type GameState } from './engine'
+import { GameRuleError, commitAnswer, isOver, repan, revealNext, startGame, tierForRepans, type GameState } from './engine'
 import type { SceneVariant } from './scene/drawScene'
 import { Scene } from './scene/Scene'
 import { Pan } from './screens/Pan'
@@ -61,7 +61,7 @@ export default function App() {
   return (
     <div className="layout">
       <div className="layout-scene">
-        <Scene variant={SCENE_FOR[screen]} outcome={game.status === 'knocked-out' ? 'fool' : 'gold'} />
+        <Scene variant={SCENE_FOR[screen]} outcome={game.status === 'knocked-out' ? 'fool' : 'gold'} nugs={game.status === 'knocked-out' ? 'fool' : tierForRepans(game.repans)} />
       </div>
       <div className="layout-ui" key={screen}>
         {screen === 'title' && <Title puzzle={ctx.puzzle} onStart={() => dispatch({ type: 'start' })} />}

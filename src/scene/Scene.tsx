@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react'
 import { useReducedMotion } from '../ui/hooks'
+import type { NugsVariant } from './nugs'
 import { createSceneRenderer, sceneLabel, type SceneOutcome, type SceneRenderer, type SceneVariant } from './drawScene'
 
 /** Frames per second: smooth motion while keeping the software renderer cheap. */
@@ -12,10 +13,11 @@ const pixelSize = (w: number, h: number) => Math.max(1, Math.sqrt((w * h) / MAX_
 export interface SceneProps {
   variant?: SceneVariant
   outcome?: SceneOutcome
+  nugs?: NugsVariant
 }
 
 /** The animated scene. Fills its parent at any size. */
-export function Scene({ variant = 'title', outcome = 'gold' }: SceneProps) {
+export function Scene({ variant = 'title', outcome = 'gold', nugs = 'golden' }: SceneProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const rendererRef = useRef<SceneRenderer | null>(null)
   const reducedMotion = useReducedMotion()
@@ -50,14 +52,14 @@ export function Scene({ variant = 'title', outcome = 'gold' }: SceneProps) {
       if (now - last < interval - 2) return
       last = now
       try {
-        renderer.draw(cv, { variant, outcome, reducedMotion })
+        renderer.draw(cv, { variant, outcome, nugs, reducedMotion })
       } catch (e) {
         if (import.meta.env.DEV) console.error(e)
       }
     }
     raf = requestAnimationFrame(frame)
     return () => cancelAnimationFrame(raf)
-  }, [variant, outcome, reducedMotion])
+  }, [variant, outcome, nugs, reducedMotion])
 
   return (
     <div role="img" aria-label={sceneLabel(variant)} style={{ position: 'absolute', inset: 0, overflow: 'hidden', background: '#0d5460' }}>

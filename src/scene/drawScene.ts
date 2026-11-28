@@ -1,5 +1,5 @@
 // Scene renderer: a gold-rush canyon river at sunset, with Nugs the prospector nugget.
-import { NUGS_PALETTE, NUGS_SPRITE } from './nugs'
+import { NUGS, type NugsVariant } from './nugs'
 
 //
 // Everything is placed in 130×281 design units and mapped to the buffer with a uniform scale
@@ -16,6 +16,8 @@ export interface SceneOptions {
   variant: SceneVariant
   /** gold: still in (or struck gold). fool: knocked out. */
   outcome: SceneOutcome
+  /** Which Nugs to draw: golden, silver, copper or fool's gold. */
+  nugs: NugsVariant
   /** prefers-reduced-motion: no rocking pan, no coin rain, slower water. */
   reducedMotion: boolean
 }
@@ -100,7 +102,7 @@ export function createSceneRenderer() {
   let bgKey = ''
   const C: Record<string, number> = {}
 
-  function draw(cv: HTMLCanvasElement, { variant: v, outcome: out, reducedMotion }: SceneOptions) {
+  function draw(cv: HTMLCanvasElement, { variant: v, outcome: out, nugs: look, reducedMotion }: SceneOptions) {
     const W = cv.width, H = cv.height
     if (W < 4 || H < 4) return
     const ctx = cv.getContext('2d'); if (!ctx) return
@@ -612,10 +614,10 @@ export function createSceneRenderer() {
     const calm = reducedMotion ? 0 : 1
     if (v === 'result' && out === 'gold') {
       const hop = calm * Math.pow(Math.abs(Math.sin(t * 2.6)), 1.5) * 5 * u
-      glow(nbx, nby - 8 * k - hop, Math.round(13 * k), '#ffd27a', 0.5)
+      glow(nbx, nby - 8 * k - hop, Math.round(13 * k), look === 'silver' ? '#eef3f6' : look === 'copper' ? '#f6b088' : '#ffd27a', 0.5)
       nugs(nbx, nby - hop, k, calm * Math.sin(t * 2.6) * 0.05, calm * Math.sin(t * 5.2) * 0.03)
       for (let i = 0; i < 6; i++) { const a = t * 1.2 + i / 6 * Math.PI * 2; sparkle(nbx + Math.cos(a) * 12 * k, nby - 8 * k - hop + Math.sin(a) * 8 * k, ((t * 1.3 + i * 0.37) % 1.2) / 1.2, 1.3) }
-      if (!reducedMotion) {
+      if (!reducedMotion && look === 'golden') {
         const n = Math.round(26 * W / (130 * u))
         for (let i = 0; i < n; i++) {
           const x = hash(i + 1) * (W - 4 * u), spd = (28 + hash(i + 5) * 28) * u
@@ -651,8 +653,8 @@ export function createSceneRenderer() {
         const lx = (i * cs2 + j * sn2) / sx + 8, ly = (-i * sn2 + j * cs2) / sy + 16
         const gx = Math.floor(lx), gy = Math.floor(ly)
         if (gx < 0 || gy < 0 || gx > 15 || gy > 15) continue
-        const ch = NUGS_SPRITE[gy][gx]
-        if (ch !== '.') px(bx + i, by + j, col(NUGS_PALETTE[ch]))
+        const ch = NUGS[look].sprite[gy][gx]
+        if (ch !== '.') px(bx + i, by + j, col(NUGS[look].palette[ch]))
       }
     }
   }
