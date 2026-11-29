@@ -14,7 +14,7 @@ export const AUDIT_TARGETS = {
   /** By the Claim Jumper, at most this share of panners is still in. */
   maxStillInAtClaim: 0.25,
   /**
-   * Share of panners whose first pick strikes gold: hard but possible. Re-pans and salvages give
+   * Share of panners whose first pick strikes gold: hard but possible. Switches and rescues give
    * players several more chances, so real success rates run higher.
    */
   struckGold: { min: 0.003, max: 0.1 },

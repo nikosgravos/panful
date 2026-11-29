@@ -4,7 +4,10 @@
   "filters": [
     {
       "label": "Born",
-      "hint": "When were they born?",
+      "sides": {
+        "pass": "Born after 1700",
+        "fail": "Born in 1700 or earlier"
+      },
       "text": "…was born after 1700",
       "test": {
         "tag": "birthYear",
@@ -15,7 +18,10 @@
     },
     {
       "label": "Nobel",
-      "hint": "Did they win a Nobel Prize?",
+      "sides": {
+        "pass": "Never won a Nobel Prize in Physics, Chemistry or Medicine",
+        "fail": "Won a Nobel Prize in Physics, Chemistry or Medicine"
+      },
       "text": "…never won a Nobel Prize in Physics, Chemistry or Medicine",
       "test": {
         "tag": "nobel",
@@ -26,7 +32,10 @@
     },
     {
       "label": "Woman",
-      "hint": "Man or woman?",
+      "sides": {
+        "pass": "A woman",
+        "fail": "Not a woman"
+      },
       "text": "…is a woman",
       "test": {
         "tag": "female",
@@ -37,7 +46,10 @@
     },
     {
       "label": "Birthplace",
-      "hint": "Which continent were they born on?",
+      "sides": {
+        "pass": "Born in Europe",
+        "fail": "Born outside Europe"
+      },
       "text": "…was born in Europe",
       "test": {
         "tag": "continents",
@@ -48,7 +60,10 @@
     },
     {
       "label": "Died",
-      "hint": "When did they die?",
+      "sides": {
+        "pass": "Died before 1950",
+        "fail": "Died in 1950 or later, or still alive"
+      },
       "text": "…died before 1950",
       "test": {
         "tag": "deathYear",

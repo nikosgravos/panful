@@ -10,14 +10,14 @@ describe('answerNoun', () => {
   })
 })
 
-describe('typing the hint instead of an answer', async () => {
+describe('typing a side instead of an answer', async () => {
   const tv = PUZZLES.find((p) => p.poolId === 'tv')!
   const ctx = await loadPuzzle(tv)
 
-  it('explains the hint when a number or a hint word is typed', () => {
+  it('explains the sides when a number or words from a side are typed', () => {
     for (const typed of ['4', 'animated', 'live action', 'Live action']) {
       expect(readTyped(ctx, typed).kind, typed).toBe('unknown')
-      expect(notInPool(ctx, typed, 0), typed).toMatch(/The hint isn't a question/)
+      expect(notInPool(ctx, typed, 0), typed).toMatch(/You don't pick a side/)
     }
   })
 

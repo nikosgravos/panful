@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { createPuzzleContext, fitsFilter, fitsFirst, mostPicked, pickShare, validatePuzzle } from './puzzle'
+import { createPuzzleContext, fitsFilter, fitsFirst, mostPicked, pickShare, sideOrder, validatePuzzle } from './puzzle'
 import { claimJumpedShare, knockedOutShare, percent, poolFunnel, struckGoldShare } from './stats'
 import { ZOO, ZOO_PUZZLE, zooContext } from './testFixture'
 import type { Filter, Puzzle } from './types'
@@ -67,8 +67,8 @@ describe('puzzle context', () => {
   it('rejects puzzles that break the rules', () => {
     const six: Puzzle = { ...ZOO_PUZZLE, filters: [...ZOO_PUZZLE.filters, ZOO_PUZZLE.filters[0]] }
     expect(validatePuzzle(six, ZOO)).toContain('expected 5 filters, got 6')
-    const noHint: Puzzle = { ...ZOO_PUZZLE, filters: ZOO_PUZZLE.filters.map((f, k) => (k === 1 ? { ...f, hint: ' ' } : f)) }
-    expect(validatePuzzle(noHint, ZOO)).toContain('filter 2: missing hint')
+    const noSide: Puzzle = { ...ZOO_PUZZLE, filters: ZOO_PUZZLE.filters.map((f, k) => (k === 1 ? { ...f, sides: { ...f.sides, fail: ' ' } } : f)) }
+    expect(validatePuzzle(noSide, ZOO)).toContain('filter 2: missing sides.fail')
     const badOp = { ...ZOO_PUZZLE, filters: ZOO_PUZZLE.filters.map((f, k) => (k === 0 ? { ...f, test: { op: 'notMostPicked' } } : f)) } as unknown as Puzzle
     expect(validatePuzzle(badOp, ZOO)).toContain('filter 1: the test needs a tag')
     const ghost: Puzzle = { ...ZOO_PUZZLE, picks: { ...ZOO_PUZZLE.picks, unicorn: 0.1 } }
@@ -97,5 +97,14 @@ describe('stats', () => {
     expect(percent(0.4149)).toBe('41')
     expect(percent(0.001)).toBe('<1')
     expect(percent(0)).toBe('0')
+  })
+})
+
+describe('sideOrder', () => {
+  it('is stable, and mixes which side comes first', () => {
+    expect(sideOrder({ id: 'pan-2026-11-29' }, 2)).toEqual(sideOrder({ id: 'pan-2026-11-29' }, 2))
+    const orders = Array.from({ length: 40 }, (_, k) => sideOrder({ id: `pan-${k}` }, k % 5)[0])
+    expect(orders).toContain('pass')
+    expect(orders).toContain('fail')
   })
 })

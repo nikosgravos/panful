@@ -67,7 +67,7 @@ describe('fillReceipt', () => {
   it('formats big numbers and uses the missing-data receipt when there is one', () => {
     const city = makeAnswer({ id: 'c', name: 'Denver', tags: { population: 715522 } })
     expect(fillReceipt('{answer} has {population} people.', city)).toBe('Denver has 715,522 people.')
-    const filter = { label: 'Era', text: '', hint: '', test: { tag: 'deathYear', op: '<' as const, value: 1900 }, receipt: '{answer} died in {deathYear}.', missingReceipt: '{answer} is still alive.' }
+    const filter = { label: 'Era', text: '', sides: { pass: 'Died before 1900', fail: 'Died in 1900 or later' }, test: { tag: 'deathYear', op: '<' as const, value: 1900 }, receipt: '{answer} died in {deathYear}.', missingReceipt: '{answer} is still alive.' }
     expect(receiptFor(filter, okapi)).toBe('Okapi is still alive.')
     expect(receiptFor({ ...filter, missingReceipt: undefined }, okapi)).toBe('Okapi died in {deathYear}.')
   })

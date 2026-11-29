@@ -5,12 +5,15 @@ import type { Answer, Filter, GameEnd, GameEvent, GameState } from './types'
 //
 //   startGame → commitAnswer → revealNext ─┬─ passed → (repan*) → revealNext … → claim
 //                                          └─ missed → salvage ─┬─ ok → (repan*) → revealNext …
-//                                                               └─ failed → done (busted)
-//   claim → stakeClaim → done (held | jumped)
+//                                                               └─ failed or gave up → done (busted)
+//   claim ─┬─ stakeClaim → done (held | jumped)
+//          └─ walkAway → done (walked)
 //
-// Scoring: deeper filters pay more. Switching answers (a re-pan before a filter, or a salvage
-// after a miss) makes that filter pay half. Dodging the Claim Jumper pays a big bonus; getting
-// jumped costs half your gold.
+// Every filter's cutoff is shown before it's revealed, as two halves (see Filter.sides); the
+// player just doesn't know which half stays in. Scoring: deeper filters pay more, whether you
+// kept your answer or switched it (switching is free). A miss can be rescued with an answer from
+// the half that stayed in, for half that filter's pay. Dodging the Claim Jumper pays a big bonus;
+// getting jumped costs half your gold; walking away keeps what you have.
 
 /** What each filter pays, in order. Later filters are harder, so they're worth more. */
 export const FILTER_GOLD: readonly number[] = Array.from({ length: FILTER_COUNT }, (_, k) => (k + 1) * 100)
@@ -21,10 +24,10 @@ export const CLAIM_GOLD = 1000
 /** The most gold a pan can earn: every filter at full pay and the claim held. */
 export const MAX_GOLD = FILTER_GOLD.reduce((s, g) => s + g, 0) + CLAIM_GOLD
 
-/** What filter `k` pays: full, or half after switching answers for it. */
-export function filterPay(k: number, switched: boolean): number {
+/** What filter `k` pays: full, or half when a miss was rescued. */
+export function filterPay(k: number, rescued = false): number {
   const full = FILTER_GOLD[k] ?? 0
-  return switched ? full / 2 : full
+  return rescued ? full / 2 : full
 }
 
 export type MoveError = 'wrong-phase' | 'unknown-answer' | 'nothing-revealed' | 'same-answer' | 'does-not-fit'
@@ -70,14 +73,9 @@ const push = (state: GameState, event: GameEvent, next: Partial<GameState>): Gam
   log: [...state.log, event],
 })
 
-/** Has the player re-panned since the last reveal (so the next filter pays half)? */
-export function repannedForNext(state: GameState): boolean {
-  return state.log.some((e) => e.type === 'repan' && e.afterReveal === state.revealed)
-}
-
-/** What the next filter pays if the answer in the pan fits it. */
+/** What the next filter pays if the answer in the pan fits it (kept or switched alike). */
 export function nextPay(state: GameState): number {
-  return filterPay(state.revealed, repannedForNext(state))
+  return filterPay(state.revealed)
 }
 
 /** Locks in the first answer. Only possible before any filter is seen. */
@@ -105,9 +103,9 @@ export function revealNext(state: GameState, ctx: PuzzleContext): GameState {
 export type MoveCheck = { ok: true } | { ok: false; reason: MoveError }
 
 /**
- * The re-pan rule. A re-pan is allowed between shakes while the answer is still in (after at
+ * The switch rule. Switching is allowed between shakes while the answer is still in (after at
  * least one reveal, before the fifth), only to a different pool answer that fits every filter
- * revealed so far. It makes the next filter pay half (however many times you switch).
+ * revealed so far. It's free: the next filter pays the same as keeping.
  */
 export function checkRepan(state: GameState, ctx: PuzzleContext, answerId: string): MoveCheck {
   if (state.status !== 'panning' || state.answerId === null) return { ok: false, reason: 'wrong-phase' }
@@ -115,7 +113,7 @@ export function checkRepan(state: GameState, ctx: PuzzleContext, answerId: strin
   return checkSwitch(state, ctx, answerId)
 }
 
-/** Shared by re-pans and salvages: a different pool answer that fits the filters so far. */
+/** Shared by switches and rescues: a different pool answer that fits the filters so far. */
 function checkSwitch(state: GameState, ctx: PuzzleContext, answerId: string): MoveCheck {
   if (!ctx.byId.has(answerId)) return { ok: false, reason: 'unknown-answer' }
   if (answerId === state.answerId) return { ok: false, reason: 'same-answer' }
@@ -141,14 +139,14 @@ export function repan(state: GameState, ctx: PuzzleContext, answerId: string): G
   return push(state, { type: 'repan', from: state.answerId!, to: answerId, afterReveal: state.revealed, gold: 0 }, { answerId, repans: state.repans + 1 })
 }
 
-/** Answers the player could re-pan to right now (pool order). Empty when a re-pan isn't allowed. */
+/** Answers the player could switch to right now (pool order). Empty when a switch isn't allowed. */
 export function repanOptions(state: GameState, ctx: PuzzleContext): Answer[] {
   return ctx.pool.filter((a) => checkRepan(state, ctx, a.id).ok)
 }
 
 /**
- * The salvage, open after every miss: a pool answer that fits every filter revealed so far
- * (including the one just missed) stays in, and the missed filter pays half. A pool answer that
+ * The rescue, open after every miss: a pool answer from the half that stayed in (one that fits
+ * every filter revealed so far) stays in, and the missed filter pays half. A pool answer that
  * doesn't fit ends the pan. Throws (without using the try) for the wrong phase, an unknown answer,
  * or the same answer.
  */
@@ -166,10 +164,16 @@ export function salvage(state: GameState, ctx: PuzzleContext, answerId: string):
   )
 }
 
-/** Out of time on a salvage: the pan ends and the gold so far is kept. */
-export function abandonSalvage(state: GameState): GameState {
+/** After a miss, leave instead of naming a rescue: the pan ends and the gold so far is kept. */
+export function giveUp(state: GameState): GameState {
   if (state.status !== 'salvage' || state.answerId === null) fail('wrong-phase')
   return push(state, { type: 'salvage', filterIndex: state.revealed - 1, from: state.answerId!, to: null, ok: false, gold: 0 }, { status: 'done', end: 'busted' })
+}
+
+/** At the Claim Jumper, walk away instead of challenging him: the pan ends with the gold so far. */
+export function walkAway(state: GameState, ctx: PuzzleContext): GameState {
+  if (state.status !== 'claim' || state.answerId === null) fail('wrong-phase')
+  return push(state, { type: 'walk', answerId: state.answerId!, target: ctx.claimTarget, gold: 0 }, { status: 'done', end: 'walked' })
 }
 
 /** The claim may be any pool answer that fits all five filters (keeping the current one is fine). */
@@ -206,7 +210,7 @@ export function bestGold(state: GameState): number {
   if (state.status === 'done') return state.gold
   let best = state.gold + CLAIM_GOLD
   if (state.status === 'salvage') best += filterPay(state.revealed - 1, true)
-  for (let k = state.revealed; k < FILTER_COUNT; k++) best += filterPay(k, k === state.revealed && repannedForNext(state))
+  for (let k = state.revealed; k < FILTER_COUNT; k++) best += filterPay(k)
   return best
 }
 
@@ -218,11 +222,11 @@ export interface GameSummary {
   gold: number
   end: GameEnd | null
   answer: Answer | null
-  /** Filters passed outright, and missed filters salvaged. */
+  /** Filters passed outright, and missed filters rescued. */
   passed: number
   salvaged: number
   repans: number
-  /** 1-based number of the filter that ended the pan (a miss that wasn't salvaged). */
+  /** 1-based number of the filter that ended the pan (a miss that wasn't rescued). */
   bustedAt: number | null
   bustedBy: Filter | null
   /** The answer the Claim Jumper took, once he has struck. */
@@ -239,7 +243,7 @@ export function summarize(state: GameState, ctx: PuzzleContext): GameSummary {
     else if (e.type === 'salvage') {
       if (e.ok) salvaged++
       else bustedAt = e.filterIndex + 1
-    } else if (e.type === 'claim' && e.target) claimTarget = ctx.byId.get(e.target) ?? null
+    } else if ((e.type === 'claim' || e.type === 'walk') && e.target) claimTarget = ctx.byId.get(e.target) ?? null
   }
   return {
     tier: state.status === 'done' ? tierForGold(state.gold) : null,

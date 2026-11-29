@@ -14,8 +14,8 @@ export interface PanProps {
 }
 
 /**
- * Commit one answer before any filter is revealed. No timer. The first filter's hint sits with
- * the prompt, apart from the answer box, so it isn't mistaken for the question to answer.
+ * Commit one answer before any filter is revealed. No timer. The first filter's two sides sit with
+ * the prompt, apart from the answer box, so they aren't mistaken for the question to answer.
  */
 export function Pan({ ctx, game, onCommit }: PanProps) {
   const { puzzle } = ctx
@@ -46,7 +46,7 @@ export function Pan({ ctx, game, onCommit }: PanProps) {
             {puzzle.prompt}
           </h1>
         </section>
-        <NextFilter filter={puzzle.filters[0]} index={0} pay={FILTER_GOLD[0]} />
+        <NextFilter puzzle={puzzle} index={0} pay={FILTER_GOLD[0]} caption />
       </div>
 
       <div className="layout-gap" />

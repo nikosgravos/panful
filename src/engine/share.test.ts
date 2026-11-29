@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { abandonSalvage, commitAnswer, repan, revealNext, salvage, stakeClaim, startGame } from './game'
+import { giveUp, commitAnswer, repan, revealNext, salvage, stakeClaim, startGame, walkAway } from './game'
 import { formatGold, shareMarks, shareText } from './share'
 import { ZOO, zooContext } from './testFixture'
 import type { GameState } from './types'
@@ -18,24 +18,29 @@ describe('share text', () => {
     expect(shareText(s, ctx)).toBe(['SIEVE #7 · Name an animal', '🪙🪙🪙🪙🪙 💰', '2,500 gold · GOLDEN PAN', '9 → 2 · 15% struck gold'].join('\n'))
   })
 
-  it('shows re-pans and salvages where they happened', () => {
+  it('shows switches and rescues where they happened', () => {
     let s = reveal(commit('zebra'), 1)
     s = repan(s, ctx, 'okapi')
     s = reveal(s, 3) // misses "7+ letters"
     s = salvage(s, ctx, 'hippopotamus')
     s = stakeClaim(revealNext(s, ctx), ctx, 'hippopotamus')
     expect(shareMarks(s).filters).toEqual(['coin', 'repan', 'coin', 'coin', 'salvage', 'coin'])
-    expect(lines(s).slice(1, 3)).toEqual(['🪙🔄🪙🪙🛟🪙 💰', '2,200 gold · GOLDEN PAN'])
+    expect(lines(s).slice(1, 3)).toEqual(['🪙🔄🪙🪙🛟🪙 💰', '2,300 gold · GOLDEN PAN']) // the switch was free; the rescue paid half
   })
 
   it('marks a miss that ended the pan with a rock', () => {
-    const s = abandonSalvage(reveal(commit('zebra'), 4))
+    const s = giveUp(reveal(commit('zebra'), 4))
     expect(lines(s).slice(1, 3)).toEqual(['🪙🪙🪙🪨', '600 gold · COPPER PAN'])
   })
 
   it('marks a jumped claim with a pick', () => {
     const s = stakeClaim(reveal(commit('elephant'), 5), ctx, 'elephant')
     expect(lines(s).slice(1, 3)).toEqual(['🪙🪙🪙🪙🪙 ⛏️', '750 gold · COPPER PAN'])
+  })
+
+  it('marks walking away from the Claim Jumper with a camp', () => {
+    const s = walkAway(reveal(commit('elephant'), 5), ctx)
+    expect(lines(s).slice(1, 3)).toEqual(['🪙🪙🪙🪙🪙 🏕️', '1,500 gold · COPPER PAN'])
   })
 
   it('formats gold with thousands separators', () => {
@@ -46,7 +51,7 @@ describe('share text', () => {
     for (const answer of ZOO) {
       let s = reveal(commit(answer.id), 1)
       while (s.status === 'panning') s = revealNext(s, ctx)
-      s = s.status === 'salvage' ? abandonSalvage(s) : stakeClaim(s, ctx, answer.id)
+      s = s.status === 'salvage' ? giveUp(s) : stakeClaim(s, ctx, answer.id)
       const text = shareText(s, ctx).toLowerCase()
       expect(text).not.toContain(answer.name.toLowerCase())
       for (const alias of answer.aliases) expect(text).not.toContain(alias.toLowerCase())

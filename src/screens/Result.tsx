@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { FILTER_GOLD, MAX_GOLD, SHARE_EMOJI, TIER_NAME, formatGold, percent, poolFunnel, shareMarks, shareText, struckGoldShare, summarize, type GameState, type PuzzleContext } from '../engine'
+import { MAX_GOLD, SHARE_EMOJI, TIER_NAME, formatGold, percent, poolFunnel, shareMarks, shareText, struckGoldShare, summarize, type GameState, type PuzzleContext } from '../engine'
 import { dateMs, formatPanDate, untilMidnight } from '../ui/format'
 import { useNow } from '../ui/hooks'
 import { NugsBadge } from '../ui/NugsBadge'
@@ -44,15 +44,18 @@ export function Result({ ctx, game, isToday, onBack }: ResultProps) {
   const rows: { what: string; gold: number | null; muted?: boolean }[] = []
   for (const e of game.log) {
     const f = (k: number) => `${k + 1} · ${puzzle.filters[k].label}`
-    if (e.type === 'reveal' && e.survived) rows.push({ what: f(e.filterIndex) + (e.gold < FILTER_GOLD[e.filterIndex] ? ' · switched, half' : ''), gold: e.gold })
-    else if (e.type === 'salvage') rows.push(e.ok ? { what: `${f(e.filterIndex)} · saved by a switch, half`, gold: e.gold } : { what: `${f(e.filterIndex)} · missed`, gold: null })
+    if (e.type === 'reveal' && e.survived) rows.push({ what: f(e.filterIndex), gold: e.gold })
+    else if (e.type === 'salvage') rows.push(e.ok ? { what: `${f(e.filterIndex)} · rescued, half`, gold: e.gold } : { what: `${f(e.filterIndex)} · missed`, gold: null })
     else if (e.type === 'claim') rows.push({ what: e.jumped ? 'Claim Jumper · stole half' : 'Claim Jumper · dodged', gold: e.gold })
+    else if (e.type === 'walk') rows.push({ what: 'Claim Jumper · walked away', gold: 0, muted: true })
   }
   if (sum.end === 'busted') rows.push({ what: 'Claim Jumper · not reached', gold: null, muted: true })
   const line =
     sum.end === 'busted'
       ? `The pan ended at filter ${sum.bustedAt}.`
-      : sum.end === 'jumped'
+      : sum.end === 'walked'
+        ? `You walked away from the Claim Jumper. He'd have taken ${sum.claimTarget?.name}.`
+        : sum.end === 'jumped'
         ? `The Claim Jumper took ${sum.claimTarget?.name}, and half your gold.`
         : tier === 'golden'
           ? `Only ${goldPct}% of panners struck gold today.`

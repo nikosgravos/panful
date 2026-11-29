@@ -1,6 +1,6 @@
 import { useEffect, useReducer } from 'react'
 import { loadPuzzle, todaysPuzzle } from './content'
-import { GameRuleError, abandonSalvage, commitAnswer, repan, revealNext, salvage, stakeClaim, startGame, summarize, type GameState, type Puzzle, type PuzzleContext } from './engine'
+import { GameRuleError, commitAnswer, giveUp, repan, revealNext, salvage, stakeClaim, startGame, summarize, walkAway, type GameState, type Puzzle, type PuzzleContext } from './engine'
 import type { SceneVariant } from './scene/drawScene'
 import { Scene } from './scene/Scene'
 import { Archive } from './screens/Archive'
@@ -11,7 +11,7 @@ import { Shake } from './screens/Shake'
 import { Title } from './screens/Title'
 import { WIDE_LAYOUT, useNow, useWide } from './ui/hooks'
 
-// Screen state machine: title (or archive → title) → pan → shake ×5 (with salvages) → claim → result → title.
+// Screen state machine: title (or archive → title) → pan → shake ×5 (with rescues) → claim → result → title.
 
 type Screen = 'title' | 'archive' | 'pan' | 'shake' | 'claim' | 'result'
 
@@ -39,6 +39,7 @@ type Action =
   | { type: 'give-up'; at: number }
   | { type: 'to-claim' }
   | { type: 'stake'; answerId: string }
+  | { type: 'walk' }
   | { type: 'finish' }
   | { type: 'camp'; today: Puzzle }
 
@@ -79,11 +80,13 @@ function reducer(state: AppState, action: Action): AppState {
       case 'salvage':
         return screen === 'shake' && fresh ? { ...state, game: salvage(game, ctx, action.answerId) } : state
       case 'give-up':
-        return screen === 'shake' && fresh ? { ...state, game: abandonSalvage(game) } : state
+        return screen === 'shake' && fresh ? { ...state, game: giveUp(game) } : state
       case 'to-claim':
         return screen === 'shake' && game.status === 'claim' ? { ...state, screen: 'claim' } : state
       case 'stake':
         return screen === 'claim' ? { ...state, game: stakeClaim(game, ctx, action.answerId) } : state
+      case 'walk':
+        return screen === 'claim' ? { ...state, game: walkAway(game, ctx) } : state
     }
   } catch (e) {
     // The UI only offers legal moves; anything else (a stale click) is ignored.
@@ -151,7 +154,7 @@ export default function App() {
             onFinish={() => dispatch({ type: 'finish' })}
           />
         )}
-        {ctx && screen === 'claim' && <Claim ctx={ctx} game={game} onStake={(answerId) => dispatch({ type: 'stake', answerId })} onFinish={() => dispatch({ type: 'finish' })} />}
+        {ctx && screen === 'claim' && <Claim ctx={ctx} game={game} onStake={(answerId) => dispatch({ type: 'stake', answerId })} onWalk={() => dispatch({ type: 'walk' })} onFinish={() => dispatch({ type: 'finish' })} />}
         {ctx && screen === 'result' && <Result ctx={ctx} game={game} isToday={isToday} onBack={() => dispatch({ type: 'camp', today: todaysPuzzle(Date.now()) })} />}
       </div>
     </div>

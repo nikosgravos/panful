@@ -1,7 +1,7 @@
 import { pickShare, type PuzzleContext } from './puzzle'
 
 // Stats come from the pool and the mock pick distribution. The mock assumes every
-// panner holds their first pick (it does not model other players' re-pans or salvages).
+// panner holds their first pick (it does not model other players' switches or rescues).
 
 /** Pool size before any filter, after each of the five, then after the Claim Jumper: e.g. [64, 48, 28, 12, 8, 4, 3]. */
 export function poolFunnel(ctx: PuzzleContext): number[] {

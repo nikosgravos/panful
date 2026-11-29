@@ -4,7 +4,10 @@
   "filters": [
     {
       "label": "Start",
-      "hint": "When did it begin?",
+      "sides": {
+        "pass": "Began after 1800",
+        "fail": "Began in 1800 or earlier"
+      },
       "text": "…began after 1800",
       "test": {
         "tag": "startYear",
@@ -15,7 +18,10 @@
     },
     {
       "label": "End",
-      "hint": "When did it end?",
+      "sides": {
+        "pass": "Ended before 1900",
+        "fail": "Ended in 1900 or later, or still going"
+      },
       "text": "…ended before 1900",
       "test": {
         "tag": "endYear",
@@ -28,7 +34,10 @@
     },
     {
       "label": "Length",
-      "hint": "How long did it last?",
+      "sides": {
+        "pass": "Ended within a year of starting (end year minus start year is 0 or 1)",
+        "fail": "Ended 2 or more years after it started"
+      },
       "text": "…ended within a year of starting (end year minus start year is 0 or 1)",
       "test": {
         "tag": "years",
@@ -39,7 +48,10 @@
     },
     {
       "label": "Name",
-      "hint": "How long is its name?",
+      "sides": {
+        "pass": "Two-word name (a year in brackets doesn't count)",
+        "fail": "Any other number of words"
+      },
       "text": "…has a two-word name (a year in brackets doesn't count)",
       "test": {
         "tag": "words",
@@ -50,7 +62,10 @@
     },
     {
       "label": "Hyphen",
-      "hint": "Any punctuation in its name?",
+      "sides": {
+        "pass": "A hyphen or dash in its name",
+        "fail": "No hyphen or dash in its name"
+      },
       "text": "…has a hyphen or dash in its name",
       "test": {
         "tag": "hyphen",

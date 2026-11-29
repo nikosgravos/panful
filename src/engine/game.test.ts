@@ -4,7 +4,7 @@ import {
   FILTER_GOLD,
   GameRuleError,
   MAX_GOLD,
-  abandonSalvage,
+  giveUp,
   bestGold,
   checkClaim,
   checkRepan,
@@ -19,6 +19,7 @@ import {
   startGame,
   summarize,
   tierForGold,
+  walkAway,
 } from './game'
 import { zooContext } from './testFixture'
 import type { GameState } from './types'
@@ -120,11 +121,11 @@ describe('salvage', () => {
     expect(reason(() => salvage(missed, ctx, 'zebra'))).toBe('same-answer')
   })
 
-  it('running out of time ends the pan with the gold so far', () => {
-    const s = abandonSalvage(missed)
+  it('giving up ends the pan with the gold so far', () => {
+    const s = giveUp(missed)
     expect(s).toMatchObject({ status: 'done', end: 'busted', gold: 600 })
     expect(s.log.at(-1)).toMatchObject({ type: 'salvage', to: null, ok: false })
-    expect(summarize(abandonSalvage(revealNext(commit('ostrich'), ctx)), ctx)).toMatchObject({ tier: 'fool', gold: 0, bustedAt: 1 })
+    expect(summarize(giveUp(revealNext(commit('ostrich'), ctx)), ctx)).toMatchObject({ tier: 'fool', gold: 0, bustedAt: 1 })
   })
 
   it('works on the fifth filter too, going straight to the claim', () => {
@@ -135,21 +136,21 @@ describe('salvage', () => {
 
   it('is only possible right after a miss', () => {
     expect(reason(() => salvage(revealNext(commit('giraffe'), ctx), ctx, 'zebra'))).toBe('wrong-phase')
-    expect(reason(() => abandonSalvage(revealNext(commit('giraffe'), ctx)))).toBe('wrong-phase')
+    expect(reason(() => giveUp(revealNext(commit('giraffe'), ctx)))).toBe('wrong-phase')
   })
 })
 
-describe('re-pan', () => {
-  it('makes the next filter pay half, however many times you switch', () => {
+describe('switching before a filter', () => {
+  it('is free: the next filter pays the same as keeping, however many times you switch', () => {
     let s = revealNext(commit('zebra'), ctx) // 100
     expect(nextPay(s)).toBe(200)
     s = repan(s, ctx, 'lion')
     s = repan(s, ctx, 'okapi')
     expect(s).toMatchObject({ answerId: 'okapi', repans: 2, gold: 100 })
-    expect(nextPay(s)).toBe(100)
+    expect(nextPay(s)).toBe(200)
     s = revealNext(s, ctx)
-    expect(s.gold).toBe(200)
-    expect(nextPay(s)).toBe(300) // full pay again for the filter after
+    expect(s.gold).toBe(300)
+    expect(nextPay(s)).toBe(300)
   })
 
   it('must fit every revealed filter', () => {
@@ -184,7 +185,7 @@ describe('re-pan', () => {
     s = reveal(s, 2)
     expect(s.log.map((e) => e.type)).toEqual(['reveal', 'reveal', 'reveal', 'repan', 'reveal', 'reveal'])
     expect(s.log[3]).toEqual({ type: 'repan', from: 'zebra', to: 'giraffe', afterReveal: 3, gold: 0 })
-    expect(s).toMatchObject({ status: 'claim', gold: 600 + 200 + 500, answerId: 'giraffe' })
+    expect(s).toMatchObject({ status: 'claim', gold: 600 + 400 + 500, answerId: 'giraffe' }) // full pay after a switch
   })
 
   it('lists only answers that fit the revealed filters, minus the current one', () => {
@@ -216,6 +217,14 @@ describe('Claim Jumper', () => {
     expect(s).toMatchObject({ end: 'held', gold: 2500, answerId: 'hippopotamus', repans: 0 })
   })
 
+  it('can be walked away from, keeping the gold', () => {
+    const s = walkAway(atClaim('elephant'), ctx)
+    expect(s).toMatchObject({ status: 'done', end: 'walked', gold: 1500, answerId: 'elephant' })
+    expect(s.log.at(-1)).toEqual({ type: 'walk', answerId: 'elephant', target: 'elephant', gold: 0 })
+    expect(summarize(s, ctx)).toMatchObject({ tier: 'copper', claimTarget: { id: 'elephant' } })
+    expect(reason(() => walkAway(reveal(commit('giraffe'), 4), ctx))).toBe('wrong-phase')
+  })
+
   it('only accepts answers that fit all five filters', () => {
     const s = atClaim('giraffe')
     expect(checkClaim(s, ctx, 'zebra')).toEqual({ ok: false, reason: 'does-not-fit' })
@@ -233,7 +242,7 @@ describe('on track for', () => {
     expect(bestGold(missed)).toBe(2450) // salvage 50 + the other four + claim
     expect(summarize(missed, ctx).onTrackFor).toBe('golden')
     const s = repan(revealNext(commit('zebra'), ctx), ctx, 'okapi')
-    expect(bestGold(s)).toBe(2400)
-    expect(summarize(abandonSalvage(missed), ctx).onTrackFor).toBe('fool')
+    expect(bestGold(s)).toBe(2500) // switching costs nothing
+    expect(summarize(giveUp(missed), ctx).onTrackFor).toBe('fool')
   })
 })

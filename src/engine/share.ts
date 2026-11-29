@@ -4,10 +4,10 @@ import { percent, poolFunnel, struckGoldShare } from './stats'
 import type { GameState } from './types'
 
 /**
- * One mark per step: a passed filter, a re-pan, a salvaged miss, a miss that ended the pan,
- * and the Claim Jumper (dodged or jumped).
+ * One mark per step: a passed filter, a switch before a filter, a rescued miss, a miss that
+ * ended the pan, and the Claim Jumper (dodged, jumped, or walked away from).
  */
-export type ShareMark = 'coin' | 'repan' | 'salvage' | 'rock' | 'held' | 'jumped'
+export type ShareMark = 'coin' | 'repan' | 'salvage' | 'rock' | 'held' | 'jumped' | 'walked'
 
 export const SHARE_EMOJI: Record<ShareMark, string> = {
   coin: '🪙',
@@ -16,6 +16,7 @@ export const SHARE_EMOJI: Record<ShareMark, string> = {
   rock: '🪨',
   held: '💰',
   jumped: '⛏️',
+  walked: '🏕️',
 }
 
 /** "2,350" */
@@ -23,7 +24,7 @@ export function formatGold(n: number): string {
   return Math.round(n).toLocaleString('en-US')
 }
 
-/** The five filters in play order (re-pans where they happened), and the Claim Jumper's mark, if reached. */
+/** The five filters in play order (switches where they happened), and the Claim Jumper's mark, if reached. */
 export function shareMarks(state: GameState): { filters: ShareMark[]; claim: ShareMark | null } {
   const filters: ShareMark[] = []
   let claim: ShareMark | null = null
@@ -32,6 +33,7 @@ export function shareMarks(state: GameState): { filters: ShareMark[]; claim: Sha
     else if (e.type === 'repan') filters.push('repan')
     else if (e.type === 'salvage') filters.push(e.ok ? 'salvage' : 'rock')
     else if (e.type === 'claim') claim = e.jumped ? 'jumped' : 'held'
+    else if (e.type === 'walk') claim = 'walked'
   }
   return { filters, claim }
 }

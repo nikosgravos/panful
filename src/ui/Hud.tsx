@@ -29,8 +29,8 @@ function pips(game: GameState): Pip[] {
 export function Hud({ ctx, game, pop = true }: { ctx: PuzzleContext; game: GameState; pop?: boolean }) {
   const sum = summarize(game, ctx)
   const tier = sum.tier ?? sum.onTrackFor
-  const claim = game.end === 'held' ? 'held' : game.end === 'jumped' ? 'jumped' : game.status === 'claim' ? 'next' : 'hidden'
-  const claimLook = claim === 'held' ? PIP.passed : claim === 'jumped' ? PIP.missed : claim === 'next' ? { bg: '#5a1d14', fg: '#ffd34d', edge: '#ffd34d' } : { bg: '#2a1a14', fg: '#c98a6a', edge: '#7a3a22' }
+  const claim = game.end === 'held' ? 'held' : game.end === 'jumped' ? 'jumped' : game.end === 'walked' ? 'walked away' : game.status === 'claim' ? 'next' : 'hidden'
+  const claimLook = claim === 'held' ? PIP.passed : claim === 'jumped' ? PIP.missed : claim === 'next' ? { bg: '#5a1d14', fg: '#ffd34d', edge: '#ffd34d' } : claim === 'walked away' ? { bg: '#2a1a14', fg: '#f3dfb4', edge: '#a8916c' } : { bg: '#2a1a14', fg: '#c98a6a', edge: '#7a3a22' }
   const last = game.log.at(-1)
   const delta = last?.gold ?? 0
 

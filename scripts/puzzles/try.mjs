@@ -32,6 +32,7 @@ draft.filters.forEach((f, k) => {
   const missing = still.filter((a) => a.tags[f.test.tag] === undefined)
   const before = share(still)
   console.log(`${k + 1}. ${f.label.padEnd(12)} ${f.text}`)
+  console.log(`   sides: "${f.sides?.pass}" (stays in)  vs  "${f.sides?.fail}"`)
   console.log(`   ${still.length} → ${kept.length} answers · cuts ${pct((before - share(kept)) / before)} of panners · ${pct(share(kept))} still in${missing.length ? ` · ${missing.length} lack "${f.test.tag}"` : ''}`)
   console.log(`   out: ${names(out, 6)}`)
   still = kept

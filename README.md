@@ -1,6 +1,6 @@
 # SIEVE
 
-The daily pan. Type one answer to a broad prompt ("Name a TV show") before you see any filters. **Five hidden filters** are then revealed one at a time, and each one your answer fits pays gold, deeper ones more: **100, 200, 300, 400, 500**. One idea runs through the whole game: you always hold one answer, and at every step you **keep it or switch it**. Before each filter you see its label and a hint (not the exact cutoff): keep your answer, or switch to any answer that fits every filter revealed so far, and that filter pays half. Miss a filter and you can switch to stay in, also at half pay. A switch that doesn't fit ends the pan (or you can give up), but you keep your gold. There are no timers. The next filter's hint sits apart from the answer box, labelled as what the filter checks, and typing an answer to the hint ("4", "animated") gets a reminder to type an answer instead. After the five filters comes the **Claim Jumper**, a final phase with no timer: keep your answer or switch for free to any answer that fits all five, then he grabs the most popular one. If it isn't yours, **+1,000**; if it is, **he steals half your gold**. Your tier comes from your total out of 2,500: **Golden Pan** 2,200+, **Silver** 1,600+, **Copper** 600+, otherwise **Fool's Gold**. You never see a list of answers; close misspellings are autocorrected and you confirm. On phones the UI is a slim top bar (filters, Claim Jumper, gold) and a compact bottom dock, so the scene stays in view; on wide screens the pan and one column of UI sit side by side, centred together; the column reads top to bottom (status, the last filter, your move, the history).
+The daily pan. Type one answer to a broad prompt ("Name a TV show"). **Five filters** follow, one at a time, and each one your answer fits pays gold, deeper ones more: **100, 200, 300, 400, 500**. Every filter splits the answers in two, and **you see both halves before it's revealed**, e.g. "Ran 3 seasons or fewer" or "Ran more than 3 seasons"; you just don't know which half stays in the pan. Before each filter you **keep** your answer or **switch** to any answer that fits every filter so far, for the same pay. If your answer lands on the wrong side, you can **rescue** the pan by naming an answer from the half that stayed in (half pay), or **leave** with your gold; a rescue that doesn't fit ends the pan, and you still keep your gold. After the five filters comes the **Claim Jumper**: he grabs the most popular answer that fits all five. **Challenge** him (keeping or switching your answer for free): if he grabs yours, **he steals half your gold**; if not, **+1,000**. Or **walk away** with what you have. Your tier comes from your total out of 2,500: **Golden Pan** 2,200+, **Silver** 1,600+, **Copper** 600+, otherwise **Fool's Gold**. There are no timers. You never see a list of answers; close misspellings are autocorrected and you confirm, and typing one of the halves ("4", "animated") gets a reminder to type an answer instead. On phones the UI is a slim top bar (filters, Claim Jumper, gold) and a compact bottom dock, so the scene stays in view; on wide screens the pan and one column of UI sit side by side, centred together; the column reads top to bottom (status, the last filter, your move, the history).
 
 The scene (a canyon river at sunset) fills the whole window. The mascot, Nugs, is a gold nugget prospector in a cowboy hat: a single 16×16 pixel sprite defined in `src/scene/nugs.ts`, drawn in the scene (scaled by whole numbers, with only a gentle wobble) and identical to the site icon `public/favicon.svg`. Each finish has its own Nugs with the same layout (`NUGS` in the same file): golden (the favicon), silver, copper with patina, and dull fool's gold with a drooping mustache. Nugs shows the tier you're on track for during play and your finish on the result screen. The scene is vector art drawn with the browser's canvas at the device's pixel density (60 fps): anti-aliased paths, rounded shapes and gradients, a fine film-grain layer instead of pixel dithering, and soft glows and shadows for light. Only Nugs stays a pixel sprite.
 
@@ -117,35 +117,35 @@ A draft is a JSON file anywhere (by convention in `drafts/`, which git ignores).
   "filters": [
     {
       "label": "Format",
-      "hint": "Animated or live action?",
+      "sides": { "pass": "Live action", "fail": "Animated" },
       "text": "…is live action",
       "test": { "tag": "animated", "op": "==", "value": false },
       "receipt": "{answer} is animated."
     },
     {
       "label": "Origin",
-      "hint": "Where was it made?",
+      "sides": { "pass": "Made in the US (co-productions count)", "fail": "Not made in the US" },
       "text": "…was made in the US",
       "test": { "tag": "countries", "op": "includes", "value": "us" },
       "receipt": "{answer} wasn't made in the US."
     },
     {
       "label": "Decade",
-      "hint": "When was it released?",
+      "sides": { "pass": "Came out before 1990", "fail": "Came out in 1990 or later" },
       "text": "…came out before 1990",
       "test": { "tag": "year", "op": "<", "value": 1990 },
       "receipt": "{answer} came out in {year}."
     },
     {
       "label": "Original",
-      "hint": "Is it a sequel?",
+      "sides": { "pass": "Not a sequel", "fail": "A sequel" },
       "text": "…is not a sequel",
       "test": { "tag": "sequel", "op": "==", "value": false },
       "receipt": "{answer} is a sequel."
     },
     {
       "label": "Length",
-      "hint": "How long is it?",
+      "sides": { "pass": "Runs under 100 minutes", "fail": "Runs 100 minutes or more" },
       "text": "…runs under 100 minutes",
       "test": { "tag": "minutes", "op": "<", "value": 100 },
       "receipt": "{answer} runs {minutes} minutes."
@@ -154,10 +154,13 @@ A draft is a JSON file anywhere (by convention in `drafts/`, which git ignores).
 }
 ```
 
+Each filter's `sides` are the two halves players see before it's revealed: `pass` is the half that stays in, `fail` the other. The game shows them in an order mixed per puzzle, so write each in whatever reads naturally. Together they must cover every answer, including ones with no data for the tag (e.g. "Died in 1950 or later, or still alive").
+
 Tips:
 - **Start from the ending.** Pick 5–15 answers that should strike gold, then choose filters that let them through while knocking out a popular answer each time.
 - **Filter 1 keeps most players in** (60%+); later filters cut harder.
 - **The deciding facts should be checkable**: years, countries, counts, formats. Avoid facts players can't know or that sources disagree on.
+- **Players see the cutoff, so make it a real split**: both halves should hold well-known answers. A side nobody would bet on ("Ran more than 40 seasons") gives no decision.
 - **The tags you can test** are listed under [Reference: pools and their tags](#reference-pools-and-their-tags). Every pool also has `letters` (letters in the name) and `words` (words in the name).
 - The full method, with filter ideas per domain, is in `.claude/skills/sieve-puzzle/SKILL.md` and `reference/filter-palettes.md`.
 
@@ -170,6 +173,7 @@ Name a TV show · pool "tv" · 20527 answers
 Most picked: Stranger Things 0.34%, Game of Thrones 0.32%, The Simpsons 0.27%, …
 
 1. Format       …is live action
+   sides: "Live action" (stays in)  vs  "Animated"
    20527 → 17119 answers · cuts 18% of panners · 82% still in
    out: The Simpsons, SpongeBob SquarePants, Avatar: The Last Airbender, …
 2. Origin       …was made in the US
@@ -187,7 +191,8 @@ Gold (169 answers, 0.62% of panners): Jackass, It, Deadwood, Batman, Joey, Roots
 - **cuts / still in**: the share of players (weighted by how likely each answer is to be picked) knocked out by this filter, and the share left after it.
 - **out**: the decoys, the popular answers this filter catches. Each filter should catch a few well-known ones; that is where the tension comes from.
 - **lack "tag"**: answers with no data for that tag. They always fail the filter. Fine for obscure answers; a problem if famous answers are among them (the audit flags it).
-- **Claim Jumper takes**: the most-picked answer that fits all five. Players who hold it lose half their gold.
+- **sides**: the two halves shown before the filter, the first one being the half that stays in.
+- **Claim Jumper takes**: the most-picked answer that fits all five. Players who challenge him with it lose half their gold.
 - **Gold**: everything else that fits all five. Aim for about 0.3–10% of players striking gold, with several well-known answers among them.
 
 ## How to: manage the queue
@@ -354,8 +359,8 @@ Each filter:
 | Field | Required | Meaning |
 |---|---|---|
 | `label` | yes | One word on the filter track, e.g. `"Premiere"` |
-| `hint` | yes | Shown before the reveal, without the cutoff: `"When did it first air?"` |
-| `text` | yes | The rule revealed on the slip: `"…first aired before 2005"` |
+| `sides` | yes | The two halves shown before the reveal: `{ "pass": "First aired before 2005", "fail": "First aired in 2005 or later" }`. `pass` stays in the pan |
+| `text` | yes | The rule as a phrase, shown in the history: `"…first aired before 2005"` |
 | `test` | yes | `{ "tag": "firstYear", "op": "<", "value": 2005 }` |
 | `receipt` | yes | Why an answer missed: `"{answer} first aired in {firstYear}."` |
 | `ifMissing` | no | `"fails"` says a missing tag rightly fails the filter (e.g. living painters have no `deathYear`), so the audit doesn't flag it |
@@ -389,12 +394,12 @@ Every pool also has `letters` and `words`, worked out from the name. Each pool f
 
 ```
 src/
-  engine/    pure TS game rules (no React): filters, gold scoring, re-pans, salvages, the Claim Jumper, audit, share text
+  engine/    pure TS game rules (no React): filters, gold scoring, switches, rescues, the Claim Jumper, audit, share text
   content/   pools/<id>.json (answer pools) and puzzles/YYYY-MM-DD.json (one per day)
   scene/     drawScene.ts (vector canvas renderer), nugs.ts (the Nugs sprites) and Scene.tsx
   ui/        HUD, answer bar, filter track, Nugs badge, saved results, style helpers
   screens/   Title, Archive, Pan, Shake, Claim, Result
-  App.tsx    screen state machine: title (or archive) → pan → shake ×5 (with salvages) → claim → result
+  App.tsx    screen state machine: title (or archive) → pan → shake ×5 (with rescues) → claim → result
 scripts/
   pools/     build.mjs, lib.mjs, <pool>.config.mjs and <pool>.overrides.json; .cache/ (ignored)
   puzzles/   try.mjs (preview), queue.mjs (add, list), common.mjs

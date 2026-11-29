@@ -79,7 +79,9 @@ export function checkDraft(draft) {
     problems.push(e.message)
   }
   ;(draft.filters ?? []).forEach((f, k) => {
-    for (const field of ['label', 'hint', 'text', 'receipt']) if (!f[field]?.trim?.()) problems.push(`filter ${k + 1}: missing "${field}"`)
+    for (const field of ['label', 'text', 'receipt']) if (!f[field]?.trim?.()) problems.push(`filter ${k + 1}: missing "${field}"`)
+    for (const side of ['pass', 'fail']) if (!f.sides?.[side]?.trim?.()) problems.push(`filter ${k + 1}: missing "sides.${side}" (the two halves shown before the reveal)`)
+    if (f.hint !== undefined) problems.push(`filter ${k + 1}: "hint" is no longer used; show the cutoff as "sides": { "pass", "fail" }`)
     if (!f.test?.tag) problems.push(`filter ${k + 1}: missing test.tag`)
     else if (!OPS.includes(f.test.op)) problems.push(`filter ${k + 1}: unknown op "${f.test.op}"`)
     else if (pool && !pool.answers.some((a) => a.tags[f.test.tag] !== undefined)) problems.push(`filter ${k + 1}: no answer in pool "${draft.poolId}" has a "${f.test.tag}" tag`)

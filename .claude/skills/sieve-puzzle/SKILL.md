@@ -11,26 +11,26 @@ The user gives a theme or niche ("TV shows", "Broadway musicals", "Roman emperor
 ## How the game uses a puzzle
 
 - **Prompt**: one open question ("Name a TV show"). The player types one answer before seeing any filter.
-- **Five filters**: revealed one at a time. Each tests one fact about the answer. Before each, the player sees only the filter's **hint** (what it tests, never the cutoff). They hold their answer, or **re-pan** to one that fits every filter so far (half pay).
-- **Salvage**: after a miss the player can type an answer that fits every filter so far to stay in (half pay).
-- **Claim Jumper**: after filter 5 the player keeps or switches their claim (free, untimed). He takes the **most-picked answer that fits all five**. Everyone else who fits all five strikes gold.
-- Filters pay 100, 200, 300, 400 and 500. Dodging the Claim Jumper pays +1,000; getting jumped costs half your gold.
+- **Five filters**: revealed one at a time. Each tests one fact about the answer and **splits the answers in two**. Before each, the player sees **both halves** (the filter's `sides`, e.g. "Ran 3 seasons or fewer" or "Ran more than 3 seasons"), but not which half stays in the pan. They **keep** their answer or **switch** to one that fits every filter so far, for the same pay.
+- **Rescue**: after a miss the player can name an answer from the half that stayed in (one that fits every filter so far) for half pay, or leave with their gold. A rescue that doesn't fit ends the pan.
+- **Claim Jumper**: after filter 5 the player challenges him (keeping or switching their claim for free) or walks away with their gold. He takes the **most-picked answer that fits all five**. Everyone else who challenges with an answer that fits all five strikes gold.
+- Filters pay 100, 200, 300, 400 and 500. Dodging the Claim Jumper pays +1,000; getting jumped costs half your gold. No timers.
 
-So a puzzle is: a pool of tagged answers, five tag tests, a hint per filter, and a mock pick distribution (how often players type each answer).
+So a puzzle is: a pool of tagged answers, five tag tests, two sides per filter, and a mock pick distribution (how often players type each answer).
 
 ## The formula
 
 **Fair**, because a player who knows the domain can always reason their way through:
 1. **Every filter is an objective, checkable fact.** It must be single-attribute and stable over time. Never use a judgement ("acclaimed", "a comedy" unless the classification is canonical) or something that changes (still airing, current members, active player) unless pinned to a date in the text.
 2. **The pool is as complete as possible.** Every answer to the prompt that a player could reasonably type must be accepted, so "not in today's pool" almost never happens. That means thousands of answers for open prompts ("Name a reptile" has about 13,000 species), aggregated from every good source, with aliases. Top-of-mind answers must all be there, even though they die early.
-3. **Salvage is always possible.** At least 3 answers survive every filter, and several well-known answers strike gold at the end, not one secret answer.
-4. **Hints name the attribute, never the direction.** Use "How many seasons?", not "Did it run long?". The slip text reveals the cutoff afterwards.
+3. **A rescue is always possible.** At least 3 answers survive every filter, and several well-known answers strike gold at the end, not one secret answer.
+4. **The two sides are a real choice.** Players see the cutoff before every filter, so knowledge is the whole game: they must know (or reason out) which side their answer is on and guess which side stays in. Both sides should hold well-known answers; write them as plain, symmetric statements ("Ran 3 seasons or fewer" / "Ran more than 3 seasons") that together cover every answer, including ones with no data ("Died in 1950 or later, or still alive"). Never phrase a side so it hints at which one stays in.
 5. **No boundary sits on a contested value.** If any answer's tag is debatable at the cutoff, verify it, move the cutoff, or remove the answer.
 
 **Challenging**, because it pushes players from the obvious to the second-thought:
 6. **The popularity gradient.** Each filter disproportionately knocks out the *most-picked* answers still in. Filter 1 is a gentle opener (60%+ of panners survive); by the Claim Jumper 25% or less remain; 1–12% strike gold.
 7. **Every filter has a decoy**: it knocks out at least one answer many players would pick. A filter that cuts only obscure answers adds no tension.
-8. **Gold answers are "second-thought" answers.** A casual fan recognises each instantly when told, but wouldn't name it in their first ten guesses. Not niche: someone who knows the domain can reach it through the hints.
+8. **Gold answers are "second-thought" answers.** A casual fan recognises each instantly when told, but wouldn't name it in their first ten guesses. Not niche: someone who knows the domain can reach it by reasoning through the sides.
 9. **The trap.** The Claim Jumper's target is the most obvious answer that fits all five. A player who reaches it on autopilot gets jumped; one who thinks one step further strikes gold.
 10. **Variety.** Mix kinds of attribute (see below) and don't repeat the sequence of recent puzzles in `src/content/puzzles/`. Never test the same fact twice; zooming in (born in Europe, then born in France) is fine once in a while.
 
@@ -73,8 +73,8 @@ Follow guidance over defaults. If a guided choice breaks a fairness rule, say so
 4. **Work backward.** Filter 5 is the sharpest fact that separates the finalists (gold answers plus the trap) from their nearest popular neighbours. Filter 4 removes the next layer of popular answers that would otherwise pass filter 5, and so on. Filter 1 is a broad category or place cut. At each step write down which popular answers it knocks out (its decoys) and roughly what share of panners survive.
 5. **Order forward and write the copy.** For each filter, write:
    - `label`: one or two words.
-   - `hint`: a short question naming the attribute.
-   - `text`: the slip, written as "…ran 3 seasons or fewer".
+   - `sides`: `{ "pass": "Ran 3 seasons or fewer", "fail": "Ran more than 3 seasons" }`. `pass` is the half that stays in. The game shows the two in an order mixed per puzzle, so each can be written naturally.
+   - `text`: the rule as a phrase for the history, written as "…ran 3 seasons or fewer".
    - `receipt`: why an answer missed, e.g. "{answer} ran longer than 3 seasons". Receipts can use `{answer}` and any tag name.
    - If a missing value legitimately means "doesn't fit" (living people have no death year, ongoing shows no end year), add `"ifMissing": "fails"` so the audit doesn't flag it, and a `missingReceipt` such as "{answer} is still alive."
 6. **Build the pool from data, as completely as possible.** Follow [reference/data-sources.md](reference/data-sources.md):
@@ -95,7 +95,7 @@ Follow guidance over defaults. If a guided choice breaks a fairness rule, say so
     Then run `npm test`, `npm run lint` and `npm run build`. Commit and push when the user says so: the site deploys, and each queued puzzle unlocks on its day with no further work.
 12. **Present the design card.** Show:
     - the prompt and its counting rules;
-    - a table of the five filters with hint, decoys knocked out and % of panners still in;
+    - a table of the five filters with their two sides (marking the one that stays in), decoys knocked out and % of panners still in;
     - the trap and the gold answers;
     - % strike gold;
     - the audit verdict;
@@ -131,7 +131,7 @@ A draft (`drafts/old-sitcoms.json`), which `npm run puzzle:add` turns into `src/
   "prompt": "Name a TV show",
   "poolId": "tv",
   "filters": [
-    { "label": "Format", "hint": "Animated or not?", "text": "…is live action", "test": { "tag": "animated", "op": "==", "value": false }, "receipt": "{answer} is animated." }
+    { "label": "Format", "sides": { "pass": "Live action", "fail": "Animated" }, "text": "…is live action", "test": { "tag": "animated", "op": "==", "value": false }, "receipt": "{answer} is animated." }
   ]
 }
 ```

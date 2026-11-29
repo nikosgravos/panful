@@ -92,9 +92,27 @@ export function fitsFirst(ctx: PuzzleContext, answerId: string, count: number): 
 const OPS = ['==', '!=', '<', '<=', '>', '>=', 'includes']
 
 /**
+ * The order a filter's two sides are shown in before its reveal: `['pass', 'fail']` or
+ * `['fail', 'pass']`, mixed per puzzle and filter so the first side isn't always the one that
+ * stays in. Stable: the same puzzle always shows the same order.
+ */
+export function sideOrder(puzzle: Pick<Puzzle, 'id'>, k: number): readonly ['pass', 'fail'] | readonly ['fail', 'pass'] {
+  // FNV-1a, then a full avalanche (murmur3's finaliser): without it the lowest bit just
+  // alternates with k, and players would learn the pattern.
+  let h = 2166136261
+  for (const ch of `${puzzle.id}:${k}`) h = Math.imul(h ^ ch.charCodeAt(0), 16777619)
+  h ^= h >>> 16
+  h = Math.imul(h, 0x85ebca6b)
+  h ^= h >>> 13
+  h = Math.imul(h, 0xc2b2ae35)
+  h ^= h >>> 16
+  return h >>> 31 === 0 ? (['pass', 'fail'] as const) : (['fail', 'pass'] as const)
+}
+
+/**
  * Checks a puzzle against the rules: five filters, each a tag test with a known op, a label,
- * a hint, slip text and a receipt; picks reference pool answers.
- * Returns a list of problems; empty means valid.
+ * two sides (the half that stays in and the other), slip text and a receipt; picks reference
+ * pool answers. Returns a list of problems; empty means valid.
  */
 export function validatePuzzle(puzzle: Puzzle, pool: readonly Answer[]): string[] {
   const problems: string[] = []
@@ -102,8 +120,11 @@ export function validatePuzzle(puzzle: Puzzle, pool: readonly Answer[]): string[
   if (ids.size !== pool.length) problems.push('pool has duplicate ids')
   if (puzzle.filters.length !== FILTER_COUNT) problems.push(`expected ${FILTER_COUNT} filters, got ${puzzle.filters.length}`)
   puzzle.filters.forEach((f, k) => {
-    for (const field of ['label', 'text', 'hint', 'receipt'] as const) {
+    for (const field of ['label', 'text', 'receipt'] as const) {
       if (typeof f[field] !== 'string' || !f[field].trim()) problems.push(`filter ${k + 1}: missing ${field}`)
+    }
+    for (const side of ['pass', 'fail'] as const) {
+      if (typeof f.sides?.[side] !== 'string' || !f.sides[side].trim()) problems.push(`filter ${k + 1}: missing sides.${side}`)
     }
     if (!f.test || typeof f.test.tag !== 'string') problems.push(`filter ${k + 1}: the test needs a tag`)
     else if (!OPS.includes(f.test.op)) problems.push(`filter ${k + 1}: unknown op "${f.test.op}"`)

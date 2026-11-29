@@ -16,12 +16,14 @@ export interface TitleProps {
   onToday: () => void
 }
 
-// One idea throughout: you always hold one answer, and at each step you keep it or switch it.
+// One idea throughout: you always hold one answer; each filter splits the answers in two, you see
+// both halves first, and one half stays in the pan.
 const RULES: { title: string; text: string }[] = [
-  { title: 'Answer', text: "Type one answer to today's theme. You don't know the filters yet." },
-  { title: `${FILTER_COUNT} filters`, text: `They're revealed one at a time. Each one your answer fits pays gold, from ${FILTER_GOLD[0]} for the first up to ${FILTER_GOLD[FILTER_GOLD.length - 1]} for the last.` },
-  { title: 'Keep or switch', text: "Before each filter you see a hint. Keep your answer, or switch to one that fits every filter so far (half pay). Missed one? Switch to stay in, also half pay. If your switch doesn't fit, the pan ends, but you keep your gold. There's no timer." },
-  { title: 'Claim Jumper', text: `At the end he grabs the most popular answer that fits all five. Not yours: +${formatGold(CLAIM_GOLD)}. Yours: he steals half your gold. Switching here is free.` },
+  { title: 'Answer', text: "Type one answer to today's theme." },
+  { title: `${FILTER_COUNT} filters`, text: `Each one splits the answers in two, and you see both halves first (say, "3 seasons or fewer" or "more than 3"). One half stays in the pan. If your answer is on it, you earn gold: ${FILTER_GOLD[0]} for the first filter, up to ${FILTER_GOLD[FILTER_GOLD.length - 1]} for the last.` },
+  { title: 'Keep or switch', text: 'Before each filter, keep your answer or switch to another that fits every filter so far. Same pay either way.' },
+  { title: 'A miss', text: "Name an answer from the half that stayed in for half pay, or leave with your gold. If your rescue doesn't fit, the pan ends (you keep your gold)." },
+  { title: 'Claim Jumper', text: `At the end he grabs the most popular answer that fits all five. Challenge him (switching is free): if he grabs yours, he steals half your gold; if not, +${formatGold(CLAIM_GOLD)}. Or walk away with what you have.` },
 ]
 
 export function Title({ puzzle, isToday, ready, loadError, onStart, onArchive, onToday }: TitleProps) {

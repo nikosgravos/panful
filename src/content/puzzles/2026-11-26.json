@@ -4,37 +4,72 @@
   "filters": [
     {
       "label": "Format",
-      "hint": "Animated or live action?",
+      "sides": {
+        "pass": "Live action",
+        "fail": "Animated"
+      },
       "text": "…is live action",
-      "test": { "tag": "animated", "op": "==", "value": false },
+      "test": {
+        "tag": "animated",
+        "op": "==",
+        "value": false
+      },
       "receipt": "{answer} is animated."
     },
     {
       "label": "Origin",
-      "hint": "Where was it made?",
+      "sides": {
+        "pass": "Made in the US (co-productions count)",
+        "fail": "Not made in the US"
+      },
       "text": "…was made in the US",
-      "test": { "tag": "countries", "op": "includes", "value": "us" },
+      "test": {
+        "tag": "countries",
+        "op": "includes",
+        "value": "us"
+      },
       "receipt": "{answer} wasn't made in the US."
     },
     {
       "label": "Release",
-      "hint": "When did it come out?",
+      "sides": {
+        "pass": "Came out before 1975",
+        "fail": "Came out in 1975 or later"
+      },
       "text": "…came out before 1975",
-      "test": { "tag": "year", "op": "<", "value": 1975 },
+      "test": {
+        "tag": "year",
+        "op": "<",
+        "value": 1975
+      },
       "receipt": "{answer} came out in {year}."
     },
     {
       "label": "Oscars",
-      "hint": "Did it win an Oscar?",
+      "sides": {
+        "pass": "Won at least one Oscar",
+        "fail": "Never won an Oscar"
+      },
       "text": "…won at least one Academy Award",
-      "test": { "tag": "oscars", "op": ">=", "value": 1 },
+      "test": {
+        "tag": "oscars",
+        "op": ">=",
+        "value": 1
+      },
       "receipt": "{answer} won no Academy Awards."
     },
     {
       "label": "Title",
-      "hint": "How long is its title?",
+      "sides": {
+        "pass": "One-word title",
+        "fail": "Title of two or more words"
+      },
       "text": "…has a one-word title",
-      "test": { "tag": "words", "op": "==", "value": 1 },
+      "test": {
+        "tag": "words",
+        "op": "==",
+        "value": 1
+      },
       "receipt": "“{answer}” is {words} words long."
     }
   ]

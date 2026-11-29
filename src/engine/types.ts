@@ -26,13 +26,24 @@ export interface TagTest {
   value: TagScalar
 }
 
+/**
+ * The two halves a filter splits the answers into, both shown before it's revealed (in an order
+ * that doesn't give away which one stays in). The player doesn't know which half stays in the pan.
+ */
+export interface FilterSides {
+  /** The half that stays in, e.g. "Ran 3 seasons or fewer". */
+  pass: string
+  /** The other half, e.g. "Ran more than 3 seasons". */
+  fail: string
+}
+
 export interface Filter {
-  /** Free-text name for the filter, e.g. "Diet". Shown before the shake with the hint. */
+  /** Free-text name for the filter, e.g. "Seasons". Shown before the shake with its two sides. */
   label: string
   /** Shown on the assay slip once revealed, e.g. "…has four legs". */
   text: string
-  /** Shown before the shake: what the filter is about, without the exact cutoff. */
-  hint: string
+  /** The cutoff, shown before the shake as a choice between two halves. */
+  sides: FilterSides
   test: TagTest
   /** One line explaining a miss. `{answer}` is the answer's name; `{tag}` is that tag's value. */
   receipt: string
@@ -68,23 +79,30 @@ export interface Puzzle {
 
 /**
  * - `commit`: nothing in the pan yet.
- * - `panning`: between shakes; hold or re-pan before the next filter.
- * - `salvage`: the last filter missed; type an answer that fits every filter so far to stay in.
- * - `claim`: all five passed; keep or switch the claim (no timer), then the Claim Jumper strikes.
+ * - `panning`: between shakes; keep the answer or switch it (free) before the next filter.
+ * - `salvage`: the last filter missed; name an answer on the side that stayed in (that fits every
+ *   filter so far) for half pay, or leave with the gold so far.
+ * - `claim`: all five passed; challenge the Claim Jumper (keep or switch the claim) or walk away.
  * - `done`: see `GameState.end`.
  */
 export type GameStatus = 'commit' | 'panning' | 'salvage' | 'claim' | 'done'
 
-/** How a finished pan ended: a failed salvage, or the Claim Jumper missing or taking the claim. */
-export type GameEnd = 'busted' | 'held' | 'jumped'
+/**
+ * How a finished pan ended: `busted` (a miss not rescued, or the player left), `held` or `jumped`
+ * (the Claim Jumper missed or took the claim), or `walked` (walked away instead of challenging him).
+ */
+export type GameEnd = 'busted' | 'held' | 'jumped' | 'walked'
 
 /** Every event carries the gold it earned (or lost), so totals and breakdowns come from the log. */
 export type GameEvent =
   | { type: 'reveal'; filterIndex: number; answerId: string; survived: boolean; gold: number }
+  /** A free switch before a filter. */
   | { type: 'repan'; from: string; to: string; afterReveal: number; gold: number }
-  /** `to` is `null` when the player ran out of time. */
+  /** A rescue after a miss. `to` is `null` when the player chose to leave instead. */
   | { type: 'salvage'; filterIndex: number; from: string; to: string | null; ok: boolean; gold: number }
   | { type: 'claim'; from: string; answerId: string; target: string | null; jumped: boolean; gold: number }
+  /** Walked away from the Claim Jumper with the gold so far. */
+  | { type: 'walk'; answerId: string; target: string | null; gold: number }
 
 export interface GameState {
   puzzleId: string
