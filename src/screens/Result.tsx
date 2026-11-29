@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { GOLD, MAX_GOLD, SHARE_EMOJI, TIER_NAME, percent, poolFunnel, shareMarks, shareText, struckGoldShare, summarize, type GameState, type PuzzleContext } from '../engine'
+import { FILTER_GOLD, MAX_GOLD, SHARE_EMOJI, TIER_NAME, formatGold, percent, poolFunnel, shareMarks, shareText, struckGoldShare, summarize, type GameState, type PuzzleContext } from '../engine'
 import { untilMidnight } from '../ui/format'
 import { useNow } from '../ui/hooks'
 import { NugsBadge } from '../ui/NugsBadge'
@@ -14,7 +14,7 @@ export interface ResultProps {
   onBack: () => void
 }
 
-const signed = (n: number) => (n > 0 ? `+${n}` : n < 0 ? `−${-n}` : '0')
+const signed = (n: number) => (n > 0 ? `+${formatGold(n)}` : n < 0 ? `−${formatGold(-n)}` : '0')
 
 export function Result({ ctx, game, onBack }: ResultProps) {
   const { puzzle } = ctx
@@ -35,20 +35,20 @@ export function Result({ ctx, game, onBack }: ResultProps) {
   const tier = sum.tier ?? 'fool'
   const goldPct = percent(struckGoldShare(ctx))
   const marks = shareMarks(game)
-  const claimed = game.log.findLast((e) => e.type === 'claim')
-  const rows: { what: string; gold: number; muted?: boolean }[] = [
-    { what: `Filters passed · ${sum.passed} × ${GOLD.pass}`, gold: sum.passed * GOLD.pass },
-    ...(sum.rescued ? [{ what: `Rescued · ${sum.rescued} × ${GOLD.rescue}`, gold: sum.rescued * GOLD.rescue }] : []),
-    ...(sum.repans ? [{ what: `Re-pans · ${sum.repans}`, gold: -sum.repanGold }] : []),
-    claimed?.type === 'claim'
-      ? { what: claimed.jumped ? 'Claim Jumper · jumped' : 'Claim Jumper · held', gold: claimed.gold }
-      : { what: `Claim Jumper · not reached`, gold: 0, muted: true },
-  ]
+  // One row per filter (passed, salvaged or missed), then the Claim Jumper.
+  const rows: { what: string; gold: number | null; muted?: boolean }[] = []
+  for (const e of game.log) {
+    const f = (k: number) => `${k + 1} · ${puzzle.filters[k].label}`
+    if (e.type === 'reveal' && e.survived) rows.push({ what: f(e.filterIndex) + (e.gold < FILTER_GOLD[e.filterIndex] ? ' · re-panned, half' : ''), gold: e.gold })
+    else if (e.type === 'salvage') rows.push(e.ok ? { what: `${f(e.filterIndex)} · salvaged, half`, gold: e.gold } : { what: `${f(e.filterIndex)} · missed`, gold: null })
+    else if (e.type === 'claim') rows.push({ what: e.jumped ? 'Claim Jumper · stole half' : 'Claim Jumper · dodged', gold: e.gold })
+  }
+  if (sum.end === 'busted') rows.push({ what: 'Claim Jumper · not reached', gold: null, muted: true })
   const line =
     sum.end === 'busted'
       ? `The pan ended at filter ${sum.bustedAt}.`
       : sum.end === 'jumped'
-        ? `The Claim Jumper took ${sum.claimTarget?.name}.`
+        ? `The Claim Jumper took ${sum.claimTarget?.name}, and half your gold.`
         : tier === 'golden'
           ? `Only ${goldPct}% of panners struck gold today.`
           : `Dodged the Claim Jumper. He took ${sum.claimTarget?.name}.`
@@ -73,8 +73,8 @@ export function Result({ ctx, game, onBack }: ResultProps) {
               <p style={{ margin: 0, fontFamily: FONT.elite, fontSize: 18, color: '#fbe8c0' }}>“{sum.answer?.name}”</p>
             </div>
             <div style={{ marginLeft: 'auto', textAlign: 'right', flex: 'none' }}>
-              <span style={{ display: 'block', fontFamily: FONT.rye, fontSize: 30, lineHeight: 1, color: '#ffd34d' }}>{game.gold}</span>
-              <span style={label('#a8916c', 10)}>/ {MAX_GOLD} gold</span>
+              <span style={{ display: 'block', fontFamily: FONT.rye, fontSize: 30, lineHeight: 1, color: '#ffd34d' }}>{formatGold(game.gold)}</span>
+              <span style={label('#a8916c', 10)}>/ {formatGold(MAX_GOLD)} gold</span>
             </div>
           </div>
           <p style={{ margin: 0, fontFamily: FONT.elite, fontSize: 14, lineHeight: 1.35, color: '#e8d3a8' }}>{line}</p>
@@ -82,7 +82,7 @@ export function Result({ ctx, game, onBack }: ResultProps) {
             {rows.map((r) => (
               <li key={r.what} style={{ display: 'flex', justifyContent: 'space-between', gap: 10, ...label(r.muted ? '#8a7458' : '#e8d3a8', 12), letterSpacing: 1 }}>
                 <span>{r.what}</span>
-                <span style={{ color: r.muted ? '#8a7458' : r.gold < 0 ? '#ffb3a6' : r.gold > 0 ? '#ffd34d' : '#e8d3a8', fontWeight: 600 }}>{signed(r.gold)}</span>
+                <span style={{ color: r.muted ? '#8a7458' : r.gold === null ? '#ffb3a6' : r.gold < 0 ? '#ffb3a6' : '#ffd34d', fontWeight: 600 }}>{r.gold === null ? (r.muted ? '–' : '✗') : signed(r.gold)}</span>
               </li>
             ))}
           </ul>
@@ -95,12 +95,12 @@ export function Result({ ctx, game, onBack }: ResultProps) {
       <div className="layout-col layout-bottom">
         <section aria-label="Claim ticket" style={{ ...parchment, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 4, padding: '10px 14px' }}>
           <span style={label('#7a4c22', 11)}>Claim ticket · SIEVE #{puzzle.number}</span>
-          <p aria-label={`${game.gold} gold, ${TIER_NAME[tier]}`} style={{ margin: 0, fontSize: 24, letterSpacing: 2, lineHeight: 1.2, textAlign: 'center' }}>
+          <p aria-label={`${formatGold(game.gold)} gold, ${TIER_NAME[tier]}`} style={{ margin: 0, fontSize: 24, letterSpacing: 2, lineHeight: 1.2, textAlign: 'center' }}>
             {marks.filters.map((m) => SHARE_EMOJI[m]).join('')}
             {marks.claim && <span style={{ marginLeft: 10 }}>{SHARE_EMOJI[marks.claim]}</span>}
           </p>
           <span style={label('#3a1a1e', 11)}>
-            {game.gold}/{MAX_GOLD} · Pool {poolFunnel(ctx).join(' › ')}
+            {formatGold(game.gold)} gold · Pool {poolFunnel(ctx).join(' › ')}
           </span>
         </section>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: 12 }}>

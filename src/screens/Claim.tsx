@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { FILTER_COUNT, GOLD, checkClaim, percent, pickShare, type GameState, type PuzzleContext } from '../engine'
+import { CLAIM_GOLD, FILTER_COUNT, checkClaim, formatGold, percent, pickShare, type GameState, type PuzzleContext } from '../engine'
 import { AnswerBar } from '../ui/AnswerBar'
 import { Hud } from '../ui/Hud'
 import { FONT, drop, goldButton, label, ring, shadow } from '../ui/pixel'
@@ -57,18 +57,17 @@ export function Claim({ ctx, game, onStake, onFinish }: ClaimProps) {
         <Hud ctx={ctx} game={game} pop={done} />
         <section ref={cardRef} tabIndex={-1} aria-label="The Claim Jumper" style={{ ...card, display: 'flex', flexDirection: 'column', gap: 6, padding: '10px 14px 12px', outline: 'none' }}>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10 }}>
-            <span style={label('#ffb08a', 11)}>After the five filters · no timer</span>
-            {done && (
+            <h1 style={{ margin: 0, fontFamily: FONT.rye, fontWeight: 400, fontSize: 28, lineHeight: 1.05, color: '#ffd34d' }}>The Claim Jumper</h1>
+            {done && strike?.type === 'claim' && (
               <span className="stamp" style={{ ...label(jumped ? '#ff8a73' : '#9be3a0', 13), flex: 'none', fontWeight: 600, padding: '1px 7px', border: `2px solid ${jumped ? '#ff8a73' : '#9be3a0'}`, transform: 'rotate(-4deg)' }}>
-                {jumped ? 'Jumped' : `Held +${GOLD.claim}`}
+                {jumped ? `Jumped −${formatGold(-strike.gold)}` : `Dodged +${formatGold(strike.gold)}`}
               </span>
             )}
           </div>
-          <h1 style={{ margin: 0, fontFamily: FONT.rye, fontWeight: 400, fontSize: 28, lineHeight: 1.05, color: '#ffd34d' }}>The Claim Jumper</h1>
           <p style={{ margin: 0, fontFamily: FONT.elite, fontSize: 14, lineHeight: 1.35, color: '#f3dfb4' }}>
             {done && strike?.type === 'claim'
-              ? `He took ${name(strike.target)}, the pick of ${percent(pickShare(ctx, strike.target ?? ''))}% of panners. ${jumped ? `That was your claim: no bonus, but your ${game.gold} gold is safe.` : `Your ${name(strike.answerId)} is safe.`}`
-              : `He jumps the claim most panners staked: of every answer that fits all five filters, he takes the most-picked one. Dodge him for +${GOLD.claim} gold.`}
+              ? `He took ${name(strike.target)}, the pick of ${percent(pickShare(ctx, strike.target ?? ''))}% of panners. ${jumped ? `That was your claim: he stole half your gold.` : `Your ${name(strike.answerId)} is safe: +${formatGold(CLAIM_GOLD)} gold.`}`
+              : `Of every answer that fits all five filters, he takes the one most panners picked. Dodge him for +${formatGold(CLAIM_GOLD)} gold. If he takes yours, he steals half your gold. Take your time: there's no timer.`}
           </p>
         </section>
         <Track ctx={ctx} game={game} />

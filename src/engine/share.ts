@@ -1,21 +1,26 @@
-import { MAX_GOLD, TIER_NAME, tierForGold } from './game'
+import { TIER_NAME, tierForGold } from './game'
 import type { PuzzleContext } from './puzzle'
 import { percent, poolFunnel, struckGoldShare } from './stats'
 import type { GameState } from './types'
 
 /**
- * One mark per step: a passed filter, a re-pan, a rescued miss, a miss that ended the pan,
- * and the Claim Jumper (held or jumped).
+ * One mark per step: a passed filter, a re-pan, a salvaged miss, a miss that ended the pan,
+ * and the Claim Jumper (dodged or jumped).
  */
-export type ShareMark = 'coin' | 'repan' | 'rescue' | 'rock' | 'held' | 'jumped'
+export type ShareMark = 'coin' | 'repan' | 'salvage' | 'rock' | 'held' | 'jumped'
 
 export const SHARE_EMOJI: Record<ShareMark, string> = {
   coin: '🪙',
   repan: '🔄',
-  rescue: '🛟',
+  salvage: '🛟',
   rock: '🪨',
   held: '💰',
   jumped: '⛏️',
+}
+
+/** "2,350" */
+export function formatGold(n: number): string {
+  return Math.round(n).toLocaleString('en-US')
 }
 
 /** The five filters in play order (re-pans where they happened), and the Claim Jumper's mark, if reached. */
@@ -25,7 +30,7 @@ export function shareMarks(state: GameState): { filters: ShareMark[]; claim: Sha
   for (const e of state.log) {
     if (e.type === 'reveal' && e.survived) filters.push('coin')
     else if (e.type === 'repan') filters.push('repan')
-    else if (e.type === 'rescue') filters.push(e.ok ? 'rescue' : 'rock')
+    else if (e.type === 'salvage') filters.push(e.ok ? 'salvage' : 'rock')
     else if (e.type === 'claim') claim = e.jumped ? 'jumped' : 'held'
   }
   return { filters, claim }
@@ -35,8 +40,8 @@ export function shareMarks(state: GameState): { filters: ShareMark[]; claim: Sha
  * The spoiler-free share text. Never includes the answer.
  *
  *   SIEVE #1 · Name an animal
- *   🪙🪙🔄🪙🛟🪙 💰
- *   135/150 gold · SILVER PAN
+ *   🪙🔄🪙🪙🛟🪙 💰
+ *   2,200 gold · GOLDEN PAN
  *   64 → 3 · 7% struck gold
  */
 export function shareText(state: GameState, ctx: PuzzleContext): string {
@@ -47,7 +52,7 @@ export function shareText(state: GameState, ctx: PuzzleContext): string {
   return [
     `SIEVE #${puzzle.number} · ${puzzle.prompt}`,
     row,
-    `${state.gold}/${MAX_GOLD} gold · ${TIER_NAME[tierForGold(state.gold)].toUpperCase()}`,
+    `${formatGold(state.gold)} gold · ${TIER_NAME[tierForGold(state.gold)].toUpperCase()}`,
     `${funnel[0]} → ${funnel[funnel.length - 1]} · ${percent(struckGoldShare(ctx))}% struck gold`,
   ].join('\n')
 }

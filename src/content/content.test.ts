@@ -57,10 +57,10 @@ describe('demo puzzle: Name an animal', () => {
 
   it('leaves giraffe, rhinoceros and hippopotamus as the perfect answers', () => {
     expect([...ctx.finalists].sort()).toEqual(['giraffe', 'hippopotamus', 'rhinoceros'])
-    for (const id of ['giraffe', 'rhinoceros', 'hippopotamus']) expect(playHolding(id)).toMatchObject({ end: 'held', gold: 150 })
+    for (const id of ['giraffe', 'rhinoceros', 'hippopotamus']) expect(playHolding(id)).toMatchObject({ end: 'held', gold: 2500 })
   })
 
   it('claim-jumps elephant after it passes all five filters', () => {
-    expect(playHolding('elephant')).toMatchObject({ end: 'jumped', gold: 100, revealed: 5 })
+    expect(playHolding('elephant')).toMatchObject({ end: 'jumped', gold: 750, revealed: 5 })
   })
 })

@@ -125,13 +125,28 @@ input:focus-visible {
   align-items: center;
 }
 
-/* Phones: the How to pan card floats over the scene when opened. */
+/* Phones: the How to pan card opens as an overlay above everything, scrolling if it's taller
+   than the screen. Its column is lifted above the bottom slot while it's open. */
+.title-top.how-open {
+  z-index: 5;
+}
+
+.how-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  background: #0a0605b8;
+}
+
 .how-panel {
-  position: absolute;
-  top: 190px;
+  position: fixed;
+  top: max(12px, env(safe-area-inset-top));
   left: 50%;
   z-index: 3;
-  width: min(380px, calc(100vw - 40px));
+  width: min(400px, calc(100vw - 24px));
+  max-height: calc(100dvh - 24px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+  overflow-y: auto;
+  overscroll-behavior: contain;
   box-sizing: border-box;
   transform: translateX(-50%);
 }
@@ -195,6 +210,8 @@ input:focus-visible {
     display: block;
     position: static;
     width: auto;
+    max-height: none;
+    overflow: visible;
     transform: none;
   }
 

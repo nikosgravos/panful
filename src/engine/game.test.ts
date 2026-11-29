@@ -1,18 +1,20 @@
 import { describe, expect, it } from 'vitest'
 import {
-  GOLD,
+  CLAIM_GOLD,
+  FILTER_GOLD,
   GameRuleError,
   MAX_GOLD,
-  abandonRescue,
+  abandonSalvage,
   bestGold,
   checkClaim,
   checkRepan,
   commitAnswer,
   isOver,
+  nextPay,
   repan,
   repanOptions,
-  rescue,
   revealNext,
+  salvage,
   stakeClaim,
   startGame,
   summarize,
@@ -39,13 +41,14 @@ const reason = (f: () => unknown) => {
 }
 
 describe('scoring', () => {
-  it('pays 20 per filter and 50 for a held claim, out of 150', () => {
-    expect(GOLD).toEqual({ pass: 20, rescue: 10, repan: 5, claim: 50 })
-    expect(MAX_GOLD).toBe(150)
+  it('pays more for deeper filters, and 1,000 for dodging the Claim Jumper, out of 2,500', () => {
+    expect(FILTER_GOLD).toEqual([100, 200, 300, 400, 500])
+    expect(CLAIM_GOLD).toBe(1000)
+    expect(MAX_GOLD).toBe(2500)
   })
 
-  it('ranks by total gold: 140+ golden, 100+ silver, 60+ copper', () => {
-    expect([150, 140, 139, 100, 99, 60, 59, 0].map(tierForGold)).toEqual(['golden', 'golden', 'silver', 'silver', 'copper', 'copper', 'fool', 'fool'])
+  it('ranks by total gold: 2,200+ golden, 1,600+ silver, 600+ copper', () => {
+    expect([2500, 2200, 2199, 1600, 1599, 600, 599, 0].map(tierForGold)).toEqual(['golden', 'golden', 'silver', 'silver', 'copper', 'copper', 'fool', 'fool'])
   })
 })
 
@@ -63,81 +66,90 @@ describe('the five filters', () => {
     expect(reason(() => revealNext(startGame(ctx), ctx))).toBe('wrong-phase')
   })
 
-  it('earns gold for every filter passed, then goes to the Claim Jumper', () => {
+  it('pays each filter passed, then goes to the Claim Jumper', () => {
     let s = commit('giraffe')
+    expect(nextPay(s)).toBe(100)
     s = revealNext(s, ctx)
-    expect(s).toMatchObject({ status: 'panning', revealed: 1, gold: 20 })
+    expect(s).toMatchObject({ status: 'panning', revealed: 1, gold: 100 })
     s = reveal(s, 4)
-    expect(s).toMatchObject({ status: 'claim', revealed: 5, gold: 100 })
+    expect(s).toMatchObject({ status: 'claim', revealed: 5, gold: 1500 })
     expect(reason(() => revealNext(s, ctx))).toBe('wrong-phase')
   })
 
-  it('a miss keeps the gold and opens a rescue instead of ending the pan', () => {
+  it('a miss keeps the gold and opens a salvage instead of ending the pan', () => {
     const s = reveal(commit('zebra'), 4) // "7+ letters": Zebra has 5
-    expect(s).toMatchObject({ status: 'rescue', revealed: 4, gold: 60, end: null })
+    expect(s).toMatchObject({ status: 'salvage', revealed: 4, gold: 600, end: null })
     expect(s.log[3]).toEqual({ type: 'reveal', filterIndex: 3, answerId: 'zebra', survived: false, gold: 0 })
     expect(isOver(s)).toBe(false)
     expect(reason(() => revealNext(s, ctx))).toBe('wrong-phase')
   })
 })
 
-describe('rescue', () => {
+describe('salvage', () => {
   const missed = reveal(commit('zebra'), 4)
 
-  it('stays in for +10 with an answer that fits every filter so far, including the missed one', () => {
-    let s = rescue(missed, ctx, 'giraffe')
-    expect(s).toMatchObject({ status: 'panning', answerId: 'giraffe', gold: 70 })
-    expect(s.log.at(-1)).toEqual({ type: 'rescue', filterIndex: 3, from: 'zebra', to: 'giraffe', ok: true, gold: 10 })
+  it('stays in with an answer that fits every filter so far, and the missed filter pays half', () => {
+    let s = salvage(missed, ctx, 'giraffe')
+    expect(s).toMatchObject({ status: 'panning', answerId: 'giraffe', gold: 800 })
+    expect(s.log.at(-1)).toEqual({ type: 'salvage', filterIndex: 3, from: 'zebra', to: 'giraffe', ok: true, gold: 200 })
     s = revealNext(s, ctx)
-    expect(s).toMatchObject({ status: 'claim', gold: 90 })
+    expect(s).toMatchObject({ status: 'claim', gold: 1300 })
     s = stakeClaim(s, ctx, 'giraffe')
-    expect(summarize(s, ctx)).toMatchObject({ tier: 'golden', gold: 140, passed: 4, rescued: 1, end: 'held' })
+    expect(summarize(s, ctx)).toMatchObject({ tier: 'golden', gold: 2300, passed: 4, salvaged: 1, end: 'held' })
+  })
+
+  it('is open after every miss', () => {
+    // Ostrich misses filter 1; salvaged with Zebra, which then misses filter 4.
+    let s = salvage(revealNext(commit('ostrich'), ctx), ctx, 'zebra')
+    expect(s.gold).toBe(50)
+    s = reveal(s, 3)
+    expect(s.status).toBe('salvage')
+    s = salvage(s, ctx, 'hippopotamus')
+    expect(s).toMatchObject({ status: 'panning', gold: 50 + 200 + 300 + 200 })
   })
 
   it('ends the pan, keeping the gold, when the answer does not fit', () => {
-    const s = rescue(missed, ctx, 'okapi') // fits 1–3 but also has only 5 letters
-    expect(s).toMatchObject({ status: 'done', end: 'busted', gold: 60, answerId: 'zebra' })
-    expect(summarize(s, ctx)).toMatchObject({ tier: 'copper', bustedAt: 4, passed: 3, rescued: 0 })
+    const s = salvage(missed, ctx, 'okapi') // fits 1–3 but also has only 5 letters
+    expect(s).toMatchObject({ status: 'done', end: 'busted', gold: 600, answerId: 'zebra' })
+    expect(summarize(s, ctx)).toMatchObject({ tier: 'copper', bustedAt: 4, passed: 3, salvaged: 0 })
     expect(summarize(s, ctx).bustedBy?.label).toBe('Name')
   })
 
   it('does not use up the try on an unknown or unchanged answer', () => {
-    expect(reason(() => rescue(missed, ctx, 'unicorn'))).toBe('unknown-answer')
-    expect(reason(() => rescue(missed, ctx, 'zebra'))).toBe('same-answer')
+    expect(reason(() => salvage(missed, ctx, 'unicorn'))).toBe('unknown-answer')
+    expect(reason(() => salvage(missed, ctx, 'zebra'))).toBe('same-answer')
   })
 
-  it('can be given up (or run out of time), ending the pan with the gold so far', () => {
-    const s = abandonRescue(missed)
-    expect(s).toMatchObject({ status: 'done', end: 'busted', gold: 60 })
-    expect(s.log.at(-1)).toMatchObject({ type: 'rescue', to: null, ok: false })
-  })
-
-  it('a first-filter miss with no rescue is Fool’s Gold', () => {
-    const s = abandonRescue(revealNext(commit('ostrich'), ctx))
-    expect(summarize(s, ctx)).toMatchObject({ tier: 'fool', gold: 0, bustedAt: 1 })
+  it('running out of time ends the pan with the gold so far', () => {
+    const s = abandonSalvage(missed)
+    expect(s).toMatchObject({ status: 'done', end: 'busted', gold: 600 })
+    expect(s.log.at(-1)).toMatchObject({ type: 'salvage', to: null, ok: false })
+    expect(summarize(abandonSalvage(revealNext(commit('ostrich'), ctx)), ctx)).toMatchObject({ tier: 'fool', gold: 0, bustedAt: 1 })
   })
 
   it('works on the fifth filter too, going straight to the claim', () => {
     const s = reveal(commit('wildebeest'), 5) // lighter than 500 kg
-    expect(s.status).toBe('rescue')
-    expect(rescue(s, ctx, 'hippopotamus')).toMatchObject({ status: 'claim', gold: 90 })
+    expect(s).toMatchObject({ status: 'salvage', gold: 1000 })
+    expect(salvage(s, ctx, 'hippopotamus')).toMatchObject({ status: 'claim', gold: 1250 })
   })
 
   it('is only possible right after a miss', () => {
-    expect(reason(() => rescue(revealNext(commit('giraffe'), ctx), ctx, 'zebra'))).toBe('wrong-phase')
-    expect(reason(() => abandonRescue(revealNext(commit('giraffe'), ctx)))).toBe('wrong-phase')
+    expect(reason(() => salvage(revealNext(commit('giraffe'), ctx), ctx, 'zebra'))).toBe('wrong-phase')
+    expect(reason(() => abandonSalvage(revealNext(commit('giraffe'), ctx)))).toBe('wrong-phase')
   })
 })
 
 describe('re-pan', () => {
-  it('costs 5 gold each, never below zero', () => {
-    let s = revealNext(commit('zebra'), ctx) // 20
+  it('makes the next filter pay half, however many times you switch', () => {
+    let s = revealNext(commit('zebra'), ctx) // 100
+    expect(nextPay(s)).toBe(200)
     s = repan(s, ctx, 'lion')
     s = repan(s, ctx, 'okapi')
-    expect(s).toMatchObject({ answerId: 'okapi', repans: 2, gold: 10 })
-    s = repan(repan(repan(s, ctx, 'giraffe'), ctx, 'elephant'), ctx, 'hippopotamus')
-    expect(s).toMatchObject({ repans: 5, gold: 0 })
-    expect(summarize(s, ctx).repanGold).toBe(20)
+    expect(s).toMatchObject({ answerId: 'okapi', repans: 2, gold: 100 })
+    expect(nextPay(s)).toBe(100)
+    s = revealNext(s, ctx)
+    expect(s.gold).toBe(200)
+    expect(nextPay(s)).toBe(300) // full pay again for the filter after
   })
 
   it('must fit every revealed filter', () => {
@@ -156,7 +168,7 @@ describe('re-pan', () => {
   it('needs at least one revealed filter, and an open move', () => {
     expect(checkRepan(commit('zebra'), ctx, 'giraffe')).toEqual({ ok: false, reason: 'nothing-revealed' })
     expect(checkRepan(startGame(ctx), ctx, 'giraffe')).toEqual({ ok: false, reason: 'wrong-phase' })
-    expect(checkRepan(reveal(commit('zebra'), 4), ctx, 'giraffe')).toEqual({ ok: false, reason: 'wrong-phase' }) // rescue
+    expect(checkRepan(reveal(commit('zebra'), 4), ctx, 'giraffe')).toEqual({ ok: false, reason: 'wrong-phase' }) // salvage
     expect(checkRepan(reveal(commit('giraffe'), 5), ctx, 'hippopotamus')).toEqual({ ok: false, reason: 'wrong-phase' }) // claim
   })
 
@@ -171,8 +183,8 @@ describe('re-pan', () => {
     s = repan(s, ctx, 'giraffe')
     s = reveal(s, 2)
     expect(s.log.map((e) => e.type)).toEqual(['reveal', 'reveal', 'reveal', 'repan', 'reveal', 'reveal'])
-    expect(s.log[3]).toEqual({ type: 'repan', from: 'zebra', to: 'giraffe', afterReveal: 3, gold: -5 })
-    expect(s).toMatchObject({ status: 'claim', gold: 95, answerId: 'giraffe' })
+    expect(s.log[3]).toEqual({ type: 'repan', from: 'zebra', to: 'giraffe', afterReveal: 3, gold: 0 })
+    expect(s).toMatchObject({ status: 'claim', gold: 600 + 200 + 500, answerId: 'giraffe' })
   })
 
   it('lists only answers that fit the revealed filters, minus the current one', () => {
@@ -185,22 +197,23 @@ describe('re-pan', () => {
 describe('Claim Jumper', () => {
   const atClaim = (id: string) => reveal(commit(id), 5)
 
-  it('has no timer and no gold at stake until you stake: holding pays +50', () => {
+  it('pays 1,000 when he takes someone else', () => {
     const s = stakeClaim(atClaim('giraffe'), ctx, 'giraffe')
-    expect(s).toMatchObject({ status: 'done', end: 'held', gold: 150 })
-    expect(s.log.at(-1)).toEqual({ type: 'claim', from: 'giraffe', answerId: 'giraffe', target: 'elephant', jumped: false, gold: 50 })
+    expect(s).toMatchObject({ status: 'done', end: 'held', gold: 2500 })
+    expect(s.log.at(-1)).toEqual({ type: 'claim', from: 'giraffe', answerId: 'giraffe', target: 'elephant', jumped: false, gold: 1000 })
     expect(summarize(s, ctx)).toMatchObject({ tier: 'golden', claimTarget: { id: 'elephant' } })
   })
 
-  it('takes the most-picked answer that fits all five, keeping the gold so far', () => {
+  it('steals half your gold when he takes your claim', () => {
     const s = stakeClaim(atClaim('elephant'), ctx, 'elephant')
-    expect(s).toMatchObject({ end: 'jumped', gold: 100 })
-    expect(summarize(s, ctx).tier).toBe('silver')
+    expect(s).toMatchObject({ end: 'jumped', gold: 750 })
+    expect(s.log.at(-1)).toMatchObject({ jumped: true, gold: -750 })
+    expect(summarize(s, ctx).tier).toBe('copper')
   })
 
   it('lets you switch for free to any answer that fits all five', () => {
     const s = stakeClaim(atClaim('elephant'), ctx, 'hippopotamus')
-    expect(s).toMatchObject({ end: 'held', gold: 150, answerId: 'hippopotamus', repans: 0 })
+    expect(s).toMatchObject({ end: 'held', gold: 2500, answerId: 'hippopotamus', repans: 0 })
   })
 
   it('only accepts answers that fit all five filters', () => {
@@ -215,13 +228,12 @@ describe('Claim Jumper', () => {
 
 describe('on track for', () => {
   it('is the best tier still reachable', () => {
-    expect(bestGold(startGame(ctx))).toBe(150)
+    expect(bestGold(startGame(ctx))).toBe(2500)
     const missed = revealNext(commit('ostrich'), ctx)
-    expect(bestGold(missed)).toBe(140) // rescue 10 + four filters + claim
+    expect(bestGold(missed)).toBe(2450) // salvage 50 + the other four + claim
     expect(summarize(missed, ctx).onTrackFor).toBe('golden')
-    let s = revealNext(commit('zebra'), ctx)
-    for (const id of ['lion', 'okapi', 'giraffe']) s = repan(s, ctx, id)
-    expect(summarize(s, ctx).onTrackFor).toBe('silver') // 5 + 80 + 50 = 135
-    expect(summarize(abandonRescue(missed), ctx).onTrackFor).toBe('fool')
+    const s = repan(revealNext(commit('zebra'), ctx), ctx, 'okapi')
+    expect(bestGold(s)).toBe(2400)
+    expect(summarize(abandonSalvage(missed), ctx).onTrackFor).toBe('fool')
   })
 })

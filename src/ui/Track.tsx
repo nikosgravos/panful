@@ -1,19 +1,22 @@
-import { FILTER_COUNT, type Filter, type GameState, type PuzzleContext } from '../engine'
+import { FILTER_COUNT, FILTER_GOLD, formatGold, type Filter, type GameState, type PuzzleContext } from '../engine'
 import { FONT, inset, label, parchment } from './pixel'
 
-/** The upcoming filter: its label and hint, never the exact cutoff. */
-export function NextFilter({ filter, index }: { filter: Filter; index: number }) {
+/** The upcoming filter: its label and hint (never the exact cutoff), and what it pays. */
+export function NextFilter({ filter, index, pay }: { filter: Filter; index: number; pay?: string }) {
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 2, padding: '7px 10px', background: '#f3dfb4', color: '#3a1a1e', boxShadow: inset(2, '#7a4c22') }}>
-      <span style={label('#7a4c22', 11)}>
-        Next · filter {index + 1} of {FILTER_COUNT} · {filter.label}
+      <span style={{ display: 'flex', justifyContent: 'space-between', gap: 8, flexWrap: 'wrap' }}>
+        <span style={label('#7a4c22', 11)}>
+          Next · {index + 1} of {FILTER_COUNT} · {filter.label}
+        </span>
+        <span style={{ ...label('#1f5a2a', 11), fontWeight: 600 }}>{pay ?? `Pays ${formatGold(FILTER_GOLD[index])}`}</span>
       </span>
       <span style={{ fontFamily: FONT.elite, fontSize: 16, lineHeight: 1.25 }}>{filter.hint}</span>
     </div>
   )
 }
 
-const gold = (n: number) => (n > 0 ? `+${n}` : n < 0 ? `−${-n}` : '')
+const gold = (n: number) => (n > 0 ? `+${formatGold(n)}` : n < 0 ? `−${formatGold(-n)}` : '')
 
 /** Every step so far, the gold it earned, and what's still to come. Always shown on wide screens; on phones only when `open`. */
 export function Track({ ctx, game, open = false }: { ctx: PuzzleContext; game: GameState; open?: boolean }) {
@@ -32,13 +35,13 @@ export function Track({ ctx, game, open = false }: { ctx: PuzzleContext; game: G
                 <span style={{ flex: 1 }}>
                   Re-pan · {name(e.from)} → {name(e.to)}
                 </span>
-                <span>{gold(e.gold)}</span>
+                <span>next pays ½</span>
               </li>
             )
-          if (e.type === 'rescue')
+          if (e.type === 'salvage')
             return (
               <li key={i} style={{ ...row, ...label(e.ok ? '#1d7f78' : '#a1301f', 11) }}>
-                <span style={{ flex: 1 }}>{e.ok ? `Rescued · ${name(e.to)}` : e.to ? `Rescue missed · ${name(e.to)}` : 'No rescue'}</span>
+                <span style={{ flex: 1 }}>{e.ok ? `Salvaged · ${name(e.to)}` : e.to ? `Salvage missed · ${name(e.to)}` : 'Out of time'}</span>
                 <span>{e.ok ? gold(e.gold) : '✗'}</span>
               </li>
             )
@@ -47,7 +50,7 @@ export function Track({ ctx, game, open = false }: { ctx: PuzzleContext; game: G
               <li key={i} style={{ ...row, marginTop: 4, paddingTop: 6, borderTop: '2px dashed #c9a46a' }}>
                 <span style={{ flex: 1, fontFamily: FONT.elite, fontSize: 14 }}>Claim Jumper took {name(e.target)}</span>
                 <span style={{ ...label(e.jumped ? '#a1301f' : '#1f5a2a', 11), flex: 'none' }}>
-                  {name(e.answerId)} {e.jumped ? '✗' : `✓ ${gold(e.gold)}`}
+                  {name(e.answerId)} {e.jumped ? `✗ ${gold(e.gold)}` : `✓ ${gold(e.gold)}`}
                 </span>
               </li>
             )

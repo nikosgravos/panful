@@ -53,21 +53,21 @@ export interface Puzzle {
 /**
  * - `commit`: nothing in the pan yet.
  * - `panning`: between shakes; hold or re-pan before the next filter.
- * - `rescue`: the last filter missed; one chance to type an answer that fits every filter so far.
+ * - `salvage`: the last filter missed; type an answer that fits every filter so far to stay in.
  * - `claim`: all five passed; keep or switch the claim (no timer), then the Claim Jumper strikes.
  * - `done`: see `GameState.end`.
  */
-export type GameStatus = 'commit' | 'panning' | 'rescue' | 'claim' | 'done'
+export type GameStatus = 'commit' | 'panning' | 'salvage' | 'claim' | 'done'
 
-/** How a finished pan ended: a failed rescue, or the Claim Jumper missing or taking the claim. */
+/** How a finished pan ended: a failed salvage, or the Claim Jumper missing or taking the claim. */
 export type GameEnd = 'busted' | 'held' | 'jumped'
 
-/** Every event carries the gold it earned (or cost), so totals and breakdowns come from the log. */
+/** Every event carries the gold it earned (or lost), so totals and breakdowns come from the log. */
 export type GameEvent =
   | { type: 'reveal'; filterIndex: number; answerId: string; survived: boolean; gold: number }
   | { type: 'repan'; from: string; to: string; afterReveal: number; gold: number }
-  /** `to` is `null` when the player gave up or ran out of time. */
-  | { type: 'rescue'; filterIndex: number; from: string; to: string | null; ok: boolean; gold: number }
+  /** `to` is `null` when the player ran out of time. */
+  | { type: 'salvage'; filterIndex: number; from: string; to: string | null; ok: boolean; gold: number }
   | { type: 'claim'; from: string; answerId: string; target: string | null; jumped: boolean; gold: number }
 
 export interface GameState {

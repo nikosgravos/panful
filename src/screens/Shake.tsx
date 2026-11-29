@@ -1,24 +1,24 @@
 import { useEffect, useRef, useState } from 'react'
-import { GOLD, TIER_NAME, checkRepan, fillReceipt, knockedOutShare, percent, poolFunnel, repanCost, summarize, type GameState, type PuzzleContext } from '../engine'
+import { CLAIM_GOLD, TIER_NAME, checkRepan, fillReceipt, filterPay, formatGold, knockedOutShare, nextPay, percent, poolFunnel, repannedForNext, summarize, type GameState, type PuzzleContext } from '../engine'
 import { AnswerBar } from '../ui/AnswerBar'
 import { Hud } from '../ui/Hud'
-import { FONT, buttonReset, darkButton, goldButton, label, parchment, walnut } from '../ui/pixel'
+import { FONT, buttonReset, goldButton, label, parchment, walnut } from '../ui/pixel'
 import { TIER_COLOR } from '../ui/tiers'
 import { NextFilter, Track } from '../ui/Track'
 import { NOT_IN_POOL, filtersSoFar, readTyped, whyNot } from '../ui/typed'
 
 /** Seconds to decide before each shake. Running out means holding. */
 export const SHAKE_SECONDS = 20
-/** Seconds to rescue a miss. Running out ends the pan (the gold is kept). */
-export const RESCUE_SECONDS = 25
+/** Seconds to salvage a miss. Running out ends the pan (the gold is kept). */
+export const SALVAGE_SECONDS = 25
 
 export interface ShakeProps {
   ctx: PuzzleContext
   game: GameState
   onHold: () => void
   onRepan: (answerId: string) => void
-  onRescue: (answerId: string) => void
-  onAbandon: () => void
+  onSalvage: (answerId: string) => void
+  onTimeOut: () => void
   onClaim: () => void
   onFinish: () => void
 }
@@ -26,7 +26,7 @@ export interface ShakeProps {
 type Note = { text: string; error: boolean } | null
 
 /** One reveal, reused for filters 1–5. Remounted (key = reveals so far) for each one. */
-export function Shake({ ctx, game, onHold, onRepan, onRescue, onAbandon, onClaim, onFinish }: ShakeProps) {
+export function Shake({ ctx, game, onHold, onRepan, onSalvage, onTimeOut, onClaim, onFinish }: ShakeProps) {
   const { puzzle } = ctx
   const slipRef = useRef<HTMLElement>(null)
   const [trackOpen, setTrackOpen] = useState(false)
@@ -41,20 +41,21 @@ export function Shake({ ctx, game, onHold, onRepan, onRescue, onAbandon, onClaim
   const name = sum.answer?.name ?? ''
   const reveal = game.log.find((e) => e.type === 'reveal' && e.filterIndex === k)
   const passed = reveal?.type === 'reveal' && reveal.survived
-  const rescueEvent = game.log.find((e) => e.type === 'rescue' && e.filterIndex === k)
-  const rescued = rescueEvent?.type === 'rescue' && rescueEvent.ok
+  const salvageEvent = game.log.find((e) => e.type === 'salvage' && e.filterIndex === k)
+  const salvaged = salvageEvent?.type === 'salvage' && salvageEvent.ok
   const missedAnswer = reveal?.type === 'reveal' ? ctx.byId.get(reveal.answerId) : undefined
 
-  const stamp = passed
-    ? { text: `Passed +${GOLD.pass}`, color: '#1f5a2a' }
-    : rescued
-      ? { text: `Rescued +${GOLD.rescue}`, color: '#1d7f78' }
-      : { text: 'Missed', color: '#a1301f' }
+  const stamp =
+    passed && reveal.type === 'reveal'
+      ? { text: `Passed +${formatGold(reveal.gold)}`, color: '#1f5a2a' }
+      : salvaged
+        ? { text: `Salvaged +${formatGold(salvageEvent.gold)}`, color: '#1d7f78' }
+        : { text: 'Missed', color: '#a1301f' }
   const funnel = poolFunnel(ctx)
   const detail = passed
     ? `${funnel[n]} of ${funnel[0]} answers still fit · ${percent(knockedOutShare(ctx, k))}% of panners out`
-    : rescued && rescueEvent.to
-      ? `Rescued with ${ctx.byId.get(rescueEvent.to)?.name}.`
+    : salvaged && salvageEvent.to
+      ? `Salvaged with ${ctx.byId.get(salvageEvent.to)?.name}, at half pay.`
       : missedAnswer
         ? fillReceipt(filter.receipt, missedAnswer)
         : ''
@@ -93,14 +94,14 @@ export function Shake({ ctx, game, onHold, onRepan, onRescue, onAbandon, onClaim
       <div className="layout-gap" />
 
       <div className="layout-col layout-bottom">
-        <section className="dock" aria-label="Your move" style={{ ...walnut(game.status === 'rescue' ? '#d0603a' : '#f2b325'), display: 'flex', flexDirection: 'column', gap: 10, padding: 12 }}>
+        <section className="dock" aria-label="Your move" style={{ ...walnut(game.status === 'salvage' ? '#d0603a' : '#f2b325'), display: 'flex', flexDirection: 'column', gap: 10, padding: 12 }}>
           {game.status === 'panning' && <NextMove key={game.log.length} ctx={ctx} game={game} name={name} onHold={onHold} onRepan={onRepan} />}
-          {game.status === 'rescue' && <Rescue key={game.log.length} ctx={ctx} game={game} onRescue={onRescue} onAbandon={onAbandon} />}
+          {game.status === 'salvage' && <Salvage key={game.log.length} ctx={ctx} game={game} onSalvage={onSalvage} onTimeOut={onTimeOut} />}
           {game.status === 'claim' && (
             <>
-              <span style={label('#ffd34d', 12)}>All five filters cleared · {game.gold} gold</span>
+              <span style={label('#ffd34d', 12)}>All five filters cleared · {formatGold(game.gold)} gold</span>
               <p style={{ margin: 0, fontFamily: FONT.elite, fontSize: 15, lineHeight: 1.35, color: '#fbe8c0' }}>
-                Last comes the Claim Jumper. He takes the most-picked answer that fits all five. No timer: keep {name} or switch, free.
+                Last comes the Claim Jumper. He takes the most-picked answer that fits all five. Dodge him for +{formatGold(CLAIM_GOLD)}; if he takes yours, he steals half your gold.
               </p>
               <button type="button" onClick={onClaim} style={{ ...goldButton, height: 46 }}>
                 Face the Claim Jumper
@@ -110,7 +111,7 @@ export function Shake({ ctx, game, onHold, onRepan, onRescue, onAbandon, onClaim
           {game.status === 'done' && (
             <>
               <span style={label(TIER_COLOR[sum.tier ?? 'fool'], 12)}>
-                The pan ends · {game.gold} gold · {TIER_NAME[sum.tier ?? 'fool']}
+                The pan ends · {formatGold(game.gold)} gold · {TIER_NAME[sum.tier ?? 'fool']}
               </span>
               <p style={{ margin: 0, fontFamily: FONT.elite, fontSize: 15, lineHeight: 1.35, color: '#fbe8c0' }}>
                 <BustedLine ctx={ctx} game={game} /> You keep every nugget you earned.
@@ -128,16 +129,17 @@ export function Shake({ ctx, game, onHold, onRepan, onRescue, onAbandon, onClaim
 
 function BustedLine({ ctx, game }: { ctx: PuzzleContext; game: GameState }) {
   const e = game.log.at(-1)
-  if (e?.type !== 'rescue') return null
+  if (e?.type !== 'salvage') return null
   const to = e.to ? ctx.byId.get(e.to) : undefined
-  return <>{to ? `Rescue missed: ${whyNot(ctx, to, e.filterIndex + 1)}` : 'No rescue.'}</>
+  return <>{to ? `Salvage missed: ${whyNot(ctx, to, e.filterIndex + 1)}` : 'Out of time.'}</>
 }
 
 function NextMove({ ctx, game, name, onHold, onRepan }: { ctx: PuzzleContext; game: GameState; name: string; onHold: () => void; onRepan: (answerId: string) => void }) {
   const [value, setValue] = useState('')
   const [note, setNote] = useState<Note>(null)
   const n = game.revealed
-  const cost = repanCost(game)
+  const pay = nextPay(game)
+  const half = filterPay(n, true)
 
   const submit = () => {
     const t = readTyped(ctx, value, n)
@@ -155,7 +157,7 @@ function NextMove({ ctx, game, name, onHold, onRepan }: { ctx: PuzzleContext; ga
 
   return (
     <>
-      <NextFilter filter={ctx.puzzle.filters[n]} index={n} />
+      <NextFilter filter={ctx.puzzle.filters[n]} index={n} pay={repannedForNext(game) ? `Pays ${formatGold(pay)} (re-panned)` : `Pays ${formatGold(pay)} · re-pan ${formatGold(half)}`} />
       <button type="button" onClick={onHold} style={{ ...goldButton, height: 46 }}>
         Hold {name}
       </button>
@@ -168,7 +170,7 @@ function NextMove({ ctx, game, name, onHold, onRepan }: { ctx: PuzzleContext; ga
           setNote(null)
         }}
         onSubmit={submit}
-        submitLabel={cost ? `Re-pan −${cost}` : 'Re-pan'}
+        submitLabel="Re-pan"
         placeholder="New answer…"
         note={note}
       />
@@ -176,45 +178,42 @@ function NextMove({ ctx, game, name, onHold, onRepan }: { ctx: PuzzleContext; ga
   )
 }
 
-function Rescue({ ctx, game, onRescue, onAbandon }: { ctx: PuzzleContext; game: GameState; onRescue: (answerId: string) => void; onAbandon: () => void }) {
+function Salvage({ ctx, game, onSalvage, onTimeOut }: { ctx: PuzzleContext; game: GameState; onSalvage: (answerId: string) => void; onTimeOut: () => void }) {
   const [value, setValue] = useState('')
   const [note, setNote] = useState<Note>(null)
   const n = game.revealed
 
   const submit = () => {
     const t = readTyped(ctx, value, n)
-    if (t.kind === 'empty') return setNote({ text: 'Type an answer to rescue your pan.', error: true })
+    if (t.kind === 'empty') return setNote({ text: 'Type an answer to salvage your pan.', error: true })
     if (t.kind === 'unknown') return setNote({ text: NOT_IN_POOL, error: true })
     if (t.kind === 'suggest') {
       setValue(t.answer.name)
-      return setNote({ text: `Did you mean ${t.answer.name}? Rescue to confirm.`, error: false })
+      return setNote({ text: `Did you mean ${t.answer.name}? Salvage to confirm.`, error: false })
     }
     if (t.answer.id === game.answerId) return setNote({ text: `${t.answer.name} just missed. Try another.`, error: true })
-    onRescue(t.answer.id)
+    onSalvage(t.answer.id)
   }
 
   return (
     <>
-      <span style={label('#ffb3a6', 12)}>Missed · one rescue</span>
+      <span style={label('#ffb3a6', 12)}>Missed · salvage your pan</span>
       <p style={{ margin: 0, fontFamily: FONT.elite, fontSize: 15, lineHeight: 1.35, color: '#fbe8c0' }}>
-        Name an answer that fits {filtersSoFar(n)} to stay in for +{GOLD.rescue}. A wrong one ends the pan, but your {game.gold} gold is safe.
+        Swap in an answer that fits {filtersSoFar(n)} to stay in. This filter then pays half: +{formatGold(filterPay(n - 1, true))}. A wrong answer ends the pan, but your {formatGold(game.gold)} gold is safe.
       </p>
       <AnswerBar
-        seconds={RESCUE_SECONDS}
-        onTimeUp={onAbandon}
+        seconds={SALVAGE_SECONDS}
+        onTimeUp={onTimeOut}
         value={value}
         onChange={(v) => {
           setValue(v)
           setNote(null)
         }}
         onSubmit={submit}
-        submitLabel="Rescue"
+        submitLabel="Salvage"
         placeholder="An answer that fits…"
         note={note}
       />
-      <button type="button" onClick={onAbandon} style={{ ...darkButton, height: 34, fontSize: 12, boxShadow: 'inset 0 0 0 2px #5e3a1a', color: '#e8d3a8' }}>
-        Stop here · keep {game.gold} gold
-      </button>
     </>
   )
 }

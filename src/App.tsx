@@ -1,6 +1,6 @@
 import { useReducer } from 'react'
 import { TODAY } from './content'
-import { GameRuleError, abandonRescue, commitAnswer, repan, rescue, revealNext, stakeClaim, startGame, summarize, type GameState } from './engine'
+import { GameRuleError, abandonSalvage, commitAnswer, repan, revealNext, salvage, stakeClaim, startGame, summarize, type GameState } from './engine'
 import type { SceneVariant } from './scene/drawScene'
 import { Scene } from './scene/Scene'
 import { Claim } from './screens/Claim'
@@ -9,7 +9,7 @@ import { Result } from './screens/Result'
 import { Shake } from './screens/Shake'
 import { Title } from './screens/Title'
 
-// Screen state machine: title → pan → shake ×5 (with rescues) → claim → result → title.
+// Screen state machine: title → pan → shake ×5 (with salvages) → claim → result → title.
 
 type Screen = 'title' | 'pan' | 'shake' | 'claim' | 'result'
 
@@ -24,8 +24,8 @@ type Action =
   // `at` = log length when the move was made, so a double click or a late timer can't act twice.
   | { type: 'hold'; at: number }
   | { type: 'repan'; at: number; answerId: string }
-  | { type: 'rescue'; at: number; answerId: string }
-  | { type: 'abandon'; at: number }
+  | { type: 'salvage'; at: number; answerId: string }
+  | { type: 'time-out'; at: number }
   | { type: 'to-claim' }
   | { type: 'stake'; answerId: string }
   | { type: 'finish' }
@@ -47,10 +47,10 @@ function reducer(state: AppState, action: Action): AppState {
         return screen === 'shake' && fresh ? { screen, game: revealNext(game, ctx) } : state
       case 'repan':
         return screen === 'shake' && fresh ? { screen, game: revealNext(repan(game, ctx, action.answerId), ctx) } : state
-      case 'rescue':
-        return screen === 'shake' && fresh ? { screen, game: rescue(game, ctx, action.answerId) } : state
-      case 'abandon':
-        return screen === 'shake' && fresh ? { screen, game: abandonRescue(game) } : state
+      case 'salvage':
+        return screen === 'shake' && fresh ? { screen, game: salvage(game, ctx, action.answerId) } : state
+      case 'time-out':
+        return screen === 'shake' && fresh ? { screen, game: abandonSalvage(game) } : state
       case 'to-claim':
         return screen === 'shake' && game.status === 'claim' ? { screen: 'claim', game } : state
       case 'stake':
@@ -90,8 +90,8 @@ export default function App() {
             game={game}
             onHold={() => dispatch({ type: 'hold', at })}
             onRepan={(answerId) => dispatch({ type: 'repan', at, answerId })}
-            onRescue={(answerId) => dispatch({ type: 'rescue', at, answerId })}
-            onAbandon={() => dispatch({ type: 'abandon', at })}
+            onSalvage={(answerId) => dispatch({ type: 'salvage', at, answerId })}
+            onTimeOut={() => dispatch({ type: 'time-out', at })}
             onClaim={() => dispatch({ type: 'to-claim' })}
             onFinish={() => dispatch({ type: 'finish' })}
           />

@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { FILTER_COUNT, GOLD, matchTyped, type GameState, type PuzzleContext } from '../engine'
+import { FILTER_COUNT, matchTyped, type GameState, type PuzzleContext } from '../engine'
 import { AnswerBar } from '../ui/AnswerBar'
 import { Hud } from '../ui/Hud'
 import { FONT, label, walnut } from '../ui/pixel'
@@ -49,7 +49,7 @@ export function Pan({ ctx, game, onCommit }: PanProps) {
             {puzzle.prompt}
           </h1>
           <p style={{ margin: 0, fontFamily: FONT.elite, fontSize: 14, lineHeight: 1.35, color: '#e8d3a8' }}>
-            {FILTER_COUNT} hidden filters, then the Claim Jumper. Every filter your answer fits is +{GOLD.pass} gold.
+            {FILTER_COUNT} hidden filters, paying 100 to 500 gold each, then the Claim Jumper. Type one answer that can survive them all.
           </p>
         </section>
       </div>
