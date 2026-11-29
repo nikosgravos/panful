@@ -1,0 +1,63 @@
+{
+  "prompt": "Name a war",
+  "poolId": "war",
+  "filters": [
+    {
+      "label": "Start",
+      "hint": "When did it begin?",
+      "text": "…began after 1800",
+      "test": {
+        "tag": "startYear",
+        "op": ">",
+        "value": 1800
+      },
+      "receipt": "{answer} began in {startYear}."
+    },
+    {
+      "label": "End",
+      "hint": "When did it end?",
+      "text": "…ended before 1900",
+      "test": {
+        "tag": "endYear",
+        "op": "<",
+        "value": 1900
+      },
+      "ifMissing": "fails",
+      "receipt": "{answer} ended in {endYear}.",
+      "missingReceipt": "{answer} is still going (or has no agreed end date)."
+    },
+    {
+      "label": "Length",
+      "hint": "How long did it last?",
+      "text": "…ended within a year of starting (end year minus start year is 0 or 1)",
+      "test": {
+        "tag": "years",
+        "op": "<=",
+        "value": 1
+      },
+      "receipt": "{answer} lasted {startYear}–{endYear}."
+    },
+    {
+      "label": "Name",
+      "hint": "How long is its name?",
+      "text": "…has a two-word name (a year in brackets doesn't count)",
+      "test": {
+        "tag": "words",
+        "op": "==",
+        "value": 2
+      },
+      "receipt": "“{answer}” is {words} words long."
+    },
+    {
+      "label": "Hyphen",
+      "hint": "Any punctuation in its name?",
+      "text": "…has a hyphen or dash in its name",
+      "test": {
+        "tag": "hyphen",
+        "op": "==",
+        "value": true
+      },
+      "receipt": "“{answer}” has no hyphen or dash."
+    }
+  ]
+}

@@ -42,6 +42,7 @@ describe('answers', () => {
   it('counts letters only', () => {
     expect(countLetters('Hippopotamus')).toBe(12)
     expect(countLetters('Gila monster')).toBe(11)
+    expect(countLetters('Taken (2002)')).toBe(5)
     expect(countLetters('Orang-utan')).toBe(9)
   })
 

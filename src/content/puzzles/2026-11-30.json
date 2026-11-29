@@ -1,0 +1,63 @@
+{
+  "prompt": "Name a scientist",
+  "poolId": "scientist",
+  "filters": [
+    {
+      "label": "Born",
+      "hint": "When were they born?",
+      "text": "…was born after 1700",
+      "test": {
+        "tag": "birthYear",
+        "op": ">",
+        "value": 1700
+      },
+      "receipt": "{answer} was born in {birthYear}."
+    },
+    {
+      "label": "Nobel",
+      "hint": "Did they win a Nobel Prize?",
+      "text": "…never won a Nobel Prize in Physics, Chemistry or Medicine",
+      "test": {
+        "tag": "nobel",
+        "op": "==",
+        "value": false
+      },
+      "receipt": "{answer} won a Nobel Prize."
+    },
+    {
+      "label": "Woman",
+      "hint": "Man or woman?",
+      "text": "…is a woman",
+      "test": {
+        "tag": "female",
+        "op": "==",
+        "value": true
+      },
+      "receipt": "{answer} isn't a woman."
+    },
+    {
+      "label": "Birthplace",
+      "hint": "Which continent were they born on?",
+      "text": "…was born in Europe",
+      "test": {
+        "tag": "continents",
+        "op": "includes",
+        "value": "europe"
+      },
+      "receipt": "{answer} wasn't born in Europe."
+    },
+    {
+      "label": "Died",
+      "hint": "When did they die?",
+      "text": "…died before 1950",
+      "test": {
+        "tag": "deathYear",
+        "op": "<",
+        "value": 1950
+      },
+      "ifMissing": "fails",
+      "receipt": "{answer} died in {deathYear}.",
+      "missingReceipt": "{answer} is still alive (or their death year is unknown)."
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 ---
 name: sieve-puzzle
 description: Design a fair but challenging SIEVE daily puzzle for any theme or niche (TV, cinema, music, theatre, history, literature, sport, geography, science, games and other trivia). Builds the answer pool, works the five filters backward from the ending, models how players pick, verifies the deciding facts, and checks the result with the fairness audit. Use when the user gives a theme or niche for a new pan, or asks to design, redesign or tune a puzzle.
-argument-hint: <theme or niche> [guidance: the ending, filters to use or avoid, difficulty, era or region]
+argument-hint: "<theme or niche> [guidance: the ending, filters to use or avoid, difficulty, era or region]"
 ---
 
 # Designing a SIEVE puzzle

@@ -38,8 +38,10 @@ export function loadPool(id) {
     const norm = (t) => t.normalize('NFKD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim()
     // Derived tags, as the engine's makeAnswer adds them.
     for (const a of data.answers) {
-      a.tags.letters = norm(a.name).replace(/[^a-z]/g, '').length
-      a.tags.words = a.name.trim().split(/\s+/).filter((w) => /[a-z0-9]/i.test(w)).length
+      // As the engine: a trailing bracketed disambiguation, "The Office (2001)", doesn't count.
+      const bare = a.name.replace(/\s*\([^()]*\)\s*$/, '').trim() || a.name
+      a.tags.letters = norm(bare).replace(/[^a-z]/g, '').length
+      a.tags.words = bare.split(/\s+/).filter((w) => /[a-z0-9]/i.test(w)).length
     }
     pools.set(id, data)
   }

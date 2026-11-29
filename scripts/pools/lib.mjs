@@ -41,13 +41,19 @@ export async function sparql(query, { cache = true } = {}) {
       signal: AbortSignal.timeout(120000),
     }).catch((e) => ({ ok: false, status: 0, statusText: String(e) }))
     if (res.ok) {
-      const rows = (await res.json()).results.bindings.map((b) => Object.fromEntries(Object.entries(b).map(([k, v]) => [k, v.value])))
-      writeFileSync(file, JSON.stringify(rows))
-      return rows
+      // A query that hits the server's time limit mid-stream ends in an error message instead of
+      // valid JSON; treat that like any other failure and retry.
+      const body = await res.json().catch(() => null)
+      if (body) {
+        const rows = body.results.bindings.map((b) => Object.fromEntries(Object.entries(b).map(([k, v]) => [k, v.value])))
+        writeFileSync(file, JSON.stringify(rows))
+        return rows
+      }
     }
-    if (attempt >= 6) throw new Error(`SPARQL failed (${res.status} ${res.statusText}):\n${query.slice(0, 400)}`)
+    const status = res.ok ? 'truncated response' : res.status || 'network error'
+    if (attempt >= 6) throw new Error(`SPARQL failed (${status} ${res.statusText ?? ''}):\n${query.slice(0, 400)}`)
     const wait = res.status === 429 ? 20000 : 2000 * attempt
-    console.warn(`  SPARQL ${res.status || 'network error'}; retrying in ${wait / 1000}s`)
+    console.warn(`  SPARQL ${status}; retrying in ${wait / 1000}s`)
     await sleep(wait)
   }
 }
@@ -72,27 +78,59 @@ function chunks(list, size) {
   return out
 }
 
-/** Every item matching `where` (which binds ?item) with at least `minLinks` sitelinks. */
+/**
+ * Every item matching `where` (which binds ?item) with at least `minLinks` sitelinks. `where` can
+ * be a list of patterns, run as separate queries and merged, for categories too big for one query
+ * to finish within Wikidata's time limit.
+ */
 export async function membership(where, minLinks) {
-  const rows = await sparql(`SELECT DISTINCT ?item ?links WHERE { ${where} ?item wikibase:sitelinks ?links . FILTER(?links >= ${minLinks}) }`)
   const best = new Map()
-  for (const r of rows) best.set(qid(r.item), Math.max(best.get(qid(r.item)) ?? 0, Number(r.links)))
+  await pooled([where].flat(), 4, async (w) => {
+    const rows = await sparql(`SELECT DISTINCT ?item ?links WHERE { ${w} ?item wikibase:sitelinks ?links . FILTER(?links >= ${minLinks}) }`)
+    for (const r of rows) best.set(qid(r.item), Math.max(best.get(qid(r.item)) ?? 0, Number(r.links)))
+  })
   return best
 }
 
-/** English labels and aliases. */
+/**
+ * English labels and aliases. Many items (especially people, e.g. Marie Curie) keep their name
+ * only as a "mul" (default for all languages) label, with no English one; those are used when
+ * there's no English label.
+ */
 export async function labels(ids, onProgress) {
   const out = new Map(ids.map((id) => [id, { label: null, aliases: [] }]))
   const parts = chunks(ids, 1000)
   let done = 0
   await pooled(parts, 4, async (part) => {
-    const rows = await sparql(`SELECT ?item ?label ?alias WHERE { VALUES ?item { ${values(part)} } OPTIONAL { ?item rdfs:label ?label FILTER(LANG(?label) = "en") } OPTIONAL { ?item skos:altLabel ?alias FILTER(LANG(?alias) = "en") } }`)
+    const rows = await sparql(`SELECT ?item ?label ?mul ?alias WHERE { VALUES ?item { ${values(part)} } OPTIONAL { ?item rdfs:label ?label FILTER(LANG(?label) = "en") } OPTIONAL { ?item rdfs:label ?mul FILTER(LANG(?mul) = "mul") } OPTIONAL { ?item skos:altLabel ?alias FILTER(LANG(?alias) = "en" || LANG(?alias) = "mul") } }`)
     for (const r of rows) {
       const e = out.get(qid(r.item))
       if (r.label) e.label = r.label
+      else if (r.mul && !e.label) e.mul = r.mul
       if (r.alias && !e.aliases.includes(r.alias)) e.aliases.push(r.alias)
     }
+    for (const id of part) {
+      const e = out.get(id)
+      if (!e.label && e.mul) e.label = e.mul
+      delete e.mul
+    }
     onProgress?.(`labels ${++done}/${parts.length}`)
+  })
+  return out
+}
+
+/**
+ * English Wikipedia article titles (id → title), for pools whose answers players know by their
+ * Wikipedia names ("Russo-Turkish War (1877–1878)", not Wikidata's "Tenth Russo-Turkish War").
+ */
+export async function wikipediaTitles(ids, onProgress) {
+  const out = new Map()
+  const parts = chunks(ids, 1000)
+  let done = 0
+  await pooled(parts, 4, async (part) => {
+    const rows = await sparql(`SELECT ?item ?title WHERE { VALUES ?item { ${values(part)} } ?article schema:about ?item ; schema:isPartOf <https://en.wikipedia.org/> ; schema:name ?title . }`)
+    for (const r of rows) out.set(qid(r.item), r.title)
+    onProgress?.(`titles ${++done}/${parts.length}`)
   })
   return out
 }

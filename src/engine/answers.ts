@@ -1,8 +1,16 @@
 import type { Answer, Tags } from './types'
 
-/** Number of letters in a name, ignoring spaces, hyphens and punctuation. */
+/**
+ * A name without a trailing bracketed disambiguation: "The Office (2001)" → "The Office". Letter
+ * and word counts use this, so a year added to tell two answers apart never changes them.
+ */
+export function bareName(name: string): string {
+  return name.replace(/\s*\([^()]*\)\s*$/, '').trim() || name
+}
+
+/** Number of letters in a name, ignoring spaces, hyphens, punctuation and a trailing (…). */
 export function countLetters(name: string): number {
-  return normalize(name).replace(/[^a-z]/g, '').length
+  return normalize(bareName(name)).replace(/[^a-z]/g, '').length
 }
 
 /** Lowercase, strip accents, collapse anything that isn't a letter or digit to single spaces. */
@@ -15,9 +23,9 @@ export function normalize(text: string): string {
     .trim()
 }
 
-/** Number of words in a name ("The Big Bang Theory" → 4). Hyphenated words count as one. */
+/** Number of words in a name ("The Big Bang Theory" → 4). Hyphenated words count as one; a trailing (…) doesn't count. */
 export function countWords(name: string): number {
-  return name.trim().split(/\s+/).filter((w) => /[a-z0-9]/i.test(w)).length
+  return bareName(name).split(/\s+/).filter((w) => /[a-z0-9]/i.test(w)).length
 }
 
 /** Builds a pool answer and derives its `letters` and `words` tags from the name. */

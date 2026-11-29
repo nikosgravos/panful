@@ -8,7 +8,7 @@
 import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { countries, labels, membership, property, qrank, uniq } from './lib.mjs'
+import { countries, labels, membership, property, qrank, uniq, wikipediaTitles } from './lib.mjs'
 
 const HERE = dirname(fileURLToPath(import.meta.url))
 const OUT_DIR = join(HERE, '..', '..', 'src', 'content', 'pools')
@@ -27,6 +27,16 @@ const ids = [...links.keys()].filter((id) => !(overrides.exclude ?? []).includes
 console.log(`  ${ids.length} items with ${config.minLinks}+ sitelinks`)
 
 const lab = await labels(ids, progress)
+// names: 'wikipedia' → answers are named by their English Wikipedia article title (the name most
+// players know); the Wikidata label becomes an alias.
+if (config.names === 'wikipedia') {
+  const titles = await wikipediaTitles(ids, progress)
+  for (const [id, title] of titles) {
+    const e = lab.get(id)
+    if (e.label && e.label !== title) e.aliases.unshift(e.label)
+    e.label = title
+  }
+}
 const facts = {}
 for (const [P, kind] of Object.entries(config.props)) facts[P] = await property(ids, P, kind, progress)
 const refFacts = {}
@@ -91,6 +101,9 @@ answers.push(...(overrides.add ?? []).map((a) => ({ aliases: [], ...a })))
 
 // Clean aliases: drop long ones and ones equal to the name.
 for (const a of answers) {
+  // "Russo-Turkish War (1877–1878)" can also be typed without the brackets.
+  const bare = a.name.replace(/\s*\([^()]*\)\s*$/, '').trim()
+  if (bare && bare !== a.name) a.aliases = [bare, ...a.aliases]
   const own = normalize(a.name)
   a.aliases = uniq(a.aliases.filter((x) => x.length <= 40 && normalize(x) && normalize(x) !== own)).slice(0, 8)
 }

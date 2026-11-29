@@ -48,5 +48,8 @@ describe('countWords', () => {
     expect(countWords('Orang-utan')).toBe(1)
     expect(countWords('  Freaks  and Geeks ')).toBe(3)
     expect(countWords('Brooklyn Nine-Nine')).toBe(2)
+    expect(countWords('The Office (2001)')).toBe(2)
+    expect(countWords('Russo-Turkish War (1877–1878)')).toBe(2)
+    expect(countWords('(500) Days of Summer')).toBe(4)
   })
 })
