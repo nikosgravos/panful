@@ -15,8 +15,13 @@ export interface PoolFile {
   answers: { id: string; name: string; aliases?: string[]; pop?: number; tags: Tags }[]
 }
 
-/** A puzzle file: a Puzzle without id, number or date (they come from the file name). */
+/**
+ * A puzzle file: a Puzzle without number or date (they come from the file name). `id` is permanent:
+ * saved results are kept under it, so a puzzle can move to another date without taking anyone's
+ * score with it.
+ */
 export interface PuzzleFile {
+  id: string
   prompt: string
   poolId: string
   filters: Filter[]
@@ -35,7 +40,7 @@ export const PUZZLES: readonly Puzzle[] = Object.entries(puzzleFiles)
   .map(([path, file]) => ({ date: dateOf(path), file }))
   .filter((p): p is { date: string; file: PuzzleFile } => !!p.date)
   .sort((a, b) => a.date.localeCompare(b.date))
-  .map(({ date, file }, i) => ({ ...file, id: `pan-${date}`, number: i + 1, date }))
+  .map(({ date, file }, i) => ({ ...file, id: file.id, number: i + 1, date }))
 
 export { PAN_TIME_ZONE, nextPanAt, panDate } from './panTime'
 

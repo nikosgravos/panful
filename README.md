@@ -221,7 +221,7 @@ How it works:
 - **Gaps:** if a day has no puzzle, the previous one stays up. `puzzle:list` names any gaps.
 - **Change a queued puzzle:** edit its file in `src/content/puzzles/` directly, then run `npm run check-puzzles`.
 - **Remove a queued puzzle:** delete its file. Later puzzles keep their dates; the empty day shows the previous puzzle. Avoid deleting or re-dating a puzzle that has already unlocked, since that renumbers the ones after it.
-- **Reorder:** rename the files (for example swap `2026-11-30.json` and `2026-12-01.json`).
+- **Reorder or move:** rename the files (for example swap `2026-11-30.json` and `2026-12-01.json`). Scores follow each puzzle, because they're saved under its permanent `id`, not its date. Moving released puzzles still renumbers them (numbers follow dates).
 
 ## How to: run the fairness audit
 
@@ -350,6 +350,7 @@ Commit and push to `master`. `.github/workflows/deploy.yml` runs lint, tests (in
 
 | Field | Required | Meaning |
 |---|---|---|
+| `id` | added for you | A permanent id, e.g. `"songs-women"`. Saved scores are kept under it, so a puzzle can move to another date and keep everyone's score. `puzzle:add` sets it from the draft's file name (or the draft's own `id`), made unique |
 | `prompt` | yes | The broad question, e.g. `"Name a TV show"`. Shown on the title screen as today's theme |
 | `poolId` | yes | Which pool in `src/content/pools/` holds the valid answers |
 | `filters` | yes | Exactly five, in reveal order |

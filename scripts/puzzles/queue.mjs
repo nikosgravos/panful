@@ -30,6 +30,14 @@ function list() {
   console.log(`\nQueued through ${last} (${Math.max(0, ahead)} day${ahead === 1 ? '' : 's'} ahead).${gaps.length ? ` Days with no puzzle (the previous one stays up): ${gaps.join(', ')}` : ''}`)
 }
 
+/** "songs-women" → itself if free, else "songs-women-2", "songs-women-3" … */
+function uniqueId(raw, taken) {
+  const base = raw.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'pan'
+  let id = base
+  for (let n = 2; taken.has(id); n++) id = `${base}-${n}`
+  return id
+}
+
 function add() {
   const dateFlag = args.indexOf('--date')
   let fixed = dateFlag >= 0 ? args[dateFlag + 1] : null
@@ -49,6 +57,7 @@ function add() {
 
   mkdirSync(PUZZLES_DIR, { recursive: true })
   const taken = new Set(scheduled().map((p) => p.date))
+  const takenIds = new Set(scheduled().map((p) => p.puzzle.id))
   let next = scheduled().reduce((d, p) => (p.date >= d ? addDays(p.date, 1) : d), addDays(today, 1))
   for (const { file, draft } of drafts) {
     let date = fixed
@@ -59,7 +68,11 @@ function add() {
     } else if (taken.has(date)) throw new Error(`${date} already has a puzzle`)
     taken.add(date)
     const { prompt, poolId, difficulty, filters, picks, popPower } = draft
-    writeFileSync(join(PUZZLES_DIR, `${date}.json`), JSON.stringify({ prompt, poolId, difficulty, filters, ...(picks ? { picks } : {}), ...(popPower ? { popPower } : {}) }, null, 2) + '\n')
+    // A permanent id (saved scores are kept under it, so the puzzle can later move to another
+    // date): the draft's own "id", else its file name, made unique.
+    const id = uniqueId(draft.id ?? basename(file, '.json'), takenIds)
+    takenIds.add(id)
+    writeFileSync(join(PUZZLES_DIR, `${date}.json`), JSON.stringify({ id, prompt, poolId, difficulty, filters, ...(picks ? { picks } : {}), ...(popPower ? { popPower } : {}) }, null, 2) + '\n')
     // The draft is now in the queue; keep a copy out of the way.
     if (file.startsWith(DRAFTS_DIR) || file.replaceAll('\\', '/').startsWith('drafts/')) {
       const done = join(DRAFTS_DIR, 'queued')
