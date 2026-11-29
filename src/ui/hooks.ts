@@ -19,11 +19,12 @@ export function useReducedMotion(): boolean {
 }
 
 /**
- * Wide screens get one column of UI on the right, PANEL_WIDTH CSS pixels including its margins,
- * and the scene shifts left to stay clear of it. Keep in sync with the wide layout in index.css.
+ * Wide screens show the pan and one 440px column of UI side by side, centred together. The scene
+ * draws the pan `shift` CSS pixels left of the window's centre, and keeps its design narrow enough
+ * to leave `reserve` pixels for the column. Keep in sync with the wide layout in index.css.
  */
 export const WIDE_QUERY = '(min-width: 1000px) and (min-height: 560px)'
-export const PANEL_WIDTH = 500
+export const WIDE_LAYOUT = { shift: 232, reserve: 524 }
 
 export function useWide(): boolean {
   return useMediaQuery(WIDE_QUERY)

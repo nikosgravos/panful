@@ -9,7 +9,7 @@ import { Pan } from './screens/Pan'
 import { Result } from './screens/Result'
 import { Shake } from './screens/Shake'
 import { Title } from './screens/Title'
-import { PANEL_WIDTH, useNow, useWide } from './ui/hooks'
+import { WIDE_LAYOUT, useNow, useWide } from './ui/hooks'
 
 // Screen state machine: title (or archive → title) → pan → shake ×5 (with salvages) → claim → result → title.
 
@@ -122,7 +122,7 @@ export default function App() {
   return (
     <div className="layout">
       <div className="layout-scene">
-        <Scene variant={SCENE_FOR[screen]} outcome={nugs === 'fool' ? 'fool' : 'gold'} nugs={nugs} insetRight={wide ? PANEL_WIDTH : 0} />
+        <Scene variant={SCENE_FOR[screen]} outcome={nugs === 'fool' ? 'fool' : 'gold'} nugs={nugs} layout={wide ? WIDE_LAYOUT : undefined} />
       </div>
       <div className="layout-ui" key={screen}>
         {screen === 'title' && (

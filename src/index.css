@@ -154,12 +154,22 @@ input:focus-visible {
   display: none;
 }
 
-/* Wide screens: one column on the right, read top to bottom (status, what just happened, your
-   move, the history), and the scene shifted left to stay clear of it. The column is 440px plus
-   30px margins each side = PANEL_WIDTH (500) in src/ui/hooks.ts; keep the two in sync. */
+/* Wide screens: the pan and one column of UI side by side, centred together in the window. The
+   column (440px) is read top to bottom: status, what just happened, your move, the history.
+
+   The scene's design is 130u wide, u = the scale (see drawScene.ts and WIDE_LAYOUT in
+   src/ui/hooks.ts; keep the numbers in sync). The group is [scene 130u][24px gap][column 440px],
+   so the pan's centre sits 232px left of the window's centre and the column starts 65u - 208px
+   right of it. u is height-fitted, but never so big that the group (130u + 464px, plus the
+   column's 30px outer margin) overflows the window. */
 @media (min-width: 1000px) and (min-height: 560px) {
+  :root {
+    --u: min(calc(100dvh / 281), calc((100vw - 524px) / 130));
+  }
+
   .layout-ui {
-    left: auto;
+    left: calc(50% - 208px + 65 * var(--u) - 30px);
+    right: auto;
     width: 500px;
     padding: 30px;
     box-sizing: border-box;
@@ -187,11 +197,11 @@ input:focus-visible {
     display: none;
   }
 
-  /* Over the shifted pan: the scene spans the 100vw - 500px left of the column. */
+  /* Over the pan: centred 232px left of the window's centre, 158u above the bottom. */
   .nugget {
     position: fixed;
-    right: 500px;
-    top: max(43.8%, calc(100% - 1.215 * (100vw - 500px)));
+    right: 464px;
+    top: calc(100% - 158 * var(--u));
   }
 
   .desktop-only {

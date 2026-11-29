@@ -20,8 +20,10 @@ export interface SceneOptions {
   nugs: NugsVariant
   /** prefers-reduced-motion: no rocking pan, no coin rain, slower water. */
   reducedMotion: boolean
-  /** Canvas pixels on the right covered by a UI panel; the scene centers in the rest. */
-  insetRight?: number
+  /** Canvas pixels to draw the design left of centre (to sit beside a UI column). */
+  shift?: number
+  /** Canvas pixels of width the design must leave free for that column. */
+  reserve?: number
 }
 
 type Pt = [number, number]
@@ -110,7 +112,7 @@ export function createSceneRenderer() {
   let grainPattern: CanvasPattern | null = null
   const sprites = new Map<NugsVariant, HTMLCanvasElement>()
 
-  function draw(cv: HTMLCanvasElement, { variant: v, outcome: out, nugs: look, reducedMotion, insetRight }: SceneOptions) {
+  function draw(cv: HTMLCanvasElement, { variant: v, outcome: out, nugs: look, reducedMotion, shift = 0, reserve = 0 }: SceneOptions) {
     const W = cv.width, H = cv.height
     if (W < 4 || H < 4) return
     const ctx = cv.getContext('2d'); if (!ctx) return
@@ -119,10 +121,9 @@ export function createSceneRenderer() {
     const tw = reducedMotion ? t * SLOW_WATER : t
     const calm = reducedMotion ? 0 : 1
 
-    // The scene centers in the space left of any UI panel on the right.
-    const Wv = Math.max(4, W - (insetRight ?? 0))
-    const u = Math.min(Wv / 130, H / 281)
-    const ox = Wv / 2 - 65 * u, oy = H - 281 * u
+    // Centred, or `shift` left of centre beside a UI column, leaving `reserve` of width for it.
+    const u = Math.min(Math.max(4, W - reserve) / 130, H / 281)
+    const ox = W / 2 - shift - 65 * u, oy = H - 281 * u
     const X = (x: number) => ox + x * u
     const Y = (y: number) => oy + y * u
     const title = v === 'title'
@@ -154,7 +155,7 @@ export function createSceneRenderer() {
     }
 
     // ---- cached background ------------------------------------------------------------------
-    const key = `${v}:${W}x${H}:${Math.round(insetRight ?? 0)}`
+    const key = `${v}:${W}x${H}:${Math.round(shift)}:${Math.round(reserve)}`
     if (bgKey !== key || !bg) {
       bg = makeCanvas(W, H)
       drawBackground(bg.getContext('2d')!)
