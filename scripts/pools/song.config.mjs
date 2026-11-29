@@ -12,7 +12,7 @@ export default {
   id: 'song',
   title: 'Songs',
   rules:
-    'A song or single (pop, rock, rap, folk, anthems, hymns, children\'s songs …), not an album or an instrumental piece. year = first release (publication) anywhere. english = sung in English (Wikidata language of the work; where none is given, English when every performer is from the US, UK, Canada, Australia, Ireland or New Zealand). band = the original performer is a band or group (duos count); solo = by solo artists (duets and features between solo artists count as solo). Covers do not count: when the performers on Wikidata disagree, the original performer decides (fixed by hand in the overrides). Songs with no performer (traditional songs, anthems) have neither. female = the one solo singer is a woman. countries = the performers\' countries (citizenship for people, origin for groups), ISO codes.',
+    'A song or single (pop, rock, rap, folk, anthems, hymns, children\'s songs …), not an album or an instrumental piece. year = first release (publication) anywhere. english = sung in English (Wikidata language of the work; where none is given, English when every performer is from the US, UK, Canada, Australia, Ireland or New Zealand). band = the original performer is a band or group (duos count); solo = by solo artists (duets and features between solo artists count as solo). Covers do not count: when the performers on Wikidata disagree, the original performer decides (fixed by hand in the overrides). Songs with no performer (traditional songs, anthems) have neither. female = every singer is a woman (solo artists only; covers are fixed by hand like band). christmas = a Christmas song (Wikidata genre Christmas music or a subgenre such as carols; famous ones missing it are fixed in the overrides). countries = the performers\' countries (citizenship for people, origin for groups), ISO codes.',
   minLinks: 5,
   // Songs, singles, and (how Wikidata files most famous songs, e.g. Bohemian Rhapsody) musical
   // compositions whose form is a song, or that have a performer (Despacito has no form). Pure
@@ -23,12 +23,14 @@ export default {
     `?item wdt:P31 wd:Q105543609 ; wdt:P7937/wdt:P279* wd:Q7366 .`,
     `?item wdt:P31 wd:Q105543609 ; wdt:P175 [] . FILTER NOT EXISTS { ?item wdt:P7937 [] }`,
   ],
-  props: { P31: 'item', P577: 'time', P175: 'item', P407: 'item' },
+  props: { P31: 'item', P577: 'time', P175: 'item', P407: 'item', P136: 'item' },
   refs: { P175: { P31: 'item', P21: 'item', P27: 'item', P495: 'item' } },
   async prepare() {
     // Every kind of musical group: bands, boy bands, girl groups, duos, orchestras …
     const rows = await sparql(`SELECT DISTINCT ?c WHERE { VALUES ?root { wd:Q215380 wd:Q2088357 } ?c wdt:P279* ?root }`)
-    return { groups: new Set(rows.map((r) => qid(r.c))) }
+    // Christmas music and its subgenres (carols …), for the christmas tag.
+    const xmas = await sparql(`SELECT DISTINCT ?c WHERE { ?c wdt:P279* wd:Q1443316 }`)
+    return { groups: new Set(rows.map((r) => qid(r.c))), christmas: new Set(xmas.map((r) => qid(r.c))) }
   },
   map({ f, ref, ctx }) {
     const year = minOf(f('P577'))
@@ -51,8 +53,10 @@ export default {
       year,
       ...(english !== undefined ? { english } : {}),
       ...(allGroups ? { band: true } : allHuman ? { band: false } : {}),
-      ...(allHuman && performers.length === 1 ? { female: ref('P175', 'P21', performers[0]).some((g) => FEMALE.includes(g)) } : {}),
+      // Every singer a woman (a duet of two women counts; a man and a woman together doesn't).
+      ...(allHuman ? { female: performers.every((p) => ref('P175', 'P21', p).some((g) => FEMALE.includes(g))) } : {}),
       ...(countries.length ? { countries } : {}),
+      christmas: [...f('P136'), ...f('P31')].some((g) => ctx.christmas.has(g)),
     }
     // Anthems, folk songs and carols (no performer) draw pageviews from people looking them up,
     // not from players who'd type them for "Name a song": damp their picks.

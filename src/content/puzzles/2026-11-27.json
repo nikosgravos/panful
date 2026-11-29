@@ -1,79 +1,77 @@
 {
-  "prompt": "Name a war",
-  "poolId": "war",
-  "difficulty": "hard",
+  "prompt": "Name a song",
+  "poolId": "song",
+  "difficulty": "easy",
   "filters": [
     {
-      "label": "Start",
+      "label": "Language",
       "sides": {
-        "pass": "Began after 1800",
-        "fail": "Began in 1800 or earlier"
+        "pass": "Sung in English",
+        "fail": "Not sung in English"
       },
-      "text": "…began after 1800",
+      "text": "…is sung in English",
       "test": {
-        "tag": "startYear",
-        "op": ">",
-        "value": 1800
+        "tag": "english",
+        "op": "==",
+        "value": true
       },
-      "receipt": "{answer} began in {startYear}."
+      "receipt": "{answer} isn't sung in English."
     },
     {
-      "label": "End",
+      "label": "Era",
       "sides": {
-        "pass": "Ended before 1900",
-        "fail": "Ended in 1900 or later, or still going"
+        "pass": "Came out in 1980 or later",
+        "fail": "Came out before 1980"
       },
-      "text": "…ended before 1900",
+      "text": "…came out in 1980 or later",
       "test": {
-        "tag": "endYear",
-        "op": "<",
-        "value": 1900
+        "tag": "year",
+        "op": ">=",
+        "value": 1980
       },
-      "ifMissing": "fails",
-      "receipt": "{answer} ended in {endYear}.",
-      "missingReceipt": "{answer} is still going (or has no agreed end date)."
+      "receipt": "{answer} came out in {year}."
     },
     {
-      "label": "Length",
+      "label": "Artist",
       "sides": {
-        "pass": "Ended within a year of starting (end year minus start year is 0 or 1)",
-        "fail": "Ended 2 or more years after it started"
+        "pass": "By a solo artist (duets count)",
+        "fail": "By a band or group"
       },
-      "text": "…ended within a year of starting (end year minus start year is 0 or 1)",
+      "text": "…is by a solo artist",
       "test": {
-        "tag": "years",
-        "op": "<=",
-        "value": 1
+        "tag": "band",
+        "op": "==",
+        "value": false
       },
-      "receipt": "{answer} lasted {startYear}–{endYear}."
+      "receipt": "{answer} is by a band or group."
     },
     {
-      "label": "Name",
+      "label": "Title",
       "sides": {
-        "pass": "Two-word name (a year in brackets doesn't count)",
-        "fail": "Any other number of words"
+        "pass": "Title of one or two words (a part in brackets doesn't count)",
+        "fail": "Title of three words or more"
       },
-      "text": "…has a two-word name (a year in brackets doesn't count)",
+      "text": "…has a title of one or two words (not counting a part in brackets)",
       "test": {
         "tag": "words",
-        "op": "==",
+        "op": "<=",
         "value": 2
       },
       "receipt": "“{answer}” is {words} words long."
     },
     {
-      "label": "Hyphen",
+      "label": "Recent",
       "sides": {
-        "pass": "A hyphen or dash in its name",
-        "fail": "No hyphen or dash in its name"
+        "pass": "Came out before 2022",
+        "fail": "Came out in 2022 or later"
       },
-      "text": "…has a hyphen or dash in its name",
+      "text": "…came out before 2022",
       "test": {
-        "tag": "hyphen",
-        "op": "==",
-        "value": true
+        "tag": "year",
+        "op": "<",
+        "value": 2022
       },
-      "receipt": "“{answer}” has no hyphen or dash."
+      "receipt": "{answer} came out in {year}."
     }
   ]
 }

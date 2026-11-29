@@ -1,77 +1,79 @@
 {
-  "prompt": "Name a TV show",
-  "poolId": "tv",
+  "prompt": "Name a war",
+  "poolId": "war",
   "difficulty": "hard",
   "filters": [
     {
-      "label": "Format",
+      "label": "Start",
       "sides": {
-        "pass": "Live action",
-        "fail": "Animated"
+        "pass": "Began after 1800",
+        "fail": "Began in 1800 or earlier"
       },
-      "text": "…is live action",
+      "text": "…began after 1800",
       "test": {
-        "tag": "animated",
-        "op": "==",
-        "value": false
+        "tag": "startYear",
+        "op": ">",
+        "value": 1800
       },
-      "receipt": "{answer} is animated."
+      "receipt": "{answer} began in {startYear}."
     },
     {
-      "label": "Origin",
+      "label": "End",
       "sides": {
-        "pass": "Made in the US (co-productions count)",
-        "fail": "Not made in the US"
+        "pass": "Ended before 1900",
+        "fail": "Ended in 1900 or later, or still going"
       },
-      "text": "…was made in the US",
+      "text": "…ended before 1900",
       "test": {
-        "tag": "countries",
-        "op": "includes",
-        "value": "us"
-      },
-      "receipt": "{answer} wasn't made in the US."
-    },
-    {
-      "label": "Premiere",
-      "sides": {
-        "pass": "First aired before 2005",
-        "fail": "First aired in 2005 or later"
-      },
-      "text": "…first aired before 2005",
-      "test": {
-        "tag": "firstYear",
+        "tag": "endYear",
         "op": "<",
-        "value": 2005
+        "value": 1900
       },
-      "receipt": "{answer} first aired in {firstYear}."
+      "ifMissing": "fails",
+      "receipt": "{answer} ended in {endYear}.",
+      "missingReceipt": "{answer} is still going (or has no agreed end date)."
     },
     {
-      "label": "Run",
+      "label": "Length",
       "sides": {
-        "pass": "Ran 3 seasons or fewer",
-        "fail": "Ran more than 3 seasons"
+        "pass": "Ended within a year of starting (end year minus start year is 0 or 1)",
+        "fail": "Ended 2 or more years after it started"
       },
-      "text": "…ran 3 seasons or fewer",
+      "text": "…ended within a year of starting (end year minus start year is 0 or 1)",
       "test": {
-        "tag": "seasons",
+        "tag": "years",
         "op": "<=",
-        "value": 3
+        "value": 1
       },
-      "receipt": "{answer} ran {seasons} seasons."
+      "receipt": "{answer} lasted {startYear}–{endYear}."
     },
     {
-      "label": "Title",
+      "label": "Name",
       "sides": {
-        "pass": "One-word title",
-        "fail": "Title of two or more words"
+        "pass": "Two-word name (a year in brackets doesn't count)",
+        "fail": "Any other number of words"
       },
-      "text": "…has a one-word title",
+      "text": "…has a two-word name (a year in brackets doesn't count)",
       "test": {
         "tag": "words",
         "op": "==",
-        "value": 1
+        "value": 2
       },
       "receipt": "“{answer}” is {words} words long."
+    },
+    {
+      "label": "Hyphen",
+      "sides": {
+        "pass": "A hyphen or dash in its name",
+        "fail": "No hyphen or dash in its name"
+      },
+      "text": "…has a hyphen or dash in its name",
+      "test": {
+        "tag": "hyphen",
+        "op": "==",
+        "value": true
+      },
+      "receipt": "“{answer}” has no hyphen or dash."
     }
   ]
 }

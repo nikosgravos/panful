@@ -1,7 +1,7 @@
 {
   "prompt": "Name a song",
   "poolId": "song",
-  "difficulty": "easy",
+  "difficulty": "medium",
   "filters": [
     {
       "label": "Language",
@@ -18,58 +18,58 @@
       "receipt": "{answer} isn't sung in English."
     },
     {
-      "label": "Era",
+      "label": "Artist",
       "sides": {
-        "pass": "Came out in 1980 or later",
-        "fail": "Came out before 1980"
+        "pass": "By a band or group (duos count; the original recording decides)",
+        "fail": "By a solo artist"
       },
-      "text": "…came out in 1980 or later",
+      "text": "…is by a band or group",
+      "test": {
+        "tag": "band",
+        "op": "==",
+        "value": true
+      },
+      "receipt": "{answer} is by a solo artist."
+    },
+    {
+      "label": "Since",
+      "sides": {
+        "pass": "Came out in 1990 or later",
+        "fail": "Came out before 1990"
+      },
+      "text": "…came out in 1990 or later",
       "test": {
         "tag": "year",
         "op": ">=",
-        "value": 1980
+        "value": 1990
       },
       "receipt": "{answer} came out in {year}."
     },
     {
-      "label": "Artist",
-      "sides": {
-        "pass": "By a solo artist (duets count)",
-        "fail": "By a band or group"
-      },
-      "text": "…is by a solo artist",
-      "test": {
-        "tag": "band",
-        "op": "==",
-        "value": false
-      },
-      "receipt": "{answer} is by a band or group."
-    },
-    {
       "label": "Title",
       "sides": {
-        "pass": "Title of one or two words (a part in brackets doesn't count)",
-        "fail": "Title of three words or more"
+        "pass": "One-word title (a part in brackets doesn't count)",
+        "fail": "Title of two or more words"
       },
-      "text": "…has a title of one or two words (not counting a part in brackets)",
+      "text": "…has a one-word title",
       "test": {
         "tag": "words",
-        "op": "<=",
-        "value": 2
+        "op": "==",
+        "value": 1
       },
       "receipt": "“{answer}” is {words} words long."
     },
     {
-      "label": "Recent",
+      "label": "Before",
       "sides": {
-        "pass": "Came out before 2022",
-        "fail": "Came out in 2022 or later"
+        "pass": "Came out before 2015",
+        "fail": "Came out in 2015 or later"
       },
-      "text": "…came out before 2022",
+      "text": "…came out before 2015",
       "test": {
         "tag": "year",
         "op": "<",
-        "value": 2022
+        "value": 2015
       },
       "receipt": "{answer} came out in {year}."
     }
