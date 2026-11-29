@@ -194,10 +194,21 @@ export function createSceneRenderer() {
       const cc = col(c), n = Math.ceil(Math.PI * 2 * Math.max(rx, ry))
       for (let k = 0; k < n; k++) { const a = k / n * Math.PI * 2, x = cx + Math.cos(a) * rx, y = cy + Math.sin(a) * ry; if (!keep || keep(Math.floor(x), Math.floor(y), a)) px(x, y, cc) }
     }
-    /** Dithered disc that fades out toward its edge. */
-    const glow = (cx: number, cy: number, r: number, c: string, strength = 0.6) => {
-      const cc = col(c)
-      for (let j = -r; j <= r; j++) for (let i = -r; i <= r; i++) { const d = Math.hypot(i, j) / r; if (d < 1 && dith(Math.floor(cx + i), Math.floor(cy + j), (1 - d) * strength)) px(cx + i, cy + j, cc) }
+    /** Paint a color over the pixel at opacity `a` (0–1): smooth, no dithering. */
+    const blendPx = (x: number, y: number, cc: number, a: number) => {
+      x = Math.floor(x); y = Math.floor(y)
+      if (a <= 0.004 || x < 0 || y < 0 || x >= W || y >= H) return
+      const i = y * W + x
+      tgt[i] = mix(tgt[i], cc, a > 1 ? 1 : a)
+    }
+    const smooth = (e0: number, e1: number, v: number) => { const k = Math.max(0, Math.min(1, (v - e0) / (e1 - e0))); return k * k * (3 - 2 * k) }
+    /** A soft light: a smooth radial falloff, brightest in the middle (`power` 1 = gentle, 2 = tight). */
+    const glow = (cx: number, cy: number, r: number, c: string, strength = 0.6, power = 2) => {
+      const cc = col(c), R = Math.ceil(r), x0 = Math.round(cx), y0 = Math.round(cy)
+      for (let j = -R; j <= R; j++) for (let i = -R; i <= R; i++) {
+        const d = Math.hypot(i, j) / r
+        if (d < 1) blendPx(x0 + i, y0 + j, cc, strength * Math.pow(smooth(1, 0, d), power))
+      }
     }
     const at = (x0: number, y0: number, pts: Pt[], k = u): Pt[] => pts.map((p) => [x0 + p[0] * k, y0 + p[1] * k])
     /** A four-point twinkle; `ph` 0–1 through its cycle, visible for the first sixth. */
@@ -481,8 +492,11 @@ export function createSceneRenderer() {
       const depth = (y - hz) / u
       const w = Math.max(1.5, 20 - depth / 2.6) * u
       const x0 = sunX - w / 2 + Math.sin(tw * 2 + y * 0.7 / u) * 2.5 * u
-      const c = col(depth < 20 ? '#ffe08a' : '#ffd27a')
-      for (let i = 0; i < w; i++) if (dith(Math.floor(x0 + i), y, 0.6 - depth / 120)) px(x0 + i, y, c)
+      const c = col(depth < 20 ? '#fff0b0' : '#ffd27a'), base = Math.max(0, 0.75 - depth / 80)
+      for (let i = 0; i < w; i++) {
+        const edge = 1 - Math.abs(i - w / 2) / (w / 2), glint = 0.5 + 0.5 * Math.sin((x0 + i) * 0.5 / u + tw * 3 + y * 0.37)
+        blendPx(x0 + i, y, c, base * smooth(0, 0.5, edge) * (0.35 + 0.65 * glint * glint))
+      }
     }
     const step = Math.max(3, Math.round(2 * u))
     for (let y = Math.floor(hz + 9 * u); y < H; y += step) {
@@ -505,10 +519,11 @@ export function createSceneRenderer() {
       }
       // Campfire with smoke curling up.
       const fx = X(31), fb = hz + 2 * u
-      glow(fx, fb - 2 * u, Math.round(7 * u), '#ffbf7a', 0.5)
+      glow(fx, fb - 2 * u, 8 * u, '#ffbf7a', 0.6)
       for (let k = 0; k < 6; k++) {
         const ph = (t * 0.22 + k / 6) % 1, sx2 = fx + Math.sin(ph * 5 + t * 0.7) * 2.5 * u + ph * 7 * u, sy2 = fb - (5 + ph * 20) * u, r = (1 + ph * 2.6) * u
-        for (let j = Math.floor(-r); j <= r; j++) for (let i = Math.floor(-r); i <= r; i++) if (i * i + j * j <= r * r && dith(Math.floor(sx2 + i), Math.floor(sy2 + j), (1 - ph) * 0.45)) px(sx2 + i, sy2 + j, col(ph < 0.3 ? '#c8b8b0' : '#e8c8c0'))
+        const sc = col(ph < 0.3 ? '#c8b8b0' : '#ead2c8'), fade = smooth(0, 0.15, ph) * (1 - ph) * 0.65
+        for (let j = Math.floor(-r); j <= r; j++) for (let i = Math.floor(-r); i <= r; i++) { const d = Math.hypot(i, j) / r; if (d < 1) blendPx(sx2 + i, sy2 + j, sc, fade * smooth(1, 0.35, d)) }
       }
       const flame = (h: number, r: number, c: string, ph: number) => brush([[fx, fb], [fx + Math.sin(t * 7 + ph) * 0.6 * u, fb - h * 0.5], [fx + Math.sin(t * 9 + ph) * 0.9 * u, fb - h]], r, c, 0.2 * u)
       const fl = 1 + Math.sin(t * 11) * 0.12 + Math.sin(t * 17) * 0.08
@@ -518,7 +533,7 @@ export function createSceneRenderer() {
     if (title) {
       // Lantern by the mine, flickering, and Nugs waving from the cart.
       const lx = X(34.5), ly = hz - 15.6 * u, flick = 0.88 + Math.sin(t * 11) * 0.07 + Math.sin(t * 5.3) * 0.05
-      glow(lx, ly, Math.round(10 * u * flick), '#ffd27a', 0.55)
+      glow(lx, ly, 11 * u * flick, '#ffd27a', 0.7)
       seg(lx, hz - 20 * u, lx, ly - 3.6 * u, '#2a1a10', Math.max(1, Math.round(u * 0.35)))
       brush(Array.from({ length: 9 }, (_, i): Pt => { const a = Math.PI + i / 8 * Math.PI; return [lx + Math.cos(a) * 1.2 * u, ly - 3 * u + Math.sin(a) * 0.9 * u] }), Math.max(0.5, u * 0.2), '#2a1a10')
       poly([[lx - 1.5 * u, ly - 2.4 * u], [lx + 1.5 * u, ly - 2.4 * u], [lx + 0.8 * u, ly - 3.3 * u], [lx - 0.8 * u, ly - 3.3 * u]], '#5a3a26', '#1a0f0b')
@@ -551,28 +566,31 @@ export function createSceneRenderer() {
     // Ripple rings spreading from the pan (faster while shaking), fading with distance.
     for (let k = 0; k < 3; k++) {
       const ph = ((shaking ? tw * 0.7 : tw * 0.3) + k / 3) % 1, rx = (50 + ph * 36) * u
-      ring(cx, cy + 8 * u, rx, rx * 0.36, ph < 0.5 ? '#9ff0e2' : '#5fd0c4', (x, y, a) => dith(x, y, (1 - ph) * 0.95) && Math.sin(a * 22 + k) > -0.4)
+      const rc = col(ph < 0.5 ? '#9ff0e2' : '#5fd0c4'), ra = (1 - ph) * smooth(0, 0.12, ph) * 0.85, n = Math.ceil(Math.PI * 2 * rx)
+      for (let q = 0; q < n; q++) { const a = q / n * Math.PI * 2, dash = Math.sin(a * 22 + k); if (dash > -0.4) blendPx(cx + Math.cos(a) * rx, cy + 8 * u + Math.sin(a) * rx * 0.36, rc, ra * smooth(-0.4, 0.2, dash)) }
     }
-    each(ellM(cx, cy + 12 * u, 52 * u, 15 * u), (x, y) => { if (dith(x, y, 0.55)) px(x, y, col('#08343e')) })
+    {
+      const sc = col('#05262e'), srx = 54 * u, sry = 16 * u, scy = cy + 12 * u
+      for (let y = Math.floor(scy - sry); y <= scy + sry; y++) for (let x = Math.floor(cx - srx); x <= cx + srx; x++) {
+        const e = Math.hypot((x + 0.5 - cx) / srx, (y + 0.5 - scy) / sry)
+        if (e < 1) blendPx(x, y, sc, 0.5 * smooth(1, 0.45, e))
+      }
+    }
 
     // Pan body: outer wall, rim, basin with riffles, a pool of water.
     fillEll(pcx, pcy + 4 * u, 46 * u, 19 * u, '#3e454b', '#141018', tilt)
     const rimM = fillEll(pcx, pcy, 46 * u, 19 * u, '#6b737a', '#1e1418', tilt)
-    each(rimM, (x, y) => { const ly = localY(x, y) / (19 * u); if (ly < -0.55 && dith(x, y, 0.6)) px(x, y, col('#8a9298')) })
+    each(rimM, (x, y) => { const ly = localY(x, y) / (19 * u); blendPx(x, y, col('#a8b0b6'), 0.75 * smooth(-0.4, -0.85, ly)) })
     const basin = ellM(pcx, pcy - 1.2 * u, 40 * u, 15.5 * u, tilt)
     each(basin, (x, y) => {
       const ly = localY(x, y) / (15.5 * u)
-      let c = '#b8c0c5'
-      if (ly > -0.45) c = dith(x, y, 0.5) ? '#a6aeb4' : '#b8c0c5'
-      if (ly > 0.1) c = '#9ea7ad'
-      if (ly > 0.55) c = dith(x, y, 0.6) ? '#848d93' : '#9ea7ad'
-      px(x, y, col(c))
+      px(x, y, ly < 0.1 ? mix(col('#c2c9cd'), col('#9ea7ad'), smooth(-0.8, 0.1, ly)) : mix(col('#9ea7ad'), col('#7e878d'), smooth(0.1, 0.95, ly)))
     })
     lineM(basin, col('#e8edf0'), (x, y) => localY(x, y) < -9 * u)
     lineM(basin, col('#4a5157'), (x, y) => localY(x, y) > 9 * u)
     for (const k of [0.84, 0.7]) lineM(ellM(pcx, pcy - 1.2 * u, 40 * u * k, 15.5 * u * k, tilt), col('#7a838a'), (x, y) => localY(x, y) > 2 * u && has(basin, x, y))
     const pool = ellM(pcx + slosh * cs, pcy + u + slosh * sn, 29 * u, 9.5 * u, tilt)
-    each(pool, (x, y) => { if (has(basin, x, y)) px(x, y, col(dith(x, y, 0.55) ? '#3fb3b0' : '#5fc8c0')) })
+    each(pool, (x, y) => { if (has(basin, x, y)) px(x, y, mix(col('#6fd2c8'), col('#2f9f9c'), smooth(-0.9, 0.9, localY(x, y) / (9.5 * u)))) })
     lineM(pool, col('#bff5ea'), (x, y) => has(basin, x, y) && y < pcy - 2 * u + slosh * sn)
     for (let k = 0; k < 3; k++) { const [gx, gy] = rp((-14 + k * 13) * u + slosh * 0.6, (-2 + (k % 2) * 4) * u); const ph = (t * 0.8 + k * 0.33) % 1; if (ph < 0.5) seg(gx - Math.sin(ph * Math.PI) * 2 * u, gy, gx + Math.sin(ph * Math.PI) * 2 * u, gy, '#dffff6', 1) }
 
@@ -614,7 +632,8 @@ export function createSceneRenderer() {
     const calm = reducedMotion ? 0 : 1
     if (v === 'result' && out === 'gold') {
       const hop = calm * Math.pow(Math.abs(Math.sin(t * 2.6)), 1.5) * 5 * u
-      glow(nbx, nby - 8 * k - hop, Math.round(13 * k), look === 'silver' ? '#eef3f6' : look === 'copper' ? '#f6b088' : '#ffd27a', 0.5)
+      const auraC = look === 'silver' ? '#f4f8fb' : look === 'copper' ? '#ffc8a0' : '#ffe9a0'
+      glow(nbx, nby - 8 * k - hop, 17 * k, auraC, 0.7, 1)
       nugs(nbx, nby - hop, k, calm * Math.sin(t * 2.6) * 0.05, calm * Math.sin(t * 5.2) * 0.03)
       for (let i = 0; i < 6; i++) { const a = t * 1.2 + i / 6 * Math.PI * 2; sparkle(nbx + Math.cos(a) * 12 * k, nby - 8 * k - hop + Math.sin(a) * 8 * k, ((t * 1.3 + i * 0.37) % 1.2) / 1.2, 1.3) }
       if (!reducedMotion && look === 'golden') {
