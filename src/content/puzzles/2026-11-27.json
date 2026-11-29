@@ -1,76 +1,77 @@
 {
-  "prompt": "Name a city",
-  "poolId": "city",
+  "prompt": "Name a TV show",
+  "poolId": "tv",
+  "difficulty": "hard",
   "filters": [
     {
-      "label": "Hemisphere",
+      "label": "Format",
       "sides": {
-        "pass": "North of the equator",
-        "fail": "South of the equator"
+        "pass": "Live action",
+        "fail": "Animated"
       },
-      "text": "…is north of the equator",
+      "text": "…is live action",
       "test": {
-        "tag": "lat",
-        "op": ">",
-        "value": 0
-      },
-      "receipt": "{answer} is south of the equator."
-    },
-    {
-      "label": "Capital",
-      "sides": {
-        "pass": "Not a national capital",
-        "fail": "A national capital"
-      },
-      "text": "…is not a national capital",
-      "test": {
-        "tag": "capital",
+        "tag": "animated",
         "op": "==",
         "value": false
       },
-      "receipt": "{answer} is a national capital."
+      "receipt": "{answer} is animated."
     },
     {
-      "label": "Size",
+      "label": "Origin",
       "sides": {
-        "pass": "Fewer than 2 million people (city proper)",
-        "fail": "2 million people or more (city proper)"
+        "pass": "Made in the US (co-productions count)",
+        "fail": "Not made in the US"
       },
-      "text": "…has fewer than 2 million people (city proper)",
+      "text": "…was made in the US",
       "test": {
-        "tag": "population",
-        "op": "<",
-        "value": 2000000
-      },
-      "receipt": "{answer} has {population} people."
-    },
-    {
-      "label": "Continent",
-      "sides": {
-        "pass": "In North America (Central America and the Caribbean count)",
-        "fail": "On another continent"
-      },
-      "text": "…is in North America (Central America and the Caribbean count)",
-      "test": {
-        "tag": "continents",
+        "tag": "countries",
         "op": "includes",
-        "value": "north-america"
+        "value": "us"
       },
-      "receipt": "{answer} isn't in North America."
+      "receipt": "{answer} wasn't made in the US."
     },
     {
-      "label": "Altitude",
+      "label": "Premiere",
       "sides": {
-        "pass": "More than 1,000 m above sea level",
-        "fail": "1,000 m above sea level or lower"
+        "pass": "First aired before 2005",
+        "fail": "First aired in 2005 or later"
       },
-      "text": "…sits more than 1,000 m above sea level",
+      "text": "…first aired before 2005",
       "test": {
-        "tag": "elevation",
-        "op": ">",
-        "value": 1000
+        "tag": "firstYear",
+        "op": "<",
+        "value": 2005
       },
-      "receipt": "{answer} sits at {elevation} m."
+      "receipt": "{answer} first aired in {firstYear}."
+    },
+    {
+      "label": "Run",
+      "sides": {
+        "pass": "Ran 3 seasons or fewer",
+        "fail": "Ran more than 3 seasons"
+      },
+      "text": "…ran 3 seasons or fewer",
+      "test": {
+        "tag": "seasons",
+        "op": "<=",
+        "value": 3
+      },
+      "receipt": "{answer} ran {seasons} seasons."
+    },
+    {
+      "label": "Title",
+      "sides": {
+        "pass": "One-word title",
+        "fail": "Title of two or more words"
+      },
+      "text": "…has a one-word title",
+      "test": {
+        "tag": "words",
+        "op": "==",
+        "value": 1
+      },
+      "receipt": "“{answer}” is {words} words long."
     }
   ]
 }

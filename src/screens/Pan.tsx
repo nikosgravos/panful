@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { FILTER_GOLD, pacedPay, type GameState, type PuzzleContext } from '../engine'
 import { AnswerBar, PayClock } from '../ui/AnswerBar'
 import { useStopwatch } from '../ui/hooks'
+import { DifficultyTag } from '../ui/Difficulty'
 import { Hud } from '../ui/Hud'
 import { FONT, label, walnut } from '../ui/pixel'
 import { NextFilter } from '../ui/Track'
@@ -42,8 +43,11 @@ export function Pan({ ctx, game, onCommit }: PanProps) {
       <div className="layout-col layout-top">
         <Hud ctx={ctx} game={game} />
         <section aria-labelledby="prompt" style={{ ...walnut(), display: 'flex', flexDirection: 'column', gap: 6, padding: '12px 14px' }}>
-          <span style={label('#2bb3a8', 11)}>
-            Pan #{puzzle.number} · {formatPanDate(dateMs(puzzle.date!))}
+          <span style={{ display: 'flex', justifyContent: 'space-between', gap: 8 }}>
+            <span style={label('#2bb3a8', 11)}>
+              Pan #{puzzle.number} · {formatPanDate(dateMs(puzzle.date!))}
+            </span>
+            <DifficultyTag level={puzzle.difficulty} />
           </span>
           <h1 id="prompt" style={{ margin: 0, fontFamily: FONT.rye, fontWeight: 400, fontSize: 30, lineHeight: 1.1, color: '#fbe8c0' }}>
             {puzzle.prompt}

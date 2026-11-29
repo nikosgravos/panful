@@ -9,6 +9,9 @@ export function evaluateTagTest(answer: Answer, test: TagTest): boolean {
   if (test.op === 'includes') {
     return Array.isArray(actual) && actual.includes(String(want))
   }
+  if (test.op === 'excludes') {
+    return Array.isArray(actual) && !actual.includes(String(want))
+  }
   if (Array.isArray(actual)) return false
 
   switch (test.op) {

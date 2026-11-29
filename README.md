@@ -18,6 +18,7 @@ Client-only, deployed to GitHub Pages at `https://nikosgravos.github.io/sieve/`.
 - [How to: fix a fact or add an answer in a pool](#how-to-fix-a-fact-or-add-an-answer-in-a-pool)
 - [How to: deploy](#how-to-deploy)
 - [Reference: draft format](#reference-draft-format)
+- [Reference: difficulty](#reference-difficulty)
 - [Reference: pools and their tags](#reference-pools-and-their-tags)
 - [Troubleshooting](#troubleshooting)
 - [Layout](#layout)
@@ -44,7 +45,7 @@ Requires Node 22+. Pool building also needs internet access (Wikidata and QRank)
 | `npm run check-puzzles` | Fairness audit of every scheduled puzzle, printed in full | ~3 s |
 | `npm run puzzle:try <draft>` | Preview a draft: funnel, decoys, Claim Jumper's target, gold answers | < 1 s |
 | `npm run puzzle:add <drafts…>` | Queue one or more drafts on the next free days | < 1 s |
-| `npm run puzzle:add <draft> -- --date YYYY-MM-DD` | Queue one draft on a specific future day | < 1 s |
+| `npm run puzzle:add <draft> -- --date YYYY-MM-DD` | Queue one draft on a specific day: a future one, or today if today has no puzzle yet | < 1 s |
 | `npm run puzzle:list` | The schedule: live today, unlocked, queued, and any gaps | < 1 s |
 | `npm run pool:build <pool>` | Build or rebuild an answer pool from Wikidata and QRank | 8 s cached; 1–10 min fresh |
 
@@ -114,6 +115,7 @@ A draft is a JSON file anywhere (by convention in `drafts/`, which git ignores).
 {
   "prompt": "Name a film",
   "poolId": "film",
+  "difficulty": "medium",
   "filters": [
     {
       "label": "Format",
@@ -351,6 +353,7 @@ Commit and push to `master`. `.github/workflows/deploy.yml` runs lint, tests (in
 | `prompt` | yes | The broad question, e.g. `"Name a TV show"`. Shown on the title screen as today's theme |
 | `poolId` | yes | Which pool in `src/content/pools/` holds the valid answers |
 | `filters` | yes | Exactly five, in reveal order |
+| `difficulty` | yes | `easy`, `medium`, `hard` or `expert`. Shown to players; sets the audit's targets (see [Difficulty](#reference-difficulty)) |
 | `popPower` | no | How strongly picks favour famous answers (default 3; higher means more concentrated) |
 | `picks` | no | Explicit pick weights by answer id, replacing the familiarity model |
 
@@ -366,9 +369,23 @@ Each filter:
 | `ifMissing` | no | `"fails"` says a missing tag rightly fails the filter (e.g. living painters have no `deathYear`), so the audit doesn't flag it |
 | `missingReceipt` | no | The receipt to show when the answer has no value for the tag: `"{answer} is still alive."` |
 
-Test operators: `==`, `!=`, `<`, `<=`, `>`, `>=` for single values, and `includes` for lists (e.g. `countries` includes `"us"`). An answer with no value for the tag never fits. Booleans are tested with `==` and `true` or `false`.
+Test operators: `==`, `!=`, `<`, `<=`, `>`, `>=` for single values, and `includes` / `excludes` for lists (e.g. `countries` includes `"us"`; `countries` excludes `"jp"` for "not made in Japan"). An answer with no value for the tag never fits, so give popular answers the data (overrides) before using `excludes`. Booleans are tested with `==` and `true` or `false`.
 
 Receipts can use `{answer}` and any tag name, e.g. `{seasons}`, `{letters}`. Numbers of 10,000 and up get thousands separators.
+
+## Reference: difficulty
+
+Every puzzle has a difficulty, shown to players as a tag on the title card ("Easy", with one to four pips). The audit (`npm run check-puzzles`) and the preview (`npm run puzzle:try`) check the puzzle against its level:
+
+| | Easy | Medium | Hard | Expert |
+|---|---|---|---|---|
+| Strike gold (first pick) | 10–45% | 3–12% | 0.3–4% | 0.05–1% |
+| Filter 1 keeps | 75%+ | 65%+ | 60%+ | 50%+ |
+| Reach the Claim Jumper | ≤ 60% | ≤ 40% | ≤ 25% | ≤ 15% |
+| Well-known gold answers | 8+ | 5+ | 3+ | 2+ |
+| Facts tested | everyday knowledge | casual-fan facts | real-fan facts | specialist facts |
+
+The targets live in `DIFFICULTY` in `src/engine/audit.ts` (and the strike-gold ranges in `scripts/puzzles/common.mjs`). New games start easy; the `/sieve-puzzle` skill asks for a difficulty and explains how to make a puzzle easier or harder.
 
 ## Reference: pools and their tags
 
@@ -377,6 +394,7 @@ Receipts can use `{answer}` and any tag name, e.g. `{seasons}`, `{letters}`. Num
 | `tv` | 20,527 | `animated`, `miniseries` (booleans); `countries` (list of ISO codes); `firstYear`, `lastYear`, `seasons`, `episodes` |
 | `film` | 35,154 | `animated`, `documentary`, `sequel`, `basedOn`, `blackAndWhite` (booleans); `countries` (list); `year`, `minutes`, `oscars` |
 | `city` | 4,023 | `country` (ISO code); `continents` (list); `capital` (boolean); `population`, `lat`, `elevation` (metres), `founded` |
+| `game` | 13,287 | `nintendo` (made, or published as a Nintendo-only game, by Nintendo), `series`, `multiplayer` (booleans); `countries` (list); `platforms` (list: `nintendo`, `playstation`, `xbox`, `pc`, `mobile`, `arcade`; includes later ports, so noisy); `year` |
 | `painter` | 15,617 | `bornIn` (ISO code); `continents` (list); `female` (boolean); `movements` (list of Wikidata ids); `birthYear`, `deathYear`, `ageAtDeath` |
 
 Every pool also has `letters` and `words`, worked out from the name. Each pool file's `rules` field says exactly how its tags are counted (for example, `tv`'s `lastYear` is absent while a show is still running). Country codes are lowercase ISO 3166 (`us`, `gb`, `fr`); continents are `africa`, `asia`, `europe`, `north-america`, `south-america` and `oceania`.

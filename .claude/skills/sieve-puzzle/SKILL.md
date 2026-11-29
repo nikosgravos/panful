@@ -1,12 +1,12 @@
 ---
 name: sieve-puzzle
-description: Design a fair but challenging SIEVE daily puzzle for any theme or niche (TV, cinema, music, theatre, history, literature, sport, geography, science, games and other trivia). Builds the answer pool, works the five filters backward from the ending, models how players pick, verifies the deciding facts, and checks the result with the fairness audit. Use when the user gives a theme or niche for a new pan, or asks to design, redesign or tune a puzzle.
-argument-hint: "<theme or niche> [guidance: the ending, filters to use or avoid, difficulty, era or region]"
+description: Design a fair SIEVE daily puzzle for any theme or niche (TV, cinema, music, theatre, history, literature, sport, geography, science, video games and other trivia) at the difficulty the user chooses (easy, medium, hard or expert). Builds the answer pool, works the five filters backward from the ending, models how players pick, verifies the deciding facts, and checks the result with the fairness audit against that difficulty. Use when the user gives a theme or niche for a new pan, or asks to design, redesign, tune, or make a puzzle easier or harder.
+argument-hint: "<theme or niche> [easy|medium|hard|expert] [guidance: the ending, filters to use or avoid, era or region]"
 ---
 
 # Designing a SIEVE puzzle
 
-The user gives a theme or niche ("TV shows", "Broadway musicals", "Roman emperors", "90s hip-hop albums") and possibly guidance. You design one daily puzzle, build it into the repo, prove it with the audit, and present it for review.
+The user gives a theme or niche ("TV shows", "Broadway musicals", "Roman emperors", "90s hip-hop albums"), **a difficulty**, and possibly guidance. You design one daily puzzle at that difficulty, build it into the repo, prove it with the audit, and present it for review. The user has the final say on difficulty: they pick it, see whether the puzzle hits it, and can ask for it easier or harder.
 
 ## How the game uses a puzzle
 
@@ -17,7 +17,33 @@ The user gives a theme or niche ("TV shows", "Broadway musicals", "Roman emperor
 - Filters pay 100, 200, 300, 400 and 500. Dodging the Claim Jumper pays +1,000; getting jumped costs half your gold.
 - **Pay clock**: every answer (first, keep or switch, rescue) pays in full for 10 seconds, then slides to half pay at one minute. It never ends the pan, and the Claim Jumper has no clock. So a fair puzzle is one a knowledgeable player can reason through in well under a minute per step: the sides must be quick to read and the deciding facts recallable, not researchable.
 
-So a puzzle is: a pool of tagged answers, five tag tests, two sides per filter, and a mock pick distribution (how often players type each answer).
+So a puzzle is: a pool of tagged answers, a difficulty, five tag tests, two sides per filter, and a mock pick distribution (how often players type each answer).
+
+## Difficulty: the user's dial
+
+Every puzzle has a `difficulty` (`easy`, `medium`, `hard` or `expert`). Players see it on the title card, and the audit checks the puzzle against that level's targets (`DIFFICULTY` in `src/engine/audit.ts`; `npm run puzzle:try` prints the verdict).
+
+**Settle the difficulty first.** If the user named one, use it. If not, ask them (one question, the four levels with one line each). Until the user says otherwise, **new games start easy**: a player's first few pans should feel generous, so they learn the game before it bites. After that, mix levels and avoid more than two hard or expert pans in a row (`npm run puzzle:list` shows recent ones).
+
+| | Easy | Medium | Hard | Expert |
+|---|---|---|---|---|
+| Strike gold (first pick) | 10–45% | 3–12% | 0.3–4% | 0.05–1% |
+| Filter 1 keeps | 75%+ | 65%+ | 60%+ | 50%+ |
+| Reach the Claim Jumper | ≤ 60% | ≤ 40% | ≤ 25% | ≤ 15% |
+| Well-known gold answers | 8+ | 5+ | 3+ | 2+ |
+| Gold may include top-of-mind answers | yes | no | no | no |
+
+The levers, from easy to expert:
+
+| Lever | Easy | Medium | Hard | Expert |
+|---|---|---|---|---|
+| **Facts tested** | everyday knowledge anyone has: format, rough era, home country, famous company, one-word title | what a casual fan knows: the decade, the studio or network, whether it won a major award | what a real fan knows: exact year ranges, season counts, birthplaces | specialist facts: runtimes, elevations, minor awards, co-production countries |
+| **Cutoffs** | round and far from famous answers (no top-50 answer within a few years or units of a cutoff) | round, a little closer | anywhere fair (rule 5 still applies) | sharp, but never on a contested value |
+| **The sides** | obvious which side famous answers are on | a moment's thought for famous answers | needs real recall | needs deep recall |
+| **The ending** | a broad group full of famous answers; the trap is just the single most obvious one | well-known answers that aren't the first ones people think of | second-thought answers (rule 8) | deep cuts that fans still recognise |
+| **Decoys** | each filter knocks out a few top picks, not most of them | top picks fall steadily | most top picks are gone by filter 3 | almost every top pick is gone by filter 2 |
+
+Rules 6 to 9 below are written for medium and harder. On easy, relax them: gold answers can be famous, and filters cut gently.
 
 ## The formula
 
@@ -29,7 +55,7 @@ So a puzzle is: a pool of tagged answers, five tag tests, two sides per filter, 
 5. **No boundary sits on a contested value.** If any answer's tag is debatable at the cutoff, verify it, move the cutoff, or remove the answer.
 
 **Challenging**, because it pushes players from the obvious to the second-thought:
-6. **The popularity gradient.** Each filter disproportionately knocks out the *most-picked* answers still in. Filter 1 is a gentle opener (60%+ of panners survive); by the Claim Jumper 25% or less remain; 1–12% strike gold.
+6. **The popularity gradient.** Each filter disproportionately knocks out the *most-picked* answers still in. How hard it cuts, how many reach the Claim Jumper and how many strike gold all come from the difficulty table above.
 7. **Every filter has a decoy**: it knocks out at least one answer many players would pick. A filter that cuts only obscure answers adds no tension.
 8. **Gold answers are "second-thought" answers.** A casual fan recognises each instantly when told, but wouldn't name it in their first ten guesses. Not niche: someone who knows the domain can reach it by reasoning through the sides.
 9. **The trap.** The Claim Jumper's target is the most obvious answer that fits all five. A player who reaches it on autopilot gets jumped; one who thinks one step further strikes gold.
@@ -57,20 +83,21 @@ Domain-by-domain attribute ideas and pitfalls are in [reference/filter-palettes.
 - **Prompt wording and scope**, e.g. "Name a musical" (does an opera count? a film musical?).
 - **The ending**: a group of gold answers or a property they share ("short-lived cult shows").
 - **Filters to use or avoid**, or filter kinds ("no name-form filters today").
-- **Difficulty**: easy (8–12% strike gold; gold answers are well known), standard (3–8%), hard (1–3%; gold answers are deeper cuts, still recognisable).
+- **Difficulty**: easy, medium, hard or expert (see the table above). Ask if it isn't given.
 - **Era or region focus.**
 
 Follow guidance over defaults. If a guided choice breaks a fairness rule, say so and propose the closest fair alternative. Don't silently comply or ignore it.
 
 ## Procedure
 
+0. **Settle the difficulty** (see "Difficulty: the user's dial"). Everything after this aims at it.
 1. **Frame the prompt and its counting rules.** Write down what counts as an answer and how edge cases are decided, e.g. "TV show = a series; miniseries count; revivals count towards seasons and end year; films and spin-offs don't". These rules go in the pool file's header and decide every tag.
 2. **Get the data first.** Reuse the pool in `src/content/pools/` or build it (steps 6–7). Then map the answer space in three tiers, using the pool's familiarity order:
    - **Top of mind**: the ~30 answers most players type first.
    - **Mid tier**: known to anyone interested in the domain.
    - **Deep tier**: well known to fans.
    Gold answers come from the mid and deep tiers. Decoys come from the top.
-3. **Choose the ending.** Pick a crisp, factual intersection of properties that 3 or more well-known answers share (the gold answers), plus the trap: the most obvious answer that also fits. Obscure answers that also fit are fine: anyone who knows them deserves gold. Check gold answers against rule 8.
+3. **Choose the ending, sized for the difficulty.** Pick a crisp, factual intersection of properties shared by enough well-known answers for the level (8+ on easy, 2+ on expert), plus the trap: the most obvious answer that also fits. Obscure answers that also fit are fine: anyone who knows them deserves gold. On medium and harder, check gold answers against rule 8; on easy, a broad ending full of famous answers is the point.
 4. **Work backward.** Filter 5 is the sharpest fact that separates the finalists (gold answers plus the trap) from their nearest popular neighbours. Filter 4 removes the next layer of popular answers that would otherwise pass filter 5, and so on. Filter 1 is a broad category or place cut. At each step write down which popular answers it knocks out (its decoys) and roughly what share of panners survive.
 5. **Order forward and write the copy.** For each filter, write:
    - `label`: one or two words.
@@ -88,20 +115,20 @@ Follow guidance over defaults. If a guided choice breaks a fairness rule, say so
 7. **Tags come from the data**, mapped in the pool config. Only tags filters need, plus spares for future puzzles. `letters` and `words` are derived from the name automatically. Write the counting rules into the config's `rules`: they decide every tag.
 8. **Verify the deciding facts online** (WebSearch, then fetch a source page). Check the trap, the best-known gold answers, every decoy, and the best-known answers whose tag sits within one step of a cutoff. Wikidata is good but not perfect, especially for counts such as seasons and awards. Fix errors in the overrides file and rebuild. List anything still uncertain for the user.
 9. **Picks come from familiarity.** Leave `picks` out of the puzzle file: the engine derives them from each answer's `pop`, which comes from QRank (a year of Wikipedia pageviews over all languages, looked up in a downloaded table, like Krillion's "familiarity database") raised to `popPower` (default 3). So picks are proportional to views, and a handful of famous answers take most picks, as in real play. Tune `popPower` if the numbers look off (higher = more concentrated). List `picks` explicitly only to override, e.g. for a famous answer players don't associate with the prompt. The trap must be clearly the most picked of the answers fitting all five. Gold answers must not be among the most picked overall.
-10. **Write the draft and queue it.** Write `drafts/<slug>.json` (prompt, poolId, filters; see the template below) and preview it with `npm run puzzle:try drafts/<slug>.json`. That takes about a second and prints the funnel, decoys, trap and gold answers, so iterate on cutoffs there. When it's right, `npm run puzzle:add drafts/<slug>.json` puts it in the queue on the next free day after the last scheduled puzzle (a puzzle made today unlocks tomorrow at the earliest). Several drafts queue one per day, in order; `-- --date YYYY-MM-DD` picks a specific future day. The puzzle lands in `src/content/puzzles/YYYY-MM-DD.json`; numbers follow the dates. If the user asks, add a content test pinning the trap, a few gold answers and key decoys.
+10. **Write the draft and queue it.** Write `drafts/<slug>.json` (prompt, poolId, difficulty, filters; see the template below) and preview it with `npm run puzzle:try drafts/<slug>.json`. That takes about a second and prints the funnel, decoys, trap, gold answers and whether the puzzle hits its difficulty ("on target", "TOO EASY", "TOO HARD"), so iterate on cutoffs there until it's on target. When it's right, `npm run puzzle:add drafts/<slug>.json` puts it in the queue on the next free day after the last scheduled puzzle (a puzzle made today unlocks tomorrow at the earliest). Several drafts queue one per day, in order; `-- --date YYYY-MM-DD` picks a specific future day, or today when today has no puzzle yet. The puzzle lands in `src/content/puzzles/YYYY-MM-DD.json`; numbers follow the dates. If the user asks, add a content test pinning the trap, a few gold answers and key decoys.
 11. **Audit, then publish.** Run `npm run check-puzzles`, the full fairness audit over every puzzle (funnel, decoys, panners still in, trap, gold answers):
     - **Problems** (unfair) must be fixed.
-    - **Warnings** (off the difficulty curve) should be fixed by retuning cutoffs, the pool or the picks. Justify any you leave.
+    - **Warnings** (off the curve for the puzzle's difficulty) should be fixed by retuning cutoffs, the pool or the picks. Justify any you leave.
 
     Then run `npm test`, `npm run lint` and `npm run build`. Commit and push when the user says so: the site deploys, and each queued puzzle unlocks on its day with no further work.
 12. **Present the design card.** Show:
-    - the prompt and its counting rules;
+    - the prompt, its counting rules and **the difficulty, with the verdict** (e.g. "Easy · 24% strike gold, on target");
     - a table of the five filters with their two sides (marking the one that stays in), decoys knocked out and % of panners still in;
     - the trap and the gold answers;
     - % strike gold;
     - the audit verdict;
     - facts left to verify;
-    - the knobs the user can turn (swap a filter, change the ending, harder or easier).
+    - the knobs the user can turn: swap a filter, change the ending, and concrete ways to make it **easier** (e.g. "move the year cutoff from 2005 to 2000 so Friends survives") or **harder** (e.g. "add a seasons cut that knocks out the famous long-runners"), with the strike-gold share each would give.
 
 ## File templates
 
@@ -125,16 +152,17 @@ export default {
 }
 ```
 
-A draft (`drafts/old-sitcoms.json`), which `npm run puzzle:add` turns into `src/content/puzzles/YYYY-MM-DD.json`. Tag-test ops are `==`, `!=`, `<`, `<=`, `>`, `>=`, and `includes` for list tags:
+A draft (`drafts/old-sitcoms.json`), which `npm run puzzle:add` turns into `src/content/puzzles/YYYY-MM-DD.json`. Tag-test ops are `==`, `!=`, `<`, `<=`, `>`, `>=`, and `includes` / `excludes` for list tags (an answer with no value never fits, so fill in popular answers before using `excludes`):
 
 ```json
 {
   "prompt": "Name a TV show",
   "poolId": "tv",
+  "difficulty": "easy",
   "filters": [
     { "label": "Format", "sides": { "pass": "Live action", "fail": "Animated" }, "text": "…is live action", "test": { "tag": "animated", "op": "==", "value": false }, "receipt": "{answer} is animated." }
   ]
 }
 ```
 
-Optional puzzle fields: `popPower` (steepness of picks from familiarity, default 3), and `picks` (explicit answer id → share, overriding familiarity).
+`difficulty` is required: `easy`, `medium`, `hard` or `expert`. Optional puzzle fields: `popPower` (steepness of picks from familiarity, default 3), and `picks` (explicit answer id → share, overriding familiarity).

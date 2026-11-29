@@ -4,7 +4,7 @@
 // (npm run check-puzzles runs the full fairness audit once the puzzle is queued.)
 
 import { readFileSync } from 'node:fs'
-import { checkDraft, fits, loadPool } from './common.mjs'
+import { DIFFICULTY, checkDraft, fits, loadPool } from './common.mjs'
 
 const file = process.argv[2]
 if (!file) throw new Error('usage: npm run puzzle:try <draft.json>')
@@ -23,7 +23,8 @@ const share = (list) => list.reduce((s, a) => s + w.get(a.id), 0) / total
 const pct = (x) => (x >= 0.1 ? (x * 100).toFixed(0) : (x * 100).toFixed(x >= 0.01 ? 1 : 2)) + '%'
 const names = (list, n) => list.slice(0, n).map((a) => a.name).join(', ')
 
-console.log(`${draft.prompt} · pool "${draft.poolId}" · ${pool.length} answers`)
+const target = DIFFICULTY[draft.difficulty]
+console.log(`${draft.prompt} · ${draft.difficulty} · pool "${draft.poolId}" · ${pool.length} answers`)
 console.log(`Most picked: ${pool.slice(0, 8).map((a) => `${a.name} ${pct(share([a]))}`).join(', ')}\n`)
 let still = pool
 draft.filters.forEach((f, k) => {
@@ -39,4 +40,10 @@ draft.filters.forEach((f, k) => {
 })
 const trap = still[0]
 console.log(`\nClaim Jumper takes: ${trap ? `${trap.name} (${pct(share([trap]) / share(still))} of those left)` : 'nobody: no answer fits all five!'}`)
-console.log(`Gold (${Math.max(0, still.length - 1)} answers, ${pct(share(still.slice(1)))} of panners): ${names(still.slice(1), 15)}`)
+const gold = share(still.slice(1))
+console.log(`Gold (${Math.max(0, still.length - 1)} answers, ${pct(gold)} of panners): ${names(still.slice(1), 15)}`)
+const firstKeeps = share(pool.filter((a) => fits(a, draft.filters[0].test)))
+const verdict = (x, lo, hi) => (x < lo ? 'TOO HARD' : x > hi ? 'TOO EASY' : 'on target')
+console.log(`\nDifficulty "${draft.difficulty}":`)
+console.log(`  strike gold ${pct(gold)} (wants ${pct(target.min)}–${pct(target.max)}) → ${verdict(gold, target.min, target.max)}`)
+console.log(`  filter 1 keeps ${pct(firstKeeps)} (wants ${pct(target.firstKeeps)}+) → ${firstKeeps < target.firstKeeps ? 'TOO HARD' : 'on target'}`)

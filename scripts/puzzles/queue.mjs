@@ -21,7 +21,7 @@ function list() {
   for (const { date, number, puzzle } of all) {
     const days = Math.round((new Date(date) - new Date(today)) / 86400000)
     const status = date === today ? 'LIVE TODAY' : date < today ? 'unlocked' : `queued · unlocks in ${days} day${days === 1 ? '' : 's'}`
-    console.log(`${date}  #${String(number).padEnd(3)} ${puzzle.prompt.padEnd(28)} ${`[${puzzle.poolId}]`.padEnd(10)} ${status}`)
+    console.log(`${date}  #${String(number).padEnd(3)} ${puzzle.prompt.padEnd(28)} ${`[${puzzle.poolId}]`.padEnd(12)} ${(puzzle.difficulty ?? 'medium').padEnd(7)} ${status}`)
   }
   const last = all[all.length - 1].date
   const ahead = Math.round((new Date(last) - new Date(today)) / 86400000)
@@ -36,7 +36,10 @@ function add() {
   const files = args.filter((a, i) => dateFlag < 0 || (i !== dateFlag && i !== dateFlag + 1))
   if (!files.length) throw new Error('usage: npm run puzzle:add <draft.json> [more drafts…] [-- --date YYYY-MM-DD]')
   if (fixed && !/^\d{4}-\d{2}-\d{2}$/.test(fixed)) throw new Error('--date must be YYYY-MM-DD')
-  if (fixed && fixed <= today) throw new Error('--date must be in the future (released puzzles keep their numbers)')
+  // Today is allowed while it has no puzzle of its own and nothing is scheduled after it, so
+  // no released puzzle changes number.
+  const latest = scheduled().at(-1)?.date ?? ''
+  if (fixed && (fixed < today || (fixed === today && latest > today))) throw new Error('--date must be in the future, or today when today has no puzzle yet (released puzzles keep their numbers)')
   if (fixed && files.length > 1) throw new Error('--date works with one draft at a time')
 
   // Check every draft before queuing any.
@@ -55,15 +58,15 @@ function add() {
       next = addDays(next, 1)
     } else if (taken.has(date)) throw new Error(`${date} already has a puzzle`)
     taken.add(date)
-    const { prompt, poolId, filters, picks, popPower } = draft
-    writeFileSync(join(PUZZLES_DIR, `${date}.json`), JSON.stringify({ prompt, poolId, filters, ...(picks ? { picks } : {}), ...(popPower ? { popPower } : {}) }, null, 2) + '\n')
+    const { prompt, poolId, difficulty, filters, picks, popPower } = draft
+    writeFileSync(join(PUZZLES_DIR, `${date}.json`), JSON.stringify({ prompt, poolId, difficulty, filters, ...(picks ? { picks } : {}), ...(popPower ? { popPower } : {}) }, null, 2) + '\n')
     // The draft is now in the queue; keep a copy out of the way.
     if (file.startsWith(DRAFTS_DIR) || file.replaceAll('\\', '/').startsWith('drafts/')) {
       const done = join(DRAFTS_DIR, 'queued')
       mkdirSync(done, { recursive: true })
       renameSync(file, join(done, `${date}-${basename(file)}`))
     }
-    console.log(`Queued "${prompt}" for ${date}`)
+    console.log(`Queued "${prompt}" (${difficulty}) for ${date}`)
   }
   console.log('\nNext: npm run check-puzzles (full fairness audit), then commit and push.')
 }

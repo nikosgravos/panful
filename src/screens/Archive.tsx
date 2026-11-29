@@ -6,6 +6,7 @@ import { useNow } from '../ui/hooks'
 import { FONT, buttonReset, darkButton, inset, label, walnut } from '../ui/pixel'
 import { loadResults } from '../ui/results'
 import { TIER_COLOR } from '../ui/tiers'
+import { DifficultyTag } from '../ui/Difficulty'
 
 export interface ArchiveProps {
   onChoose: (puzzle: Puzzle) => void
@@ -40,6 +41,7 @@ export function Archive({ onChoose, onBack }: ArchiveProps) {
                         Pan #{p.number} · {i === 0 ? 'Today' : formatPanDate(dateMs(p.date!))}
                       </span>
                       <span style={{ fontFamily: FONT.elite, fontSize: 18, lineHeight: 1.2 }}>{p.prompt}</span>
+                      <DifficultyTag level={p.difficulty} on="light" />
                     </span>
                     <span style={{ ...label(r ? '#3a1a1e' : '#9a7a52', 11), textAlign: 'right' }}>
                       {r ? (

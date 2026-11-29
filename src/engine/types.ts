@@ -17,7 +17,8 @@ export interface Answer {
   tags: Tags
 }
 
-export type CompareOp = '==' | '!=' | '<' | '<=' | '>' | '>=' | 'includes'
+/** `includes` / `excludes`: a list tag contains / doesn't contain the value. */
+export type CompareOp = '==' | '!=' | '<' | '<=' | '>' | '>=' | 'includes' | 'excludes'
 
 /** A predicate on one tag, e.g. `{ tag: 'legs', op: '==', value: 4 }`. */
 export interface TagTest {
@@ -57,6 +58,12 @@ export interface Filter {
 }
 
 /**
+ * How hard a puzzle is meant to be. It sets the audit's targets (how many players strike gold, how
+ * gently the filters cut) and is shown to players. See DIFFICULTY in audit.ts.
+ */
+export type Difficulty = 'easy' | 'medium' | 'hard' | 'expert'
+
+/**
  * A daily puzzle: five filters, then the Claim Jumper, which is not a filter but its own final
  * phase. He takes the most-picked answer that fits all five filters.
  */
@@ -75,6 +82,8 @@ export interface Puzzle {
   picks?: Readonly<Record<string, number>>
   /** How steeply picks favour familiar answers when derived from `pop` (default 3). */
   popPower?: number
+  /** The intended difficulty (default 'medium'). */
+  difficulty?: Difficulty
 }
 
 /**

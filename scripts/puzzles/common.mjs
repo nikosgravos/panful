@@ -48,12 +48,24 @@ export function loadPool(id) {
   return pools.get(id)
 }
 
-const OPS = ['==', '!=', '<', '<=', '>', '>=', 'includes']
+const OPS = ['==', '!=', '<', '<=', '>', '>=', 'includes', 'excludes']
+
+/**
+ * Difficulty levels and the share of panners who should strike gold at each (mirrors DIFFICULTY in
+ * src/engine/audit.ts; keep the two in sync). `npm run check-puzzles` checks the full targets.
+ */
+export const DIFFICULTY = {
+  easy: { min: 0.1, max: 0.45, firstKeeps: 0.75 },
+  medium: { min: 0.03, max: 0.12, firstKeeps: 0.65 },
+  hard: { min: 0.003, max: 0.04, firstKeeps: 0.6 },
+  expert: { min: 0.0005, max: 0.01, firstKeeps: 0.5 },
+}
 
 export function fits(answer, test) {
   const v = answer.tags[test.tag]
   if (v === undefined) return false
   if (test.op === 'includes') return Array.isArray(v) && v.includes(String(test.value))
+  if (test.op === 'excludes') return Array.isArray(v) && !v.includes(String(test.value))
   if (Array.isArray(v)) return false
   switch (test.op) {
     case '==': return v === test.value
@@ -72,6 +84,7 @@ export function checkDraft(draft) {
   if (!draft.prompt?.trim()) problems.push('missing "prompt"')
   if (!draft.poolId) problems.push('missing "poolId"')
   if (!Array.isArray(draft.filters) || draft.filters.length !== 5) problems.push('needs exactly 5 filters')
+  if (!DIFFICULTY[draft.difficulty]) problems.push(`needs "difficulty": one of ${Object.keys(DIFFICULTY).join(', ')}`)
   let pool = null
   try {
     pool = draft.poolId ? loadPool(draft.poolId) : null

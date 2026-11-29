@@ -24,10 +24,11 @@ describe.each(POOL_IDS)('pool %s', (poolId) => {
 // Each puzzle's design, pinned: the Claim Jumper's trap, some gold answers, and the filter (1–5)
 // where key decoys fall. A pool rebuild that changes these fails here.
 const PINS: Record<string, { trap: string; gold: string[]; out: Record<number, string[]> }> = {
-  '2026-11-26': { trap: 'Casablanca', gold: ['Chinatown', 'Rebecca', 'Cleopatra', 'Gigi'], out: { 1: ['The Lion King'], 2: ['Parasite'], 3: ['Interstellar'], 4: ['Psycho', 'Vertigo'], 5: ['Lawrence of Arabia', 'The Sound of Music'] } },
-  '2026-11-27': { trap: 'Denver', gold: ['Salt Lake City', 'Calgary', 'Albuquerque', 'Guadalajara'], out: { 1: ['Sydney'], 2: ['London', 'Paris'], 3: ['New York City', 'Los Angeles'], 5: ['San Francisco'] } },
-  '2026-11-28': { trap: 'Georges Seurat', gold: ['Théodore Géricault', 'Jean-Antoine Watteau', 'Gustave Caillebotte', 'Frédéric Bazille'], out: { 1: ['Frida Kahlo'], 2: ['Pablo Picasso'], 3: ['Leonardo da Vinci'], 4: ['Raphael'], 5: ['Vincent van Gogh', 'Johannes Vermeer'] } },
-  '2026-11-29': { trap: 'Firefly', gold: ['Deadwood', 'Carnivàle', 'Roswell'], out: { 1: ['The Simpsons'], 2: ['Doctor Who'], 3: ['Game of Thrones', 'Breaking Bad'], 4: ['Friends', 'The Sopranos'], 5: ['Twin Peaks'] } },
+  '2026-11-24': { trap: 'Casablanca', gold: ['Chinatown', 'Rebecca', 'Cleopatra', 'Gigi'], out: { 1: ['The Lion King'], 2: ['Parasite'], 3: ['Interstellar'], 4: ['Psycho', 'Vertigo'], 5: ['Lawrence of Arabia', 'The Sound of Music'] } },
+  '2026-11-25': { trap: 'Denver', gold: ['Salt Lake City', 'Calgary', 'Albuquerque', 'Guadalajara'], out: { 1: ['Sydney'], 2: ['London', 'Paris'], 3: ['New York City', 'Los Angeles'], 5: ['San Francisco'] } },
+  '2026-11-26': { trap: 'Georges Seurat', gold: ['Théodore Géricault', 'Jean-Antoine Watteau', 'Gustave Caillebotte', 'Frédéric Bazille'], out: { 1: ['Frida Kahlo'], 2: ['Pablo Picasso'], 3: ['Leonardo da Vinci'], 4: ['Raphael'], 5: ['Vincent van Gogh', 'Johannes Vermeer'] } },
+  '2026-11-27': { trap: 'Firefly', gold: ['Deadwood', 'Carnivàle', 'Roswell'], out: { 1: ['The Simpsons'], 2: ['Doctor Who'], 3: ['Game of Thrones', 'Breaking Bad'], 4: ['Friends', 'The Sopranos'], 5: ['Twin Peaks'] } },
+  '2026-11-30': { trap: 'Minecraft', gold: ['Roblox', 'Wordle', 'Fortnite', 'Among Us', 'Undertale'], out: { 1: ['Tetris', 'Pac-Man'], 2: ['The Legend of Zelda: Ocarina of Time'], 3: ['Grand Theft Auto V'], 4: ['Elden Ring'], 5: ['Doom'] } },
 }
 
 describe.each(PUZZLES.filter((p) => PINS[p.date!]).map((p) => [p.date, p] as const))('puzzle %s plays as designed', (date, puzzle) => {

@@ -1,25 +1,83 @@
 import { pickShare, type PuzzleContext } from './puzzle'
 import { percent } from './stats'
+import type { Difficulty } from './types'
 
 // The fairness audit: measures a puzzle against the SIEVE design formula (see
 // .claude/skills/sieve-puzzle/SKILL.md). `problems` make a puzzle unfair and must be fixed;
-// `warnings` mean it is off the intended difficulty curve.
+// `warnings` mean it is off the curve for its difficulty.
 
-/** The shape every puzzle should have. Shares are of all panners (from the mock picks). */
+/** What a difficulty level means, as audit targets. Shares are of all panners (from the mock picks). */
+export interface DifficultyTargets {
+  /** Shown to players. */
+  label: string
+  /** For puzzle designers: what this level asks of players. */
+  blurb: string
+  /** Filter 1 is the opener: at least this share of panners survive it. */
+  minStillInAfterFirst: number
+  /** By the Claim Jumper, at most this share of panners is still in. */
+  maxStillInAtClaim: number
+  /**
+   * Share of panners whose first pick strikes gold. Switches and rescues give players more
+   * chances, so real success rates run higher.
+   */
+  struckGold: { min: number; max: number }
+  /** At least this many gold answers should be well known. */
+  notableFinalists: number
+  /** Whether gold answers may be among the most-picked answers overall (fine when easy). */
+  allowObviousGold: boolean
+  /** Whether later filters must cut harder than the first (pressure builds). Easy can stay gentle. */
+  rampUp: boolean
+}
+
+export const DIFFICULTY: Record<Difficulty, DifficultyTargets> = {
+  easy: {
+    label: 'Easy',
+    blurb: 'Everyday facts anyone can answer; plenty of famous answers strike gold.',
+    minStillInAfterFirst: 0.75,
+    maxStillInAtClaim: 0.6,
+    struckGold: { min: 0.1, max: 0.45 },
+    notableFinalists: 8,
+    allowObviousGold: true,
+    rampUp: false,
+  },
+  medium: {
+    label: 'Medium',
+    blurb: 'Facts a casual fan knows; the gold answers are well known but not the first ones people think of.',
+    minStillInAfterFirst: 0.65,
+    maxStillInAtClaim: 0.4,
+    struckGold: { min: 0.03, max: 0.12 },
+    notableFinalists: 5,
+    allowObviousGold: false,
+    rampUp: true,
+  },
+  hard: {
+    label: 'Hard',
+    blurb: "Facts a real fan knows; gold answers are second-thought answers.",
+    minStillInAfterFirst: 0.6,
+    maxStillInAtClaim: 0.25,
+    struckGold: { min: 0.003, max: 0.04 },
+    notableFinalists: 3,
+    allowObviousGold: false,
+    rampUp: true,
+  },
+  expert: {
+    label: 'Expert',
+    blurb: 'Deep cuts for enthusiasts; few players strike gold, but a fair answer always exists.',
+    minStillInAfterFirst: 0.5,
+    maxStillInAtClaim: 0.15,
+    struckGold: { min: 0.0005, max: 0.01 },
+    notableFinalists: 2,
+    allowObviousGold: false,
+    rampUp: true,
+  },
+}
+
+/** Checks that apply at every difficulty. */
 export const AUDIT_TARGETS = {
   /** Open themes need a broad pool so typed answers are rarely "not in today's pool". */
   minPool: 120,
-  /** Filter 1 is the gentle opener: at least this share of panners survive it. */
-  minStillInAfterFirst: 0.6,
-  /** By the Claim Jumper, at most this share of panners is still in. */
-  maxStillInAtClaim: 0.25,
-  /**
-   * Share of panners whose first pick strikes gold: hard but possible. Switches and rescues give
-   * players several more chances, so real success rates run higher.
-   */
-  struckGold: { min: 0.003, max: 0.1 },
-  /** Gold answers after the Claim Jumper strikes: at least this many in all, and this many well known. */
-  finalists: { min: 2, notable: 3 },
+  /** Gold answers after the Claim Jumper strikes: at least this many in all. */
+  finalists: { min: 2 },
   /** "Well known" = in this top slice of the pool by picks. */
   notableTop: 0.2,
   /** Missing data for a filter's tag among these most-picked answers is a problem; elsewhere a warning. */
@@ -62,6 +120,7 @@ export interface PuzzleAudit {
 
 export function auditPuzzle(ctx: PuzzleContext): PuzzleAudit {
   const T = AUDIT_TARGETS
+  const D = DIFFICULTY[ctx.puzzle.difficulty ?? 'medium']
   const share = (ids: readonly string[]) => ids.reduce((s, id) => s + pickShare(ctx, id), 0)
   const problems: string[] = []
   const warnings: string[] = []
@@ -117,22 +176,23 @@ export function auditPuzzle(ctx: PuzzleContext): PuzzleAudit {
 
   // Difficulty curve: these make it too easy, too hard, or flat.
   if (ctx.pool.length < T.minPool) warnings.push(`pool has ${ctx.pool.length} answers; aim for ${T.minPool}+ so typed answers are rarely missing`)
-  if (filters[0] && filters[0].stillIn < T.minStillInAfterFirst) warnings.push(`filter 1 leaves ${percent(filters[0].stillIn)}% of panners; the opener should keep ${percent(T.minStillInAfterFirst)}%+`)
-  if (atClaim > T.maxStillInAtClaim) warnings.push(`${percent(atClaim)}% of panners reach the Claim Jumper; aim for ${percent(T.maxStillInAtClaim)}% or less`)
-  if (struckGold > T.struckGold.max) warnings.push(`${percent(struckGold)}% strike gold; too easy (aim ${percent(T.struckGold.min)}–${percent(T.struckGold.max)}%)`)
-  if (struckGold < T.struckGold.min) warnings.push(`${percent(struckGold)}% strike gold; too hard (aim ${percent(T.struckGold.min)}–${percent(T.struckGold.max)}%)`)
-  if (notableFinalists < T.finalists.notable) warnings.push(`only ${notableFinalists} well-known gold answer(s); aim for ${T.finalists.notable}+ so a fair answer exists`)
+  const level = D.label.toLowerCase()
+  if (filters[0] && filters[0].stillIn < D.minStillInAfterFirst) warnings.push(`filter 1 leaves ${percent(filters[0].stillIn)}% of panners; a ${level} opener should keep ${percent(D.minStillInAfterFirst)}%+`)
+  if (atClaim > D.maxStillInAtClaim) warnings.push(`${percent(atClaim)}% of panners reach the Claim Jumper; aim for ${percent(D.maxStillInAtClaim)}% or less when ${level}`)
+  if (struckGold > D.struckGold.max) warnings.push(`${pct(struckGold)}% strike gold; too easy for ${level} (aim ${pct(D.struckGold.min)}–${pct(D.struckGold.max)}%)`)
+  if (struckGold < D.struckGold.min) warnings.push(`${pct(struckGold)}% strike gold; too hard for ${level} (aim ${pct(D.struckGold.min)}–${pct(D.struckGold.max)}%)`)
+  if (notableFinalists < D.notableFinalists) warnings.push(`only ${notableFinalists} well-known gold answer(s); aim for ${D.notableFinalists}+ when ${level}`)
   const popularPicks = topN(Math.max(T.decoyTop.min, Math.min(T.decoyTop.max, Math.round(ctx.pool.length * T.decoyTop.share))))
   filters.forEach((f, k) => {
     if (!f.decoys.some((d) => popularPicks.has(d.id))) warnings.push(`filter ${k + 1} (${f.label}) knocks out no popular pick; it adds no tension`)
   })
-  for (let k = 2; k < filters.length; k++) {
+  for (let k = 2; D.rampUp && k < filters.length; k++) {
     if (filters[k].cut < filters[0].cut) warnings.push(`filter ${k + 1} (${filters[k].label}) cuts fewer panners than filter 1; pressure should build`)
   }
   // "Obvious" = among the most-picked answers overall: the top 10%, capped at 25 for big pools.
   const obvious = topN(Math.max(5, Math.min(25, Math.round(ctx.pool.length * T.obviousTop))))
   const tooObvious = finalists.filter((id) => obvious.has(id))
-  if (tooObvious.length) warnings.push(`gold answers among the most-picked overall: ${tooObvious.map(name).join(', ')}; the ending is too obvious`)
+  if (tooObvious.length && !D.allowObviousGold) warnings.push(`gold answers among the most-picked overall: ${tooObvious.map(name).join(', ')}; the ending is too obvious`)
 
   return { pool: ctx.pool.length, filters, claimTarget, claimCut: atClaim > 0 && claimTarget ? claimTarget.share / atClaim : 0, finalists, notableFinalists, struckGold, problems, warnings }
 }
@@ -143,7 +203,7 @@ const pct = (x: number) => (x >= 0.1 ? percent(x) : (x * 100).toFixed(x >= 0.01 
 /** A plain-text report of an audit, for the terminal. */
 export function formatAudit(ctx: PuzzleContext, a: PuzzleAudit): string {
   const name = (id: string) => ctx.byId.get(id)?.name ?? id
-  const lines = [`SIEVE #${ctx.puzzle.number} · ${ctx.puzzle.prompt} · pool ${a.pool}`, '']
+  const lines = [`SIEVE #${ctx.puzzle.number} · ${ctx.puzzle.prompt} · ${DIFFICULTY[ctx.puzzle.difficulty ?? 'medium'].label} · pool ${a.pool}`, '']
   a.filters.forEach((x, k) => {
     const decoys = x.decoys.map((d) => `${name(d.id)} ${pct(d.share)}%`).join(', ')
     lines.push(`${k + 1}. ${x.label.padEnd(14)} ${String(x.before).padStart(5)} → ${String(x.after).padEnd(5)} cuts ${pct(x.cut).padStart(3)}% of panners · ${pct(x.stillIn).padStart(4)}% still in · out: ${decoys}`)

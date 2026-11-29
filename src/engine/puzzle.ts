@@ -89,7 +89,7 @@ export function fitsFirst(ctx: PuzzleContext, answerId: string, count: number): 
   return ctx.byId.has(answerId) && firstMiss(ctx, answerId, count) === -1
 }
 
-const OPS = ['==', '!=', '<', '<=', '>', '>=', 'includes']
+const OPS = ['==', '!=', '<', '<=', '>', '>=', 'includes', 'excludes']
 
 /**
  * The order a filter's two sides are shown in before its reveal: `['pass', 'fail']` or
@@ -119,6 +119,7 @@ export function validatePuzzle(puzzle: Puzzle, pool: readonly Answer[]): string[
   const ids = new Set(pool.map((a) => a.id))
   if (ids.size !== pool.length) problems.push('pool has duplicate ids')
   if (puzzle.filters.length !== FILTER_COUNT) problems.push(`expected ${FILTER_COUNT} filters, got ${puzzle.filters.length}`)
+  if (puzzle.difficulty !== undefined && !['easy', 'medium', 'hard', 'expert'].includes(puzzle.difficulty)) problems.push(`unknown difficulty "${puzzle.difficulty}"`)
   puzzle.filters.forEach((f, k) => {
     for (const field of ['label', 'text', 'receipt'] as const) {
       if (typeof f[field] !== 'string' || !f[field].trim()) problems.push(`filter ${k + 1}: missing ${field}`)

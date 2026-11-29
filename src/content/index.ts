@@ -1,4 +1,4 @@
-import { createPuzzleContext, makeAnswer, validatePuzzle, type Answer, type Filter, type Puzzle, type PuzzleContext, type Tags } from '../engine'
+import { createPuzzleContext, makeAnswer, validatePuzzle, type Answer, type Difficulty, type Filter, type Puzzle, type PuzzleContext, type Tags } from '../engine'
 
 // Content layout (Stage 1: everything lives in the repo):
 //   pools/<id>.json          answer pools, built from Wikidata by scripts/pools/build.mjs
@@ -21,6 +21,7 @@ export interface PuzzleFile {
   filters: Filter[]
   picks?: Record<string, number>
   popPower?: number
+  difficulty?: Difficulty
 }
 
 const puzzleFiles = import.meta.glob<PuzzleFile>('./puzzles/*.json', { eager: true, import: 'default' })

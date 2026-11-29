@@ -23,6 +23,8 @@ describe('evaluateTagTest', () => {
   it('checks membership in list tags', () => {
     expect(evaluateTagTest(okapi, { tag: 'regions', op: 'includes', value: 'africa' })).toBe(true)
     expect(evaluateTagTest(okapi, { tag: 'regions', op: 'includes', value: 'asia' })).toBe(false)
+    expect(evaluateTagTest(okapi, { tag: 'regions', op: 'excludes', value: 'asia' })).toBe(true)
+    expect(evaluateTagTest(okapi, { tag: 'regions', op: 'excludes', value: 'africa' })).toBe(false)
   })
 
   it('never fits on a missing tag or a type mismatch', () => {

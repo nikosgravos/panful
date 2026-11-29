@@ -3,6 +3,7 @@ import { CLAIM_GOLD, FILTER_COUNT, FILTER_GOLD, formatGold, MAX_GOLD, PACE, TIER
 import { dateMs, formatPanDate } from '../ui/format'
 import { FONT, darkButton, drop, goldButton, label, parchment, ring, shadow, walnut } from '../ui/pixel'
 import { TIER_COLOR } from '../ui/tiers'
+import { DifficultyTag } from '../ui/Difficulty'
 
 export interface TitleProps {
   puzzle: Puzzle
@@ -89,6 +90,7 @@ export function Title({ puzzle, isToday, ready, loadError, onStart, onArchive, o
           <h2 id="theme" style={{ margin: 0, fontFamily: FONT.rye, fontWeight: 400, fontSize: 32, lineHeight: 1.1, color: '#fbe8c0' }}>
             {puzzle.prompt}
           </h2>
+          <DifficultyTag level={puzzle.difficulty} />
         </section>
         <button type="button" onClick={onStart} disabled={!ready} aria-busy={!ready} style={{ ...goldButton, height: 60, fontSize: 21, letterSpacing: 4, opacity: ready ? 1 : 0.7 }}>
           {loadError ? "Couldn't load the answers" : ready ? 'Start panning' : 'Loading answers…'}
