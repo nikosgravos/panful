@@ -3,12 +3,11 @@ import { useReducedMotion } from '../ui/hooks'
 import type { NugsVariant } from './nugs'
 import { createSceneRenderer, sceneLabel, type SceneOutcome, type SceneRenderer, type SceneVariant } from './drawScene'
 
-/** Frames per second: smooth motion while keeping the software renderer cheap. */
-const FPS = 30
-const FPS_REDUCED = 15
-/** The art buffer is near screen resolution, capped at this many pixels on large screens. */
-const MAX_PIXELS = 900_000
-const pixelSize = (w: number, h: number) => Math.max(1, Math.sqrt((w * h) / MAX_PIXELS))
+/** Frames per second. The scene is drawn with the browser's vector canvas, so this stays cheap. */
+const FPS = 60
+const FPS_REDUCED = 20
+/** Render at the device's pixel density, capped at this many pixels on very large screens. */
+const MAX_PIXELS = 2_600_000
 
 export interface SceneProps {
   variant?: SceneVariant
@@ -22,15 +21,15 @@ export function Scene({ variant = 'title', outcome = 'gold', nugs = 'golden' }: 
   const rendererRef = useRef<SceneRenderer | null>(null)
   const reducedMotion = useReducedMotion()
 
-  // Match the canvas buffer to its on-screen size.
+  // Match the canvas buffer to its on-screen size at the device's pixel density.
   useEffect(() => {
     const cv = canvasRef.current
     if (!cv) return
     const fit = () => {
       const { width, height } = cv.getBoundingClientRect()
-      const ps = pixelSize(width, height)
-      cv.width = Math.max(4, Math.round(width / ps))
-      cv.height = Math.max(4, Math.round(height / ps))
+      const dpr = Math.min(window.devicePixelRatio || 1, Math.sqrt(MAX_PIXELS / Math.max(1, width * height)))
+      cv.width = Math.max(4, Math.round(width * dpr))
+      cv.height = Math.max(4, Math.round(height * dpr))
     }
     fit()
     const ro = new ResizeObserver(fit)
@@ -63,7 +62,7 @@ export function Scene({ variant = 'title', outcome = 'gold', nugs = 'golden' }: 
 
   return (
     <div role="img" aria-label={sceneLabel(variant)} style={{ position: 'absolute', inset: 0, overflow: 'hidden', background: '#0d5460' }}>
-      <canvas ref={canvasRef} style={{ display: 'block', width: '100%', height: '100%', imageRendering: 'pixelated' }} />
+      <canvas ref={canvasRef} style={{ display: 'block', width: '100%', height: '100%' }} />
     </div>
   )
 }

@@ -1,13 +1,13 @@
 // Scene renderer: a gold-rush canyon river at sunset, with Nugs the prospector nugget.
-import { NUGS, type NugsVariant } from './nugs'
-
 //
-// Everything is placed in 130×281 design units and mapped to the buffer with a uniform scale
-// `u`. The buffer is close to screen resolution, so shapes read as smooth while the 8×8 Bayer
-// dithering stays as fine texture. Endless layers (sky, mesas, river, clouds) and the canyon
-// walls stretch to the full width. The static background is drawn with exact color blends,
-// then error-diffused (Floyd–Steinberg) into the scene's palette and cached per variant and size;
-// everything that moves is drawn each frame from continuous functions of time.
+// Everything except Nugs is vector art drawn with the browser's canvas: anti-aliased paths,
+// rounded corners, smooth curves and gradients, at the device's pixel density. A fine
+// film-grain layer replaces pixel dithering, and soft glows add light where it belongs.
+// Nugs stays a crisp pixel sprite (nugs.ts), drawn on top.
+//
+// Layout uses 130×281 design units mapped with a uniform scale `u`, centered horizontally and
+// anchored to the bottom, so the pan always sits at the same place relative to the UI.
+import { NUGS, type NugsVariant } from './nugs'
 
 export type SceneVariant = 'title' | 'pan' | 'shake' | 'result'
 export type SceneOutcome = 'gold' | 'fool'
@@ -23,535 +23,487 @@ export interface SceneOptions {
 }
 
 type Pt = [number, number]
-interface Mask {
-  x0: number
-  y0: number
-  w: number
-  h: number
-  m: Uint8Array
-}
+type G = CanvasRenderingContext2D
 
 const SLOW_WATER = 0.25
-/** Stable per-pixel random value in [0, 1): the threshold for dithering things that move. */
-function noise(x: number, y: number): number {
-  let h = (Math.imul(x | 0, 374761393) + Math.imul(y | 0, 668265263)) | 0
-  h = Math.imul(h ^ (h >>> 13), 1274126177)
-  return ((h ^ (h >>> 16)) >>> 0) / 4294967296
-}
-
-/**
- * Floyd–Steinberg error diffusion with serpentine scanning. Pixels whose color is not in the
- * palette (blends and gradients) snap to the nearest palette color and pass the rounding error
- * on to neighboring blends. Pixels already in the palette stay exact, so outlines and flat fills
- * keep crisp edges.
- */
-function diffuse(pix: Uint32Array, W: number, H: number, palette: readonly number[]) {
-  const set = new Set(palette)
-  const pr = palette.map((c) => c & 255), pg = palette.map((c) => (c >> 8) & 255), pb = palette.map((c) => (c >> 16) & 255)
-  const lut = new Int16Array(32768).fill(-1)
-  const nearest = (r: number, g: number, b: number) => {
-    const k = ((r >> 3) << 10) | ((g >> 3) << 5) | (b >> 3)
-    if (lut[k] < 0) {
-      let best = Infinity, bi = 0
-      for (let i = 0; i < palette.length; i++) {
-        const dr = r - pr[i], dg = g - pg[i], db = b - pb[i], d = 2 * dr * dr + 4 * dg * dg + 3 * db * db
-        if (d < best) { best = d; bi = i }
-      }
-      lut[k] = bi
-    }
-    return lut[k]
-  }
-  const locked = new Uint8Array(W * H)
-  for (let i = 0; i < W * H; i++) if (set.has(pix[i])) locked[i] = 1
-  const er = new Float32Array(W * H), eg = new Float32Array(W * H), eb = new Float32Array(W * H)
-  const clamp = (v: number) => (v < 0 ? 0 : v > 255 ? 255 : v)
-  for (let y = 0; y < H; y++) {
-    const s = (y & 1) === 0 ? 1 : -1
-    for (let n = 0; n < W; n++) {
-      const x = s === 1 ? n : W - 1 - n, i = y * W + x
-      if (locked[i]) continue
-      const c = pix[i], r = clamp((c & 255) + er[i]), g = clamp(((c >> 8) & 255) + eg[i]), b = clamp(((c >> 16) & 255) + eb[i])
-      const k = nearest(r | 0, g | 0, b | 0)
-      pix[i] = palette[k]
-      const dr = r - pr[k], dg = g - pg[k], db = b - pb[k]
-      const push = (xx: number, yy: number, w: number) => {
-        if (xx < 0 || xx >= W || yy >= H) return
-        const j = yy * W + xx
-        if (locked[j]) return
-        er[j] += dr * w; eg[j] += dg * w; eb[j] += db * w
-      }
-      push(x + s, y, 7 / 16); push(x - s, y + 1, 3 / 16); push(x, y + 1, 5 / 16); push(x + s, y + 1, 1 / 16)
-    }
-  }
-}
 const SKY = ['#4a2350', '#7a2c5c', '#b83d5a', '#d4505a', '#ea7352', '#f59a58', '#fbbf6a', '#ffdf8c']
 const RIVER = ['#2aa7a8', '#1f8f97', '#187a86', '#126673', '#0d5460', '#0a4450', '#083a45']
+const INK = '#1e120a'
 
 export function sceneLabel(variant: SceneVariant): string {
   return variant === 'title'
-    ? 'Sunset canyon: Nugs, a gold nugget prospector in a cowboy hat, waves from a cart of gold beside a mine and a river'
+    ? 'Sunset canyon: Nugs, a gold nugget prospector in a cowboy hat, rides a cart of gold beside a mine and a river'
     : 'Sunset river: Nugs, a gold nugget prospector in a cowboy hat, sits in a gold pan'
+}
+
+const makeCanvas = (w: number, h: number) => { const c = document.createElement('canvas'); c.width = Math.max(1, w); c.height = Math.max(1, h); return c }
+const hash = (n: number) => { const s = Math.sin(n * 12.9898 + 78.233) * 43758.5453; return s - Math.floor(s) }
+const rng = (a: number) => () => { a |= 0; a = (a + 0x6D2B79F5) | 0; let q = Math.imul(a ^ (a >>> 15), 1 | a); q = (q + Math.imul(q ^ (q >>> 7), 61 | q)) ^ q; return ((q ^ (q >>> 14)) >>> 0) / 4294967296 }
+const smooth = (e0: number, e1: number, v: number) => { const k = Math.max(0, Math.min(1, (v - e0) / (e1 - e0))); return k * k * (3 - 2 * k) }
+/** '#rrggbb' + alpha → rgba() string. */
+const rgba = (hex: string, a: number) => `rgba(${parseInt(hex.slice(1, 3), 16)},${parseInt(hex.slice(3, 5), 16)},${parseInt(hex.slice(5, 7), 16)},${a})`
+
+/** Fine film grain: a tile of random greys around mid-grey, blended with 'overlay'. */
+function grainTile(size = 160): HTMLCanvasElement {
+  const c = makeCanvas(size, size), g = c.getContext('2d')!
+  const img = g.createImageData(size, size), r = rng(1234)
+  for (let i = 0; i < size * size; i++) { const v = 128 + (r() + r() - 1) * 90; img.data[i * 4] = img.data[i * 4 + 1] = img.data[i * 4 + 2] = v; img.data[i * 4 + 3] = 255 }
+  g.putImageData(img, 0, 0)
+  return c
+}
+
+/** Nugs' 16×16 sprite as a tiny canvas, to be scaled up with smoothing off. */
+function spriteCanvas(v: NugsVariant): HTMLCanvasElement {
+  const { sprite, palette } = NUGS[v], c = makeCanvas(16, 16), g = c.getContext('2d')!
+  sprite.forEach((row, y) => { for (let x = 0; x < 16; x++) if (row[x] !== '.') { g.fillStyle = palette[row[x]]; g.fillRect(x, y, 1, 1) } })
+  return c
+}
+
+// ---- path helpers ---------------------------------------------------------------------------
+/** Closed polygon with corners rounded to radius r. */
+function roundPoly(g: G, pts: Pt[], r: number) {
+  const n = pts.length
+  g.beginPath()
+  g.moveTo((pts[n - 1][0] + pts[0][0]) / 2, (pts[n - 1][1] + pts[0][1]) / 2)
+  for (let i = 0; i < n; i++) { const p = pts[i], q = pts[(i + 1) % n]; g.arcTo(p[0], p[1], (p[0] + q[0]) / 2, (p[1] + q[1]) / 2, r) }
+  g.closePath()
+}
+/** Smooth curve through points (Catmull-Rom as Béziers); `closed` makes a blob. */
+function curve(g: G, pts: Pt[], closed = false, move = true) {
+  const n = pts.length, at = (i: number) => closed ? pts[(i + n) % n] : pts[Math.max(0, Math.min(n - 1, i))]
+  if (move) g.moveTo(pts[0][0], pts[0][1])
+  for (let i = 0; i < (closed ? n : n - 1); i++) {
+    const p0 = at(i - 1), p1 = at(i), p2 = at(i + 1), p3 = at(i + 2)
+    g.bezierCurveTo(p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6, p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6, p2[0], p2[1])
+  }
+  if (closed) g.closePath()
+}
+function blob(g: G, pts: Pt[]) { g.beginPath(); curve(g, pts, true) }
+function ellipse(g: G, cx: number, cy: number, rx: number, ry: number, rot = 0) { g.beginPath(); g.ellipse(cx, cy, Math.max(0.1, rx), Math.max(0.1, ry), rot, 0, Math.PI * 2) }
+/** Linear gradient from a list of colors, evenly spaced. */
+function lin(g: G, x0: number, y0: number, x1: number, y1: number, cols: string[]) { const gr = g.createLinearGradient(x0, y0, x1, y1); cols.forEach((c, i) => gr.addColorStop(i / Math.max(1, cols.length - 1), c)); return gr }
+function rad(g: G, x: number, y: number, r: number, cols: [number, string][]) { const gr = g.createRadialGradient(x, y, 0, x, y, Math.max(0.1, r)); cols.forEach(([s, c]) => gr.addColorStop(s, c)); return gr }
+/** A soft light: radial falloff, drawn with 'screen' so it brightens. */
+function glow(g: G, x: number, y: number, r: number, hex: string, a: number, mode: GlobalCompositeOperation = 'screen') {
+  g.save(); g.globalCompositeOperation = mode
+  g.fillStyle = rad(g, x, y, r, [[0, rgba(hex, a)], [0.35, rgba(hex, a * 0.55)], [0.7, rgba(hex, a * 0.18)], [1, rgba(hex, 0)]])
+  g.fillRect(x - r, y - r, r * 2, r * 2)
+  g.restore()
+}
+/** A four-point star with a soft halo; `ph` 0–1 through its cycle, visible for the first fifth. */
+function sparkle(g: G, x: number, y: number, ph: number, size: number) {
+  if (ph > 0.2) return
+  const k = Math.sin(ph / 0.2 * Math.PI), r = size * k
+  glow(g, x, y, r * 2.2, '#fff3c4', 0.6 * k)
+  g.save(); g.fillStyle = '#ffffff'; g.beginPath()
+  g.moveTo(x, y - r); g.quadraticCurveTo(x, y, x + r * 0.9, y); g.quadraticCurveTo(x, y, x, y + r); g.quadraticCurveTo(x, y, x - r * 0.9, y); g.quadraticCurveTo(x, y, x, y - r)
+  g.fill(); g.restore()
 }
 
 export function createSceneRenderer() {
   const t0 = performance.now()
-  let img: ImageData | null = null
-  let buf = new Uint32Array(0)
-  let bg = new Uint32Array(0)
-  let sk = new Uint8Array(0)
+  let bg: HTMLCanvasElement | null = null
   let bgKey = ''
-  const C: Record<string, number> = {}
+  const grain = grainTile()
+  let grainPattern: CanvasPattern | null = null
+  const sprites = new Map<NugsVariant, HTMLCanvasElement>()
 
   function draw(cv: HTMLCanvasElement, { variant: v, outcome: out, nugs: look, reducedMotion }: SceneOptions) {
     const W = cv.width, H = cv.height
     if (W < 4 || H < 4) return
     const ctx = cv.getContext('2d'); if (!ctx) return
-    if (!img || img.width !== W || img.height !== H) { img = ctx.createImageData(W, H); buf = new Uint32Array(img.data.buffer); bgKey = '' }
+    const g: G = ctx
     const t = (performance.now() - t0) / 1000
     const tw = reducedMotion ? t * SLOW_WATER : t
+    const calm = reducedMotion ? 0 : 1
 
-    // Design space → buffer: uniform scale, centered horizontally, anchored to the bottom.
     const u = Math.min(W / 130, H / 281)
     const ox = W / 2 - 65 * u, oy = H - 281 * u
     const X = (x: number) => ox + x * u
     const Y = (y: number) => oy + y * u
-    const line = Math.max(1, Math.floor(u * 0.6))
-
-    // ---- drawing primitives ------------------------------------------------------------
-    const col = (h: string) => { if (C[h] === undefined) C[h] = (0xff000000 | (parseInt(h.slice(5, 7), 16) << 16) | (parseInt(h.slice(3, 5), 16) << 8) | parseInt(h.slice(1, 3), 16)) >>> 0; return C[h] }
-    const dith = (x: number, y: number, f: number) => f > noise(x, y)
-    const hash = (n: number) => { const s = Math.sin(n * 12.9898 + 78.233) * 43758.5453; return s - Math.floor(s) }
-    const rng = (a: number) => () => { a |= 0; a = (a + 0x6D2B79F5) | 0; let q = Math.imul(a ^ (a >>> 15), 1 | a); q = (q + Math.imul(q ^ (q >>> 7), 61 | q)) ^ q; return ((q ^ (q >>> 14)) >>> 0) / 4294967296 }
-    /** Blend two packed colors (0–1 toward b). */
-    const mix = (a: number, b: number, f: number) => {
-      const r = (a & 255) + ((b & 255) - (a & 255)) * f, g = ((a >> 8) & 255) + (((b >> 8) & 255) - ((a >> 8) & 255)) * f, bl = ((a >> 16) & 255) + (((b >> 16) & 255) - ((a >> 16) & 255)) * f
-      return (0xff000000 | (Math.round(bl) << 16) | (Math.round(g) << 8) | Math.round(r)) >>> 0
-    }
-    /** Exact tone: `f` of color a over color b (the background gets error-diffused later). */
-    const tone = (a: string, b: string, f: number) => mix(col(b), col(a), f)
-    /** Composite a color over what's already there, at opacity f. */
-    const over = (x: number, y: number, c: string, f: number) => { x = Math.floor(x); y = Math.floor(y); if (x >= 0 && y >= 0 && x < W && y < H) tgt[y * W + x] = mix(tgt[y * W + x], col(c), Math.max(0, Math.min(1, f))) }
-    let tgt = buf
-    const px = (x: number, y: number, c: number) => { x = Math.floor(x); y = Math.floor(y); if (x >= 0 && y >= 0 && x < W && y < H) tgt[y * W + x] = c }
-    const rect = (x: number, y: number, w: number, h: number, c: string) => {
-      const cc = col(c), x0 = Math.round(x), y0 = Math.round(y), x1 = Math.max(x0 + 1, Math.round(x + w)), y1 = Math.max(y0 + 1, Math.round(y + h))
-      for (let j = y0; j < y1; j++) for (let i = x0; i < x1; i++) px(i, j, cc)
-    }
-    /** A line of thickness `w` buffer pixels. */
-    const seg = (x0: number, y0: number, x1: number, y1: number, c: string, w = line) => {
-      const n = Math.max(1, Math.ceil(Math.hypot(x1 - x0, y1 - y0)))
-      for (let i = 0; i <= n; i++) rect(x0 + (x1 - x0) * i / n - w / 2, y0 + (y1 - y0) * i / n - w / 2, w, w, c)
-    }
-    /** Filled circle. */
-    const disc = (cx: number, cy: number, r: number, c: string) => {
-      const cc = col(c), R = Math.max(0.5, r)
-      for (let j = Math.floor(-R); j <= R; j++) for (let i = Math.floor(-R); i <= R; i++) if (i * i + j * j <= R * R + 0.25) px(cx + i, cy + j, cc)
-    }
-    /** Round-capped stroke along a polyline; the radius tapers linearly from r0 to r1. */
-    const brush = (pts: Pt[], r0: number, c: string, r1 = r0) => {
-      let total = 0
-      for (let i = 1; i < pts.length; i++) total += Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1])
-      let d = 0
-      for (let i = 1; i < pts.length; i++) {
-        const [ax, ay] = pts[i - 1], [bx, by] = pts[i], L = Math.hypot(bx - ax, by - ay), n = Math.max(1, Math.ceil(L * 1.5))
-        for (let k = 0; k <= n; k++) { const f = k / n; disc(ax + (bx - ax) * f, ay + (by - ay) * f, r0 + (r1 - r0) * ((d + L * f) / (total || 1)), c) }
-        d += L
-      }
-      if (pts.length === 1) disc(pts[0][0], pts[0][1], r0, c)
-    }
-    /** An outlined stroke: the outline goes down first so overlapping strokes join seamlessly. */
-    const stroke = (pts: Pt[], r: number, fill: string, ink: string, r1 = r) => { brush(pts, r + line, ink, r1 + line); brush(pts, r, fill, r1) }
-    const inPoly = (P: Pt[], x: number, y: number) => { let s = false; for (let i = 0, j = P.length - 1; i < P.length; j = i++) { const a = P[i], b = P[j]; if ((a[1] > y) !== (b[1] > y) && x < (b[0] - a[0]) * (y - a[1]) / (b[1] - a[1]) + a[0]) s = !s } return s }
-    const box = (x0: number, y0: number, x1: number, y1: number) => {
-      x0 = Math.max(-1, Math.floor(x0) - 1); y0 = Math.max(-1, Math.floor(y0) - 1); x1 = Math.min(W, Math.ceil(x1) + 1); y1 = Math.min(H, Math.ceil(y1) + 1)
-      const w = Math.max(0, x1 - x0 + 1), h = Math.max(0, y1 - y0 + 1)
-      return { x0, y0, w, h, m: new Uint8Array(w * h) }
-    }
-    const mask = (P: Pt[]): Mask => {
-      let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9
-      P.forEach((p) => { x0 = Math.min(x0, p[0]); y0 = Math.min(y0, p[1]); x1 = Math.max(x1, p[0]); y1 = Math.max(y1, p[1]) })
-      const M = box(x0, y0, x1, y1)
-      for (let j = 0; j < M.h; j++) for (let i = 0; i < M.w; i++) if (inPoly(P, M.x0 + i + 0.5, M.y0 + j + 0.5)) M.m[j * M.w + i] = 1
-      return M
-    }
-    /** Ellipse mask computed directly (fast enough to rebuild every frame). */
-    const ellM = (cx: number, cy: number, rx: number, ry: number, rot = 0): Mask => {
-      const R = Math.max(rx, ry), M = box(cx - R, cy - R, cx + R, cy + R), cs = Math.cos(rot), sn = Math.sin(rot)
-      for (let j = 0; j < M.h; j++) for (let i = 0; i < M.w; i++) {
-        const dx = M.x0 + i + 0.5 - cx, dy = M.y0 + j + 0.5 - cy, lx = (dx * cs + dy * sn) / rx, ly = (-dx * sn + dy * cs) / ry
-        if (lx * lx + ly * ly <= 1) M.m[j * M.w + i] = 1
-      }
-      return M
-    }
-    const has = (M: Mask, x: number, y: number) => { const i = x - M.x0, j = y - M.y0; return i >= 0 && j >= 0 && i < M.w && j < M.h && M.m[j * M.w + i] === 1 }
-    const each = (M: Mask, fn: (x: number, y: number) => void) => { for (let j = 0; j < M.h; j++) for (let i = 0; i < M.w; i++) if (M.m[j * M.w + i]) fn(M.x0 + i, M.y0 + j) }
-    const fillM = (M: Mask, c: number) => each(M, (x, y) => px(x, y, c))
-    const lineM = (M: Mask, c: number, f?: (x: number, y: number) => boolean) => { for (let j = -1; j <= M.h; j++) for (let i = -1; i <= M.w; i++) { const x = M.x0 + i, y = M.y0 + j; if (!has(M, x, y) && (has(M, x - 1, y) || has(M, x + 1, y) || has(M, x, y - 1) || has(M, x, y + 1)) && (!f || f(x, y))) px(x, y, c) } }
-    const poly = (P: Pt[], c: string, o?: string) => { const M = mask(P); fillM(M, col(c)); if (o) lineM(M, col(o)); return M }
-    const fillEll = (cx: number, cy: number, rx: number, ry: number, c: string, o?: string, rot = 0) => { const M = ellM(cx, cy, rx, ry, rot); fillM(M, col(c)); if (o) lineM(M, col(o)); return M }
-    /** Ellipse outline traced point by point; `keep` filters (e.g. dashes, fading). */
-    const ring = (cx: number, cy: number, rx: number, ry: number, c: string, keep?: (x: number, y: number, a: number) => boolean) => {
-      const cc = col(c), n = Math.ceil(Math.PI * 2 * Math.max(rx, ry))
-      for (let k = 0; k < n; k++) { const a = k / n * Math.PI * 2, x = cx + Math.cos(a) * rx, y = cy + Math.sin(a) * ry; if (!keep || keep(Math.floor(x), Math.floor(y), a)) px(x, y, cc) }
-    }
-    /** Paint a color over the pixel at opacity `a` (0–1): smooth, no dithering. */
-    const blendPx = (x: number, y: number, cc: number, a: number) => {
-      x = Math.floor(x); y = Math.floor(y)
-      if (a <= 0.004 || x < 0 || y < 0 || x >= W || y >= H) return
-      const i = y * W + x
-      tgt[i] = mix(tgt[i], cc, a > 1 ? 1 : a)
-    }
-    const smooth = (e0: number, e1: number, v: number) => { const k = Math.max(0, Math.min(1, (v - e0) / (e1 - e0))); return k * k * (3 - 2 * k) }
-    /** A soft light: a smooth radial falloff, brightest in the middle (`power` 1 = gentle, 2 = tight). */
-    const glow = (cx: number, cy: number, r: number, c: string, strength = 0.6, power = 2) => {
-      const cc = col(c), R = Math.ceil(r), x0 = Math.round(cx), y0 = Math.round(cy)
-      for (let j = -R; j <= R; j++) for (let i = -R; i <= R; i++) {
-        const d = Math.hypot(i, j) / r
-        if (d < 1) blendPx(x0 + i, y0 + j, cc, strength * Math.pow(smooth(1, 0, d), power))
-      }
-    }
-    const at = (x0: number, y0: number, pts: Pt[], k = u): Pt[] => pts.map((p) => [x0 + p[0] * k, y0 + p[1] * k])
-    /** A four-point twinkle; `ph` 0–1 through its cycle, visible for the first sixth. */
-    const sparkle = (x: number, y: number, ph: number, big = 1) => {
-      if (ph > 0.16) return
-      const k = Math.sin(ph / 0.16 * Math.PI), a = Math.max(1, k * 3 * u * big)
-      disc(x, y, Math.max(0.5, k * 0.6 * u * big), '#ffffff')
-      for (let i = 1; i <= a; i++) { const c = col(i > a * 0.6 ? '#ffe9a8' : '#fff7d6'); px(x - i, y, c); px(x + i, y, c); px(x, y - i, c); px(x, y + i, c) }
-    }
-
     const title = v === 'title'
-    const hz = Math.round(Y(title ? 118 : 78))
+    const hz = Y(title ? 118 : 78)
     const sand = hz + 7 * u
     const sunX = X(96), sunY = hz - (title ? 40 : 26) * u
+    const lw = Math.max(1, 0.55 * u) // outline width
+    const P = (x: number, dy: number): Pt => [X(x), hz + dy * u]
+
+    /** Fine film grain over the whole scene (Nugs is drawn after it, untouched). */
+    const drawGrain = () => {
+      grainPattern ??= g.createPattern(grain, 'repeat')
+      if (!grainPattern) return
+      g.save(); g.globalCompositeOperation = 'overlay'; g.globalAlpha = 0.16
+      g.fillStyle = grainPattern; g.fillRect(0, 0, W, H)
+      g.restore()
+    }
+
+    /** Nugs (the 16×16 sprite in nugs.ts): bottom center at (bx, by), kk screen pixels per sprite
+     *  pixel, rocked by `rot` and squashed by `squash` for a wobble. Always crisp. */
+    const drawNugs = (bx: number, by: number, kk: number, rot: number, squash: number) => {
+      let sprite = sprites.get(look)
+      if (!sprite) { sprite = spriteCanvas(look); sprites.set(look, sprite) }
+      g.save()
+      g.imageSmoothingEnabled = false
+      g.translate(Math.round(bx), Math.round(by)); g.rotate(rot); g.scale(kk * (1 + squash), kk * (1 - squash))
+      g.drawImage(sprite, -8, -16, 16, 16)
+      g.restore()
+    }
+
+    // ---- cached background ------------------------------------------------------------------
     const key = `${v}:${W}x${H}`
+    if (bgKey !== key || !bg) {
+      bg = makeCanvas(W, H)
+      drawBackground(bg.getContext('2d')!)
+      bgKey = key
+    }
+    g.globalCompositeOperation = 'source-over'; g.globalAlpha = 1
+    g.drawImage(bg, 0, 0)
 
-    // ---- cached background ---------------------------------------------------------------
-    if (bgKey !== key) {
-      const nbg = new Uint32Array(W * H); tgt = nbg
-      const SK = SKY.map(col)
-      for (let y = 0; y < hz; y++) { const p = Math.pow(y / hz, 0.85) * (SK.length - 1), i = Math.min(SK.length - 2, Math.floor(p)), f = p - i; for (let x = 0; x < W; x++) nbg[y * W + x] = mix(SK[i], SK[i + 1], f) }
-
-      // Faint sun rays fanning across the sky.
-      for (let y = 0; y < hz; y++) for (let x = 0; x < W; x++) {
-        const dx = x - sunX, dy = y - sunY, d = Math.hypot(dx, dy) / u
-        if (d < 16 || d > 48) continue
-        const ray = Math.sin(Math.atan2(dy, dx) * 14)
-        if (ray > 0.5) nbg[y * W + x] = mix(nbg[y * W + x], col('#ffe2a8'), 0.45 * (ray - 0.5) * 0.7 * (1 - d / 48))
+    function drawBackground(b: G) {
+      b.lineCap = 'round'; b.lineJoin = 'round'
+      // Sky: the sunset gradient, a sun bloom and faint rays.
+      const sky = b.createLinearGradient(0, 0, 0, hz)
+      SKY.forEach((c, i) => sky.addColorStop(Math.pow(i / (SKY.length - 1), 1 / 0.85), c))
+      b.fillStyle = sky; b.fillRect(0, 0, W, hz + 1)
+      glow(b, sunX, sunY, 70 * u, '#ffd27a', 0.35)
+      glow(b, sunX, sunY, 32 * u, '#fff0c0', 0.55)
+      b.save(); b.globalCompositeOperation = 'screen'
+      for (let k = 0; k < 16; k++) {
+        const a = k / 16 * Math.PI * 2 + 0.1, w = 0.05
+        b.fillStyle = rad(b, sunX, sunY, 60 * u, [[0, 'rgba(255,226,168,0.16)'], [1, 'rgba(255,226,168,0)']])
+        b.beginPath(); b.moveTo(sunX, sunY); b.arc(sunX, sunY, 60 * u, a - w, a + w); b.closePath(); b.fill()
       }
-      // Sun: soft halo, warm disc, and thin cloud bands across its lower half.
-      const R0 = 30 * u
-      for (let y = Math.floor(sunY - R0); y <= sunY + R0 && y < hz; y++) for (let x = Math.floor(sunX - R0); x <= sunX + R0; x++) {
-        const d = Math.hypot(x + 0.5 - sunX, y + 0.5 - sunY) / u
-        if (d < 9) px(x, y, col(d < 6 && y < sunY - u ? '#fffbe6' : '#fff3c4'))
-        else if (d < 12) px(x, y, col('#ffe08a'))
-        else if (d < 18) over(x, y, '#ffd27a', 0.55 - (d - 12) / 15)
-        else if (d < 30) over(x, y, '#ffbf7a', 0.25 - (d - 18) / 50)
-      }
-      for (const [dy, h] of [[3, 1.2], [6, 1.4], [8.6, 1]]) rect(sunX - 12 * u, sunY + dy * u, 24 * u, h * u, '#f59a58')
-      const skyFlag = new Uint8Array(W * H)
-      for (let i = 0; i < W * hz && i < W * H; i++) skyFlag[i] = 1
+      b.restore()
+      // Sun disc, a soft rim, and cloud bands across its lower half.
+      ellipse(b, sunX, sunY, 9 * u, 9 * u); b.fillStyle = lin(b, 0, sunY - 9 * u, 0, sunY + 9 * u, ['#fffcec', '#fff3c4', '#ffe08a']); b.fill()
+      b.strokeStyle = rgba('#ffe9a8', 0.8); b.lineWidth = 1.4 * u; b.stroke()
+      b.fillStyle = '#f59a58'
+      for (const [dy, h] of [[3, 1.1], [5.8, 1.3], [8.3, 0.9]]) { b.beginPath(); b.roundRect(sunX - 12 * u, sunY + dy * u, 24 * u, h * u, h * u / 2); b.fill() }
 
-      // Three mesa layers, tiled across the width; farther = paler and dithered into the sky.
+      // Mesas: three layers tiled across the width, each with soft corners, a lit rim and strata.
       const tile = 130 * u
+      const at = (bx: number, pts: Pt[]): Pt[] => pts.map((p) => [bx + p[0] * u, hz + p[1] * u])
+      const topEdges = (pts: Pt[]) => { b.beginPath(); for (let i = 0; i < pts.length - 1; i++) if (pts[i][1] < hz - u && pts[i + 1][1] < hz - u) { b.moveTo(pts[i][0], pts[i][1]); b.lineTo(pts[i + 1][0], pts[i + 1][1]) } }
+      const mesa = (pts: Pt[], fill: CanvasGradient, rim: string, strata: string | null, outline: string | null) => {
+        roundPoly(b, pts, 1.4 * u)
+        b.fillStyle = fill; b.fill()
+        b.save(); b.clip()
+        if (strata) { b.strokeStyle = strata; b.lineWidth = 0.6 * u; for (let y = hz - 30 * u; y < hz; y += 2.6 * u) { b.beginPath(); for (let x = 0; x <= W; x += 6 * u) b.lineTo(x, y + Math.sin(x / (9 * u) + y) * 0.4 * u); b.stroke() } }
+        b.strokeStyle = rim; b.lineWidth = 2.2 * u; topEdges(pts); b.stroke()
+        b.restore()
+        if (outline) { b.strokeStyle = outline; b.lineWidth = lw * 0.8; topEdges(pts); b.stroke() }
+      }
       for (let k = Math.floor(-ox / tile) - 1; ox + k * tile < W; k++) {
         const bx = ox + k * tile
-        const far = mask(at(bx, hz, [[0, 0], [0, -16], [10, -17], [13, -24], [27, -24], [30, -15], [52, -14], [55, -28], [70, -28], [73, -14], [104, -13], [107, -21], [120, -21], [123, -16], [130, -16], [130, 0]]))
-        each(far, (x, y) => { px(x, y, tone('#e7998e', '#d98493', 0.5)); skyFlag[y * W + x] = 0 })
-        each(mask(at(bx, hz, [[0, 0], [0, -10], [14, -11], [18, -19], [34, -19], [38, -9], [60, -8], [64, -23], [84, -23], [88, -8], [130, -9], [130, 0]])), (x, y) => {
-          const b = Math.floor((hz - y) / u) % 5
-          px(x, y, b === 0 ? tone('#b45e7a', '#c86c86', 0.5) : b === 3 ? tone('#d98a96', '#c86c86', 0.35) : col('#c86c86')); skyFlag[y * W + x] = 0
-        })
-        for (const [a, b, c2] of [[18, 34, -19], [64, 84, -23]]) { rect(bx + a * u, hz + c2 * u, (b - a) * u, 1.2 * u, '#e8a0a6'); poly(at(bx, hz, [[b - 4, c2], [b, c2], [b + 4, -8], [b - 1, -8]]), '#a8557a') }
-        const near = mask(at(bx, hz, [[0, 0], [0, -4], [22, -5], [26, -14], [44, -14], [47, -4], [96, -4], [100, -16], [118, -16], [121, -5], [130, -5], [130, 0]]))
-        each(near, (x, y) => { const b = Math.floor((hz - y) / u) % 4; px(x, y, b === 1 ? tone('#7a3558', '#8f4166', 0.45) : col(hash(x * 17 + y * 5) > 0.96 ? '#a8557a' : '#8f4166')); skyFlag[y * W + x] = 0 })
-        lineM(near, col('#5e2848'), (_x, y) => y < hz - 4.5 * u)
-        poly(at(bx, hz, [[26, -14], [44, -14], [45, -12], [27, -12]]), '#b85f80')
-        poly(at(bx, hz, [[100, -16], [118, -16], [119, -14], [101, -14]]), '#b85f80')
-        poly(at(bx, hz, [[40, -14], [44, -14], [47, -4], [43, -4]]), '#6e2f50')
-        poly(at(bx, hz, [[114, -16], [118, -16], [121, -5], [117, -5]]), '#6e2f50')
+        mesa(at(bx, [[0, 2], [0, -16], [10, -17], [13, -24], [27, -24], [30, -15], [52, -14], [55, -28], [70, -28], [73, -14], [104, -13], [107, -21], [120, -21], [123, -16], [130, -16], [130, 2]]),
+          lin(b, 0, hz - 28 * u, 0, hz, ['#efa8a0', '#e0918f', '#d98493']), 'rgba(255,200,190,0.55)', null, null)
+        mesa(at(bx, [[0, 2], [0, -10], [14, -11], [18, -19], [34, -19], [38, -9], [60, -8], [64, -23], [84, -23], [88, -8], [130, -9], [130, 2]]),
+          lin(b, 0, hz - 23 * u, 0, hz, ['#dc8c9a', '#c86c86', '#b45e7a']), 'rgba(248,182,186,0.75)', 'rgba(140,60,100,0.18)', null)
+        b.fillStyle = 'rgba(150,70,110,0.45)'
+        for (const [bb, c2] of [[34, -19], [84, -23]]) { roundPoly(b, at(bx, [[bb - 4, c2], [bb, c2], [bb + 4, -8], [bb - 1, -8]]), 0.8 * u); b.fill() }
+        mesa(at(bx, [[0, 2], [0, -4], [22, -5], [26, -14], [44, -14], [47, -4], [96, -4], [100, -16], [118, -16], [121, -5], [130, -5], [130, 2]]),
+          lin(b, 0, hz - 16 * u, 0, hz, ['#a9587e', '#8f4166', '#7a3558']), 'rgba(214,122,152,0.85)', 'rgba(90,30,60,0.22)', '#5e2848')
+        b.fillStyle = 'rgba(94,36,72,0.5)'
+        for (const [a, bb] of [[40, 44], [114, 118]]) { roundPoly(b, at(bx, [[a, -14], [bb, -14], [bb + 3, -4], [a + 3, -4]]), 0.8 * u); b.fill() }
       }
 
-      // Canyon walls pinned to the screen edges: strata, rock grain, lit faces, clefts, cracks.
+      // Canyon walls pinned to the screen edges.
       const s = title ? 1 : 0.55
       const cliff = (x0: number, pts: Pt[], lit: Pt[][], dark: Pt[][], cracks: Pt[][]) => {
         const map = (T: Pt[]) => T.map((p): Pt => [x0 + p[0] * u, hz + p[1] * s * u])
-        const M = mask(map(pts))
-        each(M, (x, y) => {
-          const b = (Math.floor((y - hz) / u) + 700) % 9
-          let c = col('#c4562e')
-          if (b < 2) c = tone('#a8442a', '#c4562e', 0.65)
-          else if (b === 4) c = tone('#d9763f', '#c4562e', 0.5)
-          else if (b === 6) c = tone('#b24c2c', '#c4562e', 0.3)
-          const g = hash(x * 13 + y * 7)
-          if (g > 0.965) c = col('#e08a52'); else if (g < 0.03) c = col('#8f3a28')
-          px(x, y, c); skyFlag[y * W + x] = 0
-        })
-        lit.forEach((T) => each(mask(map(T)), (x, y) => { if (has(M, x, y)) px(x, y, tone('#e8955a', '#d9763f', 0.8)) }))
-        dark.forEach((T) => each(mask(map(T)), (x, y) => { if (has(M, x, y)) over(x, y, '#7e3226', 0.75) }))
-        cracks.forEach((T) => { const P = map(T); for (let i = 1; i < P.length; i++) seg(P[i - 1][0], P[i - 1][1], P[i][0], P[i][1], '#6a2a20', Math.max(1, Math.round(u * 0.4))) })
-        lineM(M, col('#3a1a1e'))
+        const shape = map(pts)
+        roundPoly(b, shape, 1.6 * u)
+        b.fillStyle = lin(b, 0, hz - 96 * s * u, 0, hz, ['#d9763f', '#c4562e', '#b24c2c']); b.fill()
+        b.save(); b.clip()
+        // Strata: soft wavy bands, alternately lit and shaded.
+        for (let y = hz - 100 * s * u, i = 0; y < hz + 4 * u; y += 3.4 * u, i++) {
+          b.strokeStyle = i % 3 === 0 ? 'rgba(232,149,90,0.35)' : 'rgba(120,40,30,0.22)'; b.lineWidth = (i % 3 === 0 ? 0.9 : 0.6) * u
+          b.beginPath(); for (let x = x0 - 4 * u; x <= x0 + 140 * u; x += 4 * u) b.lineTo(x, y + Math.sin(x / (7 * u) + i) * 0.5 * u); b.stroke()
+        }
+        for (const T of lit) { roundPoly(b, map(T), 0.8 * u); b.fillStyle = 'rgba(240,160,100,0.55)'; b.fill() }
+        for (const T of dark) { roundPoly(b, map(T), 0.8 * u); b.fillStyle = 'rgba(110,40,30,0.45)'; b.fill() }
+        b.strokeStyle = 'rgba(90,30,24,0.8)'; b.lineWidth = 0.5 * u
+        for (const T of cracks) { b.beginPath(); curve(b, map(T)); b.stroke() }
+        glow(b, x0 + 65 * u, hz - 60 * s * u, 70 * u, '#ffb070', 0.12)
+        b.restore()
+        roundPoly(b, shape, 1.6 * u); b.strokeStyle = '#3a1a1e'; b.lineWidth = lw; b.stroke()
       }
-      cliff(0, [[-2, 4], [-2, -92], [8, -96], [14, -88], [20, -90], [26, -70], [24, -58], [30, -44], [28, -30], [34, -14], [38, 4]],
+      cliff(0, [[-4, 6], [-4, -92], [8, -96], [14, -88], [20, -90], [26, -70], [24, -58], [30, -44], [28, -30], [34, -14], [38, 6]],
         [[[8, -96], [14, -88], [11, -74]], [[20, -90], [26, -70], [21, -72]], [[24, -58], [30, -44], [25, -46]], [[28, -30], [34, -14], [29, -16]]],
-        [[[-2, -70], [10, -60], [-2, -40]], [[-2, -22], [12, -10], [-2, 2]], [[14, -52], [20, -40], [12, -36]]],
+        [[[-4, -70], [10, -60], [-4, -40]], [[-4, -22], [12, -10], [-4, 2]], [[14, -52], [20, -40], [12, -36]]],
         [[[6, -84], [9, -76], [7, -66]], [[17, -30], [20, -22], [18, -12]]])
-      cliff(W - 130 * u, [[132, 4], [132, -74], [123, -78], [117, -68], [111, -66], [107, -48], [109, -34], [103, -18], [100, 4]],
-        [[[132, -74], [123, -78], [126, -60]], [[132, -40], [122, -30], [132, -20]]],
+      cliff(W - 130 * u, [[134, 6], [134, -74], [123, -78], [117, -68], [111, -66], [107, -48], [109, -34], [103, -18], [100, 6]],
+        [[[134, -74], [123, -78], [126, -60]], [[134, -40], [122, -30], [134, -20]]],
         [[[117, -68], [111, -66], [114, -54]], [[107, -48], [109, -34], [112, -44]], [[118, -26], [124, -14], [116, -10]]],
         [[[121, -58], [118, -48], [120, -38]]])
 
-      // Sandbank with pebbles and a wet edge.
-      for (let y = hz; y < sand; y++) for (let x = 0; x < W; x++) {
-        const depth = (y - hz) / (sand - hz)
-        let c = depth < 0.75 ? tone('#c99a55', '#e0b46c', depth * 0.7) : tone('#a8824a', '#c99a55', (depth - 0.75) * 2.8)
-        const h = hash(x * 31 + y * 7)
-        if (h > 0.94) c = col('#b9874a'); else if (h > 0.92) c = col('#f0cf8c')
-        px(x, y, c)
+      // Sandbank: warm gradient, a wet lower edge, pebbles and grass.
+      b.fillStyle = lin(b, 0, hz, 0, sand, ['#ecc884', '#e0b46c', '#c99a55', '#a8824a']); b.fillRect(0, hz, W, sand - hz + 1)
+      const pr = rng(77)
+      for (let k = 0; k < W / (2.5 * u); k++) { const x = pr() * W, y = hz + (0.6 + pr() * 5.6) * u, r = (0.25 + pr() * 0.45) * u; ellipse(b, x, y, r * 1.3, r); b.fillStyle = pr() > 0.5 ? 'rgba(140,100,55,0.55)' : 'rgba(250,225,170,0.6)'; b.fill() }
+      b.strokeStyle = '#a08a40'; b.lineWidth = 0.35 * u
+      for (let k = 0; k < W / (6 * u); k++) {
+        if (hash(k * 1.3) < 0.55) continue
+        const gx = hash(k * 3.1) * W, gy = hz + (0.6 + hash(k * 5.7) * 2) * u
+        for (let i = -1; i <= 1; i++) { b.beginPath(); b.moveTo(gx, gy); b.quadraticCurveTo(gx + i * 0.4 * u, gy - 1.2 * u, gx + i * 1.4 * u, gy - (1.8 + hash(k + i) * 1.4) * u); b.stroke() }
       }
-      // Cacti: three limbs as one outlined shape, ribs, spines, a bloom.
+
+      // Cacti: round-capped limbs with an outline, lit and shaded ribs, spines and a bloom.
       const cactus = (x: number, h: number, k: number) => {
-        const base = hz + 1.4 * u, r = 1.5 * k * u, ra = 1.1 * k * u, top = base - h * k * u
-        const yl = base - h * 0.42 * k * u, yr = base - h * 0.27 * k * u, xl = x - 4.2 * k * u, xr = x + 3.8 * k * u
+        const base = hz + 1.4 * u, r = 1.6 * k * u, ra = 1.15 * k * u, top = base - h * k * u
+        const yl = base - h * 0.42 * k * u, yr = base - h * 0.27 * k * u, xl = x - 4.4 * k * u, xr = x + 4 * k * u
         const limbs: [Pt[], number][] = [[[[x, base], [x, top + r]], r], [[[x, yl], [xl, yl], [xl, base - h * 0.8 * k * u]], ra], [[[x, yr], [xr, yr], [xr, base - h * 0.6 * k * u]], ra]]
-        for (const [p, rr] of limbs) brush(p, rr + line, '#1e3320')
-        for (const [p, rr] of limbs) brush(p, rr, '#3f6b3a')
+        const path = (p: Pt[], rr: number) => { b.beginPath(); b.moveTo(p[0][0], p[0][1]); for (let i = 1; i < p.length; i++) { if (i < p.length - 1) b.arcTo(p[i][0], p[i][1], p[i + 1][0], p[i + 1][1], rr * 1.3); else b.lineTo(p[i][0], p[i][1]) } }
+        for (const [p, rr] of limbs) { path(p, rr); b.strokeStyle = INK; b.lineWidth = rr * 2 + lw * 2; b.stroke() }
+        for (const [p, rr] of limbs) { path(p, rr); b.strokeStyle = '#4f7f42'; b.lineWidth = rr * 2; b.stroke() }
         const ribs: [Pt[], number][] = [[[[x, base], [x, top + r]], r], [[[x - r, yl], [xl, yl], [xl, base - h * 0.8 * k * u]], ra], [[[x + r, yr], [xr, yr], [xr, base - h * 0.6 * k * u]], ra]]
-        const shift = (p: Pt[], dx: number, dy: number) => p.map(([a, b]): Pt => [a + dx, b + dy])
-        for (const [p, rr] of ribs) brush(shift(p, rr * 0.5, rr * 0.15), rr * 0.3, '#2c4f2a')
-        for (const [p, rr] of ribs) brush(shift(p, -rr * 0.45, -rr * 0.2), rr * 0.28, '#6a9a52')
-        for (const [p, rr] of ribs) brush(shift(p, -rr * 0.55, -rr * 0.3), rr * 0.1, '#9cc47a')
+        const shift = (p: Pt[], dx: number, dy: number) => p.map(([a, c]): Pt => [a + dx, c + dy])
+        for (const [p, rr] of ribs) { path(shift(p, rr * 0.5, rr * 0.1), rr); b.strokeStyle = 'rgba(28,60,30,0.65)'; b.lineWidth = rr * 0.7; b.stroke() }
+        for (const [p, rr] of ribs) { path(shift(p, -rr * 0.42, -rr * 0.15), rr); b.strokeStyle = 'rgba(150,200,110,0.7)'; b.lineWidth = rr * 0.55; b.stroke() }
+        for (const [p, rr] of ribs) { path(p, rr); b.strokeStyle = 'rgba(40,80,40,0.5)'; b.lineWidth = rr * 0.16; b.stroke() }
+        b.strokeStyle = '#eef6d0'; b.lineWidth = 0.2 * u
         for (const [p, rr] of limbs) for (let i = 1; i < p.length; i++) {
           const [ax, ay] = p[i - 1], [bx2, by2] = p[i], L = Math.hypot(bx2 - ax, by2 - ay), nx = -(by2 - ay) / (L || 1), ny = (bx2 - ax) / (L || 1)
-          for (let d = rr * 1.2; d < L; d += 1.8 * u) for (const sd of [-1, 1]) px(ax + (bx2 - ax) * d / L + nx * sd * (rr + line), ay + (by2 - ay) * d / L + ny * sd * (rr + line), col('#e6efc4'))
+          for (let d = rr * 1.3; d < L - rr * 0.5; d += 1.7 * u) for (const sd of [-1, 1]) { const sx = ax + (bx2 - ax) * d / L + nx * sd * (rr + lw * 0.5), sy = ay + (by2 - ay) * d / L + ny * sd * (rr + lw * 0.5); b.beginPath(); b.moveTo(sx, sy); b.lineTo(sx + nx * sd * 0.7 * u, sy + ny * sd * 0.7 * u - 0.3 * u); b.stroke() }
         }
-        disc(x, top + r * 0.1, r * 0.55, '#c0406a'); disc(x - r * 0.15, top, r * 0.3, '#f08aa0')
+        ellipse(b, x, top + r * 0.15, r * 0.7, r * 0.5); b.fillStyle = lin(b, 0, top - r * 0.4, 0, top + r * 0.6, ['#ffb0c4', '#e0507a']); b.fill(); b.strokeStyle = INK; b.lineWidth = lw * 0.7; b.stroke()
       }
-      if (title) { cactus(X(94), 15, 1); cactus(X(86.5), 7.5, 0.6) } else { cactus(X(48), 9, 0.6); cactus(W - 36 * u, 10, 0.6) }
-      // Dry grass tufts.
-      for (let k = 0; k < Math.round(W / (6 * u)); k++) {
-        const gx = hash(k * 3.1) * W, gy = hz + (0.5 + hash(k * 5.7) * 2) * u
-        if (hash(k * 1.3) > 0.55) for (let i = -1; i <= 1; i++) seg(gx, gy, gx + i * 1.2 * u, gy - (1.6 + hash(k + i) * 1.4) * u, i ? '#b59a4a' : '#8a7a3a', Math.max(1, Math.round(u * 0.4)))
+      const barrel = (x: number, k: number) => {
+        const r = 3.2 * k * u, cy = hz + 1.6 * u - r * 0.82
+        ellipse(b, x, cy, r, r * 0.85); b.fillStyle = rad(b, x - r * 0.35, cy - r * 0.35, r * 1.3, [[0, '#8cc06a'], [0.55, '#4f7f42'], [1, '#2c4f2a']]); b.fill()
+        b.strokeStyle = 'rgba(30,60,30,0.6)'; b.lineWidth = 0.35 * u
+        for (let i = -2; i <= 2; i++) { b.beginPath(); b.ellipse(x, cy, Math.abs(i) * r * 0.38 + 0.01, r * 0.84, 0, -Math.PI / 2, Math.PI / 2, i < 0); b.stroke() }
+        ellipse(b, x, cy, r, r * 0.85); b.strokeStyle = INK; b.lineWidth = lw; b.stroke()
+        ellipse(b, x, cy - r * 0.82, r * 0.36, r * 0.24); b.fillStyle = '#e86a8a'; b.fill(); b.strokeStyle = INK; b.lineWidth = lw * 0.6; b.stroke()
       }
 
-      if (!title) {
-        // A prospector's camp on the far bank: canvas tent and a log ring (the fire is animated).
-        const tx = X(20), tb = hz + 2 * u
-        poly([[tx - 7 * u, tb], [tx, tb - 8.5 * u], [tx + 7 * u, tb]], '#e8d3a8', '#3a2414')
-        each(mask([[tx, tb - 8.5 * u], [tx + 7 * u, tb], [tx + 1.2 * u, tb]]), (x, y) => { over(x, y, '#c8ad7c', 0.55) })
-        poly([[tx - 1.6 * u, tb], [tx, tb - 4.6 * u], [tx + 1.8 * u, tb]], '#2a1a10')
-        seg(tx, tb - 8.5 * u, tx, tb - 10 * u, '#5e3a1a'); seg(tx - 7 * u, tb, tx - 9 * u, tb + 0.6 * u, '#5e3a1a', 1); seg(tx + 7 * u, tb, tx + 9 * u, tb + 0.6 * u, '#5e3a1a', 1)
+      if (title) { cactus(X(94), 15, 1); barrel(X(86), 0.75) }
+      else {
+        // A prospector's camp on the far bank: canvas tent and a ring of fire stones.
+        const tx = X(20), tb = hz + 2 * u, tw2 = 7 * u, th = 8.5 * u
+        roundPoly(b, [[tx - tw2, tb], [tx, tb - th], [tx + tw2, tb]], 0.6 * u); b.fillStyle = lin(b, tx - tw2, 0, tx + tw2, 0, ['#f4e4c0', '#e8d3a8', '#c8ad7c']); b.fill(); b.strokeStyle = '#3a2414'; b.lineWidth = lw; b.stroke()
+        b.beginPath(); b.moveTo(tx - 1.7 * u, tb); b.quadraticCurveTo(tx - 0.2 * u, tb - 2.5 * u, tx, tb - 4.6 * u); b.quadraticCurveTo(tx + 0.4 * u, tb - 2.5 * u, tx + 1.9 * u, tb); b.closePath(); b.fillStyle = '#2a1a10'; b.fill()
+        b.strokeStyle = 'rgba(160,130,90,0.6)'; b.lineWidth = 0.3 * u
+        for (let i = 1; i < 4; i++) { b.beginPath(); b.moveTo(tx - tw2 * i / 4.4, tb - 0.2 * u); b.lineTo(tx - tw2 * i / 22, tb - th * 0.85); b.stroke() }
+        b.strokeStyle = '#5e3a1a'; b.lineWidth = 0.45 * u; b.beginPath(); b.moveTo(tx, tb - th); b.lineTo(tx, tb - th - 1.6 * u); b.stroke()
+        b.lineWidth = 0.25 * u; b.beginPath(); b.moveTo(tx - tw2, tb); b.lineTo(tx - tw2 - 2.2 * u, tb + 0.5 * u); b.moveTo(tx + tw2, tb); b.lineTo(tx + tw2 + 2.2 * u, tb + 0.5 * u); b.stroke()
         const fx = X(31), fb = hz + 2.4 * u
-        stroke([[fx - 2.4 * u, fb + 0.4 * u], [fx + 2.4 * u, fb - 0.4 * u]], 0.5 * u, '#6a4020', '#1e120a')
-        stroke([[fx - 2.2 * u, fb - 0.5 * u], [fx + 2.2 * u, fb + 0.5 * u]], 0.5 * u, '#7a4c22', '#1e120a')
-        for (let k = 0; k < 6; k++) { const a = k / 6 * Math.PI * 2; disc(fx + Math.cos(a) * 3.2 * u, fb + 0.6 * u + Math.sin(a) * 0.9 * u, 0.6 * u, k % 2 ? '#8a8070' : '#6a6050') }
+        for (let k = 0; k < 7; k++) { const a = k / 7 * Math.PI * 2; ellipse(b, fx + Math.cos(a) * 3.4 * u, fb + 0.6 * u + Math.sin(a) * 0.9 * u, 0.8 * u, 0.55 * u); b.fillStyle = k % 2 ? '#9a9080' : '#6a6050'; b.fill(); b.strokeStyle = '#2a2420'; b.lineWidth = lw * 0.5; b.stroke() }
+        for (const [d, c] of [[1, '#6a4020'], [-1, '#8a5a2a']] as const) { b.beginPath(); b.moveTo(fx - 2.4 * u, fb + d * 0.4 * u); b.lineTo(fx + 2.4 * u, fb - d * 0.4 * u); b.strokeStyle = INK; b.lineWidth = 1.2 * u; b.stroke(); b.strokeStyle = c; b.lineWidth = 0.8 * u; b.stroke() }
+        barrel(X(48), 0.6)
+        cactus(W - 30 * u, 10, 0.62)
       }
 
-      // River: deep gradient, a soft reflection of the bank and mesas, rocks and reeds.
-      const RV = RIVER.map(col)
-      for (let y = Math.floor(sand); y < H; y++) { const p = (y - sand) / (H - sand) * (RV.length - 1), i = Math.min(RV.length - 2, Math.max(0, Math.floor(p))), f = p - i; for (let x = 0; x < W; x++) nbg[y * W + x] = mix(RV[i], RV[i + 1], f) }
-      const reflH = Math.min(26 * u, H - sand)
-      for (let y = Math.ceil(sand); y < sand + reflH; y++) {
-        const d = y - sand, srcY = Math.floor(sand - 1 - d * 1.7), wob = Math.round(Math.sin(d / u * 2.3) * u * 0.8)
-        if (srcY < 0) continue
-        const fade = 1 - d / reflH
-        for (let x = 0; x < W; x++) {
-          const sx2 = Math.min(W - 1, Math.max(0, x + wob)), src = nbg[srcY * W + sx2]
-          if (skyFlag[srcY * W + sx2]) continue
-          nbg[y * W + x] = mix(nbg[y * W + x], src, 0.36 * fade)
-        }
+      // River: deep gradient, a wavy reflection of the bank, rocks and reeds.
+      b.fillStyle = lin(b, 0, sand, 0, H, RIVER); b.fillRect(0, sand, W, H - sand)
+      const reflH = Math.min(24 * u, H - sand), srcTop = hz - 30 * u
+      b.save()
+      for (let y = 0; y < reflH; y += 2) {
+        const sy2 = sand - y / reflH * (sand - srcTop), wob = Math.sin(y / u * 1.3) * 0.8 * u
+        b.globalAlpha = 0.3 * (1 - y / reflH)
+        b.drawImage(b.canvas, 0, sy2, W, 2, wob, sand + y, W, 2)
       }
+      b.restore()
       const rock = (x: number, y: number, r: number, seed: number) => {
-        const rr = rng(seed), P: Pt[] = []
-        for (let k = 0; k < 9; k++) { const a = k / 9 * Math.PI * 2 + rr() * 0.4, q = r * (0.78 + rr() * 0.3); P.push([x + Math.cos(a) * q * 1.3, y + Math.sin(a) * q * 0.7]) }
-        const M = mask(P)
-        each(M, (xx, yy) => { const l = -(xx - x) * 0.5 - (yy - y) * 1; px(xx, yy, l > r * 0.5 ? col('#a89c86') : l > r * 0.1 ? tone('#9a8e78', '#7d7363', 0.5) : col(l < -r * 0.5 ? '#4a4038' : '#665c50')) })
-        lineM(M, col('#2a2420'))
-        ring(x, y + r * 0.55, r * 1.45, r * 0.45, '#dffff6', (xx, yy, a) => a < Math.PI && !has(M, xx, yy) && dith(xx, yy, 0.6))
+        const rr = rng(seed), pts: Pt[] = []
+        for (let k = 0; k < 8; k++) { const a = k / 8 * Math.PI * 2 + rr() * 0.35, q = r * (0.8 + rr() * 0.28); pts.push([x + Math.cos(a) * q * 1.3, y + Math.sin(a) * q * 0.72]) }
+        ellipse(b, x, y + r * 0.62, r * 1.5, r * 0.4); b.fillStyle = 'rgba(5,38,46,0.35)'; b.fill()
+        blob(b, pts); b.fillStyle = rad(b, x - r * 0.5, y - r * 0.4, r * 1.6, [[0, '#c4b8a0'], [0.4, '#9a8e78'], [0.8, '#665c50'], [1, '#4a4038']]); b.fill()
+        b.strokeStyle = '#2a2420'; b.lineWidth = lw * 0.8; b.stroke()
+        b.beginPath(); b.ellipse(x, y + r * 0.5, r * 1.5, r * 0.42, 0, 0.1, Math.PI - 0.1); b.strokeStyle = 'rgba(223,255,246,0.75)'; b.lineWidth = 0.5 * u; b.stroke()
       }
       rock(X(10), sand + 9 * u, 4 * u, 11); rock(W - 14 * u, sand + 14 * u, 5 * u, 23); rock(X(30), sand + 22 * u, 2.5 * u, 37)
-      // Reeds and cattails at the water's edge, away from the middle of the view.
       for (let k = 0; k < Math.max(4, Math.round(W / (26 * u))); k++) {
         const rx = hash(k * 9.1 + 2) * W
         if (Math.abs(rx - W / 2) < 34 * u) continue
         const ry = sand + (0.5 + hash(k * 4.4) * 2) * u
         for (let i = 0; i < 5; i++) {
-          const lean = (i - 2) * 0.9 * u + (hash(k * 7 + i) - 0.5) * u, h = (5 + hash(k * 3 + i) * 4) * u
-          brush([[rx + i * 0.8 * u, ry], [rx + i * 0.8 * u + lean, ry - h]], Math.max(0.5, 0.35 * u), i % 2 ? '#5f8a3a' : '#3f6b2a', 0.15 * u)
-          if (i === 1 || i === 3) stroke([[rx + i * 0.8 * u + lean * 0.8, ry - h * 0.82], [rx + i * 0.8 * u + lean * 0.9, ry - h * 0.62]], 0.55 * u, '#7a4a22', '#2a1a10')
+          const lean = (i - 2) * 0.9 * u + (hash(k * 7 + i) - 0.5) * u, h = (5 + hash(k * 3 + i) * 4) * u, bx = rx + i * 0.8 * u
+          b.beginPath(); b.moveTo(bx, ry); b.quadraticCurveTo(bx + lean * 0.2, ry - h * 0.6, bx + lean, ry - h)
+          b.strokeStyle = i % 2 ? '#6a9a42' : '#3f6b2a'; b.lineWidth = 0.35 * u; b.stroke()
+          if (i === 1 || i === 3) { const cx2 = bx + lean * 0.85, cy2 = ry - h * 0.72; b.beginPath(); b.roundRect(cx2 - 0.45 * u, cy2 - 1.1 * u, 0.9 * u, 2.2 * u, 0.45 * u); b.fillStyle = '#7a4a22'; b.fill(); b.strokeStyle = '#2a1a10'; b.lineWidth = lw * 0.4; b.stroke() }
         }
       }
 
-      if (title) {
-        const R = (x: number, dy: number, w: number, h: number, c: string) => rect(X(x), hz + dy * u, w * u, h * u, c)
-        const P = (x: number, dy: number): Pt => [X(x), hz + dy * u]
-        /** An outlined plank: fill, a lit top edge, wood grain and a dark outline. */
-        const plank = (x: number, dy: number, w: number, h: number, fill: string, lit: string) => {
-          R(x - 0.4, dy - 0.4, w + 0.8, h + 0.8, '#1a0f0b'); R(x, dy, w, h, fill); R(x, dy, w, Math.min(h, 0.7), lit)
-          for (let k = 1; k * 3.2 < Math.max(w, h); k++) { const vertical = h > w; if (hash(k * 9 + x) > 0.35) R(vertical ? x + w * 0.55 : x + k * 3.2, vertical ? dy + k * 3.2 : dy + h * 0.55, vertical ? 0.4 : 1.4, vertical ? 1.4 : 0.4, '#4a2e16') }
-        }
-        // Mine: a rocky mouth, darkness that deepens inward, a timber frame with braces.
-        poly([P(5, 1.5), P(6, -21), P(10, -27), P(20, -29), P(30, -26), P(35, -20), P(36, 1.5)], '#8f3a28', '#3a1a1e')
-        each(mask([P(7, 1), P(8, -20), P(11, -25), P(20, -27), P(29, -24), P(33, -19), P(34, 1)]), (x, y) => over(x, y, '#a8442a', 0.5))
-        for (let k = 0; k < 9; k++) { const rx = 6 + hash(k * 4.3) * 28, ry = -1 - hash(k * 2.1) * 26; disc(X(rx), hz + ry * u, (0.6 + hash(k) * 0.8) * u, hash(k * 7) > 0.5 ? '#c4562e' : '#7e3226') }
-        each(mask([P(11, 1), P(11, -19), P(29, -19), P(29, 1)]), (x, y) => { const d = (x - X(20)) / (9 * u); px(x, y, Math.abs(d) > 0.7 ? tone('#2a1a14', '#0b0605', 0.6) : Math.abs(d) > 0.45 ? tone('#1a0f0b', '#0b0605', 0.5) : col('#0b0605')) })
-        plank(9, -20, 2.6, 21, '#7a4c22', '#9c6a35'); plank(28.4, -20, 2.6, 21, '#7a4c22', '#9c6a35')
-        plank(7.5, -23, 25, 3, '#8a5a2a', '#b07a40')
-        stroke([P(11.5, -18.5), P(14.5, -21.5)], 0.45 * u, '#7a4c22', '#1a0f0b'); stroke([P(28.5, -18.5), P(25.5, -21.5)], 0.45 * u, '#7a4c22', '#1a0f0b')
-        stroke([P(31, -21.5), P(34.5, -21.5), P(34.5, -20)], 0.3 * u, '#5a5f64', '#1a0f0b')
-        // Rails.
-        for (let x = 14; x < 112; x += 3) plank(x, 3.2, 1.6, 1.2, '#5e3a1a', '#7a4c22')
-        for (const ry of [2.2, 4.6]) { R(14, ry - 0.3, 98, 1.1, '#2a2a30'); R(14, ry - 0.3, 98, 0.45, '#c9d0d4'); R(14, ry + 0.15, 98, 0.45, '#8a9196') }
-        // Ore cart.
-        const CM = poly([P(47.5, -8.5), P(70.5, -8.5), P(67.5, 1.6), P(50.5, 1.6)], '#6a4630', '#1a0f0b')
-        each(CM, (x, y) => { const b = Math.floor((y - (hz - 8.5 * u)) / (2.5 * u)); if ((y - (hz - 8.5 * u)) % (2.5 * u) < Math.max(1, u * 0.45) && b > 0) px(x, y, col('#3a2414')); else if (b % 2) over(x, y, '#5a3a26', 0.25) })
-        for (const bx2 of [51.5, 66]) { R(bx2, -8.5, 1.3, 10, '#6a6f74'); R(bx2, -8.5, 0.45, 10, '#a8afb4'); for (const ry of [-7, -3.5, 0]) disc(X(bx2 + 0.65), hz + ry * u, 0.35 * u, '#d8dee2') }
-        R(47, -9.4, 24, 1.5, '#8a8f94'); R(47, -9.4, 24, 0.5, '#c9d0d4'); R(47, -8.1, 24, 0.3, '#3a3f44')
-        const heap = mask([P(48, -9), P(50, -11.5), P(53, -12.2), P(56, -14.4), P(59.5, -14.8), P(63, -13.2), P(66.5, -12.4), P(69, -10.6), P(70, -9)])
-        each(heap, (x, y) => { const l = -(x - X(58)) * 0.5 - (y - (hz - 12 * u)) * 0.9; px(x, y, l > 2.5 * u ? col('#ffe98a') : l < -1.5 * u ? tone('#c97a0e', '#f2b325', 0.5) : col('#f2b325')) })
-        lineM(heap, col('#3a2008'), (_x, y) => y < hz - 9.2 * u)
-        for (let k = 0; k < 10; k++) { const nx = 49.5 + hash(k * 3.7) * 19, ny = -10 - hash(k * 5.3) * 3.2; if (has(heap, Math.round(X(nx)), Math.round(hz + ny * u))) { disc(X(nx), hz + ny * u, 0.75 * u, '#c97a0e'); disc(X(nx) - 0.25 * u, hz + (ny - 0.25) * u, 0.45 * u, '#ffe98a') } }
-        for (const wx of [54, 64]) {
-          const cx2 = X(wx), cy2 = hz + 2.4 * u
-          disc(cx2, cy2, 3 * u + line, '#0d0706'); disc(cx2, cy2, 3 * u, '#4a4f54'); disc(cx2, cy2, 2.2 * u, '#2a1a14')
-          for (let k = 0; k < 6; k++) { const a = k / 6 * Math.PI; seg(cx2 - Math.cos(a) * 2.1 * u, cy2 - Math.sin(a) * 2.1 * u, cx2 + Math.cos(a) * 2.1 * u, cy2 + Math.sin(a) * 2.1 * u, '#8a5a2a', Math.max(1, Math.round(u * 0.4))) }
-          disc(cx2, cy2, 0.8 * u, '#8a8f94'); disc(cx2 - 0.2 * u, cy2 - 0.2 * u, 0.35 * u, '#d8dee2')
-          ring(cx2, cy2, 2.7 * u, 2.7 * u, '#8a9196', (_x, _y, a) => a > Math.PI * 1.05 && a < Math.PI * 1.6)
-        }
-        // Pickaxe leaning on the cart.
-        {
-          const b0 = P(73, 1.5), t1 = P(76.5, -11.5)
-          const L = Math.hypot(t1[0] - b0[0], t1[1] - b0[1]), ux = (t1[0] - b0[0]) / L, uy = (t1[1] - b0[1]) / L, nx = -uy, ny = ux
-          const headPt = (sv: number): Pt => [t1[0] + nx * sv * 6.5 * u + ux * ((1 - sv * sv) * 1.3 - 0.4) * u, t1[1] + ny * sv * 6.5 * u + uy * ((1 - sv * sv) * 1.3 - 0.4) * u]
-          const half = (sign: number) => Array.from({ length: 9 }, (_, i) => headPt(sign * i / 8))
-          stroke([b0, [t1[0] + ux * 0.6 * u, t1[1] + uy * 0.6 * u]], 0.55 * u, '#8a5a2a', '#2a1a10')
-          brush([[b0[0] - nx * 0.25 * u, b0[1] - ny * 0.25 * u], [t1[0] - nx * 0.25 * u, t1[1] - ny * 0.25 * u]], 0.18 * u, '#b07a40')
-          for (const sg of [-1, 1]) brush(half(sg), 1.05 * u + line, '#24282c', 0.2 * u + line)
-          for (const sg of [-1, 1]) brush(half(sg), 1.05 * u, '#8a9196', 0.2 * u)
-          for (const sg of [-1, 1]) brush(half(sg).map(([a, b]): Pt => [a + ux * 0.45 * u, b + uy * 0.45 * u]), 0.35 * u, '#d8dee2', 0.08 * u)
-          disc(t1[0], t1[1], 1.1 * u + line, '#24282c'); disc(t1[0], t1[1], 1.1 * u, '#5a5f64'); disc(t1[0] - 0.3 * u, t1[1] - 0.3 * u, 0.4 * u, '#a8afb4')
-        }
-        // Shovel stuck in the sand.
-        {
-          const b0 = P(44.5, -1), t1 = P(42.6, -14)
-          const L = Math.hypot(t1[0] - b0[0], t1[1] - b0[1]), ux = (t1[0] - b0[0]) / L, uy = (t1[1] - b0[1]) / L, nx = -uy, ny = ux
-          const Q = (a: number, b: number): Pt => [b0[0] + nx * a * u + ux * b * u, b0[1] + ny * a * u + uy * b * u]
-          stroke([Q(0, 0), t1], 0.45 * u, '#8a5a2a', '#2a1a10')
-          brush([Q(-0.2, 0.5), [t1[0] - nx * 0.2 * u, t1[1] - ny * 0.2 * u]], 0.15 * u, '#b07a40')
-          const grip = Array.from({ length: 13 }, (_, i) => { const a = i / 12 * Math.PI * 2; return [t1[0] + nx * Math.cos(a) * 1.3 * u + ux * (1.2 + Math.sin(a) * 1) * u, t1[1] + ny * Math.cos(a) * 1.3 * u + uy * (1.2 + Math.sin(a) * 1) * u] as Pt })
-          brush(grip, 0.3 * u + line, '#2a1a10'); brush(grip, 0.3 * u, '#8a5a2a')
-          const blade = poly([Q(-2.2, 0), Q(2.2, 0), Q(2.4, -3), Q(0, -5.4), Q(-2.4, -3)], '#8a8f94', '#24282c')
-          each(blade, (x, y) => { if ((x - b0[0]) * nx + (y - b0[1]) * ny < -0.4 * u) over(x, y, '#c9d0d4', 0.7) })
-          stroke([Q(0, -0.6), Q(0, 1.4)], 0.6 * u, '#6a6f74', '#24282c')
-          each(ellM(b0[0], hz + 1.3 * u, 3.4 * u, 1.2 * u), (x, y) => px(x, y, tone('#c99a55', '#e0b46c', 0.5)))
-        }
-      }
-      diffuse(nbg, W, H, [...new Set(Object.values(C))])
-      const nsk = new Uint8Array(W * H)
-      for (let i = 0; i < W * hz && i < W * H; i++) nsk[i] = skyFlag[i]
-      bg = nbg; sk = nsk; bgKey = key; tgt = buf
+      if (title) drawTitleProps(b)
     }
 
-    buf.set(bg)
-    const pxS = (x: number, y: number, c: number) => { x = Math.floor(x); y = Math.floor(y); if (x >= 0 && y >= 0 && x < W && y < H && sk[y * W + x]) buf[y * W + x] = c }
+    function drawTitleProps(b: G) {
+      const rail = hz + 2.4 * u
+      // Mine: a rocky mouth, deep darkness, a warm spill of lantern light, timber frame.
+      blob(b, [P(4, 2), P(5, -14), P(7, -22), P(12, -27.5), P(20, -29.5), P(28, -27), P(34, -21), P(36.5, -10), P(37, 2)])
+      b.fillStyle = lin(b, 0, hz - 30 * u, 0, hz, ['#b24c2c', '#9a3e26', '#7e3226']); b.fill(); b.strokeStyle = '#3a1a1e'; b.lineWidth = lw; b.stroke()
+      const rr = rng(5)
+      for (let k = 0; k < 12; k++) { const a = rr() * Math.PI, rx = 20 + Math.cos(a) * (13 + rr() * 2), ry = -12 - Math.sin(a) * (14 + rr() * 2); ellipse(b, X(rx), hz + ry * u, (0.9 + rr() * 0.9) * u, (0.6 + rr() * 0.6) * u); b.fillStyle = rad(b, X(rx) - 0.4 * u, hz + ry * u - 0.4 * u, 1.8 * u, [[0, '#d9763f'], [1, '#8f3a28']]); b.fill(); b.strokeStyle = 'rgba(58,26,30,0.7)'; b.lineWidth = lw * 0.5; b.stroke() }
+      b.beginPath(); b.roundRect(X(11), hz - 19 * u, 18 * u, 21 * u, [4 * u, 4 * u, 0, 0])
+      b.fillStyle = rad(b, X(20), hz - 6 * u, 14 * u, [[0, '#050302'], [0.6, '#120a06'], [1, '#2a1a14']]); b.fill()
+      glow(b, X(28), hz - 10 * u, 9 * u, '#ffb050', 0.18)
+      const plank = (x0: number, y0: number, w: number, h: number) => {
+        b.beginPath(); b.roundRect(x0, y0, w, h, Math.min(w, h) * 0.25)
+        b.fillStyle = w > h ? lin(b, 0, y0, 0, y0 + h, ['#c08848', '#8a5a2a', '#6a4020']) : lin(b, x0, 0, x0 + w, 0, ['#c08848', '#8a5a2a', '#6a4020']); b.fill()
+        b.strokeStyle = INK; b.lineWidth = lw * 0.8; b.stroke()
+        b.strokeStyle = 'rgba(70,40,20,0.45)'; b.lineWidth = 0.25 * u
+        for (let k = 1; k < 3; k++) { b.beginPath(); if (w > h) { b.moveTo(x0 + w * 0.1, y0 + h * k / 3); b.bezierCurveTo(x0 + w * 0.4, y0 + h * k / 3 - 0.3 * u, x0 + w * 0.6, y0 + h * k / 3 + 0.3 * u, x0 + w * 0.9, y0 + h * k / 3) } else { b.moveTo(x0 + w * k / 3, y0 + h * 0.06); b.bezierCurveTo(x0 + w * k / 3 - 0.25 * u, y0 + h * 0.4, x0 + w * k / 3 + 0.25 * u, y0 + h * 0.6, x0 + w * k / 3, y0 + h * 0.94) } b.stroke() }
+      }
+      plank(X(8.6), hz - 20 * u, 2.8 * u, 22.4 * u); plank(X(28.6), hz - 20 * u, 2.8 * u, 22.4 * u)
+      plank(X(7), hz - 23.4 * u, 26 * u, 3.4 * u)
+      b.lineCap = 'round'
+      for (const [a, c] of [[P(12, -18.4), P(15, -21.3)], [P(28, -18.4), P(25, -21.3)]]) { b.beginPath(); b.moveTo(a[0], a[1]); b.lineTo(c[0], c[1]); b.strokeStyle = INK; b.lineWidth = 1.2 * u; b.stroke(); b.strokeStyle = '#8a5a2a'; b.lineWidth = 0.75 * u; b.stroke() }
+      b.beginPath(); b.moveTo(...P(31.6, -21.6)); b.lineTo(...P(34.5, -21.6)); b.lineTo(...P(34.5, -20)); b.strokeStyle = '#4a5157'; b.lineWidth = 0.4 * u; b.stroke()
+      // Rails: rounded sleepers, steel rails with a highlight.
+      for (let x = X(12); x < X(112); x += 3 * u) { b.beginPath(); b.roundRect(x, rail + 0.6 * u, 1.7 * u, 1.3 * u, 0.3 * u); b.fillStyle = '#6a4020'; b.fill(); b.strokeStyle = INK; b.lineWidth = lw * 0.5; b.stroke() }
+      for (const ry of [rail - 0.4 * u, rail + 2 * u]) { b.beginPath(); b.moveTo(X(12), ry); b.lineTo(X(112), ry); b.strokeStyle = '#3a3f44'; b.lineWidth = 0.8 * u; b.stroke(); b.beginPath(); b.moveTo(X(12), ry - 0.2 * u); b.lineTo(X(112), ry - 0.2 * u); b.strokeStyle = '#d8dee2'; b.lineWidth = 0.3 * u; b.stroke() }
+      // Shovel stuck in a sand mound.
+      {
+        const b0: Pt = [X(44.5), rail], t1: Pt = [X(42.5), hz - 14 * u]
+        b.beginPath(); b.moveTo(...b0); b.lineTo(...t1); b.strokeStyle = INK; b.lineWidth = 1.2 * u; b.stroke(); b.strokeStyle = '#8a5a2a'; b.lineWidth = 0.75 * u; b.stroke()
+        b.beginPath(); b.ellipse(t1[0], t1[1] - 1.1 * u, 1.3 * u, 1.1 * u, -0.15, 0, Math.PI * 2); b.strokeStyle = INK; b.lineWidth = 0.95 * u; b.stroke(); b.strokeStyle = '#8a5a2a'; b.lineWidth = 0.5 * u; b.stroke()
+        const bl: Pt[] = [[b0[0] - 2.3 * u, b0[1] - 5.6 * u], [b0[0] + 2.1 * u, b0[1] - 5.9 * u], [b0[0] + 2.3 * u, b0[1] - 2.2 * u], [b0[0] + 0.2 * u, b0[1] + 0.2 * u], [b0[0] - 2.3 * u, b0[1] - 1.9 * u]]
+        roundPoly(b, bl, 0.7 * u); b.fillStyle = lin(b, b0[0] - 2.3 * u, 0, b0[0] + 2.3 * u, 0, ['#e0e6ea', '#9aa2a8', '#6a7076']); b.fill(); b.strokeStyle = '#24282c'; b.lineWidth = lw * 0.8; b.stroke()
+        ellipse(b, b0[0], hz + 1.6 * u, 3.6 * u, 1.1 * u); b.fillStyle = lin(b, 0, hz + 0.5 * u, 0, hz + 2.7 * u, ['#ecc884', '#c99a55']); b.fill()
+      }
+      // Ore cart with a heap of gold (Nugs rides on top) and spoked wheels.
+      const cart: Pt[] = [P(47.5, -8.5), P(70.5, -8.5), P(67.5, 1.6), P(50.5, 1.6)]
+      blob(b, [P(48.5, -8.6), P(51, -11.8), P(54.5, -12.6), P(57.5, -14.6), P(60.5, -14.8), P(63.5, -13.4), P(67, -12.4), P(69.5, -9.8), P(69.6, -8.4)])
+      b.fillStyle = rad(b, X(56), hz - 14 * u, 13 * u, [[0, '#fff3b0'], [0.35, '#ffd34d'], [0.75, '#f2b325'], [1, '#c97a0e']]); b.fill(); b.strokeStyle = '#5a3208'; b.lineWidth = lw * 0.8; b.stroke()
+      const hr = rng(9)
+      for (let k = 0; k < 12; k++) { const nx = 50 + hr() * 18, ny = -9.6 - hr() * (nx > 54 && nx < 65 ? 4.2 : 2); ellipse(b, X(nx), hz + ny * u, 0.9 * u, 0.7 * u, hr()); b.fillStyle = rad(b, X(nx) - 0.3 * u, hz + (ny - 0.3) * u, 1.2 * u, [[0, '#fff3c4'], [0.4, '#f2b325'], [1, '#b8650a']]); b.fill() }
+      roundPoly(b, cart, 1.2 * u); b.fillStyle = lin(b, 0, hz - 8.5 * u, 0, hz + 1.6 * u, ['#9a6a3a', '#7a4c22', '#5a3618']); b.fill()
+      b.save(); b.clip(); b.strokeStyle = 'rgba(40,22,10,0.7)'; b.lineWidth = 0.4 * u
+      for (const dy of [-5.4, -2.2]) { b.beginPath(); b.moveTo(X(47), hz + dy * u); b.lineTo(X(71), hz + dy * u); b.stroke() }
+      for (const bx2 of [51.6, 65.8]) { b.beginPath(); b.roundRect(X(bx2), hz - 8.5 * u, 1.5 * u, 10.5 * u, 0.3 * u); b.fillStyle = lin(b, X(bx2), 0, X(bx2 + 1.5), 0, ['#c9d0d4', '#7a8288']); b.fill(); for (const ry of [-7, -3.6, -0.4]) { ellipse(b, X(bx2 + 0.75), hz + ry * u, 0.32 * u, 0.32 * u); b.fillStyle = '#f0f4f6'; b.fill() } }
+      b.restore()
+      roundPoly(b, cart, 1.2 * u); b.strokeStyle = INK; b.lineWidth = lw; b.stroke()
+      b.beginPath(); b.roundRect(X(46.8), hz - 9.6 * u, 24.4 * u, 1.7 * u, 0.85 * u); b.fillStyle = lin(b, 0, hz - 9.6 * u, 0, hz - 7.9 * u, ['#eef2f4', '#8a9196', '#4a5157']); b.fill(); b.strokeStyle = INK; b.lineWidth = lw * 0.8; b.stroke()
+      for (const wx of [54, 64]) {
+        const cx2 = X(wx), cy2 = hz + 2.4 * u
+        ellipse(b, cx2, cy2, 3 * u, 3 * u); b.fillStyle = '#4a4f54'; b.fill(); b.strokeStyle = INK; b.lineWidth = lw; b.stroke()
+        ellipse(b, cx2, cy2, 2.3 * u, 2.3 * u); b.fillStyle = '#2a1a14'; b.fill()
+        b.strokeStyle = '#9a6a3a'; b.lineWidth = 0.4 * u
+        for (let k = 0; k < 4; k++) { const a = k / 4 * Math.PI; b.beginPath(); b.moveTo(cx2 - Math.cos(a) * 2.2 * u, cy2 - Math.sin(a) * 2.2 * u); b.lineTo(cx2 + Math.cos(a) * 2.2 * u, cy2 + Math.sin(a) * 2.2 * u); b.stroke() }
+        ellipse(b, cx2, cy2, 0.8 * u, 0.8 * u); b.fillStyle = rad(b, cx2 - 0.3 * u, cy2 - 0.3 * u, 1.1 * u, [[0, '#f0f4f6'], [1, '#6a7076']]); b.fill()
+        b.beginPath(); b.arc(cx2, cy2, 2.65 * u, Math.PI * 1.05, Math.PI * 1.6); b.strokeStyle = 'rgba(220,226,230,0.8)'; b.lineWidth = 0.35 * u; b.stroke()
+      }
+      // Pickaxe leaning on the cart: handle, collar, a curved head tapering to points.
+      {
+        const b0: Pt = P(73, 1.6), t1: Pt = P(76.6, -11.6)
+        const L = Math.hypot(t1[0] - b0[0], t1[1] - b0[1]), ux = (t1[0] - b0[0]) / L, uy = (t1[1] - b0[1]) / L, nx = -uy, ny = ux
+        b.beginPath(); b.moveTo(...b0); b.lineTo(t1[0] + ux * 0.8 * u, t1[1] + uy * 0.8 * u); b.strokeStyle = INK; b.lineWidth = 1.4 * u; b.stroke(); b.strokeStyle = lin(b, b0[0] - nx * u, b0[1] - ny * u, b0[0] + nx * u, b0[1] + ny * u, ['#c08848', '#7a4c22']); b.lineWidth = 0.9 * u; b.stroke()
+        const pt = (s2: number, off: number): Pt => [t1[0] + nx * s2 * 6.6 * u + ux * ((1 - s2 * s2) * 1.4 - 0.3 + off) * u, t1[1] + ny * s2 * 6.6 * u + uy * ((1 - s2 * s2) * 1.4 - 0.3 + off) * u]
+        const top: Pt[] = [], bot: Pt[] = []
+        for (let i = 0; i <= 16; i++) { const s2 = -1 + i / 8, th = (1 - Math.abs(s2)) * 1.05 + 0.08; top.push(pt(s2, th)); bot.push(pt(s2, -th)) }
+        b.beginPath(); curve(b, top); b.lineTo(...bot[bot.length - 1]); curve(b, [...bot].reverse(), false, false); b.closePath()
+        b.fillStyle = lin(b, t1[0] + ux * 1.5 * u, t1[1] + uy * 1.5 * u, t1[0] - ux * 1.5 * u, t1[1] - uy * 1.5 * u, ['#f0f4f6', '#9aa2a8', '#5a6066']); b.fill(); b.strokeStyle = '#24282c'; b.lineWidth = lw * 0.8; b.stroke()
+        ellipse(b, t1[0], t1[1], 1.15 * u, 1.15 * u); b.fillStyle = rad(b, t1[0] - 0.4 * u, t1[1] - 0.4 * u, 1.5 * u, [[0, '#d8dee2'], [1, '#4a5157']]); b.fill(); b.strokeStyle = '#24282c'; b.lineWidth = lw * 0.7; b.stroke()
+      }
+      // The heap catches the light.
+      glow(b, X(58), hz - 12 * u, 12 * u, '#ffe08a', 0.35)
+    }
 
-    // ---- sky life: stars, clouds, birds ---------------------------------------------------
-    const starCount = Math.round(18 * W / (130 * u))
-    for (let k = 0; k < starCount; k++) {
-      const sx = hash(k * 7.7) * W, sy = hash(k * 3.3) * hz * 0.28, tw2 = Math.sin(t * (1 + hash(k) * 2) + k)
-      if (tw2 > -0.3) pxS(sx, sy, col(tw2 > 0.6 ? '#ffe3cc' : '#d8a0c0'))
+    g.lineCap = 'round'; g.lineJoin = 'round'
+
+    // ---- sky life: stars, clouds, birds -----------------------------------------------------
+    for (let k = 0; k < Math.round(W / (6 * u)); k++) {
+      const tw2 = Math.sin(t * (1 + hash(k) * 2) + k)
+      if (tw2 < -0.3) continue
+      const sx = hash(k * 7.7) * W, sy = hash(k * 3.3) * hz * 0.28
+      g.fillStyle = rgba(hash(k * 2) > 0.6 ? '#fff0de' : '#e8b8d0', 0.35 + 0.5 * (tw2 + 0.3) / 1.3)
+      ellipse(g, sx, sy, 0.35 * u, 0.35 * u); g.fill()
     }
     const nClouds = Math.max(4, Math.round(4 * W / (130 * u)))
-    const cloudC = ['#fff0de', '#ffd9c0', '#f6b99a', '#e8968a'].map(col)
     for (let k = 0; k < nClouds; k++) {
-      const y = Y(10 + hash(k + 3) * 32); if (y > hz - 22 * u) continue
-      const span = W + 60 * u, sc = 0.8 + hash(k + 8) * 0.6
-      const x = ((hash(k + 1) * span + t * (1.2 + (k % 4) * 0.5) * u) % span) - 30 * u
-      for (const b of [[0, 0, 5], [6, -3, 6.5], [13, -1, 5], [19, 1, 3.5], [5, 1.5, 5], [-5, 1.5, 3.5]]) {
-        const r = b[2] * u * sc, bx = x + b[0] * u * sc, by = y + b[1] * u * sc
-        for (let j = Math.floor(-r); j <= r; j++) {
-          const yy = Math.round(by + j), rel = (yy - y) / u
-          if (rel > 3.5 * sc) continue
-          const c = rel < -2.5 * sc ? cloudC[0] : rel < 0 ? cloudC[1] : rel < 2 * sc ? -1 : cloudC[3]
-          const w = Math.sqrt(Math.max(0, r * r - j * j))
-          for (let i = Math.floor(-w); i <= w; i++) { const xx = Math.round(bx + i); pxS(xx, yy, c === -1 ? (dith(xx, yy, 0.5) ? cloudC[2] : cloudC[3]) : c) }
-        }
-      }
+      const cy = Y(10 + hash(k + 3) * 32); if (cy > hz - 22 * u) continue
+      const span = W + 60 * u, sc = (0.8 + hash(k + 8) * 0.6) * u
+      const cx = ((hash(k + 1) * span + t * (1.2 + (k % 4) * 0.5) * u) % span) - 30 * u
+      const parts: [number, number, number][] = [[0, 0, 5], [6, -3, 6.5], [13, -1, 5], [19, 1, 3.5], [5, 1.5, 5], [-5, 1.5, 3.5]]
+      g.save()
+      g.beginPath(); g.rect(cx - 12 * sc, cy - 12 * sc, 40 * sc, 15.5 * sc); g.clip()
+      g.beginPath(); for (const [dx, dy, r] of parts) { g.moveTo(cx + dx * sc + r * sc, cy + dy * sc); g.arc(cx + dx * sc, cy + dy * sc, r * sc, 0, Math.PI * 2) }
+      g.fillStyle = lin(g, 0, cy - 9.5 * sc, 0, cy + 3.5 * sc, ['#fff8ee', '#ffe6d0', '#f6b99a', '#e8968a']); g.fill()
+      g.restore()
     }
     for (let k = 0; k < 3; k++) {
       const span = W + 40 * u
       const bx = ((hash(k + 20) * span + t * (4 + k) * u) % span) - 20 * u, by = Y(20 + k * 7 + Math.sin(t * 0.8 + k) * 2)
       if (by > hz - 6 * u) continue
-      const flap = Math.sin(t * 7 + k * 2), w = 2.2 * u
-      brush([[bx - w, by - flap * 0.9 * u], [bx - w * 0.45, by - flap * 0.2 * u - 0.3 * u], [bx, by]], Math.max(0.5, u * 0.3), '#4a2350')
-      brush([[bx, by], [bx + w * 0.45, by - flap * 0.2 * u - 0.3 * u], [bx + w, by - flap * 0.9 * u]], Math.max(0.5, u * 0.3), '#4a2350')
+      const flap = Math.sin(t * 7 + k * 2) * 0.9 * u, w = 2.2 * u
+      g.beginPath(); g.moveTo(bx - w, by - flap); g.quadraticCurveTo(bx - w * 0.4, by - flap * 0.2 - 0.6 * u, bx, by); g.quadraticCurveTo(bx + w * 0.4, by - flap * 0.2 - 0.6 * u, bx + w, by - flap)
+      g.strokeStyle = '#4a2350'; g.lineWidth = 0.4 * u; g.stroke()
     }
 
-    // ---- river life: sun glitter, streaks, foam, drifting leaves ---------------------------
-    const glitterStep = Math.max(2, Math.round(u * 0.8))
-    for (let y = Math.floor(hz + 8 * u); y < hz + 60 * u && y < H; y += glitterStep) {
-      const depth = (y - hz) / u
-      const w = Math.max(1.5, 20 - depth / 2.6) * u
+    // ---- river life: sun on the water, streaks, foam, leaves -------------------------------------
+    g.save(); g.globalCompositeOperation = 'screen'
+    for (let y = hz + 8 * u; y < hz + 60 * u && y < H; y += 1.1 * u) {
+      const depth = (y - hz) / u, w = Math.max(1.5, 20 - depth / 2.6) * u, base = Math.max(0, 0.7 - depth / 85)
       const x0 = sunX - w / 2 + Math.sin(tw * 2 + y * 0.7 / u) * 2.5 * u
-      const c = col(depth < 20 ? '#fff0b0' : '#ffd27a'), base = Math.max(0, 0.75 - depth / 80)
-      for (let i = 0; i < w; i++) {
-        const edge = 1 - Math.abs(i - w / 2) / (w / 2), glint = 0.5 + 0.5 * Math.sin((x0 + i) * 0.5 / u + tw * 3 + y * 0.37)
-        blendPx(x0 + i, y, c, base * smooth(0, 0.5, edge) * (0.35 + 0.65 * glint * glint))
+      for (let s2 = 0; s2 < 3; s2++) {
+        const glint = 0.5 + 0.5 * Math.sin(tw * 3 + y * 0.37 + s2 * 2.1), sx = x0 + w * (0.15 + s2 * 0.3) + Math.sin(tw + s2 + y) * u
+        g.strokeStyle = rgba(depth < 20 ? '#fff0b0' : '#ffd27a', base * (0.3 + 0.7 * glint * glint))
+        g.lineWidth = 0.45 * u; g.beginPath(); g.moveTo(sx - w * 0.14, y); g.lineTo(sx + w * 0.14, y); g.stroke()
       }
     }
-    const step = Math.max(3, Math.round(2 * u))
-    for (let y = Math.floor(hz + 9 * u); y < H; y += step) {
-      const n = 1 + Math.floor(hash(y) * 3 * W / (130 * u))
-      const c = col(y < hz + 30 * u ? '#9ff0e2' : y < hz + 70 * u ? '#7fe3d6' : '#3fb3b0')
+    g.restore()
+    for (let y = hz + 9 * u, row = 0; y < H; y += 2 * u, row++) {
+      const n = 1 + Math.floor(hash(row) * 3 * W / (130 * u))
+      g.strokeStyle = y < hz + 30 * u ? 'rgba(170,245,232,0.7)' : y < hz + 70 * u ? 'rgba(127,227,214,0.55)' : 'rgba(63,179,176,0.5)'
+      g.lineWidth = 0.35 * u; g.beginPath()
       for (let k = 0; k < n; k++) {
-        const sp = (0.5 + hash(y * 7 + k)) * (y % 2 ? 6 : -6) * u
-        const L = (2 + hash(y + k * 13) * 6) * u * (0.75 + 0.25 * Math.sin(tw * 1.3 + k + y))
-        const x0 = (((hash(y * 3 + k) * W + tw * sp) % W) + W) % W
-        for (let i = 0; i < L; i++) px((x0 + i) % W, y, c)
+        const sp = (0.5 + hash(row * 7 + k)) * (row % 2 ? 6 : -6) * u
+        const L = (2 + hash(row + k * 13) * 6) * u * (0.75 + 0.25 * Math.sin(tw * 1.3 + k + row))
+        const x0 = (((hash(row * 3 + k) * W + tw * sp) % W) + W) % W
+        g.moveTo(x0, y); g.lineTo(x0 + L, y)
       }
+      g.stroke()
     }
-    const foam = col('#dffff6')
-    for (let x = 0; x < W; x++) if (Math.sin(x / (2.2 * u) + tw * 2.2 + Math.sin(x / (9 * u)) * 3) > 0.35) px(x, sand + (Math.sin(x / (5 * u) + tw * 2) > 0.3 ? line : 0), foam)
+    g.beginPath(); for (let x = 0; x <= W; x += u) g.lineTo(x, sand + 0.3 * u + Math.sin(x / (5 * u) + tw * 2) * 0.35 * u)
+    g.setLineDash([2.6 * u, 1.6 * u]); g.lineDashOffset = -tw * 4 * u; g.strokeStyle = 'rgba(223,255,246,0.85)'; g.lineWidth = 0.45 * u; g.stroke(); g.setLineDash([])
+
     if (!title) {
       for (let k = 0; k < 2; k++) {
-        const span = W + 20 * u, lx = ((hash(k + 40) * span + tw * (2.5 + k) * u) % span) - 10 * u, ly = sand + (20 + k * 42) * u + Math.sin(tw * 1.5 + k) * u
-        fillEll(lx, ly, 2 * u, 0.8 * u, k ? '#c97a0e' : '#a8b84a', '#3a2a10', Math.sin(tw + k) * 0.3)
-        seg(lx - 2 * u, ly, lx + 1.6 * u, ly, k ? '#9a5a08' : '#6a7a2a', Math.max(1, Math.floor(u * 0.3)))
+        const span = W + 20 * u, lx = ((hash(k + 40) * span + tw * (2.5 + k) * u) % span) - 10 * u, ly = sand + (20 + k * 42) * u + Math.sin(tw * 1.5 + k) * u, rot = Math.sin(tw + k) * 0.3
+        ellipse(g, lx, ly, 2 * u, 0.85 * u, rot); g.fillStyle = k ? '#c97a0e' : '#8aa84a'; g.fill(); g.strokeStyle = '#3a2a10'; g.lineWidth = lw * 0.5; g.stroke()
+        g.beginPath(); g.moveTo(lx - 1.8 * u * Math.cos(rot), ly - 1.8 * u * Math.sin(rot)); g.lineTo(lx + 1.8 * u * Math.cos(rot), ly + 1.8 * u * Math.sin(rot)); g.strokeStyle = k ? '#8a4a08' : '#5a7a2a'; g.lineWidth = 0.2 * u; g.stroke()
       }
-      // Campfire with smoke curling up.
+      // Campfire: warm glow, curling smoke, layered flames.
       const fx = X(31), fb = hz + 2 * u
-      glow(fx, fb - 2 * u, 8 * u, '#ffbf7a', 0.6)
+      glow(g, fx, fb - 2 * u, 10 * u, '#ffb060', 0.5)
       for (let k = 0; k < 6; k++) {
-        const ph = (t * 0.22 + k / 6) % 1, sx2 = fx + Math.sin(ph * 5 + t * 0.7) * 2.5 * u + ph * 7 * u, sy2 = fb - (5 + ph * 20) * u, r = (1 + ph * 2.6) * u
-        const sc = col(ph < 0.3 ? '#c8b8b0' : '#ead2c8'), fade = smooth(0, 0.15, ph) * (1 - ph) * 0.65
-        for (let j = Math.floor(-r); j <= r; j++) for (let i = Math.floor(-r); i <= r; i++) { const d = Math.hypot(i, j) / r; if (d < 1) blendPx(sx2 + i, sy2 + j, sc, fade * smooth(1, 0.35, d)) }
+        const ph = (t * 0.22 + k / 6) % 1, sx2 = fx + Math.sin(ph * 5 + t * 0.7) * 2.5 * u + ph * 7 * u, sy2 = fb - (5 + ph * 20) * u, r = (1.2 + ph * 3) * u
+        const a = smooth(0, 0.15, ph) * (1 - ph) * 0.5
+        g.fillStyle = rad(g, sx2, sy2, r, [[0, rgba('#d8c8c0', a)], [0.6, rgba('#e8d0c8', a * 0.5)], [1, rgba('#e8d0c8', 0)]])
+        g.fillRect(sx2 - r, sy2 - r, r * 2, r * 2)
       }
-      const flame = (h: number, r: number, c: string, ph: number) => brush([[fx, fb], [fx + Math.sin(t * 7 + ph) * 0.6 * u, fb - h * 0.5], [fx + Math.sin(t * 9 + ph) * 0.9 * u, fb - h]], r, c, 0.2 * u)
-      const fl = 1 + Math.sin(t * 11) * 0.12 + Math.sin(t * 17) * 0.08
-      flame(5.5 * u * fl, 1.8 * u, '#e8553a', 0); flame(4.2 * u * fl, 1.3 * u, '#f59a58', 1); flame(2.6 * u * fl, 0.8 * u, '#ffe08a', 2)
+      const fl = 1 + Math.sin(t * 11) * 0.1 + Math.sin(t * 17) * 0.07
+      const flame = (h: number, w: number, cols: string[], ph: number) => {
+        const tipX = fx + Math.sin(t * 8 + ph) * 0.8 * u, tipY = fb - h
+        g.beginPath(); g.moveTo(fx - w, fb); g.bezierCurveTo(fx - w * 1.1, fb - h * 0.45, tipX - w * 0.2, fb - h * 0.7, tipX, tipY); g.bezierCurveTo(tipX + w * 0.2, fb - h * 0.7, fx + w * 1.1, fb - h * 0.45, fx + w, fb); g.closePath()
+        g.fillStyle = lin(g, 0, tipY, 0, fb, cols); g.fill()
+      }
+      flame(6 * u * fl, 1.9 * u, ['rgba(232,85,58,0.2)', '#e8553a', '#d8452a'], 0); flame(4.4 * u * fl, 1.3 * u, ['rgba(245,154,88,0.3)', '#f59a58', '#f59a58'], 1); flame(2.6 * u * fl, 0.75 * u, ['rgba(255,247,214,0.4)', '#fff3c4', '#ffe08a'], 2)
+      glow(g, fx, fb - 2.5 * u, 4 * u, '#ffe08a', 0.45)
     }
 
     if (title) {
-      // Lantern by the mine, flickering, and Nugs waving from the cart.
-      const lx = X(34.5), ly = hz - 15.6 * u, flick = 0.88 + Math.sin(t * 11) * 0.07 + Math.sin(t * 5.3) * 0.05
-      glow(lx, ly, 11 * u * flick, '#ffd27a', 0.7)
-      seg(lx, hz - 20 * u, lx, ly - 3.6 * u, '#2a1a10', Math.max(1, Math.round(u * 0.35)))
-      brush(Array.from({ length: 9 }, (_, i): Pt => { const a = Math.PI + i / 8 * Math.PI; return [lx + Math.cos(a) * 1.2 * u, ly - 3 * u + Math.sin(a) * 0.9 * u] }), Math.max(0.5, u * 0.2), '#2a1a10')
-      poly([[lx - 1.5 * u, ly - 2.4 * u], [lx + 1.5 * u, ly - 2.4 * u], [lx + 0.8 * u, ly - 3.3 * u], [lx - 0.8 * u, ly - 3.3 * u]], '#5a3a26', '#1a0f0b')
-      rect(lx - 1.25 * u, ly - 2.4 * u, 2.5 * u, 3.2 * u, '#1a0f0b')
-      rect(lx - 1 * u, ly - 2.2 * u, 2 * u, 2.8 * u, '#ffe08a')
-      disc(lx, ly - 0.5 * u, 0.55 * u * flick, '#fff7d6'); disc(lx, ly - 0.15 * u, 0.4 * u, '#f59a58')
-      rect(lx - 0.15 * u, ly - 2.2 * u, Math.max(1, 0.3 * u), 2.8 * u, '#3a2414')
-      rect(lx - 1.6 * u, ly + 0.8 * u, 3.2 * u, 0.8 * u, '#5a3a26'); rect(lx - 1.6 * u, ly + 1.5 * u, 3.2 * u, Math.max(1, 0.3 * u), '#1a0f0b')
-      nugs(X(58.5), hz - 11 * u, Math.max(1, Math.round(u * 0.8)), reducedMotion ? 0 : Math.sin(t * 1.6) * 0.06, reducedMotion ? 0 : Math.sin(t * 3.2) * 0.025)
-      sparkle(X(52), hz - 10.5 * u, (t % 2.2) / 2.2)
-      sparkle(X(66.5), hz - 11 * u, ((t + 1.1) % 2.6) / 2.6)
-      ctx.putImageData(img, 0, 0)
+      // Lantern at the mine: a flickering warm light.
+      const lx = X(34.5), ly = hz - 15.6 * u, flick = 0.9 + Math.sin(t * 11) * 0.06 + Math.sin(t * 5.3) * 0.04
+      glow(g, lx, ly, 16 * u * flick, '#ffc870', 0.45)
+      g.beginPath(); g.moveTo(lx, hz - 20 * u); g.lineTo(lx, ly - 3.4 * u); g.strokeStyle = INK; g.lineWidth = 0.25 * u; g.stroke()
+      g.beginPath(); g.arc(lx, ly - 3.1 * u, 1.1 * u, Math.PI, 0); g.lineWidth = 0.3 * u; g.stroke()
+      g.beginPath(); g.moveTo(lx - 1.6 * u, ly - 2.4 * u); g.lineTo(lx - 0.8 * u, ly - 3.3 * u); g.lineTo(lx + 0.8 * u, ly - 3.3 * u); g.lineTo(lx + 1.6 * u, ly - 2.4 * u); g.closePath(); g.fillStyle = '#5a3a26'; g.fill(); g.strokeStyle = INK; g.lineWidth = lw * 0.6; g.stroke()
+      g.beginPath(); g.roundRect(lx - 1.25 * u, ly - 2.4 * u, 2.5 * u, 3.2 * u, 0.5 * u); g.fillStyle = rad(g, lx, ly - 0.6 * u, 2 * u, [[0, '#fffbe6'], [0.5, '#ffe9a8'], [1, '#f5b058']]); g.fill(); g.strokeStyle = INK; g.lineWidth = lw * 0.7; g.stroke()
+      g.beginPath(); g.moveTo(lx, ly - 2.3 * u); g.lineTo(lx, ly + 0.7 * u); g.strokeStyle = 'rgba(58,36,20,0.8)'; g.lineWidth = 0.25 * u; g.stroke()
+      g.beginPath(); g.roundRect(lx - 1.6 * u, ly + 0.8 * u, 3.2 * u, 0.9 * u, 0.3 * u); g.fillStyle = '#5a3a26'; g.fill(); g.strokeStyle = INK; g.lineWidth = lw * 0.6; g.stroke()
+      glow(g, lx, ly - 0.6 * u, 3.5 * u * flick, '#fff3c4', 0.5)
+      drawGrain()
+      drawNugs(X(58.5), hz - 11 * u, Math.max(1, Math.round(u * 0.8)), calm * Math.sin(t * 1.6) * 0.06, calm * Math.sin(t * 3.2) * 0.025)
+      sparkle(g, X(52), hz - 10.5 * u, (t % 2.2) / 2.2, 2.2 * u)
+      sparkle(g, X(66.5), hz - 11 * u, ((t + 1.1) % 2.6) / 2.6, 2.2 * u)
       return
     }
 
-    // ---- the pan ----------------------------------------------------------------------------
+    // ---- the pan ------------------------------------------------------------------------------
     // The pan floats in the river. Shaking = the pan rocks, water sloshes, ripples spread,
-    // and splashes and gravel fly. All of it eased with sines, so it reads as one motion.
+    // and drops and stones fly. All of it eased with sines, so it reads as one motion.
     const cx = X(65), cy = Y(166)
     const shaking = v === 'shake' && out !== 'fool' && !reducedMotion
     const sw = t * 8
@@ -561,120 +513,102 @@ export function createSceneRenderer() {
     const slosh = shaking ? -Math.sin(sw - 0.8) * 7 * u : Math.sin(tw * 1.1) * u
     const cs = Math.cos(tilt), sn = Math.sin(tilt)
     const rp = (dx: number, dy: number): Pt => [pcx + dx * cs - dy * sn, pcy + dx * sn + dy * cs]
-    const localY = (x: number, y: number) => -(x - pcx) * sn + (y - pcy) * cs
 
-    // Ripple rings spreading from the pan (faster while shaking), fading with distance.
+    // Ripples spreading from the pan (faster while shaking), fading out.
     for (let k = 0; k < 3; k++) {
-      const ph = ((shaking ? tw * 0.7 : tw * 0.3) + k / 3) % 1, rx = (50 + ph * 36) * u
-      const rc = col(ph < 0.5 ? '#9ff0e2' : '#5fd0c4'), ra = (1 - ph) * smooth(0, 0.12, ph) * 0.85, n = Math.ceil(Math.PI * 2 * rx)
-      for (let q = 0; q < n; q++) { const a = q / n * Math.PI * 2, dash = Math.sin(a * 22 + k); if (dash > -0.4) blendPx(cx + Math.cos(a) * rx, cy + 8 * u + Math.sin(a) * rx * 0.36, rc, ra * smooth(-0.4, 0.2, dash)) }
+      const ph = ((shaking ? tw * 0.7 : tw * 0.3) + k / 3) % 1, rx = (50 + ph * 36) * u, a = (1 - ph) * smooth(0, 0.12, ph) * 0.8
+      g.setLineDash([3 * u, 2 * u]); g.lineDashOffset = k * 2 * u
+      ellipse(g, cx, cy + 8 * u, rx, rx * 0.36); g.strokeStyle = rgba(ph < 0.5 ? '#9ff0e2' : '#5fd0c4', a); g.lineWidth = 0.45 * u; g.stroke()
     }
-    {
-      const sc = col('#05262e'), srx = 54 * u, sry = 16 * u, scy = cy + 12 * u
-      for (let y = Math.floor(scy - sry); y <= scy + sry; y++) for (let x = Math.floor(cx - srx); x <= cx + srx; x++) {
-        const e = Math.hypot((x + 0.5 - cx) / srx, (y + 0.5 - scy) / sry)
-        if (e < 1) blendPx(x, y, sc, 0.5 * smooth(1, 0.45, e))
-      }
+    g.setLineDash([])
+    // A soft shadow under the pan.
+    g.save(); g.translate(cx, cy + 12 * u); g.scale(1, 0.3)
+    g.fillStyle = rad(g, 0, 0, 54 * u, [[0, 'rgba(5,38,46,0.55)'], [0.6, 'rgba(5,38,46,0.35)'], [1, 'rgba(5,38,46,0)']]); g.fillRect(-54 * u, -54 * u, 108 * u, 108 * u)
+    g.restore()
+
+    // The pan, drawn in its own rotated frame.
+    g.save(); g.translate(pcx, pcy); g.rotate(tilt)
+    ellipse(g, 0, 4 * u, 46 * u, 19 * u); g.fillStyle = lin(g, 0, -15 * u, 0, 23 * u, ['#5a6268', '#3e454b', '#2a3036']); g.fill(); g.strokeStyle = '#141018'; g.lineWidth = lw; g.stroke()
+    ellipse(g, 0, 0, 46 * u, 19 * u); g.fillStyle = lin(g, 0, -19 * u, 0, 19 * u, ['#b8c0c6', '#8a9298', '#6b737a', '#5a6268']); g.fill(); g.strokeStyle = '#1e1418'; g.lineWidth = lw; g.stroke()
+    g.beginPath(); g.ellipse(0, 0, 44.6 * u, 17.8 * u, 0, Math.PI * 1.08, Math.PI * 1.92); g.strokeStyle = 'rgba(240,246,250,0.75)'; g.lineWidth = 0.6 * u; g.stroke()
+    ellipse(g, 0, -1.2 * u, 40 * u, 15.5 * u); g.fillStyle = lin(g, 0, -16.7 * u, 0, 14.3 * u, ['#d0d6da', '#b0b8bd', '#9ea7ad', '#7e878d']); g.fill()
+    g.strokeStyle = 'rgba(60,66,72,0.8)'; g.lineWidth = 0.5 * u; g.beginPath(); g.ellipse(0, -1.2 * u, 40 * u, 15.5 * u, 0, 0.1, Math.PI - 0.1); g.stroke()
+    for (const k of [0.84, 0.7]) {
+      g.beginPath(); g.ellipse(0, -1.2 * u, 40 * u * k, 15.5 * u * k, 0, 0.25, Math.PI - 0.25); g.strokeStyle = 'rgba(90,98,104,0.6)'; g.lineWidth = 0.45 * u; g.stroke()
+      g.beginPath(); g.ellipse(0, -0.7 * u, 40 * u * k, 15.5 * u * k, 0, 0.3, Math.PI - 0.3); g.strokeStyle = 'rgba(235,240,244,0.55)'; g.lineWidth = 0.3 * u; g.stroke()
     }
+    // Water pooled in the pan, sloshing.
+    g.save(); ellipse(g, 0, -1.2 * u, 40 * u, 15.5 * u); g.clip()
+    ellipse(g, slosh, u, 29 * u, 9.5 * u); g.fillStyle = lin(g, 0, -8.5 * u, 0, 10.5 * u, ['rgba(140,230,220,0.9)', 'rgba(70,190,182,0.92)', 'rgba(40,150,148,0.95)']); g.fill()
+    g.beginPath(); g.ellipse(slosh, u, 28 * u, 9 * u, 0, Math.PI * 1.1, Math.PI * 1.9); g.strokeStyle = 'rgba(223,255,246,0.85)'; g.lineWidth = 0.45 * u; g.stroke()
+    for (let k = 0; k < 3; k++) { const ph = (t * 0.8 + k * 0.33) % 1; if (ph < 0.5) { const gx = (-14 + k * 13) * u + slosh * 0.6, gy = (-2 + (k % 2) * 4) * u, w = Math.sin(ph * Math.PI) * 2.2 * u; g.beginPath(); g.moveTo(gx - w, gy); g.lineTo(gx + w, gy); g.strokeStyle = rgba('#ffffff', 0.7 * Math.sin(ph * Math.PI)); g.lineWidth = 0.35 * u; g.stroke() } }
+    g.restore()
+    g.restore()
+    // Sunlight catching the rim.
+    const [rimX, rimY] = rp(-30 * u, -12 * u)
+    glow(g, rimX, rimY, 9 * u, '#fff3c4', 0.3)
 
-    // Pan body: outer wall, rim, basin with riffles, a pool of water.
-    fillEll(pcx, pcy + 4 * u, 46 * u, 19 * u, '#3e454b', '#141018', tilt)
-    const rimM = fillEll(pcx, pcy, 46 * u, 19 * u, '#6b737a', '#1e1418', tilt)
-    each(rimM, (x, y) => { const ly = localY(x, y) / (19 * u); blendPx(x, y, col('#a8b0b6'), 0.75 * smooth(-0.4, -0.85, ly)) })
-    const basin = ellM(pcx, pcy - 1.2 * u, 40 * u, 15.5 * u, tilt)
-    each(basin, (x, y) => {
-      const ly = localY(x, y) / (15.5 * u)
-      px(x, y, ly < 0.1 ? mix(col('#c2c9cd'), col('#9ea7ad'), smooth(-0.8, 0.1, ly)) : mix(col('#9ea7ad'), col('#7e878d'), smooth(0.1, 0.95, ly)))
-    })
-    lineM(basin, col('#e8edf0'), (x, y) => localY(x, y) < -9 * u)
-    lineM(basin, col('#4a5157'), (x, y) => localY(x, y) > 9 * u)
-    for (const k of [0.84, 0.7]) lineM(ellM(pcx, pcy - 1.2 * u, 40 * u * k, 15.5 * u * k, tilt), col('#7a838a'), (x, y) => localY(x, y) > 2 * u && has(basin, x, y))
-    const pool = ellM(pcx + slosh * cs, pcy + u + slosh * sn, 29 * u, 9.5 * u, tilt)
-    each(pool, (x, y) => { if (has(basin, x, y)) px(x, y, mix(col('#6fd2c8'), col('#2f9f9c'), smooth(-0.9, 0.9, localY(x, y) / (9.5 * u)))) })
-    lineM(pool, col('#bff5ea'), (x, y) => has(basin, x, y) && y < pcy - 2 * u + slosh * sn)
-    for (let k = 0; k < 3; k++) { const [gx, gy] = rp((-14 + k * 13) * u + slosh * 0.6, (-2 + (k % 2) * 4) * u); const ph = (t * 0.8 + k * 0.33) % 1; if (ph < 0.5) seg(gx - Math.sin(ph * Math.PI) * 2 * u, gy, gx + Math.sin(ph * Math.PI) * 2 * u, gy, '#dffff6', 1) }
-
-    // Gravel in the pan.
+    // Gravel in the pan: smooth shaded pebbles.
     const pebble = (x: number, y: number, s: number, seed: number) => {
-      const r = rng(seed); const n = 7 + Math.floor(r() * 3); const P: Pt[] = []
-      for (let k = 0; k < n; k++) { const a = k / n * Math.PI * 2 + r() * 0.5, q = s * (0.75 + r() * 0.3); P.push([x + Math.cos(a) * q * 1.2, y + Math.sin(a) * q * 0.8]) }
-      const M = mask(P)
-      each(M, (xx, yy) => { const l = -(xx - x) * 0.4 - (yy - y); px(xx, yy, col(l > s * 0.35 ? '#b4a88f' : l > 0 ? (dith(xx, yy, 0.5) ? '#9a8e78' : '#8d8270') : l < -s * 0.4 ? '#5e554a' : '#7d7363')) })
-      lineM(M, col('#2a2420'))
+      const r = rng(seed), n = 7, pts: Pt[] = []
+      for (let k = 0; k < n; k++) { const a = k / n * Math.PI * 2 + r() * 0.4, q = s * (0.8 + r() * 0.25); pts.push([x + Math.cos(a) * q * 1.2, y + Math.sin(a) * q * 0.8]) }
+      ellipse(g, x + 0.2 * s, y + s * 0.55, s * 1.2, s * 0.35); g.fillStyle = 'rgba(20,30,34,0.25)'; g.fill()
+      blob(g, pts); g.fillStyle = rad(g, x - s * 0.45, y - s * 0.4, s * 1.6, [[0, '#cfc4ae'], [0.45, '#9a8e78'], [1, '#5e554a']]); g.fill(); g.strokeStyle = '#2a2420'; g.lineWidth = lw * 0.7; g.stroke()
     }
     const jig = (k: number) => (shaking ? Math.sin(sw * 1.3 + k) * 1.2 * u : 0)
     const gravel = v === 'pan' ? [[-26, -4, 3, 1], [-15, 5, 3.4, 2], [16, -6, 3, 3], [24, 3, 3, 4], [31, -3, 2.4, 5], [-32, 2, 2.4, 6], [10, 6, 2.5, 7], [-22, -8, 2, 8], [27, -9, 2, 9]] : [[-26, -2, 3, 1], [24, 2, 3, 4], [-16, 5, 2.5, 2], [30, -5, 2.5, 5]]
     for (const p of gravel) { const [gx, gy] = rp(p[0] * u + jig(p[3]), p[1] * u - Math.abs(jig(p[3] + 2))); pebble(gx, gy, p[2] * u, p[3] * 17) }
 
     if (shaking) {
-      // Droplets and a few stones thrown out in smooth arcs.
       for (let k = 0; k < 8; k++) {
         const ph = (t * 0.8 + k / 8) % 1, dir = k % 2 ? 1 : -1
         const x = cx + dir * (30 + ph * 42) * u, y = cy - (4 + Math.sin(ph * Math.PI) * 36 - ph * ph * 22) * u
         if (k % 3 === 0) pebble(x, y, (1.8 + (k % 2) * 0.8) * u, k * 17 + 3)
-        else { disc(x, y, 0.8 * u * (1 - ph * 0.5), '#bff5ea'); disc(x - 0.25 * u, y - 0.25 * u, 0.3 * u, '#ffffff') }
+        else { const r = 0.9 * u * (1 - ph * 0.4); ellipse(g, x, y, r, r * 1.2); g.fillStyle = rad(g, x - r * 0.3, y - r * 0.3, r * 1.3, [[0, '#ffffff'], [0.4, '#dffff6'], [1, 'rgba(127,227,214,0.6)']]); g.fill() }
       }
-      // Water sheets lifting off whichever rim dips.
       for (const side of [-1, 1]) {
         const lift = Math.max(0, Math.sin(sw) * side)
         if (lift < 0.25) continue
         const [rx, ry] = rp(side * 44 * u, 0)
         for (let i = 0; i < 6; i++) {
           const a = (i / 5 - 0.5) * 1.2, len = (3 + lift * 9) * u
-          brush([[rx, ry], [rx + side * Math.cos(a) * len * 0.8, ry - Math.abs(Math.sin(a + 0.9)) * len]], Math.max(0.5, 0.45 * u * lift), i % 2 ? '#dffff6' : '#9ff0e2', 0.15 * u)
+          g.beginPath(); g.moveTo(rx, ry); g.quadraticCurveTo(rx + side * Math.cos(a) * len * 0.5, ry - len * 0.9, rx + side * Math.cos(a) * len * 0.85, ry - Math.abs(Math.sin(a + 0.9)) * len)
+          g.strokeStyle = rgba(i % 2 ? '#dffff6' : '#9ff0e2', 0.85 * lift); g.lineWidth = 0.5 * u * lift; g.stroke()
         }
       }
     }
 
-    // ---- Nugs and the outcome -----------------------------------------------------------
+    // ---- Nugs and the outcome -----------------------------------------------------------------
     const k = Math.max(2, Math.round(u * 1.4))
     const [nbx, nby] = rp(0, 2 * u)
-    const calm = reducedMotion ? 0 : 1
+    drawGrain()
     if (v === 'result' && out === 'gold') {
       const hop = calm * Math.pow(Math.abs(Math.sin(t * 2.6)), 1.5) * 5 * u
-      const auraC = look === 'silver' ? '#f4f8fb' : look === 'copper' ? '#ffc8a0' : '#ffe9a0'
-      glow(nbx, nby - 8 * k - hop, 17 * k, auraC, 0.7, 1)
-      nugs(nbx, nby - hop, k, calm * Math.sin(t * 2.6) * 0.05, calm * Math.sin(t * 5.2) * 0.03)
-      for (let i = 0; i < 6; i++) { const a = t * 1.2 + i / 6 * Math.PI * 2; sparkle(nbx + Math.cos(a) * 12 * k, nby - 8 * k - hop + Math.sin(a) * 8 * k, ((t * 1.3 + i * 0.37) % 1.2) / 1.2, 1.3) }
+      const aura = look === 'silver' ? '#f4f8fb' : look === 'copper' ? '#ffc8a0' : '#ffe9a0'
+      glow(g, nbx, nby - 8 * k - hop, 18 * k, aura, 0.75)
+      drawNugs(nbx, nby - hop, k, calm * Math.sin(t * 2.6) * 0.05, calm * Math.sin(t * 5.2) * 0.03)
+      for (let i = 0; i < 6; i++) { const a = t * 1.2 + i / 6 * Math.PI * 2; sparkle(g, nbx + Math.cos(a) * 12 * k, nby - 8 * k - hop + Math.sin(a) * 8 * k, ((t * 1.3 + i * 0.37) % 1.2) / 1.2, 2.6 * u) }
       if (!reducedMotion && look === 'golden') {
         const n = Math.round(26 * W / (130 * u))
         for (let i = 0; i < n; i++) {
           const x = hash(i + 1) * (W - 4 * u), spd = (28 + hash(i + 5) * 28) * u
           const y = ((t * spd + hash(i + 9) * H) % (H + 10 * u)) - 5 * u
-          const spin = Math.cos(t * 5 + i), w = Math.max(0.4, Math.abs(spin)) * 1.6 * u
-          fillEll(x, y, w, 1.6 * u, spin > 0 ? '#f2b325' : '#c97a0e', '#8a5208')
-          if (spin > 0.3) disc(x - w * 0.35, y - 0.5 * u, 0.45 * u, '#fff3c4')
+          const spin = Math.cos(t * 5 + i), w = Math.max(0.15, Math.abs(spin)) * 1.6 * u
+          ellipse(g, x, y, w, 1.6 * u); g.fillStyle = spin > 0 ? lin(g, x - w, y - 1.6 * u, x + w, y + 1.6 * u, ['#fff3b0', '#f2b325', '#b8650a']) : '#c97a0e'; g.fill(); g.strokeStyle = 'rgba(90,50,8,0.8)'; g.lineWidth = 0.3 * u; g.stroke()
+          if (spin > 0.6) glow(g, x - w * 0.3, y - 0.5 * u, 1.6 * u, '#fff3c4', 0.5)
         }
       }
     } else if (out === 'fool') {
-      nugs(nbx, nby, k, calm * Math.sin(t * 0.9) * 0.03, 0)
+      drawNugs(nbx, nby, k, calm * Math.sin(t * 0.9) * 0.03, 0)
       // A small rain cloud over Nugs.
-      const ccx = nbx + 9 * k * 0.9 + Math.sin(t * 0.8) * 1.5 * u, ccy = nby - 19 * k
-      for (const b of [[-5, 0.6, 3.6], [0, -1.2, 4.6], [5.2, 0.4, 3.6]]) fillEll(ccx + b[0] * u, ccy + b[1] * u, b[2] * u, b[2] * 0.75 * u, '#9a9aa8', '#4a4a5a')
-      rect(ccx - 7.4 * u, ccy + 0.8 * u, 15 * u, 2.2 * u, '#7a7a8a')
-      for (let i = 0; i < 5; i++) { const ph = (t * 1.6 + i / 5) % 1; seg(ccx - 6 * u + i * 3 * u, ccy + (3.4 + ph * 8) * u, ccx - 6.5 * u + i * 3 * u, ccy + (4.8 + ph * 8) * u, '#9ff0e2', Math.max(1, Math.floor(u * 0.4))) }
-    } else if (shaking) {
-      nugs(nbx, nby - Math.abs(Math.sin(sw)) * 1.2 * u, k, tilt * 1.6 + Math.sin(sw * 0.5) * 0.04, Math.sin(sw * 2) * 0.03)
+      const ccx = nbx + 10 * u + Math.sin(t * 0.8) * 1.5 * u, ccy = nby - 19 * k
+      g.beginPath(); for (const [dx, dy, r] of [[-5, 0.6, 3.6], [0, -1.2, 4.6], [5.2, 0.4, 3.6]]) { g.moveTo(ccx + dx * u + r * u, ccy + dy * u); g.ellipse(ccx + dx * u, ccy + dy * u, r * u, r * 0.75 * u, 0, 0, Math.PI * 2) }
+      g.fillStyle = lin(g, 0, ccy - 5 * u, 0, ccy + 3 * u, ['#c0c0cc', '#9a9aa8', '#7a7a8a']); g.fill()
+      g.strokeStyle = 'rgba(140,220,210,0.85)'; g.lineWidth = 0.35 * u
+      for (let i = 0; i < 6; i++) { const ph = (t * 1.6 + i / 6) % 1, x = ccx - 6 * u + i * 2.4 * u, y = ccy + (3 + ph * 9) * u; g.globalAlpha = 1 - ph; g.beginPath(); g.moveTo(x, y); g.lineTo(x - 0.4 * u, y + 1.4 * u); g.stroke() }
+      g.globalAlpha = 1
     } else {
-      nugs(nbx, nby, k, calm * Math.sin(t * 1.4) * 0.04, calm * Math.sin(t * 2.8) * 0.02)
-    }
-    ctx.putImageData(img, 0, 0)
-
-    /**
-     * Draws Nugs (the 16×16 sprite in nugs.ts) with its bottom center at (bx, by), each sprite
-     * pixel k×k buffer pixels, rocked by `rot` radians and squashed by `squash` (a wobble).
-     */
-    function nugs(bx: number, by: number, k: number, rot: number, squash: number) {
-      const sx = k * (1 + squash), sy = k * (1 - squash), cs2 = Math.cos(rot), sn2 = Math.sin(rot)
-      const R = 17 * k
-      for (let j = Math.floor(-R); j <= 2; j++) for (let i = Math.floor(-R * 0.7); i <= R * 0.7; i++) {
-        // Inverse-rotate around the bottom center, then sample the sprite (nearest pixel).
-        const lx = (i * cs2 + j * sn2) / sx + 8, ly = (-i * sn2 + j * cs2) / sy + 16
-        const gx = Math.floor(lx), gy = Math.floor(ly)
-        if (gx < 0 || gy < 0 || gx > 15 || gy > 15) continue
-        const ch = NUGS[look].sprite[gy][gx]
-        if (ch !== '.') px(bx + i, by + j, col(NUGS[look].palette[ch]))
-      }
+      drawNugs(nbx, nby - (shaking ? Math.abs(Math.sin(sw)) * 1.2 * u : 0), k, shaking ? tilt * 1.6 + Math.sin(sw * 0.5) * 0.04 : calm * Math.sin(t * 1.4) * 0.04, shaking ? Math.sin(sw * 2) * 0.03 : calm * Math.sin(t * 2.8) * 0.02)
     }
   }
 
