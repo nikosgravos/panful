@@ -1,77 +1,79 @@
 {
-  "prompt": "Name a film",
-  "poolId": "film",
+  "prompt": "Name a painter",
+  "poolId": "painter",
   "difficulty": "hard",
   "filters": [
     {
-      "label": "Format",
+      "label": "Birthplace",
       "sides": {
-        "pass": "Live action",
-        "fail": "Animated"
+        "pass": "Born in Europe",
+        "fail": "Born outside Europe"
       },
-      "text": "…is live action",
+      "text": "…was born in Europe",
       "test": {
-        "tag": "animated",
-        "op": "==",
-        "value": false
-      },
-      "receipt": "{answer} is animated."
-    },
-    {
-      "label": "Origin",
-      "sides": {
-        "pass": "Made in the US (co-productions count)",
-        "fail": "Not made in the US"
-      },
-      "text": "…was made in the US",
-      "test": {
-        "tag": "countries",
+        "tag": "continents",
         "op": "includes",
-        "value": "us"
+        "value": "europe"
       },
-      "receipt": "{answer} wasn't made in the US."
+      "receipt": "{answer} wasn't born in Europe."
     },
     {
-      "label": "Release",
+      "label": "Era",
       "sides": {
-        "pass": "Came out before 1975",
-        "fail": "Came out in 1975 or later"
+        "pass": "Died before 1900",
+        "fail": "Died in 1900 or later, or still alive"
       },
-      "text": "…came out before 1975",
+      "text": "…died before 1900",
       "test": {
-        "tag": "year",
+        "tag": "deathYear",
         "op": "<",
-        "value": 1975
+        "value": 1900
       },
-      "receipt": "{answer} came out in {year}."
+      "ifMissing": "fails",
+      "receipt": "{answer} died in {deathYear}.",
+      "missingReceipt": "{answer} is still alive (or their death year is unknown)."
     },
     {
-      "label": "Oscars",
+      "label": "Lifespan",
       "sides": {
-        "pass": "Won at least one Oscar",
-        "fail": "Never won an Oscar"
+        "pass": "Lived under 50 years (death year minus birth year)",
+        "fail": "Lived 50 years or more"
       },
-      "text": "…won at least one Academy Award",
+      "text": "…lived under 50 years (death year minus birth year)",
       "test": {
-        "tag": "oscars",
-        "op": ">=",
-        "value": 1
+        "tag": "ageAtDeath",
+        "op": "<",
+        "value": 50
       },
-      "receipt": "{answer} won no Academy Awards."
+      "receipt": "{answer} lived {birthYear}–{deathYear}."
     },
     {
-      "label": "Title",
+      "label": "Born",
       "sides": {
-        "pass": "One-word title",
-        "fail": "Title of two or more words"
+        "pass": "Born after 1600",
+        "fail": "Born in 1600 or earlier"
       },
-      "text": "…has a one-word title",
+      "text": "…was born after 1600",
       "test": {
-        "tag": "words",
+        "tag": "birthYear",
+        "op": ">",
+        "value": 1600
+      },
+      "receipt": "{answer} was born in {birthYear}."
+    },
+    {
+      "label": "Country",
+      "sides": {
+        "pass": "Born in France",
+        "fail": "Born outside France"
+      },
+      "text": "…was born in France",
+      "test": {
+        "tag": "bornIn",
         "op": "==",
-        "value": 1
+        "value": "fr"
       },
-      "receipt": "“{answer}” is {words} words long."
+      "receipt": "{answer} wasn't born in France."
     }
   ]
 }

@@ -56,7 +56,7 @@ for (const id of ids) {
   const ref = (from, P, refId) => refFacts[from]?.[P]?.get(refId) ?? []
   const mapped = config.map({ id, label, aliases, links: links.get(id), f, ref, ctx })
   if (!mapped) continue
-  answers.push({ id, name: mapped.name ?? label, aliases: mapped.aliases ?? aliases, pop: links.get(id), tags: mapped.tags, disambig: mapped.disambig })
+  answers.push({ id, name: mapped.name ?? label, aliases: mapped.aliases ?? aliases, pop: links.get(id), popScale: mapped.popScale ?? 1, tags: mapped.tags, disambig: mapped.disambig })
 }
 
 // Verified fixes and additions.
@@ -94,7 +94,9 @@ answers.push(...(overrides.add ?? []).map((a) => ({ aliases: [], ...a })))
   for (const a of wikidata) {
     const v = views.get(a.id)
     const lasting = Math.exp(c + k * Math.log(a.pop))
-    a.pop = Math.round(Math.cbrt(v > 0 ? Math.sqrt(v * lasting) : lasting / 2) * 10) / 10
+    // popScale (from the pool config) damps answers whose pageviews overstate how often players
+    // would type them, e.g. national anthems for "Name a song".
+    a.pop = Math.round(Math.cbrt(v > 0 ? Math.sqrt(v * lasting) : lasting / 2) * (a.popScale ?? 1) * 10) / 10
   }
   console.log(`  familiarity: QRank yearly views (for ${known.length} of ${wikidata.length} answers) blended with sitelinks`)
 }

@@ -10,14 +10,18 @@ export const PUZZLES_DIR = join(ROOT, 'src', 'content', 'puzzles')
 export const POOLS_DIR = join(ROOT, 'src', 'content', 'pools')
 export const DRAFTS_DIR = join(ROOT, 'drafts')
 
-/** Local calendar date, YYYY-MM-DD (the app unlocks puzzles by the player's local date). */
+/**
+ * Today's pan date, YYYY-MM-DD: the calendar date in New York. Pans change at midnight New York
+ * time for every player (see src/content/panTime.ts), so the queue counts New York days too.
+ */
 export function localDate(d = new Date()) {
-  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
+  return new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York', year: 'numeric', month: '2-digit', day: '2-digit' }).format(d)
 }
 
+/** A calendar date `n` days after `date` (plain calendar arithmetic, no time zones). */
 export function addDays(date, n) {
   const [y, m, d] = date.split('-').map(Number)
-  return localDate(new Date(y, m - 1, d + n))
+  return new Date(Date.UTC(y, m - 1, d + n)).toISOString().slice(0, 10)
 }
 
 /** Scheduled puzzles, oldest first: { date, number, file, puzzle }. */

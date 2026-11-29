@@ -1,4 +1,5 @@
 import { createPuzzleContext, makeAnswer, validatePuzzle, type Answer, type Difficulty, type Filter, type Puzzle, type PuzzleContext, type Tags } from '../engine'
+import { panDate } from './panTime'
 
 // Content layout (Stage 1: everything lives in the repo):
 //   pools/<id>.json          answer pools, built from Wikidata by scripts/pools/build.mjs
@@ -36,15 +37,11 @@ export const PUZZLES: readonly Puzzle[] = Object.entries(puzzleFiles)
   .sort((a, b) => a.date.localeCompare(b.date))
   .map(({ date, file }, i) => ({ ...file, id: `pan-${date}`, number: i + 1, date }))
 
-/** The local calendar date, YYYY-MM-DD. Everyone plays the puzzle for their own local day. */
-export function localDate(ms: number): string {
-  const d = new Date(ms)
-  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
-}
+export { PAN_TIME_ZONE, nextPanAt, panDate } from './panTime'
 
-/** Puzzles that can be played on this date: today's and every earlier one, newest first. */
+/** Puzzles that can be played at `ms`: today's (by New York's date) and every earlier one, newest first. */
 export function playablePuzzles(ms: number): Puzzle[] {
-  const today = localDate(ms)
+  const today = panDate(ms)
   return PUZZLES.filter((p) => p.date! <= today).reverse()
 }
 

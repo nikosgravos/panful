@@ -73,7 +73,7 @@ export interface Puzzle {
   prompt: string
   poolId: string
   filters: readonly Filter[]
-  /** The day it's played (YYYY-MM-DD, local time). */
+  /** The day it's played (YYYY-MM-DD, New York's date: pans change at midnight New York time). */
   date?: string
   /**
    * Mock share of players who pick each answer (answer id → share). Stands in for real player

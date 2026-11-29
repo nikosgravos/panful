@@ -1,5 +1,5 @@
 // The puzzle queue. Puzzles live in src/content/puzzles/YYYY-MM-DD.json and unlock on that day
-// (the player's local date); future ones stay hidden.
+// (New York's date: pans change at midnight New York time for everyone); future ones stay hidden.
 //
 //   npm run puzzle:list                       the schedule: live, unlocked, queued
 //   npm run puzzle:add drafts/a.json [b.json…] queue drafts on the next free days, in order

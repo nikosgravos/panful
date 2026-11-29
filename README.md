@@ -84,7 +84,7 @@ Puzzles are queued ahead of time and unlock by themselves. A puzzle you add toda
    Queued "Name a musical" for 2026-11-30
    Queued "Name a US president" for 2026-12-01
    ```
-4. Say "commit and push". The site deploys, and each puzzle unlocks at midnight on its day in the player's own timezone. No redeploy is needed.
+4. Say "commit and push". The site deploys, and each puzzle unlocks at midnight New York time on its day, at the same moment for every player worldwide. No redeploy is needed.
 
 With a theme whose pool already exists (TV, films, cities, painters, or any pool you've built), this takes a few minutes per puzzle. A new theme adds one pool build (see [How to: build a new answer pool](#how-to-build-a-new-answer-pool)).
 
@@ -214,7 +214,7 @@ Queued through 2026-12-01 (2 days ahead).
 ```
 
 How it works:
-- Each puzzle is a file named by its date: `src/content/puzzles/2026-11-30.json`. The app plays the newest puzzle dated on or before the player's local date. Future files ship with the site but stay locked.
+- Each puzzle is a file named by its date: `src/content/puzzles/2026-11-30.json`. The app plays the newest puzzle dated on or before today's date in New York: pans change at midnight New York time (`src/content/panTime.ts`), for everyone at once, and the result screen counts down to it. The queue scripts count New York days too. Future files ship with the site but stay locked.
 - Puzzles are numbered by date (the earliest is Pan #1). **Previous pans** on the title screen lists every unlocked puzzle; results are remembered in the browser.
 - `puzzle:add` checks every draft first (shape, pool exists, tags exist) and queues none if any has a problem. Then it writes the dated files and moves each draft to `drafts/queued/<date>-<name>.json`.
 - `--date` picks a specific future day for one draft. It refuses past dates and today (released puzzles keep their numbers) and days that already have a puzzle.
@@ -395,6 +395,7 @@ The targets live in `DIFFICULTY` in `src/engine/audit.ts` (and the strike-gold r
 | `film` | 35,154 | `animated`, `documentary`, `sequel`, `basedOn`, `blackAndWhite` (booleans); `countries` (list); `year`, `minutes`, `oscars` |
 | `city` | 4,023 | `country` (ISO code); `continents` (list); `capital` (boolean); `population`, `lat`, `elevation` (metres), `founded` |
 | `game` | 13,287 | `nintendo` (made, or published as a Nintendo-only game, by Nintendo), `series`, `multiplayer` (booleans); `countries` (list); `platforms` (list: `nintendo`, `playstation`, `xbox`, `pc`, `mobile`, `arcade`; includes later ports, so noisy); `year` |
+| `song` | 19,205 | `english` (sung in English), `band` (original performer is a band or group; covers don't count), `female` (one solo singer, a woman) (booleans); `countries` (list); `year`. Anthems and folk songs are damped in the pick model |
 | `painter` | 15,617 | `bornIn` (ISO code); `continents` (list); `female` (boolean); `movements` (list of Wikidata ids); `birthYear`, `deathYear`, `ageAtDeath` |
 
 Every pool also has `letters` and `words`, worked out from the name. Each pool file's `rules` field says exactly how its tags are counted (for example, `tv`'s `lastYear` is absent while a show is still running). Country codes are lowercase ISO 3166 (`us`, `gb`, `fr`); continents are `africa`, `asia`, `europe`, `north-america`, `south-america` and `oceania`.
