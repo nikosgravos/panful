@@ -1,6 +1,7 @@
 import { useState } from 'react'
-import { FILTER_GOLD, type GameState, type PuzzleContext } from '../engine'
-import { AnswerBar } from '../ui/AnswerBar'
+import { FILTER_GOLD, pacedPay, type GameState, type PuzzleContext } from '../engine'
+import { AnswerBar, PayClock } from '../ui/AnswerBar'
+import { useStopwatch } from '../ui/hooks'
 import { Hud } from '../ui/Hud'
 import { FONT, label, walnut } from '../ui/pixel'
 import { NextFilter } from '../ui/Track'
@@ -10,7 +11,8 @@ import { dateMs, formatPanDate } from '../ui/format'
 export interface PanProps {
   ctx: PuzzleContext
   game: GameState
-  onCommit: (answerId: string) => void
+  /** `elapsedMs`: time taken to answer, for the pay clock. */
+  onCommit: (answerId: string, elapsedMs: number) => void
 }
 
 /**
@@ -22,6 +24,7 @@ export function Pan({ ctx, game, onCommit }: PanProps) {
   const [value, setValue] = useState('')
   const [note, setNote] = useState<{ text: string; error: boolean } | null>(null)
   const noun = answerNoun(puzzle.prompt)
+  const clock = useStopwatch()
 
   const submit = () => {
     const t = readTyped(ctx, value)
@@ -31,7 +34,7 @@ export function Pan({ ctx, game, onCommit }: PanProps) {
       setValue(t.answer.name)
       return setNote({ text: `Did you mean ${t.answer.name}? Drop it in to confirm.`, error: false })
     }
-    onCommit(t.answer.id)
+    onCommit(t.answer.id, clock.read())
   }
 
   return (
@@ -46,18 +49,18 @@ export function Pan({ ctx, game, onCommit }: PanProps) {
             {puzzle.prompt}
           </h1>
         </section>
-        <NextFilter puzzle={puzzle} index={0} pay={FILTER_GOLD[0]} caption />
+        <NextFilter puzzle={puzzle} index={0} pay={pacedPay(FILTER_GOLD[0], clock.elapsed)} caption />
       </div>
 
       <div className="layout-gap" />
 
       <div className="layout-col layout-bottom">
         <section className="dock" aria-label="Your answer" style={{ ...walnut(), display: 'flex', flexDirection: 'column', gap: 8, padding: 12 }}>
+          <PayClock elapsed={clock.elapsed} />
           <label htmlFor="answer" style={label('#ffd34d', 12)}>
             Your answer: {noun.a}
           </label>
           <AnswerBar
-            seconds={null}
             value={value}
             onChange={(v) => {
               setValue(v)

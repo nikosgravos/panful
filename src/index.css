@@ -45,7 +45,7 @@ input:focus-visible {
    Game layout (see App.tsx). The pixel scene always covers the whole window.
 
    Phone (default): one column. The top slot is a slim bar at the top (progress,
-   gold, the last filter), the bottom slot a compact dock (next hint, timer,
+   gold, the last filter), the bottom slot a compact dock (next filter, pay clock,
    input, Keep), and the pan and scene stay visible in between.
    Wide screens: both slots stack in one column on the right (see below).
    --------------------------------------------------------------------------- */
@@ -278,20 +278,10 @@ input:focus-visible {
   animation: gold-pop 1400ms ease-out 250ms both;
 }
 
-/* The last five seconds pulse. */
-@keyframes urgent {
-  50% { transform: scale(1.08); }
-}
-
-.timer.urgent {
-  animation: urgent 1s ease-in-out infinite;
-}
-
 @media (prefers-reduced-motion: reduce) {
   .layout-col,
   .nugget,
   .nugs-badge,
-  .timer.urgent,
   .stamp {
     animation: none;
   }

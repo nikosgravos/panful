@@ -44,8 +44,9 @@ export function Result({ ctx, game, isToday, onBack }: ResultProps) {
   const rows: { what: string; gold: number | null; muted?: boolean }[] = []
   for (const e of game.log) {
     const f = (k: number) => `${k + 1} · ${puzzle.filters[k].label}`
-    if (e.type === 'reveal' && e.survived) rows.push({ what: f(e.filterIndex), gold: e.gold })
-    else if (e.type === 'salvage') rows.push(e.ok ? { what: `${f(e.filterIndex)} · rescued, half`, gold: e.gold } : { what: `${f(e.filterIndex)} · missed`, gold: null })
+    const slow = (pace: number) => (pace < 1 ? ` · ${Math.round(pace * 100)}% (time)` : '')
+    if (e.type === 'reveal' && e.survived) rows.push({ what: f(e.filterIndex) + slow(e.pace), gold: e.gold })
+    else if (e.type === 'salvage') rows.push(e.ok ? { what: `${f(e.filterIndex)} · rescued, half${slow(e.pace)}`, gold: e.gold } : { what: `${f(e.filterIndex)} · missed`, gold: null })
     else if (e.type === 'claim') rows.push({ what: e.jumped ? 'Claim Jumper · stole half' : 'Claim Jumper · dodged', gold: e.gold })
     else if (e.type === 'walk') rows.push({ what: 'Claim Jumper · walked away', gold: 0, muted: true })
   }

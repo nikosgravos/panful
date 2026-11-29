@@ -1,4 +1,4 @@
-import { useSyncExternalStore } from 'react'
+import { useState, useSyncExternalStore } from 'react'
 
 // Small external-store hooks, so components never read the clock or window during render.
 
@@ -56,6 +56,17 @@ function subscribeClock(onTick: () => void) {
 /** Current time in ms, updated once a second while any component is listening. */
 export function useNow(): number {
   return useSyncExternalStore(subscribeClock, () => now, () => now)
+}
+
+/**
+ * A stopwatch started when the component mounts (each answer step remounts its controls), for
+ * the pay clock: `elapsed` for display, updated once a second, and `read()` for the exact time
+ * when the player submits.
+ */
+export function useStopwatch(): { elapsed: number; read: () => number } {
+  const [start] = useState(() => Date.now())
+  const current = useNow()
+  return { elapsed: Math.max(0, current - start), read: () => Date.now() - start }
 }
 
 /** Mouse or trackpad: safe to autofocus inputs without popping up a touch keyboard. */

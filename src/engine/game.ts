@@ -12,8 +12,10 @@ import type { Answer, Filter, GameEnd, GameEvent, GameState } from './types'
 // Every filter's cutoff is shown before it's revealed, as two halves (see Filter.sides); the
 // player just doesn't know which half stays in. Scoring: deeper filters pay more, whether you
 // kept your answer or switched it (switching is free). A miss can be rescued with an answer from
-// the half that stayed in, for half that filter's pay. Dodging the Claim Jumper pays a big bonus;
-// getting jumped costs half your gold; walking away keeps what you have.
+// the half that stayed in, for half that filter's pay. Every answer is on a pay clock (PACE): full
+// pay for the first seconds, sliding to half after a minute, never ending the pan. Dodging the
+// Claim Jumper (no clock) pays a big bonus; getting jumped costs half your gold; walking away keeps
+// what you have.
 
 /** What each filter pays, in order. Later filters are harder, so they're worth more. */
 export const FILTER_GOLD: readonly number[] = Array.from({ length: FILTER_COUNT }, (_, k) => (k + 1) * 100)
@@ -24,10 +26,30 @@ export const CLAIM_GOLD = 1000
 /** The most gold a pan can earn: every filter at full pay and the claim held. */
 export const MAX_GOLD = FILTER_GOLD.reduce((s, g) => s + g, 0) + CLAIM_GOLD
 
-/** What filter `k` pays: full, or half when a miss was rescued. */
+/** What filter `k` pays: full, or half when a miss was rescued (before the pay clock). */
 export function filterPay(k: number, rescued = false): number {
   const full = FILTER_GOLD[k] ?? 0
   return rescued ? full / 2 : full
+}
+
+/**
+ * The pay clock. Every answer (the first one, each keep-or-switch, each rescue) pays in full for
+ * the first `graceMs`, then slides steadily down to `floor` of its pay at `floorMs`, and stays
+ * there: taking your time never ends the pan, it only earns less. The Claim Jumper has no clock.
+ */
+export const PACE = { graceMs: 10_000, floorMs: 60_000, floor: 0.5 } as const
+
+/** The share of pay an answer earns after `elapsedMs` of thinking: 1 down to PACE.floor. */
+export function paceFactor(elapsedMs: number): number {
+  const { graceMs, floorMs, floor } = PACE
+  if (!(elapsedMs > graceMs)) return 1
+  if (elapsedMs >= floorMs) return floor
+  return 1 - ((1 - floor) * (elapsedMs - graceMs)) / (floorMs - graceMs)
+}
+
+/** `base` gold after `elapsedMs` on the pay clock, rounded to the nearest 5. */
+export function pacedPay(base: number, elapsedMs: number): number {
+  return Math.round((base * paceFactor(elapsedMs)) / 5) * 5
 }
 
 export type MoveError = 'wrong-phase' | 'unknown-answer' | 'nothing-revealed' | 'same-answer' | 'does-not-fit'
@@ -85,17 +107,22 @@ export function commitAnswer(state: GameState, ctx: PuzzleContext, answerId: str
   return { ...state, status: 'panning', answerId }
 }
 
-/** Reveals the next filter. A pass earns gold; a miss opens the salvage. */
-export function revealNext(state: GameState, ctx: PuzzleContext): GameState {
+/**
+ * Reveals the next filter. A pass earns gold; a miss opens the rescue. `elapsedMs` is how long the
+ * player took over the answer for this filter (the first answer, or keeping or switching), which
+ * sets the pay on the pay clock (see PACE).
+ */
+export function revealNext(state: GameState, ctx: PuzzleContext, elapsedMs = 0): GameState {
   if (state.status !== 'panning' || state.answerId === null || state.revealed >= FILTER_COUNT) {
     throw new GameRuleError('wrong-phase', 'There is no filter left to reveal')
   }
   const k = state.revealed
   const survived = fitsFilter(ctx, state.answerId, k)
   const revealed = k + 1
+  const pace = paceFactor(elapsedMs)
   return push(
     state,
-    { type: 'reveal', filterIndex: k, answerId: state.answerId, survived, gold: survived ? nextPay(state) : 0 },
+    { type: 'reveal', filterIndex: k, answerId: state.answerId, survived, pace, gold: survived ? pacedPay(nextPay(state), elapsedMs) : 0 },
     { revealed, status: !survived ? 'salvage' : revealed === FILTER_COUNT ? 'claim' : 'panning' },
   )
 }
@@ -148,18 +175,19 @@ export function repanOptions(state: GameState, ctx: PuzzleContext): Answer[] {
  * The rescue, open after every miss: a pool answer from the half that stayed in (one that fits
  * every filter revealed so far) stays in, and the missed filter pays half. A pool answer that
  * doesn't fit ends the pan. Throws (without using the try) for the wrong phase, an unknown answer,
- * or the same answer.
+ * or the same answer. `elapsedMs` (time taken to name the rescue) sets the pay on the pay clock.
  */
-export function salvage(state: GameState, ctx: PuzzleContext, answerId: string): GameState {
+export function salvage(state: GameState, ctx: PuzzleContext, answerId: string, elapsedMs = 0): GameState {
   if (state.status !== 'salvage' || state.answerId === null) fail('wrong-phase')
   const check = checkSwitch(state, ctx, answerId)
   if (!check.ok && check.reason !== 'does-not-fit') fail(check.reason)
   const from = state.answerId!
   const filterIndex = state.revealed - 1
-  if (!check.ok) return push(state, { type: 'salvage', filterIndex, from, to: answerId, ok: false, gold: 0 }, { status: 'done', end: 'busted' })
+  const pace = paceFactor(elapsedMs)
+  if (!check.ok) return push(state, { type: 'salvage', filterIndex, from, to: answerId, ok: false, pace, gold: 0 }, { status: 'done', end: 'busted' })
   return push(
     state,
-    { type: 'salvage', filterIndex, from, to: answerId, ok: true, gold: filterPay(filterIndex, true) },
+    { type: 'salvage', filterIndex, from, to: answerId, ok: true, pace, gold: pacedPay(filterPay(filterIndex, true), elapsedMs) },
     { answerId, status: state.revealed === FILTER_COUNT ? 'claim' : 'panning' },
   )
 }
@@ -167,7 +195,7 @@ export function salvage(state: GameState, ctx: PuzzleContext, answerId: string):
 /** After a miss, leave instead of naming a rescue: the pan ends and the gold so far is kept. */
 export function giveUp(state: GameState): GameState {
   if (state.status !== 'salvage' || state.answerId === null) fail('wrong-phase')
-  return push(state, { type: 'salvage', filterIndex: state.revealed - 1, from: state.answerId!, to: null, ok: false, gold: 0 }, { status: 'done', end: 'busted' })
+  return push(state, { type: 'salvage', filterIndex: state.revealed - 1, from: state.answerId!, to: null, ok: false, pace: 1, gold: 0 }, { status: 'done', end: 'busted' })
 }
 
 /** At the Claim Jumper, walk away instead of challenging him: the pan ends with the gold so far. */

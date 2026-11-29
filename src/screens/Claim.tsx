@@ -101,8 +101,7 @@ export function Claim({ ctx, game, onStake, onWalk, onFinish }: ClaimProps) {
                 …or switch to another {noun.bare} first (free)
               </label>
               <AnswerBar
-                seconds={null}
-                value={value}
+                    value={value}
                 onChange={(v) => {
                   setValue(v)
                   setNote(null)

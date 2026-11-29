@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { CLAIM_GOLD, FILTER_COUNT, FILTER_GOLD, TIER_GOLD, TIER_NAME, formatGold, MAX_GOLD, type Puzzle } from '../engine'
+import { CLAIM_GOLD, FILTER_COUNT, FILTER_GOLD, formatGold, MAX_GOLD, PACE, TIER_GOLD, TIER_NAME, type Puzzle } from '../engine'
 import { dateMs, formatPanDate } from '../ui/format'
 import { FONT, darkButton, drop, goldButton, label, parchment, ring, shadow, walnut } from '../ui/pixel'
 import { TIER_COLOR } from '../ui/tiers'
@@ -22,6 +22,7 @@ const RULES: { title: string; text: string }[] = [
   { title: 'Answer', text: "Type one answer to today's theme." },
   { title: `${FILTER_COUNT} filters`, text: `Each one splits the answers in two, and you see both halves first (say, "3 seasons or fewer" or "more than 3"). One half stays in the pan. If your answer is on it, you earn gold: ${FILTER_GOLD[0]} for the first filter, up to ${FILTER_GOLD[FILTER_GOLD.length - 1]} for the last.` },
   { title: 'Keep or switch', text: 'Before each filter, keep your answer or switch to another that fits every filter so far. Same pay either way.' },
+  { title: 'Pay clock', text: `Every answer pays in full for the first ${PACE.graceMs / 1000} seconds, then the pay slides to half at one minute. It never ends your pan. The Claim Jumper has no clock.` },
   { title: 'A miss', text: "Name an answer from the half that stayed in for half pay, or leave with your gold. If your rescue doesn't fit, the pan ends (you keep your gold)." },
   { title: 'Claim Jumper', text: `At the end he grabs the most popular answer that fits all five. Challenge him (switching is free): if he grabs yours, he steals half your gold; if not, +${formatGold(CLAIM_GOLD)}. Or walk away with what you have.` },
 ]

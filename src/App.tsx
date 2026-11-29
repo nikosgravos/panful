@@ -31,11 +31,12 @@ type Action =
   | { type: 'archive' }
   | { type: 'choose'; puzzle: Puzzle }
   | { type: 'start' }
-  | { type: 'commit'; answerId: string }
+  // `ms` = time the player took over the answer, for the pay clock.
+  | { type: 'commit'; answerId: string; ms: number }
   // `at` = log length when the move was made, so a double click or a late timer can't act twice.
-  | { type: 'hold'; at: number }
-  | { type: 'repan'; at: number; answerId: string }
-  | { type: 'salvage'; at: number; answerId: string }
+  | { type: 'hold'; at: number; ms: number }
+  | { type: 'repan'; at: number; answerId: string; ms: number }
+  | { type: 'salvage'; at: number; answerId: string; ms: number }
   | { type: 'give-up'; at: number }
   | { type: 'to-claim' }
   | { type: 'stake'; answerId: string }
@@ -72,13 +73,13 @@ function reducer(state: AppState, action: Action): AppState {
         return screen === 'title' ? { ...state, screen: 'pan', game: startGame(ctx) } : state
       case 'commit':
         // Dropping it in locks the answer and shakes the first filter.
-        return screen === 'pan' ? { ...state, screen: 'shake', game: revealNext(commitAnswer(game, ctx, action.answerId), ctx) } : state
+        return screen === 'pan' ? { ...state, screen: 'shake', game: revealNext(commitAnswer(game, ctx, action.answerId), ctx, action.ms) } : state
       case 'hold':
-        return screen === 'shake' && fresh ? { ...state, game: revealNext(game, ctx) } : state
+        return screen === 'shake' && fresh ? { ...state, game: revealNext(game, ctx, action.ms) } : state
       case 'repan':
-        return screen === 'shake' && fresh ? { ...state, game: revealNext(repan(game, ctx, action.answerId), ctx) } : state
+        return screen === 'shake' && fresh ? { ...state, game: revealNext(repan(game, ctx, action.answerId), ctx, action.ms) } : state
       case 'salvage':
-        return screen === 'shake' && fresh ? { ...state, game: salvage(game, ctx, action.answerId) } : state
+        return screen === 'shake' && fresh ? { ...state, game: salvage(game, ctx, action.answerId, action.ms) } : state
       case 'give-up':
         return screen === 'shake' && fresh ? { ...state, game: giveUp(game) } : state
       case 'to-claim':
@@ -140,15 +141,15 @@ export default function App() {
           />
         )}
         {screen === 'archive' && <Archive onChoose={(p) => dispatch({ type: 'choose', puzzle: p })} onBack={() => dispatch({ type: 'choose', puzzle })} />}
-        {ctx && screen === 'pan' && <Pan ctx={ctx} game={game} onCommit={(answerId) => dispatch({ type: 'commit', answerId })} />}
+        {ctx && screen === 'pan' && <Pan ctx={ctx} game={game} onCommit={(answerId, ms) => dispatch({ type: 'commit', answerId, ms })} />}
         {ctx && screen === 'shake' && (
           <Shake
             key={game.revealed}
             ctx={ctx}
             game={game}
-            onHold={() => dispatch({ type: 'hold', at })}
-            onRepan={(answerId) => dispatch({ type: 'repan', at, answerId })}
-            onSalvage={(answerId) => dispatch({ type: 'salvage', at, answerId })}
+            onHold={(ms) => dispatch({ type: 'hold', at, ms })}
+            onRepan={(answerId, ms) => dispatch({ type: 'repan', at, answerId, ms })}
+            onSalvage={(answerId, ms) => dispatch({ type: 'salvage', at, answerId, ms })}
             onGiveUp={() => dispatch({ type: 'give-up', at })}
             onClaim={() => dispatch({ type: 'to-claim' })}
             onFinish={() => dispatch({ type: 'finish' })}

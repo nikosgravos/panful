@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
-import { CLAIM_GOLD, TIER_NAME, checkRepan, filterPay, formatGold, nextPay, poolFunnel, receiptFor, summarize, type GameState, type PuzzleContext } from '../engine'
-import { AnswerBar } from '../ui/AnswerBar'
+import { CLAIM_GOLD, TIER_NAME, checkRepan, filterPay, formatGold, nextPay, pacedPay, poolFunnel, receiptFor, summarize, type GameState, type PuzzleContext } from '../engine'
+import { AnswerBar, PayClock } from '../ui/AnswerBar'
+import { useStopwatch } from '../ui/hooks'
 import { Hud } from '../ui/Hud'
 import { FONT, buttonReset, darkButton, goldButton, label, parchment, walnut } from '../ui/pixel'
 import { TIER_COLOR } from '../ui/tiers'
@@ -10,9 +11,10 @@ import { answerNoun, notInPool, readTyped, whyNot } from '../ui/typed'
 export interface ShakeProps {
   ctx: PuzzleContext
   game: GameState
-  onHold: () => void
-  onRepan: (answerId: string) => void
-  onSalvage: (answerId: string) => void
+  /** Moves carry `elapsedMs`, the time taken over the answer, for the pay clock. */
+  onHold: (elapsedMs: number) => void
+  onRepan: (answerId: string, elapsedMs: number) => void
+  onSalvage: (answerId: string, elapsedMs: number) => void
   onGiveUp: () => void
   onClaim: () => void
   onFinish: () => void
@@ -131,11 +133,12 @@ function BustedLine({ ctx, game }: { ctx: PuzzleContext; game: GameState }) {
 }
 
 /** Before a filter: its two sides are on screen; keep the answer or switch it, for the same pay. */
-function NextMove({ ctx, game, name, onHold, onRepan }: { ctx: PuzzleContext; game: GameState; name: string; onHold: () => void; onRepan: (answerId: string) => void }) {
+function NextMove({ ctx, game, name, onHold, onRepan }: { ctx: PuzzleContext; game: GameState; name: string; onHold: (elapsedMs: number) => void; onRepan: (answerId: string, elapsedMs: number) => void }) {
   const [value, setValue] = useState('')
   const [note, setNote] = useState<Note>(null)
+  const clock = useStopwatch()
   const n = game.revealed
-  const pay = nextPay(game)
+  const pay = pacedPay(nextPay(game), clock.elapsed)
   const noun = answerNoun(ctx.puzzle.prompt)
 
   const submit = () => {
@@ -147,7 +150,7 @@ function NextMove({ ctx, game, name, onHold, onRepan }: { ctx: PuzzleContext; ga
       return setNote({ text: `Did you mean ${t.answer.name}? Press Switch to confirm.`, error: false })
     }
     const check = checkRepan(game, ctx, t.answer.id)
-    if (check.ok) return onRepan(t.answer.id)
+    if (check.ok) return onRepan(t.answer.id, clock.read())
     if (check.reason === 'same-answer') return setNote({ text: `${t.answer.name} is already your answer. Press Keep.`, error: true })
     setNote({ text: whyNot(ctx, t.answer, n), error: true })
   }
@@ -155,15 +158,15 @@ function NextMove({ ctx, game, name, onHold, onRepan }: { ctx: PuzzleContext; ga
   return (
     <>
       <NextFilter puzzle={ctx.puzzle} index={n} pay={pay} />
+      <PayClock elapsed={clock.elapsed} />
       <span style={{ ...label('#e8d3a8', 11), marginBottom: -4 }}>Is {name} on the side that stays in?</span>
-      <button type="button" onClick={onHold} style={{ ...goldButton, height: 46 }}>
+      <button type="button" onClick={() => onHold(clock.read())} style={{ ...goldButton, height: 46 }}>
         Keep {name} · +{formatGold(pay)}
       </button>
       <label htmlFor="answer" style={{ ...label('#e8d3a8', 11), marginBottom: -4 }}>
         Or switch to another {noun.bare} (same pay)
       </label>
       <AnswerBar
-        seconds={null}
         value={value}
         onChange={(v) => {
           setValue(v)
@@ -179,9 +182,10 @@ function NextMove({ ctx, game, name, onHold, onRepan }: { ctx: PuzzleContext; ga
 }
 
 /** After a miss: name an answer from the side that stayed in for half pay, or leave with the gold. */
-function Salvage({ ctx, game, onSalvage, onGiveUp }: { ctx: PuzzleContext; game: GameState; onSalvage: (answerId: string) => void; onGiveUp: () => void }) {
+function Salvage({ ctx, game, onSalvage, onGiveUp }: { ctx: PuzzleContext; game: GameState; onSalvage: (answerId: string, elapsedMs: number) => void; onGiveUp: () => void }) {
   const [value, setValue] = useState('')
   const [note, setNote] = useState<Note>(null)
+  const clock = useStopwatch()
   const n = game.revealed
   const noun = answerNoun(ctx.puzzle.prompt)
   const kept = ctx.puzzle.filters[n - 1].sides.pass
@@ -195,7 +199,7 @@ function Salvage({ ctx, game, onSalvage, onGiveUp }: { ctx: PuzzleContext; game:
       return setNote({ text: `Did you mean ${t.answer.name}? Press Rescue to confirm.`, error: false })
     }
     if (t.answer.id === game.answerId) return setNote({ text: `${t.answer.name} just missed. Try another.`, error: true })
-    onSalvage(t.answer.id)
+    onSalvage(t.answer.id, clock.read())
   }
 
   return (
@@ -204,15 +208,15 @@ function Salvage({ ctx, game, onSalvage, onGiveUp }: { ctx: PuzzleContext; game:
       <p style={{ margin: 0, fontFamily: FONT.elite, fontSize: 15, lineHeight: 1.35, color: '#fbe8c0' }}>
         The side that stayed in: <b style={{ color: '#ffd34d', fontWeight: 400 }}>{kept}</b>. Name {noun.a} from it{n > 1 ? ` that also fits the ${n === 2 ? 'filter' : `${n - 1} filters`} before` : ''} for half pay. If it doesn't fit, the pan ends{game.gold > 0 ? ` and you keep your ${formatGold(game.gold)} gold` : ''}.
       </p>
+      <PayClock elapsed={clock.elapsed} />
       <AnswerBar
-        seconds={null}
         value={value}
         onChange={(v) => {
           setValue(v)
           setNote(null)
         }}
         onSubmit={submit}
-        submitLabel={`Rescue · +${formatGold(filterPay(n - 1, true))}`}
+        submitLabel={`Rescue · +${formatGold(pacedPay(filterPay(n - 1, true), clock.elapsed))}`}
         placeholder={`Another ${noun.bare}…`}
         note={note}
       />

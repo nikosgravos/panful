@@ -20,6 +20,8 @@ import {
   summarize,
   tierForGold,
   walkAway,
+  paceFactor,
+  pacedPay,
 } from './game'
 import { zooContext } from './testFixture'
 import type { GameState } from './types'
@@ -80,7 +82,7 @@ describe('the five filters', () => {
   it('a miss keeps the gold and opens a salvage instead of ending the pan', () => {
     const s = reveal(commit('zebra'), 4) // "7+ letters": Zebra has 5
     expect(s).toMatchObject({ status: 'salvage', revealed: 4, gold: 600, end: null })
-    expect(s.log[3]).toEqual({ type: 'reveal', filterIndex: 3, answerId: 'zebra', survived: false, gold: 0 })
+    expect(s.log[3]).toEqual({ type: 'reveal', filterIndex: 3, answerId: 'zebra', survived: false, pace: 1, gold: 0 })
     expect(isOver(s)).toBe(false)
     expect(reason(() => revealNext(s, ctx))).toBe('wrong-phase')
   })
@@ -92,7 +94,7 @@ describe('salvage', () => {
   it('stays in with an answer that fits every filter so far, and the missed filter pays half', () => {
     let s = salvage(missed, ctx, 'giraffe')
     expect(s).toMatchObject({ status: 'panning', answerId: 'giraffe', gold: 800 })
-    expect(s.log.at(-1)).toEqual({ type: 'salvage', filterIndex: 3, from: 'zebra', to: 'giraffe', ok: true, gold: 200 })
+    expect(s.log.at(-1)).toEqual({ type: 'salvage', filterIndex: 3, from: 'zebra', to: 'giraffe', ok: true, pace: 1, gold: 200 })
     s = revealNext(s, ctx)
     expect(s).toMatchObject({ status: 'claim', gold: 1300 })
     s = stakeClaim(s, ctx, 'giraffe')
@@ -244,5 +246,34 @@ describe('on track for', () => {
     const s = repan(revealNext(commit('zebra'), ctx), ctx, 'okapi')
     expect(bestGold(s)).toBe(2500) // switching costs nothing
     expect(summarize(giveUp(missed), ctx).onTrackFor).toBe('fool')
+  })
+})
+
+describe('pay clock', () => {
+  it('pays in full for 10 seconds, then slides to half at a minute, never lower', () => {
+    expect([0, 5_000, 10_000, 35_000, 60_000, 600_000].map(paceFactor)).toEqual([1, 1, 1, 0.75, 0.5, 0.5])
+    expect(pacedPay(300, 0)).toBe(300)
+    expect(pacedPay(300, 35_000)).toBe(225)
+    expect(pacedPay(300, 600_000)).toBe(150)
+    expect(pacedPay(100, 22_000)).toBe(90) // 0.88 → 88, rounded to the nearest 5
+  })
+
+  it('sets the pay of the filter revealed after the answer', () => {
+    let s = revealNext(commit('giraffe'), ctx, 35_000) // slow first answer: filter 1 pays 75%
+    expect(s.log[0]).toEqual({ type: 'reveal', filterIndex: 0, answerId: 'giraffe', survived: true, pace: 0.75, gold: 75 })
+    s = revealNext(s, ctx, 2_000) // a quick keep: filter 2 at full pay
+    expect(s.gold).toBe(75 + 200)
+  })
+
+  it('sets the pay of a rescue too, and never ends the pan', () => {
+    const missed = reveal(commit('zebra'), 4)
+    const s = salvage(missed, ctx, 'giraffe', 120_000) // two minutes: half of the half pay
+    expect(s).toMatchObject({ status: 'panning', gold: 600 + 100 })
+    expect(s.log.at(-1)).toMatchObject({ type: 'salvage', ok: true, pace: 0.5, gold: 100 })
+  })
+
+  it('leaves the Claim Jumper alone', () => {
+    const s = stakeClaim(reveal(commit('giraffe'), 5), ctx, 'giraffe')
+    expect(s.log.at(-1)).toMatchObject({ type: 'claim', gold: CLAIM_GOLD })
   })
 })

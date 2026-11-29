@@ -1,11 +1,9 @@
-import { useEffect, useEffectEvent, useState, type FormEvent } from 'react'
+import { type FormEvent } from 'react'
+import { PACE, paceFactor } from '../engine'
 import { FINE_POINTER } from './hooks'
-import { FONT, buttonReset, inset, key, ring, srOnly } from './pixel'
+import { FONT, buttonReset, inset, key, label, ring, srOnly } from './pixel'
 
 export interface AnswerBarProps {
-  /** Countdown length, or `null` for no timer. Remount (key) the bar for each new move. */
-  seconds: number | null
-  onTimeUp?: () => void
   value: string
   onChange: (value: string) => void
   onSubmit: () => void
@@ -15,30 +13,12 @@ export interface AnswerBarProps {
   note: { text: string; error: boolean } | null
 }
 
-/** Timer + text input + submit: the one control for typing an answer. */
-export function AnswerBar({ seconds, onTimeUp, value, onChange, onSubmit, submitLabel, placeholder, note }: AnswerBarProps) {
-  const [left, setLeft] = useState(seconds ?? 0)
-  const timeUp = useEffectEvent(() => onTimeUp?.())
-
-  useEffect(() => {
-    if (seconds === null) return
-    let n = seconds
-    const id = window.setInterval(() => {
-      n -= 1
-      setLeft(n)
-      if (n <= 0) {
-        window.clearInterval(id)
-        timeUp()
-      }
-    }, 1000)
-    return () => window.clearInterval(id)
-  }, [seconds])
-
+/** Text input + submit: the one control for typing an answer. */
+export function AnswerBar({ value, onChange, onSubmit, submitLabel, placeholder, note }: AnswerBarProps) {
   const submit = (e: FormEvent) => {
     e.preventDefault()
     onSubmit()
   }
-  const urgent = seconds !== null && left <= 5
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
@@ -48,16 +28,6 @@ export function AnswerBar({ seconds, onTimeUp, value, onChange, onSubmit, submit
         </p>
       )}
       <form onSubmit={submit} style={{ display: 'flex', alignItems: 'center', gap: 6, padding: 6, background: '#1a0f0b', boxShadow: ring(2, '#5e3a1a') }}>
-        {seconds !== null && (
-          <div
-            role="timer"
-            aria-label={`${left} seconds left`}
-            className={urgent ? 'timer urgent' : 'timer'}
-            style={{ flex: 'none', width: 40, height: 40, display: 'flex', alignItems: 'center', justifyContent: 'center', background: urgent ? '#a1301f' : '#2a1a14', color: urgent ? '#fbe8c0' : '#ffd34d', fontFamily: FONT.ui, fontSize: 18, fontWeight: 600, boxShadow: inset(2, urgent ? '#ffb3a6' : '#f2b325'), transition: 'background 200ms' }}
-          >
-            {left}
-          </div>
-        )}
         <label htmlFor="answer" style={srOnly}>
           {placeholder}
         </label>
@@ -78,6 +48,28 @@ export function AnswerBar({ seconds, onTimeUp, value, onChange, onSubmit, submit
           {submitLabel}
         </button>
       </form>
+    </div>
+  )
+}
+
+/**
+ * The pay clock for the answer being made: full pay for the first seconds, then a bar sliding to
+ * half pay at one minute (see PACE). It never ends the pan; it only lowers what the answer earns.
+ */
+export function PayClock({ elapsed }: { elapsed: number }) {
+  const factor = paceFactor(elapsed)
+  const pct = Math.round(factor * 100)
+  const graceLeft = Math.ceil((PACE.graceMs - elapsed) / 1000)
+  const text = graceLeft > 0 ? `Full pay · ${graceLeft}s` : factor > PACE.floor ? `Pay dropping · ${pct}%` : 'Half pay (the minimum)'
+  // The bar shows the pay still above the floor: full at 100%, empty at the floor.
+  const fill = (factor - PACE.floor) / (1 - PACE.floor)
+  const color = graceLeft > 0 ? '#ffd34d' : factor > 0.75 ? '#f2b325' : factor > PACE.floor ? '#e0803a' : '#a8916c'
+  return (
+    <div role="timer" aria-label={`${text}. Pay slides to half over a minute.`} style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+      <span style={{ ...label(color, 10), flex: 'none', minWidth: 118, letterSpacing: 1 }}>{text}</span>
+      <span aria-hidden style={{ flex: 1, height: 6, background: '#1a0f0b', boxShadow: inset(1, '#5e3a1a'), overflow: 'hidden' }}>
+        <span style={{ display: 'block', height: '100%', width: `${Math.max(0, Math.min(1, fill)) * 100}%`, background: color, transition: 'width 900ms linear, background 300ms' }} />
+      </span>
     </div>
   )
 }
