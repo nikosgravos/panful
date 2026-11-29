@@ -64,3 +64,47 @@ export function saveResult(puzzleId: string, result: SavedResult): void {
     // Private mode or storage full: results just aren't remembered.
   }
 }
+
+// The daily streak: the pan dates on which the player finished that day's pan (replays from the
+// archive don't count).
+const DAYS_KEY = 'sieve:days'
+
+export function loadDays(): string[] {
+  try {
+    const days = JSON.parse(localStorage.getItem(DAYS_KEY) ?? '[]') as unknown
+    return Array.isArray(days) ? days.filter((d): d is string => typeof d === 'string') : []
+  } catch {
+    return []
+  }
+}
+
+/** Marks today's pan (its date, YYYY-MM-DD) as played. */
+export function recordDay(date: string): void {
+  try {
+    const days = new Set(loadDays())
+    days.add(date)
+    localStorage.setItem(DAYS_KEY, JSON.stringify([...days].sort().slice(-400)))
+  } catch {
+    // Not remembered.
+  }
+}
+
+const dayBefore = (date: string) => {
+  const [y, m, d] = date.split('-').map(Number)
+  return new Date(Date.UTC(y, m - 1, d - 1)).toISOString().slice(0, 10)
+}
+
+/**
+ * Days in a row with today's pan played, counting back from `today` (or from yesterday while
+ * today's pan is still unplayed, so the streak only breaks once a day is actually missed).
+ */
+export function streakOn(today: string, days: readonly string[] = loadDays()): number {
+  const played = new Set(days)
+  let day = played.has(today) ? today : dayBefore(today)
+  let n = 0
+  while (played.has(day)) {
+    n++
+    day = dayBefore(day)
+  }
+  return n
+}

@@ -88,6 +88,7 @@ export function checkDraft(draft) {
   if (!draft.prompt?.trim()) problems.push('missing "prompt"')
   if (!draft.poolId) problems.push('missing "poolId"')
   if (!Array.isArray(draft.filters) || draft.filters.length !== 5) problems.push('needs exactly 5 filters')
+  if (!draft.vein?.trim?.()) problems.push('needs a "vein": a short name for what the gold answers share, revealed after the pan (e.g. "Solo hits sung only by women")')
   if (!DIFFICULTY[draft.difficulty]) problems.push(`needs "difficulty": one of ${Object.keys(DIFFICULTY).join(', ')}`)
   let pool = null
   try {
@@ -104,4 +105,19 @@ export function checkDraft(draft) {
     else if (pool && !pool.answers.some((a) => a.tags[f.test.tag] !== undefined)) problems.push(`filter ${k + 1}: no answer in pool "${draft.poolId}" has a "${f.test.tag}" tag`)
   })
   return problems
+}
+
+/** The answer the Claim Jumper takes in a puzzle: the most-picked answer that fits all five. */
+export function trapOf(puzzle) {
+  let pool
+  try {
+    pool = loadPool(puzzle.poolId).answers
+  } catch {
+    return null
+  }
+  const power = puzzle.popPower ?? 3
+  const weight = (a) => (puzzle.picks ? (puzzle.picks[a.id] ?? 0) : (a.pop ?? 0) ** power)
+  let best = null
+  for (const a of pool) if (puzzle.filters.every((f) => fits(a, f.test)) && (!best || weight(a) > weight(best))) best = a
+  return best?.name ?? null
 }

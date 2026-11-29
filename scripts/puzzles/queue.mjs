@@ -10,7 +10,8 @@
 
 import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs'
 import { basename, join } from 'node:path'
-import { DRAFTS_DIR, PUZZLES_DIR, addDays, checkDraft, localDate, scheduled } from './common.mjs'
+import { DRAFTS_DIR, PUZZLES_DIR, addDays, checkDraft, localDate, scheduled, trapOf } from './common.mjs'
+import { FRESH, formatFreshness, freshness } from './freshness.mjs'
 
 const [cmd, ...args] = process.argv.slice(2)
 const today = localDate()
@@ -67,12 +68,12 @@ function add() {
       next = addDays(next, 1)
     } else if (taken.has(date)) throw new Error(`${date} already has a puzzle`)
     taken.add(date)
-    const { prompt, poolId, difficulty, filters, picks, popPower } = draft
+    const { prompt, poolId, difficulty, vein, filters, picks, popPower } = draft
     // A permanent id (saved scores are kept under it, so the puzzle can later move to another
     // date): the draft's own "id", else its file name, made unique.
     const id = uniqueId(draft.id ?? basename(file, '.json'), takenIds)
     takenIds.add(id)
-    writeFileSync(join(PUZZLES_DIR, `${date}.json`), JSON.stringify({ id, prompt, poolId, difficulty, filters, ...(picks ? { picks } : {}), ...(popPower ? { popPower } : {}) }, null, 2) + '\n')
+    writeFileSync(join(PUZZLES_DIR, `${date}.json`), JSON.stringify({ id, prompt, poolId, difficulty, vein, filters, ...(picks ? { picks } : {}), ...(popPower ? { popPower } : {}) }, null, 2) + '\n')
     // The draft is now in the queue; keep a copy out of the way.
     if (file.startsWith(DRAFTS_DIR) || file.replaceAll('\\', '/').startsWith('drafts/')) {
       const done = join(DRAFTS_DIR, 'queued')
@@ -80,14 +81,28 @@ function add() {
       renameSync(file, join(done, `${date}-${basename(file)}`))
     }
     console.log(`Queued "${prompt}" (${difficulty}) for ${date}`)
+    const r = freshness(draft, scheduled().filter((p) => p.date < date), trapOf)
+    if (!r.ok) console.log(formatFreshness(r).split('\n').map((l) => '  ' + l).join('\n'))
   }
   console.log('\nNext: npm run check-puzzles (full fairness audit), then commit and push.')
 }
 
+/** Freshness of every scheduled puzzle against the ones before it. */
+function fresh() {
+  const all = scheduled()
+  all.forEach((p, i) => {
+    const r = freshness(p.puzzle, all.slice(0, i), trapOf)
+    const flags = [...r.filters.filter((f) => f.verdict !== 'fresh').map((f) => `${f.label} ${f.verdict.toLowerCase()}`), ...r.notes]
+    console.log(`${p.date}  #${String(p.number).padEnd(3)} ${p.puzzle.prompt.padEnd(22)} ${String(r.fresh)}/5 fresh ${r.ok ? '' : ' ← ' + flags.join('; ')}`)
+  })
+  console.log(`\nFresh = neither the same filter as in the last ${FRESH.repeatWindow} puzzles nor the same fact as in the last ${FRESH.staleWindow} on that list. Details: npm run puzzle:try <file>.`)
+}
+
 try {
   if (cmd === 'list') list()
+  else if (cmd === 'fresh') fresh()
   else if (cmd === 'add') add()
-  else console.log('usage: node scripts/puzzles/queue.mjs list | add <draft.json…> [--date YYYY-MM-DD]')
+  else console.log('usage: node scripts/puzzles/queue.mjs list | fresh | add <draft.json…> [--date YYYY-MM-DD]')
 } catch (e) {
   console.error(e.message)
   process.exit(1)

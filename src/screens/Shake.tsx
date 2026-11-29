@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { CLAIM_GOLD, TIER_NAME, checkRepan, filterPay, formatGold, nextPay, pacedPay, poolFunnel, receiptFor, summarize, type GameState, type PuzzleContext } from '../engine'
+import { TIER_NAME, checkRepan, filterPay, formatGold, nextPay, pacedPay, poolFunnel, receiptFor, summarize, type GameState, type PuzzleContext } from '../engine'
 import { AnswerBar, PayClock } from '../ui/AnswerBar'
 import { useStopwatch } from '../ui/hooks'
 import { Hud } from '../ui/Hud'
@@ -50,9 +50,9 @@ export function Shake({ ctx, game, onHold, onRepan, onSalvage, onGiveUp, onClaim
         : { text: 'Missed', color: '#a1301f' }
   const funnel = poolFunnel(ctx)
   const detail = passed
-    ? `${name} is on this side. ${funnel[n]} of ${funnel[0]} answers are still in.`
+    ? `${name} stays in · ${funnel[n].toLocaleString('en-US')} answers left`
     : salvaged && salvageEvent.to
-      ? `${missedAnswer ? `${missedAnswer.name} missed. ` : ''}You rescued the pan with ${ctx.byId.get(salvageEvent.to)?.name}, at half pay.`
+      ? `Rescued with ${ctx.byId.get(salvageEvent.to)?.name} (half pay)`
       : missedAnswer
         ? receiptFor(filter, missedAnswer)
         : ''
@@ -96,10 +96,7 @@ export function Shake({ ctx, game, onHold, onRepan, onSalvage, onGiveUp, onClaim
           {game.status === 'salvage' && <Salvage key={game.log.length} ctx={ctx} game={game} onSalvage={onSalvage} onGiveUp={onGiveUp} />}
           {game.status === 'claim' && (
             <>
-              <span style={label('#ffd34d', 12)}>All five filters cleared · {formatGold(game.gold)} gold</span>
-              <p style={{ margin: 0, fontFamily: FONT.elite, fontSize: 15, lineHeight: 1.35, color: '#fbe8c0' }}>
-                Last step: challenge him for +{formatGold(CLAIM_GOLD)} (if he grabs your answer, he steals half your gold), or walk away with what you have.
-              </p>
+              <span style={label('#ffd34d', 12)}>All five cleared · {formatGold(game.gold)} gold · one last step</span>
               <button type="button" onClick={onClaim} style={{ ...goldButton, height: 46 }}>
                 Face the Claim Jumper
               </button>
@@ -111,7 +108,7 @@ export function Shake({ ctx, game, onHold, onRepan, onSalvage, onGiveUp, onClaim
                 The pan ends · {formatGold(game.gold)} gold · {TIER_NAME[sum.tier ?? 'fool']}
               </span>
               <p style={{ margin: 0, fontFamily: FONT.elite, fontSize: 15, lineHeight: 1.35, color: '#fbe8c0' }}>
-                <BustedLine ctx={ctx} game={game} /> You keep every nugget you earned.
+                <BustedLine ctx={ctx} game={game} /> You keep your gold.
               </p>
               <button type="button" onClick={onFinish} style={{ ...goldButton, height: 46 }}>
                 See result
@@ -159,12 +156,11 @@ function NextMove({ ctx, game, name, onHold, onRepan }: { ctx: PuzzleContext; ga
     <>
       <NextFilter puzzle={ctx.puzzle} index={n} pay={pay} />
       <PayClock elapsed={clock.elapsed} />
-      <span style={{ ...label('#e8d3a8', 11), marginBottom: -4 }}>Is {name} on the side that stays in?</span>
       <button type="button" onClick={() => onHold(clock.read())} style={{ ...goldButton, height: 46 }}>
         Keep {name} · +{formatGold(pay)}
       </button>
       <label htmlFor="answer" style={{ ...label('#e8d3a8', 11), marginBottom: -4 }}>
-        Or switch to another {noun.bare} (same pay)
+        Or switch (same pay)
       </label>
       <AnswerBar
         value={value}
@@ -204,9 +200,9 @@ function Salvage({ ctx, game, onSalvage, onGiveUp }: { ctx: PuzzleContext; game:
 
   return (
     <>
-      <span style={label('#ffb3a6', 12)}>Missed · rescue your pan, or leave</span>
+      <span style={label('#ffb3a6', 12)}>Missed · rescue it or leave</span>
       <p style={{ margin: 0, fontFamily: FONT.elite, fontSize: 15, lineHeight: 1.35, color: '#fbe8c0' }}>
-        The side that stayed in: <b style={{ color: '#ffd34d', fontWeight: 400 }}>{kept}</b>. Name {noun.a} from it{n > 1 ? ` that also fits the ${n === 2 ? 'filter' : `${n - 1} filters`} before` : ''} for half pay. If it doesn't fit, the pan ends{game.gold > 0 ? ` and you keep your ${formatGold(game.gold)} gold` : ''}.
+        Stayed in: <b style={{ color: '#ffd34d', fontWeight: 400 }}>{kept}</b>. Name another {noun.bare} from it. A wrong one ends the pan.
       </p>
       <PayClock elapsed={clock.elapsed} />
       <AnswerBar

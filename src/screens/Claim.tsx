@@ -78,7 +78,7 @@ export function Claim({ ctx, game, onStake, onWalk, onFinish }: ClaimProps) {
               ? `He took ${name(strike.target)}, the pick of ${percent(pickShare(ctx, strike.target ?? ''))}% of panners. ${jumped ? `That was your claim: he stole half your gold.` : `Your ${name(strike.answerId)} is safe: +${formatGold(CLAIM_GOLD)} gold.`}`
               : done && walked
                 ? `You kept your ${formatGold(game.gold)} gold. He'd have taken ${name(strike.target)}, the pick of ${percent(pickShare(ctx, strike.target ?? ''))}% of panners.`
-                : `He grabs the most popular ${noun.bare} that fits all five filters. Challenge him: if he grabs yours, he steals half your gold (−${formatGold(jumpLoss(game.gold))}); if not, +${formatGold(CLAIM_GOLD)}. Or walk away with your ${formatGold(game.gold)} gold.`}
+                : `He grabs the most popular ${noun.bare} left. Yours? He steals ${formatGold(jumpLoss(game.gold))}. Not yours? +${formatGold(CLAIM_GOLD)}.`}
           </p>
         </section>
       </div>
@@ -93,12 +93,11 @@ export function Claim({ ctx, game, onStake, onWalk, onFinish }: ClaimProps) {
             </button>
           ) : (
             <>
-              <span style={{ ...label('#ffb08a', 11), marginBottom: -4 }}>Challenge him with your answer…</span>
               <button type="button" onClick={() => onStake(pick)} style={{ ...goldButton, height: 46 }}>
                 Challenge with {name(pick)}
               </button>
               <label htmlFor="answer" style={{ ...label('#ffb08a', 11), marginBottom: -4 }}>
-                …or switch to another {noun.bare} first (free)
+                Or switch first (free)
               </label>
               <AnswerBar
                     value={value}

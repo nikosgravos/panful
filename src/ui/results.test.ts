@@ -36,3 +36,15 @@ describe('saved results', () => {
     for (const id of Object.keys(results)) expect(ids.has(id), id).toBe(true)
   })
 })
+
+describe('daily streak', () => {
+  it('counts days in a row, from today or (while today is unplayed) yesterday', async () => {
+    const { streakOn } = await import('./results')
+    const days = ['2026-11-26', '2026-11-27', '2026-11-28']
+    expect(streakOn('2026-11-28', days)).toBe(3)
+    expect(streakOn('2026-11-29', days)).toBe(3) // today not played yet: still alive
+    expect(streakOn('2026-11-30', days)).toBe(0) // a day was missed
+    expect(streakOn('2026-11-28', ['2026-11-25', '2026-11-27', '2026-11-28'])).toBe(2)
+    expect(streakOn('2027-01-01', ['2026-12-30', '2026-12-31', '2027-01-01'])).toBe(3)
+  })
+})

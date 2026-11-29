@@ -84,6 +84,11 @@ export interface Puzzle {
   popPower?: number
   /** The intended difficulty (default 'medium'). */
   difficulty?: Difficulty
+  /**
+   * The vein: a short name for what the gold answers have in common ("Solo hits sung only by
+   * women"), revealed after the pan. It's the "aha" that makes the ending feel designed.
+   */
+  vein?: string
 }
 
 /**

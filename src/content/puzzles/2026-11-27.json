@@ -3,6 +3,7 @@
   "prompt": "Name a song",
   "poolId": "song",
   "difficulty": "easy",
+  "vein": "Short-titled solo hits from 1980 to 2021",
   "filters": [
     {
       "label": "Language",
@@ -35,7 +36,7 @@
     {
       "label": "Artist",
       "sides": {
-        "pass": "By a solo artist (duets count)",
+        "pass": "By a solo artist",
         "fail": "By a band or group"
       },
       "text": "…is by a solo artist",
@@ -44,13 +45,13 @@
         "op": "==",
         "value": false
       },
-      "receipt": "{answer} is by a band or group."
+      "receipt": "{answer} is by a band or group. (Duets count as solo.)"
     },
     {
       "label": "Title",
       "sides": {
-        "pass": "Title of one or two words (a part in brackets doesn't count)",
-        "fail": "Title of three words or more"
+        "pass": "One- or two-word title",
+        "fail": "Three words or more"
       },
       "text": "…has a title of one or two words (not counting a part in brackets)",
       "test": {
@@ -58,7 +59,7 @@
         "op": "<=",
         "value": 2
       },
-      "receipt": "“{answer}” is {words} words long."
+      "receipt": "“{answer}” is {words} words long. (A part in brackets doesn't count.)"
     },
     {
       "label": "Recent",

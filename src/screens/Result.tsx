@@ -1,10 +1,10 @@
 import { useEffect, useRef, useState } from 'react'
-import { MAX_GOLD, SHARE_EMOJI, TIER_NAME, formatGold, percent, poolFunnel, shareMarks, shareText, struckGoldShare, summarize, type GameState, type PuzzleContext } from '../engine'
+import { MAX_GOLD, SHARE_EMOJI, TIER_NAME, formatGold, percent, pickShare, shareMarks, shareText, struckGoldShare, summarize, type GameState, type PuzzleContext } from '../engine'
 import { dateMs, formatPanDate, untilMidnight } from '../ui/format'
 import { useNow } from '../ui/hooks'
 import { NugsBadge } from '../ui/NugsBadge'
 import { FONT, darkButton, goldButton, label, parchment, walnut } from '../ui/pixel'
-import { saveResult } from '../ui/results'
+import { recordDay, saveResult, streakOn } from '../ui/results'
 import { shareOrCopy } from '../ui/share'
 import { TIER_COLOR } from '../ui/tiers'
 import { Track } from '../ui/Track'
@@ -25,11 +25,16 @@ export function Result({ ctx, game, isToday, onBack }: ResultProps) {
   const [copied, setCopied] = useState<'Copied' | 'Copy failed' | null>(null)
   const sectionRef = useRef<HTMLElement>(null)
 
-  useEffect(() => {
-    sectionRef.current?.focus({ preventScroll: true })
+  // Saved before the first render reads the streak, so today counts straight away.
+  const [streak] = useState(() => {
     const s = summarize(game, ctx)
     if (s.tier) saveResult(ctx.puzzle.id, { gold: game.gold, tier: s.tier })
-  }, [ctx, game])
+    if (isToday && puzzle.date) recordDay(puzzle.date)
+    return puzzle.date ? streakOn(puzzle.date) : 0
+  })
+  useEffect(() => {
+    sectionRef.current?.focus({ preventScroll: true })
+  }, [])
   useEffect(() => {
     if (!copied) return
     const id = window.setTimeout(() => setCopied(null), 2500)
@@ -40,6 +45,8 @@ export function Result({ ctx, game, isToday, onBack }: ResultProps) {
   const tier = sum.tier ?? 'fool'
   const goldPct = percent(struckGoldShare(ctx))
   const marks = shareMarks(game)
+  // The reveal: what today's gold answers had in common, with a few of the best known.
+  const famousGold = [...ctx.finalists].sort((a, b) => pickShare(ctx, b) - pickShare(ctx, a)).slice(0, 4).map((id) => ctx.byId.get(id)?.name)
   // One row per filter (passed, salvaged or missed), then the Claim Jumper.
   const rows: { what: string; gold: number | null; muted?: boolean }[] = []
   for (const e of game.log) {
@@ -63,7 +70,8 @@ export function Result({ ctx, game, isToday, onBack }: ResultProps) {
           : `Dodged the Claim Jumper. He took ${sum.claimTarget?.name}.`
 
   const share = async () => {
-    const result = await shareOrCopy(shareText(game, ctx))
+    const result = await shareOrCopy(shareText(game, ctx) + (isToday && streak >= 2 ? `
+🔥 ${streak}-day streak` : ''))
     if (result === 'copied') setCopied('Copied')
     else if (result === 'failed') setCopied('Copy failed')
   }
@@ -87,6 +95,13 @@ export function Result({ ctx, game, isToday, onBack }: ResultProps) {
             </div>
           </div>
           <p style={{ margin: 0, fontFamily: FONT.elite, fontSize: 14, lineHeight: 1.35, color: '#e8d3a8' }}>{line}</p>
+          {puzzle.vein && (
+            <div style={{ padding: '7px 10px', background: '#1a0f0b', boxShadow: 'inset 0 0 0 2px #7a4c22' }}>
+              <span style={label('#ffd34d', 10)}>The vein</span>
+              <p style={{ margin: '2px 0 0', fontFamily: FONT.elite, fontSize: 16, lineHeight: 1.25, color: '#fbe8c0' }}>{puzzle.vein}</p>
+              {famousGold.length > 0 && <p style={{ margin: '3px 0 0', fontFamily: FONT.elite, fontSize: 13, color: '#a8916c' }}>Gold: {famousGold.join(', ')}…</p>}
+            </div>
+          )}
           <ul aria-label="Gold breakdown" style={{ listStyle: 'none', margin: 0, padding: '8px 0 0', borderTop: '2px dashed #5e3a1a', display: 'flex', flexDirection: 'column', gap: 3 }}>
             {rows.map((r) => (
               <li key={r.what} style={{ display: 'flex', justifyContent: 'space-between', gap: 10, ...label(r.muted ? '#8a7458' : '#e8d3a8', 12), letterSpacing: 1 }}>
@@ -108,7 +123,7 @@ export function Result({ ctx, game, isToday, onBack }: ResultProps) {
             {marks.claim && <span style={{ marginLeft: 10 }}>{SHARE_EMOJI[marks.claim]}</span>}
           </p>
           <span style={label('#3a1a1e', 11)}>
-            {formatGold(game.gold)} gold · Pool {poolFunnel(ctx).join(' › ')}
+            {formatGold(game.gold)} gold{isToday && streak > 0 ? ` · 🔥 ${streak}-day streak` : ''}
           </span>
         </section>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: 12 }}>

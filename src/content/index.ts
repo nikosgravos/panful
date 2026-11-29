@@ -28,6 +28,7 @@ export interface PuzzleFile {
   picks?: Record<string, number>
   popPower?: number
   difficulty?: Difficulty
+  vein?: string
 }
 
 const puzzleFiles = import.meta.glob<PuzzleFile>('./puzzles/*.json', { eager: true, import: 'default' })

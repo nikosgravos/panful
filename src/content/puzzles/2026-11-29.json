@@ -3,6 +3,7 @@
   "prompt": "Name a song",
   "poolId": "song",
   "difficulty": "medium",
+  "vein": "One-word band songs from 1990 to 2014",
   "filters": [
     {
       "label": "Language",
@@ -21,7 +22,7 @@
     {
       "label": "Artist",
       "sides": {
-        "pass": "By a band or group (duos count; the original recording decides)",
+        "pass": "By a band or group",
         "fail": "By a solo artist"
       },
       "text": "…is by a band or group",
@@ -30,7 +31,7 @@
         "op": "==",
         "value": true
       },
-      "receipt": "{answer} is by a solo artist."
+      "receipt": "{answer} is by a solo artist. (Duos count; the original recording decides.)"
     },
     {
       "label": "Since",
@@ -49,7 +50,7 @@
     {
       "label": "Title",
       "sides": {
-        "pass": "One-word title (a part in brackets doesn't count)",
+        "pass": "One-word title",
         "fail": "Title of two or more words"
       },
       "text": "…has a one-word title",
@@ -58,7 +59,7 @@
         "op": "==",
         "value": 1
       },
-      "receipt": "“{answer}” is {words} words long."
+      "receipt": "“{answer}” is {words} words long. (A part in brackets doesn't count.)"
     },
     {
       "label": "Before",

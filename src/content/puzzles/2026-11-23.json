@@ -3,6 +3,7 @@
   "prompt": "Name a TV show",
   "poolId": "tv",
   "difficulty": "hard",
+  "vein": "Short-lived American shows with one-word titles",
   "filters": [
     {
       "label": "Format",
@@ -21,7 +22,7 @@
     {
       "label": "Origin",
       "sides": {
-        "pass": "Made in the US (co-productions count)",
+        "pass": "Made in the US",
         "fail": "Not made in the US"
       },
       "text": "…was made in the US",
@@ -30,7 +31,7 @@
         "op": "includes",
         "value": "us"
       },
-      "receipt": "{answer} wasn't made in the US."
+      "receipt": "{answer} wasn't made in the US. (Co-productions count.)"
     },
     {
       "label": "Premiere",
@@ -72,7 +73,7 @@
         "op": "==",
         "value": 1
       },
-      "receipt": "“{answer}” is {words} words long."
+      "receipt": "“{answer}” is {words} words long. (A part in brackets doesn't count.)"
     }
   ]
 }

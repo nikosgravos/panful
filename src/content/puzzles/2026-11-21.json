@@ -3,6 +3,7 @@
   "prompt": "Name a city",
   "poolId": "city",
   "difficulty": "hard",
+  "vein": "North American cities over 1,000 m up",
   "filters": [
     {
       "label": "Hemisphere",
@@ -35,8 +36,8 @@
     {
       "label": "Size",
       "sides": {
-        "pass": "Fewer than 2 million people (city proper)",
-        "fail": "2 million people or more (city proper)"
+        "pass": "Under 2 million people",
+        "fail": "2 million people or more"
       },
       "text": "…has fewer than 2 million people (city proper)",
       "test": {
@@ -49,7 +50,7 @@
     {
       "label": "Continent",
       "sides": {
-        "pass": "In North America (Central America and the Caribbean count)",
+        "pass": "In North America",
         "fail": "On another continent"
       },
       "text": "…is in North America (Central America and the Caribbean count)",

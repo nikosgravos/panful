@@ -3,6 +3,7 @@
   "prompt": "Name a war",
   "poolId": "war",
   "difficulty": "hard",
+  "vein": "Short 19th-century wars with hyphenated names",
   "filters": [
     {
       "label": "Start",
@@ -37,8 +38,8 @@
     {
       "label": "Length",
       "sides": {
-        "pass": "Ended within a year of starting (end year minus start year is 0 or 1)",
-        "fail": "Ended 2 or more years after it started"
+        "pass": "Ended the year it began, or the next",
+        "fail": "Ended two or more years later"
       },
       "text": "…ended within a year of starting (end year minus start year is 0 or 1)",
       "test": {
@@ -46,12 +47,12 @@
         "op": "<=",
         "value": 1
       },
-      "receipt": "{answer} lasted {startYear}–{endYear}."
+      "receipt": "{answer} lasted {startYear}–{endYear}. (End year minus start year.)"
     },
     {
       "label": "Name",
       "sides": {
-        "pass": "Two-word name (a year in brackets doesn't count)",
+        "pass": "Two-word name",
         "fail": "Any other number of words"
       },
       "text": "…has a two-word name (a year in brackets doesn't count)",
@@ -60,7 +61,7 @@
         "op": "==",
         "value": 2
       },
-      "receipt": "“{answer}” is {words} words long."
+      "receipt": "“{answer}” is {words} words long. (A year in brackets doesn't count.)"
     },
     {
       "label": "Hyphen",

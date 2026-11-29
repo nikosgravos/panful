@@ -42,6 +42,7 @@ export function Archive({ onChoose, onBack }: ArchiveProps) {
                       </span>
                       <span style={{ fontFamily: FONT.elite, fontSize: 18, lineHeight: 1.2 }}>{p.prompt}</span>
                       <DifficultyTag level={p.difficulty} on="light" />
+                      {r && p.vein && <span style={{ fontFamily: FONT.elite, fontSize: 12, color: '#7a4c22' }}>Vein: {p.vein}</span>}
                     </span>
                     <span style={{ ...label(r ? '#3a1a1e' : '#9a7a52', 11), textAlign: 'right' }}>
                       {r ? (

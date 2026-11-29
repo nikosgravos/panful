@@ -4,7 +4,9 @@
 // (npm run check-puzzles runs the full fairness audit once the puzzle is queued.)
 
 import { readFileSync } from 'node:fs'
-import { DIFFICULTY, checkDraft, fits, loadPool } from './common.mjs'
+import { resolve } from 'node:path'
+import { DIFFICULTY, checkDraft, fits, loadPool, scheduled, trapOf } from './common.mjs'
+import { formatFreshness, freshness } from './freshness.mjs'
 
 const file = process.argv[2]
 if (!file) throw new Error('usage: npm run puzzle:try <draft.json>')
@@ -25,6 +27,7 @@ const names = (list, n) => list.slice(0, n).map((a) => a.name).join(', ')
 
 const target = DIFFICULTY[draft.difficulty]
 console.log(`${draft.prompt} · ${draft.difficulty} · pool "${draft.poolId}" · ${pool.length} answers`)
+console.log(`Vein: ${draft.vein}`)
 console.log(`Most picked: ${pool.slice(0, 8).map((a) => `${a.name} ${pct(share([a]))}`).join(', ')}\n`)
 let still = pool
 draft.filters.forEach((f, k) => {
@@ -47,3 +50,9 @@ const verdict = (x, lo, hi) => (x < lo ? 'TOO HARD' : x > hi ? 'TOO EASY' : 'on 
 console.log(`\nDifficulty "${draft.difficulty}":`)
 console.log(`  strike gold ${pct(gold)} (wants ${pct(target.min)}–${pct(target.max)}) → ${verdict(gold, target.min, target.max)}`)
 console.log(`  filter 1 keeps ${pct(firstKeeps)} (wants ${pct(target.firstKeeps)}+) → ${firstKeeps < target.firstKeeps ? 'TOO HARD' : 'on target'}`)
+
+// Freshness against the puzzles before it: every scheduled one for a draft, or the earlier ones
+// for a puzzle already in the schedule.
+const self = scheduled().find((p) => resolve(p.file) === resolve(file))
+const history = scheduled().filter((p) => (self ? p.date < self.date : true))
+console.log('\n' + formatFreshness(freshness(draft, history, trapOf)))

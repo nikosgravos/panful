@@ -3,6 +3,7 @@
   "prompt": "Name a painter",
   "poolId": "painter",
   "difficulty": "hard",
+  "vein": "French painters who died young, before 1900",
   "filters": [
     {
       "label": "Birthplace",
@@ -37,7 +38,7 @@
     {
       "label": "Lifespan",
       "sides": {
-        "pass": "Lived under 50 years (death year minus birth year)",
+        "pass": "Lived under 50 years",
         "fail": "Lived 50 years or more"
       },
       "text": "…lived under 50 years (death year minus birth year)",
@@ -46,7 +47,7 @@
         "op": "<",
         "value": 50
       },
-      "receipt": "{answer} lived {birthYear}–{deathYear}."
+      "receipt": "{answer} lived {birthYear}–{deathYear}. (Death year minus birth year.)"
     },
     {
       "label": "Born",

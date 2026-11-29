@@ -3,6 +3,7 @@
   "prompt": "Name a song",
   "poolId": "song",
   "difficulty": "easy",
+  "vein": "Solo hits sung only by women, 1970 to 2019",
   "filters": [
     {
       "label": "Season",
@@ -35,7 +36,7 @@
     {
       "label": "Artist",
       "sides": {
-        "pass": "By a solo artist (duets count)",
+        "pass": "By a solo artist",
         "fail": "By a band or group"
       },
       "text": "…is by a solo artist",
@@ -44,13 +45,13 @@
         "op": "==",
         "value": false
       },
-      "receipt": "{answer} is by a band or group."
+      "receipt": "{answer} is by a band or group. (Duets count as solo.)"
     },
     {
       "label": "Voice",
       "sides": {
-        "pass": "Every singer is a woman",
-        "fail": "A man sings on it (alone or with a woman)"
+        "pass": "Sung only by women",
+        "fail": "A man sings on it"
       },
       "text": "…is sung only by women",
       "test": {

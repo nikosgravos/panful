@@ -11,6 +11,7 @@ Client-only, deployed to GitHub Pages at `https://nikosgravos.github.io/sieve/`.
 - [All commands](#all-commands)
 - [How to: create puzzles for the coming days](#how-to-create-puzzles-for-the-coming-days)
 - [How to: write a draft by hand](#how-to-write-a-draft-by-hand)
+- [How to: keep every pan fresh](#how-to-keep-every-pan-fresh)
 - [How to: read a preview](#how-to-read-a-preview)
 - [How to: manage the queue](#how-to-manage-the-queue)
 - [How to: run the fairness audit](#how-to-run-the-fairness-audit)
@@ -47,6 +48,7 @@ Requires Node 22+. Pool building also needs internet access (Wikidata and QRank)
 | `npm run puzzle:add <drafts…>` | Queue one or more drafts on the next free days | < 1 s |
 | `npm run puzzle:add <draft> -- --date YYYY-MM-DD` | Queue one draft on a specific day: a future one, or today if today has no puzzle yet | < 1 s |
 | `npm run puzzle:list` | The schedule: live today, unlocked, queued, and any gaps | < 1 s |
+| `npm run puzzle:fresh` | Freshness of every puzzle: how many of its filters are new compared with the puzzles before it | < 1 s |
 | `npm run pool:build <pool>` | Build or rebuild an answer pool from Wikidata and QRank | 8 s cached; 1–10 min fresh |
 
 Examples:
@@ -116,6 +118,7 @@ A draft is a JSON file anywhere (by convention in `drafts/`, which git ignores).
   "prompt": "Name a film",
   "poolId": "film",
   "difficulty": "medium",
+  "vein": "Live-action American originals under 100 minutes, before 1990",
   "filters": [
     {
       "label": "Format",
@@ -165,6 +168,24 @@ Tips:
 - **Players see the cutoff, so make it a real split**: both halves should hold well-known answers. A side nobody would bet on ("Ran more than 40 seasons") gives no decision.
 - **The tags you can test** are listed under [Reference: pools and their tags](#reference-pools-and-their-tags). Every pool also has `letters` (letters in the name) and `words` (words in the name).
 - The full method, with filter ideas per domain, is in `.claude/skills/sieve-puzzle/SKILL.md` and `reference/filter-palettes.md`.
+
+## How to: keep every pan fresh
+
+Each puzzle should feel new. `npm run puzzle:try` ends with a freshness report comparing the draft with the scheduled puzzles, and `npm run puzzle:fresh` shows the same for the whole schedule:
+
+```
+Freshness: 2 of 5 filters fresh (aim 3+, no repeats) → NEEDS A REFRESH
+  1. Language     REPEAT english == true  (used in #8 Name a song (easy))
+  2. Artist       STALE  band == true  (used in #9 Name a song (easy))
+  …
+  - ends on the same fact as the previous puzzle (Recent)
+```
+
+- **REPEAT:** the exact filter (same fact and cutoff) was used in one of the last 7 puzzles.
+- **STALE:** the same fact on the same answer list was used in the last 3 puzzles there (word and letter counts count across every list).
+- **Shape notes:** the same opening or final fact as the previous puzzle, the same sequence of filter kinds as a recent puzzle, or the same Claim Jumper target as before on that list.
+
+Aim for at least 3 of 5 fresh filters, no repeats and no shape notes. To refresh a filter, change its cutoff or which side stays in, swap it for an unused fact, or add a new fact to the pool's config. `puzzle:add` prints the report when a draft needs a refresh, but still queues it. The rules live in `scripts/puzzles/freshness.mjs`.
 
 ## How to: read a preview
 
@@ -351,6 +372,7 @@ Commit and push to `master`. `.github/workflows/deploy.yml` runs lint, tests (in
 | Field | Required | Meaning |
 |---|---|---|
 | `id` | added for you | A permanent id, e.g. `"songs-women"`. Saved scores are kept under it, so a puzzle can move to another date and keep everyone's score. `puzzle:add` sets it from the draft's file name (or the draft's own `id`), made unique |
+| `vein` | yes | A short name for what the gold answers share, e.g. `"Solo hits sung only by women"`. Revealed on the result screen (and in the archive once played) |
 | `prompt` | yes | The broad question, e.g. `"Name a TV show"`. Shown on the title screen as today's theme |
 | `poolId` | yes | Which pool in `src/content/pools/` holds the valid answers |
 | `filters` | yes | Exactly five, in reveal order |

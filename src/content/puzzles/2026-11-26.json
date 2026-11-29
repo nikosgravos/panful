@@ -3,6 +3,7 @@
   "prompt": "Name a video game",
   "poolId": "game",
   "difficulty": "easy",
+  "vein": "Short-titled games from 1995 on, made outside Japan",
   "filters": [
     {
       "label": "Era",
@@ -36,7 +37,7 @@
       "label": "Title",
       "sides": {
         "pass": "Title of one or two words",
-        "fail": "Title of three words or more"
+        "fail": "Three words or more"
       },
       "text": "…has a title of one or two words",
       "test": {
@@ -44,13 +45,13 @@
         "op": "<=",
         "value": 2
       },
-      "receipt": "“{answer}” is {words} words long."
+      "receipt": "“{answer}” is {words} words long. (A part in brackets doesn't count.)"
     },
     {
       "label": "Origin",
       "sides": {
         "pass": "Not made in Japan",
-        "fail": "Made in Japan (co-productions count)"
+        "fail": "Made in Japan"
       },
       "text": "…wasn't made in Japan",
       "test": {

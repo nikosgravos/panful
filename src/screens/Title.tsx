@@ -4,6 +4,7 @@ import { dateMs, formatPanDate } from '../ui/format'
 import { FONT, darkButton, drop, goldButton, label, parchment, ring, shadow, walnut } from '../ui/pixel'
 import { TIER_COLOR } from '../ui/tiers'
 import { DifficultyTag } from '../ui/Difficulty'
+import { loadResults, streakOn } from '../ui/results'
 
 export interface TitleProps {
   puzzle: Puzzle
@@ -17,20 +18,21 @@ export interface TitleProps {
   onToday: () => void
 }
 
-// One idea throughout: you always hold one answer; each filter splits the answers in two, you see
-// both halves first, and one half stays in the pan.
+// One idea throughout: you hold one answer; each filter shows both halves of its cutoff, and one
+// half stays in the pan. Kept to one short line each.
 const RULES: { title: string; text: string }[] = [
-  { title: 'Answer', text: "Type one answer to today's theme." },
-  { title: `${FILTER_COUNT} filters`, text: `Each one splits the answers in two, and you see both halves first (say, "3 seasons or fewer" or "more than 3"). One half stays in the pan. If your answer is on it, you earn gold: ${FILTER_GOLD[0]} for the first filter, up to ${FILTER_GOLD[FILTER_GOLD.length - 1]} for the last.` },
-  { title: 'Keep or switch', text: 'Before each filter, keep your answer or switch to another that fits every filter so far. Same pay either way.' },
-  { title: 'Pay clock', text: `Every answer pays in full for the first ${PACE.graceMs / 1000} seconds, then the pay slides to half at one minute. It never ends your pan. The Claim Jumper has no clock.` },
-  { title: 'A miss', text: "Name an answer from the half that stayed in for half pay, or leave with your gold. If your rescue doesn't fit, the pan ends (you keep your gold)." },
-  { title: 'Claim Jumper', text: `At the end he grabs the most popular answer that fits all five. Challenge him (switching is free): if he grabs yours, he steals half your gold; if not, +${formatGold(CLAIM_GOLD)}. Or walk away with what you have.` },
+  { title: 'Answer', text: "Name anything that fits today's theme." },
+  { title: `${FILTER_COUNT} filters`, text: `Each shows two halves; one stays in. Stay in to earn ${FILTER_GOLD[0]} up to ${FILTER_GOLD[FILTER_GOLD.length - 1]} gold.` },
+  { title: 'Keep or switch', text: `Before each filter, keep your answer or switch, same pay. Answer within ${PACE.graceMs / 1000}s for full pay.` },
+  { title: 'Missed?', text: 'Name one from the half that stayed in for half pay, or leave with your gold.' },
+  { title: 'Claim Jumper', text: `He grabs the most popular answer left. Yours? He steals half. Not yours? +${formatGold(CLAIM_GOLD)}. Or walk away.` },
 ]
 
 export function Title({ puzzle, isToday, ready, loadError, onStart, onArchive, onToday }: TitleProps) {
   const [howOpen, setHowOpen] = useState(false)
   const day = formatPanDate(dateMs(puzzle.date!))
+  // Read once per visit to the title screen: your best on this pan, and your daily streak.
+  const [{ best, streak }] = useState(() => ({ best: loadResults()[puzzle.id], streak: puzzle.date ? streakOn(puzzle.date) : 0 }))
 
   return (
     <>
@@ -60,7 +62,7 @@ export function Title({ puzzle, isToday, ready, loadError, onStart, onArchive, o
               <li key={r.title} style={{ display: 'grid', gridTemplateColumns: '20px 1fr', gap: 8, fontFamily: FONT.elite, fontSize: 14, lineHeight: 1.35 }}>
                 <span style={{ ...label('#7a4c22', 12), fontWeight: 600 }}>{i + 1}</span>
                 <span>
-                  <b style={{ ...label('#3a1a1e', 12), fontWeight: 600, letterSpacing: 1 }}>{r.title}.</b> {r.text}
+                  <b style={{ ...label('#3a1a1e', 12), fontWeight: 600, letterSpacing: 1 }}>{r.title}{/[.?!]$/.test(r.title) ? '' : '.'}</b> {r.text}
                 </span>
               </li>
             ))}
@@ -91,10 +93,20 @@ export function Title({ puzzle, isToday, ready, loadError, onStart, onArchive, o
             {puzzle.prompt}
           </h2>
           <DifficultyTag level={puzzle.difficulty} />
+          {best && (
+            <span style={{ ...label(TIER_COLOR[best.tier], 11), marginTop: 2 }}>
+              Your best: {formatGold(best.gold)} · {TIER_NAME[best.tier]}
+            </span>
+          )}
         </section>
         <button type="button" onClick={onStart} disabled={!ready} aria-busy={!ready} style={{ ...goldButton, height: 60, fontSize: 21, letterSpacing: 4, opacity: ready ? 1 : 0.7 }}>
-          {loadError ? "Couldn't load the answers" : ready ? 'Start panning' : 'Loading answers…'}
+          {loadError ? "Couldn't load the answers" : ready ? (best ? 'Pan again' : 'Start panning') : 'Loading answers…'}
         </button>
+        {isToday && streak > 0 && (
+          <p style={{ ...label('#ffd34d', 12), margin: 0, alignSelf: 'center', padding: '3px 10px', background: '#1a0f0bcc' }}>
+            🔥 {streak}-day streak{best ? '' : ' · play today to keep it'}
+          </p>
+        )}
         <div style={{ display: 'flex', gap: 10 }}>
           <button type="button" onClick={isToday ? onArchive : onToday} style={{ ...darkButton, flex: 1, height: 40, fontSize: 13 }}>
             {isToday ? 'Previous pans' : "Back to today's pan"}

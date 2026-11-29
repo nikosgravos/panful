@@ -88,3 +88,9 @@ describe('pan day (midnight in New York, for everyone)', () => {
     expect(nextPanAt(utc('2026-11-01T02:00:00Z'))).toBe(utc('2026-11-01T04:00:00Z')) // the day the clocks go back
   })
 })
+
+describe('every puzzle has a vein', () => {
+  it.each(PUZZLES.map((p) => [p.id, p] as const))('%s', (_, p) => {
+    expect(p.vein?.trim().length).toBeGreaterThan(5)
+  })
+})
