@@ -2,18 +2,31 @@ import { useSyncExternalStore } from 'react'
 
 // Small external-store hooks, so components never read the clock or window during render.
 
-const REDUCED = '(prefers-reduced-motion: reduce)'
-
-export function useReducedMotion(): boolean {
+function useMediaQuery(query: string): boolean {
   return useSyncExternalStore(
     (onChange) => {
-      const mq = window.matchMedia(REDUCED)
+      const mq = window.matchMedia(query)
       mq.addEventListener('change', onChange)
       return () => mq.removeEventListener('change', onChange)
     },
-    () => window.matchMedia(REDUCED).matches,
+    () => window.matchMedia(query).matches,
     () => false,
   )
+}
+
+export function useReducedMotion(): boolean {
+  return useMediaQuery('(prefers-reduced-motion: reduce)')
+}
+
+/**
+ * Wide screens get one column of UI on the right, PANEL_WIDTH CSS pixels including its margins,
+ * and the scene shifts left to stay clear of it. Keep in sync with the wide layout in index.css.
+ */
+export const WIDE_QUERY = '(min-width: 1000px) and (min-height: 560px)'
+export const PANEL_WIDTH = 500
+
+export function useWide(): boolean {
+  return useMediaQuery(WIDE_QUERY)
 }
 
 // A shared one-second clock.

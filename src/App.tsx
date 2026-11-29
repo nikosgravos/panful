@@ -9,7 +9,7 @@ import { Pan } from './screens/Pan'
 import { Result } from './screens/Result'
 import { Shake } from './screens/Shake'
 import { Title } from './screens/Title'
-import { useNow } from './ui/hooks'
+import { PANEL_WIDTH, useNow, useWide } from './ui/hooks'
 
 // Screen state machine: title (or archive → title) → pan → shake ×5 (with salvages) → claim → result → title.
 
@@ -99,6 +99,7 @@ export default function App() {
   const [state, dispatch] = useReducer(reducer, null, () => atTitle(todaysPuzzle(Date.now()), null))
   const { screen, puzzle, ctx, game } = state
   const now = useNow()
+  const wide = useWide()
 
   // Load the pool for the puzzle on screen (once per puzzle).
   useEffect(() => {
@@ -121,7 +122,7 @@ export default function App() {
   return (
     <div className="layout">
       <div className="layout-scene">
-        <Scene variant={SCENE_FOR[screen]} outcome={nugs === 'fool' ? 'fool' : 'gold'} nugs={nugs} />
+        <Scene variant={SCENE_FOR[screen]} outcome={nugs === 'fool' ? 'fool' : 'gold'} nugs={nugs} insetRight={wide ? PANEL_WIDTH : 0} />
       </div>
       <div className="layout-ui" key={screen}>
         {screen === 'title' && (

@@ -18,14 +18,18 @@ export function NextFilter({ filter, index, pay }: { filter: Filter; index: numb
 
 const gold = (n: number) => (n > 0 ? `+${formatGold(n)}` : n < 0 ? `−${formatGold(-n)}` : '')
 
-/** Every step so far, the gold it earned, and what's still to come. Always shown on wide screens; on phones only when `open`. */
-export function Track({ ctx, game, open = false }: { ctx: PuzzleContext; game: GameState; open?: boolean }) {
+/**
+ * Every step so far, the gold it earned, and what's still to come. Always shown on wide screens; on
+ * phones only when `open`. Screens place it twice: under the slip for phones (`placement="top"`, with
+ * the id the toggle controls) and below your move on wide screens (`placement="bottom"`).
+ */
+export function Track({ ctx, game, open = false, placement }: { ctx: PuzzleContext; game: GameState; open?: boolean; placement?: 'top' | 'bottom' }) {
   const name = (id: string | null) => (id ? (ctx.byId.get(id)?.name ?? id) : '')
   const row = { display: 'flex', alignItems: 'baseline', gap: 8 } as const
   const num = { ...label('#7a4c22', 11), flex: 'none', width: 14 } as const
   const claimDone = game.log.some((e) => e.type === 'claim')
   return (
-    <section id="track" aria-label="The sieve so far" className="track" data-open={open} style={{ ...parchment, flexDirection: 'column', gap: 6, padding: '12px 14px' }}>
+    <section id={placement === 'bottom' ? undefined : 'track'} aria-label="The sieve so far" className={`track${placement === 'top' ? ' mobile-only' : placement === 'bottom' ? ' desktop-only' : ''}`} data-open={open} style={{ ...parchment, flexDirection: 'column', gap: 6, padding: '12px 14px' }}>
       <span style={label('#7a4c22')}>The sieve</span>
       <ol style={{ listStyle: 'none', margin: 0, padding: 0, display: 'flex', flexDirection: 'column', gap: 5 }}>
         {game.log.map((e, i) => {
@@ -33,15 +37,15 @@ export function Track({ ctx, game, open = false }: { ctx: PuzzleContext; game: G
             return (
               <li key={i} style={{ ...row, ...label('#1d7f78', 11) }}>
                 <span style={{ flex: 1 }}>
-                  Re-pan · {name(e.from)} → {name(e.to)}
+                  Switched · {name(e.from)} → {name(e.to)}
                 </span>
-                <span>next pays ½</span>
+                <span>half pay</span>
               </li>
             )
           if (e.type === 'salvage')
             return (
               <li key={i} style={{ ...row, ...label(e.ok ? '#1d7f78' : '#a1301f', 11) }}>
-                <span style={{ flex: 1 }}>{e.ok ? `Salvaged · ${name(e.to)}` : e.to ? `Salvage missed · ${name(e.to)}` : 'Out of time'}</span>
+                <span style={{ flex: 1 }}>{e.ok ? `Switched to ${name(e.to)} · still in` : e.to ? `Switched to ${name(e.to)} · missed` : 'Out of time'}</span>
                 <span>{e.ok ? gold(e.gold) : '✗'}</span>
               </li>
             )

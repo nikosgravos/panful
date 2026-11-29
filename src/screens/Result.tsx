@@ -44,8 +44,8 @@ export function Result({ ctx, game, isToday, onBack }: ResultProps) {
   const rows: { what: string; gold: number | null; muted?: boolean }[] = []
   for (const e of game.log) {
     const f = (k: number) => `${k + 1} · ${puzzle.filters[k].label}`
-    if (e.type === 'reveal' && e.survived) rows.push({ what: f(e.filterIndex) + (e.gold < FILTER_GOLD[e.filterIndex] ? ' · re-panned, half' : ''), gold: e.gold })
-    else if (e.type === 'salvage') rows.push(e.ok ? { what: `${f(e.filterIndex)} · salvaged, half`, gold: e.gold } : { what: `${f(e.filterIndex)} · missed`, gold: null })
+    if (e.type === 'reveal' && e.survived) rows.push({ what: f(e.filterIndex) + (e.gold < FILTER_GOLD[e.filterIndex] ? ' · switched, half' : ''), gold: e.gold })
+    else if (e.type === 'salvage') rows.push(e.ok ? { what: `${f(e.filterIndex)} · saved by a switch, half`, gold: e.gold } : { what: `${f(e.filterIndex)} · missed`, gold: null })
     else if (e.type === 'claim') rows.push({ what: e.jumped ? 'Claim Jumper · stole half' : 'Claim Jumper · dodged', gold: e.gold })
   }
   if (sum.end === 'busted') rows.push({ what: 'Claim Jumper · not reached', gold: null, muted: true })
@@ -92,7 +92,6 @@ export function Result({ ctx, game, isToday, onBack }: ResultProps) {
             ))}
           </ul>
         </section>
-        <Track ctx={ctx} game={game} />
       </div>
 
       <div className="layout-gap" />
@@ -117,6 +116,7 @@ export function Result({ ctx, game, isToday, onBack }: ResultProps) {
           </button>
         </div>
         <p style={{ ...label('#bff5ea', 11), margin: 0, alignSelf: 'center', padding: '3px 8px', background: '#0a2a2fcc' }}>{isToday ? `Next pan in ${untilMidnight(now)}` : `Pan #${puzzle.number} · ${formatPanDate(dateMs(puzzle.date!))}`}</p>
+        <Track ctx={ctx} game={game} placement="bottom" />
       </div>
     </>
   )

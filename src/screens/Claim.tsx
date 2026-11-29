@@ -34,7 +34,7 @@ export function Claim({ ctx, game, onStake, onFinish }: ClaimProps) {
 
   const submit = () => {
     const t = readTyped(ctx, value, FILTER_COUNT)
-    if (t.kind === 'empty') return setNote({ text: `Nothing typed. Type an answer to switch to, or press Stake to keep ${name(pick)}.`, error: true })
+    if (t.kind === 'empty') return setNote({ text: `Nothing typed. Type an answer to switch to, or press Keep to stay with ${name(pick)}.`, error: true })
     if (t.kind === 'unknown') return setNote({ text: NOT_IN_POOL, error: true })
     if (t.kind === 'suggest') {
       setValue(t.answer.name)
@@ -43,7 +43,7 @@ export function Claim({ ctx, game, onStake, onFinish }: ClaimProps) {
     if (!checkClaim(game, ctx, t.answer.id).ok) return setNote({ text: whyNot(ctx, t.answer, FILTER_COUNT), error: true })
     setPick(t.answer.id)
     setValue('')
-    setNote({ text: t.answer.id === game.answerId ? `Back to ${t.answer.name}.` : `Switched to ${t.answer.name}. Stake it when you're ready.`, error: false })
+    setNote({ text: t.answer.id === game.answerId ? `Back to ${t.answer.name}.` : `Switched to ${t.answer.name}. Press Keep to lock it in.`, error: false })
   }
 
   return (
@@ -67,25 +67,24 @@ export function Claim({ ctx, game, onStake, onFinish }: ClaimProps) {
           <p style={{ margin: 0, fontFamily: FONT.elite, fontSize: 14, lineHeight: 1.35, color: '#f3dfb4' }}>
             {done && strike?.type === 'claim'
               ? `He took ${name(strike.target)}, the pick of ${percent(pickShare(ctx, strike.target ?? ''))}% of panners. ${jumped ? `That was your claim: he stole half your gold.` : `Your ${name(strike.answerId)} is safe: +${formatGold(CLAIM_GOLD)} gold.`}`
-              : `He takes the most-picked answer that fits all five filters. Dodge him: +${formatGold(CLAIM_GOLD)}. Get jumped: lose half your gold. No timer.`}
+              : `He grabs the most popular answer that fits all five filters. If that's yours, he steals half your gold. If not, +${formatGold(CLAIM_GOLD)}. No timer.`}
           </p>
         </section>
-        <Track ctx={ctx} game={game} />
       </div>
 
       <div className="layout-gap" />
 
       <div className="layout-col layout-bottom">
-        <section className="dock" aria-label="Stake your claim" style={{ ...card, display: 'flex', flexDirection: 'column', gap: 10, padding: 12 }}>
+        <section className="dock" aria-label="Keep or switch" style={{ ...card, display: 'flex', flexDirection: 'column', gap: 10, padding: 12 }}>
           {done ? (
             <button type="button" onClick={onFinish} style={{ ...goldButton, height: 46 }}>
               See result
             </button>
           ) : (
             <>
-              <span style={label('#ffb08a', 12)}>Keep your claim, or switch for free</span>
+              <span style={label('#ffb08a', 12)}>Keep your answer, or switch for free</span>
               <button type="button" onClick={() => onStake(pick)} style={{ ...goldButton, height: 46 }}>
-                Stake {name(pick)}
+                Keep {name(pick)}
               </button>
               <AnswerBar
                 seconds={null}
@@ -102,6 +101,7 @@ export function Claim({ ctx, game, onStake, onFinish }: ClaimProps) {
             </>
           )}
         </section>
+        <Track ctx={ctx} game={game} placement="bottom" />
       </div>
     </>
   )

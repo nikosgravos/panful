@@ -13,10 +13,12 @@ export interface SceneProps {
   variant?: SceneVariant
   outcome?: SceneOutcome
   nugs?: NugsVariant
+  /** CSS pixels on the right covered by a UI panel; the scene centers in the space left of it. */
+  insetRight?: number
 }
 
 /** The animated scene. Fills its parent at any size. */
-export function Scene({ variant = 'title', outcome = 'gold', nugs = 'golden' }: SceneProps) {
+export function Scene({ variant = 'title', outcome = 'gold', nugs = 'golden', insetRight = 0 }: SceneProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const rendererRef = useRef<SceneRenderer | null>(null)
   const reducedMotion = useReducedMotion()
@@ -51,14 +53,14 @@ export function Scene({ variant = 'title', outcome = 'gold', nugs = 'golden' }: 
       if (now - last < interval - 2) return
       last = now
       try {
-        renderer.draw(cv, { variant, outcome, nugs, reducedMotion })
+        renderer.draw(cv, { variant, outcome, nugs, reducedMotion, insetRight: insetRight * (cv.width / Math.max(1, cv.clientWidth)) })
       } catch (e) {
         if (import.meta.env.DEV) console.error(e)
       }
     }
     raf = requestAnimationFrame(frame)
     return () => cancelAnimationFrame(raf)
-  }, [variant, outcome, nugs, reducedMotion])
+  }, [variant, outcome, nugs, reducedMotion, insetRight])
 
   return (
     <div role="img" aria-label={sceneLabel(variant)} style={{ position: 'absolute', inset: 0, overflow: 'hidden', background: '#0d5460' }}>

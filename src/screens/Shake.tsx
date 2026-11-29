@@ -49,13 +49,13 @@ export function Shake({ ctx, game, onHold, onRepan, onSalvage, onTimeOut, onClai
     passed && reveal.type === 'reveal'
       ? { text: `Passed +${formatGold(reveal.gold)}`, color: '#1f5a2a' }
       : salvaged
-        ? { text: `Salvaged +${formatGold(salvageEvent.gold)}`, color: '#1d7f78' }
+        ? { text: `Saved +${formatGold(salvageEvent.gold)}`, color: '#1d7f78' }
         : { text: 'Missed', color: '#a1301f' }
   const funnel = poolFunnel(ctx)
   const detail = passed
-    ? `${funnel[n]} of ${funnel[0]} answers still fit.`
+    ? `${name} fits. ${funnel[n]} of ${funnel[0]} answers are still in.`
     : salvaged && salvageEvent.to
-      ? `Salvaged with ${ctx.byId.get(salvageEvent.to)?.name}, at half pay.`
+      ? `${missedAnswer ? `${missedAnswer.name} missed. ` : ''}You switched to ${ctx.byId.get(salvageEvent.to)?.name}, at half pay.`
       : missedAnswer
         ? receiptFor(filter, missedAnswer)
         : ''
@@ -88,7 +88,7 @@ export function Shake({ ctx, game, onHold, onRepan, onSalvage, onTimeOut, onClai
             )}
           </div>
         </section>
-        <Track ctx={ctx} game={game} open={trackOpen} />
+        <Track ctx={ctx} game={game} open={trackOpen} placement="top" />
       </div>
 
       <div className="layout-gap" />
@@ -122,6 +122,7 @@ export function Shake({ ctx, game, onHold, onRepan, onSalvage, onTimeOut, onClai
             </>
           )}
         </section>
+        <Track ctx={ctx} game={game} placement="bottom" />
       </div>
     </>
   )
@@ -131,7 +132,7 @@ function BustedLine({ ctx, game }: { ctx: PuzzleContext; game: GameState }) {
   const e = game.log.at(-1)
   if (e?.type !== 'salvage') return null
   const to = e.to ? ctx.byId.get(e.to) : undefined
-  return <>{to ? `Salvage missed: ${whyNot(ctx, to, e.filterIndex + 1)}` : 'Out of time.'}</>
+  return <>{to ? `Your switch missed: ${whyNot(ctx, to, e.filterIndex + 1)}` : 'Out of time.'}</>
 }
 
 function NextMove({ ctx, game, name, onHold, onRepan }: { ctx: PuzzleContext; game: GameState; name: string; onHold: () => void; onRepan: (answerId: string) => void }) {
@@ -143,15 +144,15 @@ function NextMove({ ctx, game, name, onHold, onRepan }: { ctx: PuzzleContext; ga
 
   const submit = () => {
     const t = readTyped(ctx, value, n)
-    if (t.kind === 'empty') return setNote({ text: `Nothing typed. Type a new answer to re-pan, or press Hold to keep ${name}.`, error: true })
+    if (t.kind === 'empty') return setNote({ text: `Nothing typed. Type an answer to switch to, or press Keep to stay with ${name}.`, error: true })
     if (t.kind === 'unknown') return setNote({ text: NOT_IN_POOL, error: true })
     if (t.kind === 'suggest') {
       setValue(t.answer.name)
-      return setNote({ text: `Did you mean ${t.answer.name}? Re-pan to confirm.`, error: false })
+      return setNote({ text: `Did you mean ${t.answer.name}? Press Switch to confirm.`, error: false })
     }
     const check = checkRepan(game, ctx, t.answer.id)
     if (check.ok) return onRepan(t.answer.id)
-    if (check.reason === 'same-answer') return setNote({ text: `${t.answer.name} is already in your pan.`, error: true })
+    if (check.reason === 'same-answer') return setNote({ text: `${t.answer.name} is already your answer. Press Keep.`, error: true })
     setNote({ text: whyNot(ctx, t.answer, n), error: true })
   }
 
@@ -159,7 +160,7 @@ function NextMove({ ctx, game, name, onHold, onRepan }: { ctx: PuzzleContext; ga
     <>
       <NextFilter filter={ctx.puzzle.filters[n]} index={n} />
       <button type="button" onClick={onHold} style={{ ...goldButton, height: 46 }}>
-        Hold {name} · +{formatGold(pay)}
+        Keep {name} · +{formatGold(pay)}
       </button>
       <AnswerBar
         seconds={SHAKE_SECONDS}
@@ -170,8 +171,8 @@ function NextMove({ ctx, game, name, onHold, onRepan }: { ctx: PuzzleContext; ga
           setNote(null)
         }}
         onSubmit={submit}
-        submitLabel={`Re-pan · +${formatGold(half)}`}
-        placeholder="New answer…"
+        submitLabel={`Switch · +${formatGold(half)}`}
+        placeholder="Or switch to…"
         note={note}
       />
     </>
@@ -185,11 +186,11 @@ function Salvage({ ctx, game, onSalvage, onTimeOut }: { ctx: PuzzleContext; game
 
   const submit = () => {
     const t = readTyped(ctx, value, n)
-    if (t.kind === 'empty') return setNote({ text: 'Nothing typed. Type an answer that fits to salvage your pan.', error: true })
+    if (t.kind === 'empty') return setNote({ text: 'Nothing typed. Type an answer that fits, then press Switch.', error: true })
     if (t.kind === 'unknown') return setNote({ text: NOT_IN_POOL, error: true })
     if (t.kind === 'suggest') {
       setValue(t.answer.name)
-      return setNote({ text: `Did you mean ${t.answer.name}? Salvage to confirm.`, error: false })
+      return setNote({ text: `Did you mean ${t.answer.name}? Press Switch to confirm.`, error: false })
     }
     if (t.answer.id === game.answerId) return setNote({ text: `${t.answer.name} just missed. Try another.`, error: true })
     onSalvage(t.answer.id)
@@ -197,9 +198,9 @@ function Salvage({ ctx, game, onSalvage, onTimeOut }: { ctx: PuzzleContext; game
 
   return (
     <>
-      <span style={label('#ffb3a6', 12)}>Missed · salvage your pan</span>
+      <span style={label('#ffb3a6', 12)}>Missed · switch to stay in</span>
       <p style={{ margin: 0, fontFamily: FONT.elite, fontSize: 15, lineHeight: 1.35, color: '#fbe8c0' }}>
-        Type an answer that fits {filtersSoFar(n)} to stay in. Wrong, or out of time, and the pan ends. You keep your {formatGold(game.gold)} gold.
+        Name another answer that fits {filtersSoFar(n)}. If it doesn't fit, or time runs out, the pan ends{game.gold > 0 ? `, but you keep your ${formatGold(game.gold)} gold` : ''}.
       </p>
       <AnswerBar
         seconds={SALVAGE_SECONDS}
@@ -210,8 +211,8 @@ function Salvage({ ctx, game, onSalvage, onTimeOut }: { ctx: PuzzleContext; game
           setNote(null)
         }}
         onSubmit={submit}
-        submitLabel={`Salvage · +${formatGold(filterPay(n - 1, true))}`}
-        placeholder="Your answer…"
+        submitLabel={`Switch · +${formatGold(filterPay(n - 1, true))}`}
+        placeholder="An answer that fits…"
         note={note}
       />
     </>

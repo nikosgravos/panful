@@ -16,12 +16,12 @@ export interface TitleProps {
   onToday: () => void
 }
 
+// One idea throughout: you always hold one answer, and at each step you keep it or switch it.
 const RULES: { title: string; text: string }[] = [
-  { title: 'Pan', text: "Type one answer to today's theme. The filters are hidden." },
-  { title: `${FILTER_COUNT} filters`, text: `Revealed one at a time. Each one your answer fits pays gold: ${FILTER_GOLD.join(', ')}.` },
-  { title: 'Hold or re-pan', text: 'Before each filter you get a hint. Hold your answer, or re-pan to one that fits every filter so far, for half pay.' },
-  { title: 'Salvage', text: 'Missed? Type an answer that fits every filter so far to stay in, for half pay. Wrong, or out of time, and the pan ends. You keep your gold.' },
-  { title: 'Claim Jumper', text: `No timer. He takes the most-picked answer that fits all five. Dodge him: +${formatGold(CLAIM_GOLD)}. Get jumped: lose half your gold.` },
+  { title: 'Answer', text: "Type one answer to today's theme. You don't know the filters yet." },
+  { title: `${FILTER_COUNT} filters`, text: `They're revealed one at a time. Each one your answer fits pays gold, from ${FILTER_GOLD[0]} for the first up to ${FILTER_GOLD[FILTER_GOLD.length - 1]} for the last.` },
+  { title: 'Keep or switch', text: "Before each filter you see a hint. Keep your answer, or switch to one that fits every filter so far (half pay). Missed one? Switch to stay in, also half pay. If your switch doesn't fit, the pan ends, but you keep your gold." },
+  { title: 'Claim Jumper', text: `At the end he grabs the most popular answer that fits all five. Not yours: +${formatGold(CLAIM_GOLD)}. Yours: he steals half your gold. Switching here is free.` },
 ]
 
 export function Title({ puzzle, isToday, ready, loadError, onStart, onArchive, onToday }: TitleProps) {
@@ -48,9 +48,9 @@ export function Title({ puzzle, isToday, ready, loadError, onStart, onArchive, o
         <div style={{ padding: '7px 16px', background: '#2a1a14', boxShadow: shadow(ring(3, '#f2b325'), drop('#1a0f0b', 7)) }}>
           <p style={{ ...label('#ffd34d', 14), margin: 0, letterSpacing: 6 }}>The daily pan</p>
         </div>
-        {howOpen && <div className="how-backdrop mobile-only" onClick={() => setHowOpen(false)} aria-hidden />}
-        <div id="how-to-pan" className="how-panel" data-open={howOpen} role="region" aria-label="How to pan" style={{ ...parchment, padding: '14px 16px' }}>
-          <p style={{ ...label('#7a4c22'), margin: '0 0 8px' }}>How to pan</p>
+        {howOpen && <div className="how-backdrop" onClick={() => setHowOpen(false)} aria-hidden />}
+        <div id="how-to-pan" className="how-panel" data-open={howOpen} role="region" aria-label="How to play" style={{ ...parchment, padding: '14px 16px' }}>
+          <p style={{ ...label('#7a4c22'), margin: '0 0 8px' }}>How to play</p>
           <ol style={{ margin: 0, padding: 0, listStyle: 'none', display: 'flex', flexDirection: 'column', gap: 7 }}>
             {RULES.map((r, i) => (
               <li key={r.title} style={{ display: 'grid', gridTemplateColumns: '20px 1fr', gap: 8, fontFamily: FONT.elite, fontSize: 14, lineHeight: 1.35 }}>
@@ -70,7 +70,7 @@ export function Title({ puzzle, isToday, ready, loadError, onStart, onArchive, o
               </span>
             ))}
           </div>
-          <button type="button" className="mobile-only" onClick={() => setHowOpen(false)} style={{ ...goldButton, width: '100%', height: 44, marginTop: 12, fontSize: 15 }}>
+          <button type="button" onClick={() => setHowOpen(false)} style={{ ...goldButton, width: '100%', height: 44, marginTop: 12, fontSize: 15 }}>
             Got it
           </button>
         </div>
@@ -94,7 +94,7 @@ export function Title({ puzzle, isToday, ready, loadError, onStart, onArchive, o
           <button type="button" onClick={isToday ? onArchive : onToday} style={{ ...darkButton, flex: 1, height: 40, fontSize: 13 }}>
             {isToday ? 'Previous pans' : "Back to today's pan"}
           </button>
-          <button type="button" className="mobile-only" onClick={() => setHowOpen(true)} aria-expanded={howOpen} aria-controls="how-to-pan" style={{ ...darkButton, flex: 1, height: 40, fontSize: 13 }}>
+          <button type="button" onClick={() => setHowOpen(true)} aria-expanded={howOpen} aria-controls="how-to-pan" style={{ ...darkButton, flex: 1, height: 40, fontSize: 13 }}>
             How to play
           </button>
         </div>

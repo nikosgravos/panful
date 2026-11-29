@@ -46,9 +46,8 @@ input:focus-visible {
 
    Phone (default): one column. The top slot is a slim bar at the top (progress,
    gold, the last filter), the bottom slot a compact dock (next hint, timer,
-   input, Hold), and the pan and scene stay visible in between.
-   Wide screens: the top slot is a panel left of the pan, the bottom slot a
-   panel to its right.
+   input, Keep), and the pan and scene stay visible in between.
+   Wide screens: both slots stack in one column on the right (see below).
    --------------------------------------------------------------------------- */
 
 .layout {
@@ -81,7 +80,7 @@ input:focus-visible {
   display: flex;
   flex-direction: column;
   gap: 8px;
-  animation: enter 260ms ease-out both;
+  animation: enter 260ms ease-out backwards;
 }
 
 .layout-bottom {
@@ -103,14 +102,14 @@ input:focus-visible {
   flex-direction: column;
   align-items: center;
   pointer-events: none;
-  animation: enter 260ms ease-out both;
+  animation: enter 260ms ease-out backwards;
 }
 
 .desktop-only {
   display: none !important;
 }
 
-/* The filter list: always on wide screens, on phones only when opened. */
+/* The filter list: always on wide screens (below your move), on phones only when opened (under the slip). */
 .track {
   display: flex;
 }
@@ -125,8 +124,8 @@ input:focus-visible {
   align-items: center;
 }
 
-/* Phones: the How to pan card opens as an overlay above everything, scrolling if it's taller
-   than the screen. Its column is lifted above the bottom slot while it's open. */
+/* The How to play card opens as an overlay above everything (on every screen size), scrolling if
+   it's taller than the screen. Its column is lifted above the bottom slot while it's open. */
 .title-top.how-open {
   z-index: 5;
 }
@@ -155,42 +154,44 @@ input:focus-visible {
   display: none;
 }
 
+/* Wide screens: one column on the right, read top to bottom (status, what just happened, your
+   move, the history), and the scene shifted left to stay clear of it. The column is 440px plus
+   30px margins each side = PANEL_WIDTH (500) in src/ui/hooks.ts; keep the two in sync. */
 @media (min-width: 1000px) and (min-height: 560px) {
   .layout-ui {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) min(56dvh, 34vw) minmax(0, 1fr);
-    grid-template-rows: minmax(0, 1fr);
-    align-items: center;
-    column-gap: 32px;
-    padding: 32px;
-    overflow: hidden;
-  }
-
-  .layout-col {
+    left: auto;
+    width: 500px;
+    padding: 30px;
+    box-sizing: border-box;
     gap: 14px;
-    max-height: 100%;
-    margin: 0;
-    padding: 6px 6px 14px;
-    overflow-y: auto;
     scrollbar-width: thin;
     scrollbar-color: #7a4c22 #1a0f0b;
   }
 
-  .layout-top {
-    grid-column: 1;
-    grid-row: 1;
-    justify-self: end;
+  .layout-col {
+    max-width: none;
+    gap: 14px;
+    padding: 0;
   }
 
-  .layout-gap {
-    grid-column: 2;
-    grid-row: 1;
+  /* Centred vertically, scrolling (not clipping) when taller than the window. */
+  .layout-top {
+    margin-top: auto;
   }
 
   .layout-bottom {
-    grid-column: 3;
-    grid-row: 1;
-    justify-self: start;
+    margin-bottom: auto;
+  }
+
+  .layout-gap {
+    display: none;
+  }
+
+  /* Over the shifted pan: the scene spans the 100vw - 500px left of the column. */
+  .nugget {
+    position: fixed;
+    right: 500px;
+    top: max(43.8%, calc(100% - 1.215 * (100vw - 500px)));
   }
 
   .desktop-only {
@@ -203,16 +204,6 @@ input:focus-visible {
 
   .track[data-open='false'] {
     display: flex;
-  }
-
-  .how-panel,
-  .how-panel[data-open='false'] {
-    display: block;
-    position: static;
-    width: auto;
-    max-height: none;
-    overflow: visible;
-    transform: none;
   }
 
   .title-top {
