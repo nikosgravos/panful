@@ -1,12 +1,4 @@
-import type { Answer, ClaimTest, Filter, FilterTest, TagTest, TagValue } from './types'
-
-export function isClaimTest(test: FilterTest): test is ClaimTest {
-  return test.op === 'notMostPicked'
-}
-
-export function isClaimFilter(filter: Filter): boolean {
-  return isClaimTest(filter.test)
-}
+import type { Answer, TagTest, TagValue } from './types'
 
 /** Evaluates a tag predicate. A missing tag, or a type mismatch, never fits. */
 export function evaluateTagTest(answer: Answer, test: TagTest): boolean {
@@ -34,6 +26,8 @@ export function evaluateTagTest(answer: Answer, test: TagTest): boolean {
       if (test.op === '>') return actual > want
       return actual >= want
     }
+    default:
+      return false
   }
 }
 

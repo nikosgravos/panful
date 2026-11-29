@@ -1,77 +1,121 @@
 import { useEffect, useRef, useState } from 'react'
-import { TIER_NAME, checkRepan, fillReceipt, firstMiss, fitsFirst, knockedOutShare, matchTyped, percent, summarize, type GameState, type PuzzleContext } from '../engine'
+import { GOLD, TIER_NAME, checkRepan, fillReceipt, knockedOutShare, percent, poolFunnel, repanCost, summarize, type GameState, type PuzzleContext } from '../engine'
 import { AnswerBar } from '../ui/AnswerBar'
 import { Hud } from '../ui/Hud'
-import { FONT, goldButton, label, parchment, walnut } from '../ui/pixel'
-import { TIER_COLOR, repanStakes } from '../ui/tiers'
+import { FONT, buttonReset, darkButton, goldButton, label, parchment, walnut } from '../ui/pixel'
+import { TIER_COLOR } from '../ui/tiers'
 import { NextFilter, Track } from '../ui/Track'
+import { NOT_IN_POOL, filtersSoFar, readTyped, whyNot } from '../ui/typed'
 
 /** Seconds to decide before each shake. Running out means holding. */
 export const SHAKE_SECONDS = 20
+/** Seconds to rescue a miss. Running out ends the pan (the gold is kept). */
+export const RESCUE_SECONDS = 25
 
 export interface ShakeProps {
   ctx: PuzzleContext
   game: GameState
   onHold: () => void
   onRepan: (answerId: string) => void
+  onRescue: (answerId: string) => void
+  onAbandon: () => void
+  onClaim: () => void
   onFinish: () => void
 }
 
-/** One reveal, reused for filters 1–6. Remounted (key = reveals so far) for each one. */
-export function Shake({ ctx, game, onHold, onRepan, onFinish }: ShakeProps) {
+type Note = { text: string; error: boolean } | null
+
+/** One reveal, reused for filters 1–5. Remounted (key = reveals so far) for each one. */
+export function Shake({ ctx, game, onHold, onRepan, onRescue, onAbandon, onClaim, onFinish }: ShakeProps) {
   const { puzzle } = ctx
   const slipRef = useRef<HTMLElement>(null)
+  const [trackOpen, setTrackOpen] = useState(false)
   useEffect(() => {
     slipRef.current?.focus({ preventScroll: true })
   }, [])
 
   const n = game.revealed
-  const total = puzzle.filters.length
-  const filter = puzzle.filters[n - 1]
+  const k = n - 1
+  const filter = puzzle.filters[k]
   const sum = summarize(game, ctx)
-  const answer = sum.answer
-  const name = answer?.name ?? ''
-  const reveal = game.log.findLast((e) => e.type === 'reveal')
-  const survived = reveal?.type === 'reveal' && reveal.survived
-  const stamp = survived ? { text: 'Survived', color: '#1f5a2a' } : { text: 'Knocked out', color: '#a1301f' }
+  const name = sum.answer?.name ?? ''
+  const reveal = game.log.find((e) => e.type === 'reveal' && e.filterIndex === k)
+  const passed = reveal?.type === 'reveal' && reveal.survived
+  const rescueEvent = game.log.find((e) => e.type === 'rescue' && e.filterIndex === k)
+  const rescued = rescueEvent?.type === 'rescue' && rescueEvent.ok
+  const missedAnswer = reveal?.type === 'reveal' ? ctx.byId.get(reveal.answerId) : undefined
+
+  const stamp = passed
+    ? { text: `Passed +${GOLD.pass}`, color: '#1f5a2a' }
+    : rescued
+      ? { text: `Rescued +${GOLD.rescue}`, color: '#1d7f78' }
+      : { text: 'Missed', color: '#a1301f' }
+  const funnel = poolFunnel(ctx)
+  const detail = passed
+    ? `${funnel[n]} of ${funnel[0]} answers still fit · ${percent(knockedOutShare(ctx, k))}% of panners out`
+    : rescued && rescueEvent.to
+      ? `Rescued with ${ctx.byId.get(rescueEvent.to)?.name}.`
+      : missedAnswer
+        ? fillReceipt(filter.receipt, missedAnswer)
+        : ''
 
   return (
     <>
       <div className="nugget">
-        <span style={{ ...label('#3a1a1e'), padding: '6px 10px', background: '#f3dfb4', boxShadow: 'inset 0 0 0 2px #7a4c22' }}>Your nugget · {name}</span>
-        <span style={{ width: 2, height: 28, background: '#3a1a1e' }} />
+        <span style={{ ...label('#3a1a1e', 11), padding: '4px 8px', background: '#f3dfb4', boxShadow: 'inset 0 0 0 2px #7a4c22' }}>{name}</span>
+        <span style={{ width: 2, height: 22, background: '#3a1a1e' }} />
       </div>
 
       <div className="layout-col layout-top">
-        <Hud total={total} revealed={n} knockedOut={!survived} repans={game.repans} />
-        <section ref={slipRef} tabIndex={-1} aria-label={`Filter ${n}: ${filter.text}`} style={{ ...parchment, display: 'flex', flexDirection: 'column', gap: 10, padding: '16px 18px', outline: 'none' }}>
-          <span style={label('#7a4c22')}>
-            Filter {n} of {total} · {filter.label}
-          </span>
-          <p style={{ margin: 0, fontFamily: FONT.elite, fontSize: 28, lineHeight: 1.15 }}>{filter.text}</p>
-          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12 }}>
-            <p style={{ flex: 1, margin: 0, fontFamily: FONT.elite, fontSize: 14, lineHeight: 1.35, color: '#5a3a2a' }}>Knocked out {percent(knockedOutShare(ctx, n - 1))}% of panners.</p>
-            <span className="stamp" style={{ ...label(stamp.color, 17), flex: 'none', fontWeight: 600, padding: '3px 10px', border: `3px solid ${stamp.color}`, transform: 'rotate(-6deg)' }}>
+        <Hud ctx={ctx} game={game} />
+        <section ref={slipRef} tabIndex={-1} aria-label={`Filter ${n}: ${filter.text}`} style={{ ...parchment, display: 'flex', flexDirection: 'column', gap: 4, padding: '9px 12px 10px', outline: 'none' }}>
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10 }}>
+            <span style={label('#7a4c22', 11)}>
+              Filter {n} of {puzzle.filters.length} · {filter.label}
+            </span>
+            <span key={stamp.text} className="stamp" style={{ ...label(stamp.color, 13), flex: 'none', fontWeight: 600, padding: '1px 7px', border: `2px solid ${stamp.color}`, transform: 'rotate(-4deg)' }}>
               {stamp.text}
             </span>
           </div>
+          <p style={{ margin: 0, fontFamily: FONT.elite, fontSize: 22, lineHeight: 1.15 }}>{filter.text}</p>
+          <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: 10 }}>
+            <p style={{ margin: 0, fontFamily: FONT.elite, fontSize: 13, lineHeight: 1.3, color: '#5a3a2a' }}>{detail}</p>
+            {n > 1 && (
+              <button type="button" className="mobile-only" onClick={() => setTrackOpen(!trackOpen)} aria-expanded={trackOpen} aria-controls="track" style={{ ...buttonReset, ...label('#7a4c22', 10), flex: 'none', background: 'none', textDecoration: 'underline', textUnderlineOffset: 3 }}>
+                {trackOpen ? 'Hide' : `All ${n} filters`}
+              </button>
+            )}
+          </div>
         </section>
-        <Track ctx={ctx} game={game} />
+        <Track ctx={ctx} game={game} open={trackOpen} />
       </div>
 
       <div className="layout-gap" />
 
       <div className="layout-col layout-bottom">
-        <section aria-label={game.status === 'panning' ? 'Next move' : 'Pan result'} style={{ ...walnut(), display: 'flex', flexDirection: 'column', gap: 12, padding: 16 }}>
-          {game.status === 'panning' ? (
-            <NextMove ctx={ctx} game={game} name={name} onHold={onHold} onRepan={onRepan} />
-          ) : (
+        <section className="dock" aria-label="Your move" style={{ ...walnut(game.status === 'rescue' ? '#d0603a' : '#f2b325'), display: 'flex', flexDirection: 'column', gap: 10, padding: 12 }}>
+          {game.status === 'panning' && <NextMove key={game.log.length} ctx={ctx} game={game} name={name} onHold={onHold} onRepan={onRepan} />}
+          {game.status === 'rescue' && <Rescue key={game.log.length} ctx={ctx} game={game} onRescue={onRescue} onAbandon={onAbandon} />}
+          {game.status === 'claim' && (
             <>
-              <span style={label(TIER_COLOR[sum.tier ?? 'fool'], 14)}>{TIER_NAME[sum.tier ?? 'fool']}</span>
-              <p style={{ margin: 0, fontFamily: FONT.elite, fontSize: 17, lineHeight: 1.4, color: '#fbe8c0' }}>
-                {survived ? `${name} survived all ${total} shakes${game.repans ? ` with ${game.repans} re-pan${game.repans === 1 ? '' : 's'}` : ''}.` : answer ? fillReceipt(filter.receipt, answer) : ''}
+              <span style={label('#ffd34d', 12)}>All five filters cleared · {game.gold} gold</span>
+              <p style={{ margin: 0, fontFamily: FONT.elite, fontSize: 15, lineHeight: 1.35, color: '#fbe8c0' }}>
+                Last comes the Claim Jumper. He takes the most-picked answer that fits all five. No timer: keep {name} or switch, free.
               </p>
-              <button type="button" onClick={onFinish} style={goldButton}>
+              <button type="button" onClick={onClaim} style={{ ...goldButton, height: 46 }}>
+                Face the Claim Jumper
+              </button>
+            </>
+          )}
+          {game.status === 'done' && (
+            <>
+              <span style={label(TIER_COLOR[sum.tier ?? 'fool'], 12)}>
+                The pan ends · {game.gold} gold · {TIER_NAME[sum.tier ?? 'fool']}
+              </span>
+              <p style={{ margin: 0, fontFamily: FONT.elite, fontSize: 15, lineHeight: 1.35, color: '#fbe8c0' }}>
+                <BustedLine ctx={ctx} game={game} /> You keep every nugget you earned.
+              </p>
+              <button type="button" onClick={onFinish} style={{ ...goldButton, height: 46 }}>
                 See result
               </button>
             </>
@@ -82,34 +126,37 @@ export function Shake({ ctx, game, onHold, onRepan, onFinish }: ShakeProps) {
   )
 }
 
+function BustedLine({ ctx, game }: { ctx: PuzzleContext; game: GameState }) {
+  const e = game.log.at(-1)
+  if (e?.type !== 'rescue') return null
+  const to = e.to ? ctx.byId.get(e.to) : undefined
+  return <>{to ? `Rescue missed: ${whyNot(ctx, to, e.filterIndex + 1)}` : 'No rescue.'}</>
+}
+
 function NextMove({ ctx, game, name, onHold, onRepan }: { ctx: PuzzleContext; game: GameState; name: string; onHold: () => void; onRepan: (answerId: string) => void }) {
   const [value, setValue] = useState('')
-  const [note, setNote] = useState<{ text: string; error: boolean } | null>(null)
+  const [note, setNote] = useState<Note>(null)
   const n = game.revealed
+  const cost = repanCost(game)
 
   const submit = () => {
-    if (!value.trim()) return onHold() // Enter on an empty box holds
-    const m = matchTyped(ctx.pool, value, (a) => fitsFirst(ctx, a.id, n))
-    if (!m) return setNote({ text: "Not in today's pool. Try another.", error: true })
-    if (!m.exact) {
-      setValue(m.answer.name)
-      return setNote({ text: `Did you mean ${m.answer.name}? Re-pan to confirm.`, error: false })
+    const t = readTyped(ctx, value, n)
+    if (t.kind === 'empty') return onHold() // Enter on an empty box holds
+    if (t.kind === 'unknown') return setNote({ text: NOT_IN_POOL, error: true })
+    if (t.kind === 'suggest') {
+      setValue(t.answer.name)
+      return setNote({ text: `Did you mean ${t.answer.name}? Re-pan to confirm.`, error: false })
     }
-    const check = checkRepan(game, ctx, m.answer.id)
-    if (check.ok) return onRepan(m.answer.id)
-    if (check.reason === 'same-answer') return setNote({ text: `${m.answer.name} is already in your pan.`, error: true })
-    const miss = firstMiss(ctx, m.answer.id, n)
-    setNote({ text: miss >= 0 ? fillReceipt(ctx.puzzle.filters[miss].receipt, m.answer) : "That answer can't go in the pan.", error: true })
+    const check = checkRepan(game, ctx, t.answer.id)
+    if (check.ok) return onRepan(t.answer.id)
+    if (check.reason === 'same-answer') return setNote({ text: `${t.answer.name} is already in your pan.`, error: true })
+    setNote({ text: whyNot(ctx, t.answer, n), error: true })
   }
 
   return (
     <>
-      <NextFilter filter={ctx.puzzle.filters[n]} index={n} total={ctx.puzzle.filters.length} />
-      <p style={{ margin: 0, fontFamily: FONT.elite, fontSize: 16, lineHeight: 1.4, color: '#fbe8c0' }}>
-        Hold {name}, or type a new answer that fits {n === 1 ? 'the first filter' : n === 2 ? 'both filters so far' : `all ${n} filters so far`}.{' '}
-        <span style={{ color: '#e8d3a8' }}>{repanStakes(game.repans)}</span>
-      </p>
-      <button type="button" onClick={onHold} style={goldButton}>
+      <NextFilter filter={ctx.puzzle.filters[n]} index={n} />
+      <button type="button" onClick={onHold} style={{ ...goldButton, height: 46 }}>
         Hold {name}
       </button>
       <AnswerBar
@@ -121,10 +168,53 @@ function NextMove({ ctx, game, name, onHold, onRepan }: { ctx: PuzzleContext; ga
           setNote(null)
         }}
         onSubmit={submit}
-        submitLabel="Re-pan"
-        placeholder="Or a new answer…"
+        submitLabel={cost ? `Re-pan −${cost}` : 'Re-pan'}
+        placeholder="New answer…"
         note={note}
       />
+    </>
+  )
+}
+
+function Rescue({ ctx, game, onRescue, onAbandon }: { ctx: PuzzleContext; game: GameState; onRescue: (answerId: string) => void; onAbandon: () => void }) {
+  const [value, setValue] = useState('')
+  const [note, setNote] = useState<Note>(null)
+  const n = game.revealed
+
+  const submit = () => {
+    const t = readTyped(ctx, value, n)
+    if (t.kind === 'empty') return setNote({ text: 'Type an answer to rescue your pan.', error: true })
+    if (t.kind === 'unknown') return setNote({ text: NOT_IN_POOL, error: true })
+    if (t.kind === 'suggest') {
+      setValue(t.answer.name)
+      return setNote({ text: `Did you mean ${t.answer.name}? Rescue to confirm.`, error: false })
+    }
+    if (t.answer.id === game.answerId) return setNote({ text: `${t.answer.name} just missed. Try another.`, error: true })
+    onRescue(t.answer.id)
+  }
+
+  return (
+    <>
+      <span style={label('#ffb3a6', 12)}>Missed · one rescue</span>
+      <p style={{ margin: 0, fontFamily: FONT.elite, fontSize: 15, lineHeight: 1.35, color: '#fbe8c0' }}>
+        Name an answer that fits {filtersSoFar(n)} to stay in for +{GOLD.rescue}. A wrong one ends the pan, but your {game.gold} gold is safe.
+      </p>
+      <AnswerBar
+        seconds={RESCUE_SECONDS}
+        onTimeUp={onAbandon}
+        value={value}
+        onChange={(v) => {
+          setValue(v)
+          setNote(null)
+        }}
+        onSubmit={submit}
+        submitLabel="Rescue"
+        placeholder="An answer that fits…"
+        note={note}
+      />
+      <button type="button" onClick={onAbandon} style={{ ...darkButton, height: 34, fontSize: 12, boxShadow: 'inset 0 0 0 2px #5e3a1a', color: '#e8d3a8' }}>
+        Stop here · keep {game.gold} gold
+      </button>
     </>
   )
 }

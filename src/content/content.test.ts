@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { commitAnswer, mostPicked, normalize, revealNext, startGame, validatePuzzle } from '../engine'
+import { commitAnswer, mostPicked, normalize, revealNext, stakeClaim, startGame, validatePuzzle } from '../engine'
 import { ANIMAL_POOL } from './animals'
 import { PUZZLES, TODAY } from './index'
 
@@ -7,7 +7,7 @@ const ctx = TODAY
 const playHolding = (id: string) => {
   let s = commitAnswer(startGame(ctx), ctx, id)
   while (s.status === 'panning') s = revealNext(s, ctx)
-  return s
+  return s.status === 'claim' ? stakeClaim(s, ctx, id) : s
 }
 
 describe('animal pool', () => {
@@ -46,23 +46,21 @@ describe('demo puzzle: Name an animal', () => {
   })
 
   it('reveals the filters in the order of the brief', () => {
-    expect(ctx.puzzle.filters.map((f) => f.label)).toEqual(['Body', 'Habitat', 'Diet', 'Name', 'Size', 'Claim Jumper'])
+    expect(ctx.puzzle.filters.map((f) => f.label)).toEqual(['Body', 'Habitat', 'Diet', 'Name', 'Size'])
   })
 
-  it('makes elephant the most-picked answer, overall and among survivors of filters 1–5', () => {
+  it('makes elephant the most-picked answer, overall and among answers that fit all five', () => {
     expect(mostPicked(ctx.puzzle, ctx.pool.map((a) => a.id))).toBe('elephant')
     expect(ctx.survivors[5]).toContain('elephant')
-    expect(ctx.claimTargets.get(5)).toBe('elephant')
+    expect(ctx.claimTarget).toBe('elephant')
   })
 
-  it('leaves giraffe, rhinoceros and hippopotamus as the Golden Pan answers', () => {
-    expect([...ctx.survivors[6]].sort()).toEqual(['giraffe', 'hippopotamus', 'rhinoceros'])
-    for (const id of ['giraffe', 'rhinoceros', 'hippopotamus']) expect(playHolding(id).status).toBe('survived')
+  it('leaves giraffe, rhinoceros and hippopotamus as the perfect answers', () => {
+    expect([...ctx.finalists].sort()).toEqual(['giraffe', 'hippopotamus', 'rhinoceros'])
+    for (const id of ['giraffe', 'rhinoceros', 'hippopotamus']) expect(playHolding(id)).toMatchObject({ end: 'held', gold: 150 })
   })
 
-  it('claim-jumps elephant on shake 6', () => {
-    const s = playHolding('elephant')
-    expect(s.status).toBe('knocked-out')
-    expect(s.revealed).toBe(6)
+  it('claim-jumps elephant after it passes all five filters', () => {
+    expect(playHolding('elephant')).toMatchObject({ end: 'jumped', gold: 100, revealed: 5 })
   })
 })

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
-import { SHARE_EMOJI, TIER_NAME, fillReceipt, isClaimFilter, percent, poolFunnel, shareMarks, shareText, struckGoldShare, summarize, type GameState, type PuzzleContext } from '../engine'
-import { numberWord, untilMidnight } from '../ui/format'
+import { GOLD, MAX_GOLD, SHARE_EMOJI, TIER_NAME, percent, poolFunnel, shareMarks, shareText, struckGoldShare, summarize, type GameState, type PuzzleContext } from '../engine'
+import { untilMidnight } from '../ui/format'
 import { useNow } from '../ui/hooks'
 import { NugsBadge } from '../ui/NugsBadge'
 import { FONT, darkButton, goldButton, label, parchment, walnut } from '../ui/pixel'
@@ -13,6 +13,8 @@ export interface ResultProps {
   game: GameState
   onBack: () => void
 }
+
+const signed = (n: number) => (n > 0 ? `+${n}` : n < 0 ? `−${-n}` : '0')
 
 export function Result({ ctx, game, onBack }: ResultProps) {
   const { puzzle } = ctx
@@ -31,22 +33,25 @@ export function Result({ ctx, game, onBack }: ResultProps) {
 
   const sum = summarize(game, ctx)
   const tier = sum.tier ?? 'fool'
-  const survived = tier !== 'fool'
-  const total = puzzle.filters.length
   const goldPct = percent(struckGoldShare(ctx))
-  const byClaim = !survived && sum.knockedOutBy !== null && isClaimFilter(sum.knockedOutBy)
-  const repansText = sum.repans === 0 ? 'no re-pans' : `${numberWord(sum.repans)} re-pan${sum.repans === 1 ? '' : 's'}`
-
-  const line = survived ? `Survived ${total} of ${total} · ${repansText}` : byClaim ? `Claim-jumped on shake ${sum.knockedOutAt}` : `Knocked out on shake ${sum.knockedOutAt}`
-  const flavor =
-    tier === 'golden'
-      ? `Only ${goldPct}% of panners struck gold today.`
-      : survived
-        ? `Made it through with ${repansText}. Hold your nerve for gold.`
-        : sum.knockedOutBy && sum.answer
-          ? fillReceipt(sum.knockedOutBy.receipt, sum.answer)
-          : ''
-  const marks = shareMarks(game, ctx)
+  const marks = shareMarks(game)
+  const claimed = game.log.findLast((e) => e.type === 'claim')
+  const rows: { what: string; gold: number; muted?: boolean }[] = [
+    { what: `Filters passed · ${sum.passed} × ${GOLD.pass}`, gold: sum.passed * GOLD.pass },
+    ...(sum.rescued ? [{ what: `Rescued · ${sum.rescued} × ${GOLD.rescue}`, gold: sum.rescued * GOLD.rescue }] : []),
+    ...(sum.repans ? [{ what: `Re-pans · ${sum.repans}`, gold: -sum.repanGold }] : []),
+    claimed?.type === 'claim'
+      ? { what: claimed.jumped ? 'Claim Jumper · jumped' : 'Claim Jumper · held', gold: claimed.gold }
+      : { what: `Claim Jumper · not reached`, gold: 0, muted: true },
+  ]
+  const line =
+    sum.end === 'busted'
+      ? `The pan ended at filter ${sum.bustedAt}.`
+      : sum.end === 'jumped'
+        ? `The Claim Jumper took ${sum.claimTarget?.name}.`
+        : tier === 'golden'
+          ? `Only ${goldPct}% of panners struck gold today.`
+          : `Dodged the Claim Jumper. He took ${sum.claimTarget?.name}.`
 
   const share = async () => {
     const result = await shareOrCopy(shareText(game, ctx))
@@ -57,16 +62,30 @@ export function Result({ ctx, game, onBack }: ResultProps) {
   return (
     <>
       <div className="layout-col layout-top">
-        <section ref={sectionRef} tabIndex={-1} aria-label="Your result" style={{ ...walnut(TIER_COLOR[tier]), display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 8, padding: '18px 16px', textAlign: 'center', outline: 'none' }}>
-          <span style={label('#e8d3a8')}>
+        <section ref={sectionRef} tabIndex={-1} aria-label="Your result" style={{ ...walnut(TIER_COLOR[tier]), display: 'flex', flexDirection: 'column', gap: 8, padding: '12px 14px', outline: 'none' }}>
+          <span style={label('#e8d3a8', 11)}>
             Pan #{puzzle.number} · {puzzle.prompt}
           </span>
-          <NugsBadge variant={tier} size={72} label={`Nugs as ${TIER_NAME[tier]}`} />
-          <h1 style={{ margin: '0', fontFamily: FONT.rye, fontWeight: 400, fontSize: 46, lineHeight: 1, color: TIER_COLOR[tier], textShadow: '3px 3px 0 #1a0f0b' }}>{TIER_NAME[tier]}</h1>
-          <p style={{ margin: 0, fontFamily: FONT.elite, fontSize: 26, color: '#fbe8c0' }}>“{sum.answer?.name}”</p>
-          <p style={{ ...label('#bff5ea', 13), margin: 0 }}>{line}</p>
-          <p style={{ margin: 0, fontFamily: FONT.elite, fontSize: 16, lineHeight: 1.4, color: '#e8d3a8' }}>{flavor}</p>
-          <p style={{ ...label('#ffd34d', 13), margin: '4px 0 0', paddingTop: 10, borderTop: '2px dashed #5e3a1a', alignSelf: 'stretch' }}>Pool {poolFunnel(ctx).join(' › ')}</p>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+            <NugsBadge variant={tier} size={56} label={`Nugs as ${TIER_NAME[tier]}`} />
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 2, minWidth: 0 }}>
+              <h1 style={{ margin: 0, fontFamily: FONT.rye, fontWeight: 400, fontSize: 32, lineHeight: 1, color: TIER_COLOR[tier], textShadow: '2px 2px 0 #1a0f0b' }}>{TIER_NAME[tier]}</h1>
+              <p style={{ margin: 0, fontFamily: FONT.elite, fontSize: 18, color: '#fbe8c0' }}>“{sum.answer?.name}”</p>
+            </div>
+            <div style={{ marginLeft: 'auto', textAlign: 'right', flex: 'none' }}>
+              <span style={{ display: 'block', fontFamily: FONT.rye, fontSize: 30, lineHeight: 1, color: '#ffd34d' }}>{game.gold}</span>
+              <span style={label('#a8916c', 10)}>/ {MAX_GOLD} gold</span>
+            </div>
+          </div>
+          <p style={{ margin: 0, fontFamily: FONT.elite, fontSize: 14, lineHeight: 1.35, color: '#e8d3a8' }}>{line}</p>
+          <ul aria-label="Gold breakdown" style={{ listStyle: 'none', margin: 0, padding: '8px 0 0', borderTop: '2px dashed #5e3a1a', display: 'flex', flexDirection: 'column', gap: 3 }}>
+            {rows.map((r) => (
+              <li key={r.what} style={{ display: 'flex', justifyContent: 'space-between', gap: 10, ...label(r.muted ? '#8a7458' : '#e8d3a8', 12), letterSpacing: 1 }}>
+                <span>{r.what}</span>
+                <span style={{ color: r.muted ? '#8a7458' : r.gold < 0 ? '#ffb3a6' : r.gold > 0 ? '#ffd34d' : '#e8d3a8', fontWeight: 600 }}>{signed(r.gold)}</span>
+              </li>
+            ))}
+          </ul>
         </section>
         <Track ctx={ctx} game={game} />
       </div>
@@ -74,26 +93,25 @@ export function Result({ ctx, game, onBack }: ResultProps) {
       <div className="layout-gap" />
 
       <div className="layout-col layout-bottom">
-        <section aria-label="Claim ticket" style={{ ...parchment, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 8, padding: '14px 16px' }}>
-          <span style={label('#7a4c22')}>
-            Claim ticket · SIEVE #{puzzle.number}
-          </span>
-          <p aria-label={line} style={{ margin: 0, fontSize: 26, letterSpacing: 2, lineHeight: 1.2, textAlign: 'center' }}>
-            {marks.map((m) => SHARE_EMOJI[m]).join('')}
+        <section aria-label="Claim ticket" style={{ ...parchment, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 4, padding: '10px 14px' }}>
+          <span style={label('#7a4c22', 11)}>Claim ticket · SIEVE #{puzzle.number}</span>
+          <p aria-label={`${game.gold} gold, ${TIER_NAME[tier]}`} style={{ margin: 0, fontSize: 24, letterSpacing: 2, lineHeight: 1.2, textAlign: 'center' }}>
+            {marks.filters.map((m) => SHARE_EMOJI[m]).join('')}
+            {marks.claim && <span style={{ marginLeft: 10 }}>{SHARE_EMOJI[marks.claim]}</span>}
           </p>
-          <span style={label('#3a1a1e')}>
-            {TIER_NAME[tier]} · {goldPct}% struck gold
+          <span style={label('#3a1a1e', 11)}>
+            {game.gold}/{MAX_GOLD} · Pool {poolFunnel(ctx).join(' › ')}
           </span>
         </section>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: 14 }}>
-          <button type="button" onClick={share} aria-live="polite" style={goldButton}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: 12 }}>
+          <button type="button" onClick={share} aria-live="polite" style={{ ...goldButton, height: 48 }}>
             {copied ?? 'Share'}
           </button>
-          <button type="button" onClick={onBack} style={darkButton}>
+          <button type="button" onClick={onBack} style={{ ...darkButton, height: 48 }}>
             Back to camp
           </button>
         </div>
-        <p style={{ ...label('#bff5ea'), margin: 0, alignSelf: 'center', padding: '3px 8px', background: '#0a2a2fcc' }}>Next pan in {untilMidnight(now)}</p>
+        <p style={{ ...label('#bff5ea', 11), margin: 0, alignSelf: 'center', padding: '3px 8px', background: '#0a2a2fcc' }}>Next pan in {untilMidnight(now)}</p>
       </div>
     </>
   )

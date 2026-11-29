@@ -18,7 +18,7 @@ export const ZOO: Answer[] = [
   a('wildebeest', 'Wildebeest', 4, ['africa'], 'herbivore', 200, ['gnu']),
 ]
 
-// Survivors: 9 → 8 (four legs) → 7 (Africa) → 6 (no meat) → 4 (7+ letters) → 3 (> 500 kg) → 2 (claim)
+// Survivors: 9 → 8 (four legs) → 7 (Africa) → 6 (no meat) → 4 (7+ letters) → 3 (> 500 kg), then the Claim Jumper takes 1
 export const ZOO_PUZZLE: Puzzle = {
   id: 'zoo-7',
   number: 7,
@@ -30,10 +30,9 @@ export const ZOO_PUZZLE: Puzzle = {
     { label: 'Diet', text: "…doesn't eat meat", hint: 'Something about what it eats', test: { tag: 'diet', op: '==', value: 'herbivore' }, receipt: '{answer} eats meat.' },
     { label: 'Name', text: '…has a name with 7+ letters', hint: 'Something about its name', test: { tag: 'letters', op: '>=', value: 7 }, receipt: '“{answer}” has only {letters} letters.' },
     { label: 'Size', text: '…is heavier than a grand piano', hint: 'Something about how heavy it is', test: { tag: 'massKg', op: '>', value: 500 }, receipt: '{answer} is lighter than a grand piano.' },
-    { label: 'Claim Jumper', text: '…is not the most-picked surviving answer today', hint: 'The Claim Jumper takes the most-picked answer still in the pan', test: { op: 'notMostPicked' }, receipt: 'Everyone else picked it too.' },
   ],
   // Lion is the most-picked overall but is knocked out by "no meat",
-  // so the Claim Jumper takes Elephant, the most-picked survivor of filters 1–5.
+  // so the Claim Jumper takes Elephant, the most-picked answer that fits all five filters.
   picks: { lion: 0.3, elephant: 0.25, tiger: 0.15, giraffe: 0.1, zebra: 0.1, hippopotamus: 0.05, ostrich: 0.05 },
 }
 

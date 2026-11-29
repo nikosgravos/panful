@@ -8,7 +8,7 @@
       {
         "label": "Body",
         "text": "…has four legs",
-        "hint": "Something about its body",
+        "hint": "How many legs it walks on",
         "test": {
           "tag": "legs",
           "op": "==",
@@ -19,7 +19,7 @@
       {
         "label": "Habitat",
         "text": "…found in the wild in Africa",
-        "hint": "Something about where it lives",
+        "hint": "Which continent it lives on in the wild",
         "test": {
           "tag": "regions",
           "op": "includes",
@@ -30,7 +30,7 @@
       {
         "label": "Diet",
         "text": "…doesn't eat meat",
-        "hint": "Something about what it eats",
+        "hint": "Whether it eats meat",
         "test": {
           "tag": "diet",
           "op": "==",
@@ -41,7 +41,7 @@
       {
         "label": "Name",
         "text": "…has a name with 7+ letters",
-        "hint": "Something about its name",
+        "hint": "How long its name is",
         "test": {
           "tag": "letters",
           "op": ">=",
@@ -52,22 +52,13 @@
       {
         "label": "Size",
         "text": "…is heavier than a grand piano (~500 kg)",
-        "hint": "Something about how heavy it is",
+        "hint": "How heavy it is",
         "test": {
           "tag": "massKg",
           "op": ">",
           "value": 500
         },
         "receipt": "{answer} is lighter than a grand piano."
-      },
-      {
-        "label": "Claim Jumper",
-        "text": "…is not the most-picked surviving answer today",
-        "hint": "The Claim Jumper takes the most-picked answer still in the pan",
-        "test": {
-          "op": "notMostPicked"
-        },
-        "receipt": "It survived five filters. Then everyone else picked it too."
       }
     ],
     "picks": {
