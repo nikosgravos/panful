@@ -1,17 +1,17 @@
-import { FILTER_COUNT, FILTER_GOLD, formatGold, type Filter, type GameState, type PuzzleContext } from '../engine'
+import { FILTER_COUNT, formatGold, type Filter, type GameState, type PuzzleContext } from '../engine'
 import { FONT, inset, label, parchment } from './pixel'
 
-/** The upcoming filter: its label and hint (never the exact cutoff), and what it pays. */
-export function NextFilter({ filter, index, pay }: { filter: Filter; index: number; pay?: string }) {
+/** The upcoming filter's hint (never the exact cutoff), and optionally what it pays. */
+export function NextFilter({ filter, index, pay }: { filter: Filter; index: number; pay?: number }) {
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 2, padding: '7px 10px', background: '#f3dfb4', color: '#3a1a1e', boxShadow: inset(2, '#7a4c22') }}>
-      <span style={{ display: 'flex', justifyContent: 'space-between', gap: 8, flexWrap: 'wrap' }}>
+      <span style={{ display: 'flex', justifyContent: 'space-between', gap: 8 }}>
         <span style={label('#7a4c22', 11)}>
-          Next · {index + 1} of {FILTER_COUNT} · {filter.label}
+          Next · filter {index + 1} of {FILTER_COUNT}
         </span>
-        <span style={{ ...label('#1f5a2a', 11), fontWeight: 600 }}>{pay ?? `Pays ${formatGold(FILTER_GOLD[index])}`}</span>
+        {pay !== undefined && <span style={{ ...label('#1f5a2a', 11), fontWeight: 600 }}>+{formatGold(pay)}</span>}
       </span>
-      <span style={{ fontFamily: FONT.elite, fontSize: 16, lineHeight: 1.25 }}>{filter.hint}</span>
+      <span style={{ fontFamily: FONT.elite, fontSize: 18, lineHeight: 1.25 }}>{filter.hint}</span>
     </div>
   )
 }

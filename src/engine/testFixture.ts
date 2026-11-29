@@ -25,11 +25,11 @@ export const ZOO_PUZZLE: Puzzle = {
   prompt: 'Name an animal',
   poolId: 'zoo',
   filters: [
-    { label: 'Body', text: '…has four legs', hint: 'Something about its body', test: { tag: 'legs', op: '==', value: 4 }, receipt: "{answer} doesn't have four legs." },
-    { label: 'Habitat', text: '…found in the wild in Africa', hint: 'Something about where it lives', test: { tag: 'regions', op: 'includes', value: 'africa' }, receipt: "{answer} isn't found in the wild in Africa." },
-    { label: 'Diet', text: "…doesn't eat meat", hint: 'Something about what it eats', test: { tag: 'diet', op: '==', value: 'herbivore' }, receipt: '{answer} eats meat.' },
-    { label: 'Name', text: '…has a name with 7+ letters', hint: 'Something about its name', test: { tag: 'letters', op: '>=', value: 7 }, receipt: '“{answer}” has only {letters} letters.' },
-    { label: 'Size', text: '…is heavier than a grand piano', hint: 'Something about how heavy it is', test: { tag: 'massKg', op: '>', value: 500 }, receipt: '{answer} is lighter than a grand piano.' },
+    { label: 'Body', text: '…has four legs', hint: 'How many legs?', test: { tag: 'legs', op: '==', value: 4 }, receipt: "{answer} doesn't have four legs." },
+    { label: 'Habitat', text: '…found in the wild in Africa', hint: 'Where does it live?', test: { tag: 'regions', op: 'includes', value: 'africa' }, receipt: "{answer} isn't found in the wild in Africa." },
+    { label: 'Diet', text: "…doesn't eat meat", hint: 'Meat or plants?', test: { tag: 'diet', op: '==', value: 'herbivore' }, receipt: '{answer} eats meat.' },
+    { label: 'Name', text: '…has a name with 7+ letters', hint: 'How long is its name?', test: { tag: 'letters', op: '>=', value: 7 }, receipt: '“{answer}” has only {letters} letters.' },
+    { label: 'Size', text: '…is heavier than a grand piano', hint: 'How heavy is it?', test: { tag: 'massKg', op: '>', value: 500 }, receipt: '{answer} is lighter than a grand piano.' },
   ],
   // Lion is the most-picked overall but is knocked out by "no meat",
   // so the Claim Jumper takes Elephant, the most-picked answer that fits all five filters.

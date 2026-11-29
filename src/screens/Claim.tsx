@@ -34,7 +34,7 @@ export function Claim({ ctx, game, onStake, onFinish }: ClaimProps) {
 
   const submit = () => {
     const t = readTyped(ctx, value, FILTER_COUNT)
-    if (t.kind === 'empty') return onStake(pick) // Enter on an empty box stakes
+    if (t.kind === 'empty') return setNote({ text: `Nothing typed. Type an answer to switch to, or press Stake to keep ${name(pick)}.`, error: true })
     if (t.kind === 'unknown') return setNote({ text: NOT_IN_POOL, error: true })
     if (t.kind === 'suggest') {
       setValue(t.answer.name)
@@ -67,7 +67,7 @@ export function Claim({ ctx, game, onStake, onFinish }: ClaimProps) {
           <p style={{ margin: 0, fontFamily: FONT.elite, fontSize: 14, lineHeight: 1.35, color: '#f3dfb4' }}>
             {done && strike?.type === 'claim'
               ? `He took ${name(strike.target)}, the pick of ${percent(pickShare(ctx, strike.target ?? ''))}% of panners. ${jumped ? `That was your claim: he stole half your gold.` : `Your ${name(strike.answerId)} is safe: +${formatGold(CLAIM_GOLD)} gold.`}`
-              : `Of every answer that fits all five filters, he takes the one most panners picked. Dodge him for +${formatGold(CLAIM_GOLD)} gold. If he takes yours, he steals half your gold. Take your time: there's no timer.`}
+              : `He takes the most-picked answer that fits all five filters. Dodge him: +${formatGold(CLAIM_GOLD)}. Get jumped: lose half your gold. No timer.`}
           </p>
         </section>
         <Track ctx={ctx} game={game} />
@@ -83,7 +83,7 @@ export function Claim({ ctx, game, onStake, onFinish }: ClaimProps) {
             </button>
           ) : (
             <>
-              <span style={label('#ffb08a', 12)}>Your claim · switching is free</span>
+              <span style={label('#ffb08a', 12)}>Keep your claim, or switch for free</span>
               <button type="button" onClick={() => onStake(pick)} style={{ ...goldButton, height: 46 }}>
                 Stake {name(pick)}
               </button>
@@ -96,7 +96,7 @@ export function Claim({ ctx, game, onStake, onFinish }: ClaimProps) {
                 }}
                 onSubmit={submit}
                 submitLabel="Switch"
-                placeholder="Or switch to…"
+                placeholder="Another answer…"
                 note={note}
               />
             </>

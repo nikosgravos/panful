@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { CLAIM_GOLD, TIER_NAME, checkRepan, fillReceipt, filterPay, formatGold, knockedOutShare, nextPay, percent, poolFunnel, repannedForNext, summarize, type GameState, type PuzzleContext } from '../engine'
+import { CLAIM_GOLD, TIER_NAME, checkRepan, fillReceipt, filterPay, formatGold, nextPay, poolFunnel, summarize, type GameState, type PuzzleContext } from '../engine'
 import { AnswerBar } from '../ui/AnswerBar'
 import { Hud } from '../ui/Hud'
 import { FONT, buttonReset, goldButton, label, parchment, walnut } from '../ui/pixel'
@@ -53,7 +53,7 @@ export function Shake({ ctx, game, onHold, onRepan, onSalvage, onTimeOut, onClai
         : { text: 'Missed', color: '#a1301f' }
   const funnel = poolFunnel(ctx)
   const detail = passed
-    ? `${funnel[n]} of ${funnel[0]} answers still fit · ${percent(knockedOutShare(ctx, k))}% of panners out`
+    ? `${funnel[n]} of ${funnel[0]} answers still fit.`
     : salvaged && salvageEvent.to
       ? `Salvaged with ${ctx.byId.get(salvageEvent.to)?.name}, at half pay.`
       : missedAnswer
@@ -101,7 +101,7 @@ export function Shake({ ctx, game, onHold, onRepan, onSalvage, onTimeOut, onClai
             <>
               <span style={label('#ffd34d', 12)}>All five filters cleared · {formatGold(game.gold)} gold</span>
               <p style={{ margin: 0, fontFamily: FONT.elite, fontSize: 15, lineHeight: 1.35, color: '#fbe8c0' }}>
-                Last comes the Claim Jumper. He takes the most-picked answer that fits all five. Dodge him for +{formatGold(CLAIM_GOLD)}; if he takes yours, he steals half your gold.
+                Last step, no timer. Dodge him: +{formatGold(CLAIM_GOLD)}. Get jumped: lose half your gold.
               </p>
               <button type="button" onClick={onClaim} style={{ ...goldButton, height: 46 }}>
                 Face the Claim Jumper
@@ -143,7 +143,7 @@ function NextMove({ ctx, game, name, onHold, onRepan }: { ctx: PuzzleContext; ga
 
   const submit = () => {
     const t = readTyped(ctx, value, n)
-    if (t.kind === 'empty') return onHold() // Enter on an empty box holds
+    if (t.kind === 'empty') return setNote({ text: `Nothing typed. Type a new answer to re-pan, or press Hold to keep ${name}.`, error: true })
     if (t.kind === 'unknown') return setNote({ text: NOT_IN_POOL, error: true })
     if (t.kind === 'suggest') {
       setValue(t.answer.name)
@@ -157,9 +157,9 @@ function NextMove({ ctx, game, name, onHold, onRepan }: { ctx: PuzzleContext; ga
 
   return (
     <>
-      <NextFilter filter={ctx.puzzle.filters[n]} index={n} pay={repannedForNext(game) ? `Pays ${formatGold(pay)} (re-panned)` : `Pays ${formatGold(pay)} · re-pan ${formatGold(half)}`} />
+      <NextFilter filter={ctx.puzzle.filters[n]} index={n} />
       <button type="button" onClick={onHold} style={{ ...goldButton, height: 46 }}>
-        Hold {name}
+        Hold {name} · +{formatGold(pay)}
       </button>
       <AnswerBar
         seconds={SHAKE_SECONDS}
@@ -170,7 +170,7 @@ function NextMove({ ctx, game, name, onHold, onRepan }: { ctx: PuzzleContext; ga
           setNote(null)
         }}
         onSubmit={submit}
-        submitLabel="Re-pan"
+        submitLabel={`Re-pan · +${formatGold(half)}`}
         placeholder="New answer…"
         note={note}
       />
@@ -185,7 +185,7 @@ function Salvage({ ctx, game, onSalvage, onTimeOut }: { ctx: PuzzleContext; game
 
   const submit = () => {
     const t = readTyped(ctx, value, n)
-    if (t.kind === 'empty') return setNote({ text: 'Type an answer to salvage your pan.', error: true })
+    if (t.kind === 'empty') return setNote({ text: 'Nothing typed. Type an answer that fits to salvage your pan.', error: true })
     if (t.kind === 'unknown') return setNote({ text: NOT_IN_POOL, error: true })
     if (t.kind === 'suggest') {
       setValue(t.answer.name)
@@ -199,7 +199,7 @@ function Salvage({ ctx, game, onSalvage, onTimeOut }: { ctx: PuzzleContext; game
     <>
       <span style={label('#ffb3a6', 12)}>Missed · salvage your pan</span>
       <p style={{ margin: 0, fontFamily: FONT.elite, fontSize: 15, lineHeight: 1.35, color: '#fbe8c0' }}>
-        Swap in an answer that fits {filtersSoFar(n)} to stay in. This filter then pays half: +{formatGold(filterPay(n - 1, true))}. A wrong answer ends the pan, but your {formatGold(game.gold)} gold is safe.
+        Type an answer that fits {filtersSoFar(n)} to stay in. Wrong, or out of time, and the pan ends. You keep your {formatGold(game.gold)} gold.
       </p>
       <AnswerBar
         seconds={SALVAGE_SECONDS}
@@ -210,8 +210,8 @@ function Salvage({ ctx, game, onSalvage, onTimeOut }: { ctx: PuzzleContext; game
           setNote(null)
         }}
         onSubmit={submit}
-        submitLabel="Salvage"
-        placeholder="An answer that fits…"
+        submitLabel={`Salvage · +${formatGold(filterPay(n - 1, true))}`}
+        placeholder="Your answer…"
         note={note}
       />
     </>

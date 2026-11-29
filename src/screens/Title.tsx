@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { CLAIM_GOLD, FILTER_COUNT, FILTER_GOLD, TIER_GOLD, TIER_NAME, formatGold, MAX_GOLD, type Puzzle } from '../engine'
 import { formatPanDate } from '../ui/format'
 import { useNow } from '../ui/hooks'
-import { FONT, darkButton, drop, goldButton, label, parchment, ring, shadow } from '../ui/pixel'
+import { FONT, darkButton, drop, goldButton, label, parchment, ring, shadow, walnut } from '../ui/pixel'
 import { TIER_COLOR } from '../ui/tiers'
 
 export interface TitleProps {
@@ -11,11 +11,11 @@ export interface TitleProps {
 }
 
 const RULES: { title: string; text: string }[] = [
-  { title: 'Pan', text: 'Type one answer to the prompt. The filters are hidden.' },
-  { title: `${FILTER_COUNT} filters`, text: `They shake the pan one at a time. Each one your answer fits pays gold, and deeper filters pay more: ${FILTER_GOLD.join(', ')}.` },
-  { title: 'Hold or re-pan', text: 'Before each shake you get a hint. Keep your answer, or switch to one that fits every filter so far. Switching makes that filter pay half.' },
-  { title: 'Salvage', text: 'Missed a filter? Swap in an answer that fits every filter so far and you stay in, at half pay. A wrong answer, or running out of time, ends the pan. You keep your gold.' },
-  { title: 'Claim Jumper', text: `Last, with no timer: he takes the most-picked answer that fits all five. Dodge him for +${formatGold(CLAIM_GOLD)}. If he takes yours, he steals half your gold.` },
+  { title: 'Pan', text: "Type one answer to today's theme. The filters are hidden." },
+  { title: `${FILTER_COUNT} filters`, text: `Revealed one at a time. Each one your answer fits pays gold: ${FILTER_GOLD.join(', ')}.` },
+  { title: 'Hold or re-pan', text: 'Before each filter you get a hint. Hold your answer, or re-pan to one that fits every filter so far, for half pay.' },
+  { title: 'Salvage', text: 'Missed? Type an answer that fits every filter so far to stay in, for half pay. Wrong, or out of time, and the pan ends. You keep your gold.' },
+  { title: 'Claim Jumper', text: `No timer. He takes the most-picked answer that fits all five. Dodge him: +${formatGold(CLAIM_GOLD)}. Get jumped: lose half your gold.` },
 ]
 
 export function Title({ puzzle, onStart }: TitleProps) {
@@ -73,17 +73,20 @@ export function Title({ puzzle, onStart }: TitleProps) {
       <div className="layout-gap" />
 
       <div className="layout-col layout-bottom">
-        <button type="button" onClick={onStart} style={{ ...goldButton, height: 64, fontSize: 22, letterSpacing: 4 }}>
+        <section aria-labelledby="theme" style={{ ...walnut(), display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 4, padding: '12px 14px 14px', textAlign: 'center' }}>
+          <span style={label('#2bb3a8', 11)}>
+            Today's theme · Pan #{puzzle.number} · {formatPanDate(now)}
+          </span>
+          <h2 id="theme" style={{ margin: 0, fontFamily: FONT.rye, fontWeight: 400, fontSize: 32, lineHeight: 1.1, color: '#fbe8c0' }}>
+            {puzzle.prompt}
+          </h2>
+        </section>
+        <button type="button" onClick={onStart} style={{ ...goldButton, height: 60, fontSize: 21, letterSpacing: 4 }}>
           Start panning
         </button>
-        <div style={{ display: 'grid', gridTemplateColumns: '1fr auto', gap: 12, alignItems: 'center' }}>
-          <span style={{ ...label('#bff5ea'), padding: '4px 8px', background: '#0a2a2fcc' }}>
-            Pan #{puzzle.number} · {formatPanDate(now)}
-          </span>
-          <button type="button" className="mobile-only" onClick={() => setHowOpen(true)} aria-expanded={howOpen} aria-controls="how-to-pan" style={{ ...darkButton, height: 40, padding: '0 14px', fontSize: 13 }}>
-            How to play
-          </button>
-        </div>
+        <button type="button" className="mobile-only" onClick={() => setHowOpen(true)} aria-expanded={howOpen} aria-controls="how-to-pan" style={{ ...darkButton, height: 40, fontSize: 13 }}>
+          How to play
+        </button>
       </div>
     </>
   )
