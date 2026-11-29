@@ -12,7 +12,7 @@ Wikidata (CC0, free to reuse) lists almost every film, show, book, person, place
   ```
 - **Coverage floor:** `wikibase:sitelinks` (the number of Wikipedia language editions covering the item) decides who is in the pool at all (`minLinks`). It is *not* the familiarity score: children's shows dubbed into many languages, for example, have more editions than *Friends*.
 - **Facts:** fetched per property in batches; preferred rank wins. Avoid subclass walks (`wdt:P279*`) over big classes: they time out. List the classes explicitly.
-- **Etiquette:** the builder sends a descriptive User-Agent, runs at most 4 SPARQL queries at a time (Wikidata allows 5), fetches pageviews one request at a time, retries with backoff on 429s and timeouts, and caches every result in `scripts/pools/.cache` (gitignored). It prefers IPv4, because Node's IPv6 attempts can stall every request on some networks.
+- **Speed and etiquette:** the builder fetches each property for up to 1,500 items per query (500 for slower statement queries), runs at most 4 queries at a time (Wikidata allows 5), retries with backoff on 429s and timeouts, and caches every result in `scripts/pools/.cache` (gitignored). It sends a descriptive User-Agent and prefers IPv4, because Node's IPv6 attempts can stall every request on some networks.
 
 Useful properties: `P31` instance of · `P279` subclass of · `P17` country · `P495` country of origin · `P27` citizenship · `P19`/`P20` place of birth/death · `P569`/`P570` birth/death · `P571`/`P576` founded/dissolved · `P577` publication date · `P580`/`P582` start/end · `P1082` population · `P2044` elevation · `P2046` area · `P625` coordinates · `P2047` duration · `P2437` seasons · `P1113` episodes · `P136` genre · `P135` movement · `P106` occupation · `P21` sex or gender · `P166` award received · `P1411` nominated for · `P144` based on · `P155`/`P156` follows/followed by · `P179` part of the series · `P57` director · `P175` performer · `P264` record label · `P225` taxon name · `P105` taxon rank · `P171` parent taxon · `P141` IUCN status.
 
@@ -41,13 +41,12 @@ Merge extra sources into the pool through `<pool>.overrides.json` (`add` answers
 
 ## Familiarity (the picks)
 
-- **Default (built in):** two signals blended. **Lasting, worldwide fame** comes from sitelinks, turned into a views estimate by fitting log(views) against log(sitelinks). **What English speakers read about now** comes from English Wikipedia pageviews over the last 60 days, fetched 50 articles per request through the MediaWiki API (`action=query&prop=pageviews`; the per-article REST API rate-limits too hard). Familiarity is their geometric mean.
-  - Each signal alone is biased: sitelinks overrate children's shows dubbed into many languages, and 60 days overrates whatever is airing now.
-  - Pageviews are fetched for the `viewsTop` best-covered answers (default 3,000; 1,500 for very large pools), which take nearly all the picks. The long tail uses the estimate alone, halved when there's no English article.
-  - `pop` = cube root of familiarity, so picks (`pop ^ popPower`, `popPower` 3 by default) are proportional to it.
-- **Seasonality:** 60 days can inflate something that is in the news (a new season, an anniversary). If the audit's trap or decoys look skewed by that, override `pop` for those answers.
-- **Words and plain names** (animals, foods, colours): word-frequency data, such as the `wordfreq` lists, is the closest thing to Krillion's familiarity database.
-- **Famous for something else:** a person famous mainly for another job (a politician who painted) has high sitelinks but few players would type them for this prompt. Leave such people out in the pool config, as the painter config does, or lower their `pop` with an override.
+- **Default (built in): QRank**, the same idea as Krillion's familiarity database. QRank (CC0, https://qrank.toolforge.org) ranks every Wikidata item by a year of Wikipedia pageviews summed over all languages, refreshed weekly. The builder downloads the 125 MB table once (re-used for 30 days) and looks every answer up in it in one pass. There are no per-answer API calls, every answer gets a real figure, and it takes about half a minute.
+  - A year over all languages avoids the biases of the alternatives: sitelinks overrate children's shows dubbed into many languages, and a few weeks of English pageviews overrate whatever is airing now.
+  - Answers QRank doesn't list get an estimate from their sitelinks, fitted on the answers it does list, and halved.
+  - `pop` = cube root of yearly views, so picks (`pop ^ popPower`, `popPower` 3 by default) are proportional to views.
+- **Words and plain names** (animals, foods, colours): word-frequency data, such as the `wordfreq` lists, is the closest thing to Krillion's database for answers that aren't Wikipedia articles.
+- **Famous for something else:** a person famous mainly for another job (a politician who painted) has huge views, but few players would type them for this prompt. Leave such people out in the pool config, as the painter config does, or lower their `pop` with an override.
 
 ## Aliases
 

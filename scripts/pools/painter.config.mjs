@@ -26,7 +26,6 @@ export default {
   rules:
     'A person known as a painter. bornIn = the present-day country of their birthplace (ISO code); continents from that. birthYear and deathYear from Wikidata (circa dates use the stated year). female from sex or gender. movements = Wikidata art movements (item ids). Living painters have no deathYear.',
   minLinks: 6,
-  viewsTop: 1500,
   where: `?item wdt:P106 wd:Q1028181 ; wdt:P31 wd:Q5 .`,
   props: { P106: 'item', P135: 'item', P19: 'item', P569: 'time', P570: 'time', P21: 'item' },
   refs: { P19: { P17: 'item' } },

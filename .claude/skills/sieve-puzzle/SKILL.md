@@ -76,22 +76,23 @@ Follow guidance over defaults. If a guided choice breaks a fairness rule, say so
    - `hint`: a short question naming the attribute.
    - `text`: the slip, written as "…ran 3 seasons or fewer".
    - `receipt`: why an answer missed, e.g. "{answer} ran longer than 3 seasons". Receipts can use `{answer}` and any tag name.
+   - If a missing value legitimately means "doesn't fit" (living people have no death year, ongoing shows no end year), add `"ifMissing": "fails"` so the audit doesn't flag it, and a `missingReceipt` such as "{answer} is still alive."
 6. **Build the pool from data, as completely as possible.** Follow [reference/data-sources.md](reference/data-sources.md):
    - **Aggregate every good source** for the category, the way Krillion does ("dictionaries, wiki pages, encyclopedias, whatever sources the question calls for"), then merge and clean them into one answer set. The backbone is Wikidata, because it lists every item in a category *with the facts the filters need*. Add specialist databases and Wikipedia lists for answers Wikidata misses.
-   - **Reuse a pool if one exists** in `src/content/pools/`; most days only need new filters. Otherwise write `scripts/pools/<pool>.config.mjs` (membership query, properties, mapping to tags, counting rules) and run `node scripts/pools/build.mjs <pool>`. It writes `src/content/pools/<pool>.json`, most familiar answers first, and prints how complete each tag is.
+   - **Reuse a pool if one exists** in `src/content/pools/` (`npm run puzzle:list` shows which pools recent puzzles use). Most days only need new filters on an existing pool: that takes seconds. Otherwise write `scripts/pools/<pool>.config.mjs` (membership query, properties, mapping to tags, counting rules) and run `npm run pool:build <pool>`. A new pool of ~20,000 answers takes a few minutes; rebuilding from the cache takes under a minute. It writes `src/content/pools/<pool>.json`, most familiar answers first, and prints how complete each tag is.
    - **Set the coverage floor** (`minLinks`: Wikipedia language editions covering the item) low enough that anything a player might type is in. Typically 2–8 depending on how big the category is, and 1 for species. The pool can hold tens of thousands of answers; it loads only when its puzzle is played.
    - **Aliases:** Wikidata's English aliases come in automatically. Add common abbreviations, nicknames and alternate or translated titles (*HIMYM*, *GoT*, *Les Mis*, *NYC*) through `<pool>.overrides.json`.
    - **Shared names** are disambiguated automatically: the most familiar keeps the bare name ("The Office"), the others get a year or country ("The Office (2001)").
    - **Fill gaps and fix errors** through `<pool>.overrides.json`: `exclude` wrong members, fix `tags` on specific answers, `add` answers no source has. Every fix should be verified (step 8).
 7. **Tags come from the data**, mapped in the pool config. Only tags filters need, plus spares for future puzzles. `letters` and `words` are derived from the name automatically. Write the counting rules into the config's `rules`: they decide every tag.
 8. **Verify the deciding facts online** (WebSearch, then fetch a source page). Check the trap, the best-known gold answers, every decoy, and the best-known answers whose tag sits within one step of a cutoff. Wikidata is good but not perfect, especially for counts such as seasons and awards. Fix errors in the overrides file and rebuild. List anything still uncertain for the user.
-9. **Picks come from familiarity.** Leave `picks` out of the puzzle file: the engine derives them from each answer's `pop` (built from English Wikipedia pageviews: how often people read about it) raised to `popPower` (default 3), so picks are proportional to pageviews and a handful of famous answers take most picks, as in real play. This is the same idea as Krillion's "familiarity database". Tune `popPower` if the audit's numbers look off (higher = more concentrated). List `picks` explicitly only to override, e.g. for a famous answer that players don't associate with the prompt. The trap must be clearly the most picked of the answers fitting all five. Gold answers must not be among the most picked overall.
-10. **Write the puzzle file** `src/content/puzzles/YYYY-MM-DD.json`. The date is the day it's played (local time), and puzzles are numbered by date (the earliest is #1). If the user asks, add a content test pinning the trap, a few gold answers and key decoys.
-11. **Audit and iterate.** Run `npm run check-puzzles`: it prints each puzzle's funnel, decoys, panners still in, trap and gold answers.
+9. **Picks come from familiarity.** Leave `picks` out of the puzzle file: the engine derives them from each answer's `pop`, which comes from QRank (a year of Wikipedia pageviews over all languages, looked up in a downloaded table, like Krillion's "familiarity database") raised to `popPower` (default 3). So picks are proportional to views, and a handful of famous answers take most picks, as in real play. Tune `popPower` if the numbers look off (higher = more concentrated). List `picks` explicitly only to override, e.g. for a famous answer players don't associate with the prompt. The trap must be clearly the most picked of the answers fitting all five. Gold answers must not be among the most picked overall.
+10. **Write the draft and queue it.** Write `drafts/<slug>.json` (prompt, poolId, filters; see the template below) and preview it with `npm run puzzle:try drafts/<slug>.json`. That takes about a second and prints the funnel, decoys, trap and gold answers, so iterate on cutoffs there. When it's right, `npm run puzzle:add drafts/<slug>.json` puts it in the queue on the next free day after the last scheduled puzzle (a puzzle made today unlocks tomorrow at the earliest). Several drafts queue one per day, in order; `-- --date YYYY-MM-DD` picks a specific future day. The puzzle lands in `src/content/puzzles/YYYY-MM-DD.json`; numbers follow the dates. If the user asks, add a content test pinning the trap, a few gold answers and key decoys.
+11. **Audit, then publish.** Run `npm run check-puzzles`, the full fairness audit over every puzzle (funnel, decoys, panners still in, trap, gold answers):
     - **Problems** (unfair) must be fixed.
     - **Warnings** (off the difficulty curve) should be fixed by retuning cutoffs, the pool or the picks. Justify any you leave.
 
-    Then run `npm test`, `npm run lint` and `npm run build`.
+    Then run `npm test`, `npm run lint` and `npm run build`. Commit and push when the user says so: the site deploys, and each queued puzzle unlocks on its day with no further work.
 12. **Present the design card.** Show:
     - the prompt and its counting rules;
     - a table of the five filters with hint, decoys knocked out and % of panners still in;
@@ -123,7 +124,7 @@ export default {
 }
 ```
 
-A puzzle file (`src/content/puzzles/2026-11-29.json`). Tag-test ops are `==`, `!=`, `<`, `<=`, `>`, `>=`, and `includes` for list tags:
+A draft (`drafts/old-sitcoms.json`), which `npm run puzzle:add` turns into `src/content/puzzles/YYYY-MM-DD.json`. Tag-test ops are `==`, `!=`, `<`, `<=`, `>`, `>=`, and `includes` for list tags:
 
 ```json
 {

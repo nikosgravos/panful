@@ -36,6 +36,13 @@ export interface Filter {
   test: TagTest
   /** One line explaining a miss. `{answer}` is the answer's name; `{tag}` is that tag's value. */
   receipt: string
+  /**
+   * `'fails'`: an answer without this tag rightly doesn't fit (e.g. living painters have no death
+   * year, so they can't have "died before 1900"). The audit then doesn't flag missing data here.
+   */
+  ifMissing?: 'fails'
+  /** The receipt for an answer that has no value for this filter's tag, e.g. "{answer} is still alive." */
+  missingReceipt?: string
 }
 
 /**

@@ -1,4 +1,4 @@
-import type { Answer, TagTest, TagValue } from './types'
+import type { Answer, Filter, TagTest, TagValue } from './types'
 
 /** Evaluates a tag predicate. A missing tag, or a type mismatch, never fits. */
 export function evaluateTagTest(answer: Answer, test: TagTest): boolean {
@@ -43,4 +43,10 @@ export function fillReceipt(template: string, answer: Answer): string {
     if (Array.isArray(v)) return v.join(', ')
     return typeof v === 'number' && Math.abs(v) >= 10000 ? v.toLocaleString('en-US') : String(v)
   })
+}
+
+/** Why an answer missed a filter: its receipt, or `missingReceipt` when the answer has no value for the tag. */
+export function receiptFor(filter: Filter, answer: Answer): string {
+  const missing = answer.tags[filter.test.tag] === undefined
+  return fillReceipt(missing && filter.missingReceipt ? filter.missingReceipt : filter.receipt, answer)
 }

@@ -1,4 +1,4 @@
-import { fillReceipt, firstMiss, fitsFirst, matchTyped, type Answer, type PuzzleContext } from '../engine'
+import { firstMiss, receiptFor, fitsFirst, matchTyped, type Answer, type PuzzleContext } from '../engine'
 
 export type Typed = { kind: 'empty' } | { kind: 'unknown' } | { kind: 'suggest'; answer: Answer } | { kind: 'exact'; answer: Answer }
 
@@ -18,7 +18,7 @@ export const NOT_IN_POOL = "Not in today's pool. Try another."
 /** Why an answer doesn't fit the first `count` filters (the first one it misses). */
 export function whyNot(ctx: PuzzleContext, answer: Answer, count: number): string {
   const miss = firstMiss(ctx, answer.id, count)
-  return miss >= 0 ? fillReceipt(ctx.puzzle.filters[miss].receipt, answer) : "That answer can't go in the pan."
+  return miss >= 0 ? receiptFor(ctx.puzzle.filters[miss], answer) : "That answer can't go in the pan."
 }
 
 /** "the first filter", "both filters so far", "all 3 filters so far". */

@@ -1,0 +1,80 @@
+// The puzzle queue. Puzzles live in src/content/puzzles/YYYY-MM-DD.json and unlock on that day
+// (the player's local date); future ones stay hidden.
+//
+//   npm run puzzle:list                       the schedule: live, unlocked, queued
+//   npm run puzzle:add drafts/a.json [b.json…] queue drafts on the next free days, in order
+//   npm run puzzle:add drafts/a.json -- --date 2026-12-25   queue on a specific future day
+//
+// A puzzle added today unlocks tomorrow at the earliest. Adding several queues one per day after
+// the last scheduled puzzle. Commit and push afterwards; the site unlocks each day on its own.
+
+import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs'
+import { basename, join } from 'node:path'
+import { DRAFTS_DIR, PUZZLES_DIR, addDays, checkDraft, localDate, scheduled } from './common.mjs'
+
+const [cmd, ...args] = process.argv.slice(2)
+const today = localDate()
+
+function list() {
+  const all = scheduled()
+  if (!all.length) return console.log('No puzzles scheduled.')
+  for (const { date, number, puzzle } of all) {
+    const days = Math.round((new Date(date) - new Date(today)) / 86400000)
+    const status = date === today ? 'LIVE TODAY' : date < today ? 'unlocked' : `queued · unlocks in ${days} day${days === 1 ? '' : 's'}`
+    console.log(`${date}  #${String(number).padEnd(3)} ${puzzle.prompt.padEnd(28)} ${`[${puzzle.poolId}]`.padEnd(10)} ${status}`)
+  }
+  const last = all[all.length - 1].date
+  const ahead = Math.round((new Date(last) - new Date(today)) / 86400000)
+  const gaps = []
+  for (let d = today; d <= last; d = addDays(d, 1)) if (!all.some((p) => p.date === d)) gaps.push(d)
+  console.log(`\nQueued through ${last} (${Math.max(0, ahead)} day${ahead === 1 ? '' : 's'} ahead).${gaps.length ? ` Days with no puzzle (the previous one stays up): ${gaps.join(', ')}` : ''}`)
+}
+
+function add() {
+  const dateFlag = args.indexOf('--date')
+  let fixed = dateFlag >= 0 ? args[dateFlag + 1] : null
+  const files = args.filter((a, i) => dateFlag < 0 || (i !== dateFlag && i !== dateFlag + 1))
+  if (!files.length) throw new Error('usage: npm run puzzle:add <draft.json> [more drafts…] [-- --date YYYY-MM-DD]')
+  if (fixed && !/^\d{4}-\d{2}-\d{2}$/.test(fixed)) throw new Error('--date must be YYYY-MM-DD')
+  if (fixed && fixed <= today) throw new Error('--date must be in the future (released puzzles keep their numbers)')
+  if (fixed && files.length > 1) throw new Error('--date works with one draft at a time')
+
+  // Check every draft before queuing any.
+  const drafts = files.map((f) => ({ file: f, draft: JSON.parse(readFileSync(f, 'utf8')) }))
+  const bad = drafts.flatMap(({ file, draft }) => checkDraft(draft).map((p) => `${file}: ${p}`))
+  if (bad.length) throw new Error(`Not queued:\n- ${bad.join('\n- ')}`)
+
+  mkdirSync(PUZZLES_DIR, { recursive: true })
+  const taken = new Set(scheduled().map((p) => p.date))
+  let next = scheduled().reduce((d, p) => (p.date >= d ? addDays(p.date, 1) : d), addDays(today, 1))
+  for (const { file, draft } of drafts) {
+    let date = fixed
+    if (!date) {
+      while (taken.has(next)) next = addDays(next, 1)
+      date = next
+      next = addDays(next, 1)
+    } else if (taken.has(date)) throw new Error(`${date} already has a puzzle`)
+    taken.add(date)
+    const { prompt, poolId, filters, picks, popPower } = draft
+    writeFileSync(join(PUZZLES_DIR, `${date}.json`), JSON.stringify({ prompt, poolId, filters, ...(picks ? { picks } : {}), ...(popPower ? { popPower } : {}) }, null, 2) + '\n')
+    // The draft is now in the queue; keep a copy out of the way.
+    if (file.startsWith(DRAFTS_DIR) || file.replaceAll('\\', '/').startsWith('drafts/')) {
+      const done = join(DRAFTS_DIR, 'queued')
+      mkdirSync(done, { recursive: true })
+      renameSync(file, join(done, `${date}-${basename(file)}`))
+    }
+    console.log(`Queued "${prompt}" for ${date}`)
+  }
+  console.log('\nNext: npm run check-puzzles (full fairness audit), then commit and push.')
+}
+
+try {
+  if (cmd === 'list') list()
+  else if (cmd === 'add') add()
+  else console.log('usage: node scripts/puzzles/queue.mjs list | add <draft.json…> [--date YYYY-MM-DD]')
+} catch (e) {
+  console.error(e.message)
+  process.exit(1)
+}
+
+if (!existsSync(DRAFTS_DIR)) mkdirSync(DRAFTS_DIR, { recursive: true })

@@ -11,7 +11,6 @@ export default {
   rules:
     'A film released in cinemas, on TV or streaming (shorts with an article count). year = first release anywhere. countries = countries of origin. minutes = running time of the main cut. oscars = Academy Award categories won (honorary awards included). sequel = it follows an earlier film; basedOn = adapted from another work.',
   minLinks: 8,
-  viewsTop: 1500,
   where: `VALUES ?class { wd:Q11424 wd:Q202866 wd:Q24869 wd:Q93204 wd:Q229390 } ?item wdt:P31 ?class .`,
   props: { P31: 'item', P136: 'item', P495: 'item', P577: 'time', P2047: 'si', P144: 'item', P155: 'item', P166: 'item', P462: 'item' },
   async prepare() {

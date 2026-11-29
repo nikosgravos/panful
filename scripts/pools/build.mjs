@@ -8,7 +8,7 @@
 import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { countries, enwikiTitles, labels, membership, pageviews, property, uniq } from './lib.mjs'
+import { countries, labels, membership, property, qrank, uniq } from './lib.mjs'
 
 const HERE = dirname(fileURLToPath(import.meta.url))
 const OUT_DIR = join(HERE, '..', '..', 'src', 'content', 'pools')
@@ -62,36 +62,31 @@ for (const [id, fix] of Object.entries(overrides.answers ?? {})) {
 }
 answers.push(...(overrides.add ?? []).map((a) => ({ aliases: [], ...a })))
 
-// Familiarity blends two signals:
-// - lasting, worldwide fame: sitelinks (Wikipedia editions covering it), turned into a views
-//   estimate by fitting log(views) against log(sitelinks);
-// - what English speakers read about now: English Wikipedia pageviews over the last 60 days.
-// Each alone is biased (sitelinks overrate children's shows dubbed into many languages; 60 days
-// overrates whatever is airing now), so familiarity is their geometric mean. Pageviews are
-// rate limited, so they're fetched for the `viewsTop` best-covered answers (default 3,000),
-// which take almost all the picks; the rest use the estimate alone (halved without an English
-// article). pop = cube root of familiarity, so the engine's default popPower of 3 makes
-// picks proportional to it.
+// Familiarity, Krillion-style: a lookup in a familiarity table, not live API calls. It blends
+// - recent attention: QRank, each item's pageviews over the last year, summed over every
+//   Wikipedia language (one downloaded table);
+// - lasting fame: sitelinks (Wikipedia editions covering it), turned into a views estimate by
+//   fitting log(views) against log(sitelinks).
+// Either alone is biased (a year of views overrates whatever is new; sitelinks overrate
+// children's shows dubbed into many languages), so familiarity is their geometric mean. Items
+// QRank doesn't list use the estimate alone, halved. pop = cube root of familiarity, so the
+// engine's default popPower of 3 makes picks proportional to it.
 {
-  const wikidata = answers.filter((a) => /^Q\d+$/.test(a.id)).sort((x, y) => y.pop - x.pop)
-  const titles = await enwikiTitles(wikidata.map((a) => a.id), progress)
-  const top = wikidata.slice(0, config.viewsTop ?? 3000).filter((a) => titles.has(a.id))
-  const views = await pageviews(top.map((a) => titles.get(a.id)), progress)
+  const wikidata = answers.filter((a) => /^Q\d+$/.test(a.id))
+  const views = await qrank(wikidata.map((a) => a.id), progress)
   process.stdout.write('\n')
-  const viewsOf = (a) => (titles.has(a.id) ? views.get(titles.get(a.id)) : undefined)
-  const known = wikidata.map((a) => ({ a, v: viewsOf(a) })).filter((x) => x.v > 0)
+  const known = wikidata.filter((a) => views.get(a.id) > 0)
   // Least squares on log(views) = c + k·log(sitelinks).
-  const xs = known.map((x) => Math.log(x.a.pop)), ys = known.map((x) => Math.log(x.v))
+  const xs = known.map((a) => Math.log(a.pop)), ys = known.map((a) => Math.log(views.get(a.id)))
   const mx = xs.reduce((s, v) => s + v, 0) / xs.length, my = ys.reduce((s, v) => s + v, 0) / ys.length
   const k = xs.reduce((s, x, i) => s + (x - mx) * (ys[i] - my), 0) / xs.reduce((s, x) => s + (x - mx) ** 2, 0)
   const c = my - k * mx
   for (const a of wikidata) {
-    const v = viewsOf(a)
+    const v = views.get(a.id)
     const lasting = Math.exp(c + k * Math.log(a.pop))
-    const fam = v > 0 ? Math.sqrt(v * lasting) : lasting / (titles.has(a.id) ? 1 : 2)
-    a.pop = Math.round(Math.cbrt(fam) * 10) / 10
+    a.pop = Math.round(Math.cbrt(v > 0 ? Math.sqrt(v * lasting) : lasting / 2) * 10) / 10
   }
-  console.log(`  familiarity: sitelinks (views ≈ ${Math.exp(c).toFixed(0)}·links^${k.toFixed(2)}) blended with 60-day pageviews for ${known.length} of ${wikidata.length} answers`)
+  console.log(`  familiarity: QRank yearly views (for ${known.length} of ${wikidata.length} answers) blended with sitelinks`)
 }
 
 // Clean aliases: drop long ones and ones equal to the name.

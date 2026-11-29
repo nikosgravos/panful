@@ -10,7 +10,7 @@ export default {
   // Any subclass of city, or of "city of the United States" (Wikidata's US classes, e.g. "charter
   // city of California" for Los Angeles, don't all lead to city), plus big-city classes.
   where: `?item wdt:P1082 ?people . FILTER(?people >= 100000) { ?item wdt:P31/wdt:P279* wd:Q515 . } UNION { ?item wdt:P31/wdt:P279* wd:Q1093829 . } UNION { VALUES ?class { wd:Q1549591 wd:Q1637706 wd:Q5119 wd:Q200250 wd:Q748149 } ?item wdt:P31 ?class . }`,
-  props: { P17: 'item', P1082: 'quantity', P2044: 'si', P625: 'coord', P571: 'time' },
+  props: { P17: 'item', P1082: 'dated', P2044: 'si', P625: 'coord', P571: 'time' },
   async prepare() {
     const rows = await sparql(`SELECT ?city WHERE { ?country wdt:P36 ?city ; wdt:P297 ?iso . }`)
     return { capitals: new Set(rows.map((r) => qid(r.city))) }

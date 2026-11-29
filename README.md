@@ -4,56 +4,401 @@ The daily pan. Type one answer to a broad prompt ("Name a TV show") before you s
 
 The scene (a canyon river at sunset) fills the whole window. The mascot, Nugs, is a gold nugget prospector in a cowboy hat: a single 16×16 pixel sprite defined in `src/scene/nugs.ts`, drawn in the scene (scaled by whole numbers, with only a gentle wobble) and identical to the site icon `public/favicon.svg`. Each finish has its own Nugs with the same layout (`NUGS` in the same file): golden (the favicon), silver, copper with patina, and dull fool's gold with a drooping mustache. Nugs shows the tier you're on track for during play and your finish on the result screen. The scene is vector art drawn with the browser's canvas at the device's pixel density (60 fps): anti-aliased paths, rounded shapes and gradients, a fine film-grain layer instead of pixel dithering, and soft glows and shadows for light. Only Nugs stays a pixel sprite.
 
-Client-only demo, deployed to GitHub Pages at `https://nikosgravos.github.io/sieve/`.
+Client-only, deployed to GitHub Pages at `https://nikosgravos.github.io/sieve/`.
 
-## Scripts
+**Contents**
+- [Quick start](#quick-start)
+- [All commands](#all-commands)
+- [How to: create puzzles for the coming days](#how-to-create-puzzles-for-the-coming-days)
+- [How to: write a draft by hand](#how-to-write-a-draft-by-hand)
+- [How to: read a preview](#how-to-read-a-preview)
+- [How to: manage the queue](#how-to-manage-the-queue)
+- [How to: run the fairness audit](#how-to-run-the-fairness-audit)
+- [How to: build a new answer pool](#how-to-build-a-new-answer-pool)
+- [How to: fix a fact or add an answer in a pool](#how-to-fix-a-fact-or-add-an-answer-in-a-pool)
+- [How to: deploy](#how-to-deploy)
+- [Reference: draft format](#reference-draft-format)
+- [Reference: pools and their tags](#reference-pools-and-their-tags)
+- [Troubleshooting](#troubleshooting)
+- [Layout](#layout)
 
-| Command | What it does |
-|---|---|
-| `npm run dev` | Dev server at `http://localhost:5173/sieve/` |
-| `npm test` | Engine and content unit tests (Vitest) |
-| `npm run lint` | ESLint |
-| `npm run check-puzzles` | Fairness audit: prints each puzzle's funnel, decoys, trap and gold answers |
-| `npm run build` | Type-check and build to `dist/` |
-| `npm run preview` | Serve the production build |
+## Quick start
 
-Pushing to `master` runs lint, tests and the build, then deploys through `.github/workflows/deploy.yml`.
+```
+npm install
+npm run dev          # http://localhost:5173/sieve/
+```
+
+Requires Node 22+. Pool building also needs internet access (Wikidata and QRank).
+
+## All commands
+
+| Command | What it does | Typical time |
+|---|---|---|
+| `npm run dev` | Dev server at `http://localhost:5173/sieve/`, with hot reload | instant |
+| `npm run build` | Type-check and build to `dist/` | ~3 s |
+| `npm run preview` | Serve the production build from `dist/` | instant |
+| `npm run lint` | ESLint over the whole repo | ~4 s |
+| `npm test` | All unit tests: engine, content and the fairness audit (Vitest) | ~3 s |
+| `npm run test:watch` | Tests in watch mode | — |
+| `npm run check-puzzles` | Fairness audit of every scheduled puzzle, printed in full | ~3 s |
+| `npm run puzzle:try <draft>` | Preview a draft: funnel, decoys, Claim Jumper's target, gold answers | < 1 s |
+| `npm run puzzle:add <drafts…>` | Queue one or more drafts on the next free days | < 1 s |
+| `npm run puzzle:add <draft> -- --date YYYY-MM-DD` | Queue one draft on a specific future day | < 1 s |
+| `npm run puzzle:list` | The schedule: live today, unlocked, queued, and any gaps | < 1 s |
+| `npm run pool:build <pool>` | Build or rebuild an answer pool from Wikidata and QRank | 8 s cached; 1–10 min fresh |
+
+Examples:
+
+```
+npm run puzzle:try drafts/musicals.json
+npm run puzzle:add drafts/musicals.json drafts/presidents.json
+npm run puzzle:add drafts/xmas.json -- --date 2026-12-25
+npm run puzzle:list
+npm run pool:build city
+```
+
+Note the `--` before `--date`: it tells npm to pass the flag on to the script.
+
+## How to: create puzzles for the coming days
+
+Puzzles are queued ahead of time and unlock by themselves. A puzzle you add today unlocks **tomorrow** at the earliest. Add four and they unlock one a day, in the order you list them. You can add any number at any time; each lands on the next free day after the last scheduled puzzle.
+
+### With Claude Code (fastest)
+
+1. Ask for the themes with the skill, one or several at once:
+   ```
+   /sieve-puzzle two puzzles: Broadway musicals, and US presidents
+   /sieve-puzzle a film puzzle that ends on 90s thrillers
+   /sieve-puzzle cities, but make filter 3 about elevation
+   ```
+   For each theme Claude reuses a pool (or builds one), designs five filters backward from the ending, checks them with `puzzle:try`, and shows you a design card: the filters, the popular answers each one knocks out, the Claim Jumper's target and the gold answers. The drafts are saved in `drafts/`.
+2. Ask for changes ("make #2 harder", "swap filter 3 for something about awards", "the ending is too obvious") until you're happy.
+3. Say "queue them". Claude runs:
+   ```
+   npm run puzzle:add drafts/musicals.json drafts/presidents.json
+   npm run check-puzzles
+   ```
+   ```
+   Queued "Name a musical" for 2026-11-30
+   Queued "Name a US president" for 2026-12-01
+   ```
+4. Say "commit and push". The site deploys, and each puzzle unlocks at midnight on its day in the player's own timezone. No redeploy is needed.
+
+With a theme whose pool already exists (TV, films, cities, painters, or any pool you've built), this takes a few minutes per puzzle. A new theme adds one pool build (see [How to: build a new answer pool](#how-to-build-a-new-answer-pool)).
+
+### By hand
+
+1. Write a draft (see the next section), for example `drafts/tv-hard.json`.
+2. Preview it and adjust the filters until the funnel looks right:
+   ```
+   npm run puzzle:try drafts/tv-hard.json
+   ```
+3. Queue it and audit:
+   ```
+   npm run puzzle:add drafts/tv-hard.json
+   npm run check-puzzles
+   ```
+4. Commit and push:
+   ```
+   git add src/content/puzzles
+   git commit -m "Queue a TV puzzle"
+   git push
+   ```
+
+## How to: write a draft by hand
+
+A draft is a JSON file anywhere (by convention in `drafts/`, which git ignores). It names a pool and has exactly five filters. Example, `drafts/films-classic.json`:
+
+```json
+{
+  "prompt": "Name a film",
+  "poolId": "film",
+  "filters": [
+    {
+      "label": "Format",
+      "hint": "Animated or live action?",
+      "text": "…is live action",
+      "test": { "tag": "animated", "op": "==", "value": false },
+      "receipt": "{answer} is animated."
+    },
+    {
+      "label": "Origin",
+      "hint": "Where was it made?",
+      "text": "…was made in the US",
+      "test": { "tag": "countries", "op": "includes", "value": "us" },
+      "receipt": "{answer} wasn't made in the US."
+    },
+    {
+      "label": "Decade",
+      "hint": "When was it released?",
+      "text": "…came out before 1990",
+      "test": { "tag": "year", "op": "<", "value": 1990 },
+      "receipt": "{answer} came out in {year}."
+    },
+    {
+      "label": "Original",
+      "hint": "Is it a sequel?",
+      "text": "…is not a sequel",
+      "test": { "tag": "sequel", "op": "==", "value": false },
+      "receipt": "{answer} is a sequel."
+    },
+    {
+      "label": "Length",
+      "hint": "How long is it?",
+      "text": "…runs under 100 minutes",
+      "test": { "tag": "minutes", "op": "<", "value": 100 },
+      "receipt": "{answer} runs {minutes} minutes."
+    }
+  ]
+}
+```
+
+Tips:
+- **Start from the ending.** Pick 5–15 answers that should strike gold, then choose filters that let them through while knocking out a popular answer each time.
+- **Filter 1 keeps most players in** (60%+); later filters cut harder.
+- **The deciding facts should be checkable**: years, countries, counts, formats. Avoid facts players can't know or that sources disagree on.
+- **The tags you can test** are listed under [Reference: pools and their tags](#reference-pools-and-their-tags). Every pool also has `letters` (letters in the name) and `words` (words in the name).
+- The full method, with filter ideas per domain, is in `.claude/skills/sieve-puzzle/SKILL.md` and `reference/filter-palettes.md`.
+
+## How to: read a preview
+
+`npm run puzzle:try <draft>` prints, for each filter, how many answers survive, what share of players are still in, and the most popular answers it knocks out:
+
+```
+Name a TV show · pool "tv" · 20527 answers
+Most picked: Stranger Things 0.34%, Game of Thrones 0.32%, The Simpsons 0.27%, …
+
+1. Format       …is live action
+   20527 → 17119 answers · cuts 18% of panners · 82% still in
+   out: The Simpsons, SpongeBob SquarePants, Avatar: The Last Airbender, …
+2. Origin       …was made in the US
+   17119 → 5011 answers · cuts 45% of panners · 45% still in · 243 lack "countries"
+   out: Peaky Blinders, Doctor Who, Squid Game, …
+…
+5. Title        …has a one-word title
+   940 → 170 answers · cuts 79% of panners · 0.67% still in
+   out: Twin Peaks, Band of Brothers, …
+
+Claim Jumper takes: Firefly (7.1% of those left)
+Gold (169 answers, 0.62% of panners): Jackass, It, Deadwood, Batman, Joey, Roots, …
+```
+
+- **cuts / still in**: the share of players (weighted by how likely each answer is to be picked) knocked out by this filter, and the share left after it.
+- **out**: the decoys, the popular answers this filter catches. Each filter should catch a few well-known ones; that is where the tension comes from.
+- **lack "tag"**: answers with no data for that tag. They always fail the filter. Fine for obscure answers; a problem if famous answers are among them (the audit flags it).
+- **Claim Jumper takes**: the most-picked answer that fits all five. Players who hold it lose half their gold.
+- **Gold**: everything else that fits all five. Aim for about 0.3–10% of players striking gold, with several well-known answers among them.
+
+## How to: manage the queue
+
+```
+npm run puzzle:list
+```
+```
+2026-11-26  #1   Name a film                  [film]     unlocked
+2026-11-27  #2   Name a city                  [city]     unlocked
+2026-11-28  #3   Name a painter               [painter]  unlocked
+2026-11-29  #4   Name a TV show               [tv]       LIVE TODAY
+2026-11-30  #5   Name a musical               [musical]  queued · unlocks in 1 day
+2026-12-01  #6   Name a US president          [president] queued · unlocks in 2 days
+
+Queued through 2026-12-01 (2 days ahead).
+```
+
+How it works:
+- Each puzzle is a file named by its date: `src/content/puzzles/2026-11-30.json`. The app plays the newest puzzle dated on or before the player's local date. Future files ship with the site but stay locked.
+- Puzzles are numbered by date (the earliest is Pan #1). **Previous pans** on the title screen lists every unlocked puzzle; results are remembered in the browser.
+- `puzzle:add` checks every draft first (shape, pool exists, tags exist) and queues none if any has a problem. Then it writes the dated files and moves each draft to `drafts/queued/<date>-<name>.json`.
+- `--date` picks a specific future day for one draft. It refuses past dates and today (released puzzles keep their numbers) and days that already have a puzzle.
+- **Gaps:** if a day has no puzzle, the previous one stays up. `puzzle:list` names any gaps.
+- **Change a queued puzzle:** edit its file in `src/content/puzzles/` directly, then run `npm run check-puzzles`.
+- **Remove a queued puzzle:** delete its file. Later puzzles keep their dates; the empty day shows the previous puzzle. Avoid deleting or re-dating a puzzle that has already unlocked, since that renumbers the ones after it.
+- **Reorder:** rename the files (for example swap `2026-11-30.json` and `2026-12-01.json`).
+
+## How to: run the fairness audit
+
+```
+npm run check-puzzles
+```
+
+Audits every scheduled puzzle and prints its funnel, decoys, trap and gold answers. It also runs as part of `npm test`, so a puzzle with problems blocks the deploy.
+
+**Problems** (fail the tests):
+- a filter knocks nothing out, or leaves fewer than 3 answers (salvaging needs choices);
+- fewer than 2 gold answers;
+- famous answers lack data for a filter's tag, so they can never pass (unless the filter says `"ifMissing": "fails"`);
+- the Claim Jumper's target is an answer nobody picks.
+
+**Warnings** (printed, don't block):
+- the pool is under 120 answers;
+- filter 1 keeps under 60% of players in;
+- over 25% of players reach the Claim Jumper;
+- striking gold is too easy (over 10%) or too hard (under 0.3%);
+- fewer than 3 well-known gold answers;
+- a filter knocks out no popular answer, or cuts fewer players than filter 1;
+- a gold answer is among the most-picked overall (the ending is too obvious).
+
+The thresholds are `AUDIT_TARGETS` in `src/engine/audit.ts`.
+
+## How to: build a new answer pool
+
+A pool is the full list of valid answers for a prompt, with the facts the filters test. Pools are built the way Krillion builds its answer sets: aggregate a complete dataset (Wikidata, CC0), then rank familiarity from a table of how often people actually look each answer up (QRank, a year of Wikipedia pageviews over all languages).
+
+1. Write `scripts/pools/<id>.config.mjs`. Example, a pool of US presidents:
+   ```js
+   import { minOf, maxOf } from './lib.mjs'
+
+   export default {
+     id: 'president',
+     title: 'US presidents',
+     rules: 'A president of the United States. birthYear and deathYear from Wikidata; parties = Wikidata party ids.',
+     minLinks: 2,                                  // keep items covered by at least 2 Wikipedias
+     where: `?item wdt:P39 wd:Q11696 .`,           // SPARQL: which items belong (held position: US president)
+     props: {                                      // the facts to fetch, by Wikidata property
+       P569: 'time',                               // date of birth → year
+       P570: 'time',                               // date of death → year
+       P102: 'item',                               // member of political party → item ids
+     },
+     map({ f }) {                                  // turn the facts into tags; return null to skip an item
+       const birthYear = minOf(f('P569'))
+       if (birthYear === undefined) return null
+       const deathYear = maxOf(f('P570'))
+       return {
+         tags: {
+           birthYear,
+           ...(deathYear !== undefined ? { deathYear } : {}),
+           parties: f('P102'),
+         },
+       }
+     },
+   }
+   ```
+   Fact kinds for `props`:
+
+   | Kind | Gives | Use for |
+   |---|---|---|
+   | `item` | Wikidata ids | countries, genres, parties, places |
+   | `time` | years | dates of birth, release, founding |
+   | `quantity` | numbers | counts like seasons or episodes |
+   | `dated` | `{ value, year }` list, take the newest with `latest()` | figures that change over time, like population |
+   | `si` | numbers in SI units (metres, seconds) | elevation, length, duration |
+   | `string` | text | codes, titles |
+   | `coord` | `{ lat, lon }` | locations |
+
+   To fetch facts about linked items, add `refs`: `refs: { P19: { P17: 'item' } }` fetches the country (P17) of each birthplace (P19), read in `map` with `ref('P19', 'P17', placeId)` (see `painter.config.mjs`).
+
+   Helpers in `scripts/pools/lib.mjs`: `ctx.countries` (Wikidata id → `{ iso, continents }`), `minOf`, `maxOf`, `latest`, `uniq`, `instancesOf(classId)`, and `sparql(query)` for anything else (use it in an `async prepare()` that returns extra context, as `city.config.mjs` does for capitals). The existing configs (`tv`, `film`, `city`, `painter`) are working examples.
+2. Build it:
+   ```
+   npm run pool:build president
+   ```
+   ```
+   Building pool "president": US presidents
+     50 items with 2+ sitelinks
+     familiarity: QRank yearly views (for 45 of 45 answers) blended with sitelinks
+     wrote 45 answers to src/content/pools/president.json (9 KB)
+     most familiar: Donald Trump 286.9, Barack Obama 233.3, Abraham Lincoln 206.6, Ronald Reagan 205.2, …
+     birthYear    known for 100% of all, 100% of the top 500
+     parties      known for 100% of all, 100% of the top 500
+     deathYear    known for 89% of all, 89% of the top 500
+   ```
+   (This example builds in about 4 seconds. A pool this small gets an audit warning, since open prompts want 120+ answers; it suits narrow prompts like "Name a US president".)
+   Check the "most familiar" line looks right and that the tags your filters need are known for nearly all of the top 500.
+3. Use `"poolId": "president"` in a draft. The pool loads only when its puzzle is played, as its own file.
+
+Speed: Wikidata queries and the QRank table (about 125 MB, refreshed monthly) are cached in `scripts/pools/.cache`, so a rebuild takes seconds. A fresh build takes about 1 minute for 4,000 cities, 2 minutes for 15,000 painters and 7–8 minutes for 35,000 films; the first build on a machine also downloads the QRank table once. To force fresh data, delete `scripts/pools/.cache`.
+
+How familiarity works: each answer's `pop` is the cube root of the geometric mean of its QRank views and a sitelinks-based estimate of lasting fame. Either alone is biased (a year of views overrates new releases; sitelinks overrate children's shows dubbed into many languages). The game models players' picks as `pop ^ popPower` (default 3), so famous answers dominate, as in real play.
+
+## How to: fix a fact or add an answer in a pool
+
+Put verified corrections in `scripts/pools/<id>.overrides.json` and rebuild. They survive every rebuild.
+
+```json
+{
+  "exclude": ["Q123456"],
+  "answers": {
+    "Q60": { "aliases": ["NYC", "New York", "The Big Apple"] },
+    "Q824594": { "tags": { "lat": 35.17 } },
+    "Q1079": { "name": "Breaking Bad" }
+  },
+  "add": [
+    { "id": "x-my-answer", "name": "My Answer", "aliases": ["Alt name"], "pop": 40, "tags": { "year": 1999 } }
+  ]
+}
+```
+
+- `exclude`: Wikidata ids to drop.
+- `answers`: per id, a new `name`, extra `aliases` (put first, so they're never cut by the 8-alias limit) or `tags` to overwrite.
+- `add`: answers Wikidata lacks; give them a `pop` by comparing with similar answers.
+
+Then `npm run pool:build <id>` (seconds, from the cache) and `npm run check-puzzles`.
+
+## How to: deploy
+
+Commit and push to `master`. `.github/workflows/deploy.yml` runs lint, tests (including the fairness audit) and the build, then publishes to GitHub Pages. Queued puzzles go out with the deploy and unlock on their days with no further action.
+
+## Reference: draft format
+
+| Field | Required | Meaning |
+|---|---|---|
+| `prompt` | yes | The broad question, e.g. `"Name a TV show"`. Shown on the title screen as today's theme |
+| `poolId` | yes | Which pool in `src/content/pools/` holds the valid answers |
+| `filters` | yes | Exactly five, in reveal order |
+| `popPower` | no | How strongly picks favour famous answers (default 3; higher means more concentrated) |
+| `picks` | no | Explicit pick weights by answer id, replacing the familiarity model |
+
+Each filter:
+
+| Field | Required | Meaning |
+|---|---|---|
+| `label` | yes | One word on the filter track, e.g. `"Premiere"` |
+| `hint` | yes | Shown before the reveal, without the cutoff: `"When did it first air?"` |
+| `text` | yes | The rule revealed on the slip: `"…first aired before 2005"` |
+| `test` | yes | `{ "tag": "firstYear", "op": "<", "value": 2005 }` |
+| `receipt` | yes | Why an answer missed: `"{answer} first aired in {firstYear}."` |
+| `ifMissing` | no | `"fails"` says a missing tag rightly fails the filter (e.g. living painters have no `deathYear`), so the audit doesn't flag it |
+| `missingReceipt` | no | The receipt to show when the answer has no value for the tag: `"{answer} is still alive."` |
+
+Test operators: `==`, `!=`, `<`, `<=`, `>`, `>=` for single values, and `includes` for lists (e.g. `countries` includes `"us"`). An answer with no value for the tag never fits. Booleans are tested with `==` and `true` or `false`.
+
+Receipts can use `{answer}` and any tag name, e.g. `{seasons}`, `{letters}`. Numbers of 10,000 and up get thousands separators.
+
+## Reference: pools and their tags
+
+| Pool | Answers | Tags |
+|---|---|---|
+| `tv` | 20,527 | `animated`, `miniseries` (booleans); `countries` (list of ISO codes); `firstYear`, `lastYear`, `seasons`, `episodes` |
+| `film` | 35,154 | `animated`, `documentary`, `sequel`, `basedOn`, `blackAndWhite` (booleans); `countries` (list); `year`, `minutes`, `oscars` |
+| `city` | 4,023 | `country` (ISO code); `continents` (list); `capital` (boolean); `population`, `lat`, `elevation` (metres), `founded` |
+| `painter` | 15,617 | `bornIn` (ISO code); `continents` (list); `female` (boolean); `movements` (list of Wikidata ids); `birthYear`, `deathYear`, `ageAtDeath` |
+
+Every pool also has `letters` and `words`, worked out from the name. Each pool file's `rules` field says exactly how its tags are counted (for example, `tv`'s `lastYear` is absent while a show is still running). Country codes are lowercase ISO 3166 (`us`, `gb`, `fr`); continents are `africa`, `asia`, `europe`, `north-america`, `south-america` and `oceania`.
+
+## Troubleshooting
+
+- **`No pool "x" in src/content/pools`**: build it first with `npm run pool:build x` (it needs `scripts/pools/x.config.mjs`).
+- **`filter 2: no answer in pool "tv" has a "…" tag`** from `puzzle:try` or `puzzle:add`: a typo in the tag name, or the pool doesn't have that fact. Check the table above.
+- **The audit says famous answers lack data**: either the data is missing (add the fact in the pool's overrides file) or a missing value really means "doesn't fit" (add `"ifMissing": "fails"` and a `missingReceipt`).
+- **`--date must be in the future`**: released puzzles can't be replaced through the queue. Edit the file directly if you must fix one.
+- **Vitest finds no tests in Git Bash on Windows**: run `npm test` from PowerShell or cmd.
+- **A pool build stalls**: Wikidata is busy. Queries retry by themselves with backoff; rerun later and cached queries are skipped.
 
 ## Layout
 
 ```
 src/
-  engine/    pure TS game rules (no React): filters, gold scoring, re-pans, salvages, the Claim Jumper, stats, share text
-  content/   pools/<id>.json (answer pools built from Wikidata) and puzzles/YYYY-MM-DD.json (one per day)
+  engine/    pure TS game rules (no React): filters, gold scoring, re-pans, salvages, the Claim Jumper, audit, share text
+  content/   pools/<id>.json (answer pools) and puzzles/YYYY-MM-DD.json (one per day)
   scene/     drawScene.ts (vector canvas renderer), nugs.ts (the Nugs sprites) and Scene.tsx
-  ui/        HUD, answer bar, filter track, Nugs badge, style helpers
+  ui/        HUD, answer bar, filter track, Nugs badge, saved results, style helpers
   screens/   Title, Archive, Pan, Shake, Claim, Result
   App.tsx    screen state machine: title (or archive) → pan → shake ×5 (with salvages) → claim → result
-scripts/pools/  builds answer pools from Wikidata: build.mjs, lib.mjs, one <pool>.config.mjs per pool
+scripts/
+  pools/     build.mjs, lib.mjs, <pool>.config.mjs and <pool>.overrides.json; .cache/ (ignored)
+  puzzles/   try.mjs (preview), queue.mjs (add, list), common.mjs
+drafts/      your drafts (ignored by git); queued ones move to drafts/queued/
+.claude/skills/sieve-puzzle/   the puzzle design skill and its reference notes
 design/      the approved UI design files and HANDOFF.md brief
 ```
-
-## Puzzles and pools
-
-Each day's puzzle is a file named by its date, `src/content/puzzles/2026-11-29.json`. The app plays the newest puzzle dated on or before the player's local date, and numbers puzzles by date (the earliest is Pan #1). **Previous pans** on the title screen lists every earlier puzzle; results are remembered in the browser. Write puzzles ahead: a future-dated file goes live at midnight on its own.
-
-A puzzle names an answer **pool** (`src/content/pools/<id>.json`). Pools are as complete as possible: every item in the category on Wikidata that at least a few Wikipedias cover, with aliases, the facts filters test (as tags), and a familiarity score `pop` (the number of Wikipedia language editions). The mock picks come from familiarity (`pop ^ popPower`), so famous answers dominate as in real play. Each pool loads only when its puzzle is played.
-
-```
-node scripts/pools/build.mjs tv      # rebuild a pool (cached queries in scripts/pools/.cache)
-```
-
-A pool is defined by `scripts/pools/<id>.config.mjs` (which items, which facts, how they map to tags, the counting rules). Verified fixes, extra answers and exclusions go in `<id>.overrides.json`.
-
-## Adding a puzzle
-
-The design method (fair but challenging, worked backward from the ending) is the Claude Code skill in `.claude/skills/sieve-puzzle/`. Give it a theme with `/sieve-puzzle <theme> [guidance]` and it:
-1. reuses or builds the pool;
-2. designs the five filters;
-3. verifies the deciding facts;
-4. writes the dated puzzle file;
-5. audits the result.
-
-`npm run check-puzzles` runs the same audit on every puzzle. Problems fail the tests; warnings flag a flat or too-easy difficulty curve.
-
-A puzzle has a `prompt`, a `poolId` and five filters, each with a free-text `label`, the `text` revealed on the slip, a `hint` shown beforehand, a `test` and a `receipt`. The Claim Jumper needs no entry: he always takes the most-picked answer that fits all five. Tag tests look like `{ "tag": "seasons", "op": "<=", "value": 3 }` (ops: `==`, `!=`, `<`, `<=`, `>`, `>=`, `includes`). Receipts can use `{answer}` and any tag name, e.g. `{letters}`. Puzzles are validated when they load.

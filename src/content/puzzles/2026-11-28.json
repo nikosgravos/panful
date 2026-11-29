@@ -14,7 +14,9 @@
       "hint": "When did they die?",
       "text": "…died before 1900",
       "test": { "tag": "deathYear", "op": "<", "value": 1900 },
-      "receipt": "{answer} died in {deathYear}."
+      "ifMissing": "fails",
+      "receipt": "{answer} died in {deathYear}.",
+      "missingReceipt": "{answer} is still alive (or their death year is unknown)."
     },
     {
       "label": "Lifespan",

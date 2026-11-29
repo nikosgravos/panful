@@ -107,6 +107,7 @@ export function auditPuzzle(ctx: PuzzleContext): PuzzleAudit {
   if (ctx.finalists.length < T.finalists.min) problems.push(`only ${ctx.finalists.length} gold answer(s); need at least ${T.finalists.min}`)
   const mostPicked = topN(T.missingTagTop)
   ctx.puzzle.filters.forEach((f, k) => {
+    if (f.ifMissing === 'fails') return // missing data is meant to fail this filter
     const lacking = ctx.survivors[k].filter((id) => ctx.byId.get(id)!.tags[f.test.tag] === undefined)
     const popular = lacking.filter((id) => mostPicked.has(id))
     if (popular.length) problems.push(`filter ${k + 1} (${f.label}): popular answers have no "${f.test.tag}" data and can never pass: ${popular.map(name).join(', ')}`)

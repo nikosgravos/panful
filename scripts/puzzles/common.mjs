@@ -1,0 +1,86 @@
+// Shared helpers for the puzzle queue scripts. Mirrors the engine's rules (src/engine) in plain
+// JS so drafts can be checked in a second, without a build.
+
+import { existsSync, readdirSync, readFileSync } from 'node:fs'
+import { dirname, join } from 'node:path'
+import { fileURLToPath } from 'node:url'
+
+export const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..')
+export const PUZZLES_DIR = join(ROOT, 'src', 'content', 'puzzles')
+export const POOLS_DIR = join(ROOT, 'src', 'content', 'pools')
+export const DRAFTS_DIR = join(ROOT, 'drafts')
+
+/** Local calendar date, YYYY-MM-DD (the app unlocks puzzles by the player's local date). */
+export function localDate(d = new Date()) {
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
+}
+
+export function addDays(date, n) {
+  const [y, m, d] = date.split('-').map(Number)
+  return localDate(new Date(y, m - 1, d + n))
+}
+
+/** Scheduled puzzles, oldest first: { date, number, file, puzzle }. */
+export function scheduled() {
+  if (!existsSync(PUZZLES_DIR)) return []
+  return readdirSync(PUZZLES_DIR)
+    .filter((f) => /^\d{4}-\d{2}-\d{2}\.json$/.test(f))
+    .sort()
+    .map((f, i) => ({ date: f.slice(0, 10), number: i + 1, file: join(PUZZLES_DIR, f), puzzle: JSON.parse(readFileSync(join(PUZZLES_DIR, f), 'utf8')) }))
+}
+
+const pools = new Map()
+export function loadPool(id) {
+  if (!pools.has(id)) {
+    const file = join(POOLS_DIR, `${id}.json`)
+    if (!existsSync(file)) throw new Error(`No pool "${id}" in src/content/pools (build it with: npm run pool:build ${id})`)
+    const data = JSON.parse(readFileSync(file, 'utf8'))
+    const norm = (t) => t.normalize('NFKD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim()
+    // Derived tags, as the engine's makeAnswer adds them.
+    for (const a of data.answers) {
+      a.tags.letters = norm(a.name).replace(/[^a-z]/g, '').length
+      a.tags.words = a.name.trim().split(/\s+/).filter((w) => /[a-z0-9]/i.test(w)).length
+    }
+    pools.set(id, data)
+  }
+  return pools.get(id)
+}
+
+const OPS = ['==', '!=', '<', '<=', '>', '>=', 'includes']
+
+export function fits(answer, test) {
+  const v = answer.tags[test.tag]
+  if (v === undefined) return false
+  if (test.op === 'includes') return Array.isArray(v) && v.includes(String(test.value))
+  if (Array.isArray(v)) return false
+  switch (test.op) {
+    case '==': return v === test.value
+    case '!=': return v !== test.value
+    case '<': return typeof v === 'number' && v < test.value
+    case '<=': return typeof v === 'number' && v <= test.value
+    case '>': return typeof v === 'number' && v > test.value
+    case '>=': return typeof v === 'number' && v >= test.value
+    default: return false
+  }
+}
+
+/** Problems with a draft's shape, its pool and its tags. Empty = fine. */
+export function checkDraft(draft) {
+  const problems = []
+  if (!draft.prompt?.trim()) problems.push('missing "prompt"')
+  if (!draft.poolId) problems.push('missing "poolId"')
+  if (!Array.isArray(draft.filters) || draft.filters.length !== 5) problems.push('needs exactly 5 filters')
+  let pool = null
+  try {
+    pool = draft.poolId ? loadPool(draft.poolId) : null
+  } catch (e) {
+    problems.push(e.message)
+  }
+  ;(draft.filters ?? []).forEach((f, k) => {
+    for (const field of ['label', 'hint', 'text', 'receipt']) if (!f[field]?.trim?.()) problems.push(`filter ${k + 1}: missing "${field}"`)
+    if (!f.test?.tag) problems.push(`filter ${k + 1}: missing test.tag`)
+    else if (!OPS.includes(f.test.op)) problems.push(`filter ${k + 1}: unknown op "${f.test.op}"`)
+    else if (pool && !pool.answers.some((a) => a.tags[f.test.tag] !== undefined)) problems.push(`filter ${k + 1}: no answer in pool "${draft.poolId}" has a "${f.test.tag}" tag`)
+  })
+  return problems
+}

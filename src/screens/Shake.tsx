@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { CLAIM_GOLD, TIER_NAME, checkRepan, fillReceipt, filterPay, formatGold, nextPay, poolFunnel, summarize, type GameState, type PuzzleContext } from '../engine'
+import { CLAIM_GOLD, TIER_NAME, checkRepan, filterPay, formatGold, nextPay, poolFunnel, receiptFor, summarize, type GameState, type PuzzleContext } from '../engine'
 import { AnswerBar } from '../ui/AnswerBar'
 import { Hud } from '../ui/Hud'
 import { FONT, buttonReset, goldButton, label, parchment, walnut } from '../ui/pixel'
@@ -57,7 +57,7 @@ export function Shake({ ctx, game, onHold, onRepan, onSalvage, onTimeOut, onClai
     : salvaged && salvageEvent.to
       ? `Salvaged with ${ctx.byId.get(salvageEvent.to)?.name}, at half pay.`
       : missedAnswer
-        ? fillReceipt(filter.receipt, missedAnswer)
+        ? receiptFor(filter, missedAnswer)
         : ''
 
   return (

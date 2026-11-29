@@ -10,7 +10,11 @@
     "preview": "vite preview",
     "test": "vitest run",
     "test:watch": "vitest",
-    "check-puzzles": "vitest run src/content/audit.test.ts --reporter=verbose --silent=false"
+    "check-puzzles": "vitest run src/content/audit.test.ts --reporter=verbose --silent=false",
+    "puzzle:try": "node scripts/puzzles/try.mjs",
+    "puzzle:add": "node scripts/puzzles/queue.mjs add",
+    "puzzle:list": "node scripts/puzzles/queue.mjs list",
+    "pool:build": "node scripts/pools/build.mjs"
   },
   "dependencies": {
     "react": "^19.3.1",

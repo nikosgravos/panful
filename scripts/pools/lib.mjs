@@ -1,15 +1,21 @@
 // Shared helpers for building answer pools from Wikidata (CC0).
 //
-// A pool is built in three steps:
+// A pool is built in four steps:
 //   1. membership: one SPARQL query lists every item in the category with its sitelink count
-//      (how many Wikipedia language editions cover it: our familiarity score);
-//   2. facts: for those items, each needed property is fetched in batches of item ids;
-//   3. mapping: the pool's config turns the facts into an answer's name, aliases and tags.
+//      (how many Wikipedia language editions cover it);
+//   2. facts: for those items, each needed property is fetched in big batches of item ids;
+//   3. familiarity: each item's QRank (a year of Wikipedia pageviews, all languages), looked up
+//      in the QRank table, downloaded once and cached (see qrank());
+//   4. mapping: the pool's config turns the facts into an answer's name, aliases and tags.
 // Query results are cached in scripts/pools/.cache so re-runs and tweaks are fast.
 
 import { createHash } from 'node:crypto'
 import { setDefaultResultOrder } from 'node:dns'
-import { mkdirSync, readFileSync, writeFileSync, existsSync } from 'node:fs'
+import { createReadStream, createWriteStream, existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from 'node:fs'
+import { createInterface } from 'node:readline'
+import { Readable } from 'node:stream'
+import { pipeline } from 'node:stream/promises'
+import { createGunzip } from 'node:zlib'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
@@ -77,7 +83,7 @@ export async function membership(where, minLinks) {
 /** English labels and aliases. */
 export async function labels(ids, onProgress) {
   const out = new Map(ids.map((id) => [id, { label: null, aliases: [] }]))
-  const parts = chunks(ids, 400)
+  const parts = chunks(ids, 1000)
   let done = 0
   await pooled(parts, 4, async (part) => {
     const rows = await sparql(`SELECT ?item ?label ?alias WHERE { VALUES ?item { ${values(part)} } OPTIONAL { ?item rdfs:label ?label FILTER(LANG(?label) = "en") } OPTIONAL { ?item skos:altLabel ?alias FILTER(LANG(?alias) = "en") } }`)
@@ -93,22 +99,22 @@ export async function labels(ids, onProgress) {
 
 /**
  * Values of one property for many items, best rank only (preferred if any, else normal;
- * deprecated never). `kind` is 'item' | 'time' | 'quantity' | 'si' (quantity in SI
- * units, e.g. seconds) | 'string' | 'coord'. Quantities keep their point-in-time qualifier
- * (P585) so the latest figure can be chosen.
+ * deprecated never). `kind` is 'item' | 'time' (year) | 'quantity' | 'dated' (a quantity with
+ * its point-in-time qualifier P585, so the latest figure can be chosen, e.g. population) |
+ * 'si' (a quantity in SI units, e.g. seconds) | 'string' | 'coord'.
  */
 export async function property(ids, P, kind, onProgress) {
   const out = new Map()
-  // Truthy triples (wdt:) already hold only best-rank values and are fast. Quantities use full
-  // statements to keep their point-in-time qualifier, and SI-normalized values (psn:) only exist
-  // on statements.
+  // Truthy triples (wdt:) already hold only best-rank values and are fast. Dated quantities use
+  // full statements to keep their point-in-time qualifier, and SI-normalized values (psn:) only
+  // exist on statements; those are slower, so they get smaller batches.
   const pattern =
-    kind === 'quantity'
+    kind === 'dated'
       ? `?item p:${P} ?st . ?st ps:${P} ?v ; wikibase:rank ?rank . FILTER(?rank != wikibase:DeprecatedRank) OPTIONAL { ?st pq:P585 ?t }`
       : kind === 'si'
         ? `?item p:${P} ?st . ?st psn:${P} ?n ; wikibase:rank ?rank . ?n wikibase:quantityAmount ?v . FILTER(?rank != wikibase:DeprecatedRank)`
         : `?item wdt:${P} ?v .`
-  const parts = chunks(ids, 400)
+  const parts = chunks(ids, kind === 'dated' || kind === 'si' ? 500 : 1500)
   let done = 0
   await pooled(parts, 4, async (part) => {
     const rows = await sparql(`SELECT ?item ?v ?rank ?t WHERE { VALUES ?item { ${values(part)} } ${pattern} }`)
@@ -136,6 +142,7 @@ function parse(r, kind) {
       return m ? Number(m[1]) : null
     }
     case 'quantity':
+    case 'dated':
       return { amount: Number(r.v), year: r.t ? Number(r.t.slice(0, 4)) : null }
     case 'si':
       return Number(r.v)
@@ -182,65 +189,38 @@ export function latest(list) {
 }
 export const uniq = (list) => [...new Set(list)]
 
-/** English Wikipedia article titles for items (those that have one). */
-export async function enwikiTitles(ids, onProgress) {
-  const out = new Map()
-  const parts = chunks(ids, 400)
-  let done = 0
-  await pooled(parts, 4, async (part) => {
-    const rows = await sparql(`SELECT ?item ?t WHERE { VALUES ?item { ${values(part)} } ?a schema:about ?item ; schema:isPartOf <https://en.wikipedia.org/> ; schema:name ?t . }`)
-    for (const r of rows) out.set(qid(r.item), r.t)
-    onProgress?.(`enwiki titles ${++done}/${parts.length}`)
-  })
-  return out
-}
+const QRANK_URL = 'https://qrank.toolforge.org/download/qrank.csv.gz'
+const QRANK_FILE = join(CACHE, 'qrank.csv.gz')
+const QRANK_MAX_AGE_DAYS = 30
 
 /**
- * English Wikipedia pageviews (human readers) over the last 60 days, per article: how often people
- * read about something, our familiarity signal. Uses the MediaWiki API, 50 titles per request.
- * Cached per build day in scripts/pools/.cache.
+ * Familiarity, the way Krillion does it: look every answer up in a familiarity table instead of
+ * asking a live API one by one. QRank (CC0, https://qrank.toolforge.org) ranks every Wikidata item
+ * by a year of pageviews summed over all Wikipedia languages, refreshed weekly. The 125 MB file is
+ * downloaded once and re-used for 30 days; a lookup streams it (about half a minute).
+ * Returns id → yearly views (missing = no views recorded).
  */
-export async function pageviews(titles, onProgress) {
+export async function qrank(ids, onProgress) {
   mkdirSync(CACHE, { recursive: true })
-  const file = join(CACHE, `pageviews60-${new Date().toISOString().slice(0, 10)}.json`)
-  const cache = existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')) : {}
-  // Retry titles that failed before (null), as well as new ones.
-  const todo = [...new Set(titles)].filter((t) => cache[t] === undefined || cache[t] === null)
-  const parts = chunks(todo, 50)
-  let done = 0
-  // One request at a time with a short pause: the API throttles parallel clients hard.
-  await pooled(parts, 1, async (part) => {
-    let cont = {}
-    for (let attempt = 1; ; ) {
-      const params = new URLSearchParams({ action: 'query', prop: 'pageviews', redirects: '1', format: 'json', formatversion: '2', titles: part.join('|'), ...cont })
-      const res = await fetch('https://en.wikipedia.org/w/api.php', { method: 'POST', body: params, headers: { 'User-Agent': USER_AGENT }, signal: AbortSignal.timeout(30000) }).catch(() => ({ ok: false, status: 0 }))
-      const body = res.ok ? await res.json().catch(() => null) : null
-      await sleep(400)
-      if (!body?.query) {
-        // Throttled (429, or a 200 with a "too many requests" text body): back off and retry.
-        if (++attempt > 8) break
-        await sleep(20000 * attempt)
-        continue
-      }
-      // Map each requested title through normalization and redirects to the page it landed on.
-      const to = new Map()
-      for (const n of body.query.normalized ?? []) to.set(n.from, n.to)
-      for (const r of body.query.redirects ?? []) to.set(r.from, r.to)
-      const views = new Map(body.query.pages.map((pg) => [pg.title, pg.pageviews ? Object.values(pg.pageviews).reduce((s, v) => s + (v ?? 0), 0) : undefined]))
-      for (const t of part) {
-        let page = t
-        for (let i = 0; i < 3 && to.has(page); i++) page = to.get(page)
-        if (views.get(page) !== undefined) cache[t] = views.get(page)
-      }
-      if (!body.continue) break
-      cont = body.continue
-    }
-    for (const t of part) if (cache[t] === undefined) cache[t] = null
-    if (++done % 20 === 0 || done === parts.length) {
-      writeFileSync(file, JSON.stringify(cache))
-      onProgress?.(`pageviews ${done}/${parts.length}`)
-    }
-  })
-  writeFileSync(file, JSON.stringify(cache))
-  return new Map(titles.map((t) => [t, cache[t] ?? null]))
+  const stale = !existsSync(QRANK_FILE) || (Date.now() - statSync(QRANK_FILE).mtimeMs) / 86400000 > QRANK_MAX_AGE_DAYS
+  if (stale) {
+    onProgress?.('downloading QRank (125 MB, once a month)')
+    const res = await fetch(QRANK_URL, { headers: { 'User-Agent': USER_AGENT } })
+    if (!res.ok) throw new Error(`QRank download failed: ${res.status}`)
+    await pipeline(Readable.fromWeb(res.body), createWriteStream(QRANK_FILE + '.part'))
+    const { renameSync } = await import('node:fs')
+    renameSync(QRANK_FILE + '.part', QRANK_FILE)
+  }
+  const want = new Set(ids)
+  const out = new Map()
+  const lines = createInterface({ input: createReadStream(QRANK_FILE).pipe(createGunzip()), crlfDelay: Infinity })
+  let n = 0
+  for await (const line of lines) {
+    const comma = line.indexOf(',')
+    const id = line.slice(0, comma)
+    if (want.has(id)) out.set(id, Number(line.slice(comma + 1)))
+    if (++n % 5_000_000 === 0) onProgress?.(`QRank ${n / 1e6}M rows scanned`)
+    if (out.size === want.size) break
+  }
+  return out
 }
