@@ -59,7 +59,7 @@ export function tierForGold(gold: number): Tier {
   return TIER_GOLD.find((t) => gold >= t.min)?.tier ?? 'fool'
 }
 
-export function startGame(ctx: PuzzleContext): GameState {
+export function startGame(ctx: Pick<PuzzleContext, 'puzzle'>): GameState {
   return { puzzleId: ctx.puzzle.id, status: 'commit', end: null, answerId: null, revealed: 0, gold: 0, repans: 0, log: [] }
 }
 

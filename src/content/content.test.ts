@@ -1,66 +1,70 @@
 import { describe, expect, it } from 'vitest'
-import { commitAnswer, mostPicked, normalize, revealNext, stakeClaim, startGame, validatePuzzle } from '../engine'
-import { ANIMAL_POOL } from './animals'
-import { PUZZLES, TODAY } from './index'
+import { matchTyped, normalize, validatePuzzle } from '../engine'
+import { PUZZLES, loadPool, loadPuzzle, localDate, playablePuzzles, todaysPuzzle } from './index'
 
-const ctx = TODAY
-const playHolding = (id: string) => {
-  let s = commitAnswer(startGame(ctx), ctx, id)
-  while (s.status === 'panning') s = revealNext(s, ctx)
-  return s.status === 'claim' ? stakeClaim(s, ctx, id) : s
+const POOL_IDS = [...new Set(PUZZLES.map((p) => p.poolId))]
+
+describe.each(POOL_IDS)('pool %s', (poolId) => {
+  it('has unique ids and unique names, most familiar first', async () => {
+    const pool = await loadPool(poolId)
+    expect(pool.length).toBeGreaterThan(100)
+    expect(new Set(pool.map((a) => a.id)).size).toBe(pool.length)
+    const names = pool.map((a) => normalize(a.name))
+    expect(new Set(names).size).toBe(names.length)
+    for (let i = 1; i < pool.length; i++) expect(pool[i - 1].pop ?? 0).toBeGreaterThanOrEqual(pool[i].pop ?? 0)
+  })
+
+  it('resolves a typed name to the most familiar answer with that name', async () => {
+    const pool = await loadPool(poolId)
+    const top = pool[0]
+    expect(matchTyped(pool, top.name.toUpperCase())?.answer).toBe(top)
+  })
+})
+
+// Each puzzle's design, pinned: the Claim Jumper's trap, some gold answers, and the filter (1–5)
+// where key decoys fall. A pool rebuild that changes these fails here.
+const PINS: Record<string, { trap: string; gold: string[]; out: Record<number, string[]> }> = {
+  '2026-11-26': { trap: 'Casablanca', gold: ['Chinatown', 'Rebecca', 'Cleopatra', 'Gigi'], out: { 1: ['The Lion King'], 2: ['Parasite'], 3: ['Interstellar'], 4: ['Psycho', 'Vertigo'], 5: ['Lawrence of Arabia', 'The Sound of Music'] } },
+  '2026-11-27': { trap: 'Denver', gold: ['Salt Lake City', 'Calgary', 'Albuquerque', 'Guadalajara'], out: { 1: ['Sydney'], 2: ['London', 'Paris'], 3: ['New York City', 'Los Angeles'], 5: ['San Francisco'] } },
+  '2026-11-28': { trap: 'Georges Seurat', gold: ['Théodore Géricault', 'Jean-Antoine Watteau', 'Gustave Caillebotte', 'Frédéric Bazille'], out: { 1: ['Frida Kahlo'], 2: ['Pablo Picasso'], 3: ['Leonardo da Vinci'], 4: ['Raphael'], 5: ['Vincent van Gogh', 'Johannes Vermeer'] } },
+  '2026-11-29': { trap: 'Firefly', gold: ['Deadwood', 'Carnivàle', 'Roswell'], out: { 1: ['The Simpsons'], 2: ['Doctor Who'], 3: ['Game of Thrones', 'Breaking Bad'], 4: ['Friends', 'The Sopranos'], 5: ['Twin Peaks'] } },
 }
 
-describe('animal pool', () => {
-  it('has about 60 animals with unique ids', () => {
-    expect(ANIMAL_POOL.length).toBeGreaterThanOrEqual(55)
-    expect(ANIMAL_POOL.length).toBeLessThanOrEqual(70)
-    expect(new Set(ANIMAL_POOL.map((a) => a.id)).size).toBe(ANIMAL_POOL.length)
-  })
-
-  it('never lets a name or alias point at two animals', () => {
-    const keys = ANIMAL_POOL.flatMap((a) => [a.name, ...a.aliases].map(normalize))
-    expect(new Set(keys).size).toBe(keys.length)
-  })
-
-  it('tags every animal with legs, regions, diet, mass and letters', () => {
-    for (const a of ANIMAL_POOL) {
-      expect(typeof a.tags.legs, a.id).toBe('number')
-      expect(Array.isArray(a.tags.regions), a.id).toBe(true)
-      expect(['herbivore', 'carnivore', 'omnivore'], a.id).toContain(a.tags.diet)
-      expect(a.tags.massKg, a.id).toBeGreaterThan(0)
-      expect(a.tags.letters, a.id).toBe(a.name.replace(/[^a-z]/gi, '').length)
+describe.each(PUZZLES.filter((p) => PINS[p.date!]).map((p) => [p.date, p] as const))('puzzle %s plays as designed', (date, puzzle) => {
+  const pin = PINS[date!]
+  it('has the intended trap, gold answers and decoys', async () => {
+    const ctx = await loadPuzzle(puzzle)
+    const id = (name: string) => ctx.pool.find((a) => a.name === name)?.id ?? `missing: ${name}`
+    expect(ctx.byId.get(ctx.claimTarget!)?.name).toBe(pin.trap)
+    for (const g of pin.gold) expect(ctx.finalists, g).toContain(id(g))
+    for (const [k, names] of Object.entries(pin.out)) {
+      for (const n of names) {
+        expect(ctx.survivors[Number(k) - 1], `${n} reaches filter ${k}`).toContain(id(n))
+        expect(ctx.survivors[Number(k)], `${n} falls at filter ${k}`).not.toContain(id(n))
+      }
     }
   })
 })
 
-describe('demo puzzle: Name an animal', () => {
-  it('is valid', () => {
-    expect(PUZZLES[0].prompt).toBe('Name an animal')
-    expect(PUZZLES[0].number).toBe(1)
-    expect(validatePuzzle(ctx.puzzle, ctx.pool)).toEqual([])
+describe('puzzles', () => {
+  it('are numbered by date from #1', () => {
+    expect(PUZZLES.map((p) => p.number)).toEqual(PUZZLES.map((_, i) => i + 1))
+    expect([...PUZZLES.map((p) => p.date)].sort()).toEqual(PUZZLES.map((p) => p.date))
   })
 
-  it('has a mock distribution that sums to 1', () => {
-    const total = Object.values(ctx.puzzle.picks).reduce((s, v) => s + v, 0)
-    expect(total).toBeCloseTo(1, 9)
+  it.each(PUZZLES.map((p) => [p.date, p] as const))('%s is valid', async (_, puzzle) => {
+    const ctx = await loadPuzzle(puzzle)
+    expect(validatePuzzle(puzzle, ctx.pool)).toEqual([])
+    expect(ctx.claimTarget).not.toBeNull()
   })
 
-  it('reveals the filters in the order of the brief', () => {
-    expect(ctx.puzzle.filters.map((f) => f.label)).toEqual(['Body', 'Habitat', 'Diet', 'Name', 'Size'])
-  })
-
-  it('makes elephant the most-picked answer, overall and among answers that fit all five', () => {
-    expect(mostPicked(ctx.puzzle, ctx.pool.map((a) => a.id))).toBe('elephant')
-    expect(ctx.survivors[5]).toContain('elephant')
-    expect(ctx.claimTarget).toBe('elephant')
-  })
-
-  it('leaves giraffe, rhinoceros and hippopotamus as the perfect answers', () => {
-    expect([...ctx.finalists].sort()).toEqual(['giraffe', 'hippopotamus', 'rhinoceros'])
-    for (const id of ['giraffe', 'rhinoceros', 'hippopotamus']) expect(playHolding(id)).toMatchObject({ end: 'held', gold: 2500 })
-  })
-
-  it('claim-jumps elephant after it passes all five filters', () => {
-    expect(playHolding('elephant')).toMatchObject({ end: 'jumped', gold: 750, revealed: 5 })
+  it("picks today's puzzle by local date, and never a future one", () => {
+    const first = PUZZLES[0]
+    const [y, m, d] = first.date!.split('-').map(Number)
+    const day = new Date(y, m - 1, d, 12).getTime()
+    expect(localDate(day)).toBe(first.date)
+    expect(todaysPuzzle(day).id).toBe(first.id)
+    expect(playablePuzzles(day).map((p) => p.id)).toEqual([first.id])
+    expect(playablePuzzles(day + 365 * 86400000).length).toBe(PUZZLES.length)
   })
 })

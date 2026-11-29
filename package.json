@@ -9,7 +9,8 @@
     "lint": "eslint .",
     "preview": "vite preview",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "check-puzzles": "vitest run src/content/audit.test.ts --reporter=verbose --silent=false"
   },
   "dependencies": {
     "react": "^19.3.1",

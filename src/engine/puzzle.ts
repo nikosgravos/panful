@@ -18,30 +18,40 @@ export interface PuzzleContext {
   claimTarget: string | null
   /** Answers that fit all five filters and are not the Claim Jumper's target. */
   finalists: readonly string[]
+  /** Share of players who pick each answer (sums to 1). Missing ids are 0. */
+  shares: ReadonlyMap<string, number>
 }
 
-/** Share of players who picked an answer, normalized so the distribution sums to 1. */
+/** Default steepness of picks derived from familiarity: weight = pop ^ DEFAULT_POP_POWER. */
+export const DEFAULT_POP_POWER = 3
+
+/**
+ * Raw pick weights: the puzzle's own `picks` if it lists them, otherwise each answer's
+ * familiarity (`pop`) raised to `popPower`, so the best-known answers dominate as in real play.
+ */
+export function pickWeights(puzzle: Puzzle, pool: readonly Answer[]): Map<string, number> {
+  if (puzzle.picks) return new Map(Object.entries(puzzle.picks))
+  const power = puzzle.popPower ?? DEFAULT_POP_POWER
+  return new Map(pool.map((a) => [a.id, (a.pop ?? 0) ** power]))
+}
+
+/** Share of players who pick an answer (the distribution sums to 1). */
 export function pickShare(ctx: PuzzleContext, id: string): number {
-  const total = totalPicks(ctx.puzzle)
-  return total > 0 ? (ctx.puzzle.picks[id] ?? 0) / total : 0
-}
-
-function totalPicks(puzzle: Puzzle): number {
-  return Object.values(puzzle.picks).reduce((s, v) => s + v, 0)
+  return ctx.shares.get(id) ?? 0
 }
 
 /**
  * The most-picked id among `candidates`. Ties go to the earlier candidate (pool order),
  * so the result is deterministic. Returns `null` for an empty list.
  */
-export function mostPicked(puzzle: Puzzle, candidates: readonly string[]): string | null {
+export function mostPicked(share: (id: string) => number, candidates: readonly string[]): string | null {
   let best: string | null = null
   let bestShare = -1
   for (const id of candidates) {
-    const share = puzzle.picks[id] ?? 0
-    if (share > bestShare) {
+    const v = share(id)
+    if (v > bestShare) {
       best = id
-      bestShare = share
+      bestShare = v
     }
   }
   return best
@@ -49,13 +59,16 @@ export function mostPicked(puzzle: Puzzle, candidates: readonly string[]): strin
 
 export function createPuzzleContext(puzzle: Puzzle, pool: readonly Answer[]): PuzzleContext {
   const byId = new Map(pool.map((a) => [a.id, a]))
+  const weights = pickWeights(puzzle, pool)
+  const total = [...weights.values()].reduce((s, v) => s + v, 0)
+  const shares = new Map([...weights].map(([id, w]) => [id, total > 0 ? w / total : 0]))
   const survivors: string[][] = [pool.map((a) => a.id)]
   puzzle.filters.forEach((filter, k) => {
     survivors.push(survivors[k].filter((id) => evaluateTagTest(byId.get(id)!, filter.test)))
   })
   const last = survivors[survivors.length - 1]
-  const claimTarget = mostPicked(puzzle, last)
-  return { puzzle, pool, byId, survivors, claimTarget, finalists: last.filter((id) => id !== claimTarget) }
+  const claimTarget = mostPicked((id) => shares.get(id) ?? 0, last)
+  return { puzzle, pool, byId, survivors, claimTarget, finalists: last.filter((id) => id !== claimTarget), shares }
 }
 
 /** Does the answer pass filter `k`? */
@@ -95,10 +108,12 @@ export function validatePuzzle(puzzle: Puzzle, pool: readonly Answer[]): string[
     if (!f.test || typeof f.test.tag !== 'string') problems.push(`filter ${k + 1}: the test needs a tag`)
     else if (!OPS.includes(f.test.op)) problems.push(`filter ${k + 1}: unknown op "${f.test.op}"`)
   })
-  for (const [id, share] of Object.entries(puzzle.picks)) {
-    if (!ids.has(id)) problems.push(`picks: "${id}" is not in the pool`)
-    if (!(share >= 0)) problems.push(`picks: "${id}" has an invalid share`)
+  if (puzzle.picks) {
+    for (const [id, share] of Object.entries(puzzle.picks)) {
+      if (!ids.has(id)) problems.push(`picks: "${id}" is not in the pool`)
+      if (!(share >= 0)) problems.push(`picks: "${id}" has an invalid share`)
+    }
   }
-  if (totalPicks(puzzle) <= 0) problems.push('picks: distribution is empty')
+  if (![...pickWeights(puzzle, pool).values()].some((w) => w > 0)) problems.push('picks: distribution is empty (list picks, or give answers a pop)')
   return problems
 }

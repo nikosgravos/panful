@@ -1,0 +1,52 @@
+import { describe, expect, it } from 'vitest'
+import { countWords } from './answers'
+import { auditPuzzle, formatAudit } from './audit'
+import { createPuzzleContext } from './puzzle'
+import { ZOO, ZOO_PUZZLE, zooContext } from './testFixture'
+import type { Filter, Puzzle } from './types'
+
+describe('auditPuzzle', () => {
+  const ctx = zooContext()
+  const a = auditPuzzle(ctx)
+
+  it('measures the funnel, panners still in, and decoys per filter', () => {
+    expect(a.filters.map((f) => [f.before, f.after])).toEqual([[9, 8], [8, 7], [7, 6], [6, 4], [4, 3]])
+    // "No meat" knocks out lion (.30 of the .80 still in).
+    expect(a.filters[2].cut).toBeCloseTo(0.3 / 0.8)
+    expect(a.filters[2].decoys[0]).toEqual({ id: 'lion', share: 0.3 })
+    expect(a.claimTarget).toEqual({ id: 'elephant', share: 0.25 })
+    expect(a.finalists).toEqual(['giraffe', 'hippopotamus'])
+    expect(a.struckGold).toBeCloseTo(0.15)
+  })
+
+  it('has no fairness problems, but warns that a 9-answer pool is too small and too easy', () => {
+    expect(a.problems).toEqual([])
+    expect(a.warnings.some((w) => w.startsWith('pool has 9 answers'))).toBe(true)
+    expect(a.warnings.some((w) => w.includes('strike gold; too easy'))).toBe(true)
+  })
+
+  it('flags a filter that knocks nothing out, and too few gold answers', () => {
+    const dead: Puzzle = { ...ZOO_PUZZLE, filters: ZOO_PUZZLE.filters.map((f, k): Filter => (k === 4 ? { ...f, test: { tag: 'massKg', op: '>', value: 2000 } } : k === 1 ? { ...f, test: { tag: 'legs', op: '>=', value: 0 } } : f)) }
+    const p = auditPuzzle(createPuzzleContext(dead, ZOO)).problems
+    expect(p).toContain('filter 2 (Habitat) knocks nothing out')
+    expect(p.some((x) => x.startsWith('filter 5 (Size) leaves 1 answers'))).toBe(true)
+    expect(p.some((x) => x.startsWith('only 0 gold answer'))).toBe(true)
+  })
+
+  it('formats a readable report', () => {
+    const text = formatAudit(ctx, a)
+    expect(text).toContain('3. Diet')
+    expect(text).toContain('Claim Jumper   takes Elephant')
+    expect(text).toContain('Gold answers   Giraffe, Hippopotamus')
+  })
+})
+
+describe('countWords', () => {
+  it('counts words in a name', () => {
+    expect(countWords('Firefly')).toBe(1)
+    expect(countWords('The Big Bang Theory')).toBe(4)
+    expect(countWords('Orang-utan')).toBe(1)
+    expect(countWords('  Freaks  and Geeks ')).toBe(3)
+    expect(countWords('Brooklyn Nine-Nine')).toBe(2)
+  })
+})

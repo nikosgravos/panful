@@ -5,6 +5,7 @@ import { Hud } from '../ui/Hud'
 import { FONT, label, walnut } from '../ui/pixel'
 import { NextFilter } from '../ui/Track'
 import { NOT_IN_POOL, readTyped } from '../ui/typed'
+import { dateMs, formatPanDate } from '../ui/format'
 
 /** Seconds to commit the first answer. */
 export const PAN_SECONDS = 30
@@ -44,7 +45,9 @@ export function Pan({ ctx, game, onCommit }: PanProps) {
       <div className="layout-col layout-top">
         <Hud ctx={ctx} game={game} />
         <section aria-labelledby="prompt" style={{ ...walnut(), display: 'flex', flexDirection: 'column', gap: 6, padding: '12px 14px' }}>
-          <span style={label('#2bb3a8', 11)}>Today's theme · Pan #{puzzle.number}</span>
+          <span style={label('#2bb3a8', 11)}>
+            Pan #{puzzle.number} · {formatPanDate(dateMs(puzzle.date!))}
+          </span>
           <h1 id="prompt" style={{ margin: 0, fontFamily: FONT.rye, fontWeight: 400, fontSize: 30, lineHeight: 1.1, color: '#fbe8c0' }}>
             {puzzle.prompt}
           </h1>

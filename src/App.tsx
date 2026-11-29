@@ -1,24 +1,35 @@
-import { useReducer } from 'react'
-import { TODAY } from './content'
-import { GameRuleError, abandonSalvage, commitAnswer, repan, revealNext, salvage, stakeClaim, startGame, summarize, type GameState } from './engine'
+import { useEffect, useReducer } from 'react'
+import { loadPuzzle, todaysPuzzle } from './content'
+import { GameRuleError, abandonSalvage, commitAnswer, repan, revealNext, salvage, stakeClaim, startGame, summarize, type GameState, type Puzzle, type PuzzleContext } from './engine'
 import type { SceneVariant } from './scene/drawScene'
 import { Scene } from './scene/Scene'
+import { Archive } from './screens/Archive'
 import { Claim } from './screens/Claim'
 import { Pan } from './screens/Pan'
 import { Result } from './screens/Result'
 import { Shake } from './screens/Shake'
 import { Title } from './screens/Title'
+import { useNow } from './ui/hooks'
 
-// Screen state machine: title → pan → shake ×5 (with salvages) → claim → result → title.
+// Screen state machine: title (or archive → title) → pan → shake ×5 (with salvages) → claim → result → title.
 
-type Screen = 'title' | 'pan' | 'shake' | 'claim' | 'result'
+type Screen = 'title' | 'archive' | 'pan' | 'shake' | 'claim' | 'result'
 
 interface AppState {
   screen: Screen
+  /** The puzzle on the title screen or being played (today's unless picked from the archive). */
+  puzzle: Puzzle
+  /** Its pool, bound to it, once loaded. */
+  ctx: PuzzleContext | null
+  loadError: string | null
   game: GameState
 }
 
 type Action =
+  | { type: 'loaded'; ctx: PuzzleContext }
+  | { type: 'load-failed'; puzzleId: string; error: string }
+  | { type: 'archive' }
+  | { type: 'choose'; puzzle: Puzzle }
   | { type: 'start' }
   | { type: 'commit'; answerId: string }
   // `at` = log length when the move was made, so a double click or a late timer can't act twice.
@@ -29,51 +40,83 @@ type Action =
   | { type: 'to-claim' }
   | { type: 'stake'; answerId: string }
   | { type: 'finish' }
-  | { type: 'camp' }
+  | { type: 'camp'; today: Puzzle }
 
-const ctx = TODAY
+const atTitle = (puzzle: Puzzle, keep: AppState | null): AppState => {
+  const ctx = keep?.ctx?.puzzle.id === puzzle.id ? keep.ctx : null
+  return { screen: 'title', puzzle, ctx, loadError: null, game: startGame({ puzzle }) }
+}
 
 function reducer(state: AppState, action: Action): AppState {
-  const { screen, game } = state
+  const { screen, game, ctx } = state
   const fresh = 'at' in action && action.at === game.log.length
   try {
     switch (action.type) {
+      case 'loaded':
+        return action.ctx.puzzle.id === state.puzzle.id ? { ...state, ctx: action.ctx, loadError: null } : state
+      case 'load-failed':
+        return action.puzzleId === state.puzzle.id ? { ...state, loadError: action.error } : state
+      case 'archive':
+        return screen === 'title' ? { ...state, screen: 'archive' } : state
+      case 'choose':
+        return atTitle(action.puzzle, state)
+      case 'camp':
+        return atTitle(action.today, state)
+      case 'finish':
+        return game.status === 'done' ? { ...state, screen: 'result' } : state
+    }
+    if (!ctx) return state
+    switch (action.type) {
       case 'start':
-        return { screen: 'pan', game: startGame(ctx) }
+        return screen === 'title' ? { ...state, screen: 'pan', game: startGame(ctx) } : state
       case 'commit':
         // Dropping it in locks the answer and shakes the first filter.
-        return screen === 'pan' ? { screen: 'shake', game: revealNext(commitAnswer(game, ctx, action.answerId), ctx) } : state
+        return screen === 'pan' ? { ...state, screen: 'shake', game: revealNext(commitAnswer(game, ctx, action.answerId), ctx) } : state
       case 'hold':
-        return screen === 'shake' && fresh ? { screen, game: revealNext(game, ctx) } : state
+        return screen === 'shake' && fresh ? { ...state, game: revealNext(game, ctx) } : state
       case 'repan':
-        return screen === 'shake' && fresh ? { screen, game: revealNext(repan(game, ctx, action.answerId), ctx) } : state
+        return screen === 'shake' && fresh ? { ...state, game: revealNext(repan(game, ctx, action.answerId), ctx) } : state
       case 'salvage':
-        return screen === 'shake' && fresh ? { screen, game: salvage(game, ctx, action.answerId) } : state
+        return screen === 'shake' && fresh ? { ...state, game: salvage(game, ctx, action.answerId) } : state
       case 'time-out':
-        return screen === 'shake' && fresh ? { screen, game: abandonSalvage(game) } : state
+        return screen === 'shake' && fresh ? { ...state, game: abandonSalvage(game) } : state
       case 'to-claim':
-        return screen === 'shake' && game.status === 'claim' ? { screen: 'claim', game } : state
+        return screen === 'shake' && game.status === 'claim' ? { ...state, screen: 'claim' } : state
       case 'stake':
-        return screen === 'claim' ? { screen, game: stakeClaim(game, ctx, action.answerId) } : state
-      case 'finish':
-        return game.status === 'done' ? { screen: 'result', game } : state
-      case 'camp':
-        return { screen: 'title', game: startGame(ctx) }
+        return screen === 'claim' ? { ...state, game: stakeClaim(game, ctx, action.answerId) } : state
     }
   } catch (e) {
     // The UI only offers legal moves; anything else (a stale click) is ignored.
     if (e instanceof GameRuleError) return state
     throw e
   }
+  return state
 }
 
-const SCENE_FOR: Record<Screen, SceneVariant> = { title: 'title', pan: 'pan', shake: 'shake', claim: 'pan', result: 'result' }
+const SCENE_FOR: Record<Screen, SceneVariant> = { title: 'title', archive: 'title', pan: 'pan', shake: 'shake', claim: 'pan', result: 'result' }
 
 export default function App() {
-  const [{ screen, game }, dispatch] = useReducer(reducer, { screen: 'title', game: startGame(ctx) })
-  const sum = summarize(game, ctx)
-  const nugs = sum.tier ?? sum.onTrackFor
+  const [state, dispatch] = useReducer(reducer, null, () => atTitle(todaysPuzzle(Date.now()), null))
+  const { screen, puzzle, ctx, game } = state
+  const now = useNow()
+
+  // Load the pool for the puzzle on screen (once per puzzle).
+  useEffect(() => {
+    if (ctx) return
+    let live = true
+    loadPuzzle(puzzle).then(
+      (loaded) => live && dispatch({ type: 'loaded', ctx: loaded }),
+      (e: unknown) => live && dispatch({ type: 'load-failed', puzzleId: puzzle.id, error: String(e) }),
+    )
+    return () => {
+      live = false
+    }
+  }, [puzzle, ctx])
+
+  const sum = ctx ? summarize(game, ctx) : null
+  const nugs = sum ? (sum.tier ?? sum.onTrackFor) : 'golden'
   const at = game.log.length
+  const isToday = puzzle.id === todaysPuzzle(now).id
 
   return (
     <div className="layout">
@@ -81,9 +124,20 @@ export default function App() {
         <Scene variant={SCENE_FOR[screen]} outcome={nugs === 'fool' ? 'fool' : 'gold'} nugs={nugs} />
       </div>
       <div className="layout-ui" key={screen}>
-        {screen === 'title' && <Title puzzle={ctx.puzzle} onStart={() => dispatch({ type: 'start' })} />}
-        {screen === 'pan' && <Pan ctx={ctx} game={game} onCommit={(answerId) => dispatch({ type: 'commit', answerId })} />}
-        {screen === 'shake' && (
+        {screen === 'title' && (
+          <Title
+            puzzle={puzzle}
+            isToday={isToday}
+            ready={!!ctx}
+            loadError={state.loadError}
+            onStart={() => dispatch({ type: 'start' })}
+            onArchive={() => dispatch({ type: 'archive' })}
+            onToday={() => dispatch({ type: 'camp', today: todaysPuzzle(Date.now()) })}
+          />
+        )}
+        {screen === 'archive' && <Archive onChoose={(p) => dispatch({ type: 'choose', puzzle: p })} onBack={() => dispatch({ type: 'choose', puzzle })} />}
+        {ctx && screen === 'pan' && <Pan ctx={ctx} game={game} onCommit={(answerId) => dispatch({ type: 'commit', answerId })} />}
+        {ctx && screen === 'shake' && (
           <Shake
             key={game.revealed}
             ctx={ctx}
@@ -96,8 +150,8 @@ export default function App() {
             onFinish={() => dispatch({ type: 'finish' })}
           />
         )}
-        {screen === 'claim' && <Claim ctx={ctx} game={game} onStake={(answerId) => dispatch({ type: 'stake', answerId })} onFinish={() => dispatch({ type: 'finish' })} />}
-        {screen === 'result' && <Result ctx={ctx} game={game} onBack={() => dispatch({ type: 'camp' })} />}
+        {ctx && screen === 'claim' && <Claim ctx={ctx} game={game} onStake={(answerId) => dispatch({ type: 'stake', answerId })} onFinish={() => dispatch({ type: 'finish' })} />}
+        {ctx && screen === 'result' && <Result ctx={ctx} game={game} isToday={isToday} onBack={() => dispatch({ type: 'camp', today: todaysPuzzle(Date.now()) })} />}
       </div>
     </div>
   )

@@ -22,3 +22,9 @@ const WORDS = ['no', 'one', 'two', 'three', 'four', 'five', 'six']
 export function numberWord(n: number): string {
   return WORDS[n] ?? String(n)
 }
+
+/** "2026-11-27" → that local day's midnight, in ms. */
+export function dateMs(date: string): number {
+  const [y, m, d] = date.split('-').map(Number)
+  return new Date(y, m - 1, d).getTime()
+}

@@ -1,0 +1,41 @@
+{
+  "prompt": "Name a film",
+  "poolId": "film",
+  "filters": [
+    {
+      "label": "Format",
+      "hint": "Animated or live action?",
+      "text": "…is live action",
+      "test": { "tag": "animated", "op": "==", "value": false },
+      "receipt": "{answer} is animated."
+    },
+    {
+      "label": "Origin",
+      "hint": "Where was it made?",
+      "text": "…was made in the US",
+      "test": { "tag": "countries", "op": "includes", "value": "us" },
+      "receipt": "{answer} wasn't made in the US."
+    },
+    {
+      "label": "Release",
+      "hint": "When did it come out?",
+      "text": "…came out before 1975",
+      "test": { "tag": "year", "op": "<", "value": 1975 },
+      "receipt": "{answer} came out in {year}."
+    },
+    {
+      "label": "Oscars",
+      "hint": "Did it win an Oscar?",
+      "text": "…won at least one Academy Award",
+      "test": { "tag": "oscars", "op": ">=", "value": 1 },
+      "receipt": "{answer} won no Academy Awards."
+    },
+    {
+      "label": "Title",
+      "hint": "How long is its title?",
+      "text": "…has a one-word title",
+      "test": { "tag": "words", "op": "==", "value": 1 },
+      "receipt": "“{answer}” is {words} words long."
+    }
+  ]
+}

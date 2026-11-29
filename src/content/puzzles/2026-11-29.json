@@ -1,0 +1,41 @@
+{
+  "prompt": "Name a TV show",
+  "poolId": "tv",
+  "filters": [
+    {
+      "label": "Format",
+      "hint": "Animated or live action?",
+      "text": "…is live action",
+      "test": { "tag": "animated", "op": "==", "value": false },
+      "receipt": "{answer} is animated."
+    },
+    {
+      "label": "Origin",
+      "hint": "Where was it made?",
+      "text": "…was made in the US",
+      "test": { "tag": "countries", "op": "includes", "value": "us" },
+      "receipt": "{answer} wasn't made in the US."
+    },
+    {
+      "label": "Premiere",
+      "hint": "When did it first air?",
+      "text": "…first aired before 2005",
+      "test": { "tag": "firstYear", "op": "<", "value": 2005 },
+      "receipt": "{answer} first aired in {firstYear}."
+    },
+    {
+      "label": "Run",
+      "hint": "How many seasons?",
+      "text": "…ran 3 seasons or fewer",
+      "test": { "tag": "seasons", "op": "<=", "value": 3 },
+      "receipt": "{answer} ran {seasons} seasons."
+    },
+    {
+      "label": "Title",
+      "hint": "How long is its title?",
+      "text": "…has a one-word title",
+      "test": { "tag": "words", "op": "==", "value": 1 },
+      "receipt": "“{answer}” is {words} words long."
+    }
+  ]
+}

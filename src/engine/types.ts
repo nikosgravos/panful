@@ -9,6 +9,11 @@ export interface Answer {
   id: string
   name: string
   aliases: readonly string[]
+  /**
+   * Familiarity: how well known the answer is (e.g. the number of Wikipedia language editions
+   * covering it). Drives the mock picks when a puzzle doesn't list them.
+   */
+  pop?: number
   tags: Tags
 }
 
@@ -43,11 +48,15 @@ export interface Puzzle {
   prompt: string
   poolId: string
   filters: readonly Filter[]
+  /** The day it's played (YYYY-MM-DD, local time). */
+  date?: string
   /**
-   * Mock share of players who picked each answer (answer id → share).
-   * Stands in for a backend in the demo. Missing ids count as 0.
+   * Mock share of players who pick each answer (answer id → share). Stands in for real player
+   * data. When absent, picks come from each answer's `pop` raised to `popPower`.
    */
-  picks: Readonly<Record<string, number>>
+  picks?: Readonly<Record<string, number>>
+  /** How steeply picks favour familiar answers when derived from `pop` (default 3). */
+  popPower?: number
 }
 
 /**

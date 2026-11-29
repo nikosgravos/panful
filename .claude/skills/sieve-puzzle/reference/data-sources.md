@@ -1,0 +1,61 @@
+# Data sources for answer pools
+
+The goal is the most complete pool possible: every answer a player could reasonably type, with the facts the filters need and a familiarity score. Krillion describes its own process the same way: "aggregating datasets (dictionaries, wiki pages, encyclopedias, whatever sources the question calls for), then merging and cleaning the result into one answer set". Its rarity comes from "a familiarity database of how often a word or name actually turns up in what people read and write", with an LLM and a manual pass where that doesn't work.
+
+## The backbone: Wikidata
+
+Wikidata (CC0, free to reuse) lists almost every film, show, book, person, place, species, artwork, event and organisation. Crucially, it lists them **with structured facts**: dates, countries, counts, classifications. So one source gives both the answer set and the filter tags. `scripts/pools/build.mjs` does the work:
+
+- **Membership:** `?item wdt:P31 ?class` (instance of) for the category's classes, or an occupation (`P106`) for people, or a taxon rank and parent for species. Check which classes real members use first:
+  ```sparql
+  SELECT ?c ?cLabel (COUNT(?s) AS ?n) WHERE { ?s wdt:<key property> ?x ; wikibase:sitelinks ?l ; wdt:P31 ?c . FILTER(?l >= 15) SERVICE wikibase:label { bd:serviceParam wikibase:language "en". } } GROUP BY ?c ?cLabel ORDER BY DESC(?n) LIMIT 25
+  ```
+- **Coverage floor:** `wikibase:sitelinks` (the number of Wikipedia language editions covering the item) decides who is in the pool at all (`minLinks`). It is *not* the familiarity score: children's shows dubbed into many languages, for example, have more editions than *Friends*.
+- **Facts:** fetched per property in batches; preferred rank wins. Avoid subclass walks (`wdt:P279*`) over big classes: they time out. List the classes explicitly.
+- **Etiquette:** the builder sends a descriptive User-Agent, runs at most 4 SPARQL queries at a time (Wikidata allows 5), fetches pageviews one request at a time, retries with backoff on 429s and timeouts, and caches every result in `scripts/pools/.cache` (gitignored). It prefers IPv4, because Node's IPv6 attempts can stall every request on some networks.
+
+Useful properties: `P31` instance of · `P279` subclass of · `P17` country · `P495` country of origin · `P27` citizenship · `P19`/`P20` place of birth/death · `P569`/`P570` birth/death · `P571`/`P576` founded/dissolved · `P577` publication date · `P580`/`P582` start/end · `P1082` population · `P2044` elevation · `P2046` area · `P625` coordinates · `P2047` duration · `P2437` seasons · `P1113` episodes · `P136` genre · `P135` movement · `P106` occupation · `P21` sex or gender · `P166` award received · `P1411` nominated for · `P144` based on · `P155`/`P156` follows/followed by · `P179` part of the series · `P57` director · `P175` performer · `P264` record label · `P225` taxon name · `P105` taxon rank · `P171` parent taxon · `P141` IUCN status.
+
+## Filling the gaps
+
+Wikidata misses some members and some facts, especially counts (seasons, awards, members) and newer items. For each domain, add the specialist sources below. Download their data or use their API when the licence allows; otherwise use them to *check* facts. Respect each site's terms and robots.txt, prefer open licences (CC0, CC BY), and never scrape sites that forbid it.
+
+| Domain | Complete lists | Facts to check against |
+|---|---|---|
+| TV | Wikidata; Wikipedia "List of … television series" pages | Wikipedia infoboxes; TVmaze API (CC BY-SA) |
+| Film | Wikidata; Wikipedia lists by year | Wikipedia; Oscars.org awards database (read only) |
+| Music | MusicBrainz (core data CC0, full dumps) | Discogs data dumps (CC0); official chart archives |
+| Theatre | Wikipedia lists of musicals and plays | IBDB, Playbill vault (read only) |
+| History: people | Wikidata (occupations, positions held `P39`) | Wikipedia; national biography dictionaries |
+| History: events | Wikidata (`P31` battle, war); Wikipedia lists | Encyclopaedia Britannica (read only) |
+| Literature | Wikidata; Open Library dumps (CC0) | Wikipedia; publisher pages |
+| Sport | Wikidata; open sports datasets (e.g. openfootball, Lahman baseball) | Official federation records |
+| Geography | Wikidata; GeoNames (CC BY); Natural Earth (public domain) | UN data, national statistics offices |
+| Species | Catalogue of Life / GBIF backbone (CC BY); The Reptile Database; IOC bird list | IUCN Red List (read only) |
+| Science | Wikidata; IUPAC (elements); IAU (planets, moons) | NIST; NASA fact sheets |
+| Art | Wikidata (`P106` painter or sculptor; `P31` painting) | Museum collection APIs (Met, Rijksmuseum, Art Institute of Chicago: CC0) |
+| Video games | Wikidata; Wikipedia lists by platform | MobyGames (read only) |
+| Food | Wikidata; Wikipedia lists (cheeses, dishes) | Protected-origin registers (EU eAmbrosia) |
+
+Merge extra sources into the pool through `<pool>.overrides.json` (`add` answers, fix `tags`), or extend the pool's config if a whole source should be joined in. Match on names *and* a second fact (year, country) so different things with the same name don't merge.
+
+## Familiarity (the picks)
+
+- **Default (built in):** two signals blended. **Lasting, worldwide fame** comes from sitelinks, turned into a views estimate by fitting log(views) against log(sitelinks). **What English speakers read about now** comes from English Wikipedia pageviews over the last 60 days, fetched 50 articles per request through the MediaWiki API (`action=query&prop=pageviews`; the per-article REST API rate-limits too hard). Familiarity is their geometric mean.
+  - Each signal alone is biased: sitelinks overrate children's shows dubbed into many languages, and 60 days overrates whatever is airing now.
+  - Pageviews are fetched for the `viewsTop` best-covered answers (default 3,000; 1,500 for very large pools), which take nearly all the picks. The long tail uses the estimate alone, halved when there's no English article.
+  - `pop` = cube root of familiarity, so picks (`pop ^ popPower`, `popPower` 3 by default) are proportional to it.
+- **Seasonality:** 60 days can inflate something that is in the news (a new season, an anniversary). If the audit's trap or decoys look skewed by that, override `pop` for those answers.
+- **Words and plain names** (animals, foods, colours): word-frequency data, such as the `wordfreq` lists, is the closest thing to Krillion's familiarity database.
+- **Famous for something else:** a person famous mainly for another job (a politician who painted) has high sitelinks but few players would type them for this prompt. Leave such people out in the pool config, as the painter config does, or lower their `pop` with an override.
+
+## Aliases
+
+Wikidata English aliases come in automatically. Add the ones players really type through `<pool>.overrides.json`:
+- abbreviations (*GoT*, *LotR*, *NYC*);
+- names with and without a leading "The";
+- original-language titles (*La La Land* is fine; *Amélie* vs *Le Fabuleux Destin d'Amélie Poulain*);
+- nicknames (*The Big Apple*);
+- common misspellings that autocorrect wouldn't catch.
+
+The autocorrect checks aliases too. Avoid very short aliases, which make it match wrongly.

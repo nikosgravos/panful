@@ -1,13 +1,19 @@
 import { useState } from 'react'
 import { CLAIM_GOLD, FILTER_COUNT, FILTER_GOLD, TIER_GOLD, TIER_NAME, formatGold, MAX_GOLD, type Puzzle } from '../engine'
-import { formatPanDate } from '../ui/format'
-import { useNow } from '../ui/hooks'
+import { dateMs, formatPanDate } from '../ui/format'
 import { FONT, darkButton, drop, goldButton, label, parchment, ring, shadow, walnut } from '../ui/pixel'
 import { TIER_COLOR } from '../ui/tiers'
 
 export interface TitleProps {
   puzzle: Puzzle
+  /** Today's pan, or one picked from the archive. */
+  isToday: boolean
+  /** The answer pool has loaded. */
+  ready: boolean
+  loadError: string | null
   onStart: () => void
+  onArchive: () => void
+  onToday: () => void
 }
 
 const RULES: { title: string; text: string }[] = [
@@ -18,9 +24,9 @@ const RULES: { title: string; text: string }[] = [
   { title: 'Claim Jumper', text: `No timer. He takes the most-picked answer that fits all five. Dodge him: +${formatGold(CLAIM_GOLD)}. Get jumped: lose half your gold.` },
 ]
 
-export function Title({ puzzle, onStart }: TitleProps) {
+export function Title({ puzzle, isToday, ready, loadError, onStart, onArchive, onToday }: TitleProps) {
   const [howOpen, setHowOpen] = useState(false)
-  const now = useNow()
+  const day = formatPanDate(dateMs(puzzle.date!))
 
   return (
     <>
@@ -75,18 +81,23 @@ export function Title({ puzzle, onStart }: TitleProps) {
       <div className="layout-col layout-bottom">
         <section aria-labelledby="theme" style={{ ...walnut(), display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 4, padding: '12px 14px 14px', textAlign: 'center' }}>
           <span style={label('#2bb3a8', 11)}>
-            Today's theme · Pan #{puzzle.number} · {formatPanDate(now)}
+            {isToday ? "Today's theme" : 'From the archive'} · Pan #{puzzle.number} · {day}
           </span>
           <h2 id="theme" style={{ margin: 0, fontFamily: FONT.rye, fontWeight: 400, fontSize: 32, lineHeight: 1.1, color: '#fbe8c0' }}>
             {puzzle.prompt}
           </h2>
         </section>
-        <button type="button" onClick={onStart} style={{ ...goldButton, height: 60, fontSize: 21, letterSpacing: 4 }}>
-          Start panning
+        <button type="button" onClick={onStart} disabled={!ready} aria-busy={!ready} style={{ ...goldButton, height: 60, fontSize: 21, letterSpacing: 4, opacity: ready ? 1 : 0.7 }}>
+          {loadError ? "Couldn't load the answers" : ready ? 'Start panning' : 'Loading answers…'}
         </button>
-        <button type="button" className="mobile-only" onClick={() => setHowOpen(true)} aria-expanded={howOpen} aria-controls="how-to-pan" style={{ ...darkButton, height: 40, fontSize: 13 }}>
-          How to play
-        </button>
+        <div style={{ display: 'flex', gap: 10 }}>
+          <button type="button" onClick={isToday ? onArchive : onToday} style={{ ...darkButton, flex: 1, height: 40, fontSize: 13 }}>
+            {isToday ? 'Previous pans' : "Back to today's pan"}
+          </button>
+          <button type="button" className="mobile-only" onClick={() => setHowOpen(true)} aria-expanded={howOpen} aria-controls="how-to-pan" style={{ ...darkButton, flex: 1, height: 40, fontSize: 13 }}>
+            How to play
+          </button>
+        </div>
       </div>
     </>
   )

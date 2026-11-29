@@ -15,18 +15,44 @@ export function normalize(text: string): string {
     .trim()
 }
 
-/** Builds a pool answer and derives its `letters` tag from the name. */
-export function makeAnswer(spec: { id: string; name: string; aliases?: readonly string[]; tags: Tags }): Answer {
+/** Number of words in a name ("The Big Bang Theory" → 4). Hyphenated words count as one. */
+export function countWords(name: string): number {
+  return name.trim().split(/\s+/).filter((w) => /[a-z0-9]/i.test(w)).length
+}
+
+/** Builds a pool answer and derives its `letters` and `words` tags from the name. */
+export function makeAnswer(spec: { id: string; name: string; aliases?: readonly string[]; pop?: number; tags: Tags }): Answer {
   return {
     id: spec.id,
     name: spec.name,
     aliases: spec.aliases ?? [],
-    tags: { ...spec.tags, letters: countLetters(spec.name) },
+    ...(spec.pop !== undefined ? { pop: spec.pop } : {}),
+    tags: { ...spec.tags, letters: countLetters(spec.name), words: countWords(spec.name) },
   }
 }
 
-function keysOf(answer: Answer): string[] {
-  return [answer.name, ...answer.aliases].map(normalize)
+// Pools can hold thousands of answers, so each pool's normalized names are indexed once.
+interface PoolIndex {
+  keys: Map<Answer, string[]>
+  /** Normalized name or alias → answer. Names beat aliases; otherwise the first in pool order wins. */
+  byKey: Map<string, Answer>
+}
+const indexes = new WeakMap<readonly Answer[], PoolIndex>()
+
+function indexOf(pool: readonly Answer[]): PoolIndex {
+  let idx = indexes.get(pool)
+  if (!idx) {
+    idx = { keys: new Map(), byKey: new Map() }
+    for (const a of pool) idx.keys.set(a, [...new Set([a.name, ...a.aliases].map(normalize).filter(Boolean))])
+    // Names first, then aliases: an answer's own name always beats another answer's alias.
+    for (const a of pool) {
+      const own = normalize(a.name)
+      if (own && !idx.byKey.has(own)) idx.byKey.set(own, a)
+    }
+    for (const a of pool) for (const k of idx.keys.get(a)!) if (!idx.byKey.has(k)) idx.byKey.set(k, a)
+    indexes.set(pool, idx)
+  }
+  return idx
 }
 
 /**
@@ -36,11 +62,12 @@ function keysOf(answer: Answer): string[] {
 export function resolveAnswer(pool: readonly Answer[], text: string): Answer | null {
   const q = normalize(text)
   if (!q) return null
+  const { byKey } = indexOf(pool)
   const candidates = [q]
   if (q.endsWith('es')) candidates.push(q.slice(0, -2))
   if (q.endsWith('s')) candidates.push(q.slice(0, -1))
   for (const c of candidates) {
-    const hit = pool.find((a) => keysOf(a).includes(c))
+    const hit = byKey.get(c)
     if (hit) return hit
   }
   return null
@@ -80,14 +107,19 @@ export function matchTyped(pool: readonly Answer[], text: string, prefer?: (a: A
   const q = normalize(text)
   if (q.length < 3) return null
 
-  const prefixed = pool.filter((a) => keysOf(a).some((k) => k.startsWith(q)))
+  const { keys } = indexOf(pool)
+  const prefixed = pool.filter((a) => keys.get(a)!.some((k) => k.startsWith(q)))
   if (prefixed.length === 1) return { answer: prefixed[0], exact: false }
 
+  // Closest spelling. Ties go to the preferred answer, then to the earlier one in pool order
+  // (pools are sorted most familiar first).
+  const limit = allowedTypos(q.length)
   let best: Answer | null = null
   let bestScore = Infinity
   for (const a of pool) {
-    const d = Math.min(...keysOf(a).map((k) => typoDistance(q, k)))
-    if (d > allowedTypos(q.length)) continue
+    let d = Infinity
+    for (const k of keys.get(a)!) if (Math.abs(k.length - q.length) <= limit) d = Math.min(d, typoDistance(q, k))
+    if (d > limit) continue
     const score = d * 2 + (prefer && !prefer(a) ? 1 : 0)
     if (score < bestScore) {
       best = a

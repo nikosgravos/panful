@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState } from 'react'
 import { FILTER_GOLD, MAX_GOLD, SHARE_EMOJI, TIER_NAME, formatGold, percent, poolFunnel, shareMarks, shareText, struckGoldShare, summarize, type GameState, type PuzzleContext } from '../engine'
-import { untilMidnight } from '../ui/format'
+import { dateMs, formatPanDate, untilMidnight } from '../ui/format'
 import { useNow } from '../ui/hooks'
 import { NugsBadge } from '../ui/NugsBadge'
 import { FONT, darkButton, goldButton, label, parchment, walnut } from '../ui/pixel'
+import { saveResult } from '../ui/results'
 import { shareOrCopy } from '../ui/share'
 import { TIER_COLOR } from '../ui/tiers'
 import { Track } from '../ui/Track'
@@ -11,12 +12,14 @@ import { Track } from '../ui/Track'
 export interface ResultProps {
   ctx: PuzzleContext
   game: GameState
+  /** Today's pan (vs one replayed from the archive). */
+  isToday: boolean
   onBack: () => void
 }
 
 const signed = (n: number) => (n > 0 ? `+${formatGold(n)}` : n < 0 ? `−${formatGold(-n)}` : '0')
 
-export function Result({ ctx, game, onBack }: ResultProps) {
+export function Result({ ctx, game, isToday, onBack }: ResultProps) {
   const { puzzle } = ctx
   const now = useNow()
   const [copied, setCopied] = useState<'Copied' | 'Copy failed' | null>(null)
@@ -24,7 +27,9 @@ export function Result({ ctx, game, onBack }: ResultProps) {
 
   useEffect(() => {
     sectionRef.current?.focus({ preventScroll: true })
-  }, [])
+    const s = summarize(game, ctx)
+    if (s.tier) saveResult(ctx.puzzle.id, { gold: game.gold, tier: s.tier })
+  }, [ctx, game])
   useEffect(() => {
     if (!copied) return
     const id = window.setTimeout(() => setCopied(null), 2500)
@@ -111,7 +116,7 @@ export function Result({ ctx, game, onBack }: ResultProps) {
             Back to camp
           </button>
         </div>
-        <p style={{ ...label('#bff5ea', 11), margin: 0, alignSelf: 'center', padding: '3px 8px', background: '#0a2a2fcc' }}>Next pan in {untilMidnight(now)}</p>
+        <p style={{ ...label('#bff5ea', 11), margin: 0, alignSelf: 'center', padding: '3px 8px', background: '#0a2a2fcc' }}>{isToday ? `Next pan in ${untilMidnight(now)}` : `Pan #${puzzle.number} · ${formatPanDate(dateMs(puzzle.date!))}`}</p>
       </div>
     </>
   )

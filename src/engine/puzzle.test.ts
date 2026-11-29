@@ -8,7 +8,7 @@ const ctx = zooContext()
 
 describe('Claim Jumper target', () => {
   it('is the most-picked answer that fits all five filters, not the most-picked overall', () => {
-    expect(mostPicked(ZOO_PUZZLE, ZOO.map((a) => a.id))).toBe('lion')
+    expect(mostPicked((id) => ZOO_PUZZLE.picks![id] ?? 0, ZOO.map((a) => a.id))).toBe('lion')
     expect(ctx.survivors[5]).toEqual(['giraffe', 'elephant', 'hippopotamus'])
     expect(ctx.claimTarget).toBe('elephant')
     expect(ctx.finalists).toEqual(['giraffe', 'hippopotamus'])
@@ -42,6 +42,16 @@ describe('puzzle context', () => {
     expect(fitsFirst(ctx, 'okapi', 3)).toBe(true)
     expect(fitsFirst(ctx, 'okapi', 4)).toBe(false)
     expect(fitsFirst(ctx, 'unicorn', 0)).toBe(false)
+  })
+
+  it('derives picks from familiarity when the puzzle lists none', () => {
+    const pool = ZOO.map((a, i) => ({ ...a, pop: i === 3 ? 4 : 2 })) // elephant twice as familiar
+    const c = createPuzzleContext({ ...ZOO_PUZZLE, picks: undefined }, pool)
+    // weight = pop ^ 3: elephant 64, the other eight 8 each → 64 / 128.
+    expect(pickShare(c, 'elephant')).toBeCloseTo(0.5)
+    expect(c.claimTarget).toBe('elephant')
+    expect(createPuzzleContext({ ...ZOO_PUZZLE, picks: undefined, popPower: 1 }, pool).shares.get('elephant')).toBeCloseTo(4 / 20)
+    expect(validatePuzzle({ ...ZOO_PUZZLE, picks: undefined }, ZOO)).toContain('picks: distribution is empty (list picks, or give answers a pop)')
   })
 
   it('normalizes pick shares', () => {

@@ -31,12 +31,16 @@ export function evaluateTagTest(answer: Answer, test: TagTest): boolean {
   }
 }
 
-/** Fills a receipt template: `{answer}` → the answer's name, `{tag}` → that tag's value. */
+/**
+ * Fills a receipt template: `{answer}` → the answer's name, `{tag}` → that tag's value.
+ * Numbers of 10,000 or more get thousands separators (years stay as they are).
+ */
 export function fillReceipt(template: string, answer: Answer): string {
   return template.replace(/\{(\w+)\}/g, (whole, key: string) => {
     if (key === 'answer') return answer.name
     const v = answer.tags[key]
     if (v === undefined) return whole
-    return Array.isArray(v) ? v.join(', ') : String(v)
+    if (Array.isArray(v)) return v.join(', ')
+    return typeof v === 'number' && Math.abs(v) >= 10000 ? v.toLocaleString('en-US') : String(v)
   })
 }
