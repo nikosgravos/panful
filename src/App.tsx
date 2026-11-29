@@ -36,7 +36,7 @@ type Action =
   | { type: 'hold'; at: number }
   | { type: 'repan'; at: number; answerId: string }
   | { type: 'salvage'; at: number; answerId: string }
-  | { type: 'time-out'; at: number }
+  | { type: 'give-up'; at: number }
   | { type: 'to-claim' }
   | { type: 'stake'; answerId: string }
   | { type: 'finish' }
@@ -78,7 +78,7 @@ function reducer(state: AppState, action: Action): AppState {
         return screen === 'shake' && fresh ? { ...state, game: revealNext(repan(game, ctx, action.answerId), ctx) } : state
       case 'salvage':
         return screen === 'shake' && fresh ? { ...state, game: salvage(game, ctx, action.answerId) } : state
-      case 'time-out':
+      case 'give-up':
         return screen === 'shake' && fresh ? { ...state, game: abandonSalvage(game) } : state
       case 'to-claim':
         return screen === 'shake' && game.status === 'claim' ? { ...state, screen: 'claim' } : state
@@ -146,7 +146,7 @@ export default function App() {
             onHold={() => dispatch({ type: 'hold', at })}
             onRepan={(answerId) => dispatch({ type: 'repan', at, answerId })}
             onSalvage={(answerId) => dispatch({ type: 'salvage', at, answerId })}
-            onTimeOut={() => dispatch({ type: 'time-out', at })}
+            onGiveUp={() => dispatch({ type: 'give-up', at })}
             onClaim={() => dispatch({ type: 'to-claim' })}
             onFinish={() => dispatch({ type: 'finish' })}
           />

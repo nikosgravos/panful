@@ -1,17 +1,23 @@
 import { FILTER_COUNT, formatGold, type Filter, type GameState, type PuzzleContext } from '../engine'
 import { FONT, inset, label, parchment } from './pixel'
 
-/** The upcoming filter's hint (never the exact cutoff), and optionally what it pays. */
+/**
+ * What the upcoming filter checks: its label and hint, never the exact cutoff. Framed as
+ * information ("Filter 2 checks: where it was made"), not as a question to type an answer to.
+ */
 export function NextFilter({ filter, index, pay }: { filter: Filter; index: number; pay?: number }) {
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: 2, padding: '7px 10px', background: '#f3dfb4', color: '#3a1a1e', boxShadow: inset(2, '#7a4c22') }}>
+    <div role="note" aria-label={`Filter ${index + 1} checks: ${filter.hint}`} style={{ display: 'flex', flexDirection: 'column', gap: 2, padding: '7px 10px', background: '#f3dfb4', color: '#3a1a1e', boxShadow: inset(2, '#7a4c22') }}>
       <span style={{ display: 'flex', justifyContent: 'space-between', gap: 8 }}>
         <span style={label('#7a4c22', 11)}>
-          Next · filter {index + 1} of {FILTER_COUNT}
+          Next filter ({index + 1} of {FILTER_COUNT}) checks · {filter.label}
         </span>
         {pay !== undefined && <span style={{ ...label('#1f5a2a', 11), fontWeight: 600 }}>+{formatGold(pay)}</span>}
       </span>
-      <span style={{ fontFamily: FONT.elite, fontSize: 18, lineHeight: 1.25 }}>{filter.hint}</span>
+      <span style={{ fontFamily: FONT.elite, fontSize: 17, lineHeight: 1.25 }}>
+        <span aria-hidden style={{ color: '#7a4c22' }}>Hint: </span>
+        {filter.hint}
+      </span>
     </div>
   )
 }
@@ -45,7 +51,7 @@ export function Track({ ctx, game, open = false, placement }: { ctx: PuzzleConte
           if (e.type === 'salvage')
             return (
               <li key={i} style={{ ...row, ...label(e.ok ? '#1d7f78' : '#a1301f', 11) }}>
-                <span style={{ flex: 1 }}>{e.ok ? `Switched to ${name(e.to)} · still in` : e.to ? `Switched to ${name(e.to)} · missed` : 'Out of time'}</span>
+                <span style={{ flex: 1 }}>{e.ok ? `Switched to ${name(e.to)} · still in` : e.to ? `Switched to ${name(e.to)} · missed` : 'Gave up'}</span>
                 <span>{e.ok ? gold(e.gold) : '✗'}</span>
               </li>
             )

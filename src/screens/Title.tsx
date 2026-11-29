@@ -20,7 +20,7 @@ export interface TitleProps {
 const RULES: { title: string; text: string }[] = [
   { title: 'Answer', text: "Type one answer to today's theme. You don't know the filters yet." },
   { title: `${FILTER_COUNT} filters`, text: `They're revealed one at a time. Each one your answer fits pays gold, from ${FILTER_GOLD[0]} for the first up to ${FILTER_GOLD[FILTER_GOLD.length - 1]} for the last.` },
-  { title: 'Keep or switch', text: "Before each filter you see a hint. Keep your answer, or switch to one that fits every filter so far (half pay). Missed one? Switch to stay in, also half pay. If your switch doesn't fit, the pan ends, but you keep your gold." },
+  { title: 'Keep or switch', text: "Before each filter you see a hint. Keep your answer, or switch to one that fits every filter so far (half pay). Missed one? Switch to stay in, also half pay. If your switch doesn't fit, the pan ends, but you keep your gold. There's no timer." },
   { title: 'Claim Jumper', text: `At the end he grabs the most popular answer that fits all five. Not yours: +${formatGold(CLAIM_GOLD)}. Yours: he steals half your gold. Switching here is free.` },
 ]
 

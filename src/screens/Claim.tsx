@@ -4,7 +4,7 @@ import { AnswerBar } from '../ui/AnswerBar'
 import { Hud } from '../ui/Hud'
 import { FONT, drop, goldButton, label, ring, shadow } from '../ui/pixel'
 import { Track } from '../ui/Track'
-import { NOT_IN_POOL, readTyped, whyNot } from '../ui/typed'
+import { answerNoun, notInPool, readTyped, whyNot } from '../ui/typed'
 
 export interface ClaimProps {
   ctx: PuzzleContext
@@ -16,7 +16,7 @@ export interface ClaimProps {
 const card = { background: '#2e1410', boxShadow: shadow(ring(3, '#d0603a'), drop()) }
 
 /**
- * The Claim Jumper: not a sixth filter but the last phase on its own. No timer. Keep the claim or
+ * The Claim Jumper: not a sixth filter but the last phase on its own. Keep the claim or
  * switch for free to any answer that fits all five, then he takes the most-picked one.
  */
 export function Claim({ ctx, game, onStake, onFinish }: ClaimProps) {
@@ -35,7 +35,7 @@ export function Claim({ ctx, game, onStake, onFinish }: ClaimProps) {
   const submit = () => {
     const t = readTyped(ctx, value, FILTER_COUNT)
     if (t.kind === 'empty') return setNote({ text: `Nothing typed. Type an answer to switch to, or press Keep to stay with ${name(pick)}.`, error: true })
-    if (t.kind === 'unknown') return setNote({ text: NOT_IN_POOL, error: true })
+    if (t.kind === 'unknown') return setNote({ text: notInPool(ctx, value), error: true })
     if (t.kind === 'suggest') {
       setValue(t.answer.name)
       return setNote({ text: `Did you mean ${t.answer.name}? Switch to confirm.`, error: false })
@@ -67,7 +67,7 @@ export function Claim({ ctx, game, onStake, onFinish }: ClaimProps) {
           <p style={{ margin: 0, fontFamily: FONT.elite, fontSize: 14, lineHeight: 1.35, color: '#f3dfb4' }}>
             {done && strike?.type === 'claim'
               ? `He took ${name(strike.target)}, the pick of ${percent(pickShare(ctx, strike.target ?? ''))}% of panners. ${jumped ? `That was your claim: he stole half your gold.` : `Your ${name(strike.answerId)} is safe: +${formatGold(CLAIM_GOLD)} gold.`}`
-              : `He grabs the most popular answer that fits all five filters. If that's yours, he steals half your gold. If not, +${formatGold(CLAIM_GOLD)}. No timer.`}
+              : `He grabs the most popular answer that fits all five filters. If that's yours, he steals half your gold. If not, +${formatGold(CLAIM_GOLD)}.`}
           </p>
         </section>
       </div>
@@ -95,7 +95,7 @@ export function Claim({ ctx, game, onStake, onFinish }: ClaimProps) {
                 }}
                 onSubmit={submit}
                 submitLabel="Switch"
-                placeholder="Another answer…"
+                placeholder={`Another ${answerNoun(ctx.puzzle.prompt).bare}…`}
                 note={note}
               />
             </>
