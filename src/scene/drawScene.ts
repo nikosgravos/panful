@@ -16,7 +16,7 @@ export interface SceneOptions {
   variant: SceneVariant
   /** gold: still in (or struck gold). fool: knocked out. */
   outcome: SceneOutcome
-  /** Which Nugs to draw: golden, silver, copper or fool's gold. */
+  /** Which Nugs to draw: diamond, golden, silver, copper or fool's gold. */
   nugs: NugsVariant
   /** prefers-reduced-motion: no rocking pan, no coin rain, slower water. */
   reducedMotion: boolean
@@ -24,7 +24,21 @@ export interface SceneOptions {
   shift?: number
   /** Canvas pixels of width the design must leave free for that column. */
   reserve?: number
+  /**
+   * Filters revealed so far (0–5). The pan starts heaped with gravel and silt, with only Nugs' hat
+   * showing; each filter washes some of it out, so Nugs is fully uncovered by the Claim Jumper.
+   */
+  stage?: number
+  /** Changes on each reveal: the pan shakes for a moment, then settles. */
+  shakeKey?: number
 }
+
+/** How long the pan shakes after a reveal, in seconds. */
+const SHAKE_S = 1.5
+/** Pebbles left in the pan after 0–5 filters. */
+const PEBBLES_LEFT = [26, 20, 15, 10, 6, 3]
+/** How much of Nugs the silt covers after 0–5 filters (share of his height). */
+const SILT = [0.72, 0.58, 0.44, 0.3, 0.15, 0]
 
 type Pt = [number, number]
 type G = CanvasRenderingContext2D
@@ -44,6 +58,18 @@ const makeCanvas = (w: number, h: number) => { const c = document.createElement(
 const hash = (n: number) => { const s = Math.sin(n * 12.9898 + 78.233) * 43758.5453; return s - Math.floor(s) }
 const rng = (a: number) => () => { a |= 0; a = (a + 0x6D2B79F5) | 0; let q = Math.imul(a ^ (a >>> 15), 1 | a); q = (q + Math.imul(q ^ (q >>> 7), 61 | q)) ^ q; return ((q ^ (q >>> 14)) >>> 0) / 4294967296 }
 const smooth = (e0: number, e1: number, v: number) => { const k = Math.max(0, Math.min(1, (v - e0) / (e1 - e0))); return k * k * (3 - 2 * k) }
+
+/** The gravel in the pan (pan units): 26 pebbles at fixed spots, outer ones washed out first. */
+const GRAVEL: readonly [number, number, number][] = (() => {
+  const r = rng(4242), out: [number, number, number][] = []
+  while (out.length < 26) {
+    const a = r() * Math.PI * 2, d = 0.35 + r() * 0.6
+    const x = Math.cos(a) * 34 * d, y = Math.sin(a) * 11 * d - 1
+    if (Math.abs(x) < 10 && y < 4) continue // leave Nugs' spot clear
+    out.push([x, y, 1.8 + r() * 1.6])
+  }
+  return out.sort((p, q) => Math.hypot(q[0], q[1] * 3) - Math.hypot(p[0], p[1] * 3))
+})()
 /** '#rrggbb' + alpha → rgba() string. */
 const rgba = (hex: string, a: number) => `rgba(${parseInt(hex.slice(1, 3), 16)},${parseInt(hex.slice(3, 5), 16)},${parseInt(hex.slice(5, 7), 16)},${a})`
 
@@ -111,15 +137,35 @@ export function createSceneRenderer() {
   const grain = grainTile()
   let grainPattern: CanvasPattern | null = null
   const sprites = new Map<NugsVariant, HTMLCanvasElement>()
+  // The shake after each reveal, and the pebbles it washes out.
+  let lastKey: number | undefined
+  let shakeAt = -Infinity
+  let lastStage = 0
+  let washFrom = 0, washTo = 0, washAt = -Infinity
+  let silt = SILT[0], lastT = 0
 
-  function draw(cv: HTMLCanvasElement, { variant: v, outcome: out, nugs: look, reducedMotion, shift = 0, reserve = 0 }: SceneOptions) {
+  function draw(cv: HTMLCanvasElement, { variant: v, outcome: out, nugs: look, reducedMotion, shift = 0, reserve = 0, stage: stageIn = 0, shakeKey }: SceneOptions) {
     const W = cv.width, H = cv.height
     if (W < 4 || H < 4) return
     const ctx = cv.getContext('2d'); if (!ctx) return
     const g: G = ctx
     const t = (performance.now() - t0) / 1000
+    const dt = Math.min(0.1, Math.max(0, t - lastT)); lastT = t
     const tw = reducedMotion ? t * SLOW_WATER : t
     const calm = reducedMotion ? 0 : 1
+    const stage = Math.max(0, Math.min(5, Math.round(stageIn)))
+    if (shakeKey !== lastKey) {
+      if (v === 'shake') shakeAt = t
+      lastKey = shakeKey
+    }
+    if (stage !== lastStage) {
+      // Pebbles washed out by this filter fly over the rim during the shake.
+      washFrom = PEBBLES_LEFT[lastStage]; washTo = PEBBLES_LEFT[stage]; washAt = t
+      if (stage < lastStage || reducedMotion) washAt = -Infinity
+      lastStage = stage
+    }
+    // The silt settles toward this stage's level (at once with reduced motion).
+    silt = reducedMotion ? SILT[stage] : silt + (SILT[stage] - silt) * Math.min(1, dt * 2.2)
 
     // Centred, or `shift` left of centre beside a UI column, leaving `reserve` of width for it.
     const u = Math.min(Math.max(4, W - reserve) / 130, H / 281)
@@ -510,18 +556,22 @@ export function createSceneRenderer() {
     // The pan floats in the river. Shaking = the pan rocks, water sloshes, ripples spread,
     // and drops and stones fly. All of it eased with sines, so it reads as one motion.
     const cx = X(65), cy = Y(166)
-    const shaking = v === 'shake' && out !== 'fool' && !reducedMotion
+    // The shake: strong at a reveal, easing to stillness over SHAKE_S seconds (sh: 1 → 0).
+    const sinceShake = (t - shakeAt) / SHAKE_S
+    const sh = v === 'shake' && out !== 'fool' && !reducedMotion && sinceShake < 1 ? Math.pow(1 - Math.max(0, sinceShake), 2) : 0
+    const shaking = sh > 0.02
     const sw = t * 8
-    const tilt = shaking ? Math.sin(sw) * 0.08 : reducedMotion ? 0 : Math.sin(t * 1.3) * 0.015
-    const pcx = cx + (shaking ? Math.sin(sw) * 2 * u : 0)
-    const pcy = cy - (shaking ? (1 - Math.cos(sw * 2)) * u : reducedMotion ? 0 : Math.sin(t * 1.6) * 0.8 * u)
-    const slosh = shaking ? -Math.sin(sw - 0.8) * 7 * u : Math.sin(tw * 1.1) * u
+    const idle = reducedMotion ? 0 : 1
+    const tilt = sh * Math.sin(sw) * 0.08 + (1 - sh) * idle * Math.sin(t * 1.3) * 0.015
+    const pcx = cx + sh * Math.sin(sw) * 2 * u
+    const pcy = cy - (sh * (1 - Math.cos(sw * 2)) * u + (1 - sh) * idle * Math.sin(t * 1.6) * 0.8 * u)
+    const slosh = -sh * Math.sin(sw - 0.8) * 7 * u + (1 - sh) * Math.sin(tw * 1.1) * u
     const cs = Math.cos(tilt), sn = Math.sin(tilt)
     const rp = (dx: number, dy: number): Pt => [pcx + dx * cs - dy * sn, pcy + dx * sn + dy * cs]
 
     // Ripples spreading from the pan (faster while shaking), fading out.
     for (let k = 0; k < 3; k++) {
-      const ph = ((shaking ? tw * 0.7 : tw * 0.3) + k / 3) % 1, rx = (50 + ph * 36) * u, a = (1 - ph) * smooth(0, 0.12, ph) * 0.8
+      const ph = (tw * 0.4 + k / 3) % 1, rx = (50 + ph * 36) * u, a = (1 - ph) * smooth(0, 0.12, ph) * (0.55 + 0.45 * sh)
       g.setLineDash([3 * u, 2 * u]); g.lineDashOffset = k * 2 * u
       ellipse(g, cx, cy + 8 * u, rx, rx * 0.36); g.strokeStyle = rgba(ph < 0.5 ? '#9ff0e2' : '#5fd0c4', a); g.lineWidth = 0.45 * u; g.stroke()
     }
@@ -560,19 +610,40 @@ export function createSceneRenderer() {
       ellipse(g, x + 0.2 * s, y + s * 0.55, s * 1.2, s * 0.35); g.fillStyle = 'rgba(20,30,34,0.25)'; g.fill()
       blob(g, pts); g.fillStyle = rad(g, x - s * 0.45, y - s * 0.4, s * 1.6, [[0, '#cfc4ae'], [0.45, '#9a8e78'], [1, '#5e554a']]); g.fill(); g.strokeStyle = '#2a2420'; g.lineWidth = lw * 0.7; g.stroke()
     }
-    const jig = (k: number) => (shaking ? Math.sin(sw * 1.3 + k) * 1.2 * u : 0)
-    const gravel = v === 'pan' ? [[-26, -4, 3, 1], [-15, 5, 3.4, 2], [16, -6, 3, 3], [24, 3, 3, 4], [31, -3, 2.4, 5], [-32, 2, 2.4, 6], [10, 6, 2.5, 7], [-22, -8, 2, 8], [27, -9, 2, 9]] : [[-26, -2, 3, 1], [24, 2, 3, 4], [-16, 5, 2.5, 2], [30, -5, 2.5, 5]]
-    for (const p of gravel) { const [gx, gy] = rp(p[0] * u + jig(p[3]), p[1] * u - Math.abs(jig(p[3] + 2))); pebble(gx, gy, p[2] * u, p[3] * 17) }
+    const jig = (k: number) => sh * Math.sin(sw * 1.3 + k) * 1.2 * u
+    // The pebbles still in the pan after this many filters (the title and result screens show none
+    // of the heap: the result is a clean pan).
+    const kept = v === 'result' ? 0 : PEBBLES_LEFT[stage]
+    for (let i = 0; i < kept; i++) {
+      const p = GRAVEL[GRAVEL.length - kept + i]
+      const [gx, gy] = rp(p[0] * u + jig(i), p[1] * u - Math.abs(jig(i + 2)))
+      pebble(gx, gy, p[2] * u, i * 17 + 5)
+    }
+    // Pebbles this filter washed out: tossed over the rim into the river during the shake.
+    const wash = (t - washAt) / 1.3
+    if (wash >= 0 && wash < 1 && washFrom > washTo) {
+      for (let i = washTo; i < washFrom; i++) {
+        const p = GRAVEL[GRAVEL.length - washFrom + (i - washTo)]
+        const dir = p[0] >= 0 ? 1 : -1, ph = Math.min(1, wash * (1.1 + hash(i) * 0.5))
+        const [sx, sy] = rp(p[0] * u, p[1] * u)
+        const x = sx + dir * ph * (22 + hash(i + 3) * 16) * u
+        const y = sy - (Math.sin(ph * Math.PI) * (14 + hash(i + 7) * 10) - ph * ph * 16) * u
+        g.globalAlpha = 1 - smooth(0.75, 1, ph)
+        pebble(x, y, p[2] * u * (1 - ph * 0.2), i * 17 + 5)
+        g.globalAlpha = 1
+      }
+    }
 
     if (shaking) {
+      g.globalAlpha = Math.min(1, sh * 1.4)
       for (let k = 0; k < 8; k++) {
         const ph = (t * 0.8 + k / 8) % 1, dir = k % 2 ? 1 : -1
         const x = cx + dir * (30 + ph * 42) * u, y = cy - (4 + Math.sin(ph * Math.PI) * 36 - ph * ph * 22) * u
-        if (k % 3 === 0) pebble(x, y, (1.8 + (k % 2) * 0.8) * u, k * 17 + 3)
-        else { const r = 0.9 * u * (1 - ph * 0.4); ellipse(g, x, y, r, r * 1.2); g.fillStyle = rad(g, x - r * 0.3, y - r * 0.3, r * 1.3, [[0, '#ffffff'], [0.4, '#dffff6'], [1, 'rgba(127,227,214,0.6)']]); g.fill() }
+        const r = 0.9 * u * (1 - ph * 0.4); ellipse(g, x, y, r, r * 1.2); g.fillStyle = rad(g, x - r * 0.3, y - r * 0.3, r * 1.3, [[0, '#ffffff'], [0.4, '#dffff6'], [1, 'rgba(127,227,214,0.6)']]); g.fill()
       }
+      g.globalAlpha = 1
       for (const side of [-1, 1]) {
-        const lift = Math.max(0, Math.sin(sw) * side)
+        const lift = Math.max(0, Math.sin(sw) * side) * sh
         if (lift < 0.25) continue
         const [rx, ry] = rp(side * 44 * u, 0)
         for (let i = 0; i < 6; i++) {
@@ -589,10 +660,22 @@ export function createSceneRenderer() {
     drawGrain()
     if (v === 'result' && out === 'gold') {
       const hop = calm * Math.pow(Math.abs(Math.sin(t * 2.6)), 1.5) * 5 * u
-      const aura = look === 'silver' ? '#f4f8fb' : look === 'copper' ? '#ffc8a0' : '#ffe9a0'
+      const aura = look === 'diamond' ? '#d6f6ff' : look === 'silver' ? '#f4f8fb' : look === 'copper' ? '#ffc8a0' : '#ffe9a0'
       glow(g, nbx, nby - 8 * k - hop, 18 * k, aura, 0.75)
       drawNugs(nbx, nby - hop, k, calm * Math.sin(t * 2.6) * 0.05, calm * Math.sin(t * 5.2) * 0.03)
       for (let i = 0; i < 6; i++) { const a = t * 1.2 + i / 6 * Math.PI * 2; sparkle(g, nbx + Math.cos(a) * 12 * k, nby - 8 * k - hop + Math.sin(a) * 8 * k, ((t * 1.3 + i * 0.37) % 1.2) / 1.2, 2.6 * u) }
+      if (!reducedMotion && look === 'diamond') {
+        // A perfect pan: a slow rain of glittering gems.
+        const n = Math.round(30 * W / (130 * u))
+        for (let i = 0; i < n; i++) {
+          const x = hash(i + 1) * (W - 4 * u), spd = (20 + hash(i + 5) * 22) * u
+          const y = ((t * spd + hash(i + 9) * H) % (H + 10 * u)) - 5 * u
+          const spin = Math.cos(t * 4 + i), w = Math.max(0.2, Math.abs(spin)) * 1.5 * u, h = 2 * u
+          g.beginPath(); g.moveTo(x, y - h); g.lineTo(x + w, y - h * 0.25); g.lineTo(x, y + h); g.lineTo(x - w, y - h * 0.25); g.closePath()
+          g.fillStyle = lin(g, x - w, y - h, x + w, y + h, ['#ffffff', '#bff0ff', '#4aa8d8']); g.fill(); g.strokeStyle = 'rgba(30,70,100,0.7)'; g.lineWidth = 0.3 * u; g.stroke()
+          if (spin > 0.7) sparkle(g, x, y - 0.5 * u, ((t * 2 + i * 0.3) % 1), 2 * u)
+        }
+      }
       if (!reducedMotion && look === 'golden') {
         const n = Math.round(26 * W / (130 * u))
         for (let i = 0; i < n; i++) {
@@ -613,7 +696,37 @@ export function createSceneRenderer() {
       for (let i = 0; i < 6; i++) { const ph = (t * 1.6 + i / 6) % 1, x = ccx - 6 * u + i * 2.4 * u, y = ccy + (3 + ph * 9) * u; g.globalAlpha = 1 - ph; g.beginPath(); g.moveTo(x, y); g.lineTo(x - 0.4 * u, y + 1.4 * u); g.stroke() }
       g.globalAlpha = 1
     } else {
-      drawNugs(nbx, nby - (shaking ? Math.abs(Math.sin(sw)) * 1.2 * u : 0), k, shaking ? tilt * 1.6 + Math.sin(sw * 0.5) * 0.04 : calm * Math.sin(t * 1.4) * 0.04, shaking ? Math.sin(sw * 2) * 0.03 : calm * Math.sin(t * 2.8) * 0.02)
+      drawNugs(nbx, nby - sh * Math.abs(Math.sin(sw)) * 1.2 * u, k, sh * (tilt * 1.6 + Math.sin(sw * 0.5) * 0.04) + (1 - sh) * calm * Math.sin(t * 1.4) * 0.04, sh * Math.sin(sw * 2) * 0.03 + (1 - sh) * calm * Math.sin(t * 2.8) * 0.02)
+      // Once the pan settles, the uncovered gold catches the light: more glints the more is showing.
+      if (!shaking && v !== 'result' && stage > 0) {
+        for (let i = 0; i < stage; i++) {
+          const ph = ((t * 0.5 + i * 0.37) % 1.6) / 1.6
+          sparkle(g, nbx + (hash(i + 31) - 0.5) * 12 * k, nby - (2 + hash(i + 41) * 12) * k, ph, 1.8 * u)
+        }
+      }
+    }
+
+    // The silt heaped over Nugs: wet sand and grit that every filter washes lower.
+    if (v !== 'result' && silt > 0.01) {
+      g.save(); g.translate(pcx, pcy); g.rotate(tilt)
+      ellipse(g, 0, -1.2 * u, 40 * u, 15.5 * u); g.clip()
+      const base = 2 * u + 1.5 * u, top = 2 * u - silt * 16 * k + sh * Math.sin(sw * 2) * 0.8 * u, half = 13 * k
+      const ridge = (x: number) => top + (Math.abs(x) / half) ** 2 * (base - top) * 0.9 + Math.sin(x / u * 0.9 + 1.7) * 0.5 * u
+      g.beginPath(); g.moveTo(-half * 1.25, base + 6 * u)
+      for (let x = -half * 1.25; x <= half * 1.25; x += half / 10) g.lineTo(x, Math.min(base + 1.5 * u, ridge(x)))
+      g.lineTo(half * 1.25, base + 6 * u); g.closePath()
+      g.fillStyle = lin(g, 0, top, 0, base + 6 * u, ['#a8946a', '#8a7650', '#6e5c3c', '#5a4a30']); g.fill()
+      g.strokeStyle = 'rgba(40,28,14,0.55)'; g.lineWidth = lw * 0.6; g.stroke()
+      // Wet sheen along the crest, grit and a few flecks of gold in the sand.
+      g.beginPath(); for (let x = -half; x <= half; x += half / 10) g[x === -half ? 'moveTo' : 'lineTo'](x, ridge(x) + 0.6 * u)
+      g.strokeStyle = 'rgba(255,240,200,0.35)'; g.lineWidth = 0.4 * u; g.stroke()
+      for (let i = 0; i < 26; i++) {
+        const x = (hash(i + 101) - 0.5) * 2 * half, y = ridge(x) + (1 + hash(i + 131) * (base - ridge(x) + 4 * u - u))
+        if (y > base + 5 * u) continue
+        const gold = i % 7 === 0
+        ellipse(g, x, y, (gold ? 0.55 : 0.4) * u, (gold ? 0.4 : 0.3) * u); g.fillStyle = gold ? '#ffd34d' : i % 2 ? '#4a3c26' : '#c8b48a'; g.fill()
+      }
+      g.restore()
     }
   }
 

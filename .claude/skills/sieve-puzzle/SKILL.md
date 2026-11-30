@@ -11,11 +11,11 @@ The user gives a theme or niche ("TV shows", "Broadway musicals", "Roman emperor
 ## How the game uses a puzzle
 
 - **Prompt**: one open question ("Name a TV show"). The player types one answer before seeing any filter.
-- **Five filters**: revealed one at a time. Each tests one fact about the answer and **splits the answers in two**. Before each, the player sees **both halves** (the filter's `sides`, e.g. "Ran 3 seasons or fewer" or "Ran more than 3 seasons"), but not which half stays in the pan. They **keep** their answer or **switch** to one that fits every filter so far, for the same pay.
+- **Five filters**: revealed one at a time. Each tests one fact about the answer and **splits the answers in two**. Before each, the player sees **both halves** (the filter's `sides`, e.g. "Ran 3 seasons or fewer" or "Ran more than 3 seasons"), but not which half stays in the pan. They **keep** their answer or **re-pan** with one that fits every filter so far, for the same pay.
 - **Rescue**: after a miss the player can name an answer from the half that stayed in (one that fits every filter so far) for half pay, or leave with their gold. A rescue that doesn't fit ends the pan.
-- **Claim Jumper**: after filter 5 the player challenges him (keeping or switching their claim for free) or walks away with their gold. He takes the **most-picked answer that fits all five**. Everyone else who challenges with an answer that fits all five strikes gold.
+- **Claim Jumper**: after filter 5 the player challenges him (keeping or re-panning their claim for free) or walks away with their gold. He takes the **most-picked answer that fits all five**. Everyone else who challenges with an answer that fits all five strikes gold.
 - Filters pay 100, 200, 300, 400 and 500. Dodging the Claim Jumper pays +1,000; getting jumped costs half your gold.
-- **Pay clock**: every answer (first, keep or switch, rescue) pays in full for 10 seconds, then slides to half pay at one minute. It never ends the pan, and the Claim Jumper has no clock. So a fair puzzle is one a knowledgeable player can reason through in well under a minute per step: the sides must be quick to read and the deciding facts recallable, not researchable.
+- **Pay clock**: every answer (first, keep or re-pan, rescue) pays in full within 20 seconds, half after that. It never ends the pan, and the Claim Jumper has no clock. So a fair puzzle is one a knowledgeable player can reason through in under 20 seconds per step: the sides must be quick to read and the deciding facts recallable, not researchable.
 
 So a puzzle is: a pool of tagged answers, a difficulty, five tag tests, two sides per filter, and a mock pick distribution (how often players type each answer).
 

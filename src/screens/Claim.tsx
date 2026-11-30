@@ -18,7 +18,7 @@ const card = { background: '#2e1410', boxShadow: shadow(ring(3, '#d0603a'), drop
 
 /**
  * The Claim Jumper: not a sixth filter but the last phase on its own. Challenge him (keep the
- * claim, or switch for free to any answer that fits all five; he then takes the most-picked one),
+ * claim, or re-pan for free to any answer that fits all five; he then takes the most-picked one),
  * or walk away with the gold so far.
  */
 export function Claim({ ctx, game, onStake, onWalk, onFinish }: ClaimProps) {
@@ -38,16 +38,16 @@ export function Claim({ ctx, game, onStake, onWalk, onFinish }: ClaimProps) {
 
   const submit = () => {
     const t = readTyped(ctx, value, FILTER_COUNT)
-    if (t.kind === 'empty') return setNote({ text: `Nothing typed. Type another ${noun.bare} to switch to, or challenge with ${name(pick)}.`, error: true })
+    if (t.kind === 'empty') return setNote({ text: `Nothing typed. Type another ${noun.bare} to re-pan with, or challenge with ${name(pick)}.`, error: true })
     if (t.kind === 'unknown') return setNote({ text: notInPool(ctx, value), error: true })
     if (t.kind === 'suggest') {
       setValue(t.answer.name)
-      return setNote({ text: `Did you mean ${t.answer.name}? Switch to confirm.`, error: false })
+      return setNote({ text: `Did you mean ${t.answer.name}? Press Re-pan to confirm.`, error: false })
     }
     if (!checkClaim(game, ctx, t.answer.id).ok) return setNote({ text: whyNot(ctx, t.answer, FILTER_COUNT), error: true })
     setPick(t.answer.id)
     setValue('')
-    setNote({ text: t.answer.id === game.answerId ? `Back to ${t.answer.name}.` : `Switched to ${t.answer.name}. Challenge with it when you're ready.`, error: false })
+    setNote({ text: t.answer.id === game.answerId ? `Back to ${t.answer.name}.` : `Re-panned with ${t.answer.name}. Challenge with it when you're ready.`, error: false })
   }
 
   return (
@@ -117,8 +117,8 @@ export function Claim({ ctx, game, onStake, onWalk, onFinish }: ClaimProps) {
                   setNote(null)
                 }}
                 onSubmit={submit}
-                submitLabel="Switch"
-                placeholder={`Or switch first (free)…`}
+                submitLabel="Re-pan"
+                placeholder={`Or re-pan first (free)…`}
                 note={note}
               />
               <button type="button" onClick={onWalk} style={{ ...darkButton, height: 40, fontSize: 13 }}>

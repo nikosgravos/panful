@@ -11,9 +11,9 @@ import type { Answer, Filter, GameEnd, GameEvent, GameState } from './types'
 //
 // Every filter's cutoff is shown before it's revealed, as two halves (see Filter.sides); the
 // player just doesn't know which half stays in. Scoring: deeper filters pay more, whether you
-// kept your answer or switched it (switching is free). A miss can be rescued with an answer from
+// kept your answer or re-panned it (re-panning is free). A miss can be rescued with an answer from
 // the half that stayed in, for half that filter's pay. Every answer is on a pay clock (PACE): full
-// pay for the first seconds, sliding to half after a minute, never ending the pan. Dodging the
+// pay when made within 20 seconds, half after that, never ending the pan. Dodging the
 // Claim Jumper (no clock) pays a big bonus; getting jumped costs half your gold; walking away keeps
 // what you have.
 
@@ -33,18 +33,15 @@ export function filterPay(k: number, rescued = false): number {
 }
 
 /**
- * The pay clock. Every answer (the first one, each keep-or-switch, each rescue) pays in full for
- * the first `graceMs`, then slides steadily down to `floor` of its pay at `floorMs`, and stays
- * there: taking your time never ends the pan, it only earns less. The Claim Jumper has no clock.
+ * The pay clock, one simple rule: an answer (the first one, each keep or re-pan, each rescue) made
+ * within `fullMs` earns full pay; a slower one earns `late` of it. Taking your time never ends the
+ * pan. The Claim Jumper has no clock.
  */
-export const PACE = { graceMs: 10_000, floorMs: 60_000, floor: 0.5 } as const
+export const PACE = { fullMs: 20_000, late: 0.5 } as const
 
-/** The share of pay an answer earns after `elapsedMs` of thinking: 1 down to PACE.floor. */
+/** The share of pay an answer earns after `elapsedMs` of thinking: 1, or PACE.late once slow. */
 export function paceFactor(elapsedMs: number): number {
-  const { graceMs, floorMs, floor } = PACE
-  if (!(elapsedMs > graceMs)) return 1
-  if (elapsedMs >= floorMs) return floor
-  return 1 - ((1 - floor) * (elapsedMs - graceMs)) / (floorMs - graceMs)
+  return elapsedMs > PACE.fullMs ? PACE.late : 1
 }
 
 /** `base` gold after `elapsedMs` on the pay clock, rounded to the nearest 5. */
@@ -63,21 +60,26 @@ export class GameRuleError extends Error {
   }
 }
 
-/** Result tiers, from total gold. */
-export type Tier = 'golden' | 'silver' | 'copper' | 'fool'
+/** Result tiers, from total gold: Fool's Gold, Copper, Silver, Golden, and Diamond for a perfect pan. */
+export type Tier = 'diamond' | 'golden' | 'silver' | 'copper' | 'fool'
 
 export const TIER_NAME: Record<Tier, string> = {
+  diamond: 'Diamond Pan',
   golden: 'Golden Pan',
   silver: 'Silver Pan',
   copper: 'Copper Pan',
   fool: "Fool's Gold",
 }
 
-/** The least gold for each tier, best first. */
+/**
+ * The least gold for each tier, best first. Diamond is a perfect pan: every filter at full pay and
+ * the Claim Jumper dodged. Golden is within reach of any pan that dodges him.
+ */
 export const TIER_GOLD: readonly { tier: Exclude<Tier, 'fool'>; min: number }[] = [
-  { tier: 'golden', min: 2200 },
-  { tier: 'silver', min: 1600 },
-  { tier: 'copper', min: 600 },
+  { tier: 'diamond', min: MAX_GOLD },
+  { tier: 'golden', min: 1800 },
+  { tier: 'silver', min: 1000 },
+  { tier: 'copper', min: 400 },
 ]
 
 export function tierForGold(gold: number): Tier {

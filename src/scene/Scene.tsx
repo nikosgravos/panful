@@ -15,10 +15,14 @@ export interface SceneProps {
   nugs?: NugsVariant
   /** Wide screens: draw the pan `shift` CSS px left of centre, leaving `reserve` px for the UI column. */
   layout?: { shift: number; reserve: number }
+  /** Filters revealed so far (0–5): how much of the gravel and silt is washed out. */
+  stage?: number
+  /** Changes on each reveal: the pan shakes for a moment, then settles. */
+  shakeKey?: number
 }
 
 /** The animated scene. Fills its parent at any size. */
-export function Scene({ variant = 'title', outcome = 'gold', nugs = 'golden', layout }: SceneProps) {
+export function Scene({ variant = 'title', outcome = 'gold', nugs = 'golden', layout, stage = 0, shakeKey }: SceneProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const rendererRef = useRef<SceneRenderer | null>(null)
   const reducedMotion = useReducedMotion()
@@ -53,14 +57,14 @@ export function Scene({ variant = 'title', outcome = 'gold', nugs = 'golden', la
       if (now - last < interval - 2) return
       last = now
       try {
-        renderer.draw(cv, { variant, outcome, nugs, reducedMotion, ...(layout && { shift: layout.shift * (cv.width / Math.max(1, cv.clientWidth)), reserve: layout.reserve * (cv.width / Math.max(1, cv.clientWidth)) }) })
+        renderer.draw(cv, { variant, outcome, nugs, reducedMotion, stage, shakeKey, ...(layout && { shift: layout.shift * (cv.width / Math.max(1, cv.clientWidth)), reserve: layout.reserve * (cv.width / Math.max(1, cv.clientWidth)) }) })
       } catch (e) {
         if (import.meta.env.DEV) console.error(e)
       }
     }
     raf = requestAnimationFrame(frame)
     return () => cancelAnimationFrame(raf)
-  }, [variant, outcome, nugs, reducedMotion, layout])
+  }, [variant, outcome, nugs, reducedMotion, layout, stage, shakeKey])
 
   return (
     <div role="img" aria-label={sceneLabel(variant)} style={{ position: 'absolute', inset: 0, overflow: 'hidden', background: '#0d5460' }}>

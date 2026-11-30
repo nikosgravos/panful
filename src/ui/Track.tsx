@@ -1,5 +1,6 @@
 import { Fragment } from 'react'
 import { FILTER_COUNT, formatGold, sideOrder, type GameState, type Puzzle, type PuzzleContext } from '../engine'
+import { PayChip } from './AnswerBar'
 import { FONT, label, parchment } from './pixel'
 
 /**
@@ -7,7 +8,7 @@ import { FONT, label, parchment } from './pixel'
  * One half stays in the pan; the shake reveals which. The order is mixed per puzzle (see
  * sideOrder), so the first half isn't always the one that stays.
  */
-export function NextFilter({ puzzle, index, pay, caption = false }: { puzzle: Puzzle; index: number; pay?: number; caption?: boolean }) {
+export function NextFilter({ puzzle, index, pay, caption = false }: { puzzle: Puzzle; index: number; pay?: { base: number; elapsed: number }; caption?: boolean }) {
   const filter = puzzle.filters[index]
   const [first, second] = sideOrder(puzzle, index).map((s) => filter.sides[s])
   return (
@@ -16,11 +17,11 @@ export function NextFilter({ puzzle, index, pay, caption = false }: { puzzle: Pu
         <span style={label('#7a4c22', 11)}>
           Filter {index + 1}/{FILTER_COUNT} · {filter.label}
         </span>
-        {pay !== undefined && <span className="pay-chip">+{formatGold(pay)}</span>}
+        {pay && <PayChip base={pay.base} elapsed={pay.elapsed} />}
       </span>
       <span className="sides-row" aria-hidden>
         <span className="side">{first}</span>
-        <span className="vs">vs</span>
+        <span className="vs">or</span>
         <span className="side">{second}</span>
       </span>
       {caption && <span className="sides-caption">One half stays in the pan. Which?</span>}
@@ -36,7 +37,7 @@ export function RevealedSides({ puzzle, index }: { puzzle: Puzzle; index: number
     <span className="sides-row revealed" aria-label={`Stayed in: ${filter.sides.pass}. Knocked out: ${filter.sides.fail}.`}>
       {order.map((s, i) => (
         <Fragment key={s}>
-          {i === 1 && <span className="vs">vs</span>}
+          {i === 1 && <span className="vs">or</span>}
           <span className={`side ${s === 'pass' ? 'won' : 'lost'}`}>
             <span aria-hidden className="side-mark">
               {s === 'pass' ? '✓' : '✗'}
@@ -70,7 +71,7 @@ export function Track({ ctx, game, open = false, placement }: { ctx: PuzzleConte
             return (
               <li key={i} style={{ ...row, ...label('#1d7f78', 11) }}>
                 <span style={{ flex: 1 }}>
-                  Switched · {name(e.from)} → {name(e.to)}
+                  Re-panned · {name(e.from)} → {name(e.to)}
                 </span>
               </li>
             )

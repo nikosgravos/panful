@@ -34,7 +34,7 @@ export const NUGS_PALETTE: Readonly<Record<string, string>> = {
 }
 
 /** One Nugs per finish. Same layout as the golden sprite; colors and a few pixels change. */
-export type NugsVariant = 'golden' | 'silver' | 'copper' | 'fool'
+export type NugsVariant = 'diamond' | 'golden' | 'silver' | 'copper' | 'fool'
 
 export interface NugsLook {
   sprite: readonly string[]
@@ -45,6 +45,11 @@ export interface NugsLook {
 const withRows = (rows: Record<number, string>): readonly string[] => NUGS_SPRITE.map((r, i) => rows[i] ?? r)
 
 export const NUGS: Readonly<Record<NugsVariant, NugsLook>> = {
+  // Diamond Pan (a perfect pan): ice-blue facets, a white hat band, sparkles on the brow and cheek.
+  diamond: {
+    sprite: withRows({ 8: '.OSLDDDDDDDDDDO.', 11: 'OMMKKMMMMMMKKDSO' }),
+    palette: { ...NUGS_PALETTE, h: '#e8f6ff', H: '#9fc4d8', B: '#ffffff', L: '#ffffff', M: '#9fe8ff', D: '#4aa8d8', K: '#2a5a78', S: '#ffffff' },
+  },
   // Golden Pan: exactly the favicon.
   golden: { sprite: NUGS_SPRITE, palette: NUGS_PALETTE },
   // Silver Pan: polished silver, a grey hat and mustache, a bright glint on the brow.

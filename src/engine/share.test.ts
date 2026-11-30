@@ -15,7 +15,7 @@ const lines = (s: GameState) => shareText(s, ctx).split('\n')
 describe('share text', () => {
   it('formats a perfect pan', () => {
     const s = stakeClaim(reveal(commit('giraffe'), 5), ctx, 'giraffe')
-    expect(shareText(s, ctx)).toBe(['SIEVE #7 · Name an animal', '🪙🪙🪙🪙🪙 💰', '2,500 gold · GOLDEN PAN', '9 → 2 · 15% struck gold'].join('\n'))
+    expect(shareText(s, ctx)).toBe(['SIEVE #7 · Name an animal', '🪙🪙🪙🪙🪙 💰', '2,500 gold · DIAMOND PAN', '9 → 2 · 15% struck gold'].join('\n'))
   })
 
   it('shows switches and rescues where they happened', () => {
@@ -40,7 +40,7 @@ describe('share text', () => {
 
   it('marks walking away from the Claim Jumper with a camp', () => {
     const s = walkAway(reveal(commit('elephant'), 5), ctx)
-    expect(lines(s).slice(1, 3)).toEqual(['🪙🪙🪙🪙🪙 🏕️', '1,500 gold · COPPER PAN'])
+    expect(lines(s).slice(1, 3)).toEqual(['🪙🪙🪙🪙🪙 🏕️', '1,500 gold · SILVER PAN'])
   })
 
   it('formats gold with thousands separators', () => {

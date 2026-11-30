@@ -119,14 +119,18 @@ export default function App() {
   }, [puzzle, ctx])
 
   const sum = ctx ? summarize(game, ctx) : null
-  const nugs = sum ? (sum.tier ?? sum.onTrackFor) : 'golden'
+  // During play Nugs is gold at best; the diamond look is the reward on the result screen.
+  const reached = sum ? (sum.tier ?? sum.onTrackFor) : 'golden'
+  const nugs = reached === 'diamond' && screen !== 'result' ? 'golden' : reached
+  // How much of the pan's gravel is washed out: one step per filter revealed.
+  const stage = screen === 'claim' || screen === 'result' ? 5 : screen === 'shake' ? game.revealed : 0
   const at = game.log.length
   const isToday = puzzle.id === todaysPuzzle(now).id
 
   return (
     <div className="layout">
       <div className="layout-scene">
-        <Scene variant={SCENE_FOR[screen]} outcome={nugs === 'fool' ? 'fool' : 'gold'} nugs={nugs} layout={wide ? WIDE_LAYOUT : undefined} />
+        <Scene variant={SCENE_FOR[screen]} outcome={nugs === 'fool' ? 'fool' : 'gold'} nugs={nugs} layout={wide ? WIDE_LAYOUT : undefined} stage={stage} shakeKey={screen === 'shake' ? game.revealed : undefined} />
       </div>
       <div className="layout-ui" key={screen}>
         {screen === 'title' && (

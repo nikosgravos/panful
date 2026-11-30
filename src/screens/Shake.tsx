@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
-import { TIER_NAME, checkRepan, filterPay, formatGold, nextPay, pacedPay, poolFunnel, receiptFor, summarize, type GameState, type PuzzleContext } from '../engine'
-import { AnswerBar, PayClock } from '../ui/AnswerBar'
+import { TIER_NAME, checkRepan, filterPay, formatGold, nextPay, poolFunnel, receiptFor, summarize, type GameState, type PuzzleContext } from '../engine'
+import { AnswerBar, PayChip } from '../ui/AnswerBar'
 import { useStopwatch } from '../ui/hooks'
 import { Hud } from '../ui/Hud'
 import { FONT, buttonReset, darkButton, goldButton, label, parchment, walnut } from '../ui/pixel'
@@ -135,13 +135,12 @@ function BustedLine({ ctx, game }: { ctx: PuzzleContext; game: GameState }) {
   return <>{to ? `Your rescue missed: ${whyNot(ctx, to, e.filterIndex + 1)}` : 'You left the pan.'}</>
 }
 
-/** Before a filter: its two sides are on screen; keep the answer or switch it, for the same pay. */
+/** Before a filter: its two sides are on screen; keep the answer or re-pan with another, for the same pay. */
 function NextMove({ ctx, game, name, onHold, onRepan }: { ctx: PuzzleContext; game: GameState; name: string; onHold: (elapsedMs: number) => void; onRepan: (answerId: string, elapsedMs: number) => void }) {
   const [value, setValue] = useState('')
   const [note, setNote] = useState<Note>(null)
   const clock = useStopwatch()
   const n = game.revealed
-  const pay = pacedPay(nextPay(game), clock.elapsed)
   const noun = answerNoun(ctx.puzzle.prompt)
 
   const submit = () => {
@@ -151,7 +150,7 @@ function NextMove({ ctx, game, name, onHold, onRepan }: { ctx: PuzzleContext; ga
     if (t.kind === 'unknown') return setNote({ text: notInPool(ctx, value, n), error: true })
     if (t.kind === 'suggest') {
       setValue(t.answer.name)
-      return setNote({ text: `Did you mean ${t.answer.name}? Press Switch to confirm.`, error: false })
+      return setNote({ text: `Did you mean ${t.answer.name}? Press Re-pan to confirm.`, error: false })
     }
     const check = checkRepan(game, ctx, t.answer.id)
     if (check.ok) return onRepan(t.answer.id, clock.read())
@@ -161,8 +160,7 @@ function NextMove({ ctx, game, name, onHold, onRepan }: { ctx: PuzzleContext; ga
 
   return (
     <>
-      <NextFilter puzzle={ctx.puzzle} index={n} pay={pay} />
-      <PayClock elapsed={clock.elapsed} />
+      <NextFilter puzzle={ctx.puzzle} index={n} pay={{ base: nextPay(game), elapsed: clock.elapsed }} />
       <button type="button" onClick={() => onHold(clock.read())} style={{ ...goldButton, height: 48, gap: 4 }}>
         Keep {name}
         <span className="kbd" aria-hidden>
@@ -176,8 +174,8 @@ function NextMove({ ctx, game, name, onHold, onRepan }: { ctx: PuzzleContext; ga
           setNote(null)
         }}
         onSubmit={submit}
-        submitLabel="Switch"
-        placeholder={`Or switch to another ${noun.bare}…`}
+        submitLabel="Re-pan"
+        placeholder={`Another ${noun.bare}…`}
         note={note}
       />
     </>
@@ -207,11 +205,13 @@ function Salvage({ ctx, game, onSalvage, onGiveUp }: { ctx: PuzzleContext; game:
 
   return (
     <>
-      <span style={label('#ffb3a6', 12)}>Missed · rescue it or leave</span>
+      <span style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}>
+        <span style={label('#ffb3a6', 12)}>Missed · rescue it or leave</span>
+        <PayChip base={filterPay(n - 1, true)} elapsed={clock.elapsed} />
+      </span>
       <p style={{ margin: 0, fontFamily: FONT.elite, fontSize: 15, lineHeight: 1.35, color: '#fbe8c0' }}>
         Stayed in: <b style={{ color: '#ffd34d', fontWeight: 400 }}>{kept}</b>. Name another {noun.bare} from it. A wrong one ends the pan.
       </p>
-      <PayClock elapsed={clock.elapsed} />
       <AnswerBar
         value={value}
         onChange={(v) => {
@@ -219,7 +219,7 @@ function Salvage({ ctx, game, onSalvage, onGiveUp }: { ctx: PuzzleContext; game:
           setNote(null)
         }}
         onSubmit={submit}
-        submitLabel={`Rescue · +${formatGold(pacedPay(filterPay(n - 1, true), clock.elapsed))}`}
+        submitLabel="Rescue"
         placeholder={`Another ${noun.bare}…`}
         note={note}
       />

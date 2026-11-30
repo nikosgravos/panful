@@ -1,7 +1,7 @@
 import { type FormEvent } from 'react'
-import { PACE, paceFactor } from '../engine'
+import { PACE, formatGold, paceFactor } from '../engine'
 import { FINE_POINTER } from './hooks'
-import { FONT, buttonReset, inset, key, label, ring, srOnly } from './pixel'
+import { FONT, buttonReset, inset, key, ring, srOnly } from './pixel'
 
 export interface AnswerBarProps {
   value: string
@@ -53,23 +53,26 @@ export function AnswerBar({ value, onChange, onSubmit, submitLabel, placeholder,
 }
 
 /**
- * The pay clock for the answer being made: full pay for the first seconds, then a bar sliding to
- * half pay at one minute (see PACE). It never ends the pan; it only lowers what the answer earns.
+ * What the answer being made pays, on the pay clock (see PACE): a calm chip, not a countdown. A
+ * soft gold fill behind the amount drains slowly while full pay lasts; after that the chip quietly
+ * shows the half pay beside the full amount, struck through. No seconds, no warning colours, no
+ * pulsing: it's a bonus for being quick, never a way to lose.
  */
-export function PayClock({ elapsed }: { elapsed: number }) {
-  const factor = paceFactor(elapsed)
-  const pct = Math.round(factor * 100)
-  const graceLeft = Math.ceil((PACE.graceMs - elapsed) / 1000)
-  const text = graceLeft > 0 ? `Full pay · ${graceLeft}s` : factor > PACE.floor ? `Pay dropping · ${pct}%` : 'Half pay (the minimum)'
-  // The bar shows the pay still above the floor: full at 100%, empty at the floor.
-  const fill = (factor - PACE.floor) / (1 - PACE.floor)
-  const color = graceLeft > 0 ? '#ffd34d' : factor > 0.75 ? '#f2b325' : factor > PACE.floor ? '#e0803a' : '#a8916c'
+export function PayChip({ base, elapsed }: { base: number; elapsed: number }) {
+  const full = paceFactor(elapsed) === 1
+  const left = Math.max(0, 1 - elapsed / PACE.fullMs)
+  const pay = Math.round((base * paceFactor(elapsed)) / 5) * 5
   return (
-    <div role="timer" aria-label={`${text}. Pay slides to half over a minute.`} style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-      <span style={{ ...label(color, 10), flex: 'none', minWidth: 118, letterSpacing: 1 }}>{text}</span>
-      <span aria-hidden style={{ flex: 1, height: 6, background: '#1a0f0b', boxShadow: inset(1, '#5e3a1a'), overflow: 'hidden' }}>
-        <span style={{ display: 'block', height: '100%', width: `${Math.max(0, Math.min(1, fill)) * 100}%`, background: color, transition: 'width 900ms linear, background 300ms' }} />
+    <span className={`pay-chip${full ? '' : ' late'}`} title={`Answer within ${PACE.fullMs / 1000} seconds for full pay; slower answers earn half.`}>
+      <span className="pay-fill" aria-hidden style={{ transform: `scaleX(${full ? left : 0})` }} />
+      {!full && (
+        <s className="pay-was" aria-hidden>
+          +{formatGold(base)}
+        </s>
+      )}
+      <span className="pay-amt" aria-label={full ? `Pays ${formatGold(pay)} gold` : `Pays ${formatGold(pay)} gold, half pay for a slow answer`}>
+        +{formatGold(pay)}
       </span>
-    </div>
+    </span>
   )
 }

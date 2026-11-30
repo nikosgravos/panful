@@ -1,6 +1,6 @@
 import { useState } from 'react'
-import { FILTER_GOLD, pacedPay, type GameState, type PuzzleContext } from '../engine'
-import { AnswerBar, PayClock } from '../ui/AnswerBar'
+import { FILTER_GOLD, type GameState, type PuzzleContext } from '../engine'
+import { AnswerBar } from '../ui/AnswerBar'
 import { useStopwatch } from '../ui/hooks'
 import { DifficultyTag } from '../ui/Difficulty'
 import { Hud } from '../ui/Hud'
@@ -53,7 +53,7 @@ export function Pan({ ctx, game, onCommit }: PanProps) {
             {puzzle.prompt}
           </h1>
         </section>
-        <NextFilter puzzle={puzzle} index={0} pay={pacedPay(FILTER_GOLD[0], clock.elapsed)} caption />
+        <NextFilter puzzle={puzzle} index={0} pay={{ base: FILTER_GOLD[0], elapsed: clock.elapsed }} caption />
       </div>
 
       <div className="layout-gap" />
@@ -64,7 +64,7 @@ export function Pan({ ctx, game, onCommit }: PanProps) {
             <label htmlFor="answer" style={label('#ffd34d', 12)}>
               Your answer
             </label>
-            <span style={label('#a8916c', 10)}>You can switch later</span>
+            <span style={label('#a8916c', 10)}>You can re-pan later</span>
           </span>
           <AnswerBar
             value={value}
@@ -77,7 +77,6 @@ export function Pan({ ctx, game, onCommit }: PanProps) {
             placeholder={`Type ${noun.a}…`}
             note={note}
           />
-          <PayClock elapsed={clock.elapsed} />
         </section>
       </div>
     </>

@@ -50,8 +50,8 @@ describe('scoring', () => {
     expect(MAX_GOLD).toBe(2500)
   })
 
-  it('ranks by total gold: 2,200+ golden, 1,600+ silver, 600+ copper', () => {
-    expect([2500, 2200, 2199, 1600, 1599, 600, 599, 0].map(tierForGold)).toEqual(['golden', 'golden', 'silver', 'silver', 'copper', 'copper', 'fool', 'fool'])
+  it('ranks by total gold: a perfect 2,500 diamond, 1,800+ golden, 1,000+ silver, 400+ copper', () => {
+    expect([2500, 2499, 1800, 1799, 1000, 999, 400, 399, 0].map(tierForGold)).toEqual(['diamond', 'golden', 'golden', 'silver', 'silver', 'copper', 'copper', 'fool', 'fool'])
   })
 })
 
@@ -204,7 +204,7 @@ describe('Claim Jumper', () => {
     const s = stakeClaim(atClaim('giraffe'), ctx, 'giraffe')
     expect(s).toMatchObject({ status: 'done', end: 'held', gold: 2500 })
     expect(s.log.at(-1)).toEqual({ type: 'claim', from: 'giraffe', answerId: 'giraffe', target: 'elephant', jumped: false, gold: 1000 })
-    expect(summarize(s, ctx)).toMatchObject({ tier: 'golden', claimTarget: { id: 'elephant' } })
+    expect(summarize(s, ctx)).toMatchObject({ tier: 'diamond', claimTarget: { id: 'elephant' } })
   })
 
   it('steals half your gold when he takes your claim', () => {
@@ -223,7 +223,7 @@ describe('Claim Jumper', () => {
     const s = walkAway(atClaim('elephant'), ctx)
     expect(s).toMatchObject({ status: 'done', end: 'walked', gold: 1500, answerId: 'elephant' })
     expect(s.log.at(-1)).toEqual({ type: 'walk', answerId: 'elephant', target: 'elephant', gold: 0 })
-    expect(summarize(s, ctx)).toMatchObject({ tier: 'copper', claimTarget: { id: 'elephant' } })
+    expect(summarize(s, ctx)).toMatchObject({ tier: 'silver', claimTarget: { id: 'elephant' } })
     expect(reason(() => walkAway(reveal(commit('giraffe'), 4), ctx))).toBe('wrong-phase')
   })
 
@@ -250,19 +250,18 @@ describe('on track for', () => {
 })
 
 describe('pay clock', () => {
-  it('pays in full for 10 seconds, then slides to half at a minute, never lower', () => {
-    expect([0, 5_000, 10_000, 35_000, 60_000, 600_000].map(paceFactor)).toEqual([1, 1, 1, 0.75, 0.5, 0.5])
+  it('pays in full within 20 seconds, half after that, never lower', () => {
+    expect([0, 10_000, 20_000, 20_001, 60_000, 600_000].map(paceFactor)).toEqual([1, 1, 1, 0.5, 0.5, 0.5])
     expect(pacedPay(300, 0)).toBe(300)
-    expect(pacedPay(300, 35_000)).toBe(225)
-    expect(pacedPay(300, 600_000)).toBe(150)
-    expect(pacedPay(100, 22_000)).toBe(90) // 0.88 → 88, rounded to the nearest 5
+    expect(pacedPay(300, 35_000)).toBe(150)
+    expect(pacedPay(100, 25_000)).toBe(50)
   })
 
   it('sets the pay of the filter revealed after the answer', () => {
-    let s = revealNext(commit('giraffe'), ctx, 35_000) // slow first answer: filter 1 pays 75%
-    expect(s.log[0]).toEqual({ type: 'reveal', filterIndex: 0, answerId: 'giraffe', survived: true, pace: 0.75, gold: 75 })
+    let s = revealNext(commit('giraffe'), ctx, 35_000) // slow first answer: filter 1 pays half
+    expect(s.log[0]).toEqual({ type: 'reveal', filterIndex: 0, answerId: 'giraffe', survived: true, pace: 0.5, gold: 50 })
     s = revealNext(s, ctx, 2_000) // a quick keep: filter 2 at full pay
-    expect(s.gold).toBe(75 + 200)
+    expect(s.gold).toBe(50 + 200)
   })
 
   it('sets the pay of a rescue too, and never ends the pan', () => {
