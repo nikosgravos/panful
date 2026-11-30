@@ -1,79 +1,79 @@
 {
-  "id": "bugs-yellow-flyers",
-  "prompt": "Name a bug",
-  "poolId": "bug",
-  "difficulty": "medium",
-  "vein": "Two-word names ending in ant",
+  "id": "films-real-world-books",
+  "prompt": "Name a film",
+  "poolId": "film",
+  "difficulty": "easy",
+  "vein": "Recent real-life dramas adapted from books",
   "filters": [
     {
-      "label": "Wings",
+      "label": "Length",
       "sides": {
-        "pass": "Crawls",
-        "fail": "Flies"
+        "pass": "1¾ hours or longer",
+        "fail": "Under 1¾ hours"
       },
-      "text": "…crawls",
+      "text": "…runs 1 hour 45 minutes or longer",
       "test": {
-        "tag": "flies",
+        "tag": "minutes",
+        "op": ">=",
+        "value": 105
+      },
+      "receipt": "{answer} runs {minutes} minutes."
+    },
+    {
+      "label": "Source",
+      "sides": {
+        "pass": "Based on a book or story",
+        "fail": "An original screenplay"
+      },
+      "text": "…is based on a book, comic or other story",
+      "test": {
+        "tag": "basedOn",
+        "op": "==",
+        "value": true
+      },
+      "receipt": "{answer} is an original story."
+    },
+    {
+      "label": "Era",
+      "sides": {
+        "pass": "2010 or later",
+        "fail": "Before 2010"
+      },
+      "text": "…came out in 2010 or later",
+      "test": {
+        "tag": "year",
+        "op": ">=",
+        "value": 2010
+      },
+      "receipt": "{answer} came out in {year}."
+    },
+    {
+      "label": "Franchise",
+      "sides": {
+        "pass": "A one-off film",
+        "fail": "Part of a franchise"
+      },
+      "text": "…is a one-off film",
+      "test": {
+        "tag": "franchise",
         "op": "==",
         "value": false
       },
-      "receipt": "{answer} flies (an ordinary adult has working wings)."
+      "receipt": "{answer} has a sequel, a prequel or a franchise."
     },
     {
-      "label": "Legs",
+      "label": "World",
       "sides": {
-        "pass": "Six legs or fewer",
-        "fail": "Eight legs or more"
+        "pass": "Set in the real world",
+        "fail": "Sci-fi or fantasy"
       },
-      "text": "…has six legs or fewer",
+      "text": "…is set in the real world",
       "test": {
-        "tag": "legCount",
-        "op": "<",
-        "value": 7
-      },
-      "receipt": "{answer} has {legCount} legs."
-    },
-    {
-      "label": "Growing up",
-      "sides": {
-        "pass": "Starts as a grub or caterpillar",
-        "fail": "Hatches as a mini adult"
-      },
-      "text": "…starts as a grub or caterpillar",
-      "test": {
-        "tag": "pupa",
+        "tag": "fantastical",
         "op": "==",
-        "value": true
+        "value": false
       },
-      "receipt": "{answer} hatches looking like a small adult (no grub or pupa stage)."
-    },
-    {
-      "label": "Venom",
-      "sides": {
-        "pass": "Venomous bite or sting",
-        "fail": "Venom-free"
-      },
-      "text": "…has a venomous bite or sting",
-      "test": {
-        "tag": "venom",
-        "op": "==",
-        "value": true
-      },
-      "receipt": "{answer} has no venom."
-    },
-    {
-      "label": "Name",
-      "sides": {
-        "pass": "Two or more words",
-        "fail": "One-word name"
-      },
-      "text": "…has a name of two or more words",
-      "test": {
-        "tag": "words",
-        "op": ">=",
-        "value": 2
-      },
-      "receipt": "{answer} is a one-word name."
+      "receipt": "{answer} is science fiction, fantasy or superhero."
     }
   ]
 }
