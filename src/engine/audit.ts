@@ -105,8 +105,6 @@ export function sideWording(sides: { pass: string; fail: string }): string[] {
 export const AUDIT_TARGETS = {
   /** A pool needs room for rescues and several gold answers. */
   minPool: 120,
-  /** Focused prompts keep pools small enough to check in full (see the skill's "Scope"). */
-  maxPool: 5000,
   /** Gold answers after the Claim Jumper strikes: at least this many in all. */
   finalists: { min: 2 },
   /** "Well known" = in this top slice of the pool by picks. */
@@ -210,7 +208,6 @@ export function auditPuzzle(ctx: PuzzleContext): PuzzleAudit {
 
   // Difficulty curve: these make it too easy, too hard, or flat.
   if (ctx.pool.length < T.minPool) warnings.push(`pool has ${ctx.pool.length} answers; aim for ${T.minPool}+ so typed answers are rarely missing`)
-  if (ctx.pool.length > T.maxPool) warnings.push(`pool has ${ctx.pool.length.toLocaleString('en-US')} answers; focus the prompt (e.g. "animated film" rather than "film") so the list stays under ${T.maxPool.toLocaleString('en-US')} and can be checked in full`)
   const level = D.label.toLowerCase()
   if (filters[0] && filters[0].stillIn < D.minStillInAfterFirst) warnings.push(`filter 1 leaves ${percent(filters[0].stillIn)}% of panners; a ${level} opener should keep ${percent(D.minStillInAfterFirst)}%+`)
   if (atClaim > D.maxStillInAtClaim) warnings.push(`${percent(atClaim)}% of panners reach the Claim Jumper; aim for ${percent(D.maxStillInAtClaim)}% or less when ${level}`)

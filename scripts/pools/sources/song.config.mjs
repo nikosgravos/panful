@@ -1,5 +1,5 @@
 // Songs: every song or single on Wikidata, covered by 5+ Wikipedias.
-import { minOf, qid, sparql, uniq } from './lib.mjs'
+import { minOf, qid, sparql, uniq } from '../lib.mjs'
 
 const HUMAN = 'Q5'
 const FEMALE = ['Q6581072', 'Q1052281'] // female, trans woman

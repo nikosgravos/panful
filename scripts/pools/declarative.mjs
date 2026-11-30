@@ -20,8 +20,6 @@
 
 import { labels, latest, maxOf, minOf, uniq } from './lib.mjs'
 
-const camel = (s) => s.charAt(0).toLowerCase() + s.slice(1)
-
 export function compileDeclarative(config) {
   if (!config.facts || config.map) return config
   const props = { ...(config.props ?? {}) }
@@ -86,4 +84,3 @@ export function compileDeclarative(config) {
   }
 }
 
-export { camel }

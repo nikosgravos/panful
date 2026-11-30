@@ -3,7 +3,7 @@
 // Asks Wikidata which properties its best-known answers actually have (the top 300 by
 // familiarity, or [top]), and prints each usable one with its coverage and example values, so a
 // new signature fact can be picked from real data in seconds. External ids, images and links are
-// left out. Add a chosen fact to <pool>.config.mjs (props + a tag in map) and rebuild.
+// left out. Add a chosen fact to sources/<pool>.config.mjs (props + a tag in map) and rebuild.
 
 import { existsSync, readFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
@@ -14,7 +14,7 @@ const HERE = dirname(fileURLToPath(import.meta.url))
 const [name, topArg] = process.argv.slice(2)
 if (!name) throw new Error('usage: npm run pool:facts <pool> [top]')
 const top = Number(topArg) || 300
-const config = (await import(`./${name}.config.mjs`)).default
+const config = (await import(`./sources/${name}.config.mjs`)).default
 
 // The answers to look at: the pool's most familiar, or (before a first build) its members.
 const poolFile = join(HERE, '..', '..', 'src', 'content', 'pools', `${config.id}.json`)

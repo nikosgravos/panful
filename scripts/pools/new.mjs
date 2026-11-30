@@ -1,6 +1,6 @@
 // Create an answer list for any theme, from scratch:  npm run pool:new <id> "<theme>" [options]
 //
-//   npm run pool:new pastry "pastry" -- --difficulty easy
+//   npm run pool:new pastry "pastry"
 //   npm run pool:new car-maker "car manufacturer" -- --build
 //   npm run pool:new rapper "rapper" -- --dry
 //
@@ -8,18 +8,17 @@
 //   1. Finds the category on Wikidata: searches the theme and tries the three ways Wikidata
 //      models a category, members that ARE one (Toyota is a car manufacturer), KINDS of it
 //      (a croissant is a kind of pastry) and people's OCCUPATION (rapper).
-//   2. Sizes it for the difficulty: counts members by how many Wikipedias cover them and picks
-//      the cutoff that lands the list in range (easy ~500–1,500 well-known answers; expert up
-//      to ~5,000). Too small or too big categories are reported with what to do.
+//   2. Takes ALL of it: every member with a Wikipedia article, so the list is complete (no size
+//      cap; thousands of answers are fine). The theme, not a cutoff, keeps it focused.
 //   3. Finds the facts: profiles what the 300 best-known members actually have on Wikidata
 //      and picks the facts that make good filters: years, measures, countries, small
 //      categories (genre, cuisine, manufacturer) and properties about half of them have.
-//   4. Writes scripts/pools/<id>.config.mjs as a declarative list of facts (see declarative.mjs),
+//   4. Writes scripts/pools/sources/<id>.config.mjs as a declarative list of facts (see declarative.mjs),
 //      with each fact's coverage and examples, ready to read and edit.
 // --build then builds the list and runs the data check; --dry only prints the plan.
 //
-// Options: --difficulty easy|medium|hard|expert (default medium) · --size N (aim for N answers)
-// · --class Q123 (use this category, skip the search) · --mode instances|kinds|occupation
+// Options: --min-links N (only members with N+ Wikipedia articles; default 1, i.e. all)
+// · --class Q123 (use this category, skip the search) · --mode instances|kinds|occupation|taxon
 // · --drop Q1,Q2 (cut off-theme branches the branch report shows, e.g. "meat pastry" bringing in
 //   hot dogs) · --dry · --build · --force (replace an existing config)
 
@@ -27,31 +26,23 @@ import { spawnSync } from 'node:child_process'
 import { existsSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { labels, qid, sparql, uniq } from './lib.mjs'
+import { cli } from '../util.mjs'
+import { labels, membership, qid, sparql, uniq } from './lib.mjs'
 
 const HERE = dirname(fileURLToPath(import.meta.url))
 const UA = 'sieve-puzzle-builder/0.1 (daily trivia game; pool builder)'
-const argv = process.argv.slice(2)
-const opt = (n) => {
-  const i = argv.indexOf(`--${n}`)
-  return i >= 0 ? argv[i + 1] : undefined
-}
-const flag = (n) => argv.includes(`--${n}`)
-const [id, theme] = argv.filter((a, i) => !a.startsWith('--') && !['--difficulty', '--size', '--class', '--mode', '--drop'].includes(argv[i - 1]))
-if (!id || !theme) throw new Error('usage: npm run pool:new <id> "<theme>" [-- --difficulty easy --size 1500 --class Q123 --mode kinds --drop Q1,Q2 --dry --build]')
-const configFile = join(HERE, `${id}.config.mjs`)
+const { pos, opt, flag } = cli(['min-links', 'class', 'mode', 'drop'])
+const [id, theme] = pos
+if (!id || !theme) throw new Error('usage: npm run pool:new <id> "<theme>" [-- --min-links 2 --class Q123 --mode kinds --drop Q1,Q2 --dry --build]')
+const configFile = join(HERE, `sources/${id}.config.mjs`)
 if (existsSync(configFile) && !flag('dry') && !flag('force')) throw new Error(`${id}.config.mjs exists; pick another id, or add --force to replace it`)
 const t0 = Date.now()
 const step = (s) => console.log(`\n${s}  (${((Date.now() - t0) / 1000).toFixed(1)} s)`)
 
-// Size targets per difficulty: easier pans use smaller lists of better-known answers.
-const SIZE = { easy: [500, 1500, 800], medium: [800, 2500, 1500], hard: [1500, 4000, 2500], expert: [2500, 5000, 3500] }
-const level = opt('difficulty') ?? 'medium'
-if (!SIZE[level]) throw new Error('--difficulty must be easy, medium, hard or expert')
-const [lo, hi, aimDefault] = SIZE[level]
-const aim = Number(opt('size')) || aimDefault
-const band = opt('size') ? [Math.round(aim * 0.6), Math.round(aim * 1.6)] : [lo, hi]
-const LINKS = [1, 2, 3, 4, 5, 6, 8, 10, 12, 15, 20, 25, 30, 40, 50, 70, 100]
+// No size cap: the list is complete, like Krillion's, so anything a player might type is in.
+// Every member with a Wikipedia article counts (--min-links N raises the floor only to cut junk
+// such as stub-only items). Difficulty comes from the filters and the familiarity model, not size.
+const minLinks = Number(opt('min-links')) || 1
 
 // ---- 1. the category ---------------------------------------------------------------------------
 // ?via is the branch an item joins through (its own class, or the kind it's a kind of), so a bad
@@ -62,8 +53,10 @@ const MODES = {
   instances: (q) => `?item wdt:P31 ?via . ?via wdt:P279? wd:${q} .${dropFilter}`,
   kinds: (q) => `?item wdt:P279 ?via . ?via wdt:P279? wd:${q} .${dropFilter}`,
   occupation: (q) => `?item wdt:P106 wd:${q} ; wdt:P31 wd:Q5 .`,
+  // Living things: every species under a taxon (reptiles, birds, cacti), through the parent-taxon chain.
+  taxon: (q) => `?item wdt:P105 wd:Q7432 ; wdt:P171+ wd:${q} .`,
 }
-const MODE_TEXT = { instances: 'items that are one (or one of its subtypes)', kinds: 'kinds of it (subclasses, two levels)', occupation: 'people with it as an occupation' }
+const MODE_TEXT = { instances: 'items that are one (or one of its subtypes)', kinds: 'kinds of it (subclasses, two levels)', occupation: 'people with it as an occupation', taxon: 'species in this taxon' }
 
 async function search(text) {
   const url = `https://www.wikidata.org/w/api.php?action=wbsearchentities&search=${encodeURIComponent(text)}&language=en&uselang=en&type=item&limit=8&format=json`
@@ -78,15 +71,7 @@ async function distribution(q, mode) {
   return rows.map((r) => [Number(r.l), Number(r.n)])
 }
 const sizeAt = (dist, m) => dist.reduce((s, [l, n]) => s + (l >= m ? n : 0), 0)
-/** The coverage floor that lands closest to the aim inside the band. */
-function fit(dist) {
-  const options = LINKS.map((m) => ({ minLinks: m, size: sizeAt(dist, m) })).filter((o) => o.size > 0)
-  const inBand = options.filter((o) => o.size >= band[0] && o.size <= band[1])
-  const pool = inBand.length ? inBand : options
-  return pool.sort((a, b) => Math.abs(Math.log(a.size / aim)) - Math.abs(Math.log(b.size / aim)))[0] ?? { minLinks: 1, size: 0 }
-}
-
-step(`1. Finding "${theme}" on Wikidata (${level}: aiming for ~${aim.toLocaleString()} answers, ${band[0].toLocaleString()}–${band[1].toLocaleString()})`)
+step(`1. Finding "${theme}" on Wikidata (every member with ${minLinks}+ Wikipedia article${minLinks > 1 ? "s" : ""})`)
 const candidates = opt('class') ? [{ q: opt('class'), label: theme, description: '(given with --class)' }] : (await search(theme)).slice(0, 6)
 if (!candidates.length) throw new Error(`Nothing on Wikidata matches "${theme}". Try another wording (singular: "pastry", "car manufacturer").`)
 const tried = []
@@ -99,24 +84,32 @@ await Promise.all(Array.from({ length: 4 }, async () => {
     const dist = await distribution(c.q, mode).catch(() => [])
     const total = sizeAt(dist, 1)
     if (total < 30) continue
-    const best = fit(dist)
-    const inBand = best.size >= band[0] && best.size <= band[1]
-    // Prefer: in the band, the search's own ranking, then closeness to the aim.
-    const score = (inBand ? 0 : 3 + Math.abs(Math.log(best.size / aim))) + rank * 0.6 + Math.abs(Math.log(best.size / aim)) * 0.3
-    tried.push({ ...c, mode, total, ...best, inBand, score })
+    const size = sizeAt(dist, minLinks)
+    // The search's own ranking first; for the same item, the way of reading it that finds the most.
+    const score = rank - 0.15 * Math.log10(size + 1)
+    tried.push({ ...c, mode, total, size, minLinks, score })
   }
 }))
 tried.sort((a, b) => a.score - b.score)
-for (const t of tried.slice(0, 8)) console.log(`  ${t === tried[0] ? '→' : ' '} ${t.q.padEnd(10)} ${`${t.label} (${t.description})`.slice(0, 60).padEnd(60)} ${t.mode.padEnd(10)} ${t.total.toLocaleString().padStart(7)} in all · ${t.size.toLocaleString().padStart(6)} with ${t.minLinks}+ Wikipedias${t.inBand ? '' : '  (out of range)'}`)
+for (const t of tried.slice(0, 8)) console.log(`  ${t === tried[0] ? '→' : ' '} ${t.q.padEnd(10)} ${`${t.label} (${t.description})`.slice(0, 60).padEnd(60)} ${t.mode.padEnd(10)} ${t.total.toLocaleString().padStart(7)} in all · ${t.size.toLocaleString().padStart(6)} with ${minLinks}+ Wikipedias`)
 const pick = tried[0]
 if (!pick) throw new Error(`No category for "${theme}" has 30+ members. Try a broader wording, or --class with the right Wikidata item.`)
-if (!pick.inBand) console.log(`  ! The best match gives ${pick.size.toLocaleString()} answers, outside ${band[0]}–${band[1]}: ${pick.size > band[1] ? 'narrow the theme (a sub-category)' : 'broaden the theme'} or accept it with --size ${pick.size}.`)
+if (pick.size < 150) console.log(`  ! Only ${pick.size} answers: broaden the theme, or try another row with --class/--mode.`)
 const where = MODES[pick.mode](pick.q)
+// Taxa drop whole subtrees (birds from reptiles): too deep to subtract inside one query, so the
+// subtree is fetched as its own list and removed here (and by build.mjs through `except`).
+const except = pick.mode === 'taxon' ? drops.map((d) => `?item wdt:P105 wd:Q7432 ; wdt:P171+ wd:${d} .`) : []
+const dropped = new Set()
+for (const w of except) for (const q of (await membership(w, minLinks)).keys()) dropped.add(q)
+if (dropped.size) {
+  pick.size -= dropped.size
+  console.log(`  dropped ${dropped.size.toLocaleString()} members of ${drops.join(', ')}: ${pick.size.toLocaleString()} left`)
+}
 
 // ---- 2. the best-known members -----------------------------------------------------------------
 step(`2. The best-known members of "${pick.label}" (${MODE_TEXT[pick.mode]}, ${pick.minLinks}+ Wikipedias)`)
-const topRows = await sparql(`SELECT DISTINCT ?item ?l WHERE { ${where} ?item wikibase:sitelinks ?l . FILTER(?l >= ${pick.minLinks}) } ORDER BY DESC(?l) LIMIT 300`)
-const top = topRows.map((r) => qid(r.item))
+const topRows = await sparql(`SELECT DISTINCT ?item ?l WHERE { ${where} ?item wikibase:sitelinks ?l . FILTER(?l >= ${pick.minLinks}) } ORDER BY DESC(?l) LIMIT ${300 + dropped.size}`)
+const top = topRows.map((r) => qid(r.item)).filter((q) => !dropped.has(q)).slice(0, 300)
 const topLab = await labels(top)
 console.log(`  ${top.slice(0, 30).map((q) => topLab.get(q)?.label ?? q).join(', ')}`)
 console.log('  Do these look like what players would type? If not, pick another row above with --class/--mode.')
@@ -125,8 +118,10 @@ console.log('  Do these look like what players would type? If not, pick another 
 // One query: every item, date and quantity statement of the 300 best-known members (identifiers,
 // links and text skipped), then coverage and value counts are tallied here.
 step('3. Profiling their facts')
-const values = top.map((q) => `wd:${q}`).join(' ')
-const statements = await sparql(`SELECT ?item ?prop ?v WHERE { VALUES ?item { ${values} } ?item ?p ?v . ?prop wikibase:directClaim ?p ; wikibase:propertyType ?t . FILTER(?t IN (wikibase:WikibaseItem, wikibase:Time, wikibase:Quantity)) }`)
+// In chunks of 100: species carry so many statements that one query for 300 gets cut off.
+const statements = []
+for (let i = 0; i < top.length; i += 100)
+  statements.push(...(await sparql(`SELECT ?item ?prop ?v WHERE { VALUES ?item { ${top.slice(i, i + 100).map((q) => `wd:${q}`).join(' ')} } ?item ?p ?v . ?prop wikibase:directClaim ?p ; wikibase:propertyType ?t . FILTER(?t IN (wikibase:WikibaseItem, wikibase:Time, wikibase:Quantity)) }`)))
 const getOr = (map, key, make) => {
   if (!map.has(key)) map.set(key, make())
   return map.get(key)
@@ -147,14 +142,22 @@ const cover = new Map([...holders].map(([p, s]) => [p, s.size / top.length]))
 const byProp = new Map([...valueHolders].map(([p, m]) => [p, [...m].map(([v, s]) => [v, s.size]).sort((a, b) => b[1] - a[1])]))
 const info = await sparql(`SELECT ?prop ?label ?type WHERE { VALUES ?prop { ${[...cover.keys()].map((p) => `wd:${p}`).join(' ')} } ?prop wikibase:propertyType ?type . OPTIONAL { ?prop rdfs:label ?label FILTER(LANG(?label) = "en") } }`)
 const props = info.map((r) => ({ p: qid(r.prop), label: r.label ?? qid(r.prop), type: r.type.split('#').pop(), cover: cover.get(qid(r.prop)) ?? 0 }))
-const typeProp = { instances: 'P31', kinds: 'P279' }[pick.mode]
+const typeProp = { instances: 'P31', kinds: 'P279', taxon: 'P171' }[pick.mode]
 
 // Integrity: which branches feed the list. Wikidata's class tree wanders (a "meat pastry" branch
 // makes a hot dog a pastry), so every branch is shown with examples, to drop with --drop.
 let branches = []
-if (typeProp) {
+if (typeProp && pick.mode !== 'taxon') {
   const rows = await sparql(`SELECT ?via (COUNT(DISTINCT ?item) AS ?n) WHERE { ${where} ?item wikibase:sitelinks ?l . FILTER(?l >= ${pick.minLinks}) } GROUP BY ?via ORDER BY DESC(?n)`)
   branches = rows.map((r) => ({ q: qid(r.via), n: Number(r.n) })).slice(0, 40)
+}
+// Taxa: the classes and orders the best-known species belong to. The tree of life is cladistic,
+// so birds sit inside reptiles: drop Aves (--drop Q5113) for "Name a reptile".
+const taxonOf = new Map()
+if (pick.mode === 'taxon') {
+  const rows = await sparql(`SELECT ?item ?anc WHERE { VALUES ?item { ${top.map((q) => `wd:${q}`).join(' ')} } ?item wdt:P171+ ?anc . ?anc wdt:P105 ?r . FILTER(?r IN (wd:Q37517, wd:Q36602)) }`)
+  for (const r of rows) getOr(taxonOf, qid(r.anc), () => []).push(qid(r.item))
+  branches = [...taxonOf].map(([q, items]) => ({ q, n: items.length })).sort((a, b) => b.n - a.n).slice(0, 25)
 }
 // People lists: who is famous for something else (John Cena as a rapper). Only careers that are
 // rare in the list count: most rappers act too, so "actor" says nothing.
@@ -168,9 +171,9 @@ const name = (v) => exLab.get(v)?.label ?? topLab.get(v)?.label ?? v
 const examples = (p) => (byProp.get(p) ?? []).slice(0, 4).map(([v, n]) => `${name(v)} ${n}`).join(', ')
 
 if (branches.length) {
-  console.log(`  Branches feeding the list (members with ${pick.minLinks}+ Wikipedias; cut off-theme ones with --drop Q1,Q2):`)
+  console.log(pick.mode === 'taxon' ? '  Classes and orders of the 300 best-known species (cut off-theme ones with --drop Q1,Q2):' : `  Branches feeding the list (members with ${pick.minLinks}+ Wikipedias; cut off-theme ones with --drop Q1,Q2):`)
   for (const b of branches) {
-    const ex = top.filter((q) => (valuesOf.get(q)?.get(typeProp) ?? []).includes(b.q)).slice(0, 4).map(name)
+    const ex = (taxonOf.get(b.q) ?? top.filter((q) => (valuesOf.get(q)?.get(typeProp) ?? []).includes(b.q))).slice(0, 4).map(name)
     console.log(`    ${b.q.padEnd(11)} ${(b.q === pick.q ? `(${pick.label} itself)` : name(b.q)).slice(0, 28).padEnd(28)} ${String(b.n).padStart(5)}  ${ex.join(', ')}`)
   }
 }
@@ -231,7 +234,7 @@ const addFact = (fact, note) => {
 // when its branches are shared widely enough to split on.
 const typeVals = typeProp ? (byProp.get(typeProp) ?? []).filter(([v]) => v !== pick.q) : []
 if (typeVals.length >= 2 && typeVals[0][1] / top.length >= 0.05)
-  addFact({ tag: 'type', prop: typeProp, kind: 'category' }, `${typeProp === 'P31' ? 'instance of' : 'subclass of'}: ${typeVals.slice(0, 5).map(([v, n]) => `${name(v)} ${n}`).join(', ')}`)
+  addFact({ tag: 'type', prop: typeProp, kind: 'category' }, `${{ P31: 'instance of', P279: 'subclass of', P171: 'parent taxon' }[typeProp]}:${typeVals.slice(0, 5).map(([v, n]) => `${name(v)} ${n}`).join(', ')}`)
 // One country fact: the best-covered country-like property.
 const countryProp = props.filter((p) => COUNTRY[p.p] && p.cover >= 0.5).sort((a, b) => b.cover - a.cover)[0]
 if (countryProp) addFact({ prop: countryProp.p, kind: 'country', ...COUNTRY[countryProp.p] }, `${countryProp.label}, ${pct(countryProp.cover)}: ${examples(countryProp.p)}`)
@@ -276,7 +279,7 @@ function describe(fact) {
   return p
 }
 const lit = (o) => `{ ${Object.entries(o).map(([k, v]) => `${k}: ${typeof v === 'number' && v < 0.01 && v > 0 ? v.toExponential() : JSON.stringify(v)}`).join(', ')} }`
-const text = `// ${title}: generated by \`npm run pool:new ${id} "${theme}"\` on ${new Date().toISOString().slice(0, 10)} (${level}).
+const text = `// ${title}: generated by \`npm run pool:new ${id} "${theme}"\` on ${new Date().toISOString().slice(0, 10)}.
 // From Wikidata ${pick.q} "${pick.label}"${pick.description ? ` (${pick.description})` : ''}: ${MODE_TEXT[pick.mode]}, ${pick.minLinks}+ Wikipedias, about ${pick.size.toLocaleString()} answers.
 // A declarative config (see declarative.mjs). Read the list (npm run pool:check ${id} -- --list 300),
 // fix facts in ${id}.overrides.json, write the counting rules, then design pans with puzzle:search.
@@ -286,7 +289,8 @@ export default {
   title: '${title.replace(/'/g, '’')}',
   rules: '${rules.replace(/'/g, '’')}',
   minLinks: ${pick.minLinks},
-  where: \`${where}\`,
+${except.length ? `  except: ${JSON.stringify(except)},
+` : ''}  where: \`${where}\`,
   facts: [
 ${facts.map(({ fact, note }) => `    ${lit(fact)}, // ${note.replace(/\n/g, ' ').slice(0, 140)}`).join('\n')}
   ],
@@ -298,8 +302,8 @@ if (flag('dry')) {
   console.log('(dry run: nothing written)')
 } else {
   writeFileSync(configFile, text)
-  if (!existsSync(join(HERE, `${id}.overrides.json`))) writeFileSync(join(HERE, `${id}.overrides.json`), '{ "answers": {} }\n')
-  console.log(`  wrote scripts/pools/${id}.config.mjs and ${id}.overrides.json`)
+  if (!existsSync(join(HERE, `sources/${id}.overrides.json`))) writeFileSync(join(HERE, `sources/${id}.overrides.json`), '{ "answers": {} }\n')
+  console.log(`  wrote scripts/pools/sources/${id}.config.mjs and ${id}.overrides.json`)
   if (flag('build')) {
     step('5. Building and checking')
     for (const [script, args] of [['build.mjs', [id]], ['check.mjs', [id, '--list', '60']]]) {

@@ -1,6 +1,6 @@
 // Scientists: every person on Wikidata whose occupation is a natural or formal science (or
 // inventor), covered by 8+ Wikipedias. See CORE and FAMOUS_ELSEWHERE for who counts.
-import { maxOf, minOf, uniq } from './lib.mjs'
+import { maxOf, minOf, uniq } from '../lib.mjs'
 
 // Occupation → field. Specialisms map to their broad field so filters stay objective.
 const FIELD = {

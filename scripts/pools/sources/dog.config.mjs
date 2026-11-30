@@ -1,5 +1,5 @@
 // Dog breeds: every dog breed on Wikidata covered by 2+ Wikipedias.
-import { maxOf, uniq } from './lib.mjs'
+import { maxOf, uniq } from '../lib.mjs'
 
 export default {
   id: 'dog',

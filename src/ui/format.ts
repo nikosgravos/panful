@@ -16,12 +16,6 @@ export function untilMidnight(ms: number): string {
   return `${pad(Math.floor(total / 3600))}:${pad(Math.floor((total % 3600) / 60))}:${pad(total % 60)}`
 }
 
-const WORDS = ['no', 'one', 'two', 'three', 'four', 'five', 'six']
-
-/** 3 → "three"; falls back to digits past six. */
-export function numberWord(n: number): string {
-  return WORDS[n] ?? String(n)
-}
 
 /** "2026-11-27" → that local day's midnight, in ms. */
 export function dateMs(date: string): number {

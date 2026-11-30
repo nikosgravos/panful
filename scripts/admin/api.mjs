@@ -23,6 +23,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { POOLS_DIR, ROOT, localDate, loadPool, poolIds, scheduled } from '../puzzles/common.mjs'
 import { previewDraft } from '../puzzles/preview.mjs'
+import { normalize as norm } from '../util.mjs'
 import { deleteDraft, draftFile, listDrafts, movePuzzle, queueDraft, saveDraft, unschedulePuzzle, updatePuzzle } from '../puzzles/schedule.mjs'
 
 // ---------------------------------------------------------------------------------------------
@@ -130,7 +131,6 @@ function describePool(id) {
   return data
 }
 
-const norm = (t) => t.normalize('NFKD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim()
 function findAnswers(id, q) {
   const needle = norm(q)
   if (!needle) return []

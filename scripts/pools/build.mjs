@@ -1,7 +1,7 @@
 // Builds an answer pool from Wikidata:  node scripts/pools/build.mjs <pool>
 //
-// <pool>.config.mjs says which items belong, which facts to fetch and how to map them to tags.
-// <pool>.overrides.json (optional) fixes verified facts, adds missing answers or excludes items:
+// sources/<pool>.config.mjs says which items belong, which facts to fetch and how to map them to tags.
+// sources/<pool>.overrides.json (optional) fixes verified facts, adds missing answers or excludes items:
 //   { "exclude": ["Q…"], "answers": { "Q…": { "name": "…", "aliases": […], "tags": { … } } }, "add": [ { "id", "name", "aliases", "pop", "tags" } ] }
 // The result goes to src/content/pools/<pool>.json, most familiar answers first.
 
@@ -9,6 +9,7 @@ import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from 'no
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { compileDeclarative } from './declarative.mjs'
+import { normalize } from '../util.mjs'
 import { countries, labels, membership, property, qrank, uniq, wikipediaTitles } from './lib.mjs'
 
 const HERE = dirname(fileURLToPath(import.meta.url))
@@ -16,16 +17,17 @@ const OUT_DIR = join(HERE, '..', '..', 'src', 'content', 'pools')
 const name = process.argv[2]
 if (!name) throw new Error('usage: node scripts/pools/build.mjs <pool>')
 // Configs are either code (a `map` function) or declarative (a list of `facts`, see declarative.mjs).
-const config = compileDeclarative((await import(`./${name}.config.mjs`)).default)
-const overridesFile = join(HERE, `${name}.overrides.json`)
+const config = compileDeclarative((await import(`./sources/${name}.config.mjs`)).default)
+const overridesFile = join(HERE, `sources/${name}.overrides.json`)
 const overrides = existsSync(overridesFile) ? JSON.parse(readFileSync(overridesFile, 'utf8')) : {}
 const progress = (msg) => process.stdout.write(`\r  ${msg}          `)
 
-const normalize = (t) => t.normalize('NFKD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim()
-
 console.log(`Building pool "${config.id}": ${config.title}`)
 const links = await membership(config.where, config.minLinks)
-const ids = [...links.keys()].filter((id) => !(overrides.exclude ?? []).includes(id))
+// `except`: patterns whose items are removed (whole subtrees too deep to subtract in one query).
+const excepted = new Set()
+for (const w of config.except ?? []) for (const id of (await membership(w, 1)).keys()) excepted.add(id)
+const ids = [...links.keys()].filter((id) => !excepted.has(id) && !(overrides.exclude ?? []).includes(id))
 console.log(`  ${ids.length} items with ${config.minLinks}+ sitelinks`)
 
 const lab = await labels(ids, progress)

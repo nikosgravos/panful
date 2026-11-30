@@ -110,7 +110,6 @@ export function formatPreview(draft, p) {
     `${draft.prompt} Â· ${draft.difficulty} Â· pool "${draft.poolId}" Â· ${p.poolSize} answers`,
     `Vein: ${draft.vein}`,
     `Most picked: ${p.mostPicked.map((a) => `${a.name} ${pct(a.share)}`).join(', ')}`,
-    ...(p.poolSize > 5000 ? [`! The list has ${p.poolSize.toLocaleString('en-US')} answers: focus the prompt so it stays under 5,000 (npm run pool:new with a narrower theme).`] : []),
     '',
   ]
   p.steps.forEach((s, k) => {

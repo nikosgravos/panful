@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
-import type { Filter, TagScalar, TagTest, TagValue } from '../engine'
+import { evaluateTagTest, type Answer, type Filter, type TagScalar, type TagTest, type TagValue } from '../engine'
 import { addDays, api, dayLabel, LEVELS, pct, type Draft, type Found, type PoolInfo, type Preview, type TagInfo } from './api'
 import { fillCopy, opsFor, words } from './copy'
 import { useEscape } from './useEscape'
@@ -18,30 +18,9 @@ interface Props {
   onRevise: (request: string) => void
 }
 
-/** Whether an answer's tags pass a test (as the engine decides it). */
-function fits(tags: Record<string, TagValue>, t: TagTest) {
-  const v = tags[t.tag]
-  if (v === undefined) return false
-  if (t.op === 'includes') return Array.isArray(v) && v.includes(String(t.value))
-  if (t.op === 'excludes') return Array.isArray(v) && !v.includes(String(t.value))
-  if (Array.isArray(v)) return false
-  switch (t.op) {
-    case '==':
-      return v === t.value
-    case '!=':
-      return v !== t.value
-    case '<':
-      return typeof v === 'number' && v < Number(t.value)
-    case '<=':
-      return typeof v === 'number' && v <= Number(t.value)
-    case '>':
-      return typeof v === 'number' && v > Number(t.value)
-    case '>=':
-      return typeof v === 'number' && v >= Number(t.value)
-    default:
-      return false
-  }
-}
+/** Whether an answer's tags pass a test, as the engine decides it (numbers typed as text count). */
+const NUMERIC = ['<', '<=', '>', '>=']
+const fits = (tags: Record<string, TagValue>, t: TagTest) => evaluateTagTest({ tags } as Answer, NUMERIC.includes(t.op) ? { ...t, value: Number(t.value) } : t)
 
 export function Editor({ initial, mode, pools, today, isTaken, onClose, onDone, onRevise }: Props) {
   const [draft, setDraft] = useState<Draft>(initial)

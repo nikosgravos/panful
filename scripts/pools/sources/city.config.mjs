@@ -1,5 +1,5 @@
 // Cities: every city on Wikidata with 100,000+ people, covered by 2+ Wikipedias.
-import { latest, minOf, qid, sparql } from './lib.mjs'
+import { latest, minOf, qid, sparql } from '../lib.mjs'
 
 export default {
   id: 'city',

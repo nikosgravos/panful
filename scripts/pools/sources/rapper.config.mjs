@@ -1,6 +1,6 @@
 // Rappers: every person on Wikidata whose occupation is rapper, plus hip-hop groups, covered by
 // 5+ Wikipedias.
-import { maxOf, minOf, qid, sparql } from './lib.mjs'
+import { maxOf, minOf, qid, sparql } from '../lib.mjs'
 
 const HUMAN = 'Q5'
 

@@ -211,11 +211,6 @@ export async function countries() {
   return out
 }
 
-/** All items that are instances of `classId` (e.g. every Academy Award category). */
-export async function instancesOf(classId) {
-  return new Set((await sparql(`SELECT ?x WHERE { ?x wdt:P31 wd:${classId} }`)).map((r) => qid(r.x)))
-}
-
 // Helpers for mapping facts to tags.
 export const minOf = (list) => (list?.length ? Math.min(...list) : undefined)
 export const maxOf = (list) => (list?.length ? Math.max(...list) : undefined)

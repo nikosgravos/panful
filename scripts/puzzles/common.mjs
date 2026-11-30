@@ -4,6 +4,7 @@
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { normalize } from '../util.mjs'
 
 export const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..')
 export const PUZZLES_DIR = join(ROOT, 'src', 'content', 'puzzles')
@@ -48,12 +49,11 @@ export function loadPool(id) {
   if (!pools.has(id) || loadedAt.get(id) !== mtime) {
     loadedAt.set(id, mtime)
     const data = JSON.parse(readFileSync(file, 'utf8'))
-    const norm = (t) => t.normalize('NFKD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim()
     // Derived tags, as the engine's makeAnswer adds them.
     for (const a of data.answers) {
       // As the engine: a trailing bracketed disambiguation, "The Office (2001)", doesn't count.
       const bare = a.name.replace(/\s*\([^()]*\)\s*$/, '').trim() || a.name
-      a.tags.letters = norm(bare).replace(/[^a-z]/g, '').length
+      a.tags.letters = normalize(bare).replace(/[^a-z]/g, '').length
       a.tags.words = bare.split(/\s+/).filter((w) => /[a-z0-9]/i.test(w)).length
     }
     pools.set(id, data)

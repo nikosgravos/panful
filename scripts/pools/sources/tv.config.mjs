@@ -1,5 +1,5 @@
 // TV shows: every series, miniseries and programme on Wikidata covered by 4+ Wikipedias.
-import { maxOf, minOf, uniq } from './lib.mjs'
+import { maxOf, minOf, uniq } from '../lib.mjs'
 
 const ANIMATED_CLASSES = ['Q117467246', 'Q63952888', 'Q117467240', 'Q113671041', 'Q581714']
 const ANIMATED_GENRES = ['Q581714', 'Q1107', 'Q202866', 'Q28968258', 'Q20650540', 'Q11425']

@@ -1,7 +1,7 @@
 // Painters: every person on Wikidata with painter as an occupation, covered by 6+ Wikipedias.
 // People famous mainly for something else (politicians, musicians, actors, writers) are left
 // out unless Wikidata ties them to an art movement, so "Name a painter" stays about painters.
-import { maxOf, minOf, uniq } from './lib.mjs'
+import { maxOf, minOf, uniq } from '../lib.mjs'
 
 const FAMOUS_ELSEWHERE = [
   'Q82955', // politician

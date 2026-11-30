@@ -1,7 +1,7 @@
 // Wars: every war on Wikidata (any subclass of war), plus armed conflicts whose English name
 // says "War" (Wikidata files the Russo-Turkish War of 1877–1878 as an armed conflict), covered
 // by 3+ Wikipedias. Answers are named by their English Wikipedia titles.
-import { maxOf, minOf, sparql, qid, uniq } from './lib.mjs'
+import { maxOf, minOf, sparql, qid, uniq } from '../lib.mjs'
 
 const CIVIL = 'Q8465' // civil war
 const INDEPENDENCE = 'Q21994376' // war of independence

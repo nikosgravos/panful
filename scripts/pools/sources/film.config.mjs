@@ -1,5 +1,5 @@
 // Films: every feature, animated and documentary film on Wikidata covered by 8+ Wikipedias.
-import { maxOf, minOf, qid, sparql, uniq } from './lib.mjs'
+import { maxOf, minOf, qid, sparql, uniq } from '../lib.mjs'
 
 const ANIMATED = ['Q202866', 'Q581714', 'Q1107', 'Q28968258', 'Q11425']
 const DOCUMENTARY = ['Q93204', 'Q622402']

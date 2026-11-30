@@ -16,53 +16,33 @@ These are **facts**, not sides. When you turn one into a filter, write both side
 
 ## TV
 - **Prompts:** Name a TV show · a sitcom · a TV detective · a reality show.
-- **Counting rules:**
-  - Series vs miniseries vs TV film.
-  - Do revivals and reboots extend the original?
-  - Are spin-offs separate shows?
-  - Which country counts for co-productions?
+- **Counting rules:** Series vs miniseries vs TV film. Do revivals and reboots extend the original? Are spin-offs separate shows? Which country counts for co-productions?
 - **Category:** animated / live action; scripted / unscripted; anthology; network vs streaming original; half-hour vs hour.
 - **Place:** production country; set in a real city; set in the US / UK / space.
 - **Time:** first year; last year (ended before X); decade it premiered.
 - **Number:** seasons; episodes (100+); Emmy wins; years on air.
 - **Relation:** based on a book, comic or film; has a spin-off; created by a showrunner who also made X.
-- **Pitfalls:**
-  - "Still airing" changes over time; pin it with a date or avoid it.
-  - Genre is subjective (comedy-drama).
-  - Season counts differ between countries (split seasons, "parts").
-  - Streaming "seasons" vs volumes.
+- **Pitfalls:** "Still airing" changes over time; pin it with a date or avoid it. Genre is subjective (comedy-drama). Season counts differ between countries (split seasons, "parts"). Streaming "seasons" vs volumes.
 
 ## Cinema
 - **Prompts:** Name a film · a Pixar film · a Best Picture winner · a horror film.
-- **Counting rules:**
-  - Original vs remake (same title).
-  - Theatrical vs streaming release.
-  - Release year by first release anywhere, or US release?
+- **Counting rules:** Original vs remake (same title). Theatrical vs streaming release. Release year by first release anywhere, or US release?
 - **Category:** animated; sequel / original; black and white; silent; musical (canonical); rating (PG, R).
 - **Place:** production country; non-English language; set in a real city.
 - **Time:** release year or decade; runtime over 2 hours; won before or after 2000.
 - **Number:** Oscar wins or nominations; box office over $1B (inflation not adjusted; say so); sequels count.
 - **Relation:** based on a novel, a true story or a play; same director as X; stars an actor who also…
-- **Pitfalls:**
-  - Box office figures change with re-releases; use a cited figure and date.
-  - "Based on a true story" is loose.
-  - Rotten Tomatoes scores change.
+- **Pitfalls:** Box office figures change with re-releases; use a cited figure and date. "Based on a true story" is loose. Rotten Tomatoes scores change.
 
 ## Music: artists and bands
 - **Prompts:** Name a band · a solo artist · a rapper · a composer.
-- **Counting rules:**
-  - Solo vs group.
-  - Stage name vs real name (aliases!).
-  - Country of origin is where the act formed, not where members were born.
+- **Counting rules:** Solo vs group. Stage name vs real name (aliases!). Country of origin is where the act formed, not where members were born.
 - **Category:** solo / group; genre only if canonical (classical vs pop is fine; indie vs alternative is not).
 - **Place:** country or city of origin; sings mainly in English.
 - **Time:** debut year; decade of first hit; disbanded before X (pin reunions).
 - **Number:** members at formation; studio albums; Grammy wins; number-one singles in the US / UK charts (name the chart).
 - **Relation:** has a member who went solo; covered by X; headlined Glastonbury.
-- **Pitfalls:**
-  - Member counts change; use at formation.
-  - Charts differ by country.
-  - "Active" status changes.
+- **Pitfalls:** Member counts change; use at formation. Charts differ by country. "Active" status changes.
 
 ## Music: songs and albums
 - **Prompts:** Name a Beatles song · a number-one single · a debut album.
@@ -75,33 +55,23 @@ These are **facts**, not sides. When you turn one into a filter, write both side
 
 ## Theatre
 - **Prompts:** Name a musical · a Shakespeare play · a play.
-- **Counting rules:**
-  - Play vs musical vs opera vs operetta (is *Les Mis* a musical? yes; *Carmen*? opera).
-  - Revivals vs originals.
-  - Broadway vs West End premiere.
+- **Counting rules:** Play vs musical vs opera vs operetta (is *Les Mis* a musical? yes; *Carmen*? opera). Revivals vs originals. Broadway vs West End premiere.
 - **Category:** musical / play; tragedy / comedy / history (canonical for Shakespeare); sung-through; jukebox musical.
 - **Place:** premiered on Broadway or the West End; setting (Paris, Italy, the US).
 - **Time:** year of premiere; still running (pin a date); century written.
 - **Number:** Tony / Olivier wins; acts; performances in the original run (1,000+).
 - **Relation:** adapted from a film or book; has a film adaptation; composer also wrote X.
-- **Pitfalls:**
-  - Long-running shows close and reopen.
-  - Genre of Shakespeare's "problem plays".
-  - Many works share titles with their sources.
+- **Pitfalls:** Long-running shows close and reopen. Genre of Shakespeare's "problem plays". Many works share titles with their sources.
 
 ## History: people
 - **Prompts:** Name a Roman emperor · a US president · a famous scientist · a queen.
-- **Counting rules:**
-  - Which list counts (co-emperors, usurpers, regents)?
-  - Name forms and regnal numbers (aliases: "Elizabeth I", "Queen Elizabeth").
+- **Counting rules:** Which list counts (co-emperors, usurpers, regents)? Name forms and regnal numbers (aliases: "Elizabeth I", "Queen Elizabeth").
 - **Category:** ruler / not; military leader; woman; saint; dynasty.
 - **Place:** born in X; ruled from X; buried in X.
 - **Time:** century of birth; reigned before or after X; lived past 70.
 - **Number:** years in office or reigning; age at death; number of spouses.
 - **Relation:** assassinated; succeeded a parent; has a city named after them; appears on currency.
-- **Pitfalls:**
-  - Disputed dates (use the standard reference and say which).
-  - "Born in" for places that changed countries; use the present-day country and say so.
+- **Pitfalls:** Disputed dates (use the standard reference and say which). "Born in" for places that changed countries; use the present-day country and say so.
 
 ## History: events, battles, empires
 - **Prompts:** Name a battle · a war · an empire · a revolution.
@@ -131,16 +101,11 @@ These are **facts**, not sides. When you turn one into a filter, write both side
 - **Time:** retired before X (pin a date); career started in decade X; founded before X.
 - **Number:** championships / majors / Ballon d'Ors; career goals (pin a date); Olympic golds.
 - **Relation:** played for club X; coached after playing; has a stadium named after them.
-- **Pitfalls:**
-  - Active careers change every week; freeze stats "as of" a date in the filter text.
-  - Transfers.
+- **Pitfalls:** Active careers change every week; freeze stats "as of" a date in the filter text. Transfers.
 
 ## Geography
 - **Prompts:** Name a country · a capital city · a river · a mountain · an island.
-- **Counting rules:**
-  - Which list of countries (UN members? include Kosovo, Taiwan?).
-  - Transcontinental countries.
-  - River length sources differ.
+- **Counting rules:** Which list of countries (UN members? include Kosovo, Taiwan?). Transcontinental countries. River length sources differ.
 - **Category:** landlocked; island nation; monarchy; uses the euro.
 - **Place:** continent; borders X; in the Northern Hemisphere.
 - **Time:** independence after 1900; capital moved.

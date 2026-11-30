@@ -1,5 +1,5 @@
 // Video games: every video game on Wikidata (any subclass of video game), covered by 5+ Wikipedias.
-import { minOf, uniq } from './lib.mjs'
+import { minOf, uniq } from '../lib.mjs'
 
 // Platform → family. Each game gets the families of every platform it came out on.
 const PLATFORM = {

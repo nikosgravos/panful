@@ -1,55 +1,20 @@
 /* Global styles. Component styles are inline (see src/ui/pixel.ts). */
-
-:root {
-  color-scheme: dark;
-  background: #1a0f0b;
-  -webkit-text-size-adjust: 100%;
-  text-size-adjust: 100%;
-}
-
-html,
-body,
-#root {
-  height: 100%;
-}
-
-body {
-  margin: 0;
-  overflow: hidden;
-  overscroll-behavior: none;
-  -webkit-tap-highlight-color: transparent;
-}
-
-button {
-  cursor: pointer;
-}
-
-button:disabled {
-  cursor: default;
-}
-
-input::placeholder {
-  color: #a8916c;
-}
-
-:focus-visible {
-  outline: 3px solid #ffd34d;
-  outline-offset: 5px;
-}
-
-input:focus-visible {
-  outline-offset: 0;
-}
-
+:root { color-scheme: dark; background: #1a0f0b; -webkit-text-size-adjust: 100%; text-size-adjust: 100% }
+html, body, #root { height: 100% }
+body { margin: 0; overflow: hidden; overscroll-behavior: none; -webkit-tap-highlight-color: transparent }
+button { cursor: pointer }
+button:disabled { cursor: default }
+input::placeholder { color: #a8916c }
+:focus-visible { outline: 3px solid #ffd34d; outline-offset: 5px }
+input:focus-visible { outline-offset: 0 }
 /* ---------------------------------------------------------------------------
    Game layout (see App.tsx). The pixel scene always covers the whole window.
-
+   
    Phone (default): one column. The top slot is a slim bar at the top (progress,
    gold, the last filter), the bottom slot a compact dock (next filter, pay clock,
    input, Keep), and the pan and scene stay visible in between.
    Wide screens: both slots stack in one column on the right (see below).
    --------------------------------------------------------------------------- */
-
 .layout {
   position: fixed;
   inset: 0;
@@ -58,7 +23,6 @@ input:focus-visible {
   font-family: 'Oswald', 'Arial Narrow', sans-serif;
   color: #fbe8c0;
 }
-
 .layout-ui {
   position: absolute;
   inset: 0;
@@ -68,7 +32,6 @@ input:focus-visible {
   overflow-y: auto;
   padding: max(10px, env(safe-area-inset-top)) 12px max(12px, env(safe-area-inset-bottom));
 }
-
 .layout-col {
   position: relative;
   z-index: 1;
@@ -82,15 +45,8 @@ input:focus-visible {
   gap: 8px;
   animation: enter 260ms ease-out backwards;
 }
-
-.layout-bottom {
-  animation-delay: 60ms;
-}
-
-.layout-gap {
-  flex: 1 0 16px;
-}
-
+.layout-bottom { animation-delay: 60ms }
+.layout-gap { flex: 1 0 16px }
 /* "Your nugget" tag, just above the pan. The scene is bottom-anchored on tall
    screens (100% - 1.215 × width) and height-fitted on wide ones (43.8%). */
 .nugget {
@@ -104,39 +60,15 @@ input:focus-visible {
   pointer-events: none;
   animation: enter 260ms ease-out backwards;
 }
-
-.desktop-only {
-  display: none !important;
-}
-
+.desktop-only { display: none !important }
 /* The filter list: always on wide screens (below your move), on phones only when opened (under the slip). */
-.track {
-  display: flex;
-}
-
-.track[data-open='false'] {
-  display: none;
-}
-
-.title-top {
-  padding-top: 36px;
-  gap: 14px;
-  align-items: center;
-}
-
+.track { display: flex }
+.track[data-open='false'] { display: none }
+.title-top { padding-top: 36px; gap: 14px; align-items: center }
 /* The How to play card opens as an overlay above everything (on every screen size), scrolling if
    it's taller than the screen. Its column is lifted above the bottom slot while it's open. */
-.title-top.how-open {
-  z-index: 5;
-}
-
-.how-backdrop {
-  position: fixed;
-  inset: 0;
-  z-index: 2;
-  background: #0a0605b8;
-}
-
+.title-top.how-open { z-index: 5 }
+.how-backdrop { position: fixed; inset: 0; z-index: 2; background: #0a0605b8 }
 .how-panel {
   position: fixed;
   top: max(12px, env(safe-area-inset-top));
@@ -149,24 +81,17 @@ input:focus-visible {
   box-sizing: border-box;
   transform: translateX(-50%);
 }
-
-.how-panel[data-open='false'] {
-  display: none;
-}
-
+.how-panel[data-open='false'] { display: none }
 /* Wide screens: the pan and one column of UI side by side, centred together in the window. The
    column (440px) is read top to bottom: status, what just happened, your move, the history.
-
+   
    The scene's design is 130u wide, u = the scale (see drawScene.ts and WIDE_LAYOUT in
    src/ui/hooks.ts; keep the numbers in sync). The group is [scene 130u][24px gap][column 440px],
    so the pan's centre sits 232px left of the window's centre and the column starts 65u - 208px
    right of it. u is height-fitted, but never so big that the group (130u + 464px, plus the
    column's 30px outer margin) overflows the window. */
 @media (min-width: 1000px) and (min-height: 560px) {
-  :root {
-    --u: min(calc(100dvh / 281), calc((100vw - 524px) / 130));
-  }
-
+  :root { --u: min(calc(100dvh / 281), calc((100vw - 524px) / 130)) }
   .layout-ui {
     left: calc(50% - 208px + 65 * var(--u) - 30px);
     right: auto;
@@ -177,54 +102,21 @@ input:focus-visible {
     scrollbar-width: thin;
     scrollbar-color: #7a4c22 #1a0f0b;
   }
-
-  .layout-col {
-    max-width: none;
-    gap: 14px;
-    padding: 0;
-  }
-
+  .layout-col { max-width: none; gap: 14px; padding: 0 }
   /* Centred vertically, scrolling (not clipping) when taller than the window. */
-  .layout-top {
-    margin-top: auto;
-  }
-
-  .layout-bottom {
-    margin-bottom: auto;
-  }
-
-  .layout-gap {
-    display: none;
-  }
-
+  .layout-top { margin-top: auto }
+  .layout-bottom { margin-bottom: auto }
+  .layout-gap { display: none }
   /* Over the pan: centred 232px left of the window's centre, 158u above the bottom. */
-  .nugget {
-    position: fixed;
-    right: 464px;
-    top: calc(100% - 158 * var(--u));
-  }
-
-  .desktop-only {
-    display: flex !important;
-  }
-
-  .mobile-only {
-    display: none !important;
-  }
-
-  .track[data-open='false'] {
-    display: flex;
-  }
-
-  .title-top {
-    padding-top: 0;
-  }
+  .nugget { position: fixed; right: 464px; top: calc(100% - 158 * var(--u)) }
+  .desktop-only { display: flex !important }
+  .mobile-only { display: none !important }
+  .track[data-open='false'] { display: flex }
+  .title-top { padding-top: 0 }
 }
-
 /* ---------------------------------------------------------------------------
    The two halves of a filter, face to face (NextFilter, RevealedSides).
    --------------------------------------------------------------------------- */
-
 .sides {
   display: flex;
   flex-direction: column;
@@ -234,14 +126,7 @@ input:focus-visible {
   color: #3a1a1e;
   box-shadow: inset 0 0 0 2px #7a4c22;
 }
-
-.sides-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-}
-
+.sides-head { display: flex; align-items: center; justify-content: space-between; gap: 8px }
 /* What the answer pays (PayChip): a soft gold fill drains slowly behind the amount while full pay
    lasts. Calm on purpose: no seconds, no warning colours, no pulsing. */
 .pay-chip {
@@ -258,7 +143,6 @@ input:focus-visible {
   box-shadow: inset 0 0 0 1px #c9a46a;
   font-variant-numeric: tabular-nums;
 }
-
 .pay-fill {
   position: absolute;
   inset: 0;
@@ -266,56 +150,18 @@ input:focus-visible {
   background: linear-gradient(90deg, #f2b32566, #ffd34d99);
   transition: transform 1s linear;
 }
-
-.pay-amt,
-.pay-was {
-  position: relative;
-}
-
-.pay-chip.late {
-  color: #6a5a42;
-  box-shadow: inset 0 0 0 1px #d4bf96;
-}
-
-.pay-was {
-  font-weight: 500;
-  font-size: 11px;
-  color: #a08a68;
-  text-decoration-thickness: 1.5px;
-}
-
+.pay-amt, .pay-was { position: relative }
+.pay-chip.late { color: #6a5a42; box-shadow: inset 0 0 0 1px #d4bf96 }
+.pay-was { font-weight: 500; font-size: 11px; color: #a08a68; text-decoration-thickness: 1.5px }
 /* The same chip on a dark panel (the rescue dock): light text. */
-.pay-chip.on-dark {
-  color: #fbe8c0;
-  background: #ffffff10;
-  box-shadow: inset 0 0 0 1px #7a4c22;
-}
-
-.pay-chip.on-dark .pay-fill {
-  background: linear-gradient(90deg, #f2b32540, #ffd34d66);
-}
-
-.pay-chip.on-dark.late {
-  color: #e8d3a8;
-  box-shadow: inset 0 0 0 1px #5e3a1a;
-}
-
-.pay-chip.on-dark .pay-was {
-  color: #a8916c;
-}
-
+.pay-chip.on-dark { color: #fbe8c0; background: #ffffff10; box-shadow: inset 0 0 0 1px #7a4c22 }
+.pay-chip.on-dark .pay-fill { background: linear-gradient(90deg, #f2b32540, #ffd34d66) }
+.pay-chip.on-dark.late { color: #e8d3a8; box-shadow: inset 0 0 0 1px #5e3a1a }
+.pay-chip.on-dark .pay-was { color: #a8916c }
 @media (prefers-reduced-motion: reduce) {
-  .pay-fill {
-    transition: none;
-  }
+  .pay-fill { transition: none }
 }
-
-.sides-row {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
-  align-items: stretch;
-}
-
+.sides-row { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: stretch }
 .side {
   position: relative;
   display: flex;
@@ -332,7 +178,6 @@ input:focus-visible {
   background: #fbeed0;
   box-shadow: inset 0 0 0 2px #c9a46a;
 }
-
 /* The coin between the halves. */
 .vs {
   z-index: 1;
@@ -350,34 +195,11 @@ input:focus-visible {
   background: radial-gradient(circle at 35% 30%, #fff3b0 0 15%, #ffd34d 35%, #e09a14 100%);
   box-shadow: 0 0 0 2px #3a1a1e;
 }
-
-.sides-caption {
-  font-family: 'Special Elite', monospace;
-  font-size: 13px;
-  color: #5a3a2a;
-  text-align: center;
-}
-
-.side-mark {
-  font: 600 15px/1 'Oswald', sans-serif;
-}
-
-.sides-row.revealed .side {
-  min-height: 40px;
-  font-size: 15px;
-  padding: 6px 12px;
-}
-
-.side.won {
-  background: #e6f2d6;
-  box-shadow: inset 0 0 0 2px #2f7d3b;
-  color: #1f4a24;
-}
-
-.side.won .side-mark {
-  color: #2f7d3b;
-}
-
+.sides-caption { font-family: 'Special Elite', monospace; font-size: 13px; color: #5a3a2a; text-align: center }
+.side-mark { font: 600 15px/1 'Oswald', sans-serif }
+.sides-row.revealed .side { min-height: 40px; font-size: 15px; padding: 6px 12px }
+.side.won { background: #e6f2d6; box-shadow: inset 0 0 0 2px #2f7d3b; color: #1f4a24 }
+.side.won .side-mark { color: #2f7d3b }
 .side.lost {
   background: #efe2c6;
   box-shadow: inset 0 0 0 2px #d4bf96;
@@ -386,26 +208,10 @@ input:focus-visible {
   text-decoration-color: #a1301f99;
   text-decoration-thickness: 2px;
 }
-
-.side.lost .side-mark {
-  color: #a1301f;
-  text-decoration: none;
-}
-
-.sides-row.revealed .vs {
-  width: 24px;
-  height: 24px;
-  font-size: 9px;
-  margin: 0 -7px;
-}
-
+.side.lost .side-mark { color: #a1301f; text-decoration: none }
+.sides-row.revealed .vs { width: 24px; height: 24px; font-size: 9px; margin: 0 -7px }
 /* The Claim Jumper's stakes: the two outcomes, side by side. */
-.stakes {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 8px;
-}
-
+.stakes { display: grid; grid-template-columns: 1fr 1fr; gap: 8px }
 .stake {
   display: flex;
   flex-direction: column;
@@ -415,24 +221,14 @@ input:focus-visible {
   font: 24px/1 'Rye', serif;
   background: #1a0f0b;
 }
-
 .stake small {
   font: 500 10px/1.2 'Oswald', sans-serif;
   letter-spacing: 1.5px;
   text-transform: uppercase;
   color: #c9b48c;
 }
-
-.stake.bad {
-  color: #ff8a73;
-  box-shadow: inset 0 0 0 2px #a1301f;
-}
-
-.stake.good {
-  color: #9be3a0;
-  box-shadow: inset 0 0 0 2px #2f7d3b;
-}
-
+.stake.bad { color: #ff8a73; box-shadow: inset 0 0 0 2px #a1301f }
+.stake.good { color: #9be3a0; box-shadow: inset 0 0 0 2px #2f7d3b }
 /* Keyboard hint inside a button (fine pointers only). */
 .kbd {
   margin-left: 10px;
@@ -442,47 +238,24 @@ input:focus-visible {
   border: 1.5px solid currentColor;
   opacity: 0.55;
 }
-
 @media (pointer: coarse) {
-  .kbd {
-    display: none;
-  }
+  .kbd { display: none }
 }
-
 @keyframes enter {
-  from {
-    opacity: 0;
-    transform: translateY(10px);
-  }
+  from { opacity: 0; transform: translateY(10px) }
 }
-
 /* Nugs on the result card bobs gently. */
 @keyframes nugs-bob {
-  0%, 100% { transform: translateY(0) rotate(-2deg); }
-  50% { transform: translateY(-4px) rotate(2deg); }
+  0%, 100% { transform: translateY(0) rotate(-2deg) }
+  50% { transform: translateY(-4px) rotate(2deg) }
 }
-
-.nugs-badge {
-  animation: nugs-bob 2.4s ease-in-out infinite;
-  transform-origin: 50% 100%;
-}
-
+.nugs-badge { animation: nugs-bob 2.4s ease-in-out infinite; transform-origin: 50% 100% }
 /* The assay stamp lands on each reveal. */
 @keyframes stamp-in {
-  from {
-    opacity: 0;
-    transform: rotate(-6deg) scale(1.6);
-  }
-  to {
-    opacity: 1;
-    transform: rotate(-6deg) scale(1);
-  }
+  from { opacity: 0; transform: rotate(-6deg) scale(1.6) }
+  to { opacity: 1; transform: rotate(-6deg) scale(1) }
 }
-
-.stamp {
-  animation: stamp-in 260ms cubic-bezier(0.2, 0.8, 0.3, 1.2) 200ms both;
-}
-
+.stamp { animation: stamp-in 260ms cubic-bezier(0.2, 0.8, 0.3, 1.2) 200ms both }
 /* The gold counter's coin, and the change in gold floating up beside it. */
 .coin {
   flex: none;
@@ -492,29 +265,18 @@ input:focus-visible {
   background: radial-gradient(circle at 35% 30%, #fff3b0 0 18%, #ffd34d 30%, #e09a14 70%, #9a5a08 100%);
   box-shadow: 0 0 0 2px #3a1a1e, 0 0 10px #ffd34d66;
 }
-
 @keyframes gold-pop {
-  0% { opacity: 0; transform: translateY(6px) scale(0.8); }
-  15% { opacity: 1; transform: translateY(0) scale(1.15); }
-  70% { opacity: 1; transform: translateY(-14px) scale(1); }
-  100% { opacity: 0; transform: translateY(-22px); }
+  0% { opacity: 0; transform: translateY(6px) scale(0.8) }
+  15% { opacity: 1; transform: translateY(0) scale(1.15) }
+  70% { opacity: 1; transform: translateY(-14px) scale(1) }
+  100% { opacity: 0; transform: translateY(-22px) }
 }
-
 .gold-pop {
   pointer-events: none;
   text-shadow: 0 1px 0 #1a0f0b, 0 0 8px #1a0f0b;
   animation: gold-pop 1400ms ease-out 250ms both;
 }
-
 @media (prefers-reduced-motion: reduce) {
-  .layout-col,
-  .nugget,
-  .nugs-badge,
-  .stamp {
-    animation: none;
-  }
-
-  .gold-pop {
-    display: none;
-  }
+  .layout-col, .nugget, .nugs-badge, .stamp { animation: none }
+  .gold-pop { display: none }
 }

@@ -21,13 +21,10 @@
 import { BALANCE, DIFFICULTY, fits, loadPool, scheduled } from './common.mjs'
 import { kindOf } from './freshness.mjs'
 import { pct } from './preview.mjs'
+import { cli } from '../util.mjs'
 
-const argv = process.argv.slice(2)
-const opt = (name) => {
-  const i = argv.indexOf(`--${name}`)
-  return i >= 0 ? argv[i + 1] : undefined
-}
-const [poolId, level = 'medium'] = argv.filter((a, i) => !a.startsWith('--') && !argv[i - 1]?.startsWith('--'))
+const { pos, opt } = cli(['gold', 'trap', 'avoid', 'replace', 'top', 'max-time-place'])
+const [poolId, level = 'medium'] = pos
 if (!poolId || !DIFFICULTY[level]) throw new Error('usage: npm run puzzle:search <pool> <easy|medium|hard|expert> [-- --gold "A,B" --trap A --avoid tag --replace id --top N]')
 const target = DIFFICULTY[level]
 const list = (s) => (s ? s.split(',').map((x) => x.trim()).filter(Boolean) : [])
