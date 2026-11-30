@@ -1,81 +1,79 @@
 {
-  "id": "scientist-women",
-  "prompt": "Name a scientist",
-  "poolId": "scientist",
+  "id": "tv-short-runs",
+  "prompt": "Name a TV show",
+  "poolId": "tv",
   "difficulty": "hard",
-  "vein": "European women scientists who died before 1950",
+  "vein": "Short-lived American shows with one-word titles",
   "filters": [
     {
-      "label": "Born",
+      "label": "Format",
       "sides": {
-        "pass": "Born after 1700",
-        "fail": "Born in 1700 or earlier"
+        "pass": "Live action",
+        "fail": "Animated"
       },
-      "text": "…was born after 1700",
+      "text": "…is live action",
       "test": {
-        "tag": "birthYear",
-        "op": ">",
-        "value": 1700
-      },
-      "receipt": "{answer} was born in {birthYear}."
-    },
-    {
-      "label": "Nobel",
-      "sides": {
-        "pass": "No science Nobel Prize",
-        "fail": "Won a science Nobel Prize"
-      },
-      "text": "…never won a Nobel Prize in Physics, Chemistry or Medicine",
-      "test": {
-        "tag": "nobel",
+        "tag": "animated",
         "op": "==",
         "value": false
       },
-      "receipt": "{answer} won a Nobel Prize."
+      "receipt": "{answer} is animated."
     },
     {
-      "label": "Woman",
+      "label": "Origin",
       "sides": {
-        "pass": "A woman",
-        "fail": "Not a woman"
+        "pass": "Made in the US",
+        "fail": "Not made in the US"
       },
-      "text": "…is a woman",
+      "text": "…was made in the US",
       "test": {
-        "tag": "female",
-        "op": "==",
-        "value": true
-      },
-      "receipt": "{answer} isn't a woman."
-    },
-    {
-      "label": "Birthplace",
-      "sides": {
-        "pass": "Born in Europe",
-        "fail": "Born outside Europe"
-      },
-      "text": "…was born in Europe",
-      "test": {
-        "tag": "continents",
+        "tag": "countries",
         "op": "includes",
-        "value": "europe"
+        "value": "us"
       },
-      "receipt": "{answer} wasn't born in Europe."
+      "receipt": "{answer} wasn't made in the US. (Co-productions count.)"
     },
     {
-      "label": "Died",
+      "label": "Premiere",
       "sides": {
-        "pass": "Died before 1950",
-        "fail": "Died in 1950 or later, or still alive"
+        "pass": "First aired before 2005",
+        "fail": "First aired in 2005 or later"
       },
-      "text": "…died before 1950",
+      "text": "…first aired before 2005",
       "test": {
-        "tag": "deathYear",
+        "tag": "firstYear",
         "op": "<",
-        "value": 1950
+        "value": 2005
       },
-      "ifMissing": "fails",
-      "receipt": "{answer} died in {deathYear}.",
-      "missingReceipt": "{answer} is still alive (or their death year is unknown)."
+      "receipt": "{answer} first aired in {firstYear}."
+    },
+    {
+      "label": "Run",
+      "sides": {
+        "pass": "Ran 3 seasons or fewer",
+        "fail": "Ran more than 3 seasons"
+      },
+      "text": "…ran 3 seasons or fewer",
+      "test": {
+        "tag": "seasons",
+        "op": "<=",
+        "value": 3
+      },
+      "receipt": "{answer} ran {seasons} seasons."
+    },
+    {
+      "label": "Title",
+      "sides": {
+        "pass": "One-word title",
+        "fail": "Title of two or more words"
+      },
+      "text": "…has a one-word title",
+      "test": {
+        "tag": "words",
+        "op": "==",
+        "value": 1
+      },
+      "receipt": "“{answer}” is {words} words long. (A part in brackets doesn't count.)"
     }
   ]
 }

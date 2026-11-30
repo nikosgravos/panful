@@ -1,79 +1,83 @@
 {
-  "id": "elements-latin-symbols",
-  "prompt": "Name a chemical element",
-  "poolId": "element",
-  "difficulty": "medium",
-  "vein": "Heavy metals with Latin and German symbols",
+  "id": "dogs-big-mainland-europe",
+  "prompt": "Name a dog breed",
+  "poolId": "dog",
+  "difficulty": "easy",
+  "vein": "Big breeds from mainland Europe",
   "filters": [
     {
-      "label": "Radioactive",
+      "label": "Not US",
       "sides": {
-        "pass": "Not radioactive",
-        "fail": "Radioactive"
+        "pass": "Not from the US",
+        "fail": "From the US"
       },
-      "text": "…is not radioactive",
+      "text": "…isn't from the US",
       "test": {
-        "tag": "radioactive",
-        "op": "==",
-        "value": false
+        "tag": "countries",
+        "op": "excludes",
+        "value": "us"
       },
-      "receipt": "{answer} is radioactive: none of its forms are stable."
+      "receipt": "{answer} comes from the US.",
+      "missingReceipt": "Where {answer} comes from isn't on record, so it can't pass."
     },
     {
-      "label": "Room temp",
+      "label": "Europe",
       "sides": {
-        "pass": "A solid or liquid",
-        "fail": "A gas"
+        "pass": "From Europe",
+        "fail": "From elsewhere"
       },
-      "text": "…is a solid or liquid at room temperature",
+      "text": "…comes from Europe",
       "test": {
-        "tag": "gas",
-        "op": "==",
-        "value": false
+        "tag": "continents",
+        "op": "includes",
+        "value": "europe"
       },
-      "receipt": "{answer} is a gas at room temperature."
+      "receipt": "{answer} doesn't come from Europe. (Siberian breeds count as Asian.)",
+      "missingReceipt": "Where {answer} comes from isn't on record, so it can't pass."
     },
     {
-      "label": "Atomic no.",
+      "label": "Not UK",
       "sides": {
-        "pass": "Atomic number 50 or more",
-        "fail": "Atomic number under 50"
+        "pass": "Not from the UK",
+        "fail": "From the UK"
       },
-      "text": "…has atomic number 50 or more",
+      "text": "…isn't from the UK",
       "test": {
-        "tag": "z",
+        "tag": "countries",
+        "op": "excludes",
+        "value": "gb"
+      },
+      "receipt": "{answer} comes from the UK.",
+      "missingReceipt": "Where {answer} comes from isn't on record, so it can't pass."
+    },
+    {
+      "label": "Name",
+      "sides": {
+        "pass": "Name of 8+ letters",
+        "fail": "Name of 7 letters or fewer"
+      },
+      "text": "…has a name of 8 letters or more",
+      "test": {
+        "tag": "letters",
         "op": ">=",
-        "value": 50
+        "value": 8
       },
-      "receipt": "{answer} is element {z}."
+      "receipt": "“{answer}” has {letters} letters."
     },
     {
-      "label": "Ending",
+      "label": "Size",
       "sides": {
-        "pass": "Name doesn't end in -ium",
-        "fail": "Name ends in -ium"
+        "pass": "Over 45 cm tall",
+        "fail": "45 cm or shorter"
       },
-      "text": "…has a name that doesn't end in -ium",
+      "text": "…stands over 45 cm at the shoulder",
       "test": {
-        "tag": "endsIum",
-        "op": "==",
-        "value": false
+        "tag": "heightCm",
+        "op": ">",
+        "value": 45
       },
-      "receipt": "{answer} ends in -ium."
-    },
-    {
-      "label": "Symbol",
-      "sides": {
-        "pass": "Symbol from another language",
-        "fail": "Symbol from its English name"
-      },
-      "text": "…has a symbol from another language",
-      "test": {
-        "tag": "symbolFromName",
-        "op": "==",
-        "value": false
-      },
-      "receipt": "{answer}'s symbol, {symbol}, comes from its English name."
+      "receipt": "{answer} stands {heightCm} cm at most.",
+      "missingReceipt": "{answer}'s height isn't on record, so it can't pass."
     }
   ]
 }

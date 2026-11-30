@@ -1,59 +1,45 @@
 {
-  "id": "songs-solo-hits",
-  "prompt": "Name a song",
-  "poolId": "song",
+  "id": "video-games-easy",
+  "prompt": "Name a video game",
+  "poolId": "game",
   "difficulty": "easy",
-  "vein": "Short-titled solo hits from 1980 to 2021",
+  "vein": "Short-titled games from 1995 on, made outside Japan",
   "filters": [
-    {
-      "label": "Language",
-      "sides": {
-        "pass": "Sung in English",
-        "fail": "Not sung in English"
-      },
-      "text": "…is sung in English",
-      "test": {
-        "tag": "english",
-        "op": "==",
-        "value": true
-      },
-      "receipt": "{answer} isn't sung in English."
-    },
     {
       "label": "Era",
       "sides": {
-        "pass": "Came out in 1980 or later",
-        "fail": "Came out before 1980"
+        "pass": "Came out in 1990 or later",
+        "fail": "Came out before 1990"
       },
-      "text": "…came out in 1980 or later",
+      "text": "…came out in 1990 or later",
       "test": {
         "tag": "year",
         "op": ">=",
-        "value": 1980
+        "value": 1990
       },
       "receipt": "{answer} came out in {year}."
     },
     {
-      "label": "Artist",
+      "label": "Maker",
       "sides": {
-        "pass": "By a solo artist",
-        "fail": "By a band or group"
+        "pass": "Not made or published by Nintendo",
+        "fail": "Made or published by Nintendo"
       },
-      "text": "…is by a solo artist",
+      "text": "…isn't a Nintendo game",
       "test": {
-        "tag": "band",
+        "tag": "nintendo",
         "op": "==",
         "value": false
       },
-      "receipt": "{answer} is by a band or group. (Duets count as solo.)"
+      "receipt": "{answer} is a Nintendo game."
     },
     {
       "label": "Title",
       "sides": {
-        "pass": "One- or two-word title",
+        "pass": "Title of one or two words",
         "fail": "Three words or more"
       },
-      "text": "…has a title of one or two words (not counting a part in brackets)",
+      "text": "…has a title of one or two words",
       "test": {
         "tag": "words",
         "op": "<=",
@@ -62,16 +48,30 @@
       "receipt": "“{answer}” is {words} words long. (A part in brackets doesn't count.)"
     },
     {
-      "label": "Recent",
+      "label": "Origin",
       "sides": {
-        "pass": "Came out before 2022",
-        "fail": "Came out in 2022 or later"
+        "pass": "Not made in Japan",
+        "fail": "Made in Japan"
       },
-      "text": "…came out before 2022",
+      "text": "…wasn't made in Japan",
+      "test": {
+        "tag": "countries",
+        "op": "excludes",
+        "value": "jp"
+      },
+      "receipt": "{answer} was made in Japan."
+    },
+    {
+      "label": "Release",
+      "sides": {
+        "pass": "Came out in 1995 or later",
+        "fail": "Came out from 1990 to 1994"
+      },
+      "text": "…came out in 1995 or later",
       "test": {
         "tag": "year",
-        "op": "<",
-        "value": 2022
+        "op": ">=",
+        "value": 1995
       },
       "receipt": "{answer} came out in {year}."
     }

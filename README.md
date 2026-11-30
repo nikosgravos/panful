@@ -380,6 +380,8 @@ Then `npm run pool:build <id>` (seconds, from the cache) and `npm run check-puzz
 
 Commit and push to `master`. `.github/workflows/deploy.yml` runs lint, tests (including the fairness audit) and the build, then publishes to GitHub Pages. Queued puzzles go out with the deploy and unlock on their days with no further action.
 
+To run SIEVE as a real service (a server, a database, accounts, real pick counts), see [docs/production.md](docs/production.md). It covers the recommended stack, costs, how Krillion does it, and the build order.
+
 ## Reference: draft format
 
 | Field | Required | Meaning |

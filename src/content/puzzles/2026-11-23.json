@@ -1,79 +1,81 @@
 {
-  "id": "video-games-easy",
-  "prompt": "Name a video game",
-  "poolId": "game",
-  "difficulty": "easy",
-  "vein": "Short-titled games from 1995 on, made outside Japan",
+  "id": "war-19th-century",
+  "prompt": "Name a war",
+  "poolId": "war",
+  "difficulty": "hard",
+  "vein": "Short 19th-century wars with hyphenated names",
   "filters": [
     {
-      "label": "Era",
+      "label": "Start",
       "sides": {
-        "pass": "Came out in 1990 or later",
-        "fail": "Came out before 1990"
+        "pass": "Began after 1800",
+        "fail": "Began in 1800 or earlier"
       },
-      "text": "…came out in 1990 or later",
+      "text": "…began after 1800",
       "test": {
-        "tag": "year",
-        "op": ">=",
-        "value": 1990
+        "tag": "startYear",
+        "op": ">",
+        "value": 1800
       },
-      "receipt": "{answer} came out in {year}."
+      "receipt": "{answer} began in {startYear}."
     },
     {
-      "label": "Maker",
+      "label": "End",
       "sides": {
-        "pass": "Not made or published by Nintendo",
-        "fail": "Made or published by Nintendo"
+        "pass": "Ended before 1900",
+        "fail": "Ended in 1900 or later, or still going"
       },
-      "text": "…isn't a Nintendo game",
+      "text": "…ended before 1900",
       "test": {
-        "tag": "nintendo",
-        "op": "==",
-        "value": false
+        "tag": "endYear",
+        "op": "<",
+        "value": 1900
       },
-      "receipt": "{answer} is a Nintendo game."
+      "ifMissing": "fails",
+      "receipt": "{answer} ended in {endYear}.",
+      "missingReceipt": "{answer} is still going (or has no agreed end date)."
     },
     {
-      "label": "Title",
+      "label": "Length",
       "sides": {
-        "pass": "Title of one or two words",
-        "fail": "Three words or more"
+        "pass": "Ended the year it began, or the next",
+        "fail": "Ended two or more years later"
       },
-      "text": "…has a title of one or two words",
+      "text": "…ended within a year of starting (end year minus start year is 0 or 1)",
+      "test": {
+        "tag": "years",
+        "op": "<=",
+        "value": 1
+      },
+      "receipt": "{answer} lasted {startYear}–{endYear}. (End year minus start year.)"
+    },
+    {
+      "label": "Name",
+      "sides": {
+        "pass": "Two-word name",
+        "fail": "Any other number of words"
+      },
+      "text": "…has a two-word name (a year in brackets doesn't count)",
       "test": {
         "tag": "words",
-        "op": "<=",
+        "op": "==",
         "value": 2
       },
-      "receipt": "“{answer}” is {words} words long. (A part in brackets doesn't count.)"
+      "receipt": "“{answer}” is {words} words long. (A year in brackets doesn't count.)"
     },
     {
-      "label": "Origin",
+      "label": "Hyphen",
       "sides": {
-        "pass": "Not made in Japan",
-        "fail": "Made in Japan"
+        "pass": "A hyphen or dash in its name",
+        "fail": "No hyphen or dash in its name"
       },
-      "text": "…wasn't made in Japan",
+      "text": "…has a hyphen or dash in its name",
       "test": {
-        "tag": "countries",
-        "op": "excludes",
-        "value": "jp"
+        "tag": "hyphen",
+        "op": "==",
+        "value": true
       },
-      "receipt": "{answer} was made in Japan."
-    },
-    {
-      "label": "Release",
-      "sides": {
-        "pass": "Came out in 1995 or later",
-        "fail": "Came out from 1990 to 1994"
-      },
-      "text": "…came out in 1995 or later",
-      "test": {
-        "tag": "year",
-        "op": ">=",
-        "value": 1995
-      },
-      "receipt": "{answer} came out in {year}."
+      "receipt": "“{answer}” has no hyphen or dash."
     }
   ]
 }

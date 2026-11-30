@@ -1,81 +1,81 @@
 {
-  "id": "war-19th-century",
-  "prompt": "Name a war",
-  "poolId": "war",
+  "id": "scientist-women",
+  "prompt": "Name a scientist",
+  "poolId": "scientist",
   "difficulty": "hard",
-  "vein": "Short 19th-century wars with hyphenated names",
+  "vein": "European women scientists who died before 1950",
   "filters": [
     {
-      "label": "Start",
+      "label": "Born",
       "sides": {
-        "pass": "Began after 1800",
-        "fail": "Began in 1800 or earlier"
+        "pass": "Born after 1700",
+        "fail": "Born in 1700 or earlier"
       },
-      "text": "…began after 1800",
+      "text": "…was born after 1700",
       "test": {
-        "tag": "startYear",
+        "tag": "birthYear",
         "op": ">",
-        "value": 1800
+        "value": 1700
       },
-      "receipt": "{answer} began in {startYear}."
+      "receipt": "{answer} was born in {birthYear}."
     },
     {
-      "label": "End",
+      "label": "Nobel",
       "sides": {
-        "pass": "Ended before 1900",
-        "fail": "Ended in 1900 or later, or still going"
+        "pass": "No science Nobel Prize",
+        "fail": "Won a science Nobel Prize"
       },
-      "text": "…ended before 1900",
+      "text": "…never won a Nobel Prize in Physics, Chemistry or Medicine",
       "test": {
-        "tag": "endYear",
-        "op": "<",
-        "value": 1900
-      },
-      "ifMissing": "fails",
-      "receipt": "{answer} ended in {endYear}.",
-      "missingReceipt": "{answer} is still going (or has no agreed end date)."
-    },
-    {
-      "label": "Length",
-      "sides": {
-        "pass": "Ended the year it began, or the next",
-        "fail": "Ended two or more years later"
-      },
-      "text": "…ended within a year of starting (end year minus start year is 0 or 1)",
-      "test": {
-        "tag": "years",
-        "op": "<=",
-        "value": 1
-      },
-      "receipt": "{answer} lasted {startYear}–{endYear}. (End year minus start year.)"
-    },
-    {
-      "label": "Name",
-      "sides": {
-        "pass": "Two-word name",
-        "fail": "Any other number of words"
-      },
-      "text": "…has a two-word name (a year in brackets doesn't count)",
-      "test": {
-        "tag": "words",
+        "tag": "nobel",
         "op": "==",
-        "value": 2
+        "value": false
       },
-      "receipt": "“{answer}” is {words} words long. (A year in brackets doesn't count.)"
+      "receipt": "{answer} won a Nobel Prize."
     },
     {
-      "label": "Hyphen",
+      "label": "Woman",
       "sides": {
-        "pass": "A hyphen or dash in its name",
-        "fail": "No hyphen or dash in its name"
+        "pass": "A woman",
+        "fail": "Not a woman"
       },
-      "text": "…has a hyphen or dash in its name",
+      "text": "…is a woman",
       "test": {
-        "tag": "hyphen",
+        "tag": "female",
         "op": "==",
         "value": true
       },
-      "receipt": "“{answer}” has no hyphen or dash."
+      "receipt": "{answer} isn't a woman."
+    },
+    {
+      "label": "Birthplace",
+      "sides": {
+        "pass": "Born in Europe",
+        "fail": "Born outside Europe"
+      },
+      "text": "…was born in Europe",
+      "test": {
+        "tag": "continents",
+        "op": "includes",
+        "value": "europe"
+      },
+      "receipt": "{answer} wasn't born in Europe."
+    },
+    {
+      "label": "Died",
+      "sides": {
+        "pass": "Died before 1950",
+        "fail": "Died in 1950 or later, or still alive"
+      },
+      "text": "…died before 1950",
+      "test": {
+        "tag": "deathYear",
+        "op": "<",
+        "value": 1950
+      },
+      "ifMissing": "fails",
+      "receipt": "{answer} died in {deathYear}.",
+      "missingReceipt": "{answer} is still alive (or their death year is unknown)."
     }
   ]
 }

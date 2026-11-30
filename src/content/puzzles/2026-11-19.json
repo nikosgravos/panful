@@ -1,81 +1,79 @@
 {
-  "id": "painter-french",
-  "prompt": "Name a painter",
-  "poolId": "painter",
+  "id": "city-high-altitude",
+  "prompt": "Name a city",
+  "poolId": "city",
   "difficulty": "hard",
-  "vein": "French painters who died young, before 1900",
+  "vein": "North American cities over 1,000 m up",
   "filters": [
     {
-      "label": "Birthplace",
+      "label": "Hemisphere",
       "sides": {
-        "pass": "Born in Europe",
-        "fail": "Born outside Europe"
+        "pass": "North of the equator",
+        "fail": "South of the equator"
       },
-      "text": "…was born in Europe",
+      "text": "…is north of the equator",
+      "test": {
+        "tag": "lat",
+        "op": ">",
+        "value": 0
+      },
+      "receipt": "{answer} is south of the equator."
+    },
+    {
+      "label": "Capital",
+      "sides": {
+        "pass": "Not a national capital",
+        "fail": "A national capital"
+      },
+      "text": "…is not a national capital",
+      "test": {
+        "tag": "capital",
+        "op": "==",
+        "value": false
+      },
+      "receipt": "{answer} is a national capital."
+    },
+    {
+      "label": "Size",
+      "sides": {
+        "pass": "Under 2 million people",
+        "fail": "2 million people or more"
+      },
+      "text": "…has fewer than 2 million people (city proper)",
+      "test": {
+        "tag": "population",
+        "op": "<",
+        "value": 2000000
+      },
+      "receipt": "{answer} has {population} people."
+    },
+    {
+      "label": "Continent",
+      "sides": {
+        "pass": "In North America",
+        "fail": "On another continent"
+      },
+      "text": "…is in North America (Central America and the Caribbean count)",
       "test": {
         "tag": "continents",
         "op": "includes",
-        "value": "europe"
+        "value": "north-america"
       },
-      "receipt": "{answer} wasn't born in Europe."
+      "receipt": "{answer} isn't in North America."
     },
     {
-      "label": "Era",
+      "label": "Altitude",
       "sides": {
-        "pass": "Died before 1900",
-        "fail": "Died in 1900 or later, or still alive"
+        "pass": "More than 1,000 m above sea level",
+        "fail": "1,000 m above sea level or lower"
       },
-      "text": "…died before 1900",
+      "text": "…sits more than 1,000 m above sea level",
       "test": {
-        "tag": "deathYear",
-        "op": "<",
-        "value": 1900
-      },
-      "ifMissing": "fails",
-      "receipt": "{answer} died in {deathYear}.",
-      "missingReceipt": "{answer} is still alive (or their death year is unknown)."
-    },
-    {
-      "label": "Lifespan",
-      "sides": {
-        "pass": "Lived under 50 years",
-        "fail": "Lived 50 years or more"
-      },
-      "text": "…lived under 50 years (death year minus birth year)",
-      "test": {
-        "tag": "ageAtDeath",
-        "op": "<",
-        "value": 50
-      },
-      "receipt": "{answer} lived {birthYear}–{deathYear}. (Death year minus birth year.)"
-    },
-    {
-      "label": "Born",
-      "sides": {
-        "pass": "Born after 1600",
-        "fail": "Born in 1600 or earlier"
-      },
-      "text": "…was born after 1600",
-      "test": {
-        "tag": "birthYear",
+        "tag": "elevation",
         "op": ">",
-        "value": 1600
+        "value": 1000
       },
-      "receipt": "{answer} was born in {birthYear}."
-    },
-    {
-      "label": "Country",
-      "sides": {
-        "pass": "Born in France",
-        "fail": "Born outside France"
-      },
-      "text": "…was born in France",
-      "test": {
-        "tag": "bornIn",
-        "op": "==",
-        "value": "fr"
-      },
-      "receipt": "{answer} wasn't born in France."
+      "receipt": "{answer} sits at {elevation} m."
     }
   ]
 }
