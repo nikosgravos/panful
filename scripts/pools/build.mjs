@@ -8,13 +8,15 @@
 import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { compileDeclarative } from './declarative.mjs'
 import { countries, labels, membership, property, qrank, uniq, wikipediaTitles } from './lib.mjs'
 
 const HERE = dirname(fileURLToPath(import.meta.url))
 const OUT_DIR = join(HERE, '..', '..', 'src', 'content', 'pools')
 const name = process.argv[2]
 if (!name) throw new Error('usage: node scripts/pools/build.mjs <pool>')
-const config = (await import(`./${name}.config.mjs`)).default
+// Configs are either code (a `map` function) or declarative (a list of `facts`, see declarative.mjs).
+const config = compileDeclarative((await import(`./${name}.config.mjs`)).default)
 const overridesFile = join(HERE, `${name}.overrides.json`)
 const overrides = existsSync(overridesFile) ? JSON.parse(readFileSync(overridesFile, 'utf8')) : {}
 const progress = (msg) => process.stdout.write(`\r  ${msg}          `)
@@ -45,7 +47,7 @@ for (const [from, props] of Object.entries(config.refs ?? {})) {
   refFacts[from] = {}
   for (const [P, kind] of Object.entries(props)) refFacts[from][P] = await property(refIds, P, kind, (m) => progress(`${from}→${m}`))
 }
-const ctx = { countries: await countries(), ...(await config.prepare?.()) }
+const ctx = { countries: await countries(), ...(await config.prepare?.({ facts, refFacts })) }
 process.stdout.write('\n')
 
 let answers = []

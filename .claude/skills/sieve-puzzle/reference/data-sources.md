@@ -1,6 +1,6 @@
 # Data sources for answer pools
 
-The goal is the most complete pool possible: every answer a player could reasonably type, with the facts the filters need and a familiarity score. Krillion describes its own process the same way: "aggregating datasets (dictionaries, wiki pages, encyclopedias, whatever sources the question calls for), then merging and cleaning the result into one answer set". Its rarity comes from "a familiarity database of how often a word or name actually turns up in what people read and write", with an LLM and a manual pass where that doesn't work.
+The goal is a **small, complete, checked** list for a focused prompt: every answer a player could reasonably type, with the facts the filters need and a familiarity score, and no more. Size it by difficulty (about 800 answers for easy up to 3,500 for expert, never over 5,000; see SKILL.md, "Scope"). Start every new list with `npm run pool:new <id> "<theme>"`, which finds the category, sizes it and picks the facts; the rest of this file is for reading its output critically and for categories it can't model. Krillion describes its own process the same way: "aggregating datasets (dictionaries, wiki pages, encyclopedias, whatever sources the question calls for), then merging and cleaning the result into one answer set". Its rarity comes from "a familiarity database of how often a word or name actually turns up in what people read and write", with an LLM and a manual pass where that doesn't work.
 
 ## The backbone: Wikidata
 

@@ -52,7 +52,8 @@ Requires Node 22+. Pool building also needs internet access (Wikidata and QRank)
 | `npm run puzzle:fresh` | Freshness of every puzzle: how many of its filters are new compared with the puzzles before it | < 1 s |
 | `npm run puzzle:splits <pool \| draft> [k]` | Every coin-flip split in the data for the answers still in (the whole list, or after a draft's first k filters): both sides' famous answers, what "the rest" is, answers on a cutoff | < 1 s |
 | `npm run puzzle:search <pool> <difficulty> [-- --gold "A,B" --trap A --avoid tag --replace id]` | Search thousands of filter sequences and print the best complete designs: every split even, the bigger side staying in only sometimes, on target for the difficulty, fresh. You write the wording | < 1 s |
-| `npm run pool:check <pool> [--list]` | Data check: famous answers missing a fact, impossible values and outliers, duplicate names, ambiguous aliases | ~1 s |
+| `npm run pool:check <pool> [-- --list N]` | Data check: famous answers missing a fact, impossible values and outliers, duplicate names, ambiguous aliases; `--list 300` prints the 300 most familiar answers with every fact, for a full read | ~1 s |
+| `npm run pool:new <id> "<theme>" [-- --difficulty <level> --dry --drop Q… --build]` | Create a list for any theme from scratch: finds the Wikidata category, sizes it for the difficulty (easy ~800 answers … expert ~3,500), shows the branches feeding it and the facts it picked, and writes a declarative `scripts/pools/<id>.config.mjs` | ~1 min (seconds cached) |
 | `npm run pool:build <pool>` | Build or rebuild an answer pool from Wikidata and QRank | 8 s cached; 1–10 min fresh |
 | `npm run pool:facts <pool> [top]` | List every fact Wikidata has for a pool's best-known answers (default top 300), with coverage and examples; `+` marks facts the pool doesn't use yet | ~1 min |
 
@@ -329,7 +330,33 @@ The thresholds are `AUDIT_TARGETS` in `src/engine/audit.ts`.
 
 ## How to: build a new answer pool
 
-A pool is the full list of valid answers for a prompt, with the facts the filters test. Pools are built the way Krillion builds its answer sets: aggregate a complete dataset (Wikidata, CC0), then rank familiarity from a table of how often people actually look each answer up (QRank, a year of Wikipedia pageviews over all languages).
+A pool is the full list of valid answers for a prompt, with the facts the filters test. **Keep prompts focused and pools small**: "Name an animated film" (about 1,100 answers) rather than "Name a film" (36,000). Size it by difficulty: about 800 answers for easy, 1,500 for medium, 2,500 for hard and 3,500 for expert, never more than 5,000 (the audit warns above that). A small list can be read in full, so every fact players will meet is checked, and it builds in seconds.
+
+**Fastest: generate it.** One command turns a theme into a working list, sized for the day's difficulty:
+
+```
+npm run pool:new pastry "pastry" -- --difficulty easy --dry       # read the plan
+npm run pool:new pastry "pastry" -- --difficulty easy --drop Q2957687,Q625825 --build
+npm run pool:check pastry -- --list 300                            # read every answer players will type
+```
+
+It searches Wikidata for the theme and tries the three ways Wikidata models a category (items that *are* one, *kinds* of it, people with it as an *occupation*), picks the coverage floor that lands the list in the difficulty's size band, and profiles the 300 best-known members to choose the facts (a type, a country, years, measures, small categories, and yes/no facts only where a missing value really means "no"). For data integrity it prints the branches the members come through, with examples, so off-theme ones can be cut with `--drop` ("meat pastry" brings in hot dogs), and on people lists it flags members famous mainly for something else (damp them with `popScale` in the overrides).
+
+The result is a **declarative** config, a list of facts instead of mapping code (compiled by `scripts/pools/declarative.mjs`):
+
+```js
+facts: [
+  { tag: 'type', prop: 'P279', kind: 'category' },          // item values → names
+  { tag: 'countries', prop: 'P495', kind: 'country' },      // ISO codes + continents
+  { tag: 'released', prop: 'P577', kind: 'year' },
+  { tag: 'minutes', prop: 'P2047', kind: 'number', si: true, scale: 1 / 60 },
+  { tag: 'basedOn', prop: 'P144', kind: 'has' },            // yes/no
+]
+```
+
+Edit it freely, write the counting rules in `rules`, fix wrong facts in `<id>.overrides.json` and rebuild with `npm run pool:build <id>` (seconds from the cache).
+
+**By hand, for categories Wikidata models oddly,** build a focused list the way Krillion builds its answer sets: a tight dataset (Wikidata, CC0), ranked by how often people actually look each answer up (QRank, a year of Wikipedia pageviews over all languages).
 
 1. Write `scripts/pools/<id>.config.mjs`. Example, a pool of US presidents:
    ```js

@@ -6,13 +6,16 @@
 //   - impossible or outlying values (future years, negative sizes, a value far from the rest)
 //   - duplicate names, and aliases that are another answer's name (typing them is ambiguous)
 //   - famous answers with no facts at all (usually not a real member of the category)
-// --list prints the 40 most familiar answers with every fact, for a quick read-through.
+// --list [N] prints the N most familiar answers (default 40) with every fact. On a focused list of a
+// few hundred, read them all: they're the answers players will actually type.
 // Fix findings in scripts/pools/<pool>.overrides.json and rebuild from the cache.
 
 import { loadPool } from '../puzzles/common.mjs'
 
 const [id, ...flags] = process.argv.slice(2)
-if (!id) throw new Error('usage: npm run pool:check <pool> [--list]')
+if (!id) throw new Error('usage: npm run pool:check <pool> [--list [N]]')
+const listAt = flags.indexOf('--list')
+const listN = listAt < 0 ? 0 : Number(flags[listAt + 1]) || 40
 const pool = loadPool(id)
 const answers = pool.answers
 const top = answers.slice(0, 300)
@@ -84,8 +87,8 @@ else {
   }
 }
 
-if (flags.includes('--list')) {
-  console.log('\nThe 40 most familiar answers:')
-  for (const a of answers.slice(0, 40)) console.log(`  ${a.name.padEnd(30)} ${Object.entries(a.tags).filter(([t]) => !['letters', 'words'].includes(t)).map(([t, v]) => `${t}=${Array.isArray(v) ? v.join('/') : v}`).join('  ')}`)
+if (listN) {
+  console.log(`\nThe ${Math.min(listN, answers.length)} most familiar answers:`)
+  for (const a of answers.slice(0, listN)) console.log(`  ${a.name.padEnd(30)} ${Object.entries(a.tags).filter(([t]) => !['letters', 'words'].includes(t)).map(([t, v]) => `${t}=${Array.isArray(v) ? v.join('/') : v}`).join('  ')}`)
 }
 console.log(`\nFix findings in scripts/pools/${id}.overrides.json, then npm run pool:build ${id} (seconds from the cache).`)

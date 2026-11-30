@@ -19,6 +19,27 @@ The user gives a theme or niche ("TV shows", "Broadway musicals", "Roman emperor
 
 So a puzzle is: a pool of tagged answers, a difficulty, five tag tests, two sides per filter, and a mock pick distribution (how often players type each answer).
 
+## Scope: focused prompts, small lists
+
+**Every pan asks about a focused category anyone can name a few of without thinking**, not a whole domain: "Name an animated film", "Name a car manufacturer", "Name a rapper", "Name a pastry", "Name a dog breed", "Name an NBA team", "Name a chemical element". Not "Name a film" (40,000 answers) and not "Name a Bauhaus architect" (nobody can start). Each day's list is **built from scratch for that day's theme** with `npm run pool:new` (below), sized by the difficulty:
+
+| Difficulty | Answers | Why |
+|---|---|---|
+| easy | ~500–1,500 (aim 800) | only well-known members; everything a casual player types is in |
+| medium | ~800–2,500 (aim 1,500) | |
+| hard | ~1,500–4,000 (aim 2,500) | room for fan-level answers |
+| expert | ~2,500–5,000 (aim 3,500) | deep cuts that fans still recognise |
+
+Under ~300 is too narrow (rescues and gold answers need room); over 5,000 is too broad: narrow the theme.
+
+Why small lists win on every count:
+- **Accuracy:** a few hundred answers carry almost every pick. Read them all (`npm run pool:check <id> -- --list 300`) and fix every wrong fact by hand. On a 20,000-answer list, errors hide in answers you'll never read.
+- **Completeness:** a narrow category can be listed in full, so "not in today's pool" never happens, and the missing famous answers are easy to spot.
+- **Speed:** `pool:new` finds the category, sizes it and picks its facts in about a minute (seconds on a re-run), and the build takes a minute or two. No 10-minute crawls, no hand-written query code.
+- **Better play:** a focused theme makes the facts more knowable ("Pixar or DreamWorks?" is easy among animated films), balanced splits come from the answers players actually type rather than a long tail of obscure ones, and each day feels distinct.
+
+Existing lists (`film`, `song`, `tv`, …) can still be reused for a pan, but a new theme gets its own list from `pool:new`, never a slice of a bigger one.
+
 ## Difficulty: the user's dial
 
 Every puzzle has a `difficulty` (`easy`, `medium`, `hard` or `expert`). Players see it on the title card, and the audit checks the puzzle against that level's targets (`DIFFICULTY` in `src/engine/audit.ts`; `npm run puzzle:try` prints the verdict).
@@ -72,7 +93,7 @@ Rules that make that happen:
 
 **Fair**, because a player who knows the domain can always reason their way through:
 1. **Every filter is an objective, checkable fact.** It must be single-attribute and stable over time. Never use a judgement ("acclaimed", "a comedy" unless the classification is canonical) or something that changes (still airing, current members, active player) unless pinned to a date in the text.
-2. **The pool is as complete as possible.** Every answer to the prompt that a player could reasonably type must be accepted, so "not in today's pool" almost never happens. That means thousands of answers for open prompts ("Name a reptile" has about 13,000 species), aggregated from every good source, with aliases. Top-of-mind answers must all be there, even though they die early.
+2. **The list is complete for its focused prompt, and checked.** Every answer to the prompt that a player could reasonably type must be accepted, with its common aliases, so "not in today's pool" never happens. Keep the prompt focused so the list stays small enough to check in full (see "Scope"): read the most familiar 300 answers and confirm the famous ones are all there, with the right facts.
 3. **A rescue is always possible.** At least 3 answers survive every filter, and several well-known answers strike gold at the end, not one secret answer.
 4. **Coin-flip sides: no side is the safe bet.** Players see both sides before every filter and must guess which stays in. If statistics alone answer that, the filter is dead: "Lives in North America / Doesn't live in North America" is a giveaway, because the catch-all side obviously holds more answers. So every filter classifies the answers into **two named, comparable halves**:
     - **Name both sides.** Each side says what it *is*: "Born in North America" / "Born in Europe", "A gas" / "A solid or liquid", "Animated" / "Live action", "Solo artist" / "Band or group", "Before 2000" / "2000 or later". Never "not X", "non-", "other", "elsewhere", "doesn't", "no …" (the audit flags these words). If the answers still in fall into more than two groups, either zoom in first so only two remain (an earlier filter removes Asia and Africa, then it's Americas vs Europe), or fold the small remainder into a named side ("Born in Europe or Africa"). Keep the two sides about the same length: a much longer side reads as the catch-all.
@@ -142,8 +163,9 @@ Follow guidance over defaults. If a guided choice breaks a fairness rule, say so
 | Step | Tool | Time |
 |---|---|---|
 | Is there a list already? | `ls src/content/pools` · `npm run puzzle:list` | instant |
-| New list | write `scripts/pools/<id>.config.mjs` from the template, `npm run pool:build <id>` | 1–5 min (cached rebuild: seconds) |
-| Check the list's data | `npm run pool:check <id>`: gaps among famous answers, impossible values, outliers, ambiguous aliases | 1 s |
+| **New list for the theme** | `npm run pool:new <id> "<theme>" -- --difficulty <level> --dry`: finds the Wikidata category, sizes it for the difficulty, shows the branches feeding it, flags people famous for something else, and picks the facts. Re-run with `--drop Q…` to cut off-theme branches, then without `--dry` (add `--build` to build and check in one go) | ~1 min (seconds cached) |
+| Build an edited config | `npm run pool:build <id>` | 1–2 min (seconds cached) |
+| Check the list's data | `npm run pool:check <id> -- --list 300`: gaps among famous answers, impossible values, outliers, ambiguous aliases, and every answer players will type, with its facts. Read the whole list; fix what's wrong in the overrides | 1 s + a read |
 | Find a new fact | `npm run pool:facts <id>` | ~1 min |
 | Design the five filters | `npm run puzzle:search <id> <difficulty>` searches thousands of sequences and prints complete designs that meet every balance, difficulty and freshness rule (`-- --trap X`, `--gold "A,B"`, `--avoid tag`, `--replace <id>` when redoing a pan). Pick one whose deciding facts players can know, then write the wording | < 1 s |
 | Fine-tune a step | `npm run puzzle:splits <id>`, or `npm run puzzle:splits drafts/<slug>.json` after the filters so far | < 1 s |
@@ -151,10 +173,10 @@ Follow guidance over defaults. If a guided choice breaks a fairness rule, say so
 | Check the draft | `npm run puzzle:try drafts/<slug>.json`: balance, difficulty, freshness, and the **verify list** | < 1 s |
 | Verify facts online | only the names on the verify list (trap, top gold, top decoys, famous answers on a cutoff) | a few searches |
 
-Reuse a list whenever you can: most pans only need new filters on an existing list. Fix data problems in the overrides file as `pool:check` finds them, never by hand-editing the built JSON.
+A list that fits today's theme can be reused with new filters; a new theme gets a new list from `pool:new`. Fix data problems in the overrides file as `pool:check` finds them, never by hand-editing the built JSON.
 
 0. **Settle the difficulty** (see "Difficulty: the user's dial"). Everything after this aims at it.
-1. **Frame the prompt and its counting rules.** Write down what counts as an answer and how edge cases are decided, e.g. "TV show = a series; miniseries count; revivals count towards seasons and end year; films and spin-offs don't". These rules go in the pool file's header and decide every tag.
+1. **Frame a focused prompt and its counting rules.** Narrow the user's theme to a category anyone can name a few of, sized for the difficulty (see "Scope"): "films" becomes "animated films" or "horror films"; "cars" becomes "car manufacturers"; "food" becomes "pastries" or "cheeses". If the user names a broad theme, pick the focused slice that makes the best pan and say so. Then write down what counts as an answer and how edge cases are decided, e.g. "animated film = a feature-length animated film from any studio or country; shorts and TV specials don't count; released by 2026". These rules go in the list's header and decide every tag.
 2. **Get the data first.** Reuse the pool in `src/content/pools/` or build it (steps 6–7). Then map the answer space in three tiers, using the pool's familiarity order:
    - **Top of mind**: the ~30 answers most players type first.
    - **Mid tier**: known to anyone interested in the domain.
@@ -169,13 +191,20 @@ Reuse a list whenever you can: most pans only need new filters on an existing li
    - `text`: the rule as a phrase for the history, written as "…ran 3 seasons or fewer".
    - `receipt`: why an answer missed, e.g. "{answer} ran longer than 3 seasons". Receipts can use `{answer}` and any tag name.
    - If a missing value legitimately means "doesn't fit" (living people have no death year, ongoing shows no end year), add `"ifMissing": "fails"` so the audit doesn't flag it, and a `missingReceipt` such as "{answer} is still alive."
-6. **Build the pool from data, as completely as possible.** Follow [reference/data-sources.md](reference/data-sources.md):
-   - **Aggregate every good source** for the category, the way Krillion does ("dictionaries, wiki pages, encyclopedias, whatever sources the question calls for"), then merge and clean them into one answer set. The backbone is Wikidata, because it lists every item in a category *with the facts the filters need*. Add specialist databases and Wikipedia lists for answers Wikidata misses.
-   - **Reuse a pool if one exists** in `src/content/pools/` (`npm run puzzle:list` shows which pools recent puzzles use). Most days only need new filters on an existing pool: that takes seconds. Otherwise write `scripts/pools/<pool>.config.mjs` (membership query, properties, mapping to tags, counting rules) and run `npm run pool:build <pool>`. A new pool of ~20,000 answers takes a few minutes; rebuilding from the cache takes under a minute. It writes `src/content/pools/<pool>.json`, most familiar answers first, and prints how complete each tag is.
-   - **Set the coverage floor** (`minLinks`: Wikipedia language editions covering the item) low enough that anything a player might type is in. Typically 2–8 depending on how big the category is, and 1 for species. The pool can hold tens of thousands of answers; it loads only when its puzzle is played.
+6. **Get a small, complete, checked list.** Follow [reference/data-sources.md](reference/data-sources.md):
+   - **Generate it: `npm run pool:new <id> "<theme>" -- --difficulty <level> --dry`.** Use the singular noun players would use ("pastry", "car manufacturer", "rapper", "animated film"). In about a minute it:
+     1. searches Wikidata for the theme and tries the three ways Wikidata models a category: items that **are** one (Toyota is a car manufacturer), **kinds** of it (a croissant is a kind of pastry), and people with it as an **occupation** (rapper). It picks the candidate and mode that best fit the size band and prints the alternatives; force one with `--class Q… --mode instances|kinds|occupation`.
+     2. sets the coverage floor (`minLinks`, Wikipedias covering an item) that lands the list in the difficulty's band (`--size N` to aim elsewhere).
+     3. prints the 30 best-known members. If they aren't what players would type, it's the wrong category.
+     4. **Integrity: branches.** For classes it lists every branch the members come through, with examples. Wikidata's class tree wanders (a "meat pastry" branch makes hot dogs and croque-monsieurs pastries; "cracker" isn't a pastry to most people), so read the branches and re-run with `--drop Q1,Q2` to cut the off-theme ones. An item stays if it also belongs through a good branch.
+     5. **Integrity: people.** For occupations it flags well-known members famous mainly for something else (John Cena, Shaquille O'Neal as rappers). Damp each one players wouldn't type with `"popScale": 0.3` in the overrides.
+     6. profiles the 300 best-known members and picks the facts: the branch as a `type`, a country, years, measures in proper units, small categories (genre, label, technique, MPA rating, ingredient) and yes/no facts. Yes/no facts come only from a vetted list where a missing value really means "no" (based on a book, has a sequel, defunct, member of a group, won an award), never "has a number of children"-style facts that only measure how complete Wikidata is. Awards are flagged as patchy: verify the famous answers. It also lists other well-covered facts to add by hand.
+   - Then write it: the same command without `--dry` writes `scripts/pools/<id>.config.mjs`, a **declarative** config (a list of `facts`, compiled by `scripts/pools/declarative.mjs`: kinds `year`, `number`, `country`, `category`, `has`, `count`), and an empty `<id>.overrides.json`. Edit the facts list freely (add a property from the "also available" line, drop a dull fact), write the counting rules in `rules`, and build with `npm run pool:build <id>` (or pass `--build` to `pool:new` to build and run `pool:check` at once).
+   - **Never ship it unread.** The generator picks the category and facts; correctness still comes from the full read in `pool:check` below.
+   - **Curated is fine.** For categories Wikidata models badly (the bug list's folk names, a chart's songs), a hand-written table keyed by Wikidata ids is often faster and more accurate than a query.
    - **Aliases:** Wikidata's English aliases come in automatically. Add common abbreviations, nicknames and alternate or translated titles (*HIMYM*, *GoT*, *Les Mis*, *NYC*) through `<pool>.overrides.json`.
    - **Shared names** are disambiguated automatically: the most familiar keeps the bare name ("The Office"), the others get a year or country ("The Office (2001)").
-   - **Check the data** with `npm run pool:check <pool>` right after building (one second). It lists famous answers missing a fact, impossible values (future years, a 555,555,555 cm dog), outliers, duplicate names and ambiguous aliases. Add `--list` to read the 40 most familiar answers with all their facts.
+   - **Check the data, all of it** with `npm run pool:check <pool> -- --list 300` right after building. It lists famous answers missing a fact, impossible values (future years, a 555,555,555 cm dog), outliers, duplicate names and ambiguous aliases, then every answer players will type with its facts. Read the list: are the famous members all there (the anime films a film query missed, say)? Is each fact right? On a focused list this is one read, and it's what makes the data accurate.
    - **Fill gaps and fix errors** through `<pool>.overrides.json`: `exclude` wrong members, fix `tags` on specific answers, `add` answers no source has. Then rebuild (seconds, from the cache) and run `pool:check` again.
 7. **Tags come from the data**, mapped in the pool config. Only tags filters need, plus spares for future puzzles. `letters` and `words` are derived from the name automatically. Write the counting rules into the config's `rules`: they decide every tag.
 8. **Verify the deciding facts online**, and only those. `npm run puzzle:try` ends with a **verify list**: the trap, the best-known gold answers, each filter's top decoy, and famous answers sitting on a numeric cutoff. Check those with a web search (several in one turn), not the whole list. Wikidata is good but not perfect, especially for counts such as seasons and awards. Fix errors in the overrides file and rebuild. List anything still uncertain for the user.

@@ -3,6 +3,7 @@ import { maxOf, minOf, qid, sparql, uniq } from './lib.mjs'
 
 const ANIMATED = ['Q202866', 'Q581714', 'Q1107', 'Q28968258', 'Q11425']
 const DOCUMENTARY = ['Q93204', 'Q622402']
+const HYBRID = new Set(['Q25110269']) // live-action/animated film
 const NOT_OSCARS = ['Q19020', 'Q5612767', 'Q23905188'] // the ceremony itself, a Goya edition, "Oscar nomination"
 
 export default {
@@ -11,7 +12,8 @@ export default {
   rules:
     'A film released in cinemas, on TV or streaming (shorts with an article count). year = first release anywhere. countries = countries of origin. minutes = running time of the main cut. oscars = Academy Award categories won (honorary awards included). sequel = it follows an earlier film; basedOn = adapted from another work. franchise = has a sequel or prequel, or belongs to a named media franchise (a one-off film does not; loose groupings such as the Disney Animated Canon do not count). fantastical = science fiction, fantasy or superhero (any subgenre); otherwise set in the real world. comedy and horror likewise from the genre, subgenres included.',
   minLinks: 8,
-  where: `VALUES ?class { wd:Q11424 wd:Q202866 wd:Q24869 wd:Q93204 wd:Q229390 } ?item wdt:P31 ?class .`,
+  // Feature films, animated films, anime films (Studio Ghibli and the like), TV films, documentaries, 3D films.
+  where: `VALUES ?class { wd:Q11424 wd:Q202866 wd:Q20650540 wd:Q24869 wd:Q93204 wd:Q229390 } ?item wdt:P31 ?class .`,
   props: { P31: 'item', P136: 'item', P495: 'item', P577: 'time', P2047: 'si', P144: 'item', P155: 'item', P156: 'item', P8345: 'item', P166: 'item', P462: 'item' },
   async prepare() {
     const rows = await sparql(`SELECT ?x WHERE { ?x wdt:P1027 wd:Q212329 }`)
@@ -22,6 +24,10 @@ export default {
       fantastical: await genre(['Q471839', 'Q157394', 'Q1535153', 'Q24925']), // science fiction, fantasy, superhero film; science fiction
       comedy: await genre(['Q157443']),
       horror: await genre(['Q200092']),
+      // Animation in any form: animated film, anime, animation as a genre, and all their subclasses
+      // (stop-motion, traditional, computer-animated, adult animated …).
+      // Live-action/animated hybrids (Avatar, Space Jam, Roger Rabbit) are not animated films.
+      animated: new Set([...(await genre(['Q202866', 'Q20650540', 'Q11425', 'Q1107', 'Q581714']))].filter((g) => !HYBRID.has(g))),
     }
   },
   map({ f, ctx }) {
@@ -30,7 +36,7 @@ export default {
     const seconds = maxOf(f('P2047'))
     const kinds = [...f('P31'), ...f('P136')]
     const tags = {
-      animated: kinds.some((k) => ANIMATED.includes(k)),
+      animated: kinds.some((k) => ANIMATED.includes(k) || ctx.animated.has(k)) && !kinds.some((k) => HYBRID.has(k)),
       documentary: kinds.some((k) => DOCUMENTARY.includes(k)),
       ...(countries.length ? { countries } : {}),
       ...(year !== undefined ? { year } : {}),

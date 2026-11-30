@@ -27,7 +27,7 @@ export function previewDraft(draft, history = []) {
   const named = (list, n) => byPick(list).slice(0, n).map((a) => ({ name: a.name, share: share([a]) }))
 
   let still = pool
-  const verify = new Map() // name → why
+  const verify = new Map() // name â†’ why
   const steps = draft.filters.map((f, k) => {
     const kept = still.filter((a) => fits(a, f.test))
     const out = still.filter((a) => !fits(a, f.test))
@@ -107,27 +107,28 @@ export function previewDraft(draft, history = []) {
 export function formatPreview(draft, p) {
   if (p.problems.length) return `Draft has problems:\n- ${p.problems.join('\n- ')}`
   const lines = [
-    `${draft.prompt} · ${draft.difficulty} · pool "${draft.poolId}" · ${p.poolSize} answers`,
+    `${draft.prompt} Â· ${draft.difficulty} Â· pool "${draft.poolId}" Â· ${p.poolSize} answers`,
     `Vein: ${draft.vein}`,
     `Most picked: ${p.mostPicked.map((a) => `${a.name} ${pct(a.share)}`).join(', ')}`,
+    ...(p.poolSize > 5000 ? [`! The list has ${p.poolSize.toLocaleString('en-US')} answers: focus the prompt so it stays under 5,000 (npm run pool:new with a narrower theme).`] : []),
     '',
   ]
   p.steps.forEach((s, k) => {
     const side = s.keep >= 0.5 ? 'bigger side stays' : 'smaller side stays'
     lines.push(`${k + 1}. ${s.label.padEnd(12)} "${s.sides?.pass}" (stays)  vs  "${s.sides?.fail}"`)
-    lines.push(`   split ${pct(s.keep)} / ${pct(1 - s.keep)} → ${s.balanced ? 'balanced' : 'LOPSIDED'} · ${side} · ${s.before} → ${s.after} answers · ${pct(s.stillIn)} of panners still in${s.missing ? ` · ${s.missing} lack "${draft.filters[k].test.tag}"` : ''}`)
-    lines.push(`   stays: ${s.kept.map((a) => a.name).join(', ')}  ·  out: ${s.out.slice(0, 5).map((a) => a.name).join(', ')}`)
+    lines.push(`   split ${pct(s.keep)} / ${pct(1 - s.keep)} â†’ ${s.balanced ? 'balanced' : 'LOPSIDED'} Â· ${side} Â· ${s.before} â†’ ${s.after} answers Â· ${pct(s.stillIn)} of panners still in${s.missing ? ` Â· ${s.missing} lack "${draft.filters[k].test.tag}"` : ''}`)
+    lines.push(`   stays: ${s.kept.map((a) => a.name).join(', ')}  Â·  out: ${s.out.slice(0, 5).map((a) => a.name).join(', ')}`)
     for (const wd of s.wording) lines.push(`   ! ${wd}`)
   })
   const b = p.balance
-  lines.push('', `Balance: the bigger side stays at ${b.bigger} of ${p.steps.length} filters → ${b.ok ? 'coin flips' : !b.allInBand ? 'SOME SPLITS ARE LOPSIDED' : !b.mixed ? 'PREDICTABLE (mix which side stays)' : 'FIX THE WORDING'}`)
+  lines.push('', `Balance: the bigger side stays at ${b.bigger} of ${p.steps.length} filters â†’ ${b.ok ? 'coin flips' : !b.allInBand ? 'SOME SPLITS ARE LOPSIDED' : !b.mixed ? 'PREDICTABLE (mix which side stays)' : 'FIX THE WORDING'}`)
   lines.push('', `Claim Jumper takes: ${p.trap ? `${p.trap.name} (${pct(p.trap.shareOfLeft)} of those left)` : 'nobody: no answer fits all five!'}`)
   lines.push(`Gold (${p.gold.count} answers, ${pct(p.gold.share)} of panners): ${p.gold.names.slice(0, 15).join(', ')}`)
   const d = p.difficulty
   lines.push('', `Difficulty "${d.level}":`)
-  lines.push(`  strike gold ${pct(d.strike.value)} (wants ${pct(d.strike.min)}–${pct(d.strike.max)}) → ${d.strike.verdict}`)
-  lines.push(`  filter 1 keeps ${pct(d.firstKeeps.value)} (wants ${pct(d.firstKeeps.min)}+) → ${d.firstKeeps.verdict}`)
-  lines.push(`  reach the Claim Jumper ${pct(d.atClaim.value)} (wants ${pct(d.atClaim.max)} or less) → ${d.atClaim.verdict}`)
+  lines.push(`  strike gold ${pct(d.strike.value)} (wants ${pct(d.strike.min)}â€“${pct(d.strike.max)}) â†’ ${d.strike.verdict}`)
+  lines.push(`  filter 1 keeps ${pct(d.firstKeeps.value)} (wants ${pct(d.firstKeeps.min)}+) â†’ ${d.firstKeeps.verdict}`)
+  lines.push(`  reach the Claim Jumper ${pct(d.atClaim.value)} (wants ${pct(d.atClaim.max)} or less) â†’ ${d.atClaim.verdict}`)
   lines.push('', 'Verify online (the deciding facts):', ...p.verify.map((v) => `  - ${v.name}: ${v.why}`))
   lines.push('', formatFreshness(p.freshness))
   return lines.join('\n')
