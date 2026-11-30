@@ -1,79 +1,80 @@
 {
-  "id": "elements-latin-symbols",
-  "prompt": "Name a chemical element",
-  "poolId": "element",
-  "difficulty": "medium",
-  "vein": "Heavy metals with Latin and German symbols",
+  "id": "bugs-yellow-flyers",
+  "prompt": "Name a bug",
+  "poolId": "bug",
+  "difficulty": "easy",
+  "vein": "Long-named flyers with yellow on them",
   "filters": [
     {
-      "label": "Radioactive",
+      "label": "Blood",
       "sides": {
-        "pass": "Not radioactive",
-        "fail": "Radioactive"
+        "pass": "Doesn't drink blood",
+        "fail": "Drinks blood"
       },
-      "text": "…is not radioactive",
+      "text": "…doesn't drink blood",
       "test": {
-        "tag": "radioactive",
+        "tag": "blood",
         "op": "==",
         "value": false
       },
-      "receipt": "{answer} is radioactive: none of its forms are stable."
+      "receipt": "{answer} feeds on blood."
     },
     {
-      "label": "Room temp",
+      "label": "Legs",
       "sides": {
-        "pass": "A solid or liquid",
-        "fail": "A gas"
+        "pass": "Six legs",
+        "fail": "Not six legs"
       },
-      "text": "…is a solid or liquid at room temperature",
+      "text": "…has six legs",
       "test": {
-        "tag": "gas",
+        "tag": "legCount",
         "op": "==",
-        "value": false
+        "value": 6
       },
-      "receipt": "{answer} is a gas at room temperature."
+      "receipt": "A {answer} has {legCount} legs. (A caterpillar's six true legs count; its stubby prolegs don't.)"
     },
     {
-      "label": "Atomic no.",
+      "label": "Flight",
       "sides": {
-        "pass": "Atomic number 50 or more",
-        "fail": "Atomic number under 50"
+        "pass": "It flies",
+        "fail": "It doesn't fly"
       },
-      "text": "…has atomic number 50 or more",
+      "text": "…flies",
       "test": {
-        "tag": "z",
+        "tag": "flies",
+        "op": "==",
+        "value": true
+      },
+      "receipt": "{answer} has no wings it can fly with. (Worker ants and termites are wingless: only their queens and males fly.)"
+    },
+    {
+      "label": "Name",
+      "sides": {
+        "pass": "6 letters or more",
+        "fail": "5 letters or fewer"
+      },
+      "text": "…has a name of 6 letters or more",
+      "test": {
+        "tag": "letters",
         "op": ">=",
-        "value": 50
+        "value": 6
       },
-      "receipt": "{answer} is element {z}."
+      "receipt": "“{answer}” has only {letters} letters."
     },
     {
-      "label": "Ending",
+      "label": "Colour",
       "sides": {
-        "pass": "Name doesn't end in -ium",
-        "fail": "Name ends in -ium"
+        "pass": "Has yellow on it",
+        "fail": "No yellow on it"
       },
-      "text": "…has a name that doesn't end in -ium",
+      "text": "…has yellow on it",
       "test": {
-        "tag": "endsIum",
-        "op": "==",
-        "value": false
+        "tag": "colors",
+        "op": "includes",
+        "value": "yellow"
       },
-      "receipt": "{answer} ends in -ium."
-    },
-    {
-      "label": "Symbol",
-      "sides": {
-        "pass": "Symbol from another language",
-        "fail": "Symbol from its English name"
-      },
-      "text": "…has a symbol from another language",
-      "test": {
-        "tag": "symbolFromName",
-        "op": "==",
-        "value": false
-      },
-      "receipt": "{answer}'s symbol, {symbol}, comes from its English name."
+      "receipt": "{answer} has no yellow on it. (A whole group counts as the colours people picture: a beetle black or brown.)"
     }
-  ]
+  ],
+  "popPower": 7
 }
