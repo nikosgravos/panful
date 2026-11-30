@@ -25,7 +25,7 @@ describe('share text', () => {
     s = salvage(s, ctx, 'hippopotamus')
     s = stakeClaim(revealNext(s, ctx), ctx, 'hippopotamus')
     expect(shareMarks(s).filters).toEqual(['coin', 'repan', 'coin', 'coin', 'salvage', 'coin'])
-    expect(lines(s).slice(1, 3)).toEqual(['🪙🔄🪙🪙🛟🪙 💰', '2,300 gold · GOLDEN PAN']) // the switch was free; the rescue paid half
+    expect(lines(s).slice(1, 3)).toEqual(['🪙🔄🪙🪙🛟🪙 💰', '2,300 gold · PLATINUM PAN']) // the switch was free; the rescue paid half
   })
 
   it('marks a miss that ended the pan with a rock', () => {

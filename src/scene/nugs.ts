@@ -34,7 +34,7 @@ export const NUGS_PALETTE: Readonly<Record<string, string>> = {
 }
 
 /** One Nugs per finish. Same layout as the golden sprite; colors and a few pixels change. */
-export type NugsVariant = 'diamond' | 'golden' | 'silver' | 'copper' | 'fool'
+export type NugsVariant = 'diamond' | 'platinum' | 'golden' | 'silver' | 'bronze' | 'copper' | 'fool'
 
 export interface NugsLook {
   sprite: readonly string[]
@@ -52,10 +52,20 @@ export const NUGS: Readonly<Record<NugsVariant, NugsLook>> = {
   },
   // Golden Pan: exactly the favicon.
   golden: { sprite: NUGS_SPRITE, palette: NUGS_PALETTE },
+  // Platinum Pan: white metal with a lavender sheen, a dark slate hat, glints on brow and cheek.
+  platinum: {
+    sprite: withRows({ 8: '.OSLDDDDDDDDDDO.', 12: 'OMMMMSMMMMMMDDDO' }),
+    palette: { ...NUGS_PALETTE, h: '#6a6f8a', H: '#454a62', B: '#d8d4ff', L: '#ffffff', M: '#d8d8ec', D: '#9a9cc0', K: '#3a3e56', S: '#ffffff' },
+  },
   // Silver Pan: polished silver, a grey hat and mustache, a bright glint on the brow.
   silver: {
     sprite: withRows({ 8: '.OSLDDDDDDDDDDO.' }),
     palette: { ...NUGS_PALETTE, h: '#8a9196', H: '#5a6168', B: '#24282c', L: '#f4f6f8', M: '#c9d0d4', D: '#8a9196', K: '#4a4f54', S: '#ffffff' },
+  },
+  // Bronze Pan: deep bronze, a medal-ribbon hat band, one worn bright spot from handling.
+  bronze: {
+    sprite: withRows({ 9: 'OLLMEMMMMMEMMSDO' }),
+    palette: { ...NUGS_PALETTE, B: '#3a6ea8', L: '#e8c08a', M: '#b8864a', D: '#7a5428', K: '#4a2e14', S: '#f6dcb0' },
   },
   // Copper Pan: warm copper with two spots of green patina.
   copper: {

@@ -50,8 +50,8 @@ describe('scoring', () => {
     expect(MAX_GOLD).toBe(2500)
   })
 
-  it('ranks by total gold: a perfect 2,500 diamond, 1,800+ golden, 1,000+ silver, 400+ copper', () => {
-    expect([2500, 2499, 1800, 1799, 1000, 999, 400, 399, 0].map(tierForGold)).toEqual(['diamond', 'golden', 'golden', 'silver', 'silver', 'copper', 'copper', 'fool', 'fool'])
+  it('ranks by total gold: a perfect 2,500 diamond, 2,200+ platinum, 1,800+ golden, 1,200+ silver, 800+ bronze, 400+ copper', () => {
+    expect([2500, 2499, 2200, 2199, 1800, 1799, 1200, 1199, 800, 799, 400, 399, 0].map(tierForGold)).toEqual(['diamond', 'platinum', 'platinum', 'golden', 'golden', 'silver', 'silver', 'bronze', 'bronze', 'copper', 'copper', 'fool', 'fool'])
   })
 })
 
@@ -98,7 +98,7 @@ describe('salvage', () => {
     s = revealNext(s, ctx)
     expect(s).toMatchObject({ status: 'claim', gold: 1300 })
     s = stakeClaim(s, ctx, 'giraffe')
-    expect(summarize(s, ctx)).toMatchObject({ tier: 'golden', gold: 2300, passed: 4, salvaged: 1, end: 'held' })
+    expect(summarize(s, ctx)).toMatchObject({ tier: 'platinum', gold: 2300, passed: 4, salvaged: 1, end: 'held' })
   })
 
   it('is open after every miss', () => {
@@ -242,7 +242,7 @@ describe('on track for', () => {
     expect(bestGold(startGame(ctx))).toBe(2500)
     const missed = revealNext(commit('ostrich'), ctx)
     expect(bestGold(missed)).toBe(2450) // salvage 50 + the other four + claim
-    expect(summarize(missed, ctx).onTrackFor).toBe('golden')
+    expect(summarize(missed, ctx).onTrackFor).toBe('platinum')
     const s = repan(revealNext(commit('zebra'), ctx), ctx, 'okapi')
     expect(bestGold(s)).toBe(2500) // switching costs nothing
     expect(summarize(giveUp(missed), ctx).onTrackFor).toBe('fool')

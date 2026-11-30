@@ -58,12 +58,12 @@ export function AnswerBar({ value, onChange, onSubmit, submitLabel, placeholder,
  * shows the half pay beside the full amount, struck through. No seconds, no warning colours, no
  * pulsing: it's a bonus for being quick, never a way to lose.
  */
-export function PayChip({ base, elapsed }: { base: number; elapsed: number }) {
+export function PayChip({ base, elapsed, onDark = false }: { base: number; elapsed: number; /** On a dark panel (the rescue dock) rather than parchment. */ onDark?: boolean }) {
   const full = paceFactor(elapsed) === 1
   const left = Math.max(0, 1 - elapsed / PACE.fullMs)
   const pay = Math.round((base * paceFactor(elapsed)) / 5) * 5
   return (
-    <span className={`pay-chip${full ? '' : ' late'}`} title={`Answer within ${PACE.fullMs / 1000} seconds for full pay; slower answers earn half.`}>
+    <span className={`pay-chip${full ? '' : ' late'}${onDark ? ' on-dark' : ''}`} title={`Answer within ${PACE.fullMs / 1000} seconds for full pay; slower answers earn half.`}>
       <span className="pay-fill" aria-hidden style={{ transform: `scaleX(${full ? left : 0})` }} />
       {!full && (
         <s className="pay-was" aria-hidden>

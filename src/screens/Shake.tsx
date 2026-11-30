@@ -207,7 +207,7 @@ function Salvage({ ctx, game, onSalvage, onGiveUp }: { ctx: PuzzleContext; game:
     <>
       <span style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}>
         <span style={label('#ffb3a6', 12)}>Missed · rescue it or leave</span>
-        <PayChip base={filterPay(n - 1, true)} elapsed={clock.elapsed} />
+        <PayChip base={filterPay(n - 1, true)} elapsed={clock.elapsed} onDark />
       </span>
       <p style={{ margin: 0, fontFamily: FONT.elite, fontSize: 15, lineHeight: 1.35, color: '#fbe8c0' }}>
         Stayed in: <b style={{ color: '#ffd34d', fontWeight: 400 }}>{kept}</b>. Name another {noun.bare} from it. A wrong one ends the pan.

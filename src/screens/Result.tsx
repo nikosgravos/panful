@@ -67,6 +67,8 @@ export function Result({ ctx, game, isToday, onBack }: ResultProps) {
         ? `The Claim Jumper took ${sum.claimTarget?.name}, and half your gold.`
         : tier === 'diamond'
           ? `A perfect pan: every filter at full pay and the Claim Jumper dodged.`
+          : tier === 'platinum'
+          ? `One step from perfect. Only ${goldPct}% of panners struck gold today.`
           : tier === 'golden'
           ? `Only ${goldPct}% of panners struck gold today.`
           : `Dodged the Claim Jumper. He took ${sum.claimTarget?.name}.`

@@ -60,13 +60,15 @@ export class GameRuleError extends Error {
   }
 }
 
-/** Result tiers, from total gold: Fool's Gold, Copper, Silver, Golden, and Diamond for a perfect pan. */
-export type Tier = 'diamond' | 'golden' | 'silver' | 'copper' | 'fool'
+/** Result tiers, from total gold: Fool's Gold, Copper, Bronze, Silver, Golden, Platinum, and Diamond for a perfect pan. */
+export type Tier = 'diamond' | 'platinum' | 'golden' | 'silver' | 'bronze' | 'copper' | 'fool'
 
 export const TIER_NAME: Record<Tier, string> = {
   diamond: 'Diamond Pan',
+  platinum: 'Platinum Pan',
   golden: 'Golden Pan',
   silver: 'Silver Pan',
+  bronze: 'Bronze Pan',
   copper: 'Copper Pan',
   fool: "Fool's Gold",
 }
@@ -77,8 +79,10 @@ export const TIER_NAME: Record<Tier, string> = {
  */
 export const TIER_GOLD: readonly { tier: Exclude<Tier, 'fool'>; min: number }[] = [
   { tier: 'diamond', min: MAX_GOLD },
+  { tier: 'platinum', min: 2200 },
   { tier: 'golden', min: 1800 },
-  { tier: 'silver', min: 1000 },
+  { tier: 'silver', min: 1200 },
+  { tier: 'bronze', min: 800 },
   { tier: 'copper', min: 400 },
 ]
 

@@ -16,7 +16,7 @@ export interface SceneOptions {
   variant: SceneVariant
   /** gold: still in (or struck gold). fool: knocked out. */
   outcome: SceneOutcome
-  /** Which Nugs to draw: diamond, golden, silver, copper or fool's gold. */
+  /** Which Nugs to draw: one per tier, diamond down to fool's gold. */
   nugs: NugsVariant
   /** prefers-reduced-motion: no rocking pan, no coin rain, slower water. */
   reducedMotion: boolean
@@ -614,10 +614,13 @@ export function createSceneRenderer() {
     // The pebbles still in the pan after this many filters (the title and result screens show none
     // of the heap: the result is a clean pan).
     const kept = v === 'result' ? 0 : PEBBLES_LEFT[stage]
-    for (let i = 0; i < kept; i++) {
-      const p = GRAVEL[GRAVEL.length - kept + i]
-      const [gx, gy] = rp(p[0] * u + jig(i), p[1] * u - Math.abs(jig(i + 2)))
-      pebble(gx, gy, p[2] * u, i * 17 + 5)
+    // Drawn after the silt (below), so they sit in the heap rather than under it.
+    const drawKeptPebbles = () => {
+      for (let i = 0; i < kept; i++) {
+        const p = GRAVEL[GRAVEL.length - kept + i]
+        const [gx, gy] = rp(p[0] * u + jig(i), p[1] * u - Math.abs(jig(i + 2)))
+        pebble(gx, gy, p[2] * u, i * 17 + 5)
+      }
     }
     // Pebbles this filter washed out: tossed over the rim into the river during the shake.
     const wash = (t - washAt) / 1.3
@@ -660,7 +663,7 @@ export function createSceneRenderer() {
     drawGrain()
     if (v === 'result' && out === 'gold') {
       const hop = calm * Math.pow(Math.abs(Math.sin(t * 2.6)), 1.5) * 5 * u
-      const aura = look === 'diamond' ? '#d6f6ff' : look === 'silver' ? '#f4f8fb' : look === 'copper' ? '#ffc8a0' : '#ffe9a0'
+      const aura = { diamond: '#d6f6ff', platinum: '#eeeaff', golden: '#ffe9a0', silver: '#f4f8fb', bronze: '#f0c890', copper: '#ffc8a0', fool: '#ffe9a0' }[look]
       glow(g, nbx, nby - 8 * k - hop, 18 * k, aura, 0.75)
       drawNugs(nbx, nby - hop, k, calm * Math.sin(t * 2.6) * 0.05, calm * Math.sin(t * 5.2) * 0.03)
       for (let i = 0; i < 6; i++) { const a = t * 1.2 + i / 6 * Math.PI * 2; sparkle(g, nbx + Math.cos(a) * 12 * k, nby - 8 * k - hop + Math.sin(a) * 8 * k, ((t * 1.3 + i * 0.37) % 1.2) / 1.2, 2.6 * u) }
@@ -676,14 +679,16 @@ export function createSceneRenderer() {
           if (spin > 0.7) sparkle(g, x, y - 0.5 * u, ((t * 2 + i * 0.3) % 1), 2 * u)
         }
       }
-      if (!reducedMotion && look === 'golden') {
+      // Golden and Platinum Pans: a rain of coins in their metal.
+      const COIN = look === 'platinum' ? ['#ffffff', '#d8d8ec', '#8a8cb0', '#9a9cc0', 'rgba(60,60,90,0.8)', '#f4f2ff'] : ['#fff3b0', '#f2b325', '#b8650a', '#c97a0e', 'rgba(90,50,8,0.8)', '#fff3c4']
+      if (!reducedMotion && (look === 'golden' || look === 'platinum')) {
         const n = Math.round(26 * W / (130 * u))
         for (let i = 0; i < n; i++) {
           const x = hash(i + 1) * (W - 4 * u), spd = (28 + hash(i + 5) * 28) * u
           const y = ((t * spd + hash(i + 9) * H) % (H + 10 * u)) - 5 * u
           const spin = Math.cos(t * 5 + i), w = Math.max(0.15, Math.abs(spin)) * 1.6 * u
-          ellipse(g, x, y, w, 1.6 * u); g.fillStyle = spin > 0 ? lin(g, x - w, y - 1.6 * u, x + w, y + 1.6 * u, ['#fff3b0', '#f2b325', '#b8650a']) : '#c97a0e'; g.fill(); g.strokeStyle = 'rgba(90,50,8,0.8)'; g.lineWidth = 0.3 * u; g.stroke()
-          if (spin > 0.6) glow(g, x - w * 0.3, y - 0.5 * u, 1.6 * u, '#fff3c4', 0.5)
+          ellipse(g, x, y, w, 1.6 * u); g.fillStyle = spin > 0 ? lin(g, x - w, y - 1.6 * u, x + w, y + 1.6 * u, COIN.slice(0, 3)) : COIN[3]; g.fill(); g.strokeStyle = COIN[4]; g.lineWidth = 0.3 * u; g.stroke()
+          if (spin > 0.6) glow(g, x - w * 0.3, y - 0.5 * u, 1.6 * u, COIN[5], 0.5)
         }
       }
     } else if (out === 'fool') {
@@ -706,28 +711,58 @@ export function createSceneRenderer() {
       }
     }
 
-    // The silt heaped over Nugs: wet sand and grit that every filter washes lower.
+    // The heap over Nugs: the same warm sand as the riverbank, wet and darker, a low mound spread
+    // across the pan floor, lit from the sun at the upper right, half sunk in the pan's water.
+    // Each filter washes it lower and narrower.
     if (v !== 'result' && silt > 0.01) {
       g.save(); g.translate(pcx, pcy); g.rotate(tilt)
       ellipse(g, 0, -1.2 * u, 40 * u, 15.5 * u); g.clip()
-      const base = 2 * u + 1.5 * u, top = 2 * u - silt * 16 * k + sh * Math.sin(sw * 2) * 0.8 * u, half = 13 * k
-      const ridge = (x: number) => top + (Math.abs(x) / half) ** 2 * (base - top) * 0.9 + Math.sin(x / u * 0.9 + 1.7) * 0.5 * u
-      g.beginPath(); g.moveTo(-half * 1.25, base + 6 * u)
-      for (let x = -half * 1.25; x <= half * 1.25; x += half / 10) g.lineTo(x, Math.min(base + 1.5 * u, ridge(x)))
-      g.lineTo(half * 1.25, base + 6 * u); g.closePath()
-      g.fillStyle = lin(g, 0, top, 0, base + 6 * u, ['#a8946a', '#8a7650', '#6e5c3c', '#5a4a30']); g.fill()
-      g.strokeStyle = 'rgba(40,28,14,0.55)'; g.lineWidth = lw * 0.6; g.stroke()
-      // Wet sheen along the crest, grit and a few flecks of gold in the sand.
-      g.beginPath(); for (let x = -half; x <= half; x += half / 10) g[x === -half ? 'moveTo' : 'lineTo'](x, ridge(x) + 0.6 * u)
-      g.strokeStyle = 'rgba(255,240,200,0.35)'; g.lineWidth = 0.4 * u; g.stroke()
-      for (let i = 0; i < 26; i++) {
-        const x = (hash(i + 101) - 0.5) * 2 * half, y = ridge(x) + (1 + hash(i + 131) * (base - ridge(x) + 4 * u - u))
-        if (y > base + 5 * u) continue
-        const gold = i % 7 === 0
-        ellipse(g, x, y, (gold ? 0.55 : 0.4) * u, (gold ? 0.4 : 0.3) * u); g.fillStyle = gold ? '#ffd34d' : i % 2 ? '#4a3c26' : '#c8b48a'; g.fill()
+      const f = silt / SILT[0]
+      const crest = 2 * u - silt * 16 * k + sh * Math.sin(sw * 2) * 0.7 * u
+      const halfW = (15 + 19 * f) * u
+      const edge = 5 * u // where the heap meets the pan floor at its sides
+      const floor = (x: number) => -1.2 * u + 15.5 * u * 0.85 * Math.sqrt(Math.max(0, 1 - (x / (40 * u)) ** 2))
+      const dome = (x: number) => Math.max(0, 1 - (x / halfW) ** 2) ** 0.75
+      const top = (x: number) => edge - (edge - crest) * dome(x) + (Math.sin(x / u * 0.35 + 1.3) * 0.6 + Math.sin(x / u * 0.9) * 0.25) * u * dome(x)
+      const heap = () => {
+        g.beginPath(); g.moveTo(-halfW, top(-halfW))
+        for (let x = -halfW; x <= halfW; x += halfW / 24) g.lineTo(x, top(x))
+        for (let x = halfW; x >= -halfW; x -= halfW / 12) g.lineTo(x, Math.max(top(x), floor(x)))
+        g.closePath()
       }
+      // A soft shadow on the pan floor, cast away from the sun.
+      ellipse(g, -3 * u, edge + 1.5 * u, halfW * 1.05, 4.5 * u); g.fillStyle = 'rgba(25,45,50,0.2)'; g.fill()
+      // Wet riverbank sand: sunlit at the upper right, darker and wetter toward the waterline.
+      heap(); g.fillStyle = lin(g, halfW * 0.6, crest, -halfW * 0.5, edge + 5 * u, ['#e2bc78', '#c99a5c', '#a07a46', '#7c5e38']); g.fill()
+      g.save(); heap(); g.clip()
+      g.fillStyle = rad(g, halfW * 0.35, crest + 2 * u, halfW * 0.9, [[0, 'rgba(255,228,168,0.38)'], [1, 'rgba(255,228,168,0)']]); g.fillRect(-halfW, crest - 2 * u, halfW * 2, 30 * u)
+      // Shade where Nugs sits in the sand.
+      g.fillStyle = rad(g, 0, crest + 1.5 * u, 9 * k, [[0, 'rgba(60,38,18,0.38)'], [1, 'rgba(60,38,18,0)']]); g.fillRect(-halfW, crest - 4 * u, halfW * 2, 30 * u)
+      // Grains (the sandbank's own speckle) and a few flecks of gold.
+      for (let i = 0; i < 90; i++) {
+        const x = (hash(i + 101) - 0.5) * 2 * halfW * 0.96, t0y = top(x) + 0.5 * u, y = t0y + hash(i + 131) * Math.max(0, floor(x) - t0y)
+        const gold = i % 13 === 0, r = (gold ? 0.5 : 0.22 + hash(i + 7) * 0.3) * u
+        ellipse(g, x, y, r * 1.3, r); g.fillStyle = gold ? '#ffd34d' : i % 3 === 0 ? 'rgba(70,50,30,0.55)' : i % 3 === 1 ? 'rgba(140,100,55,0.55)' : 'rgba(250,225,170,0.6)'; g.fill()
+        if (gold && !shaking && ((t * 0.7 + i * 0.13) % 2) < 0.5) sparkle(g, x, y, ((t * 0.7 + i * 0.13) % 2) / 0.5, 1.4 * u)
+      }
+      // The pan's water laps the bottom of the heap: wet sand darkens into a teal tint below the
+      // waterline (deepening toward the floor), with a bright line where the water meets it.
+      const wl = 0.8 * u + slosh * 0.12
+      g.fillStyle = lin(g, 0, wl - 0.3 * u, 0, edge + 8 * u, ['rgba(52,150,148,0)', 'rgba(52,150,148,0.3)', 'rgba(40,120,122,0.42)'])
+      g.fillRect(-halfW, wl - 0.3 * u, halfW * 2, 30 * u)
+      g.save(); ellipse(g, slosh, u, 29 * u, 9.5 * u); g.clip()
+      g.beginPath(); for (let x = -halfW; x <= halfW; x += halfW / 20) g[x === -halfW ? 'moveTo' : 'lineTo'](x, wl + Math.sin(x / u * 0.8 + t * 2.4) * 0.25 * u)
+      g.strokeStyle = 'rgba(223,255,246,0.65)'; g.lineWidth = 0.4 * u; g.stroke()
+      g.restore()
+      g.restore()
+      // The crest: a soft sandy edge, and sun along its right side.
+      g.beginPath(); for (let x = -halfW; x <= halfW; x += halfW / 24) g[x === -halfW ? 'moveTo' : 'lineTo'](x, top(x))
+      g.strokeStyle = 'rgba(90,60,30,0.45)'; g.lineWidth = lw * 0.55; g.stroke()
+      g.beginPath(); for (let x = -halfW * 0.1; x <= halfW * 0.85; x += halfW / 24) g[x === -halfW * 0.1 ? 'moveTo' : 'lineTo'](x, top(x) + 0.45 * u)
+      g.strokeStyle = 'rgba(255,238,196,0.5)'; g.lineWidth = 0.45 * u; g.stroke()
       g.restore()
     }
+    drawKeptPebbles()
   }
 
   return { draw }

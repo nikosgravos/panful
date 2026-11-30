@@ -119,9 +119,9 @@ export default function App() {
   }, [puzzle, ctx])
 
   const sum = ctx ? summarize(game, ctx) : null
-  // During play Nugs is gold at best; the diamond look is the reward on the result screen.
+  // During play Nugs is gold at best; the platinum and diamond looks are rewards on the result screen.
   const reached = sum ? (sum.tier ?? sum.onTrackFor) : 'golden'
-  const nugs = reached === 'diamond' && screen !== 'result' ? 'golden' : reached
+  const nugs = (reached === 'diamond' || reached === 'platinum') && screen !== 'result' ? 'golden' : reached
   // How much of the pan's gravel is washed out: one step per filter revealed.
   const stage = screen === 'claim' || screen === 'result' ? 5 : screen === 'shake' ? game.revealed : 0
   const at = game.log.length

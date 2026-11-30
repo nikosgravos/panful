@@ -72,7 +72,7 @@ export function Title({ puzzle, isToday, ready, loadError, onStart, onArchive, o
             {TIER_GOLD.map((t) => (
               <span key={t.tier} style={{ ...label('#3a1a1e', 11), fontWeight: 600, letterSpacing: 1 }}>
                 <span style={{ display: 'inline-block', width: 9, height: 9, marginRight: 5, background: TIER_COLOR[t.tier], boxShadow: 'inset 0 0 0 1px #3a1a1e' }} />
-                {TIER_NAME[t.tier].split(' ')[0]} {formatGold(t.min)}+
+                {TIER_NAME[t.tier].split(' ')[0]} {t.tier === 'diamond' ? 'perfect' : `${formatGold(t.min)}+`}
               </span>
             ))}
           </div>
