@@ -1,81 +1,79 @@
 {
-  "id": "rappers-lil",
-  "prompt": "Name a rapper",
-  "poolId": "rapper",
-  "difficulty": "medium",
-  "vein": "Old-school producers who never won a Grammy",
+  "id": "films-real-world-books",
+  "prompt": "Name a film",
+  "poolId": "film",
+  "difficulty": "easy",
+  "vein": "Recent real-life dramas adapted from books",
   "filters": [
     {
-      "label": "Born",
+      "label": "Length",
       "sides": {
-        "pass": "Born before 1990",
-        "fail": "Born 1990+ or a group"
+        "pass": "1¾ hours or longer",
+        "fail": "Under 1¾ hours"
       },
-      "text": "…was born before 1990",
+      "text": "…runs 1 hour 45 minutes or longer",
       "test": {
-        "tag": "birthYear",
-        "op": "<",
-        "value": 1990
+        "tag": "minutes",
+        "op": ">=",
+        "value": 105
       },
-      "receipt": "{answer} was born in {birthYear}.",
-      "ifMissing": "fails",
-      "missingReceipt": "{answer} is a group, so it has no birth year."
+      "receipt": "{answer} runs {minutes} minutes."
     },
     {
-      "label": "Beats",
+      "label": "Source",
       "sides": {
-        "pass": "Raps and produces",
-        "fail": "Raps only"
+        "pass": "Based on a book or story",
+        "fail": "An original screenplay"
       },
-      "text": "…is also a record producer",
+      "text": "…is based on a book, comic or other story",
       "test": {
-        "tag": "producer",
+        "tag": "basedOn",
         "op": "==",
         "value": true
       },
-      "receipt": "{answer} raps, but isn’t known as a record producer."
+      "receipt": "{answer} is an original story."
     },
     {
-      "label": "Name",
+      "label": "Era",
       "sides": {
-        "pass": "An invented stage name",
-        "fail": "Raps under a real name"
+        "pass": "2010 or later",
+        "fail": "Before 2010"
       },
-      "text": "…raps under an invented stage name",
+      "text": "…came out in 2010 or later",
       "test": {
-        "tag": "realName",
+        "tag": "year",
+        "op": ">=",
+        "value": 2010
+      },
+      "receipt": "{answer} came out in {year}."
+    },
+    {
+      "label": "Franchise",
+      "sides": {
+        "pass": "A one-off film",
+        "fail": "Part of a franchise"
+      },
+      "text": "…is a one-off film",
+      "test": {
+        "tag": "franchise",
         "op": "==",
         "value": false
       },
-      "receipt": "{answer} is (part of) their real name."
+      "receipt": "{answer} has a sequel, a prequel or a franchise."
     },
     {
-      "label": "Debut",
+      "label": "World",
       "sides": {
-        "pass": "Debuted before 1990",
-        "fail": "Debuted in 1990 or later"
+        "pass": "Set in the real world",
+        "fail": "Sci-fi or fantasy"
       },
-      "text": "…debuted before 1990",
+      "text": "…is set in the real world",
       "test": {
-        "tag": "debut",
-        "op": "<",
-        "value": 1990
-      },
-      "receipt": "{answer} started out in {debut}."
-    },
-    {
-      "label": "Grammys",
-      "sides": {
-        "pass": "Zero Grammy wins",
-        "fail": "At least one Grammy win"
-      },
-      "text": "…has zero Grammy wins",
-      "test": {
-        "tag": "grammy",
+        "tag": "fantastical",
         "op": "==",
         "value": false
       },
-      "receipt": "{answer} has won a Grammy."
+      "receipt": "{answer} is science fiction, fantasy or superhero."
     }
   ]
 }

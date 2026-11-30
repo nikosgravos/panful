@@ -38,16 +38,17 @@ const top = Number(opt('top') ?? 6)
 
 const all = loadPool(poolId).answers
 const power = 3
-// The answers that carry any weight (picks ∝ pop^3); the long tail adds nothing but time.
+// Every answer: on big lists the long tail of lesser-known answers carries real weight (picks ∝
+// pop^3), so leaving it out makes splits look more even than they are.
 const ranked = [...all].sort((a, b) => (b.pop ?? 0) - (a.pop ?? 0))
-const pool = ranked.slice(0, 4000)
+const pool = ranked
 const W = pool.map((a) => (a.pop ?? 0) ** power)
 const total = W.reduce((s, x) => s + x, 0)
 const byName = new Map(pool.map((a, i) => [a.name.toLowerCase(), i]))
 const need = (names) =>
   names.map((n) => {
     const i = byName.get(n.toLowerCase())
-    if (i === undefined) throw new Error(`"${n}" is not in the "${poolId}" list (or not among its 4,000 best known)`)
+    if (i === undefined) throw new Error(`"${n}" is not in the "${poolId}" list ()`)
     return i
   })
 const goldIdx = need(wantGold)
