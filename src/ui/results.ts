@@ -1,4 +1,4 @@
-import type { Tier } from '../engine'
+import { tierForGold, type Tier } from '../engine'
 
 // Finished pans, kept in this browser so the archive can show how each one went. Keyed by each
 // puzzle's permanent id (in its file), never by its date, so moving a puzzle keeps its score.
@@ -31,14 +31,22 @@ const LEGACY: Record<string, string> = {
   'pan-2026-12-01': 'war-19th-century',
 }
 
-/** Moves results saved under old date keys to permanent ids (keeping the best for each). */
+/**
+ * Brings saved results up to date: moves those saved under old date keys to permanent ids (keeping
+ * the best for each), and re-ranks every one by the current tiers. A tier depends only on the gold,
+ * so a 2,500 saved as a Golden Pan before Diamond existed becomes a Diamond Pan, a 2,300 a Platinum
+ * Pan, and so on.
+ */
 export function migrateResults(all: Record<string, SavedResult>): { results: Record<string, SavedResult>; changed: boolean } {
   const results: Record<string, SavedResult> = {}
   let changed = false
-  for (const [key, result] of Object.entries(all)) {
+  for (const [key, saved] of Object.entries(all)) {
     const id = key.startsWith('pan-') ? LEGACY[key] : key
     if (id !== key) changed = true
-    if (!id) continue
+    if (!id || typeof saved?.gold !== 'number') continue
+    const tier = tierForGold(saved.gold)
+    if (tier !== saved.tier) changed = true
+    const result = { gold: saved.gold, tier }
     if (!results[id] || results[id].gold < result.gold) results[id] = result
   }
   return { results, changed }
