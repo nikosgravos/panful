@@ -20,6 +20,11 @@ const norm = (t) => t.normalize('NFKD').replace(/[̀-ͯ]/g, '').toLowerCase().re
 const issues = []
 const say = (kind, msg) => issues.push({ kind, msg })
 const thisYear = new Date().getFullYear()
+/** null when the middle half of the values is a single value (no spread to measure outliers against). */
+const q50 = (vals) => {
+  const s = [...vals].sort((x, y) => x - y)
+  return s[Math.floor(0.25 * (s.length - 1))] === s[Math.floor(0.75 * (s.length - 1))] ? null : s[Math.floor(s.length / 2)]
+}
 
 console.log(`${pool.title}: ${answers.length.toLocaleString()} answers, built ${pool.built}`)
 console.log(`Most familiar: ${answers.slice(0, 10).map((a) => a.name).join(', ')}\n`)
@@ -35,7 +40,8 @@ for (const t of tags) {
   if (cov(answers.slice(0, 30)) >= 0.6 && missing.length) say('gap', `${t}: no value for ${missing.map((a) => a.name).join(', ')} (in the top 30)`)
 
   const nums = answers.filter((a) => typeof a.tags[t] === 'number')
-  if (nums.length > 20) {
+  // (Skipped when most answers share one value, e.g. six legs: then everything else looks "far".)
+  if (nums.length > 20 && q50(nums.map((a) => a.tags[t])) !== null) {
     const sorted = nums.map((a) => a.tags[t]).sort((x, y) => x - y)
     const q = (f) => sorted[Math.floor(f * (sorted.length - 1))]
     const [p1, p25, p75, p99] = [q(0.01), q(0.25), q(0.75), q(0.99)]

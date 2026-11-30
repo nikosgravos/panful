@@ -145,7 +145,9 @@ Follow guidance over defaults. If a guided choice breaks a fairness rule, say so
 | New list | write `scripts/pools/<id>.config.mjs` from the template, `npm run pool:build <id>` | 1–5 min (cached rebuild: seconds) |
 | Check the list's data | `npm run pool:check <id>`: gaps among famous answers, impossible values, outliers, ambiguous aliases | 1 s |
 | Find a new fact | `npm run pool:facts <id>` | ~1 min |
-| Find coin-flip filters | `npm run puzzle:splits <id>`, then `npm run puzzle:splits drafts/<slug>.json` after each filter you add | < 1 s |
+| Design the five filters | `npm run puzzle:search <id> <difficulty>` searches thousands of sequences and prints complete designs that meet every balance, difficulty and freshness rule (`-- --trap X`, `--gold "A,B"`, `--avoid tag`, `--replace <id>` when redoing a pan). Pick one whose deciding facts players can know, then write the wording | < 1 s |
+| Fine-tune a step | `npm run puzzle:splits <id>`, or `npm run puzzle:splits drafts/<slug>.json` after the filters so far | < 1 s |
+| No design found? | The list lacks facts that split evenly. Add one (`pool:facts`, the fact library) and check it with `pool:check`. A fact Wikidata covers badly (awards, occupations) needs hand fixes for the best-known answers in the overrides | minutes |
 | Check the draft | `npm run puzzle:try drafts/<slug>.json`: balance, difficulty, freshness, and the **verify list** | < 1 s |
 | Verify facts online | only the names on the verify list (trap, top gold, top decoys, famous answers on a cutoff) | a few searches |
 

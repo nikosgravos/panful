@@ -2,79 +2,78 @@
   "id": "bugs-yellow-flyers",
   "prompt": "Name a bug",
   "poolId": "bug",
-  "difficulty": "easy",
-  "vein": "Long-named flyers with yellow on them",
+  "difficulty": "medium",
+  "vein": "Two-word names ending in ant",
   "filters": [
     {
-      "label": "Blood",
+      "label": "Wings",
       "sides": {
-        "pass": "Doesn't drink blood",
-        "fail": "Drinks blood"
+        "pass": "Crawls",
+        "fail": "Flies"
       },
-      "text": "…doesn't drink blood",
+      "text": "…crawls",
       "test": {
-        "tag": "blood",
+        "tag": "flies",
         "op": "==",
         "value": false
       },
-      "receipt": "{answer} feeds on blood."
+      "receipt": "{answer} flies (an ordinary adult has working wings)."
     },
     {
       "label": "Legs",
       "sides": {
-        "pass": "Six legs",
-        "fail": "Not six legs"
+        "pass": "Six legs or fewer",
+        "fail": "Eight legs or more"
       },
-      "text": "…has six legs",
+      "text": "…has six legs or fewer",
       "test": {
         "tag": "legCount",
-        "op": "==",
-        "value": 6
+        "op": "<",
+        "value": 7
       },
-      "receipt": "A {answer} has {legCount} legs. (A caterpillar's six true legs count; its stubby prolegs don't.)"
+      "receipt": "{answer} has {legCount} legs."
     },
     {
-      "label": "Flight",
+      "label": "Growing up",
       "sides": {
-        "pass": "It flies",
-        "fail": "It doesn't fly"
+        "pass": "Starts as a grub or caterpillar",
+        "fail": "Hatches as a mini adult"
       },
-      "text": "…flies",
+      "text": "…starts as a grub or caterpillar",
       "test": {
-        "tag": "flies",
+        "tag": "pupa",
         "op": "==",
         "value": true
       },
-      "receipt": "{answer} has no wings it can fly with. (Worker ants and termites are wingless: only their queens and males fly.)"
+      "receipt": "{answer} hatches looking like a small adult (no grub or pupa stage)."
+    },
+    {
+      "label": "Venom",
+      "sides": {
+        "pass": "Venomous bite or sting",
+        "fail": "Venom-free"
+      },
+      "text": "…has a venomous bite or sting",
+      "test": {
+        "tag": "venom",
+        "op": "==",
+        "value": true
+      },
+      "receipt": "{answer} has no venom."
     },
     {
       "label": "Name",
       "sides": {
-        "pass": "6 letters or more",
-        "fail": "5 letters or fewer"
+        "pass": "Two or more words",
+        "fail": "One-word name"
       },
-      "text": "…has a name of 6 letters or more",
+      "text": "…has a name of two or more words",
       "test": {
-        "tag": "letters",
+        "tag": "words",
         "op": ">=",
-        "value": 6
+        "value": 2
       },
-      "receipt": "“{answer}” has only {letters} letters."
-    },
-    {
-      "label": "Colour",
-      "sides": {
-        "pass": "Has yellow on it",
-        "fail": "No yellow on it"
-      },
-      "text": "…has yellow on it",
-      "test": {
-        "tag": "colors",
-        "op": "includes",
-        "value": "yellow"
-      },
-      "receipt": "{answer} has no yellow on it. (A whole group counts as the colours people picture: a beetle black or brown.)"
+      "receipt": "{answer} is a one-word name."
     }
-  ],
-  "popPower": 7
+  ]
 }

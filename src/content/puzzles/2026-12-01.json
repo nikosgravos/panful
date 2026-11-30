@@ -3,77 +3,79 @@
   "prompt": "Name a rapper",
   "poolId": "rapper",
   "difficulty": "medium",
-  "vein": "Living US-born “Lil” rappers born since 1980",
+  "vein": "Old-school producers who never won a Grammy",
   "filters": [
-    {
-      "label": "Act",
-      "sides": {
-        "pass": "A solo rapper",
-        "fail": "A group or duo"
-      },
-      "text": "…is a solo rapper",
-      "test": {
-        "tag": "group",
-        "op": "==",
-        "value": false
-      },
-      "receipt": "{answer} is a group."
-    },
-    {
-      "label": "Birthplace",
-      "sides": {
-        "pass": "Born in the 50 states",
-        "fail": "Born elsewhere"
-      },
-      "text": "…was born in one of the 50 US states",
-      "test": {
-        "tag": "bornIn",
-        "op": "==",
-        "value": "us"
-      },
-      "receipt": "{answer} wasn't born in the 50 states. (Puerto Rico counts as elsewhere.)"
-    },
     {
       "label": "Born",
       "sides": {
-        "pass": "Born in 1980 or later",
-        "fail": "Born before 1980"
+        "pass": "Born before 1990",
+        "fail": "Born 1990+ or a group"
       },
-      "text": "…was born in 1980 or later",
+      "text": "…was born before 1990",
       "test": {
         "tag": "birthYear",
-        "op": ">=",
-        "value": 1980
+        "op": "<",
+        "value": 1990
       },
-      "receipt": "{answer} was born in {birthYear}."
+      "receipt": "{answer} was born in {birthYear}.",
+      "ifMissing": "fails",
+      "missingReceipt": "{answer} is a group, so it has no birth year."
     },
     {
-      "label": "Alive",
+      "label": "Beats",
       "sides": {
-        "pass": "Still alive",
-        "fail": "Has died"
+        "pass": "Raps and produces",
+        "fail": "Raps only"
       },
-      "text": "…is still alive",
+      "text": "…is also a record producer",
       "test": {
-        "tag": "alive",
+        "tag": "producer",
         "op": "==",
         "value": true
       },
-      "receipt": "{answer} died in {deathYear}."
+      "receipt": "{answer} raps, but isn’t known as a record producer."
     },
     {
       "label": "Name",
       "sides": {
-        "pass": "Stage name starts with “Lil”",
-        "fail": "Any other name"
+        "pass": "An invented stage name",
+        "fail": "Raps under a real name"
       },
-      "text": "…has a stage name starting with “Lil”",
+      "text": "…raps under an invented stage name",
       "test": {
-        "tag": "lil",
+        "tag": "realName",
         "op": "==",
-        "value": true
+        "value": false
       },
-      "receipt": "{answer}'s name doesn't start with “Lil”."
+      "receipt": "{answer} is (part of) their real name."
+    },
+    {
+      "label": "Debut",
+      "sides": {
+        "pass": "Debuted before 1990",
+        "fail": "Debuted in 1990 or later"
+      },
+      "text": "…debuted before 1990",
+      "test": {
+        "tag": "debut",
+        "op": "<",
+        "value": 1990
+      },
+      "receipt": "{answer} started out in {debut}."
+    },
+    {
+      "label": "Grammys",
+      "sides": {
+        "pass": "Zero Grammy wins",
+        "fail": "At least one Grammy win"
+      },
+      "text": "…has zero Grammy wins",
+      "test": {
+        "tag": "grammy",
+        "op": "==",
+        "value": false
+      },
+      "receipt": "{answer} has won a Grammy."
     }
   ]
 }

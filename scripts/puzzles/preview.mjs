@@ -38,7 +38,8 @@ export function previewDraft(draft, history = []) {
       const c = Number(f.test.value)
       const near = byPick(still)
         .slice(0, 150)
-        .filter((a) => typeof a.tags[f.test.tag] === 'number' && Math.abs(a.tags[f.test.tag] - c) <= Math.max(1, Math.abs(c) * 0.03))
+        // Within a year of a year cutoff, otherwise within 3% (and under one step for small whole numbers).
+        .filter((a) => typeof a.tags[f.test.tag] === 'number' && Math.abs(a.tags[f.test.tag] - c) <= (Math.abs(c) >= 1000 ? 1 : Math.max(0.5, Math.abs(c) * 0.03)))
         .slice(0, 4)
       for (const a of near) verify.set(a.name, `${f.test.tag} ${a.tags[f.test.tag]}, on the filter ${k + 1} cutoff (${f.test.op} ${c})`)
     }

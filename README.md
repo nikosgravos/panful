@@ -51,6 +51,7 @@ Requires Node 22+. Pool building also needs internet access (Wikidata and QRank)
 | `npm run puzzle:list` | The schedule: live today, unlocked, queued, and any gaps | < 1 s |
 | `npm run puzzle:fresh` | Freshness of every puzzle: how many of its filters are new compared with the puzzles before it | < 1 s |
 | `npm run puzzle:splits <pool \| draft> [k]` | Every coin-flip split in the data for the answers still in (the whole list, or after a draft's first k filters): both sides' famous answers, what "the rest" is, answers on a cutoff | < 1 s |
+| `npm run puzzle:search <pool> <difficulty> [-- --gold "A,B" --trap A --avoid tag --replace id]` | Search thousands of filter sequences and print the best complete designs: every split even, the bigger side staying in only sometimes, on target for the difficulty, fresh. You write the wording | < 1 s |
 | `npm run pool:check <pool> [--list]` | Data check: famous answers missing a fact, impossible values and outliers, duplicate names, ambiguous aliases | ~1 s |
 | `npm run pool:build <pool>` | Build or rebuild an answer pool from Wikidata and QRank | 8 s cached; 1–10 min fresh |
 | `npm run pool:facts <pool> [top]` | List every fact Wikidata has for a pool's best-known answers (default top 300), with coverage and examples; `+` marks facts the pool doesn't use yet | ~1 min |

@@ -12,8 +12,8 @@
 /** Group defaults. Every tag an answer doesn't override comes from here. */
 const GROUPS = {
   // Insects: six legs.
-  wasp: { insect: true, legCount: 6, flies: true, pupa: true, stings: true },
-  ant: { insect: true, legCount: 6, flies: false, pupa: true, stings: true, social: true },
+  wasp: { insect: true, legCount: 6, flies: true, pupa: true, stings: true, venom: true },
+  ant: { insect: true, legCount: 6, flies: false, pupa: true, stings: true, social: true, venom: true },
   termite: { insect: true, legCount: 6, flies: false, pupa: false, social: true },
   lep: { insect: true, legCount: 6, flies: true, pupa: true, silk: true },
   // Caterpillars, grubs and maggots: larvae of insects with a pupa stage, so they never fly.
@@ -32,11 +32,11 @@ const GROUPS = {
   flea: { insect: true, legCount: 6, flies: false, pupa: true, jumps: true, blood: true },
   louse: { insect: true, legCount: 6, flies: false, pupa: false, blood: true },
   // Arachnids: eight legs, no metamorphosis.
-  spider: { insect: false, legCount: 8, flies: false, pupa: false, silk: true },
-  scorpion: { insect: false, legCount: 8, flies: false, pupa: false, stings: true },
+  spider: { insect: false, legCount: 8, flies: false, pupa: false, silk: true, venom: true },
+  scorpion: { insect: false, legCount: 8, flies: false, pupa: false, stings: true, venom: true },
   mite: { insect: false, legCount: 8, flies: false, pupa: false },
   // Many-legged and legless.
-  centipede: { insect: false, legCount: 30, flies: false, pupa: false },
+  centipede: { insect: false, legCount: 30, flies: false, pupa: false, venom: true },
   millipede: { insect: false, legCount: 100, flies: false, pupa: false },
   woodlouse: { insect: false, legCount: 14, flies: false, pupa: false },
   worm: { insect: false, legCount: 0, flies: false, pupa: false },
@@ -44,7 +44,7 @@ const GROUPS = {
 }
 
 /** Tags that default to false unless a group or an answer sets them. */
-const FLAGS = ['flies', 'pupa', 'shell', 'stings', 'social', 'silk', 'glows', 'water', 'jumps', 'blood']
+const FLAGS = ['flies', 'pupa', 'shell', 'stings', 'social', 'silk', 'glows', 'water', 'jumps', 'blood', 'venom']
 
 // qid | name | group | colours | body length in mm | overrides (k=v;k=v) | extra aliases
 const TABLE = `
@@ -64,10 +64,10 @@ Q3475240|Mud dauber|wasp|black yellow blue|25||mud wasp
 Q2710050|Cicada killer|wasp|black yellow|40||cicada killer wasp
 Q52707770|Tarantula hawk|wasp|black orange blue|45||
 Q252363|Velvet ant|wasp|red black orange|15|flies=false|cow killer
-Q615290|Sawfly|wasp|black yellow green|12|stings=false|
+Q615290|Sawfly|wasp|black yellow green|12|stings=false;venom=false|
 Q1138186|Ichneumon wasp|wasp|black orange brown|25|stings=false|ichneumonid
-Q640774|Gall wasp|wasp|black brown|4|stings=false|
-Q18389921|Fig wasp|wasp|black brown|2|stings=false|
+Q640774|Gall wasp|wasp|black brown|4|stings=false;venom=false|
+Q18389921|Fig wasp|wasp|black brown|2|stings=false;venom=false|
 Q935920|Cuckoo wasp|wasp|blue green|10|stings=false|
 Q1756486|Potter wasp|wasp|black yellow red|15||
 Q7386|Ant|ant|black brown red|5||
@@ -180,7 +180,7 @@ Q21214073|Deer fly|fly|yellow black brown|10|blood=true|
 Q20997047|Blowfly|fly|blue green black|10||bluebottle,blow fly,greenbottle
 Q27485|Botfly|fly|brown yellow black|15||bot fly,warble fly
 Q205256|Tsetse fly|fly|brown grey|10|blood=true|tsetse
-Q837089|Robber fly|fly|grey brown black|20||assassin fly
+Q837089|Robber fly|fly|grey brown black|20|venom=true|assassin fly
 Q676390|Bee fly|fly|brown yellow black|12||
 Q978302|Flesh fly|fly|grey black red|12||
 Q598609|Stable fly|fly|grey black|8|blood=true|
@@ -213,12 +213,12 @@ Q49664|Periodical cicada|truebug|black orange red|30||seventeen-year cicada,17-y
 Q183350|Aphid|truebug|green black brown pink|3||greenfly,plant louse,blackfly
 Q48027530|Stink bug|truebug|brown green grey|15||stinkbug,brown marmorated stink bug
 Q652142|Shield bug|truebug|green brown red|13||
-Q768510|Assassin bug|truebug|black brown red|18||
+Q768510|Assassin bug|truebug|black brown red|18|venom=true|
 Q13381446|Kissing bug|truebug|black brown orange|20|blood=true|chagas bug
 Q270322|Water strider|truebug|black brown grey|12|water=true|pond skater,water skipper
 Q7973453|Water boatman|truebug|brown black yellow|10|water=true|
-Q875622|Backswimmer|truebug|brown black green|12|water=true|
-Q8356884|Giant water bug|truebug|brown black|50|water=true|toe biter,electric light bug
+Q875622|Backswimmer|truebug|brown black green|12|water=true;venom=true|
+Q8356884|Giant water bug|truebug|brown black|50|water=true;venom=true|toe biter,electric light bug
 Q739585|Water scorpion|truebug|brown black|25|water=true|
 Q244452|Leafhopper|truebug|green brown yellow blue|6|jumps=true|
 Q999560|Treehopper|truebug|green brown black|8|jumps=true|thorn bug
@@ -232,7 +232,7 @@ Q1955506|Lanternfly|truebug|brown green white|25||
 Q4938480|Boxelder bug|truebug|black red orange|12||box elder bug
 Q109975041|Squash bug|truebug|brown grey black|15||
 Q682987|Milkweed bug|truebug|orange black red|15||
-Q15707964|Wheel bug|truebug|grey brown black|30||
+Q15707964|Wheel bug|truebug|grey brown black|30|venom=true|
 Q5100294|Chinch bug|truebug|black white brown|4||
 Q846666|Woolly aphid|truebug|white grey green|3|flies=false|
 Q48385308|Bed bug|truebug|brown red black|5|flies=false;blood=true|bedbug
@@ -272,9 +272,9 @@ Q1591308|House spider|spider|brown grey black|10||common house spider
 Q11721|Huntsman spider|spider|brown grey black|25||giant crab spider
 Q5509331|Funnel-web spider|spider|black brown|25||funnel web spider
 Q82544|Redback spider|spider|black red|10||redback
-Q19126|Camel spider|spider|brown yellow|60|silk=false|sun spider,solifuge,wind scorpion
-Q296602|Daddy longlegs|spider|brown grey black|7|silk=false|daddy long legs,granddaddy longlegs
-Q19116|Harvestman|spider|brown grey black|7|silk=false|harvestmen,opiliones
+Q19126|Camel spider|spider|brown yellow|60|silk=false;venom=false|sun spider,solifuge,wind scorpion
+Q296602|Daddy longlegs|spider|brown grey black|7|silk=false;venom=false|daddy long legs,granddaddy longlegs
+Q19116|Harvestman|spider|brown grey black|7|silk=false;venom=false|harvestmen,opiliones
 Q10995|Cellar spider|spider|grey brown|8||
 Q2005828|Trapdoor spider|spider|brown black|25||trap-door spider
 Q12023|Crab spider|spider|white yellow green brown|8||
@@ -292,7 +292,7 @@ Q19125|Scorpion|scorpion|black brown yellow|60||
 Q1142349|Emperor scorpion|scorpion|black brown|180||
 Q773744|Deathstalker|scorpion|yellow brown|60||deathstalker scorpion
 Q19119|Pseudoscorpion|scorpion|brown black|4|stings=false;silk=true|false scorpion
-Q19135|Whip scorpion|scorpion|brown black|50|stings=false|vinegaroon,vinegarroon
+Q19135|Whip scorpion|scorpion|brown black|50|stings=false;venom=false|vinegaroon,vinegarroon
 Q10304508|Tick|mite|brown black red grey|4|blood=true|
 Q5250869|Deer tick|mite|brown black orange|3|blood=true|blacklegged tick,black-legged tick
 Q4297977|Dog tick|mite|brown white grey|5|blood=true|american dog tick,wood tick
@@ -362,7 +362,7 @@ export default {
     'flies = the ordinary adult has wings it can fly with: worker ants and termites do not (only their queens and drones do), and the domestic silkworm moth has lost the ability; earwigs count, since they have working wings even though they rarely use them. ' +
     'colors = the colours an ordinary adult obviously shows, from black, brown, grey, white, red, orange, yellow, green, blue, purple and pink; a whole group gets the colours people picture (a beetle black or brown, a butterfly many). ' +
     'pupa = complete metamorphosis: it starts as a grub, maggot or caterpillar and changes shape in a pupa (beetles, butterflies, moths, flies, bees, wasps, ants, fleas). False means it hatches as a small version of the adult (grasshoppers, dragonflies, cockroaches, true bugs) or never metamorphoses at all (spiders, worms). ' +
-    'shell = its wings are hidden under hard wing cases, which only beetles have. stings = it has a sting it can use. blood = it feeds on blood. social = it lives in a colony. silk = it spins silk at some stage. glows = it glows in the dark. water = it lives in water for part of its life. jumps = it jumps far for its size. sizeMm = rough typical adult body length in mm, for broad cutoffs only.',
+    'shell = its wings are hidden under hard wing cases, which only beetles have. stings = it has a sting it can use. blood = it feeds on blood. social = it lives in a colony. silk = it spins silk at some stage. glows = it glows in the dark. water = it lives in water for part of its life. jumps = it jumps far for its size. venom = it injects venom with a bite or sting: bees, wasps, ants (all have venom glands; some spray it instead of stinging), spiders, scorpions and pseudoscorpions, centipedes, assassin and wheel bugs, giant water bugs, backswimmers, robber flies. Not venom: the saliva of blood-feeders (mosquitoes, ticks, kissing bugs), toxic hairs or sprays (caterpillars, blister and bombardier beetles), and spider look-alikes that are not true spiders (harvestmen, camel spiders, whip scorpions). sizeMm = rough typical adult body length in mm, for broad cutoffs only.',
   minLinks: 1,
   where: `VALUES ?item { ${ROWS.map((r) => `wd:${r.id}`).join(' ')} }`,
   props: {},
