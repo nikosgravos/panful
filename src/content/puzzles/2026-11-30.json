@@ -1,0 +1,79 @@
+{
+  "id": "rappers-new-school",
+  "prompt": "Name a rapper",
+  "poolId": "rapper",
+  "difficulty": "medium",
+  "vein": "The new school: living US-born men born since 1990",
+  "filters": [
+    {
+      "label": "Act",
+      "sides": {
+        "pass": "A solo rapper",
+        "fail": "A group or duo"
+      },
+      "text": "…is a solo rapper",
+      "test": {
+        "tag": "group",
+        "op": "==",
+        "value": false
+      },
+      "receipt": "{answer} is a group."
+    },
+    {
+      "label": "Alive",
+      "sides": {
+        "pass": "Still alive",
+        "fail": "Has died"
+      },
+      "text": "…is still alive",
+      "test": {
+        "tag": "alive",
+        "op": "==",
+        "value": true
+      },
+      "receipt": "{answer} died in {deathYear}."
+    },
+    {
+      "label": "Birthplace",
+      "sides": {
+        "pass": "Born in the 50 states",
+        "fail": "Born elsewhere"
+      },
+      "text": "…was born in one of the 50 US states",
+      "test": {
+        "tag": "bornIn",
+        "op": "==",
+        "value": "us"
+      },
+      "receipt": "{answer} wasn't born in the 50 states. (Puerto Rico counts as elsewhere.)"
+    },
+    {
+      "label": "Born",
+      "sides": {
+        "pass": "Born in 1990 or later",
+        "fail": "Born before 1990"
+      },
+      "text": "…was born in 1990 or later",
+      "test": {
+        "tag": "birthYear",
+        "op": ">=",
+        "value": 1990
+      },
+      "receipt": "{answer} was born in {birthYear}."
+    },
+    {
+      "label": "Voice",
+      "sides": {
+        "pass": "A man",
+        "fail": "A woman"
+      },
+      "text": "…is a man",
+      "test": {
+        "tag": "female",
+        "op": "==",
+        "value": false
+      },
+      "receipt": "{answer} is a woman."
+    }
+  ]
+}

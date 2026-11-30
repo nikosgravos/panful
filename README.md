@@ -419,6 +419,7 @@ The targets live in `DIFFICULTY` in `src/engine/audit.ts` (and the strike-gold r
 | `city` | 4,023 | `country` (ISO code); `continents` (list); `capital` (boolean); `population`, `lat`, `elevation` (metres), `founded` |
 | `game` | 13,287 | `nintendo` (made, or published as a Nintendo-only game, by Nintendo), `series`, `multiplayer` (booleans); `countries` (list); `platforms` (list: `nintendo`, `playstation`, `xbox`, `pc`, `mobile`, `arcade`; includes later ports, so noisy); `year` |
 | `song` | 19,205 | `english` (sung in English), `band` (original performer is a band or group; covers don't count), `female` (one solo singer, a woman) (booleans); `countries` (list); `year`. Anthems and folk songs are damped in the pick model |
+| `rapper` | 3,532 | `group`, `alive`, `female`, `lil` (stage name starts with "Lil") (booleans); `bornIn` (ISO code; Puerto Rico is `pr`); `birthYear`, `deathYear`, `formed` (groups). Stars famous for something else (John Cena, BTS) are damped in the pick model |
 | `painter` | 15,617 | `bornIn` (ISO code); `continents` (list); `female` (boolean); `movements` (list of Wikidata ids); `birthYear`, `deathYear`, `ageAtDeath` |
 
 Every pool also has `letters` and `words`, worked out from the name. Each pool file's `rules` field says exactly how its tags are counted (for example, `tv`'s `lastYear` is absent while a show is still running). Country codes are lowercase ISO 3166 (`us`, `gb`, `fr`); continents are `africa`, `asia`, `europe`, `north-america`, `south-america` and `oceania`.

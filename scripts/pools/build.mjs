@@ -69,6 +69,10 @@ for (const [id, fix] of Object.entries(overrides.answers ?? {})) {
   if (fix.name) a.name = fix.name
   if (fix.aliases) a.aliases = uniq([...fix.aliases, ...a.aliases]) // ours first: the list is capped
   if (fix.tags) a.tags = { ...a.tags, ...fix.tags }
+  // Drop tags (e.g. a wrong death year): "untag": ["deathYear"].
+  for (const t of fix.untag ?? []) delete a.tags[t]
+  // Damp (or boost) an answer's familiarity in the pick model, e.g. John Cena for "Name a rapper".
+  if (fix.popScale) a.popScale = fix.popScale
 }
 answers.push(...(overrides.add ?? []).map((a) => ({ aliases: [], ...a })))
 

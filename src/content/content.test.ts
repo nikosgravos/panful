@@ -32,6 +32,7 @@ const PINS: Record<string, { trap: string; gold: string[]; out: Record<number, s
   '2026-11-27': { trap: 'Billie Jean', gold: ['Thriller', 'Beat It', 'Hallelujah', 'Hello', 'Bad Romance'], out: { 1: ['Gangnam Style', 'Despacito'], 2: ['Bohemian Rhapsody', 'Hotel California'], 3: ['Smells Like Teen Spirit'], 4: ['All I Want for Christmas Is You'], 5: ['Abracadabra'] } },
   '2026-11-28': { trap: 'I Will Always Love You', gold: ['Jolene', 'Total Eclipse of the Heart', 'Hello', 'Bad Romance', 'Toxic'], out: { 1: ['Last Christmas'], 2: ['Hey Jude'], 3: ['Bohemian Rhapsody'], 4: ['Billie Jean', 'Thriller'], 5: ['Abracadabra'] } },
   '2026-11-29': { trap: 'Zombie', gold: ['Creep', 'Wonderwall', 'Numb', 'Iris', 'Yellow'], out: { 1: ['Gangnam Style'], 2: ['Billie Jean'], 3: ['Bohemian Rhapsody', 'Hotel California'], 4: ['Smells Like Teen Spirit'], 5: ['Golden'] } },
+  '2026-11-30': { trap: 'Travis Scott', gold: ['Lil Uzi Vert', 'Tyler, the Creator', 'Lil Nas X', 'Playboi Carti'], out: { 1: ['Wu-Tang Clan'], 2: ['Tupac Shakur'], 3: ['Nicki Minaj', 'Drake', 'Bad Bunny'], 4: ['Eminem', 'Kanye West'], 5: ['Cardi B'] } },
 }
 
 describe.each(PUZZLES.filter((p) => PINS[p.date!]).map((p) => [p.date, p] as const))('puzzle %s plays as designed', (date, puzzle) => {
