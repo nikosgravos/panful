@@ -51,11 +51,13 @@ Problems for production:
 
 ### Authoring
 
-Keep the skill and the scripts (`pool:build`, `pool:facts`, `puzzle:try`). Change `puzzle:add` to publish through an admin API instead of writing a file:
+The local admin page (`npm run admin`) already does this against the files: a drag-and-drop calendar, an editor with live preview, Ask Claude and Publish. Its API is in `scripts/admin/api.mjs`. To take it to production:
 
+- Keep the same page and endpoints, but have them read and write the `puzzles` table instead of files, behind an admin login.
 - The audit runs on the server; a puzzle with fairness problems can't be scheduled.
-- A small admin page to drag puzzles between days, preview them and see live stats.
+- Add live stats (real picks, strike-gold share) to the calendar cards.
 - Export content to git as JSON for backup; the database is the source of truth.
+- Ask Claude stays a local tool, because it runs Claude Code on your machine. Or run it as a background worker with the Claude Agent SDK.
 
 ## Recommended stack
 

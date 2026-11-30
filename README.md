@@ -38,6 +38,7 @@ Requires Node 22+. Pool building also needs internet access (Wikidata and QRank)
 | Command | What it does | Typical time |
 |---|---|---|
 | `npm run dev` | Dev server at `http://localhost:5173/sieve/`, with hot reload | instant |
+| `npm run admin` | The admin page at `http://localhost:5180/admin/`: new pans from Claude, a drag-and-drop calendar, pan checks with live preview, Publish (see "How to: use the admin page") | instant |
 | `npm run build` | Type-check and build to `dist/` | ~3 s |
 | `npm run preview` | Serve the production build from `dist/` | instant |
 | `npm run lint` | ESLint over the whole repo | ~4 s |
@@ -230,6 +231,44 @@ Gold (169 answers, 0.62% of panners): Jackass, It, Deadwood, Batman, Joey, Roots
 - **sides**: the two halves shown before the filter, the first one being the half that stays in.
 - **Claim Jumper takes**: the most-picked answer that fits all five. Players who challenge him with it lose half their gold.
 - **Gold**: everything else that fits all five. Aim for about 0.3–10% of players striking gold, with several well-known answers among them.
+
+## How to: use the admin page
+
+```
+npm run admin
+```
+
+This opens `http://localhost:5180/admin/` in your browser. The page runs only on your computer: it reads and writes the same files as the scripts (`src/content/puzzles/`, `drafts/`) and is never part of the built site. It's styled like the game: sky, water and parchment slips.
+
+New pans are made only by Claude. The admin page schedules them, lets you check and fine-tune them, and publishes.
+
+**✦ New pan**
+- Type a theme, difficulty and any guidance ("make Vesuvius a gold answer").
+- It runs Claude Code in the background with the sieve-puzzle skill. It builds the answer list if needed, designs and checks the pan, and leaves it in Drafts.
+- **Double-click a free day** to ask for a pan for that date. Claude then considers calendar tie-ins and the pans around it.
+- Follow it under Jobs. It takes a few minutes and uses your Claude plan.
+
+**Calendar**
+- Each day shows its pan as a slip: number, difficulty (the coloured edge), the prompt, the strike-gold share and the Claim Jumper's target. Hover ⚠ to see its warnings:
+  - off target for its difficulty;
+  - repeated or stale filters, and the other freshness notes;
+  - the same answer list three days running;
+  - more than two hard pans in a row.
+- **Drag a pan** to another day to move it. Drop it on another pan and the two swap days.
+- **Drag a pan into Drafts** to unschedule it. It keeps its id, so scores stay with it.
+- **Drag a draft** onto a free day to schedule it.
+- Days already released (today and earlier) ask for confirmation before they change: players have seen them, and later pans get renumbered.
+
+**Checking a pan** (click a pan or draft)
+- **✦ Revise:** tell Claude what to change ("make it easier", "swap filter 3 for an award", "a less obvious ending"). It edits that draft or pan in place, keeping its id, and checks it again.
+- The preview shows the difficulty verdict, the sieve (each filter, the share still in, who it knocks out), the Claim Jumper, the gold answers and freshness. It's the same as `npm run puzzle:try`.
+- **Look up an answer** to see which filters it passes (green or red per filter).
+- Small fixes by hand: wording of labels, sides and receipts, or a cutoff. The preview updates as you type. Use **Save** or **Save changes**, and **Schedule** on a date for drafts.
+
+**Publish**
+- Shows the uncommitted content changes.
+- Runs lint, tests (including the fairness audit) and the build, then commits `src/content` and `scripts/pools` and pushes. The site redeploys in a minute or two.
+- If any check fails, nothing is committed.
 
 ## How to: manage the queue
 

@@ -1,0 +1,79 @@
+{
+  "id": "rappers-lil",
+  "prompt": "Name a rapper",
+  "poolId": "rapper",
+  "difficulty": "medium",
+  "vein": "Living US-born “Lil” rappers born since 1980",
+  "filters": [
+    {
+      "label": "Act",
+      "sides": {
+        "pass": "A solo rapper",
+        "fail": "A group or duo"
+      },
+      "text": "…is a solo rapper",
+      "test": {
+        "tag": "group",
+        "op": "==",
+        "value": false
+      },
+      "receipt": "{answer} is a group."
+    },
+    {
+      "label": "Birthplace",
+      "sides": {
+        "pass": "Born in the 50 states",
+        "fail": "Born elsewhere"
+      },
+      "text": "…was born in one of the 50 US states",
+      "test": {
+        "tag": "bornIn",
+        "op": "==",
+        "value": "us"
+      },
+      "receipt": "{answer} wasn't born in the 50 states. (Puerto Rico counts as elsewhere.)"
+    },
+    {
+      "label": "Born",
+      "sides": {
+        "pass": "Born in 1980 or later",
+        "fail": "Born before 1980"
+      },
+      "text": "…was born in 1980 or later",
+      "test": {
+        "tag": "birthYear",
+        "op": ">=",
+        "value": 1980
+      },
+      "receipt": "{answer} was born in {birthYear}."
+    },
+    {
+      "label": "Alive",
+      "sides": {
+        "pass": "Still alive",
+        "fail": "Has died"
+      },
+      "text": "…is still alive",
+      "test": {
+        "tag": "alive",
+        "op": "==",
+        "value": true
+      },
+      "receipt": "{answer} died in {deathYear}."
+    },
+    {
+      "label": "Name",
+      "sides": {
+        "pass": "Stage name starts with “Lil”",
+        "fail": "Any other name"
+      },
+      "text": "…has a stage name starting with “Lil”",
+      "test": {
+        "tag": "lil",
+        "op": "==",
+        "value": true
+      },
+      "receipt": "{answer}'s name doesn't start with “Lil”."
+    }
+  ]
+}

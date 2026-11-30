@@ -1,7 +1,7 @@
 // Shared helpers for the puzzle queue scripts. Mirrors the engine's rules (src/engine) in plain
 // JS so drafts can be checked in a second, without a build.
 
-import { existsSync, readdirSync, readFileSync } from 'node:fs'
+import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
@@ -33,11 +33,20 @@ export function scheduled() {
     .map((f, i) => ({ date: f.slice(0, 10), number: i + 1, file: join(PUZZLES_DIR, f), puzzle: JSON.parse(readFileSync(join(PUZZLES_DIR, f), 'utf8')) }))
 }
 
+/** Pool ids in src/content/pools. */
+export function poolIds() {
+  return existsSync(POOLS_DIR) ? readdirSync(POOLS_DIR).filter((f) => f.endsWith('.json')).map((f) => f.slice(0, -5)).sort() : []
+}
+
+// Loaded pools, reloaded when the file changes (the admin page stays up while pools are rebuilt).
 const pools = new Map()
+const loadedAt = new Map()
 export function loadPool(id) {
-  if (!pools.has(id)) {
-    const file = join(POOLS_DIR, `${id}.json`)
-    if (!existsSync(file)) throw new Error(`No pool "${id}" in src/content/pools (build it with: npm run pool:build ${id})`)
+  const file = join(POOLS_DIR, `${id}.json`)
+  if (!existsSync(file)) throw new Error(`No pool "${id}" in src/content/pools (build it with: npm run pool:build ${id})`)
+  const mtime = statSync(file).mtimeMs
+  if (!pools.has(id) || loadedAt.get(id) !== mtime) {
+    loadedAt.set(id, mtime)
     const data = JSON.parse(readFileSync(file, 'utf8'))
     const norm = (t) => t.normalize('NFKD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim()
     // Derived tags, as the engine's makeAnswer adds them.

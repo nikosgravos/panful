@@ -8,10 +8,10 @@
 // A puzzle added today unlocks tomorrow at the earliest. Adding several queues one per day after
 // the last scheduled puzzle. Commit and push afterwards; the site unlocks each day on its own.
 
-import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs'
-import { basename, join } from 'node:path'
-import { DRAFTS_DIR, PUZZLES_DIR, addDays, checkDraft, localDate, scheduled, trapOf, goldOf } from './common.mjs'
+import { existsSync, mkdirSync, readFileSync } from 'node:fs'
+import { DRAFTS_DIR, addDays, checkDraft, localDate, scheduled, trapOf, goldOf } from './common.mjs'
 import { FRESH, formatFreshness, freshness } from './freshness.mjs'
+import { queueDraft } from './schedule.mjs'
 
 const [cmd, ...args] = process.argv.slice(2)
 const today = localDate()
@@ -31,14 +31,6 @@ function list() {
   console.log(`\nQueued through ${last} (${Math.max(0, ahead)} day${ahead === 1 ? '' : 's'} ahead).${gaps.length ? ` Days with no puzzle (the previous one stays up): ${gaps.join(', ')}` : ''}`)
 }
 
-/** "songs-women" → itself if free, else "songs-women-2", "songs-women-3" … */
-function uniqueId(raw, taken) {
-  const base = raw.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'pan'
-  let id = base
-  for (let n = 2; taken.has(id); n++) id = `${base}-${n}`
-  return id
-}
-
 function add() {
   const dateFlag = args.indexOf('--date')
   let fixed = dateFlag >= 0 ? args[dateFlag + 1] : null
@@ -56,9 +48,7 @@ function add() {
   const bad = drafts.flatMap(({ file, draft }) => checkDraft(draft).map((p) => `${file}: ${p}`))
   if (bad.length) throw new Error(`Not queued:\n- ${bad.join('\n- ')}`)
 
-  mkdirSync(PUZZLES_DIR, { recursive: true })
   const taken = new Set(scheduled().map((p) => p.date))
-  const takenIds = new Set(scheduled().map((p) => p.puzzle.id))
   let next = scheduled().reduce((d, p) => (p.date >= d ? addDays(p.date, 1) : d), addDays(today, 1))
   for (const { file, draft } of drafts) {
     let date = fixed
@@ -68,19 +58,11 @@ function add() {
       next = addDays(next, 1)
     } else if (taken.has(date)) throw new Error(`${date} already has a puzzle`)
     taken.add(date)
-    const { prompt, poolId, difficulty, vein, filters, picks, popPower } = draft
     // A permanent id (saved scores are kept under it, so the puzzle can later move to another
-    // date): the draft's own "id", else its file name, made unique.
-    const id = uniqueId(draft.id ?? basename(file, '.json'), takenIds)
-    takenIds.add(id)
-    writeFileSync(join(PUZZLES_DIR, `${date}.json`), JSON.stringify({ id, prompt, poolId, difficulty, vein, filters, ...(picks ? { picks } : {}), ...(popPower ? { popPower } : {}) }, null, 2) + '\n')
-    // The draft is now in the queue; keep a copy out of the way.
-    if (file.startsWith(DRAFTS_DIR) || file.replaceAll('\\', '/').startsWith('drafts/')) {
-      const done = join(DRAFTS_DIR, 'queued')
-      mkdirSync(done, { recursive: true })
-      renameSync(file, join(done, `${date}-${basename(file)}`))
-    }
-    console.log(`Queued "${prompt}" (${difficulty}) for ${date}`)
+    // date): the draft's own "id", else its file name, made unique. The draft moves to
+    // drafts/queued/.
+    queueDraft(draft, date, { file })
+    console.log(`Queued "${draft.prompt}" (${draft.difficulty}) for ${date}`)
     const r = freshness(draft, scheduled().filter((p) => p.date < date), trapOf, goldOf)
     if (!r.ok) console.log(formatFreshness(r).split('\n').map((l) => '  ' + l).join('\n'))
   }
