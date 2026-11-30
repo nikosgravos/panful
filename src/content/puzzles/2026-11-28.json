@@ -1,79 +1,83 @@
 {
-  "id": "rappers-new-school",
-  "prompt": "Name a rapper",
-  "poolId": "rapper",
-  "difficulty": "medium",
-  "vein": "The new school: living US-born men born since 1990",
+  "id": "dogs-big-mainland-europe",
+  "prompt": "Name a dog breed",
+  "poolId": "dog",
+  "difficulty": "easy",
+  "vein": "Big breeds from mainland Europe",
   "filters": [
     {
-      "label": "Act",
+      "label": "Not US",
       "sides": {
-        "pass": "A solo rapper",
-        "fail": "A group or duo"
+        "pass": "Not from the US",
+        "fail": "From the US"
       },
-      "text": "…is a solo rapper",
+      "text": "…isn't from the US",
       "test": {
-        "tag": "group",
-        "op": "==",
-        "value": false
-      },
-      "receipt": "{answer} is a group."
-    },
-    {
-      "label": "Alive",
-      "sides": {
-        "pass": "Still alive",
-        "fail": "Has died"
-      },
-      "text": "…is still alive",
-      "test": {
-        "tag": "alive",
-        "op": "==",
-        "value": true
-      },
-      "receipt": "{answer} died in {deathYear}."
-    },
-    {
-      "label": "Birthplace",
-      "sides": {
-        "pass": "Born in the 50 states",
-        "fail": "Born elsewhere"
-      },
-      "text": "…was born in one of the 50 US states",
-      "test": {
-        "tag": "bornIn",
-        "op": "==",
+        "tag": "countries",
+        "op": "excludes",
         "value": "us"
       },
-      "receipt": "{answer} wasn't born in the 50 states. (Puerto Rico counts as elsewhere.)"
+      "receipt": "{answer} comes from the US.",
+      "missingReceipt": "Where {answer} comes from isn't on record, so it can't pass."
     },
     {
-      "label": "Born",
+      "label": "Europe",
       "sides": {
-        "pass": "Born in 1990 or later",
-        "fail": "Born before 1990"
+        "pass": "From Europe",
+        "fail": "From elsewhere"
       },
-      "text": "…was born in 1990 or later",
+      "text": "…comes from Europe",
       "test": {
-        "tag": "birthYear",
+        "tag": "continents",
+        "op": "includes",
+        "value": "europe"
+      },
+      "receipt": "{answer} doesn't come from Europe. (Siberian breeds count as Asian.)",
+      "missingReceipt": "Where {answer} comes from isn't on record, so it can't pass."
+    },
+    {
+      "label": "Not UK",
+      "sides": {
+        "pass": "Not from the UK",
+        "fail": "From the UK"
+      },
+      "text": "…isn't from the UK",
+      "test": {
+        "tag": "countries",
+        "op": "excludes",
+        "value": "gb"
+      },
+      "receipt": "{answer} comes from the UK.",
+      "missingReceipt": "Where {answer} comes from isn't on record, so it can't pass."
+    },
+    {
+      "label": "Name",
+      "sides": {
+        "pass": "Name of 8+ letters",
+        "fail": "Name of 7 letters or fewer"
+      },
+      "text": "…has a name of 8 letters or more",
+      "test": {
+        "tag": "letters",
         "op": ">=",
-        "value": 1990
+        "value": 8
       },
-      "receipt": "{answer} was born in {birthYear}."
+      "receipt": "“{answer}” has {letters} letters."
     },
     {
-      "label": "Voice",
+      "label": "Size",
       "sides": {
-        "pass": "A man",
-        "fail": "A woman"
+        "pass": "Over 45 cm tall",
+        "fail": "45 cm or shorter"
       },
-      "text": "…is a man",
+      "text": "…stands over 45 cm at the shoulder",
       "test": {
-        "tag": "female",
-        "op": "==",
-        "value": false
+        "tag": "heightCm",
+        "op": ">",
+        "value": 45
       },
-      "receipt": "{answer} is a woman."
+      "receipt": "{answer} stands {heightCm} cm at most.",
+      "missingReceipt": "{answer}'s height isn't on record, so it can't pass."
     }
   ]
 }

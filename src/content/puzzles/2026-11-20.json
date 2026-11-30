@@ -1,81 +1,79 @@
 {
-  "id": "painter-french",
-  "prompt": "Name a painter",
-  "poolId": "painter",
+  "id": "tv-short-runs",
+  "prompt": "Name a TV show",
+  "poolId": "tv",
   "difficulty": "hard",
-  "vein": "French painters who died young, before 1900",
+  "vein": "Short-lived American shows with one-word titles",
   "filters": [
     {
-      "label": "Birthplace",
+      "label": "Format",
       "sides": {
-        "pass": "Born in Europe",
-        "fail": "Born outside Europe"
+        "pass": "Live action",
+        "fail": "Animated"
       },
-      "text": "…was born in Europe",
+      "text": "…is live action",
       "test": {
-        "tag": "continents",
-        "op": "includes",
-        "value": "europe"
-      },
-      "receipt": "{answer} wasn't born in Europe."
-    },
-    {
-      "label": "Era",
-      "sides": {
-        "pass": "Died before 1900",
-        "fail": "Died in 1900 or later, or still alive"
-      },
-      "text": "…died before 1900",
-      "test": {
-        "tag": "deathYear",
-        "op": "<",
-        "value": 1900
-      },
-      "ifMissing": "fails",
-      "receipt": "{answer} died in {deathYear}.",
-      "missingReceipt": "{answer} is still alive (or their death year is unknown)."
-    },
-    {
-      "label": "Lifespan",
-      "sides": {
-        "pass": "Lived under 50 years",
-        "fail": "Lived 50 years or more"
-      },
-      "text": "…lived under 50 years (death year minus birth year)",
-      "test": {
-        "tag": "ageAtDeath",
-        "op": "<",
-        "value": 50
-      },
-      "receipt": "{answer} lived {birthYear}–{deathYear}. (Death year minus birth year.)"
-    },
-    {
-      "label": "Born",
-      "sides": {
-        "pass": "Born after 1600",
-        "fail": "Born in 1600 or earlier"
-      },
-      "text": "…was born after 1600",
-      "test": {
-        "tag": "birthYear",
-        "op": ">",
-        "value": 1600
-      },
-      "receipt": "{answer} was born in {birthYear}."
-    },
-    {
-      "label": "Country",
-      "sides": {
-        "pass": "Born in France",
-        "fail": "Born outside France"
-      },
-      "text": "…was born in France",
-      "test": {
-        "tag": "bornIn",
+        "tag": "animated",
         "op": "==",
-        "value": "fr"
+        "value": false
       },
-      "receipt": "{answer} wasn't born in France."
+      "receipt": "{answer} is animated."
+    },
+    {
+      "label": "Origin",
+      "sides": {
+        "pass": "Made in the US",
+        "fail": "Not made in the US"
+      },
+      "text": "…was made in the US",
+      "test": {
+        "tag": "countries",
+        "op": "includes",
+        "value": "us"
+      },
+      "receipt": "{answer} wasn't made in the US. (Co-productions count.)"
+    },
+    {
+      "label": "Premiere",
+      "sides": {
+        "pass": "First aired before 2005",
+        "fail": "First aired in 2005 or later"
+      },
+      "text": "…first aired before 2005",
+      "test": {
+        "tag": "firstYear",
+        "op": "<",
+        "value": 2005
+      },
+      "receipt": "{answer} first aired in {firstYear}."
+    },
+    {
+      "label": "Run",
+      "sides": {
+        "pass": "Ran 3 seasons or fewer",
+        "fail": "Ran more than 3 seasons"
+      },
+      "text": "…ran 3 seasons or fewer",
+      "test": {
+        "tag": "seasons",
+        "op": "<=",
+        "value": 3
+      },
+      "receipt": "{answer} ran {seasons} seasons."
+    },
+    {
+      "label": "Title",
+      "sides": {
+        "pass": "One-word title",
+        "fail": "Title of two or more words"
+      },
+      "text": "…has a one-word title",
+      "test": {
+        "tag": "words",
+        "op": "==",
+        "value": 1
+      },
+      "receipt": "“{answer}” is {words} words long. (A part in brackets doesn't count.)"
     }
   ]
 }

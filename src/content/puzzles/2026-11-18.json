@@ -1,79 +1,79 @@
 {
-  "id": "film-classics",
-  "prompt": "Name a film",
-  "poolId": "film",
+  "id": "city-high-altitude",
+  "prompt": "Name a city",
+  "poolId": "city",
   "difficulty": "hard",
-  "vein": "One-word Oscar winners from before 1975",
+  "vein": "North American cities over 1,000 m up",
   "filters": [
     {
-      "label": "Format",
+      "label": "Hemisphere",
       "sides": {
-        "pass": "Live action",
-        "fail": "Animated"
+        "pass": "North of the equator",
+        "fail": "South of the equator"
       },
-      "text": "…is live action",
+      "text": "…is north of the equator",
       "test": {
-        "tag": "animated",
+        "tag": "lat",
+        "op": ">",
+        "value": 0
+      },
+      "receipt": "{answer} is south of the equator."
+    },
+    {
+      "label": "Capital",
+      "sides": {
+        "pass": "Not a national capital",
+        "fail": "A national capital"
+      },
+      "text": "…is not a national capital",
+      "test": {
+        "tag": "capital",
         "op": "==",
         "value": false
       },
-      "receipt": "{answer} is animated."
+      "receipt": "{answer} is a national capital."
     },
     {
-      "label": "Origin",
+      "label": "Size",
       "sides": {
-        "pass": "Made in the US",
-        "fail": "Not made in the US"
+        "pass": "Under 2 million people",
+        "fail": "2 million people or more"
       },
-      "text": "…was made in the US",
+      "text": "…has fewer than 2 million people (city proper)",
       "test": {
-        "tag": "countries",
-        "op": "includes",
-        "value": "us"
-      },
-      "receipt": "{answer} wasn't made in the US. (Co-productions count.)"
-    },
-    {
-      "label": "Release",
-      "sides": {
-        "pass": "Came out before 1975",
-        "fail": "Came out in 1975 or later"
-      },
-      "text": "…came out before 1975",
-      "test": {
-        "tag": "year",
+        "tag": "population",
         "op": "<",
-        "value": 1975
+        "value": 2000000
       },
-      "receipt": "{answer} came out in {year}."
+      "receipt": "{answer} has {population} people."
     },
     {
-      "label": "Oscars",
+      "label": "Continent",
       "sides": {
-        "pass": "Won at least one Oscar",
-        "fail": "Never won an Oscar"
+        "pass": "In North America",
+        "fail": "On another continent"
       },
-      "text": "…won at least one Academy Award",
+      "text": "…is in North America (Central America and the Caribbean count)",
       "test": {
-        "tag": "oscars",
-        "op": ">=",
-        "value": 1
+        "tag": "continents",
+        "op": "includes",
+        "value": "north-america"
       },
-      "receipt": "{answer} won no Academy Awards."
+      "receipt": "{answer} isn't in North America."
     },
     {
-      "label": "Title",
+      "label": "Altitude",
       "sides": {
-        "pass": "One-word title",
-        "fail": "Title of two or more words"
+        "pass": "More than 1,000 m above sea level",
+        "fail": "1,000 m above sea level or lower"
       },
-      "text": "…has a one-word title",
+      "text": "…sits more than 1,000 m above sea level",
       "test": {
-        "tag": "words",
-        "op": "==",
-        "value": 1
+        "tag": "elevation",
+        "op": ">",
+        "value": 1000
       },
-      "receipt": "“{answer}” is {words} words long. (A part in brackets doesn't count.)"
+      "receipt": "{answer} sits at {elevation} m."
     }
   ]
 }
