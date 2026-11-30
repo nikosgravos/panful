@@ -1,79 +1,79 @@
 {
-  "id": "songs-90s-bands",
-  "prompt": "Name a song",
-  "poolId": "song",
+  "id": "rappers-new-school",
+  "prompt": "Name a rapper",
+  "poolId": "rapper",
   "difficulty": "medium",
-  "vein": "One-word band songs from 1990 to 2014",
+  "vein": "The new school: living US-born men born since 1990",
   "filters": [
     {
-      "label": "Language",
+      "label": "Act",
       "sides": {
-        "pass": "Sung in English",
-        "fail": "Not sung in English"
+        "pass": "A solo rapper",
+        "fail": "A group or duo"
       },
-      "text": "…is sung in English",
+      "text": "…is a solo rapper",
       "test": {
-        "tag": "english",
+        "tag": "group",
+        "op": "==",
+        "value": false
+      },
+      "receipt": "{answer} is a group."
+    },
+    {
+      "label": "Alive",
+      "sides": {
+        "pass": "Still alive",
+        "fail": "Has died"
+      },
+      "text": "…is still alive",
+      "test": {
+        "tag": "alive",
         "op": "==",
         "value": true
       },
-      "receipt": "{answer} isn't sung in English."
+      "receipt": "{answer} died in {deathYear}."
     },
     {
-      "label": "Artist",
+      "label": "Birthplace",
       "sides": {
-        "pass": "By a band or group",
-        "fail": "By a solo artist"
+        "pass": "Born in the 50 states",
+        "fail": "Born elsewhere"
       },
-      "text": "…is by a band or group",
+      "text": "…was born in one of the 50 US states",
       "test": {
-        "tag": "band",
+        "tag": "bornIn",
         "op": "==",
-        "value": true
+        "value": "us"
       },
-      "receipt": "{answer} is by a solo artist. (Duos count; the original recording decides.)"
+      "receipt": "{answer} wasn't born in the 50 states. (Puerto Rico counts as elsewhere.)"
     },
     {
-      "label": "Since",
+      "label": "Born",
       "sides": {
-        "pass": "Came out in 1990 or later",
-        "fail": "Came out before 1990"
+        "pass": "Born in 1990 or later",
+        "fail": "Born before 1990"
       },
-      "text": "…came out in 1990 or later",
+      "text": "…was born in 1990 or later",
       "test": {
-        "tag": "year",
+        "tag": "birthYear",
         "op": ">=",
         "value": 1990
       },
-      "receipt": "{answer} came out in {year}."
+      "receipt": "{answer} was born in {birthYear}."
     },
     {
-      "label": "Title",
+      "label": "Voice",
       "sides": {
-        "pass": "One-word title",
-        "fail": "Title of two or more words"
+        "pass": "A man",
+        "fail": "A woman"
       },
-      "text": "…has a one-word title",
+      "text": "…is a man",
       "test": {
-        "tag": "words",
+        "tag": "female",
         "op": "==",
-        "value": 1
+        "value": false
       },
-      "receipt": "“{answer}” is {words} words long. (A part in brackets doesn't count.)"
-    },
-    {
-      "label": "Before",
-      "sides": {
-        "pass": "Came out before 2015",
-        "fail": "Came out in 2015 or later"
-      },
-      "text": "…came out before 2015",
-      "test": {
-        "tag": "year",
-        "op": "<",
-        "value": 2015
-      },
-      "receipt": "{answer} came out in {year}."
+      "receipt": "{answer} is a woman."
     }
   ]
 }

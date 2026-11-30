@@ -1,0 +1,79 @@
+{
+  "id": "film-classics",
+  "prompt": "Name a film",
+  "poolId": "film",
+  "difficulty": "hard",
+  "vein": "One-word Oscar winners from before 1975",
+  "filters": [
+    {
+      "label": "Format",
+      "sides": {
+        "pass": "Live action",
+        "fail": "Animated"
+      },
+      "text": "…is live action",
+      "test": {
+        "tag": "animated",
+        "op": "==",
+        "value": false
+      },
+      "receipt": "{answer} is animated."
+    },
+    {
+      "label": "Origin",
+      "sides": {
+        "pass": "Made in the US",
+        "fail": "Not made in the US"
+      },
+      "text": "…was made in the US",
+      "test": {
+        "tag": "countries",
+        "op": "includes",
+        "value": "us"
+      },
+      "receipt": "{answer} wasn't made in the US. (Co-productions count.)"
+    },
+    {
+      "label": "Release",
+      "sides": {
+        "pass": "Came out before 1975",
+        "fail": "Came out in 1975 or later"
+      },
+      "text": "…came out before 1975",
+      "test": {
+        "tag": "year",
+        "op": "<",
+        "value": 1975
+      },
+      "receipt": "{answer} came out in {year}."
+    },
+    {
+      "label": "Oscars",
+      "sides": {
+        "pass": "Won at least one Oscar",
+        "fail": "Never won an Oscar"
+      },
+      "text": "…won at least one Academy Award",
+      "test": {
+        "tag": "oscars",
+        "op": ">=",
+        "value": 1
+      },
+      "receipt": "{answer} won no Academy Awards."
+    },
+    {
+      "label": "Title",
+      "sides": {
+        "pass": "One-word title",
+        "fail": "Title of two or more words"
+      },
+      "text": "…has a one-word title",
+      "test": {
+        "tag": "words",
+        "op": "==",
+        "value": 1
+      },
+      "receipt": "“{answer}” is {words} words long. (A part in brackets doesn't count.)"
+    }
+  ]
+}
