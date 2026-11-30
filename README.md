@@ -415,6 +415,7 @@ The targets live in `DIFFICULTY` in `src/engine/audit.ts` (and the strike-gold r
 | Pool | Answers | Tags |
 |---|---|---|
 | `tv` | 20,527 | `animated`, `miniseries` (booleans); `countries` (list of ISO codes); `firstYear`, `lastYear`, `seasons`, `episodes` |
+| `dog` | 802 | `countries`, `continents` (lists; Turkish and Siberian breeds count as Asian); `heightCm` (tallest standard height at the shoulder); `akc` (boolean) |
 | `film` | 35,154 | `animated`, `documentary`, `sequel`, `basedOn`, `blackAndWhite` (booleans); `countries` (list); `year`, `minutes`, `oscars` |
 | `city` | 4,023 | `country` (ISO code); `continents` (list); `capital` (boolean); `population`, `lat`, `elevation` (metres), `founded` |
 | `game` | 13,287 | `nintendo` (made, or published as a Nintendo-only game, by Nintendo), `series`, `multiplayer` (booleans); `countries` (list); `platforms` (list: `nintendo`, `playstation`, `xbox`, `pc`, `mobile`, `arcade`; includes later ports, so noisy); `year` |

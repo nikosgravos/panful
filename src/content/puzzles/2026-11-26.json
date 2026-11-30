@@ -1,35 +1,35 @@
 {
-  "id": "songs-solo-hits",
+  "id": "songs-women",
   "prompt": "Name a song",
   "poolId": "song",
   "difficulty": "easy",
-  "vein": "Short-titled solo hits from 1980 to 2021",
+  "vein": "Solo hits sung only by women, 1970 to 2019",
   "filters": [
     {
-      "label": "Language",
+      "label": "Season",
       "sides": {
-        "pass": "Sung in English",
-        "fail": "Not sung in English"
+        "pass": "Not a Christmas song",
+        "fail": "A Christmas song"
       },
-      "text": "…is sung in English",
+      "text": "…isn't a Christmas song",
       "test": {
-        "tag": "english",
+        "tag": "christmas",
         "op": "==",
-        "value": true
+        "value": false
       },
-      "receipt": "{answer} isn't sung in English."
+      "receipt": "{answer} is a Christmas song."
     },
     {
       "label": "Era",
       "sides": {
-        "pass": "Came out in 1980 or later",
-        "fail": "Came out before 1980"
+        "pass": "Came out in 1970 or later",
+        "fail": "Came out before 1970"
       },
-      "text": "…came out in 1980 or later",
+      "text": "…came out in 1970 or later",
       "test": {
         "tag": "year",
         "op": ">=",
-        "value": 1980
+        "value": 1970
       },
       "receipt": "{answer} came out in {year}."
     },
@@ -48,30 +48,30 @@
       "receipt": "{answer} is by a band or group. (Duets count as solo.)"
     },
     {
-      "label": "Title",
+      "label": "Voice",
       "sides": {
-        "pass": "One- or two-word title",
-        "fail": "Three words or more"
+        "pass": "Sung only by women",
+        "fail": "A man sings on it"
       },
-      "text": "…has a title of one or two words (not counting a part in brackets)",
+      "text": "…is sung only by women",
       "test": {
-        "tag": "words",
-        "op": "<=",
-        "value": 2
+        "tag": "female",
+        "op": "==",
+        "value": true
       },
-      "receipt": "“{answer}” is {words} words long. (A part in brackets doesn't count.)"
+      "receipt": "A man sings on {answer}."
     },
     {
       "label": "Recent",
       "sides": {
-        "pass": "Came out before 2022",
-        "fail": "Came out in 2022 or later"
+        "pass": "Came out before 2020",
+        "fail": "Came out in 2020 or later"
       },
-      "text": "…came out before 2022",
+      "text": "…came out before 2020",
       "test": {
         "tag": "year",
         "op": "<",
-        "value": 2022
+        "value": 2020
       },
       "receipt": "{answer} came out in {year}."
     }
