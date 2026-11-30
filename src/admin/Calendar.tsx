@@ -88,7 +88,27 @@ export function Calendar({ today, byDate, onDrop, onOpen, onAsk }: Props) {
 function Card({ p, onOpen }: { p: Scheduled; onOpen: () => void }) {
   const s = p.summary
   return (
-    <div className={`slip lvl-${p.puzzle.difficulty}`} draggable onDragStart={(e) => dragStart(e, { type: 'puzzle', date: p.date })} onClick={onOpen} title={p.warnings.length ? p.warnings.join('\n') : 'Fresh and on target'}>
+    <div
+      className={`slip lvl-${p.puzzle.difficulty}`}
+      draggable
+      tabIndex={0}
+      role="button"
+      aria-label={`Pan #${p.number}, ${p.puzzle.prompt}, ${p.puzzle.difficulty}${p.warnings.length ? `, ${p.warnings.length} warnings` : ''}`}
+      onDragStart={(e) => dragStart(e, { type: 'puzzle', date: p.date })}
+      onClick={onOpen}
+      onKeyDown={(e) => e.key === 'Enter' && onOpen()}
+    >
+      {p.warnings.length > 0 && (
+        <div className="tip" role="tooltip">
+          <b>{p.warnings.length} to look at</b>
+          <ul>
+            {p.warnings.slice(0, 6).map((w) => (
+              <li key={w}>{w}</li>
+            ))}
+            {p.warnings.length > 6 && <li>… and {p.warnings.length - 6} more (open the pan)</li>}
+          </ul>
+        </div>
+      )}
       <div className="slip-top">
         <span className="slip-num">#{p.number}</span>
         <span className="lvl-dot" />

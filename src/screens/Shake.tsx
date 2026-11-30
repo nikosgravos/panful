@@ -5,7 +5,7 @@ import { useStopwatch } from '../ui/hooks'
 import { Hud } from '../ui/Hud'
 import { FONT, buttonReset, darkButton, goldButton, label, parchment, walnut } from '../ui/pixel'
 import { TIER_COLOR } from '../ui/tiers'
-import { NextFilter, Track } from '../ui/Track'
+import { NextFilter, RevealedSides, Track } from '../ui/Track'
 import { answerNoun, notInPool, readTyped, whyNot } from '../ui/typed'
 
 export interface ShakeProps {
@@ -27,10 +27,6 @@ export function Shake({ ctx, game, onHold, onRepan, onSalvage, onGiveUp, onClaim
   const { puzzle } = ctx
   const slipRef = useRef<HTMLElement>(null)
   const [trackOpen, setTrackOpen] = useState(false)
-  useEffect(() => {
-    slipRef.current?.focus({ preventScroll: true })
-  }, [])
-
   const n = game.revealed
   const k = n - 1
   const filter = puzzle.filters[k]
@@ -38,6 +34,16 @@ export function Shake({ ctx, game, onHold, onRepan, onSalvage, onGiveUp, onClaim
   const name = sum.answer?.name ?? ''
   const reveal = game.log.find((e) => e.type === 'reveal' && e.filterIndex === k)
   const passed = reveal?.type === 'reveal' && reveal.survived
+
+  useEffect(() => {
+    slipRef.current?.focus({ preventScroll: true })
+    // A small tick on phones as the filter lands: one for stayed in, two for a miss.
+    const touch = window.matchMedia?.('(pointer: coarse)').matches
+    const calm = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+    if (touch && !calm && 'vibrate' in navigator) navigator.vibrate(passed ? 12 : [28, 60, 28])
+    // Once per reveal (the screen remounts for each filter).
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
   const salvageEvent = game.log.find((e) => e.type === 'salvage' && e.filterIndex === k)
   const salvaged = salvageEvent?.type === 'salvage' && salvageEvent.ok
   const missedAnswer = reveal?.type === 'reveal' ? ctx.byId.get(reveal.answerId) : undefined
@@ -66,16 +72,16 @@ export function Shake({ ctx, game, onHold, onRepan, onSalvage, onGiveUp, onClaim
 
       <div className="layout-col layout-top">
         <Hud ctx={ctx} game={game} />
-        <section ref={slipRef} tabIndex={-1} aria-label={`Filter ${n}, ${filter.label}: stays in: ${filter.sides.pass}`} style={{ ...parchment, display: 'flex', flexDirection: 'column', gap: 4, padding: '9px 12px 10px', outline: 'none' }}>
+        <section ref={slipRef} tabIndex={-1} aria-label={`Filter ${n}, ${filter.label}: stays in: ${filter.sides.pass}`} style={{ ...parchment, display: 'flex', flexDirection: 'column', gap: 7, padding: '9px 12px 10px', outline: 'none' }}>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10 }}>
             <span style={label('#7a4c22', 11)}>
-              Filter {n} of {puzzle.filters.length} · {filter.label} · stays in
+              Filter {n}/{puzzle.filters.length} · {filter.label}
             </span>
             <span key={stamp.text} className="stamp" style={{ ...label(stamp.color, 13), flex: 'none', fontWeight: 600, padding: '1px 7px', border: `2px solid ${stamp.color}`, transform: 'rotate(-4deg)' }}>
               {stamp.text}
             </span>
           </div>
-          <p style={{ margin: 0, fontFamily: FONT.elite, fontSize: 22, lineHeight: 1.15 }}>{filter.sides.pass}</p>
+          <RevealedSides puzzle={puzzle} index={k} />
           <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: 10 }}>
             <p style={{ margin: 0, fontFamily: FONT.elite, fontSize: 13, lineHeight: 1.3, color: '#5a3a2a' }}>{detail}</p>
             {n > 1 && (
@@ -140,7 +146,8 @@ function NextMove({ ctx, game, name, onHold, onRepan }: { ctx: PuzzleContext; ga
 
   const submit = () => {
     const t = readTyped(ctx, value, n)
-    if (t.kind === 'empty') return setNote({ text: `Nothing typed. Type another ${noun.bare} to switch to, or press Keep to stay with ${name}.`, error: true })
+    // Enter on an empty box keeps the answer: the default move needs no typing.
+    if (t.kind === 'empty') return onHold(clock.read())
     if (t.kind === 'unknown') return setNote({ text: notInPool(ctx, value, n), error: true })
     if (t.kind === 'suggest') {
       setValue(t.answer.name)
@@ -156,12 +163,12 @@ function NextMove({ ctx, game, name, onHold, onRepan }: { ctx: PuzzleContext; ga
     <>
       <NextFilter puzzle={ctx.puzzle} index={n} pay={pay} />
       <PayClock elapsed={clock.elapsed} />
-      <button type="button" onClick={() => onHold(clock.read())} style={{ ...goldButton, height: 46 }}>
-        Keep {name} · +{formatGold(pay)}
+      <button type="button" onClick={() => onHold(clock.read())} style={{ ...goldButton, height: 48, gap: 4 }}>
+        Keep {name}
+        <span className="kbd" aria-hidden>
+          Enter
+        </span>
       </button>
-      <label htmlFor="answer" style={{ ...label('#e8d3a8', 11), marginBottom: -4 }}>
-        Or switch (same pay)
-      </label>
       <AnswerBar
         value={value}
         onChange={(v) => {
@@ -169,8 +176,8 @@ function NextMove({ ctx, game, name, onHold, onRepan }: { ctx: PuzzleContext; ga
           setNote(null)
         }}
         onSubmit={submit}
-        submitLabel={`Switch · +${formatGold(pay)}`}
-        placeholder={`Another ${noun.bare}…`}
+        submitLabel="Switch"
+        placeholder={`Or switch to another ${noun.bare}…`}
         note={note}
       />
     </>

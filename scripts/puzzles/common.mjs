@@ -64,14 +64,31 @@ export function loadPool(id) {
 const OPS = ['==', '!=', '<', '<=', '>', '>=', 'includes', 'excludes']
 
 /**
- * Difficulty levels and the share of panners who should strike gold at each (mirrors DIFFICULTY in
- * src/engine/audit.ts; keep the two in sync). `npm run check-puzzles` checks the full targets.
+ * Difficulty levels: the share of panners who should strike gold, how many filter 1 should keep and
+ * how many may reach the Claim Jumper. Mirrors DIFFICULTY, BALANCE and NEGATION in
+ * src/engine/audit.ts (src/content/sync.test.ts fails if they drift). `npm run check-puzzles` runs
+ * the full audit.
  */
 export const DIFFICULTY = {
-  easy: { min: 0.1, max: 0.45, firstKeeps: 0.75 },
-  medium: { min: 0.03, max: 0.12, firstKeeps: 0.65 },
-  hard: { min: 0.003, max: 0.04, firstKeeps: 0.6 },
-  expert: { min: 0.0005, max: 0.01, firstKeeps: 0.5 },
+  easy: { min: 0.04, max: 0.12, firstKeeps: 0.5, atClaim: 0.2 },
+  medium: { min: 0.015, max: 0.06, firstKeeps: 0.4, atClaim: 0.12 },
+  hard: { min: 0.005, max: 0.03, firstKeeps: 0.35, atClaim: 0.07 },
+  expert: { min: 0.0015, max: 0.012, firstKeeps: 0.35, atClaim: 0.04 },
+}
+
+/** Coin-flip sides: the share kept by each filter, and how often the smaller and bigger side must stay in. */
+export const BALANCE = { min: 0.35, max: 0.65, minEachWay: 1 }
+
+/** A "not X" side: the catch-all that statistics favour. */
+export const NEGATION = /\b(not|non|no|never|none|neither|nor|without|other|others|elsewhere|anywhere|anything|everything)\b|n't\b/i
+
+/** Wording problems with a filter's sides (mirrors sideWording in the engine). */
+export function sideWording(sides) {
+  const out = []
+  for (const [k, s] of Object.entries(sides ?? {})) if (NEGATION.test(s)) out.push(`the ${k === 'pass' ? 'stays-in' : 'knocked-out'} side "${s}" is a "not X" side; name what it is instead`)
+  const words = (s) => String(s).trim().split(/\s+/).length
+  if (sides?.pass && sides?.fail && Math.abs(words(sides.pass) - words(sides.fail)) > 3) out.push(`the sides differ a lot in length ("${sides.pass}" / "${sides.fail}"); a much longer side looks like the catch-all`)
+  return out
 }
 
 export function fits(answer, test) {

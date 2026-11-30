@@ -1,30 +1,51 @@
+import { Fragment } from 'react'
 import { FILTER_COUNT, formatGold, sideOrder, type GameState, type Puzzle, type PuzzleContext } from '../engine'
-import { FONT, inset, label, parchment } from './pixel'
+import { FONT, label, parchment } from './pixel'
 
 /**
- * The next filter's cutoff, shown as a choice between its two halves ("Ran 3 seasons or fewer" or
- * "Ran more than 3 seasons"). One half stays in the pan; which one is revealed by the shake. The
- * order is mixed per puzzle (see sideOrder), so the first half isn't always the one that stays.
+ * The next filter, shown as two halves face to face ("Born in North America" vs "Born in Europe").
+ * One half stays in the pan; the shake reveals which. The order is mixed per puzzle (see
+ * sideOrder), so the first half isn't always the one that stays.
  */
 export function NextFilter({ puzzle, index, pay, caption = false }: { puzzle: Puzzle; index: number; pay?: number; caption?: boolean }) {
   const filter = puzzle.filters[index]
   const [first, second] = sideOrder(puzzle, index).map((s) => filter.sides[s])
-  const side = { flex: 1, minWidth: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '6px 8px', textAlign: 'center', fontFamily: FONT.elite, fontSize: 15, lineHeight: 1.2, background: '#fbeed0', boxShadow: inset(2, '#c9a46a') } as const
   return (
-    <div role="group" aria-label={`Filter ${index + 1}, ${filter.label}: one of these stays in the pan. ${first}, or ${second}.`} style={{ display: 'flex', flexDirection: 'column', gap: 6, padding: '7px 10px 9px', background: '#f3dfb4', color: '#3a1a1e', boxShadow: inset(2, '#7a4c22') }}>
-      <span style={{ display: 'flex', justifyContent: 'space-between', gap: 8 }}>
+    <div className="sides" role="group" aria-label={`Filter ${index + 1}, ${filter.label}: one of these stays in the pan. ${first}, or ${second}.`}>
+      <span className="sides-head">
         <span style={label('#7a4c22', 11)}>
-          Next · filter {index + 1} of {FILTER_COUNT} · {filter.label}
+          Filter {index + 1}/{FILTER_COUNT} · {filter.label}
         </span>
-        {pay !== undefined && <span style={{ ...label('#1f5a2a', 11), fontWeight: 600 }}>+{formatGold(pay)}</span>}
+        {pay !== undefined && <span className="pay-chip">+{formatGold(pay)}</span>}
       </span>
-      <span aria-hidden style={{ display: 'flex', alignItems: 'stretch', gap: 6 }}>
-        <span style={side}>{first}</span>
-        <span style={{ ...label('#7a4c22', 11), alignSelf: 'center', flex: 'none' }}>or</span>
-        <span style={side}>{second}</span>
+      <span className="sides-row" aria-hidden>
+        <span className="side">{first}</span>
+        <span className="vs">vs</span>
+        <span className="side">{second}</span>
       </span>
-      {caption && <span aria-hidden style={{ fontFamily: FONT.elite, fontSize: 13, color: '#5a3a2a', textAlign: 'center' }}>One of these stays in the pan. Which one?</span>}
+      {caption && <span className="sides-caption">One half stays in the pan. Which?</span>}
     </div>
+  )
+}
+
+/** A revealed filter: the same two halves, the one that stayed in ticked and the other struck out. */
+export function RevealedSides({ puzzle, index }: { puzzle: Puzzle; index: number }) {
+  const filter = puzzle.filters[index]
+  const order = sideOrder(puzzle, index)
+  return (
+    <span className="sides-row revealed" aria-label={`Stayed in: ${filter.sides.pass}. Knocked out: ${filter.sides.fail}.`}>
+      {order.map((s, i) => (
+        <Fragment key={s}>
+          {i === 1 && <span className="vs">vs</span>}
+          <span className={`side ${s === 'pass' ? 'won' : 'lost'}`}>
+            <span aria-hidden className="side-mark">
+              {s === 'pass' ? '✓' : '✗'}
+            </span>
+            {filter.sides[s]}
+          </span>
+        </Fragment>
+      ))}
+    </span>
   )
 }
 

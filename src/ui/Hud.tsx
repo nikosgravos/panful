@@ -56,7 +56,7 @@ export function Hud({ ctx, game, pop = true }: { ctx: PuzzleContext; game: GameS
           <span style={{ ...label(TIER_COLOR[tier], 9), letterSpacing: 1, marginTop: 2, whiteSpace: 'nowrap' }}>{sum.tier ? TIER_NAME[tier] : `${TIER_NAME[tier].split(' ')[0]} pace`}</span>
         </span>
         {pop && delta !== 0 && (
-          <span key={game.log.length} className="gold-pop" aria-hidden style={{ ...label(delta > 0 ? '#ffd34d' : '#ffb3a6', 13), position: 'absolute', right: 0, top: -4, fontWeight: 600 }}>
+          <span key={game.log.length} className="gold-pop" aria-hidden style={{ ...label(delta > 0 ? '#ffd34d' : '#ffb3a6', 13), position: 'absolute', right: 'calc(100% + 8px)', top: 4, fontWeight: 600, whiteSpace: 'nowrap' }}>
             {delta > 0 ? `+${formatGold(delta)}` : `−${formatGold(-delta)}`}
           </span>
         )}

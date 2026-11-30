@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { api, dayLabel, LEVELS, type Job, type Scheduled } from './api'
+import { useEscape } from './useEscape'
 
 /** Background jobs: Claude designing or revising pans, and publishing. Newest first. */
 export function Jobs({ jobs }: { jobs: Job[] }) {
@@ -36,9 +37,10 @@ function Log({ job }: { job: Job }) {
 }
 
 function Modal({ title, children, onClose }: { title: string; children: ReactNode; onClose: () => void }) {
+  useEscape(onClose)
   return (
     <div className="modal-back" onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
-      <div className="modal">
+      <div className="modal" role="dialog" aria-modal="true" aria-label={title}>
         <h2>{title}</h2>
         {children}
       </div>

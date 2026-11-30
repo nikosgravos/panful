@@ -92,6 +92,7 @@ export function Title({ puzzle, isToday, ready, loadError, onStart, onArchive, o
           <h2 id="theme" style={{ margin: 0, fontFamily: FONT.rye, fontWeight: 400, fontSize: 32, lineHeight: 1.1, color: '#fbe8c0' }}>
             {puzzle.prompt}
           </h2>
+          <p style={{ margin: '2px 0 4px', fontFamily: FONT.elite, fontSize: 14, color: '#c9b48c', textWrap: 'balance' }}>Name one. Survive {FILTER_COUNT} filters. Keep your gold.</p>
           <DifficultyTag level={puzzle.difficulty} />
           {best && (
             <span style={{ ...label(TIER_COLOR[best.tier], 11), marginTop: 2 }}>

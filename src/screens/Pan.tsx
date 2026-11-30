@@ -60,10 +60,12 @@ export function Pan({ ctx, game, onCommit }: PanProps) {
 
       <div className="layout-col layout-bottom">
         <section className="dock" aria-label="Your answer" style={{ ...walnut(), display: 'flex', flexDirection: 'column', gap: 8, padding: 12 }}>
-          <PayClock elapsed={clock.elapsed} />
-          <label htmlFor="answer" style={label('#ffd34d', 12)}>
-            Your answer: {noun.a}
-          </label>
+          <span style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: 8 }}>
+            <label htmlFor="answer" style={label('#ffd34d', 12)}>
+              Your answer
+            </label>
+            <span style={label('#a8916c', 10)}>You can switch later</span>
+          </span>
           <AnswerBar
             value={value}
             onChange={(v) => {
@@ -75,6 +77,7 @@ export function Pan({ ctx, game, onCommit }: PanProps) {
             placeholder={`Type ${noun.a}…`}
             note={note}
           />
+          <PayClock elapsed={clock.elapsed} />
         </section>
       </div>
     </>

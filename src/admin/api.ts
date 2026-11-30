@@ -84,19 +84,38 @@ export interface Freshness {
   ok: boolean
 }
 
+export interface Step {
+  label: string
+  sides: { pass: string; fail: string }
+  before: number
+  after: number
+  cut: number
+  /** Of the panners still in, the share on the side that stays in. */
+  keep: number
+  balanced: boolean
+  wording: string[]
+  stillIn: number
+  missing: number
+  kept: Named[]
+  out: Named[]
+}
+
 export interface Preview {
   problems: string[]
   poolSize?: number
   mostPicked?: Named[]
-  steps?: { label: string; before: number; after: number; cut: number; stillIn: number; missing: number; out: Named[] }[]
+  steps?: Step[]
+  balance?: { bigger: number; mixed: boolean; allInBand: boolean; wordingOk: boolean; ok: boolean }
   trap?: { name: string; shareOfLeft: number } | null
   gold?: { count: number; share: number; names: string[] }
   difficulty?: {
     level: Difficulty
     strike: { value: number; min: number; max: number; verdict: string }
     firstKeeps: { value: number; min: number; verdict: string }
+    atClaim: { value: number; max: number; verdict: string }
   }
   onTarget?: boolean
+  verify?: { name: string; why: string }[]
   freshness?: Freshness
 }
 

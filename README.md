@@ -50,6 +50,8 @@ Requires Node 22+. Pool building also needs internet access (Wikidata and QRank)
 | `npm run puzzle:add <draft> -- --date YYYY-MM-DD` | Queue one draft on a specific day: a future one, or today if today has no puzzle yet | < 1 s |
 | `npm run puzzle:list` | The schedule: live today, unlocked, queued, and any gaps | < 1 s |
 | `npm run puzzle:fresh` | Freshness of every puzzle: how many of its filters are new compared with the puzzles before it | < 1 s |
+| `npm run puzzle:splits <pool \| draft> [k]` | Every coin-flip split in the data for the answers still in (the whole list, or after a draft's first k filters): both sides' famous answers, what "the rest" is, answers on a cutoff | < 1 s |
+| `npm run pool:check <pool> [--list]` | Data check: famous answers missing a fact, impossible values and outliers, duplicate names, ambiguous aliases | ~1 s |
 | `npm run pool:build <pool>` | Build or rebuild an answer pool from Wikidata and QRank | 8 s cached; 1–10 min fresh |
 | `npm run pool:facts <pool> [top]` | List every fact Wikidata has for a pool's best-known answers (default top 300), with coverage and examples; `+` marks facts the pool doesn't use yet | ~1 min |
 
@@ -164,10 +166,13 @@ A draft is a JSON file anywhere (by convention in `drafts/`, which git ignores).
 Each filter's `sides` are the two halves players see before it's revealed: `pass` is the half that stays in, `fail` the other. The game shows them in an order mixed per puzzle, so write each in whatever reads naturally. Together they must cover every answer, including ones with no data for the tag (e.g. "Died in 1950 or later, or still alive").
 
 Tips:
-- **Start from the ending.** Pick 5–15 answers that should strike gold, then choose filters that let them through while knocking out a popular answer each time.
-- **Filter 1 keeps most players in** (60%+); later filters cut harder.
-- **The deciding facts should be checkable**: years, countries, counts, formats. Avoid facts players can't know or that sources disagree on.
-- **Players see the cutoff, so make it a real split**: both halves should hold well-known answers. A side nobody would bet on ("Ran more than 40 seasons") gives no decision.
+- **Coin-flip sides.** Statistics alone must never tell a player which side stays in:
+  - **Name both halves.** Write "Born in North America" / "Born in Europe", never "Born in North America" / "Not born in North America": the catch-all side is an obvious bet.
+  - **Split evenly.** Each filter's staying side holds 35–65% of the players still in.
+  - **Mix the direction.** The bigger half stays in at some filters and the smaller half at others.
+- **Find splits with `npm run puzzle:splits <pool>`**, then `npm run puzzle:splits drafts/x.json` after each filter you add. It lists the balanced splits in the data, with famous answers on each side and what "the rest" is, so both sides can be named.
+- **Steer toward the ending**: at each step pick the split whose staying side holds the answers you want to strike gold.
+- **The deciding facts should be checkable**: years, countries, counts, formats. Avoid facts players can't know or that sources disagree on. `puzzle:try` ends with the short list worth verifying online.
 - **The tags you can test** are listed under [Reference: pools and their tags](#reference-pools-and-their-tags). Every pool also has `letters` (letters in the name) and `words` (words in the name).
 - The full method, with filter ideas per domain, is in `.claude/skills/sieve-puzzle/SKILL.md` and `reference/filter-palettes.md`.
 
@@ -456,13 +461,16 @@ Every puzzle has a difficulty, shown to players as a tag on the title card ("Eas
 
 | | Easy | Medium | Hard | Expert |
 |---|---|---|---|---|
-| Strike gold (first pick) | 10–45% | 3–12% | 0.3–4% | 0.05–1% |
-| Filter 1 keeps | 75%+ | 65%+ | 60%+ | 50%+ |
-| Reach the Claim Jumper | ≤ 60% | ≤ 40% | ≤ 25% | ≤ 15% |
-| Well-known gold answers | 8+ | 5+ | 3+ | 2+ |
+| Strike gold (first pick) | 4–12% | 1.5–6% | 0.5–3% | 0.15–1.2% |
+| Filter 1 keeps | 50%+ | 40%+ | 35%+ | 35%+ |
+| Reach the Claim Jumper | ≤ 20% | ≤ 12% | ≤ 7% | ≤ 4% |
+| Each filter splits (the staying side) | 35–65% | 35–65% | 35–65% | 35–65% |
+| Well-known gold answers | 6+ | 4+ | 3+ | 2+ |
 | Facts tested | everyday knowledge | casual-fan facts | real-fan facts | specialist facts |
 
-The targets live in `DIFFICULTY` in `src/engine/audit.ts` (and the strike-gold ranges in `scripts/puzzles/common.mjs`). New games start easy; the `/sieve-puzzle` skill asks for a difficulty and explains how to make a puzzle easier or harder.
+Every filter is a coin flip to the eye at every level. Difficulty comes from how well known the deciding facts are, not from lopsided cuts. The audit also warns about "not X" sides and about pans where the bigger side always stays in.
+
+The targets live in `DIFFICULTY` and `BALANCE` in `src/engine/audit.ts`, mirrored in `scripts/puzzles/common.mjs`; `src/content/sync.test.ts` fails if the two copies drift. New games start easy; the `/sieve-puzzle` skill asks for a difficulty and explains how to make a puzzle easier or harder.
 
 ## Reference: pools and their tags
 

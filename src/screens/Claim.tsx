@@ -73,13 +73,27 @@ export function Claim({ ctx, game, onStake, onWalk, onFinish }: ClaimProps) {
               </span>
             )}
           </div>
-          <p style={{ margin: 0, fontFamily: FONT.elite, fontSize: 14, lineHeight: 1.35, color: '#f3dfb4' }}>
-            {done && strike?.type === 'claim'
-              ? `He took ${name(strike.target)}, the pick of ${percent(pickShare(ctx, strike.target ?? ''))}% of panners. ${jumped ? `That was your claim: he stole half your gold.` : `Your ${name(strike.answerId)} is safe: +${formatGold(CLAIM_GOLD)} gold.`}`
-              : done && walked
-                ? `You kept your ${formatGold(game.gold)} gold. He'd have taken ${name(strike.target)}, the pick of ${percent(pickShare(ctx, strike.target ?? ''))}% of panners.`
-                : `He grabs the most popular ${noun.bare} left. Yours? He steals ${formatGold(jumpLoss(game.gold))}. Not yours? +${formatGold(CLAIM_GOLD)}.`}
-          </p>
+          {done ? (
+            <p style={{ margin: 0, fontFamily: FONT.elite, fontSize: 14, lineHeight: 1.35, color: '#f3dfb4' }}>
+              {strike?.type === 'claim'
+                ? `He took ${name(strike.target)}, the pick of ${percent(pickShare(ctx, strike.target ?? ''))}% of panners. ${jumped ? `That was your claim: he stole half your gold.` : `Your ${name(strike.answerId)} is safe: +${formatGold(CLAIM_GOLD)} gold.`}`
+                : walked
+                  ? `You kept your ${formatGold(game.gold)} gold. He'd have taken ${name(strike.target)}, the pick of ${percent(pickShare(ctx, strike.target ?? ''))}% of panners.`
+                  : ''}
+            </p>
+          ) : (
+            <>
+              <p style={{ margin: 0, fontFamily: FONT.elite, fontSize: 14, lineHeight: 1.35, color: '#f3dfb4' }}>He grabs the most popular {noun.bare} still in.</p>
+              <div className="stakes" aria-label={`If he takes yours, you lose ${formatGold(jumpLoss(game.gold))}. If not, you win ${formatGold(CLAIM_GOLD)}.`}>
+                <span className="stake bad">
+                  <small>He takes yours</small>−{formatGold(jumpLoss(game.gold))}
+                </span>
+                <span className="stake good">
+                  <small>He takes another</small>+{formatGold(CLAIM_GOLD)}
+                </span>
+              </div>
+            </>
+          )}
         </section>
       </div>
 
@@ -96,18 +110,15 @@ export function Claim({ ctx, game, onStake, onWalk, onFinish }: ClaimProps) {
               <button type="button" onClick={() => onStake(pick)} style={{ ...goldButton, height: 46 }}>
                 Challenge with {name(pick)}
               </button>
-              <label htmlFor="answer" style={{ ...label('#ffb08a', 11), marginBottom: -4 }}>
-                Or switch first (free)
-              </label>
               <AnswerBar
-                    value={value}
+                value={value}
                 onChange={(v) => {
                   setValue(v)
                   setNote(null)
                 }}
                 onSubmit={submit}
                 submitLabel="Switch"
-                placeholder={`Another ${noun.bare}…`}
+                placeholder={`Or switch first (free)…`}
                 note={note}
               />
               <button type="button" onClick={onWalk} style={{ ...darkButton, height: 40, fontSize: 13 }}>

@@ -72,7 +72,12 @@ function state() {
     const warnings = [...rhythm(all, i)]
     if (pv.problems.length) warnings.push(...pv.problems)
     else {
-      if (!pv.onTarget) warnings.push(`off target for ${p.puzzle.difficulty}: ${pv.difficulty.strike.verdict.toLowerCase()} (${(pv.difficulty.strike.value * 100).toFixed(1)}% strike gold)`)
+      if (pv.difficulty.strike.verdict !== 'on target') warnings.push(`off target for ${p.puzzle.difficulty}: ${pv.difficulty.strike.verdict.toLowerCase()} (${(pv.difficulty.strike.value * 100).toFixed(1)}% strike gold)`)
+      pv.steps.forEach((s, k) => {
+        if (!s.balanced) warnings.push(`filter ${k + 1} splits ${Math.round(s.keep * 100)}/${Math.round((1 - s.keep) * 100)}: one side looks like the safe bet`)
+        for (const wd of s.wording) warnings.push(`filter ${k + 1}: ${wd}`)
+      })
+      if (!pv.balance.mixed) warnings.push(`the bigger side stays in at ${pv.balance.bigger} of 5 filters: predictable`)
       if (!pv.freshness.ok) warnings.push(...pv.freshness.filters.filter((f) => f.verdict !== 'fresh').map((f) => `${f.label}: ${f.verdict.toLowerCase()} (${f.where.join(', ')})`), ...pv.freshness.notes)
     }
     return {

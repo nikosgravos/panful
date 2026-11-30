@@ -6,7 +6,14 @@ import type { Difficulty } from './types'
 // .claude/skills/sieve-puzzle/SKILL.md). `problems` make a puzzle unfair and must be fixed;
 // `warnings` mean it is off the curve for its difficulty.
 
-/** What a difficulty level means, as audit targets. Shares are of all panners (from the mock picks). */
+/**
+ * What a difficulty level means, as audit targets. Shares are of all panners (from the mock picks).
+ *
+ * Every filter is a coin flip to the eye: its two sides split the panners still in roughly evenly
+ * (BALANCE), and the side that stays in is sometimes the bigger half and sometimes the smaller, so
+ * statistics alone never tell a player which way to go. Difficulty therefore comes mostly from how
+ * well known the deciding facts are, not from lopsided cuts.
+ */
 export interface DifficultyTargets {
   /** Shown to players. */
   label: string
@@ -33,43 +40,65 @@ export const DIFFICULTY: Record<Difficulty, DifficultyTargets> = {
   easy: {
     label: 'Easy',
     blurb: 'Everyday facts anyone can answer; plenty of famous answers strike gold.',
-    minStillInAfterFirst: 0.75,
-    maxStillInAtClaim: 0.6,
-    struckGold: { min: 0.1, max: 0.45 },
-    notableFinalists: 8,
+    minStillInAfterFirst: 0.5,
+    maxStillInAtClaim: 0.2,
+    struckGold: { min: 0.04, max: 0.12 },
+    notableFinalists: 6,
     allowObviousGold: true,
     rampUp: false,
   },
   medium: {
     label: 'Medium',
     blurb: 'Facts a casual fan knows; the gold answers are well known but not the first ones people think of.',
-    minStillInAfterFirst: 0.65,
-    maxStillInAtClaim: 0.4,
-    struckGold: { min: 0.03, max: 0.12 },
-    notableFinalists: 5,
+    minStillInAfterFirst: 0.4,
+    maxStillInAtClaim: 0.12,
+    struckGold: { min: 0.015, max: 0.06 },
+    notableFinalists: 4,
     allowObviousGold: false,
-    rampUp: true,
+    rampUp: false,
   },
   hard: {
     label: 'Hard',
-    blurb: "Facts a real fan knows; gold answers are second-thought answers.",
-    minStillInAfterFirst: 0.6,
-    maxStillInAtClaim: 0.25,
-    struckGold: { min: 0.003, max: 0.04 },
+    blurb: 'Facts a real fan knows; gold answers are second-thought answers.',
+    minStillInAfterFirst: 0.35,
+    maxStillInAtClaim: 0.07,
+    struckGold: { min: 0.005, max: 0.03 },
     notableFinalists: 3,
     allowObviousGold: false,
-    rampUp: true,
+    rampUp: false,
   },
   expert: {
     label: 'Expert',
     blurb: 'Deep cuts for enthusiasts; few players strike gold, but a fair answer always exists.',
-    minStillInAfterFirst: 0.5,
-    maxStillInAtClaim: 0.15,
-    struckGold: { min: 0.0005, max: 0.01 },
+    minStillInAfterFirst: 0.35,
+    maxStillInAtClaim: 0.04,
+    struckGold: { min: 0.0015, max: 0.012 },
     notableFinalists: 2,
     allowObviousGold: false,
-    rampUp: true,
+    rampUp: false,
   },
+}
+
+/**
+ * Coin-flip sides. Of the panners still in before a filter, the share on the side that stays in
+ * should sit in this band, so neither side looks like the safe bet; and across the five filters the
+ * side that stays in must be the bigger half at least once and the smaller half at least once.
+ */
+export const BALANCE = { min: 0.35, max: 0.65, minEachWay: 1 } as const
+
+/**
+ * Words that make a side a "not X" side: the catch-all that statistics favour. Both sides should
+ * name what they are ("Born in North America" / "Born in Europe"), never "not North America".
+ */
+export const NEGATION = /\b(not|non|no|never|none|neither|nor|without|other|others|elsewhere|anywhere|anything|everything)\b|n't\b/i
+
+/** The sides problems of one filter: wording that hints at the answer. Empty = fine. */
+export function sideWording(sides: { pass: string; fail: string }): string[] {
+  const out: string[] = []
+  for (const [k, s] of Object.entries(sides)) if (NEGATION.test(s)) out.push(`the ${k === 'pass' ? 'stays-in' : 'knocked-out'} side "${s}" is a "not X" side; name what it is instead`)
+  const words = (s: string) => s.trim().split(/\s+/).length
+  if (Math.abs(words(sides.pass) - words(sides.fail)) > 3) out.push(`the sides differ a lot in length ("${sides.pass}" / "${sides.fail}"); a much longer side looks like the catch-all`)
+  return out
 }
 
 /** Checks that apply at every difficulty. */
@@ -95,6 +124,8 @@ export interface FilterAudit {
   after: number
   /** Of the panners still in before this filter, the share it knocks out. */
   cut: number
+  /** Of the panners still in before this filter, the share on the side that stays in (1 - cut). */
+  keep: number
   /** Share of all panners still in after it. */
   stillIn: number
   /** The most-picked answers it knocks out (up to three). */
@@ -141,6 +172,7 @@ export function auditPuzzle(ctx: PuzzleContext): PuzzleAudit {
       before: before.length,
       after: after.length,
       cut: b > 0 ? (b - share(after)) / b : 0,
+      keep: b > 0 ? share(after) / b : 0,
       stillIn: share(after),
       decoys: out
         .map((id) => ({ id, share: pickShare(ctx, id) }))
@@ -186,6 +218,13 @@ export function auditPuzzle(ctx: PuzzleContext): PuzzleAudit {
   filters.forEach((f, k) => {
     if (!f.decoys.some((d) => popularPicks.has(d.id))) warnings.push(`filter ${k + 1} (${f.label}) knocks out no popular pick; it adds no tension`)
   })
+  // Coin-flip sides: no side should look like the safe bet.
+  filters.forEach((f, k) => {
+    if (f.keep < BALANCE.min || f.keep > BALANCE.max) warnings.push(`filter ${k + 1} (${f.label}) splits ${percent(f.keep)}/${percent(1 - f.keep)}; aim for ${percent(BALANCE.min)}–${percent(BALANCE.max)}% on the side that stays in, so neither side is the safe bet`)
+    for (const w of sideWording(ctx.puzzle.filters[k].sides)) warnings.push(`filter ${k + 1} (${f.label}): ${w}`)
+  })
+  const bigger = filters.filter((f) => f.keep >= 0.5).length
+  if (filters.length && (bigger < BALANCE.minEachWay || filters.length - bigger < BALANCE.minEachWay)) warnings.push(`the bigger side stays in at ${bigger} of ${filters.length} filters; mix it (the smaller side should stay in at least ${BALANCE.minEachWay}×, the bigger at least ${BALANCE.minEachWay}×) so "pick the bigger side" isn't a strategy`)
   for (let k = 2; D.rampUp && k < filters.length; k++) {
     if (filters[k].cut < filters[0].cut) warnings.push(`filter ${k + 1} (${filters[k].label}) cuts fewer panners than filter 1; pressure should build`)
   }

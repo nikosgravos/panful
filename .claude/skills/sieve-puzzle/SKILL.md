@@ -1,6 +1,6 @@
 ---
 name: sieve-puzzle
-description: Design a fair SIEVE daily puzzle for any theme or niche (TV, cinema, music, theatre, history, literature, sport, geography, science, video games and other trivia) at the difficulty the user chooses (easy, medium, hard or expert). Builds the answer pool, works the five filters backward from the ending, models how players pick, verifies the deciding facts, and checks the result with the fairness audit against that difficulty. Use when the user gives a theme or niche for a new pan, or asks to design, redesign, tune, or make a puzzle easier or harder.
+description: Design a fair SIEVE daily puzzle for any theme or niche (TV, cinema, music, theatre, history, literature, sport, geography, science, video games and other trivia) at the difficulty the user chooses (easy, medium, hard or expert). Builds the answer pool, picks five coin-flip filters whose two named sides split the answers evenly (so no side is the statistical safe bet), models how players pick, verifies the deciding facts, and checks the result with the fairness audit against that difficulty. Use when the user gives a theme or niche for a new pan, or asks to design, redesign, tune, or make a puzzle easier or harder.
 argument-hint: "<theme or niche> [easy|medium|hard|expert] [guidance: the ending, filters to use or avoid, era or region]"
 ---
 
@@ -25,25 +25,27 @@ Every puzzle has a `difficulty` (`easy`, `medium`, `hard` or `expert`). Players 
 
 **Settle the difficulty first.** If the user named one, use it. If not, ask them (one question, the four levels with one line each). Until the user says otherwise, **new games start easy**: a player's first few pans should feel generous, so they learn the game before it bites. After that, mix levels and avoid more than two hard or expert pans in a row (`npm run puzzle:list` shows recent ones).
 
+Every filter is a **coin flip to the eye** at every level (rule 4): its two sides split the panners still in between 35/65 and 65/35. So difficulty doesn't come from lopsided cuts. It comes from **how well known the deciding facts are**: on easy anyone knows which side Titanic is on; on expert only fans do.
+
 | | Easy | Medium | Hard | Expert |
 |---|---|---|---|---|
-| Strike gold (first pick) | 10–45% | 3–12% | 0.3–4% | 0.05–1% |
-| Filter 1 keeps | 75%+ | 65%+ | 60%+ | 50%+ |
-| Reach the Claim Jumper | ≤ 60% | ≤ 40% | ≤ 25% | ≤ 15% |
-| Well-known gold answers | 8+ | 5+ | 3+ | 2+ |
+| Strike gold (first pick) | 4–12% | 1.5–6% | 0.5–3% | 0.15–1.2% |
+| Filter 1 keeps | 50%+ | 40%+ | 35%+ | 35%+ |
+| Reach the Claim Jumper | ≤ 20% | ≤ 12% | ≤ 7% | ≤ 4% |
+| Each filter splits | 35–65% | 35–65% | 35–65% | 35–65% |
+| Well-known gold answers | 6+ | 4+ | 3+ | 2+ |
 | Gold may include top-of-mind answers | yes | no | no | no |
 
 The levers, from easy to expert:
 
 | Lever | Easy | Medium | Hard | Expert |
 |---|---|---|---|---|
-| **Facts tested** | everyday knowledge anyone has: format, rough era, home country, famous company, one-word title | what a casual fan knows: the decade, the studio or network, whether it won a major award | what a real fan knows: exact year ranges, season counts, birthplaces | specialist facts: runtimes, elevations, minor awards, co-production countries |
+| **Facts tested** | everyday knowledge anyone has: format, rough era, home continent, famous company, one-word title | what a casual fan knows: the decade, the studio or network, whether it won a major award | what a real fan knows: exact year ranges, season counts, birthplaces | specialist facts: runtimes, elevations, minor awards, co-production countries |
 | **Cutoffs** | round and far from famous answers (no top-50 answer within a few years or units of a cutoff) | round, a little closer | anywhere fair (rule 5 still applies) | sharp, but never on a contested value |
-| **The sides** | obvious which side famous answers are on | a moment's thought for famous answers | needs real recall | needs deep recall |
+| **Knowing the side** | obvious for famous answers once you read it | a moment's thought for famous answers | needs real recall | needs deep recall |
 | **The ending** | a broad group full of famous answers; the trap is just the single most obvious one | well-known answers that aren't the first ones people think of | second-thought answers (rule 8) | deep cuts that fans still recognise |
-| **Decoys** | each filter knocks out a few top picks, not most of them | top picks fall steadily | most top picks are gone by filter 3 | almost every top pick is gone by filter 2 |
 
-Rules 6 to 9 below are written for medium and harder. On easy, relax them: gold answers can be famous, and filters cut gently.
+Rules 6 to 9 below are written for medium and harder. On easy, relax them: gold answers can be famous.
 
 ## Engagement: hook the player every day
 
@@ -60,7 +62,7 @@ A pan is a short story, and every puzzle should land each beat:
 Rules that make that happen:
 
 - **E1. Write a vein.** Every puzzle needs `vein`: a short, factual name for the ending, eight words or fewer ("One-word band songs from 1990 to 2014", "Solo hits sung only by women"). In hindsight it should be obvious; while playing it should be hidden. If you can't name the ending crisply, the ending isn't crisp yet.
-- **E2. Rotate themes.** Don't use the same answer list more than two days running unless the user asks. Tie in to the calendar when it fits: holidays, anniversaries, big releases, the season ("Not a Christmas song" in December).
+- **E2. Rotate themes.** Don't use the same answer list more than two days running unless the user asks. Tie in to the calendar when it fits: holidays, anniversaries, big releases, the season ("Christmas song / Any-season song" in December).
 - **E3. Plan the surprise.** Name the surprising fact on the design card. It must still be fair: true, checkable and recallable (rule 5), not trivia nobody could know.
 - **E4. Keep a weekly rhythm.** Mix difficulty across the week so the game is never a slog: e.g. easy, medium, easy, hard, medium, easy, then medium or expert. A new game's first week stays mostly easy.
 - **E5. Reward replays.** Archive pans can be replayed, so endings need several gold answers. A player who knows the vein should still have to think about which answer survives every filter.
@@ -72,12 +74,19 @@ Rules that make that happen:
 1. **Every filter is an objective, checkable fact.** It must be single-attribute and stable over time. Never use a judgement ("acclaimed", "a comedy" unless the classification is canonical) or something that changes (still airing, current members, active player) unless pinned to a date in the text.
 2. **The pool is as complete as possible.** Every answer to the prompt that a player could reasonably type must be accepted, so "not in today's pool" almost never happens. That means thousands of answers for open prompts ("Name a reptile" has about 13,000 species), aggregated from every good source, with aliases. Top-of-mind answers must all be there, even though they die early.
 3. **A rescue is always possible.** At least 3 answers survive every filter, and several well-known answers strike gold at the end, not one secret answer.
-4. **The two sides are a real choice.** Players see the cutoff before every filter, so knowledge is the whole game: they must know (or reason out) which side their answer is on and guess which side stays in. Both sides should hold well-known answers; write them as plain, symmetric statements ("Ran 3 seasons or fewer" / "Ran more than 3 seasons") that together cover every answer, including ones with no data ("Died in 1950 or later, or still alive"). Never phrase a side so it hints at which one stays in.
+4. **Coin-flip sides: no side is the safe bet.** Players see both sides before every filter and must guess which stays in. If statistics alone answer that, the filter is dead: "Lives in North America / Doesn't live in North America" is a giveaway, because the catch-all side obviously holds more answers. So every filter classifies the answers into **two named, comparable halves**:
+    - **Name both sides.** Each side says what it *is*: "Born in North America" / "Born in Europe", "A gas" / "A solid or liquid", "Animated" / "Live action", "Solo artist" / "Band or group", "Before 2000" / "2000 or later". Never "not X", "non-", "other", "elsewhere", "doesn't", "no …" (the audit flags these words). If the answers still in fall into more than two groups, either zoom in first so only two remain (an earlier filter removes Asia and Africa, then it's Americas vs Europe), or fold the small remainder into a named side ("Born in Europe or Africa"). Keep the two sides about the same length: a much longer side reads as the catch-all.
+    - **Split evenly.** Of the panners still in, the side that stays in holds **35–65%** (by picks). Both sides hold famous answers. `npm run puzzle:splits` finds these splits in the data in under a second.
+    - **Mix which side stays.** Across the five filters, the bigger half stays in at some and the smaller half at others (at least once each, ideally 2–3 each), so "always pick the bigger side" or "always pick the side with the famous answers" never works.
+    - **Look natural, not engineered.** Each split is a way a person would naturally sort these answers (era, origin, format, size, an award), with round cutoffs. A split that only exists to carve out the ending ("Name doesn't end in -ium", "Has yellow on it") looks rigged; at most one name-form filter per pan, and only a natural one (one word / several words).
+    - **Cover every answer.** Together the sides cover every answer, including ones with no data ("Died in 1950 or later, or still alive").
+
+    `npm run puzzle:try` prints each filter's split (e.g. "52% / 48% → balanced · smaller side stays"), whether the pattern is mixed, and any "not X" wording.
 5. **No boundary sits on a contested value.** If any answer's tag is debatable at the cutoff, verify it, move the cutoff, or remove the answer.
 
 **Challenging**, because it pushes players from the obvious to the second-thought:
-6. **The popularity gradient.** Each filter disproportionately knocks out the *most-picked* answers still in. How hard it cuts, how many reach the Claim Jumper and how many strike gold all come from the difficulty table above.
-7. **Every filter has a decoy**: it knocks out at least one answer many players would pick. A filter that cuts only obscure answers adds no tension.
+6. **Famous answers on both sides.** Each filter splits the panners about evenly (rule 4), so pressure comes from *which* famous answers land on the losing side, not from a lopsided cut. How many reach the Claim Jumper and how many strike gold come from the difficulty table above.
+7. **Every filter has a decoy**: it knocks out at least one answer many players would pick. A filter that cuts only obscure answers adds no tension. Since both sides hold famous answers, this comes naturally with balanced splits.
 8. **Gold answers are "second-thought" answers.** A casual fan recognises each instantly when told, but wouldn't name it in their first ten guesses. Not niche: someone who knows the domain can reach it by reasoning through the sides.
 9. **The trap.** The Claim Jumper's target is the most obvious answer that fits all five. A player who reaches it on autopilot gets jumped; one who thinks one step further strikes gold.
 10. **Freshness: every pan feels new.** Players should never think "I've seen this one". Before designing, read the recent puzzles (`npm run puzzle:fresh` lists every puzzle's freshness; open the last few in `src/content/puzzles/`), and design against them:
@@ -100,17 +109,19 @@ Rules that make that happen:
 
 Mix kinds, and avoid two filters on the same attribute (rule 10).
 
-| Kind | Tests | Examples |
-|---|---|---|
-| Trait (category) | what it is or does | animated or live action, a herding dog, rated M, endangered, a Christmas song |
-| Measure (number) | a count or measure | 3 seasons or fewer, longer than 5 minutes, over 45 cm tall |
-| Achievement | awards, charts, records | won a Grammy, reached number one, hosted the Olympics |
-| Relation | a link to another thing | based on a book, was in a group first, named after a place |
-| Name form | the name itself | one-word title, starts with a vowel, 8+ letters, contains a number |
-| Time | when it happened | released before 2005, born after 1990 (at most two time/place filters per pan) |
-| Place | where it's from | made in the US, born in Europe |
+Every example is written as its two named sides (rule 4):
 
-Name-form filters are always objective (derived tags `letters` and `words`), so they make good sharp final cuts. Measures and achievements make the best middle cuts. Traits make good openers. Time and place are the fallback, never the backbone.
+| Kind | Tests | Example sides |
+|---|---|---|
+| Trait (category) | what it is or does | Animated / Live action · Herding dog / Hunting dog · A gas / A solid or liquid · Solo artist / Band or group |
+| Measure (number) | a count or measure | 3 seasons or fewer / 4 seasons or more · Under 4 minutes / 4 minutes or longer · Under 50 cm / 50 cm or taller |
+| Achievement | awards, charts, records | Won an Oscar / Nominated only · Reached number one / Peaked at 2–10 (zoom in to charting songs first) |
+| Relation | a link to another thing | Based on a book / Original story · Debut single / Later single · Named after a person / Named after a place |
+| Name form | the name itself | One word / Two words or more (at most one per pan, and only a natural one) |
+| Time | when it happened | Before 2005 / 2005 or later (at most two time/place filters per pan) |
+| Place | where it's from | Made in North America / Made in Europe · Born in the Americas / Born in Europe or Africa |
+
+A boolean fact ("won a Grammy") only works as a coin flip when the answers still in are about half and half on it: often true only after earlier filters zoom in, so check with `puzzle:splits` on the draft so far. Measures and achievements make the best middle cuts. Traits make good openers. Time and place are the fallback, never the backbone.
 
 Domain-by-domain attribute ideas and pitfalls are in [reference/filter-palettes.md](reference/filter-palettes.md). Read the section for the user's theme.
 
@@ -126,6 +137,20 @@ Follow guidance over defaults. If a guided choice breaks a fairness rule, say so
 
 ## Procedure
 
+**Fast path (minutes, not tens of minutes).** The tools do the slow parts; don't redo them by hand:
+
+| Step | Tool | Time |
+|---|---|---|
+| Is there a list already? | `ls src/content/pools` · `npm run puzzle:list` | instant |
+| New list | write `scripts/pools/<id>.config.mjs` from the template, `npm run pool:build <id>` | 1–5 min (cached rebuild: seconds) |
+| Check the list's data | `npm run pool:check <id>`: gaps among famous answers, impossible values, outliers, ambiguous aliases | 1 s |
+| Find a new fact | `npm run pool:facts <id>` | ~1 min |
+| Find coin-flip filters | `npm run puzzle:splits <id>`, then `npm run puzzle:splits drafts/<slug>.json` after each filter you add | < 1 s |
+| Check the draft | `npm run puzzle:try drafts/<slug>.json`: balance, difficulty, freshness, and the **verify list** | < 1 s |
+| Verify facts online | only the names on the verify list (trap, top gold, top decoys, famous answers on a cutoff) | a few searches |
+
+Reuse a list whenever you can: most pans only need new filters on an existing list. Fix data problems in the overrides file as `pool:check` finds them, never by hand-editing the built JSON.
+
 0. **Settle the difficulty** (see "Difficulty: the user's dial"). Everything after this aims at it.
 1. **Frame the prompt and its counting rules.** Write down what counts as an answer and how edge cases are decided, e.g. "TV show = a series; miniseries count; revivals count towards seasons and end year; films and spin-offs don't". These rules go in the pool file's header and decide every tag.
 2. **Get the data first.** Reuse the pool in `src/content/pools/` or build it (steps 6–7). Then map the answer space in three tiers, using the pool's familiarity order:
@@ -135,10 +160,10 @@ Follow guidance over defaults. If a guided choice breaks a fairness rule, say so
    Gold answers come from the mid and deep tiers. Decoys come from the top.
 3. **Choose the ending, sized for the difficulty.** Pick a crisp, factual intersection of properties shared by enough well-known answers for the level (8+ on easy, 2+ on expert), plus the trap: the most obvious answer that also fits. Obscure answers that also fit are fine: anyone who knows them deserves gold. On medium and harder, check gold answers against rule 8; on easy, a broad ending full of famous answers is the point.
 3b. **Check what's been done.** Run `npm run puzzle:fresh` and read the last few puzzles on this answer list: which facts, cutoffs, openers, endings and traps they used. Pick an ending and facts they didn't (rule 10). For a signature fact, run `npm run pool:facts <pool>` (about a minute) and skim [reference/fact-library.md](reference/fact-library.md) for the domain.
-4. **Work backward.** Filter 5 is the sharpest fact that separates the finalists (gold answers plus the trap) from their nearest popular neighbours. Filter 4 removes the next layer of popular answers that would otherwise pass filter 5, and so on. Filter 1 is a broad category or place cut. At each step write down which popular answers it knocks out (its decoys) and roughly what share of panners survive.
+4. **Build the filters from coin-flip splits.** Run `npm run puzzle:splits <pool>`: it lists every split in the data that divides the panners 35–65%, with the famous answers on each side, what "the rest" is made of (so both sides can be named), famous answers sitting on a cutoff, and facts used recently on this list. Pick filter 1 from it, write it into the draft, then run `npm run puzzle:splits drafts/<slug>.json` for filter 2, and so on. Steer toward the ending: at each step choose the split whose staying side holds your gold answers, and let the side that stays alternate between the bigger and the smaller half (rule 4). If no balanced split leads where you want, zoom in with a different filter first, or add a fact (`npm run pool:facts`). Write down each filter's decoys.
 5. **Order forward and write the copy.** For each filter, write:
    - `label`: one or two words.
-   - `sides`: `{ "pass": "Ran 3 seasons or fewer", "fail": "Ran more than 3 seasons" }`. `pass` is the half that stays in. The game shows the two in an order mixed per puzzle, so each can be written naturally.
+   - `sides`: `{ "pass": "3 seasons or fewer", "fail": "4 seasons or more" }`. `pass` is the half that stays in. Both name what they are (rule 4), about the same length. The game shows the two in an order mixed per puzzle, so each can be written naturally.
    - `text`: the rule as a phrase for the history, written as "…ran 3 seasons or fewer".
    - `receipt`: why an answer missed, e.g. "{answer} ran longer than 3 seasons". Receipts can use `{answer}` and any tag name.
    - If a missing value legitimately means "doesn't fit" (living people have no death year, ongoing shows no end year), add `"ifMissing": "fails"` so the audit doesn't flag it, and a `missingReceipt` such as "{answer} is still alive."
@@ -148,11 +173,12 @@ Follow guidance over defaults. If a guided choice breaks a fairness rule, say so
    - **Set the coverage floor** (`minLinks`: Wikipedia language editions covering the item) low enough that anything a player might type is in. Typically 2–8 depending on how big the category is, and 1 for species. The pool can hold tens of thousands of answers; it loads only when its puzzle is played.
    - **Aliases:** Wikidata's English aliases come in automatically. Add common abbreviations, nicknames and alternate or translated titles (*HIMYM*, *GoT*, *Les Mis*, *NYC*) through `<pool>.overrides.json`.
    - **Shared names** are disambiguated automatically: the most familiar keeps the bare name ("The Office"), the others get a year or country ("The Office (2001)").
-   - **Fill gaps and fix errors** through `<pool>.overrides.json`: `exclude` wrong members, fix `tags` on specific answers, `add` answers no source has. Every fix should be verified (step 8).
+   - **Check the data** with `npm run pool:check <pool>` right after building (one second). It lists famous answers missing a fact, impossible values (future years, a 555,555,555 cm dog), outliers, duplicate names and ambiguous aliases. Add `--list` to read the 40 most familiar answers with all their facts.
+   - **Fill gaps and fix errors** through `<pool>.overrides.json`: `exclude` wrong members, fix `tags` on specific answers, `add` answers no source has. Then rebuild (seconds, from the cache) and run `pool:check` again.
 7. **Tags come from the data**, mapped in the pool config. Only tags filters need, plus spares for future puzzles. `letters` and `words` are derived from the name automatically. Write the counting rules into the config's `rules`: they decide every tag.
-8. **Verify the deciding facts online** (WebSearch, then fetch a source page). Check the trap, the best-known gold answers, every decoy, and the best-known answers whose tag sits within one step of a cutoff. Wikidata is good but not perfect, especially for counts such as seasons and awards. Fix errors in the overrides file and rebuild. List anything still uncertain for the user.
+8. **Verify the deciding facts online**, and only those. `npm run puzzle:try` ends with a **verify list**: the trap, the best-known gold answers, each filter's top decoy, and famous answers sitting on a numeric cutoff. Check those with a web search (several in one turn), not the whole list. Wikidata is good but not perfect, especially for counts such as seasons and awards. Fix errors in the overrides file and rebuild. List anything still uncertain for the user.
 9. **Picks come from familiarity.** Leave `picks` out of the puzzle file: the engine derives them from each answer's `pop`, which comes from QRank (a year of Wikipedia pageviews over all languages, looked up in a downloaded table, like Krillion's "familiarity database") raised to `popPower` (default 3). So picks are proportional to views, and a handful of famous answers take most picks, as in real play. Tune `popPower` if the numbers look off (higher = more concentrated). List `picks` explicitly only to override, e.g. for a famous answer players don't associate with the prompt. The trap must be clearly the most picked of the answers fitting all five. Gold answers must not be among the most picked overall.
-10. **Write the draft and queue it.** Write `drafts/<slug>.json` (prompt, poolId, difficulty, vein, filters; see the template below) and preview it with `npm run puzzle:try drafts/<slug>.json`. That takes about a second and prints the funnel, decoys, trap, gold answers and whether the puzzle hits its difficulty ("on target", "TOO EASY", "TOO HARD"), so iterate on cutoffs there until it's on target **and fresh** (at least 3 of 5 fresh filters, no repeats, no shape notes). When it's right, `npm run puzzle:add drafts/<slug>.json` puts it in the queue on the next free day after the last scheduled puzzle (a puzzle made today unlocks tomorrow at the earliest). Several drafts queue one per day, in order; `-- --date YYYY-MM-DD` picks a specific future day, or today when today has no puzzle yet. The puzzle lands in `src/content/puzzles/YYYY-MM-DD.json`; numbers follow the dates. The user can also schedule drafts themselves by dragging them onto the calendar in the admin page (`npm run admin`). When this skill runs from the admin page (New pan, or Revise on a draft or pan), the prompt says so. For a new pan, stop at the checked draft in `drafts/`. For a revision, edit that file in place and keep its `id`. Either way, don't queue, move, commit or push. If the user asks, add a content test pinning the trap, a few gold answers and key decoys.
+10. **Write the draft and queue it.** Write `drafts/<slug>.json` (prompt, poolId, difficulty, vein, filters; see the template below) and preview it with `npm run puzzle:try drafts/<slug>.json`. That takes about a second and prints each filter's split, the decoys, trap, gold answers, whether the puzzle hits its difficulty ("on target", "TOO EASY", "TOO HARD"), the verify list and freshness. Iterate there until it's on target, **every split is balanced and the pattern is mixed** ("Balance: … → coin flips"), and it's **fresh** (at least 3 of 5 fresh filters, no repeats, no shape notes). When it's right, `npm run puzzle:add drafts/<slug>.json` puts it in the queue on the next free day after the last scheduled puzzle (a puzzle made today unlocks tomorrow at the earliest). Several drafts queue one per day, in order; `-- --date YYYY-MM-DD` picks a specific future day, or today when today has no puzzle yet. The puzzle lands in `src/content/puzzles/YYYY-MM-DD.json`; numbers follow the dates. The user can also schedule drafts themselves by dragging them onto the calendar in the admin page (`npm run admin`). When this skill runs from the admin page (New pan, or Revise on a draft or pan), the prompt says so. For a new pan, stop at the checked draft in `drafts/`. For a revision, edit that file in place and keep its `id`. Either way, don't queue, move, commit or push. If the user asks, add a content test pinning the trap, a few gold answers and key decoys.
 11. **Audit, then publish.** Run `npm run check-puzzles`, the full fairness audit over every puzzle (funnel, decoys, panners still in, trap, gold answers):
     - **Problems** (unfair) must be fixed.
     - **Warnings** (off the curve for the puzzle's difficulty) should be fixed by retuning cutoffs, the pool or the picks. Justify any you leave.
@@ -161,7 +187,7 @@ Follow guidance over defaults. If a guided choice breaks a fairness rule, say so
 12. **Present the design card.** Show:
     - the prompt, its counting rules and **the difficulty, with the verdict** (e.g. "Easy · 24% strike gold, on target");
     - **the vein** and **the surprise** (rules E1 and E3), and where it sits in the week's rhythm (E4);
-    - a table of the five filters with their two sides (marking the one that stays in), decoys knocked out and % of panners still in;
+    - a table of the five filters with their two sides (marking the one that stays in), the split (e.g. 48/52, smaller side stays), decoys knocked out and % of panners still in;
     - the trap and the gold answers;
     - % strike gold;
     - **freshness** (e.g. "4 of 5 fresh; filter 2 reuses Artist from #9 with a new side"), the kinds of fact used and the **signature fact**, and how the ending differs from earlier puzzles on this list (gold overlap);
@@ -200,7 +226,8 @@ A draft (`drafts/old-sitcoms.json`), which `npm run puzzle:add` turns into `src/
   "difficulty": "easy",
   "vein": "Short-lived live-action sitcoms",
   "filters": [
-    { "label": "Format", "sides": { "pass": "Live action", "fail": "Animated" }, "text": "…is live action", "test": { "tag": "animated", "op": "==", "value": false }, "receipt": "{answer} is animated." }
+    { "label": "Format", "sides": { "pass": "Live action", "fail": "Animated" }, "text": "…is live action", "test": { "tag": "animated", "op": "==", "value": false }, "receipt": "{answer} is animated." },
+    { "label": "Origin", "sides": { "pass": "Made in North America", "fail": "Made in Europe" }, "text": "…was made in North America", "test": { "tag": "continents", "op": "includes", "value": "north-america" }, "receipt": "{answer} was made outside North America." }
   ]
 }
 ```

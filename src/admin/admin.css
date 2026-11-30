@@ -423,6 +423,51 @@ label {
 .slip:hover {
   background: #fbebc6;
 }
+.slip:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+
+/* Warnings popover on a pan: on hover or keyboard focus. */
+.tip {
+  display: none;
+  position: absolute;
+  left: -4px;
+  bottom: calc(100% + 8px);
+  z-index: 10;
+  width: 280px;
+  padding: 8px 10px 9px;
+  background: var(--deep);
+  color: var(--cream);
+  font: 12px/1.4 var(--ui);
+  letter-spacing: 0.2px;
+  box-shadow:
+    0 -2px 0 #f0a33c,
+    0 2px 0 #f0a33c,
+    -2px 0 0 #f0a33c,
+    2px 0 0 #f0a33c,
+    0 10px 24px #0009;
+  pointer-events: none;
+}
+.tip b {
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: #f0a33c;
+}
+.tip ul {
+  margin: 4px 0 0;
+  padding-left: 15px;
+}
+.slip:hover .tip,
+.slip:focus-visible .tip {
+  display: block;
+}
+.cal-day:nth-child(7n) .tip,
+.cal-day:nth-child(7n + 6) .tip {
+  left: auto;
+  right: -4px;
+}
 .slip:active {
   cursor: grabbing;
 }
@@ -883,9 +928,8 @@ label.check input {
   gap: 12px;
 }
 .pv-verdict {
-  position: relative;
   background: var(--deep);
-  padding: 9px 12px;
+  padding: 10px 12px 11px;
   font: 13px/1.5 var(--elite);
   color: var(--cream);
 }
@@ -897,11 +941,123 @@ label.check input {
   color: var(--dim);
   font-size: 11px;
 }
+.pv-verdict-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+.pv-level {
+  font: 600 13px var(--ui);
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+.pv-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+.pv-metric {
+  display: flex;
+  flex-direction: column;
+  padding: 5px 8px 6px;
+  background: #ffffff0a;
+  box-shadow: inset 3px 0 0 var(--m, #7fd37a);
+}
+.pv-metric.off {
+  --m: #f0a33c;
+}
+.pv-metric span {
+  font: 500 11px var(--ui);
+  letter-spacing: 0.5px;
+  color: var(--cream);
+}
+.pv-metric small {
+  font: 400 10px var(--ui);
+  color: var(--dim);
+}
+.pv-balance {
+  margin-top: 7px;
+  font: 500 12px var(--ui);
+  letter-spacing: 0.4px;
+}
+.pv-balance.ok {
+  color: #9be3a0;
+}
+.pv-balance.off {
+  color: #f0a33c;
+}
+.pv-split {
+  font: 600 12px var(--ui);
+  letter-spacing: 0.5px;
+  padding: 1px 6px;
+  font-variant-numeric: tabular-nums;
+}
+.pv-split.ok {
+  color: var(--good);
+  background: #2f7d3b1f;
+}
+.pv-split.off {
+  color: #b4511c;
+  background: #b4511c1f;
+}
+.pv-sides {
+  display: flex;
+  gap: 3px;
+  margin: 4px 0 3px 20px;
+  min-width: 0;
+}
+.pv-side {
+  flex-basis: 0;
+  min-width: 0;
+  padding: 3px 6px;
+  font: 12px/1.3 var(--elite);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.pv-side.pass {
+  background: #2f7d3b26;
+  box-shadow: inset 0 0 0 1px #2f7d3b80;
+  color: #1f4a24;
+}
+.pv-side.fail {
+  background: #a1301f14;
+  box-shadow: inset 0 0 0 1px #a1301f40;
+  color: #8a4a3a;
+}
+.pv-in {
+  color: #1f4a24;
+}
+.pv-warn {
+  margin: 2px 0 0 20px;
+  font: 500 11px var(--ui);
+  color: #b4511c;
+}
+.pv-verify {
+  background: var(--deep);
+  padding: 7px 12px;
+  font: 12px/1.5 var(--ui);
+  color: var(--dim);
+}
+.pv-verify summary {
+  cursor: pointer;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--cream);
+}
+.pv-verify ul {
+  margin: 6px 0 0;
+  padding-left: 16px;
+}
+.pv-verify b {
+  color: var(--cream);
+  font-weight: 600;
+}
 .stamp-big {
-  position: absolute;
-  right: 12px;
-  top: 50%;
-  transform: translateY(-50%) rotate(-7deg);
+  transform: rotate(-5deg);
   font: 600 13px var(--ui);
   letter-spacing: 2.5px;
   text-transform: uppercase;

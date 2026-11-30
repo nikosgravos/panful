@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react'
 import type { Filter, TagScalar, TagTest, TagValue } from '../engine'
 import { addDays, api, dayLabel, LEVELS, pct, type Draft, type Found, type PoolInfo, type Preview, type TagInfo } from './api'
 import { fillCopy, opsFor, words } from './copy'
+import { useEscape } from './useEscape'
 
 /** Pans are made by Claude; the editor tweaks a draft or a scheduled pan, or sends it back to Claude. */
 export type EditorMode = { kind: 'draft'; file: string } | { kind: 'scheduled'; date: string; number: number; released: boolean }
@@ -76,6 +77,7 @@ export function Editor({ initial, mode, pools, today, isTaken, onClose, onDone, 
   }, [draft, previewDate])
 
   const close = () => (!dirty || confirm('Close without saving?')) && onClose()
+  useEscape(close)
   const run = async (fn: () => Promise<string>) => {
     setBusy(true)
     try {
@@ -94,7 +96,7 @@ export function Editor({ initial, mode, pools, today, isTaken, onClose, onDone, 
 
   return (
     <div className="ed-back">
-      <div className="ed">
+      <div className="ed" role="dialog" aria-modal="true" aria-label="Edit pan">
         <header className="ed-head">
           <h2>{mode.kind === 'scheduled' ? `Pan #${mode.number} · ${dayLabel(mode.date)}` : `Draft · ${mode.file.replace('drafts/', '')}`}</h2>
           {mode.kind === 'scheduled' && mode.released && <span className="badge-warn">Released</span>}
@@ -379,33 +381,63 @@ function PreviewPanel({ p }: { p: Preview | null }) {
   }
   const d = p.difficulty!
   const fr = p.freshness!
+  const b = p.balance!
+  const why = !b.allInBand ? 'Lopsided' : !b.mixed ? 'Predictable' : !b.wordingOk ? 'Fix wording' : d.strike.verdict !== 'on target' ? d.strike.verdict : d.atClaim.verdict !== 'on target' ? 'Too easy' : 'Check filter 1'
+  const metric = (label: string, value: number, wants: string, ok: boolean) => (
+    <div className={`pv-metric ${ok ? 'ok' : 'off'}`}>
+      <b>{pct(value)}</b>
+      <span>{label}</span>
+      <small>wants {wants}</small>
+    </div>
+  )
   return (
     <aside className="pv">
       <div className={`pv-verdict ${p.onTarget ? 'ok' : 'off'}`}>
-        <span className="stamp-big">{p.onTarget ? 'On target' : d.strike.verdict === 'on target' ? 'Check filter 1' : d.strike.verdict}</span>
-        <div>
-          <b>{pct(d.strike.value)}</b> strike gold <small>({d.level} wants {pct(d.strike.min)}–{pct(d.strike.max)})</small>
+        <div className="pv-verdict-top">
+          <span className="pv-level">{d.level}</span>
+          <span className="stamp-big">{p.onTarget ? 'On target' : why}</span>
         </div>
-        <div>
-          <b>{pct(d.firstKeeps.value)}</b> survive filter 1 <small>(wants {pct(d.firstKeeps.min)}+)</small>
+        <div className="pv-metrics">
+          {metric('strike gold', d.strike.value, `${pct(d.strike.min)}–${pct(d.strike.max)}`, d.strike.verdict === 'on target')}
+          {metric('survive filter 1', d.firstKeeps.value, `${pct(d.firstKeeps.min)}+`, d.firstKeeps.verdict === 'on target')}
+          {metric('reach the Jumper', d.atClaim.value, `≤ ${pct(d.atClaim.max)}`, d.atClaim.verdict === 'on target')}
+        </div>
+        <div className={`pv-balance ${b.ok ? 'ok' : 'off'}`}>
+          {b.ok ? '✓ Coin flips: ' : '⚠ '}
+          {!b.allInBand ? 'some splits are lopsided (aim 35–65%)' : !b.mixed ? `the bigger side stays at ${b.bigger}/5 filters; mix it` : !b.wordingOk ? 'a side is worded as "not X"' : `every split is even, bigger side stays ${b.bigger}/5`}
         </div>
       </div>
       <div className="pv-slip">
-        <div className="pv-cap">The sieve</div>
+        <div className="pv-cap">The sieve · split of the panners still in</div>
         {p.steps!.map((s, k) => (
           <div key={k} className="pv-step">
             <div className="pv-row">
               <span className="pv-k">{k + 1}</span>
               <span className="pv-label">{s.label}</span>
-              <span className="pv-pct">{pct(s.stillIn)}</span>
+              <span className={`pv-split ${s.balanced ? 'ok' : 'off'}`}>
+                {Math.round(s.keep * 100)} / {Math.round((1 - s.keep) * 100)}
+              </span>
             </div>
-            <div className="pv-bar">
-              <i style={{ width: `${Math.max(1, s.stillIn * 100)}%` }} />
+            <div className="pv-sides">
+              <span className="pv-side pass" style={{ flexGrow: Math.max(0.08, s.keep) }} title={s.sides.pass}>
+                ✓ {s.sides.pass}
+              </span>
+              <span className="pv-side fail" style={{ flexGrow: Math.max(0.08, 1 - s.keep) }} title={s.sides.fail}>
+                ✗ {s.sides.fail}
+              </span>
             </div>
             <div className="pv-out">
-              {s.before.toLocaleString()} → {s.after.toLocaleString()}
-              {s.missing ? ` (${s.missing} lack it)` : ''} · out: {s.out.slice(0, 5).map((a) => a.name).join(', ') || 'nobody'}
+              {s.keep >= 0.5 ? 'bigger' : 'smaller'} side stays · {s.before.toLocaleString()} → {s.after.toLocaleString()}
+              {s.missing ? ` (${s.missing} lack it)` : ''} · {pct(s.stillIn)} still in
             </div>
+            <div className="pv-out">
+              <span className="pv-in">in: {s.kept.map((a) => a.name).join(', ')}</span> · out: {s.out.slice(0, 4).map((a) => a.name).join(', ') || 'nobody'}
+            </div>
+            {s.wording.map((w) => (
+              <div key={w} className="pv-warn">
+                ⚠ {w}
+              </div>
+            ))}
           </div>
         ))}
         <div className="pv-end">
@@ -434,6 +466,18 @@ function PreviewPanel({ p }: { p: Preview | null }) {
           </ul>
         )}
       </div>
+      {p.verify && p.verify.length > 0 && (
+        <details className="pv-verify">
+          <summary>Verify online · {p.verify.length} deciding facts</summary>
+          <ul>
+            {p.verify.map((v) => (
+              <li key={v.name}>
+                <b>{v.name}</b> {v.why}
+              </li>
+            ))}
+          </ul>
+        </details>
+      )}
       <div className="pv-picked">Most picked: {p.mostPicked!.map((a) => `${a.name} ${pct(a.share)}`).join(' · ')}</div>
     </aside>
   )

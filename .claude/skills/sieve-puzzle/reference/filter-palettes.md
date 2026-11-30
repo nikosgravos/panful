@@ -8,7 +8,9 @@ For each domain this file gives:
 
 Name-form filters (`letters`, `words`, first letter, contains a number or a person's name) work in every domain and are not repeated below.
 
-Pick filters of different kinds. Category and place filters make good openers; time and number filters make good middle cuts; name form and relation make good sharp final cuts.
+Pick filters of different kinds. Category and place filters make good openers; time and number filters make good middle cuts; relations make good final cuts.
+
+These are **facts**, not sides. When you turn one into a filter, write both sides as named, comparable halves that split the panners still in about evenly (SKILL.md rule 4): "Metal / Gas or non-metal solid" becomes "A metal" / "A gas or brittle solid", and "non-English language" becomes "In English" / "In Spanish" (after zooming in to those two). Check with `npm run puzzle:splits`.
 
 ---
 
