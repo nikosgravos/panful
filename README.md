@@ -50,6 +50,7 @@ Requires Node 22+. Pool building also needs internet access (Wikidata and QRank)
 | `npm run puzzle:list` | The schedule: live today, unlocked, queued, and any gaps | < 1 s |
 | `npm run puzzle:fresh` | Freshness of every puzzle: how many of its filters are new compared with the puzzles before it | < 1 s |
 | `npm run pool:build <pool>` | Build or rebuild an answer pool from Wikidata and QRank | 8 s cached; 1–10 min fresh |
+| `npm run pool:facts <pool> [top]` | List every fact Wikidata has for a pool's best-known answers (default top 300), with coverage and examples; `+` marks facts the pool doesn't use yet | ~1 min |
 
 Examples:
 
@@ -184,6 +185,18 @@ Freshness: 2 of 5 filters fresh (aim 3+, no repeats) → NEEDS A REFRESH
 - **REPEAT:** the exact filter (same fact and cutoff) was used in one of the last 7 puzzles.
 - **STALE:** the same fact on the same answer list was used in the last 3 puzzles there (word and letter counts count across every list).
 - **Shape notes:** the same opening or final fact as the previous puzzle, the same sequence of filter kinds as a recent puzzle, or the same Claim Jumper target as before on that list.
+- **Variety:** at most 2 of the 5 filters may be dates or places, with at least 3 kinds of fact (traits, measures, achievements, relations, name facts). `.claude/skills/sieve-puzzle/reference/fact-library.md` lists hundreds of interesting facts across about 30 domains with their Wikidata properties, plus fact generators that work on any list. To see what a pool could test, run `npm run pool:facts <pool>`:
+
+  ```
+  npm run pool:facts dog
+  + P2067   mass                               Quantity        44%
+  + P7725   litter size                        Quantity        31%
+  + P138    named after                        WikibaseItem     9%  Dalmatia (2), …
+  · P2048   height                             Quantity        52%
+  ```
+
+  To use a `+` fact, add it to `props` in the pool config, map it to a tag, and rebuild.
+- **Unique endings:** a new vein, a new Claim Jumper target, and gold answers overlapping any earlier puzzle's on the same list by less than 30%.
 
 Aim for at least 3 of 5 fresh filters, no repeats and no shape notes. To refresh a filter, change its cutoff or which side stays in, swap it for an unused fact, or add a new fact to the pool's config. `puzzle:add` prints the report when a draft needs a refresh, but still queues it. The rules live in `scripts/puzzles/freshness.mjs`.
 

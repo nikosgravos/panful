@@ -89,20 +89,28 @@ Rules that make that happen:
 
     `npm run puzzle:try` prints the freshness of a draft (REPEAT / STALE / fresh for each filter, plus shape notes). A draft that says "NEEDS A REFRESH" isn't ready unless the user accepts the repeat.
 
+11. **Interesting facts, unique endings.** Dates and places are the easiest facts to fetch and the dullest to play, so:
+    - **At most 2 of the 5 filters are dates or places.** The rest come from traits (what it is or does), measures (a number), achievements (awards, number ones, records), relations (a link to another thing: based on a book, member of a group, named after a place) and name facts. Use at least 3 kinds of fact per puzzle.
+    - **A signature fact:** every puzzle uses at least one fact that hasn't appeared on that answer list before, ideally one players won't expect to matter ("Has an M rating", "Longer than 5 minutes", "Named after a place"). When the list doesn't have one yet, add it. Two places to look: `npm run pool:facts <pool>` lists every fact Wikidata actually has for the list's 300 best-known answers, with coverage and example values (`+` marks facts the pool doesn't use yet); and [reference/fact-library.md](reference/fact-library.md) has hundreds of fact ideas across about 30 domains, with their Wikidata properties, plus generators that make new facts from any data (thresholds, counts, ranks, name patterns, curated lists). Adding a fact is a line in the pool config and a rebuild from the cache.
+    - **Unique endings:** a new vein every time, a different Claim Jumper target from every earlier puzzle on the list, and gold answers that overlap any earlier puzzle's gold on the same list by less than 30%.
+
+    `npm run puzzle:try` checks all of this (kinds of fact, dates/places, gold overlap) along with freshness.
+
 ### Kinds of filter
 
 Mix kinds, and avoid two filters on the same attribute (rule 10).
 
 | Kind | Tests | Examples |
 |---|---|---|
-| Category | what type of thing it is | animated or live action, play or musical, solo artist or band |
-| Place | where it's from or set | made in the US, set in London, born in Europe |
-| Time | when it happened or how long | ended before 2010, reigned under 10 years, released in the 90s |
-| Number | a count or measure | 3 seasons or fewer, won 2+ Oscars, over 1,000 km long |
-| Name form | the name itself | one-word title, starts with a vowel, 7+ letters, contains a number |
-| Relation | a link to another thing | based on a book, has a sequel, founded by a woman |
+| Trait (category) | what it is or does | animated or live action, a herding dog, rated M, endangered, a Christmas song |
+| Measure (number) | a count or measure | 3 seasons or fewer, longer than 5 minutes, over 45 cm tall |
+| Achievement | awards, charts, records | won a Grammy, reached number one, hosted the Olympics |
+| Relation | a link to another thing | based on a book, was in a group first, named after a place |
+| Name form | the name itself | one-word title, starts with a vowel, 8+ letters, contains a number |
+| Time | when it happened | released before 2005, born after 1990 (at most two time/place filters per pan) |
+| Place | where it's from | made in the US, born in Europe |
 
-Name-form filters are always objective (derived tags `letters` and `words`), so they make good sharp final cuts. Time and number filters make the best middle cuts. Category and place filters make good openers.
+Name-form filters are always objective (derived tags `letters` and `words`), so they make good sharp final cuts. Measures and achievements make the best middle cuts. Traits make good openers. Time and place are the fallback, never the backbone.
 
 Domain-by-domain attribute ideas and pitfalls are in [reference/filter-palettes.md](reference/filter-palettes.md). Read the section for the user's theme.
 
@@ -126,7 +134,7 @@ Follow guidance over defaults. If a guided choice breaks a fairness rule, say so
    - **Deep tier**: well known to fans.
    Gold answers come from the mid and deep tiers. Decoys come from the top.
 3. **Choose the ending, sized for the difficulty.** Pick a crisp, factual intersection of properties shared by enough well-known answers for the level (8+ on easy, 2+ on expert), plus the trap: the most obvious answer that also fits. Obscure answers that also fit are fine: anyone who knows them deserves gold. On medium and harder, check gold answers against rule 8; on easy, a broad ending full of famous answers is the point.
-3b. **Check what's been done.** Run `npm run puzzle:fresh` and read the last few puzzles on this answer list: which facts, cutoffs, openers, endings and traps they used. Pick an ending and facts they didn't (rule 10).
+3b. **Check what's been done.** Run `npm run puzzle:fresh` and read the last few puzzles on this answer list: which facts, cutoffs, openers, endings and traps they used. Pick an ending and facts they didn't (rule 10). For a signature fact, run `npm run pool:facts <pool>` (about a minute) and skim [reference/fact-library.md](reference/fact-library.md) for the domain.
 4. **Work backward.** Filter 5 is the sharpest fact that separates the finalists (gold answers plus the trap) from their nearest popular neighbours. Filter 4 removes the next layer of popular answers that would otherwise pass filter 5, and so on. Filter 1 is a broad category or place cut. At each step write down which popular answers it knocks out (its decoys) and roughly what share of panners survive.
 5. **Order forward and write the copy.** For each filter, write:
    - `label`: one or two words.
@@ -156,7 +164,7 @@ Follow guidance over defaults. If a guided choice breaks a fairness rule, say so
     - a table of the five filters with their two sides (marking the one that stays in), decoys knocked out and % of panners still in;
     - the trap and the gold answers;
     - % strike gold;
-    - **freshness** (e.g. "4 of 5 fresh; filter 2 reuses Artist from #9 with a new side"), and how it differs from the recent puzzles on this list;
+    - **freshness** (e.g. "4 of 5 fresh; filter 2 reuses Artist from #9 with a new side"), the kinds of fact used and the **signature fact**, and how the ending differs from earlier puzzles on this list (gold overlap);
     - the audit verdict;
     - facts left to verify;
     - the knobs the user can turn: swap a filter, change the ending, and concrete ways to make it **easier** (e.g. "move the year cutoff from 2005 to 2000 so Friends survives") or **harder** (e.g. "add a seasons cut that knocks out the famous long-runners"), with the strike-gold share each would give.

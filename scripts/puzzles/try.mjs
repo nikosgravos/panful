@@ -5,7 +5,7 @@
 
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
-import { DIFFICULTY, checkDraft, fits, loadPool, scheduled, trapOf } from './common.mjs'
+import { DIFFICULTY, checkDraft, fits, loadPool, scheduled, trapOf, goldOf } from './common.mjs'
 import { formatFreshness, freshness } from './freshness.mjs'
 
 const file = process.argv[2]
@@ -55,4 +55,4 @@ console.log(`  filter 1 keeps ${pct(firstKeeps)} (wants ${pct(target.firstKeeps)
 // for a puzzle already in the schedule.
 const self = scheduled().find((p) => resolve(p.file) === resolve(file))
 const history = scheduled().filter((p) => (self ? p.date < self.date : true))
-console.log('\n' + formatFreshness(freshness(draft, history, trapOf)))
+console.log('\n' + formatFreshness(freshness(draft, history, trapOf, goldOf)))

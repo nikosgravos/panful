@@ -121,3 +121,16 @@ export function trapOf(puzzle) {
   for (const a of pool) if (puzzle.filters.every((f) => fits(a, f.test)) && (!best || weight(a) > weight(best))) best = a
   return best?.name ?? null
 }
+
+/** The ids of a puzzle's gold answers: everything that fits all five except the Claim Jumper's target. */
+export function goldOf(puzzle) {
+  let pool
+  try {
+    pool = loadPool(puzzle.poolId).answers
+  } catch {
+    return null
+  }
+  const fitting = pool.filter((a) => puzzle.filters.every((f) => fits(a, f.test)))
+  const trap = trapOf(puzzle)
+  return new Set(fitting.filter((a) => a.name !== trap).map((a) => a.id))
+}

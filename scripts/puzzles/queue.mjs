@@ -10,7 +10,7 @@
 
 import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs'
 import { basename, join } from 'node:path'
-import { DRAFTS_DIR, PUZZLES_DIR, addDays, checkDraft, localDate, scheduled, trapOf } from './common.mjs'
+import { DRAFTS_DIR, PUZZLES_DIR, addDays, checkDraft, localDate, scheduled, trapOf, goldOf } from './common.mjs'
 import { FRESH, formatFreshness, freshness } from './freshness.mjs'
 
 const [cmd, ...args] = process.argv.slice(2)
@@ -81,7 +81,7 @@ function add() {
       renameSync(file, join(done, `${date}-${basename(file)}`))
     }
     console.log(`Queued "${prompt}" (${difficulty}) for ${date}`)
-    const r = freshness(draft, scheduled().filter((p) => p.date < date), trapOf)
+    const r = freshness(draft, scheduled().filter((p) => p.date < date), trapOf, goldOf)
     if (!r.ok) console.log(formatFreshness(r).split('\n').map((l) => '  ' + l).join('\n'))
   }
   console.log('\nNext: npm run check-puzzles (full fairness audit), then commit and push.')
@@ -91,7 +91,7 @@ function add() {
 function fresh() {
   const all = scheduled()
   all.forEach((p, i) => {
-    const r = freshness(p.puzzle, all.slice(0, i), trapOf)
+    const r = freshness(p.puzzle, all.slice(0, i), trapOf, goldOf)
     const flags = [...r.filters.filter((f) => f.verdict !== 'fresh').map((f) => `${f.label} ${f.verdict.toLowerCase()}`), ...r.notes]
     console.log(`${p.date}  #${String(p.number).padEnd(3)} ${p.puzzle.prompt.padEnd(22)} ${String(r.fresh)}/5 fresh ${r.ok ? '' : ' ← ' + flags.join('; ')}`)
   })
