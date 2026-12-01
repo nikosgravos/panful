@@ -38,7 +38,10 @@ console.log(`  ${ids.length} items with ${config.minLinks}+ sitelinks`)
 const lab = await labels(ids, progress)
 // names: 'wikipedia' → answers are named by their English Wikipedia article title (the name most
 // players know); the Wikidata label becomes an alias.
-const sourceSpecs = Object.entries(config.sources ?? {})
+// Every list gets its answers' Wikipedia categories (cheap: 50 articles a request) unless the config
+// says `categories: false`; `categoryTags: { santa: /^Santa Claus in film$/ }` turns them into yes/no facts.
+const sourceSpecs = Object.entries({ ...(config.categories === false || Object.values(config.sources ?? {}).some((s) => s.categories) ? {} : { wp: { categories: true } }), ...(config.sources ?? {}) })
+const categorySource = sourceSpecs.find(([, s]) => s.categories)?.[0]
 const needTitles = config.names === 'wikipedia' || sourceSpecs.some(([, s]) => s.infobox || s.pageviews || s.categories || s.wikitable || s.wikipedia)
 const titles = needTitles ? await wikipediaTitles(ids, progress) : new Map()
 if (config.names === 'wikipedia') {
@@ -144,6 +147,9 @@ if (sourceSpecs.length) {
   for (const a of answers) {
     const d = data.get(a.id)
     if (config.combine) a.tags = combineTags(a, d, config.combine, conflicts, ctx)
+    // categoryTags: true when a category matches, false when the answer has categories but none match.
+    const cats = d[categorySource]
+    if (cats) for (const [tag, re] of Object.entries(config.categoryTags ?? {})) a.tags[tag] = cats.some((c) => re.test(c))
   }
   conflicts.sort((x, y) => y.links - x.links)
   mkdirSync(REPORTS, { recursive: true })
@@ -196,9 +202,9 @@ if (config.derive) for (const a of answers) a.tags = config.derive(a.tags, data.
   // pageviews); popWeight (default 1) is its weight in the blend: 3 makes it dominate, e.g. what
   // people look up at Christmas rather than all year.
   const fits = {}
-  const weight = (src) => config.sources[src]?.popWeight ?? 1
+  const weight = (src) => config.sources?.[src]?.popWeight ?? 1
   for (const [src, sig] of Object.entries(signals)) {
-    if (config.sources[src]?.popFit === false) {
+    if (config.sources?.[src]?.popFit === false) {
       fits[src] = (v) => v
       continue
     }

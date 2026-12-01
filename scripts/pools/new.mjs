@@ -294,6 +294,9 @@ ${except.length ? `  except: ${JSON.stringify(except)},
   facts: [
 ${facts.map(({ fact, note }) => `    ${lit(fact)}, // ${note.replace(/\n/g, ' ').slice(0, 140)}`).join('\n')}
   ],
+  // Yes/no facts from the answers' Wikipedia categories (fetched for every list), e.g.
+  // { terrier: /^Terriers$/ }. Pick them from: npm run pool:probe -- --categories --pool ${id}
+  categoryTags: {},
 }
 `
 step('4. Config')
@@ -306,7 +309,7 @@ if (flag('dry')) {
   console.log(`  wrote scripts/pools/sources/${id}.config.mjs and ${id}.overrides.json`)
   if (flag('build')) {
     step('5. Building and checking')
-    for (const [script, args] of [['build.mjs', [id]], ['check.mjs', [id, '--list', '60']]]) {
+    for (const [script, args] of [['build.mjs', [id]], ['check.mjs', [id, '--list', '60']], ['probe.mjs', ['--categories', '--pool', id]]]) {
       const r = spawnSync(process.execPath, [join(HERE, script), ...args], { stdio: 'inherit' })
       if (r.status) process.exit(r.status)
     }

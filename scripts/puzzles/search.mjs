@@ -120,20 +120,28 @@ for (const tag of tags) {
 
 // Depth-first search over sequences, keeping only coin-flip splits.
 const designs = []
-const BRANCH = 12
+let BRANCH = 12
+// Second pass (when the first finds nothing on target): one numeric fact may be used twice, zooming in
+// with the same direction and a tighter cutoff ("Before 2010", then "Before 2000").
+let ZOOM = false
 const FORM = new Set(['letters', 'words'])
 const MAX_TP = Number(opt('max-time-place') ?? 2)
 let visited = 0
 function search(surv, wSurv, seq) {
   if (seq.length === 5) return evaluate(surv, seq)
   const usedTags = new Set(seq.map((s) => s.c.tag))
+  const zoomed = seq.some((s, i) => seq.findIndex((t) => t.c.tag === s.c.tag) !== i)
   const timePlace = seq.filter((s) => s.c.kind === 'time' || s.c.kind === 'place').length
   // At most one name-form cut (letters, words): they can look engineered. Name traits (a real name, Lil) are fine.
   const names = seq.filter((s) => FORM.has(s.c.tag)).length
   const stale = seq.filter((s) => s.c.stale).length
   const options = []
   for (const c of cands) {
-    if (usedTags.has(c.tag)) continue
+    if (usedTags.has(c.tag)) {
+      const prev = seq.find((s) => s.c.tag === c.tag)?.c.test
+      const tighter = prev && prev.op === c.test.op && typeof c.test.value === 'number' && (c.test.op === '<' ? c.test.value < prev.value : c.test.value > prev.value)
+      if (!ZOOM || zoomed || !tighter) continue
+    }
     if ((c.kind === 'time' || c.kind === 'place') && timePlace >= MAX_TP) continue
     if (FORM.has(c.tag) && names >= 1) continue
     // At least three of the five facts must be fresh for this list (rule 10).
@@ -213,8 +221,15 @@ const DIFF_NOTABLE = { easy: 6, medium: 4, hard: 3, expert: 2 }
 
 const start = Date.now()
 const everyone = pool.map((_, i) => i)
+const onTarget = (d) => d.strike >= target.min && d.strike <= target.max && d.atClaim <= target.atClaim && d.notableGold >= DIFF_NOTABLE[level]
 for (let run = 0; run < 4; run++) search(everyone, total, [])
-designs.sort((a, b) => a.score - b.score)
+if (!designs.some(onTarget)) {
+  ZOOM = true
+  BRANCH = 20
+  console.log('Nothing on target in the first pass; searching wider, with one fact allowed to zoom in.')
+  for (let run = 0; run < 3; run++) search(everyone, total, [])
+}
+designs.sort((a, b) => (onTarget(b) - onTarget(a)) || a.score - b.score)
 
 // Print the best designs, skipping near-duplicates (same trap and same first filter).
 const seen = new Set()
@@ -234,7 +249,7 @@ if (!shown.length) {
   console.log('Try another difficulty, drop --gold/--trap, or add facts to the list (npm run pool:facts).')
 }
 shown.forEach((d, n) => {
-  const ok = d.strike >= target.min && d.strike <= target.max && d.atClaim <= target.atClaim && d.notableGold >= DIFF_NOTABLE[level]
+  const ok = onTarget(d)
   console.log(`#${n + 1}  ${ok ? 'on target' : 'close'} · strike gold ${pct(d.strike)} · reach the Jumper ${pct(d.atClaim)} · bigger side stays ${d.bigger}/5 · ${d.gold.length} gold (${d.notableGold} well known)`)
   let surv = pool.map((_, i) => i).sort((a, b) => W[b] - W[a])
   d.seq.forEach((s, k) => {

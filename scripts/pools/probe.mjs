@@ -4,6 +4,7 @@
 //   npm run pool:probe -- https://…/breeds.json --path data --name name
 //   npm run pool:probe -- --wikitable "List of cheeses" --name Name --pool cheese
 //   npm run pool:probe -- --infobox cheese --pool cheese       (infobox fields of the pool's answers)
+//   npm run pool:probe -- --categories --pool xmas-film         (Wikipedia categories worth a yes/no fact)
 //
 // Prints the number of records, every field with how often it's filled and its commonest values,
 // and (with --pool, an already-built list) how many of the list's best-known answers it joins, with
@@ -12,13 +13,32 @@
 import { loadPool } from '../puzzles/common.mjs'
 import { cli } from '../util.mjs'
 import { joinRecords } from './merge.mjs'
-import { loadRecords, parseInfobox, wikitexts } from './sources.mjs'
+import { loadRecords, parseInfobox, wikiCategories, wikitexts } from './sources.mjs'
 import { wikipediaTitles } from './lib.mjs'
 
-const { pos, opt } = cli(['pool', 'name', 'aliases', 'path', 'wikitable', 'infobox', 'wikidata', 'wikipedia', 'top'])
+const { pos, opt, flag } = cli(['pool', 'name', 'aliases', 'path', 'wikitable', 'infobox', 'wikidata', 'wikipedia', 'top'])
 const url = pos[0]
 const pool = opt('pool') ? loadPool(opt('pool')) : undefined
 const topN = Number(opt('top')) || 300
+if (flag('categories')) {
+  if (!pool) throw new Error('--categories needs --pool')
+  const top = pool.answers.filter((a) => /^Q\d+$/.test(a.id)).slice(0, topN)
+  const titles = await wikipediaTitles(top.map((a) => a.id))
+  const cats = await wikiCategories([...titles.values()], (m) => process.stdout.write(`  ${m}   `))
+  process.stdout.write('\n')
+  // Group "1990s Christmas comedy films" / "American Christmas comedy films" as "Christmas comedy films".
+  const DROP = /^(\d{3,4}s?|American|British|Canadian|English-language|French|German|Italian|Spanish|Japanese|Australian|Irish|Indian|Mexican|Swedish|Danish|Norwegian|Finnish|Dutch|Belgian|Russian|Chinese|Korean|Brazilian|Polish|Czech|Austrian|Swiss|Greek|Turkish)\s+/
+  const counts = new Map()
+  for (const a of top) {
+    const keys = new Set((cats.get(titles.get(a.id)) ?? []).map((c) => { let k = c; while (DROP.test(k)) k = k.replace(DROP, ''); return k }))
+    for (const k of keys) counts.set(k, [...(counts.get(k) ?? []), a.name])
+  }
+  console.log(`Categories shared by the ${top.length} best-known answers (grouped across years and countries). A good yes/no fact holds 25–75%:`)
+  for (const [k, names] of [...counts].filter(([, n]) => n.length >= top.length * 0.04 && n.length <= top.length * 0.9).sort((x, y) => y[1].length - x[1].length).slice(0, 60))
+    console.log(`  ${String(Math.round((100 * names.length) / top.length)).padStart(3)}%  ${k.padEnd(50)} ${names.slice(0, 4).join(', ')}`)
+  console.log(`\nAdd one to the config:  categoryTags: { tag: /Christmas comedy films$/ }  (matches the full category names), then npm run pool:build ${pool.id}.`)
+  process.exit(0)
+}
 if (!url && !opt('wikitable') && !opt('infobox')) throw new Error('usage: npm run pool:probe -- <url> | --wikitable "<page>" | --infobox <template> [--pool id --name col --aliases a,b --path data.items]')
 
 let rows

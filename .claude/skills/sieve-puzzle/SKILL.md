@@ -102,10 +102,34 @@ Prompt wording and scope, the ending, filters to use or avoid, difficulty, era o
 
 ## Procedure
 
+### Fast path: a finished pan in about 5 minutes, 10 at most
+
+The user wants pans in minutes. Follow these steps in order and don't add to them:
+
+1. **About 2 min: get a list.**
+   - Reuse a list whose theme matches.
+   - Otherwise run `pool:new <id> "<noun>" -- --build`, once with `--dry` first if the category is unclear. It builds the list, checks it, and prints the Wikipedia categories.
+   - Copy 2–4 everyday categories that hold 25–75% into `categoryTags` and rebuild (seconds).
+2. **About 1 min: search.** Run `puzzle:search <id> <level>` with `--avoid` for specialist facts on easy pans: ratings, runtimes, countries. It widens and zooms by itself when the first pass finds nothing. Take the best on-target design.
+3. **About 1 min: write and try.** Write the draft copy and run `puzzle:try` once; fix only what it flags.
+4. **About 1 min: verify.** Check the trap, the top 3 gold answers and any famous answer on a cutoff, all in one turn of parallel searches. Fix errors in the overrides and rebuild.
+5. **About 1 min: queue and check.** Run `puzzle:add`. Run `check-puzzles`, `npm test`, `lint` and `build`, from PowerShell (vitest fails in Git Bash). Then give a short design card.
+
+**Don'ts:**
+- Don't build new tooling or wire extra datasets during a pan. Note the gap on the design card and offer it as follow-up work.
+- Don't fetch monthly pageviews (rate-limited to about 10 a minute). Use `pageviews: 'recent'`.
+- Don't hand-tune familiarity beyond a few `popScale`s.
+- Never write regexes or escapes through shell heredocs: they lose their backslashes. Use Edit.
+
+**If two searches find nothing on target,** stop and give the user the closest design with its numbers, or a nearby difficulty or prompt. Don't iterate for long.
+
+Everything below is the full procedure, for new kinds of themes and for revisions.
+
 | Step | Tool | Time |
 |---|---|---|
 | Existing lists and schedule | `ls src/content/pools` · `npm run puzzle:list` · `npm run puzzle:fresh` | instant |
 | New list | `npm run pool:new <id> "<theme>" -- --dry`, then with `--drop Q…` and without `--dry` (`--build` builds and checks) | ~1 min |
+| Category facts | `npm run pool:probe -- --categories --pool <id>` → `categoryTags` in the config | ~5 s |
 | Find datasets | web search (several queries in one turn), then `npm run pool:probe -- <url> --pool <id> --name <col>` · `-- --infobox <template> --pool <id>` · `-- --wikitable "<page>" --name <col> --pool <id>` | ~5 s each |
 | Rebuild after edits | `npm run pool:build <id>` | s cached |
 | Read the data | `npm run pool:check <id> -- --list 300` (incl. facts the sources disagree on) | 1 s + a read |
