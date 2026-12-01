@@ -8,7 +8,7 @@ export interface SavedResult {
   tier: Tier
 }
 
-const KEY = 'sieve:results'
+const KEY = 'panful:results'
 
 /**
  * Results used to be keyed by date ("pan-2026-11-29"), so moving puzzles moved scores between
@@ -52,7 +52,18 @@ export function migrateResults(all: Record<string, SavedResult>): { results: Rec
   return { results, changed }
 }
 
+/** Scores saved before the game became Panful (under sieve:…) were reset; clear the leftovers. */
+function dropOldKeys(): void {
+  try {
+    localStorage.removeItem('sieve:results')
+    localStorage.removeItem('sieve:days')
+  } catch {
+    // Storage unavailable: nothing to clear.
+  }
+}
+
 export function loadResults(): Record<string, SavedResult> {
+  dropOldKeys()
   try {
     const { results, changed } = migrateResults(JSON.parse(localStorage.getItem(KEY) ?? '{}') as Record<string, SavedResult>)
     if (changed) localStorage.setItem(KEY, JSON.stringify(results))
@@ -75,7 +86,7 @@ export function saveResult(puzzleId: string, result: SavedResult): void {
 
 // The daily streak: the pan dates on which the player finished that day's pan (replays from the
 // archive don't count).
-const DAYS_KEY = 'sieve:days'
+const DAYS_KEY = 'panful:days'
 
 export function loadDays(): string[] {
   try {

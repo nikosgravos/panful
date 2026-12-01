@@ -6,10 +6,10 @@ A daily trivia pan. Type one answer to a prompt ("Name an animated film"), then 
 - **Pay clock:** full pay within 20 s, half after. It never ends the pan; the Claim Jumper has no clock.
 - **Answers:** no list is shown; typos are autocorrected, and typing a side ("animated") gets a reminder.
 
-Client-only on GitHub Pages: `https://nikosgravos.github.io/sieve/`. Node 22+; pool building needs internet (Wikidata, QRank, the configs' datasets).
+Client-only on GitHub Pages: `https://nikosgravos.github.io/panful/`. Node 22+; pool building needs internet (Wikidata, QRank, the configs' datasets).
 
 ```
-npm install && npm run dev     # http://localhost:5173/sieve/
+npm install && npm run dev     # http://localhost:5173/panful/
 ```
 
 ## Layout

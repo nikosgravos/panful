@@ -4,7 +4,7 @@ Stack, costs and a step-by-step migration. Prices checked November 2026; confirm
 
 ## Today, and why it can't scale
 
-Puzzles and answer lists ship as static files on GitHub Pages; the browser unlocks pans at New York midnight and checks every filter itself; scores live in localStorage (`sieve:results` by puzzle id, `sieve:days`); "most picked" is modelled from familiarity.
+Puzzles and answer lists ship as static files on GitHub Pages; the browser unlocks pans at New York midnight and checks every filter itself; scores live in localStorage (`panful:results` by puzzle id, `panful:days`); "most picked" is modelled from familiarity.
 
 1. **Spoilers:** future puzzles and every answer's tags are in the public bundle.
 2. **Scheduling is a deploy.**
