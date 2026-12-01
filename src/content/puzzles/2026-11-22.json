@@ -1,81 +1,79 @@
 {
-  "id": "scientist-women",
-  "prompt": "Name a scientist",
-  "poolId": "scientist",
-  "difficulty": "hard",
-  "vein": "European women scientists who died before 1950",
+  "id": "video-games-easy",
+  "prompt": "Name a video game",
+  "poolId": "game",
+  "difficulty": "easy",
+  "vein": "Short-titled games from 1995 on, made outside Japan",
   "filters": [
     {
-      "label": "Born",
+      "label": "Era",
       "sides": {
-        "pass": "Born after 1700",
-        "fail": "Born in 1700 or earlier"
+        "pass": "Came out in 1990 or later",
+        "fail": "Came out before 1990"
       },
-      "text": "…was born after 1700",
+      "text": "…came out in 1990 or later",
       "test": {
-        "tag": "birthYear",
-        "op": ">",
-        "value": 1700
+        "tag": "year",
+        "op": ">=",
+        "value": 1990
       },
-      "receipt": "{answer} was born in {birthYear}."
+      "receipt": "{answer} came out in {year}."
     },
     {
-      "label": "Nobel",
+      "label": "Maker",
       "sides": {
-        "pass": "No science Nobel Prize",
-        "fail": "Won a science Nobel Prize"
+        "pass": "Not made or published by Nintendo",
+        "fail": "Made or published by Nintendo"
       },
-      "text": "…never won a Nobel Prize in Physics, Chemistry or Medicine",
+      "text": "…isn't a Nintendo game",
       "test": {
-        "tag": "nobel",
+        "tag": "nintendo",
         "op": "==",
         "value": false
       },
-      "receipt": "{answer} won a Nobel Prize."
+      "receipt": "{answer} is a Nintendo game."
     },
     {
-      "label": "Woman",
+      "label": "Title",
       "sides": {
-        "pass": "A woman",
-        "fail": "Not a woman"
+        "pass": "Title of one or two words",
+        "fail": "Three words or more"
       },
-      "text": "…is a woman",
+      "text": "…has a title of one or two words",
       "test": {
-        "tag": "female",
-        "op": "==",
-        "value": true
+        "tag": "words",
+        "op": "<=",
+        "value": 2
       },
-      "receipt": "{answer} isn't a woman."
+      "receipt": "“{answer}” is {words} words long. (A part in brackets doesn't count.)"
     },
     {
-      "label": "Birthplace",
+      "label": "Origin",
       "sides": {
-        "pass": "Born in Europe",
-        "fail": "Born outside Europe"
+        "pass": "Not made in Japan",
+        "fail": "Made in Japan"
       },
-      "text": "…was born in Europe",
+      "text": "…wasn't made in Japan",
       "test": {
-        "tag": "continents",
-        "op": "includes",
-        "value": "europe"
+        "tag": "countries",
+        "op": "excludes",
+        "value": "jp"
       },
-      "receipt": "{answer} wasn't born in Europe."
+      "receipt": "{answer} was made in Japan."
     },
     {
-      "label": "Died",
+      "label": "Release",
       "sides": {
-        "pass": "Died before 1950",
-        "fail": "Died in 1950 or later, or still alive"
+        "pass": "Came out in 1995 or later",
+        "fail": "Came out from 1990 to 1994"
       },
-      "text": "…died before 1950",
+      "text": "…came out in 1995 or later",
       "test": {
-        "tag": "deathYear",
-        "op": "<",
-        "value": 1950
+        "tag": "year",
+        "op": ">=",
+        "value": 1995
       },
-      "ifMissing": "fails",
-      "receipt": "{answer} died in {deathYear}.",
-      "missingReceipt": "{answer} is still alive (or their death year is unknown)."
+      "receipt": "{answer} came out in {year}."
     }
   ]
 }

@@ -29,15 +29,8 @@ describe.each(POOL_IDS)('pool %s', (poolId) => {
 // where key decoys fall, keyed by the puzzle's permanent id (so moving a puzzle to another day
 // doesn't break it). A pool rebuild that changes these fails here.
 const PINS: Record<string, { trap: string; gold: string[]; out: Record<number, string[]> }> = {
-  'film-classics': { trap: 'Casablanca', gold: ['Chinatown', 'Rebecca', 'Cleopatra', 'Gigi'], out: { 1: ['The Lion King'], 2: ['Parasite'], 3: ['Interstellar'], 4: ['Psycho', 'Vertigo'], 5: ['Lawrence of Arabia', 'The Sound of Music'] } },
-  'city-high-altitude': { trap: 'Denver', gold: ['Salt Lake City', 'Calgary', 'Albuquerque', 'Guadalajara'], out: { 1: ['Sydney'], 2: ['London', 'Paris'], 3: ['New York City', 'Los Angeles'], 5: ['San Francisco'] } },
-  'painter-french': { trap: 'Georges Seurat', gold: ['Théodore Géricault', 'Jean-Antoine Watteau', 'Gustave Caillebotte', 'Frédéric Bazille'], out: { 1: ['Frida Kahlo'], 2: ['Pablo Picasso'], 3: ['Leonardo da Vinci'], 4: ['Raphael'], 5: ['Vincent van Gogh', 'Johannes Vermeer'] } },
-  'tv-short-runs': { trap: 'Firefly', gold: ['Deadwood', 'Carnivàle', 'Roswell'], out: { 1: ['The Simpsons'], 2: ['Doctor Who'], 3: ['Game of Thrones', 'Breaking Bad'], 4: ['Friends', 'The Sopranos'], 5: ['Twin Peaks'] } },
   'video-games-easy': { trap: 'Minecraft', gold: ['Roblox', 'Wordle', 'Fortnite', 'Among Us', 'Undertale'], out: { 1: ['Tetris', 'Pac-Man'], 2: ['The Legend of Zelda: Ocarina of Time'], 3: ['Grand Theft Auto V'], 4: ['Elden Ring'], 5: ['Doom'] } },
   'songs-solo-hits': { trap: 'Billie Jean', gold: ['Thriller', 'Beat It', 'Hallelujah', 'Hello', 'Bad Romance'], out: { 1: ['Gangnam Style', 'Despacito'], 2: ['Bohemian Rhapsody', 'Hotel California'], 3: ['Smells Like Teen Spirit'], 4: ['All I Want for Christmas Is You'], 5: ['Abracadabra'] } },
-  'songs-women': { trap: 'I Will Always Love You', gold: ['Jolene', 'Total Eclipse of the Heart', 'Hello', 'Bad Romance', 'Toxic'], out: { 1: ['Last Christmas'], 2: ['Hey Jude'], 3: ['Bohemian Rhapsody'], 4: ['Billie Jean', 'Thriller'], 5: ['Abracadabra'] } },
-  'songs-90s-bands': { trap: 'Zombie', gold: ['Creep', 'Wonderwall', 'Numb', 'Iris', 'Yellow'], out: { 1: ['Gangnam Style'], 2: ['Billie Jean'], 3: ['Bohemian Rhapsody', 'Hotel California'], 4: ['Smells Like Teen Spirit'], 5: ['Golden'] } },
-  'rappers-new-school': { trap: 'Travis Scott', gold: ['Lil Uzi Vert', 'Tyler, the Creator', 'Lil Nas X', 'Playboi Carti'], out: { 1: ['Wu-Tang Clan'], 2: ['Tupac Shakur'], 3: ['Nicki Minaj', 'Drake', 'Bad Bunny'], 4: ['Eminem', 'Kanye West'], 5: ['Cardi B'] } },
   'dogs-big-mainland-europe': { trap: 'German Shepherd', gold: ['Rottweiler', 'Dobermann', 'Great Dane', 'Dalmatian'], out: { 1: ['Australian Shepherd'], 2: ['Chihuahua', 'Siberian Husky'], 3: ['Labrador Retriever', 'Golden Retriever'], 4: ['Poodle', 'Boxer'], 5: ['Dachshund', 'French Bulldog'] } },
 }
 

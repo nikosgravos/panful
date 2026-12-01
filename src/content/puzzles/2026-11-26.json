@@ -1,79 +1,79 @@
 {
-  "id": "songs-women",
-  "prompt": "Name a song",
-  "poolId": "song",
-  "difficulty": "easy",
-  "vein": "Solo hits sung only by women, 1970 to 2019",
+  "id": "sport-medium",
+  "prompt": "Name a sport",
+  "poolId": "sport",
+  "difficulty": "medium",
+  "vein": "One-word individual Winter Olympic sports",
   "filters": [
     {
-      "label": "Season",
+      "label": "Name",
       "sides": {
-        "pass": "Not a Christmas song",
-        "fail": "A Christmas song"
+        "pass": "A one-word name",
+        "fail": "Two words or more"
       },
-      "text": "…isn't a Christmas song",
+      "text": "…has a one-word name",
       "test": {
-        "tag": "christmas",
+        "tag": "words",
         "op": "==",
-        "value": false
+        "value": 1
       },
-      "receipt": "{answer} is a Christmas song."
+      "receipt": "{answer} has a name of more than one word."
     },
     {
-      "label": "Era",
+      "label": "Olympics",
       "sides": {
-        "pass": "Came out in 1970 or later",
-        "fail": "Came out before 1970"
+        "pass": "Olympic medals awarded",
+        "fail": "Off the Olympic programme"
       },
-      "text": "…came out in 1970 or later",
+      "text": "…is on the Olympic programme",
       "test": {
-        "tag": "year",
-        "op": ">=",
-        "value": 1970
-      },
-      "receipt": "{answer} came out in {year}."
-    },
-    {
-      "label": "Artist",
-      "sides": {
-        "pass": "By a solo artist",
-        "fail": "By a band or group"
-      },
-      "text": "…is by a solo artist",
-      "test": {
-        "tag": "band",
-        "op": "==",
-        "value": false
-      },
-      "receipt": "{answer} is by a band or group. (Duets count as solo.)"
-    },
-    {
-      "label": "Voice",
-      "sides": {
-        "pass": "Sung only by women",
-        "fail": "A man sings on it"
-      },
-      "text": "…is sung only by women",
-      "test": {
-        "tag": "female",
+        "tag": "olympicMedals",
         "op": "==",
         "value": true
       },
-      "receipt": "A man sings on {answer}."
+      "receipt": "{answer} isn't on the Olympic programme."
     },
     {
-      "label": "Recent",
+      "label": "Ball",
       "sides": {
-        "pass": "Came out before 2020",
-        "fail": "Came out in 2020 or later"
+        "pass": "A ball-free sport",
+        "fail": "A ball sport"
       },
-      "text": "…came out before 2020",
+      "text": "…is a sport played without any ball",
       "test": {
-        "tag": "year",
-        "op": "<",
-        "value": 2020
+        "tag": "ball",
+        "op": "==",
+        "value": false
       },
-      "receipt": "{answer} came out in {year}."
+      "receipt": "{answer} is played with a ball."
+    },
+    {
+      "label": "Season",
+      "sides": {
+        "pass": "A winter sport",
+        "fail": "A summer sport"
+      },
+      "text": "…is a winter sport",
+      "test": {
+        "tag": "winter",
+        "op": "==",
+        "value": true
+      },
+      "receipt": "{answer} is a summer sport."
+    },
+    {
+      "label": "Team",
+      "sides": {
+        "pass": "Competed individually",
+        "fail": "A team sport"
+      },
+      "text": "…is competed individually",
+      "test": {
+        "tag": "team",
+        "op": "==",
+        "value": false
+      },
+      "receipt": "{answer} is a team sport."
     }
   ]
 }

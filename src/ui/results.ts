@@ -12,23 +12,13 @@ const KEY = 'panful:results'
 
 /**
  * Results used to be keyed by date ("pan-2026-11-29"), so moving puzzles moved scores between
- * them. Each old date key goes to the puzzle that had that date when it was last used: the
- * schedule from before the move to permanent ids (2026-11-22 to 11-29), plus the dates only an
- * earlier or a later schedule used.
+ * them. Each old date key goes to the puzzle that had that date when it was last used. Keys for
+ * puzzles that have since been removed are dropped.
  */
 const LEGACY: Record<string, string> = {
-  'pan-2026-11-20': 'film-classics',
-  'pan-2026-11-21': 'city-high-altitude',
-  'pan-2026-11-22': 'film-classics',
-  'pan-2026-11-23': 'city-high-altitude',
-  'pan-2026-11-24': 'painter-french',
-  'pan-2026-11-25': 'tv-short-runs',
-  'pan-2026-11-26': 'scientist-women',
-  'pan-2026-11-27': 'war-19th-century',
   'pan-2026-11-28': 'video-games-easy',
   'pan-2026-11-29': 'songs-solo-hits',
   'pan-2026-11-30': 'video-games-easy',
-  'pan-2026-12-01': 'war-19th-century',
 }
 
 /**

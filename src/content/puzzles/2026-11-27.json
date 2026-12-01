@@ -1,79 +1,79 @@
 {
-  "id": "songs-90s-bands",
-  "prompt": "Name a song",
-  "poolId": "song",
+  "id": "cheese-medium",
+  "prompt": "Name a cheese",
+  "poolId": "cheese",
   "difficulty": "medium",
-  "vein": "One-word band songs from 1990 to 2014",
+  "vein": "Whey cheeses",
   "filters": [
     {
-      "label": "Language",
+      "label": "Name",
       "sides": {
-        "pass": "Sung in English",
-        "fail": "Not sung in English"
+        "pass": "Named for a trait, person or brand",
+        "fail": "Named after a place"
       },
-      "text": "…is sung in English",
+      "text": "…isn't named after a town, region or country",
       "test": {
-        "tag": "english",
+        "tag": "namedForPlace",
+        "op": "==",
+        "value": false
+      },
+      "receipt": "{answer} is named after a place."
+    },
+    {
+      "label": "Ageing",
+      "sides": {
+        "pass": "Fresh, sold unripened",
+        "fail": "Aged, ripened or processed"
+      },
+      "text": "…is a fresh cheese, sold unripened",
+      "test": {
+        "tag": "fresh",
         "op": "==",
         "value": true
       },
-      "receipt": "{answer} isn't sung in English."
+      "receipt": "{answer} is aged, ripened or processed, not sold fresh."
     },
     {
-      "label": "Artist",
+      "label": "Milks",
       "sides": {
-        "pass": "By a band or group",
-        "fail": "By a solo artist"
+        "pass": "Two or more kinds of milk",
+        "fail": "One kind of milk"
       },
-      "text": "…is by a band or group",
+      "text": "…can be made from more than one animal's milk",
       "test": {
-        "tag": "band",
-        "op": "==",
-        "value": true
-      },
-      "receipt": "{answer} is by a solo artist. (Duos count; the original recording decides.)"
-    },
-    {
-      "label": "Since",
-      "sides": {
-        "pass": "Came out in 1990 or later",
-        "fail": "Came out before 1990"
-      },
-      "text": "…came out in 1990 or later",
-      "test": {
-        "tag": "year",
+        "tag": "milkCount",
         "op": ">=",
-        "value": 1990
+        "value": 2
       },
-      "receipt": "{answer} came out in {year}."
+      "receipt": "{answer} is made from one kind of milk only."
     },
     {
-      "label": "Title",
+      "label": "Animal",
       "sides": {
-        "pass": "One-word title",
-        "fail": "Title of two or more words"
+        "pass": "Can use sheep or goat milk",
+        "fail": "Cow or buffalo milk only"
       },
-      "text": "…has a one-word title",
+      "text": "…can use sheep or goat milk",
       "test": {
-        "tag": "words",
+        "tag": "sheepGoat",
         "op": "==",
-        "value": 1
+        "value": true
       },
-      "receipt": "“{answer}” is {words} words long. (A part in brackets doesn't count.)"
+      "receipt": "{answer} is made from cow or buffalo milk only."
     },
     {
-      "label": "Before",
+      "label": "Made from",
       "sides": {
-        "pass": "Came out before 2015",
-        "fail": "Came out in 2015 or later"
+        "pass": "Whey left from cheesemaking",
+        "fail": "Milk curds"
       },
-      "text": "…came out before 2015",
+      "text": "…is made from whey",
       "test": {
-        "tag": "year",
-        "op": "<",
-        "value": 2015
+        "tag": "whey",
+        "op": "==",
+        "value": true
       },
-      "receipt": "{answer} came out in {year}."
+      "receipt": "{answer} is made from milk curds, not leftover whey."
     }
   ]
 }

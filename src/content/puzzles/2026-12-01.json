@@ -1,10 +1,24 @@
 {
-  "id": "sport-medium",
-  "prompt": "Name a sport",
-  "poolId": "sport",
+  "id": "cocktail-medium",
+  "prompt": "Name a cocktail",
+  "poolId": "cocktail",
   "difficulty": "medium",
-  "vein": "One-word individual Winter Olympic sports",
+  "vein": "One-word vodka cocktails dropped from the IBA list",
   "filters": [
+    {
+      "label": "Spirit",
+      "sides": {
+        "pass": "A clear spirit",
+        "fail": "Dark spirit, wine or liqueur"
+      },
+      "text": "…is made with a clear spirit (vodka, gin, white rum, tequila)",
+      "test": {
+        "tag": "clearSpirit",
+        "op": "==",
+        "value": true
+      },
+      "receipt": "{answer} is made with a dark spirit, wine or liqueur, with no clear spirit."
+    },
     {
       "label": "Name",
       "sides": {
@@ -20,60 +34,46 @@
       "receipt": "{answer} has a name of more than one word."
     },
     {
-      "label": "Olympics",
+      "label": "Gin",
       "sides": {
-        "pass": "Olympic medals awarded",
-        "fail": "Off the Olympic programme"
+        "pass": "Gin-free",
+        "fail": "Made with gin"
       },
-      "text": "…is on the Olympic programme",
+      "text": "…has no gin in it",
       "test": {
-        "tag": "olympicMedals",
-        "op": "==",
-        "value": true
-      },
-      "receipt": "{answer} isn't on the Olympic programme."
-    },
-    {
-      "label": "Ball",
-      "sides": {
-        "pass": "A ball-free sport",
-        "fail": "A ball sport"
-      },
-      "text": "…is a sport played without any ball",
-      "test": {
-        "tag": "ball",
+        "tag": "gin",
         "op": "==",
         "value": false
       },
-      "receipt": "{answer} is played with a ball."
+      "receipt": "{answer} is made with gin."
     },
     {
-      "label": "Season",
+      "label": "Rum",
       "sides": {
-        "pass": "A winter sport",
-        "fail": "A summer sport"
+        "pass": "Rum-free",
+        "fail": "Made with rum"
       },
-      "text": "…is a winter sport",
+      "text": "…has no rum in it",
       "test": {
-        "tag": "winter",
-        "op": "==",
-        "value": true
-      },
-      "receipt": "{answer} is a summer sport."
-    },
-    {
-      "label": "Team",
-      "sides": {
-        "pass": "Competed individually",
-        "fail": "A team sport"
-      },
-      "text": "…is competed individually",
-      "test": {
-        "tag": "team",
+        "tag": "rum",
         "op": "==",
         "value": false
       },
-      "receipt": "{answer} is a team sport."
+      "receipt": "{answer} is made with rum."
+    },
+    {
+      "label": "IBA list",
+      "sides": {
+        "pass": "Off today's IBA list",
+        "fail": "On today's IBA list"
+      },
+      "text": "…isn't on the International Bartenders Association's current official list",
+      "test": {
+        "tag": "ibaOfficial",
+        "op": "==",
+        "value": false
+      },
+      "receipt": "{answer} is on the IBA's current official list."
     }
   ]
 }

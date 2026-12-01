@@ -13,32 +13,33 @@ describe('saved results', () => {
   it('moves scores saved under old date keys to the puzzle that had that date', () => {
     const { results, changed } = migrateResults({
       'pan-2026-11-29': { gold: 2500, tier: 'golden' }, // the solo-hits song pan, before puzzles moved
-      'pan-2026-11-22': { gold: 900, tier: 'copper' }, // the film pan
-      'songs-women': { gold: 1700, tier: 'silver' }, // already a permanent id
+      'pan-2026-11-28': { gold: 900, tier: 'copper' }, // the video game pan
+      'pan-2026-11-22': { gold: 700, tier: 'copper' }, // a pan that has since been removed
+      'dogs-big-mainland-europe': { gold: 1700, tier: 'silver' }, // already a permanent id
     })
     expect(changed).toBe(true)
     expect(results).toEqual({
       'songs-solo-hits': { gold: 2500, tier: 'diamond' },
-      'film-classics': { gold: 900, tier: 'bronze' },
-      'songs-women': { gold: 1700, tier: 'silver' },
+      'video-games-easy': { gold: 900, tier: 'bronze' },
+      'dogs-big-mainland-europe': { gold: 1700, tier: 'silver' },
     })
     expect(migrateResults(results).changed).toBe(false)
   })
 
   it('keeps the best score when two old keys meet the same puzzle', () => {
-    const { results } = migrateResults({ 'pan-2026-11-20': { gold: 400, tier: 'fool' }, 'pan-2026-11-22': { gold: 1800, tier: 'silver' } })
-    expect(results['film-classics']).toEqual({ gold: 1800, tier: 'golden' })
+    const { results } = migrateResults({ 'pan-2026-11-28': { gold: 400, tier: 'fool' }, 'pan-2026-11-30': { gold: 1800, tier: 'silver' } })
+    expect(results['video-games-easy']).toEqual({ gold: 1800, tier: 'golden' })
   })
 
   it('re-ranks results saved under older tiers by the current ones', () => {
     const { results, changed } = migrateResults({
       'songs-solo-hits': { gold: 2500, tier: 'golden' }, // a perfect pan, from before Diamond
-      'film-classics': { gold: 2300, tier: 'golden' }, // now Platinum
-      'tv-short-runs': { gold: 900, tier: 'copper' }, // now Bronze
-      'songs-women': { gold: 1500, tier: 'silver' }, // still Silver
+      'video-games-easy': { gold: 2300, tier: 'golden' }, // now Platinum
+      'sport-medium': { gold: 900, tier: 'copper' }, // now Bronze
+      'cheese-medium': { gold: 1500, tier: 'silver' }, // still Silver
     })
     expect(changed).toBe(true)
-    expect(Object.fromEntries(Object.entries(results).map(([id, r]) => [id, r.tier]))).toEqual({ 'songs-solo-hits': 'diamond', 'film-classics': 'platinum', 'tv-short-runs': 'bronze', 'songs-women': 'silver' })
+    expect(Object.fromEntries(Object.entries(results).map(([id, r]) => [id, r.tier]))).toEqual({ 'songs-solo-hits': 'diamond', 'video-games-easy': 'platinum', 'sport-medium': 'bronze', 'cheese-medium': 'silver' })
     expect(migrateResults(results).changed).toBe(false)
   })
 

@@ -1,79 +1,83 @@
 {
-  "id": "video-games-easy",
-  "prompt": "Name a video game",
-  "poolId": "game",
+  "id": "dogs-big-mainland-europe",
+  "prompt": "Name a dog breed",
+  "poolId": "dog",
   "difficulty": "easy",
-  "vein": "Short-titled games from 1995 on, made outside Japan",
+  "vein": "Big breeds from mainland Europe",
   "filters": [
     {
-      "label": "Era",
+      "label": "Not US",
       "sides": {
-        "pass": "Came out in 1990 or later",
-        "fail": "Came out before 1990"
+        "pass": "Not from the US",
+        "fail": "From the US"
       },
-      "text": "…came out in 1990 or later",
-      "test": {
-        "tag": "year",
-        "op": ">=",
-        "value": 1990
-      },
-      "receipt": "{answer} came out in {year}."
-    },
-    {
-      "label": "Maker",
-      "sides": {
-        "pass": "Not made or published by Nintendo",
-        "fail": "Made or published by Nintendo"
-      },
-      "text": "…isn't a Nintendo game",
-      "test": {
-        "tag": "nintendo",
-        "op": "==",
-        "value": false
-      },
-      "receipt": "{answer} is a Nintendo game."
-    },
-    {
-      "label": "Title",
-      "sides": {
-        "pass": "Title of one or two words",
-        "fail": "Three words or more"
-      },
-      "text": "…has a title of one or two words",
-      "test": {
-        "tag": "words",
-        "op": "<=",
-        "value": 2
-      },
-      "receipt": "“{answer}” is {words} words long. (A part in brackets doesn't count.)"
-    },
-    {
-      "label": "Origin",
-      "sides": {
-        "pass": "Not made in Japan",
-        "fail": "Made in Japan"
-      },
-      "text": "…wasn't made in Japan",
+      "text": "…isn't from the US",
       "test": {
         "tag": "countries",
         "op": "excludes",
-        "value": "jp"
+        "value": "us"
       },
-      "receipt": "{answer} was made in Japan."
+      "receipt": "{answer} comes from the US.",
+      "missingReceipt": "Where {answer} comes from isn't on record, so it can't pass."
     },
     {
-      "label": "Release",
+      "label": "Europe",
       "sides": {
-        "pass": "Came out in 1995 or later",
-        "fail": "Came out from 1990 to 1994"
+        "pass": "From Europe",
+        "fail": "From elsewhere"
       },
-      "text": "…came out in 1995 or later",
+      "text": "…comes from Europe",
       "test": {
-        "tag": "year",
-        "op": ">=",
-        "value": 1995
+        "tag": "continents",
+        "op": "includes",
+        "value": "europe"
       },
-      "receipt": "{answer} came out in {year}."
+      "receipt": "{answer} doesn't come from Europe. (Siberian breeds count as Asian.)",
+      "missingReceipt": "Where {answer} comes from isn't on record, so it can't pass."
+    },
+    {
+      "label": "Not UK",
+      "sides": {
+        "pass": "Not from the UK",
+        "fail": "From the UK"
+      },
+      "text": "…isn't from the UK",
+      "test": {
+        "tag": "countries",
+        "op": "excludes",
+        "value": "gb"
+      },
+      "receipt": "{answer} comes from the UK.",
+      "missingReceipt": "Where {answer} comes from isn't on record, so it can't pass."
+    },
+    {
+      "label": "Name",
+      "sides": {
+        "pass": "Name of 8+ letters",
+        "fail": "Name of 7 letters or fewer"
+      },
+      "text": "…has a name of 8 letters or more",
+      "test": {
+        "tag": "letters",
+        "op": ">=",
+        "value": 8
+      },
+      "receipt": "“{answer}” has {letters} letters."
+    },
+    {
+      "label": "Size",
+      "sides": {
+        "pass": "Over 45 cm tall",
+        "fail": "45 cm or shorter"
+      },
+      "text": "…stands over 45 cm at the shoulder",
+      "test": {
+        "tag": "heightCm",
+        "op": ">",
+        "value": 45
+      },
+      "receipt": "{answer} stands {heightCm} cm at most.",
+      "missingReceipt": "{answer}'s height isn't on record, so it can't pass."
     }
   ]
 }
