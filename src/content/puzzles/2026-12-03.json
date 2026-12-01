@@ -1,0 +1,85 @@
+{
+  "id": "greek-food-medium",
+  "prompt": "Name a Greek food",
+  "poolId": "greek-dish",
+  "difficulty": "medium",
+  "vein": "Long-named vegetarian savoury bakes",
+  "filters": [
+    {
+      "label": "Name",
+      "sides": {
+        "pass": "Name of 8 letters or more",
+        "fail": "Name of 7 letters or fewer"
+      },
+      "text": "…has a name of 8 letters or more (spaces don't count)",
+      "test": {
+        "tag": "letters",
+        "op": ">=",
+        "value": 8
+      },
+      "receipt": "{answer} has only {letters} letters."
+    },
+    {
+      "label": "Meat",
+      "sides": {
+        "pass": "Vegetarian",
+        "fail": "Has meat or fish"
+      },
+      "text": "…is vegetarian in its classic recipe",
+      "test": {
+        "tag": "meat",
+        "op": "==",
+        "value": false
+      },
+      "receipt": "{answer} has meat or fish in its classic recipe.",
+      "ifMissing": "fails",
+      "missingReceipt": "{answer} is made both with and without meat, so it can't be counted as vegetarian."
+    },
+    {
+      "label": "Kitchen",
+      "sides": {
+        "pass": "Cooked",
+        "fail": "Raw or cured"
+      },
+      "text": "…is cooked (baked, fried, grilled or stewed), not a salad, dip, cheese or cured food",
+      "test": {
+        "tag": "cooked",
+        "op": "==",
+        "value": true
+      },
+      "receipt": "{answer} is served raw or cured, not cooked.",
+      "ifMissing": "fails",
+      "missingReceipt": "{answer} is made more than one way (cooked or not), so it can't be counted as cooked."
+    },
+    {
+      "label": "Taste",
+      "sides": {
+        "pass": "Savoury",
+        "fail": "Sweet"
+      },
+      "text": "…is savoury",
+      "test": {
+        "tag": "sweet",
+        "op": "==",
+        "value": false
+      },
+      "receipt": "{answer} is a sweet."
+    },
+    {
+      "label": "Oven",
+      "sides": {
+        "pass": "Baked in the oven",
+        "fail": "Cooked on the stove"
+      },
+      "text": "…is baked in the oven",
+      "test": {
+        "tag": "oven",
+        "op": "==",
+        "value": true
+      },
+      "receipt": "{answer} is cooked on the stove, not baked.",
+      "ifMissing": "fails",
+      "missingReceipt": "{answer} is made more than one way, so it can't be counted as baked."
+    }
+  ]
+}
