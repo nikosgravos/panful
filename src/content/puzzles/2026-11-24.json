@@ -1,0 +1,79 @@
+{
+  "id": "country-easy",
+  "prompt": "Name a country",
+  "poolId": "country",
+  "difficulty": "easy",
+  "vein": "Big European countries that drive on the right",
+  "filters": [
+    {
+      "label": "Population",
+      "sides": {
+        "pass": "20 million people or more",
+        "fail": "Under 20 million people"
+      },
+      "text": "…has 20 million people or more",
+      "test": {
+        "tag": "population",
+        "op": ">=",
+        "value": 20000000
+      },
+      "receipt": "{answer} has {population} people."
+    },
+    {
+      "label": "Bigger still",
+      "sides": {
+        "pass": "45 million people or more",
+        "fail": "20 to 45 million people"
+      },
+      "text": "…has 45 million people or more",
+      "test": {
+        "tag": "population",
+        "op": ">=",
+        "value": 45000000
+      },
+      "receipt": "{answer} has {population} people."
+    },
+    {
+      "label": "Area",
+      "sides": {
+        "pass": "Under 1 million km²",
+        "fail": "1 million km² or more"
+      },
+      "text": "…covers under 1 million km²",
+      "test": {
+        "tag": "areaKm2",
+        "op": "<",
+        "value": 1000000
+      },
+      "receipt": "{answer} covers {areaKm2} km²."
+    },
+    {
+      "label": "Traffic",
+      "sides": {
+        "pass": "Drives on the right",
+        "fail": "Drives on the left"
+      },
+      "text": "…drives on the right",
+      "test": {
+        "tag": "drivesLeft",
+        "op": "==",
+        "value": false
+      },
+      "receipt": "{answer} drives on the left."
+    },
+    {
+      "label": "Continent",
+      "sides": {
+        "pass": "In Europe",
+        "fail": "In Asia or Africa"
+      },
+      "text": "…is in Europe (Turkey and Russia count)",
+      "test": {
+        "tag": "continents",
+        "op": "includes",
+        "value": "europe"
+      },
+      "receipt": "{answer} isn't in Europe."
+    }
+  ]
+}

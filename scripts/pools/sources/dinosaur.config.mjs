@@ -8,6 +8,12 @@ import { qid, sparql } from '../lib.mjs'
 const CRETACEOUS = /^(Maastrichtian|Campanian|Santonian|Coniacian|Turonian|Cenomanian|Albian|Aptian|Barremian|Hauterivian|Valanginian|Berriasian) dinosaurs$|Cretaceous/
 const JURASSIC = /^(Tithonian|Kimmeridgian|Oxfordian|Callovian|Bathonian|Bajocian|Aalenian|Toarcian|Pliensbachian|Sinemurian|Hettangian) dinosaurs$|Jurassic/
 const TRIASSIC = /^(Rhaetian|Norian|Carnian|Ladinian|Anisian) dinosaurs$|Triassic/
+/** Each geological stage's midpoint, in millions of years ago (rounded, after the ICS chart). */
+const STAGE_MA = {
+  Maastrichtian: 69, Campanian: 77, Santonian: 85, Coniacian: 88, Turonian: 92, Cenomanian: 97, Albian: 107, Aptian: 119, Barremian: 126, Hauterivian: 130, Valanginian: 136, Berriasian: 142,
+  Tithonian: 148, Kimmeridgian: 153, Oxfordian: 159, Callovian: 164, Bathonian: 167, Bajocian: 169, Aalenian: 172, Toarcian: 179, Pliensbachian: 187, Sinemurian: 195, Hettangian: 200,
+  Rhaetian: 205, Norian: 217, Carnian: 232, Ladinian: 240, Anisian: 245,
+}
 const REGIONS = {
   'north-america': /^Dinosaurs of (the United States|Canada|Mexico)$/,
   'south-america': /^Dinosaurs of (Argentina|Brazil|Chile|Uruguay|Bolivia|Colombia|Venezuela)$/,
@@ -46,7 +52,11 @@ export default {
     apexPredator: /^Extinct apex predators$/,
     ...Object.fromEntries(Object.entries(REGIONS).map(([k, re]) => [`from_${k}`, re])),
   },
-  derive(t, _data, a, ctx) {
+  derive(t, data, a, ctx) {
+    // When it lived, in millions of years ago: the midpoint of its "Campanian dinosaurs"-style
+    // stages (a number with two named sides: "Over 100 million years ago" / "100 million or fewer").
+    const ages = (data.wp ?? []).map((c) => STAGE_MA[/^(\w+) dinosaurs$/.exec(c)?.[1]]).filter(Boolean)
+    if (ages.length) t.millionYearsAgo = Math.round(ages.reduce((s, x) => s + x, 0) / ages.length)
     const period = (t.period ?? []).join(' ')
     const era = t.cretaceousCat || /cretaceous/.test(period) ? 'cretaceous' : t.jurassicCat || /jurassic/.test(period) ? 'jurassic' : t.triassicCat || /triassic/.test(period) ? 'triassic' : undefined
     if (era) t.era = era

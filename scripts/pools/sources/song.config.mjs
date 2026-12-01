@@ -64,4 +64,21 @@ export default {
     const popScale = f('P31').includes(ANTHEM) ? 0.5 : !performers.length ? 0.7 : year < 1900 ? 0.8 : 1
     return { tags, disambig: year, popScale }
   },
+  // The song's genre, from its Wikipedia categories: a type with named sides ("A rock song" /
+  // "A pop song"), first match wins (the specific genres before pop).
+  derive(t, data) {
+    const cats = data.wp ?? []
+    const GENRES = [
+      ['hip hop', /hip.hop|rap songs|trap music songs|gangsta rap|^Drill songs/i],
+      ['country', /country (music )?songs$|country ballads$/i],
+      ['latin', /reggaeton|latin pop songs|bachata|salsa songs|spanish-language songs/i],
+      ['rock', /rock songs$|rock ballads$|grunge songs|punk|heavy metal songs|britpop/i],
+      ['soul & r&b', /soul songs$|r&b songs$|rhythm and blues|funk songs$|gospel songs/i],
+      ['dance', /disco songs$|house music songs|electronic songs|dance songs$|edm songs|eurodance|techno songs/i],
+      ['pop', /pop songs$|pop ballads$|teen pop|synth-pop|dance-pop/i],
+    ]
+    const genre = GENRES.find(([, re]) => cats.some((c) => re.test(c)))
+    if (genre) t.genre = genre[0]
+    return t
+  },
 }

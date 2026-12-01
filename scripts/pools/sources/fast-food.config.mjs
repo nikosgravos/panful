@@ -23,12 +23,17 @@ export default {
     mexican: /Mexican restaurants$/,
     sandwiches: /sandwich restaurants$/,
     californiaOrigin: /establishments in California$/,
+    coffee: /^Coffeehouse chains|^Doughnut shops|^Coffee companies|^Bakery cafés/,
   },
   derive(t, _data, a) {
     t.usOrigin = (t.countries ?? []).includes('us') || !!t.usCat
     delete t.usCat
     // A name fact: McDonald's, Wendy's, Domino's, Carl's Jr.
     t.possessiveName = /['’]/.test(a.name)
+    // What it mainly sells: a type with named sides ("A burger chain" / "A chicken chain").
+    const FOOD = [['burgers', t.burgers], ['chicken', t.chicken], ['pizza', t.pizza], ['mexican', t.mexican], ['sandwiches', t.sandwiches], ['coffee & donuts', t.coffee]]
+    const food = FOOD.find(([, yes]) => yes)
+    if (food) t.food = food[0]
     return t
   },
 }

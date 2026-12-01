@@ -2,6 +2,17 @@
 // Motorcycle-, truck-, bus-only makers, racing constructors and tuners are left out (a company
 // that also makes cars, like BMW or Honda, stays). A declarative config (see declarative.mjs).
 
+/** Brands named after a person (a founder, or someone else: Tesla, Lincoln, Cadillac, Pontiac). */
+const PERSON_NAMED = new Set(
+  ['Ford Motor Company', 'Ferrari', 'Porsche', 'Lamborghini', 'Bugatti', 'Chevrolet', 'Dodge', 'Chrysler', 'Citroën', 'Peugeot', 'Renault', 'Opel', 'Mercedes-Benz', 'Tesla', 'Lincoln Motor Company', 'Cadillac', 'Pontiac', 'Toyota', 'Honda', 'Suzuki Motor Corporation', 'Mazda', 'Maserati', 'Aston Martin Lagonda', 'Rolls-Royce Motor Cars', 'Bentley', 'McLaren Automotive', 'Škoda Auto', 'Holden', 'Buick', 'Oldsmobile', 'Tata Motors Limited', 'Mahindra & Mahindra', 'Koenigsegg', 'Pagani Automobili', 'DeLorean Motor Company', 'Studebaker', 'Duesenberg', 'Packard', 'Maybach', 'Daimler-Benz', 'Mitsuoka Motor', 'Rimac Automobili', 'Morgan Motor Company', 'Abarth', 'Lancia', 'Ferrari N.V.']
+    .map((n) => n.toLowerCase()),
+)
+/** Brands named after a place, a word, an animal or initials. */
+const THING_NAMED = new Set(
+  ['BMW', 'Volkswagen', 'Jaguar Cars', 'Volvo Cars', 'Saab Automobile', 'Nissan', 'Hyundai Motor Company', 'Kia', 'Subaru', 'Mitsubishi Motors', 'Isuzu', 'Lexus', 'Acura', 'Infiniti', 'Genesis Motor', 'Jeep', 'Land Rover', 'Mini', 'Smart', 'Dacia', 'BYD Auto', 'Geely', 'Polestar', 'Rivian Automotive', 'Lucid Motors', 'Daihatsu', 'Fiat', 'SEAT', 'Lotus Cars', 'Vauxhall', 'GMC', 'Ram Trucks', 'Hummer', 'Lada', 'Maruti Suzuki', 'Alpine', 'Cupra', 'Chery', 'Great Wall Motor', 'Nio Inc.', 'XPeng', 'Hino Motors', 'Infiniti', 'DS Automobiles', 'Saturn Corporation', 'Plymouth', 'Scion', 'Hispano-Suiza', 'Trabant', 'Lynk & Co']
+    .map((n) => n.toLowerCase()),
+)
+
 /** Named after a founder or founding family (true) or after something else (false), by Wikidata id. */
 const FOUNDER_NAME = {
   Q53268: true, // Toyota: the Toyoda family (Kiichiro Toyoda)
@@ -52,6 +63,11 @@ export default {
     // Named after its founder or founding family, checked by hand (Wikidata's "named after" is
     // patchy: it misses Adam Opel). Japanese makers so far; unknown elsewhere.
     if (a.id in FOUNDER_NAME) t.founderName = FOUNDER_NAME[a.id]
+    // Named after a person (Ford, Ferrari, Tesla, Cadillac) or after a place, word, animal or
+    // initials (BMW, Jaguar, Volvo, Nissan): two named sides, checked by hand for the best known.
+    const key = a.name.toLowerCase()
+    if (PERSON_NAMED.has(key)) t.personName = true
+    else if (THING_NAMED.has(key)) t.personName = false
     return t
   },
 }

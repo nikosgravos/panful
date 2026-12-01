@@ -51,4 +51,24 @@ export default {
     }
     return { tags, disambig: year }
   },
+  // The game's main genre, from its Wikipedia categories: a type with named sides ("A shooter" /
+  // "A platformer"), first match wins.
+  derive(t, data) {
+    const cats = data.wp ?? []
+    const GENRES = [
+      ['shooter', /shooter/i],
+      ['fighting', /fighting games$/i],
+      ['racing', /racing (video )?games$/i],
+      ['sports', /sports video games$|football video games$|basketball video games$|golf video games$|tennis video games$|ice hockey video games$/i],
+      ['platformer', /platform(er)? games$|platformers$/i],
+      ['puzzle', /puzzle video games$/i],
+      ['strategy', /strategy (video )?games$|^Real-time strategy|turn-based strategy/i],
+      ['role-playing', /role-playing (video )?games$/i],
+      ['sandbox', /sandbox games$|survival (video )?games$|open-world video games$/i],
+      ['action-adventure', /action-adventure games$|action games$/i],
+    ]
+    const genre = GENRES.find(([, re]) => cats.some((c) => re.test(c)))
+    if (genre) t.genre = genre[0]
+    return t
+  },
 }
