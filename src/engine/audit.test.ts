@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { countWords } from './answers'
-import { auditPuzzle, formatAudit } from './audit'
+import { auditPuzzle, formatAudit, sideWording } from './audit'
 import { createPuzzleContext } from './puzzle'
 import { ZOO, ZOO_PUZZLE, zooContext } from './testFixture'
 import type { Filter, Puzzle } from './types'
@@ -19,8 +19,9 @@ describe('auditPuzzle', () => {
     expect(a.struckGold).toBeCloseTo(0.15)
   })
 
-  it('has no fairness problems, but warns that a 9-answer pool is too small and too easy', () => {
-    expect(a.problems).toEqual([])
+  it('has no fairness problems beyond its toy-sized coin flips, and warns that a 9-answer pool is too small and too easy', () => {
+    // Nine animals can't split evenly five times; the coin-flip rule is tested on its own below.
+    expect(a.problems.filter((p) => !/ splits \d|catch-all|trails off|groups against/.test(p))).toEqual([])
     expect(a.warnings.some((w) => w.startsWith('pool has 9 answers'))).toBe(true)
     expect(a.warnings.some((w) => w.includes('strike gold; too easy'))).toBe(true)
   })
@@ -38,6 +39,33 @@ describe('auditPuzzle', () => {
     expect(text).toContain('3. Diet')
     expect(text).toContain('Claim Jumper   takes Elephant')
     expect(text).toContain('Gold answers   Giraffe, Hippopotamus')
+  })
+})
+
+describe('coin-flip sides', () => {
+  it('flags catch-all sides, which look like the safe bet', () => {
+    for (const sides of [
+      { pass: 'In Europe', fail: 'Outside Europe' },
+      { pass: 'A Stan Lee co-creation', fail: "Another creator's hero" },
+      { pass: 'Name ends in -saurus', fail: 'Name ends in something else' },
+      { pass: 'From Japan', fail: 'From Korea, China or India' },
+      { pass: 'Pizza, chicken, subs…', fail: 'A burger chain' },
+      { pass: 'Born in Europe', fail: 'Not born in Europe' },
+    ]) expect(sideWording(sides), JSON.stringify(sides)).not.toEqual([])
+  })
+
+  it('accepts two named halves', () => {
+    for (const sides of [
+      { pass: 'Born in North America', fail: 'Born in Europe' },
+      { pass: 'Before 2000', fail: '2000 or later' },
+      { pass: 'A gas', fail: 'A solid or liquid' },
+      { pass: 'Founded in Ohio or Michigan', fail: 'Founded in California or Texas' },
+    ]) expect(sideWording(sides), JSON.stringify(sides)).toEqual([])
+  })
+
+  it('makes a lopsided split a problem, not a warning', () => {
+    const lopsided: Puzzle = { ...ZOO_PUZZLE, filters: ZOO_PUZZLE.filters.map((f, k): Filter => (k === 0 ? { ...f, sides: { pass: 'Four legs', fail: 'Two legs' } } : f)) }
+    expect(auditPuzzle(createPuzzleContext(lopsided, ZOO)).problems.some((p) => p.startsWith('filter 1 (Body) splits'))).toBe(true)
   })
 })
 

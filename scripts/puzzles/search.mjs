@@ -17,13 +17,15 @@
 //   --replace id      the pan being redesigned: left out of the freshness history
 //   --top N           designs to print (default 6)
 //   --max-time-place N   allow N date/place filters (default 2, the skill's limit)
+//   --min-first 0.4      the share filter 1 must keep (default: the difficulty's opener target)
+//   --min-kinds 2        kinds of fact a design needs (default 3)
 
 import { BALANCE, DIFFICULTY, fits, loadPool, scheduled } from './common.mjs'
 import { kindOf } from './freshness.mjs'
 import { pct } from './preview.mjs'
 import { cli } from '../util.mjs'
 
-const { pos, opt } = cli(['gold', 'trap', 'avoid', 'replace', 'top', 'max-time-place'])
+const { pos, opt } = cli(['gold', 'trap', 'avoid', 'replace', 'top', 'max-time-place', 'min-first', 'min-kinds'])
 const [poolId, level = 'medium'] = pos
 if (!poolId || !DIFFICULTY[level]) throw new Error('usage: npm run puzzle:search <pool> <easy|medium|hard|expert> [-- --gold "A,B" --trap A --avoid tag --replace id --top N]')
 const target = DIFFICULTY[level]
@@ -127,6 +129,9 @@ let BRANCH = 12
 let ZOOM = false
 const FORM = new Set(['letters', 'words'])
 const MAX_TP = Number(opt('max-time-place') ?? 2)
+// How much the opener must keep (default: the difficulty's), and how many kinds of fact a design needs (default 3).
+const MIN_FIRST = Number(opt('min-first') ?? target.firstKeeps)
+const MIN_KINDS = Number(opt('min-kinds') ?? 3)
 let visited = 0
 function search(surv, wSurv, seq) {
   if (seq.length === 5) return evaluate(surv, seq)
@@ -158,7 +163,7 @@ function search(surv, wSurv, seq) {
       }
     const keep = wk / wSurv
     if (keep < BALANCE.min || keep > BALANCE.max || n < 4) continue
-    if (seq.length === 0 && keep < target.firstKeeps) continue
+    if (seq.length === 0 && keep < MIN_FIRST) continue
     // A category split needs both halves nameable: of the answers on the "rest" side, one value
     // covers 80%+ (then the sides read "North America" / "Europe").
     let halves = null
@@ -197,7 +202,7 @@ function evaluate(surv, seq) {
   complete++
   const bigger = seq.filter((s) => s.keep >= 0.5).length
   if (bigger < BALANCE.minEachWay || 5 - bigger < BALANCE.minEachWay) return rejected['every filter kept the same side']++
-  if (new Set(seq.map((s) => s.c.kind)).size < 3) return rejected['fewer than three kinds of fact']++
+  if (new Set(seq.map((s) => s.c.kind)).size < MIN_KINDS) return rejected['fewer than three kinds of fact']++
   const fin = [...surv].sort((a, b) => W[b] - W[a])
   const trap = fin[0]
   if (trapIdx !== undefined && trap !== trapIdx) return rejected['wrong Claim Jumper']++

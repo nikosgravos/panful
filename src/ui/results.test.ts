@@ -44,7 +44,10 @@ describe('saved results', () => {
   })
 
   it('every old date key points at a real puzzle', async () => {
-    const ids = new Set(PUZZLES.map((p) => p.id))
+    // Taken off the schedule (2026-12-01) to be rebuilt with fair coin-flip filters; they return
+    // under the same ids, so their saved scores are kept for them.
+    const BEING_REBUILT = ['video-games-easy', 'songs-solo-hits']
+    const ids = new Set([...PUZZLES.map((p) => p.id), ...BEING_REBUILT])
     const { results } = migrateResults(Object.fromEntries(Array.from({ length: 12 }, (_, i) => [`pan-2026-${i < 11 ? `11-${20 + i}` : '12-01'}`, { gold: 100 + i, tier: 'fool' as const }])))
     for (const id of Object.keys(results)) expect(ids.has(id), id).toBe(true)
   })

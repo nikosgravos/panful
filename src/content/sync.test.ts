@@ -44,6 +44,11 @@ describe('puzzle scripts mirror the engine audit', () => {
       { pass: 'Born in Europe', fail: 'Not born in Europe' },
       { pass: 'A gas', fail: 'A solid or liquid' },
       { pass: 'One word', fail: 'Two words or more, including a subtitle or a number' },
+      { pass: 'In Europe', fail: 'Outside Europe' },
+      { pass: 'A Stan Lee co-creation', fail: "Another creator's hero" },
+      { pass: 'From Japan', fail: 'From Korea, China or India' },
+      { pass: 'Pizza, chicken, subs…', fail: 'A burger chain' },
+      { pass: 'Before 2000', fail: '2000 or later' },
     ]
     for (const s of sides) expect(scripts.sideWording(s)).toEqual(sideWording(s))
   })

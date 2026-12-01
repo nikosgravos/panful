@@ -9,7 +9,8 @@
 // the last scheduled puzzle. Commit and push afterwards; the site unlocks each day on its own.
 
 import { existsSync, mkdirSync, readFileSync } from 'node:fs'
-import { DRAFTS_DIR, addDays, checkDraft, localDate, scheduled, trapOf, goldOf } from './common.mjs'
+import { DRAFTS_DIR, addDays, checkDraft, coinFlipProblems, localDate, scheduled, trapOf, goldOf } from './common.mjs'
+import { previewDraft } from './preview.mjs'
 import { FRESH, formatFreshness, freshness } from './freshness.mjs'
 import { queueDraft } from './schedule.mjs'
 
@@ -45,7 +46,11 @@ function add() {
 
   // Check every draft before queuing any.
   const drafts = files.map((f) => ({ file: f, draft: JSON.parse(readFileSync(f, 'utf8')) }))
-  const bad = drafts.flatMap(({ file, draft }) => checkDraft(draft).map((p) => `${file}: ${p}`))
+  // Shape first, then coin flips: lopsided splits and catch-all sides block queueing.
+  const bad = drafts.flatMap(({ file, draft }) => {
+    const shape = checkDraft(draft)
+    return (shape.length ? shape : coinFlipProblems(previewDraft(draft))).map((p) => `${file}: ${p}`)
+  })
   if (bad.length) throw new Error(`Not queued:\n- ${bad.join('\n- ')}`)
 
   const taken = new Set(scheduled().map((p) => p.date))

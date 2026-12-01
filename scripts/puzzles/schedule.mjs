@@ -3,7 +3,14 @@
 
 import { existsSync, mkdirSync, readFileSync, readdirSync, renameSync, unlinkSync, writeFileSync } from 'node:fs'
 import { basename, join, resolve } from 'node:path'
-import { DRAFTS_DIR, PUZZLES_DIR, checkDraft, scheduled } from './common.mjs'
+import { DRAFTS_DIR, PUZZLES_DIR, checkDraft, coinFlipProblems, scheduled } from './common.mjs'
+import { previewDraft } from './preview.mjs'
+
+/** Shape problems, then coin-flip problems (lopsided splits, catch-all sides): any of them blocks scheduling. */
+function scheduleProblems(draft) {
+  const shape = checkDraft(draft)
+  return shape.length ? shape : coinFlipProblems(previewDraft(draft))
+}
 
 const DATE = /^\d{4}-\d{2}-\d{2}$/
 const fileOf = (date) => join(PUZZLES_DIR, `${date}.json`)
@@ -29,7 +36,7 @@ function puzzleFields(id, draft) {
  */
 export function queueDraft(draft, date, { file, name } = {}) {
   if (!DATE.test(date)) throw new Error('date must be YYYY-MM-DD')
-  const problems = checkDraft(draft)
+  const problems = scheduleProblems(draft)
   if (problems.length) throw new Error(`Not queued:\n- ${problems.join('\n- ')}`)
   if (existsSync(fileOf(date))) throw new Error(`${date} already has a puzzle`)
   const taken = new Set(scheduled().map((p) => p.puzzle.id))
@@ -74,7 +81,7 @@ export function unschedulePuzzle(date) {
 /** Replaces the puzzle on `date` (keeping its permanent id). */
 export function updatePuzzle(date, draft) {
   if (!existsSync(fileOf(date))) throw new Error(`${date} has no puzzle`)
-  const problems = checkDraft(draft)
+  const problems = scheduleProblems(draft)
   if (problems.length) throw new Error(`Not saved:\n- ${problems.join('\n- ')}`)
   const { id } = JSON.parse(readFileSync(fileOf(date), 'utf8'))
   write(fileOf(date), puzzleFields(id, draft))

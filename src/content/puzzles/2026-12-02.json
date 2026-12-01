@@ -3,77 +3,83 @@
   "prompt": "Name a superhero",
   "poolId": "superhero",
   "difficulty": "easy",
-  "vein": "Stan Lee's Avengers without a -man name",
+  "vein": "Marvel's 1963–64 heroes with long names",
   "filters": [
     {
-      "label": "Hero",
+      "label": "Era",
       "sides": {
-        "pass": "A male hero",
-        "fail": "A female hero"
+        "pass": "Debuted before 1970",
+        "fail": "Debuted 1970 or later"
       },
-      "text": "…is a male hero",
+      "text": "…debuted before 1970",
       "test": {
-        "tag": "female",
-        "op": "==",
-        "value": false
+        "tag": "debutYear",
+        "op": "<",
+        "value": 1970
       },
-      "receipt": "{answer} is a heroine."
+      "receipt": "{answer} debuted in {debutYear}.",
+      "ifMissing": "fails",
+      "missingReceipt": "{answer}'s debut year isn't recorded."
     },
     {
       "label": "Publisher",
       "sides": {
-        "pass": "Marvel or another publisher",
-        "fail": "A DC hero"
+        "pass": "A Marvel hero",
+        "fail": "A DC or indie hero"
       },
-      "text": "…isn't a DC hero",
+      "text": "…is a Marvel hero",
       "test": {
         "tag": "publisher",
-        "op": "!=",
-        "value": "dc"
-      },
-      "receipt": "{answer} is a DC hero."
-    },
-    {
-      "label": "Team",
-      "sides": {
-        "pass": "Joined the Avengers",
-        "fail": "Stayed out of the Avengers"
-      },
-      "text": "…has been an Avenger (in the comics)",
-      "test": {
-        "tag": "avengers",
         "op": "==",
-        "value": true
+        "value": "marvel"
       },
-      "receipt": "{answer} has never been an Avenger in the comics."
+      "receipt": "{answer} isn't a Marvel hero."
     },
     {
       "label": "Name",
       "sides": {
-        "pass": "Name ends in something else",
-        "fail": "Name ends in -man or -woman"
+        "pass": "Name of 9+ letters",
+        "fail": "Name of 8 letters or fewer"
       },
-      "text": "…has a name that doesn't end in -man",
+      "text": "…has a name of 9 or more letters",
       "test": {
-        "tag": "manName",
-        "op": "==",
-        "value": false
+        "tag": "letters",
+        "op": ">=",
+        "value": 9
       },
-      "receipt": "{answer}'s name ends in -man."
+      "receipt": "{answer} has only {letters} letters."
     },
     {
-      "label": "Creator",
+      "label": "Debut",
       "sides": {
-        "pass": "A Stan Lee co-creation",
-        "fail": "Another creator's hero"
+        "pass": "Debuted 1963 or later",
+        "fail": "Debuted 1962 or earlier"
       },
-      "text": "…was co-created by Stan Lee",
+      "text": "…debuted 1963 or later",
       "test": {
-        "tag": "stanLee",
-        "op": "==",
-        "value": true
+        "tag": "debutYear",
+        "op": ">=",
+        "value": 1963
       },
-      "receipt": "{answer} wasn't created by Stan Lee."
+      "receipt": "{answer} debuted in {debutYear}.",
+      "ifMissing": "fails",
+      "missingReceipt": "{answer}'s debut year isn't recorded."
+    },
+    {
+      "label": "Year",
+      "sides": {
+        "pass": "Debuted before 1965",
+        "fail": "Debuted 1965 or later"
+      },
+      "text": "…debuted before 1965",
+      "test": {
+        "tag": "debutYear",
+        "op": "<",
+        "value": 1965
+      },
+      "receipt": "{answer} debuted in {debutYear}.",
+      "ifMissing": "fails",
+      "missingReceipt": "{answer}'s debut year isn't recorded."
     }
   ]
 }

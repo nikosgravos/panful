@@ -87,15 +87,28 @@ export const DIFFICULTY: Record<Difficulty, DifficultyTargets> = {
 export const BALANCE = { min: 0.35, max: 0.65, minEachWay: 1 } as const
 
 /**
- * Words that make a side a "not X" side: the catch-all that statistics favour. Both sides should
- * name what they are ("Born in North America" / "Born in Europe"), never "not North America".
+ * Words that make a side a catch-all, which looks like the safe bet to any logical player: "not X",
+ * "outside Europe", "another creator's", "something else". Both sides must name what they are
+ * ("Born in North America" / "Born in Europe", "Founded in Ohio" / "Founded in California").
  */
-export const NEGATION = /\b(not|non|no|never|none|neither|nor|without|other|others|elsewhere|anywhere|anything|everything)\b|n't\b/i
+export const NEGATION = /\b(not|non|no|never|none|neither|nor|without|other|others|another|else|elsewhere|anywhere|anything|everything|something|anyone|outside|rest)\b|n't\b/i
 
-/** The sides problems of one filter: wording that hints at the answer. Empty = fine. */
+/** How many alternatives a side lists: "From Korea, China or India" → 3. */
+const alternatives = (s: string) => s.split(/\s*(?:,|\bor\b|\/)\s*/).filter((x) => x.trim()).length
+
+/**
+ * The wording problems of one filter: a side that reads as the bigger, safer half. Empty = fine.
+ * Each side must name one thing (or a few, as the other side does), never "everything else".
+ */
 export function sideWording(sides: { pass: string; fail: string }): string[] {
   const out: string[] = []
-  for (const [k, s] of Object.entries(sides)) if (NEGATION.test(s)) out.push(`the ${k === 'pass' ? 'stays-in' : 'knocked-out'} side "${s}" is a "not X" side; name what it is instead`)
+  for (const [k, s] of Object.entries(sides)) {
+    const which = k === 'pass' ? 'stays-in' : 'knocked-out'
+    if (NEGATION.test(s)) out.push(`the ${which} side "${s}" is a catch-all ("not X", "outside X", "another…"); name what it is instead`)
+    else if (/…|\.\.\.|\betc\b/i.test(s)) out.push(`the ${which} side "${s}" trails off ("…"), so it reads as everything else; name what it is`)
+  }
+  const [p, f] = [alternatives(sides.pass), alternatives(sides.fail)]
+  if (Math.max(p, f) >= 3 && Math.min(p, f) === 1) out.push(`one side lists ${Math.max(p, f)} groups against a single one ("${sides.pass}" / "${sides.fail}"); the longer list looks like the safe bet`)
   const words = (s: string) => s.trim().split(/\s+/).length
   if (Math.abs(words(sides.pass) - words(sides.fail)) > 3) out.push(`the sides differ a lot in length ("${sides.pass}" / "${sides.fail}"); a much longer side looks like the catch-all`)
   return out
@@ -218,10 +231,11 @@ export function auditPuzzle(ctx: PuzzleContext): PuzzleAudit {
   filters.forEach((f, k) => {
     if (!f.decoys.some((d) => popularPicks.has(d.id))) warnings.push(`filter ${k + 1} (${f.label}) knocks out no popular pick; it adds no tension`)
   })
-  // Coin-flip sides: no side should look like the safe bet.
+  // Coin-flip sides: no side may look like the safe bet. A lopsided split or a catch-all side makes
+  // the answer feel engineered when the smaller side stays in, so these are problems, not warnings.
   filters.forEach((f, k) => {
-    if (f.keep < BALANCE.min || f.keep > BALANCE.max) warnings.push(`filter ${k + 1} (${f.label}) splits ${percent(f.keep)}/${percent(1 - f.keep)}; aim for ${percent(BALANCE.min)}–${percent(BALANCE.max)}% on the side that stays in, so neither side is the safe bet`)
-    for (const w of sideWording(ctx.puzzle.filters[k].sides)) warnings.push(`filter ${k + 1} (${f.label}): ${w}`)
+    if (f.keep < BALANCE.min || f.keep > BALANCE.max) problems.push(`filter ${k + 1} (${f.label}) splits ${percent(f.keep)}/${percent(1 - f.keep)}; the side that stays in must hold ${percent(BALANCE.min)}–${percent(BALANCE.max)}% of the panners still in, so neither side is the safe bet`)
+    for (const w of sideWording(ctx.puzzle.filters[k].sides)) problems.push(`filter ${k + 1} (${f.label}): ${w}`)
   })
   const bigger = filters.filter((f) => f.keep >= 0.5).length
   if (filters.length && (bigger < BALANCE.minEachWay || filters.length - bigger < BALANCE.minEachWay)) warnings.push(`the bigger side stays in at ${bigger} of ${filters.length} filters; mix it (the smaller side should stay in at least ${BALANCE.minEachWay}×, the bigger at least ${BALANCE.minEachWay}×) so "pick the bigger side" isn't a strategy`)

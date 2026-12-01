@@ -36,7 +36,15 @@ export default {
     orphan: /orphans$/i,
     billionaire: /billionaires/i,
   },
-  derive(t, _data, a) {
+  derive(t, data, a) {
+    // Debut year and home team from Wikipedia categories ("Comics characters introduced in 1963",
+    // "X-Men members"): facts with two named sides ("Debuted before 1970" / "1970 or later").
+    const cats = data.wp ?? []
+    const years = cats.map((c) => /introduced in (\d{4})$/.exec(c)?.[1]).filter(Boolean).map(Number)
+    if (years.length) t.debutYear = Math.min(...years)
+    const TEAMS = [['x-men', /^X-Men members$/], ['fantastic four', /^Fantastic Four characters$|Fantastic Four members/], ['justice league', /^Justice League characters$/], ['teen titans', /Teen Titans/], ['guardians of the galaxy', /Guardians of the Galaxy/], ['avengers', /^Avengers \(comics\) characters$/]]
+    const team = TEAMS.find(([, re]) => cats.some((c) => re.test(c)))
+    if (cats.length) t.homeTeam = team ? team[0] : 'solo'
     // Publisher: Wikipedia's "Marvel Comics …" / "DC Comics …" categories, else the fictional universe.
     const universe = (t.universe ?? []).join(' ')
     t.publisher = t.marvelCat && !t.dcCat ? 'marvel' : t.dcCat && !t.marvelCat ? 'dc' : /earth-616|marvel/.test(universe) ? 'marvel' : /dc universe|new earth|prime earth|dc multiverse/.test(universe) ? 'dc' : 'other'

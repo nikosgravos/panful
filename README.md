@@ -96,8 +96,8 @@ The `--` passes flags through npm to the script.
 | Reach the Claim Jumper | ≤ 20% | ≤ 12% | ≤ 7% | ≤ 4% |
 | Well-known gold answers | 6+ | 4+ | 3+ | 2+ |
 
-- Every filter splits the panners 35–65%, the bigger side stays in at some filters and the smaller at others, and sides are named halves.
-- **Problems** fail `npm test` (and the deploy): a filter cuts nothing or leaves < 3 answers, < 2 gold answers, famous answers lacking a tested tag, a Claim Jumper target nobody picks. Everything else above is a warning.
+- **Every filter is a coin flip** to a logical player (a hard rule): the side that stays in holds 35–65% of the panners still in, and both sides name what they are. No catch-all side: "not X", "outside Europe", "another…", "something else", a list trailing off in "…", or three groups against one. A membership against everyone else ("In the EU" / "Outside the EU") can't be worded fairly; use two named halves (driving left / right, before / after a year, Marvel / DC). The bigger side stays in at some filters and the smaller at others.
+- **Problems** fail `npm test` (and the deploy), and scheduling refuses them (`puzzle:add`, the admin page): a lopsided split or catch-all side, a filter that cuts nothing or leaves < 3 answers, < 2 gold answers, famous answers lacking a tested tag, a Claim Jumper target nobody picks. Everything else above is a warning.
 - **Freshness** (`puzzle:try`, `puzzle:fresh`): no exact filter from the last 7 puzzles, no fact from the last 3 on the same list, 3+ of 5 filters fresh, no repeated opener, ending or Claim Jumper target.
 - Targets live in `src/engine/audit.ts` and are mirrored in `scripts/puzzles/common.mjs`; `src/content/sync.test.ts` fails if they drift.
 

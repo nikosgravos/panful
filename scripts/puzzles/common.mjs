@@ -77,15 +77,38 @@ export const DIFFICULTY = {
 /** Coin-flip sides: the share kept by each filter, and how often the smaller and bigger side must stay in. */
 export const BALANCE = { min: 0.35, max: 0.65, minEachWay: 1 }
 
-/** A "not X" side: the catch-all that statistics favour. */
-export const NEGATION = /\b(not|non|no|never|none|neither|nor|without|other|others|elsewhere|anywhere|anything|everything)\b|n't\b/i
+/** A catch-all side ("not X", "outside X", "another…"): the safe bet to any logical player. */
+export const NEGATION = /\b(not|non|no|never|none|neither|nor|without|other|others|another|else|elsewhere|anywhere|anything|everything|something|anyone|outside|rest)\b|n't\b/i
+
+const alternatives = (s) => String(s).split(/\s*(?:,|\bor\b|\/)\s*/).filter((x) => x.trim()).length
 
 /** Wording problems with a filter's sides (mirrors sideWording in the engine). */
 export function sideWording(sides) {
   const out = []
-  for (const [k, s] of Object.entries(sides ?? {})) if (NEGATION.test(s)) out.push(`the ${k === 'pass' ? 'stays-in' : 'knocked-out'} side "${s}" is a "not X" side; name what it is instead`)
+  for (const [k, s] of Object.entries(sides ?? {})) {
+    const which = k === 'pass' ? 'stays-in' : 'knocked-out'
+    if (NEGATION.test(s)) out.push(`the ${which} side "${s}" is a catch-all ("not X", "outside X", "another…"); name what it is instead`)
+    else if (/…|\.\.\.|\betc\b/i.test(s)) out.push(`the ${which} side "${s}" trails off ("…"), so it reads as everything else; name what it is`)
+  }
+  if (sides?.pass && sides?.fail) {
+    const [p, f] = [alternatives(sides.pass), alternatives(sides.fail)]
+    if (Math.max(p, f) >= 3 && Math.min(p, f) === 1) out.push(`one side lists ${Math.max(p, f)} groups against a single one ("${sides.pass}" / "${sides.fail}"); the longer list looks like the safe bet`)
+  }
   const words = (s) => String(s).trim().split(/\s+/).length
   if (sides?.pass && sides?.fail && Math.abs(words(sides.pass) - words(sides.fail)) > 3) out.push(`the sides differ a lot in length ("${sides.pass}" / "${sides.fail}"); a much longer side looks like the catch-all`)
+  return out
+}
+
+/**
+ * Coin-flip problems of a draft (lopsided splits, catch-all sides), from its preview: these must be
+ * fixed before it can be scheduled. Empty = fair.
+ */
+export function coinFlipProblems(preview) {
+  const out = []
+  ;(preview.steps ?? []).forEach((s, k) => {
+    if (!s.balanced) out.push(`filter ${k + 1} (${s.label}) splits ${Math.round(s.keep * 100)}/${Math.round((1 - s.keep) * 100)}; the side that stays in must hold ${Math.round(BALANCE.min * 100)}–${Math.round(BALANCE.max * 100)}% of the panners still in`)
+    for (const w of s.wording) out.push(`filter ${k + 1} (${s.label}): ${w}`)
+  })
   return out
 }
 
