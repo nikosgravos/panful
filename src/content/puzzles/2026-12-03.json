@@ -1,0 +1,79 @@
+{
+  "id": "cheese-medium",
+  "prompt": "Name a cheese",
+  "poolId": "cheese",
+  "difficulty": "medium",
+  "vein": "Whey cheeses",
+  "filters": [
+    {
+      "label": "Name",
+      "sides": {
+        "pass": "Named for a trait, person or brand",
+        "fail": "Named after a place"
+      },
+      "text": "…isn't named after a town, region or country",
+      "test": {
+        "tag": "namedForPlace",
+        "op": "==",
+        "value": false
+      },
+      "receipt": "{answer} is named after a place."
+    },
+    {
+      "label": "Ageing",
+      "sides": {
+        "pass": "Fresh, sold unripened",
+        "fail": "Aged, ripened or processed"
+      },
+      "text": "…is a fresh cheese, sold unripened",
+      "test": {
+        "tag": "fresh",
+        "op": "==",
+        "value": true
+      },
+      "receipt": "{answer} is aged, ripened or processed, not sold fresh."
+    },
+    {
+      "label": "Milks",
+      "sides": {
+        "pass": "Two or more kinds of milk",
+        "fail": "One kind of milk"
+      },
+      "text": "…can be made from more than one animal's milk",
+      "test": {
+        "tag": "milkCount",
+        "op": ">=",
+        "value": 2
+      },
+      "receipt": "{answer} is made from one kind of milk only."
+    },
+    {
+      "label": "Animal",
+      "sides": {
+        "pass": "Can use sheep or goat milk",
+        "fail": "Cow or buffalo milk only"
+      },
+      "text": "…can use sheep or goat milk",
+      "test": {
+        "tag": "sheepGoat",
+        "op": "==",
+        "value": true
+      },
+      "receipt": "{answer} is made from cow or buffalo milk only."
+    },
+    {
+      "label": "Made from",
+      "sides": {
+        "pass": "Whey left from cheesemaking",
+        "fail": "Milk curds"
+      },
+      "text": "…is made from whey",
+      "test": {
+        "tag": "whey",
+        "op": "==",
+        "value": true
+      },
+      "receipt": "{answer} is made from milk curds, not leftover whey."
+    }
+  ]
+}

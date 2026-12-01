@@ -1,0 +1,79 @@
+{
+  "id": "xmas-film-easy",
+  "prompt": "Name a Christmas film",
+  "poolId": "xmas-film",
+  "difficulty": "easy",
+  "vein": "Original one-off comedies from before 2000",
+  "filters": [
+    {
+      "label": "Series",
+      "sides": {
+        "pass": "A one-off film",
+        "fail": "Part of a film series"
+      },
+      "text": "…is a one-off film, with no sequel or prequel",
+      "test": {
+        "tag": "franchise",
+        "op": "==",
+        "value": false
+      },
+      "receipt": "{answer} is part of a film series."
+    },
+    {
+      "label": "Era",
+      "sides": {
+        "pass": "Before 2010",
+        "fail": "2010 or later"
+      },
+      "text": "…came out before 2010",
+      "test": {
+        "tag": "year",
+        "op": "<",
+        "value": 2010
+      },
+      "receipt": "{answer} came out in {year}."
+    },
+    {
+      "label": "Genre",
+      "sides": {
+        "pass": "A comedy",
+        "fail": "A drama, thriller or musical"
+      },
+      "text": "…is a comedy (Wikipedia files it as one)",
+      "test": {
+        "tag": "comedy",
+        "op": "==",
+        "value": true
+      },
+      "receipt": "Wikipedia doesn't file {answer} as a comedy."
+    },
+    {
+      "label": "Century",
+      "sides": {
+        "pass": "Before 2000",
+        "fail": "2000 to 2009"
+      },
+      "text": "…came out before 2000",
+      "test": {
+        "tag": "year",
+        "op": "<",
+        "value": 2000
+      },
+      "receipt": "{answer} came out in {year}."
+    },
+    {
+      "label": "Story",
+      "sides": {
+        "pass": "An original story",
+        "fail": "Adapted from earlier work"
+      },
+      "text": "…is an original story",
+      "test": {
+        "tag": "basedOn",
+        "op": "==",
+        "value": false
+      },
+      "receipt": "{answer} is adapted from an earlier book, play, story or film."
+    }
+  ]
+}

@@ -6,7 +6,7 @@ A daily trivia pan. Type one answer to a prompt ("Name an animated film"), then 
 - **Pay clock:** full pay within 20 s, half after. It never ends the pan; the Claim Jumper has no clock.
 - **Answers:** no list is shown; typos are autocorrected, and typing a side ("animated") gets a reminder.
 
-Client-only on GitHub Pages: `https://nikosgravos.github.io/sieve/`. Node 22+; pool building needs internet (Wikidata, QRank).
+Client-only on GitHub Pages: `https://nikosgravos.github.io/sieve/`. Node 22+; pool building needs internet (Wikidata, QRank, the configs' datasets).
 
 ```
 npm install && npm run dev     # http://localhost:5173/sieve/
@@ -50,7 +50,8 @@ drafts/       your drafts (git-ignored); queued ones move to drafts/queued/
 | `npm run puzzle:add <drafts…> [-- --date YYYY-MM-DD]` | Queue drafts on the next free days (or a given future day) | < 1 s |
 | `npm run puzzle:list` · `puzzle:fresh` | The schedule and gaps · freshness of every puzzle | < 1 s |
 | `npm run pool:new <id> "<theme>" [-- --dry --drop Q… --class Q… --mode … --min-links N --build]` | Create a complete list for any theme (below) | ~1 min |
-| `npm run pool:build <id>` | Build a list from Wikidata + QRank | s cached; 1–10 min fresh |
+| `npm run pool:build <id>` | Build a list: Wikidata + QRank, merged with the config's datasets (`sources`) | s cached; 1–10 min fresh |
+| `npm run pool:probe -- <url> --pool <id> --name <col>` | Judge a candidate dataset (CSV/JSON/JSONL, `--wikitable`, `--infobox`): how many best-known answers it joins, how full each field is | ~5 s |
 | `npm run pool:check <id> [-- --list N]` | Data check (gaps, impossible values, outliers, duplicates, aliases); `--list` prints the N best-known answers with facts | ~1 s |
 | `npm run pool:facts <id> [top]` | Every fact Wikidata has for the best-known answers; `+` marks unused ones | ~1 min |
 

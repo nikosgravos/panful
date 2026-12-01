@@ -1,7 +1,7 @@
 // Check an answer list in seconds:  npm run pool:check <pool> [--list]
 //
 // Replaces most manual data inspection after `npm run pool:build`. It flags what usually goes wrong
-// with Wikidata-built lists, most familiar answers first, so only real problems need a web search:
+// with built lists (and, for multi-source lists, the facts the sources disagree on), most familiar answers first, so only real problems need a web search:
 //   - famous answers missing a fact (they can never pass a filter on it)
 //   - impossible or outlying values (future years, negative sizes, a value far from the rest)
 //   - duplicate names, and aliases that are another answer's name (typing them is ambiguous)
@@ -10,9 +10,13 @@
 // few hundred, read them all: they're the answers players will actually type.
 // Fix findings in scripts/pools/sources/<pool>.overrides.json and rebuild from the cache.
 
+import { existsSync, readFileSync } from 'node:fs'
+import { dirname, join } from 'node:path'
+import { fileURLToPath } from 'node:url'
 import { loadPool } from '../puzzles/common.mjs'
 import { normalize as norm } from '../util.mjs'
 
+const HERE = dirname(fileURLToPath(import.meta.url))
 const [id, ...flags] = process.argv.slice(2)
 if (!id) throw new Error('usage: npm run pool:check <pool> [--list [N]]')
 const listAt = flags.indexOf('--list')
@@ -74,10 +78,21 @@ for (const a of top) {
 // Famous answers with no facts at all.
 for (const a of answers.slice(0, 100)) if (!tags.some((t) => a.tags[t] !== undefined)) say('member', `${a.name} (${a.id}) has no facts at all: is it really a ${pool.title.toLowerCase().replace(/s$/, '')}?`)
 
+// Facts the merged sources disagree on (written by pool:build), unless an override settles them.
+const conflictsFile = join(HERE, '.cache', 'reports', `${id}.conflicts.json`)
+const overridesFile = join(HERE, 'sources', `${id}.overrides.json`)
+if (existsSync(conflictsFile)) {
+  const fixed = existsSync(overridesFile) ? JSON.parse(readFileSync(overridesFile, 'utf8')).answers ?? {} : {}
+  const rank = new Map(top.map((a, i) => [a.id, i]))
+  const show = (v) => (Array.isArray(v) ? v.join('/') : String(v))
+  for (const c of JSON.parse(readFileSync(conflictsFile, 'utf8')).filter((x) => rank.has(x.id) && fixed[x.id]?.tags?.[x.tag] === undefined).sort((x, y) => rank.get(x.id) - rank.get(y.id)))
+    say('conflict', `${c.name}: ${c.tag} = ${show(c.chosen)} (${Object.entries(c.values).map(([s, v]) => `${s} ${show(v)}`).join(', ')})`)
+}
+
 console.log('')
 if (!issues.length) console.log('No issues found.')
 else {
-  const groups = { gap: 'Gaps to fill (overrides "answers" → "tags")', value: 'Impossible values', outlier: 'Outliers to check', name: 'Duplicate names', alias: 'Ambiguous aliases', member: 'Doubtful members (overrides "exclude")' }
+  const groups = { conflict: 'Sources disagree (chosen value first; settle in overrides "answers" → "tags")', gap: 'Gaps to fill (overrides "answers" → "tags")', value: 'Impossible values', outlier: 'Outliers to check', name: 'Duplicate names', alias: 'Ambiguous aliases', member: 'Doubtful members (overrides "exclude")' }
   for (const [kind, title] of Object.entries(groups)) {
     const list = issues.filter((i) => i.kind === kind)
     if (!list.length) continue

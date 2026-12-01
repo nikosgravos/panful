@@ -28,7 +28,7 @@ export function kindOf(tag) {
   if (/^(alive)$|year|founded|formed|decade|era|discovered|released|debut|^(born|died)$/i.test(tag)) return 'time'
   if (/countr|continent|born|^lat$|origin|region/i.test(tag)) return 'place'
   if (/oscar|grammy|award|nobel|won|wins|medal|chart|number1/i.test(tag)) return 'achievement'
-  if (/based|sequel|series|^cover|Cover|sample|member|spouse|parent|nintendo|publisher|label/.test(tag)) return 'relation'
+  if (/^named|based|sequel|series|^cover|Cover|sample|member|spouse|parent|nintendo|publisher|label/.test(tag)) return 'relation'
   if (/^z$|age|seasons|episodes|minutes|population|elevation|height|weight|mass|length|count|size|rank|number$|cm$|kg$|duration/i.test(tag)) return 'number'
   return 'category'
 }

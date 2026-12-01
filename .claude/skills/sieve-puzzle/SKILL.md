@@ -106,8 +106,9 @@ Prompt wording and scope, the ending, filters to use or avoid, difficulty, era o
 |---|---|---|
 | Existing lists and schedule | `ls src/content/pools` · `npm run puzzle:list` · `npm run puzzle:fresh` | instant |
 | New list | `npm run pool:new <id> "<theme>" -- --dry`, then with `--drop Q…` and without `--dry` (`--build` builds and checks) | ~1 min |
+| Find datasets | web search (several queries in one turn), then `npm run pool:probe -- <url> --pool <id> --name <col>` · `-- --infobox <template> --pool <id>` · `-- --wikitable "<page>" --name <col> --pool <id>` | ~5 s each |
 | Rebuild after edits | `npm run pool:build <id>` | s cached |
-| Read the data | `npm run pool:check <id> -- --list 300` | 1 s + a read |
+| Read the data | `npm run pool:check <id> -- --list 300` (incl. facts the sources disagree on) | 1 s + a read |
 | New fact | `npm run pool:facts <id>` | ~1 min |
 | Designs | `npm run puzzle:search <id> <difficulty> [-- --trap X --gold "A,B" --avoid tag --replace <id>]` | < 1 s |
 | One step at a time | `npm run puzzle:splits <id>` or `drafts/<slug>.json` | < 1 s |
@@ -120,8 +121,10 @@ Prompt wording and scope, the ending, filters to use or avoid, difficulty, era o
    - **Branches:** read them and `--drop` off-theme ones ("meat pastry" makes hot dogs pastries; birds sit inside reptiles: `--drop Q5113`). An item stays if it also belongs through a good branch.
    - **People famous for something else** (John Cena as a rapper): damp with `"popScale": 0.3` in the overrides.
    - **Facts:** it picks a type, country, years, measures, small categories and yes/no facts only where a missing value means "no"; awards are patchy, so verify the famous ones. Edit the declarative `facts` freely (add from its "also available" line).
-   - It writes `scripts/pools/sources/<id>.config.mjs` and an empty `<id>.overrides.json`. Curated tables keyed by Wikidata ids (the bug list) are fine where Wikidata models a category badly.
-   - **Read the list** with `pool:check -- --list 300`: missing famous members, wrong facts, impossible values, duplicate names, ambiguous aliases. Fix through the overrides (`exclude`, `answers` with `name`/`aliases`/`tags`/`untag`/`popScale`, `add`) and rebuild; never edit the built JSON. Add common nicknames as aliases (*GoT*, *NYC*). Shared names are disambiguated automatically.
+   - It writes `scripts/pools/sources/<id>.config.mjs` and an empty `<id>.overrides.json`.
+   - **Merge ready-made datasets; don't hand-curate facts a dataset already holds.** Wikidata gives the complete list and familiarity, but its facts are thin. For every new list, search the web for the theme's best structured data, several queries in one turn: TidyTuesday, GitHub raw CSV/JSON, Kaggle mirrors, official registers and open APIs, Wikipedia list tables, and the uniform infobox most themes' articles share (`{{Infobox cheese}}`, `{{Infobox dog breed}}`). Judge each in seconds with `pool:probe`, which shows how many of the top 300 it joins and how full each field is. Then wire the best one to three into the config's `sources` and `combine`, as in `cheese.config.mjs`. Choose each tag's source order and mode by scoring against a few dozen answers you know. Sources that only record presence (a "whey" label) return true or nothing, never false.
+   - **Hand-curate only what no source has** (what a name means, "sold fresh"). Put verified fixes in the overrides; derived tags (`derive`) are computed after them.
+   - **Read the list** with `pool:check -- --list 300`: facts the sources disagree on (the main review list: settle each in the overrides), missing famous members, wrong facts, impossible values, duplicate names, ambiguous aliases. Fix through the overrides (`exclude`, `answers` with `name`/`aliases`/`tags`/`untag`/`popScale`, `add`) and rebuild; never edit the built JSON. Add common nicknames as aliases (*GoT*, *NYC*). Shared names are disambiguated automatically.
 3. **Map the answer space** by familiarity: top of mind (~30 first answers: decoys and the trap), mid tier and deep tier (gold).
 4. **Choose the ending** sized for the level (8+ well-known gold answers on easy, 2+ on expert) and the trap. Check what's been done on this list (rule 10) and pick a signature fact (rule 11).
 5. **Design the filters.** Start with `puzzle:search`; pick a design whose deciding facts players can know. Or build step by step with `puzzle:splits`, steering each staying side toward the gold answers and alternating bigger/smaller. If nothing balances, zoom in differently or add a fact.
