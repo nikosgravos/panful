@@ -1,4 +1,6 @@
-import { useState, useSyncExternalStore } from 'react'
+import { useDeferredValue, useMemo, useState, useSyncExternalStore } from 'react'
+import type { PuzzleContext } from '../engine'
+import { readTyped } from './typed'
 
 // Small external-store hooks, so components never read the clock or window during render.
 
@@ -67,6 +69,19 @@ export function useStopwatch(): { elapsed: number; read: () => number } {
   const [start] = useState(() => Date.now())
   const current = useNow()
   return { elapsed: Math.max(0, current - start), read: () => Date.now() - start }
+}
+
+/**
+ * What the text being typed will count as, when autocorrect changes it ("ricota" → "Ricotta"), so
+ * the player sees the correction before submitting; `null` while it reads as typed or matches
+ * nothing. Matched in the background (deferred), so typing never waits on a big list.
+ */
+export function useAutocorrect(ctx: PuzzleContext, value: string, fits = 0, hintFilter = fits): string | null {
+  const typed = useDeferredValue(value)
+  return useMemo(() => {
+    const t = readTyped(ctx, typed, fits, hintFilter)
+    return t.kind === 'match' && t.corrected ? t.answer.name : null
+  }, [ctx, typed, fits, hintFilter])
 }
 
 /** Mouse or trackpad: safe to autofocus inputs without popping up a touch keyboard. */

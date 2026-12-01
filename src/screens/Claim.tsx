@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { CLAIM_GOLD, FILTER_COUNT, checkClaim, formatGold, jumpLoss, percent, pickShare, type GameState, type PuzzleContext } from '../engine'
 import { AnswerBar } from '../ui/AnswerBar'
+import { useAutocorrect } from '../ui/hooks'
 import { Hud } from '../ui/Hud'
 import { FONT, darkButton, drop, goldButton, label, ring, shadow } from '../ui/pixel'
 import { Track } from '../ui/Track'
@@ -35,15 +36,12 @@ export function Claim({ ctx, game, onStake, onWalk, onFinish }: ClaimProps) {
   const jumped = strike?.type === 'claim' && strike.jumped
   const walked = strike?.type === 'walk'
   const noun = answerNoun(ctx.puzzle.prompt)
+  const correction = useAutocorrect(ctx, value, FILTER_COUNT)
 
   const submit = () => {
     const t = readTyped(ctx, value, FILTER_COUNT)
     if (t.kind === 'empty') return setNote({ text: `Nothing typed. Type another ${noun.bare} to re-pan with, or challenge with ${name(pick)}.`, error: true })
     if (t.kind === 'unknown') return setNote({ text: notInPool(ctx, value), error: true })
-    if (t.kind === 'suggest') {
-      setValue(t.answer.name)
-      return setNote({ text: `Did you mean ${t.answer.name}? Press Re-pan to confirm.`, error: false })
-    }
     if (!checkClaim(game, ctx, t.answer.id).ok) return setNote({ text: whyNot(ctx, t.answer, FILTER_COUNT), error: true })
     setPick(t.answer.id)
     setValue('')
@@ -120,6 +118,7 @@ export function Claim({ ctx, game, onStake, onWalk, onFinish }: ClaimProps) {
                 submitLabel="Re-pan"
                 placeholder={`Or re-pan first (free)…`}
                 note={note}
+                correction={correction}
               />
               <button type="button" onClick={onWalk} style={{ ...darkButton, height: 40, fontSize: 13 }}>
                 Walk away with {formatGold(game.gold)} gold

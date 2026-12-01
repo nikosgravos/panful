@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { TIER_NAME, checkRepan, filterPay, formatGold, nextPay, poolFunnel, receiptFor, summarize, type GameState, type PuzzleContext } from '../engine'
 import { AnswerBar, PayChip } from '../ui/AnswerBar'
-import { useStopwatch } from '../ui/hooks'
+import { useAutocorrect, useStopwatch } from '../ui/hooks'
 import { Hud } from '../ui/Hud'
 import { FONT, buttonReset, darkButton, goldButton, label, parchment, walnut } from '../ui/pixel'
 import { TIER_COLOR } from '../ui/tiers'
@@ -142,16 +142,13 @@ function NextMove({ ctx, game, name, onHold, onRepan }: { ctx: PuzzleContext; ga
   const clock = useStopwatch()
   const n = game.revealed
   const noun = answerNoun(ctx.puzzle.prompt)
+  const correction = useAutocorrect(ctx, value, n)
 
   const submit = () => {
     const t = readTyped(ctx, value, n)
     // Enter on an empty box keeps the answer: the default move needs no typing.
     if (t.kind === 'empty') return onHold(clock.read())
     if (t.kind === 'unknown') return setNote({ text: notInPool(ctx, value, n), error: true })
-    if (t.kind === 'suggest') {
-      setValue(t.answer.name)
-      return setNote({ text: `Did you mean ${t.answer.name}? Press Re-pan to confirm.`, error: false })
-    }
     const check = checkRepan(game, ctx, t.answer.id)
     if (check.ok) return onRepan(t.answer.id, clock.read())
     if (check.reason === 'same-answer') return setNote({ text: `${t.answer.name} is already your answer. Press Keep.`, error: true })
@@ -177,6 +174,7 @@ function NextMove({ ctx, game, name, onHold, onRepan }: { ctx: PuzzleContext; ga
         submitLabel="Re-pan"
         placeholder={`Another ${noun.bare}…`}
         note={note}
+        correction={correction}
       />
     </>
   )
@@ -190,15 +188,13 @@ function Salvage({ ctx, game, onSalvage, onGiveUp }: { ctx: PuzzleContext; game:
   const n = game.revealed
   const noun = answerNoun(ctx.puzzle.prompt)
   const kept = ctx.puzzle.filters[n - 1].sides.pass
+  // The sides on screen are the missed filter's, so typing one of them gets explained, not corrected.
+  const correction = useAutocorrect(ctx, value, n, n - 1)
 
   const submit = () => {
-    const t = readTyped(ctx, value, n)
+    const t = readTyped(ctx, value, n, n - 1)
     if (t.kind === 'empty') return setNote({ text: `Nothing typed. Type ${noun.a} from the side that stayed in, then press Rescue.`, error: true })
-    if (t.kind === 'unknown') return setNote({ text: notInPool(ctx, value), error: true })
-    if (t.kind === 'suggest') {
-      setValue(t.answer.name)
-      return setNote({ text: `Did you mean ${t.answer.name}? Press Rescue to confirm.`, error: false })
-    }
+    if (t.kind === 'unknown') return setNote({ text: notInPool(ctx, value, n - 1), error: true })
     if (t.answer.id === game.answerId) return setNote({ text: `${t.answer.name} just missed. Try another.`, error: true })
     onSalvage(t.answer.id, clock.read())
   }
@@ -222,6 +218,7 @@ function Salvage({ ctx, game, onSalvage, onGiveUp }: { ctx: PuzzleContext; game:
         submitLabel="Rescue"
         placeholder={`Another ${noun.bare}…`}
         note={note}
+        correction={correction}
       />
       <button type="button" onClick={onGiveUp} style={{ ...darkButton, height: 38, fontSize: 13 }}>
         {game.gold > 0 ? `Leave with ${formatGold(game.gold)} gold` : 'Leave the pan'}

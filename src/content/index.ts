@@ -1,4 +1,4 @@
-import { createPuzzleContext, makeAnswer, validatePuzzle, type Answer, type Difficulty, type Filter, type Puzzle, type PuzzleContext, type Tags } from '../engine'
+import { createPuzzleContext, makeAnswer, prepareMatching, validatePuzzle, type Answer, type Difficulty, type Filter, type Puzzle, type PuzzleContext, type Tags } from '../engine'
 import { panDate } from './panTime'
 
 // Content layout (Stage 1: everything lives in the repo):
@@ -34,6 +34,9 @@ export interface PuzzleFile {
 const puzzleFiles = import.meta.glob<PuzzleFile>('./puzzles/*.json', { eager: true, import: 'default' })
 const poolFiles = import.meta.glob<PoolFile>('./pools/*.json', { import: 'default' })
 
+/** Every answer list in the repo, used by a puzzle or not. */
+export const POOL_IDS: readonly string[] = Object.keys(poolFiles).map((path) => /([^/]+)\.json$/.exec(path)![1]).sort()
+
 const dateOf = (path: string) => /(\d{4}-\d{2}-\d{2})\.json$/.exec(path)?.[1]
 
 /** Every puzzle, oldest first. */
@@ -64,7 +67,12 @@ export function loadPool(id: string): Promise<readonly Answer[]> {
   if (!p) {
     const load = poolFiles[`./pools/${id}.json`]
     if (!load) return Promise.reject(new Error(`Unknown pool "${id}"`))
-    p = load().then((file) => file.answers.map((a) => makeAnswer(a)))
+    p = load().then((file) => {
+      const pool = file.answers.map((a) => makeAnswer(a))
+      // Index names for autocorrect now, not on the player's first keystroke.
+      prepareMatching(pool)
+      return pool
+    })
     pools.set(id, p)
   }
   return p

@@ -4,7 +4,7 @@
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { normalize } from '../util.mjs'
+import { countLetters, countWords } from '../util.mjs'
 
 export const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..')
 export const PUZZLES_DIR = join(ROOT, 'src', 'content', 'puzzles')
@@ -51,10 +51,8 @@ export function loadPool(id) {
     const data = JSON.parse(readFileSync(file, 'utf8'))
     // Derived tags, as the engine's makeAnswer adds them.
     for (const a of data.answers) {
-      // As the engine: a trailing bracketed disambiguation, "The Office (2001)", doesn't count.
-      const bare = a.name.replace(/\s*\([^()]*\)\s*$/, '').trim() || a.name
-      a.tags.letters = normalize(bare).replace(/[^a-z]/g, '').length
-      a.tags.words = bare.split(/\s+/).filter((w) => /[a-z0-9]/i.test(w)).length
+      a.tags.letters = countLetters(a.name)
+      a.tags.words = countWords(a.name)
     }
     pools.set(id, data)
   }

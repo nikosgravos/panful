@@ -11,10 +11,12 @@ export interface AnswerBarProps {
   placeholder: string
   /** A correction or error shown above the bar. */
   note: { text: string; error: boolean } | null
+  /** The answer autocorrect will submit, when it differs from what's typed (see useAutocorrect). */
+  correction?: string | null
 }
 
 /** Text input + submit: the one control for typing an answer. */
-export function AnswerBar({ value, onChange, onSubmit, submitLabel, placeholder, note }: AnswerBarProps) {
+export function AnswerBar({ value, onChange, onSubmit, submitLabel, placeholder, note, correction }: AnswerBarProps) {
   const submit = (e: FormEvent) => {
     e.preventDefault()
     onSubmit()
@@ -48,6 +50,14 @@ export function AnswerBar({ value, onChange, onSubmit, submitLabel, placeholder,
           {submitLabel}
         </button>
       </form>
+      {/* Always rendered (empty when there's nothing to say) so screen readers announce changes. */}
+      <p aria-live="polite" style={{ margin: correction && value.trim() ? 0 : '-8px 0 0', fontFamily: FONT.elite, fontSize: 14, lineHeight: 1.3, color: '#bff5ea' }}>
+        {correction && value.trim() && (
+          <>
+            Counts as <b style={{ color: '#ffd34d', fontWeight: 400 }}>{correction}</b>
+          </>
+        )}
+      </p>
     </div>
   )
 }

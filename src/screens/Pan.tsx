@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { FILTER_GOLD, type GameState, type PuzzleContext } from '../engine'
 import { AnswerBar } from '../ui/AnswerBar'
-import { useStopwatch } from '../ui/hooks'
+import { useAutocorrect, useStopwatch } from '../ui/hooks'
 import { DifficultyTag } from '../ui/Difficulty'
 import { Hud } from '../ui/Hud'
 import { FONT, label, walnut } from '../ui/pixel'
@@ -26,15 +26,12 @@ export function Pan({ ctx, game, onCommit }: PanProps) {
   const [note, setNote] = useState<{ text: string; error: boolean } | null>(null)
   const noun = answerNoun(puzzle.prompt)
   const clock = useStopwatch()
+  const correction = useAutocorrect(ctx, value)
 
   const submit = () => {
     const t = readTyped(ctx, value)
     if (t.kind === 'empty') return setNote({ text: `Type ${noun.a} first.`, error: true })
     if (t.kind === 'unknown') return setNote({ text: notInPool(ctx, value, 0), error: true })
-    if (t.kind === 'suggest') {
-      setValue(t.answer.name)
-      return setNote({ text: `Did you mean ${t.answer.name}? Drop it in to confirm.`, error: false })
-    }
     onCommit(t.answer.id, clock.read())
   }
 
@@ -76,6 +73,7 @@ export function Pan({ ctx, game, onCommit }: PanProps) {
             submitLabel="Drop it in"
             placeholder={`Type ${noun.a}…`}
             note={note}
+            correction={correction}
           />
         </section>
       </div>

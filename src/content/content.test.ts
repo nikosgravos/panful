@@ -1,12 +1,10 @@
 import { describe, expect, it, vi } from 'vitest'
 import { matchTyped, normalize, validatePuzzle } from '../engine'
-import { PUZZLES, loadPool, loadPuzzle, nextPanAt, panDate, playablePuzzles, todaysPuzzle } from './index'
+import { POOL_IDS, PUZZLES, loadPool, loadPuzzle, nextPanAt, panDate, playablePuzzles, todaysPuzzle } from './index'
 
 // Answer lists are large JSON files (the film list is 10 MB); the first one to load also pays for
 // transforming them, which takes longer than vitest's 5 s default on CI runners.
-vi.setConfig({ testTimeout: 30_000 })
-
-const POOL_IDS = [...new Set(PUZZLES.map((p) => p.poolId))]
+vi.setConfig({ testTimeout: 60_000 })
 
 describe.each(POOL_IDS)('pool %s', (poolId) => {
   it('has unique ids and unique names, most familiar first', async () => {
@@ -22,6 +20,31 @@ describe.each(POOL_IDS)('pool %s', (poolId) => {
     const pool = await loadPool(poolId)
     const top = pool[0]
     expect(matchTyped(pool, top.name.toUpperCase())?.answer).toBe(top)
+  })
+})
+
+// Every list in the repo, used by a puzzle yet or not: whatever a future pan picks, each of its
+// answers can be typed by its name (in any case) and by each alias that isn't another answer's name.
+describe.each(POOL_IDS)('typing every answer in the %s list', (poolId) => {
+  it('reaches it by name and alias', async () => {
+    const pool = await loadPool(poolId)
+    const names = new Map<string, string>()
+    for (const a of pool) {
+      const key = normalize(a.name)
+      expect(key, `${a.id} "${a.name}" has nothing typeable`).not.toBe('')
+      expect(names.get(key), `"${a.name}" reads the same as another answer's name`).toBeUndefined()
+      names.set(key, a.id)
+    }
+    const bad: string[] = []
+    for (const a of pool) {
+      for (const typed of [a.name, a.name.toLowerCase(), a.name.toUpperCase()]) if (matchTyped(pool, typed)?.answer !== a) bad.push(typed)
+      for (const al of a.aliases) {
+        const owner = names.get(normalize(al))
+        if ((owner ?? a.id) !== a.id) continue // another answer's name wins, by design
+        if (matchTyped(pool, al)?.answer.id !== a.id && !pool.some((b) => b !== a && b.aliases.some((x) => normalize(x) === normalize(al)) && pool.indexOf(b) < pool.indexOf(a))) bad.push(`alias ${al} of ${a.name}`)
+      }
+    }
+    expect(bad.slice(0, 20), `${bad.length} answers can't be typed`).toEqual([])
   })
 })
 

@@ -1,19 +1,24 @@
 import { firstMiss, normalize, receiptFor, fitsFirst, matchTyped, type Answer, type PuzzleContext } from '../engine'
 
-export type Typed = { kind: 'empty' } | { kind: 'unknown' } | { kind: 'suggest'; answer: Answer } | { kind: 'exact'; answer: Answer }
+/**
+ * - `match`: the answer it counts as, taken without asking (Krillion-style autocorrect).
+ *   `corrected` when that answer's name reads differently from what was typed (a typo fixed, an
+ *   alias, a name completed), so the screen can show what it will count as before it's submitted.
+ */
+export type Typed = { kind: 'empty' } | { kind: 'unknown' } | { kind: 'match'; answer: Answer; corrected: boolean }
 
 /**
- * Reads what the player typed. A close misspelling comes back as a suggestion to confirm,
- * preferring answers that fit the first `fits` filters. Filter `fits` is the one whose sides are
- * on screen: typing one of those sides ("animated", "4") is never "corrected" into some
+ * Reads what the player typed. Ties between equally close answers go to ones that fit the first
+ * `fits` filters (the moves that are open). `hintFilter` is the filter whose two sides are on
+ * screen (default `fits`): typing one of those sides ("animated", "4") is never corrected into an
  * answer that happens to look similar; it comes back unknown, and `notInPool` explains.
  */
-export function readTyped(ctx: PuzzleContext, value: string, fits = 0): Typed {
+export function readTyped(ctx: PuzzleContext, value: string, fits = 0, hintFilter = fits): Typed {
   if (!value.trim()) return { kind: 'empty' }
   const m = matchTyped(ctx.pool, value, (a) => fitsFirst(ctx, a.id, fits))
   if (!m) return { kind: 'unknown' }
-  if (m.exact) return { kind: 'exact', answer: m.answer }
-  return answersHint(ctx, value, fits) ? { kind: 'unknown' } : { kind: 'suggest', answer: m.answer }
+  if (!m.exact && answersHint(ctx, value, hintFilter)) return { kind: 'unknown' }
+  return { kind: 'match', answer: m.answer, corrected: normalize(m.answer.name) !== normalize(value) }
 }
 
 /** What the prompt asks for: "Name a TV show" → { a: 'a TV show', bare: 'TV show' }. */
@@ -46,4 +51,3 @@ export function whyNot(ctx: PuzzleContext, answer: Answer, count: number): strin
   const miss = firstMiss(ctx, answer.id, count)
   return miss >= 0 ? receiptFor(ctx.puzzle.filters[miss], answer) : "That answer can't go in the pan."
 }
-

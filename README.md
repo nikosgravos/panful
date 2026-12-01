@@ -4,7 +4,7 @@ A daily trivia pan. Type one answer to a prompt ("Name an animated film"), then 
 
 - **Tiers** out of 2,500: Diamond (perfect), Platinum 2,200+, Golden 1,800+, Silver 1,200+, Bronze 800+, Copper 400+, else Fool's Gold. Each has its own Nugs.
 - **Pay clock:** full pay within 20 s, half after. It never ends the pan; the Claim Jumper has no clock.
-- **Answers:** no list is shown; typos are autocorrected, and typing a side ("animated") gets a reminder.
+- **Answers:** no list is shown. Autocorrect is generous, Krillion-style: case, accents, punctuation, a missing "The", "&" vs "and", numbers as words or Roman numerals, plurals and a few typos are all read past, aliases and subtitles count, and the closest answer is taken without a confirm step ("Counts as …" shows it while typing). Typing a side ("animated") gets a reminder instead (`src/engine/answers.ts`).
 
 Client-only on GitHub Pages: `https://nikosgravos.github.io/panful/`. Node 22+; pool building needs internet (Wikidata, QRank, the configs' datasets).
 
