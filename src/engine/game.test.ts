@@ -250,11 +250,12 @@ describe('on track for', () => {
 })
 
 describe('pay clock', () => {
-  it('pays in full within 20 seconds, half after that, never lower', () => {
-    expect([0, 10_000, 20_000, 20_001, 60_000, 600_000].map(paceFactor)).toEqual([1, 1, 1, 0.5, 0.5, 0.5])
+  it('pays in full within 30 seconds, half after that, never lower', () => {
+    expect([0, 20_000, 25_000, 30_000, 30_001, 60_000, 600_000].map(paceFactor)).toEqual([1, 1, 1, 1, 0.5, 0.5, 0.5])
     expect(pacedPay(300, 0)).toBe(300)
+    expect(pacedPay(300, 25_000)).toBe(300)
     expect(pacedPay(300, 35_000)).toBe(150)
-    expect(pacedPay(100, 25_000)).toBe(50)
+    expect(pacedPay(100, 31_000)).toBe(50)
   })
 
   it('sets the pay of the filter revealed after the answer', () => {

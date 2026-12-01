@@ -118,10 +118,9 @@ export default function App() {
     }
   }, [puzzle, ctx])
 
-  const sum = ctx ? summarize(game, ctx) : null
-  // During play Nugs is gold at best; the platinum and diamond looks are rewards on the result screen.
-  const reached = sum ? (sum.tier ?? sum.onTrackFor) : 'golden'
-  const nugs = (reached === 'diamond' || reached === 'platinum') && screen !== 'result' ? 'golden' : reached
+  // Nugs stays golden through the pan: how it ranks (its look and colour) is revealed on the result screen.
+  const finished = ctx && screen === 'result' ? summarize(game, ctx).tier : null
+  const nugs = finished ?? 'golden'
   // How much of the pan's gravel is washed out: one step per filter revealed.
   const stage = screen === 'claim' || screen === 'result' ? 5 : screen === 'shake' ? game.revealed : 0
   const at = game.log.length

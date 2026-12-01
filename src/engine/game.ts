@@ -13,7 +13,7 @@ import type { Answer, Filter, GameEnd, GameEvent, GameState } from './types'
 // player just doesn't know which half stays in. Scoring: deeper filters pay more, whether you
 // kept your answer or re-panned it (re-panning is free). A miss can be rescued with an answer from
 // the half that stayed in, for half that filter's pay. Every answer is on a pay clock (PACE): full
-// pay when made within 20 seconds, half after that, never ending the pan. Dodging the
+// pay when made within 30 seconds, half after that, never ending the pan. Dodging the
 // Claim Jumper (no clock) pays a big bonus; getting jumped costs half your gold; walking away keeps
 // what you have.
 
@@ -37,7 +37,7 @@ export function filterPay(k: number, rescued = false): number {
  * within `fullMs` earns full pay; a slower one earns `late` of it. Taking your time never ends the
  * pan. The Claim Jumper has no clock.
  */
-export const PACE = { fullMs: 20_000, late: 0.5 } as const
+export const PACE = { fullMs: 30_000, late: 0.5 } as const
 
 /** The share of pay an answer earns after `elapsedMs` of thinking: 1, or PACE.late once slow. */
 export function paceFactor(elapsedMs: number): number {

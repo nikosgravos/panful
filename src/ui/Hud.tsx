@@ -1,6 +1,5 @@
-import { FILTER_COUNT, MAX_GOLD, TIER_NAME, formatGold, summarize, type GameState, type PuzzleContext } from '../engine'
+import { FILTER_COUNT, MAX_GOLD, formatGold, type GameState, type PuzzleContext } from '../engine'
 import { FONT, inset, label } from './pixel'
-import { TIER_COLOR } from './tiers'
 
 type Pip = 'passed' | 'salvaged' | 'missed' | 'next' | 'hidden'
 
@@ -23,12 +22,11 @@ function pips(game: GameState): Pip[] {
 }
 
 /**
- * The slim top bar: five filter pips, then the Claim Jumper as a marker of its own, and the gold
- * so far with the best finish still in reach. The last change in gold pops up beside it, unless `pop` is off.
+ * The slim top bar: five filter pips, then the Claim Jumper as a marker of its own, and the gold so
+ * far, always in gold: how the pan ranks (and its colour) is only revealed on the result screen. The
+ * last change in gold pops up beside it, unless `pop` is off.
  */
-export function Hud({ ctx, game, pop = true }: { ctx: PuzzleContext; game: GameState; pop?: boolean }) {
-  const sum = summarize(game, ctx)
-  const tier = sum.tier ?? sum.onTrackFor
+export function Hud({ game, pop = true }: { ctx: PuzzleContext; game: GameState; pop?: boolean }) {
   const claim = game.end === 'held' ? 'held' : game.end === 'jumped' ? 'jumped' : game.end === 'walked' ? 'walked away' : game.status === 'claim' ? 'next' : 'hidden'
   const claimLook = claim === 'held' ? PIP.passed : claim === 'jumped' ? PIP.missed : claim === 'next' ? { bg: '#5a1d14', fg: '#ffd34d', edge: '#ffd34d' } : claim === 'walked away' ? { bg: '#2a1a14', fg: '#f3dfb4', edge: '#a8916c' } : { bg: '#2a1a14', fg: '#c98a6a', edge: '#7a3a22' }
   const last = game.log.at(-1)
@@ -47,14 +45,9 @@ export function Hud({ ctx, game, pop = true }: { ctx: PuzzleContext; game: GameS
       <span aria-label={`Claim Jumper: ${claim}`} style={{ ...label(claimLook.fg, 10), height: 22, display: 'flex', alignItems: 'center', padding: '0 7px', letterSpacing: 1, background: claimLook.bg, boxShadow: inset(2, claimLook.edge), whiteSpace: 'nowrap' }}>
         Claim
       </span>
-      <div style={{ position: 'relative', marginLeft: 'auto', display: 'flex', alignItems: 'center', gap: 6 }} aria-label={`${formatGold(game.gold)} of ${formatGold(MAX_GOLD)} gold.${sum.tier ? ` ${TIER_NAME[sum.tier]}` : ''}`} role="status">
+      <div style={{ position: 'relative', marginLeft: 'auto', display: 'flex', alignItems: 'center', gap: 6 }} aria-label={`${formatGold(game.gold)} of ${formatGold(MAX_GOLD)} gold.`} role="status">
         <span className="coin" aria-hidden />
-        <span style={{ display: 'flex', flexDirection: 'column', lineHeight: 1 }}>
-          <span style={{ fontFamily: FONT.rye, fontSize: 19, color: TIER_COLOR[tier] }}>
-            {formatGold(game.gold)}
-          </span>
-          {sum.tier && <span style={{ ...label(TIER_COLOR[tier], 9), letterSpacing: 1, marginTop: 2, whiteSpace: 'nowrap' }}>{TIER_NAME[tier]}</span>}
-        </span>
+        <span style={{ fontFamily: FONT.rye, fontSize: 19, lineHeight: 1, color: '#ffd34d' }}>{formatGold(game.gold)}</span>
         {pop && delta !== 0 && (
           <span key={game.log.length} className="gold-pop" aria-hidden style={{ ...label(delta > 0 ? '#ffd34d' : '#ffb3a6', 13), position: 'absolute', right: 'calc(100% + 8px)', top: 4, fontWeight: 600, whiteSpace: 'nowrap' }}>
             {delta > 0 ? `+${formatGold(delta)}` : `−${formatGold(-delta)}`}

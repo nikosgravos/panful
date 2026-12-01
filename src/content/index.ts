@@ -47,6 +47,7 @@ export const PUZZLES: readonly Puzzle[] = Object.entries(puzzleFiles)
   .map(({ date, file }, i) => ({ ...file, id: file.id, number: i + 1, date }))
 
 export { PAN_TIME_ZONE, nextPanAt, panDate } from './panTime'
+export { MOCK_SCORES, loadScores, mockScoreSource, setScoreSource, type ScoreSource } from './scores'
 
 /** Puzzles that can be played at `ms`: today's (by New York's date) and every earlier one, newest first. */
 export function playablePuzzles(ms: number): Puzzle[] {

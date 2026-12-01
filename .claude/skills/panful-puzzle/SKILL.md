@@ -14,7 +14,7 @@ The user gives a theme, **a difficulty** and maybe guidance. You design one dail
 - **Five filters**, one at a time, each splitting the answers in two. The player sees **both halves** (`sides`) but not which stays in, then **keeps** or **re-pans** to an answer fitting every filter so far. Filters pay 100–500.
 - **Rescue:** after a miss, name an answer from the staying half (half pay) or leave. A wrong rescue ends the pan.
 - **Claim Jumper:** after filter 5 he takes the **most-picked answer fitting all five**. Challengers with another fitting answer strike gold (+1,000); his target loses half its gold.
-- **Pay clock:** full pay within 20 s, half after. So sides must be quick to read and deciding facts recallable, not researchable.
+- **Pay clock:** full pay within 30 s, half after. So sides must be quick to read and deciding facts recallable, not researchable.
 
 A puzzle = a pool of tagged answers, a difficulty, five tag tests with two sides each, and a pick model.
 

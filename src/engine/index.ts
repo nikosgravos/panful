@@ -1,5 +1,6 @@
 export * from './answers'
 export * from './audit'
+export * from './distribution'
 export * from './filters'
 export * from './game'
 export * from './puzzle'

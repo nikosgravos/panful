@@ -109,7 +109,7 @@ export type GameEnd = 'busted' | 'held' | 'jumped' | 'walked'
 
 /** Every event carries the gold it earned (or lost), so totals and breakdowns come from the log. */
 export type GameEvent =
-  /** `pace`: the share of pay the answer earned on the pay clock (1 = full, down to PACE.floor). */
+  /** `pace`: the share of pay the answer earned on the pay clock (1 = full, or PACE.late when slow). */
   | { type: 'reveal'; filterIndex: number; answerId: string; survived: boolean; pace: number; gold: number }
   /** A free switch before a filter. */
   | { type: 'repan'; from: string; to: string; afterReveal: number; gold: number }

@@ -1,6 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
-import { MAX_GOLD, SHARE_EMOJI, TIER_NAME, formatGold, percent, pickShare, shareMarks, shareText, struckGoldShare, summarize, type GameState, type PuzzleContext } from '../engine'
+import { loadScores } from '../content'
+import { MAX_GOLD, SHARE_EMOJI, TIER_NAME, formatGold, pickShare, shareMarks, shareText, summarize, type GameState, type PuzzleContext, type ScoreDistribution } from '../engine'
 import { dateMs, formatPanDate, untilMidnight } from '../ui/format'
+import { ScoreCurve } from '../ui/ScoreCurve'
+import { verdictLine } from '../ui/verdict'
 import { useNow } from '../ui/hooks'
 import { NugsBadge } from '../ui/NugsBadge'
 import { FONT, darkButton, goldButton, label, parchment, walnut } from '../ui/pixel'
@@ -41,9 +44,18 @@ export function Result({ ctx, game, isToday, onBack }: ResultProps) {
     return () => window.clearTimeout(id)
   }, [copied])
 
+  // Today's score curve (mock values until plays are recorded; see src/content/scores.ts).
+  const [scores, setScores] = useState<ScoreDistribution | null>(null)
+  useEffect(() => {
+    let live = true
+    loadScores(puzzle).then((d) => live && setScores(d), () => undefined)
+    return () => {
+      live = false
+    }
+  }, [puzzle])
+
   const sum = summarize(game, ctx)
   const tier = sum.tier ?? 'fool'
-  const goldPct = percent(struckGoldShare(ctx))
   const marks = shareMarks(game)
   // The reveal: what today's gold answers had in common, with a few of the best known.
   const famousGold = [...ctx.finalists].sort((a, b) => pickShare(ctx, b) - pickShare(ctx, a)).slice(0, 4).map((id) => ctx.byId.get(id)?.name)
@@ -58,20 +70,7 @@ export function Result({ ctx, game, isToday, onBack }: ResultProps) {
     else if (e.type === 'walk') rows.push({ what: 'Claim Jumper · walked away', gold: 0, muted: true })
   }
   if (sum.end === 'busted') rows.push({ what: 'Claim Jumper · not reached', gold: null, muted: true })
-  const line =
-    sum.end === 'busted'
-      ? `The pan ended at filter ${sum.bustedAt}.`
-      : sum.end === 'walked'
-        ? `You walked away from the Claim Jumper. He'd have taken ${sum.claimTarget?.name}.`
-        : sum.end === 'jumped'
-        ? `The Claim Jumper took ${sum.claimTarget?.name}, and half your gold.`
-        : tier === 'diamond'
-          ? `A perfect pan: every filter at full pay and the Claim Jumper dodged.`
-          : tier === 'platinum'
-          ? `One step from perfect. Only ${goldPct}% of panners struck gold today.`
-          : tier === 'golden'
-          ? `Only ${goldPct}% of panners struck gold today.`
-          : `Dodged the Claim Jumper. He took ${sum.claimTarget?.name}.`
+  const line = verdictLine(game, ctx)
 
   const share = async () => {
     const result = await shareOrCopy(shareText(game, ctx) + (isToday && streak >= 2 ? `
@@ -99,6 +98,7 @@ export function Result({ ctx, game, isToday, onBack }: ResultProps) {
             </div>
           </div>
           <p style={{ margin: 0, fontFamily: FONT.elite, fontSize: 14, lineHeight: 1.35, color: '#e8d3a8' }}>{line}</p>
+          <ScoreCurve dist={scores} gold={game.gold} />
           {puzzle.vein && (
             <div style={{ padding: '7px 10px', background: '#1a0f0b', boxShadow: 'inset 0 0 0 2px #7a4c22' }}>
               <span style={label('#ffd34d', 10)}>The vein</span>
@@ -139,7 +139,8 @@ export function Result({ ctx, game, isToday, onBack }: ResultProps) {
           </button>
         </div>
         <p style={{ ...label('#bff5ea', 11), margin: 0, alignSelf: 'center', padding: '3px 8px', background: '#0a2a2fcc' }}>{isToday ? `Next pan in ${untilMidnight(now)}` : `Pan #${puzzle.number} · ${formatPanDate(dateMs(puzzle.date!))}`}</p>
-        <Track ctx={ctx} game={game} placement="bottom" />
+        {/* The whole pan, step by step: below the fold on phones (scroll down to it), beside the pan on wide screens. */}
+        <Track ctx={ctx} game={game} open />
       </div>
     </>
   )

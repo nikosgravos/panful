@@ -3,7 +3,8 @@
 A daily trivia pan. Type one answer to a prompt ("Name an animated film"), then face **five filters**. Each filter shows two named halves ("Before 2000" / "2000 or later") without saying which stays in the pan; keep your answer or **re-pan** to any answer that fits every filter so far. Fitting filters pay 100–500. Miss one and you can **rescue** (name an answer from the half that stayed, half pay) or leave. After filter 5 the **Claim Jumper** takes the most-picked answer that fits all five: challenge him (+1,000 if he misses you, half your gold if he takes it) or walk away.
 
 - **Tiers** out of 2,500: Diamond (perfect), Platinum 2,200+, Golden 1,800+, Silver 1,200+, Bronze 800+, Copper 400+, else Fool's Gold. Each has its own Nugs.
-- **Pay clock:** full pay within 20 s, half after. It never ends the pan; the Claim Jumper has no clock.
+- **Pay clock:** full pay within 30 s, half after. It never ends the pan; the Claim Jumper has no clock.
+- **Score curve:** the result screen shows where your gold sits among the day's panners, a bell curve peaking at the day's mean. Until plays are recorded it uses set mock values per difficulty (`MOCK_SCORES` in `src/content/scores.ts`, marked "est."); in production one `setScoreSource` call swaps in real scores (`distributionOf` in `src/engine/distribution.ts`).
 - **Answers:** no list is shown. Autocorrect is generous, Krillion-style: case, accents, punctuation, a missing "The", "&" vs "and", numbers as words or Roman numerals, plurals and a few typos are all read past, aliases and subtitles count, and the closest answer is taken without a confirm step ("Counts as …" shows it while typing). Typing a side ("animated") gets a reminder instead (`src/engine/answers.ts`).
 
 Client-only on GitHub Pages: `https://nikosgravos.github.io/panful/`. Node 22+; pool building needs internet (Wikidata, QRank, the configs' datasets).

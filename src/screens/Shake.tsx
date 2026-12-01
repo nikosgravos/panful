@@ -1,10 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
-import { TIER_NAME, checkRepan, filterPay, formatGold, nextPay, poolFunnel, receiptFor, summarize, type GameState, type PuzzleContext } from '../engine'
+import { checkRepan, filterPay, formatGold, nextPay, poolFunnel, receiptFor, summarize, type GameState, type PuzzleContext } from '../engine'
 import { AnswerBar, PayChip } from '../ui/AnswerBar'
 import { useAutocorrect, useStopwatch } from '../ui/hooks'
 import { Hud } from '../ui/Hud'
 import { FONT, buttonReset, darkButton, goldButton, label, parchment, walnut } from '../ui/pixel'
-import { TIER_COLOR } from '../ui/tiers'
 import { NextFilter, RevealedSides, Track } from '../ui/Track'
 import { answerNoun, notInPool, readTyped, whyNot } from '../ui/typed'
 
@@ -110,9 +109,7 @@ export function Shake({ ctx, game, onHold, onRepan, onSalvage, onGiveUp, onClaim
           )}
           {game.status === 'done' && (
             <>
-              <span style={label(TIER_COLOR[sum.tier ?? 'fool'], 12)}>
-                The pan ends · {formatGold(game.gold)} gold · {TIER_NAME[sum.tier ?? 'fool']}
-              </span>
+              <span style={label('#ffd34d', 12)}>The pan ends · {formatGold(game.gold)} gold</span>
               <p style={{ margin: 0, fontFamily: FONT.elite, fontSize: 15, lineHeight: 1.35, color: '#fbe8c0' }}>
                 <BustedLine ctx={ctx} game={game} /> You keep your gold.
               </p>
