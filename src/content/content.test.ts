@@ -1,6 +1,10 @@
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 import { matchTyped, normalize, validatePuzzle } from '../engine'
 import { PUZZLES, loadPool, loadPuzzle, nextPanAt, panDate, playablePuzzles, todaysPuzzle } from './index'
+
+// Answer lists are large JSON files (the film list is 10 MB); the first one to load also pays for
+// transforming them, which takes longer than vitest's 5 s default on CI runners.
+vi.setConfig({ testTimeout: 30_000 })
 
 const POOL_IDS = [...new Set(PUZZLES.map((p) => p.poolId))]
 
