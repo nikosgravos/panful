@@ -31,7 +31,7 @@ import { fileURLToPath } from 'node:url'
 
 const HERE = dirname(fileURLToPath(import.meta.url))
 const FILES = join(HERE, '.cache', 'files')
-const USER_AGENT = 'sieve-puzzle-builder/0.1 (daily trivia game; pool builder)'
+const USER_AGENT = 'panful-puzzle-builder/0.1 (daily trivia game; pool builder)'
 const MAX_AGE_DAYS = 30
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms))
 

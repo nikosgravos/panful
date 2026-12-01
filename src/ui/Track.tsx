@@ -63,8 +63,8 @@ export function Track({ ctx, game, open = false, placement }: { ctx: PuzzleConte
   const num = { ...label('#7a4c22', 11), flex: 'none', width: 14 } as const
   const claimDone = game.log.some((e) => e.type === 'claim' || e.type === 'walk')
   return (
-    <section id={placement === 'bottom' ? undefined : 'track'} aria-label="The sieve so far" className={`track${placement === 'top' ? ' mobile-only' : placement === 'bottom' ? ' desktop-only' : ''}`} data-open={open} style={{ ...parchment, flexDirection: 'column', gap: 6, padding: '12px 14px' }}>
-      <span style={label('#7a4c22')}>The sieve</span>
+    <section id={placement === 'bottom' ? undefined : 'track'} aria-label="The pan so far" className={`track${placement === 'top' ? ' mobile-only' : placement === 'bottom' ? ' desktop-only' : ''}`} data-open={open} style={{ ...parchment, flexDirection: 'column', gap: 6, padding: '12px 14px' }}>
+      <span style={label('#7a4c22')}>The pan</span>
       <ol style={{ listStyle: 'none', margin: 0, padding: 0, display: 'flex', flexDirection: 'column', gap: 5 }}>
         {game.log.map((e, i) => {
           if (e.type === 'repan')

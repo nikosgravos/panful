@@ -42,14 +42,15 @@ export function Title({ puzzle, isToday, ready, loadError, onStart, onArchive, o
             margin: 0,
             fontFamily: FONT.rye,
             fontWeight: 400,
-            fontSize: 76,
+            // Six letters: shrink on narrow phones so the title never overflows.
+            fontSize: 'clamp(52px, 17vw, 76px)',
             lineHeight: 1,
             letterSpacing: 4,
             color: '#ffd34d',
             textShadow: '-2px 0 0 #3a1a1e, 2px 0 0 #3a1a1e, 0 -2px 0 #3a1a1e, 0 2px 0 #3a1a1e, 4px 4px 0 #b8650a, 7px 7px 0 #3a1a1e',
           }}
         >
-          SIEVE
+          PANFUL
         </h1>
         <div style={{ padding: '7px 16px', background: '#2a1a14', boxShadow: shadow(ring(3, '#f2b325'), drop('#1a0f0b', 7)) }}>
           <p style={{ ...label('#ffd34d', 14), margin: 0, letterSpacing: 6 }}>The daily pan</p>

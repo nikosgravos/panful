@@ -1,4 +1,4 @@
-# Taking SIEVE to production
+# Taking PANFUL to production
 
 Stack, costs and a step-by-step migration. Prices checked November 2026; confirm before deciding.
 

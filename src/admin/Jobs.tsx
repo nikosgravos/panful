@@ -48,7 +48,7 @@ function Modal({ title, children, onClose }: { title: string; children: ReactNod
   )
 }
 
-/** Ask Claude Code (headless, with the sieve-puzzle skill) to design a new pan. */
+/** Ask Claude Code (headless, with the panful-puzzle skill) to design a new pan. */
 export function AskClaude({ forDate, onClose, onStarted }: { forDate?: string; onClose: () => void; onStarted: () => void }) {
   const [theme, setTheme] = useState('')
   const [level, setLevel] = useState('medium')

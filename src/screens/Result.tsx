@@ -121,7 +121,7 @@ export function Result({ ctx, game, isToday, onBack }: ResultProps) {
 
       <div className="layout-col layout-bottom">
         <section aria-label="Claim ticket" style={{ ...parchment, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 4, padding: '10px 14px' }}>
-          <span style={label('#7a4c22', 11)}>Claim ticket · SIEVE #{puzzle.number}</span>
+          <span style={label('#7a4c22', 11)}>Claim ticket · PANFUL #{puzzle.number}</span>
           <p aria-label={`${formatGold(game.gold)} gold, ${TIER_NAME[tier]}`} style={{ margin: 0, fontSize: 24, letterSpacing: 2, lineHeight: 1.2, textAlign: 'center' }}>
             {marks.filters.map((m) => SHARE_EMOJI[m]).join('')}
             {marks.claim && <span style={{ marginLeft: 10 }}>{SHARE_EMOJI[marks.claim]}</span>}

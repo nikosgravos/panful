@@ -15,7 +15,7 @@ const lines = (s: GameState) => shareText(s, ctx).split('\n')
 describe('share text', () => {
   it('formats a perfect pan', () => {
     const s = stakeClaim(reveal(commit('giraffe'), 5), ctx, 'giraffe')
-    expect(shareText(s, ctx)).toBe(['SIEVE #7 · Name an animal', '🪙🪙🪙🪙🪙 💰', '2,500 gold · DIAMOND PAN', '9 → 2 · 15% struck gold'].join('\n'))
+    expect(shareText(s, ctx)).toBe(['PANFUL #7 · Name an animal', '🪙🪙🪙🪙🪙 💰', '2,500 gold · DIAMOND PAN', '9 → 2 · 15% struck gold'].join('\n'))
   })
 
   it('shows switches and rescues where they happened', () => {

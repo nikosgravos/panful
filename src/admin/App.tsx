@@ -100,7 +100,7 @@ export function App() {
     <div className="adm">
       <header className="adm-head">
         <div className="adm-logo">
-          SIEVE
+          PANFUL
           <span className="plate">Admin</span>
         </div>
         <div className="adm-today">Today · {dayLabel(today)}</div>

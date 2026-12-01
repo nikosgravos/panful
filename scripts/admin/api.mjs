@@ -193,7 +193,7 @@ const finish = (job, ok, result) => Object.assign(job, { status: ok ? 'done' : '
 
 const CLAUDE_TOOLS = ['Read', 'Write', 'Edit', 'Glob', 'Grep', 'WebSearch', 'WebFetch', 'Bash(npm run:*)', 'Bash(node:*)']
 
-const HEADLESS = 'You are running headless from the SIEVE admin page, so you cannot ask questions: choose sensible defaults and say what you chose.'
+const HEADLESS = 'You are running headless from the PANFUL admin page, so you cannot ask questions: choose sensible defaults and say what you chose.'
 const NO_PUBLISH = 'Do not run puzzle:add, do not move puzzles between dates, and do not commit or push: the admin schedules and publishes.'
 const CARD = 'End with a short design card: prompt, difficulty and verdict, vein, the five filters, trap, gold answers, and the file you wrote.'
 
@@ -208,7 +208,7 @@ function startClaude(request, { target, forDate } = {}) {
     const file = `src/content/puzzles/${target.date}.json`
     title = `Revise ${target.date}: ${request}`
     lines = [
-      `/sieve-puzzle Revise the scheduled pan in ${file}: ${request}`,
+      `/panful-puzzle Revise the scheduled pan in ${file}: ${request}`,
       '',
       HEADLESS,
       `Edit ${file} in place and keep its "id" exactly (saved scores are keyed by it). Extend the answer pool if needed. Check it with npm run puzzle:try ${file} until it is on target and fresh, and touch no other puzzle.`,
@@ -218,7 +218,7 @@ function startClaude(request, { target, forDate } = {}) {
   } else if (target?.file) {
     title = `Revise ${target.file.replace('drafts/', '')}: ${request}`
     lines = [
-      `/sieve-puzzle Revise the draft ${target.file}: ${request}`,
+      `/panful-puzzle Revise the draft ${target.file}: ${request}`,
       '',
       HEADLESS,
       `Save the result over ${target.file} (keep its "id" if it has one). Extend the answer pool if needed. Check it with npm run puzzle:try ${target.file} until it is on target and fresh.`,
@@ -227,7 +227,7 @@ function startClaude(request, { target, forDate } = {}) {
     ]
   } else {
     lines = [
-      `/sieve-puzzle ${request}`,
+      `/panful-puzzle ${request}`,
       '',
       `${HEADLESS} Use medium if no difficulty is given.`,
       ...(forDate ? [`The pan is meant for ${forDate} (${new Date(`${forDate}T12:00:00Z`).toLocaleDateString('en-US', { weekday: 'long', timeZone: 'UTC' })}): consider calendar tie-ins, and the pans around that date for rhythm and freshness (npm run puzzle:list).`] : []),
@@ -280,7 +280,7 @@ function startPublish(message) {
       if ((await run(job, cmd, args, { shell })) !== 0) return finish(job, false, `Stopped: "${cmd}" failed, nothing was committed.`)
     }
     if ((await run(job, 'git', ['add', '-A', '--', 'src/content', 'scripts/pools'])) !== 0) return finish(job, false, 'git add failed.')
-    const msgFile = join(mkdtempSync(join(tmpdir(), 'sieve-')), 'message.txt')
+    const msgFile = join(mkdtempSync(join(tmpdir(), 'panful-')), 'message.txt')
     writeFileSync(msgFile, message)
     if ((await run(job, 'git', ['commit', '-F', msgFile])) !== 0) return finish(job, false, 'Nothing to commit, or the commit failed.')
     if ((await run(job, 'git', ['push'])) !== 0) return finish(job, false, 'Committed, but the push failed.')
@@ -321,7 +321,7 @@ const routes = {
 
 export function adminApi() {
   return {
-    name: 'sieve-admin-api',
+    name: 'panful-admin-api',
     configureServer(server) {
       server.middlewares.use(async (req, res, next) => {
         const url = new URL(req.url ?? '/', 'http://localhost')

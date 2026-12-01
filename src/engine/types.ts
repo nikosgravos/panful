@@ -1,4 +1,4 @@
-// Core data model for SIEVE. Pure types: no React, no DOM.
+// Core data model for PANFUL. Pure types: no React, no DOM.
 
 export type TagScalar = string | number | boolean
 export type TagValue = TagScalar | readonly string[]

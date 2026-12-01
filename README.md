@@ -1,4 +1,4 @@
-# SIEVE
+# PANFUL
 
 A daily trivia pan. Type one answer to a prompt ("Name an animated film"), then face **five filters**. Each filter shows two named halves ("Before 2000" / "2000 or later") without saying which stays in the pan; keep your answer or **re-pan** to any answer that fits every filter so far. Fitting filters pay 100–500. Miss one and you can **rescue** (name an answer from the half that stayed, half pay) or leave. After filter 5 the **Claim Jumper** takes the most-picked answer that fits all five: challenge him (+1,000 if he misses you, half your gold if he takes it) or walk away.
 
@@ -33,7 +33,7 @@ scripts/      offline jobs (Node, no build step)
   admin/      the admin page's API (a Vite dev-server plugin)
 admin/        the admin page's HTML entry (npm run admin)
 docs/         production plan
-.claude/skills/sieve-puzzle/   the puzzle-design skill and its references
+.claude/skills/panful-puzzle/   the puzzle-design skill and its references
 drafts/       your drafts (git-ignored); queued ones move to drafts/queued/
 ```
 
@@ -59,7 +59,7 @@ The `--` passes flags through npm to the script.
 
 ## Making pans
 
-**With Claude Code:** `/sieve-puzzle <theme>, <difficulty>` reuses or builds a list, designs the five filters, checks them with `puzzle:try` and shows a design card. Ask for changes, then "queue them" and "commit and push". The method is in [.claude/skills/sieve-puzzle/SKILL.md](.claude/skills/sieve-puzzle/SKILL.md).
+**With Claude Code:** `/panful-puzzle <theme>, <difficulty>` reuses or builds a list, designs the five filters, checks them with `puzzle:try` and shows a design card. Ask for changes, then "queue them" and "commit and push". The method is in [.claude/skills/panful-puzzle/SKILL.md](.claude/skills/panful-puzzle/SKILL.md).
 
 **With the admin page** (`npm run admin`, local only, reads and writes the same files):
 - **✦ New pan** runs Claude Code with the skill in the background; double-click a free day to ask for a pan for that date. Jobs show progress.

@@ -2,8 +2,8 @@ import { pickShare, type PuzzleContext } from './puzzle'
 import { percent } from './stats'
 import type { Difficulty } from './types'
 
-// The fairness audit: measures a puzzle against the SIEVE design formula (see
-// .claude/skills/sieve-puzzle/SKILL.md). `problems` make a puzzle unfair and must be fixed;
+// The fairness audit: measures a puzzle against the PANFUL design formula (see
+// .claude/skills/panful-puzzle/SKILL.md). `problems` make a puzzle unfair and must be fixed;
 // `warnings` mean it is off the curve for its difficulty.
 
 /**
@@ -242,7 +242,7 @@ const pct = (x: number) => (x >= 0.1 ? percent(x) : (x * 100).toFixed(x >= 0.01 
 /** A plain-text report of an audit, for the terminal. */
 export function formatAudit(ctx: PuzzleContext, a: PuzzleAudit): string {
   const name = (id: string) => ctx.byId.get(id)?.name ?? id
-  const lines = [`SIEVE #${ctx.puzzle.number} · ${ctx.puzzle.prompt} · ${DIFFICULTY[ctx.puzzle.difficulty ?? 'medium'].label} · pool ${a.pool}`, '']
+  const lines = [`PANFUL #${ctx.puzzle.number} · ${ctx.puzzle.prompt} · ${DIFFICULTY[ctx.puzzle.difficulty ?? 'medium'].label} · pool ${a.pool}`, '']
   a.filters.forEach((x, k) => {
     const decoys = x.decoys.map((d) => `${name(d.id)} ${pct(d.share)}%`).join(', ')
     lines.push(`${k + 1}. ${x.label.padEnd(14)} ${String(x.before).padStart(5)} → ${String(x.after).padEnd(5)} cuts ${pct(x.cut).padStart(3)}% of panners · ${pct(x.stillIn).padStart(4)}% still in · out: ${decoys}`)

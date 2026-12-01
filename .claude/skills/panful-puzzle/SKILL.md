@@ -1,10 +1,10 @@
 ---
-name: sieve-puzzle
-description: Design a fair SIEVE daily puzzle for any theme or niche (TV, cinema, music, theatre, history, literature, sport, geography, science, video games and other trivia) at the difficulty the user chooses (easy, medium, hard or expert). Builds the answer pool, picks five coin-flip filters whose two named sides split the answers evenly (so no side is the statistical safe bet), models how players pick, verifies the deciding facts, and checks the result with the fairness audit against that difficulty. Use when the user gives a theme or niche for a new pan, or asks to design, redesign, tune, or make a puzzle easier or harder.
+name: panful-puzzle
+description: Design a fair PANFUL daily puzzle for any theme or niche (TV, cinema, music, theatre, history, literature, sport, geography, science, video games and other trivia) at the difficulty the user chooses (easy, medium, hard or expert). Builds the answer pool, picks five coin-flip filters whose two named sides split the answers evenly (so no side is the statistical safe bet), models how players pick, verifies the deciding facts, and checks the result with the fairness audit against that difficulty. Use when the user gives a theme or niche for a new pan, or asks to design, redesign, tune, or make a puzzle easier or harder.
 argument-hint: "<theme or niche> [easy|medium|hard|expert] [guidance: the ending, filters to use or avoid, era or region]"
 ---
 
-# Designing a SIEVE puzzle
+# Designing a PANFUL puzzle
 
 The user gives a theme, **a difficulty** and maybe guidance. You design one daily puzzle at that difficulty, build it into the repo, prove it with the audit and present it. The user has the final say on difficulty.
 

@@ -387,7 +387,7 @@ function PreviewPanel({ p }: { p: Preview | null }) {
         </div>
       </div>
       <div className="pv-slip">
-        <div className="pv-cap">The sieve · split of the panners still in</div>
+        <div className="pv-cap">The pan · split of the panners still in</div>
         {p.steps!.map((s, k) => (
           <div key={k} className="pv-step">
             <div className="pv-row">

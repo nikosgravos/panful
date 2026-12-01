@@ -30,7 +30,7 @@ import { cli } from '../util.mjs'
 import { labels, membership, qid, sparql, uniq } from './lib.mjs'
 
 const HERE = dirname(fileURLToPath(import.meta.url))
-const UA = 'sieve-puzzle-builder/0.1 (daily trivia game; pool builder)'
+const UA = 'panful-puzzle-builder/0.1 (daily trivia game; pool builder)'
 const { pos, opt, flag } = cli(['min-links', 'class', 'mode', 'drop'])
 const [id, theme] = pos
 if (!id || !theme) throw new Error('usage: npm run pool:new <id> "<theme>" [-- --min-links 2 --class Q123 --mode kinds --drop Q1,Q2 --dry --build]')

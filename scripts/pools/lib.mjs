@@ -25,7 +25,7 @@ setDefaultResultOrder('ipv4first')
 const HERE = dirname(fileURLToPath(import.meta.url))
 const CACHE = join(HERE, '.cache')
 const ENDPOINT = 'https://query.wikidata.org/sparql'
-const USER_AGENT = 'sieve-puzzle-builder/0.1 (daily trivia game; pool builder)'
+const USER_AGENT = 'panful-puzzle-builder/0.1 (daily trivia game; pool builder)'
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms))
 
 /** Runs a SPARQL query (cached by its text). Retries on timeouts and rate limits. */

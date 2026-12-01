@@ -41,7 +41,7 @@ export function shareMarks(state: GameState): { filters: ShareMark[]; claim: Sha
 /**
  * The spoiler-free share text. Never includes the answer.
  *
- *   SIEVE #1 · Name an animal
+ *   PANFUL #1 · Name an animal
  *   🪙🔄🪙🪙🛟🪙 💰
  *   2,200 gold · GOLDEN PAN
  *   64 → 3 · 7% struck gold
@@ -52,7 +52,7 @@ export function shareText(state: GameState, ctx: PuzzleContext): string {
   const row = filters.map((m) => SHARE_EMOJI[m]).join('') + (claim ? ` ${SHARE_EMOJI[claim]}` : '')
   const funnel = poolFunnel(ctx)
   return [
-    `SIEVE #${puzzle.number} · ${puzzle.prompt}`,
+    `PANFUL #${puzzle.number} · ${puzzle.prompt}`,
     row,
     `${formatGold(state.gold)} gold · ${TIER_NAME[tierForGold(state.gold)].toUpperCase()}`,
     `${funnel[0]} → ${funnel[funnel.length - 1]} · ${percent(struckGoldShare(ctx))}% struck gold`,
