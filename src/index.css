@@ -280,7 +280,15 @@ input:focus-visible { outline-offset: 0 }
   text-shadow: 0 1px 0 #1a0f0b, 0 0 8px #1a0f0b;
   animation: gold-pop 1400ms ease-out 250ms both;
 }
+/* The glint on your coin in the score curve, once the gold has poured in. */
+@keyframes curve-glint {
+  0%, 100% { opacity: 0; transform: scale(0.4) }
+  15% { opacity: 1; transform: scale(1) }
+  40% { opacity: 0; transform: scale(0.6) }
+}
+.curve-glint { transform-box: fill-box; transform-origin: center; animation: curve-glint 2.8s ease-out 200ms infinite both }
 @media (prefers-reduced-motion: reduce) {
+  .curve-glint { animation: none; opacity: 0.85 }
   .layout-col, .nugget, .nugs-badge, .stamp { animation: none }
   .gold-pop { display: none }
 }
