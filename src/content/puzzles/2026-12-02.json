@@ -1,81 +1,79 @@
 {
-  "id": "rappers-lil",
-  "prompt": "Name a rapper",
-  "poolId": "rapper",
+  "id": "cheese-medium",
+  "prompt": "Name a cheese",
+  "poolId": "cheese",
   "difficulty": "medium",
-  "vein": "Old-school producers who never won a Grammy",
+  "vein": "Whey cheeses",
   "filters": [
-    {
-      "label": "Born",
-      "sides": {
-        "pass": "Born before 1990",
-        "fail": "Born 1990+ or a group"
-      },
-      "text": "…was born before 1990",
-      "test": {
-        "tag": "birthYear",
-        "op": "<",
-        "value": 1990
-      },
-      "receipt": "{answer} was born in {birthYear}.",
-      "ifMissing": "fails",
-      "missingReceipt": "{answer} is a group, so it has no birth year."
-    },
-    {
-      "label": "Beats",
-      "sides": {
-        "pass": "Raps and produces",
-        "fail": "Raps only"
-      },
-      "text": "…is also a record producer",
-      "test": {
-        "tag": "producer",
-        "op": "==",
-        "value": true
-      },
-      "receipt": "{answer} raps, but isn’t known as a record producer."
-    },
     {
       "label": "Name",
       "sides": {
-        "pass": "An invented stage name",
-        "fail": "Raps under a real name"
+        "pass": "Named for a trait, person or brand",
+        "fail": "Named after a place"
       },
-      "text": "…raps under an invented stage name",
+      "text": "…isn't named after a town, region or country",
       "test": {
-        "tag": "realName",
+        "tag": "namedForPlace",
         "op": "==",
         "value": false
       },
-      "receipt": "{answer} is (part of) their real name."
+      "receipt": "{answer} is named after a place."
     },
     {
-      "label": "Debut",
+      "label": "Ageing",
       "sides": {
-        "pass": "Debuted before 1990",
-        "fail": "Debuted in 1990 or later"
+        "pass": "Fresh, sold unripened",
+        "fail": "Aged, ripened or processed"
       },
-      "text": "…debuted before 1990",
+      "text": "…is a fresh cheese, sold unripened",
       "test": {
-        "tag": "debut",
-        "op": "<",
-        "value": 1990
-      },
-      "receipt": "{answer} started out in {debut}."
-    },
-    {
-      "label": "Grammys",
-      "sides": {
-        "pass": "Zero Grammy wins",
-        "fail": "At least one Grammy win"
-      },
-      "text": "…has zero Grammy wins",
-      "test": {
-        "tag": "grammy",
+        "tag": "fresh",
         "op": "==",
-        "value": false
+        "value": true
       },
-      "receipt": "{answer} has won a Grammy."
+      "receipt": "{answer} is aged, ripened or processed, not sold fresh."
+    },
+    {
+      "label": "Milks",
+      "sides": {
+        "pass": "Two or more kinds of milk",
+        "fail": "One kind of milk"
+      },
+      "text": "…can be made from more than one animal's milk",
+      "test": {
+        "tag": "milkCount",
+        "op": ">=",
+        "value": 2
+      },
+      "receipt": "{answer} is made from one kind of milk only."
+    },
+    {
+      "label": "Animal",
+      "sides": {
+        "pass": "Can use sheep or goat milk",
+        "fail": "Cow or buffalo milk only"
+      },
+      "text": "…can use sheep or goat milk",
+      "test": {
+        "tag": "sheepGoat",
+        "op": "==",
+        "value": true
+      },
+      "receipt": "{answer} is made from cow or buffalo milk only."
+    },
+    {
+      "label": "Made from",
+      "sides": {
+        "pass": "Whey left from cheesemaking",
+        "fail": "Milk curds"
+      },
+      "text": "…is made from whey",
+      "test": {
+        "tag": "whey",
+        "op": "==",
+        "value": true
+      },
+      "receipt": "{answer} is made from milk curds, not leftover whey."
     }
   ]
 }
