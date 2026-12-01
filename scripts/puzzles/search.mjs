@@ -71,9 +71,10 @@ const addCand = (test, extra = {}) => {
   cands.push({ test, bits, tag: test.tag, kind: kindOf(test.tag), stale: recent.has(test.tag), ...extra })
 }
 const nice = (lo, hi, isYear, isInt) => {
-  const steps = isYear ? [50, 25, 10, 5] : [1, 2, 5].flatMap((m) => [0, 1, 2, 3, 4, 5, 6].map((e) => m * 10 ** e)).concat(isInt ? [] : [0.1, 0.2, 0.5])
+  const steps = isYear ? [50, 25, 10, 5] : [1, 2, 5].flatMap((m) => [0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map((e) => m * 10 ** e)).concat(isInt ? [] : [0.1, 0.2, 0.5])
   const out = new Set()
-  for (const st of steps.sort((a, b) => b - a)) for (let c = Math.ceil(lo / st) * st; c <= hi; c += st) out.add(+c.toFixed(4))
+  // Steps too fine for the range (1-person steps across populations in the millions) are skipped.
+  for (const st of steps.sort((a, b) => b - a)) if ((hi - lo) / st <= 200) for (let c = Math.ceil(lo / st) * st; c <= hi; c += st) out.add(+c.toFixed(4))
   return [...out].sort((a, b) => a - b)
 }
 const tags = new Set(pool.flatMap((a) => Object.keys(a.tags)))

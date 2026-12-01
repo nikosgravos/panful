@@ -1,0 +1,79 @@
+{
+  "id": "country-easy",
+  "prompt": "Name a country",
+  "poolId": "country",
+  "difficulty": "easy",
+  "vein": "Big EU republics with a coastline",
+  "filters": [
+    {
+      "label": "Population",
+      "sides": {
+        "pass": "10 million people or more",
+        "fail": "Under 10 million people"
+      },
+      "text": "…has 10 million people or more",
+      "test": {
+        "tag": "population",
+        "op": ">=",
+        "value": 10000000
+      },
+      "receipt": "{answer} has {population} people."
+    },
+    {
+      "label": "Continent",
+      "sides": {
+        "pass": "In Europe",
+        "fail": "Outside Europe"
+      },
+      "text": "…is in Europe (Russia and Turkey count)",
+      "test": {
+        "tag": "continents",
+        "op": "includes",
+        "value": "europe"
+      },
+      "receipt": "{answer} isn't in Europe."
+    },
+    {
+      "label": "EU",
+      "sides": {
+        "pass": "In the European Union",
+        "fail": "Outside the European Union"
+      },
+      "text": "…is in the European Union",
+      "test": {
+        "tag": "eu",
+        "op": "==",
+        "value": true
+      },
+      "receipt": "{answer} isn't in the European Union."
+    },
+    {
+      "label": "Head of state",
+      "sides": {
+        "pass": "A republic",
+        "fail": "A monarchy"
+      },
+      "text": "…is a republic",
+      "test": {
+        "tag": "monarchy",
+        "op": "==",
+        "value": false
+      },
+      "receipt": "{answer} is a monarchy."
+    },
+    {
+      "label": "Coast",
+      "sides": {
+        "pass": "Has a coastline",
+        "fail": "Landlocked"
+      },
+      "text": "…has a coastline",
+      "test": {
+        "tag": "landlocked",
+        "op": "==",
+        "value": false
+      },
+      "receipt": "{answer} is landlocked."
+    }
+  ]
+}

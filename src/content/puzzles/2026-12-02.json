@@ -1,0 +1,79 @@
+{
+  "id": "superhero-easy",
+  "prompt": "Name a superhero",
+  "poolId": "superhero",
+  "difficulty": "easy",
+  "vein": "Stan Lee's Avengers without a -man name",
+  "filters": [
+    {
+      "label": "Hero",
+      "sides": {
+        "pass": "A male hero",
+        "fail": "A female hero"
+      },
+      "text": "…is a male hero",
+      "test": {
+        "tag": "female",
+        "op": "==",
+        "value": false
+      },
+      "receipt": "{answer} is a heroine."
+    },
+    {
+      "label": "Publisher",
+      "sides": {
+        "pass": "Marvel or another publisher",
+        "fail": "A DC hero"
+      },
+      "text": "…isn't a DC hero",
+      "test": {
+        "tag": "publisher",
+        "op": "!=",
+        "value": "dc"
+      },
+      "receipt": "{answer} is a DC hero."
+    },
+    {
+      "label": "Team",
+      "sides": {
+        "pass": "Joined the Avengers",
+        "fail": "Stayed out of the Avengers"
+      },
+      "text": "…has been an Avenger (in the comics)",
+      "test": {
+        "tag": "avengers",
+        "op": "==",
+        "value": true
+      },
+      "receipt": "{answer} has never been an Avenger in the comics."
+    },
+    {
+      "label": "Name",
+      "sides": {
+        "pass": "Name ends in something else",
+        "fail": "Name ends in -man or -woman"
+      },
+      "text": "…has a name that doesn't end in -man",
+      "test": {
+        "tag": "manName",
+        "op": "==",
+        "value": false
+      },
+      "receipt": "{answer}'s name ends in -man."
+    },
+    {
+      "label": "Creator",
+      "sides": {
+        "pass": "A Stan Lee co-creation",
+        "fail": "Another creator's hero"
+      },
+      "text": "…was co-created by Stan Lee",
+      "test": {
+        "tag": "stanLee",
+        "op": "==",
+        "value": true
+      },
+      "receipt": "{answer} wasn't created by Stan Lee."
+    }
+  ]
+}

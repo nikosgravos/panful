@@ -1,0 +1,79 @@
+{
+  "id": "fast-food-easy",
+  "prompt": "Name a fast-food chain",
+  "poolId": "fast-food",
+  "difficulty": "easy",
+  "vein": "Pre-1970 chains with an 's, beyond burgers",
+  "filters": [
+    {
+      "label": "Birthplace",
+      "sides": {
+        "pass": "Founded outside California",
+        "fail": "Founded in California"
+      },
+      "text": "…was founded outside California",
+      "test": {
+        "tag": "californiaOrigin",
+        "op": "==",
+        "value": false
+      },
+      "receipt": "{answer} was founded in California."
+    },
+    {
+      "label": "Menu",
+      "sides": {
+        "pass": "Pizza, chicken, subs, tacos, coffee…",
+        "fail": "A burger chain"
+      },
+      "text": "…isn't mainly a burger chain",
+      "test": {
+        "tag": "burgers",
+        "op": "==",
+        "value": false
+      },
+      "receipt": "{answer} is a burger chain."
+    },
+    {
+      "label": "Chicken",
+      "sides": {
+        "pass": "Pizza, subs, tacos, coffee…",
+        "fail": "A chicken chain"
+      },
+      "text": "…isn't mainly a chicken chain",
+      "test": {
+        "tag": "chicken",
+        "op": "==",
+        "value": false
+      },
+      "receipt": "{answer} is a chicken chain."
+    },
+    {
+      "label": "Founded",
+      "sides": {
+        "pass": "Founded before 1970",
+        "fail": "Founded 1970 or later"
+      },
+      "text": "…was founded before 1970",
+      "test": {
+        "tag": "founded",
+        "op": "<",
+        "value": 1970
+      },
+      "receipt": "{answer} was founded in {founded}."
+    },
+    {
+      "label": "Name",
+      "sides": {
+        "pass": "A name with an 's",
+        "fail": "A plain name"
+      },
+      "text": "…has an 's in its name",
+      "test": {
+        "tag": "possessiveName",
+        "op": "==",
+        "value": true
+      },
+      "receipt": "{answer} has no 's in its name."
+    }
+  ]
+}

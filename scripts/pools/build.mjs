@@ -176,6 +176,14 @@ answers.push(...(overrides.add ?? []).map((a) => ({ aliases: [], ...a })))
 // derive: tags computed from the others (counts, yes/no flags, continents), after the verified
 // fixes so a corrected fact carries through; every source's record is at hand.
 if (config.derive) for (const a of answers) a.tags = config.derive(a.tags, data.get(a.id) ?? {}, a, ctx) ?? a.tags
+// keep: (tags, answer) → boolean, for memberships Wikidata can't state alone (a character is a
+// superhero when Wikipedia files them as one). Answers added in the overrides always stay.
+if (config.keep) {
+  const added = new Set((overrides.add ?? []).map((a) => a.id))
+  const before = answers.length
+  answers = answers.filter((a) => added.has(a.id) || config.keep(a.tags, a))
+  console.log(`  keep: ${answers.length} of ${before} answers`)
+}
 
 // Familiarity, Krillion-style: a lookup in a familiarity table, not live API calls. It blends
 // - recent attention: QRank, each item's pageviews over the last year, summed over every

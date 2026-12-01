@@ -1,0 +1,50 @@
+// Superheroes: every fictional character Wikidata gives the occupation "superhero" (comics, film,
+// TV, animation, games) with a Wikipedia article. A declarative config (see declarative.mjs).
+
+export default {
+  id: 'superhero',
+  title: 'Superheroes',
+  rules:
+    'A superhero: a fictional character Wikipedia files as a superhero (a "… superheroes" category: Marvel, DC and others), or with the occupation "superhero" on Wikidata, covered by 1+ Wikipedias; one answer per character, with civilian names as aliases. Villains and supporting characters are not superheroes. publisher = Marvel, DC or another. Yes/no facts come from Wikipedia categories (see categoryTags).',
+  minLinks: 1,
+  // Wikidata gives few heroes the occupation "superhero" (Hulk is a "scientist", Captain America a
+  // "soldier"), so every Marvel and DC character is fetched and `keep` holds the superheroes.
+  where: [`?item wdt:P106 wd:Q188784 .`, `?item wdt:P31 ?via . ?via wdt:P279? wd:Q188784 .`, `?item wdt:P1080 wd:Q2246088 .`, `?item wdt:P1080 wd:Q1152150 .`],
+  // Teams (X-Men, Avengers, Fantastic Four) are filed as superheroes too, but aren't one hero.
+  keep: (t) => !t.team && (t.heroCat || (t.jobs ?? []).includes('superhero')),
+  facts: [
+    { tag: 'jobs', prop: 'P106', kind: 'category' },
+    { tag: 'publisher', prop: 'P123', kind: 'category' },
+    { tag: 'gender', prop: 'P21', kind: 'category' },
+    { tag: 'creators', prop: 'P170', kind: 'category' },
+    { tag: 'memberOf', prop: 'P463', kind: 'category' },
+    { tag: 'universe', prop: 'P1080', kind: 'category' },
+    { tag: 'firstYear', prop: 'P571', kind: 'year' },
+  ],
+  // Yes/no facts from the answers' Wikipedia categories (see pool:probe --categories).
+  categoryTags: {
+    heroCat: /superheroes$|^Superheroes/,
+    team: /superhero teams$|^Superhero teams|teams$/,
+    marvelCat: /^Marvel Comics /,
+    dcCat: /^DC Comics /,
+    xmen: /^X-Men members$/,
+    avengers: /^Avengers \(comics\) characters$/,
+    justiceLeague: /^Justice League characters$/,
+    mutant: /^Marvel Comics mutants$/,
+    alien: /extraterrestrial superheroes$/,
+    stanLee: /^Characters created by Stan Lee$/,
+    orphan: /orphans$/i,
+    billionaire: /billionaires/i,
+  },
+  derive(t, _data, a) {
+    // Publisher: Wikipedia's "Marvel Comics …" / "DC Comics …" categories, else the fictional universe.
+    const universe = (t.universe ?? []).join(' ')
+    t.publisher = t.marvelCat && !t.dcCat ? 'marvel' : t.dcCat && !t.marvelCat ? 'dc' : /earth-616|marvel/.test(universe) ? 'marvel' : /dc universe|new earth|prime earth|dc multiverse/.test(universe) ? 'dc' : 'other'
+    if (t.gender) t.female = t.gender.some((g) => /female|woman/.test(g))
+    // A name fact: Spider-Man, Batman, Superman, Iron Man, Aquaman, Wonder Woman.
+    t.manName = /(man|woman)$/i.test(a.name.replace(/\s*\([^()]*\)\s*$/, ''))
+    delete t.marvelCat
+    delete t.dcCat
+    return t
+  },
+}

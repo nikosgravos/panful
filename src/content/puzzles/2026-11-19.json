@@ -1,0 +1,83 @@
+{
+  "id": "dinosaur-easy",
+  "prompt": "Name a dinosaur",
+  "poolId": "dinosaur",
+  "difficulty": "easy",
+  "vein": "North American Cretaceous plant-eaters named -saurus",
+  "filters": [
+    {
+      "label": "Group",
+      "sides": {
+        "pass": "A plant-eater group",
+        "fail": "A theropod, T. rex's group"
+      },
+      "text": "…is in a plant-eating group, not the theropods",
+      "test": {
+        "tag": "theropod",
+        "op": "==",
+        "value": false
+      },
+      "receipt": "{answer} is a theropod, the meat-eating group with T. rex."
+    },
+    {
+      "label": "Era",
+      "sides": {
+        "pass": "Lived in the Cretaceous",
+        "fail": "Jurassic or Triassic"
+      },
+      "text": "…lived in the Cretaceous",
+      "test": {
+        "tag": "cretaceousEra",
+        "op": "==",
+        "value": true
+      },
+      "receipt": "{answer} lived before the Cretaceous.",
+      "ifMissing": "fails",
+      "missingReceipt": "{answer}'s age isn't recorded as Cretaceous."
+    },
+    {
+      "label": "Neck",
+      "sides": {
+        "pass": "A shorter neck",
+        "fail": "A long-necked giant"
+      },
+      "text": "…isn't a long-necked sauropod",
+      "test": {
+        "tag": "sauropod",
+        "op": "==",
+        "value": false
+      },
+      "receipt": "{answer} is a long-necked sauropod."
+    },
+    {
+      "label": "Name",
+      "sides": {
+        "pass": "Name ends in -saurus",
+        "fail": "Name ends in -tops, -raptor, -don…"
+      },
+      "text": "…has a name ending in -saurus",
+      "test": {
+        "tag": "saurusName",
+        "op": "==",
+        "value": true
+      },
+      "receipt": "{answer}'s name doesn't end in -saurus."
+    },
+    {
+      "label": "Found in",
+      "sides": {
+        "pass": "Found in North America",
+        "fail": "Found on another continent"
+      },
+      "text": "…was found in North America",
+      "test": {
+        "tag": "northAmericaOrigin",
+        "op": "==",
+        "value": true
+      },
+      "receipt": "{answer} wasn't found in North America.",
+      "ifMissing": "fails",
+      "missingReceipt": "{answer} wasn't found in North America."
+    }
+  ]
+}
