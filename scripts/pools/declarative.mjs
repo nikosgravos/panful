@@ -50,7 +50,7 @@ export function compileDeclarative(config) {
       const lab = ids.length ? await labels(ids) : new Map()
       return { ...own, valueLabel: new Map([...lab].map(([id, e]) => [id, e.label])) }
     },
-    map({ label, f, ref, ctx }) {
+    map({ label, aliases, f, ref, ctx }) {
       const tags = {}
       for (const fact of config.facts) {
         const vals = f(fact.prop)
@@ -76,10 +76,14 @@ export function compileDeclarative(config) {
         } else if (fact.kind === 'has') tags[fact.tag] = vals.length > 0
         else if (fact.kind === 'count') tags[fact.tag] = vals.length
       }
-      // Name it as Wikidata does (capitalised); disambiguate shared names by year, else country.
+      // Name it as Wikidata does (capitalised), or as the config's `cleanName` has it (the name players
+      // know: "Ford", not "Ford Motor Company"), keeping the full name as an alias. Disambiguate
+      // shared names by year, else country.
+      const full = label.charAt(0).toUpperCase() + label.slice(1)
+      const name = config.cleanName?.(full) || full
       const year = config.facts.find((x) => x.kind === 'year' && tags[x.tag] !== undefined)
       const country = config.facts.find((x) => x.kind === 'country' && tags[x.tag])
-      return { name: label.charAt(0).toUpperCase() + label.slice(1), tags, disambig: year ? tags[year.tag] : country ? String(tags[country.tag][0]).toUpperCase() : undefined }
+      return { name, ...(name !== full ? { aliases: [full, ...(aliases ?? [])] } : {}), tags, disambig: year ? tags[year.tag] : country ? String(tags[country.tag][0]).toUpperCase() : undefined }
     },
   }
 }

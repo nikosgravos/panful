@@ -83,7 +83,10 @@ const tags = new Set(pool.flatMap((a) => Object.keys(a.tags)))
 for (const tag of tags) {
   if (avoid.has(tag) || tag === 'letters') continue
   const vals = pool.map((a) => a.tags[tag]).filter((v) => v !== undefined)
-  if (vals.length < pool.length * 0.3) continue
+  // Enough of the list has the fact: 30% of answers, or the answers holding 60% of the picks (a
+  // dataset that covers the famous answers well, like AKC breed traits, counts).
+  const pickCover = pool.reduce((s, a, i) => s + (a.tags[tag] !== undefined ? W[i] : 0), 0) / total
+  if (vals.length < pool.length * 0.3 && pickCover < 0.6) continue
   if (vals.every((v) => typeof v === 'boolean')) {
     addCand({ tag, op: '==', value: true })
     addCand({ tag, op: '==', value: false })

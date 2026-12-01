@@ -1,0 +1,79 @@
+{
+  "id": "video-games-easy",
+  "prompt": "Name a video game",
+  "poolId": "game",
+  "difficulty": "easy",
+  "vein": "1990s Japanese single-player series classics",
+  "filters": [
+    {
+      "label": "Release",
+      "sides": {
+        "pass": "Released before 2010",
+        "fail": "Released 2010 or later"
+      },
+      "text": "…came out before 2010",
+      "test": {
+        "tag": "year",
+        "op": "<",
+        "value": 2010
+      },
+      "receipt": "{answer} came out in {year}."
+    },
+    {
+      "label": "Players",
+      "sides": {
+        "pass": "Single-player only",
+        "fail": "Has multiplayer, even taking turns"
+      },
+      "text": "…is single-player only (taking turns counts as multiplayer)",
+      "test": {
+        "tag": "multiplayer",
+        "op": "==",
+        "value": false
+      },
+      "receipt": "{answer} has a multiplayer mode."
+    },
+    {
+      "label": "Series",
+      "sides": {
+        "pass": "Part of a series",
+        "fail": "A standalone game"
+      },
+      "text": "…is part of a game series",
+      "test": {
+        "tag": "series",
+        "op": "==",
+        "value": true
+      },
+      "receipt": "{answer} is a standalone game."
+    },
+    {
+      "label": "Origin",
+      "sides": {
+        "pass": "Made in Japan",
+        "fail": "Made in North America or Europe"
+      },
+      "text": "…was made in Japan",
+      "test": {
+        "tag": "countries",
+        "op": "includes",
+        "value": "jp"
+      },
+      "receipt": "{answer} wasn't made in Japan."
+    },
+    {
+      "label": "Decade",
+      "sides": {
+        "pass": "Released before 2000",
+        "fail": "Released 2000–2009"
+      },
+      "text": "…came out before 2000",
+      "test": {
+        "tag": "year",
+        "op": "<",
+        "value": 2000
+      },
+      "receipt": "{answer} came out in {year}."
+    }
+  ]
+}

@@ -52,9 +52,9 @@ describe.each(POOL_IDS)('typing every answer in the %s list', (poolId) => {
 // where key decoys fall, keyed by the puzzle's permanent id (so moving a puzzle to another day
 // doesn't break it). A pool rebuild that changes these fails here.
 const PINS: Record<string, { trap: string; gold: string[]; out: Record<number, string[]> }> = {
-  'video-games-easy': { trap: 'Minecraft', gold: ['Roblox', 'Wordle', 'Fortnite', 'Among Us', 'Undertale'], out: { 1: ['Tetris', 'Pac-Man'], 2: ['The Legend of Zelda: Ocarina of Time'], 3: ['Grand Theft Auto V'], 4: ['Elden Ring'], 5: ['Doom'] } },
-  'songs-solo-hits': { trap: 'Billie Jean', gold: ['Thriller', 'Beat It', 'Hallelujah', 'Hello', 'Bad Romance'], out: { 1: ['Gangnam Style', 'Despacito'], 2: ['Bohemian Rhapsody', 'Hotel California'], 3: ['Smells Like Teen Spirit'], 4: ['All I Want for Christmas Is You'], 5: ['Abracadabra'] } },
-  'dogs-big-mainland-europe': { trap: 'German Shepherd', gold: ['Rottweiler', 'Dobermann', 'Great Dane', 'Dalmatian'], out: { 1: ['Australian Shepherd'], 2: ['Chihuahua', 'Siberian Husky'], 3: ['Labrador Retriever', 'Golden Retriever'], 4: ['Poodle', 'Boxer'], 5: ['Dachshund', 'French Bulldog'] } },
+  'video-games-easy': { trap: 'The Legend of Zelda: Ocarina of Time', gold: ['Final Fantasy VII', 'Resident Evil', 'Metal Gear Solid', 'Super Mario 64'], out: { 1: ['Minecraft', 'Grand Theft Auto V'], 2: ['Roblox', 'Tetris'], 3: ['Minesweeper'], 4: ['Grand Theft Auto: Vice City', 'Half-Life 2'], 5: ['Resident Evil 4'] } },
+  'songs-solo-hits': { trap: 'My Way', gold: ['Imagine', 'American Pie', 'White Christmas', 'Space Oddity'], out: { 1: ['Gangnam Style', 'Despacito'], 2: ['Bohemian Rhapsody', 'Hotel California'], 3: ['I Will Always Love You', 'All I Want for Christmas Is You'], 4: ['Billie Jean', 'Thriller'], 5: ['Take Me Home, Country Roads', 'Like a Rolling Stone'] } },
+  'dogs-big-mainland-europe': { trap: 'West Highland White Terrier', gold: ['English Cocker Spaniel', 'Shetland Sheepdog', 'Welsh Corgi', 'Miniature Schnauzer'], out: { 1: ['German Shepherd', 'Labrador Retriever'], 2: ['Golden Retriever', 'Rottweiler'], 3: ['Dachshund', 'Chihuahua'], 4: ['Shih Tzu', 'Yorkshire Terrier'], 5: ['Samoyed', 'Chow Chow'] } },
 }
 
 describe.each(PUZZLES.filter((p) => PINS[p.id]).map((p) => [p.id, p] as const))('puzzle %s plays as designed', (id, puzzle) => {

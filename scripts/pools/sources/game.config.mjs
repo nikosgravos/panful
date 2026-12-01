@@ -1,5 +1,5 @@
 // Video games: every video game on Wikidata (any subclass of video game), covered by 5+ Wikipedias.
-import { minOf, uniq } from '../lib.mjs'
+import { labels, minOf, uniq } from '../lib.mjs'
 
 // Platform → family. Each game gets the families of every platform it came out on.
 const PLATFORM = {
@@ -17,6 +17,19 @@ const PLATFORM = {
   // Arcade cabinets
   Q192851: 'arcade',
 }
+// Wikidata genre labels → a main genre, first match wins.
+const GENRES = [
+  ['shooter', /shooter/],
+  ['fighting', /fighting/],
+  ['racing', /racing|kart/],
+  ['sports', /sports|football|soccer|basketball|golf|tennis|hockey|baseball|skateboarding/],
+  ['platformer', /platform/],
+  ['puzzle', /puzzle/],
+  ['strategy', /strategy|4x|tower defense|city-building/],
+  ['role-playing', /role-playing|rpg/],
+  ['sandbox', /sandbox|survival|open world/],
+  ['action-adventure', /action-adventure|action game|adventure/],
+]
 const NINTENDO = 'Q8093'
 const MULTIPLAYER = 'Q6895044'
 
@@ -28,8 +41,15 @@ export default {
   minLinks: 5,
   // Direct instances, then instances of subclasses (e.g. "arcade video game"), as two queries.
   where: [`?item wdt:P31 wd:Q7889 .`, `?item wdt:P31 ?class . ?class wdt:P279+ wd:Q7889 . FILTER NOT EXISTS { ?item wdt:P31 wd:Q7889 }`],
-  props: { P577: 'time', P400: 'item', P123: 'item', P178: 'item', P495: 'item', P179: 'item', P404: 'item' },
+  props: { P577: 'time', P400: 'item', P123: 'item', P178: 'item', P495: 'item', P179: 'item', P404: 'item', P136: 'item' },
   refs: { P178: { P17: 'item' } },
+  // Wikipedia categories for 13,000 games take over an hour to fetch; Wikidata's genres do the job.
+  categories: false,
+  async prepare({ facts }) {
+    const ids = uniq([...facts.P136.values()].flat())
+    const lab = await labels(ids)
+    return { genreLabel: new Map([...lab].map(([id, e]) => [id, (e.label ?? '').toLowerCase()])) }
+  },
   map({ f, ref, ctx }) {
     const year = minOf(f('P577'))
     if (year === undefined) return null
@@ -49,26 +69,10 @@ export default {
       series: f('P179').length > 0,
       multiplayer: f('P404').includes(MULTIPLAYER),
     }
+    // The main genre, from Wikidata's genres: a type with named sides ("A shooter" / "A platformer").
+    const genres = f('P136').map((g) => ctx.genreLabel.get(g)).filter(Boolean)
+    const genre = GENRES.find(([, re]) => genres.some((g) => re.test(g)))
+    if (genre) tags.genre = genre[0]
     return { tags, disambig: year }
-  },
-  // The game's main genre, from its Wikipedia categories: a type with named sides ("A shooter" /
-  // "A platformer"), first match wins.
-  derive(t, data) {
-    const cats = data.wp ?? []
-    const GENRES = [
-      ['shooter', /shooter/i],
-      ['fighting', /fighting games$/i],
-      ['racing', /racing (video )?games$/i],
-      ['sports', /sports video games$|football video games$|basketball video games$|golf video games$|tennis video games$|ice hockey video games$/i],
-      ['platformer', /platform(er)? games$|platformers$/i],
-      ['puzzle', /puzzle video games$/i],
-      ['strategy', /strategy (video )?games$|^Real-time strategy|turn-based strategy/i],
-      ['role-playing', /role-playing (video )?games$/i],
-      ['sandbox', /sandbox games$|survival (video )?games$|open-world video games$/i],
-      ['action-adventure', /action-adventure games$|action games$/i],
-    ]
-    const genre = GENRES.find(([, re]) => cats.some((c) => re.test(c)))
-    if (genre) t.genre = genre[0]
-    return t
   },
 }

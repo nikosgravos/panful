@@ -1,0 +1,81 @@
+{
+  "id": "dinosaur-easy",
+  "prompt": "Name a dinosaur",
+  "poolId": "dinosaur",
+  "difficulty": "easy",
+  "vein": "Late Jurassic long-necked giants",
+  "filters": [
+    {
+      "label": "Group",
+      "sides": {
+        "pass": "A plant-eater group",
+        "fail": "A theropod, T. rex's group"
+      },
+      "text": "…is in a plant-eating group, not the theropods",
+      "test": {
+        "tag": "theropod",
+        "op": "==",
+        "value": false
+      },
+      "receipt": "{answer} is a theropod, the meat-eating group with T. rex."
+    },
+    {
+      "label": "Age",
+      "sides": {
+        "pass": "Over 80 million years ago",
+        "fail": "Under 80 million years ago"
+      },
+      "text": "…lived more than 80 million years ago",
+      "test": {
+        "tag": "millionYearsAgo",
+        "op": ">=",
+        "value": 80
+      },
+      "receipt": "{answer} lived about {millionYearsAgo} million years ago.",
+      "ifMissing": "fails",
+      "missingReceipt": "{answer}'s age isn't recorded."
+    },
+    {
+      "label": "Period",
+      "sides": {
+        "pass": "Jurassic or Triassic",
+        "fail": "Cretaceous"
+      },
+      "text": "…lived before the Cretaceous",
+      "test": {
+        "tag": "cretaceousEra",
+        "op": "==",
+        "value": false
+      },
+      "receipt": "{answer} lived in the Cretaceous."
+    },
+    {
+      "label": "Older?",
+      "sides": {
+        "pass": "Under 160 million years ago",
+        "fail": "160 million years ago or more"
+      },
+      "text": "…lived less than 160 million years ago (the Late Jurassic)",
+      "test": {
+        "tag": "millionYearsAgo",
+        "op": "<",
+        "value": 160
+      },
+      "receipt": "{answer} lived about {millionYearsAgo} million years ago."
+    },
+    {
+      "label": "Neck",
+      "sides": {
+        "pass": "A long-necked giant",
+        "fail": "A shorter neck"
+      },
+      "text": "…is a long-necked sauropod",
+      "test": {
+        "tag": "sauropod",
+        "op": "==",
+        "value": true
+      },
+      "receipt": "{answer} isn't a long-necked sauropod."
+    }
+  ]
+}

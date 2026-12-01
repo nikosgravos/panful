@@ -1,0 +1,79 @@
+{
+  "id": "fast-food-easy",
+  "prompt": "Name a fast-food chain",
+  "poolId": "fast-food",
+  "difficulty": "easy",
+  "vein": "One-word chains from the 1960s and 70s",
+  "filters": [
+    {
+      "label": "Founded",
+      "sides": {
+        "pass": "Founded 1950 or later",
+        "fail": "Founded before 1950"
+      },
+      "text": "…was founded in 1950 or later",
+      "test": {
+        "tag": "founded",
+        "op": ">=",
+        "value": 1950
+      },
+      "receipt": "{answer} was founded in {founded}."
+    },
+    {
+      "label": "Decade",
+      "sides": {
+        "pass": "Founded 1960 or later",
+        "fail": "Founded in the 1950s"
+      },
+      "text": "…was founded in 1960 or later",
+      "test": {
+        "tag": "founded",
+        "op": ">=",
+        "value": 1960
+      },
+      "receipt": "{answer} was founded in {founded}."
+    },
+    {
+      "label": "Era",
+      "sides": {
+        "pass": "Founded in the 1960s or 70s",
+        "fail": "Founded 1980 or later"
+      },
+      "text": "…was founded before 1980",
+      "test": {
+        "tag": "founded",
+        "op": "<",
+        "value": 1980
+      },
+      "receipt": "{answer} was founded in {founded}."
+    },
+    {
+      "label": "Name",
+      "sides": {
+        "pass": "A plain name",
+        "fail": "A name with an 's"
+      },
+      "text": "…has a plain name, no 's",
+      "test": {
+        "tag": "possessiveName",
+        "op": "==",
+        "value": false
+      },
+      "receipt": "{answer} has an 's in its name."
+    },
+    {
+      "label": "Words",
+      "sides": {
+        "pass": "A one-word name",
+        "fail": "Two words or more"
+      },
+      "text": "…has a one-word name",
+      "test": {
+        "tag": "words",
+        "op": "==",
+        "value": 1
+      },
+      "receipt": "{answer} has a name of more than one word."
+    }
+  ]
+}
