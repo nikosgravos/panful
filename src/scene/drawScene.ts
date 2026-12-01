@@ -35,6 +35,8 @@ export interface SceneOptions {
 
 /** How long the pan shakes after a reveal, in seconds. */
 const SHAKE_S = 1.5
+/** How long the silt takes to settle to its new level after a reveal, in seconds. */
+const SILT_S = 1.4
 /** Pebbles left in the pan after 0–5 filters. */
 const PEBBLES_LEFT = [26, 20, 15, 10, 6, 3]
 /** How much of Nugs the silt covers after 0–5 filters (share of his height). */
@@ -136,13 +138,15 @@ export function createSceneRenderer() {
   let bgKey = ''
   const grain = grainTile()
   let grainPattern: CanvasPattern | null = null
-  const sprites = new Map<NugsVariant, HTMLCanvasElement>()
+  /** Nugs pre-scaled per look and pixel size ("golden:5"). */
+  const sprites = new Map<string, HTMLCanvasElement>()
   // The shake after each reveal, and the pebbles it washes out.
   let lastKey: number | undefined
   let shakeAt = -Infinity
   let lastStage = 0
   let washFrom = 0, washTo = 0, washAt = -Infinity
-  let silt = SILT[0], lastT = 0
+  // The silt level eases from one stage's height to the next over SILT_S seconds.
+  let silt = SILT[0], siltFrom = SILT[0], siltTo = SILT[0], siltAt = -Infinity
 
   function draw(cv: HTMLCanvasElement, { variant: v, outcome: out, nugs: look, reducedMotion, shift = 0, reserve = 0, stage: stageIn = 0, shakeKey }: SceneOptions) {
     const W = cv.width, H = cv.height
@@ -150,7 +154,6 @@ export function createSceneRenderer() {
     const ctx = cv.getContext('2d'); if (!ctx) return
     const g: G = ctx
     const t = (performance.now() - t0) / 1000
-    const dt = Math.min(0.1, Math.max(0, t - lastT)); lastT = t
     const tw = reducedMotion ? t * SLOW_WATER : t
     const calm = reducedMotion ? 0 : 1
     const stage = Math.max(0, Math.min(5, Math.round(stageIn)))
@@ -164,8 +167,10 @@ export function createSceneRenderer() {
       if (stage < lastStage || reducedMotion) washAt = -Infinity
       lastStage = stage
     }
-    // The silt settles toward this stage's level (at once with reduced motion).
-    silt = reducedMotion ? SILT[stage] : silt + (SILT[stage] - silt) * Math.min(1, dt * 2.2)
+    // The silt settles toward this stage's level: one smooth, fixed-length ease per change (at once
+    // with reduced motion), so it never steps with the frame rate.
+    if (SILT[stage] !== siltTo) { siltFrom = silt; siltTo = SILT[stage]; siltAt = t }
+    silt = reducedMotion ? siltTo : siltFrom + (siltTo - siltFrom) * smooth(0, 1, (t - siltAt) / SILT_S)
 
     // Centred, or `shift` left of centre beside a UI column, leaving `reserve` of width for it.
     const u = Math.min(Math.max(4, W - reserve) / 130, H / 281)
@@ -189,19 +194,36 @@ export function createSceneRenderer() {
     }
 
     /** Nugs (the 16×16 sprite in nugs.ts): bottom center at (bx, by), kk screen pixels per sprite
-     *  pixel, rocked by `rot` and squashed by `squash` for a wobble. Always crisp. */
+     *  pixel, rocked by `rot` and squashed by `squash` for a wobble. The sprite is scaled up once,
+     *  crisply, to whole pixels (with a clear 1-pixel margin), then drawn smoothed at sub-pixel
+     *  positions: rotating a tiny sprite with nearest-neighbour sampling made its rows tear and its
+     *  position jump a pixel at a time against the smoothly moving sand. */
     const drawNugs = (bx: number, by: number, kk: number, rot: number, squash: number) => {
-      let sprite = sprites.get(look)
-      if (!sprite) { sprite = spriteCanvas(look); sprites.set(look, sprite) }
+      const key = `${look}:${kk}`
+      let big = sprites.get(key)
+      if (!big) {
+        const small = spriteCanvas(look)
+        big = makeCanvas(16 * kk + 2, 16 * kk + 2)
+        const bg2 = big.getContext('2d')!
+        bg2.imageSmoothingEnabled = false
+        bg2.drawImage(small, 1, 1, 16 * kk, 16 * kk)
+        sprites.set(key, big)
+      }
       g.save()
-      g.imageSmoothingEnabled = false
-      g.translate(Math.round(bx), Math.round(by)); g.rotate(rot); g.scale(kk * (1 + squash), kk * (1 - squash))
-      g.drawImage(sprite, -8, -16, 16, 16)
+      // Fully still (reduced motion): snap to whole pixels and draw unsmoothed, perfectly crisp.
+      // Never switch per frame on a moving Nugs, or he'd flicker between crisp and smooth.
+      const still = rot === 0 && squash === 0
+      g.imageSmoothingEnabled = !still
+      g.imageSmoothingQuality = 'high'
+      g.translate(still ? Math.round(bx) : bx, still ? Math.round(by) : by); g.rotate(rot); g.scale(1 + squash, 1 - squash)
+      g.drawImage(big, -8 * kk - 1, -16 * kk - 1)
       g.restore()
     }
 
     // ---- cached background ------------------------------------------------------------------
-    const key = `${v}:${W}x${H}:${Math.round(shift)}:${Math.round(reserve)}`
+    // Keyed on title vs river, not the variant: 'pan' and 'shake' share a background, and
+    // redrawing it when the variant flips at a reveal caused a visible hitch mid-shake.
+    const key = `${title ? 'title' : 'river'}:${W}x${H}:${Math.round(shift)}:${Math.round(reserve)}`
     if (bgKey !== key || !bg) {
       bg = makeCanvas(W, H)
       drawBackground(bg.getContext('2d')!)
@@ -615,12 +637,19 @@ export function createSceneRenderer() {
     // of the heap: the result is a clean pan).
     const kept = v === 'result' ? 0 : PEBBLES_LEFT[stage]
     // Drawn after the silt (below), so they sit in the heap rather than under it.
+    // Clipped to the inside of the pan (in its tilted frame), so pebbles near the front never draw
+    // over the rim when it rocks.
     const drawKeptPebbles = () => {
+      if (!kept) return
+      g.save()
+      g.translate(pcx, pcy); g.rotate(tilt); ellipse(g, 0, -1.2 * u, 40 * u, 15.5 * u); g.rotate(-tilt); g.translate(-pcx, -pcy)
+      g.clip()
       for (let i = 0; i < kept; i++) {
         const p = GRAVEL[GRAVEL.length - kept + i]
         const [gx, gy] = rp(p[0] * u + jig(i), p[1] * u - Math.abs(jig(i + 2)))
         pebble(gx, gy, p[2] * u, i * 17 + 5)
       }
+      g.restore()
     }
     // Pebbles this filter washed out: tossed over the rim into the river during the shake.
     const wash = (t - washAt) / 1.3
@@ -724,10 +753,15 @@ export function createSceneRenderer() {
       const floor = (x: number) => -1.2 * u + 15.5 * u * 0.85 * Math.sqrt(Math.max(0, 1 - (x / (40 * u)) ** 2))
       const dome = (x: number) => Math.max(0, 1 - (x / halfW) ** 2) ** 0.75
       const top = (x: number) => edge - (edge - crest) * dome(x) + (Math.sin(x / u * 0.35 + 1.3) * 0.6 + Math.sin(x / u * 0.9) * 0.25) * u * dome(x)
+      // Sample the outline on a fixed grid (every 0.5 units) plus the two ends, so the ripples along
+      // the crest stay put while the heap shrinks instead of shimmering with a moving sample grid.
+      const xs: number[] = [-halfW]
+      for (let x = Math.ceil(-halfW / (0.5 * u)) * 0.5 * u; x < halfW; x += 0.5 * u) xs.push(x)
+      xs.push(halfW)
       const heap = () => {
-        g.beginPath(); g.moveTo(-halfW, top(-halfW))
-        for (let x = -halfW; x <= halfW; x += halfW / 24) g.lineTo(x, top(x))
-        for (let x = halfW; x >= -halfW; x -= halfW / 12) g.lineTo(x, Math.max(top(x), floor(x)))
+        g.beginPath(); g.moveTo(xs[0], top(xs[0]))
+        for (const x of xs) g.lineTo(x, top(x))
+        for (let i = xs.length - 1; i >= 0; i--) g.lineTo(xs[i], Math.max(top(xs[i]), floor(xs[i])))
         g.closePath()
       }
       // A soft shadow on the pan floor, cast away from the sun.
@@ -739,8 +773,12 @@ export function createSceneRenderer() {
       // Shade where Nugs sits in the sand.
       g.fillStyle = rad(g, 0, crest + 1.5 * u, 9 * k, [[0, 'rgba(60,38,18,0.38)'], [1, 'rgba(60,38,18,0)']]); g.fillRect(-halfW, crest - 4 * u, halfW * 2, 30 * u)
       // Grains (the sandbank's own speckle) and a few flecks of gold.
+      // Anchored across the full width of the starting heap: as it shrinks, grains past its edge
+      // are simply washed away (clipped), instead of all of them sliding inward each frame.
       for (let i = 0; i < 90; i++) {
-        const x = (hash(i + 101) - 0.5) * 2 * halfW * 0.96, t0y = top(x) + 0.5 * u, y = t0y + hash(i + 131) * Math.max(0, floor(x) - t0y)
+        const x = (hash(i + 101) - 0.5) * 2 * 34 * u * 0.96
+        if (Math.abs(x) > halfW * 0.97) continue
+        const t0y = top(x) + 0.5 * u, y = t0y + hash(i + 131) * Math.max(0, floor(x) - t0y)
         const gold = i % 13 === 0, r = (gold ? 0.5 : 0.22 + hash(i + 7) * 0.3) * u
         ellipse(g, x, y, r * 1.3, r); g.fillStyle = gold ? '#ffd34d' : i % 3 === 0 ? 'rgba(70,50,30,0.55)' : i % 3 === 1 ? 'rgba(140,100,55,0.55)' : 'rgba(250,225,170,0.6)'; g.fill()
         if (gold && !shaking && ((t * 0.7 + i * 0.13) % 2) < 0.5) sparkle(g, x, y, ((t * 0.7 + i * 0.13) % 2) / 0.5, 1.4 * u)
@@ -756,9 +794,9 @@ export function createSceneRenderer() {
       g.restore()
       g.restore()
       // The crest: a soft sandy edge, and sun along its right side.
-      g.beginPath(); for (let x = -halfW; x <= halfW; x += halfW / 24) g[x === -halfW ? 'moveTo' : 'lineTo'](x, top(x))
+      g.beginPath(); xs.forEach((x, i) => g[i ? 'lineTo' : 'moveTo'](x, top(x)))
       g.strokeStyle = 'rgba(90,60,30,0.45)'; g.lineWidth = lw * 0.55; g.stroke()
-      g.beginPath(); for (let x = -halfW * 0.1; x <= halfW * 0.85; x += halfW / 24) g[x === -halfW * 0.1 ? 'moveTo' : 'lineTo'](x, top(x) + 0.45 * u)
+      g.beginPath(); xs.filter((x) => x >= -halfW * 0.1 && x <= halfW * 0.85).forEach((x, i) => g[i ? 'lineTo' : 'moveTo'](x, top(x) + 0.45 * u))
       g.strokeStyle = 'rgba(255,238,196,0.5)'; g.lineWidth = 0.45 * u; g.stroke()
       g.restore()
     }

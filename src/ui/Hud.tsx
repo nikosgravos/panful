@@ -47,13 +47,13 @@ export function Hud({ ctx, game, pop = true }: { ctx: PuzzleContext; game: GameS
       <span aria-label={`Claim Jumper: ${claim}`} style={{ ...label(claimLook.fg, 10), height: 22, display: 'flex', alignItems: 'center', padding: '0 7px', letterSpacing: 1, background: claimLook.bg, boxShadow: inset(2, claimLook.edge), whiteSpace: 'nowrap' }}>
         Claim
       </span>
-      <div style={{ position: 'relative', marginLeft: 'auto', display: 'flex', alignItems: 'center', gap: 6 }} aria-label={`${formatGold(game.gold)} of ${formatGold(MAX_GOLD)} gold. ${sum.tier ? TIER_NAME[sum.tier] : `On pace for ${TIER_NAME[tier]}`}`} role="status">
+      <div style={{ position: 'relative', marginLeft: 'auto', display: 'flex', alignItems: 'center', gap: 6 }} aria-label={`${formatGold(game.gold)} of ${formatGold(MAX_GOLD)} gold.${sum.tier ? ` ${TIER_NAME[sum.tier]}` : ''}`} role="status">
         <span className="coin" aria-hidden />
         <span style={{ display: 'flex', flexDirection: 'column', lineHeight: 1 }}>
           <span style={{ fontFamily: FONT.rye, fontSize: 19, color: TIER_COLOR[tier] }}>
             {formatGold(game.gold)}
           </span>
-          <span style={{ ...label(TIER_COLOR[tier], 9), letterSpacing: 1, marginTop: 2, whiteSpace: 'nowrap' }}>{sum.tier ? TIER_NAME[tier] : `${TIER_NAME[tier].split(' ')[0]} pace`}</span>
+          {sum.tier && <span style={{ ...label(TIER_COLOR[tier], 9), letterSpacing: 1, marginTop: 2, whiteSpace: 'nowrap' }}>{TIER_NAME[tier]}</span>}
         </span>
         {pop && delta !== 0 && (
           <span key={game.log.length} className="gold-pop" aria-hidden style={{ ...label(delta > 0 ? '#ffd34d' : '#ffb3a6', 13), position: 'absolute', right: 'calc(100% + 8px)', top: 4, fontWeight: 600, whiteSpace: 'nowrap' }}>
