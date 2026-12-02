@@ -1,0 +1,85 @@
+{
+  "id": "animated-films-medium",
+  "prompt": "Name an animated film",
+  "poolId": "animated-film",
+  "difficulty": "medium",
+  "vein": "Original one-off Japanese films before 2010",
+  "filters": [
+    {
+      "label": "Era",
+      "sides": {
+        "pass": "Released before 2010",
+        "fail": "Released 2010 or later"
+      },
+      "text": "…was released before 2010",
+      "test": {
+        "tag": "year",
+        "op": "<",
+        "value": 2010
+      },
+      "receipt": "{answer} came out in {year}.",
+      "ifMissing": "fails",
+      "missingReceipt": "{answer} has no release year on record."
+    },
+    {
+      "label": "Story",
+      "sides": {
+        "pass": "An original story",
+        "fail": "An adaptation"
+      },
+      "text": "…tells an original story, not adapted from a book, comic, show, toy or game",
+      "test": {
+        "tag": "basedOn",
+        "op": "==",
+        "value": false
+      },
+      "receipt": "{answer} is adapted from an earlier work."
+    },
+    {
+      "label": "Franchise",
+      "sides": {
+        "pass": "A one-off film",
+        "fail": "Part of a franchise"
+      },
+      "text": "…is a one-off: no released sequel or prequel, and no media franchise",
+      "test": {
+        "tag": "franchise",
+        "op": "==",
+        "value": false
+      },
+      "receipt": "{answer} belongs to a franchise or has a sequel."
+    },
+    {
+      "label": "Length",
+      "sides": {
+        "pass": "80 minutes or longer",
+        "fail": "Under 80 minutes"
+      },
+      "text": "…runs 80 minutes or longer",
+      "test": {
+        "tag": "minutes",
+        "op": ">=",
+        "value": 80
+      },
+      "receipt": "{answer} runs {minutes} minutes.",
+      "ifMissing": "fails",
+      "missingReceipt": "{answer} has no running time on record."
+    },
+    {
+      "label": "Origin",
+      "sides": {
+        "pass": "Made in Japan",
+        "fail": "Made in the US or Europe"
+      },
+      "text": "…was made in Japan (co-productions count)",
+      "test": {
+        "tag": "countries",
+        "op": "includes",
+        "value": "jp"
+      },
+      "receipt": "{answer} was made outside Japan.",
+      "ifMissing": "fails",
+      "missingReceipt": "{answer} has no country of origin on record."
+    }
+  ]
+}

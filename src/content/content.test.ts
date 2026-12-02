@@ -52,8 +52,8 @@ describe.each(POOL_IDS)('typing every answer in the %s list', (poolId) => {
 // where key decoys fall, keyed by the puzzle's permanent id (so moving a puzzle to another day
 // doesn't break it). A pool rebuild that changes these fails here.
 const PINS: Record<string, { trap: string; gold: string[]; out: Record<number, string[]> }> = {
-  'video-games-easy': { trap: 'The Legend of Zelda: Ocarina of Time', gold: ['Final Fantasy VII', 'Resident Evil', 'Metal Gear Solid', 'Super Mario 64'], out: { 1: ['Minecraft', 'Grand Theft Auto V'], 2: ['Roblox', 'Tetris'], 3: ['Minesweeper'], 4: ['Grand Theft Auto: Vice City', 'Half-Life 2'], 5: ['Resident Evil 4'] } },
-  'songs-solo-hits': { trap: 'My Way', gold: ['Imagine', 'American Pie', 'White Christmas', 'Space Oddity'], out: { 1: ['Gangnam Style', 'Despacito'], 2: ['Bohemian Rhapsody', 'Hotel California'], 3: ['I Will Always Love You', 'All I Want for Christmas Is You'], 4: ['Billie Jean', 'Thriller'], 5: ['Take Me Home, Country Roads', 'Like a Rolling Stone'] } },
+  'video-games-easy': { trap: 'The Legend of Zelda: Ocarina of Time', gold: ['Super Mario 64', "The Legend of Zelda: Majora's Mask", 'The Legend of Zelda: A Link to the Past', 'Resident Evil – Code: Veronica'], out: { 1: ['Minecraft', 'Grand Theft Auto V'], 2: ['Wordle'], 3: ['Grand Theft Auto: Vice City'], 4: ['Resident Evil 4', 'Final Fantasy VII'], 5: ['The Legend of Zelda: Breath of the Wild', 'Super Mario Galaxy'] } },
+  'songs-solo-hits': { trap: 'Billie Jean', gold: ['Beat It', 'Thriller', 'My Way', 'Hallelujah'], out: { 1: ['Gangnam Style', 'Despacito'], 2: ['Bohemian Rhapsody', 'Hotel California'], 3: ['I Will Always Love You', 'All I Want for Christmas Is You'], 4: ['Take Me Home, Country Roads', 'Never Gonna Give You Up'], 5: ['Imagine', 'Space Oddity'] } },
   'dogs-big-mainland-europe': { trap: 'West Highland White Terrier', gold: ['English Cocker Spaniel', 'Shetland Sheepdog', 'Welsh Corgi', 'Miniature Schnauzer'], out: { 1: ['German Shepherd', 'Labrador Retriever'], 2: ['Golden Retriever', 'Rottweiler'], 3: ['Dachshund', 'Chihuahua'], 4: ['Shih Tzu', 'Yorkshire Terrier'], 5: ['Samoyed', 'Chow Chow'] } },
 }
 

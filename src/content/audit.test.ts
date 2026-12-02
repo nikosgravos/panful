@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { auditPuzzle, formatAudit } from '../engine'
+import { repeatedFacts } from '../../scripts/puzzles/freshness.mjs'
 import { PUZZLES, loadPuzzle } from './index'
 
 // The fairness audit for every puzzle (see .claude/skills/panful-puzzle/SKILL.md).
@@ -11,5 +12,10 @@ describe.each(PUZZLES.map((p) => [`#${p.number} ${p.date} ${p.prompt}`, p] as co
     const audit = auditPuzzle(ctx)
     console.log(formatAudit(ctx, audit))
     expect(audit.problems).toEqual([])
+  })
+  // Five different questions: no fact twice (not even zooming in), at most one date, one place
+  // and one name-form filter.
+  it('asks five different questions', () => {
+    expect(repeatedFacts(puzzle)).toEqual([])
   })
 })

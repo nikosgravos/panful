@@ -3,7 +3,7 @@
   "prompt": "Name a song",
   "poolId": "song",
   "difficulty": "easy",
-  "vein": "Short-titled solo classics sung by men before 1980",
+  "vein": "Short-titled North American solo hits by men",
   "filters": [
     {
       "label": "Era",
@@ -52,20 +52,6 @@
       "missingReceipt": "{answer} is a duet of a man and a woman, or its original singer is disputed."
     },
     {
-      "label": "Decade",
-      "sides": {
-        "pass": "Released before 1980",
-        "fail": "Released 1980–1999"
-      },
-      "text": "…came out before 1980",
-      "test": {
-        "tag": "year",
-        "op": "<",
-        "value": 1980
-      },
-      "receipt": "{answer} came out in {year}."
-    },
-    {
       "label": "Title",
       "sides": {
         "pass": "Title of three words or fewer",
@@ -78,6 +64,20 @@
         "value": 3
       },
       "receipt": "“{answer}” is {words} words long. (A part in brackets doesn't count.)"
+    },
+    {
+      "label": "Origin",
+      "sides": {
+        "pass": "From North America",
+        "fail": "From Europe"
+      },
+      "text": "…is by an artist from North America",
+      "test": {
+        "tag": "continents",
+        "op": "includes",
+        "value": "north-america"
+      },
+      "receipt": "{answer} isn’t from North America."
     }
   ]
 }

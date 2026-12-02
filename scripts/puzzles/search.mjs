@@ -3,8 +3,9 @@
 // Searches sequences of five coin-flip filters over an answer list and prints the best complete
 // designs: every split 35–65%, the side that stays in mixing bigger and smaller halves, on target
 // for the difficulty (strike gold, filter 1, reach the Claim Jumper, well-known gold answers), at
-// most two time/place facts, at most one name fact, at least three kinds of fact, and facts the
-// at least three facts the list hasn't used in its last three pans. You still write the two sides' wording, the vein and the
+// most one date, one place and one name-form fact, every filter a different question (never the same
+// fact twice, see SAME_FACT), at least three kinds of fact, and at least three facts the list hasn't
+// used in its last three pans. You still write the two sides' wording, the vein and the
 // receipts, and verify the deciding facts.
 //
 //   npm run puzzle:search bug easy
@@ -16,16 +17,15 @@
 //   --avoid tag,tag   never test these facts
 //   --replace id      the pan being redesigned: left out of the freshness history
 //   --top N           designs to print (default 6)
-//   --max-time-place N   allow N date/place filters (default 2, the skill's limit)
 //   --min-first 0.4      the share filter 1 must keep (default: the difficulty's opener target)
 //   --min-kinds 2        kinds of fact a design needs (default 3)
 
 import { BALANCE, DIFFICULTY, fits, loadPool, scheduled } from './common.mjs'
-import { kindOf } from './freshness.mjs'
+import { ONE_PER_PAN, SAME_FACT, kindOf } from './freshness.mjs'
 import { pct } from './preview.mjs'
 import { cli } from '../util.mjs'
 
-const { pos, opt } = cli(['gold', 'trap', 'avoid', 'replace', 'top', 'max-time-place', 'min-first', 'min-kinds'])
+const { pos, opt } = cli(['gold', 'trap', 'avoid', 'replace', 'top', 'min-first', 'min-kinds'])
 const [poolId, level = 'medium'] = pos
 if (!poolId || !DIFFICULTY[level]) throw new Error('usage: npm run puzzle:search <pool> <easy|medium|hard|expert> [-- --gold "A,B" --trap A --avoid tag --replace id --top N]')
 const target = DIFFICULTY[level]
@@ -127,32 +127,23 @@ for (const tag of tags) {
 // Depth-first search over sequences, keeping only coin-flip splits.
 const designs = []
 let BRANCH = 12
-// Second pass (when the first finds nothing on target): one numeric fact may be used twice, zooming in
-// with the same direction and a tighter cutoff ("Before 2010", then "Before 2000").
-let ZOOM = false
-const FORM = new Set(['letters', 'words'])
-const MAX_TP = Number(opt('max-time-place') ?? 2)
+// The question each tag asks: tags in one SAME_FACT group ask the same one. A pan asks five different
+// questions, with at most one date, one place and one name-form filter (a hard rule).
+const groupOf = new Map(SAME_FACT.flatMap((g, i) => g.map((t) => [t, 'group' + i])))
+const question = (tag) => groupOf.get(tag) ?? tag
 // How much the opener must keep (default: the difficulty's), and how many kinds of fact a design needs (default 3).
 const MIN_FIRST = Number(opt('min-first') ?? target.firstKeeps)
 const MIN_KINDS = Number(opt('min-kinds') ?? 3)
 let visited = 0
 function search(surv, wSurv, seq) {
   if (seq.length === 5) return evaluate(surv, seq)
-  const usedTags = new Set(seq.map((s) => s.c.tag))
-  const zoomed = seq.some((s, i) => seq.findIndex((t) => t.c.tag === s.c.tag) !== i)
-  const timePlace = seq.filter((s) => s.c.kind === 'time' || s.c.kind === 'place').length
-  // At most one name-form cut (letters, words): they can look engineered. Name traits (a real name, Lil) are fine.
-  const names = seq.filter((s) => FORM.has(s.c.tag)).length
+  const asked = new Set(seq.map((s) => question(s.c.tag)))
+  const kindsUsed = new Set(seq.map((s) => s.c.kind))
   const stale = seq.filter((s) => s.c.stale).length
   const options = []
   for (const c of cands) {
-    if (usedTags.has(c.tag)) {
-      const prev = seq.find((s) => s.c.tag === c.tag)?.c.test
-      const tighter = prev && prev.op === c.test.op && typeof c.test.value === 'number' && (c.test.op === '<' ? c.test.value < prev.value : c.test.value > prev.value)
-      if (!ZOOM || zoomed || !tighter) continue
-    }
-    if ((c.kind === 'time' || c.kind === 'place') && timePlace >= MAX_TP) continue
-    if (FORM.has(c.tag) && names >= 1) continue
+    if (asked.has(question(c.tag))) continue
+    if (ONE_PER_PAN.includes(c.kind) && kindsUsed.has(c.kind)) continue
     // At least three of the five facts must be fresh for this list (rule 10).
     if (c.stale && stale >= 2) continue
     // Required gold (and trap) answers must stay in.
@@ -233,9 +224,8 @@ const everyone = pool.map((_, i) => i)
 const onTarget = (d) => d.strike >= target.min && d.strike <= target.max && d.atClaim <= target.atClaim && d.notableGold >= DIFF_NOTABLE[level]
 for (let run = 0; run < 4; run++) search(everyone, total, [])
 if (!designs.some(onTarget)) {
-  ZOOM = true
   BRANCH = 20
-  console.log('Nothing on target in the first pass; searching wider, with one fact allowed to zoom in.')
+  console.log('Nothing on target in the first pass; searching wider.')
   for (let run = 0; run < 3; run++) search(everyone, total, [])
 }
 designs.sort((a, b) => (onTarget(b) - onTarget(a)) || a.score - b.score)

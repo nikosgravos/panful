@@ -56,7 +56,7 @@ export default {
     // When it lived, in millions of years ago: the midpoint of its "Campanian dinosaurs"-style
     // stages (a number with two named sides: "Over 100 million years ago" / "100 million or fewer").
     const ages = (data.wp ?? []).map((c) => STAGE_MA[/^(\w+) dinosaurs$/.exec(c)?.[1]]).filter(Boolean)
-    if (ages.length) t.millionYearsAgo = Math.round(ages.reduce((s, x) => s + x, 0) / ages.length)
+    if (ages.length && t.millionYearsAgo === undefined) t.millionYearsAgo = Math.round(ages.reduce((s, x) => s + x, 0) / ages.length)
     const period = (t.period ?? []).join(' ')
     const era = t.cretaceousCat || /cretaceous/.test(period) ? 'cretaceous' : t.jurassicCat || /jurassic/.test(period) ? 'jurassic' : t.triassicCat || /triassic/.test(period) ? 'triassic' : undefined
     if (era) t.era = era
@@ -71,6 +71,14 @@ export default {
     // Yes/no forms of the era and the continent, for even splits (unknown stays unknown).
     if (era) t.cretaceousEra = era === 'cretaceous'
     if (found.length) t.northAmericaOrigin = found.includes('north-america')
+    // When science named it: Wikipedia's "Fossil taxa described in 1905" (T. rex) categories.
+    const described = (data.wp ?? []).map((c) => /^Fossil taxa described in (\d{4})$/.exec(c)?.[1]).filter(Boolean).map(Number)
+    if (described.length && t.described === undefined) t.described = Math.min(...described)
+    // New World or Old World: found in the Americas, or in Europe, Asia, Africa (and Oceania);
+    // no value for the few found on both sides.
+    const americas = found.some((c) => /america/.test(c))
+    const oldWorld = found.some((c) => !/america|antarctica/.test(c))
+    if (americas !== oldWorld) t.americas = americas
     // A name fact: Stegosaurus, Spinosaurus, Brachiosaurus… but not Triceratops or Velociraptor.
     t.saurusName = /saurus$/i.test(a.name.replace(/\s*\([^()]*\)\s*$/, ''))
     return t

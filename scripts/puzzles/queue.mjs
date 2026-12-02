@@ -11,7 +11,7 @@
 import { existsSync, mkdirSync, readFileSync } from 'node:fs'
 import { DRAFTS_DIR, addDays, checkDraft, coinFlipProblems, localDate, scheduled, trapOf, goldOf } from './common.mjs'
 import { previewDraft } from './preview.mjs'
-import { FRESH, formatFreshness, freshness } from './freshness.mjs'
+import { FRESH, formatFreshness, freshness, repeatedFacts } from './freshness.mjs'
 import { queueDraft } from './schedule.mjs'
 
 const [cmd, ...args] = process.argv.slice(2)
@@ -46,10 +46,11 @@ function add() {
 
   // Check every draft before queuing any.
   const drafts = files.map((f) => ({ file: f, draft: JSON.parse(readFileSync(f, 'utf8')) }))
-  // Shape first, then coin flips: lopsided splits and catch-all sides block queueing.
+  // Shape first, then coin flips and five different questions: lopsided splits, catch-all sides
+  // and a fact tested twice block queueing.
   const bad = drafts.flatMap(({ file, draft }) => {
     const shape = checkDraft(draft)
-    return (shape.length ? shape : coinFlipProblems(previewDraft(draft))).map((p) => `${file}: ${p}`)
+    return (shape.length ? shape : [...coinFlipProblems(previewDraft(draft)), ...repeatedFacts(draft)]).map((p) => `${file}: ${p}`)
   })
   if (bad.length) throw new Error(`Not queued:\n- ${bad.join('\n- ')}`)
 

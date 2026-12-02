@@ -37,9 +37,9 @@ A puzzle = a pool of tagged answers, a difficulty, five tag tests with two sides
 | Well-known gold answers | 6+ | 4+ | 3+ | 2+ |
 | Facts tested | everyday: format, rough era, continent, famous company | casual fan: decade, studio, major award | real fan: exact ranges, counts, birthplaces | specialist: runtimes, elevations, minor awards |
 | Cutoffs | round, no top-50 answer near them | round, a little closer | anywhere fair (rule 5) | sharp, never contested |
-| The ending | a broad group of famous answers; the trap is the most obvious | well-known but not first-thought | second-thought (rule 8) | deep cuts fans recognise |
+| The ending | a broad group of famous answers; the trap is the most obvious | well-known but not first-thought | second-thought (rule 9) | deep cuts fans recognise |
 
-Targets live in `DIFFICULTY` in `src/engine/audit.ts`. Rules 6–9 are for medium and harder; on easy, gold answers can be famous.
+Targets live in `DIFFICULTY` in `src/engine/audit.ts`. Rules 7–10 are for medium and harder; on easy, gold answers can be famous.
 
 ## Engagement
 
@@ -59,30 +59,35 @@ A pan is a short story: **hook** (a prompt anyone answers in a second), **tensio
 2. **Complete, checked list.** Every answer a player could type is accepted, with common aliases; the famous ones are all there with the right facts.
 3. **A rescue is always possible:** 3+ answers survive every filter, and several well-known answers strike gold.
 4. **Coin-flip sides: no side is the safe bet. A hard rule, at every difficulty: the audit fails the tests and scheduling refuses the draft.** "In Europe / Outside Europe" is dead: any logical player picks the catch-all, and when the smaller side stays in, the pan feels rigged.
-   - **Name both sides** as what they are: "Born in North America" / "Born in Europe", "A gas" / "A solid or liquid", "Before 2000" / "2000 or later", "Drives on the left" / "Drives on the right". Never "not X", "non-", "other", "another", "outside", "elsewhere", "something else", "doesn't", "no …", a list ending in "…", or three groups against one (the audit flags them all). With more than two groups, zoom in first or fold the remainder into a named side ("Born in Europe or Africa"). Keep the sides about the same length.
+   - **Name both sides** as what they are: "Born in North America" / "Born in Europe", "A gas" / "A solid or liquid", "Before 2000" / "2000 or later", "Drives on the left" / "Drives on the right". Never "not X", "non-", "other", "another", "outside", "elsewhere", "something else", "doesn't", "no …", a list ending in "…", or three groups against one (the audit flags them all). With more than two groups, let earlier filters (on other facts) narrow them, or fold the remainder into a named side ("Born in Europe or Africa"). Keep the sides about the same length.
    - **Memberships against everyone else can't be worded fairly** ("In the EU", "An Avenger", "Created by Stan Lee", "A burger chain"): avoid them. Build lists with two-sided facts instead: numbers (years, sizes, counts) cut at a round value, pairs (Marvel / DC, left / right, island / mainland), types that split two ways.
    - **Split evenly:** the staying side holds 35–65% of the panners still in (by picks), with famous answers on both sides. Never accept a lopsided or catch-all filter as a known warning; if no fair design exists, add two-sided facts to the list.
    - **Mix which side stays:** the bigger half stays at some filters and the smaller at others (ideally 2–3 each).
    - **Look natural:** splits a person would make (era, origin, format, size, an award), round cutoffs; at most one name-form filter, and only a natural one (one word / several).
    - **Cover every answer,** including ones with no data ("Died in 1950 or later, or still alive").
 5. **No cutoff on a contested value:** verify it, move the cutoff, or remove the answer.
+6. **Five different questions. A hard rule, at every difficulty: the audit fails the tests and scheduling refuses the draft** (`repeatedFacts` in `scripts/puzzles/freshness.mjs`). A pan that asks "Debuted before 1970?", then "1963 or later?", then "before 1965?" is one question asked three times, and it's dull.
+   - **Never the same tag twice**, not even zooming in with a tighter cutoff ("Before 2000", then "1990s") or a narrower place.
+   - **Never two tags that ask the same thing.** `SAME_FACT` lists them: gin / rum / clear spirit (the base spirit), theropod / sauropod (the group), burgers / pizza (what a chain sells), cooked / oven (how it's cooked), tall / highball (the glass), female / gender. When a list gains facts like these, add the group there.
+   - **At most one date, one place and one name-form filter.** Two dates ("born before 1990", "debuted before 1990") still read as the same question.
+   - **When a list can't fill five different questions fairly, add a fact to it** (a category, an infobox field, a short hand-checked list for the famous answers) rather than repeating one. Aim for facts players enjoy: "Capital isn't the biggest city", "Has superpowers / Relies on skill and gear", "Named after a person", "Topped with fizz".
 
 **Challenging:**
-6. **Famous answers on both sides;** pressure comes from which famous answers fall, not lopsided cuts.
-7. **Every filter has a decoy:** it knocks out an answer many players would pick.
-8. **Gold answers are second-thought answers:** recognised instantly when told, not in a casual fan's first ten guesses, reachable by reasoning.
-9. **The trap:** the Claim Jumper's target is the most obvious answer fitting all five.
-10. **Fresh:** read recent puzzles first (`npm run puzzle:fresh`, the last few files in `src/content/puzzles/`).
+7. **Famous answers on both sides;** pressure comes from which famous answers fall, not lopsided cuts.
+8. **Every filter has a decoy:** it knocks out an answer many players would pick.
+9. **Gold answers are second-thought answers:** recognised instantly when told, not in a casual fan's first ten guesses, reachable by reasoning.
+10. **The trap:** the Claim Jumper's target is the most obvious answer fitting all five.
+11. **Fresh:** read recent puzzles first (`npm run puzzle:fresh`, the last few files in `src/content/puzzles/`).
     - No exact filter (fact + cutoff) from the last 7 puzzles; to reuse a fact, change the cutoff, the staying side, or use a related fact.
     - No fact used on the same list in the last 3 puzzles (name facts count across lists); 3+ of 5 filters fresh.
     - Don't open or end on the previous puzzle's fact, repeat a recent sequence of filter kinds, or reuse a Claim Jumper target on that list.
-    - When a list keeps returning, add a new fact to it. Never test the same fact twice in one puzzle (zooming in, Europe then France, is fine occasionally).
-11. **Interesting facts, unique endings.**
-    - At most 2 of 5 filters are dates or places; use 3+ kinds of fact (traits, measures, achievements, relations, name facts).
+    - When a list keeps returning, add a new fact to it. Never test the same fact twice in one puzzle (rule 6).
+12. **Interesting facts, unique endings.**
+    - At most one date and one place filter (rule 6); use 3+ kinds of fact (traits, measures, achievements, relations, name facts).
     - A **signature fact** new to the list, ideally one players won't expect to matter. Find one with `npm run pool:facts <pool>` or [reference/fact-library.md](reference/fact-library.md); adding it is a line in the config and a cached rebuild.
     - A new vein and Claim Jumper target, and gold overlapping any earlier puzzle's on the list by < 30%.
 
-`npm run puzzle:try` checks rules 4, 10 and 11 (balance, "not X" wording, REPEAT/STALE, shape notes, kinds, gold overlap). "NEEDS A REFRESH" isn't ready unless the user accepts it.
+`npm run puzzle:try` checks rules 4, 6, 11 and 12 (balance, "not X" wording, the same question twice, REPEAT/STALE, shape notes, kinds, gold overlap); `puzzle:search` never proposes a design that repeats a question. "NEEDS A REFRESH" isn't ready unless the user accepts it.
 
 ### Kinds of filter
 
@@ -93,9 +98,9 @@ A pan is a short story: **hook** (a prompt anyone answers in a second), **tensio
 | Achievement | Won an Oscar / Nominated only · Reached number one / Peaked at 2–10 |
 | Relation | Based on a book / Original story · Named after a person / Named after a place |
 | Name form | One word / Two words or more (at most one per pan) |
-| Time, place | Before 2005 / 2005 or later · Made in North America / Made in Europe (at most two together) |
+| Time, place | Before 2005 / 2005 or later · Made in North America / Made in Europe (at most one of each) |
 
-Traits make good openers, measures and achievements good middle cuts; time and place are the fallback. A boolean only splits evenly when the answers still in are about half and half, often only after zooming in. Domain ideas and pitfalls: [reference/filter-palettes.md](reference/filter-palettes.md).
+Traits make good openers, measures and achievements good middle cuts; time and place are the fallback. A boolean only splits evenly when the answers still in are about half and half, which earlier filters on other facts can arrange (never by zooming into the same fact). Domain ideas and pitfalls: [reference/filter-palettes.md](reference/filter-palettes.md).
 
 ## Guidance the user can give
 
@@ -111,7 +116,7 @@ The user wants pans in minutes. Follow these steps in order and don't add to the
    - Reuse a list whose theme matches.
    - Otherwise run `pool:new <id> "<noun>" -- --build`, once with `--dry` first if the category is unclear. It builds the list, checks it, and prints the Wikipedia categories.
    - Copy 2–4 everyday categories that hold 25–75% into `categoryTags` and rebuild (seconds).
-2. **About 1 min: search.** Run `puzzle:search <id> <level>` with `--avoid` for specialist facts on easy pans: ratings, runtimes, countries. It widens and zooms by itself when the first pass finds nothing. Take the best on-target design.
+2. **About 1 min: search.** Run `puzzle:search <id> <level>` with `--avoid` for specialist facts on easy pans: ratings, runtimes, countries. It widens by itself when the first pass finds nothing, and never repeats a question. Take the best on-target design.
 3. **About 1 min: write and try.** Write the draft copy and run `puzzle:try` once; fix only what it flags.
 4. **About 1 min: verify.** Check the trap, the top 3 gold answers and any famous answer on a cutoff, all in one turn of parallel searches. Fix errors in the overrides and rebuild.
 5. **About 1 min: queue and check.** Run `puzzle:add`. Run `check-puzzles`, `npm test`, `lint` and `build`, from PowerShell (vitest fails in Git Bash). Then give a short design card.
@@ -151,8 +156,8 @@ Everything below is the full procedure, for new kinds of themes and for revision
    - **Hand-curate only what no source has** (what a name means, "sold fresh"). Put verified fixes in the overrides; derived tags (`derive`) are computed after them.
    - **Read the list** with `pool:check -- --list 300`: facts the sources disagree on (the main review list: settle each in the overrides), missing famous members, wrong facts, impossible values, duplicate names, ambiguous aliases. Fix through the overrides (`exclude`, `answers` with `name`/`aliases`/`tags`/`untag`/`popScale`, `add`) and rebuild; never edit the built JSON. Add common nicknames as aliases (*GoT*, *NYC*). Shared names are disambiguated automatically.
 3. **Map the answer space** by familiarity: top of mind (~30 first answers: decoys and the trap), mid tier and deep tier (gold).
-4. **Choose the ending** sized for the level (8+ well-known gold answers on easy, 2+ on expert) and the trap. Check what's been done on this list (rule 10) and pick a signature fact (rule 11).
-5. **Design the filters.** Start with `puzzle:search`; pick a design whose deciding facts players can know. Or build step by step with `puzzle:splits`, steering each staying side toward the gold answers and alternating bigger/smaller. If nothing balances, zoom in differently or add a fact.
+4. **Choose the ending** sized for the level (8+ well-known gold answers on easy, 2+ on expert) and the trap. Check what's been done on this list (rule 11) and pick a signature fact (rule 12).
+5. **Design the filters.** Start with `puzzle:search`; pick a design whose deciding facts players can know. Or build step by step with `puzzle:splits`, steering each staying side toward the gold answers and alternating bigger/smaller. Every filter asks a different question (rule 6). If nothing balances, reorder, change cutoffs, or add a fact; never repeat one.
 6. **Write the copy:** `label`; `sides` `{ "pass": …, "fail": … }` (`pass` stays in; shown in a mixed order); `text` ("…ran 3 seasons or fewer"); `receipt` ("{answer} ran longer than 3 seasons", any `{tag}`); `"ifMissing": "fails"` + `missingReceipt` when a missing value rightly fails (still alive).
 7. **Picks come from familiarity:** leave `picks` out; the engine uses `pop ^ popPower` (default 3; higher = more concentrated). Override only for a famous answer players don't associate with the prompt. The trap must clearly be the most picked fitting answer; gold answers must not be among the most picked overall.
 8. **Preview** with `puzzle:try` until it is on target, every split balanced and mixed ("→ coin flips"), and fresh.

@@ -3,19 +3,19 @@
   "prompt": "Name a superhero",
   "poolId": "superhero",
   "difficulty": "easy",
-  "vein": "Marvel's 1963–64 heroes with long names",
+  "vein": "Classic DC powerhouses born on Earth",
   "filters": [
     {
       "label": "Era",
       "sides": {
-        "pass": "Debuted before 1970",
-        "fail": "Debuted 1970 or later"
+        "pass": "Debuted before 1975",
+        "fail": "Debuted 1975 or later"
       },
-      "text": "…debuted before 1970",
+      "text": "…debuted before 1975",
       "test": {
         "tag": "debutYear",
         "op": "<",
-        "value": 1970
+        "value": 1975
       },
       "receipt": "{answer} debuted in {debutYear}.",
       "ifMissing": "fails",
@@ -24,62 +24,58 @@
     {
       "label": "Publisher",
       "sides": {
-        "pass": "A Marvel hero",
-        "fail": "A DC or indie hero"
+        "pass": "A DC or indie hero",
+        "fail": "A Marvel hero"
       },
-      "text": "…is a Marvel hero",
+      "text": "…isn't a Marvel hero",
       "test": {
         "tag": "publisher",
-        "op": "==",
+        "op": "!=",
         "value": "marvel"
       },
-      "receipt": "{answer} isn't a Marvel hero."
+      "receipt": "{answer} is a Marvel hero."
     },
     {
-      "label": "Name",
+      "label": "Powers",
       "sides": {
-        "pass": "Name of 9+ letters",
-        "fail": "Name of 8 letters or fewer"
+        "pass": "Has superpowers",
+        "fail": "Relies on skill and gear"
       },
-      "text": "…has a name of 9 or more letters",
+      "text": "…has superpowers of their own",
       "test": {
-        "tag": "letters",
-        "op": ">=",
-        "value": 9
+        "tag": "powers",
+        "op": "==",
+        "value": true
       },
-      "receipt": "{answer} has only {letters} letters."
+      "receipt": "{answer} relies on skill and gear (a suit, a ring, gadgets), not superpowers."
     },
     {
-      "label": "Debut",
+      "label": "Origin",
       "sides": {
-        "pass": "Debuted 1963 or later",
-        "fail": "Debuted 1962 or earlier"
+        "pass": "Born on Earth",
+        "fail": "From outer space"
       },
-      "text": "…debuted 1963 or later",
+      "text": "…was born on Earth",
       "test": {
-        "tag": "debutYear",
-        "op": ">=",
-        "value": 1963
+        "tag": "alien",
+        "op": "==",
+        "value": false
       },
-      "receipt": "{answer} debuted in {debutYear}.",
-      "ifMissing": "fails",
-      "missingReceipt": "{answer}'s debut year isn't recorded."
+      "receipt": "{answer} is from outer space."
     },
     {
-      "label": "Year",
+      "label": "Hero",
       "sides": {
-        "pass": "Debuted before 1965",
-        "fail": "Debuted 1965 or later"
+        "pass": "A man",
+        "fail": "A woman"
       },
-      "text": "…debuted before 1965",
+      "text": "…is a man",
       "test": {
-        "tag": "debutYear",
-        "op": "<",
-        "value": 1965
+        "tag": "female",
+        "op": "==",
+        "value": false
       },
-      "receipt": "{answer} debuted in {debutYear}.",
-      "ifMissing": "fails",
-      "missingReceipt": "{answer}'s debut year isn't recorded."
+      "receipt": "{answer} is a woman."
     }
   ]
 }

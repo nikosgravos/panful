@@ -3,53 +3,21 @@
   "prompt": "Name a Greek food",
   "poolId": "greek-dish",
   "difficulty": "medium",
-  "vein": "Long-named vegetarian savoury bakes",
+  "vein": "Long-named hot meat dishes with no cheese",
   "filters": [
     {
-      "label": "Name",
+      "label": "Cheese",
       "sides": {
-        "pass": "Name of 8 letters or more",
-        "fail": "Name of 7 letters or fewer"
+        "pass": "Cheese-free",
+        "fail": "Made with cheese"
       },
-      "text": "…has a name of 8 letters or more (spaces don't count)",
+      "text": "…has no cheese in it (and isn’t a cheese)",
       "test": {
-        "tag": "letters",
-        "op": ">=",
-        "value": 8
-      },
-      "receipt": "{answer} has only {letters} letters."
-    },
-    {
-      "label": "Meat",
-      "sides": {
-        "pass": "Vegetarian",
-        "fail": "Has meat or fish"
-      },
-      "text": "…is vegetarian in its classic recipe",
-      "test": {
-        "tag": "meat",
+        "tag": "cheese",
         "op": "==",
         "value": false
       },
-      "receipt": "{answer} has meat or fish in its classic recipe.",
-      "ifMissing": "fails",
-      "missingReceipt": "{answer} is made both with and without meat, so it can't be counted as vegetarian."
-    },
-    {
-      "label": "Kitchen",
-      "sides": {
-        "pass": "Cooked",
-        "fail": "Raw or cured"
-      },
-      "text": "…is cooked (baked, fried, grilled or stewed), not a salad, dip, cheese or cured food",
-      "test": {
-        "tag": "cooked",
-        "op": "==",
-        "value": true
-      },
-      "receipt": "{answer} is served raw or cured, not cooked.",
-      "ifMissing": "fails",
-      "missingReceipt": "{answer} is made more than one way (cooked or not), so it can't be counted as cooked."
+      "receipt": "{answer} has cheese in it, or is a cheese."
     },
     {
       "label": "Taste",
@@ -63,23 +31,53 @@
         "op": "==",
         "value": false
       },
-      "receipt": "{answer} is a sweet."
+      "receipt": "{answer} is sweet."
     },
     {
-      "label": "Oven",
+      "label": "Meat",
       "sides": {
-        "pass": "Baked in the oven",
-        "fail": "Cooked on the stove"
+        "pass": "Has meat or fish",
+        "fail": "Vegetarian"
       },
-      "text": "…is baked in the oven",
+      "text": "…has meat or fish in its classic recipe",
       "test": {
-        "tag": "oven",
+        "tag": "meat",
         "op": "==",
         "value": true
       },
-      "receipt": "{answer} is cooked on the stove, not baked.",
+      "receipt": "{answer} is vegetarian in its classic recipe.",
       "ifMissing": "fails",
-      "missingReceipt": "{answer} is made more than one way, so it can't be counted as baked."
+      "missingReceipt": "{answer} is made both with and without meat, so it can’t be counted as having meat."
+    },
+    {
+      "label": "Name",
+      "sides": {
+        "pass": "Name of 9 letters or more",
+        "fail": "Name of 8 letters or fewer"
+      },
+      "text": "…has a name of 9 letters or more (spaces don’t count)",
+      "test": {
+        "tag": "letters",
+        "op": ">=",
+        "value": 9
+      },
+      "receipt": "{answer} has only {letters} letters."
+    },
+    {
+      "label": "Served",
+      "sides": {
+        "pass": "Served hot",
+        "fail": "Served cold or lukewarm"
+      },
+      "text": "…is usually served hot in Greece",
+      "test": {
+        "tag": "hot",
+        "op": "==",
+        "value": true
+      },
+      "receipt": "{answer} is usually served cold or at room temperature.",
+      "ifMissing": "fails",
+      "missingReceipt": "{answer} is eaten both hot and cold, so it can’t be counted as served hot."
     }
   ]
 }

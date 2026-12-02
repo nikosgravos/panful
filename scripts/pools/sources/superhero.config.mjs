@@ -20,6 +20,7 @@ export default {
     { tag: 'memberOf', prop: 'P463', kind: 'category' },
     { tag: 'universe', prop: 'P1080', kind: 'category' },
     { tag: 'firstYear', prop: 'P571', kind: 'year' },
+    { tag: 'abilities', prop: 'P2563', kind: 'category' },
   ],
   // Yes/no facts from the answers' Wikipedia categories (see pool:probe --categories).
   categoryTags: {
@@ -51,6 +52,13 @@ export default {
     if (t.gender) t.female = t.gender.some((g) => /female|woman/.test(g))
     // A name fact: Spider-Man, Batman, Superman, Iron Man, Aquaman, Wonder Woman.
     t.manName = /(man|woman)$/i.test(a.name.replace(/\s*\([^()]*\)\s*$/, ''))
+    // Superpowers (Superman, Storm, Wolverine) or only skill and gear (Batman, Iron Man, Hawkeye):
+    // Wikidata's superhuman abilities, or a powers category (mutants, metahumans, magic users,
+    // aliens, "… with fire abilities"). Heroes whose powers come from a suit or a ring are false;
+    // the overrides settle the famous ones Wikidata gets wrong.
+    const POWER_CATS = /mutants$|mutates$|metahumans$|extraterrestrial|who use magic|abilities$|telepaths$|psychics$|telekinetics$|shapeshifters$|who can |superhuman|accelerated healing|deities|demons|vampires|Asgardians|Kryptonians|Inhumans|Eternals|Amazons/
+    t.powers ??= (t.abilities ?? []).length > 0 || cats.some((c) => POWER_CATS.test(c))
+    delete t.abilities
     delete t.marvelCat
     delete t.dcCat
     return t

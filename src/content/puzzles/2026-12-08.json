@@ -1,0 +1,85 @@
+{
+  "id": "xmas-films-medium",
+  "prompt": "Name a Christmas film",
+  "poolId": "xmas-film",
+  "difficulty": "medium",
+  "vein": "Short family films with no Santa in sight",
+  "filters": [
+    {
+      "label": "Length",
+      "sides": {
+        "pass": "Under 100 minutes",
+        "fail": "100 minutes or longer"
+      },
+      "text": "…runs under 100 minutes",
+      "test": {
+        "tag": "minutes",
+        "op": "<",
+        "value": 100
+      },
+      "receipt": "{answer} runs {minutes} minutes.",
+      "ifMissing": "fails",
+      "missingReceipt": "{answer} has no running time on record."
+    },
+    {
+      "label": "Rating",
+      "sides": {
+        "pass": "Rated G or PG",
+        "fail": "Rated PG-13 or R"
+      },
+      "text": "…is rated for families (G or PG, or TV-G/TV-PG)",
+      "test": {
+        "tag": "familyRated",
+        "op": "==",
+        "value": true
+      },
+      "receipt": "{answer} is rated {rated}.",
+      "ifMissing": "fails",
+      "missingReceipt": "{answer} has no US age rating on record."
+    },
+    {
+      "label": "Santa",
+      "sides": {
+        "pass": "A Santa-free story",
+        "fail": "Santa Claus appears"
+      },
+      "text": "…has no Santa Claus in it",
+      "test": {
+        "tag": "santa",
+        "op": "==",
+        "value": false
+      },
+      "receipt": "Santa Claus appears in {answer}."
+    },
+    {
+      "label": "Title",
+      "sides": {
+        "pass": "‘Christmas’-free title",
+        "fail": "‘Christmas’ in the title"
+      },
+      "text": "…doesn’t have the word Christmas in its title",
+      "test": {
+        "tag": "christmasTitle",
+        "op": "==",
+        "value": false
+      },
+      "receipt": "{answer} has Christmas in its title."
+    },
+    {
+      "label": "Era",
+      "sides": {
+        "pass": "Released before 2010",
+        "fail": "Released 2010 or later"
+      },
+      "text": "…was released before 2010",
+      "test": {
+        "tag": "year",
+        "op": "<",
+        "value": 2010
+      },
+      "receipt": "{answer} came out in {year}.",
+      "ifMissing": "fails",
+      "missingReceipt": "{answer} has no release year on record."
+    }
+  ]
+}

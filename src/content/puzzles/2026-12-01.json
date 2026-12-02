@@ -3,77 +3,77 @@
   "prompt": "Name a cocktail",
   "poolId": "cocktail",
   "difficulty": "medium",
-  "vein": "One-word vodka cocktails dropped from the IBA list",
+  "vein": "Short, still dark-spirit classics with long names",
   "filters": [
     {
       "label": "Spirit",
       "sides": {
-        "pass": "Vodka, gin, white rum or tequila",
-        "fail": "Whisky, brandy, wine or liqueur"
+        "pass": "Whisky, brandy, wine or liqueur",
+        "fail": "Vodka, gin, white rum or tequila"
       },
-      "text": "…is made with a clear spirit (vodka, gin, white rum, tequila)",
+      "text": "…has no clear spirit (vodka, gin, white rum, tequila) in it",
       "test": {
         "tag": "clearSpirit",
         "op": "==",
-        "value": true
+        "value": false
       },
-      "receipt": "{answer} is made with a dark spirit, wine or liqueur, with no clear spirit."
+      "receipt": "{answer} is made with a clear spirit."
     },
     {
-      "label": "Name",
+      "label": "Bubbles",
       "sides": {
-        "pass": "A one-word name",
-        "fail": "Two words or more"
+        "pass": "A still drink",
+        "fail": "Topped with fizz"
       },
-      "text": "…has a one-word name",
+      "text": "…has nothing fizzy in it (soda, tonic, cola, ginger beer, sparkling wine)",
       "test": {
-        "tag": "words",
-        "op": "==",
-        "value": 1
-      },
-      "receipt": "{answer} has a name of more than one word."
-    },
-    {
-      "label": "Gin",
-      "sides": {
-        "pass": "Gin-free",
-        "fail": "Made with gin"
-      },
-      "text": "…has no gin in it",
-      "test": {
-        "tag": "gin",
+        "tag": "fizzy",
         "op": "==",
         "value": false
       },
-      "receipt": "{answer} is made with gin."
-    },
-    {
-      "label": "Rum",
-      "sides": {
-        "pass": "Rum-free",
-        "fail": "Made with rum"
-      },
-      "text": "…has no rum in it",
-      "test": {
-        "tag": "rum",
-        "op": "==",
-        "value": false
-      },
-      "receipt": "{answer} is made with rum."
+      "receipt": "{answer} is topped with something fizzy."
     },
     {
       "label": "IBA list",
       "sides": {
-        "pass": "Off today's IBA list",
-        "fail": "On today's IBA list"
+        "pass": "On today’s IBA list",
+        "fail": "Off today’s IBA list"
       },
-      "text": "…isn't on the International Bartenders Association's current official list",
+      "text": "…is on the International Bartenders Association’s current official list",
       "test": {
         "tag": "ibaOfficial",
         "op": "==",
+        "value": true
+      },
+      "receipt": "{answer} isn’t on the IBA’s current official list."
+    },
+    {
+      "label": "Name",
+      "sides": {
+        "pass": "Two words or more",
+        "fail": "A one-word name"
+      },
+      "text": "…has a name of two or more words",
+      "test": {
+        "tag": "words",
+        "op": ">=",
+        "value": 2
+      },
+      "receipt": "{answer} is a one-word name."
+    },
+    {
+      "label": "Glass",
+      "sides": {
+        "pass": "Served short",
+        "fail": "Served tall"
+      },
+      "text": "…is served short, in a cocktail or rocks glass",
+      "test": {
+        "tag": "tall",
+        "op": "==",
         "value": false
       },
-      "receipt": "{answer} is on the IBA's current official list."
+      "receipt": "{answer} is served tall."
     }
   ]
 }

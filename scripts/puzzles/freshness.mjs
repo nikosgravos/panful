@@ -7,6 +7,7 @@
 //   notes   - same opening or final fact as the previous puzzle, or the same sequence of filter
 //             kinds as a recent puzzle
 //           - too many time and place facts (more than 2 of 5), or fewer than 3 kinds of fact
+//   repeats (a hard rule, see repeatedFacts): the same fact tested twice in one pan
 //           - the same Claim Jumper target, the same vein, or gold answers that overlap an earlier
 //             puzzle's on the same list by 30% or more
 //
@@ -28,9 +29,57 @@ export function kindOf(tag) {
   if (/^(alive)$|year|founded|formed|decade|era|discovered|released|debut|^(born|died)$/i.test(tag)) return 'time'
   if (/countr|continent|born|^lat$|origin|region/i.test(tag)) return 'place'
   if (/oscar|grammy|award|nobel|won|wins|medal|chart|number1|official/i.test(tag)) return 'achievement'
-  if (/^named|based|sequel|series|^cover|Cover|sample|member|spouse|parent|nintendo|publisher|label/.test(tag)) return 'relation'
-  if (/^z$|age|seasons|episodes|minutes|population|elevation|height|weight|mass|length|count|size|rank|number$|cm$|kg$|duration/i.test(tag)) return 'number'
+  if (/^named|based|sequel|series|^duo$|^cover|Cover|sample|member|spouse|parent|nintendo|publisher|label/.test(tag)) return 'relation'
+  if (/^z$|age|seasons|episodes|minutes|population|elevation|height|weight|mass|length|count|size|rank|number$|cm$|kg$|km2$|area|volumes|locations|duration/i.test(tag)) return 'number'
   return 'category'
+}
+
+/**
+ * Tags that ask the same question in different words. A pan tests each at most once: "Gin-free"
+ * then "Rum-free" both ask about the base spirit; "Lived in the Cretaceous" after "Over 80 million
+ * years ago" asks when it lived again.
+ */
+export const SAME_FACT = [
+  ['clearSpirit', 'gin', 'vodka', 'rum', 'whisky', 'brandy', 'tequila', 'wineOrBeer'], // a cocktail's base
+  ['burgers', 'chicken', 'pizza', 'mexican', 'sandwiches', 'coffee', 'food'], // what a chain sells
+  ['team', 'xmen', 'avengers', 'justiceLeague', 'memberOf', 'homeTeam'], // a hero's team
+  ['publisher', 'universe', 'publishedIn'], // who publishes it
+  ['theropod', 'sauropod', 'armoured', 'parentTaxon'], // a dinosaur's group
+  ['northAmericaOrigin', 'americas', 'continents'], // where a dinosaur was found
+  ['female', 'gender', 'femaleAuthor'], // man or woman
+  ['rated', 'familyRated', 'rating'], // age rating
+  ['drives', 'drivesLeft'], // side of the road
+  ['tall', 'highball', 'type'], // a cocktail's glass: short or long
+  ['cooked', 'oven', 'cook', 'friedOrGrilled', 'hot'], // how a dish is cooked
+  ['franchise', 'sequel', 'series'], // part of a series
+]
+
+/** At most one filter of these kinds per pan: a second date, place or name-form question reads as a repeat. */
+export const ONE_PER_PAN = ['time', 'place', 'name']
+
+/**
+ * Hard rule: five different questions. Returns a problem for every fact a puzzle tests twice: the
+ * same tag (even zooming in, "Before 2000" then "1990s"), two tags from one SAME_FACT group, or a
+ * second date, place or name-form filter.
+ */
+export function repeatedFacts(puzzle) {
+  const out = []
+  const filters = puzzle.filters ?? []
+  const where = (pred) => filters.map((f, k) => (pred(f) ? `${k + 1} (${f.label})` : null)).filter(Boolean)
+  for (const tag of new Set(filters.map((f) => f.test.tag))) {
+    const at = where((f) => f.test.tag === tag)
+    if (at.length > 1) out.push(`filters ${at.join(', ')} all test "${tag}"; every filter must ask a different question`)
+  }
+  for (const group of SAME_FACT) {
+    const used = new Set(filters.map((f) => f.test.tag).filter((t) => group.includes(t)))
+    if (used.size > 1) out.push(`filters ${where((f) => used.has(f.test.tag)).join(', ')} ask the same question (${[...used].join(', ')}); keep one`)
+  }
+  for (const kind of ONE_PER_PAN) {
+    const at = where((f) => kindOf(f.test.tag) === kind)
+    const tags = new Set(filters.filter((f) => kindOf(f.test.tag) === kind).map((f) => f.test.tag))
+    if (at.length > 1 && tags.size > 1) out.push(`filters ${at.join(', ')} are all ${kind === 'time' ? 'date' : kind === 'name' ? 'name-form' : kind} questions; use at most one and swap in a trait, measure, award or relation`)
+  }
+  return out
 }
 
 /** The fact a filter tests: the tag, scoped to its answer list unless it's a name fact. */
@@ -99,15 +148,17 @@ export function freshness(draft, history, trapOf = () => null, goldOf = () => nu
     }
   }
 
+  const repeats = repeatedFacts(draft)
   const fresh = filters.filter((f) => f.verdict === 'fresh').length
-  const ok = fresh >= FRESH.minFresh && !filters.some((f) => f.verdict === 'REPEAT') && !notes.length
-  return { filters, notes, fresh, timePlace, kinds: [...new Set(k)], ok }
+  const ok = fresh >= FRESH.minFresh && !filters.some((f) => f.verdict === 'REPEAT') && !notes.length && !repeats.length
+  return { filters, notes, repeats, fresh, timePlace, kinds: [...new Set(k)], ok }
 }
 
 /** Plain-text report for the terminal. */
 export function formatFreshness(r) {
   const lines = [`Freshness: ${r.fresh} of ${r.filters.length} filters fresh, ${r.kinds.length} kinds of fact, ${r.timePlace} dates/places → ${r.ok ? 'fresh' : 'NEEDS A REFRESH'}`]
   for (const f of r.filters) lines.push(`  ${f.k + 1}. ${f.label.padEnd(12)} ${f.verdict.padEnd(6)} ${f.kind.padEnd(11)} ${f.test}${f.where.length ? `  (used in ${f.where.join(', ')})` : ''}`)
+  for (const n of r.repeats ?? []) lines.push(`  ! SAME QUESTION TWICE: ${n}`)
   for (const n of r.notes) lines.push(`  - ${n}`)
   return lines.join('\n')
 }

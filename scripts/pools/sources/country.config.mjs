@@ -1,6 +1,14 @@
 // Countries: every present-day sovereign state on Wikidata (197), named as on English Wikipedia
 // ("China", not "People's Republic of China"). A declarative config (see declarative.mjs).
 
+// Countries whose capital is not their biggest city (city proper), and ones where it depends on the count.
+const CAPITAL_NOT_LARGEST = new Set(['united states', 'canada', 'australia', 'new zealand', 'brazil', 'turkey', 'china', 'switzerland', 'morocco', 'vietnam', 'pakistan', 'kazakhstan', 'united arab emirates', 'south africa', 'philippines', 'malta', 'nigeria', 'ivory coast', 'tanzania', 'myanmar', 'bolivia', 'benin', 'sri lanka', 'belize', 'the gambia', 'burundi', 'equatorial guinea', 'liechtenstein', 'san marino', 'palau', 'federated states of micronesia', 'india', 'taiwan'])
+const CAPITAL_UNSURE = new Set(['belgium', 'syria', 'cameroon', 'ecuador', 'sudan', 'eswatini', 'trinidad and tobago', 'nauru'])
+
+// Countries that have hosted the Summer Olympics, 1896–2024 (Moscow 1980 counts for Russia; Los
+// Angeles 2028 is still to come).
+const SUMMER_OLYMPICS = new Set(['greece', 'france', 'united states', 'united kingdom', 'sweden', 'belgium', 'netherlands', 'germany', 'finland', 'australia', 'italy', 'japan', 'mexico', 'canada', 'russia', 'south korea', 'spain', 'china', 'brazil'])
+
 const MONARCHIES = new Set(
   [
     // Europe
@@ -48,6 +56,12 @@ export default {
     // list of the 43 present-day monarchies (December 2026), including the Commonwealth realms.
     t.monarchy = MONARCHIES.has(a.name.toLowerCase())
     t.continents = [...new Set((t.continent ?? []).map((c) => c.replace(/ /g, '-')).filter((c) => c !== 'eurasia'))]
+    // Is the capital the biggest city (city proper)? False where another city is bigger (New York,
+    // Toronto, Sydney, São Paulo, Istanbul, Shanghai, Zürich); no value where it depends on how a city
+    // is counted (Delhi or Mumbai, Brussels or Antwerp, Taipei or New Taipei).
+    const name = a.name.toLowerCase()
+    if (!CAPITAL_UNSURE.has(name)) t.capitalLargest = !CAPITAL_NOT_LARGEST.has(name)
+    t.summerOlympics = SUMMER_OLYMPICS.has(name)
     return t
   },
 }

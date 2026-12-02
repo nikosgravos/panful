@@ -3,22 +3,8 @@
   "prompt": "Name a video game",
   "poolId": "game",
   "difficulty": "easy",
-  "vein": "1990s Japanese single-player series classics",
+  "vein": "Japanese console-only single-player series hits",
   "filters": [
-    {
-      "label": "Release",
-      "sides": {
-        "pass": "Released before 2010",
-        "fail": "Released 2010 or later"
-      },
-      "text": "…came out before 2010",
-      "test": {
-        "tag": "year",
-        "op": "<",
-        "value": 2010
-      },
-      "receipt": "{answer} came out in {year}."
-    },
     {
       "label": "Players",
       "sides": {
@@ -62,16 +48,30 @@
       "receipt": "{answer} wasn't made in Japan."
     },
     {
-      "label": "Decade",
+      "label": "PC",
       "sides": {
-        "pass": "Released before 2000",
-        "fail": "Released 2000–2009"
+        "pass": "Console only",
+        "fail": "Also on PC"
       },
-      "text": "…came out before 2000",
+      "text": "…has never been released on PC (ports and remasters count)",
+      "test": {
+        "tag": "platforms",
+        "op": "excludes",
+        "value": "pc"
+      },
+      "receipt": "{answer} has been released on PC."
+    },
+    {
+      "label": "Era",
+      "sides": {
+        "pass": "Released before 2005",
+        "fail": "Released 2005 or later"
+      },
+      "text": "…was released before 2005",
       "test": {
         "tag": "year",
         "op": "<",
-        "value": 2000
+        "value": 2005
       },
       "receipt": "{answer} came out in {year}."
     }

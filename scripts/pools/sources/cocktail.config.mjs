@@ -44,6 +44,10 @@ export default {
     // Ingredients, leaving out glasses, ice and garnishes.
     const ingredients = made.filter((m) => !/glass|mug|ice|twist|slice|wedge|sprig|cherry|peel|zest|garnish|straw|bowl/.test(m))
     if (ingredients.length) t.ingredientCount = ingredients.length
+    // Bubbles: topped with something fizzy (soda, tonic, cola, ginger beer or ale, sparkling wine,
+    // beer) or still. Known when the recipe is on record; the overrides settle famous gaps.
+    const FIZZY = /carbonated|soda|tonic|cola|ginger beer|ginger ale|champagne|prosecco|sparkling|cava|beer|lemonade|7 up|sprite|red bull|energy drink/
+    if (t.fizzy === undefined && ingredients.length) t.fizzy = ingredients.some((m) => FIZZY.test(m))
     return t
   },
 }

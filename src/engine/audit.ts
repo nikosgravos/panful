@@ -237,6 +237,13 @@ export function auditPuzzle(ctx: PuzzleContext): PuzzleAudit {
     if (f.keep < BALANCE.min || f.keep > BALANCE.max) problems.push(`filter ${k + 1} (${f.label}) splits ${percent(f.keep)}/${percent(1 - f.keep)}; the side that stays in must hold ${percent(BALANCE.min)}–${percent(BALANCE.max)}% of the panners still in, so neither side is the safe bet`)
     for (const w of sideWording(ctx.puzzle.filters[k].sides)) problems.push(`filter ${k + 1} (${f.label}): ${w}`)
   })
+  // Five different questions: a fact tested twice ("Before 2000", then "Before 1980") is a repeat.
+  // (scripts/puzzles/freshness.mjs repeatedFacts also catches tags that ask the same thing.)
+  const tags = ctx.puzzle.filters.map((f) => f.test.tag)
+  for (const tag of new Set(tags)) {
+    const at = tags.flatMap((t, k) => (t === tag ? [k + 1] : []))
+    if (at.length > 1) problems.push(`filters ${at.join(', ')} all test "${tag}"; every filter must ask a different question`)
+  }
   const bigger = filters.filter((f) => f.keep >= 0.5).length
   if (filters.length && (bigger < BALANCE.minEachWay || filters.length - bigger < BALANCE.minEachWay)) warnings.push(`the bigger side stays in at ${bigger} of ${filters.length} filters; mix it (the smaller side should stay in at least ${BALANCE.minEachWay}×, the bigger at least ${BALANCE.minEachWay}×) so "pick the bigger side" isn't a strategy`)
   for (let k = 2; D.rampUp && k < filters.length; k++) {
