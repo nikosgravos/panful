@@ -1,0 +1,85 @@
+{
+  "id": "volcanoes-easy",
+  "prompt": "Name a volcano",
+  "poolId": "volcano",
+  "difficulty": "easy",
+  "vein": "Low, active island cones in Asia",
+  "filters": [
+    {
+      "label": "Ground",
+      "sides": {
+        "pass": "On an island",
+        "fail": "On a mainland"
+      },
+      "text": "…stands on an island (Fuji on Honshu, Etna on Sicily)",
+      "test": {
+        "tag": "island",
+        "op": "==",
+        "value": true
+      },
+      "receipt": "{answer} stands on a mainland."
+    },
+    {
+      "label": "Height",
+      "sides": {
+        "pass": "Under 2,000 m",
+        "fail": "2,000 m or higher"
+      },
+      "text": "…rises less than 2,000 m above sea level",
+      "test": {
+        "tag": "elevationM",
+        "op": "<",
+        "value": 2000
+      },
+      "receipt": "{answer} rises {elevationM} m.",
+      "ifMissing": "fails",
+      "missingReceipt": "{answer}’s height isn’t on record."
+    },
+    {
+      "label": "Status",
+      "sides": {
+        "pass": "Active",
+        "fail": "Dormant or extinct"
+      },
+      "text": "…is an active volcano",
+      "test": {
+        "tag": "active",
+        "op": "==",
+        "value": true
+      },
+      "receipt": "{answer} is dormant or extinct.",
+      "ifMissing": "fails",
+      "missingReceipt": "{answer}’s activity isn’t on record."
+    },
+    {
+      "label": "Shape",
+      "sides": {
+        "pass": "A steep cone",
+        "fail": "A broad shield"
+      },
+      "text": "…is a stratovolcano (a steep cone), not a shield volcano",
+      "test": {
+        "tag": "stratovolcano",
+        "op": "==",
+        "value": true
+      },
+      "receipt": "{answer} is a broad shield volcano.",
+      "ifMissing": "fails",
+      "missingReceipt": "{answer}’s shape isn’t on record."
+    },
+    {
+      "label": "Continent",
+      "sides": {
+        "pass": "In Asia",
+        "fail": "In Europe or the Americas"
+      },
+      "text": "…is in Asia",
+      "test": {
+        "tag": "continents",
+        "op": "includes",
+        "value": "asia"
+      },
+      "receipt": "{answer} isn’t in Asia."
+    }
+  ]
+}

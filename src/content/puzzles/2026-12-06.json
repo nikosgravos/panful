@@ -1,0 +1,79 @@
+{
+  "id": "bugs-spiders-easy",
+  "prompt": "Name a bug",
+  "poolId": "bug",
+  "difficulty": "easy",
+  "vein": "Spiders with two-word names",
+  "filters": [
+    {
+      "label": "Size",
+      "sides": {
+        "pass": "Under 23 mm",
+        "fail": "23 mm or bigger"
+      },
+      "text": "…is under 23 mm long (an adult)",
+      "test": {
+        "tag": "sizeMm",
+        "op": "<",
+        "value": 23
+      },
+      "receipt": "{answer} grows to about {sizeMm} mm."
+    },
+    {
+      "label": "Moves",
+      "sides": {
+        "pass": "Crawls",
+        "fail": "Flies"
+      },
+      "text": "…crawls rather than flies",
+      "test": {
+        "tag": "flies",
+        "op": "==",
+        "value": false
+      },
+      "receipt": "{answer} flies."
+    },
+    {
+      "label": "Legs",
+      "sides": {
+        "pass": "Eight legs or more",
+        "fail": "Six legs"
+      },
+      "text": "…has eight or more legs as an adult",
+      "test": {
+        "tag": "legCount",
+        "op": ">=",
+        "value": 8
+      },
+      "receipt": "{answer} has {legCount} legs."
+    },
+    {
+      "label": "Silk",
+      "sides": {
+        "pass": "Spins silk",
+        "fail": "Silk-free"
+      },
+      "text": "…spins silk",
+      "test": {
+        "tag": "silk",
+        "op": "==",
+        "value": true
+      },
+      "receipt": "{answer} doesn’t spin silk."
+    },
+    {
+      "label": "Name",
+      "sides": {
+        "pass": "Two or more words",
+        "fail": "One-word name"
+      },
+      "text": "…has a name of two or more words",
+      "test": {
+        "tag": "words",
+        "op": ">=",
+        "value": 2
+      },
+      "receipt": "{answer} has a one-word name."
+    }
+  ]
+}

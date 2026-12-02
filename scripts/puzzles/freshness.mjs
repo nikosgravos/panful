@@ -51,6 +51,7 @@ export const SAME_FACT = [
   ['drives', 'drivesLeft'], // side of the road
   ['tall', 'highball', 'type'], // a cocktail's glass: short or long
   ['cooked', 'oven', 'cook', 'friedOrGrilled', 'hot'], // how a dish is cooked
+  ['shortCoat', 'coatLength'], // a dog's coat
   ['franchise', 'sequel', 'series'], // part of a series
 ]
 

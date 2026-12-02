@@ -1,0 +1,83 @@
+{
+  "id": "cities-easy",
+  "prompt": "Name a city",
+  "poolId": "city",
+  "difficulty": "easy",
+  "vein": "Sunny coastal megacities that aren’t capitals",
+  "filters": [
+    {
+      "label": "People",
+      "sides": {
+        "pass": "500,000 people or more",
+        "fail": "Under 500,000 people"
+      },
+      "text": "…has 500,000 people or more (city proper)",
+      "test": {
+        "tag": "population",
+        "op": ">=",
+        "value": 500000
+      },
+      "receipt": "{answer} has {population} people."
+    },
+    {
+      "label": "Capital",
+      "sides": {
+        "pass": "A regional city",
+        "fail": "A national capital"
+      },
+      "text": "…isn’t a national capital",
+      "test": {
+        "tag": "capital",
+        "op": "==",
+        "value": false
+      },
+      "receipt": "{answer} is a national capital."
+    },
+    {
+      "label": "Altitude",
+      "sides": {
+        "pass": "Under 200 m up",
+        "fail": "200 m or higher"
+      },
+      "text": "…lies under 200 m above sea level",
+      "test": {
+        "tag": "elevation",
+        "op": "<",
+        "value": 200
+      },
+      "receipt": "{answer} lies {elevation} m above sea level.",
+      "ifMissing": "fails",
+      "missingReceipt": "{answer}’s elevation isn’t on record."
+    },
+    {
+      "label": "Coast",
+      "sides": {
+        "pass": "On the coast",
+        "fail": "Inland"
+      },
+      "text": "…is on a sea, ocean, bay or gulf",
+      "test": {
+        "tag": "coastal",
+        "op": "==",
+        "value": true
+      },
+      "receipt": "{answer} is inland, on a river or lake.",
+      "ifMissing": "fails",
+      "missingReceipt": "{answer}’s waterfront isn’t on record."
+    },
+    {
+      "label": "Latitude",
+      "sides": {
+        "pass": "South of 40°N",
+        "fail": "North of 40°N"
+      },
+      "text": "…lies south of 40°N (the latitude of Madrid, Beijing and Philadelphia)",
+      "test": {
+        "tag": "lat",
+        "op": "<",
+        "value": 40
+      },
+      "receipt": "{answer} lies at {lat}°."
+    }
+  ]
+}
