@@ -1,83 +1,79 @@
 {
-  "id": "songs-solo-hits",
-  "prompt": "Name a song",
-  "poolId": "song",
-  "difficulty": "easy",
-  "vein": "Short-titled North American solo hits by men",
+  "id": "sport-medium",
+  "prompt": "Name a sport",
+  "poolId": "sport",
+  "difficulty": "medium",
+  "vein": "One-word individual Winter Olympic sports",
   "filters": [
     {
-      "label": "Era",
+      "label": "Name",
       "sides": {
-        "pass": "Released before 2000",
-        "fail": "Released 2000 or later"
+        "pass": "A one-word name",
+        "fail": "Two words or more"
       },
-      "text": "…came out before 2000",
-      "test": {
-        "tag": "year",
-        "op": "<",
-        "value": 2000
-      },
-      "receipt": "{answer} came out in {year}."
-    },
-    {
-      "label": "Artist",
-      "sides": {
-        "pass": "By a solo artist",
-        "fail": "By a band or group"
-      },
-      "text": "…is by a solo artist (duets of solo artists count; the original performer decides)",
-      "test": {
-        "tag": "band",
-        "op": "==",
-        "value": false
-      },
-      "receipt": "{answer} is by a band or group.",
-      "ifMissing": "fails",
-      "missingReceipt": "{answer} is a traditional song with no original performer."
-    },
-    {
-      "label": "Singer",
-      "sides": {
-        "pass": "Sung by a man",
-        "fail": "Sung by a woman"
-      },
-      "text": "…is sung by a man (the original performer decides)",
-      "test": {
-        "tag": "female",
-        "op": "==",
-        "value": false
-      },
-      "receipt": "{answer} is sung by a woman.",
-      "ifMissing": "fails",
-      "missingReceipt": "{answer} is a duet of a man and a woman, or its original singer is disputed."
-    },
-    {
-      "label": "Title",
-      "sides": {
-        "pass": "Title of three words or fewer",
-        "fail": "Title of four words or more"
-      },
-      "text": "…has a title of three words or fewer (not counting a part in brackets)",
+      "text": "…has a one-word name",
       "test": {
         "tag": "words",
-        "op": "<=",
-        "value": 3
+        "op": "==",
+        "value": 1
       },
-      "receipt": "“{answer}” is {words} words long. (A part in brackets doesn't count.)"
+      "receipt": "{answer} has a name of more than one word."
     },
     {
-      "label": "Origin",
+      "label": "Olympics",
       "sides": {
-        "pass": "From North America",
-        "fail": "From Europe"
+        "pass": "Olympic medals awarded",
+        "fail": "Off the Olympic programme"
       },
-      "text": "…is by an artist from North America",
+      "text": "…is on the Olympic programme",
       "test": {
-        "tag": "continents",
-        "op": "includes",
-        "value": "north-america"
+        "tag": "olympicMedals",
+        "op": "==",
+        "value": true
       },
-      "receipt": "{answer} isn’t from North America."
+      "receipt": "{answer} isn't on the Olympic programme."
+    },
+    {
+      "label": "Ball",
+      "sides": {
+        "pass": "A ball-free sport",
+        "fail": "A ball sport"
+      },
+      "text": "…is a sport played without any ball",
+      "test": {
+        "tag": "ball",
+        "op": "==",
+        "value": false
+      },
+      "receipt": "{answer} is played with a ball."
+    },
+    {
+      "label": "Season",
+      "sides": {
+        "pass": "A winter sport",
+        "fail": "A summer sport"
+      },
+      "text": "…is a winter sport",
+      "test": {
+        "tag": "winter",
+        "op": "==",
+        "value": true
+      },
+      "receipt": "{answer} is a summer sport."
+    },
+    {
+      "label": "Team",
+      "sides": {
+        "pass": "Competed individually",
+        "fail": "A team sport"
+      },
+      "text": "…is competed individually",
+      "test": {
+        "tag": "team",
+        "op": "==",
+        "value": false
+      },
+      "receipt": "{answer} is a team sport."
     }
   ]
 }

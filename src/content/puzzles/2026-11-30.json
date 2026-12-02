@@ -1,79 +1,89 @@
 {
-  "id": "bugs-yellow-flyers",
-  "prompt": "Name a bug",
-  "poolId": "bug",
+  "id": "tv-shows-medium",
+  "prompt": "Name a TV show",
+  "poolId": "tv",
   "difficulty": "medium",
-  "vein": "Two-word names ending in ant",
+  "vein": "Long-running TV-channel hits under 100 episodes",
   "filters": [
     {
-      "label": "Wings",
+      "label": "Era",
       "sides": {
-        "pass": "Crawls",
-        "fail": "Flies"
+        "pass": "Premiered 2010 or later",
+        "fail": "Premiered before 2010"
       },
-      "text": "…crawls",
+      "text": "…premiered in 2010 or later",
       "test": {
-        "tag": "flies",
+        "tag": "firstYear",
+        "op": ">=",
+        "value": 2010
+      },
+      "receipt": "{answer} premiered in {firstYear}.",
+      "ifMissing": "fails",
+      "missingReceipt": "{answer} has no premiere year on record."
+    },
+    {
+      "label": "Origin",
+      "sides": {
+        "pass": "From the US, Canada or Mexico",
+        "fail": "From Europe, Asia or Australia"
+      },
+      "text": "…was made in North America (co-productions count)",
+      "test": {
+        "tag": "continents",
+        "op": "includes",
+        "value": "north-america"
+      },
+      "receipt": "{answer} was made outside North America.",
+      "ifMissing": "fails",
+      "missingReceipt": "{answer} has no country of origin on record."
+    },
+    {
+      "label": "Home",
+      "sides": {
+        "pass": "First shown on a TV channel",
+        "fail": "A streaming original"
+      },
+      "text": "…premiered on a TV channel (network or cable), not a streaming service",
+      "test": {
+        "tag": "streaming",
         "op": "==",
         "value": false
       },
-      "receipt": "{answer} flies (an ordinary adult has working wings)."
+      "receipt": "{answer} premiered on a streaming service.",
+      "ifMissing": "fails",
+      "missingReceipt": "{answer}'s original broadcaster isn't on record."
     },
     {
-      "label": "Legs",
+      "label": "Seasons",
       "sides": {
-        "pass": "Six legs or fewer",
-        "fail": "Eight legs or more"
+        "pass": "4 seasons or more",
+        "fail": "3 seasons or fewer"
       },
-      "text": "…has six legs or fewer",
+      "text": "…has run for 4 seasons or more",
       "test": {
-        "tag": "legCount",
-        "op": "<",
-        "value": 7
-      },
-      "receipt": "{answer} has {legCount} legs."
-    },
-    {
-      "label": "Growing up",
-      "sides": {
-        "pass": "Starts as a grub or caterpillar",
-        "fail": "Hatches as a mini adult"
-      },
-      "text": "…starts as a grub or caterpillar",
-      "test": {
-        "tag": "pupa",
-        "op": "==",
-        "value": true
-      },
-      "receipt": "{answer} hatches looking like a small adult (no grub or pupa stage)."
-    },
-    {
-      "label": "Venom",
-      "sides": {
-        "pass": "Venomous bite or sting",
-        "fail": "Venom-free"
-      },
-      "text": "…has a venomous bite or sting",
-      "test": {
-        "tag": "venom",
-        "op": "==",
-        "value": true
-      },
-      "receipt": "{answer} has no venom."
-    },
-    {
-      "label": "Name",
-      "sides": {
-        "pass": "Two or more words",
-        "fail": "One-word name"
-      },
-      "text": "…has a name of two or more words",
-      "test": {
-        "tag": "words",
+        "tag": "seasons",
         "op": ">=",
-        "value": 2
+        "value": 4
       },
-      "receipt": "{answer} is a one-word name."
+      "receipt": "{answer} has {seasons} season(s).",
+      "ifMissing": "fails",
+      "missingReceipt": "{answer}'s season count isn't on record."
+    },
+    {
+      "label": "Episodes",
+      "sides": {
+        "pass": "Under 100 episodes",
+        "fail": "100 episodes or more"
+      },
+      "text": "…has fewer than 100 episodes",
+      "test": {
+        "tag": "episodes",
+        "op": "<",
+        "value": 100
+      },
+      "receipt": "{answer} has {episodes} episodes.",
+      "ifMissing": "fails",
+      "missingReceipt": "{answer}'s episode count isn't on record."
     }
   ]
 }

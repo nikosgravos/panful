@@ -1,79 +1,79 @@
 {
-  "id": "country-easy",
-  "prompt": "Name a country",
-  "poolId": "country",
-  "difficulty": "easy",
-  "vein": "Big Asian countries ruled from a smaller city",
+  "id": "bugs-yellow-flyers",
+  "prompt": "Name a bug",
+  "poolId": "bug",
+  "difficulty": "medium",
+  "vein": "Two-word names ending in ant",
   "filters": [
     {
-      "label": "Area",
+      "label": "Wings",
       "sides": {
-        "pass": "200,000 km² or more",
-        "fail": "Under 200,000 km²"
+        "pass": "Crawls",
+        "fail": "Flies"
       },
-      "text": "…covers 200,000 km² or more",
+      "text": "…crawls",
       "test": {
-        "tag": "areaKm2",
-        "op": ">=",
-        "value": 200000
-      },
-      "receipt": "{answer} covers {areaKm2} km²."
-    },
-    {
-      "label": "Population",
-      "sides": {
-        "pass": "50 million people or more",
-        "fail": "Under 50 million people"
-      },
-      "text": "…has 50 million people or more",
-      "test": {
-        "tag": "population",
-        "op": ">=",
-        "value": 50000000
-      },
-      "receipt": "{answer} has {population} people."
-    },
-    {
-      "label": "Olympics",
-      "sides": {
-        "pass": "Yet to host a Summer Olympics",
-        "fail": "Has hosted a Summer Olympics"
-      },
-      "text": "…has yet to host a Summer Olympics",
-      "test": {
-        "tag": "summerOlympics",
+        "tag": "flies",
         "op": "==",
         "value": false
       },
-      "receipt": "{answer} has hosted the Summer Olympics."
+      "receipt": "{answer} flies (an ordinary adult has working wings)."
     },
     {
-      "label": "Continent",
+      "label": "Legs",
       "sides": {
-        "pass": "In Asia",
-        "fail": "In Africa or South America"
+        "pass": "Six legs or fewer",
+        "fail": "Eight legs or more"
       },
-      "text": "…is in Asia (Turkey counts)",
+      "text": "…has six legs or fewer",
       "test": {
-        "tag": "continents",
-        "op": "includes",
-        "value": "asia"
+        "tag": "legCount",
+        "op": "<",
+        "value": 7
       },
-      "receipt": "{answer} isn't in Asia."
+      "receipt": "{answer} has {legCount} legs."
     },
     {
-      "label": "Capital",
+      "label": "Growing up",
       "sides": {
-        "pass": "A city outgrows the capital",
-        "fail": "The capital is the biggest city"
+        "pass": "Starts as a grub or caterpillar",
+        "fail": "Hatches as a mini adult"
       },
-      "text": "…has a city bigger than its capital",
+      "text": "…starts as a grub or caterpillar",
       "test": {
-        "tag": "capitalLargest",
+        "tag": "pupa",
         "op": "==",
-        "value": false
+        "value": true
       },
-      "receipt": "{answer}'s capital is its biggest city."
+      "receipt": "{answer} hatches looking like a small adult (no grub or pupa stage)."
+    },
+    {
+      "label": "Venom",
+      "sides": {
+        "pass": "Venomous bite or sting",
+        "fail": "Venom-free"
+      },
+      "text": "…has a venomous bite or sting",
+      "test": {
+        "tag": "venom",
+        "op": "==",
+        "value": true
+      },
+      "receipt": "{answer} has no venom."
+    },
+    {
+      "label": "Name",
+      "sides": {
+        "pass": "Two or more words",
+        "fail": "One-word name"
+      },
+      "text": "…has a name of two or more words",
+      "test": {
+        "tag": "words",
+        "op": ">=",
+        "value": 2
+      },
+      "receipt": "{answer} is a one-word name."
     }
   ]
 }

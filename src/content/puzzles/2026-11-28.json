@@ -1,79 +1,85 @@
 {
-  "id": "rappers-lil",
-  "prompt": "Name a rapper",
-  "poolId": "rapper",
+  "id": "animated-films-medium",
+  "prompt": "Name an animated film",
+  "poolId": "animated-film",
   "difficulty": "medium",
-  "vein": "Old-school producers with no Grammy or screen role",
+  "vein": "Original one-off Japanese films before 2010",
   "filters": [
     {
-      "label": "Debut",
+      "label": "Era",
       "sides": {
-        "pass": "Debuted before 2000",
-        "fail": "Debuted 2000 or later"
+        "pass": "Released before 2010",
+        "fail": "Released 2010 or later"
       },
-      "text": "…debuted before 2000",
+      "text": "…was released before 2010",
       "test": {
-        "tag": "debut",
+        "tag": "year",
         "op": "<",
-        "value": 2000
+        "value": 2010
       },
-      "receipt": "{answer} started out in {debut}."
+      "receipt": "{answer} came out in {year}.",
+      "ifMissing": "fails",
+      "missingReceipt": "{answer} has no release year on record."
     },
     {
-      "label": "Name",
+      "label": "Story",
       "sides": {
-        "pass": "An invented stage name",
-        "fail": "Raps under a real name"
+        "pass": "An original story",
+        "fail": "An adaptation"
       },
-      "text": "…raps under an invented stage name",
+      "text": "…tells an original story, not adapted from a book, comic, show, toy or game",
       "test": {
-        "tag": "realName",
+        "tag": "basedOn",
         "op": "==",
         "value": false
       },
-      "receipt": "{answer} is (part of) their real name."
+      "receipt": "{answer} is adapted from an earlier work."
     },
     {
-      "label": "Beats",
+      "label": "Franchise",
       "sides": {
-        "pass": "Raps and produces",
-        "fail": "Raps only"
+        "pass": "A one-off film",
+        "fail": "Part of a franchise"
       },
-      "text": "…is also a record producer",
+      "text": "…is a one-off: no released sequel or prequel, and no media franchise",
       "test": {
-        "tag": "producer",
-        "op": "==",
-        "value": true
-      },
-      "receipt": "{answer} raps, but isn’t known as a record producer."
-    },
-    {
-      "label": "Grammys",
-      "sides": {
-        "pass": "Zero Grammy wins",
-        "fail": "At least one Grammy win"
-      },
-      "text": "…has zero Grammy wins",
-      "test": {
-        "tag": "grammy",
+        "tag": "franchise",
         "op": "==",
         "value": false
       },
-      "receipt": "{answer} has won a Grammy."
+      "receipt": "{answer} belongs to a franchise or has a sequel."
     },
     {
-      "label": "Screen",
+      "label": "Length",
       "sides": {
-        "pass": "Music only",
-        "fail": "Also an actor"
+        "pass": "80 minutes or longer",
+        "fail": "Under 80 minutes"
       },
-      "text": "…is known for music, not acting",
+      "text": "…runs 80 minutes or longer",
       "test": {
-        "tag": "actor",
-        "op": "==",
-        "value": false
+        "tag": "minutes",
+        "op": ">=",
+        "value": 80
       },
-      "receipt": "{answer} is also an actor."
+      "receipt": "{answer} runs {minutes} minutes.",
+      "ifMissing": "fails",
+      "missingReceipt": "{answer} has no running time on record."
+    },
+    {
+      "label": "Origin",
+      "sides": {
+        "pass": "Made in Japan",
+        "fail": "Made in the US or Europe"
+      },
+      "text": "…was made in Japan (co-productions count)",
+      "test": {
+        "tag": "countries",
+        "op": "includes",
+        "value": "jp"
+      },
+      "receipt": "{answer} was made outside Japan.",
+      "ifMissing": "fails",
+      "missingReceipt": "{answer} has no country of origin on record."
     }
   ]
 }

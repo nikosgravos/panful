@@ -1,79 +1,79 @@
 {
-  "id": "dogs-big-mainland-europe",
-  "prompt": "Name a dog breed",
-  "poolId": "dog",
+  "id": "xmas-film-easy",
+  "prompt": "Name a Christmas film",
+  "poolId": "xmas-film",
   "difficulty": "easy",
-  "vein": "Fluffy, smallish European dogs that shed",
+  "vein": "Long original one-off comedies before 2010",
   "filters": [
     {
-      "label": "Energy",
+      "label": "Series",
       "sides": {
-        "pass": "Calm to lively",
-        "fail": "Tireless, top energy"
+        "pass": "A one-off film",
+        "fail": "Part of a film series"
       },
-      "text": "…is calm to lively (AKC energy 1–4 of 5)",
+      "text": "…is a one-off film, with no sequel or prequel",
       "test": {
-        "tag": "energy",
-        "op": "<",
-        "value": 5
-      },
-      "receipt": "{answer} has top energy (AKC 5 of 5)."
-    },
-    {
-      "label": "Height",
-      "sides": {
-        "pass": "Under 58 cm tall",
-        "fail": "58 cm or taller"
-      },
-      "text": "…stands under 58 cm at the shoulder",
-      "test": {
-        "tag": "heightCm",
-        "op": "<",
-        "value": 58
-      },
-      "receipt": "{answer} stands {heightCm} cm tall."
-    },
-    {
-      "label": "Coat",
-      "sides": {
-        "pass": "Medium or long coat",
-        "fail": "Short coat"
-      },
-      "text": "…has a medium or long coat",
-      "test": {
-        "tag": "shortCoat",
+        "tag": "franchise",
         "op": "==",
         "value": false
       },
-      "receipt": "{answer} has a short coat."
+      "receipt": "{answer} is part of a film series."
     },
     {
-      "label": "Shedding",
+      "label": "Era",
       "sides": {
-        "pass": "Sheds moderately or heavily",
-        "fail": "Sheds lightly"
+        "pass": "Before 2010",
+        "fail": "2010 or later"
       },
-      "text": "…sheds moderately or heavily (AKC shedding 3–5 of 5)",
+      "text": "…came out before 2010",
       "test": {
-        "tag": "shedding",
+        "tag": "year",
+        "op": "<",
+        "value": 2010
+      },
+      "receipt": "{answer} came out in {year}."
+    },
+    {
+      "label": "Genre",
+      "sides": {
+        "pass": "Played for laughs",
+        "fail": "Played straight"
+      },
+      "text": "…is a comedy (Wikipedia files it as one)",
+      "test": {
+        "tag": "comedy",
+        "op": "==",
+        "value": true
+      },
+      "receipt": "Wikipedia doesn't file {answer} as a comedy."
+    },
+    {
+      "label": "Story",
+      "sides": {
+        "pass": "An original story",
+        "fail": "Adapted from earlier work"
+      },
+      "text": "…is an original story",
+      "test": {
+        "tag": "basedOn",
+        "op": "==",
+        "value": false
+      },
+      "receipt": "{answer} is adapted from an earlier book, play, story or film."
+    },
+    {
+      "label": "Length",
+      "sides": {
+        "pass": "100 minutes or longer",
+        "fail": "Under 100 minutes"
+      },
+      "text": "…runs 100 minutes or longer",
+      "test": {
+        "tag": "minutes",
         "op": ">=",
-        "value": 3
+        "value": 100
       },
-      "receipt": "{answer} sheds lightly (AKC shedding {shedding} of 5)."
-    },
-    {
-      "label": "Origin",
-      "sides": {
-        "pass": "From Europe",
-        "fail": "From Asia"
-      },
-      "text": "…comes from Europe",
-      "test": {
-        "tag": "continents",
-        "op": "includes",
-        "value": "europe"
-      },
-      "receipt": "{answer} comes from Asia."
+      "receipt": "{answer} runs {minutes} minutes."
     }
   ]
 }

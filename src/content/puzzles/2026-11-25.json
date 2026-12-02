@@ -1,79 +1,79 @@
 {
-  "id": "films-real-world-books",
-  "prompt": "Name a film",
-  "poolId": "film",
-  "difficulty": "easy",
-  "vein": "Recent real-life dramas adapted from books",
+  "id": "cocktail-medium",
+  "prompt": "Name a cocktail",
+  "poolId": "cocktail",
+  "difficulty": "medium",
+  "vein": "Short, still dark-spirit classics with long names",
   "filters": [
     {
-      "label": "Length",
+      "label": "Spirit",
       "sides": {
-        "pass": "1¾ hours or longer",
-        "fail": "Under 1¾ hours"
+        "pass": "Whisky, brandy, wine or liqueur",
+        "fail": "Vodka, gin, white rum or tequila"
       },
-      "text": "…runs 1 hour 45 minutes or longer",
+      "text": "…has no clear spirit (vodka, gin, white rum, tequila) in it",
       "test": {
-        "tag": "minutes",
-        "op": ">=",
-        "value": 105
+        "tag": "clearSpirit",
+        "op": "==",
+        "value": false
       },
-      "receipt": "{answer} runs {minutes} minutes."
+      "receipt": "{answer} is made with a clear spirit."
     },
     {
-      "label": "Source",
+      "label": "Bubbles",
       "sides": {
-        "pass": "Based on a book or story",
-        "fail": "An original screenplay"
+        "pass": "A still drink",
+        "fail": "Topped with fizz"
       },
-      "text": "…is based on a book, comic or other story",
+      "text": "…has nothing fizzy in it (soda, tonic, cola, ginger beer, sparkling wine)",
       "test": {
-        "tag": "basedOn",
+        "tag": "fizzy",
+        "op": "==",
+        "value": false
+      },
+      "receipt": "{answer} is topped with something fizzy."
+    },
+    {
+      "label": "IBA list",
+      "sides": {
+        "pass": "On today’s IBA list",
+        "fail": "Off today’s IBA list"
+      },
+      "text": "…is on the International Bartenders Association’s current official list",
+      "test": {
+        "tag": "ibaOfficial",
         "op": "==",
         "value": true
       },
-      "receipt": "{answer} is an original story."
+      "receipt": "{answer} isn’t on the IBA’s current official list."
     },
     {
-      "label": "Era",
+      "label": "Name",
       "sides": {
-        "pass": "2010 or later",
-        "fail": "Before 2010"
+        "pass": "Two words or more",
+        "fail": "A one-word name"
       },
-      "text": "…came out in 2010 or later",
+      "text": "…has a name of two or more words",
       "test": {
-        "tag": "year",
+        "tag": "words",
         "op": ">=",
-        "value": 2010
+        "value": 2
       },
-      "receipt": "{answer} came out in {year}."
+      "receipt": "{answer} is a one-word name."
     },
     {
-      "label": "Franchise",
+      "label": "Glass",
       "sides": {
-        "pass": "A one-off film",
-        "fail": "Part of a franchise"
+        "pass": "Served short",
+        "fail": "Served tall"
       },
-      "text": "…is a one-off film",
+      "text": "…is served short, in a cocktail or rocks glass",
       "test": {
-        "tag": "franchise",
+        "tag": "tall",
         "op": "==",
         "value": false
       },
-      "receipt": "{answer} has a sequel, a prequel or a franchise."
-    },
-    {
-      "label": "World",
-      "sides": {
-        "pass": "Set in the real world",
-        "fail": "Sci-fi or fantasy"
-      },
-      "text": "…is set in the real world",
-      "test": {
-        "tag": "fantastical",
-        "op": "==",
-        "value": false
-      },
-      "receipt": "{answer} is science fiction, fantasy or superhero."
+      "receipt": "{answer} is served tall."
     }
   ]
 }

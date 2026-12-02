@@ -1,79 +1,87 @@
 {
-  "id": "cocktail-medium",
-  "prompt": "Name a cocktail",
-  "poolId": "cocktail",
+  "id": "manga-medium",
+  "prompt": "Name a manga",
+  "poolId": "manga",
   "difficulty": "medium",
-  "vein": "Short, still dark-spirit classics with long names",
+  "vein": "Running seinen by one male mangaka, since 2000",
   "filters": [
     {
-      "label": "Spirit",
+      "label": "Status",
       "sides": {
-        "pass": "Whisky, brandy, wine or liqueur",
-        "fail": "Vodka, gin, white rum or tequila"
+        "pass": "Still running in 2026",
+        "fail": "Finished"
       },
-      "text": "…has no clear spirit (vodka, gin, white rum, tequila) in it",
+      "text": "…was still running in December 2026 (hiatuses count as running)",
       "test": {
-        "tag": "clearSpirit",
+        "tag": "ended",
         "op": "==",
         "value": false
       },
-      "receipt": "{answer} is made with a clear spirit."
+      "receipt": "{answer} has finished."
     },
     {
-      "label": "Bubbles",
+      "label": "Mangaka",
       "sides": {
-        "pass": "A still drink",
-        "fail": "Topped with fizz"
+        "pass": "Created by a man",
+        "fail": "Created by a woman"
       },
-      "text": "…has nothing fizzy in it (soda, tonic, cola, ginger beer, sparkling wine)",
+      "text": "…was created by a man",
       "test": {
-        "tag": "fizzy",
+        "tag": "femaleAuthor",
         "op": "==",
         "value": false
       },
-      "receipt": "{answer} is topped with something fizzy."
+      "receipt": "{answer} was created by a woman.",
+      "ifMissing": "fails",
+      "missingReceipt": "{answer}'s creator keeps their gender private or is a mixed team."
     },
     {
-      "label": "IBA list",
+      "label": "Start",
       "sides": {
-        "pass": "On today’s IBA list",
-        "fail": "Off today’s IBA list"
+        "pass": "Began 2000 or later",
+        "fail": "Began before 2000"
       },
-      "text": "…is on the International Bartenders Association’s current official list",
+      "text": "…began serialisation in 2000 or later",
       "test": {
-        "tag": "ibaOfficial",
-        "op": "==",
-        "value": true
-      },
-      "receipt": "{answer} isn’t on the IBA’s current official list."
-    },
-    {
-      "label": "Name",
-      "sides": {
-        "pass": "Two words or more",
-        "fail": "A one-word name"
-      },
-      "text": "…has a name of two or more words",
-      "test": {
-        "tag": "words",
+        "tag": "startYear",
         "op": ">=",
-        "value": 2
+        "value": 2000
       },
-      "receipt": "{answer} is a one-word name."
+      "receipt": "{answer} began in {startYear}.",
+      "ifMissing": "fails",
+      "missingReceipt": "{answer} has no start year on record."
     },
     {
-      "label": "Glass",
+      "label": "Creators",
       "sides": {
-        "pass": "Served short",
-        "fail": "Served tall"
+        "pass": "One mangaka writes and draws",
+        "fail": "A writer and an artist"
       },
-      "text": "…is served short, in a cocktail or rocks glass",
+      "text": "…is written and drawn by the same mangaka",
       "test": {
-        "tag": "tall",
+        "tag": "duo",
         "op": "==",
         "value": false
       },
-      "receipt": "{answer} is served tall."
+      "receipt": "{answer} has a separate writer and artist.",
+      "ifMissing": "fails",
+      "missingReceipt": "{answer}'s writer and artist aren't on record."
+    },
+    {
+      "label": "Audience",
+      "sides": {
+        "pass": "Seinen (for adults)",
+        "fail": "Shōnen or shōjo (for teens)"
+      },
+      "text": "…is seinen: aimed at adult men",
+      "test": {
+        "tag": "intendedPublic",
+        "op": "includes",
+        "value": "seinen"
+      },
+      "receipt": "{answer} is aimed at teenagers.",
+      "ifMissing": "fails",
+      "missingReceipt": "{answer}'s audience isn't on record."
     }
   ]
 }

@@ -1,79 +1,81 @@
 {
-  "id": "fast-food-easy",
-  "prompt": "Name a fast-food chain",
-  "poolId": "fast-food",
+  "id": "dinosaur-easy",
+  "prompt": "Name a dinosaur",
+  "poolId": "dinosaur",
   "difficulty": "easy",
-  "vein": "Old North American chains named after things",
+  "vein": "Late Cretaceous Old World theropods, not top predators",
   "filters": [
     {
-      "label": "Name",
+      "label": "Group",
       "sides": {
-        "pass": "Named after a thing",
-        "fail": "Named after a person"
+        "pass": "A theropod, T. rex’s group",
+        "fail": "A plant-eater group"
       },
-      "text": "…is named after a thing, not a person",
+      "text": "…is a theropod, the group with T. rex",
       "test": {
-        "tag": "namedForPerson",
+        "tag": "theropod",
+        "op": "==",
+        "value": true
+      },
+      "receipt": "{answer} isn’t a theropod; it’s in a plant-eating group."
+    },
+    {
+      "label": "Age",
+      "sides": {
+        "pass": "Under 100 million years ago",
+        "fail": "100 million years ago or more"
+      },
+      "text": "…lived less than 100 million years ago (the Late Cretaceous)",
+      "test": {
+        "tag": "millionYearsAgo",
+        "op": "<",
+        "value": 100
+      },
+      "receipt": "{answer} lived about {millionYearsAgo} million years ago.",
+      "ifMissing": "fails",
+      "missingReceipt": "{answer}’s age isn’t recorded."
+    },
+    {
+      "label": "Hunter",
+      "sides": {
+        "pass": "Lower on the food chain",
+        "fail": "An apex predator"
+      },
+      "text": "…wasn’t an apex predator",
+      "test": {
+        "tag": "apexPredator",
         "op": "==",
         "value": false
       },
-      "receipt": "{answer} is named after a person (Taco Bell is Glen Bell's; A&W is Allen and Wright's)."
+      "receipt": "{answer} was an apex predator."
     },
     {
-      "label": "Size",
+      "label": "Found",
       "sides": {
-        "pass": "Under 5,000 restaurants",
-        "fail": "5,000 restaurants or more"
+        "pass": "Found in the Old World",
+        "fail": "Found in the Americas"
       },
-      "text": "…has fewer than 5,000 restaurants",
+      "text": "…was found in Europe, Asia, Africa or Oceania",
       "test": {
-        "tag": "locations",
-        "op": "<",
-        "value": 5000
+        "tag": "americas",
+        "op": "==",
+        "value": false
       },
-      "receipt": "{answer} has about {locations} restaurants."
+      "receipt": "{answer} was found in the Americas."
     },
     {
-      "label": "Origin",
+      "label": "Name",
       "sides": {
-        "pass": "From North America",
-        "fail": "From Europe or Asia-Pacific"
+        "pass": "Name of 11+ letters",
+        "fail": "Name of 10 letters or fewer"
       },
-      "text": "…is from North America",
+      "text": "…has a name of 11 or more letters",
       "test": {
-        "tag": "continents",
-        "op": "includes",
-        "value": "north-america"
-      },
-      "receipt": "{answer} isn't from North America."
-    },
-    {
-      "label": "Founded",
-      "sides": {
-        "pass": "Founded before 1960",
-        "fail": "Founded 1960 or later"
-      },
-      "text": "…was founded before 1960",
-      "test": {
-        "tag": "founded",
-        "op": "<",
-        "value": 1960
-      },
-      "receipt": "{answer} was founded in {founded}."
-    },
-    {
-      "label": "Words",
-      "sides": {
-        "pass": "Two or more words",
-        "fail": "A one-word name"
-      },
-      "text": "…has a name of two or more words",
-      "test": {
-        "tag": "words",
+        "tag": "letters",
         "op": ">=",
-        "value": 2
+        "value": 11
       },
-      "receipt": "{answer} is a one-word name."
+      "receipt": "{answer} has only {letters} letters."
     }
   ]
 }

@@ -1,0 +1,79 @@
+{
+  "id": "video-games-easy",
+  "prompt": "Name a video game",
+  "poolId": "game",
+  "difficulty": "easy",
+  "vein": "Japanese console-only single-player series hits",
+  "filters": [
+    {
+      "label": "Players",
+      "sides": {
+        "pass": "Single-player only",
+        "fail": "Has multiplayer, even taking turns"
+      },
+      "text": "…is single-player only (taking turns counts as multiplayer)",
+      "test": {
+        "tag": "multiplayer",
+        "op": "==",
+        "value": false
+      },
+      "receipt": "{answer} has a multiplayer mode."
+    },
+    {
+      "label": "Series",
+      "sides": {
+        "pass": "Part of a series",
+        "fail": "A standalone game"
+      },
+      "text": "…is part of a game series",
+      "test": {
+        "tag": "series",
+        "op": "==",
+        "value": true
+      },
+      "receipt": "{answer} is a standalone game."
+    },
+    {
+      "label": "Origin",
+      "sides": {
+        "pass": "Made in Japan",
+        "fail": "Made in North America or Europe"
+      },
+      "text": "…was made in Japan",
+      "test": {
+        "tag": "countries",
+        "op": "includes",
+        "value": "jp"
+      },
+      "receipt": "{answer} wasn't made in Japan."
+    },
+    {
+      "label": "PC",
+      "sides": {
+        "pass": "Console only",
+        "fail": "Also on PC"
+      },
+      "text": "…has never been released on PC (ports and remasters count)",
+      "test": {
+        "tag": "platforms",
+        "op": "excludes",
+        "value": "pc"
+      },
+      "receipt": "{answer} has been released on PC."
+    },
+    {
+      "label": "Era",
+      "sides": {
+        "pass": "Released before 2005",
+        "fail": "Released 2005 or later"
+      },
+      "text": "…was released before 2005",
+      "test": {
+        "tag": "year",
+        "op": "<",
+        "value": 2005
+      },
+      "receipt": "{answer} came out in {year}."
+    }
+  ]
+}

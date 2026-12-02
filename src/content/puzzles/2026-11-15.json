@@ -1,0 +1,79 @@
+{
+  "id": "rappers-lil",
+  "prompt": "Name a rapper",
+  "poolId": "rapper",
+  "difficulty": "medium",
+  "vein": "Old-school producers with no Grammy or screen role",
+  "filters": [
+    {
+      "label": "Debut",
+      "sides": {
+        "pass": "Debuted before 2000",
+        "fail": "Debuted 2000 or later"
+      },
+      "text": "…debuted before 2000",
+      "test": {
+        "tag": "debut",
+        "op": "<",
+        "value": 2000
+      },
+      "receipt": "{answer} started out in {debut}."
+    },
+    {
+      "label": "Name",
+      "sides": {
+        "pass": "An invented stage name",
+        "fail": "Raps under a real name"
+      },
+      "text": "…raps under an invented stage name",
+      "test": {
+        "tag": "realName",
+        "op": "==",
+        "value": false
+      },
+      "receipt": "{answer} is (part of) their real name."
+    },
+    {
+      "label": "Beats",
+      "sides": {
+        "pass": "Raps and produces",
+        "fail": "Raps only"
+      },
+      "text": "…is also a record producer",
+      "test": {
+        "tag": "producer",
+        "op": "==",
+        "value": true
+      },
+      "receipt": "{answer} raps, but isn’t known as a record producer."
+    },
+    {
+      "label": "Grammys",
+      "sides": {
+        "pass": "Zero Grammy wins",
+        "fail": "At least one Grammy win"
+      },
+      "text": "…has zero Grammy wins",
+      "test": {
+        "tag": "grammy",
+        "op": "==",
+        "value": false
+      },
+      "receipt": "{answer} has won a Grammy."
+    },
+    {
+      "label": "Screen",
+      "sides": {
+        "pass": "Music only",
+        "fail": "Also an actor"
+      },
+      "text": "…is known for music, not acting",
+      "test": {
+        "tag": "actor",
+        "op": "==",
+        "value": false
+      },
+      "receipt": "{answer} is also an actor."
+    }
+  ]
+}

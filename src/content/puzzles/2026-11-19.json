@@ -1,79 +1,79 @@
 {
-  "id": "video-games-easy",
-  "prompt": "Name a video game",
-  "poolId": "game",
+  "id": "films-real-world-books",
+  "prompt": "Name a film",
+  "poolId": "film",
   "difficulty": "easy",
-  "vein": "Japanese console-only single-player series hits",
+  "vein": "Recent real-life dramas adapted from books",
   "filters": [
     {
-      "label": "Players",
+      "label": "Length",
       "sides": {
-        "pass": "Single-player only",
-        "fail": "Has multiplayer, even taking turns"
+        "pass": "1¾ hours or longer",
+        "fail": "Under 1¾ hours"
       },
-      "text": "…is single-player only (taking turns counts as multiplayer)",
+      "text": "…runs 1 hour 45 minutes or longer",
       "test": {
-        "tag": "multiplayer",
-        "op": "==",
-        "value": false
+        "tag": "minutes",
+        "op": ">=",
+        "value": 105
       },
-      "receipt": "{answer} has a multiplayer mode."
+      "receipt": "{answer} runs {minutes} minutes."
     },
     {
-      "label": "Series",
+      "label": "Source",
       "sides": {
-        "pass": "Part of a series",
-        "fail": "A standalone game"
+        "pass": "Based on a book or story",
+        "fail": "An original screenplay"
       },
-      "text": "…is part of a game series",
+      "text": "…is based on a book, comic or other story",
       "test": {
-        "tag": "series",
+        "tag": "basedOn",
         "op": "==",
         "value": true
       },
-      "receipt": "{answer} is a standalone game."
-    },
-    {
-      "label": "Origin",
-      "sides": {
-        "pass": "Made in Japan",
-        "fail": "Made in North America or Europe"
-      },
-      "text": "…was made in Japan",
-      "test": {
-        "tag": "countries",
-        "op": "includes",
-        "value": "jp"
-      },
-      "receipt": "{answer} wasn't made in Japan."
-    },
-    {
-      "label": "PC",
-      "sides": {
-        "pass": "Console only",
-        "fail": "Also on PC"
-      },
-      "text": "…has never been released on PC (ports and remasters count)",
-      "test": {
-        "tag": "platforms",
-        "op": "excludes",
-        "value": "pc"
-      },
-      "receipt": "{answer} has been released on PC."
+      "receipt": "{answer} is an original story."
     },
     {
       "label": "Era",
       "sides": {
-        "pass": "Released before 2005",
-        "fail": "Released 2005 or later"
+        "pass": "2010 or later",
+        "fail": "Before 2010"
       },
-      "text": "…was released before 2005",
+      "text": "…came out in 2010 or later",
       "test": {
         "tag": "year",
-        "op": "<",
-        "value": 2005
+        "op": ">=",
+        "value": 2010
       },
       "receipt": "{answer} came out in {year}."
+    },
+    {
+      "label": "Franchise",
+      "sides": {
+        "pass": "A one-off film",
+        "fail": "Part of a franchise"
+      },
+      "text": "…is a one-off film",
+      "test": {
+        "tag": "franchise",
+        "op": "==",
+        "value": false
+      },
+      "receipt": "{answer} has a sequel, a prequel or a franchise."
+    },
+    {
+      "label": "World",
+      "sides": {
+        "pass": "Set in the real world",
+        "fail": "Sci-fi or fantasy"
+      },
+      "text": "…is set in the real world",
+      "test": {
+        "tag": "fantastical",
+        "op": "==",
+        "value": false
+      },
+      "receipt": "{answer} is science fiction, fantasy or superhero."
     }
   ]
 }

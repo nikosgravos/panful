@@ -1,79 +1,83 @@
 {
-  "id": "cheese-medium",
-  "prompt": "Name a cheese",
-  "poolId": "cheese",
+  "id": "greek-food-medium",
+  "prompt": "Name a Greek food",
+  "poolId": "greek-dish",
   "difficulty": "medium",
-  "vein": "Whey cheeses",
+  "vein": "Long-named hot meat dishes with no cheese",
   "filters": [
     {
-      "label": "Name",
+      "label": "Cheese",
       "sides": {
-        "pass": "A descriptive name",
-        "fail": "A place name"
+        "pass": "Cheese-free",
+        "fail": "Made with cheese"
       },
-      "text": "…isn't named after a town, region or country",
+      "text": "…has no cheese in it (and isn’t a cheese)",
       "test": {
-        "tag": "namedForPlace",
+        "tag": "cheese",
         "op": "==",
         "value": false
       },
-      "receipt": "{answer} is named after a place."
+      "receipt": "{answer} has cheese in it, or is a cheese."
     },
     {
-      "label": "Ageing",
+      "label": "Taste",
       "sides": {
-        "pass": "Fresh, sold unripened",
-        "fail": "Aged, ripened or processed"
+        "pass": "Savoury",
+        "fail": "Sweet"
       },
-      "text": "…is a fresh cheese, sold unripened",
+      "text": "…is savoury",
       "test": {
-        "tag": "fresh",
+        "tag": "sweet",
+        "op": "==",
+        "value": false
+      },
+      "receipt": "{answer} is sweet."
+    },
+    {
+      "label": "Meat",
+      "sides": {
+        "pass": "Has meat or fish",
+        "fail": "Vegetarian"
+      },
+      "text": "…has meat or fish in its classic recipe",
+      "test": {
+        "tag": "meat",
         "op": "==",
         "value": true
       },
-      "receipt": "{answer} is aged, ripened or processed, not sold fresh."
+      "receipt": "{answer} is vegetarian in its classic recipe.",
+      "ifMissing": "fails",
+      "missingReceipt": "{answer} is made both with and without meat, so it can’t be counted as having meat."
     },
     {
-      "label": "Milks",
+      "label": "Name",
       "sides": {
-        "pass": "Two or more kinds of milk",
-        "fail": "One kind of milk"
+        "pass": "Name of 9 letters or more",
+        "fail": "Name of 8 letters or fewer"
       },
-      "text": "…can be made from more than one animal's milk",
+      "text": "…has a name of 9 letters or more (spaces don’t count)",
       "test": {
-        "tag": "milkCount",
+        "tag": "letters",
         "op": ">=",
-        "value": 2
+        "value": 9
       },
-      "receipt": "{answer} is made from one kind of milk only."
+      "receipt": "{answer} has only {letters} letters."
     },
     {
-      "label": "Animal",
+      "label": "Served",
       "sides": {
-        "pass": "Can use sheep or goat milk",
-        "fail": "Cow or buffalo milk only"
+        "pass": "Served hot",
+        "fail": "Served cold or lukewarm"
       },
-      "text": "…can use sheep or goat milk",
+      "text": "…is usually served hot in Greece",
       "test": {
-        "tag": "sheepGoat",
+        "tag": "hot",
         "op": "==",
         "value": true
       },
-      "receipt": "{answer} is made from cow or buffalo milk only."
-    },
-    {
-      "label": "Made from",
-      "sides": {
-        "pass": "Whey left from cheesemaking",
-        "fail": "Milk curds"
-      },
-      "text": "…is made from whey",
-      "test": {
-        "tag": "whey",
-        "op": "==",
-        "value": true
-      },
-      "receipt": "{answer} is made from milk curds, not leftover whey."
+      "receipt": "{answer} is usually served cold or at room temperature.",
+      "ifMissing": "fails",
+      "missingReceipt": "{answer} is eaten both hot and cold, so it can’t be counted as served hot."
     }
   ]
 }

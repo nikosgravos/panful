@@ -1,81 +1,85 @@
 {
-  "id": "superhero-easy",
-  "prompt": "Name a superhero",
-  "poolId": "superhero",
-  "difficulty": "easy",
-  "vein": "Classic DC powerhouses born on Earth",
+  "id": "xmas-films-medium",
+  "prompt": "Name a Christmas film",
+  "poolId": "xmas-film",
+  "difficulty": "medium",
+  "vein": "Short family films with no Santa in sight",
   "filters": [
     {
-      "label": "Era",
+      "label": "Length",
       "sides": {
-        "pass": "Debuted before 1975",
-        "fail": "Debuted 1975 or later"
+        "pass": "Under 100 minutes",
+        "fail": "100 minutes or longer"
       },
-      "text": "…debuted before 1975",
+      "text": "…runs under 100 minutes",
       "test": {
-        "tag": "debutYear",
+        "tag": "minutes",
         "op": "<",
-        "value": 1975
+        "value": 100
       },
-      "receipt": "{answer} debuted in {debutYear}.",
+      "receipt": "{answer} runs {minutes} minutes.",
       "ifMissing": "fails",
-      "missingReceipt": "{answer}'s debut year isn't recorded."
+      "missingReceipt": "{answer} has no running time on record."
     },
     {
-      "label": "Publisher",
+      "label": "Rating",
       "sides": {
-        "pass": "A DC or indie hero",
-        "fail": "A Marvel hero"
+        "pass": "Rated G or PG",
+        "fail": "Rated PG-13 or R"
       },
-      "text": "…isn't a Marvel hero",
+      "text": "…is rated for families (G or PG, or TV-G/TV-PG)",
       "test": {
-        "tag": "publisher",
-        "op": "!=",
-        "value": "marvel"
-      },
-      "receipt": "{answer} is a Marvel hero."
-    },
-    {
-      "label": "Powers",
-      "sides": {
-        "pass": "Has superpowers",
-        "fail": "Relies on skill and gear"
-      },
-      "text": "…has superpowers of their own",
-      "test": {
-        "tag": "powers",
+        "tag": "familyRated",
         "op": "==",
         "value": true
       },
-      "receipt": "{answer} relies on skill and gear (a suit, a ring, gadgets), not superpowers."
+      "receipt": "{answer} is rated {rated}.",
+      "ifMissing": "fails",
+      "missingReceipt": "{answer} has no US age rating on record."
     },
     {
-      "label": "Origin",
+      "label": "Santa",
       "sides": {
-        "pass": "Born on Earth",
-        "fail": "From outer space"
+        "pass": "A Santa-free story",
+        "fail": "Santa Claus appears"
       },
-      "text": "…was born on Earth",
+      "text": "…has no Santa Claus in it",
       "test": {
-        "tag": "alien",
+        "tag": "santa",
         "op": "==",
         "value": false
       },
-      "receipt": "{answer} is from outer space."
+      "receipt": "Santa Claus appears in {answer}."
     },
     {
-      "label": "Hero",
+      "label": "Title",
       "sides": {
-        "pass": "A man",
-        "fail": "A woman"
+        "pass": "‘Christmas’-free title",
+        "fail": "‘Christmas’ in the title"
       },
-      "text": "…is a man",
+      "text": "…doesn’t have the word Christmas in its title",
       "test": {
-        "tag": "female",
+        "tag": "christmasTitle",
         "op": "==",
         "value": false
       },
-      "receipt": "{answer} is a woman."
+      "receipt": "{answer} has Christmas in its title."
+    },
+    {
+      "label": "Era",
+      "sides": {
+        "pass": "Released before 2010",
+        "fail": "Released 2010 or later"
+      },
+      "text": "…was released before 2010",
+      "test": {
+        "tag": "year",
+        "op": "<",
+        "value": 2010
+      },
+      "receipt": "{answer} came out in {year}.",
+      "ifMissing": "fails",
+      "missingReceipt": "{answer} has no release year on record."
     }
   ]
 }
