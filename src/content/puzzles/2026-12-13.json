@@ -1,0 +1,88 @@
+{
+  "id": "anime-character-medium",
+  "prompt": "Name an anime character",
+  "poolId": "anime-character",
+  "difficulty": "medium",
+  "vein": "Heroines of short modern fantasy anime",
+  "filters": [
+    {
+      "label": "Setting",
+      "sides": {
+        "pass": "Set in an invented world",
+        "fail": "Set on Earth"
+      },
+      "text": "…comes from a series set mainly in an invented world (Earth’s past or future counts as Earth)",
+      "test": {
+        "tag": "inventedWorld",
+        "op": "==",
+        "value": true
+      },
+      "receipt": "{answer}’s series is set on Earth.",
+      "ifMissing": "fails",
+      "missingReceipt": "{answer}’s setting isn’t on record."
+    },
+    {
+      "label": "Era",
+      "sides": {
+        "pass": "First anime in 2000 or later",
+        "fail": "First anime before 2000"
+      },
+      "text": "…comes from a series whose first anime (films and OVAs included) came out in 2000 or later",
+      "test": {
+        "tag": "seriesYear",
+        "op": ">=",
+        "value": 2000
+      },
+      "receipt": "{answer}’s series reached the screen in {seriesYear}.",
+      "ifMissing": "fails",
+      "missingReceipt": "{answer}’s series has no year on record."
+    },
+    {
+      "label": "Length",
+      "sides": {
+        "pass": "Under 100 episodes",
+        "fail": "100 episodes or more"
+      },
+      "text": "…comes from a series with fewer than 100 TV episodes in all",
+      "test": {
+        "tag": "longRunning",
+        "op": "==",
+        "value": false
+      },
+      "receipt": "{answer}’s series runs 100 episodes or more.",
+      "ifMissing": "fails",
+      "missingReceipt": "{answer}’s episode count isn’t on record."
+    },
+    {
+      "label": "Gender",
+      "sides": {
+        "pass": "Female",
+        "fail": "Male"
+      },
+      "text": "…is female",
+      "test": {
+        "tag": "female",
+        "op": "==",
+        "value": true
+      },
+      "receipt": "{answer} is male.",
+      "ifMissing": "fails",
+      "missingReceipt": "{answer} isn’t listed as female."
+    },
+    {
+      "label": "Name",
+      "sides": {
+        "pass": "Goes by one name",
+        "fail": "First and last name"
+      },
+      "text": "…goes by a single name",
+      "test": {
+        "tag": "words",
+        "op": "==",
+        "value": 1
+      },
+      "receipt": "{answer} goes by more than one name."
+    }
+  ],
+  "popPower": 3.15
+}

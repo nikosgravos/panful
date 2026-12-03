@@ -1,0 +1,89 @@
+{
+  "id": "youtuber-medium",
+  "prompt": "Name a YouTuber or streamer",
+  "poolId": "youtuber",
+  "difficulty": "medium",
+  "vein": "American women who vlog under real names",
+  "filters": [
+    {
+      "label": "Birthplace",
+      "sides": {
+        "pass": "Born in the US",
+        "fail": "Born in Europe or Asia"
+      },
+      "text": "…was born in the United States",
+      "test": {
+        "tag": "bornUS",
+        "op": "==",
+        "value": true
+      },
+      "receipt": "{answer} was born abroad.",
+      "ifMissing": "fails",
+      "missingReceipt": "{answer}’s birthplace isn’t on record."
+    },
+    {
+      "label": "Born",
+      "sides": {
+        "pass": "1990 or later",
+        "fail": "Before 1990"
+      },
+      "text": "…was born in 1990 or later",
+      "test": {
+        "tag": "birthYear",
+        "op": ">=",
+        "value": 1990
+      },
+      "receipt": "{answer} was born in {birthYear}.",
+      "ifMissing": "fails",
+      "missingReceipt": "{answer}’s birth year isn’t on record."
+    },
+    {
+      "label": "Subscribers",
+      "sides": {
+        "pass": "Under 20 million",
+        "fail": "20 million or more"
+      },
+      "text": "…had fewer than 20 million subscribers on their main YouTube channel in late 2026",
+      "test": {
+        "tag": "subscriberCount",
+        "op": "<",
+        "value": 20000000
+      },
+      "receipt": "{answer} has passed 20 million subscribers.",
+      "ifMissing": "fails",
+      "missingReceipt": "{answer}’s subscriber count isn’t on record."
+    },
+    {
+      "label": "Name",
+      "sides": {
+        "pass": "Uses a real name",
+        "fail": "Uses a handle"
+      },
+      "text": "…goes by a name with their real first or last name in it",
+      "test": {
+        "tag": "realName",
+        "op": "==",
+        "value": true
+      },
+      "receipt": "{answer} goes by a handle or stage name.",
+      "ifMissing": "fails",
+      "missingReceipt": "{answer}’s real name isn’t on record."
+    },
+    {
+      "label": "Gender",
+      "sides": {
+        "pass": "A woman",
+        "fail": "A man"
+      },
+      "text": "…is a woman",
+      "test": {
+        "tag": "female",
+        "op": "==",
+        "value": true
+      },
+      "receipt": "{answer} is a man or an all-male group.",
+      "ifMissing": "fails",
+      "missingReceipt": "{answer} isn’t listed as a woman."
+    }
+  ]
+}

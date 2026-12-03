@@ -53,6 +53,8 @@ export const SAME_FACT = [
   ['cooked', 'oven', 'cook', 'friedOrGrilled', 'hot'], // how a dish is cooked
   ['shortCoat', 'coatLength'], // a dog's coat
   ['franchise', 'sequel', 'series'], // part of a series
+  ['evolves', 'evolved', 'stages'], // a Pokémon's evolution
+  ['longRunning', 'episodes'], // an anime's length
 ]
 
 /** At most one filter of these kinds per pan: a second date, place or name-form question reads as a repeat. */

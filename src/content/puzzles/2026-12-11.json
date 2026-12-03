@@ -1,0 +1,83 @@
+{
+  "id": "vg-character-medium",
+  "prompt": "Name a video game character",
+  "poolId": "vg-character",
+  "difficulty": "medium",
+  "vein": "Classic heroines of Japanese games",
+  "filters": [
+    {
+      "label": "Origin",
+      "sides": {
+        "pass": "Made in Japan",
+        "fail": "Made in the West or China"
+      },
+      "text": "…was created by a Japanese studio",
+      "test": {
+        "tag": "originJapan",
+        "op": "==",
+        "value": true
+      },
+      "receipt": "{answer} wasn’t created in Japan.",
+      "ifMissing": "fails",
+      "missingReceipt": "{answer}’s studio isn’t on record."
+    },
+    {
+      "label": "Name length",
+      "sides": {
+        "pass": "10 letters or more",
+        "fail": "9 letters or fewer"
+      },
+      "text": "…has at least 10 letters in its full name",
+      "test": {
+        "tag": "letters",
+        "op": ">=",
+        "value": 10
+      },
+      "receipt": "{answer} has {letters} letters."
+    },
+    {
+      "label": "Debut",
+      "sides": {
+        "pass": "Before 1995",
+        "fail": "1995 or later"
+      },
+      "text": "…first appeared before 1995",
+      "test": {
+        "tag": "debutYear",
+        "op": "<",
+        "value": 1995
+      },
+      "receipt": "{answer} debuted in {debutYear}."
+    },
+    {
+      "label": "Looks",
+      "sides": {
+        "pass": "Human or human-looking",
+        "fail": "A creature or machine"
+      },
+      "text": "…looks human (elves, gods and androids count)",
+      "test": {
+        "tag": "humanLooking",
+        "op": "==",
+        "value": true
+      },
+      "receipt": "{answer} is a creature or machine."
+    },
+    {
+      "label": "Gender",
+      "sides": {
+        "pass": "Female",
+        "fail": "Male"
+      },
+      "text": "…is female",
+      "test": {
+        "tag": "female",
+        "op": "==",
+        "value": true
+      },
+      "receipt": "{answer} is male.",
+      "ifMissing": "fails",
+      "missingReceipt": "{answer} isn’t listed as female."
+    }
+  ]
+}

@@ -134,7 +134,7 @@ if (sourceSpecs.length) {
     const added = []
     for (const r of unmatched.filter((x) => x.add)) {
       const id = `${src}:${normalize(r.name).replace(/ /g, '-')}`
-      if (data.has(id)) continue
+      if (data.has(id) || (overrides.exclude ?? []).includes(id)) continue
       answers.push({ id, name: r.name, aliases: r.aliases, links: 0, pop: 0, popScale: 1, tags: {} })
       data.set(id, { [src]: r.rec })
       if (r.pop > 0) signals[src].set(id, r.pop)
