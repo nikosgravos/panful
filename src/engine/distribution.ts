@@ -1,5 +1,4 @@
-import { CLAIM_GOLD, MAX_GOLD, PACE, filterPay, jumpLoss } from './game'
-import { FILTER_COUNT } from './puzzle'
+import { MAX_GOLD } from './game'
 import type { Difficulty } from './types'
 
 // How a day's panners scored: a histogram of real scores, drawn as a smooth curve on the result
@@ -15,7 +14,7 @@ export interface ScoreDistribution {
   mean: number
   /** How many panners it describes. */
   players: number
-  /** `mock`: simulated panners standing in for real plays (until there's a server); `live`: real plays. */
+  /** `mock`: a typical day standing in for real plays (until there's a server); `live`: real plays. */
   source: 'mock' | 'live'
 }
 
@@ -75,35 +74,25 @@ export function curveHeight(d: ScoreDistribution, gold: number): number {
   return Math.max(0, Math.min(1, (2 * k3 - 3 * k2 + 1) * y0 + (k3 - 2 * k2 + k) * m0 + (-2 * k3 + 3 * k2) * y1 + (k3 - k2) * m1))
 }
 
-/** How often a typical panner picks the right side, at each difficulty. */
-const SKILL: Readonly<Record<Difficulty, number>> = { easy: 0.77, medium: 0.71, hard: 0.65, expert: 0.59 }
+/** A typical day at each difficulty: the average score and how widely scores spread around it. */
+const TYPICAL: Readonly<Record<Difficulty, { mean: number; sd: number }>> = {
+  easy: { mean: 1350, sd: 385 },
+  medium: { mean: 1200, sd: 385 },
+  hard: { mean: 1050, sd: 360 },
+  expert: { mean: 930, sd: 330 },
+}
 
 /**
- * Plays the game `n` times with made-up panners of mixed skill, by the real rules: each filter
- * passed, or missed and rescued or not; some answers slow; the Claim Jumper faced or not. Gives the
- * lumpy, lopsided spread real days have. The same seed gives the same day.
+ * An estimated day: `players` panners in a normal distribution around the difficulty's average,
+ * nudged a little by the seed (some themes are kinder). The same seed gives the same day.
  */
-export function simulateScores(difficulty: Difficulty, seed: number, n = 4000): number[] {
-  let a = seed | 0
-  const rnd = () => {
-    a = (a + 0x6d2b79f5) | 0
-    let q = Math.imul(a ^ (a >>> 15), 1 | a)
-    q = (q + Math.imul(q ^ (q >>> 7), 61 | q)) ^ q
-    return ((q ^ (q >>> 14)) >>> 0) / 4294967296
-  }
-  // Days differ a little: some themes are kinder than others.
-  const day = SKILL[difficulty] + (rnd() - 0.5) * 0.04
-  return Array.from({ length: n }, () => {
-    const skill = Math.max(0.3, Math.min(0.95, day + (rnd() + rnd() + rnd() - 1.5) * 0.22))
-    const slow = rnd() < 0.3 ? 0.5 : 0.12
-    const pay = (full: number) => Math.round((full * (rnd() < slow ? PACE.late : 1)) / 5) * 5
-    let gold = 0
-    for (let k = 0; k < FILTER_COUNT; k++) {
-      if (rnd() < skill) gold += pay(filterPay(k))
-      else if (rnd() < 0.05 || rnd() > 0.5 + skill * 0.42) return gold
-      else gold += pay(filterPay(k, true))
-    }
-    if (rnd() < 0.15) return gold
-    return rnd() < 0.3 + skill * 0.35 ? gold + CLAIM_GOLD : gold - jumpLoss(gold)
-  })
+export function typicalDay(difficulty: Difficulty, seed: number, players = 4000): ScoreDistribution {
+  const nudge = (((Math.imul(seed ^ (seed >>> 15), 0x2c1b3c6d) >>> 8) % 1000) / 999 - 0.5) * 120
+  const mean = TYPICAL[difficulty].mean + nudge, { sd } = TYPICAL[difficulty]
+  const width = MAX_GOLD / BINS
+  const bell = Array.from({ length: BINS }, (_, i) => Math.exp(-(((i + 0.5) * width - mean) ** 2) / (2 * sd * sd)))
+  const total = bell.reduce((a, b) => a + b, 0)
+  const bins = bell.map((v) => Math.round((v / total) * players))
+  const count = bins.reduce((a, b) => a + b, 0)
+  return { bins, mean: bins.reduce((sum, n, i) => sum + n * (i + 0.5) * width, 0) / count, players: count, source: 'mock' }
 }

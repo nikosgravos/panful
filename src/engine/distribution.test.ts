@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest'
-import { BINS, curveHeight, distributionOf, shareBelow, simulateScores } from './distribution'
+import { BINS, curveHeight, distributionOf, shareBelow, typicalDay } from './distribution'
 import { MAX_GOLD } from './game'
 import type { Difficulty } from './types'
 
-const day = distributionOf(simulateScores('medium', 7), 'mock')
+const day = typicalDay('medium', 7)
 
 describe('score distribution', () => {
   it('counts every score once', () => {
@@ -46,17 +46,26 @@ describe('score distribution', () => {
   })
 })
 
-describe('simulated panners', () => {
-  const mean = (d: Difficulty) => [1, 2, 3, 4, 5].reduce((s, seed) => s + distributionOf(simulateScores(d, seed)).mean, 0) / 5
+describe('a typical day', () => {
+  const mean = (d: Difficulty) => [1, 2, 3, 4, 5].reduce((s, seed) => s + typicalDay(d, seed).mean, 0) / 5
 
-  it('score by the rules, and the same seed gives the same day', () => {
-    for (const s of simulateScores('hard', 3)) {
-      expect(s).toBeGreaterThanOrEqual(0)
-      expect(s).toBeLessThanOrEqual(MAX_GOLD)
-      expect(Number.isInteger(s)).toBe(true)
+  it('is the same for the same seed', () => {
+    expect(typicalDay('easy', 9)).toEqual(typicalDay('easy', 9))
+    expect(typicalDay('easy', 9)).not.toEqual(typicalDay('easy', 10))
+  })
+
+  it.each(['easy', 'medium', 'hard', 'expert'] as const)('%s is a bell: one hump over the average, low at both ends', (d) => {
+    for (const seed of [1, 77, 123456]) {
+      const day = typicalDay(d, seed)
+      const top = day.bins.indexOf(Math.max(...day.bins))
+      expect(Math.abs((top + 0.5) * 100 - day.mean)).toBeLessThan(110)
+      day.bins.forEach((n, i) => i > 0 && (i <= top ? expect(n).toBeGreaterThanOrEqual(day.bins[i - 1]) : expect(n).toBeLessThanOrEqual(day.bins[i - 1])))
+      expect(curveHeight(day, 50)).toBeLessThan(0.09)
+      expect(curveHeight(day, MAX_GOLD - 50)).toBeLessThan(0.09)
+      // About two thirds within one spread of the average.
+      expect(shareBelow(day, day.mean + 365) - shareBelow(day, day.mean - 365)).toBeGreaterThan(0.6)
+      expect(shareBelow(day, day.mean + 365) - shareBelow(day, day.mean - 365)).toBeLessThan(0.76)
     }
-    expect(simulateScores('easy', 9, 50)).toEqual(simulateScores('easy', 9, 50))
-    expect(simulateScores('easy', 9, 50)).not.toEqual(simulateScores('easy', 10, 50))
   })
 
   it('harder pans score lower', () => {
@@ -64,16 +73,5 @@ describe('simulated panners', () => {
     expect(easy).toBeGreaterThan(medium)
     expect(medium).toBeGreaterThan(hard)
     expect(hard).toBeGreaterThan(expert)
-    expect(easy).toBeGreaterThan(1050)
-    expect(easy).toBeLessThan(1600)
-    expect(expert).toBeGreaterThan(450)
-  })
-
-  it('some bust early, some are perfect', () => {
-    const s = simulateScores('medium', 1)
-    expect(s.filter((x) => x < 200).length / s.length).toBeGreaterThan(0.03)
-    const top = s.filter((x) => x === MAX_GOLD).length / s.length
-    expect(top).toBeGreaterThan(0.005)
-    expect(top).toBeLessThan(0.2)
   })
 })

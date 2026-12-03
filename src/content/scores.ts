@@ -1,6 +1,6 @@
-import { distributionOf, simulateScores, type Puzzle, type ScoreDistribution } from '../engine'
+import { typicalDay, type Puzzle, type ScoreDistribution } from '../engine'
 
-// Where the result screen's score curve comes from. Today: simulated panners, since plays
+// Where the result screen's score curve comes from. Today: a typical day's bell curve, since plays
 // aren't recorded yet. In production (docs/production.md, step 4) swap the source for one that
 // asks the API for the day's real scores, e.g.
 //
@@ -11,15 +11,15 @@ import { distributionOf, simulateScores, type Puzzle, type ScoreDistribution } f
 /** Gives the score curve for a puzzle. May be async (a network call). */
 export type ScoreSource = (puzzle: Puzzle) => ScoreDistribution | Promise<ScoreDistribution>
 
-/** A number from a puzzle's id, so its simulated day is always the same. */
+/** A number from a puzzle's id, so its estimated day is always the same. */
 function seedOf(id: string): number {
   let h = 2166136261
   for (const c of id) h = Math.imul(h ^ c.charCodeAt(0), 16777619)
   return h
 }
 
-/** Simulated panners, playing by the real rules at the puzzle's difficulty (see simulateScores). */
-export const mockScoreSource: ScoreSource = (puzzle) => distributionOf(simulateScores(puzzle.difficulty ?? 'medium', seedOf(puzzle.id)), 'mock')
+/** A typical day at the puzzle's difficulty: a normal distribution (see typicalDay). */
+export const mockScoreSource: ScoreSource = (puzzle) => typicalDay(puzzle.difficulty ?? 'medium', seedOf(puzzle.id))
 
 let source: ScoreSource = mockScoreSource
 

@@ -46,9 +46,8 @@ function useSweep(start: boolean, instant: boolean): number {
 }
 
 /**
- * Where your gold sits among today's panners: how many scored what, as a smooth line over 0–2,500
- * with its real bumps (a crowd that went out early, another that met the Claim Jumper, a few perfect
- * pans). The share you beat pours in as molten gold up to your coin, staked on the line; the rest
+ * Where your gold sits among today's panners: how many scored what, as a smooth line over 0–2,500,
+ * most of them around the average and fewer toward either end. The share you beat pours in as molten gold up to your coin, staked on the line; the rest
  * stays dark. A scale runs underneath, with your place marked on it.
  */
 export function ScoreCurve({ dist, gold, animate = true }: { dist: ScoreDistribution | null; gold: number; animate?: boolean }) {

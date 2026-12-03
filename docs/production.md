@@ -20,7 +20,7 @@ Each step is shippable alone and maps to one folder (see the README's Layout).
 | 1. Sync without accounts | Random device id in localStorage; `plays` table; scores and streaks computed on the server in New York days | `src/ui/results.ts` → API |
 | 2. Puzzles from a database | `GET /api/pan/today` returns prompt, sides and payouts, never future pans or which side stays; CDN-cached until midnight | `src/content/` → `puzzles` table |
 | 3. Server-side checking | `POST /api/pan/:id/step` runs the engine on the server; the browser gets names and aliases only (a few hundred KB) | `src/engine/` shared by client and API |
-| 4. Real picks | `picks` counts; real scores for the result screen's curve and "Beat X%" (`setScoreSource` in `src/content/scores.ts`, now simulated panners); stats screen; calibrate `popPower` from data. The live Claim Jumper target stays fixed in advance | API + `scripts/puzzles/` |
+| 4. Real picks | `picks` counts; real scores for the result screen's curve and "Beat X%" (`setScoreSource` in `src/content/scores.ts`, now an estimated bell curve); stats screen; calibrate `popPower` from data. The live Claim Jumper target stays fixed in advance | API + `scripts/puzzles/` |
 | 5. Admin online | Same admin page and endpoints, backed by the `puzzles` table behind a login; the audit blocks unfair pans | `src/admin/`, `scripts/admin/api.mjs` |
 | 6. Money (optional) | Ads once traffic qualifies; paid themed packs via Stripe | — |
 
