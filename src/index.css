@@ -308,3 +308,13 @@ input:focus-visible { outline-offset: 0 }
 @media (min-width: 1000px) and (min-height: 560px) {
   .sound-corner { position: fixed; top: 20px; right: 20px }
 }
+/* An old TV over the scene (never over the panels): a dark line every third pixel, and darker corners. */
+.crt {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.45;
+  background:
+    radial-gradient(at 50% 40%, transparent 60%, rgba(2, 4, 10, 0.6) 100%),
+    repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.18) 0 1px, transparent 1px 3px);
+}

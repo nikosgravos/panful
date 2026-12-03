@@ -137,6 +137,7 @@ function sparkle(g: G, x: number, y: number, ph: number, size: number) {
 export function createSceneRenderer() {
   const t0 = performance.now()
   let bg: HTMLCanvasElement | null = null
+  let rocks: HTMLCanvasElement | null = null
   let bgKey = ''
   const grain = grainTile()
   let grainPattern: CanvasPattern | null = null
@@ -243,9 +244,14 @@ export function createSceneRenderer() {
     // Keyed on title vs river, not the variant: 'pan' and 'shake' share a background, and
     // redrawing it when the variant flips at a reveal caused a visible hitch mid-shake.
     const key = `${title ? 'title' : 'river'}:${W}x${H}:${Math.round(shift)}:${Math.round(reserve)}`
-    if (bgKey !== key || !bg) {
+    const rocksH = Math.max(1, Math.ceil(30 * u))
+    if (bgKey !== key || !bg || !rocks) {
       bg = makeCanvas(W, H)
       drawBackground(bg.getContext('2d')!)
+      rocks = makeCanvas(W, rocksH)
+      const rg = rocks.getContext('2d')!
+      rg.translate(0, -Math.floor(sand))
+      drawRocks(rg)
       bgKey = key
     }
     g.globalCompositeOperation = 'source-over'; g.globalAlpha = 1
@@ -386,7 +392,7 @@ export function createSceneRenderer() {
         cactus(W - 30 * u, 10, 0.62)
       }
 
-      // River: deep gradient, a wavy reflection of the bank, rocks and reeds.
+      // River: deep gradient, a wavy reflection of the bank, and reeds (rocks: drawRocks).
       b.fillStyle = lin(b, 0, sand, 0, H, RIVER); b.fillRect(0, sand, W, H - sand)
       const reflH = Math.min(24 * u, H - sand), srcTop = hz - 30 * u
       b.save()
@@ -396,15 +402,6 @@ export function createSceneRenderer() {
         b.drawImage(b.canvas, 0, sy2, W, 2, wob, sand + y, W, 2)
       }
       b.restore()
-      const rock = (x: number, y: number, r: number, seed: number) => {
-        const rr = rng(seed), pts: Pt[] = []
-        for (let k = 0; k < 8; k++) { const a = k / 8 * Math.PI * 2 + rr() * 0.35, q = r * (0.8 + rr() * 0.28); pts.push([x + Math.cos(a) * q * 1.3, y + Math.sin(a) * q * 0.72]) }
-        ellipse(b, x, y + r * 0.62, r * 1.5, r * 0.4); b.fillStyle = 'rgba(5,38,46,0.35)'; b.fill()
-        blob(b, pts); b.fillStyle = rad(b, x - r * 0.5, y - r * 0.4, r * 1.6, [[0, '#c4b8a0'], [0.4, '#9a8e78'], [0.8, '#665c50'], [1, '#4a4038']]); b.fill()
-        b.strokeStyle = '#2a2420'; b.lineWidth = lw * 0.8; b.stroke()
-        b.beginPath(); b.ellipse(x, y + r * 0.5, r * 1.5, r * 0.42, 0, 0.1, Math.PI - 0.1); b.strokeStyle = 'rgba(223,255,246,0.75)'; b.lineWidth = 0.5 * u; b.stroke()
-      }
-      rock(X(10), sand + 9 * u, 4 * u, 11); rock(W - 14 * u, sand + 14 * u, 5 * u, 23); rock(X(30), sand + 22 * u, 2.5 * u, 37)
       for (let k = 0; k < Math.max(4, Math.round(W / (26 * u))); k++) {
         const rx = hash(k * 9.1 + 2) * W
         if (Math.abs(rx - W / 2) < 34 * u) continue
@@ -418,6 +415,20 @@ export function createSceneRenderer() {
       }
 
       if (title) drawTitleProps(b)
+    }
+
+    /** The river rocks, on a layer of their own: the water moves behind them. */
+    function drawRocks(b: G) {
+      b.lineCap = 'round'; b.lineJoin = 'round'
+      const rock = (x: number, y: number, r: number, seed: number) => {
+        const rr = rng(seed), pts: Pt[] = []
+        for (let k = 0; k < 8; k++) { const a = k / 8 * Math.PI * 2 + rr() * 0.35, q = r * (0.8 + rr() * 0.28); pts.push([x + Math.cos(a) * q * 1.3, y + Math.sin(a) * q * 0.72]) }
+        ellipse(b, x, y + r * 0.62, r * 1.5, r * 0.4); b.fillStyle = 'rgba(5,38,46,0.35)'; b.fill()
+        blob(b, pts); b.fillStyle = rad(b, x - r * 0.5, y - r * 0.4, r * 1.6, [[0, '#c4b8a0'], [0.4, '#9a8e78'], [0.8, '#665c50'], [1, '#4a4038']]); b.fill()
+        b.strokeStyle = '#2a2420'; b.lineWidth = lw * 0.8; b.stroke()
+        b.beginPath(); b.ellipse(x, y + r * 0.5, r * 1.5, r * 0.42, 0, 0.1, Math.PI - 0.1); b.strokeStyle = 'rgba(223,255,246,0.75)'; b.lineWidth = 0.5 * u; b.stroke()
+      }
+      rock(X(10), sand + 9 * u, 4 * u, 11); rock(W - 14 * u, sand + 14 * u, 5 * u, 23); rock(X(30), sand + 22 * u, 2.5 * u, 37)
     }
 
     function drawTitleProps(b: G) {
@@ -562,6 +573,7 @@ export function createSceneRenderer() {
         ellipse(g, lx, ly, 2 * u, 0.85 * u, rot); g.fillStyle = k ? '#c97a0e' : '#8aa84a'; g.fill(); g.strokeStyle = '#3a2a10'; g.lineWidth = lw * 0.5; g.stroke()
         g.beginPath(); g.moveTo(lx - 1.8 * u * Math.cos(rot), ly - 1.8 * u * Math.sin(rot)); g.lineTo(lx + 1.8 * u * Math.cos(rot), ly + 1.8 * u * Math.sin(rot)); g.strokeStyle = k ? '#8a4a08' : '#5a7a2a'; g.lineWidth = 0.2 * u; g.stroke()
       }
+      g.drawImage(rocks, 0, Math.floor(sand))
       // Campfire: warm glow, curling smoke, layered flames.
       const fx = X(31), fb = hz + 2 * u
       glow(g, fx, fb - 2 * u, 10 * u, '#ffb060', 0.5)
@@ -582,6 +594,7 @@ export function createSceneRenderer() {
       glow(g, fx, fb - 2.5 * u, 4 * u, '#ffe08a', 0.45)
     }
 
+    if (title) g.drawImage(rocks, 0, Math.floor(sand))
     drawTouches()
 
     /** What taps (and fish) leave behind: rings, drops, sparks and glints. */

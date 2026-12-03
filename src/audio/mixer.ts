@@ -1,7 +1,7 @@
 // The mixing desk: three buses (music, nature, effects), a shared canyon echo and a gentle limiter,
 // plus the few playing helpers every sound is built from. Takes any audio context, so the same code
 // plays live and renders offline.
-import { canyon, pluck, pink, seamless, white, type PluckStyle } from './dsp'
+import { canyon, chime, felt, kalimba, midiHz, pluck, pink, seamless, white, type PluckStyle } from './dsp'
 import { between, type Rnd } from './rand'
 
 export type Bus = 'music' | 'nature' | 'sfx'
@@ -20,6 +20,7 @@ export class Mixer {
   readonly ctx: BaseAudioContext
   readonly rnd: Rnd
   readonly master: GainNode
+  private readonly bed: GainNode
   readonly buses: Record<Bus, GainNode>
   private readonly echoIn: Record<Bus, GainNode>
   private readonly noises: Record<'white' | 'pink', AudioBuffer>
@@ -41,12 +42,15 @@ export class Mixer {
     hall.normalize = false
     hall.buffer = this.buffer(canyon(ctx.sampleRate, 2.4, rnd))
     hall.connect(this.master)
-    const bus = () => {
+    const bus = (to: AudioNode) => {
       const g = ctx.createGain()
-      g.connect(this.master)
+      g.connect(to)
       return g
     }
-    this.buses = { music: bus(), nature: bus(), sfx: bus() }
+    // Music and nature share a bed that ducks under important effects.
+    this.bed = ctx.createGain()
+    this.bed.connect(this.master)
+    this.buses = { music: bus(this.bed), nature: bus(this.bed), sfx: bus(this.master) }
     const send = () => {
       const g = ctx.createGain()
       g.connect(hall)
@@ -71,6 +75,14 @@ export class Mixer {
   /** Moves a bus's fader (and its echo) over `secs`. */
   fade(bus: Bus, level: number, secs = 0.4) {
     for (const p of this.params(bus)) p.setTargetAtTime(level, this.now, secs / 3)
+  }
+
+  /** Lowers music and nature to `depth` for `secs`, so an effect reads clearly. */
+  duck(when: number, secs: number, depth: number) {
+    const p = this.bed.gain
+    p.cancelScheduledValues(when)
+    p.setTargetAtTime(depth, when, 0.05)
+    p.setTargetAtTime(1, when + secs, 0.5)
   }
 
   private params(bus: Bus) {
@@ -120,8 +132,27 @@ export class Mixer {
   string(kind: string, style: PluckStyle, midi: number, r: Route & { lowpass?: number }) {
     const key = `${kind}:${midi}`
     let b = this.strings.get(key)
-    if (!b) this.strings.set(key, (b = this.buffer([pluck(this.ctx.sampleRate, 440 * 2 ** ((midi - 69) / 12), style, this.rnd)])))
+    if (!b) this.strings.set(key, (b = this.buffer([pluck(this.ctx.sampleRate, midiHz(midi), style, this.rnd)])))
     this.play(b, r)
+  }
+
+  private struck(kind: 'felt' | 'kalimba' | 'chime', midi: number, r: Route & { lowpass?: number }) {
+    const key = `${kind}:${midi}`
+    let b = this.strings.get(key)
+    if (!b) this.strings.set(key, (b = this.buffer([{ felt, kalimba, chime }[kind](this.ctx.sampleRate, midiHz(midi))])))
+    this.play(b, r)
+  }
+
+  felt(midi: number, r: Route & { lowpass?: number }) {
+    this.struck('felt', midi, r)
+  }
+
+  kalimba(midi: number, r: Route & { lowpass?: number }) {
+    this.struck('kalimba', midi, r)
+  }
+
+  chime(midi: number, r: Route & { lowpass?: number }) {
+    this.struck('chime', midi, r)
   }
 
   /** A tone that glides from `hz` to `to` and fades. */

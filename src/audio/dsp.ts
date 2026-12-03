@@ -14,7 +14,7 @@ export interface PluckStyle {
   at: number
 }
 
-/** A plucked string (Karplus–Strong, tuned with an all-pass): guitar, banjo, mandolin. */
+/** A plucked string (Karplus–Strong, tuned with an all-pass): guitar and bass. */
 export function pluck(sr: number, hz: number, style: PluckStyle, rnd: Rnd): Float32Array<ArrayBuffer> {
   const n = Math.floor(sr * style.seconds), out = new Float32Array(n)
   // The averaging filter delays half a sample; the all-pass makes up the fraction left over.
@@ -36,19 +36,48 @@ export function pluck(sr: number, hz: number, style: PluckStyle, rnd: Rnd): Floa
   let prev = 0, apX = 0, apY = 0, peak = 1e-6
   for (let i = 0, p = 0; i < n; i++) {
     const x = line[p]
-    out[i] = x
+    // A hair of fade-in, then measured, so every note peaks the same.
+    const v = x * Math.min(1, i / (sr * 0.0015))
+    out[i] = v
     const avg = loss * 0.5 * (x + prev)
     prev = x
     const y = ap * avg + apX - ap * apY
     apX = avg; apY = y
     line[p] = y
     if (++p === len) p = 0
-    if (Math.abs(x) > peak) peak = Math.abs(x)
+    if (Math.abs(v) > peak) peak = Math.abs(v)
   }
   const fade = Math.min(n, Math.floor(sr * 0.08))
-  for (let i = 0; i < n; i++) out[i] *= (1 / peak) * Math.min(1, i / (sr * 0.0015)) * (i > n - fade ? (n - i) / fade : 1)
+  for (let i = 0; i < n; i++) out[i] *= (1 / peak) * (i > n - fade ? (n - i) / fade : 1)
   return out
 }
+
+/** A note built from a few fading partials: [multiple of the pitch, level, seconds to fade by 60 dB]. */
+export function struck(sr: number, hz: number, seconds: number, partials: readonly (readonly [number, number, number])[], attack: number): Float32Array<ArrayBuffer> {
+  const n = Math.floor(sr * seconds), out = new Float32Array(n)
+  for (const [k, level, fade] of partials) {
+    const w = (2 * Math.PI * hz * k) / sr
+    if (hz * k > sr * 0.45) continue
+    for (let i = 0; i < n; i++) out[i] += Math.sin(w * i) * level * 10 ** ((-3 * i) / (sr * fade))
+  }
+  let peak = 1e-6
+  for (const v of out) peak = Math.max(peak, Math.abs(v))
+  const tail = sr * 0.1
+  for (let i = 0; i < n; i++) out[i] *= (Math.min(1, i / (sr * attack)) * Math.min(1, (n - 1 - i) / tail)) / peak
+  return out
+}
+
+/** A felt piano: soft hammer, few overtones, low notes ringing longer. */
+export const felt = (sr: number, hz: number) => {
+  const ring = Math.min(5, 5 * (262 / hz) ** 0.5)
+  return struck(sr, hz, 3.6, [[1, 1, ring], [2.001, 0.36, ring * 0.6], [3.003, 0.12, ring * 0.4], [4.008, 0.05, ring * 0.25], [5.01, 0.02, ring * 0.2]], 0.007)
+}
+
+/** A kalimba: a warm tine with a short woody tick. */
+export const kalimba = (sr: number, hz: number) => struck(sr, hz, 2, [[1, 1, 1.5], [2, 0.12, 0.6], [5.4, 0.1, 0.09]], 0.003)
+
+/** A clean chime: whole-number overtones only, so it always sounds sweet. */
+export const chime = (sr: number, hz: number) => struck(sr, hz, 2.2, [[1, 1, 1.9], [2, 0.42, 1.2], [3, 0.16, 0.7], [4, 0.1, 0.4], [6, 0.04, 0.2]], 0.002)
 
 /** White noise. */
 export function white(n: number, rnd: Rnd): Float32Array<ArrayBuffer> {

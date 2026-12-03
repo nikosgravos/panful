@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import type { GameEvent } from '../engine'
 import { aroundFor, cuesFor, moodFor, type Moment, type Screen } from './cues'
 import { campfire, crickets, midiHz, pluck, rain, river, seamless } from './dsp'
-import { BANJO, Composer, GUITAR, type Mood } from './music'
+import { BASS, GUITAR, Player, TUNES, readBar, type Mood } from './music'
 import { mulberry } from './rand'
 import { DEFAULT_SOUND, loudness, readSettings } from './settings'
 import { gust } from './weather'
@@ -53,39 +53,52 @@ describe('cues', () => {
 })
 
 describe('music', () => {
-  // G major, plus the Claim Jumper's D sharp and C sharp neighbours (B7).
-  const KEY = new Set([7, 9, 11, 0, 2, 4, 6])
-  it.each(['camp', 'work', 'jumper', 'gold', 'dusk'] as Mood[])('%s stays in key, in the bar and in range', (mood) => {
-    const c = new Composer(mulberry(7))
-    let sounded = 0
-    for (let b = 0; b < 200; b++) {
-      for (const n of c.next(mood, b % 6)) {
-        sounded++
+  const MOODS: Mood[] = ['camp', 'work', 'jumper', 'gold', 'dusk']
+  const pc = (m: number) => ((m % 12) + 12) % 12
+
+  it('writes whole bars', () => {
+    for (const t of Object.values(TUNES)) {
+      expect(t.melody.length).toBe(t.chords.length)
+      for (const bar of t.melody) expect(bar.split(' ').reduce((n, w) => n + Number(w.split(':')[1]), 0), bar).toBe(8)
+    }
+  })
+
+  it('every melody sits on its chords: long notes are chord notes or a soft ninth, and nothing rubs a semitone', () => {
+    for (const [name, t] of Object.entries(TUNES)) {
+      t.chords.forEach((c, b) => {
+        const chord = new Set([...c.arp, ...c.pad, c.bass].map(pc))
+        for (const [, len, midi] of readBar(t.melody[b])) {
+          if (len >= 4) expect(chord.has(pc(midi)) || chord.has(pc(midi - 2)), `${name} bar ${b + 1}: ${midi}`).toBe(true)
+          if (len >= 3) for (const x of chord) expect([1, 11], `${name} bar ${b + 1}: ${midi} against ${x}`).not.toContain(pc(midi - x))
+        }
+      })
+    }
+  })
+
+  it.each(MOODS)('%s: the whole band only ever plays chord notes', (mood) => {
+    const p = new Player(mulberry(2))
+    for (let b = 0; b < 120; b++) {
+      for (const n of p.next(mood, b % 6)) {
         expect(n.at).toBeGreaterThanOrEqual(0)
-        expect(n.at).toBeLessThan(8.1)
-        expect(n.len).toBeGreaterThan(0)
+        expect(n.at + n.len).toBeLessThanOrEqual(9)
         expect(n.vel).toBeGreaterThan(0)
         expect(n.vel).toBeLessThanOrEqual(1)
-        expect(n.midi).toBeGreaterThanOrEqual(28)
-        expect(n.midi).toBeLessThanOrEqual(86)
-        if (n.inst !== 'stomp') expect(KEY.has(n.midi % 12) || (mood === 'jumper' && n.midi % 12 === 3), `${n.inst} ${n.midi}`).toBe(true)
+        if (['guitar', 'bass', 'strings', 'kalimba'].includes(n.inst)) expect([...p.chord.arp, ...p.chord.pad, p.chord.bass].map(pc), n.inst).toContain(pc(n.midi))
       }
     }
-    expect(sounded).toBeGreaterThan(300)
   })
 
-  it('leaves room: the title and the panning rest now and then', () => {
-    const c = new Composer(mulberry(3))
-    let quiet = 0
-    for (let b = 0; b < 400; b++) if (!c.next('work').some((n) => n.inst === 'guitar')) quiet++
-    expect(quiet).toBeGreaterThan(40)
-    expect(quiet).toBeLessThan(240)
+  it('plays the same notes every time: nothing is improvised', () => {
+    const notes = (seed: number) => {
+      const p = new Player(mulberry(seed))
+      return Array.from({ length: 60 }, () => p.next('camp').map((n) => [n.at, n.midi, n.inst]))
+    }
+    expect(notes(1)).toEqual(notes(99))
   })
 
-  it('never plays the same eight bars twice running', () => {
-    const c = new Composer(mulberry(11))
-    const cycle = () => JSON.stringify(Array.from({ length: 8 }, () => c.next('camp')))
-    expect(cycle()).not.toBe(cycle())
+  it('rests: some bars have only strings', () => {
+    const p = new Player(mulberry(1))
+    expect(Array.from({ length: 44 }, () => p.next('camp')).some((b) => b.every((n) => n.inst === 'strings'))).toBe(true)
   })
 })
 
@@ -105,13 +118,13 @@ describe('instruments', () => {
   }
   it.each([40, 43, 50, 55, 59, 62, 67, 71, 79, 83])('plucked note %i is in tune', (midi) => {
     const sr = 48000, hz = midiHz(midi)
-    const cents = 1200 * Math.log2(pitch(pluck(sr, hz, midi < 70 ? GUITAR : BANJO, mulberry(midi)), sr, hz) / hz)
+    const cents = 1200 * Math.log2(pitch(pluck(sr, hz, midi < 45 ? BASS : GUITAR, mulberry(midi)), sr, hz) / hz)
     expect(Math.abs(cents)).toBeLessThan(9)
   })
 
   it('plucks start from silence, peak at 1 and die away', () => {
     const x = pluck(48000, 196, GUITAR, mulberry(1))
-    expect(x[0]).toBe(0)
+    expect(Math.abs(x[0])).toBe(0)
     expect(x.reduce((m, v) => Math.max(m, Math.abs(v)), 0)).toBeCloseTo(1, 1)
     expect(Math.abs(x[x.length - 1])).toBeLessThan(0.01)
   })

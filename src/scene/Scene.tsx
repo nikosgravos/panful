@@ -104,6 +104,7 @@ export function Scene({ variant = 'title', outcome = 'gold', nugs = 'golden', la
   return (
     <div role="img" aria-label={sceneLabel(variant)} style={{ position: 'absolute', inset: 0, overflow: 'hidden', background: '#0d5460' }}>
       <canvas ref={canvasRef} style={{ display: 'block', width: '100%', height: '100%' }} />
+      <div className="crt" aria-hidden />
     </div>
   )
 }

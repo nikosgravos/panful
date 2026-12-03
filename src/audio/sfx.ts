@@ -1,10 +1,10 @@
-// Every sound effect, built on the spot from water, stone, wood, coin and string. Musical ones are in
-// G, the key of the music, so they always sit with whatever is playing.
+// Every sound effect, built on the spot. Each means one thing: clean rising chimes are good news, a
+// falling horn is a miss, a dry buzz is "not accepted", a rattle is danger, a fanfare is a win. Happy
+// ones are in G, the key of the music, and the music ducks under anything that matters.
 import type { Tier } from '../engine'
 import type { Cue } from './cues'
 import { midiHz } from './dsp'
 import type { Mixer } from './mixer'
-import { BANJO, GUITAR } from './music'
 import { between } from './rand'
 import { soundstage, type Thing } from './soundstage'
 
@@ -13,8 +13,6 @@ const SHAKE_S = 1.5
 const ROCK = 8
 /** When the verdict lands after a reveal: as the assay stamp comes down. */
 const VERDICT = 0.42
-
-const G4 = 67, A4 = 69, B4 = 71, D5 = 74, E5 = 76, G5 = 79
 
 export class Sfx {
   private readonly m: Mixer
@@ -101,20 +99,73 @@ export class Sfx {
     m.noise({ bus: 'sfx', when, hz: 2600, dur: 0.03, q: 0.8, attack: 0.001, gain: gain * 0.6, pan })
   }
 
-  /** A soft bell: the sound of gold being found. */
-  private bell(when: number, midi: number, gain: number, pan = 0) {
-    const { m } = this, hz = midiHz(midi)
-    m.tone({ bus: 'sfx', when, hz, dur: 1.5, attack: 0.003, gain: gain * 0.85, pan, echo: 0.3 })
-    m.tone({ bus: 'sfx', when, hz: hz * 2.005, dur: 0.9, attack: 0.002, gain: gain * 0.4, pan, echo: 0.3 })
-    m.tone({ bus: 'sfx', when, hz: hz * 4.02, dur: 0.35, attack: 0.001, gain: gain * 0.16, pan, echo: 0.2 })
+  /** A clean bell: only ever used for good news. */
+  private chime(when: number, midi: number, gain: number, pan = 0) {
+    this.m.chime(midi, { bus: 'sfx', when, gain, pan, echo: 0.22 })
   }
 
-  private banjo(when: number, midi: number, gain: number, pan = 0.1) {
-    this.m.string('banjo', BANJO, midi, { bus: 'sfx', when, gain, pan, echo: 0.2 })
+  /** A mellow horn: fanfares when it rises, trouble when it falls. `to` bends it to another note. */
+  private horn(when: number, midi: number, secs: number, gain: number, to = midi) {
+    this.brass(when, midi, to, secs, gain, 1500)
   }
 
-  private guitar(when: number, midi: number, gain: number, pan = -0.1) {
-    this.m.string('guitar', GUITAR, midi, { bus: 'sfx', when, gain, pan, echo: 0.18, lowpass: 3200 })
+  /** A slide trombone, wobbling as it sinks: something has gone comically wrong. */
+  private slide(when: number, midi: number, to: number, secs: number, gain: number) {
+    this.brass(when, midi, to, secs, gain, 1100, 5.5)
+  }
+
+  private brass(when: number, midi: number, to: number, secs: number, gain: number, bright: number, wobble = 0) {
+    const { ctx } = this.m, end = when + secs, level = gain * 0.62
+    const g = this.m.out({ bus: 'sfx', echo: 0.18 })
+    g.gain.setValueAtTime(0, when)
+    g.gain.linearRampToValueAtTime(level, when + 0.03)
+    g.gain.setValueAtTime(level * 0.85, Math.max(when + 0.04, end - secs * 0.35))
+    g.gain.linearRampToValueAtTime(0, end + 0.1)
+    const f = ctx.createBiquadFilter()
+    f.type = 'lowpass'
+    f.Q.value = 0.6
+    f.frequency.setValueAtTime(bright * 0.4, when)
+    f.frequency.linearRampToValueAtTime(bright, when + 0.06)
+    f.frequency.linearRampToValueAtTime(bright * 0.5, end + 0.1)
+    f.connect(g)
+    for (const cents of [-5, 5]) {
+      const o = ctx.createOscillator()
+      o.type = 'sawtooth'
+      o.detune.value = cents
+      o.frequency.setValueAtTime(midiHz(midi), when)
+      if (to !== midi) {
+        o.frequency.setValueAtTime(midiHz(midi), when + secs * 0.2)
+        o.frequency.exponentialRampToValueAtTime(midiHz(to), end)
+      }
+      if (wobble) {
+        const lfo = ctx.createOscillator(), depth = ctx.createGain()
+        lfo.frequency.value = wobble
+        depth.gain.setValueAtTime(0, when)
+        depth.gain.linearRampToValueAtTime(28, end)
+        lfo.connect(depth).connect(o.detune)
+        lfo.start(when)
+        lfo.stop(end + 0.12)
+      }
+      o.connect(f)
+      o.start(when)
+      o.stop(end + 0.12)
+    }
+  }
+
+  /** A dry buzz. */
+  private reed(when: number, hz: number, secs: number, gain: number) {
+    const { ctx } = this.m, g = this.m.out({ bus: 'sfx' }), f = ctx.createBiquadFilter(), o = ctx.createOscillator()
+    g.gain.setValueAtTime(0, when)
+    g.gain.linearRampToValueAtTime(gain, when + 0.004)
+    g.gain.setValueAtTime(gain, when + secs - 0.015)
+    g.gain.linearRampToValueAtTime(0, when + secs)
+    f.type = 'lowpass'
+    f.frequency.value = 1900
+    o.type = 'square'
+    o.frequency.value = hz
+    o.connect(f).connect(g)
+    o.start(when)
+    o.stop(when + secs + 0.02)
   }
 
   /** Boots on gravel. */
@@ -129,12 +180,11 @@ export class Sfx {
 
   // ---- getting around ------------------------------------------------------------------------
 
-  /** The pan dips into the river, and a hopeful strum. */
+  /** Off we go: the pan dips in, and three notes climb. */
   private start(t: number) {
-    this.tin(t, 0.16)
-    this.wash(t + 0.12, 1.1, 0.3)
-    this.plop(t + 0.18, 0, 1.3, 0.8)
-    ;[55, 59, 62, 67, 71].forEach((n, i) => this.guitar(t + 0.28 + i * 0.045, n, 0.2))
+    this.wash(t, 0.9, 0.22)
+    this.plop(t + 0.1, 0, 1.3, 0.6)
+    ;[67, 71, 74].forEach((n, i) => this.chime(t + 0.2 + i * 0.13, n, 0.13, -0.1 + i * 0.1))
   }
 
   private page(t: number) {
@@ -142,201 +192,197 @@ export class Sfx {
     this.m.noise({ bus: 'sfx', when: t + 0.13, hz: 3400, to: 1500, dur: 0.16, attack: 0.01, q: 0.8, gain: 0.34, pan: 0.15 })
   }
 
+  /** Home again: the three notes of `start`, going down. */
   private camp(t: number) {
-    this.steps(t, 3, 0.2, 0.14)
-    ;[67, 62, 55].forEach((n, i) => this.guitar(t + 0.15 + i * 0.16, n, 0.16))
+    this.steps(t, 3, 0.2, 0.12)
+    ;[74, 71, 67].forEach((n, i) => this.chime(t + 0.1 + i * 0.15, n, 0.08, 0.1 - i * 0.1))
   }
 
   // ---- panning -------------------------------------------------------------------------------
 
-  /** Gravel swirling in the pan, rocking in time with the drawing and settling with it. */
+  /** Gravel swirling in the pan, rocking in time with the drawing; it drops back as the verdict lands. */
   private shake(t: number) {
     const { m } = this, r = m.rnd
-    for (let i = 0; i < 90; i++) {
-      const x = r(), at = x * SHAKE_S, left = (1 - x) ** 2
+    for (let i = 0; i < 80; i++) {
+      const x = r(), at = x * SHAKE_S, left = (1 - x) ** 2 * (at < VERDICT - 0.08 ? 1 : 0.3)
       // Louder at the ends of each rock, where the stones hit the rim.
       const swing = Math.sin(at * ROCK)
       if (r() > left * 0.9 + 0.1) continue
-      this.pebble(t + at, (0.03 + 0.13 * Math.abs(swing)) * left * between(r, 0.4, 1), soundstage.pan + swing * 0.45)
+      this.pebble(t + at, (0.03 + 0.12 * Math.abs(swing)) * left * between(r, 0.4, 1), soundstage.pan + swing * 0.45)
     }
     for (let k = 0; k < 4; k++) {
       const at = (k * Math.PI) / ROCK, left = Math.max(0, 1 - at / SHAKE_S) ** 2
-      this.wash(t + at, 0.42, 0.2 * left + 0.02, soundstage.pan + (k % 2 ? -0.4 : 0.4))
+      this.wash(t + at, 0.42, (0.17 * left + 0.02) * (k ? 0.5 : 1), soundstage.pan + (k % 2 ? -0.4 : 0.4))
     }
-    // Stones tossed over the rim, into the river.
-    for (let i = 0; i < 4; i++) this.plop(t + 0.65 + r() * 0.75, soundstage.pan + (i % 2 ? 0.5 : -0.5) * between(r, 0.6, 1), between(r, 0.8, 1.3), 0.16)
+    for (let i = 0; i < 3; i++) this.plop(t + 0.8 + r() * 0.6, soundstage.pan + (i % 2 ? 0.5 : -0.5) * between(r, 0.6, 1), between(r, 0.8, 1.3), 0.12)
   }
 
-  /** Stayed in: a rising pair of bells, one step higher each filter, and the gold dropping in. */
+  /** Stayed in: "ding-DING", two clean notes rising, a step higher each filter (three at the fifth). */
   private pass(t: number, n: number, pay: number) {
-    const ladder = [[G4, B4], [A4, D5], [B4, D5], [D5, G5], [E5, G5]][Math.max(0, Math.min(4, n - 1))]
-    this.bell(t, ladder[0], 0.1)
-    this.bell(t + 0.11, ladder[1], 0.12, 0.12)
-    if (n === 5) this.bell(t + 0.22, 83, 0.1, -0.1)
-    const coins = Math.max(1, Math.round((1 + n) * pay))
-    for (let i = 0; i < coins; i++) this.coin(t + 0.2 + i * 0.07 + this.m.rnd() * 0.02, 0.035, between(this.m.rnd, -0.2, 0.3), 1760 * between(this.m.rnd, 0.95, 1.2))
+    const step = [[74, 79], [76, 81], [79, 83], [81, 86], [83, 86, 91]][Math.max(0, Math.min(4, n - 1))]
+    this.m.duck(t, 0.7, 0.55)
+    step.forEach((midi, i) => this.chime(t + i * 0.12, midi, i === step.length - 1 ? 0.2 : 0.15, -0.08 + i * 0.14))
+    // Full pay drops a coin per filter; a slow answer gets only one.
+    const coins = pay < 1 ? 1 : n
+    for (let i = 0; i < coins; i++) this.coin(t + 0.3 + i * 0.075, 0.02, between(this.m.rnd, -0.2, 0.3))
   }
 
-  /** Missed: the nugget slips over the rim. Low and rueful, never harsh. */
+  /** Missed: "dun-DUNN", a thud and two low horn notes falling. */
   private miss(t: number) {
-    this.tin(t, 0.22, 0, 0.62)
-    this.m.tone({ bus: 'sfx', when: t, hz: 110, to: 62, dur: 0.4, gain: 0.26 })
-    this.banjo(t + 0.06, 59, 0.24)
-    this.banjo(t + 0.24, 58, 0.22)
-    this.banjo(t + 0.44, 55, 0.26)
-    this.plop(t + 0.5, 0.45, 1.5, 0.45)
+    this.m.duck(t, 0.9, 0.5)
+    this.m.tone({ bus: 'sfx', when: t, hz: 120, to: 45, dur: 0.35, gain: 0.28 })
+    this.horn(t, 57, 0.16, 0.17)
+    this.horn(t + 0.2, 51, 0.5, 0.2, 49.6)
   }
 
-  /** Pulled back out of the water: a swell and three quick steps up. */
+  /** Rescued: hauled up out of the water, a slide up into a bright chord. */
   private rescue(t: number, pay: number) {
-    this.wash(t, 0.7, 0.28)
-    ;[62, 67, 71].forEach((n, i) => this.banjo(t + 0.14 + i * 0.09, n, 0.24))
-    this.bell(t + 0.42, D5, 0.1)
-    for (let i = 0; i < (pay < 1 ? 1 : 3); i++) this.coin(t + 0.5 + i * 0.08, 0.035, 0.1)
-    this.plop(t + 0.36, 0, 1, 0.4)
+    this.m.duck(t, 1, 0.55)
+    this.wash(t, 0.5, 0.26)
+    this.m.tone({ bus: 'sfx', when: t, hz: 190, to: 590, dur: 0.42, attack: 0.05, type: 'triangle', hold: true, gain: 0.12, echo: 0.1 })
+    ;[67, 71, 74, 79].forEach((n, i) => this.chime(t + 0.4 + i * 0.06, n, 0.14, -0.15 + i * 0.1))
+    if (pay === 1) this.coin(t + 0.75, 0.02)
   }
 
-  /** The rescue missed too: it sinks, with distant thunder. */
+  /** The pan is lost: four heavy steps down, and it sinks. */
   private bust(t: number) {
     const { m } = this
+    m.duck(t, 2.4, 0.35)
     this.plop(t, 0, 1.9, 0.8)
-    for (let i = 0; i < 6; i++) m.tone({ bus: 'sfx', when: t + 0.35 + i * 0.16, hz: 420 - i * 45, to: 640 - i * 60, dur: 0.07, gain: 0.06 * (1 - i * 0.12), pan: between(m.rnd, -0.15, 0.15) })
-    ;[64, 59, 55, 52].forEach((n, i) => this.guitar(t + 0.3 + i * 0.26, n, 0.24))
-    m.noise({ bus: 'sfx', when: t + 0.8, hz: 130, to: 60, filter: 'lowpass', dur: 2.4, attack: 0.3, q: 0.5, gain: 0.6, color: 'pink', pan: -0.4, echo: 0.3 })
+    ;[59, 57, 55].forEach((n, i) => this.horn(t + 0.12 + i * 0.24, n, 0.2, 0.15))
+    this.horn(t + 0.84, 51, 1.1, 0.19, 49.4)
+    m.tone({ bus: 'sfx', when: t + 0.84, hz: 90, to: 36, dur: 0.9, gain: 0.22 })
+    for (let i = 0; i < 6; i++) m.tone({ bus: 'sfx', when: t + 1 + i * 0.15, hz: 420 - i * 45, to: 640 - i * 60, dur: 0.07, gain: 0.05 * (1 - i * 0.12), pan: between(m.rnd, -0.15, 0.15) })
   }
 
+  /** Leaving with the gold: boots on gravel going away, and a last quiet chord. */
   private leave(t: number) {
-    this.steps(t, 5, 0.27, 0.16, true)
-    ;[67, 64, 59, 55].forEach((n, i) => this.guitar(t + 0.1 + i * 0.22, n, 0.18))
+    this.steps(t, 5, 0.27, 0.18, true)
+    ;[55, 62, 67].forEach((n, i) => this.m.felt(n, { bus: 'sfx', when: t + 0.5 + i * 0.05, gain: 0.08, echo: 0.25 }))
   }
 
   // ---- the Claim Jumper ----------------------------------------------------------------------
 
-  /** He walks in: spurs, a low string, a hawk far off. */
+  /** Danger: a rattlesnake, a low sting, and slow boots coming closer. */
   private jumper(t: number) {
     const { m } = this
-    for (let i = 0; i < 4; i++) {
-      const at = t + i * 0.46, pan = 0.7 - i * 0.2
-      m.tone({ bus: 'sfx', when: at, hz: 88, to: 48, dur: 0.16, gain: 0.26, pan, echo: 0.2 })
-      for (const [d, hz] of [[0.05, 3900], [0.1, 4650], [0.16, 4200]]) m.tone({ bus: 'sfx', when: at + d, hz, dur: 0.09, attack: 0.001, type: 'triangle', gain: 0.018, pan, echo: 0.25 })
+    m.duck(t, 2.6, 0.35)
+    for (let i = 0; i < 46; i++) {
+      const at = i * 0.024, swell = Math.sin((i / 46) * Math.PI)
+      m.noise({ bus: 'sfx', when: t + at, hz: 5600, dur: 0.02, q: 1.6, attack: 0.001, gain: 0.26 * swell, pan: 0.5 })
     }
-    this.guitar(t + 0.1, 40, 0.5)
-    this.guitar(t + 0.1, 47, 0.3)
-    this.banjo(t + 1.1, 64, 0.2)
-    this.banjo(t + 1.34, 63, 0.18)
-    m.tone({ bus: 'sfx', when: t + 1.7, hz: 2900, to: 1900, dur: 1.4, attack: 0.12, type: 'triangle', gain: 0.012, pan: -0.5, echo: 0.9 })
+    for (const [n, g] of [[40, 0.2], [46, 0.13], [52, 0.1]]) this.horn(t + 0.75, n, 1.3, g)
+    for (let i = 0; i < 3; i++) m.tone({ bus: 'sfx', when: t + 1.1 + i * 0.5, hz: 88, to: 46, dur: 0.18, gain: 0.2 + i * 0.07, pan: 0.5 - i * 0.22, echo: 0.2 })
   }
 
-  /** He grabbed the wrong claim: a held breath, then the strike of the day. */
+  /** He grabbed the wrong claim: a held breath, then a clean, open fanfare. */
   private dodged(t: number) {
-    const { m } = this
+    const { m } = this, hit = t + 0.62
+    m.duck(t, 2.8, 0.25)
     this.drum(t)
-    const hit = t + 0.62
-    ;[55, 59, 62, 67, 71, 74].forEach((n, i) => this.guitar(hit + i * 0.022, n, 0.19))
-    ;[67, 71, 74, 79].forEach((n, i) => this.bell(hit + i * 0.1, n, 0.095, -0.2 + i * 0.13))
-    ;[79, 78, 79, 83].forEach((n, i) => this.banjo(hit + 0.42 + i * 0.11, n, 0.2))
-    for (let i = 0; i < 12; i++) this.coin(hit + 0.15 + i * 0.07 + m.rnd() * 0.03, 0.035, between(m.rnd, -0.6, 0.6), 1760 * between(m.rnd, 0.9, 1.3))
+    // "Da-da-da-DAAA", in open thirds.
+    ;[[0, 0.11], [0.15, 0.11], [0.3, 0.11], [0.45, 0.95]].forEach(([d, len], i) => {
+      for (const n of i < 3 ? [62, 67, 71] : [67, 71, 74]) this.horn(hit + d, n, len, 0.085)
+    })
+    ;[79, 83, 86, 91].forEach((n, i) => this.chime(hit + 0.47 + i * 0.09, n, 0.13, -0.25 + i * 0.16))
+    for (let i = 0; i < 10; i++) this.coin(hit + 0.75 + i * 0.08, 0.02, between(m.rnd, -0.6, 0.6))
   }
 
-  /** He took yours: a twang, and half the gold sliding away. */
+  /** He took yours: a whip-crack, a sinking "wah-waaah", and the coins running out. */
   private jumped(t: number) {
-    const { m } = this
+    const { m } = this, hit = t + 0.62
+    m.duck(t, 2.6, 0.3)
     this.drum(t)
-    const hit = t + 0.62
-    m.noise({ bus: 'sfx', when: hit - 0.05, hz: 900, to: 3800, dur: 0.22, attack: 0.1, q: 0.8, gain: 0.16, pan: 0.2 })
-    this.banjo(hit + 0.06, 52, 0.34)
-    this.banjo(hit + 0.06, 58, 0.24)
-    m.tone({ bus: 'sfx', when: hit, hz: 130, to: 55, dur: 0.5, gain: 0.26 })
-    for (let i = 0; i < 9; i++) this.coin(hit + 0.25 + i * (0.06 + i * 0.008), 0.04 * (1 - i / 11), -0.1 + i * 0.1, 1900 * 0.95 ** i)
-    ;[64, 63, 59, 52].forEach((n, i) => this.guitar(hit + 0.5 + i * 0.28, n, 0.24))
+    m.noise({ bus: 'sfx', when: hit - 0.06, hz: 900, to: 5200, dur: 0.08, attack: 0.04, q: 0.8, gain: 0.3, pan: 0.2 })
+    m.noise({ bus: 'sfx', when: hit, hz: 3400, dur: 0.05, q: 0.6, attack: 0.001, gain: 0.5, pan: 0.2, echo: 0.3 })
+    this.slide(hit + 0.12, 59, 58, 0.34, 0.15)
+    this.slide(hit + 0.52, 57, 52, 0.95, 0.17)
+    for (let i = 0; i < 9; i++) this.coin(hit + 0.2 + i * (0.07 + i * 0.01), 0.026 * (1 - i / 12), -0.1 + i * 0.1, 2000 * 0.93 ** i)
   }
 
   /** A soft roll before the claim is settled. */
   private drum(t: number) {
     const { m } = this
-    for (let i = 0; i < 9; i++) {
-      const at = t + 0.56 * (1 - (1 - i / 9) ** 0.8)
-      m.tone({ bus: 'sfx', when: at, hz: 125, to: 88, dur: 0.1, gain: 0.07 + i * 0.012, pan: i % 2 ? 0.08 : -0.08 })
-      m.noise({ bus: 'sfx', when: at, hz: 420, dur: 0.05, q: 0.7, gain: 0.03 + i * 0.006 })
+    for (let i = 0; i < 11; i++) {
+      const at = t + i * 0.052
+      m.tone({ bus: 'sfx', when: at, hz: 150, to: 105, dur: 0.08, gain: 0.05 + i * 0.013, pan: i % 2 ? 0.08 : -0.08 })
+      m.noise({ bus: 'sfx', when: at, hz: 900, dur: 0.04, q: 0.6, gain: 0.05 + i * 0.012 })
     }
   }
 
+  /** Walked away: steady boots, gold safe in the bag, a settled chord. */
   private walk(t: number) {
     this.steps(t, 6, 0.3, 0.18, true)
-    ;[55, 59, 62, 67].forEach((n, i) => this.guitar(t + 0.25 + i * 0.18, n, 0.2))
-    this.coin(t + 0.5, 0.03)
-    this.coin(t + 1.1, 0.022, 0.3)
+    for (let i = 0; i < 3; i++) this.coin(t + 0.3 + i * 0.6, 0.014, 0.15 + i * 0.2, 1500)
+    ;[55, 59, 62, 67].forEach((n, i) => this.m.felt(n, { bus: 'sfx', when: t + 0.7 + i * 0.05, gain: 0.08, echo: 0.25 }))
   }
 
   // ---- the result ----------------------------------------------------------------------------
 
-  /** How the pan ranked: from a rueful shrug to a canyon full of bells. */
+  /** How the pan ranked. One idea, told bigger each time: the better the pan, the more notes climb. */
   private tier(t: number, tier: Tier) {
-    const { m } = this, r = m.rnd
-    this.wash(t, 0.8, 0.2)
-    const s = t + 0.3
-    const strum = (at: number, notes: number[], g: number) => notes.forEach((n, i) => this.guitar(at + i * 0.025, n, g * 0.72))
-    const coins = (at: number, n: number, over: number, g = 0.03) => {
-      for (let i = 0; i < n; i++) this.coin(at + r() * over, g * between(r, 0.5, 1), between(r, -0.8, 0.8), 1760 * between(r, 0.85, 1.4))
-    }
+    const { m } = this, r = m.rnd, s = t + 0.25
+    const climb = (notes: number[], every: number, g: number) => notes.forEach((n, i) => this.chime(s + i * every, n, g, -0.25 + (i / notes.length) * 0.5))
+    const chord = (at: number, notes: number[], len: number, g: number) => { for (const n of notes) this.horn(at, n, len, g) }
+    const coins = (at: number, n: number, over: number) => { for (let i = 0; i < n; i++) this.coin(at + r() * over, 0.018 * between(r, 0.5, 1), between(r, -0.8, 0.8), 2093 * [1, 1.122, 1.26, 1.498][Math.floor(r() * 4)]) }
+    /** A run up the strings of a harp. */
+    const harp = (at: number, notes: number[]) => notes.forEach((n, i) => this.m.kalimba(n, { bus: 'sfx', when: at + i * 0.045, gain: 0.11, pan: -0.6 + (i / notes.length) * 1.2, echo: 0.3 }))
     switch (tier) {
       case 'fool':
-        this.banjo(s, 59, 0.26)
-        this.banjo(s + 0.26, 58, 0.24)
-        this.banjo(s + 0.52, 57, 0.24)
-        this.banjo(s + 0.82, 52, 0.3)
-        this.tin(s + 1.25, 0.12, 0.2, 0.7)
+        // The sad trombone.
+        m.duck(t, 2.8, 0.35)
+        this.slide(s, 59, 58.6, 0.3, 0.15)
+        this.slide(s + 0.38, 58, 57.6, 0.3, 0.15)
+        this.slide(s + 0.76, 57, 56.6, 0.3, 0.15)
+        this.slide(s + 1.14, 56, 53, 1.2, 0.17)
         return
       case 'copper':
-        ;[55, 59, 62].forEach((n, i) => this.guitar(s + i * 0.16, n, 0.24))
-        this.coin(s + 0.55, 0.035, 0, 1500)
-        return
+        m.duck(t, 1.2, 0.55)
+        return climb([67, 71], 0.16, 0.14)
       case 'bronze':
-        strum(s, [55, 59, 62, 67], 0.22)
-        this.bell(s + 0.3, G4, 0.09)
-        this.bell(s + 0.46, B4, 0.09)
-        coins(s + 0.6, 3, 0.4)
-        return
+        m.duck(t, 1.4, 0.5)
+        climb([67, 71, 74], 0.14, 0.14)
+        return coins(s + 0.5, 2, 0.3)
       case 'silver':
-        strum(s, [55, 59, 62, 67], 0.24)
-        ;[67, 71, 74].forEach((n, i) => this.bell(s + 0.28 + i * 0.14, n, 0.1, -0.15 + i * 0.15))
-        coins(s + 0.6, 6, 0.8)
-        return
+        m.duck(t, 1.8, 0.45)
+        climb([67, 71, 74, 79], 0.13, 0.15)
+        chord(s + 0.39, [55, 62, 67], 0.7, 0.055)
+        return coins(s + 0.6, 5, 0.7)
       case 'golden':
-        strum(s, [48, 55, 60, 64, 67], 0.22)
-        strum(s + 0.5, [50, 57, 62, 66, 69], 0.22)
-        strum(s + 1, [43, 50, 55, 59, 62, 67], 0.26)
-        ;[67, 71, 74, 79].forEach((n, i) => this.bell(s + 1.02 + i * 0.12, n, 0.11, -0.3 + i * 0.2))
-        coins(s + 0.9, 26, 4)
-        return
+        m.duck(t, 3, 0.35)
+        chord(s, [60, 64, 67], 0.3, 0.07)
+        chord(s + 0.36, [62, 66, 69], 0.3, 0.07)
+        chord(s + 0.72, [62, 67, 71], 1.3, 0.085)
+        ;[79, 83, 86, 91].forEach((n, i) => this.chime(s + 0.74 + i * 0.1, n, 0.15, -0.25 + i * 0.16))
+        return coins(s + 1.1, 20, 3.6)
       case 'platinum':
-        strum(s, [48, 55, 60, 64, 67], 0.22)
-        strum(s + 0.45, [50, 57, 62, 66, 69], 0.24)
-        strum(s + 0.9, [43, 50, 55, 59, 62, 67, 71], 0.26)
-        ;[67, 71, 74, 79, 83].forEach((n, i) => this.bell(s + 0.92 + i * 0.11, n, 0.11, -0.4 + i * 0.2))
-        ;[79, 83, 86, 83].forEach((n, i) => this.banjo(s + 1.55 + i * 0.11, n, 0.16))
-        coins(s + 0.9, 32, 4.5)
-        return
+        m.duck(t, 3.4, 0.3)
+        harp(s, [67, 69, 71, 74, 76, 79, 81, 83])
+        chord(s + 0.36, [60, 64, 67], 0.3, 0.075)
+        chord(s + 0.72, [62, 66, 69], 0.3, 0.075)
+        chord(s + 1.08, [62, 67, 71, 74], 1.5, 0.08)
+        ;[79, 83, 86, 91].forEach((n, i) => this.chime(s + 1.1 + i * 0.1, n, 0.16, -0.3 + i * 0.2))
+        return coins(s + 1.4, 24, 4)
       case 'diamond':
-        // A perfect pan: the whole canyon rings.
-        strum(s, [48, 55, 60, 64, 67], 0.24)
-        strum(s + 0.42, [50, 57, 62, 66, 69], 0.24)
-        strum(s + 0.84, [40, 47, 55, 59, 64, 67], 0.24)
-        strum(s + 1.26, [48, 55, 60, 64, 72], 0.24)
-        strum(s + 1.68, [43, 50, 55, 59, 62, 67, 71, 74], 0.28)
-        ;[67, 71, 74, 79, 83, 86, 91].forEach((n, i) => this.bell(s + 1.7 + i * 0.1, n, 0.1, -0.6 + i * 0.2))
-        ;[79, 83, 86, 91, 86, 83].forEach((n, i) => this.banjo(s + 2.5 + i * 0.1, n, 0.15))
+        m.duck(t, 4.4, 0.22)
+        harp(s, [55, 59, 62, 67, 69, 71, 74, 76, 79, 81, 83, 86])
+        chord(s + 0.55, [60, 64, 67], 0.34, 0.075)
+        chord(s + 0.95, [62, 66, 69], 0.34, 0.075)
+        chord(s + 1.35, [64, 67, 71], 0.34, 0.075)
+        chord(s + 1.75, [62, 67, 71, 74, 79], 2.2, 0.08)
+        harp(s + 1.8, [79, 81, 83, 86, 88, 91, 93, 95])
+        ;[79, 83, 86, 91, 95].forEach((n, i) => this.chime(s + 1.78 + i * 0.1, n, 0.16, -0.4 + i * 0.2))
         // Glittering gems, falling as drawn.
-        for (let i = 0; i < 34; i++) m.tone({ bus: 'sfx', when: s + 1.6 + r() * 5, hz: midiHz([91, 95, 98, 103, 86][Math.floor(r() * 5)]), dur: 0.5, attack: 0.001, gain: 0.014, pan: between(r, -0.9, 0.9), echo: 0.5 })
-        coins(s + 1.6, 10, 2)
+        for (let i = 0; i < 26; i++) this.m.kalimba([91, 95, 98, 86][Math.floor(r() * 4)], { bus: 'sfx', when: s + 2.6 + r() * 4, gain: 0.03, pan: between(r, -0.9, 0.9), echo: 0.5 })
         return
     }
   }
 
   // ---- controls ------------------------------------------------------------------------------
 
+  /** A button: one neat wooden click. */
   private tap(t: number) {
-    this.wood(t, between(this.m.rnd, 350, 390), 0.22)
+    this.wood(t, 560, 0.16)
   }
 
   /** Typing: a grain of gravel per letter (a softer brush when erasing). */
@@ -344,34 +390,37 @@ export class Sfx {
     if (t - this.lastType < 0.03) return
     this.lastType = t
     const r = this.m.rnd
-    if (down) this.m.noise({ bus: 'sfx', when: t, hz: between(r, 1900, 3000), dur: 0.05, q: 1.2, attack: 0.001, gain: between(r, 0.2, 0.28), pan: between(r, -0.15, 0.15) })
+    if (down) this.m.noise({ bus: 'sfx', when: t, hz: between(r, 1900, 2600), dur: 0.045, q: 1.2, attack: 0.001, gain: between(r, 0.18, 0.24), pan: between(r, -0.1, 0.1) })
     else this.m.noise({ bus: 'sfx', when: t, hz: 1500, to: 800, dur: 0.08, q: 0.9, gain: 0.16 })
   }
 
-  /** Not an answer, or it doesn't fit: two dull knocks. */
+  /** Not accepted: a short, sharp "nuh-uh", two clipped buzzes a rub apart. */
   private wrong(t: number) {
-    this.wood(t, 190, 0.34, -0.05)
-    this.wood(t + 0.12, 160, 0.36, 0.05)
-  }
-
-  /** A free swap before the Claim Jumper. */
-  private swap(t: number) {
-    this.plop(t, 0, 1, 0.7)
-    this.bell(t + 0.12, D5, 0.05)
-  }
-
-  /** The pay clock ran down to half: one coin slips away, quietly. */
-  private late(t: number) {
-    this.coin(t, 0.026, 0.2, 1480)
-    this.plop(t + 0.16, 0.3, 1.2, 0.18)
-  }
-
-  /** The telegraph office: your claim goes out on the wire. */
-  private share(t: number) {
-    for (const [d, len] of [[0, 0.05], [0.09, 0.05], [0.18, 0.13], [0.36, 0.05]]) {
-      this.m.tone({ bus: 'sfx', when: t + d, hz: 1180, dur: len, type: 'square', hold: true, gain: 0.03, echo: 0.1 })
-      this.wood(t + d, 900, 0.1)
+    for (const [d, len] of [[0, 0.085], [0.13, 0.15]]) {
+      for (const hz of [207, 220]) this.reed(t + d, hz, len, 0.1)
+      this.m.noise({ bus: 'sfx', when: t + d, hz: 2600, dur: 0.025, q: 0.8, attack: 0.001, gain: 0.2 })
     }
+  }
+
+  /** A free swap before the Claim Jumper: one out, one in. */
+  private swap(t: number) {
+    this.chime(t, 79, 0.09, 0.15)
+    this.chime(t + 0.11, 74, 0.09, -0.15)
+    this.plop(t + 0.14, 0, 1, 0.5)
+  }
+
+  /** The pay clock ran down to half: "tick-tock", and a note steps down. */
+  private late(t: number) {
+    this.wood(t, 1150, 0.09)
+    this.wood(t + 0.22, 860, 0.09)
+    this.chime(t + 0.46, 67, 0.06)
+    this.chime(t + 0.6, 64, 0.06)
+  }
+
+  /** Off it goes: a swish away, and a bright "sent". */
+  private share(t: number) {
+    this.m.noise({ bus: 'sfx', when: t, hz: 700, to: 4200, dur: 0.34, attack: 0.14, q: 0.8, gain: 0.3, pan: 0.2 })
+    this.chime(t + 0.26, 86, 0.12, 0.25)
   }
 
   // ---- the scenery ---------------------------------------------------------------------------
