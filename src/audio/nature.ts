@@ -4,7 +4,7 @@
 import { campfire, crickets, rain, river } from './dsp'
 import type { Mixer } from './mixer'
 import { between, pick } from './rand'
-import { soundstage } from './soundstage'
+import { soundstage, type Event } from './soundstage'
 import { gust } from './weather'
 
 export type Place = 'mine' | 'river'
@@ -34,6 +34,7 @@ export class Nature {
     this.nextBird = m.now + 2.5
     this.nextFish = m.now + between(m.rnd, 9, 16)
     this.nextMine = m.now + 5
+    soundstage.happen = (event, pan) => this.event(event, pan)
   }
 
   /** Renders the beds a piece at a time, so starting the sound never stalls a frame. */
@@ -124,6 +125,49 @@ export class Nature {
     if (t >= this.nextMine) {
       if (this.around.place === 'mine') this.mine()
       this.nextMine = t + between(m.rnd, 3.5, 8)
+    }
+  }
+
+  /** Something small happened in the scene. */
+  private event(kind: Event, pan: number) {
+    const { m } = this, r = m.rnd, when = m.now + 0.05
+    if (!this.ready || m.ctx.state !== 'running') return
+    switch (kind) {
+      case 'train':
+        // A whistle, miles off: three notes breathing together, twice.
+        for (const [d, len] of [[1.5, 1.1], [2.9, 2.2]]) for (const hz of [370, 440, 554]) m.tone({ bus: 'nature', when: when + d, hz: hz * 0.985, to: hz, dur: len, attack: 0.18, hold: true, type: 'triangle', gain: 0.012, pan: pan * 0.6, echo: 0.9 })
+        for (let i = 0; i < 26; i++) m.noise({ bus: 'nature', when: when + 4.5 + i * 0.42, hz: 420, dur: 0.16, q: 0.8, gain: 0.022 * Math.sin((i / 26) * Math.PI), pan: pan * (0.6 - i * 0.04), echo: 0.4 })
+        return
+      case 'ducks':
+        for (let i = 0; i < 5; i++) { const at = when + 2 + i * 0.28 + (i > 2 ? 2.2 : 0); m.tone({ bus: 'nature', when: at, hz: 520, to: 360, dur: 0.16, attack: 0.02, type: 'sawtooth', gain: 0.011, pan, echo: 0.25 }) }
+        return
+      case 'hawk':
+        return this.bird('hawk', pan)
+      case 'bats':
+        for (let i = 0; i < 12; i++) m.tone({ bus: 'nature', when: when + i * 0.13 + r() * 0.06, hz: between(r, 5200, 6800), to: between(r, 4200, 5600), dur: 0.04, gain: 0.012, pan, echo: 0.5 })
+        for (let i = 0; i < 14; i++) m.noise({ bus: 'nature', when: when + i * 0.09, hz: 800, to: 1300, dur: 0.05, attack: 0.015, q: 0.8, gain: 0.03, pan, echo: 0.3 })
+        return
+      case 'tumbleweed':
+        for (let i = 0; i < 16; i++) m.noise({ bus: 'nature', when: when + i * 0.33 + r() * 0.1, hz: between(r, 1400, 2600), dur: 0.12, attack: 0.03, q: 0.8, gain: 0.03 * (1 - i / 20), pan: pan + i * 0.1 })
+        return
+      case 'lizard':
+        for (const d of [0, 1.5, 3.1]) for (let i = 0; i < 9; i++) m.noise({ bus: 'nature', when: when + d + i * 0.07, hz: 3200, dur: 0.03, q: 1.2, gain: 0.022, pan })
+        return
+      case 'dog':
+        for (const d of [0.7, 1, 2.9]) m.tone({ bus: 'nature', when: when + d, hz: 1900, to: 1350, dur: 0.09, attack: 0.006, type: 'triangle', gain: 0.03, pan, echo: 0.3 })
+        return
+      case 'dragonfly':
+        m.tone({ bus: 'nature', when, hz: 92, to: 118, dur: 3.5, attack: 0.8, type: 'sawtooth', gain: 0.004, pan })
+        return
+      case 'star':
+        for (const [i, n] of [91, 95, 98].entries()) m.kalimba(n, { bus: 'nature', when: when + i * 0.12, gain: 0.025, pan, echo: 0.7 })
+        return
+      case 'miner':
+        for (let i = 0; i < 4; i++) { m.tone({ bus: 'nature', when: when + 1.12 + i * 1.1, hz: 2350, dur: 0.24, type: 'triangle', gain: 0.012, pan, echo: 1 }); m.tone({ bus: 'nature', when: when + 1.12 + i * 1.1, hz: 3870, dur: 0.15, gain: 0.008, pan, echo: 1 }) }
+        return
+      case 'log':
+      case 'butterfly':
+        return
     }
   }
 

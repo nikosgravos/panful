@@ -1,5 +1,6 @@
 import { useDeferredValue, useMemo, useState, useSyncExternalStore } from 'react'
-import type { PuzzleContext } from '../engine'
+import { todaysPuzzle } from '../content'
+import type { Puzzle, PuzzleContext } from '../engine'
 import { readTyped } from './typed'
 
 // Small external-store hooks, so components never read the clock or window during render.
@@ -58,6 +59,11 @@ function subscribeClock(onTick: () => void) {
 /** Current time in ms, updated once a second while any component is listening. */
 export function useNow(): number {
   return useSyncExternalStore(subscribeClock, () => now, () => now)
+}
+
+/** Today's puzzle. Re-renders only when the day turns, not every second. */
+export function useToday(): Puzzle {
+  return useSyncExternalStore(subscribeClock, () => todaysPuzzle(now), () => todaysPuzzle(now))
 }
 
 /**

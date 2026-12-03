@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { sound } from '../audio/sound'
 import { soundstage } from '../audio/soundstage'
 import { useReducedMotion } from '../ui/hooks'
@@ -10,6 +10,8 @@ const FPS = 60
 const FPS_REDUCED = 20
 /** Render at the device's pixel density, capped at this many pixels on very large screens. */
 const MAX_PIXELS = 2_600_000
+/** On a device that can't keep up, the picture is drawn at this many pixels instead, then half as often. */
+const LEAN_PIXELS = 1_300_000
 
 /** The bare scene, not a panel or control over it: the canvas, or the empty layout boxes above it. */
 const BACKDROP = /\b(layout|layout-ui|layout-gap|layout-col|layout-scene|nugget)\b/
@@ -32,6 +34,8 @@ export function Scene({ variant = 'title', outcome = 'gold', nugs = 'golden', la
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const rendererRef = useRef<SceneRenderer | null>(null)
   const reducedMotion = useReducedMotion()
+  // 0 full quality, 1 fewer pixels, 2 also 30 frames a second. Only ever steps down.
+  const [lean, setLean] = useState(0)
 
   // Match the canvas buffer to its on-screen size at the device's pixel density.
   useEffect(() => {
@@ -39,15 +43,17 @@ export function Scene({ variant = 'title', outcome = 'gold', nugs = 'golden', la
     if (!cv) return
     const fit = () => {
       const { width, height } = cv.getBoundingClientRect()
-      const dpr = Math.min(window.devicePixelRatio || 1, Math.sqrt(MAX_PIXELS / Math.max(1, width * height)))
-      cv.width = Math.max(4, Math.round(width * dpr))
-      cv.height = Math.max(4, Math.round(height * dpr))
+      const dpr = Math.min(window.devicePixelRatio || 1, Math.sqrt((lean ? LEAN_PIXELS : MAX_PIXELS) / Math.max(1, width * height)))
+      const w = Math.max(4, Math.round(width * dpr)), h = Math.max(4, Math.round(height * dpr))
+      // Setting a size clears the canvas, even to the same size.
+      if (cv.width !== w) cv.width = w
+      if (cv.height !== h) cv.height = h
     }
     fit()
     const ro = new ResizeObserver(fit)
     ro.observe(cv)
     return () => ro.disconnect()
-  }, [])
+  }, [lean])
 
   useEffect(() => {
     const cv = canvasRef.current
@@ -55,13 +61,25 @@ export function Scene({ variant = 'title', outcome = 'gold', nugs = 'golden', la
     // One renderer per mounted canvas, so the clock and cached background survive prop changes.
     rendererRef.current ??= createSceneRenderer()
     const renderer = rendererRef.current
-    const interval = 1000 / (reducedMotion ? FPS_REDUCED : FPS)
+    const interval = 1000 / (reducedMotion ? FPS_REDUCED : lean > 1 ? FPS / 2 : FPS)
     let raf = 0
     let last = -Infinity
+    // How long frames really take, measured over a couple of seconds at a time.
+    let frames = 0, late = 0
     const frame = (now: number) => {
       raf = requestAnimationFrame(frame)
       if (now - last < interval - 2) return
+      const gap = now - last
       last = now
+      // (A long gap is a hidden tab or a loading hitch, not a slow picture.)
+      if (!reducedMotion && lean < 2 && gap < 120) {
+        frames++
+        if (gap > interval * 1.6) late++
+        if (frames >= 150) {
+          if (late > 75) setLean(lean + 1)
+          frames = late = 0
+        }
+      }
       try {
         renderer.draw(cv, { variant, outcome, nugs, reducedMotion, stage, shakeKey, ...(layout && { shift: layout.shift * (cv.width / Math.max(1, cv.clientWidth)), reserve: layout.reserve * (cv.width / Math.max(1, cv.clientWidth)) }) })
       } catch (e) {
@@ -70,7 +88,7 @@ export function Scene({ variant = 'title', outcome = 'gold', nugs = 'golden', la
     }
     raf = requestAnimationFrame(frame)
     return () => cancelAnimationFrame(raf)
-  }, [variant, outcome, nugs, reducedMotion, layout, stage, shakeKey])
+  }, [variant, outcome, nugs, reducedMotion, layout, stage, shakeKey, lean])
 
   // Tapping the scene: the river splashes, the fire flares, birds scatter. Purely decorative, so it
   // never takes a press from the controls, which sit above the scene.

@@ -1,3 +1,10 @@
+/* Fonts, served by the game itself (see public/fonts/LICENSES.txt). */
+@font-face { font-family: 'Oswald'; font-weight: 500 600; font-display: swap; src: url(/fonts/oswald.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD }
+@font-face { font-family: 'Oswald'; font-weight: 500 600; font-display: swap; src: url(/fonts/oswald-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF }
+@font-face { font-family: 'Rye'; font-weight: 400; font-display: swap; src: url(/fonts/rye.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD }
+@font-face { font-family: 'Rye'; font-weight: 400; font-display: swap; src: url(/fonts/rye-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF }
+@font-face { font-family: 'Special Elite'; font-weight: 400; font-display: swap; src: url(/fonts/special-elite.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD }
+@font-face { font-family: 'Special Elite'; font-weight: 400; font-display: swap; src: url(/fonts/special-elite-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF }
 /* Global styles. Component styles are inline (see src/ui/pixel.ts). */
 :root { color-scheme: dark; background: #1a0f0b; -webkit-text-size-adjust: 100%; text-size-adjust: 100% }
 html, body, #root { height: 100% }
@@ -314,7 +321,14 @@ input:focus-visible { outline-offset: 0 }
   inset: 0;
   pointer-events: none;
   opacity: 0.45;
+  will-change: transform;
   background:
     radial-gradient(at 50% 40%, transparent 60%, rgba(2, 4, 10, 0.6) 100%),
     repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.18) 0 1px, transparent 1px 3px);
+}
+/* The result on phones: your score on top, then the pan and Nugs in plain view, then the rest. The
+   panels let the canyon show through a little. */
+@media not all and (min-width: 1000px) and (min-height: 560px) {
+  .layout-ui[data-screen='result'] { --walnut: #2a1a14c4; --parchment: #f3dfb4d4; --ink: #1a0f0b80 }
+  .result-gap { flex: 0 0 auto; height: clamp(150px, calc(100dvh - 520px), 380px) }
 }

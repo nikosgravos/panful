@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { loadScores, mockScoreSource, setScoreSource, MOCK_SCORES } from '../content'
+import { distributionOf, simulateScores } from '../engine'
+import { loadScores, mockScoreSource, setScoreSource } from '../content'
 import { commitAnswer, giveUp, revealNext, salvage, stakeClaim, startGame, walkAway, type GameState } from '../engine'
 import { ZOO_PUZZLE, zooContext } from '../engine/testFixture'
 import { standingText, verdictLine } from './verdict'
@@ -34,17 +35,17 @@ describe('the result line says how your pan went', () => {
 
 describe('where you stand among the panners', () => {
   it('comes from a swappable source, mock values by default', async () => {
-    expect(await loadScores(ZOO_PUZZLE)).toMatchObject({ ...MOCK_SCORES.medium, source: 'mock' })
-    setScoreSource(() => ({ mean: 900, sd: 300, players: 12, source: 'live' }))
+    expect(await loadScores(ZOO_PUZZLE)).toMatchObject({ players: 4000, source: 'mock' })
+    setScoreSource(() => distributionOf([600, 900, 1200]))
     expect(await loadScores(ZOO_PUZZLE)).toMatchObject({ mean: 900, source: 'live' })
     setScoreSource(mockScoreSource)
   })
 
   it('reads as a share beaten, never 100%, and a perfect pan as the top score', () => {
-    const d = { mean: 1150, sd: 580, players: 1000, source: 'mock' as const }
+    const d = distributionOf(simulateScores('medium', 1), 'mock')
     expect(standingText(d, 2500)).toBe('Top score')
     expect(standingText(d, 2499)).toBe('Beat 99% of panners')
     expect(standingText(d, 0)).toBe('Beat 0% of panners')
-    expect(standingText(d, 1800)).toMatch(/^Beat (8\d|9\d)% of panners$/)
+    expect(standingText(d, 1800)).toMatch(/^Beat [678][0-9]% of panners$/)
   })
 })

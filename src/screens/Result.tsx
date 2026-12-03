@@ -105,14 +105,31 @@ export function Result({ ctx, game, isToday, onBack }: ResultProps) {
           </div>
           <p style={{ margin: 0, fontFamily: FONT.elite, fontSize: 14, lineHeight: 1.35, color: '#e8d3a8' }}>{line}</p>
           <ScoreCurve dist={scores} gold={game.gold} />
-          {puzzle.vein && (
-            <div style={{ padding: '7px 10px', background: '#1a0f0b', boxShadow: 'inset 0 0 0 2px #7a4c22' }}>
-              <span style={label('#ffd34d', 10)}>The vein</span>
-              <p style={{ margin: '2px 0 0', fontFamily: FONT.elite, fontSize: 16, lineHeight: 1.25, color: '#fbe8c0' }}>{puzzle.vein}</p>
-              {famousGold.length > 0 && <p style={{ margin: '3px 0 0', fontFamily: FONT.elite, fontSize: 13, color: '#a8916c' }}>Gold: {famousGold.join(', ')}…</p>}
-            </div>
-          )}
-          <ul aria-label="Gold breakdown" style={{ listStyle: 'none', margin: 0, padding: '8px 0 0', borderTop: '2px dashed #5e3a1a', display: 'flex', flexDirection: 'column', gap: 3 }}>
+        </section>
+      </div>
+
+      {/* On phones the pan and Nugs show through here; the details follow below the fold. */}
+      <div className="layout-gap result-gap" />
+
+      <div className="layout-col layout-bottom">
+        {puzzle.vein && (
+          <section aria-label="The vein" style={{ ...walnut('#7a4c22'), padding: '9px 14px 10px' }}>
+            <span style={label('#ffd34d', 10)}>The vein</span>
+            <p style={{ margin: '2px 0 0', fontFamily: FONT.elite, fontSize: 17, lineHeight: 1.25, color: '#fbe8c0' }}>{puzzle.vein}</p>
+            {famousGold.length > 0 && <p style={{ margin: '3px 0 0', fontFamily: FONT.elite, fontSize: 13, color: '#c9b48c' }}>Gold: {famousGold.join(', ')}…</p>}
+          </section>
+        )}
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: 12 }}>
+          <button type="button" onClick={share} aria-live="polite" style={{ ...goldButton, height: 48 }}>
+            {copied ?? 'Share'}
+          </button>
+          <button type="button" onClick={onBack} style={{ ...darkButton, height: 48 }}>
+            Back to camp
+          </button>
+        </div>
+        <p style={{ ...label('#bff5ea', 11), margin: 0, alignSelf: 'center', padding: '3px 8px', background: '#0a2a2fcc' }}>{isToday ? `Next pan in ${untilMidnight(now)}` : `Pan #${puzzle.number} · ${formatPanDate(dateMs(puzzle.date!))}`}</p>
+        <section aria-label="Gold breakdown" style={{ ...walnut('#7a4c22'), padding: '10px 14px' }}>
+          <ul style={{ listStyle: 'none', margin: 0, padding: 0, display: 'flex', flexDirection: 'column', gap: 3 }}>
             {rows.map((r) => (
               <li key={r.what} style={{ display: 'flex', justifyContent: 'space-between', gap: 10, ...label(r.muted ? '#8a7458' : '#e8d3a8', 12), letterSpacing: 1 }}>
                 <span>{r.what}</span>
@@ -121,11 +138,6 @@ export function Result({ ctx, game, isToday, onBack }: ResultProps) {
             ))}
           </ul>
         </section>
-      </div>
-
-      <div className="layout-gap" />
-
-      <div className="layout-col layout-bottom">
         <section aria-label="Claim ticket" style={{ ...parchment, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 4, padding: '10px 14px' }}>
           <span style={label('#7a4c22', 11)}>Claim ticket · PANFUL #{puzzle.number}</span>
           <p aria-label={`${formatGold(game.gold)} gold, ${TIER_NAME[tier]}`} style={{ margin: 0, fontSize: 24, letterSpacing: 2, lineHeight: 1.2, textAlign: 'center' }}>
@@ -136,15 +148,6 @@ export function Result({ ctx, game, isToday, onBack }: ResultProps) {
             {formatGold(game.gold)} gold{isToday && streak > 0 ? ` · 🔥 ${streak}-day streak` : ''}
           </span>
         </section>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: 12 }}>
-          <button type="button" onClick={share} aria-live="polite" style={{ ...goldButton, height: 48 }}>
-            {copied ?? 'Share'}
-          </button>
-          <button type="button" onClick={onBack} style={{ ...darkButton, height: 48 }}>
-            Back to camp
-          </button>
-        </div>
-        <p style={{ ...label('#bff5ea', 11), margin: 0, alignSelf: 'center', padding: '3px 8px', background: '#0a2a2fcc' }}>{isToday ? `Next pan in ${untilMidnight(now)}` : `Pan #${puzzle.number} · ${formatPanDate(dateMs(puzzle.date!))}`}</p>
         {/* The whole pan, step by step: below the fold on phones (scroll down to it), beside the pan on wide screens. */}
         <Track ctx={ctx} game={game} open />
       </div>

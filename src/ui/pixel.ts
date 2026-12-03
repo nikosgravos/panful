@@ -61,10 +61,10 @@ export const darkButton: CSSProperties = {
 }
 
 /** Parchment card (slips, tickets). */
-export const parchment: CSSProperties = { background: '#f3dfb4', color: '#3a1a1e', boxShadow: shadow(ring(3, '#7a4c22'), drop()) }
+export const parchment: CSSProperties = { background: 'var(--parchment, #f3dfb4)', color: '#3a1a1e', boxShadow: shadow(ring(3, '#7a4c22'), drop()) }
 
 /** Walnut card (prompt, moves, result). */
-export const walnut = (border = '#f2b325'): CSSProperties => ({ background: '#2a1a14', boxShadow: shadow(ring(3, border), drop()) })
+export const walnut = (border = '#f2b325'): CSSProperties => ({ background: 'var(--walnut, #2a1a14)', boxShadow: shadow(ring(3, border), drop()) })
 
 export const srOnly: CSSProperties = {
   position: 'absolute',

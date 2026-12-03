@@ -1,11 +1,13 @@
-import { createPuzzleContext, makeAnswer, prepareMatching, validatePuzzle, type Answer, type Difficulty, type Filter, type Puzzle, type PuzzleContext, type Tags } from '../engine'
+import { createPuzzleContext, makeAnswer, prepareMatchingGently, validatePuzzle, type Answer, type Difficulty, type Filter, type Puzzle, type PuzzleContext, type Tags } from '../engine'
 import { panDate } from './panTime'
+import { unpackPool, type SlimPool } from './slim'
 
 // Content layout (Stage 1: everything lives in the repo):
 //   pools/<id>.json          answer pools, built from Wikidata by scripts/pools/build.mjs
 //   puzzles/YYYY-MM-DD.json  one puzzle per day; the date is the file name
 // Puzzles are numbered by date (the earliest is #1). Pools load on demand, one chunk each.
 
+/** An answer list as kept in the repo. (Built for players, it is packed: see slim.ts.) */
 export interface PoolFile {
   id: string
   title: string
@@ -32,7 +34,7 @@ export interface PuzzleFile {
 }
 
 const puzzleFiles = import.meta.glob<PuzzleFile>('./puzzles/*.json', { eager: true, import: 'default' })
-const poolFiles = import.meta.glob<PoolFile>('./pools/*.json', { import: 'default' })
+const poolFiles = import.meta.glob<PoolFile | { slim: SlimPool }>('./pools/*.json', { import: 'default' })
 
 /** Every answer list in the repo, used by a puzzle or not. */
 export const POOL_IDS: readonly string[] = Object.keys(poolFiles).map((path) => /([^/]+)\.json$/.exec(path)![1]).sort()
@@ -47,7 +49,7 @@ export const PUZZLES: readonly Puzzle[] = Object.entries(puzzleFiles)
   .map(({ date, file }, i) => ({ ...file, id: file.id, number: i + 1, date }))
 
 export { PAN_TIME_ZONE, nextPanAt, panDate } from './panTime'
-export { MOCK_SCORES, loadScores, mockScoreSource, setScoreSource, type ScoreSource } from './scores'
+export { loadScores, mockScoreSource, setScoreSource, type ScoreSource } from './scores'
 
 /** Puzzles that can be played at `ms`: today's (by New York's date) and every earlier one, newest first. */
 export function playablePuzzles(ms: number): Puzzle[] {
@@ -60,6 +62,9 @@ export function todaysPuzzle(ms: number): Puzzle {
   return playablePuzzles(ms)[0] ?? PUZZLES[0]
 }
 
+/** Lets the page draw a frame and answer input. */
+const breathe = () => new Promise<void>((done) => setTimeout(done, 0))
+
 const pools = new Map<string, Promise<readonly Answer[]>>()
 
 /** Loads an answer pool (once). Answers stay in file order: most familiar first. */
@@ -68,10 +73,16 @@ export function loadPool(id: string): Promise<readonly Answer[]> {
   if (!p) {
     const load = poolFiles[`./pools/${id}.json`]
     if (!load) return Promise.reject(new Error(`Unknown pool "${id}"`))
-    p = load().then((file) => {
-      const pool = file.answers.map((a) => makeAnswer(a))
-      // Index names for autocorrect now, not on the player's first keystroke.
-      prepareMatching(pool)
+    p = load().then(async (file) => {
+      const specs = 'slim' in file ? unpackPool(file.slim) : file.answers
+      const pool: Answer[] = []
+      for (let i = 0; i < specs.length; i++) {
+        pool.push(makeAnswer(specs[i]))
+        if (i % 3000 === 2999) await breathe()
+      }
+      // Index names for autocorrect now, not on the player's first keystroke, in slices so a big
+      // list never holds up the scene.
+      await prepareMatchingGently(pool, breathe)
       return pool
     })
     pools.set(id, p)
@@ -82,7 +93,8 @@ export function loadPool(id: string): Promise<readonly Answer[]> {
 /** Loads a puzzle's pool and binds them. Throws if the puzzle breaks the rules. */
 export async function loadPuzzle(puzzle: Puzzle): Promise<PuzzleContext> {
   const pool = await loadPool(puzzle.poolId)
-  const problems = validatePuzzle(puzzle, pool)
+  // Scheduled puzzles are audited before they ship, so players' browsers skip the check.
+  const problems = import.meta.env.DEV ? validatePuzzle(puzzle, pool) : []
   if (problems.length) throw new Error(`Puzzle ${puzzle.id} is invalid:\n- ${problems.join('\n- ')}`)
   return createPuzzleContext(puzzle, pool)
 }

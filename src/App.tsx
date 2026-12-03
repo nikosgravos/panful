@@ -11,7 +11,7 @@ import { Pan } from './screens/Pan'
 import { Result } from './screens/Result'
 import { Shake } from './screens/Shake'
 import { Title } from './screens/Title'
-import { WIDE_LAYOUT, useNow, useWide } from './ui/hooks'
+import { WIDE_LAYOUT, useToday, useWide } from './ui/hooks'
 
 // Screen state machine: title (or archive → title) → pan → shake ×5 (with rescues) → claim → result → title.
 
@@ -102,7 +102,6 @@ const SCENE_FOR: Record<Screen, SceneVariant> = { title: 'title', archive: 'titl
 export default function App() {
   const [state, dispatch] = useReducer(reducer, null, () => atTitle(todaysPuzzle(Date.now()), null))
   const { screen, puzzle, ctx, game } = state
-  const now = useNow()
   const wide = useWide()
 
   // Load the pool for the puzzle on screen (once per puzzle).
@@ -125,14 +124,14 @@ export default function App() {
   const stage = screen === 'claim' || screen === 'result' ? 5 : screen === 'shake' ? game.revealed : 0
   useGameSound({ screen, game }, stage, finished)
   const at = game.log.length
-  const isToday = puzzle.id === todaysPuzzle(now).id
+  const isToday = puzzle.id === useToday().id
 
   return (
     <div className="layout">
       <div className="layout-scene">
         <Scene variant={SCENE_FOR[screen]} outcome={nugs === 'fool' ? 'fool' : 'gold'} nugs={nugs} layout={wide ? WIDE_LAYOUT : undefined} stage={stage} shakeKey={screen === 'shake' ? game.revealed : undefined} />
       </div>
-      <div className="layout-ui" key={screen}>
+      <div className="layout-ui" data-screen={screen} key={screen}>
         {screen === 'title' && (
           <Title
             puzzle={puzzle}

@@ -58,7 +58,15 @@ export function struck(sr: number, hz: number, seconds: number, partials: readon
   for (const [k, level, fade] of partials) {
     const w = (2 * Math.PI * hz * k) / sr
     if (hz * k > sr * 0.45) continue
-    for (let i = 0; i < n; i++) out[i] += Math.sin(w * i) * level * 10 ** ((-3 * i) / (sr * fade))
+    // A decaying sine by recurrence: two multiplications a sample instead of a sine and a power.
+    const r = 10 ** (-3 / (sr * fade)), c = 2 * r * Math.cos(w), d = r * r
+    let before = 0, y = level * r * Math.sin(w)
+    for (let i = 1; i < n; i++) {
+      out[i] += y
+      const next = c * y - d * before
+      before = y
+      y = next
+    }
   }
   let peak = 1e-6
   for (const v of out) peak = Math.max(peak, Math.abs(v))

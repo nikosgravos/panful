@@ -36,11 +36,15 @@ const symbolsOnly = (text: string) => text.replace(/[\s\p{Cf}\p{Cc}\p{Cs}]+/gu, 
 // eslint-disable-next-line no-misleading-character-class
 const DIACRITICS = /[\u0300-\u036f\u0483-\u0489\u0591-\u05c7\u0610-\u061a\u064b-\u065f\u0670\u06d6-\u06ed\u1ab0-\u1aff\u1dc0-\u1dff\u20d0-\u20ff\ufe20-\ufe2f]/g
 
+const ASCII = /^[ -~]*$/
+
 /**
  * Lowercase, compatibility forms unfolded (ﬁ, Ⅻ, full-width letters), optional accents removed
  * (decomposed or not), the rest recomposed (が, 한), final sigma as sigma.
  */
 function caseFold(text: string): string {
+  // Plain ASCII (most names) has nothing to take apart.
+  if (ASCII.test(text)) return text.toLowerCase()
   return text.toLowerCase().normalize('NFKD').replace(DIACRITICS, '').normalize('NFC').toLowerCase().replace(/ς/g, 'σ')
 }
 
@@ -103,6 +107,10 @@ function singular(w: string): string {
  * ("schindlers" = "Schindler's"), "&" for "and", other punctuation. "Ocean's 11" → "oceans 11".
  */
 function tightKey(text: string): string {
+  if (ASCII.test(text)) {
+    const low = text.toLowerCase()
+    return low.replace(/&/g, ' and ').replace(/['`]/g, '').replace(/[^a-z0-9]+/g, ' ').trim() || symbolsOnly(low)
+  }
   const folded = caseFold(text.toLowerCase().replace(/[ßæœøđðłþıŀ]/g, (c) => FOLD[c] ?? c))
   return (
     folded
@@ -130,8 +138,8 @@ export function looseKey(text: string): string {
  * numbers left as written, so a typo inside them still lands ("thesims 4", "fiev nights at freddys",
  * "diablo iii" typed for Diablo II). Unique and non-empty.
  */
-function looseForms(text: string): string[] {
-  const words = tightKey(text).split(' ').filter(Boolean)
+function looseForms(text: string, tight = tightKey(text)): string[] {
+  const words = tight.split(' ').filter(Boolean)
   const article = words.length > 1 && ARTICLES.has(words[0])
   const join = (list: string[], fold: boolean) => list.map((w) => singular(fold ? (WORD_FOLD.get(w) ?? w) : w === 'and' || w === 'part' ? '' : w)).join('')
   const rest = article ? words.slice(1) : words
@@ -151,6 +159,8 @@ function letterCounts(s: string): Uint16Array {
   for (const ch of s) c[ch.codePointAt(0)! % BUCKETS]++
   return c
 }
+
+const countsOf = (key: Key) => (key.counts ??= letterCounts(key.loose))
 
 /** A lower bound on the edit distance: characters one side has more of than the other (swaps cost nothing here). */
 function bagGap(a: Uint16Array, b: Uint16Array): number {
@@ -213,7 +223,8 @@ interface Key {
   loose: string
   /** The name or alias this key comes from, as written (see literalKey). */
   literal: string
-  counts: Uint16Array
+  /** Filled in the first time it's compared (see countsOf): most names never are. */
+  counts?: Uint16Array
   rank: 0 | 1 | 2
   /** Position in the pool: lower = more familiar. */
   order: number
@@ -231,44 +242,76 @@ interface PoolIndex {
 }
 const indexes = new WeakMap<readonly Answer[], PoolIndex>()
 
-function indexOf(pool: readonly Answer[]): PoolIndex {
-  let idx = indexes.get(pool)
-  if (idx) return idx
-  idx = { exact: new Map(), tight: new Map(), loose: new Map(), byLength: new Map() }
+/** Adds to a map's list in place (copying it each time makes a big list quadratic). */
+function push<K, V>(map: Map<K, V[]>, key: K, value: V) {
+  const list = map.get(key)
+  if (list) list.push(value)
+  else map.set(key, [value])
+}
+
+/** Builds the index a few hundred answers at a time, so it can be spread over several frames. */
+function* building(pool: readonly Answer[]): Generator<undefined, PoolIndex> {
+  const idx: PoolIndex = { exact: new Map(), tight: new Map(), loose: new Map(), byLength: new Map() }
   const first = (map: Map<string, Answer>, key: string, a: Answer) => key && !map.has(key) && map.set(key, a)
+  let n = 0
   for (const a of pool) {
     first(idx.exact, normalize(a.name), a)
     first(idx.tight, tightKey(a.name), a)
+    if (++n % 400 === 0) yield
   }
-  pool.forEach((a, order) => {
+  for (let order = 0; order < pool.length; order++) {
+    const a = pool[order]
+    if (order % 200 === 199) yield
     for (const al of a.aliases) {
       first(idx.exact, normalize(al), a)
       first(idx.tight, tightKey(al), a)
     }
     const seen = new Set<string>()
     const add = (text: string, rank: Key['rank']) => {
-      const literal = literalKey(text)
-      for (const loose of looseForms(text)) {
+      const tight = tightKey(text), literal = tight.replace(/ /g, '')
+      for (const loose of looseForms(text, tight)) {
         // Subtitles count only when they're distinctive on their own ("Part 1" isn't).
         const len = charLength(loose)
         if (seen.has(loose) || (rank === 2 && len < 6)) continue
         seen.add(loose)
-        const key: Key = { answer: a, loose, literal, counts: letterCounts(loose), rank, order }
-        idx.loose.set(loose, [...(idx.loose.get(loose) ?? []), key])
-        if (rank < 2) idx.byLength.set(len, [...(idx.byLength.get(len) ?? []), key])
+        const key: Key = { answer: a, loose, literal, rank, order }
+        push(idx.loose, loose, key)
+        if (rank < 2) push(idx.byLength, len, key)
       }
     }
     add(a.name, 0)
     for (const al of a.aliases) add(al, 1)
     for (const text of [a.name, ...a.aliases]) for (const s of subtitles(text)) add(s, 2)
-  })
+  }
   indexes.set(pool, idx)
   return idx
+}
+
+function indexOf(pool: readonly Answer[]): PoolIndex {
+  const done = indexes.get(pool)
+  if (done) return done
+  const steps = building(pool)
+  for (;;) {
+    const s = steps.next()
+    if (s.done) return s.value
+  }
 }
 
 /** Builds a pool's matching index ahead of time, so the first keystroke doesn't pay for it. */
 export function prepareMatching(pool: readonly Answer[]): void {
   indexOf(pool)
+}
+
+/** The same, pausing whenever it has held the page for `budget` ms, so animation never stutters. */
+export async function prepareMatchingGently(pool: readonly Answer[], pause: () => Promise<void>, budget = 8): Promise<void> {
+  if (indexes.has(pool)) return
+  const steps = building(pool)
+  let since = performance.now()
+  while (!steps.next().done) {
+    if (performance.now() - since < budget) continue
+    await pause()
+    since = performance.now()
+  }
 }
 
 /**
@@ -338,7 +381,7 @@ export function matchTyped(pool: readonly Answer[], typed: string, prefer?: (a: 
     const n = charLength(lq)
     for (let len = n - limit; len <= n + limit; len++) {
       for (const key of idx.byLength.get(len) ?? []) {
-        if (bagGap(counts, key.counts) > limit) continue
+        if (bagGap(counts, countsOf(key)) > limit) continue
         const d = boundedDistance(lq, key.loose, limit)
         if (d <= limit) near.push({ key, d })
       }

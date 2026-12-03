@@ -24,6 +24,8 @@ export function useGameSound({ screen, game }: Moment, stage: number, tier: Tier
       const b = (e.target as Element | null)?.closest?.('button')
       if (b && !b.disabled) sound.cue({ cue: 'tap' })
     }
+    const idle = window.requestIdleCallback ?? ((f: () => void) => window.setTimeout(f, 1500))
+    idle(() => sound.preload())
     const opts = { capture: true, passive: true } as const
     const types = ['pointerdown', 'pointerup', 'keydown'] as const
     for (const type of types) document.addEventListener(type, wake, opts)

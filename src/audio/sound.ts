@@ -2,12 +2,12 @@
 // allow no sound before that), follows the game through `follow` and `cue`, and remembers the
 // player's volumes in this browser.
 import type { Cue } from './cues'
-import { Mixer, type Bus } from './mixer'
-import { Band, type Mood } from './music'
-import { Nature, type Surroundings } from './nature'
+import type { Engine } from './engine'
+import type { Bus } from './mixer'
+import type { Mood } from './music'
+import type { Surroundings } from './nature'
 import { mulberry } from './rand'
 import { loudness, readSettings, type SoundSettings } from './settings'
-import { Sfx } from './sfx'
 
 const KEY = 'panful:sound'
 const BUSES = ['music', 'nature', 'sfx'] as const
@@ -22,19 +22,17 @@ const load = () => {
   }
 }
 
-interface Engine {
-  ctx: AudioContext
-  mixer: Mixer
-  band: Band
-  nature: Nature
-  sfx: Sfx
-}
+const loadEngine = () => import('./engine')
 
 class Sound {
   private settings = load()
   private readonly listeners = new Set<() => void>()
   private engine: Engine | null = null
   private failed = false
+  /** The audio clock, opened by the first tap (browsers allow it only then). */
+  private ctx: AudioContext | null = null
+  /** The last cue asked for while the engine was still loading, and when. */
+  private waiting: { cue: Cue; at: number } | null = null
   private timer: number | undefined
   private mood: Mood = 'camp'
   private stage = 0
@@ -71,19 +69,19 @@ class Sound {
   }
 
   cue(c: Cue) {
-    const e = this.engine
-    if (!e || !this.settings.on || this.settings.sfx === 0 || document.hidden) return
-    e.sfx.play(c)
+    if (!this.settings.on || this.settings.sfx === 0 || document.hidden) return
+    if (this.engine) this.engine.sfx.play(c)
+    else if (this.ctx) this.waiting = { cue: c, at: performance.now() }
   }
 
   // ---- starting and stopping -----------------------------------------------------------------
   /** Starts (or resumes) the sound. Call from a tap or key press. */
   wake = () => {
     if (!this.settings.on || document.hidden) return
-    if (!this.engine) this.build()
+    if (!this.ctx) this.open()
+    if (this.ctx && this.ctx.state !== 'running') void this.ctx.resume().catch(() => undefined)
     const e = this.engine
     if (!e) return
-    if (e.ctx.state !== 'running') void e.ctx.resume().catch(() => undefined)
     if (this.timer === undefined) {
       e.band.restart()
       this.timer = window.setInterval(this.tick, 150)
@@ -99,16 +97,32 @@ class Sound {
   private sleep() {
     window.clearInterval(this.timer)
     this.timer = undefined
-    void this.engine?.ctx.suspend().catch(() => undefined)
+    void this.ctx?.suspend().catch(() => undefined)
   }
 
-  private build() {
+  /** Fetches the engine ahead of the first tap, once the page has nothing better to do. */
+  preload() {
+    if (this.settings.on) void loadEngine().catch(() => undefined)
+  }
+
+  private open() {
     if (this.failed) return
     try {
-      const ctx = new AudioContext({ latencyHint: 'interactive' })
-      const mixer = new Mixer(ctx, mulberry((Date.now() ^ (Math.random() * 0x7fffffff)) | 0))
-      const nature = new Nature(mixer)
-      this.engine = { ctx, mixer, band: new Band(mixer), nature, sfx: new Sfx(mixer) }
+      const ctx = (this.ctx = new AudioContext({ latencyHint: 'interactive' }))
+      document.addEventListener('visibilitychange', this.visibility)
+      loadEngine().then(
+        (m) => this.build(ctx, m.createEngine),
+        () => (this.ctx = null), // offline for a moment: the next tap tries again
+      )
+    } catch {
+      this.failed = true
+    }
+  }
+
+  private build(ctx: AudioContext, create: typeof import('./engine').createEngine) {
+    try {
+      this.engine = create(ctx, mulberry((Date.now() ^ (Math.random() * 0x7fffffff)) | 0))
+      const { mixer, nature } = this.engine
       // Fade in from silence; the effects are there at once.
       mixer.master.gain.value = 1
       for (const b of BUSES) mixer.open(b, 0)
@@ -116,7 +130,10 @@ class Sound {
       mixer.open('sfx', loudness(this.settings.sfx) * FULL.sfx)
       this.follow(this.mood, this.stage, this.around)
       void nature.prepare(() => new Promise((done) => window.setTimeout(done, 60)))
-      document.addEventListener('visibilitychange', this.visibility)
+      this.wake()
+      // What was asked for while it loaded, if that was only a moment ago.
+      if (this.waiting && performance.now() - this.waiting.at < 400) this.cue(this.waiting.cue)
+      this.waiting = null
     } catch {
       // No Web Audio here: the game plays on in silence.
       this.failed = true
