@@ -1,79 +1,83 @@
 {
-  "id": "fast-food-easy",
-  "prompt": "Name a fast-food chain",
-  "poolId": "fast-food",
-  "difficulty": "easy",
-  "vein": "Old North American chains named after things",
+  "id": "greek-food-medium",
+  "prompt": "Name a Greek food",
+  "poolId": "greek-dish",
+  "difficulty": "medium",
+  "vein": "Long-named hot meat dishes with no cheese",
   "filters": [
     {
-      "label": "Name",
+      "label": "Cheese",
       "sides": {
-        "pass": "Named after a thing",
-        "fail": "Named after a person"
+        "pass": "Cheese-free",
+        "fail": "Made with cheese"
       },
-      "text": "…is named after a thing, not a person",
+      "text": "…has no cheese in it (and isn’t a cheese)",
       "test": {
-        "tag": "namedForPerson",
+        "tag": "cheese",
         "op": "==",
         "value": false
       },
-      "receipt": "{answer} is named after a person (Taco Bell is Glen Bell's; A&W is Allen and Wright's)."
+      "receipt": "{answer} has cheese in it, or is a cheese."
     },
     {
-      "label": "Size",
+      "label": "Taste",
       "sides": {
-        "pass": "Under 5,000 restaurants",
-        "fail": "5,000 restaurants or more"
+        "pass": "Savoury",
+        "fail": "Sweet"
       },
-      "text": "…has fewer than 5,000 restaurants",
+      "text": "…is savoury",
       "test": {
-        "tag": "locations",
-        "op": "<",
-        "value": 5000
+        "tag": "sweet",
+        "op": "==",
+        "value": false
       },
-      "receipt": "{answer} has about {locations} restaurants."
+      "receipt": "{answer} is sweet."
     },
     {
-      "label": "Origin",
+      "label": "Meat",
       "sides": {
-        "pass": "From North America",
-        "fail": "From Europe or Asia-Pacific"
+        "pass": "Has meat or fish",
+        "fail": "Vegetarian"
       },
-      "text": "…is from North America",
+      "text": "…has meat or fish in its classic recipe",
       "test": {
-        "tag": "continents",
-        "op": "includes",
-        "value": "north-america"
+        "tag": "meat",
+        "op": "==",
+        "value": true
       },
-      "receipt": "{answer} isn't from North America."
+      "receipt": "{answer} is vegetarian in its classic recipe.",
+      "ifMissing": "fails",
+      "missingReceipt": "{answer} is made both with and without meat, so it can’t be counted as having meat."
     },
     {
-      "label": "Founded",
+      "label": "Name",
       "sides": {
-        "pass": "Founded before 1960",
-        "fail": "Founded 1960 or later"
+        "pass": "Name of 9 letters or more",
+        "fail": "Name of 8 letters or fewer"
       },
-      "text": "…was founded before 1960",
+      "text": "…has a name of 9 letters or more (spaces don’t count)",
       "test": {
-        "tag": "founded",
-        "op": "<",
-        "value": 1960
-      },
-      "receipt": "{answer} was founded in {founded}."
-    },
-    {
-      "label": "Words",
-      "sides": {
-        "pass": "Two or more words",
-        "fail": "A one-word name"
-      },
-      "text": "…has a name of two or more words",
-      "test": {
-        "tag": "words",
+        "tag": "letters",
         "op": ">=",
-        "value": 2
+        "value": 9
       },
-      "receipt": "{answer} is a one-word name."
+      "receipt": "{answer} has only {letters} letters."
+    },
+    {
+      "label": "Served",
+      "sides": {
+        "pass": "Served hot",
+        "fail": "Served cold or lukewarm"
+      },
+      "text": "…is usually served hot in Greece",
+      "test": {
+        "tag": "hot",
+        "op": "==",
+        "value": true
+      },
+      "receipt": "{answer} is usually served cold or at room temperature.",
+      "ifMissing": "fails",
+      "missingReceipt": "{answer} is eaten both hot and cold, so it can’t be counted as served hot."
     }
   ]
 }

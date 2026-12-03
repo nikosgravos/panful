@@ -1,81 +1,87 @@
 {
-  "id": "superhero-easy",
-  "prompt": "Name a superhero",
-  "poolId": "superhero",
+  "id": "board-game-easy",
+  "prompt": "Name a board game",
+  "poolId": "board-game",
   "difficulty": "easy",
-  "vein": "Classic DC powerhouses born on Earth",
+  "vein": "Dice-free American games with long names",
   "filters": [
     {
-      "label": "Era",
+      "label": "Players",
       "sides": {
-        "pass": "Debuted before 1975",
-        "fail": "Debuted 1975 or later"
+        "pass": "Seats 3 or more",
+        "fail": "For two players"
       },
-      "text": "…debuted before 1975",
+      "text": "…seats at least three players",
       "test": {
-        "tag": "debutYear",
-        "op": "<",
-        "value": 1975
+        "tag": "maxPlayers",
+        "op": ">=",
+        "value": 3
       },
-      "receipt": "{answer} debuted in {debutYear}.",
+      "receipt": "{answer} seats {maxPlayers} at most.",
       "ifMissing": "fails",
-      "missingReceipt": "{answer}'s debut year isn't recorded."
+      "missingReceipt": "{answer}’s player count isn’t on record."
     },
     {
-      "label": "Publisher",
+      "label": "Debut",
       "sides": {
-        "pass": "A DC or indie hero",
-        "fail": "A Marvel hero"
+        "pass": "1960 or later",
+        "fail": "Before 1960"
       },
-      "text": "…isn't a Marvel hero",
+      "text": "…was first published in its modern form in 1960 or later (traditional games are older)",
       "test": {
-        "tag": "publisher",
-        "op": "!=",
-        "value": "marvel"
+        "tag": "firstYear",
+        "op": ">=",
+        "value": 1960
       },
-      "receipt": "{answer} is a Marvel hero."
+      "receipt": "{answer} was around before 1960.",
+      "ifMissing": "fails",
+      "missingReceipt": "{answer} has no publication year on record."
     },
     {
-      "label": "Powers",
+      "label": "Dice",
       "sides": {
-        "pass": "Has superpowers",
-        "fail": "Relies on skill and gear"
+        "pass": "Played dice-free",
+        "fail": "Played with dice"
       },
-      "text": "…has superpowers of their own",
+      "text": "…is played without dice",
       "test": {
-        "tag": "powers",
+        "tag": "dice",
+        "op": "==",
+        "value": false
+      },
+      "receipt": "{answer} is played with dice.",
+      "ifMissing": "fails",
+      "missingReceipt": "{answer} isn’t on record as dice-free."
+    },
+    {
+      "label": "Name length",
+      "sides": {
+        "pass": "9 letters or more",
+        "fail": "8 letters or fewer"
+      },
+      "text": "…has at least 9 letters in its name",
+      "test": {
+        "tag": "letters",
+        "op": ">=",
+        "value": 9
+      },
+      "receipt": "{answer} has {letters} letters."
+    },
+    {
+      "label": "Birthplace",
+      "sides": {
+        "pass": "Invented in the US",
+        "fail": "Invented in Europe or Asia"
+      },
+      "text": "…was invented in the United States",
+      "test": {
+        "tag": "originUS",
         "op": "==",
         "value": true
       },
-      "receipt": "{answer} relies on skill and gear (a suit, a ring, gadgets), not superpowers."
-    },
-    {
-      "label": "Origin",
-      "sides": {
-        "pass": "Born on Earth",
-        "fail": "From outer space"
-      },
-      "text": "…was born on Earth",
-      "test": {
-        "tag": "alien",
-        "op": "==",
-        "value": false
-      },
-      "receipt": "{answer} is from outer space."
-    },
-    {
-      "label": "Hero",
-      "sides": {
-        "pass": "A man",
-        "fail": "A woman"
-      },
-      "text": "…is a man",
-      "test": {
-        "tag": "female",
-        "op": "==",
-        "value": false
-      },
-      "receipt": "{answer} is a woman."
+      "receipt": "{answer} was invented abroad.",
+      "ifMissing": "fails",
+      "missingReceipt": "{answer}’s birthplace isn’t on record."
     }
   ]
 }

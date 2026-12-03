@@ -1,79 +1,81 @@
 {
-  "id": "rappers-lil",
-  "prompt": "Name a rapper",
-  "poolId": "rapper",
-  "difficulty": "medium",
-  "vein": "Old-school producers with no Grammy or screen role",
+  "id": "superhero-easy",
+  "prompt": "Name a superhero",
+  "poolId": "superhero",
+  "difficulty": "easy",
+  "vein": "Classic DC powerhouses born on Earth",
   "filters": [
     {
-      "label": "Debut",
+      "label": "Era",
       "sides": {
-        "pass": "Debuted before 2000",
-        "fail": "Debuted 2000 or later"
+        "pass": "Debuted before 1975",
+        "fail": "Debuted 1975 or later"
       },
-      "text": "…debuted before 2000",
+      "text": "…debuted before 1975",
       "test": {
-        "tag": "debut",
+        "tag": "debutYear",
         "op": "<",
-        "value": 2000
+        "value": 1975
       },
-      "receipt": "{answer} started out in {debut}."
+      "receipt": "{answer} debuted in {debutYear}.",
+      "ifMissing": "fails",
+      "missingReceipt": "{answer}'s debut year isn't recorded."
     },
     {
-      "label": "Name",
+      "label": "Publisher",
       "sides": {
-        "pass": "An invented stage name",
-        "fail": "Raps under a real name"
+        "pass": "A DC or indie hero",
+        "fail": "A Marvel hero"
       },
-      "text": "…raps under an invented stage name",
+      "text": "…isn't a Marvel hero",
       "test": {
-        "tag": "realName",
-        "op": "==",
-        "value": false
+        "tag": "publisher",
+        "op": "!=",
+        "value": "marvel"
       },
-      "receipt": "{answer} is (part of) their real name."
+      "receipt": "{answer} is a Marvel hero."
     },
     {
-      "label": "Beats",
+      "label": "Powers",
       "sides": {
-        "pass": "Raps and produces",
-        "fail": "Raps only"
+        "pass": "Has superpowers",
+        "fail": "Relies on skill and gear"
       },
-      "text": "…is also a record producer",
+      "text": "…has superpowers of their own",
       "test": {
-        "tag": "producer",
+        "tag": "powers",
         "op": "==",
         "value": true
       },
-      "receipt": "{answer} raps, but isn’t known as a record producer."
+      "receipt": "{answer} relies on skill and gear (a suit, a ring, gadgets), not superpowers."
     },
     {
-      "label": "Grammys",
+      "label": "Origin",
       "sides": {
-        "pass": "Zero Grammy wins",
-        "fail": "At least one Grammy win"
+        "pass": "Born on Earth",
+        "fail": "From outer space"
       },
-      "text": "…has zero Grammy wins",
+      "text": "…was born on Earth",
       "test": {
-        "tag": "grammy",
+        "tag": "alien",
         "op": "==",
         "value": false
       },
-      "receipt": "{answer} has won a Grammy."
+      "receipt": "{answer} is from outer space."
     },
     {
-      "label": "Screen",
+      "label": "Hero",
       "sides": {
-        "pass": "Music only",
-        "fail": "Also an actor"
+        "pass": "A man",
+        "fail": "A woman"
       },
-      "text": "…is known for music, not acting",
+      "text": "…is a man",
       "test": {
-        "tag": "actor",
+        "tag": "female",
         "op": "==",
         "value": false
       },
-      "receipt": "{answer} is also an actor."
+      "receipt": "{answer} is a woman."
     }
   ]
 }

@@ -1,85 +1,79 @@
 {
-  "id": "animated-films-medium",
-  "prompt": "Name an animated film",
-  "poolId": "animated-film",
-  "difficulty": "medium",
-  "vein": "Original one-off Japanese films before 2010",
+  "id": "disney-film-easy",
+  "prompt": "Name a Disney movie",
+  "poolId": "disney-film",
+  "difficulty": "easy",
+  "vein": "Pre-2010 Disney cartoons with human heroes",
   "filters": [
     {
-      "label": "Era",
+      "label": "Format",
       "sides": {
-        "pass": "Released before 2010",
-        "fail": "Released 2010 or later"
+        "pass": "Animated",
+        "fail": "Live action"
       },
-      "text": "…was released before 2010",
+      "text": "…is animated (computer or hand-drawn)",
+      "test": {
+        "tag": "animated",
+        "op": "==",
+        "value": true
+      },
+      "receipt": "{answer} is live action."
+    },
+    {
+      "label": "Title",
+      "sides": {
+        "pass": "Titled after a thing or idea",
+        "fail": "Titled with a character’s name"
+      },
+      "text": "…has a title without a character’s own name in it (The Lion King, Frozen)",
+      "test": {
+        "tag": "titleName",
+        "op": "==",
+        "value": false
+      },
+      "receipt": "{answer} has a character’s name in its title."
+    },
+    {
+      "label": "Studio",
+      "sides": {
+        "pass": "From Disney’s own studios",
+        "fail": "From Pixar"
+      },
+      "text": "…was made by Disney’s own studios rather than Pixar",
+      "test": {
+        "tag": "pixar",
+        "op": "==",
+        "value": false
+      },
+      "receipt": "{answer} is a Pixar film."
+    },
+    {
+      "label": "Release",
+      "sides": {
+        "pass": "Before 2010",
+        "fail": "2010 or later"
+      },
+      "text": "…came out before 2010",
       "test": {
         "tag": "year",
         "op": "<",
         "value": 2010
       },
-      "receipt": "{answer} came out in {year}.",
-      "ifMissing": "fails",
-      "missingReceipt": "{answer} has no release year on record."
+      "receipt": "{answer} came out in {year}."
     },
     {
-      "label": "Story",
+      "label": "Hero",
       "sides": {
-        "pass": "An original story",
-        "fail": "An adaptation"
+        "pass": "A human hero",
+        "fail": "An animal or creature hero"
       },
-      "text": "…tells an original story, not adapted from a book, comic, show, toy or game",
+      "text": "…has a human main character (humans turned into animals count)",
       "test": {
-        "tag": "basedOn",
+        "tag": "humanHero",
         "op": "==",
-        "value": false
+        "value": true
       },
-      "receipt": "{answer} is adapted from an earlier work."
-    },
-    {
-      "label": "Franchise",
-      "sides": {
-        "pass": "A one-off film",
-        "fail": "Part of a franchise"
-      },
-      "text": "…is a one-off: no released sequel or prequel, and no media franchise",
-      "test": {
-        "tag": "franchise",
-        "op": "==",
-        "value": false
-      },
-      "receipt": "{answer} belongs to a franchise or has a sequel."
-    },
-    {
-      "label": "Length",
-      "sides": {
-        "pass": "80 minutes or longer",
-        "fail": "Under 80 minutes"
-      },
-      "text": "…runs 80 minutes or longer",
-      "test": {
-        "tag": "minutes",
-        "op": ">=",
-        "value": 80
-      },
-      "receipt": "{answer} runs {minutes} minutes.",
-      "ifMissing": "fails",
-      "missingReceipt": "{answer} has no running time on record."
-    },
-    {
-      "label": "Origin",
-      "sides": {
-        "pass": "Made in Japan",
-        "fail": "Made in the US or Europe"
-      },
-      "text": "…was made in Japan (co-productions count)",
-      "test": {
-        "tag": "countries",
-        "op": "includes",
-        "value": "jp"
-      },
-      "receipt": "{answer} was made outside Japan.",
-      "ifMissing": "fails",
-      "missingReceipt": "{answer} has no country of origin on record."
+      "receipt": "{answer}’s main character isn’t human."
     }
   ]
 }

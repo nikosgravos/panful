@@ -1,83 +1,79 @@
 {
-  "id": "greek-food-medium",
-  "prompt": "Name a Greek food",
-  "poolId": "greek-dish",
+  "id": "pokemon-medium",
+  "prompt": "Name a Pokémon",
+  "poolId": "pokemon",
   "difficulty": "medium",
-  "vein": "Long-named hot meat dishes with no cheese",
+  "vein": "Tall, cool-colored final forms from later games",
   "filters": [
     {
-      "label": "Cheese",
+      "label": "Evolution",
       "sides": {
-        "pass": "Cheese-free",
-        "fail": "Made with cheese"
+        "pass": "Can’t evolve further",
+        "fail": "Can still evolve"
       },
-      "text": "…has no cheese in it (and isn’t a cheese)",
+      "text": "…is a final form (it can’t evolve any further)",
       "test": {
-        "tag": "cheese",
+        "tag": "evolves",
         "op": "==",
         "value": false
       },
-      "receipt": "{answer} has cheese in it, or is a cheese."
+      "receipt": "{answer} can still evolve."
     },
     {
-      "label": "Taste",
+      "label": "Types",
       "sides": {
-        "pass": "Savoury",
-        "fail": "Sweet"
+        "pass": "Two types",
+        "fail": "One type"
       },
-      "text": "…is savoury",
+      "text": "…has two types",
       "test": {
-        "tag": "sweet",
-        "op": "==",
-        "value": false
-      },
-      "receipt": "{answer} is sweet."
-    },
-    {
-      "label": "Meat",
-      "sides": {
-        "pass": "Has meat or fish",
-        "fail": "Vegetarian"
-      },
-      "text": "…has meat or fish in its classic recipe",
-      "test": {
-        "tag": "meat",
+        "tag": "dualType",
         "op": "==",
         "value": true
       },
-      "receipt": "{answer} is vegetarian in its classic recipe.",
-      "ifMissing": "fails",
-      "missingReceipt": "{answer} is made both with and without meat, so it can’t be counted as having meat."
+      "receipt": "{answer} has a single type: {types}."
     },
     {
-      "label": "Name",
+      "label": "Color",
       "sides": {
-        "pass": "Name of 9 letters or more",
-        "fail": "Name of 8 letters or fewer"
+        "pass": "A cool or neutral color",
+        "fail": "A warm color"
       },
-      "text": "…has a name of 9 letters or more (spaces don’t count)",
+      "text": "…is blue, green, purple, black, gray or white in the Pokédex (warm: red, pink, yellow or brown)",
       "test": {
-        "tag": "letters",
+        "tag": "warmColor",
+        "op": "==",
+        "value": false
+      },
+      "receipt": "{answer} is {color} in the Pokédex."
+    },
+    {
+      "label": "Debut",
+      "sides": {
+        "pass": "Generations 2 to 9",
+        "fail": "Generation 1 (Kanto)"
+      },
+      "text": "…debuted after the first generation (from Gold and Silver on)",
+      "test": {
+        "tag": "generation",
+        "op": ">",
+        "value": 1
+      },
+      "receipt": "{answer} is one of the original 151."
+    },
+    {
+      "label": "Height",
+      "sides": {
+        "pass": "1.5 m or taller",
+        "fail": "Under 1.5 m"
+      },
+      "text": "…is at least 1.5 m tall in the Pokédex",
+      "test": {
+        "tag": "heightM",
         "op": ">=",
-        "value": 9
+        "value": 1.5
       },
-      "receipt": "{answer} has only {letters} letters."
-    },
-    {
-      "label": "Served",
-      "sides": {
-        "pass": "Served hot",
-        "fail": "Served cold or lukewarm"
-      },
-      "text": "…is usually served hot in Greece",
-      "test": {
-        "tag": "hot",
-        "op": "==",
-        "value": true
-      },
-      "receipt": "{answer} is usually served cold or at room temperature.",
-      "ifMissing": "fails",
-      "missingReceipt": "{answer} is eaten both hot and cold, so it can’t be counted as served hot."
+      "receipt": "{answer} is {heightM} m tall."
     }
   ]
 }

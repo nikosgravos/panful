@@ -1,81 +1,85 @@
 {
-  "id": "dinosaur-easy",
-  "prompt": "Name a dinosaur",
-  "poolId": "dinosaur",
+  "id": "volcanoes-easy",
+  "prompt": "Name a volcano",
+  "poolId": "volcano",
   "difficulty": "easy",
-  "vein": "Late Cretaceous Old World theropods, not top predators",
+  "vein": "Low, active island cones in Asia",
   "filters": [
     {
-      "label": "Group",
+      "label": "Ground",
       "sides": {
-        "pass": "A theropod, T. rex’s group",
-        "fail": "A plant-eater group"
+        "pass": "On an island",
+        "fail": "On a mainland"
       },
-      "text": "…is a theropod, the group with T. rex",
+      "text": "…stands on an island (Fuji on Honshu, Etna on Sicily)",
       "test": {
-        "tag": "theropod",
+        "tag": "island",
         "op": "==",
         "value": true
       },
-      "receipt": "{answer} isn’t a theropod; it’s in a plant-eating group."
+      "receipt": "{answer} stands on a mainland."
     },
     {
-      "label": "Age",
+      "label": "Height",
       "sides": {
-        "pass": "Under 100 million years ago",
-        "fail": "100 million years ago or more"
+        "pass": "Under 2,000 m",
+        "fail": "2,000 m or higher"
       },
-      "text": "…lived less than 100 million years ago (the Late Cretaceous)",
+      "text": "…rises less than 2,000 m above sea level",
       "test": {
-        "tag": "millionYearsAgo",
+        "tag": "elevationM",
         "op": "<",
-        "value": 100
+        "value": 2000
       },
-      "receipt": "{answer} lived about {millionYearsAgo} million years ago.",
+      "receipt": "{answer} rises {elevationM} m.",
       "ifMissing": "fails",
-      "missingReceipt": "{answer}’s age isn’t recorded."
+      "missingReceipt": "{answer}’s height isn’t on record."
     },
     {
-      "label": "Hunter",
+      "label": "Status",
       "sides": {
-        "pass": "Lower on the food chain",
-        "fail": "An apex predator"
+        "pass": "Active",
+        "fail": "Dormant or extinct"
       },
-      "text": "…wasn’t an apex predator",
+      "text": "…is an active volcano",
       "test": {
-        "tag": "apexPredator",
+        "tag": "active",
         "op": "==",
-        "value": false
+        "value": true
       },
-      "receipt": "{answer} was an apex predator."
+      "receipt": "{answer} is dormant or extinct.",
+      "ifMissing": "fails",
+      "missingReceipt": "{answer}’s activity isn’t on record."
     },
     {
-      "label": "Found",
+      "label": "Shape",
       "sides": {
-        "pass": "Found in the Old World",
-        "fail": "Found in the Americas"
+        "pass": "A steep cone",
+        "fail": "A broad shield"
       },
-      "text": "…was found in Europe, Asia, Africa or Oceania",
+      "text": "…is a stratovolcano (a steep cone), not a shield volcano",
       "test": {
-        "tag": "americas",
+        "tag": "stratovolcano",
         "op": "==",
-        "value": false
+        "value": true
       },
-      "receipt": "{answer} was found in the Americas."
+      "receipt": "{answer} is a broad shield volcano.",
+      "ifMissing": "fails",
+      "missingReceipt": "{answer}’s shape isn’t on record."
     },
     {
-      "label": "Name",
+      "label": "Continent",
       "sides": {
-        "pass": "Name of 11+ letters",
-        "fail": "Name of 10 letters or fewer"
+        "pass": "In Asia",
+        "fail": "In Europe or the Americas"
       },
-      "text": "…has a name of 11 or more letters",
+      "text": "…is in Asia",
       "test": {
-        "tag": "letters",
-        "op": ">=",
-        "value": 11
+        "tag": "continents",
+        "op": "includes",
+        "value": "asia"
       },
-      "receipt": "{answer} has only {letters} letters."
+      "receipt": "{answer} isn’t in Asia."
     }
   ]
 }

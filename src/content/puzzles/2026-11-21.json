@@ -1,79 +1,85 @@
 {
-  "id": "cheese-medium",
-  "prompt": "Name a cheese",
-  "poolId": "cheese",
+  "id": "xmas-films-medium",
+  "prompt": "Name a Christmas film",
+  "poolId": "xmas-film",
   "difficulty": "medium",
-  "vein": "Whey cheeses",
+  "vein": "Short family films with no Santa in sight",
   "filters": [
     {
-      "label": "Name",
+      "label": "Length",
       "sides": {
-        "pass": "A descriptive name",
-        "fail": "A place name"
+        "pass": "Under 100 minutes",
+        "fail": "100 minutes or longer"
       },
-      "text": "…isn't named after a town, region or country",
+      "text": "…runs under 100 minutes",
       "test": {
-        "tag": "namedForPlace",
+        "tag": "minutes",
+        "op": "<",
+        "value": 100
+      },
+      "receipt": "{answer} runs {minutes} minutes.",
+      "ifMissing": "fails",
+      "missingReceipt": "{answer} has no running time on record."
+    },
+    {
+      "label": "Rating",
+      "sides": {
+        "pass": "Rated G or PG",
+        "fail": "Rated PG-13 or R"
+      },
+      "text": "…is rated for families (G or PG, or TV-G/TV-PG)",
+      "test": {
+        "tag": "familyRated",
+        "op": "==",
+        "value": true
+      },
+      "receipt": "{answer} is rated {rated}.",
+      "ifMissing": "fails",
+      "missingReceipt": "{answer} has no US age rating on record."
+    },
+    {
+      "label": "Santa",
+      "sides": {
+        "pass": "A Santa-free story",
+        "fail": "Santa Claus appears"
+      },
+      "text": "…has no Santa Claus in it",
+      "test": {
+        "tag": "santa",
         "op": "==",
         "value": false
       },
-      "receipt": "{answer} is named after a place."
+      "receipt": "Santa Claus appears in {answer}."
     },
     {
-      "label": "Ageing",
+      "label": "Title",
       "sides": {
-        "pass": "Fresh, sold unripened",
-        "fail": "Aged, ripened or processed"
+        "pass": "‘Christmas’-free title",
+        "fail": "‘Christmas’ in the title"
       },
-      "text": "…is a fresh cheese, sold unripened",
+      "text": "…doesn’t have the word Christmas in its title",
       "test": {
-        "tag": "fresh",
+        "tag": "christmasTitle",
         "op": "==",
-        "value": true
+        "value": false
       },
-      "receipt": "{answer} is aged, ripened or processed, not sold fresh."
+      "receipt": "{answer} has Christmas in its title."
     },
     {
-      "label": "Milks",
+      "label": "Era",
       "sides": {
-        "pass": "Two or more kinds of milk",
-        "fail": "One kind of milk"
+        "pass": "Released before 2010",
+        "fail": "Released 2010 or later"
       },
-      "text": "…can be made from more than one animal's milk",
+      "text": "…was released before 2010",
       "test": {
-        "tag": "milkCount",
-        "op": ">=",
-        "value": 2
+        "tag": "year",
+        "op": "<",
+        "value": 2010
       },
-      "receipt": "{answer} is made from one kind of milk only."
-    },
-    {
-      "label": "Animal",
-      "sides": {
-        "pass": "Can use sheep or goat milk",
-        "fail": "Cow or buffalo milk only"
-      },
-      "text": "…can use sheep or goat milk",
-      "test": {
-        "tag": "sheepGoat",
-        "op": "==",
-        "value": true
-      },
-      "receipt": "{answer} is made from cow or buffalo milk only."
-    },
-    {
-      "label": "Made from",
-      "sides": {
-        "pass": "Whey left from cheesemaking",
-        "fail": "Milk curds"
-      },
-      "text": "…is made from whey",
-      "test": {
-        "tag": "whey",
-        "op": "==",
-        "value": true
-      },
-      "receipt": "{answer} is made from milk curds, not leftover whey."
+      "receipt": "{answer} came out in {year}.",
+      "ifMissing": "fails",
+      "missingReceipt": "{answer} has no release year on record."
     }
   ]
 }

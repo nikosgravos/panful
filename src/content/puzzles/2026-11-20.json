@@ -1,79 +1,87 @@
 {
-  "id": "country-easy",
-  "prompt": "Name a country",
-  "poolId": "country",
-  "difficulty": "easy",
-  "vein": "Big Asian countries ruled from a smaller city",
+  "id": "manga-medium",
+  "prompt": "Name a manga",
+  "poolId": "manga",
+  "difficulty": "medium",
+  "vein": "Running seinen by one male mangaka, since 2000",
   "filters": [
     {
-      "label": "Area",
+      "label": "Status",
       "sides": {
-        "pass": "200,000 km² or more",
-        "fail": "Under 200,000 km²"
+        "pass": "Still running in 2026",
+        "fail": "Finished"
       },
-      "text": "…covers 200,000 km² or more",
+      "text": "…was still running in December 2026 (hiatuses count as running)",
       "test": {
-        "tag": "areaKm2",
-        "op": ">=",
-        "value": 200000
-      },
-      "receipt": "{answer} covers {areaKm2} km²."
-    },
-    {
-      "label": "Population",
-      "sides": {
-        "pass": "50 million people or more",
-        "fail": "Under 50 million people"
-      },
-      "text": "…has 50 million people or more",
-      "test": {
-        "tag": "population",
-        "op": ">=",
-        "value": 50000000
-      },
-      "receipt": "{answer} has {population} people."
-    },
-    {
-      "label": "Olympics",
-      "sides": {
-        "pass": "Yet to host a Summer Olympics",
-        "fail": "Has hosted a Summer Olympics"
-      },
-      "text": "…has yet to host a Summer Olympics",
-      "test": {
-        "tag": "summerOlympics",
+        "tag": "ended",
         "op": "==",
         "value": false
       },
-      "receipt": "{answer} has hosted the Summer Olympics."
+      "receipt": "{answer} has finished."
     },
     {
-      "label": "Continent",
+      "label": "Mangaka",
       "sides": {
-        "pass": "In Asia",
-        "fail": "In Africa or South America"
+        "pass": "Created by a man",
+        "fail": "Created by a woman"
       },
-      "text": "…is in Asia (Turkey counts)",
+      "text": "…was created by a man",
       "test": {
-        "tag": "continents",
+        "tag": "femaleAuthor",
+        "op": "==",
+        "value": false
+      },
+      "receipt": "{answer} was created by a woman.",
+      "ifMissing": "fails",
+      "missingReceipt": "{answer}'s creator keeps their gender private or is a mixed team."
+    },
+    {
+      "label": "Start",
+      "sides": {
+        "pass": "Began 2000 or later",
+        "fail": "Began before 2000"
+      },
+      "text": "…began serialisation in 2000 or later",
+      "test": {
+        "tag": "startYear",
+        "op": ">=",
+        "value": 2000
+      },
+      "receipt": "{answer} began in {startYear}.",
+      "ifMissing": "fails",
+      "missingReceipt": "{answer} has no start year on record."
+    },
+    {
+      "label": "Creators",
+      "sides": {
+        "pass": "One mangaka writes and draws",
+        "fail": "A writer and an artist"
+      },
+      "text": "…is written and drawn by the same mangaka",
+      "test": {
+        "tag": "duo",
+        "op": "==",
+        "value": false
+      },
+      "receipt": "{answer} has a separate writer and artist.",
+      "ifMissing": "fails",
+      "missingReceipt": "{answer}'s writer and artist aren't on record."
+    },
+    {
+      "label": "Audience",
+      "sides": {
+        "pass": "Seinen (for adults)",
+        "fail": "Shōnen or shōjo (for teens)"
+      },
+      "text": "…is seinen: aimed at adult men",
+      "test": {
+        "tag": "intendedPublic",
         "op": "includes",
-        "value": "asia"
+        "value": "seinen"
       },
-      "receipt": "{answer} isn't in Asia."
-    },
-    {
-      "label": "Capital",
-      "sides": {
-        "pass": "A city outgrows the capital",
-        "fail": "The capital is the biggest city"
-      },
-      "text": "…has a city bigger than its capital",
-      "test": {
-        "tag": "capitalLargest",
-        "op": "==",
-        "value": false
-      },
-      "receipt": "{answer}'s capital is its biggest city."
+      "receipt": "{answer} is aimed at teenagers.",
+      "ifMissing": "fails",
+      "missingReceipt": "{answer}'s audience isn't on record."
     }
   ]
 }

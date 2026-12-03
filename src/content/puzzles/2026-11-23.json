@@ -1,79 +1,83 @@
 {
-  "id": "xmas-film-easy",
-  "prompt": "Name a Christmas film",
-  "poolId": "xmas-film",
+  "id": "rappers-easy",
+  "prompt": "Name a rapper",
+  "poolId": "rapper",
   "difficulty": "easy",
-  "vein": "Long original one-off comedies before 2010",
+  "vein": "One-name male rappers born since 1980",
   "filters": [
     {
-      "label": "Series",
+      "label": "Beats",
       "sides": {
-        "pass": "A one-off film",
-        "fail": "Part of a film series"
+        "pass": "Raps only",
+        "fail": "Raps and produces"
       },
-      "text": "…is a one-off film, with no sequel or prequel",
+      "text": "…is known for rapping, not producing",
       "test": {
-        "tag": "franchise",
+        "tag": "producer",
         "op": "==",
         "value": false
       },
-      "receipt": "{answer} is part of a film series."
+      "receipt": "{answer} is also a record producer."
     },
     {
-      "label": "Era",
+      "label": "Rapper",
       "sides": {
-        "pass": "Before 2010",
-        "fail": "2010 or later"
+        "pass": "A man",
+        "fail": "A woman"
       },
-      "text": "…came out before 2010",
+      "text": "…is a man",
       "test": {
-        "tag": "year",
-        "op": "<",
-        "value": 2010
-      },
-      "receipt": "{answer} came out in {year}."
-    },
-    {
-      "label": "Genre",
-      "sides": {
-        "pass": "Played for laughs",
-        "fail": "Played straight"
-      },
-      "text": "…is a comedy (Wikipedia files it as one)",
-      "test": {
-        "tag": "comedy",
-        "op": "==",
-        "value": true
-      },
-      "receipt": "Wikipedia doesn't file {answer} as a comedy."
-    },
-    {
-      "label": "Story",
-      "sides": {
-        "pass": "An original story",
-        "fail": "Adapted from earlier work"
-      },
-      "text": "…is an original story",
-      "test": {
-        "tag": "basedOn",
+        "tag": "female",
         "op": "==",
         "value": false
       },
-      "receipt": "{answer} is adapted from an earlier book, play, story or film."
+      "receipt": "{answer} is a woman.",
+      "ifMissing": "fails",
+      "missingReceipt": "{answer} is a group."
     },
     {
-      "label": "Length",
+      "label": "Born",
       "sides": {
-        "pass": "100 minutes or longer",
-        "fail": "Under 100 minutes"
+        "pass": "Born 1980 or later",
+        "fail": "Born before 1980"
       },
-      "text": "…runs 100 minutes or longer",
+      "text": "…was born in 1980 or later",
       "test": {
-        "tag": "minutes",
+        "tag": "birthYear",
         "op": ">=",
-        "value": 100
+        "value": 1980
       },
-      "receipt": "{answer} runs {minutes} minutes."
+      "receipt": "{answer} was born in {birthYear}.",
+      "ifMissing": "fails",
+      "missingReceipt": "{answer} is a group, so it has no birth year."
+    },
+    {
+      "label": "Screen",
+      "sides": {
+        "pass": "Music only",
+        "fail": "Also an actor"
+      },
+      "text": "…is known for music, not acting",
+      "test": {
+        "tag": "actor",
+        "op": "==",
+        "value": false
+      },
+      "receipt": "{answer} is also an actor."
+    },
+    {
+      "label": "Name",
+      "sides": {
+        "pass": "A one-word name",
+        "fail": "Two words or more"
+      },
+      "text": "…goes by a one-word name",
+      "test": {
+        "tag": "words",
+        "op": "==",
+        "value": 1
+      },
+      "receipt": "{answer} goes by more than one word."
     }
   ]
 }

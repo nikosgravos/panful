@@ -1,79 +1,79 @@
 {
-  "id": "video-games-easy",
-  "prompt": "Name a video game",
-  "poolId": "game",
-  "difficulty": "easy",
-  "vein": "Japanese console-only single-player series hits",
+  "id": "cocktail-medium",
+  "prompt": "Name a cocktail",
+  "poolId": "cocktail",
+  "difficulty": "medium",
+  "vein": "Short, still dark-spirit classics with long names",
   "filters": [
     {
-      "label": "Players",
+      "label": "Spirit",
       "sides": {
-        "pass": "Single-player only",
-        "fail": "Has multiplayer, even taking turns"
+        "pass": "Whisky, brandy, wine or liqueur",
+        "fail": "Vodka, gin, white rum or tequila"
       },
-      "text": "…is single-player only (taking turns counts as multiplayer)",
+      "text": "…has no clear spirit (vodka, gin, white rum, tequila) in it",
       "test": {
-        "tag": "multiplayer",
+        "tag": "clearSpirit",
         "op": "==",
         "value": false
       },
-      "receipt": "{answer} has a multiplayer mode."
+      "receipt": "{answer} is made with a clear spirit."
     },
     {
-      "label": "Series",
+      "label": "Bubbles",
       "sides": {
-        "pass": "Part of a series",
-        "fail": "A standalone game"
+        "pass": "A still drink",
+        "fail": "Topped with fizz"
       },
-      "text": "…is part of a game series",
+      "text": "…has nothing fizzy in it (soda, tonic, cola, ginger beer, sparkling wine)",
       "test": {
-        "tag": "series",
+        "tag": "fizzy",
+        "op": "==",
+        "value": false
+      },
+      "receipt": "{answer} is topped with something fizzy."
+    },
+    {
+      "label": "IBA list",
+      "sides": {
+        "pass": "On today’s IBA list",
+        "fail": "Off today’s IBA list"
+      },
+      "text": "…is on the International Bartenders Association’s current official list",
+      "test": {
+        "tag": "ibaOfficial",
         "op": "==",
         "value": true
       },
-      "receipt": "{answer} is a standalone game."
+      "receipt": "{answer} isn’t on the IBA’s current official list."
     },
     {
-      "label": "Origin",
+      "label": "Name",
       "sides": {
-        "pass": "Made in Japan",
-        "fail": "Made in North America or Europe"
+        "pass": "Two words or more",
+        "fail": "A one-word name"
       },
-      "text": "…was made in Japan",
+      "text": "…has a name of two or more words",
       "test": {
-        "tag": "countries",
-        "op": "includes",
-        "value": "jp"
+        "tag": "words",
+        "op": ">=",
+        "value": 2
       },
-      "receipt": "{answer} wasn't made in Japan."
+      "receipt": "{answer} is a one-word name."
     },
     {
-      "label": "PC",
+      "label": "Glass",
       "sides": {
-        "pass": "Console only",
-        "fail": "Also on PC"
+        "pass": "Served short",
+        "fail": "Served tall"
       },
-      "text": "…has never been released on PC (ports and remasters count)",
+      "text": "…is served short, in a cocktail or rocks glass",
       "test": {
-        "tag": "platforms",
-        "op": "excludes",
-        "value": "pc"
+        "tag": "tall",
+        "op": "==",
+        "value": false
       },
-      "receipt": "{answer} has been released on PC."
-    },
-    {
-      "label": "Era",
-      "sides": {
-        "pass": "Released before 2005",
-        "fail": "Released 2005 or later"
-      },
-      "text": "…was released before 2005",
-      "test": {
-        "tag": "year",
-        "op": "<",
-        "value": 2005
-      },
-      "receipt": "{answer} came out in {year}."
+      "receipt": "{answer} is served tall."
     }
   ]
 }

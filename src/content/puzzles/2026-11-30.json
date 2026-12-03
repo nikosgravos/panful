@@ -1,89 +1,83 @@
 {
-  "id": "tv-shows-medium",
-  "prompt": "Name a TV show",
-  "poolId": "tv",
+  "id": "vg-character-medium",
+  "prompt": "Name a video game character",
+  "poolId": "vg-character",
   "difficulty": "medium",
-  "vein": "Long-running TV-channel hits under 100 episodes",
+  "vein": "Classic heroines of Japanese games",
   "filters": [
-    {
-      "label": "Era",
-      "sides": {
-        "pass": "Premiered 2010 or later",
-        "fail": "Premiered before 2010"
-      },
-      "text": "…premiered in 2010 or later",
-      "test": {
-        "tag": "firstYear",
-        "op": ">=",
-        "value": 2010
-      },
-      "receipt": "{answer} premiered in {firstYear}.",
-      "ifMissing": "fails",
-      "missingReceipt": "{answer} has no premiere year on record."
-    },
     {
       "label": "Origin",
       "sides": {
-        "pass": "From the US, Canada or Mexico",
-        "fail": "From Europe, Asia or Australia"
+        "pass": "Made in Japan",
+        "fail": "Made in the West or China"
       },
-      "text": "…was made in North America (co-productions count)",
+      "text": "…was created by a Japanese studio",
       "test": {
-        "tag": "continents",
-        "op": "includes",
-        "value": "north-america"
-      },
-      "receipt": "{answer} was made outside North America.",
-      "ifMissing": "fails",
-      "missingReceipt": "{answer} has no country of origin on record."
-    },
-    {
-      "label": "Home",
-      "sides": {
-        "pass": "First shown on a TV channel",
-        "fail": "A streaming original"
-      },
-      "text": "…premiered on a TV channel (network or cable), not a streaming service",
-      "test": {
-        "tag": "streaming",
+        "tag": "originJapan",
         "op": "==",
-        "value": false
+        "value": true
       },
-      "receipt": "{answer} premiered on a streaming service.",
+      "receipt": "{answer} wasn’t created in Japan.",
       "ifMissing": "fails",
-      "missingReceipt": "{answer}'s original broadcaster isn't on record."
+      "missingReceipt": "{answer}’s studio isn’t on record."
     },
     {
-      "label": "Seasons",
+      "label": "Name length",
       "sides": {
-        "pass": "4 seasons or more",
-        "fail": "3 seasons or fewer"
+        "pass": "10 letters or more",
+        "fail": "9 letters or fewer"
       },
-      "text": "…has run for 4 seasons or more",
+      "text": "…has at least 10 letters in its full name",
       "test": {
-        "tag": "seasons",
+        "tag": "letters",
         "op": ">=",
-        "value": 4
+        "value": 10
       },
-      "receipt": "{answer} has {seasons} season(s).",
-      "ifMissing": "fails",
-      "missingReceipt": "{answer}'s season count isn't on record."
+      "receipt": "{answer} has {letters} letters."
     },
     {
-      "label": "Episodes",
+      "label": "Debut",
       "sides": {
-        "pass": "Under 100 episodes",
-        "fail": "100 episodes or more"
+        "pass": "Before 1995",
+        "fail": "1995 or later"
       },
-      "text": "…has fewer than 100 episodes",
+      "text": "…first appeared before 1995",
       "test": {
-        "tag": "episodes",
+        "tag": "debutYear",
         "op": "<",
-        "value": 100
+        "value": 1995
       },
-      "receipt": "{answer} has {episodes} episodes.",
+      "receipt": "{answer} debuted in {debutYear}."
+    },
+    {
+      "label": "Looks",
+      "sides": {
+        "pass": "Human or human-looking",
+        "fail": "A creature or machine"
+      },
+      "text": "…looks human (elves, gods and androids count)",
+      "test": {
+        "tag": "humanLooking",
+        "op": "==",
+        "value": true
+      },
+      "receipt": "{answer} is a creature or machine."
+    },
+    {
+      "label": "Gender",
+      "sides": {
+        "pass": "Female",
+        "fail": "Male"
+      },
+      "text": "…is female",
+      "test": {
+        "tag": "female",
+        "op": "==",
+        "value": true
+      },
+      "receipt": "{answer} is male.",
       "ifMissing": "fails",
-      "missingReceipt": "{answer}'s episode count isn't on record."
+      "missingReceipt": "{answer} isn’t listed as female."
     }
   ]
 }

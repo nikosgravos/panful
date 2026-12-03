@@ -1,83 +1,79 @@
 {
-  "id": "songs-solo-hits",
-  "prompt": "Name a song",
-  "poolId": "song",
-  "difficulty": "easy",
-  "vein": "Short-titled North American solo hits by men",
+  "id": "bugs-yellow-flyers",
+  "prompt": "Name a bug",
+  "poolId": "bug",
+  "difficulty": "medium",
+  "vein": "Two-word names ending in ant",
   "filters": [
     {
-      "label": "Era",
+      "label": "Wings",
       "sides": {
-        "pass": "Released before 2000",
-        "fail": "Released 2000 or later"
+        "pass": "Crawls",
+        "fail": "Flies"
       },
-      "text": "…came out before 2000",
+      "text": "…crawls",
       "test": {
-        "tag": "year",
+        "tag": "flies",
+        "op": "==",
+        "value": false
+      },
+      "receipt": "{answer} flies (an ordinary adult has working wings)."
+    },
+    {
+      "label": "Legs",
+      "sides": {
+        "pass": "Six legs or fewer",
+        "fail": "Eight legs or more"
+      },
+      "text": "…has six legs or fewer",
+      "test": {
+        "tag": "legCount",
         "op": "<",
-        "value": 2000
+        "value": 7
       },
-      "receipt": "{answer} came out in {year}."
+      "receipt": "{answer} has {legCount} legs."
     },
     {
-      "label": "Artist",
+      "label": "Growing up",
       "sides": {
-        "pass": "By a solo artist",
-        "fail": "By a band or group"
+        "pass": "Starts as a grub or caterpillar",
+        "fail": "Hatches as a mini adult"
       },
-      "text": "…is by a solo artist (duets of solo artists count; the original performer decides)",
+      "text": "…starts as a grub or caterpillar",
       "test": {
-        "tag": "band",
+        "tag": "pupa",
         "op": "==",
-        "value": false
+        "value": true
       },
-      "receipt": "{answer} is by a band or group.",
-      "ifMissing": "fails",
-      "missingReceipt": "{answer} is a traditional song with no original performer."
+      "receipt": "{answer} hatches looking like a small adult (no grub or pupa stage)."
     },
     {
-      "label": "Singer",
+      "label": "Venom",
       "sides": {
-        "pass": "Sung by a man",
-        "fail": "Sung by a woman"
+        "pass": "Venomous bite or sting",
+        "fail": "Venom-free"
       },
-      "text": "…is sung by a man (the original performer decides)",
+      "text": "…has a venomous bite or sting",
       "test": {
-        "tag": "female",
+        "tag": "venom",
         "op": "==",
-        "value": false
+        "value": true
       },
-      "receipt": "{answer} is sung by a woman.",
-      "ifMissing": "fails",
-      "missingReceipt": "{answer} is a duet of a man and a woman, or its original singer is disputed."
+      "receipt": "{answer} has no venom."
     },
     {
-      "label": "Title",
+      "label": "Name",
       "sides": {
-        "pass": "Title of three words or fewer",
-        "fail": "Title of four words or more"
+        "pass": "Two or more words",
+        "fail": "One-word name"
       },
-      "text": "…has a title of three words or fewer (not counting a part in brackets)",
+      "text": "…has a name of two or more words",
       "test": {
         "tag": "words",
-        "op": "<=",
-        "value": 3
+        "op": ">=",
+        "value": 2
       },
-      "receipt": "“{answer}” is {words} words long. (A part in brackets doesn't count.)"
-    },
-    {
-      "label": "Origin",
-      "sides": {
-        "pass": "From North America",
-        "fail": "From Europe"
-      },
-      "text": "…is by an artist from North America",
-      "test": {
-        "tag": "continents",
-        "op": "includes",
-        "value": "north-america"
-      },
-      "receipt": "{answer} isn’t from North America."
+      "receipt": "{answer} is a one-word name."
     }
   ]
 }

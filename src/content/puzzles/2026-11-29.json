@@ -1,89 +1,87 @@
 {
-  "id": "xmas-songs-medium",
-  "prompt": "Name a Christmas song",
-  "poolId": "xmas-song",
+  "id": "sneaker-medium",
+  "prompt": "Name a sneaker brand",
+  "poolId": "sneaker",
   "difficulty": "medium",
-  "vein": "American men singing songwriters' songs",
+  "vein": "American footwear upstarts since 1980",
   "filters": [
     {
-      "label": "Era",
+      "label": "Namesake",
       "sides": {
-        "pass": "Released 1955 or later",
-        "fail": "Written before 1955"
+        "pass": "Named for a thing or idea",
+        "fail": "Named after a person"
       },
-      "text": "…was first released in 1955 or later",
+      "text": "…is named after an animal, place, idea or made-up word, with no real person in its name",
       "test": {
-        "tag": "year",
+        "tag": "namedAfterPerson",
+        "op": "==",
+        "value": false
+      },
+      "receipt": "{answer} is named after a person.",
+      "ifMissing": "fails",
+      "missingReceipt": "{answer}’s name isn’t traced on record."
+    },
+    {
+      "label": "Home",
+      "sides": {
+        "pass": "Founded in the US",
+        "fail": "Founded in Europe or Asia"
+      },
+      "text": "…was founded in the United States",
+      "test": {
+        "tag": "originUS",
+        "op": "==",
+        "value": true
+      },
+      "receipt": "{answer} was founded abroad.",
+      "ifMissing": "fails",
+      "missingReceipt": "{answer}’s home country isn’t on record."
+    },
+    {
+      "label": "Name length",
+      "sides": {
+        "pass": "6 letters or more",
+        "fail": "5 letters or fewer"
+      },
+      "text": "…has at least 6 letters in its name",
+      "test": {
+        "tag": "letters",
         "op": ">=",
-        "value": 1955
+        "value": 6
       },
-      "receipt": "{answer} dates from {year}.",
-      "ifMissing": "fails",
-      "missingReceipt": "{answer} is a traditional song from long before 1955."
+      "receipt": "{answer} has {letters} letters."
     },
     {
-      "label": "Act",
+      "label": "Founded",
       "sides": {
-        "pass": "By a solo singer",
-        "fail": "By a band or group"
+        "pass": "1980 or later",
+        "fail": "Before 1980"
       },
-      "text": "…was first recorded by a solo singer (duets of solo singers count)",
+      "text": "…was founded in 1980 or later",
       "test": {
-        "tag": "band",
+        "tag": "founded",
+        "op": ">=",
+        "value": 1980
+      },
+      "receipt": "{answer} was founded in {founded}.",
+      "ifMissing": "fails",
+      "missingReceipt": "{answer}’s founding year isn’t on record."
+    },
+    {
+      "label": "First product",
+      "sides": {
+        "pass": "Started with footwear",
+        "fail": "Started with clothes or gear"
+      },
+      "text": "…started out making footwear",
+      "test": {
+        "tag": "startedWithShoes",
         "op": "==",
-        "value": false
+        "value": true
       },
-      "receipt": "{answer} was first recorded by a band or group.",
+      "receipt": "{answer} started with clothing or gear.",
       "ifMissing": "fails",
-      "missingReceipt": "{answer} has no single original act to count."
-    },
-    {
-      "label": "Voice",
-      "sides": {
-        "pass": "Sung by a man",
-        "fail": "Sung by a woman"
-      },
-      "text": "…is sung by a man (or men)",
-      "test": {
-        "tag": "female",
-        "op": "==",
-        "value": false
-      },
-      "receipt": "{answer} is sung by a woman.",
-      "ifMissing": "fails",
-      "missingReceipt": "{answer} is a duet of a man and a woman."
-    },
-    {
-      "label": "Origin",
-      "sides": {
-        "pass": "From North America",
-        "fail": "From Europe"
-      },
-      "text": "…is by a singer from North America",
-      "test": {
-        "tag": "continents",
-        "op": "includes",
-        "value": "north-america"
-      },
-      "receipt": "{answer} is by a singer from Europe.",
-      "ifMissing": "fails",
-      "missingReceipt": "{answer}'s singer isn't from North America."
-    },
-    {
-      "label": "Writer",
-      "sides": {
-        "pass": "Songwriters wrote it",
-        "fail": "The singer wrote it"
-      },
-      "text": "…was written by songwriters, not by the singer who first recorded it",
-      "test": {
-        "tag": "selfWritten",
-        "op": "==",
-        "value": false
-      },
-      "receipt": "{answer} was written or co-written by its singer.",
-      "ifMissing": "fails",
-      "missingReceipt": "{answer}'s writing credits aren't known."
+      "missingReceipt": "{answer}’s first product isn’t on record."
     }
   ]
 }

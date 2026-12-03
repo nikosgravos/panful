@@ -1,85 +1,88 @@
 {
-  "id": "xmas-films-medium",
-  "prompt": "Name a Christmas film",
-  "poolId": "xmas-film",
+  "id": "anime-character-medium",
+  "prompt": "Name an anime character",
+  "poolId": "anime-character",
   "difficulty": "medium",
-  "vein": "Short family films with no Santa in sight",
+  "vein": "Heroines of short modern fantasy anime",
   "filters": [
     {
-      "label": "Length",
+      "label": "Setting",
       "sides": {
-        "pass": "Under 100 minutes",
-        "fail": "100 minutes or longer"
+        "pass": "Set in an invented world",
+        "fail": "Set on Earth"
       },
-      "text": "…runs under 100 minutes",
+      "text": "…comes from a series set mainly in an invented world (Earth’s past or future counts as Earth)",
       "test": {
-        "tag": "minutes",
-        "op": "<",
-        "value": 100
-      },
-      "receipt": "{answer} runs {minutes} minutes.",
-      "ifMissing": "fails",
-      "missingReceipt": "{answer} has no running time on record."
-    },
-    {
-      "label": "Rating",
-      "sides": {
-        "pass": "Rated G or PG",
-        "fail": "Rated PG-13 or R"
-      },
-      "text": "…is rated for families (G or PG, or TV-G/TV-PG)",
-      "test": {
-        "tag": "familyRated",
+        "tag": "inventedWorld",
         "op": "==",
         "value": true
       },
-      "receipt": "{answer} is rated {rated}.",
+      "receipt": "{answer}’s series is set on Earth.",
       "ifMissing": "fails",
-      "missingReceipt": "{answer} has no US age rating on record."
-    },
-    {
-      "label": "Santa",
-      "sides": {
-        "pass": "A Santa-free story",
-        "fail": "Santa Claus appears"
-      },
-      "text": "…has no Santa Claus in it",
-      "test": {
-        "tag": "santa",
-        "op": "==",
-        "value": false
-      },
-      "receipt": "Santa Claus appears in {answer}."
-    },
-    {
-      "label": "Title",
-      "sides": {
-        "pass": "‘Christmas’-free title",
-        "fail": "‘Christmas’ in the title"
-      },
-      "text": "…doesn’t have the word Christmas in its title",
-      "test": {
-        "tag": "christmasTitle",
-        "op": "==",
-        "value": false
-      },
-      "receipt": "{answer} has Christmas in its title."
+      "missingReceipt": "{answer}’s setting isn’t on record."
     },
     {
       "label": "Era",
       "sides": {
-        "pass": "Released before 2010",
-        "fail": "Released 2010 or later"
+        "pass": "First anime in 2000 or later",
+        "fail": "First anime before 2000"
       },
-      "text": "…was released before 2010",
+      "text": "…comes from a series whose first anime (films and OVAs included) came out in 2000 or later",
       "test": {
-        "tag": "year",
-        "op": "<",
-        "value": 2010
+        "tag": "seriesYear",
+        "op": ">=",
+        "value": 2000
       },
-      "receipt": "{answer} came out in {year}.",
+      "receipt": "{answer}’s series reached the screen in {seriesYear}.",
       "ifMissing": "fails",
-      "missingReceipt": "{answer} has no release year on record."
+      "missingReceipt": "{answer}’s series has no year on record."
+    },
+    {
+      "label": "Length",
+      "sides": {
+        "pass": "Under 100 episodes",
+        "fail": "100 episodes or more"
+      },
+      "text": "…comes from a series with fewer than 100 TV episodes in all",
+      "test": {
+        "tag": "longRunning",
+        "op": "==",
+        "value": false
+      },
+      "receipt": "{answer}’s series runs 100 episodes or more.",
+      "ifMissing": "fails",
+      "missingReceipt": "{answer}’s episode count isn’t on record."
+    },
+    {
+      "label": "Gender",
+      "sides": {
+        "pass": "Female",
+        "fail": "Male"
+      },
+      "text": "…is female",
+      "test": {
+        "tag": "female",
+        "op": "==",
+        "value": true
+      },
+      "receipt": "{answer} is male.",
+      "ifMissing": "fails",
+      "missingReceipt": "{answer} isn’t listed as female."
+    },
+    {
+      "label": "Name",
+      "sides": {
+        "pass": "Goes by one name",
+        "fail": "First and last name"
+      },
+      "text": "…goes by a single name",
+      "test": {
+        "tag": "words",
+        "op": "==",
+        "value": 1
+      },
+      "receipt": "{answer} goes by more than one name."
     }
-  ]
+  ],
+  "popPower": 3.15
 }

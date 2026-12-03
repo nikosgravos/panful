@@ -1,57 +1,71 @@
 {
-  "id": "cocktail-medium",
-  "prompt": "Name a cocktail",
-  "poolId": "cocktail",
-  "difficulty": "medium",
-  "vein": "Short, still dark-spirit classics with long names",
+  "id": "bugs-spiders-easy",
+  "prompt": "Name a bug",
+  "poolId": "bug",
+  "difficulty": "easy",
+  "vein": "Spiders with two-word names",
   "filters": [
     {
-      "label": "Spirit",
+      "label": "Size",
       "sides": {
-        "pass": "Whisky, brandy, wine or liqueur",
-        "fail": "Vodka, gin, white rum or tequila"
+        "pass": "Under 23 mm",
+        "fail": "23 mm or bigger"
       },
-      "text": "…has no clear spirit (vodka, gin, white rum, tequila) in it",
+      "text": "…is under 23 mm long (an adult)",
       "test": {
-        "tag": "clearSpirit",
+        "tag": "sizeMm",
+        "op": "<",
+        "value": 23
+      },
+      "receipt": "{answer} grows to about {sizeMm} mm."
+    },
+    {
+      "label": "Moves",
+      "sides": {
+        "pass": "Crawls",
+        "fail": "Flies"
+      },
+      "text": "…crawls rather than flies",
+      "test": {
+        "tag": "flies",
         "op": "==",
         "value": false
       },
-      "receipt": "{answer} is made with a clear spirit."
+      "receipt": "{answer} flies."
     },
     {
-      "label": "Bubbles",
+      "label": "Legs",
       "sides": {
-        "pass": "A still drink",
-        "fail": "Topped with fizz"
+        "pass": "Eight legs or more",
+        "fail": "Six legs"
       },
-      "text": "…has nothing fizzy in it (soda, tonic, cola, ginger beer, sparkling wine)",
+      "text": "…has eight or more legs as an adult",
       "test": {
-        "tag": "fizzy",
-        "op": "==",
-        "value": false
+        "tag": "legCount",
+        "op": ">=",
+        "value": 8
       },
-      "receipt": "{answer} is topped with something fizzy."
+      "receipt": "{answer} has {legCount} legs."
     },
     {
-      "label": "IBA list",
+      "label": "Silk",
       "sides": {
-        "pass": "On today’s IBA list",
-        "fail": "Off today’s IBA list"
+        "pass": "Spins silk",
+        "fail": "Silk-free"
       },
-      "text": "…is on the International Bartenders Association’s current official list",
+      "text": "…spins silk",
       "test": {
-        "tag": "ibaOfficial",
+        "tag": "silk",
         "op": "==",
         "value": true
       },
-      "receipt": "{answer} isn’t on the IBA’s current official list."
+      "receipt": "{answer} doesn’t spin silk."
     },
     {
       "label": "Name",
       "sides": {
-        "pass": "Two words or more",
-        "fail": "A one-word name"
+        "pass": "Two or more words",
+        "fail": "One-word name"
       },
       "text": "…has a name of two or more words",
       "test": {
@@ -59,21 +73,7 @@
         "op": ">=",
         "value": 2
       },
-      "receipt": "{answer} is a one-word name."
-    },
-    {
-      "label": "Glass",
-      "sides": {
-        "pass": "Served short",
-        "fail": "Served tall"
-      },
-      "text": "…is served short, in a cocktail or rocks glass",
-      "test": {
-        "tag": "tall",
-        "op": "==",
-        "value": false
-      },
-      "receipt": "{answer} is served tall."
+      "receipt": "{answer} has a one-word name."
     }
   ]
 }
