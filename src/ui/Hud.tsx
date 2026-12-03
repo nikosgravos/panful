@@ -1,5 +1,6 @@
 import { FILTER_COUNT, MAX_GOLD, formatGold, type GameState, type PuzzleContext } from '../engine'
 import { FONT, inset, label } from './pixel'
+import { SoundButton } from './SoundButton'
 
 type Pip = 'passed' | 'salvaged' | 'missed' | 'next' | 'hidden'
 
@@ -54,6 +55,7 @@ export function Hud({ game, pop = true }: { ctx: PuzzleContext; game: GameState;
           </span>
         )}
       </div>
+      <SoundButton size={26} />
     </div>
   )
 }

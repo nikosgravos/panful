@@ -2,6 +2,8 @@ import { useState } from 'react'
 import { CLAIM_GOLD, FILTER_COUNT, FILTER_GOLD, formatGold, MAX_GOLD, PACE, TIER_GOLD, TIER_NAME, type Puzzle } from '../engine'
 import { dateMs, formatPanDate } from '../ui/format'
 import { FONT, darkButton, drop, goldButton, label, parchment, ring, shadow, walnut } from '../ui/pixel'
+import { sound } from '../audio/sound'
+import { SoundButton } from '../ui/SoundButton'
 import { TIER_COLOR } from '../ui/tiers'
 import { DifficultyTag } from '../ui/Difficulty'
 import { loadResults, streakOn } from '../ui/results'
@@ -36,6 +38,9 @@ export function Title({ puzzle, isToday, ready, loadError, onStart, onArchive, o
 
   return (
     <>
+      <div className="sound-corner">
+        <SoundButton size={36} />
+      </div>
       <div className={`layout-col layout-top title-top${howOpen ? ' how-open' : ''}`}>
         <h1
           style={{
@@ -113,7 +118,10 @@ export function Title({ puzzle, isToday, ready, loadError, onStart, onArchive, o
           <button type="button" onClick={isToday ? onArchive : onToday} style={{ ...darkButton, flex: 1, height: 40, fontSize: 13 }}>
             {isToday ? 'Previous pans' : "Back to today's pan"}
           </button>
-          <button type="button" onClick={() => setHowOpen(true)} aria-expanded={howOpen} aria-controls="how-to-pan" style={{ ...darkButton, flex: 1, height: 40, fontSize: 13 }}>
+          <button type="button" onClick={() => {
+              sound.cue({ cue: 'page' })
+              setHowOpen(true)
+            }} aria-expanded={howOpen} aria-controls="how-to-pan" style={{ ...darkButton, flex: 1, height: 40, fontSize: 13 }}>
             How to play
           </button>
         </div>

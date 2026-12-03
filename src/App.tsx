@@ -1,4 +1,6 @@
 import { useEffect, useReducer } from 'react'
+import type { Screen } from './audio/cues'
+import { useGameSound } from './audio/useSound'
 import { loadPuzzle, todaysPuzzle } from './content'
 import { GameRuleError, commitAnswer, giveUp, repan, revealNext, salvage, stakeClaim, startGame, summarize, walkAway, type GameState, type Puzzle, type PuzzleContext } from './engine'
 import type { SceneVariant } from './scene/drawScene'
@@ -12,8 +14,6 @@ import { Title } from './screens/Title'
 import { WIDE_LAYOUT, useNow, useWide } from './ui/hooks'
 
 // Screen state machine: title (or archive → title) → pan → shake ×5 (with rescues) → claim → result → title.
-
-type Screen = 'title' | 'archive' | 'pan' | 'shake' | 'claim' | 'result'
 
 interface AppState {
   screen: Screen
@@ -123,6 +123,7 @@ export default function App() {
   const nugs = finished ?? 'golden'
   // How much of the pan's gravel is washed out: one step per filter revealed.
   const stage = screen === 'claim' || screen === 'result' ? 5 : screen === 'shake' ? game.revealed : 0
+  useGameSound({ screen, game }, stage, finished)
   const at = game.log.length
   const isToday = puzzle.id === todaysPuzzle(now).id
 

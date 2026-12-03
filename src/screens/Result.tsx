@@ -1,8 +1,10 @@
 import { useEffect, useRef, useState } from 'react'
+import { sound } from '../audio/sound'
 import { loadScores } from '../content'
 import { MAX_GOLD, SHARE_EMOJI, TIER_NAME, formatGold, pickShare, shareMarks, shareText, summarize, type GameState, type PuzzleContext, type ScoreDistribution } from '../engine'
 import { dateMs, formatPanDate, untilMidnight } from '../ui/format'
 import { ScoreCurve } from '../ui/ScoreCurve'
+import { SoundButton } from '../ui/SoundButton'
 import { verdictLine } from '../ui/verdict'
 import { useNow } from '../ui/hooks'
 import { NugsBadge } from '../ui/NugsBadge'
@@ -73,6 +75,7 @@ export function Result({ ctx, game, isToday, onBack }: ResultProps) {
   const line = verdictLine(game, ctx)
 
   const share = async () => {
+    sound.cue({ cue: 'share' })
     const result = await shareOrCopy(shareText(game, ctx) + (isToday && streak >= 2 ? `
 🔥 ${streak}-day streak` : ''))
     if (result === 'copied') setCopied('Copied')
@@ -83,8 +86,11 @@ export function Result({ ctx, game, isToday, onBack }: ResultProps) {
     <>
       <div className="layout-col layout-top">
         <section ref={sectionRef} tabIndex={-1} aria-label="Your result" style={{ ...walnut(TIER_COLOR[tier]), display: 'flex', flexDirection: 'column', gap: 8, padding: '12px 14px', outline: 'none' }}>
-          <span style={label('#e8d3a8', 11)}>
-            Pan #{puzzle.number} · {puzzle.prompt}
+          <span style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}>
+            <span style={label('#e8d3a8', 11)}>
+              Pan #{puzzle.number} · {puzzle.prompt}
+            </span>
+            <SoundButton size={26} />
           </span>
           <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
             <NugsBadge variant={tier} size={56} label={`Nugs as ${TIER_NAME[tier]}`} />

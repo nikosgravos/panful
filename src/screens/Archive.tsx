@@ -7,6 +7,7 @@ import { FONT, buttonReset, darkButton, inset, label, walnut } from '../ui/pixel
 import { loadResults } from '../ui/results'
 import { TIER_COLOR } from '../ui/tiers'
 import { DifficultyTag } from '../ui/Difficulty'
+import { SoundButton } from '../ui/SoundButton'
 
 export interface ArchiveProps {
   onChoose: (puzzle: Puzzle) => void
@@ -23,9 +24,12 @@ export function Archive({ onChoose, onBack }: ArchiveProps) {
     <>
       <div className="layout-col layout-top">
         <section aria-labelledby="archive-title" style={{ ...walnut(), display: 'flex', flexDirection: 'column', gap: 10, padding: '12px 14px 14px' }}>
-          <h1 id="archive-title" style={{ margin: 0, fontFamily: FONT.rye, fontWeight: 400, fontSize: 28, color: '#ffd34d' }}>
-            Previous pans
-          </h1>
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}>
+            <h1 id="archive-title" style={{ margin: 0, fontFamily: FONT.rye, fontWeight: 400, fontSize: 28, color: '#ffd34d' }}>
+              Previous pans
+            </h1>
+            <SoundButton size={30} />
+          </div>
           <ol style={{ listStyle: 'none', margin: 0, padding: 0, display: 'flex', flexDirection: 'column', gap: 8 }}>
             {puzzles.map((p, i) => {
               const r = results[p.id]

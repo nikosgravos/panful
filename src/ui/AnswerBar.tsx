@@ -1,4 +1,5 @@
-import { type FormEvent } from 'react'
+import { useEffect, useRef, type FormEvent } from 'react'
+import { sound } from '../audio/sound'
 import { PACE, formatGold, paceFactor } from '../engine'
 import { FINE_POINTER } from './hooks'
 import { FONT, buttonReset, inset, key, ring, srOnly } from './pixel'
@@ -17,6 +18,10 @@ export interface AnswerBarProps {
 
 /** Text input + submit: the one control for typing an answer. */
 export function AnswerBar({ value, onChange, onSubmit, submitLabel, placeholder, note, correction }: AnswerBarProps) {
+  // Each new error knocks, even the same one twice (every try makes a new note).
+  useEffect(() => {
+    if (note?.error) sound.cue({ cue: 'wrong' })
+  }, [note])
   const submit = (e: FormEvent) => {
     e.preventDefault()
     onSubmit()
@@ -36,7 +41,10 @@ export function AnswerBar({ value, onChange, onSubmit, submitLabel, placeholder,
         <input
           id="answer"
           value={value}
-          onChange={(e) => onChange(e.target.value)}
+          onChange={(e) => {
+            sound.cue({ cue: e.target.value.length < value.length ? 'erase' : 'type' })
+            onChange(e.target.value)
+          }}
           placeholder={placeholder}
           autoComplete="off"
           autoCapitalize="none"
@@ -71,6 +79,11 @@ export function AnswerBar({ value, onChange, onSubmit, submitLabel, placeholder,
 export function PayChip({ base, elapsed, onDark = false }: { base: number; elapsed: number; /** On a dark panel (the rescue dock) rather than parchment. */ onDark?: boolean }) {
   const full = paceFactor(elapsed) === 1
   const left = Math.max(0, 1 - elapsed / PACE.fullMs)
+  const wasFull = useRef(full)
+  useEffect(() => {
+    if (wasFull.current && !full) sound.cue({ cue: 'late' })
+    wasFull.current = full
+  }, [full])
   const pay = Math.round((base * paceFactor(elapsed)) / 5) * 5
   return (
     <span className={`pay-chip${full ? '' : ' late'}${onDark ? ' on-dark' : ''}`} title={`Answer within ${PACE.fullMs / 1000} seconds for full pay; slower answers earn half.`}>

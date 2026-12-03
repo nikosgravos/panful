@@ -1,4 +1,6 @@
 import { useEffect, useRef } from 'react'
+import { sound } from '../audio/sound'
+import { soundstage } from '../audio/soundstage'
 import { useReducedMotion } from '../ui/hooks'
 import type { NugsVariant } from './nugs'
 import { createSceneRenderer, sceneLabel, type SceneOutcome, type SceneRenderer, type SceneVariant } from './drawScene'
@@ -8,6 +10,10 @@ const FPS = 60
 const FPS_REDUCED = 20
 /** Render at the device's pixel density, capped at this many pixels on very large screens. */
 const MAX_PIXELS = 2_600_000
+
+/** The bare scene, not a panel or control over it: the canvas, or the empty layout boxes above it. */
+const BACKDROP = /\b(layout|layout-ui|layout-gap|layout-col|layout-scene|nugget)\b/
+const isBackdrop = (el: EventTarget | null) => el instanceof HTMLCanvasElement || (el instanceof HTMLElement && el.tagName === 'DIV' && BACKDROP.test(el.className))
 
 export interface SceneProps {
   variant?: SceneVariant
@@ -65,6 +71,35 @@ export function Scene({ variant = 'title', outcome = 'gold', nugs = 'golden', la
     raf = requestAnimationFrame(frame)
     return () => cancelAnimationFrame(raf)
   }, [variant, outcome, nugs, reducedMotion, layout, stage, shakeKey])
+
+  // Tapping the scene: the river splashes, the fire flares, birds scatter. Purely decorative, so it
+  // never takes a press from the controls, which sit above the scene.
+  useEffect(() => {
+    const at = (e: PointerEvent) => {
+      const cv = canvasRef.current, box = cv?.getBoundingClientRect()
+      if (!cv || !box || !isBackdrop(e.target)) return null
+      const k = cv.width / Math.max(1, box.width)
+      return [(e.clientX - box.left) * k, (e.clientY - box.top) * k] as const
+    }
+    const down = (e: PointerEvent) => {
+      const p = at(e)
+      const poked = p && e.button === 0 ? rendererRef.current?.poke(...p) : null
+      if (poked) sound.cue({ cue: 'poke', ...poked })
+    }
+    const move = (e: PointerEvent) => {
+      if (e.pointerType !== 'mouse') return
+      const p = at(e), thing = p ? rendererRef.current?.hit(...p) : null
+      if (e.target instanceof HTMLElement && isBackdrop(e.target)) e.target.style.cursor = thing && !['sky', 'sand', 'cliff', 'water'].includes(thing) ? 'pointer' : ''
+    }
+    document.addEventListener('pointerdown', down)
+    document.addEventListener('pointermove', move, { passive: true })
+    soundstage.fish = () => rendererRef.current?.fish() ?? null
+    return () => {
+      document.removeEventListener('pointerdown', down)
+      document.removeEventListener('pointermove', move)
+      soundstage.fish = () => null
+    }
+  }, [])
 
   return (
     <div role="img" aria-label={sceneLabel(variant)} style={{ position: 'absolute', inset: 0, overflow: 'hidden', background: '#0d5460' }}>

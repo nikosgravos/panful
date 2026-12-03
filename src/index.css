@@ -292,3 +292,19 @@ input:focus-visible { outline-offset: 0 }
   .layout-col, .nugget, .nugs-badge, .stamp { animation: none }
   .gold-pop { display: none }
 }
+/* Sound: the speaker in the title's corner, and its panel (a portal over everything). */
+.sound-corner { position: absolute; z-index: 2; top: max(8px, env(safe-area-inset-top)); right: 10px }
+.sound-button::after { content: ''; position: absolute; inset: -7px }
+.sound-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: grid;
+  place-items: center;
+  background: #0a0605b8;
+  font-family: 'Oswald', 'Arial Narrow', sans-serif;
+}
+.fader { width: 100%; min-width: 0; height: 28px; margin: 0; accent-color: #c97a0e; color-scheme: light }
+@media (min-width: 1000px) and (min-height: 560px) {
+  .sound-corner { position: fixed; top: 20px; right: 20px }
+}

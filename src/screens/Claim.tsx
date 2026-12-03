@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { CLAIM_GOLD, FILTER_COUNT, checkClaim, formatGold, jumpLoss, percent, pickShare, type GameState, type PuzzleContext } from '../engine'
+import { sound } from '../audio/sound'
 import { AnswerBar } from '../ui/AnswerBar'
 import { useAutocorrect } from '../ui/hooks'
 import { Hud } from '../ui/Hud'
@@ -43,6 +44,7 @@ export function Claim({ ctx, game, onStake, onWalk, onFinish }: ClaimProps) {
     if (t.kind === 'empty') return setNote({ text: `Nothing typed. Type another ${noun.bare} to re-pan with, or challenge with ${name(pick)}.`, error: true })
     if (t.kind === 'unknown') return setNote({ text: notInPool(ctx, value), error: true })
     if (!checkClaim(game, ctx, t.answer.id).ok) return setNote({ text: whyNot(ctx, t.answer, FILTER_COUNT), error: true })
+    sound.cue({ cue: 'swap' })
     setPick(t.answer.id)
     setValue('')
     setNote({ text: t.answer.id === game.answerId ? `Back to ${t.answer.name}.` : `Re-panned with ${t.answer.name}. Challenge with it when you're ready.`, error: false })

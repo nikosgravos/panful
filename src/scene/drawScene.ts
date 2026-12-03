@@ -7,6 +7,8 @@
 //
 // Layout uses 130×281 design units mapped with a uniform scale `u`, centered horizontally and
 // anchored to the bottom, so the pan always sits at the same place relative to the UI.
+import { soundstage, type Thing } from '../audio/soundstage'
+import { gust } from '../audio/weather'
 import { NUGS, type NugsVariant } from './nugs'
 
 export type SceneVariant = 'title' | 'pan' | 'shake' | 'result'
@@ -147,6 +149,15 @@ export function createSceneRenderer() {
   let washFrom = 0, washTo = 0, washAt = -Infinity
   // The silt level eases from one stage's height to the next over SILT_S seconds.
   let silt = SILT[0], siltFrom = SILT[0], siltTo = SILT[0], siltAt = -Infinity
+  // What the player has tapped lately, and how the last frame was laid out (for finding what's there).
+  const clock = () => (performance.now() - t0) / 1000
+  /** Rings on the water, with a splash of drops; `fish` also draws one jumping. */
+  const ripples: { x: number; y: number; at: number; size: number; fish: number }[] = []
+  /** Sparks off the fire, grit off rock and sand, glints off gold. */
+  const bits: { x: number; y: number; vx: number; vy: number; at: number; life: number; color: string; star: boolean; fall: number }[] = []
+  let hopAt = -Infinity, knockAt = -Infinity, flareAt = -Infinity
+  const startle = [-Infinity, -Infinity, -Infinity]
+  let frame: { W: number; u: number; X: (x: number) => number; hz: number; sand: number; H: number; title: boolean; birds: (Pt | null)[]; nugs: Pt; nugsSize: number; waterW: number; still: boolean } | null = null
 
   function draw(cv: HTMLCanvasElement, { variant: v, outcome: out, nugs: look, reducedMotion, shift = 0, reserve = 0, stage: stageIn = 0, shakeKey }: SceneOptions) {
     const W = cv.width, H = cv.height
@@ -183,6 +194,14 @@ export function createSceneRenderer() {
     const sunX = X(96), sunY = hz - (title ? 40 : 26) * u
     const lw = Math.max(1, 0.55 * u) // outline width
     const P = (x: number, dy: number): Pt => [X(x), hz + dy * u]
+    // The wind (shared with the sound): still air leans nothing.
+    const wind = calm * gust(performance.now() / 1000)
+    const panOf = (x: number) => Math.max(-1, Math.min(1, (x / W) * 2 - 1))
+    const birds: (Pt | null)[] = [null, null, null]
+    frame = { W, H, u, X, hz, sand, title, birds, nugs: [X(58.5), hz - 11 * u], nugsSize: 16 * Math.max(1, Math.round(u * 0.8)), waterW: Math.max(40, W - reserve), still: reducedMotion }
+    /** Nugs' hop when tapped. */
+    const hopK = (t - hopAt) / 0.5
+    const tapHop = !reducedMotion && hopK < 1 ? Math.sin(hopK * Math.PI) * 5 * u : 0
 
     /** Fine film grain over the whole scene (Nugs is drawn after it, untouched). */
     const drawGrain = () => {
@@ -215,7 +234,7 @@ export function createSceneRenderer() {
       const still = rot === 0 && squash === 0
       g.imageSmoothingEnabled = !still
       g.imageSmoothingQuality = 'high'
-      g.translate(still ? Math.round(bx) : bx, still ? Math.round(by) : by); g.rotate(rot); g.scale(1 + squash, 1 - squash)
+      g.translate(still ? Math.round(bx) : bx, still ? Math.round(by) : by - tapHop); g.rotate(rot); g.scale(1 + squash, 1 - squash)
       g.drawImage(big, -8 * kk - 1, -16 * kk - 1)
       g.restore()
     }
@@ -497,12 +516,18 @@ export function createSceneRenderer() {
     }
     for (let k = 0; k < 3; k++) {
       const span = W + 40 * u
-      const bx = ((hash(k + 20) * span + t * (4 + k) * u) % span) - 20 * u, by = Y(20 + k * 7 + Math.sin(t * 0.8 + k) * 2)
+      const scare = Math.max(0, 1 - (t - startle[k]) / 2.2), up = reducedMotion ? 0 : Math.sin(Math.min(1, (t - startle[k]) / 2.2) * Math.PI) * 9 * u
+      const bx = ((hash(k + 20) * span + t * (4 + k) * u) % span) - 20 * u, by = Y(20 + k * 7 + Math.sin(t * 0.8 + k) * 2) - (scare > 0 ? up : 0)
       if (by > hz - 6 * u) continue
-      const flap = Math.sin(t * 7 + k * 2) * 0.9 * u, w = 2.2 * u
+      if (bx > 0 && bx < W) birds[k] = [bx, by]
+      const flap = Math.sin(t * (7 + (scare > 0 ? 9 : 0)) + k * 2) * 0.9 * u, w = 2.2 * u
       g.beginPath(); g.moveTo(bx - w, by - flap); g.quadraticCurveTo(bx - w * 0.4, by - flap * 0.2 - 0.6 * u, bx, by); g.quadraticCurveTo(bx + w * 0.4, by - flap * 0.2 - 0.6 * u, bx + w, by - flap)
       g.strokeStyle = '#4a2350'; g.lineWidth = 0.4 * u; g.stroke()
     }
+
+    // Tell the sound where things are.
+    soundstage.birds = birds.flatMap((b) => (b ? [panOf(b[0])] : []))
+    soundstage.fire = panOf(X(31)); soundstage.mine = panOf(X(20)); soundstage.pan = panOf(X(65))
 
     // ---- river life: sun on the water, streaks, foam, leaves -------------------------------------
     g.save(); g.globalCompositeOperation = 'screen'
@@ -541,19 +566,63 @@ export function createSceneRenderer() {
       const fx = X(31), fb = hz + 2 * u
       glow(g, fx, fb - 2 * u, 10 * u, '#ffb060', 0.5)
       for (let k = 0; k < 6; k++) {
-        const ph = (t * 0.22 + k / 6) % 1, sx2 = fx + Math.sin(ph * 5 + t * 0.7) * 2.5 * u + ph * 7 * u, sy2 = fb - (5 + ph * 20) * u, r = (1.2 + ph * 3) * u
+        const ph = (t * 0.22 + k / 6) % 1, sx2 = fx + Math.sin(ph * 5 + t * 0.7) * 2.5 * u + ph * (4 + wind * 16) * u, sy2 = fb - (5 + ph * (20 - wind * 6)) * u, r = (1.2 + ph * 3) * u
         const a = smooth(0, 0.15, ph) * (1 - ph) * 0.5
         g.fillStyle = rad(g, sx2, sy2, r, [[0, rgba('#d8c8c0', a)], [0.6, rgba('#e8d0c8', a * 0.5)], [1, rgba('#e8d0c8', 0)]])
         g.fillRect(sx2 - r, sy2 - r, r * 2, r * 2)
       }
-      const fl = 1 + Math.sin(t * 11) * 0.1 + Math.sin(t * 17) * 0.07
+      const flare = Math.max(0, 1 - (t - flareAt) / 0.9)
+      const fl = 1 + Math.sin(t * 11) * 0.1 + Math.sin(t * 17) * 0.07 + flare * 0.5
       const flame = (h: number, w: number, cols: string[], ph: number) => {
-        const tipX = fx + Math.sin(t * 8 + ph) * 0.8 * u, tipY = fb - h
+        const tipX = fx + Math.sin(t * 8 + ph) * 0.8 * u + wind * h * 0.35, tipY = fb - h
         g.beginPath(); g.moveTo(fx - w, fb); g.bezierCurveTo(fx - w * 1.1, fb - h * 0.45, tipX - w * 0.2, fb - h * 0.7, tipX, tipY); g.bezierCurveTo(tipX + w * 0.2, fb - h * 0.7, fx + w * 1.1, fb - h * 0.45, fx + w, fb); g.closePath()
         g.fillStyle = lin(g, 0, tipY, 0, fb, cols); g.fill()
       }
       flame(6 * u * fl, 1.9 * u, ['rgba(232,85,58,0.2)', '#e8553a', '#d8452a'], 0); flame(4.4 * u * fl, 1.3 * u, ['rgba(245,154,88,0.3)', '#f59a58', '#f59a58'], 1); flame(2.6 * u * fl, 0.75 * u, ['rgba(255,247,214,0.4)', '#fff3c4', '#ffe08a'], 2)
       glow(g, fx, fb - 2.5 * u, 4 * u, '#ffe08a', 0.45)
+    }
+
+    drawTouches()
+
+    /** What taps (and fish) leave behind: rings, drops, sparks and glints. */
+    function drawTouches() {
+      for (let i = ripples.length - 1; i >= 0; i--) {
+        const r = ripples[i], age = t - r.at
+        if (age > 2.2) { ripples.splice(i, 1); continue }
+        if (age < 0) continue
+        for (let k = 0; k < 3; k++) {
+          const ph = (age - k * 0.22) / 1.5
+          if (ph <= 0 || ph >= 1) continue
+          const rx = (1.5 + ph * 11 * r.size) * u
+          ellipse(g, r.x, r.y, rx, rx * 0.36); g.strokeStyle = rgba('#dffff6', (1 - ph) * 0.75); g.lineWidth = 0.5 * u * (1 - ph * 0.5); g.stroke()
+        }
+        if (reducedMotion) continue
+        // A crown of drops.
+        const d = age / 0.55
+        if (d < 1) for (let k = 0; k < 6; k++) {
+          const a = (k / 5 - 0.5) * 2.2, x = r.x + Math.sin(a) * d * 6 * r.size * u, y = r.y - Math.sin(d * Math.PI) * (5 + hash(k + r.at) * 5) * r.size * u
+          ellipse(g, x, y, 0.55 * u * (1 - d * 0.5), 0.7 * u * (1 - d * 0.5)); g.fillStyle = rgba('#dffff6', 1 - d * 0.6); g.fill()
+        }
+        // A fish, over in a moment.
+        const j = age / 0.6
+        if (r.fish && j < 1) {
+          const x = r.x + (j - 0.5) * 12 * u * r.fish, y = r.y - Math.sin(j * Math.PI) * 9 * u, rot = Math.atan2(-Math.cos(j * Math.PI) * 9 * Math.PI, 12) * r.fish
+          g.save(); g.beginPath(); g.rect(0, 0, W, r.y + 0.5 * u); g.clip()
+          g.translate(x, y); g.rotate(rot); g.scale(r.fish, 1)
+          g.beginPath(); g.moveTo(-2.4 * u, 0); g.lineTo(-4.2 * u, -1.3 * u); g.lineTo(-3.8 * u, 0); g.lineTo(-4.2 * u, 1.3 * u); g.closePath(); g.fillStyle = '#c0705a'; g.fill(); g.strokeStyle = INK; g.lineWidth = lw * 0.6; g.stroke()
+          ellipse(g, 0, 0, 2.8 * u, 1.15 * u); g.fillStyle = lin(g, 0, -1.2 * u, 0, 1.2 * u, ['#6f8a86', '#e8a890', '#ffe3cf']); g.fill(); g.strokeStyle = INK; g.lineWidth = lw * 0.6; g.stroke()
+          ellipse(g, 1.7 * u, -0.25 * u, 0.25 * u, 0.25 * u); g.fillStyle = INK; g.fill()
+          g.restore()
+        }
+      }
+      for (let i = bits.length - 1; i >= 0; i--) {
+        const b = bits[i], age = t - b.at, k = age / b.life
+        if (k > 1) { bits.splice(i, 1); continue }
+        if (k < 0) continue
+        if (b.star) { sparkle(g, b.x, b.y, k * 0.2, 2.4 * u); continue }
+        const x = b.x + (b.vx * age + wind * age * 6) * u, y = b.y + (b.vy * age + b.fall * age * age) * u
+        ellipse(g, x, y, 0.4 * u * (1 - k * 0.5), 0.4 * u * (1 - k * 0.5)); g.fillStyle = rgba(b.color, 1 - k); g.fill()
+      }
     }
 
     if (title) {
@@ -584,7 +653,8 @@ export function createSceneRenderer() {
     const shaking = sh > 0.02
     const sw = t * 8
     const idle = reducedMotion ? 0 : 1
-    const tilt = sh * Math.sin(sw) * 0.08 + (1 - sh) * idle * Math.sin(t * 1.3) * 0.015
+    const knock = Math.max(0, 1 - (t - knockAt) / 0.8) ** 2
+    const tilt = sh * Math.sin(sw) * 0.08 + (1 - sh) * idle * Math.sin(t * 1.3) * 0.015 + (knock > 0 ? idle * knock * Math.sin((t - knockAt) * 16) * 0.035 : 0)
     const pcx = cx + sh * Math.sin(sw) * 2 * u
     const pcy = cy - (sh * (1 - Math.cos(sw * 2)) * u + (1 - sh) * idle * Math.sin(t * 1.6) * 0.8 * u)
     const slosh = -sh * Math.sin(sw - 0.8) * 7 * u + (1 - sh) * Math.sin(tw * 1.1) * u
@@ -689,6 +759,7 @@ export function createSceneRenderer() {
     // ---- Nugs and the outcome -----------------------------------------------------------------
     const k = Math.max(2, Math.round(u * 1.4))
     const [nbx, nby] = rp(0, 2 * u)
+    if (frame) { frame.nugs = [nbx, nby]; frame.nugsSize = 16 * k }
     drawGrain()
     if (v === 'result' && out === 'gold') {
       const hop = calm * Math.pow(Math.abs(Math.sin(t * 2.6)), 1.5) * 5 * u
@@ -803,7 +874,77 @@ export function createSceneRenderer() {
     drawKeptPebbles()
   }
 
-  return { draw }
+  /** What is at a point of the canvas (canvas pixels), or null before the first frame. */
+  function hit(x: number, y: number): Thing | null {
+    const f = frame
+    if (!f) return null
+    const { u, X, hz, sand, W } = f
+    const near = (cx: number, cy: number, r: number) => Math.hypot(x - cx, y - cy) < r * u
+    if (f.birds.some((b) => b && near(b[0], b[1], 6))) return 'bird'
+    if (Math.abs(x - f.nugs[0]) < f.nugsSize * 0.45 && y < f.nugs[1] && y > f.nugs[1] - f.nugsSize * 0.95) return 'nugs'
+    if (f.title) {
+      if (x > X(72) && x < X(80) && y > hz - 14 * u && y < hz + 3 * u) return 'tools'
+      if (x > X(41) && x < X(47) && y > hz - 16 * u && y < hz + 4 * u) return 'tools'
+      if (x > X(47) && x < X(71.5) && y > hz - 15 * u && y < hz + 6 * u) return 'cart'
+      if (x > X(5) && x < X(37) && y > hz - 28 * u && y < hz + 3 * u) return 'mine'
+      if (x > X(82) && x < X(100) && y > hz - 16 * u && y < hz + 3 * u) return 'cactus'
+    } else {
+      const ex = (x - X(65)) / (46 * u), ey = (y - (f.H - 281 * u + 166 * u + 2 * u)) / (21 * u)
+      if (ex * ex + ey * ey < 1) return 'pan'
+      if (Math.abs(x - X(31)) < 5 * u && y > hz - 8 * u && y < hz + 5 * u) return 'fire'
+      if (Math.abs(x - X(20)) < 8 * u && y > hz - 10 * u && y < hz + 3 * u) return 'tent'
+      if (Math.abs(x - (W - 30 * u)) < 4 * u && y > hz - 8 * u && y < hz + 3 * u) return 'cactus'
+    }
+    if (near(X(10), sand + 9 * u, 6) || near(W - 14 * u, sand + 14 * u, 7) || near(X(30), sand + 22 * u, 4)) return 'rock'
+    if (y > sand) return 'water'
+    if (y > hz) return 'sand'
+    const s2 = f.title ? 1 : 0.55
+    if ((x < 28 * u || x > W - 22 * u) && y > hz - 70 * s2 * u) return 'cliff'
+    return 'sky'
+  }
+
+  /** Taps the scene: things ripple, spark, hop and scatter. Returns what was tapped and where (as a stereo pan). */
+  function poke(x: number, y: number): { thing: Thing; pan: number } | null {
+    const thing = hit(x, y), f = frame
+    if (!thing || !f) return null
+    const at = clock(), { u } = f
+    const burst = (n: number, color: string, spread: number, lift: number, fall: number, life: number) => {
+      if (!f.still) for (let i = 0; i < n; i++) bits.push({ x, y, vx: (Math.random() - 0.5) * spread, vy: -lift * (0.4 + Math.random() * 0.6), at, life: life * (0.6 + Math.random() * 0.4), color, star: false, fall })
+    }
+    switch (thing) {
+      case 'water': ripples.push({ x, y, at, size: 1, fish: 0 }); break
+      case 'rock': burst(5, '#dffff6', 16, 14, 30, 0.6); break
+      case 'pan': knockAt = at; break
+      case 'nugs': hopAt = at; bits.push({ x: f.nugs[0] + f.nugsSize * 0.3, y: f.nugs[1] - f.nugsSize * 0.8, vx: 0, vy: 0, at, life: 0.5, color: '', star: true, fall: 0 }); break
+      case 'fire': flareAt = at; burst(16, '#ffd27a', 12, 26, 4, 1.2); break
+      case 'cart': for (let i = 0; i < 4; i++) bits.push({ x: x + (Math.random() - 0.5) * 9 * u, y: y + (Math.random() - 0.5) * 5 * u, vx: 0, vy: 0, at: at + i * 0.08, life: 0.5, color: '', star: true, fall: 0 }); break
+      case 'tools': burst(6, '#fff3c4', 20, 12, 26, 0.45); break
+      case 'sand': burst(7, '#ecc884', 14, 10, 30, 0.6); break
+      case 'cliff': burst(6, '#b24c2c', 8, 2, 34, 1); break
+      case 'cactus': burst(3, '#eef6d0', 14, 8, 24, 0.6); break
+      case 'mine': burst(5, '#c9a46a', 8, 1, 14, 1); break
+      case 'bird': startle.forEach((_, k) => { const b = f.birds[k]; if (b && Math.hypot(x - b[0], y - b[1]) < 14 * u) startle[k] = at }); break
+    }
+    if (ripples.length > 24) ripples.shift()
+    if (bits.length > 160) bits.splice(0, bits.length - 160)
+    return { thing, pan: Math.max(-1, Math.min(1, (x / f.W) * 2 - 1)) }
+  }
+
+  /** A fish jumps somewhere in view of the pan. Returns where (as a stereo pan). */
+  function fish(): number | null {
+    const f = frame
+    if (!f || document.hidden) return null
+    for (let tries = 0; tries < 12; tries++) {
+      const x = (0.06 + Math.random() * 0.88) * f.waterW, y = f.sand + (8 + Math.random() * 34) * f.u
+      const ex = (x - f.X(65)) / (54 * f.u), ey = (y - (f.H - 281 * f.u + 168 * f.u)) / (30 * f.u)
+      if (y > f.H - 4 * f.u || (!f.title && ex * ex + ey * ey < 1)) continue
+      ripples.push({ x, y, at: clock(), size: 0.8, fish: Math.random() < 0.5 ? -1 : 1 })
+      return Math.max(-1, Math.min(1, (x / f.W) * 2 - 1))
+    }
+    return null
+  }
+
+  return { draw, hit, poke, fish }
 }
 
 export type SceneRenderer = ReturnType<typeof createSceneRenderer>
