@@ -50,7 +50,7 @@ export function Hud({ game, pop = true }: { ctx: PuzzleContext; game: GameState;
         <span className="coin" aria-hidden />
         <span style={{ fontFamily: FONT.rye, fontSize: 19, lineHeight: 1, color: '#ffd34d' }}>{formatGold(game.gold)}</span>
         {pop && delta !== 0 && (
-          <span key={game.log.length} className="gold-pop" aria-hidden style={{ ...label(delta > 0 ? '#ffd34d' : '#ffb3a6', 13), position: 'absolute', right: 'calc(100% + 8px)', top: 4, fontWeight: 600, whiteSpace: 'nowrap' }}>
+          <span key={game.log.length} className="gold-pop" aria-hidden style={{ ...label(delta > 0 ? '#ffd34d' : '#ffb3a6', 13), position: 'absolute', right: 'calc(100% + 4px)', top: -1, zIndex: 3, padding: '3px 6px', fontWeight: 600, whiteSpace: 'nowrap', background: '#1a0f0bee', boxShadow: inset(1, '#7a4c22') }}>
             {delta > 0 ? `+${formatGold(delta)}` : `−${formatGold(-delta)}`}
           </span>
         )}

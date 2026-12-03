@@ -11,7 +11,8 @@ html, body, #root { height: 100% }
 body { margin: 0; overflow: hidden; overscroll-behavior: none; -webkit-tap-highlight-color: transparent }
 button { cursor: pointer }
 button:disabled { cursor: default }
-input::placeholder { color: #a8916c }
+input::placeholder { color: #a8916c; text-overflow: ellipsis }
+input:placeholder-shown { text-overflow: ellipsis }
 :focus-visible { outline: 3px solid #ffd34d; outline-offset: 5px }
 input:focus-visible { outline-offset: 0 }
 /* ---------------------------------------------------------------------------
@@ -82,7 +83,7 @@ input:focus-visible { outline-offset: 0 }
 .how-backdrop { position: fixed; inset: 0; z-index: 2; background: #0a0605b8 }
 .how-panel {
   position: fixed;
-  top: max(12px, env(safe-area-inset-top));
+  top: 50%;
   left: 50%;
   z-index: 3;
   width: min(400px, calc(100vw - 24px));
@@ -90,7 +91,7 @@ input:focus-visible { outline-offset: 0 }
   overflow-y: auto;
   overscroll-behavior: contain;
   box-sizing: border-box;
-  transform: translateX(-50%);
+  transform: translate(-50%, -50%);
 }
 .how-panel[data-open='false'] { display: none }
 /* Wide screens: the pan and one column of UI side by side, centred together in the window. The
@@ -186,6 +187,7 @@ input:focus-visible { outline-offset: 0 }
   font-size: 17px;
   line-height: 1.15;
   text-wrap: balance;
+  overflow-wrap: anywhere;
   background: #fbeed0;
   box-shadow: inset 0 0 0 2px #c9a46a;
 }
@@ -208,18 +210,19 @@ input:focus-visible { outline-offset: 0 }
 }
 .sides-caption { font-family: 'Special Elite', monospace; font-size: 13px; color: #5a3a2a; text-align: center }
 .side-mark { font: 600 15px/1 'Oswald', sans-serif }
-.sides-row.revealed .side { min-height: 40px; font-size: 15px; padding: 6px 12px }
+.sides-row.revealed .side { min-height: 40px; font-size: 15px; padding-block: 6px }
 .side.won { background: #e6f2d6; box-shadow: inset 0 0 0 2px #2f7d3b; color: #1f4a24 }
 .side.won .side-mark { color: #2f7d3b }
 .side.lost {
   background: #efe2c6;
   box-shadow: inset 0 0 0 2px #d4bf96;
   color: #9a7f62;
-  text-decoration: line-through;
-  text-decoration-color: #a1301f99;
-  text-decoration-thickness: 2px;
 }
-.side.lost .side-mark { color: #a1301f; text-decoration: none }
+.side.lost .side-text { text-decoration: line-through #a1301f99 2px }
+/* Room for the coin that overlaps the halves' inner edges. */
+.side:first-child { padding: 8px 15px 8px 8px }
+.side:last-child { padding: 8px 8px 8px 15px }
+.side.lost .side-mark { color: #a1301f }
 .sides-row.revealed .vs { width: 24px; height: 24px; font-size: 9px; margin: 0 -7px }
 /* The Claim Jumper's stakes: the two outcomes, side by side. */
 .stakes { display: grid; grid-template-columns: 1fr 1fr; gap: 8px }
@@ -279,8 +282,8 @@ input:focus-visible { outline-offset: 0 }
 @keyframes gold-pop {
   0% { opacity: 0; transform: translateY(6px) scale(0.8) }
   15% { opacity: 1; transform: translateY(0) scale(1.15) }
-  70% { opacity: 1; transform: translateY(-14px) scale(1) }
-  100% { opacity: 0; transform: translateY(-22px) }
+  70% { opacity: 1; transform: translateY(-2px) scale(1) }
+  100% { opacity: 0; transform: translateY(-7px) }
 }
 .gold-pop {
   pointer-events: none;
@@ -330,5 +333,7 @@ input:focus-visible { outline-offset: 0 }
    panels let the canyon show through a little. */
 @media not all and (min-width: 1000px) and (min-height: 560px) {
   .layout-ui[data-screen='result'] { --walnut: #2a1a14c4; --parchment: #f3dfb4d4; --ink: #1a0f0b80 }
-  .result-gap { flex: 0 0 auto; height: clamp(150px, calc(100dvh - 520px), 380px) }
+  /* The scene is 281u tall, with the pan's foot 84u from the bottom (drawScene.ts): what follows starts below it. */
+  .layout-ui[data-screen='result'] .layout-top { min-height: calc(100dvh - 18px - 82 * min(100vw / 130, 100dvh / 281)) }
+  .result-gap { flex: 0 0 8px }
 }

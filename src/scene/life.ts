@@ -62,9 +62,9 @@ export function createLife() {
   const spot = (h: Happening, a: Air) => {
     for (let i = 0; i < 8; i++) {
       const x = (0.06 + hash(h.seed + i * 3.1) * 0.88) * a.view, d = (x - a.X(0)) / a.u
-      if (a.title ? d < -6 || d > 113 || (d > 85 && d < 91) : (d > 50 && d < 59) || (d > 88 && d < 96) || d < 6 || d > 108) return x
+      if (a.title ? d < -6 || d > 113 || (d > 85 && d < 91) : (d > 87 && d < 94) || d < 4 || d > 109) return x
     }
-    return a.title ? a.X(114) : a.X(55)
+    return a.title ? a.X(114) : a.X(90)
   }
 
   /** Decides what happens. Call once a frame. */
@@ -240,7 +240,7 @@ export function createLife() {
 
     miner(g, { u, hz, X, t }, _h, k, s) {
       // Someone at work, deep in the tunnel: a lamp that swings, and sparks off the pick.
-      g.beginPath(); g.roundRect(X(13.6), hz - 18.4 * u, 14 * u, 19 * u, u); g.clip()
+      g.beginPath(); g.roundRect(X(13.6), hz - 18.4 * u, 14 * u, 18.4 * u, u); g.clip()
       const a = smooth(0, 0.15, k) * (1 - smooth(0.85, 1, k)), x = X(20.6) + Math.sin(t * 1.7) * 1.6 * u, y = hz - 8.6 * u
       glow(g, x, y, 8 * u, '#ffb060', 0.5 * a); glow(g, x, y, 1.6 * u, '#fff3c4', 0.9 * a)
       const strike = (s % 1.1) / 1.1

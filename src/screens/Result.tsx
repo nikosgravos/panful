@@ -92,11 +92,11 @@ export function Result({ ctx, game, isToday, onBack }: ResultProps) {
             </span>
             <SoundButton size={26} />
           </span>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-            <NugsBadge variant={tier} size={56} label={`Nugs as ${TIER_NAME[tier]}`} />
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 2, minWidth: 0 }}>
-              <h1 style={{ margin: 0, fontFamily: FONT.rye, fontWeight: 400, fontSize: 32, lineHeight: 1, color: TIER_COLOR[tier], textShadow: '2px 2px 0 #1a0f0b' }}>{TIER_NAME[tier]}</h1>
-              <p style={{ margin: 0, fontFamily: FONT.elite, fontSize: 18, color: '#fbe8c0' }}>“{sum.answer?.name}”</p>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 9 }}>
+            <NugsBadge variant={tier} size={50} label={`Nugs as ${TIER_NAME[tier]}`} />
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 4, minWidth: 0 }}>
+              <h1 style={{ margin: 0, fontFamily: FONT.rye, fontWeight: 400, fontSize: 'clamp(19px, 5.5vw, 32px)', lineHeight: 1.05, color: TIER_COLOR[tier], textShadow: '2px 2px 0 #1a0f0b' }}>{TIER_NAME[tier]}</h1>
+              <p style={{ margin: 0, fontFamily: FONT.elite, fontSize: 17, lineHeight: 1.15, color: '#fbe8c0' }}>“{sum.answer?.name}”</p>
             </div>
             <div style={{ marginLeft: 'auto', textAlign: 'right', flex: 'none' }}>
               <span style={{ display: 'block', fontFamily: FONT.rye, fontSize: 30, lineHeight: 1, color: '#ffd34d' }}>{formatGold(game.gold)}</span>

@@ -84,7 +84,7 @@ export function ScoreCurve({ dist, gold, animate = true }: { dist: ScoreDistribu
     >
       <div aria-hidden style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: 8, height: 18 }}>
         <span style={{ ...label('#ffd34d', 10), whiteSpace: 'nowrap' }}>
-          Today's panners <span style={{ color: '#b39a72' }}>· avg {formatGold(Math.round(dist.mean / 10) * 10)}</span>
+          Today's panners {w >= 320 && <span style={{ color: '#b39a72' }}>· avg {formatGold(Math.round(dist.mean / 10) * 10)}</span>}
         </span>
         <span style={{ display: 'flex', alignItems: 'baseline', gap: 5, whiteSpace: 'nowrap' }}>
           {percent !== null && <span style={label('#c9b48c', 10)}>Better than</span>}

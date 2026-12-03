@@ -42,7 +42,7 @@ export function RevealedSides({ puzzle, index }: { puzzle: Puzzle; index: number
             <span aria-hidden className="side-mark">
               {s === 'pass' ? '✓' : '✗'}
             </span>
-            {filter.sides[s]}
+            <span className="side-text">{filter.sides[s]}</span>
           </span>
         </Fragment>
       ))}

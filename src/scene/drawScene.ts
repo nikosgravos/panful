@@ -12,7 +12,7 @@ import { gust } from '../audio/weather'
 import { createLife, type Air } from './life'
 import { NUGS, type NugsVariant } from './nugs'
 import { INK, blob, ellipse, glow, hash, lin, makeCanvas, rad, rgba, rng, roundPoly, curve, smooth, sparkle, type G, type Pt } from './paint'
-import { createProps } from './props'
+import { FIRE, createProps } from './props'
 
 export type SceneVariant = 'title' | 'pan' | 'shake' | 'result'
 export type SceneOutcome = 'gold' | 'fool'
@@ -215,8 +215,9 @@ export function createSceneRenderer() {
       fg.translate(0, -frontY); fg.lineCap = 'round'; fg.lineJoin = 'round'
       const props = createProps(fg, { W, u, X, hz, sand, lw })
       props.floor(title)
-      if (title) { props.shadow(94, 2.6, 5, 0.9); props.shadow(86, 2.4, 3.4, 0.7); cactus(fg, X(94), 15, 1); barrel(fg, X(86), 0.75); props.mineYard() }
-      else { props.shadow(48, 2.4, 3, 0.6); props.shadow((W - 30 * u - X(0)) / u, 2.4, 3.6, 0.7); barrel(fg, X(48), 0.6); cactus(fg, W - 30 * u, 10, 0.62); props.camp() }
+      if (title) { props.shadow(94, 1.1, 5, 0.7); props.shadow(86, 1, 3.4, 0.6); cactus(fg, X(94), 15, 1); barrel(fg, X(86), 0.75); props.mineYard() }
+      else { props.shadow(57.4, 1, 2.6, 0.5); props.shadow((W - 30 * u - X(0)) / u, 1.1, 3.6, 0.6); barrel(fg, X(57.4), 0.6); cactus(fg, W - 30 * u, 10, 0.62); props.camp() }
+      drawReeds(fg)
       drawRocks(fg)
       // What stands on the bank, wavering in the shallows.
       const deep = Math.min(22 * u, H - sand)
@@ -334,7 +335,7 @@ export function createSceneRenderer() {
         for (let i = -1; i <= 1; i++) { b.beginPath(); b.moveTo(gx, gy); b.quadraticCurveTo(gx + i * 0.4 * u, gy - 1.2 * u, gx + i * 1.4 * u, gy - (1.8 + hash(k + i) * 1.4) * u); b.stroke() }
       }
 
-      // River: deep gradient, a wavy reflection of the bank, and reeds (rocks: drawRocks).
+      // River: deep gradient, a wavy reflection of the bank, and shallows (reeds and rocks stand in front: drawReeds, drawRocks).
       b.fillStyle = lin(b, 0, sand, 0, H, RIVER); b.fillRect(0, sand, W, H - sand)
       b.fillStyle = lin(b, 0, sand, 0, sand + 9 * u, ['rgba(214,190,130,0.5)', 'rgba(120,190,170,0.2)', 'rgba(42,167,168,0)']); b.fillRect(0, sand, W, 9 * u)
       for (let k = 0; k < W / (3.2 * u); k++) { const x = hash(k * 7.3 + 1) * W, d = hash(k * 3.9) ** 1.6 * 7; ellipse(b, x, sand + (0.8 + d) * u, (0.5 + hash(k) * 0.7) * u, (0.28 + hash(k * 2) * 0.3) * u); b.fillStyle = k % 3 ? rgba('#5d6f5c', 0.34 * (1 - d / 8)) : rgba('#e6d3a0', 0.38 * (1 - d / 8)); b.fill() }
@@ -346,9 +347,14 @@ export function createSceneRenderer() {
         b.drawImage(b.canvas, 0, sy2, W, 2, wob, sand + y, W, 2)
       }
       b.restore()
+    }
+
+    /** Reeds along the waterline: in front of everything on the bank, behind the rocks further out. */
+    function drawReeds(b: G) {
       for (let k = 0; k < Math.max(4, Math.round(W / (26 * u))); k++) {
         const rx = hash(k * 9.1 + 2) * W
-        if (Math.abs(rx - W / 2) < 34 * u) continue
+        const dx = (rx - X(0)) / u
+        if (Math.abs(rx - W / 2) < 34 * u || (title ? dx > 4 && dx < 121 : dx > 4 && dx < 117)) continue
         const ry = sand + (0.5 + hash(k * 4.4) * 2) * u
         for (let i = 0; i < 5; i++) {
           const lean = (i - 2) * 0.9 * u + (hash(k * 7 + i) - 0.5) * u, h = (5 + hash(k * 3 + i) * 4) * u, bx = rx + i * 0.8 * u
@@ -357,15 +363,16 @@ export function createSceneRenderer() {
           if (i === 1 || i === 3) { const cx2 = bx + lean * 0.85, cy2 = ry - h * 0.72; b.beginPath(); b.roundRect(cx2 - 0.45 * u, cy2 - 1.1 * u, 0.9 * u, 2.2 * u, 0.45 * u); b.fillStyle = '#7a4a22'; b.fill(); b.strokeStyle = '#2a1a10'; b.lineWidth = lw * 0.4; b.stroke() }
         }
       }
-
     }
 
     // Cacti: round-capped limbs with an outline, lit and shaded ribs, spines and a bloom.
     function cactus(b: G, x: number, h: number, k: number) {
-      const base = hz + 1.4 * u, r = 1.6 * k * u, ra = 1.15 * k * u, top = base - h * k * u
+      // It stands behind the track: its foot is cut off level with the sand, with a little heaped round it.
+      const base = hz + 0.9 * u, r = 1.6 * k * u, ra = 1.15 * k * u, top = base - h * k * u
       const yl = base - h * 0.42 * k * u, yr = base - h * 0.27 * k * u, xl = x - 4.4 * k * u, xr = x + 4 * k * u
       const limbs: [Pt[], number][] = [[[[x, base], [x, top + r]], r], [[[x, yl], [xl, yl], [xl, base - h * 0.8 * k * u]], ra], [[[x, yr], [xr, yr], [xr, base - h * 0.6 * k * u]], ra]]
       const path = (p: Pt[], rr: number) => { b.beginPath(); b.moveTo(p[0][0], p[0][1]); for (let i = 1; i < p.length; i++) { if (i < p.length - 1) b.arcTo(p[i][0], p[i][1], p[i + 1][0], p[i + 1][1], rr * 1.3); else b.lineTo(p[i][0], p[i][1]) } }
+      b.save(); b.beginPath(); b.rect(x - 20 * u, top - 10 * u, 40 * u, base - top + 10 * u); b.clip()
       for (const [p, rr] of limbs) { path(p, rr); b.strokeStyle = INK; b.lineWidth = rr * 2 + lw * 2; b.stroke() }
       for (const [p, rr] of limbs) { path(p, rr); b.strokeStyle = '#4f7f42'; b.lineWidth = rr * 2; b.stroke() }
       const ribs: [Pt[], number][] = [[[[x, base], [x, top + r]], r], [[[x - r, yl], [xl, yl], [xl, base - h * 0.8 * k * u]], ra], [[[x + r, yr], [xr, yr], [xr, base - h * 0.6 * k * u]], ra]]
@@ -378,10 +385,12 @@ export function createSceneRenderer() {
         const [ax, ay] = p[i - 1], [bx2, by2] = p[i], L = Math.hypot(bx2 - ax, by2 - ay), nx = -(by2 - ay) / (L || 1), ny = (bx2 - ax) / (L || 1)
         for (let d = rr * 1.3; d < L - rr * 0.5; d += 1.7 * u) for (const sd of [-1, 1]) { const sx = ax + (bx2 - ax) * d / L + nx * sd * (rr + lw * 0.5), sy = ay + (by2 - ay) * d / L + ny * sd * (rr + lw * 0.5); b.beginPath(); b.moveTo(sx, sy); b.lineTo(sx + nx * sd * 0.7 * u, sy + ny * sd * 0.7 * u - 0.3 * u); b.stroke() }
       }
+      b.restore()
+      ellipse(b, x, base, r * 1.5, 0.45 * u); b.fillStyle = lin(b, 0, base - 0.4 * u, 0, base + 0.5 * u, ['#e8bf7c', '#c99a55']); b.fill()
       ellipse(b, x, top + r * 0.15, r * 0.7, r * 0.5); b.fillStyle = lin(b, 0, top - r * 0.4, 0, top + r * 0.6, ['#ffb0c4', '#e0507a']); b.fill(); b.strokeStyle = INK; b.lineWidth = lw * 0.7; b.stroke()
     }
     function barrel(b: G, x: number, k: number) {
-      const r = 3.2 * k * u, cy = hz + 1.6 * u - r * 0.82
+      const r = 3.2 * k * u, cy = hz + 0.7 * u - r * 0.82
       ellipse(b, x, cy, r, r * 0.85); b.fillStyle = rad(b, x - r * 0.35, cy - r * 0.35, r * 1.3, [[0, '#8cc06a'], [0.55, '#4f7f42'], [1, '#2c4f2a']]); b.fill()
       b.strokeStyle = 'rgba(30,60,30,0.6)'; b.lineWidth = 0.35 * u
       for (let i = -2; i <= 2; i++) { b.beginPath(); b.ellipse(x, cy, Math.abs(i) * r * 0.38 + 0.01, r * 0.84, 0, -Math.PI / 2, Math.PI / 2, i < 0); b.stroke() }
@@ -449,7 +458,7 @@ export function createSceneRenderer() {
 
     // Tell the sound where things are.
     soundstage.birds = birds.flatMap((b) => (b ? [panOf(b[0])] : []))
-    soundstage.fire = panOf(X(31)); soundstage.mine = panOf(X(20)); soundstage.pan = panOf(X(65))
+    soundstage.fire = panOf(X(FIRE)); soundstage.mine = panOf(X(20)); soundstage.pan = panOf(X(65))
 
     // ---- river life: sun on the water, streaks, foam, leaves -------------------------------------
     g.save(); g.globalCompositeOperation = 'screen'
@@ -484,15 +493,18 @@ export function createSceneRenderer() {
     g.setLineDash([2.6 * u, 1.6 * u]); g.lineDashOffset = -tw * 4 * u; g.strokeStyle = 'rgba(223,255,246,0.85)'; g.lineWidth = 0.45 * u; g.stroke(); g.setLineDash([])
 
     life.draw(g, 'river', air)
-    g.drawImage(front, 0, frontY)
     if (!title) {
+      // Drifting leaves pass behind the rocks.
       for (let k = 0; k < 2; k++) {
         const span = W + 20 * u, lx = ((hash(k + 40) * span + tw * (2.5 + k) * u) % span) - 10 * u, ly = sand + (20 + k * 42) * u + Math.sin(tw * 1.5 + k) * u, rot = Math.sin(tw + k) * 0.3
         ellipse(g, lx, ly, 2 * u, 0.85 * u, rot); g.fillStyle = k ? '#c97a0e' : '#8aa84a'; g.fill(); g.strokeStyle = '#3a2a10'; g.lineWidth = lw * 0.5; g.stroke()
         g.beginPath(); g.moveTo(lx - 1.8 * u * Math.cos(rot), ly - 1.8 * u * Math.sin(rot)); g.lineTo(lx + 1.8 * u * Math.cos(rot), ly + 1.8 * u * Math.sin(rot)); g.strokeStyle = k ? '#8a4a08' : '#5a7a2a'; g.lineWidth = 0.2 * u; g.stroke()
       }
+    }
+    g.drawImage(front, 0, frontY)
+    if (!title) {
       // Campfire: warm glow, curling smoke, layered flames.
-      const fx = X(31), fb = hz + 2 * u
+      const fx = X(FIRE), fb = hz + 2 * u
       glow(g, fx, fb - 2 * u, 10 * u, '#ffb060', 0.5)
       for (let k = 0; k < 6; k++) {
         const ph = (t * 0.22 + k / 6) % 1, sx2 = fx + Math.sin(ph * 5 + t * 0.7) * 2.5 * u + ph * (4 + wind * 16) * u, sy2 = fb - (5 + ph * (20 - wind * 6)) * u, r = (1.2 + ph * 3) * u
@@ -864,14 +876,14 @@ export function createSceneRenderer() {
     if (Math.abs(x - f.nugs[0]) < f.nugsSize * 0.45 && y < f.nugs[1] && y > f.nugs[1] - f.nugsSize * 0.95) return 'nugs'
     if (f.title) {
       if (x > X(71.5) && x < X(83) && y > hz - 13 * u && y < hz + 5 * u) return 'tools'
-      if (x > X(42.5) && x < X(47) && y > hz - 16 * u && y < hz + 4 * u) return 'tools'
+      if (x > X(42) && x < X(47) && y > hz - 17 * u && y < hz + 1.5 * u) return 'tools'
       if (x > X(47) && x < X(71.5) && y > hz - 15 * u && y < hz + 6 * u) return 'cart'
       if (x > X(-3) && x < X(42) && y > hz - 36 * u && y < hz + 3 * u) return 'mine'
       if (x > X(82) && x < X(100) && y > hz - 16 * u && y < hz + 3 * u) return 'cactus'
     } else {
       const ex = (x - X(65)) / (46 * u), ey = (y - (f.H - 281 * u + 166 * u + 2 * u)) / (21 * u)
       if (ex * ex + ey * ey < 1) return 'pan'
-      if (Math.abs(x - X(31)) < 5 * u && y > hz - 8 * u && y < hz + 5 * u) return 'fire'
+      if (Math.abs(x - X(FIRE)) < 5 * u && y > hz - 8 * u && y < hz + 5 * u) return 'fire'
       if (Math.abs(x - X(20)) < 8 * u && y > hz - 10 * u && y < hz + 3 * u) return 'tent'
       if (Math.abs(x - (W - 30 * u)) < 4 * u && y > hz - 8 * u && y < hz + 3 * u) return 'cactus'
     }
