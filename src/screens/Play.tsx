@@ -510,9 +510,13 @@ export function GoldPan({ ctx, game, revealed = false }: { ctx: PuzzleContext; g
               <circle className="ridge" cx={C} cy={C} r={ringMid(k) - BAND / 2} />
               <circle className="ridge-lit" cx={C} cy={C} r={ringMid(k) - BAND / 2 - 1.5} />
               {(now === 'cleared' || now === 'blocking') && !(late && revealed) && (
-                <g className={`badge ${now}${was !== now ? ' in' : ''}`} transform={`translate(${bx.toFixed(1)} ${by.toFixed(1)})`}>
-                  <circle r={8.6} />
-                  <path d={now === 'cleared' ? 'M -3.8 0.2 L -1.2 2.9 L 4 -2.8' : 'M -3 -3 L 3 3 M 3 -3 L -3 3'} />
+                // The position stays on an outer group: the pop-in animates a CSS transform, which would
+                // replace a transform attribute on the same element and draw the badge at the pan's corner.
+                <g transform={`translate(${bx.toFixed(1)} ${by.toFixed(1)})`}>
+                  <g className={`badge ${now}${was !== now ? ' in' : ''}`}>
+                    <circle r={8.6} />
+                    <path d={now === 'cleared' ? 'M -3.8 0.2 L -1.2 2.9 L 4 -2.8' : 'M -3 -3 L 3 3 M 3 -3 L -3 3'} />
+                  </g>
                 </g>
               )}
             </g>
