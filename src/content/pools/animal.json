@@ -1,0 +1,3643 @@
+{
+ "id": "animal",
+ "title": "Animals",
+ "rules": "An animal, by its everyday name: a kind of animal, not a breed or a single species' Latin name. Bugs, fish and sea creatures count. class = mammal, bird, reptile, amphibian, fish, insect, other (spiders, scorpions, crabs, lobsters, shrimp, octopuses, squid, jellyfish, starfish, snails, worms). diet = what it mainly eats: meat (insects and fish count), plants (fruit, nuts, nectar and seeds count), both. flies = can fly properly (chickens, penguins and ostriches can't). water = spends its whole life in water (fish, whales, octopuses; seals, penguins, frogs and ducks don't). stripes = known for stripes on its body. spots = known for spots on its body (patches, like a cow's, don't count). spikes = covered in spikes, spines or quills. shell = has a hard shell (a turtle's, a snail's, a crab's, an armadillo's). big = a typical adult is heavier than an adult person (about 70 kg). pet = commonly kept as a pet at home. farm = a classic farmyard animal. native = where most of them live in the wild: africa, asia, europe, americas, oceania (Australia and New Zealand), oceans, arctic, antarctica; worldwide for farm and household animals and for animals found wild on several continents. legs = how many legs it has, not counting arms, wings or flippers (birds, apes, monkeys, kangaroos and bats 2; insects 6; spiders 8; crabs and lobsters 10; snakes, fish, whales, snails and worms 0); blank for animals with flippers, arms or tube feet but no legs (seals, walruses, octopuses, squid, starfish, sea urchins).",
+ "source": "Hand-made list: scripts/pools/lists/animal.txt (npm run pool:list animal)",
+ "built": "2026-12-05",
+ "answers": [
+  {
+   "id": "dog",
+   "name": "Dog",
+   "aliases": [
+    "dogs",
+    "puppy",
+    "doggy"
+   ],
+   "pop": 100,
+   "tags": {
+    "class": "mammal",
+    "diet": "both",
+    "flies": false,
+    "water": false,
+    "stripes": false,
+    "spots": false,
+    "spikes": false,
+    "shell": false,
+    "big": false,
+    "pet": true,
+    "farm": false,
+    "native": "worldwide",
+    "legs": 4
+   }
+  },
+  {
+   "id": "cat",
+   "name": "Cat",
+   "aliases": [
+    "cats",
+    "kitten",
+    "kitty"
+   ],
+   "pop": 98,
+   "tags": {
+    "class": "mammal",
+    "diet": "meat",
+    "flies": false,
+    "water": false,
+    "stripes": false,
+    "spots": false,
+    "spikes": false,
+    "shell": false,
+    "big": false,
+    "pet": true,
+    "farm": false,
+    "native": "worldwide",
+    "legs": 4
+   }
+  },
+  {
+   "id": "lion",
+   "name": "Lion",
+   "aliases": [
+    "lions",
+    "lioness"
+   ],
+   "pop": 95,
+   "tags": {
+    "class": "mammal",
+    "diet": "meat",
+    "flies": false,
+    "water": false,
+    "stripes": false,
+    "spots": false,
+    "spikes": false,
+    "shell": false,
+    "big": true,
+    "pet": false,
+    "farm": false,
+    "native": "africa",
+    "legs": 4
+   }
+  },
+  {
+   "id": "elephant",
+   "name": "Elephant",
+   "aliases": [
+    "elephants"
+   ],
+   "pop": 92,
+   "tags": {
+    "class": "mammal",
+    "diet": "plants",
+    "flies": false,
+    "water": false,
+    "stripes": false,
+    "spots": false,
+    "spikes": false,
+    "shell": false,
+    "big": true,
+    "pet": false,
+    "farm": false,
+    "native": "africa",
+    "legs": 4
+   }
+  },
+  {
+   "id": "tiger",
+   "name": "Tiger",
+   "aliases": [
+    "tigers"
+   ],
+   "pop": 90,
+   "tags": {
+    "class": "mammal",
+    "diet": "meat",
+    "flies": false,
+    "water": false,
+    "stripes": true,
+    "spots": false,
+    "spikes": false,
+    "shell": false,
+    "big": true,
+    "pet": false,
+    "farm": false,
+    "native": "asia",
+    "legs": 4
+   }
+  },
+  {
+   "id": "giraffe",
+   "name": "Giraffe",
+   "aliases": [
+    "giraffes"
+   ],
+   "pop": 85,
+   "tags": {
+    "class": "mammal",
+    "diet": "plants",
+    "flies": false,
+    "water": false,
+    "stripes": false,
+    "spots": true,
+    "spikes": false,
+    "shell": false,
+    "big": true,
+    "pet": false,
+    "farm": false,
+    "native": "africa",
+    "legs": 4
+   }
+  },
+  {
+   "id": "horse",
+   "name": "Horse",
+   "aliases": [
+    "horses",
+    "pony",
+    "ponies"
+   ],
+   "pop": 85,
+   "tags": {
+    "class": "mammal",
+    "diet": "plants",
+    "flies": false,
+    "water": false,
+    "stripes": false,
+    "spots": false,
+    "spikes": false,
+    "shell": false,
+    "big": true,
+    "pet": false,
+    "farm": true,
+    "native": "worldwide",
+    "legs": 4
+   }
+  },
+  {
+   "id": "monkey",
+   "name": "Monkey",
+   "aliases": [
+    "monkeys"
+   ],
+   "pop": 82,
+   "tags": {
+    "class": "mammal",
+    "diet": "both",
+    "flies": false,
+    "water": false,
+    "stripes": false,
+    "spots": false,
+    "spikes": false,
+    "shell": false,
+    "big": false,
+    "pet": false,
+    "farm": false,
+    "native": "worldwide",
+    "legs": 2
+   }
+  },
+  {
+   "id": "bear",
+   "name": "Bear",
+   "aliases": [
+    "bears",
+    "brown bear",
+    "grizzly bear",
+    "grizzly"
+   ],
+   "pop": 80,
+   "tags": {
+    "class": "mammal",
+    "diet": "both",
+    "flies": false,
+    "water": false,
+    "stripes": false,
+    "spots": false,
+    "spikes": false,
+    "shell": false,
+    "big": true,
+    "pet": false,
+    "farm": false,
+    "native": "worldwide",
+    "legs": 4
+   }
+  },
+  {
+   "id": "cow",
+   "name": "Cow",
+   "aliases": [
+    "cows",
+    "cattle",
+    "bull",
+    "ox"
+   ],
+   "pop": 80,
+   "tags": {
+    "class": "mammal",
+    "diet": "plants",
+    "flies": false,
+    "water": false,
+    "stripes": false,
+    "spots": false,
+    "spikes": false,
+    "shell": false,
+    "big": true,
+    "pet": false,
+    "farm": true,
+    "native": "worldwide",
+    "legs": 4
+   }
+  },
+  {
+   "id": "zebra",
+   "name": "Zebra",
+   "aliases": [
+    "zebras"
+   ],
+   "pop": 80,
+   "tags": {
+    "class": "mammal",
+    "diet": "plants",
+    "flies": false,
+    "water": false,
+    "stripes": true,
+    "spots": false,
+    "spikes": false,
+    "shell": false,
+    "big": true,
+    "pet": false,
+    "farm": false,
+    "native": "africa",
+    "legs": 4
+   }
+  },
+  {
+   "id": "penguin",
+   "name": "Penguin",
+   "aliases": [
+    "penguins"
+   ],
+   "pop": 78,
+   "tags": {
+    "class": "bird",
+    "diet": "meat",
+    "flies": false,
+    "water": false,
+    "stripes": false,
+    "spots": false,
+    "spikes": false,
+    "shell": false,
+    "big": false,
+    "pet": false,
+    "farm": false,
+    "native": "antarctica",
+    "legs": 2
+   }
+  },
+  {
+   "id": "dolphin",
+   "name": "Dolphin",
+   "aliases": [
+    "dolphins"
+   ],
+   "pop": 75,
+   "tags": {
+    "class": "mammal",
+    "diet": "meat",
+    "flies": false,
+    "water": true,
+    "stripes": false,
+    "spots": false,
+    "spikes": false,
+    "shell": false,
+    "big": true,
+    "pet": false,
+    "farm": false,
+    "native": "oceans",
+    "legs": 0
+   }
+  },
+  {
+   "id": "shark",
+   "name": "Shark",
+   "aliases": [
+    "sharks",
+    "great white shark"
+   ],
+   "pop": 75,
+   "tags": {
+    "class": "fish",
+    "diet": "meat",
+    "flies": false,
+    "water": true,
+    "stripes": false,
+    "spots": false,
+    "spikes": false,
+    "shell": false,
+    "big": true,
+    "pet": false,
+    "farm": false,
+    "native": "oceans",
+    "legs": 0
+   }
+  },
+  {
+   "id": "whale",
+   "name": "Whale",
+   "aliases": [
+    "whales",
+    "blue whale",
+    "humpback whale"
+   ],
+   "pop": 72,
+   "tags": {
+    "class": "mammal",
+    "diet": "meat",
+    "flies": false,
+    "water": true,
+    "stripes": false,
+    "spots": false,
+    "spikes": false,
+    "shell": false,
+    "big": true,
+    "pet": false,
+    "farm": false,
+    "native": "oceans",
+    "legs": 0
+   }
+  },
+  {
+   "id": "snake",
+   "name": "Snake",
+   "aliases": [
+    "snakes"
+   ],
+   "pop": 72,
+   "tags": {
+    "class": "reptile",
+    "diet": "meat",
+    "flies": false,
+    "water": false,
+    "stripes": false,
+    "spots": false,
+    "spikes": false,
+    "shell": false,
+    "big": false,
+    "pet": false,
+    "farm": false,
+    "native": "worldwide",
+    "legs": 0
+   }
+  },
+  {
+   "id": "pig",
+   "name": "Pig",
+   "aliases": [
+    "pigs",
+    "hog",
+    "piglet"
+   ],
+   "pop": 72,
+   "tags": {
+    "class": "mammal",
+    "diet": "both",
+    "flies": false,
+    "water": false,
+    "stripes": false,
+    "spots": false,
+    "spikes": false,
+    "shell": false,
+    "big": true,
+    "pet": false,
+    "farm": true,
+    "native": "worldwide",
+    "legs": 4
+   }
+  },
+  {
+   "id": "rabbit",
+   "name": "Rabbit",
+   "aliases": [
+    "rabbits",
+    "bunny"
+   ],
+   "pop": 70,
+   "tags": {
+    "class": "mammal",
+    "diet": "plants",
+    "flies": false,
+    "water": false,
+    "stripes": false,
+    "spots": false,
+    "spikes": false,
+    "shell": false,
+    "big": false,
+    "pet": true,
+    "farm": false,
+    "native": "worldwide",
+    "legs": 4
+   }
+  },
+  {
+   "id": "chicken",
+   "name": "Chicken",
+   "aliases": [
+    "chickens",
+    "hen",
+    "rooster",
+    "chick"
+   ],
+   "pop": 70,
+   "tags": {
+    "class": "bird",
+    "diet": "both",
+    "flies": false,
+    "water": false,
+    "stripes": false,
+    "spots": false,
+    "spikes": false,
+    "shell": false,
+    "big": false,
+    "pet": false,
+    "farm": true,
+    "native": "worldwide",
+    "legs": 2
+   }
+  },
+  {
+   "id": "wolf",
+   "name": "Wolf",
+   "aliases": [
+    "wolves"
+   ],
+   "pop": 70,
+   "tags": {
+    "class": "mammal",
+    "diet": "meat",
+    "flies": false,
+    "water": false,
+    "stripes": false,
+    "spots": false,
+    "spikes": false,
+    "shell": false,
+    "big": false,
+    "pet": false,
+    "farm": false,
+    "native": "worldwide",
+    "legs": 4
+   }
+  },
+  {
+   "id": "fox",
+   "name": "Fox",
+   "aliases": [
+    "foxes"
+   ],
+   "pop": 68,
+   "tags": {
+    "class": "mammal",
+    "diet": "both",
+    "flies": false,
+    "water": false,
+    "stripes": false,
+    "spots": false,
+    "spikes": false,
+    "shell": false,
+    "big": false,
+    "pet": false,
+    "farm": false,
+    "native": "worldwide",
+    "legs": 4
+   }
+  },
+  {
+   "id": "eagle",
+   "name": "Eagle",
+   "aliases": [
+    "eagles",
+    "bald eagle"
+   ],
+   "pop": 68,
+   "tags": {
+    "class": "bird",
+    "diet": "meat",
+    "flies": true,
+    "water": false,
+    "stripes": false,
+    "spots": false,
+    "spikes": false,
+    "shell": false,
+    "big": false,
+    "pet": false,
+    "farm": false,
+    "native": "worldwide",
+    "legs": 2
+   }
+  },
+  {
+   "id": "owl",
+   "name": "Owl",
+   "aliases": [
+    "owls"
+   ],
+   "pop": 66,
+   "tags": {
+    "class": "bird",
+    "diet": "meat",
+    "flies": true,
+    "water": false,
+    "stripes": false,
+    "spots": false,
+    "spikes": false,
+    "shell": false,
+    "big": false,
+    "pet": false,
+    "farm": false,
+    "native": "worldwide",
+    "legs": 2
+   }
+  },
+  {
+   "id": "duck",
+   "name": "Duck",
+   "aliases": [
+    "ducks",
+    "duckling"
+   ],
+   "pop": 62,
+   "tags": {
+    "class": "bird",
+    "diet": "both",
+    "flies": true,
+    "water": false,
+    "stripes": false,
+    "spots": false,
+    "spikes": false,
+    "shell": false,
+    "big": false,
+    "pet": false,
+    "farm": true,
+    "native": "worldwide",
+    "legs": 2
+   }
+  },
+  {
+   "id": "kangaroo",
+   "name": "Kangaroo",
+   "aliases": [
+    "kangaroos"
+   ],
+   "pop": 62,
+   "tags": {
+    "class": "mammal",
+    "diet": "plants",
+    "flies": false,
+    "water": false,
+    "stripes": false,
+    "spots": false,
+    "spikes": false,
+    "shell": false,
+    "big": false,
+    "pet": false,
+    "farm": false,
+    "native": "oceania",
+    "legs": 2
+   }
+  },
+  {
+   "id": "panda",
+   "name": "Panda",
+   "aliases": [
+    "giant panda",
+    "pandas"
+   ],
+   "pop": 62,
+   "tags": {
+    "class": "mammal",
+    "diet": "plants",
+    "flies": false,
+    "water": false,
+    "stripes": false,
+    "spots": false,
+    "spikes": false,
+    "shell": false,
+    "big": true,
+    "pet": false,
+    "farm": false,
+    "native": "asia",
+    "legs": 4
+   }
+  },
+  {
+   "id": "crocodile",
+   "name": "Crocodile",
+   "aliases": [
+    "crocodiles",
+    "croc"
+   ],
+   "pop": 60,
+   "tags": {
+    "class": "reptile",
+    "diet": "meat",
+    "flies": false,
+    "water": false,
+    "stripes": false,
+    "spots": false,
+    "spikes": false,
+    "shell": false,
+    "big": true,
+    "pet": false,
+    "farm": false,
+    "native": "worldwide",
+    "legs": 4
+   }
+  },
+  {
+   "id": "gorilla",
+   "name": "Gorilla",
+   "aliases": [
+    "gorillas"
+   ],
+   "pop": 60,
+   "tags": {
+    "class": "mammal",
+    "diet": "plants",
+    "flies": false,
+    "water": false,
+    "stripes": false,
+    "spots": false,
+    "spikes": false,
+    "shell": false,
+    "big": true,
+    "pet": false,
+    "farm": false,
+    "native": "africa",
+    "legs": 2
+   }
+  },
+  {
+   "id": "frog",
+   "name": "Frog",
+   "aliases": [
+    "frogs"
+   ],
+   "pop": 60,
+   "tags": {
+    "class": "amphibian",
+    "diet": "meat",
+    "flies": false,
+    "water": false,
+    "stripes": false,
+    "spots": false,
+    "spikes": false,
+    "shell": false,
+    "big": false,
+    "pet": false,
+    "farm": false,
+    "native": "worldwide",
+    "legs": 4
+   }
+  },
+  {
+   "id": "koala",
+   "name": "Koala",
+   "aliases": [
+    "koala bear",
+    "koalas"
+   ],
+   "pop": 58,
+   "tags": {
+    "class": "mammal",
+    "diet": "plants",
+    "flies": false,
+    "water": false,
+    "stripes": false,
+    "spots": false,
+    "spikes": false,
+    "shell": false,
+    "big": false,
+    "pet": false,
+    "farm": false,
+    "native": "oceania",
+    "legs": 4
+   }
+  },
+  {
+   "id": "turtle",
+   "name": "Turtle",
+   "aliases": [
+    "turtles",
+    "sea turtle"
+   ],
+   "pop": 58,
+   "tags": {
+    "class": "reptile",
+    "diet": "both",
+    "flies": false,
+    "water": false,
+    "stripes": false,
+    "spots": false,
+    "spikes": false,
+    "shell": true,
+    "big": false,
+    "pet": true,
+    "farm": false,
+    "native": "worldwide",
+    "legs": 4
+   }
+  },
+  {
+   "id": "polar-bear",
+   "name": "Polar bear",
+   "aliases": [
+    "polar bears"
+   ],
+   "pop": 55,
+   "tags": {
+    "class": "mammal",
+    "diet": "meat",
+    "flies": false,
+    "water": false,
+    "stripes": false,
+    "spots": false,
+    "spikes": false,
+    "shell": false,
+    "big": true,
+    "pet": false,
+    "farm": false,
+    "native": "arctic",
+    "legs": 4
+   }
+  },
+  {
+   "id": "camel",
+   "name": "Camel",
+   "aliases": [
+    "camels"
+   ],
+   "pop": 55,
+   "tags": {
+    "class": "mammal",
+    "diet": "plants",
+    "flies": false,
+    "water": false,
+    "stripes": false,
+    "spots": false,
+    "spikes": false,
+    "shell": false,
+    "big": true,
+    "pet": false,
+    "farm": false,
+    "native": "worldwide",
+    "legs": 4
+   }
+  },
+  {
+   "id": "hippo",
+   "name": "Hippo",
+   "aliases": [
+    "hippopotamus",
+    "hippos"
+   ],
+   "pop": 55,
+   "tags": {
+    "class": "mammal",
+    "diet": "plants",
+    "flies": false,
+    "water": false,
+    "stripes": false,
+    "spots": false,
+    "spikes": false,
+    "shell": false,
+    "big": true,
+    "pet": false,
+    "farm": false,
+    "native": "africa",
+    "legs": 4
+   }
+  },
+  {
+   "id": "cheetah",
+   "name": "Cheetah",
+   "aliases": [
+    "cheetahs"
+   ],
+   "pop": 55,
+   "tags": {
+    "class": "mammal",
+    "diet": "meat",
+    "flies": false,
+    "water": false,
+    "stripes": false,
+    "spots": true,
+    "spikes": false,
+    "shell": false,
+    "big": false,
+    "pet": false,
+    "farm": false,
+    "native": "africa",
+    "legs": 4
+   }
+  },
+  {
+   "id": "bee",
+   "name": "Bee",
+   "aliases": [
+    "bees",
+    "honeybee",
+    "bumblebee"
+   ],
+   "pop": 55,
+   "tags": {
+    "class": "insect",
+    "diet": "plants",
+    "flies": true,
+    "water": false,
+    "stripes": true,
+    "spots": false,
+    "spikes": false,
+    "shell": false,
+    "big": false,
+    "pet": false,
+    "farm": false,
+    "native": "worldwide",
+    "legs": 6
+   }
+  },
+  {
+   "id": "sheep",
+   "name": "Sheep",
+   "aliases": [
+    "lamb",
+    "ram"
+   ],
+   "pop": 55,
+   "tags": {
+    "class": "mammal",
+    "diet": "plants",
+    "flies": false,
+    "water": false,
+    "stripes": false,
+    "spots": false,
+    "spikes": false,
+    "shell": false,
+    "big": false,
+    "pet": false,
+    "farm": true,
+    "native": "worldwide",
+    "legs": 4
+   }
+  },
+  {
+   "id": "mouse",
+   "name": "Mouse",
+   "aliases": [
+    "mice"
+   ],
+   "pop": 55,
+   "tags": {
+    "class": "mammal",
+    "diet": "both",
+    "flies": false,
+    "water": false,
+    "stripes": false,
+    "spots": false,
+    "spikes": false,
+    "shell": false,
+    "big": false,
+    "pet": true,
+    "farm": false,
+    "native": "worldwide",
+    "legs": 4
+   }
+  },
+  {
+   "id": "parrot",
+   "name": "Parrot",
+   "aliases": [
+    "parrots",
+    "macaw"
+   ],
+   "pop": 55,
+   "tags": {
+    "class": "bird",
+    "diet": "plants",
+    "flies": true,
+    "water": false,
+    "stripes": false,
+    "spots": false,
+    "spikes": false,
+    "shell": false,
+    "big": false,
+    "pet": true,
+    "farm": false,
+    "native": "worldwide",
+    "legs": 2
+   }
+  },
+  {
+   "id": "rhino",
+   "name": "Rhino",
+   "aliases": [
+    "rhinoceros",
+    "rhinos"
+   ],
+   "pop": 52,
+   "tags": {
+    "class": "mammal",
+    "diet": "plants",
+    "flies": false,
+    "water": false,
+    "stripes": false,
+    "spots": false,
+    "spikes": false,
+    "shell": false,
+    "big": true,
+    "pet": false,
+    "farm": false,
+    "native": "africa",
+    "legs": 4
+   }
+  },
+  {
+   "id": "butterfly",
+   "name": "Butterfly",
+   "aliases": [
+    "butterflies"
+   ],
+   "pop": 52,
+   "tags": {
+    "class": "insect",
+    "diet": "plants",
+    "flies": true,
+    "water": false,
+    "stripes": false,
+    "spots": false,
+    "spikes": false,
+    "shell": false,
+    "big": false,
+    "pet": false,
+    "farm": false,
+    "native": "worldwide",
+    "legs": 6
+   }
+  },
+  {
+   "id": "deer",
+   "name": "Deer",
+   "aliases": [
+    "stag",
+    "doe",
+    "fawn"
+   ],
+   "pop": 52,
+   "tags": {
+    "class": "mammal",
+    "diet": "plants",
+    "flies": false,
+    "water": false,
+    "stripes": false,
+    "spots": false,
+    "spikes": false,
+    "shell": false,
+    "pet": false,
+    "farm": false,
+    "native": "worldwide",
+    "legs": 4
+   }
+  },
+  {
+   "id": "leopard",
+   "name": "Leopard",
+   "aliases": [
+    "leopards"
+   ],
+   "pop": 50,
+   "tags": {
+    "class": "mammal",
+    "diet": "meat",
+    "flies": false,
+    "water": false,
+    "stripes": false,
+    "spots": true,
+    "spikes": false,
+    "shell": false,
+    "big": false,
+    "pet": false,
+    "farm": false,
+    "native": "africa",
+    "legs": 4
+   }
+  },
+  {
+   "id": "octopus",
+   "name": "Octopus",
+   "aliases": [
+    "octopuses",
+    "octopi"
+   ],
+   "pop": 50,
+   "tags": {
+    "class": "other",
+    "diet": "meat",
+    "flies": false,
+    "water": true,
+    "stripes": false,
+    "spots": false,
+    "spikes": false,
+    "shell": false,
+    "big": false,
+    "pet": false,
+    "farm": false,
+    "native": "oceans"
+   }
+  },
+  {
+   "id": "spider",
+   "name": "Spider",
+   "aliases": [
+    "spiders"
+   ],
+   "pop": 50,
+   "tags": {
+    "class": "other",
+    "diet": "meat",
+    "flies": false,
+    "water": false,
+    "stripes": false,
+    "spots": false,
+    "spikes": false,
+    "shell": false,
+    "big": false,
+    "pet": false,
+    "farm": false,
+    "native": "worldwide",
+    "legs": 8
+   }
+  },
+  {
+   "id": "goat",
+   "name": "Goat",
+   "aliases": [
+    "goats"
+   ],
+   "pop": 50,
+   "tags": {
+    "class": "mammal",
+    "diet": "plants",
+    "flies": false,
+    "water": false,
+    "stripes": false,
+    "spots": false,
+    "spikes": false,
+    "shell": false,
+    "big": false,
+    "pet": false,
+    "farm": true,
+    "native": "worldwide",
+    "legs": 4
+   }
+  },
+  {
+   "id": "hamster",
+   "name": "Hamster",
+   "aliases": [
+    "hamsters"
+   ],
+   "pop": 48,
+   "tags": {
+    "class": "mammal",
+    "diet": "both",
+    "flies": false,
+    "water": false,
+    "stripes": false,
+    "spots": false,
+    "spikes": false,
+    "shell": false,
+    "big": false,
+    "pet": true,
+    "farm": false,
+    "native": "asia",
+    "legs": 4
+   }
+  },
+  {
+   "id": "rat",
+   "name": "Rat",
+   "aliases": [
+    "rats"
+   ],
+   "pop": 45,
+   "tags": {
+    "class": "mammal",
+    "diet": "both",
+    "flies": false,
+    "water": false,
+    "stripes": false,
+    "spots": false,
+    "spikes": false,
+    "shell": false,
+    "big": false,
+    "pet": false,
+    "farm": false,
+    "native": "worldwide",
+    "legs": 4
+   }
+  },
+  {
+   "id": "goldfish",
+   "name": "Goldfish",
+   "aliases": [
+    "goldfishes"
+   ],
+   "pop": 45,
+   "tags": {
+    "class": "fish",
+    "diet": "both",
+    "flies": false,
+    "water": true,
+    "stripes": false,
+    "spots": false,
+    "spikes": false,
+    "shell": false,
+    "big": false,
+    "pet": true,
+    "farm": false,
+    "native": "asia",
+    "legs": 0
+   }
+  },
+  {
+   "id": "ant",
+   "name": "Ant",
+   "aliases": [
+    "ants"
+   ],
+   "pop": 45,
+   "tags": {
+    "class": "insect",
+    "diet": "both",
+    "flies": false,
+    "water": false,
+    "stripes": false,
+    "spots": false,
+    "spikes": false,
+    "shell": false,
+    "big": false,
+    "pet": false,
+    "farm": false,
+    "native": "worldwide",
+    "legs": 6
+   }
+  },
+  {
+   "id": "hedgehog",
+   "name": "Hedgehog",
+   "aliases": [
+    "hedgehogs"
+   ],
+   "pop": 45,
+   "tags": {
+    "class": "mammal",
+    "diet": "meat",
+    "flies": false,
+    "water": false,
+    "stripes": false,
+    "spots": false,
+    "spikes": true,
+    "shell": false,
+    "big": false,
+    "pet": false,
+    "farm": false,
+    "native": "worldwide",
+    "legs": 4
+   }
+  },
+  {
+   "id": "squirrel",
+   "name": "Squirrel",
+   "aliases": [
+    "squirrels"
+   ],
+   "pop": 45,
+   "tags": {
+    "class": "mammal",
+    "diet": "plants",
+    "flies": false,
+    "water": false,
+    "stripes": false,
+    "spots": false,
+    "spikes": false,
+    "shell": false,
+    "big": false,
+    "pet": false,
+    "farm": false,
+    "native": "worldwide",
+    "legs": 4
+   }
+  },
+  {
+   "id": "bat",
+   "name": "Bat",
+   "aliases": [
+    "bats"
+   ],
+   "pop": 45,
+   "tags": {
+    "class": "mammal",
+    "diet": "both",
+    "flies": true,
+    "water": false,
+    "stripes": false,
+    "spots": false,
+    "spikes": false,
+    "shell": false,
+    "big": false,
+    "pet": false,
+    "farm": false,
+    "native": "worldwide",
+    "legs": 2
+   }
+  },
+  {
+   "id": "crab",
+   "name": "Crab",
+   "aliases": [
+    "crabs"
+   ],
+   "pop": 45,
+   "tags": {
+    "class": "other",
+    "diet": "both",
+    "flies": false,
+    "stripes": false,
+    "spots": false,
+    "spikes": false,
+    "shell": true,
+    "big": false,
+    "pet": false,
+    "farm": false,
+    "native": "oceans",
+    "legs": 10
+   }
+  },
+  {
+   "id": "seal",
+   "name": "Seal",
+   "aliases": [
+    "seals",
+    "sea lion"
+   ],
+   "pop": 42,
+   "tags": {
+    "class": "mammal",
+    "diet": "meat",
+    "flies": false,
+    "water": false,
+    "stripes": false,
+    "spots": false,
+    "spikes": false,
+    "shell": false,
+    "big": true,
+    "pet": false,
+    "farm": false,
+    "native": "oceans"
+   }
+  },
+  {
+   "id": "jaguar",
+   "name": "Jaguar",
+   "aliases": [
+    "jaguars"
+   ],
+   "pop": 42,
+   "tags": {
+    "class": "mammal",
+    "diet": "meat",
+    "flies": false,
+    "water": false,
+    "stripes": false,
+    "spots": true,
+    "spikes": false,
+    "shell": false,
+    "big": false,
+    "pet": false,
+    "farm": false,
+    "native": "americas",
+    "legs": 4
+   }
+  },
+  {
+   "id": "guinea-pig",
+   "name": "Guinea pig",
+   "aliases": [
+    "cavy",
+    "guinea pigs"
+   ],
+   "pop": 42,
+   "tags": {
+    "class": "mammal",
+    "diet": "plants",
+    "flies": false,
+    "water": false,
+    "stripes": false,
+    "spots": false,
+    "spikes": false,
+    "shell": false,
+    "big": false,
+    "pet": true,
+    "farm": false,
+    "native": "americas",
+    "legs": 4
+   }
+  },
+  {
+   "id": "jellyfish",
+   "name": "Jellyfish",
+   "aliases": [
+    "jellyfishes"
+   ],
+   "pop": 42,
+   "tags": {
+    "class": "other",
+    "diet": "meat",
+    "flies": false,
+    "water": true,
+    "stripes": false,
+    "spots": false,
+    "spikes": false,
+    "shell": false,
+    "big": false,
+    "pet": false,
+    "farm": false,
+    "native": "oceans",
+    "legs": 0
+   }
+  },
+  {
+   "id": "flamingo",
+   "name": "Flamingo",
+   "aliases": [
+    "flamingos",
+    "flamingoes"
+   ],
+   "pop": 40,
+   "tags": {
+    "class": "bird",
+    "diet": "both",
+    "flies": true,
+    "water": false,
+    "stripes": false,
+    "spots": false,
+    "spikes": false,
+    "shell": false,
+    "big": false,
+    "pet": false,
+    "farm": false,
+    "native": "worldwide",
+    "legs": 2
+   }
+  },
+  {
+   "id": "ostrich",
+   "name": "Ostrich",
+   "aliases": [
+    "ostriches"
+   ],
+   "pop": 40,
+   "tags": {
+    "class": "bird",
+    "diet": "both",
+    "flies": false,
+    "water": false,
+    "stripes": false,
+    "spots": false,
+    "spikes": false,
+    "shell": false,
+    "big": true,
+    "pet": false,
+    "farm": false,
+    "native": "africa",
+    "legs": 2
+   }
+  },
+  {
+   "id": "snail",
+   "name": "Snail",
+   "aliases": [
+    "snails"
+   ],
+   "pop": 40,
+   "tags": {
+    "class": "other",
+    "diet": "plants",
+    "flies": false,
+    "water": false,
+    "stripes": false,
+    "spots": false,
+    "spikes": false,
+    "shell": true,
+    "big": false,
+    "pet": false,
+    "farm": false,
+    "native": "worldwide",
+    "legs": 0
+   }
+  },
+  {
+   "id": "sloth",
+   "name": "Sloth",
+   "aliases": [
+    "sloths"
+   ],
+   "pop": 40,
+   "tags": {
+    "class": "mammal",
+    "diet": "plants",
+    "flies": false,
+    "water": false,
+    "stripes": false,
+    "spots": false,
+    "spikes": false,
+    "shell": false,
+    "big": false,
+    "pet": false,
+    "farm": false,
+    "native": "americas",
+    "legs": 4
+   }
+  },
+  {
+   "id": "donkey",
+   "name": "Donkey",
+   "aliases": [
+    "donkeys",
+    "mule"
+   ],
+   "pop": 40,
+   "tags": {
+    "class": "mammal",
+    "diet": "plants",
+    "flies": false,
+    "water": false,
+    "stripes": false,
+    "spots": false,
+    "spikes": false,
+    "shell": false,
+    "big": true,
+    "pet": false,
+    "farm": true,
+    "native": "worldwide",
+    "legs": 4
+   }
+  },
+  {
+   "id": "chimpanzee",
+   "name": "Chimpanzee",
+   "aliases": [
+    "chimp",
+    "chimps"
+   ],
+   "pop": 40,
+   "tags": {
+    "class": "mammal",
+    "diet": "both",
+    "flies": false,
+    "water": false,
+    "stripes": false,
+    "spots": false,
+    "spikes": false,
+    "shell": false,
+    "big": false,
+    "pet": false,
+    "farm": false,
+    "native": "africa",
+    "legs": 2
+   }
+  },
+  {
+   "id": "raccoon",
+   "name": "Raccoon",
+   "aliases": [
+    "racoon",
+    "raccoons"
+   ],
+   "pop": 38,
+   "tags": {
+    "class": "mammal",
+    "diet": "both",
+    "flies": false,
+    "water": false,
+    "spots": false,
+    "spikes": false,
+    "shell": false,
+    "big": false,
+    "pet": false,
+    "farm": false,
+    "native": "americas",
+    "legs": 4
+   }
+  },
+  {
+   "id": "llama",
+   "name": "Llama",
+   "aliases": [
+    "llamas"
+   ],
+   "pop": 38,
+   "tags": {
+    "class": "mammal",
+    "diet": "plants",
+    "flies": false,
+    "water": false,
+    "stripes": false,
+    "spots": false,
+    "spikes": false,
+    "shell": false,
+    "big": true,
+    "pet": false,
+    "farm": false,
+    "native": "americas",
+    "legs": 4
+   }
+  },
+  {
+   "id": "peacock",
+   "name": "Peacock",
+   "aliases": [
+    "peafowl",
+    "peahen"
+   ],
+   "pop": 38,
+   "tags": {
+    "class": "bird",
+    "diet": "both",
+    "flies": true,
+    "water": false,
+    "stripes": false,
+    "spots": false,
+    "spikes": false,
+    "shell": false,
+    "big": false,
+    "pet": false,
+    "farm": false,
+    "native": "asia",
+    "legs": 2
+   }
+  },
+  {
+   "id": "ladybug",
+   "name": "Ladybug",
+   "aliases": [
+    "ladybird",
+    "ladybugs"
+   ],
+   "pop": 35,
+   "tags": {
+    "class": "insect",
+    "diet": "meat",
+    "flies": true,
+    "water": false,
+    "stripes": false,
+    "spots": true,
+    "spikes": false,
+    "shell": false,
+    "big": false,
+    "pet": false,
+    "farm": false,
+    "native": "worldwide",
+    "legs": 6
+   }
+  },
+  {
+   "id": "lobster",
+   "name": "Lobster",
+   "aliases": [
+    "lobsters"
+   ],
+   "pop": 35,
+   "tags": {
+    "class": "other",
+    "diet": "both",
+    "flies": false,
+    "water": true,
+    "stripes": false,
+    "spots": false,
+    "spikes": false,
+    "shell": true,
+    "big": false,
+    "pet": false,
+    "farm": false,
+    "native": "oceans",
+    "legs": 10
+   }
+  },
+  {
+   "id": "starfish",
+   "name": "Starfish",
+   "aliases": [
+    "sea star"
+   ],
+   "pop": 35,
+   "tags": {
+    "class": "other",
+    "diet": "meat",
+    "flies": false,
+    "water": true,
+    "stripes": false,
+    "spots": false,
+    "spikes": false,
+    "shell": false,
+    "big": false,
+    "pet": false,
+    "farm": false,
+    "native": "oceans"
+   }
+  },
+  {
+   "id": "tortoise",
+   "name": "Tortoise",
+   "aliases": [
+    "tortoises"
+   ],
+   "pop": 35,
+   "tags": {
+    "class": "reptile",
+    "diet": "plants",
+    "flies": false,
+    "water": false,
+    "stripes": false,
+    "spots": false,
+    "spikes": false,
+    "shell": true,
+    "big": false,
+    "pet": true,
+    "farm": false,
+    "native": "worldwide",
+    "legs": 4
+   }
+  },
+  {
+   "id": "porcupine",
+   "name": "Porcupine",
+   "aliases": [
+    "porcupines"
+   ],
+   "pop": 35,
+   "tags": {
+    "class": "mammal",
+    "diet": "plants",
+    "flies": false,
+    "water": false,
+    "stripes": false,
+    "spots": false,
+    "spikes": true,
+    "shell": false,
+    "big": false,
+    "pet": false,
+    "farm": false,
+    "native": "worldwide",
+    "legs": 4
+   }
+  },
+  {
+   "id": "lizard",
+   "name": "Lizard",
+   "aliases": [
+    "lizards"
+   ],
+   "pop": 35,
+   "tags": {
+    "class": "reptile",
+    "diet": "meat",
+    "flies": false,
+    "water": false,
+    "stripes": false,
+    "spots": false,
+    "spikes": false,
+    "shell": false,
+    "big": false,
+    "pet": false,
+    "farm": false,
+    "native": "worldwide",
+    "legs": 4
+   }
+  },
+  {
+   "id": "alligator",
+   "name": "Alligator",
+   "aliases": [
+    "alligators",
+    "gator"
+   ],
+   "pop": 35,
+   "tags": {
+    "class": "reptile",
+    "diet": "meat",
+    "flies": false,
+    "water": false,
+    "stripes": false,
+    "spots": false,
+    "spikes": false,
+    "shell": false,
+    "big": true,
+    "pet": false,
+    "farm": false,
+    "native": "americas",
+    "legs": 4
+   }
+  },
+  {
+   "id": "otter",
+   "name": "Otter",
+   "aliases": [
+    "otters",
+    "sea otter"
+   ],
+   "pop": 35,
+   "tags": {
+    "class": "mammal",
+    "diet": "meat",
+    "flies": false,
+    "water": false,
+    "stripes": false,
+    "spots": false,
+    "spikes": false,
+    "shell": false,
+    "big": false,
+    "pet": false,
+    "farm": false,
+    "native": "worldwide",
+    "legs": 4
+   }
+  },
+  {
+   "id": "pigeon",
+   "name": "Pigeon",
+   "aliases": [
+    "pigeons",
+    "dove"
+   ],
+   "pop": 35,
+   "tags": {
+    "class": "bird",
+    "diet": "plants",
+    "flies": true,
+    "water": false,
+    "stripes": false,
+    "spots": false,
+    "spikes": false,
+    "shell": false,
+    "big": false,
+    "pet": false,
+    "farm": false,
+    "native": "worldwide",
+    "legs": 2
+   }
+  },
+  {
+   "id": "turkey",
+   "name": "Turkey",
+   "aliases": [
+    "turkeys"
+   ],
+   "pop": 35,
+   "tags": {
+    "class": "bird",
+    "diet": "both",
+    "water": false,
+    "stripes": false,
+    "spots": false,
+    "spikes": false,
+    "shell": false,
+    "big": false,
+    "pet": false,
+    "farm": true,
+    "native": "americas",
+    "legs": 2
+   }
+  },
+  {
+   "id": "swan",
+   "name": "Swan",
+   "aliases": [
+    "swans"
+   ],
+   "pop": 32,
+   "tags": {
+    "class": "bird",
+    "diet": "plants",
+    "flies": true,
+    "water": false,
+    "stripes": false,
+    "spots": false,
+    "spikes": false,
+    "shell": false,
+    "big": false,
+    "pet": false,
+    "farm": false,
+    "native": "worldwide",
+    "legs": 2
+   }
+  },
+  {
+   "id": "beaver",
+   "name": "Beaver",
+   "aliases": [
+    "beavers"
+   ],
+   "pop": 32,
+   "tags": {
+    "class": "mammal",
+    "diet": "plants",
+    "flies": false,
+    "water": false,
+    "stripes": false,
+    "spots": false,
+    "spikes": false,
+    "shell": false,
+    "big": false,
+    "pet": false,
+    "farm": false,
+    "native": "americas",
+    "legs": 4
+   }
+  },
+  {
+   "id": "goose",
+   "name": "Goose",
+   "aliases": [
+    "geese"
+   ],
+   "pop": 30,
+   "tags": {
+    "class": "bird",
+    "diet": "plants",
+    "flies": true,
+    "water": false,
+    "stripes": false,
+    "spots": false,
+    "spikes": false,
+    "shell": false,
+    "big": false,
+    "pet": false,
+    "farm": true,
+    "native": "worldwide",
+    "legs": 2
+   }
+  },
+  {
+   "id": "mosquito",
+   "name": "Mosquito",
+   "aliases": [
+    "mosquitoes",
+    "mozzie"
+   ],
+   "pop": 30,
+   "tags": {
+    "class": "insect",
+    "diet": "both",
+    "flies": true,
+    "water": false,
+    "stripes": false,
+    "spots": false,
+    "spikes": false,
+    "shell": false,
+    "big": false,
+    "pet": false,
+    "farm": false,
+    "native": "worldwide",
+    "legs": 6
+   }
+  },
+  {
+   "id": "fly",
+   "name": "Fly",
+   "aliases": [
+    "housefly",
+    "flies"
+   ],
+   "pop": 30,
+   "tags": {
+    "class": "insect",
+    "diet": "both",
+    "flies": true,
+    "water": false,
+    "stripes": false,
+    "spots": false,
+    "spikes": false,
+    "shell": false,
+    "big": false,
+    "pet": false,
+    "farm": false,
+    "native": "worldwide",
+    "legs": 6
+   }
+  },
+  {
+   "id": "skunk",
+   "name": "Skunk",
+   "aliases": [
+    "skunks"
+   ],
+   "pop": 30,
+   "tags": {
+    "class": "mammal",
+    "diet": "both",
+    "flies": false,
+    "water": false,
+    "stripes": true,
+    "spots": false,
+    "spikes": false,
+    "shell": false,
+    "big": false,
+    "pet": false,
+    "farm": false,
+    "native": "americas",
+    "legs": 4
+   }
+  },
+  {
+   "id": "walrus",
+   "name": "Walrus",
+   "aliases": [
+    "walruses"
+   ],
+   "pop": 30,
+   "tags": {
+    "class": "mammal",
+    "diet": "meat",
+    "flies": false,
+    "water": false,
+    "stripes": false,
+    "spots": false,
+    "spikes": false,
+    "shell": false,
+    "big": true,
+    "pet": false,
+    "farm": false,
+    "native": "arctic"
+   }
+  },
+  {
+   "id": "orangutan",
+   "name": "Orangutan",
+   "aliases": [
+    "orangutans"
+   ],
+   "pop": 30,
+   "tags": {
+    "class": "mammal",
+    "diet": "plants",
+    "flies": false,
+    "water": false,
+    "stripes": false,
+    "spots": false,
+    "spikes": false,
+    "shell": false,
+    "big": false,
+    "pet": false,
+    "farm": false,
+    "native": "asia",
+    "legs": 2
+   }
+  },
+  {
+   "id": "hyena",
+   "name": "Hyena",
+   "aliases": [
+    "hyenas",
+    "spotted hyena"
+   ],
+   "pop": 30,
+   "tags": {
+    "class": "mammal",
+    "diet": "meat",
+    "flies": false,
+    "water": false,
+    "stripes": false,
+    "spots": true,
+    "spikes": false,
+    "shell": false,
+    "big": false,
+    "pet": false,
+    "farm": false,
+    "native": "africa",
+    "legs": 4
+   }
+  },
+  {
+   "id": "moose",
+   "name": "Moose",
+   "aliases": [
+    "elk",
+    "moose deer"
+   ],
+   "pop": 30,
+   "tags": {
+    "class": "mammal",
+    "diet": "plants",
+    "flies": false,
+    "water": false,
+    "stripes": false,
+    "spots": false,
+    "spikes": false,
+    "shell": false,
+    "big": true,
+    "pet": false,
+    "farm": false,
+    "native": "worldwide",
+    "legs": 4
+   }
+  },
+  {
+   "id": "orca",
+   "name": "Orca",
+   "aliases": [
+    "killer whale",
+    "orcas"
+   ],
+   "pop": 30,
+   "tags": {
+    "class": "mammal",
+    "diet": "meat",
+    "flies": false,
+    "water": true,
+    "stripes": false,
+    "spots": false,
+    "spikes": false,
+    "shell": false,
+    "big": true,
+    "pet": false,
+    "farm": false,
+    "native": "oceans",
+    "legs": 0
+   }
+  },
+  {
+   "id": "crow",
+   "name": "Crow",
+   "aliases": [
+    "crows",
+    "raven"
+   ],
+   "pop": 30,
+   "tags": {
+    "class": "bird",
+    "diet": "both",
+    "flies": true,
+    "water": false,
+    "stripes": false,
+    "spots": false,
+    "spikes": false,
+    "shell": false,
+    "big": false,
+    "pet": false,
+    "farm": false,
+    "native": "worldwide",
+    "legs": 2
+   }
+  },
+  {
+   "id": "salmon",
+   "name": "Salmon",
+   "pop": 30,
+   "tags": {
+    "class": "fish",
+    "diet": "meat",
+    "flies": false,
+    "water": true,
+    "stripes": false,
+    "spots": false,
+    "spikes": false,
+    "shell": false,
+    "big": false,
+    "pet": false,
+    "farm": false,
+    "native": "oceans",
+    "legs": 0
+   }
+  },
+  {
+   "id": "clownfish",
+   "name": "Clownfish",
+   "aliases": [
+    "clown fish",
+    "nemo"
+   ],
+   "pop": 30,
+   "tags": {
+    "class": "fish",
+    "diet": "both",
+    "flies": false,
+    "water": true,
+    "stripes": true,
+    "spots": false,
+    "spikes": false,
+    "shell": false,
+    "big": false,
+    "pet": false,
+    "farm": false,
+    "native": "oceans",
+    "legs": 0
+   }
+  },
+  {
+   "id": "seahorse",
+   "name": "Seahorse",
+   "aliases": [
+    "sea horse",
+    "seahorses"
+   ],
+   "pop": 30,
+   "tags": {
+    "class": "fish",
+    "diet": "meat",
+    "flies": false,
+    "water": true,
+    "stripes": false,
+    "spots": false,
+    "spikes": false,
+    "shell": false,
+    "big": false,
+    "pet": false,
+    "farm": false,
+    "native": "oceans",
+    "legs": 0
+   }
+  },
+  {
+   "id": "hummingbird",
+   "name": "Hummingbird",
+   "aliases": [
+    "hummingbirds"
+   ],
+   "pop": 30,
+   "tags": {
+    "class": "bird",
+    "diet": "plants",
+    "flies": true,
+    "water": false,
+    "stripes": false,
+    "spots": false,
+    "spikes": false,
+    "shell": false,
+    "big": false,
+    "pet": false,
+    "farm": false,
+    "native": "americas",
+    "legs": 2
+   }
+  },
+  {
+   "id": "chameleon",
+   "name": "Chameleon",
+   "aliases": [
+    "chameleons"
+   ],
+   "pop": 30,
+   "tags": {
+    "class": "reptile",
+    "diet": "meat",
+    "flies": false,
+    "water": false,
+    "stripes": false,
+    "spots": false,
+    "spikes": false,
+    "shell": false,
+    "big": false,
+    "pet": false,
+    "farm": false,
+    "native": "africa",
+    "legs": 4
+   }
+  },
+  {
+   "id": "worm",
+   "name": "Worm",
+   "aliases": [
+    "earthworm",
+    "worms"
+   ],
+   "pop": 30,
+   "tags": {
+    "class": "other",
+    "diet": "plants",
+    "flies": false,
+    "water": false,
+    "stripes": false,
+    "spots": false,
+    "spikes": false,
+    "shell": false,
+    "big": false,
+    "pet": false,
+    "farm": false,
+    "native": "worldwide",
+    "legs": 0
+   }
+  },
+  {
+   "id": "platypus",
+   "name": "Platypus",
+   "aliases": [
+    "duck-billed platypus"
+   ],
+   "pop": 28,
+   "tags": {
+    "class": "mammal",
+    "diet": "meat",
+    "flies": false,
+    "water": false,
+    "stripes": false,
+    "spots": false,
+    "spikes": false,
+    "shell": false,
+    "big": false,
+    "pet": false,
+    "farm": false,
+    "native": "oceania",
+    "legs": 4
+   }
+  },
+  {
+   "id": "toucan",
+   "name": "Toucan",
+   "aliases": [
+    "toucans"
+   ],
+   "pop": 28,
+   "tags": {
+    "class": "bird",
+    "diet": "plants",
+    "flies": true,
+    "water": false,
+    "stripes": false,
+    "spots": false,
+    "spikes": false,
+    "shell": false,
+    "big": false,
+    "pet": false,
+    "farm": false,
+    "native": "americas",
+    "legs": 2
+   }
+  },
+  {
+   "id": "seagull",
+   "name": "Seagull",
+   "aliases": [
+    "gull",
+    "seagulls"
+   ],
+   "pop": 28,
+   "tags": {
+    "class": "bird",
+    "diet": "both",
+    "flies": true,
+    "water": false,
+    "stripes": false,
+    "spots": false,
+    "spikes": false,
+    "shell": false,
+    "big": false,
+    "pet": false,
+    "farm": false,
+    "native": "worldwide",
+    "legs": 2
+   }
+  },
+  {
+   "id": "meerkat",
+   "name": "Meerkat",
+   "aliases": [
+    "meerkats"
+   ],
+   "pop": 28,
+   "tags": {
+    "class": "mammal",
+    "diet": "meat",
+    "flies": false,
+    "water": false,
+    "stripes": false,
+    "spots": false,
+    "spikes": false,
+    "shell": false,
+    "big": false,
+    "pet": false,
+    "farm": false,
+    "native": "africa",
+    "legs": 4
+   }
+  },
+  {
+   "id": "scorpion",
+   "name": "Scorpion",
+   "aliases": [
+    "scorpions"
+   ],
+   "pop": 28,
+   "tags": {
+    "class": "other",
+    "diet": "meat",
+    "flies": false,
+    "water": false,
+    "stripes": false,
+    "spots": false,
+    "spikes": false,
+    "shell": false,
+    "big": false,
+    "pet": false,
+    "farm": false,
+    "native": "worldwide",
+    "legs": 8
+   }
+  },
+  {
+   "id": "reindeer",
+   "name": "Reindeer",
+   "aliases": [
+    "caribou"
+   ],
+   "pop": 28,
+   "tags": {
+    "class": "mammal",
+    "diet": "plants",
+    "flies": false,
+    "water": false,
+    "stripes": false,
+    "spots": false,
+    "spikes": false,
+    "shell": false,
+    "big": true,
+    "pet": false,
+    "farm": false,
+    "native": "arctic",
+    "legs": 4
+   }
+  },
+  {
+   "id": "kiwi",
+   "name": "Kiwi",
+   "aliases": [
+    "kiwi bird"
+   ],
+   "pop": 25,
+   "tags": {
+    "class": "bird",
+    "diet": "meat",
+    "flies": false,
+    "water": false,
+    "stripes": false,
+    "spots": false,
+    "spikes": false,
+    "shell": false,
+    "big": false,
+    "pet": false,
+    "farm": false,
+    "native": "oceania",
+    "legs": 2
+   }
+  },
+  {
+   "id": "iguana",
+   "name": "Iguana",
+   "aliases": [
+    "iguanas"
+   ],
+   "pop": 25,
+   "tags": {
+    "class": "reptile",
+    "diet": "plants",
+    "flies": false,
+    "water": false,
+    "stripes": false,
+    "spots": false,
+    "shell": false,
+    "big": false,
+    "pet": false,
+    "farm": false,
+    "native": "americas",
+    "legs": 4
+   }
+  },
+  {
+   "id": "squid",
+   "name": "Squid",
+   "aliases": [
+    "squids",
+    "calamari"
+   ],
+   "pop": 25,
+   "tags": {
+    "class": "other",
+    "diet": "meat",
+    "flies": false,
+    "water": true,
+    "stripes": false,
+    "spots": false,
+    "spikes": false,
+    "shell": false,
+    "big": false,
+    "pet": false,
+    "farm": false,
+    "native": "oceans"
+   }
+  },
+  {
+   "id": "wasp",
+   "name": "Wasp",
+   "aliases": [
+    "wasps",
+    "hornet"
+   ],
+   "pop": 25,
+   "tags": {
+    "class": "insect",
+    "diet": "both",
+    "flies": true,
+    "water": false,
+    "stripes": true,
+    "spots": false,
+    "spikes": false,
+    "shell": false,
+    "big": false,
+    "pet": false,
+    "farm": false,
+    "native": "worldwide",
+    "legs": 6
+   }
+  },
+  {
+   "id": "grasshopper",
+   "name": "Grasshopper",
+   "aliases": [
+    "grasshoppers",
+    "cricket",
+    "locust"
+   ],
+   "pop": 25,
+   "tags": {
+    "class": "insect",
+    "diet": "plants",
+    "flies": true,
+    "water": false,
+    "stripes": false,
+    "spots": false,
+    "spikes": false,
+    "shell": false,
+    "big": false,
+    "pet": false,
+    "farm": false,
+    "native": "worldwide",
+    "legs": 6
+   }
+  },
+  {
+   "id": "lemur",
+   "name": "Lemur",
+   "aliases": [
+    "lemurs"
+   ],
+   "pop": 25,
+   "tags": {
+    "class": "mammal",
+    "diet": "plants",
+    "flies": false,
+    "water": false,
+    "spots": false,
+    "spikes": false,
+    "shell": false,
+    "big": false,
+    "pet": false,
+    "farm": false,
+    "native": "africa",
+    "legs": 2
+   }
+  },
+  {
+   "id": "badger",
+   "name": "Badger",
+   "aliases": [
+    "badgers"
+   ],
+   "pop": 25,
+   "tags": {
+    "class": "mammal",
+    "diet": "both",
+    "flies": false,
+    "water": false,
+    "stripes": true,
+    "spots": false,
+    "spikes": false,
+    "shell": false,
+    "big": false,
+    "pet": false,
+    "farm": false,
+    "native": "worldwide",
+    "legs": 4
+   }
+  },
+  {
+   "id": "antelope",
+   "name": "Antelope",
+   "aliases": [
+    "antelopes"
+   ],
+   "pop": 25,
+   "tags": {
+    "class": "mammal",
+    "diet": "plants",
+    "flies": false,
+    "water": false,
+    "stripes": false,
+    "spots": false,
+    "spikes": false,
+    "shell": false,
+    "big": false,
+    "pet": false,
+    "farm": false,
+    "native": "africa",
+    "legs": 4
+   }
+  },
+  {
+   "id": "bison",
+   "name": "Bison",
+   "aliases": [
+    "american bison"
+   ],
+   "pop": 25,
+   "tags": {
+    "class": "mammal",
+    "diet": "plants",
+    "flies": false,
+    "water": false,
+    "stripes": false,
+    "spots": false,
+    "spikes": false,
+    "shell": false,
+    "big": true,
+    "pet": false,
+    "farm": false,
+    "native": "americas",
+    "legs": 4
+   }
+  },
+  {
+   "id": "cobra",
+   "name": "Cobra",
+   "aliases": [
+    "king cobra"
+   ],
+   "pop": 25,
+   "tags": {
+    "class": "reptile",
+    "diet": "meat",
+    "flies": false,
+    "water": false,
+    "stripes": false,
+    "spots": false,
+    "spikes": false,
+    "shell": false,
+    "big": false,
+    "pet": false,
+    "farm": false,
+    "native": "worldwide",
+    "legs": 0
+   }
+  },
+  {
+   "id": "python",
+   "name": "Python",
+   "aliases": [
+    "pythons"
+   ],
+   "pop": 25,
+   "tags": {
+    "class": "reptile",
+    "diet": "meat",
+    "flies": false,
+    "water": false,
+    "stripes": false,
+    "spots": false,
+    "spikes": false,
+    "shell": false,
+    "big": false,
+    "pet": false,
+    "farm": false,
+    "native": "worldwide",
+    "legs": 0
+   }
+  },
+  {
+   "id": "alpaca",
+   "name": "Alpaca",
+   "aliases": [
+    "alpacas"
+   ],
+   "pop": 25,
+   "tags": {
+    "class": "mammal",
+    "diet": "plants",
+    "flies": false,
+    "water": false,
+    "stripes": false,
+    "spots": false,
+    "spikes": false,
+    "shell": false,
+    "big": false,
+    "pet": false,
+    "farm": false,
+    "native": "americas",
+    "legs": 4
+   }
+  },
+  {
+   "id": "emu",
+   "name": "Emu",
+   "aliases": [
+    "emus"
+   ],
+   "pop": 22,
+   "tags": {
+    "class": "bird",
+    "diet": "both",
+    "flies": false,
+    "water": false,
+    "stripes": false,
+    "spots": false,
+    "spikes": false,
+    "shell": false,
+    "big": false,
+    "pet": false,
+    "farm": false,
+    "native": "oceania",
+    "legs": 2
+   }
+  },
+  {
+   "id": "puma",
+   "name": "Puma",
+   "aliases": [
+    "cougar",
+    "mountain lion"
+   ],
+   "pop": 22,
+   "tags": {
+    "class": "mammal",
+    "diet": "meat",
+    "flies": false,
+    "water": false,
+    "stripes": false,
+    "spots": false,
+    "spikes": false,
+    "shell": false,
+    "big": false,
+    "pet": false,
+    "farm": false,
+    "native": "americas",
+    "legs": 4
+   }
+  },
+  {
+   "id": "piranha",
+   "name": "Piranha",
+   "aliases": [
+    "piranhas"
+   ],
+   "pop": 22,
+   "tags": {
+    "class": "fish",
+    "flies": false,
+    "water": true,
+    "stripes": false,
+    "spots": false,
+    "spikes": false,
+    "shell": false,
+    "big": false,
+    "pet": false,
+    "farm": false,
+    "native": "americas",
+    "legs": 0
+   }
+  },
+  {
+   "id": "stingray",
+   "name": "Stingray",
+   "aliases": [
+    "stingrays",
+    "manta ray",
+    "ray"
+   ],
+   "pop": 22,
+   "tags": {
+    "class": "fish",
+    "diet": "meat",
+    "flies": false,
+    "water": true,
+    "stripes": false,
+    "spots": false,
+    "spikes": false,
+    "shell": false,
+    "big": false,
+    "pet": false,
+    "farm": false,
+    "native": "oceans",
+    "legs": 0
+   }
+  },
+  {
+   "id": "shrimp",
+   "name": "Shrimp",
+   "aliases": [
+    "prawn",
+    "shrimps",
+    "prawns"
+   ],
+   "pop": 22,
+   "tags": {
+    "class": "other",
+    "diet": "both",
+    "flies": false,
+    "water": true,
+    "stripes": false,
+    "spots": false,
+    "spikes": false,
+    "big": false,
+    "pet": false,
+    "farm": false,
+    "native": "oceans",
+    "legs": 10
+   }
+  },
+  {
+   "id": "dragonfly",
+   "name": "Dragonfly",
+   "aliases": [
+    "dragonflies"
+   ],
+   "pop": 22,
+   "tags": {
+    "class": "insect",
+    "diet": "meat",
+    "flies": true,
+    "water": false,
+    "stripes": false,
+    "spots": false,
+    "spikes": false,
+    "shell": false,
+    "big": false,
+    "pet": false,
+    "farm": false,
+    "native": "worldwide",
+    "legs": 6
+   }
+  },
+  {
+   "id": "caterpillar",
+   "name": "Caterpillar",
+   "aliases": [
+    "caterpillars"
+   ],
+   "pop": 22,
+   "tags": {
+    "class": "insect",
+    "diet": "plants",
+    "flies": false,
+    "water": false,
+    "stripes": false,
+    "spots": false,
+    "spikes": false,
+    "shell": false,
+    "big": false,
+    "pet": false,
+    "farm": false,
+    "native": "worldwide",
+    "legs": 6
+   }
+  },
+  {
+   "id": "toad",
+   "name": "Toad",
+   "aliases": [
+    "toads"
+   ],
+   "pop": 22,
+   "tags": {
+    "class": "amphibian",
+    "diet": "meat",
+    "flies": false,
+    "water": false,
+    "stripes": false,
+    "spots": false,
+    "spikes": false,
+    "shell": false,
+    "big": false,
+    "pet": false,
+    "farm": false,
+    "native": "worldwide",
+    "legs": 4
+   }
+  },
+  {
+   "id": "komodo-dragon",
+   "name": "Komodo dragon",
+   "aliases": [
+    "komodo"
+   ],
+   "pop": 22,
+   "tags": {
+    "class": "reptile",
+    "diet": "meat",
+    "flies": false,
+    "water": false,
+    "stripes": false,
+    "spots": false,
+    "spikes": false,
+    "shell": false,
+    "big": true,
+    "pet": false,
+    "farm": false,
+    "native": "asia",
+    "legs": 4
+   }
+  },
+  {
+   "id": "gazelle",
+   "name": "Gazelle",
+   "aliases": [
+    "gazelles"
+   ],
+   "pop": 22,
+   "tags": {
+    "class": "mammal",
+    "diet": "plants",
+    "flies": false,
+    "water": false,
+    "stripes": false,
+    "spots": false,
+    "spikes": false,
+    "shell": false,
+    "big": false,
+    "pet": false,
+    "farm": false,
+    "native": "africa",
+    "legs": 4
+   }
+  },
+  {
+   "id": "armadillo",
+   "name": "Armadillo",
+   "aliases": [
+    "armadillos"
+   ],
+   "pop": 22,
+   "tags": {
+    "class": "mammal",
+    "diet": "meat",
+    "flies": false,
+    "water": false,
+    "stripes": false,
+    "spots": false,
+    "spikes": false,
+    "shell": true,
+    "big": false,
+    "pet": false,
+    "farm": false,
+    "native": "americas",
+    "legs": 4
+   }
+  },
+  {
+   "id": "anteater",
+   "name": "Anteater",
+   "aliases": [
+    "anteaters"
+   ],
+   "pop": 22,
+   "tags": {
+    "class": "mammal",
+    "diet": "meat",
+    "flies": false,
+    "water": false,
+    "stripes": false,
+    "spots": false,
+    "spikes": false,
+    "shell": false,
+    "big": false,
+    "pet": false,
+    "farm": false,
+    "native": "americas",
+    "legs": 4
+   }
+  },
+  {
+   "id": "robin",
+   "name": "Robin",
+   "aliases": [
+    "robins"
+   ],
+   "pop": 22,
+   "tags": {
+    "class": "bird",
+    "diet": "meat",
+    "flies": true,
+    "water": false,
+    "stripes": false,
+    "spots": false,
+    "spikes": false,
+    "shell": false,
+    "big": false,
+    "pet": false,
+    "farm": false,
+    "native": "worldwide",
+    "legs": 2
+   }
+  },
+  {
+   "id": "vulture",
+   "name": "Vulture",
+   "aliases": [
+    "vultures"
+   ],
+   "pop": 22,
+   "tags": {
+    "class": "bird",
+    "diet": "meat",
+    "flies": true,
+    "water": false,
+    "stripes": false,
+    "spots": false,
+    "spikes": false,
+    "shell": false,
+    "big": false,
+    "pet": false,
+    "farm": false,
+    "native": "worldwide",
+    "legs": 2
+   }
+  },
+  {
+   "id": "hawk",
+   "name": "Hawk",
+   "aliases": [
+    "hawks"
+   ],
+   "pop": 22,
+   "tags": {
+    "class": "bird",
+    "diet": "meat",
+    "flies": true,
+    "water": false,
+    "stripes": false,
+    "spots": false,
+    "spikes": false,
+    "shell": false,
+    "big": false,
+    "pet": false,
+    "farm": false,
+    "native": "worldwide",
+    "legs": 2
+   }
+  },
+  {
+   "id": "beetle",
+   "name": "Beetle",
+   "aliases": [
+    "beetles"
+   ],
+   "pop": 22,
+   "tags": {
+    "class": "insect",
+    "diet": "both",
+    "water": false,
+    "stripes": false,
+    "spots": false,
+    "spikes": false,
+    "shell": false,
+    "big": false,
+    "pet": false,
+    "farm": false,
+    "native": "worldwide",
+    "legs": 6
+   }
+  },
+  {
+   "id": "mole",
+   "name": "Mole",
+   "aliases": [
+    "moles"
+   ],
+   "pop": 22,
+   "tags": {
+    "class": "mammal",
+    "diet": "meat",
+    "flies": false,
+    "water": false,
+    "stripes": false,
+    "spots": false,
+    "spikes": false,
+    "shell": false,
+    "big": false,
+    "pet": false,
+    "farm": false,
+    "native": "worldwide",
+    "legs": 4
+   }
+  },
+  {
+   "id": "budgie",
+   "name": "Budgie",
+   "aliases": [
+    "budgerigar",
+    "parakeet"
+   ],
+   "pop": 20,
+   "tags": {
+    "class": "bird",
+    "diet": "plants",
+    "flies": true,
+    "water": false,
+    "stripes": false,
+    "spots": false,
+    "spikes": false,
+    "shell": false,
+    "big": false,
+    "pet": true,
+    "farm": false,
+    "native": "oceania",
+    "legs": 2
+   }
+  },
+  {
+   "id": "eel",
+   "name": "Eel",
+   "aliases": [
+    "eels"
+   ],
+   "pop": 20,
+   "tags": {
+    "class": "fish",
+    "diet": "meat",
+    "flies": false,
+    "water": true,
+    "stripes": false,
+    "spots": false,
+    "spikes": false,
+    "shell": false,
+    "big": false,
+    "pet": false,
+    "farm": false,
+    "native": "worldwide",
+    "legs": 0
+   }
+  },
+  {
+   "id": "pelican",
+   "name": "Pelican",
+   "aliases": [
+    "pelicans"
+   ],
+   "pop": 20,
+   "tags": {
+    "class": "bird",
+    "diet": "meat",
+    "flies": true,
+    "water": false,
+    "stripes": false,
+    "spots": false,
+    "spikes": false,
+    "shell": false,
+    "big": false,
+    "pet": false,
+    "farm": false,
+    "native": "worldwide",
+    "legs": 2
+   }
+  },
+  {
+   "id": "tuna",
+   "name": "Tuna",
+   "aliases": [
+    "tunas",
+    "bluefin tuna"
+   ],
+   "pop": 20,
+   "tags": {
+    "class": "fish",
+    "diet": "meat",
+    "flies": false,
+    "water": true,
+    "stripes": false,
+    "spots": false,
+    "spikes": false,
+    "shell": false,
+    "pet": false,
+    "farm": false,
+    "native": "oceans",
+    "legs": 0
+   }
+  },
+  {
+   "id": "woodpecker",
+   "name": "Woodpecker",
+   "aliases": [
+    "woodpeckers"
+   ],
+   "pop": 18,
+   "tags": {
+    "class": "bird",
+    "diet": "meat",
+    "flies": true,
+    "water": false,
+    "stripes": false,
+    "spots": false,
+    "spikes": false,
+    "shell": false,
+    "big": false,
+    "pet": false,
+    "farm": false,
+    "native": "worldwide",
+    "legs": 2
+   }
+  },
+  {
+   "id": "canary",
+   "name": "Canary",
+   "aliases": [
+    "canaries"
+   ],
+   "pop": 18,
+   "tags": {
+    "class": "bird",
+    "diet": "plants",
+    "flies": true,
+    "water": false,
+    "stripes": false,
+    "spots": false,
+    "spikes": false,
+    "shell": false,
+    "big": false,
+    "pet": true,
+    "farm": false,
+    "native": "worldwide",
+    "legs": 2
+   }
+  },
+  {
+   "id": "falcon",
+   "name": "Falcon",
+   "aliases": [
+    "falcons"
+   ],
+   "pop": 18,
+   "tags": {
+    "class": "bird",
+    "diet": "meat",
+    "flies": true,
+    "water": false,
+    "stripes": false,
+    "spots": false,
+    "spikes": false,
+    "shell": false,
+    "big": false,
+    "pet": false,
+    "farm": false,
+    "native": "worldwide",
+    "legs": 2
+   }
+  },
+  {
+   "id": "ferret",
+   "name": "Ferret",
+   "aliases": [
+    "ferrets"
+   ],
+   "pop": 18,
+   "tags": {
+    "class": "mammal",
+    "diet": "meat",
+    "flies": false,
+    "water": false,
+    "stripes": false,
+    "spots": false,
+    "spikes": false,
+    "shell": false,
+    "big": false,
+    "pet": true,
+    "farm": false,
+    "native": "worldwide",
+    "legs": 4
+   }
+  },
+  {
+   "id": "manatee",
+   "name": "Manatee",
+   "aliases": [
+    "sea cow",
+    "manatees"
+   ],
+   "pop": 18,
+   "tags": {
+    "class": "mammal",
+    "diet": "plants",
+    "flies": false,
+    "water": true,
+    "stripes": false,
+    "spots": false,
+    "spikes": false,
+    "shell": false,
+    "big": true,
+    "pet": false,
+    "farm": false,
+    "native": "americas",
+    "legs": 0
+   }
+  },
+  {
+   "id": "swordfish",
+   "name": "Swordfish",
+   "pop": 18,
+   "tags": {
+    "class": "fish",
+    "diet": "meat",
+    "flies": false,
+    "water": true,
+    "stripes": false,
+    "spots": false,
+    "spikes": false,
+    "shell": false,
+    "big": true,
+    "pet": false,
+    "farm": false,
+    "native": "oceans",
+    "legs": 0
+   }
+  },
+  {
+   "id": "warthog",
+   "name": "Warthog",
+   "aliases": [
+    "warthogs"
+   ],
+   "pop": 18,
+   "tags": {
+    "class": "mammal",
+    "diet": "plants",
+    "flies": false,
+    "water": false,
+    "stripes": false,
+    "spots": false,
+    "spikes": false,
+    "shell": false,
+    "big": false,
+    "pet": false,
+    "farm": false,
+    "native": "africa",
+    "legs": 4
+   }
+  },
+  {
+   "id": "wombat",
+   "name": "Wombat",
+   "aliases": [
+    "wombats"
+   ],
+   "pop": 18,
+   "tags": {
+    "class": "mammal",
+    "diet": "plants",
+    "flies": false,
+    "water": false,
+    "stripes": false,
+    "spots": false,
+    "spikes": false,
+    "shell": false,
+    "big": false,
+    "pet": false,
+    "farm": false,
+    "native": "oceania",
+    "legs": 4
+   }
+  },
+  {
+   "id": "coyote",
+   "name": "Coyote",
+   "aliases": [
+    "coyotes"
+   ],
+   "pop": 18,
+   "tags": {
+    "class": "mammal",
+    "diet": "both",
+    "flies": false,
+    "water": false,
+    "stripes": false,
+    "spots": false,
+    "spikes": false,
+    "shell": false,
+    "big": false,
+    "pet": false,
+    "farm": false,
+    "native": "americas",
+    "legs": 4
+   }
+  },
+  {
+   "id": "rattlesnake",
+   "name": "Rattlesnake",
+   "aliases": [
+    "rattlesnakes"
+   ],
+   "pop": 18,
+   "tags": {
+    "class": "reptile",
+    "diet": "meat",
+    "flies": false,
+    "water": false,
+    "stripes": false,
+    "spots": false,
+    "spikes": false,
+    "shell": false,
+    "big": false,
+    "pet": false,
+    "farm": false,
+    "native": "americas",
+    "legs": 0
+   }
+  },
+  {
+   "id": "gecko",
+   "name": "Gecko",
+   "aliases": [
+    "geckos"
+   ],
+   "pop": 18,
+   "tags": {
+    "class": "reptile",
+    "diet": "meat",
+    "flies": false,
+    "water": false,
+    "stripes": false,
+    "spots": false,
+    "spikes": false,
+    "shell": false,
+    "big": false,
+    "pet": false,
+    "farm": false,
+    "native": "worldwide",
+    "legs": 4
+   }
+  },
+  {
+   "id": "tarantula",
+   "name": "Tarantula",
+   "aliases": [
+    "tarantulas"
+   ],
+   "pop": 18,
+   "tags": {
+    "class": "other",
+    "diet": "meat",
+    "flies": false,
+    "water": false,
+    "stripes": false,
+    "spots": false,
+    "spikes": false,
+    "shell": false,
+    "big": false,
+    "pet": false,
+    "farm": false,
+    "native": "worldwide",
+    "legs": 8
+   }
+  },
+  {
+   "id": "cockroach",
+   "name": "Cockroach",
+   "aliases": [
+    "roach",
+    "cockroaches"
+   ],
+   "pop": 18,
+   "tags": {
+    "class": "insect",
+    "diet": "both",
+    "water": false,
+    "stripes": false,
+    "spots": false,
+    "spikes": false,
+    "shell": false,
+    "big": false,
+    "pet": false,
+    "farm": false,
+    "native": "worldwide",
+    "legs": 6
+   }
+  },
+  {
+   "id": "lynx",
+   "name": "Lynx",
+   "aliases": [
+    "lynxes",
+    "bobcat"
+   ],
+   "pop": 18,
+   "tags": {
+    "class": "mammal",
+    "diet": "meat",
+    "flies": false,
+    "water": false,
+    "stripes": false,
+    "spikes": false,
+    "shell": false,
+    "big": false,
+    "pet": false,
+    "farm": false,
+    "native": "worldwide",
+    "legs": 4
+   }
+  },
+  {
+   "id": "salamander",
+   "name": "Salamander",
+   "aliases": [
+    "salamanders",
+    "axolotl"
+   ],
+   "pop": 18,
+   "tags": {
+    "class": "amphibian",
+    "diet": "meat",
+    "flies": false,
+    "water": false,
+    "stripes": false,
+    "spikes": false,
+    "shell": false,
+    "big": false,
+    "pet": false,
+    "farm": false,
+    "native": "worldwide",
+    "legs": 4
+   }
+  },
+  {
+   "id": "stork",
+   "name": "Stork",
+   "aliases": [
+    "storks"
+   ],
+   "pop": 15,
+   "tags": {
+    "class": "bird",
+    "diet": "meat",
+    "flies": true,
+    "water": false,
+    "stripes": false,
+    "spots": false,
+    "spikes": false,
+    "shell": false,
+    "big": false,
+    "pet": false,
+    "farm": false,
+    "native": "worldwide",
+    "legs": 2
+   }
+  },
+  {
+   "id": "narwhal",
+   "name": "Narwhal",
+   "aliases": [
+    "narwhals"
+   ],
+   "pop": 15,
+   "tags": {
+    "class": "mammal",
+    "diet": "meat",
+    "flies": false,
+    "water": true,
+    "stripes": false,
+    "spots": false,
+    "spikes": false,
+    "shell": false,
+    "big": true,
+    "pet": false,
+    "farm": false,
+    "native": "arctic",
+    "legs": 0
+   }
+  },
+  {
+   "id": "tasmanian-devil",
+   "name": "Tasmanian devil",
+   "pop": 15,
+   "tags": {
+    "class": "mammal",
+    "diet": "meat",
+    "flies": false,
+    "water": false,
+    "stripes": false,
+    "spots": false,
+    "spikes": false,
+    "shell": false,
+    "big": false,
+    "pet": false,
+    "farm": false,
+    "native": "oceania",
+    "legs": 4
+   }
+  },
+  {
+   "id": "newt",
+   "name": "Newt",
+   "aliases": [
+    "newts"
+   ],
+   "pop": 12,
+   "tags": {
+    "class": "amphibian",
+    "diet": "meat",
+    "flies": false,
+    "water": false,
+    "stripes": false,
+    "spots": false,
+    "spikes": false,
+    "shell": false,
+    "big": false,
+    "pet": false,
+    "farm": false,
+    "native": "worldwide",
+    "legs": 4
+   }
+  },
+  {
+   "id": "sea-urchin",
+   "name": "Sea urchin",
+   "aliases": [
+    "urchin"
+   ],
+   "pop": 12,
+   "tags": {
+    "class": "other",
+    "diet": "plants",
+    "flies": false,
+    "water": true,
+    "stripes": false,
+    "spots": false,
+    "spikes": true,
+    "shell": false,
+    "big": false,
+    "pet": false,
+    "farm": false,
+    "native": "oceans"
+   }
+  },
+  {
+   "id": "pufferfish",
+   "name": "Pufferfish",
+   "aliases": [
+    "puffer fish",
+    "blowfish"
+   ],
+   "pop": 12,
+   "tags": {
+    "class": "fish",
+    "diet": "meat",
+    "flies": false,
+    "water": true,
+    "stripes": false,
+    "spots": false,
+    "spikes": true,
+    "shell": false,
+    "big": false,
+    "pet": false,
+    "farm": false,
+    "native": "oceans",
+    "legs": 0
+   }
+  },
+  {
+   "id": "echidna",
+   "name": "Echidna",
+   "aliases": [
+    "spiny anteater"
+   ],
+   "pop": 10,
+   "tags": {
+    "class": "mammal",
+    "diet": "meat",
+    "flies": false,
+    "water": false,
+    "stripes": false,
+    "spots": false,
+    "spikes": true,
+    "shell": false,
+    "big": false,
+    "pet": false,
+    "farm": false,
+    "native": "oceania",
+    "legs": 4
+   }
+  }
+ ]
+}

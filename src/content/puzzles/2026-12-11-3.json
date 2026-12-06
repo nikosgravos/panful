@@ -1,0 +1,50 @@
+{
+  "id": "villain-doomed-henchmen",
+  "area": "screen",
+  "prompt": "Name a villain from an animated film",
+  "poolId": "villain",
+  "difficulty": "medium",
+  "vein": "Doomed men with henchmen",
+  "filters": [
+    {
+      "rule": "Not a king, queen or prince",
+      "test": {
+        "tag": "royal",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Dies at the end",
+      "test": {
+        "tag": "dies",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "Human",
+      "test": {
+        "tag": "kind",
+        "op": "==",
+        "value": "human"
+      }
+    },
+    {
+      "rule": "Film from before 2002",
+      "test": {
+        "tag": "year",
+        "op": "<",
+        "value": 2002
+      }
+    },
+    {
+      "rule": "Has a sidekick or henchman",
+      "test": {
+        "tag": "sidekick",
+        "op": "==",
+        "value": true
+      }
+    }
+  ]
+}

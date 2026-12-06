@@ -1,0 +1,50 @@
+{
+  "id": "kitchen-old-handheld",
+  "area": "home",
+  "prompt": "Name something in a kitchen",
+  "poolId": "kitchen",
+  "difficulty": "easy",
+  "vein": "Old one-hand things kept on the shelf",
+  "filters": [
+    {
+      "rule": "Not kept in a drawer",
+      "test": {
+        "tag": "drawer",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Doesn't heat food",
+      "test": {
+        "tag": "heats",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "In kitchens before 1850",
+      "test": {
+        "tag": "invented",
+        "op": "==",
+        "value": "old"
+      }
+    },
+    {
+      "rule": "Not a pot, pan or tray",
+      "test": {
+        "tag": "kind",
+        "op": "!=",
+        "value": "cookware"
+      }
+    },
+    {
+      "rule": "Held in one hand",
+      "test": {
+        "tag": "hand",
+        "op": "==",
+        "value": true
+      }
+    }
+  ]
+}

@@ -12,6 +12,6 @@ export default defineConfig({
     port: 5180,
     open: '/admin/',
     // The API rewrites puzzle and pool files; the admin page doesn't import them, so don't reload on them.
-    watch: { ignored: ['**/src/content/**', '**/drafts/**', '**/scripts/pools/.cache/**'] },
+    watch: { ignored: ['**/src/content/**', '**/drafts/**'] },
   },
 })

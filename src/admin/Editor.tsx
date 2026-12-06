@@ -1,11 +1,11 @@
 import { useEffect, useMemo, useState } from 'react'
 import { evaluateTagTest, type Answer, type Filter, type TagScalar, type TagTest, type TagValue } from '../engine'
-import { addDays, api, dayLabel, LEVELS, pct, type Draft, type Found, type PoolInfo, type Preview, type TagInfo } from './api'
+import { addDays, api, AREA_IDS, dayLabel, LEVELS, pct, type Draft, type Found, type PoolInfo, type Preview, type TagInfo } from './api'
 import { fillCopy, opsFor, words } from './copy'
 import { useEscape } from './useEscape'
 
 /** Pans are made by Claude; the editor tweaks a draft or a scheduled pan, or sends it back to Claude. */
-export type EditorMode = { kind: 'draft'; file: string } | { kind: 'scheduled'; date: string; number: number; released: boolean }
+export type EditorMode = { kind: 'draft'; file: string } | { kind: 'scheduled'; key: string; date: string; round: number; number: number; released: boolean }
 
 interface Props {
   initial: Draft
@@ -34,7 +34,7 @@ export function Editor({ initial, mode, pools, today, isTaken, onClose, onDone, 
   const [busy, setBusy] = useState(false)
   const [ask, setAsk] = useState('')
   const pool = pools.find((p) => p.id === draft.poolId)
-  const previewDate = mode.kind === 'scheduled' ? mode.date : date
+  const previewDate = mode.kind === 'scheduled' ? mode.key : date
 
   const change = (patch: Partial<Draft>) => {
     setDraft((d) => ({ ...d, ...patch }))
@@ -77,7 +77,7 @@ export function Editor({ initial, mode, pools, today, isTaken, onClose, onDone, 
     <div className="ed-back">
       <div className="ed" role="dialog" aria-modal="true" aria-label="Edit pan">
         <header className="ed-head">
-          <h2>{mode.kind === 'scheduled' ? `Pan #${mode.number} · ${dayLabel(mode.date)}` : `Draft · ${mode.file.replace('drafts/', '')}`}</h2>
+          <h2>{mode.kind === 'scheduled' ? `Day #${mode.number} · round ${mode.round} · ${dayLabel(mode.date)}` : `Draft · ${mode.file.replace('drafts/', '')}`}</h2>
           {mode.kind === 'scheduled' && mode.released && <span className="badge-warn">Released</span>}
           <button className="btn-icon ed-x" onClick={close} aria-label="Close">
             ✕
@@ -87,7 +87,7 @@ export function Editor({ initial, mode, pools, today, isTaken, onClose, onDone, 
           <div className="ed-form">
             <div className="ed-ask">
               <span>✦</span>
-              <input value={ask} onChange={(e) => setAsk(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && revise()} placeholder="Ask Claude to change it: make it easier, swap filter 3 for an award, new ending…" />
+              <input value={ask} onChange={(e) => setAsk(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && revise()} placeholder="Ask Claude to change it: make it easier, swap sieve 3 for an award, clearer rules…" />
               <button className="btn-gold sm" disabled={!ask.trim()} onClick={revise}>
                 Revise
               </button>
@@ -105,6 +105,15 @@ export function Editor({ initial, mode, pools, today, isTaken, onClose, onDone, 
                     <option key={p.id} value={p.id}>
                       {p.id}
                     </option>
+                  ))}
+                </select>
+              </label>
+              <label>
+                Area
+                <select value={draft.area ?? ''} onChange={(e) => change({ area: e.target.value as Draft['area'] })}>
+                  {!draft.area && <option value="">—</option>}
+                  {AREA_IDS.map((a) => (
+                    <option key={a}>{a}</option>
                   ))}
                 </select>
               </label>
@@ -144,7 +153,7 @@ export function Editor({ initial, mode, pools, today, isTaken, onClose, onDone, 
         </div>
         <footer className="ed-foot">
           {mode.kind === 'scheduled' ? (
-            <button className="btn-gold" disabled={busy || !dirty} onClick={() => (!mode.released || confirm('Players have already seen this pan. Change it anyway?')) && run(async () => (await api.updatePuzzle(mode.date, draft), `Saved pan #${mode.number}`))}>
+            <button className="btn-gold" disabled={busy || !dirty} onClick={() => (!mode.released || confirm('Players have already seen this pan. Change it anyway?')) && run(async () => (await api.updatePuzzle(mode.key, draft), `Saved day #${mode.number}, round ${mode.round}`))}>
               Save changes
             </button>
           ) : (
@@ -157,7 +166,7 @@ export function Editor({ initial, mode, pools, today, isTaken, onClose, onDone, 
               </button>
               <span className="ed-on">
                 <input type="date" value={date} onChange={(e) => setDate(e.target.value)} />
-                {isTaken(date) && <em>taken</em>}
+                {isTaken(date) && <em>full</em>}
               </span>
               <button
                 className="btn-gold"
@@ -201,8 +210,7 @@ function FilterForm({ k, f, tags, onChange, onMove }: { k: number; f: Filter; ta
     <fieldset className="flt">
       <div className="flt-head">
         <span className="flt-k">{k + 1}</span>
-        <input className="flt-label" value={f.label} onChange={(e) => onChange({ ...f, label: e.target.value })} placeholder={info ? words(info.tag) : 'Label'} aria-label="Label" />
-        <span className="flt-pay">+{(k + 1) * 100}</span>
+        <input className="flt-label" value={f.rule} onChange={(e) => onChange({ ...f, rule: e.target.value })} placeholder={info ? `Rule, e.g. ${words(info.tag)}` : 'Rule'} aria-label="Rule" />
         <button className="btn-icon xs" disabled={k === 0} onClick={() => onMove(-1)} title="Move up">
           ↑
         </button>
@@ -229,34 +237,13 @@ function FilterForm({ k, f, tags, onChange, onMove }: { k: number; f: Filter; ta
           {hint}
         </span>
       </div>
-      <div className="row sides">
-        <label className="grow pass">
-          Stays in
-          <input value={f.sides.pass} onChange={(e) => onChange({ ...f, sides: { ...f.sides, pass: e.target.value } })} />
-        </label>
-        <label className="grow fail">
-          Knocked out
-          <input value={f.sides.fail} onChange={(e) => onChange({ ...f, sides: { ...f.sides, fail: e.target.value } })} />
-        </label>
-      </div>
-      <div className="row">
-        <label className="grow">
-          History
-          <input value={f.text} onChange={(e) => onChange({ ...f, text: e.target.value })} />
-        </label>
-        <label className="grow">
-          Receipt
-          <input value={f.receipt} onChange={(e) => onChange({ ...f, receipt: e.target.value })} />
-        </label>
-      </div>
       <div className="row small">
         <label className="check">
-          <input type="checkbox" checked={f.ifMissing === 'fails'} onChange={(e) => onChange({ ...f, ifMissing: e.target.checked ? 'fails' : undefined, missingReceipt: e.target.checked ? f.missingReceipt : undefined })} />
-          No data means it fails
+          <input type="checkbox" checked={f.ifMissing === 'fails'} onChange={(e) => onChange({ ...f, ifMissing: e.target.checked ? 'fails' : undefined })} />
+          No data means it's caught
         </label>
-        {f.ifMissing === 'fails' && <input className="grow" value={f.missingReceipt ?? ''} onChange={(e) => onChange({ ...f, missingReceipt: e.target.value || undefined })} placeholder="Receipt for those, e.g. {answer} is still alive." />}
-        <button className="btn-text" disabled={!f.test.tag} onClick={() => onChange(fillCopy(f))} title="Fill the empty text fields from the test">
-          Fill empty copy
+        <button className="btn-text" disabled={!f.test.tag || !!f.rule.trim()} onClick={() => onChange(fillCopy(f))} title="Write a rule from the test">
+          Fill the rule
         </button>
       </div>
     </fieldset>
@@ -287,7 +274,7 @@ function ValueInput({ info, value, onChange }: { info?: TagInfo; value: TagScala
   )
 }
 
-/** Look up answers in the pool: their tags, and which filters they pass. */
+/** Look up answers in the pool: their tags, and which sieves they pass. */
 function Lookup({ poolId, filters }: { poolId: string; filters: Filter[] }) {
   const [q, setQ] = useState('')
   const [found, setFound] = useState<Found[]>([])
@@ -301,7 +288,7 @@ function Lookup({ poolId, filters }: { poolId: string; filters: Filter[] }) {
   const used = useMemo(() => new Set(filters.map((f) => f.test.tag).filter(Boolean)), [filters])
   return (
     <div className="lookup">
-      <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Look up an answer: which filters does it pass?" />
+      <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Look up an answer: which sieves does it pass?" />
       {q.trim() !== '' && (
         <div className="lookup-list">
           {found.map((a) => (
@@ -309,7 +296,7 @@ function Lookup({ poolId, filters }: { poolId: string; filters: Filter[] }) {
               <span className="lk-name">{a.name}</span>
               <span className="lk-fits">
                 {filters.map((f, k) => (
-                  <i key={k} className={!f.test.tag ? 'na' : fits(a.tags, f.test) ? 'yes' : 'no'} title={f.label || `filter ${k + 1}`}>
+                  <i key={k} className={!f.test.tag ? 'na' : fits(a.tags, f.test) ? 'yes' : 'no'} title={f.rule || `sieve ${k + 1}`}>
                     {k + 1}
                   </i>
                 ))}
@@ -332,26 +319,13 @@ function Lookup({ poolId, filters }: { poolId: string; filters: Filter[] }) {
 function PreviewPanel({ p }: { p: Preview | null }) {
   if (!p) return <aside className="pv">Panning…</aside>
   if (p.problems.length) {
-    // "filter 2: missing "label"" ×5 → "Filter 2 needs: label, text, …"
-    const missing = new Map<string, string[]>()
-    const other: string[] = []
-    for (const x of p.problems) {
-      const m = /^filter (\d+): missing "?([\w.]+)"?/.exec(x)
-      if (m) missing.set(m[1], [...(missing.get(m[1]) ?? []), m[2].replace('test.tag', 'a fact to test').replace('sides.', '')])
-      else other.push(x)
-    }
     return (
       <aside className="pv">
         <div className="pv-slip">
           <div className="pv-cap">Not ready yet</div>
           <ul className="pv-problems">
-            {other.map((x) => (
+            {p.problems.map((x) => (
               <li key={x}>{x}</li>
-            ))}
-            {[...missing].map(([k, fields]) => (
-              <li key={k}>
-                Filter {k} needs: {fields.join(', ')}
-              </li>
             ))}
           </ul>
         </div>
@@ -360,11 +334,12 @@ function PreviewPanel({ p }: { p: Preview | null }) {
   }
   const d = p.difficulty!
   const fr = p.freshness!
-  const b = p.balance!
-  const why = !b.allInBand ? 'Lopsided' : !b.mixed ? 'Predictable' : !b.wordingOk ? 'Fix wording' : d.strike.verdict !== 'on target' ? d.strike.verdict : d.atClaim.verdict !== 'on target' ? 'Too easy' : 'Check filter 1'
-  const metric = (label: string, value: number, wants: string, ok: boolean) => (
+  const sh = p.shape!
+  const off = (['vein', 'firstKeeps', 'notable', 'famous'] as const).find((k) => d[k].verdict !== 'on target')
+  const why = p.repeats?.length ? 'Repeats a question' : !sh.allInBand ? 'Check a sieve' : !sh.broadFirst ? 'Broad first' : !sh.shortRules ? 'Shorter rules' : off ? d[off].verdict : 'Check it'
+  const metric = (label: string, value: string, wants: string, ok: boolean) => (
     <div className={`pv-metric ${ok ? 'ok' : 'off'}`}>
-      <b>{pct(value)}</b>
+      <b>{value}</b>
       <span>{label}</span>
       <small>wants {wants}</small>
     </div>
@@ -377,54 +352,47 @@ function PreviewPanel({ p }: { p: Preview | null }) {
           <span className="stamp-big">{p.onTarget ? 'On target' : why}</span>
         </div>
         <div className="pv-metrics">
-          {metric('strike gold', d.strike.value, `${pct(d.strike.min)}–${pct(d.strike.max)}`, d.strike.verdict === 'on target')}
-          {metric('survive filter 1', d.firstKeeps.value, `${pct(d.firstKeeps.min)}+`, d.firstKeeps.verdict === 'on target')}
-          {metric('reach the Jumper', d.atClaim.value, `≤ ${pct(d.atClaim.max)}`, d.atClaim.verdict === 'on target')}
+          {metric('first answers in the vein', pct(d.vein.value), `${pct(d.vein.min)}–${pct(d.vein.max)}`, d.vein.verdict === 'on target')}
+          {metric('through sieve 1', pct(d.firstKeeps.value), `${pct(d.firstKeeps.min)}+`, d.firstKeeps.verdict === 'on target')}
+          {metric('well-known in the vein', String(d.notable.value), `${d.notable.min}+`, d.notable.verdict === 'on target')}
+          {metric('top 10 in the vein', String(d.famous.value), `≤ ${d.famous.max}`, d.famous.verdict === 'on target')}
         </div>
-        <div className={`pv-balance ${b.ok ? 'ok' : 'off'}`}>
-          {b.ok ? '✓ Coin flips: ' : '⚠ '}
-          {!b.allInBand ? 'some splits are lopsided (aim 35–65%)' : !b.mixed ? `the bigger side stays at ${b.bigger}/5 filters; mix it` : !b.wordingOk ? 'a side is worded as "not X"' : `every split is even, bigger side stays ${b.bigger}/5`}
+        <div className={`pv-balance ${sh.ok && !p.repeats?.length ? 'ok' : 'off'}`}>
+          {sh.ok && !p.repeats?.length ? '✓ Broad first, narrowing steadily' : `⚠ ${[...(p.repeats ?? []), !sh.allInBand && 'a sieve lets through under 15% or over 85%', !sh.broadFirst && 'a broad sieve sits under a sharp one', !sh.shortRules && 'a rule is over 30 characters'].filter(Boolean).join('; ')}`}
         </div>
       </div>
       <div className="pv-slip">
-        <div className="pv-cap">The pan · split of the panners still in</div>
+        <div className="pv-cap">The sluice · share of first answers each sieve lets through</div>
         {p.steps!.map((s, k) => (
           <div key={k} className="pv-step">
             <div className="pv-row">
               <span className="pv-k">{k + 1}</span>
-              <span className="pv-label">{s.label}</span>
-              <span className={`pv-split ${s.balanced ? 'ok' : 'off'}`}>
-                {Math.round(s.keep * 100)} / {Math.round((1 - s.keep) * 100)}
-              </span>
+              <span className="pv-label">{s.rule}</span>
+              <span className={`pv-split ${s.inBand ? 'ok' : 'off'}`}>{Math.round(s.keep * 100)}%</span>
             </div>
             <div className="pv-sides">
-              <span className="pv-side pass" style={{ flexGrow: Math.max(0.08, s.keep) }} title={s.sides.pass}>
-                ✓ {s.sides.pass}
+              <span className="pv-side pass" style={{ flexGrow: Math.max(0.08, s.keep) }}>
+                ✓ through
               </span>
-              <span className="pv-side fail" style={{ flexGrow: Math.max(0.08, 1 - s.keep) }} title={s.sides.fail}>
-                ✗ {s.sides.fail}
+              <span className="pv-side fail" style={{ flexGrow: Math.max(0.08, 1 - s.keep) }}>
+                ✗ caught
               </span>
             </div>
             <div className="pv-out">
-              {s.keep >= 0.5 ? 'bigger' : 'smaller'} side stays · {s.before.toLocaleString()} → {s.after.toLocaleString()}
+              {s.before.toLocaleString()} → {s.after.toLocaleString()}
               {s.missing ? ` (${s.missing} lack it)` : ''} · {pct(s.stillIn)} still in
             </div>
             <div className="pv-out">
-              <span className="pv-in">in: {s.kept.map((a) => a.name).join(', ')}</span> · out: {s.out.slice(0, 4).map((a) => a.name).join(', ') || 'nobody'}
+              <span className="pv-in">through: {s.kept.map((a) => a.name).join(', ')}</span> · caught: {s.out.slice(0, 4).map((a) => a.name).join(', ') || 'nobody'}
             </div>
-            {s.wording.map((w) => (
-              <div key={w} className="pv-warn">
-                ⚠ {w}
-              </div>
-            ))}
           </div>
         ))}
         <div className="pv-end">
           <div>
-            <span className="tag-trap">Claim Jumper</span> {p.trap ? p.trap.name : 'nobody fits all five'}
+            <span className="tag-trap">Favourite</span> {p.favourite ? p.favourite.name : 'no vein'}
           </div>
           <div>
-            <span className="tag-gold">Gold {p.gold!.count}</span> {p.gold!.names.slice(0, 14).join(', ') || 'none'}
+            <span className="tag-gold">Vein {p.vein!.count}</span> {p.vein!.names.slice(0, 14).join(', ') || 'none'}
           </div>
         </div>
       </div>
@@ -436,7 +404,7 @@ function PreviewPanel({ p }: { p: Preview | null }) {
               .filter((f) => f.verdict !== 'fresh')
               .map((f) => (
                 <li key={f.k}>
-                  {f.k + 1}. {f.label}: {f.verdict.toLowerCase()} ({f.where.join(', ')})
+                  {f.k + 1}. {f.rule}: {f.verdict.toLowerCase()} ({f.where.join(', ')})
                 </li>
               ))}
             {fr.notes.map((n) => (

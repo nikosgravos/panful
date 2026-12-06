@@ -1,0 +1,50 @@
+{
+  "id": "animal-big-sea-hunters",
+  "area": "nature",
+  "prompt": "Name an animal",
+  "poolId": "animal",
+  "difficulty": "easy",
+  "vein": "Big hunters of the open sea",
+  "filters": [
+    {
+      "rule": "Not a pet",
+      "test": {
+        "tag": "pet",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Not a farm animal",
+      "test": {
+        "tag": "farm",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Lives in the ocean",
+      "test": {
+        "tag": "native",
+        "op": "==",
+        "value": "oceans"
+      }
+    },
+    {
+      "rule": "Eats meat",
+      "test": {
+        "tag": "diet",
+        "op": "==",
+        "value": "meat"
+      }
+    },
+    {
+      "rule": "Heavier than a person",
+      "test": {
+        "tag": "big",
+        "op": "==",
+        "value": true
+      }
+    }
+  ]
+}

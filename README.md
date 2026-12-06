@@ -1,15 +1,15 @@
 # PANFUL
 
-A daily trivia pan. Type one answer to a prompt ("Name an animated film"), then face **five filters**. Each filter shows two named halves ("Before 2000" / "2000 or later") without saying which stays in the pan; keep your answer or **re-pan** to any answer that fits every filter so far. Fitting filters pay 100–500. Miss one and you can **rescue** (name an answer from the half that stayed, half pay) or leave. After filter 5 the **Claim Jumper** takes the most-picked answer that fits all five: challenge him (+1,000 if he misses you, half your gold if he takes it) or walk away.
+A daily trivia pan: **five rounds a day** (easy, easy, medium, medium, hard), each from a different area (food, home & life, nature, world, sport, music, film & TV, games, pop culture). Prompts are everyday, in the spirit of Wonderhop or Krillion ("Name a fruit", "Name a sport"), but instead of the rarest answer winning, your answer has to pass five set rules; a handful of answers (3–10) pass them all. In a round you type an answer and drop it into a gold pan, seen from above, with **five hidden rings** round the vein in the middle: broad on the outside, sharp near the middle. Each ring is under sand until an answer reaches it; then its rule shows along the ring, red with a ✗ while it catches you, and clean steel with a gold ✓ once an answer gets through. The pan matches the one floating in the river: light steel, turquoise water, black sand and gold in the middle. The ring that catches an answer keeps it (its name lies in the ring), and the rings inside it stay under sand. You get **six pans** a round, no answer twice, so each pan is a better guess. An answer that passes all five **strikes the gold vein** and ends the round: 450 on pan 1 or 2, then 400, 350, 300, 250. No strike pays 50 per ring your best pan passed, and the whole pan is rinsed so you see what you missed. Striking all five rounds adds 250 (2,500 a day at most). The title has a short "How to play" toggle; the result lists every accepted answer of each round behind a dropdown.
 
 - **Tiers** out of 2,500: Diamond (perfect), Platinum 2,200+, Golden 1,800+, Silver 1,200+, Bronze 800+, Copper 400+, else Fool's Gold. Each has its own Nugs.
-- **Pay clock:** full pay within 30 s, half after. It never ends the pan; the Claim Jumper has no clock.
+- **Share:** one line per round, a square per pan, warmer the deeper it got: ⬛ 🟫 🟥 🟧 🟨, and 🟩 for the vein. No other emoji anywhere in the game.
 - **Score curve:** the result screen shows where your gold sits among the day's panners, a smooth line through a histogram of scores, with the share you beat filled in. Until plays are recorded it shows a normal distribution around the difficulty's typical score (`typicalDay` in `src/engine/distribution.ts`, marked "est."); in production one `setScoreSource` call (`src/content/scores.ts`) swaps in `distributionOf` the real scores.
 - **Sound:** everything is synthesised in the browser with Web Audio (`src/audio/`), so there are no files to download or license. It starts on the first tap. `music.ts` holds a few written tunes in G and who plays them in each mood (tests check every melody against its chords); `nature.ts` follows the scene (`soundstage.ts`: the fire crackles from where it is drawn, the wind in `weather.ts` also leans the smoke); `sfx.ts` has every effect, each with one meaning (rising chimes good, falling horn a miss, dry buzz not accepted, rattle danger); `cues.ts` decides, purely, which sounds a move makes. Tapping the scenery answers with sound and a splash, spark or hop. Volumes are saved in `panful:sound`.
 - **Performance:** scenery that doesn't move is painted once and cached; a device that can't keep up gets fewer pixels, then 30 fps (`Scene.tsx`). Builds pack each answer list to the facts its puzzles use (`src/content/slim.ts`), fonts are self-hosted (`public/fonts/`), and the sound engine loads after the first screen.
-- **Answers:** no list is shown. Autocorrect is generous, Krillion-style: case, accents, punctuation, a missing "The", "&" vs "and", numbers as words or Roman numerals, plurals and a few typos are all read past, aliases and subtitles count, and the closest answer is taken without a confirm step ("Counts as …" shows it while typing). Typing a side ("animated") gets a reminder instead (`src/engine/answers.ts`).
+- **Answers:** no list is shown. Autocorrect is generous, Krillion-style: case, accents, punctuation, a missing "The", "&" vs "and", numbers as words or Roman numerals, plurals and a few typos are all read past, aliases and subtitles count, and the closest answer is taken without a confirm step ("Counts as …" shows it while typing). Matching lives in `src/engine/answers.ts`.
 
-Client-only on GitHub Pages: `https://nikosgravos.github.io/panful/`. Node 22+; pool building needs internet (Wikidata, QRank, the configs' datasets).
+Client-only on GitHub Pages: `https://nikosgravos.github.io/panful/`. Node 22+. Answer lists are hand-made tables, so building them needs no internet.
 
 ```
 npm install && npm run dev     # http://localhost:5173/panful/
@@ -21,20 +21,21 @@ Each folder maps to one future production service (see [docs/production.md](docs
 
 ```
 src/
-  engine/     pure TypeScript rules, no React or DOM: filters, scoring, rescues, Claim Jumper, audit, share text
+  engine/     pure TypeScript rules, no React or DOM: sieves, rounds and day scoring, the vein, audit, share text
               → later shared by the API server, which checks answers so lists never ship to browsers
-  content/    puzzles/YYYY-MM-DD.json, pools/<id>.json, loader and pan-day clock (New York midnight)
+  content/    puzzles/YYYY-MM-DD-N.json (round N of a day), pools/<id>.json, loader and pan-day clock (New York midnight)
               → later a database (puzzles, plays, picks) plus versioned list files on a CDN
-  screens/    Title, Archive, Pan, Shake, Claim, Result         ┐
-  ui/         HUD, answer bar, filter track, saved results       ├ the client: stays a static app
+  screens/    Title, Archive, Play (the sluice), Result          ┐
+  ui/         answer bar, score curve, saved results, share      ├ the client: stays a static app
   audio/      sound, all synthesised (no files): music, nature, effects, cues│
   scene/      canvas scene: drawScene.ts (sky, river, pan), props.ts (mine, cart, camp),
               life.ts (random events), paint.ts (helpers) and Nugs sprites ┘
-  App.tsx     screen state machine: title → pan → shake ×5 (rescues) → claim → result
+  App.tsx     screen state machine: title → play (five rounds, up to six pans each) → result
   admin/      local admin page (calendar, editor, preview, Claude jobs) → later the internal tool behind a login
 scripts/      offline jobs (Node, no build step)
-  pools/      build, check, new, facts, lib, declarative; sources/<id>.config.mjs + <id>.overrides.json
-  puzzles/    try, splits, search, queue (add/list/fresh), freshness, preview, schedule, common
+  pools/      list.mjs builds the hand-made answer lists in lists/<id>.txt
+  refs/       collect.mjs saves the day's Wonderhop and Krillion prompts for inspiration
+  puzzles/    try, search, queue (add/list/fresh), freshness, preview, schedule, common
   admin/      the admin page's API (a Vite dev-server plugin)
 admin/        the admin page's HTML entry (npm run admin)
 docs/         production plan
@@ -49,128 +50,80 @@ drafts/       your drafts (git-ignored); queued ones move to drafts/queued/
 | `npm run dev` · `build` · `preview` · `lint` · `test` | Dev server · type-check + build to `dist/` · serve `dist/` · ESLint · Vitest (engine, content, fairness audit) | s |
 | `npm run admin` | Admin page at `http://localhost:5180/admin/` (below) | instant |
 | `npm run check-puzzles` | Fairness audit of every scheduled puzzle, printed in full | ~3 s |
-| `npm run puzzle:try <draft>` | Preview: splits, balance, decoys, Claim Jumper, gold, difficulty verdict, verify list, freshness | < 1 s |
-| `npm run puzzle:splits <pool \| draft> [k]` | Every coin-flip split for the answers still in, with famous answers on each side | < 1 s |
-| `npm run puzzle:search <pool> <difficulty> [-- --gold "A,B" --trap A --avoid tag --replace id]` | Search filter sequences; print complete designs meeting every rule | < 1 s |
-| `npm run puzzle:add <drafts…> [-- --date YYYY-MM-DD]` | Queue drafts on the next free days (or a given future day) | < 1 s |
+| `npm run puzzle:try <draft>` | Preview: what each sieve lets through and catches, shape, the vein and its favourite, difficulty verdict, verify list, freshness | < 1 s |
+| `npm run puzzle:search <pool> <difficulty> [-- --gold "A,B" --trap A --avoid tag --replace id]` | Search sieve sequences; print complete designs meeting every rule | < 1 s |
+| `npm run puzzle:add <drafts…> [-- --date YYYY-MM-DD]` | Queue drafts in the next free rounds, one area per day (or on a given day) | < 1 s |
 | `npm run puzzle:list` · `puzzle:fresh` | The schedule and gaps · freshness of every puzzle | < 1 s |
-| `npm run pool:new <id> "<theme>" [-- --dry --drop Q… --class Q… --mode … --min-links N --build]` | Create a complete list for any theme (below) | ~1 min |
-| `npm run pool:build <id>` | Build a list: Wikidata + QRank, merged with the config's datasets (`sources`) | s cached; 1–10 min fresh |
-| `npm run pool:probe -- <url> --pool <id> --name <col>` | Judge a candidate dataset (CSV/JSON/JSONL, `--wikitable`, `--infobox`): how many best-known answers it joins, how full each field is | ~5 s |
-| `npm run pool:check <id> [-- --list N]` | Data check (gaps, impossible values, outliers, duplicates, aliases); `--list` prints the N best-known answers with facts | ~1 s |
-| `npm run pool:facts <id> [top]` | Every fact Wikidata has for the best-known answers; `+` marks unused ones | ~1 min |
+| `npm run pool:list <id>` · `-- --all` | Build a hand-made list from `scripts/pools/lists/<id>.txt` (below): checks duplicates, aliases, blanks and tag notes, prints each tag's split | ~1 s |
+| `npm run refs:collect` | Open today's Wonderhop and Krillion in Edge or Chrome and add their prompts to `.claude/skills/panful-puzzle/reference/prompts.md` | ~30 s |
 
 The `--` passes flags through npm to the script.
 
 ## Making pans
 
-**With Claude Code:** `/panful-puzzle <theme>, <difficulty>` reuses or builds a list, designs the five filters, checks them with `puzzle:try` and shows a design card. Ask for changes, then "queue them" and "commit and push". The method is in [.claude/skills/panful-puzzle/SKILL.md](.claude/skills/panful-puzzle/SKILL.md).
+**With Claude Code:** `/panful-puzzle <theme>, <difficulty>` reuses or builds a list, designs the five sieves, checks them with `puzzle:try` and shows a design card. Ask for changes, then "queue them" and "commit and push". The method is in [.claude/skills/panful-puzzle/SKILL.md](.claude/skills/panful-puzzle/SKILL.md).
 
 **With the admin page** (`npm run admin`, local only, reads and writes the same files):
 - **✦ New pan** runs Claude Code with the skill in the background; double-click a free day to ask for a pan for that date. Jobs show progress.
-- **Calendar:** drag pans between days (dropping on a pan swaps), into Drafts to unschedule, or drafts onto days. Released days ask first. ⚠ shows warnings (off target, stale filters, same list three days, too many hard pans).
+- **Calendar:** drag pans between days (dropping on a pan swaps), into Drafts to unschedule, or drafts onto days. Released days ask first. ⚠ shows warnings (off target, stale sieves, same list three days, too many hard pans).
 - **Editor:** live preview (same as `puzzle:try`), answer lookup, hand edits, **✦ Revise** with Claude.
 - **Publish:** runs lint, tests and build, then commits `src/content` and `scripts/pools` and pushes; nothing is committed if a check fails.
 
-**By hand:** write `drafts/<name>.json`, iterate with `puzzle:splits` and `puzzle:try`, then `puzzle:add` and `check-puzzles`.
+**By hand:** write `drafts/<name>.json`, iterate with `puzzle:try`, then `puzzle:add` and `check-puzzles`.
 
 ### Draft format
 
 ```json
 {
-  "prompt": "Name a film", "poolId": "film", "difficulty": "medium",
-  "vein": "Live-action American originals before 1990",
+  "area": "screen", "prompt": "Name a superhero", "poolId": "superhero", "difficulty": "easy",
+  "vein": "Unmasked early Avengers who can't fly",
   "filters": [
-    { "label": "Format", "sides": { "pass": "Live action", "fail": "Animated" }, "text": "…is live action",
-      "test": { "tag": "animated", "op": "==", "value": false }, "receipt": "{answer} is animated." }
+    { "rule": "A Marvel hero", "test": { "tag": "publisher", "op": "==", "value": "marvel" } }
   ]
 }
 ```
 
-- Puzzle: `prompt`, `poolId`, `difficulty` (`easy`–`expert`), `vein` (what the gold answers share, shown at the end), exactly five `filters`; optional `popPower` (default 3) or explicit `picks`. `id` is added on queueing; scores are stored under it, so puzzles can move dates.
-- Filter: `label`, `sides` (`pass` stays in; both named, never "not X"), `text`, `test` (`==` `!=` `<` `<=` `>` `>=`, or `includes`/`excludes` for lists), `receipt` (`{answer}` and any `{tag}`); optional `ifMissing: "fails"` + `missingReceipt` when a missing tag rightly fails (still alive, still running).
+- Round: `area` (one of food, home, nature, world, sport, music, screen, games, culture), `prompt`, `poolId`, `difficulty` (`easy`, `medium` or `hard`), `vein` (what the vein answers share, shown at the end), exactly five `filters` (the sieves, broad first); optional `popPower` (default 3) or explicit `picks`. `id` is added on queueing. Saved results are kept per day (its date).
+- Sieve: `rule` (what passes, about four words, shown once the sieve is rinsed), `test` (`==` `!=` `<` `<=` `>` `>=`, or `includes`/`excludes` for lists); optional `ifMissing: "fails"` when a missing tag rightly fails.
 - Every pool also has `letters` and `words` tags from the name.
 
 ### Rules the checks enforce
 
-| | Easy | Medium | Hard | Expert |
-|---|---|---|---|---|
-| Strike gold | 4–12% | 1.5–6% | 0.5–3% | 0.15–1.2% |
-| Filter 1 keeps | 50%+ | 40%+ | 35%+ | 35%+ |
-| Reach the Claim Jumper | ≤ 20% | ≤ 12% | ≤ 7% | ≤ 4% |
-| Well-known gold answers | 6+ | 4+ | 3+ | 2+ |
+| | Easy | Medium | Hard |
+|---|---|---|---|
+| Answers in the vein (a handful) | 4–10 | 3–8 | 3–6 |
+| First answers in the vein | 4–20% | 1.5–10% | 0.5–5% |
+| Sieve 1 lets through | 50%+ | 40%+ | 35%+ |
+| Well-known vein answers | 3+ | 2+ | 1+ |
 
-- **Every filter is a coin flip** to a logical player (a hard rule): the side that stays in holds 35–65% of the panners still in, and both sides name what they are. No catch-all side: "not X", "outside Europe", "another…", "something else", a list trailing off in "…", or three groups against one. A membership against everyone else ("In the EU" / "Outside the EU") can't be worded fairly; use two named halves (driving left / right, before / after a year, Marvel / DC). The bigger side stays in at some filters and the smaller at others.
-- **Problems** fail `npm test` (and the deploy), and scheduling refuses them (`puzzle:add`, the admin page): a lopsided split or catch-all side, a filter that cuts nothing or leaves < 3 answers, < 2 gold answers, famous answers lacking a tested tag, a Claim Jumper target nobody picks. Everything else above is a warning.
-- **Freshness** (`puzzle:try`, `puzzle:fresh`): no exact filter from the last 7 puzzles, no fact from the last 3 on the same list, 3+ of 5 filters fresh, no repeated opener, ending or Claim Jumper target.
+- **Broad first, sharp last:** each sieve lets through 15–85% of the first answers that reach it, no sieve much broader than the one above. **Exact, short rules:** what passes, in 30 characters or fewer ("Not by Pixar", never "From Disney's own studios"). **Five different questions:** never the same fact twice, at most one date, place and name-form sieve. **A day:** five rounds from five different areas, never getting easier (easy, easy, medium, medium, hard).
+- **Problems** fail `npm test` (and the deploy), and scheduling refuses them (`puzzle:add`, the admin page): a sieve that catches nothing, a vein under 3 answers, popular answers lacking a tested tag, a repeated question, a rule over 30 characters, a vein nobody picks. Everything else above is a warning.
+- **Freshness** (`puzzle:try`, `puzzle:fresh`): no exact sieve from the last 7 rounds, no fact from the last 3 rounds on the same list, 3+ of 5 sieves fresh, at least two kinds of fact, no repeated sequence of fact kinds in the last 7 rounds, vein favourite or vein (under 30% shared with an earlier vein on the list). The windows count rounds, so queue a day's rounds in order.
 - Targets live in `src/engine/audit.ts` and are mirrored in `scripts/puzzles/common.mjs`; `src/content/sync.test.ts` fails if they drift.
 
 ## Schedule
 
-- Each puzzle is `src/content/puzzles/<date>.json`. The app plays the newest one dated on or before today in New York; pans change at New York midnight for everyone. Future files ship but stay locked; numbers follow dates.
+- Each round is `src/content/puzzles/<date>-<N>.json` (N = 1–5) with an `area`. The app plays the newest day dated on or before today in New York; days change at New York midnight for everyone. Future files ship but stay locked; numbers follow dates.
 - `puzzle:add` validates every draft first, then writes dated files and moves drafts to `drafts/queued/`. A gap day keeps the previous pan up.
 - Edit, delete or rename queued files directly, then `npm run check-puzzles`. Avoid re-dating released puzzles: it renumbers later ones.
 
 ## Answer lists (pools)
 
-Themes are targeted ("Name an animated film", "Name a reptile", "Name a Greek dish") and lists are complete, like Krillion's: every member with a Wikipedia article, no size cap.
+Every list is a hand-made table in `scripts/pools/lists/<id>.txt`, one row per answer, built with `npm run pool:list <id>` in about a second. Adding a fact is adding a column.
 
 ```
-npm run pool:new pastry "pastry" -- --dry                       # read the plan
-npm run pool:new pastry "pastry" -- --drop Q2957687 --build     # write, build, check
-npm run pool:check pastry -- --list 300                         # read what players will type
+# title: Fruits
+# rules: A fruit people eat, by its everyday name. Nuts and vegetables don't count.
+# tag tropical: grown mainly in the tropics
+# tag colours: the colours its skin commonly comes in
+name       | pop | aka         | tropical | colours[]
+Apple      | 98  | apples      | no       | red; green; yellow
+Mango      | 70  | mangoes     | yes      | green; yellow; orange
 ```
 
-`pool:new` searches Wikidata and tries four readings of the theme: items that **are** one, **kinds** of it, people with it as an **occupation**, species in a **taxon**. For integrity it lists the branches feeding the list (cut off-theme ones with `--drop`), flags people famous for something else (damp with `popScale`), and picks facts: a type, country, years, measures, small categories, and yes/no facts only where a missing value means "no". It writes a declarative config:
+`pop` (1–100) is how readily people say it (picks follow pop³), `aka` holds other names separated by `;`, `yes`/`no` are true/false, numbers are numbers, a `[]` header holds a list, and a blank means unknown (it fails a positive test, so never write "not X" on a fact with blanks). Every tag needs a `# tag` note saying how it is decided; the notes become the list's rules. Lists need 80+ answers.
 
-```js
-// scripts/pools/sources/<id>.config.mjs
-export default {
-  id: 'pastry', title: 'Pastries', rules: 'What counts…', minLinks: 1,
-  where: `?item wdt:P279 ?via . ?via wdt:P279? wd:Q477248 .`,
-  facts: [
-    { tag: 'countries', prop: 'P495', kind: 'country' },   // ISO codes + continents
-    { tag: 'released', prop: 'P577', kind: 'year' },
-    { tag: 'minutes', prop: 'P2047', kind: 'number', si: true, scale: 1 / 60 },
-    { tag: 'genre', prop: 'P136', kind: 'category' },     // item values → names
-    { tag: 'basedOn', prop: 'P144', kind: 'has' },        // yes/no
-  ],
-}
-```
-
-Configs can instead give `props` (`item`, `time`, `quantity`, `dated`, `si`, `string`, `coord`), `refs` for facts of linked items, `prepare()` and a `map()` function; the older configs in `sources/` are examples, using helpers from `scripts/pools/lib.mjs`.
-
-**Fixes** go in `sources/<id>.overrides.json`, one entry per line, and survive rebuilds:
-
-```json
-{
-  "exclude": ["Q123456"],
-  "answers": {
-    "Q60": { "aliases": ["NYC", "The Big Apple"] },
-    "Q1079": { "name": "Breaking Bad", "tags": {"year": 2008}, "untag": ["endYear"], "popScale": 0.5 }
-  },
-  "add": [ { "id": "x-my-answer", "name": "My Answer", "pop": 40, "tags": {"year": 1999} } ]
-}
-```
-
-**Familiarity:** `pop` is the cube root of the geometric mean of QRank yearly pageviews and a sitelinks-based estimate; picks are modelled as `pop ^ popPower`. Queries and the QRank table are cached in `scripts/pools/.cache` (delete it for fresh data).
-
-| Pool | Answers | Tags |
-|---|---|---|
-| `film` | 36,963 | animated, documentary, sequel, basedOn, blackAndWhite, franchise, fantastical, comedy, horror, countries, year, minutes, oscars |
-| `tv` | 20,615 | animated, miniseries, countries, firstYear, lastYear, seasons, episodes |
-| `song` | 19,205 | english, band, female, christmas, countries, year |
-| `scientist` | 22,859 | fields, nobel, nobelIn, bornIn, continents, female, birthYear, deathYear, ageAtDeath |
-| `painter` | 15,830 | bornIn, continents, female, movements, birthYear, deathYear, ageAtDeath |
-| `game` | 13,287 | nintendo, series, multiplayer, platforms, countries, year |
-| `city` | 4,055 | country, continents, capital, population, lat, elevation, founded |
-| `rapper` | 3,532 | group, female, lil, grammy, realName, actor, producer, alive, bornIn, debut, birthYear, deathYear, formed |
-| `war` | 1,737 | startYear, endYear, years, continents, civil, independence, world, hyphen |
-| `dog` | 802 | countries, continents, heightCm, akc |
-| `bug` | 291 | curated folk names: flies, stings, social, venom, legCount, colors, sizeMm, … |
-| `element` | 118 | z, symbol, gas, liquid, radioactive, symbolFromName, endsIum, discovered |
-
-Each pool file's `rules` says exactly how its tags are counted. Countries are lowercase ISO codes; continents are `africa`, `asia`, `europe`, `north-america`, `south-america`, `oceania`.
+The lists: animal, boardgame, carbrand, country, drink, flower, fruit, instrument, kitchen, sport, superhero, vegetable, vgchar (video game characters) and villain (animated-film villains). The tags each one has, and ideas for more, are in [.claude/skills/panful-puzzle/reference/filter-palettes.md](.claude/skills/panful-puzzle/reference/filter-palettes.md). A list uses five facts a round and a fact stays stale for the list's next 3 rounds, so lists want 12+ tags.
 
 ## Deploy
 
@@ -178,8 +131,7 @@ Push to `master`: `.github/workflows/deploy.yml` runs lint, tests (with the audi
 
 ## Troubleshooting
 
-- **`No pool "x"`:** `npm run pool:build x` (needs `scripts/pools/sources/x.config.mjs`).
-- **`no answer in pool has a "…" tag`:** a typo, or the pool lacks the fact (see the table).
-- **Famous answers lack data:** add the fact in the overrides, or `ifMissing: "fails"` if missing means "doesn't fit".
+- **`No pool "x"`:** write `scripts/pools/lists/x.txt`, then `npm run pool:list x`.
+- **`no answer in pool has a "…" tag`:** a typo, or the list lacks the column.
+- **Famous answers lack data:** fill the blank in the list's table and rebuild, or use `ifMissing: "fails"` if missing means "doesn't fit".
 - **Vitest finds no tests in Git Bash on Windows:** run `npm test` from PowerShell or cmd.
-- **A pool build stalls:** Wikidata is busy; queries retry with backoff, and reruns skip cached queries.

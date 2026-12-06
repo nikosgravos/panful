@@ -1,6 +1,6 @@
 // Preview a draft puzzle in about a second:  npm run puzzle:try drafts/my-puzzle.json
 // Prints the funnel, the share of panners still in, the decoys each filter knocks out, the
-// Claim Jumper's trap, the gold answers, the difficulty verdict and freshness.
+// vein and its favourite, the difficulty verdict and freshness.
 // (npm run check-puzzles runs the full fairness audit once the puzzle is queued.)
 
 import { readFileSync } from 'node:fs'

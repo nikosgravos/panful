@@ -1,33 +1,34 @@
-// Design a pan's filters in seconds:  npm run puzzle:search <pool> <difficulty> [options]
+// Design a pan's sieves in seconds:  npm run puzzle:search <pool> <difficulty> [options]
 //
-// Searches sequences of five coin-flip filters over an answer list and prints the best complete
-// designs: every split 35–65%, the side that stays in mixing bigger and smaller halves, on target
-// for the difficulty (strike gold, filter 1, reach the Claim Jumper, well-known gold answers), at
-// most one date, one place and one name-form fact, every filter a different question (never the same
-// fact twice, see SAME_FACT), at least three kinds of fact, and at least three facts the list hasn't
-// used in its last three pans. You still write the two sides' wording, the vein and the
-// receipts, and verify the deciding facts.
+// Searches sequences of five sieves over an answer list and prints the best complete designs: a
+// sluice that narrows steadily (broad sieves first, each letting through 15–85% of the first
+// answers that reach it, never much more than the one above), on target for the difficulty (first
+// answers already in the vein, sieve 1, well-known vein answers, famous answers caught early), a
+// vein with several well-known answers, at most one date, one place and one name-form fact,
+// every sieve a different question (never the same fact twice, see SAME_FACT), at least two
+// kinds of fact, and at least three facts the list hasn't used in its last three pans. You still
+// write each sieve's rule and the vein, and verify the deciding facts.
 //
 //   npm run puzzle:search bug easy
 //   npm run puzzle:search rapper medium -- --gold "Lil Uzi Vert" --replace rappers-lil
 //
 // Options:
-//   --gold "A,B"      these answers must strike gold (fit all five, and not be the trap)
-//   --trap "A"        the Claim Jumper must take this answer
+//   --gold "A,B"      these answers must be in the vein (and not its favourite)
+//   --trap "A"        the vein's favourite (its best-known answer) must be this answer
 //   --avoid tag,tag   never test these facts
 //   --replace id      the pan being redesigned: left out of the freshness history
 //   --top N           designs to print (default 6)
-//   --min-first 0.4      the share filter 1 must keep (default: the difficulty's opener target)
-//   --min-kinds 2        kinds of fact a design needs (default 3)
+//   --min-first 0.4      the share sieve 1 must let through (default: the difficulty's opener target)
+//   --min-kinds 1        kinds of fact a design needs (default 2)
 
-import { BALANCE, DIFFICULTY, fits, loadPool, scheduled } from './common.mjs'
+import { DIFFICULTY, SHAPE, fits, loadPool, scheduled } from './common.mjs'
 import { ONE_PER_PAN, SAME_FACT, kindOf } from './freshness.mjs'
 import { pct } from './preview.mjs'
 import { cli } from '../util.mjs'
 
 const { pos, opt } = cli(['gold', 'trap', 'avoid', 'replace', 'top', 'min-first', 'min-kinds'])
 const [poolId, level = 'medium'] = pos
-if (!poolId || !DIFFICULTY[level]) throw new Error('usage: npm run puzzle:search <pool> <easy|medium|hard|expert> [-- --gold "A,B" --trap A --avoid tag --replace id --top N]')
+if (!poolId || !DIFFICULTY[level]) throw new Error('usage: npm run puzzle:search <pool> <easy|medium|hard> [-- --gold "A,B" --trap A --avoid tag --replace id --top N]')
 const target = DIFFICULTY[level]
 const list = (s) => (s ? s.split(',').map((x) => x.trim()).filter(Boolean) : [])
 const wantGold = list(opt('gold'))
@@ -53,7 +54,7 @@ const need = (names) =>
 const goldIdx = need(wantGold)
 const trapIdx = wantTrap ? need([wantTrap])[0] : undefined
 const notable = new Set(ranked.slice(0, Math.round(all.length * 0.2)).map((a) => a.id))
-const obvious = new Set(ranked.slice(0, Math.max(5, Math.min(25, Math.round(all.length * 0.1)))).map((a) => a.id))
+const famous = new Set(ranked.slice(0, 10).map((a) => a.id))
 
 // Freshness: rest the facts used on this list in its last three pans.
 const history = scheduled().filter((p) => p.puzzle.id !== opt('replace'))
@@ -87,9 +88,12 @@ for (const tag of tags) {
   // dataset that covers the famous answers well, like AKC breed traits, counts).
   const pickCover = pool.reduce((s, a, i) => s + (a.tags[tag] !== undefined ? W[i] : 0), 0) / total
   if (vals.length < pool.length * 0.3 && pickCover < 0.6) continue
+  // An answer without the fact fails every test on it, so "not X" would also catch the unknowns
+  // and the rule would lie: on facts with blanks, only "X" is offered.
+  const blanks = vals.length < pool.length
   if (vals.every((v) => typeof v === 'boolean')) {
     addCand({ tag, op: '==', value: true })
-    addCand({ tag, op: '==', value: false })
+    if (!blanks) addCand({ tag, op: '==', value: false })
   } else if (vals.every((v) => typeof v === 'number')) {
     const s = [...vals].sort((a, b) => a - b)
     const isInt = s.every(Number.isInteger)
@@ -107,35 +111,36 @@ for (const tag of tags) {
       addCand({ tag, op: '<', value: c })
     }
   } else {
-    // Categories: "X" against the rest, only when the rest can be named as one thing at that
-    // step (checked during the search). Multi-valued facts where answers often have several
-    // values at once (a bug's colours) can't split into two named halves, so they're skipped.
+    // Categories: "X", or "not X". Where answers often have several values at once (a flower's
+    // colours), only "comes in X" reads clearly; "never comes in X" is muddy, so it's skipped.
     const isList = vals.some(Array.isArray)
-    if (isList && vals.reduce((s, v) => s + [v].flat().length, 0) / vals.length > 1.3) continue
+    const many = isList && vals.reduce((s, v) => s + [v].flat().length, 0) / vals.length > 1.3
     const counts = new Map()
     pool.forEach((a, i) => {
       const v = a.tags[tag]
       if (v !== undefined) for (const x of [v].flat()) counts.set(x, (counts.get(x) ?? 0) + W[i])
     })
     for (const [v] of [...counts].sort((x, y) => y[1] - x[1]).slice(0, 10)) {
-      addCand(isList ? { tag, op: 'includes', value: v } : { tag, op: '==', value: v }, { category: true })
-      addCand(isList ? { tag, op: 'excludes', value: v } : { tag, op: '!=', value: v }, { category: true })
+      addCand(isList ? { tag, op: 'includes', value: v } : { tag, op: '==', value: v })
+      if (!many && !blanks) addCand(isList ? { tag, op: 'excludes', value: v } : { tag, op: '!=', value: v })
     }
   }
 }
 
-// Depth-first search over sequences, keeping only coin-flip splits.
+// Depth-first search over sequences, keeping only sluices that narrow steadily, broad sieves first.
+// The ideal: about half through each of the first two sieves, then 40% through each.
+const IDEAL = [0.5, 0.5, 0.4, 0.4, 0.4]
 const designs = []
 let BRANCH = 12
 // The question each tag asks: tags in one SAME_FACT group ask the same one. A pan asks five different
 // questions, with at most one date, one place and one name-form filter (a hard rule).
 const groupOf = new Map(SAME_FACT.flatMap((g, i) => g.map((t) => [t, 'group' + i])))
 const question = (tag) => groupOf.get(tag) ?? tag
-// How much the opener must keep (default: the difficulty's), and how many kinds of fact a design needs (default 3).
+// How much the opener must keep (default: the difficulty's), and how many kinds of fact a design needs (default 2).
 const MIN_FIRST = Number(opt('min-first') ?? target.firstKeeps)
-const MIN_KINDS = Number(opt('min-kinds') ?? 3)
+const MIN_KINDS = Number(opt('min-kinds') ?? 2)
 let visited = 0
-function search(surv, wSurv, seq) {
+function search(surv, wSurv, seq, prevKeep = 1) {
   if (seq.length === 5) return evaluate(surv, seq)
   const asked = new Set(seq.map((s) => question(s.c.tag)))
   const kindsUsed = new Set(seq.map((s) => s.c.kind))
@@ -146,7 +151,7 @@ function search(surv, wSurv, seq) {
     if (ONE_PER_PAN.includes(c.kind) && kindsUsed.has(c.kind)) continue
     // At least three of the five facts must be fresh for this list (rule 10).
     if (c.stale && stale >= 2) continue
-    // Required gold (and trap) answers must stay in.
+    // Required vein answers (and the favourite) must stay in.
     if (goldIdx.some((i) => !c.bits[i]) || (trapIdx !== undefined && !c.bits[trapIdx])) continue
     let wk = 0
     let n = 0
@@ -156,72 +161,52 @@ function search(surv, wSurv, seq) {
         n++
       }
     const keep = wk / wSurv
-    if (keep < BALANCE.min || keep > BALANCE.max || n < 4) continue
+    if (keep < SHAPE.min || keep > SHAPE.max || n < 3 || keep > prevKeep + SHAPE.reorder) continue
     if (seq.length === 0 && keep < MIN_FIRST) continue
-    // A category split needs both halves nameable: of the answers on the "rest" side, one value
-    // covers 80%+ (then the sides read "North America" / "Europe").
-    let halves = null
-    if (c.category) {
-      const named = (inside) => {
-        const counts = new Map()
-        let sum = 0
-        for (const i of surv) {
-          if (c.bits[i] !== inside) continue
-          const v = pool[i].tags[c.tag]
-          for (const x of v === undefined ? ['(no data)'] : [v].flat()) counts.set(x, (counts.get(x) ?? 0) + W[i])
-          sum += W[i]
-        }
-        const [best] = [...counts].sort((x, y) => y[1] - x[1])
-        return best && best[1] / sum >= 0.8 ? best[0] : null
-      }
-      halves = [named(true), named(false)]
-      if (halves.includes(null) || halves.includes('(no data)')) continue
-    }
-    options.push({ c, keep, wk, halves })
+    options.push({ c, keep, wk })
   }
-  options.sort((a, b) => Math.abs(a.keep - 0.5) - Math.abs(b.keep - 0.5) + (Math.random() - 0.5) * 0.04)
+  const ideal = IDEAL[seq.length]
+  options.sort((a, b) => Math.abs(a.keep - ideal) - Math.abs(b.keep - ideal) + (Math.random() - 0.5) * 0.04)
   for (const o of options.slice(0, BRANCH)) {
     visited++
     search(
       surv.filter((i) => o.c.bits[i]),
       o.wk,
       [...seq, o],
+      o.keep,
     )
   }
 }
 
-const rejected = { 'every filter kept the same side': 0, 'fewer than three kinds of fact': 0, 'wrong Claim Jumper': 0, 'a --gold answer is the trap': 0 }
+const rejected = { 'too few kinds of fact': 0, 'a different vein favourite': 0, 'a --gold answer is the favourite': 0, 'a vein under 3 answers': 0 }
 let complete = 0
 function evaluate(surv, seq) {
   complete++
-  const bigger = seq.filter((s) => s.keep >= 0.5).length
-  if (bigger < BALANCE.minEachWay || 5 - bigger < BALANCE.minEachWay) return rejected['every filter kept the same side']++
-  if (new Set(seq.map((s) => s.c.kind)).size < MIN_KINDS) return rejected['fewer than three kinds of fact']++
-  const fin = [...surv].sort((a, b) => W[b] - W[a])
-  const trap = fin[0]
-  if (trapIdx !== undefined && trap !== trapIdx) return rejected['wrong Claim Jumper']++
-  if (goldIdx.includes(trap)) return rejected['a --gold answer is the trap']++
-  const gold = fin.slice(1)
-  const strike = gold.reduce((s, i) => s + W[i], 0) / total
-  const atClaim = (W[trap] + strike * total) / total
-  const notableGold = gold.filter((i) => notable.has(pool[i].id)).length
-  const obviousGold = gold.filter((i) => obvious.has(pool[i].id)).length
-  // Score: distance from the middle of the difficulty's strike-gold band (log scale), plus misses.
+  if (new Set(seq.map((s) => s.c.kind)).size < MIN_KINDS) return rejected['too few kinds of fact']++
+  const vein = [...surv].sort((a, b) => W[b] - W[a])
+  if (vein.length < 3) return rejected['a vein under 3 answers']++
+  const trap = vein[0]
+  if (trapIdx !== undefined && trap !== trapIdx) return rejected['a different vein favourite']++
+  if (goldIdx.includes(trap)) return rejected['a --gold answer is the favourite']++
+  const share = vein.reduce((s, i) => s + W[i], 0) / total
+  const notableVein = vein.filter((i) => notable.has(pool[i].id)).length
+  const famousVein = vein.filter((i) => famous.has(pool[i].id)).length
+  // Score: distance from the middle of the difficulty's vein band (log scale), plus misses.
   const mid = Math.sqrt(target.min * target.max)
-  let score = Math.abs(Math.log(Math.max(strike, 1e-6) / mid))
-  if (strike < target.min || strike > target.max) score += 2
-  if (atClaim > target.atClaim) score += 2
-  if (notableGold < DIFF_NOTABLE[level]) score += 1 + (DIFF_NOTABLE[level] - notableGold) * 0.3
-  if (level !== 'easy' && obviousGold) score += 1.5
-  if (gold.length < 3) score += 3
-  score += seq.reduce((s, x) => s + Math.abs(x.keep - 0.5), 0) * 0.5
-  designs.push({ seq, trap, gold, strike, atClaim, notableGold, bigger, score })
+  let score = Math.abs(Math.log(Math.max(share, 1e-6) / mid))
+  if (share < target.min || share > target.max) score += 2
+  if (notableVein < target.notable) score += 1 + (target.notable - notableVein) * 0.3
+  if (famousVein > target.famous) score += 1.5 * (famousVein - target.famous)
+  // A handful of answers in the vein: more feels like a giveaway, fewer like a needle.
+  if (vein.length > target.size[1]) score += 1 + (vein.length - target.size[1]) * 0.25
+  if (vein.length < target.size[0]) score += 1 + (target.size[0] - vein.length) * 0.5
+  score += seq.reduce((s, x, k) => s + Math.abs(x.keep - IDEAL[k]), 0) * 0.5
+  designs.push({ seq, trap, vein, share, notableVein, famousVein, score })
 }
-const DIFF_NOTABLE = { easy: 6, medium: 4, hard: 3, expert: 2 }
 
 const start = Date.now()
 const everyone = pool.map((_, i) => i)
-const onTarget = (d) => d.strike >= target.min && d.strike <= target.max && d.atClaim <= target.atClaim && d.notableGold >= DIFF_NOTABLE[level]
+const onTarget = (d) => d.share >= target.min && d.share <= target.max && d.notableVein >= target.notable && d.famousVein <= target.famous && d.vein.length >= target.size[0] && d.vein.length <= target.size[1]
 for (let run = 0; run < 4; run++) search(everyone, total, [])
 if (!designs.some(onTarget)) {
   BRANCH = 20
@@ -244,19 +229,19 @@ const desc = (t) => `${t.tag} ${t.op} ${JSON.stringify(t.value)}`
 const names = (idx, n) => idx.slice(0, n).map((i) => pool[i].name).join(', ')
 console.log(`Searched ${visited.toLocaleString()} filter sequences in ${((Date.now() - start) / 1000).toFixed(1)} s for a ${level} "${poolId}" pan${recent.size ? ` (at most two of the recently used ${[...recent].join(', ')})` : ''}.\n`)
 if (!shown.length) {
-  console.log(`No design meets every rule. ${complete} sequences of five coin flips were found${complete ? `; rejected: ${Object.entries(rejected).filter(([, n]) => n).map(([why, n]) => `${n} because ${why}`).join(', ')}` : ' (the list has too few facts that split evenly at each step)'}.`)
-  console.log('Try another difficulty, drop --gold/--trap, or add facts to the list (npm run pool:facts).')
+  console.log(`No design meets every rule. ${complete} sequences of five sieves were found${complete ? `; rejected: ${Object.entries(rejected).filter(([, n]) => n).map(([why, n]) => `${n} because ${why}`).join(', ')}` : ' (the list has too few facts that narrow it steadily)'}.`)
+  console.log('Try another difficulty, drop --gold/--trap, or add a column to the list (scripts/pools/lists/<id>.txt).')
 }
 shown.forEach((d, n) => {
   const ok = onTarget(d)
-  console.log(`#${n + 1}  ${ok ? 'on target' : 'close'} · strike gold ${pct(d.strike)} · reach the Jumper ${pct(d.atClaim)} · bigger side stays ${d.bigger}/5 · ${d.gold.length} gold (${d.notableGold} well known)`)
+  console.log(`#${n + 1}  ${ok ? 'on target' : 'close'} · ${pct(d.share)} of first answers in the vein · ${d.vein.length} vein answers (${d.notableVein} well known, ${d.famousVein} of the top 10)`)
   let surv = pool.map((_, i) => i).sort((a, b) => W[b] - W[a])
   d.seq.forEach((s, k) => {
     const yes = surv.filter((i) => s.c.bits[i])
     const no = surv.filter((i) => !s.c.bits[i])
-    console.log(`   ${k + 1}. ${desc(s.c.test).padEnd(34)} ${pct(s.keep).padStart(4)} stays [${s.c.kind}]${s.halves ? `  "${s.halves[0]}" vs "${s.halves[1]}"` : ''}   stays: ${names(yes, 3)}  ·  out: ${names(no, 3)}`)
+    console.log(`   ${k + 1}. ${desc(s.c.test).padEnd(34)} ${pct(s.keep).padStart(4)} through [${s.c.kind}]   through: ${names(yes, 3)}  ·  caught: ${names(no, 3)}`)
     surv = yes
   })
-  console.log(`   Claim Jumper: ${pool[d.trap].name}   Gold: ${names(d.gold, 10)}${d.gold.length > 10 ? ', …' : ''}\n`)
+  console.log(`   Vein: ${names(d.vein, 11)}${d.vein.length > 11 ? ', …' : ''}\n`)
 })
-console.log('Next: write the best one as a draft (two named sides per filter, label, text, receipt, vein), then npm run puzzle:try.')
+console.log('Next: write the best one as a draft (a plain rule per sieve, and the vein), then npm run puzzle:try.')

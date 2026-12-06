@@ -1,0 +1,1984 @@
+{
+ "id": "instrument",
+ "title": "Musical instruments",
+ "rules": "A musical instrument, by its everyday name (\"drums\" is a drum kit). Voices, turntables and apps don't count. family = strings, wind (brass too), percussion, keyboard (accordions, organs and synthesizers count), electronic (played without strings, keys or a skin: theremins, drum machines). brass = a brass instrument: you buzz your lips into a cup mouthpiece (trumpets, horns, tubas; a saxophone isn't one). bow = usually played with a bow. electric = needs electricity to be heard (an electric guitar does; a pipe organ doesn't). orchestra = a regular member of a symphony orchestra (pianos, saxophones and organs aren't). march = you can play it while walking or marching. metal = made mostly of metal. tune = can play a tune of different notes (a drum or a triangle can't). blow = you play it by blowing into it (a melodica and a harmonica do; an accordion doesn't). plucked = you play it by plucking its strings with fingers or a pick (a harpsichord plucks them for you, so it doesn't count). invented = modern (invented after 1800, like the saxophone, tuba, harmonica, accordion, ukulele, drum kit and anything electric) or old (played before 1800, like the violin, piano, trombone and banjo); blank where its history is unclear. from = the continent it was first made in, in the form we know: europe, asia (the Middle East too), africa, americas, oceania; blank for ancient instruments found in many places.",
+ "source": "Hand-made list: scripts/pools/lists/instrument.txt (npm run pool:list instrument)",
+ "built": "2026-12-05",
+ "answers": [
+  {
+   "id": "piano",
+   "name": "Piano",
+   "aliases": [
+    "grand piano",
+    "upright piano"
+   ],
+   "pop": 100,
+   "tags": {
+    "family": "keyboard",
+    "brass": false,
+    "bow": false,
+    "electric": false,
+    "orchestra": false,
+    "march": false,
+    "metal": false,
+    "tune": true,
+    "blow": false,
+    "plucked": false,
+    "invented": "old",
+    "from": "europe"
+   }
+  },
+  {
+   "id": "guitar",
+   "name": "Guitar",
+   "aliases": [
+    "acoustic guitar",
+    "classical guitar"
+   ],
+   "pop": 98,
+   "tags": {
+    "family": "strings",
+    "brass": false,
+    "bow": false,
+    "electric": false,
+    "orchestra": false,
+    "march": true,
+    "metal": false,
+    "tune": true,
+    "blow": false,
+    "plucked": true,
+    "invented": "old",
+    "from": "europe"
+   }
+  },
+  {
+   "id": "drums",
+   "name": "Drums",
+   "aliases": [
+    "drum kit",
+    "drum set",
+    "drum"
+   ],
+   "pop": 90,
+   "tags": {
+    "family": "percussion",
+    "brass": false,
+    "bow": false,
+    "electric": false,
+    "orchestra": false,
+    "march": false,
+    "metal": false,
+    "tune": false,
+    "blow": false,
+    "plucked": false,
+    "invented": "modern",
+    "from": "americas"
+   }
+  },
+  {
+   "id": "violin",
+   "name": "Violin",
+   "aliases": [
+    "fiddle"
+   ],
+   "pop": 88,
+   "tags": {
+    "family": "strings",
+    "brass": false,
+    "bow": true,
+    "electric": false,
+    "orchestra": true,
+    "march": true,
+    "metal": false,
+    "tune": true,
+    "blow": false,
+    "plucked": false,
+    "invented": "old",
+    "from": "europe"
+   }
+  },
+  {
+   "id": "flute",
+   "name": "Flute",
+   "pop": 75,
+   "tags": {
+    "family": "wind",
+    "brass": false,
+    "bow": false,
+    "electric": false,
+    "orchestra": true,
+    "march": true,
+    "metal": true,
+    "tune": true,
+    "blow": true,
+    "plucked": false,
+    "invented": "old",
+    "from": "europe"
+   }
+  },
+  {
+   "id": "trumpet",
+   "name": "Trumpet",
+   "pop": 75,
+   "tags": {
+    "family": "wind",
+    "brass": true,
+    "bow": false,
+    "electric": false,
+    "orchestra": true,
+    "march": true,
+    "metal": true,
+    "tune": true,
+    "blow": true,
+    "plucked": false,
+    "invented": "old",
+    "from": "europe"
+   }
+  },
+  {
+   "id": "saxophone",
+   "name": "Saxophone",
+   "aliases": [
+    "sax",
+    "alto sax",
+    "tenor sax"
+   ],
+   "pop": 70,
+   "tags": {
+    "family": "wind",
+    "brass": false,
+    "bow": false,
+    "electric": false,
+    "orchestra": false,
+    "march": true,
+    "metal": true,
+    "tune": true,
+    "blow": true,
+    "plucked": false,
+    "invented": "modern",
+    "from": "europe"
+   }
+  },
+  {
+   "id": "cello",
+   "name": "Cello",
+   "aliases": [
+    "violoncello"
+   ],
+   "pop": 62,
+   "tags": {
+    "family": "strings",
+    "brass": false,
+    "bow": true,
+    "electric": false,
+    "orchestra": true,
+    "march": false,
+    "metal": false,
+    "tune": true,
+    "blow": false,
+    "plucked": false,
+    "invented": "old",
+    "from": "europe"
+   }
+  },
+  {
+   "id": "clarinet",
+   "name": "Clarinet",
+   "pop": 60,
+   "tags": {
+    "family": "wind",
+    "brass": false,
+    "bow": false,
+    "electric": false,
+    "orchestra": true,
+    "march": true,
+    "metal": false,
+    "tune": true,
+    "blow": true,
+    "plucked": false,
+    "invented": "old",
+    "from": "europe"
+   }
+  },
+  {
+   "id": "harp",
+   "name": "Harp",
+   "pop": 55,
+   "tags": {
+    "family": "strings",
+    "brass": false,
+    "bow": false,
+    "electric": false,
+    "orchestra": true,
+    "march": false,
+    "metal": false,
+    "tune": true,
+    "blow": false,
+    "plucked": true,
+    "invented": "old"
+   }
+  },
+  {
+   "id": "bass-guitar",
+   "name": "Bass guitar",
+   "aliases": [
+    "bass",
+    "electric bass"
+   ],
+   "pop": 52,
+   "tags": {
+    "family": "strings",
+    "brass": false,
+    "bow": false,
+    "electric": true,
+    "orchestra": false,
+    "march": true,
+    "metal": false,
+    "tune": true,
+    "blow": false,
+    "plucked": true,
+    "invented": "modern",
+    "from": "americas"
+   }
+  },
+  {
+   "id": "ukulele",
+   "name": "Ukulele",
+   "aliases": [
+    "uke"
+   ],
+   "pop": 50,
+   "tags": {
+    "family": "strings",
+    "brass": false,
+    "bow": false,
+    "electric": false,
+    "orchestra": false,
+    "march": true,
+    "metal": false,
+    "tune": true,
+    "blow": false,
+    "plucked": true,
+    "invented": "modern"
+   }
+  },
+  {
+   "id": "trombone",
+   "name": "Trombone",
+   "pop": 50,
+   "tags": {
+    "family": "wind",
+    "brass": true,
+    "bow": false,
+    "electric": false,
+    "orchestra": true,
+    "march": true,
+    "metal": true,
+    "tune": true,
+    "blow": true,
+    "plucked": false,
+    "invented": "old",
+    "from": "europe"
+   }
+  },
+  {
+   "id": "keyboard",
+   "name": "Keyboard",
+   "aliases": [
+    "electronic keyboard",
+    "keyboards"
+   ],
+   "pop": 45,
+   "tags": {
+    "family": "keyboard",
+    "brass": false,
+    "bow": false,
+    "electric": true,
+    "orchestra": false,
+    "march": false,
+    "metal": false,
+    "tune": true,
+    "blow": false,
+    "plucked": false,
+    "invented": "modern"
+   }
+  },
+  {
+   "id": "electric-guitar",
+   "name": "Electric guitar",
+   "pop": 45,
+   "tags": {
+    "family": "strings",
+    "brass": false,
+    "bow": false,
+    "electric": true,
+    "orchestra": false,
+    "march": true,
+    "metal": false,
+    "tune": true,
+    "blow": false,
+    "plucked": true,
+    "invented": "modern",
+    "from": "americas"
+   }
+  },
+  {
+   "id": "harmonica",
+   "name": "Harmonica",
+   "aliases": [
+    "mouth organ"
+   ],
+   "pop": 45,
+   "tags": {
+    "family": "wind",
+    "brass": false,
+    "bow": false,
+    "electric": false,
+    "orchestra": false,
+    "march": true,
+    "metal": true,
+    "tune": true,
+    "blow": true,
+    "plucked": false,
+    "invented": "modern",
+    "from": "europe"
+   }
+  },
+  {
+   "id": "tuba",
+   "name": "Tuba",
+   "pop": 44,
+   "tags": {
+    "family": "wind",
+    "brass": true,
+    "bow": false,
+    "electric": false,
+    "orchestra": true,
+    "march": false,
+    "metal": true,
+    "tune": true,
+    "blow": true,
+    "plucked": false,
+    "invented": "modern",
+    "from": "europe"
+   }
+  },
+  {
+   "id": "banjo",
+   "name": "Banjo",
+   "pop": 44,
+   "tags": {
+    "family": "strings",
+    "brass": false,
+    "bow": false,
+    "electric": false,
+    "orchestra": false,
+    "march": true,
+    "metal": false,
+    "tune": true,
+    "blow": false,
+    "plucked": true,
+    "invented": "old",
+    "from": "americas"
+   }
+  },
+  {
+   "id": "accordion",
+   "name": "Accordion",
+   "aliases": [
+    "squeezebox"
+   ],
+   "pop": 42,
+   "tags": {
+    "family": "keyboard",
+    "brass": false,
+    "bow": false,
+    "electric": false,
+    "orchestra": false,
+    "march": true,
+    "metal": false,
+    "tune": true,
+    "blow": false,
+    "plucked": false,
+    "invented": "modern",
+    "from": "europe"
+   }
+  },
+  {
+   "id": "xylophone",
+   "name": "Xylophone",
+   "pop": 42,
+   "tags": {
+    "family": "percussion",
+    "brass": false,
+    "bow": false,
+    "electric": false,
+    "orchestra": true,
+    "march": false,
+    "metal": false,
+    "tune": true,
+    "blow": false,
+    "plucked": false,
+    "invented": "old"
+   }
+  },
+  {
+   "id": "organ",
+   "name": "Organ",
+   "aliases": [
+    "pipe organ",
+    "church organ"
+   ],
+   "pop": 38,
+   "tags": {
+    "family": "keyboard",
+    "brass": false,
+    "bow": false,
+    "electric": false,
+    "orchestra": false,
+    "march": false,
+    "metal": false,
+    "tune": true,
+    "blow": false,
+    "plucked": false,
+    "invented": "old",
+    "from": "europe"
+   }
+  },
+  {
+   "id": "viola",
+   "name": "Viola",
+   "pop": 38,
+   "tags": {
+    "family": "strings",
+    "brass": false,
+    "bow": true,
+    "electric": false,
+    "orchestra": true,
+    "march": true,
+    "metal": false,
+    "tune": true,
+    "blow": false,
+    "plucked": false,
+    "invented": "old",
+    "from": "europe"
+   }
+  },
+  {
+   "id": "french-horn",
+   "name": "French horn",
+   "aliases": [
+    "horn"
+   ],
+   "pop": 35,
+   "tags": {
+    "family": "wind",
+    "brass": true,
+    "bow": false,
+    "electric": false,
+    "orchestra": true,
+    "march": true,
+    "metal": true,
+    "tune": true,
+    "blow": true,
+    "plucked": false,
+    "invented": "old",
+    "from": "europe"
+   }
+  },
+  {
+   "id": "double-bass",
+   "name": "Double bass",
+   "aliases": [
+    "upright bass",
+    "contrabass",
+    "string bass"
+   ],
+   "pop": 34,
+   "tags": {
+    "family": "strings",
+    "brass": false,
+    "bow": true,
+    "electric": false,
+    "orchestra": true,
+    "march": false,
+    "metal": false,
+    "tune": true,
+    "blow": false,
+    "plucked": false,
+    "invented": "old",
+    "from": "europe"
+   }
+  },
+  {
+   "id": "oboe",
+   "name": "Oboe",
+   "pop": 34,
+   "tags": {
+    "family": "wind",
+    "brass": false,
+    "bow": false,
+    "electric": false,
+    "orchestra": true,
+    "march": true,
+    "metal": false,
+    "tune": true,
+    "blow": true,
+    "plucked": false,
+    "invented": "old",
+    "from": "europe"
+   }
+  },
+  {
+   "id": "recorder",
+   "name": "Recorder",
+   "pop": 32,
+   "tags": {
+    "family": "wind",
+    "brass": false,
+    "bow": false,
+    "electric": false,
+    "orchestra": false,
+    "march": true,
+    "metal": false,
+    "tune": true,
+    "blow": true,
+    "plucked": false,
+    "invented": "old",
+    "from": "europe"
+   }
+  },
+  {
+   "id": "tambourine",
+   "name": "Tambourine",
+   "pop": 32,
+   "tags": {
+    "family": "percussion",
+    "brass": false,
+    "bow": false,
+    "electric": false,
+    "orchestra": true,
+    "march": true,
+    "metal": false,
+    "tune": false,
+    "blow": false,
+    "plucked": false,
+    "invented": "old",
+    "from": "asia"
+   }
+  },
+  {
+   "id": "bassoon",
+   "name": "Bassoon",
+   "pop": 30,
+   "tags": {
+    "family": "wind",
+    "brass": false,
+    "bow": false,
+    "electric": false,
+    "orchestra": true,
+    "march": false,
+    "metal": false,
+    "tune": true,
+    "blow": true,
+    "plucked": false,
+    "invented": "old",
+    "from": "europe"
+   }
+  },
+  {
+   "id": "triangle",
+   "name": "Triangle",
+   "pop": 30,
+   "tags": {
+    "family": "percussion",
+    "brass": false,
+    "bow": false,
+    "electric": false,
+    "orchestra": true,
+    "march": true,
+    "metal": true,
+    "tune": false,
+    "blow": false,
+    "plucked": false,
+    "invented": "old",
+    "from": "europe"
+   }
+  },
+  {
+   "id": "cymbals",
+   "name": "Cymbals",
+   "pop": 30,
+   "tags": {
+    "family": "percussion",
+    "brass": false,
+    "bow": false,
+    "electric": false,
+    "orchestra": true,
+    "march": true,
+    "metal": true,
+    "tune": false,
+    "blow": false,
+    "plucked": false,
+    "invented": "old",
+    "from": "asia"
+   }
+  },
+  {
+   "id": "bagpipes",
+   "name": "Bagpipes",
+   "aliases": [
+    "bagpipe",
+    "pipes"
+   ],
+   "pop": 30,
+   "tags": {
+    "family": "wind",
+    "brass": false,
+    "bow": false,
+    "electric": false,
+    "orchestra": false,
+    "march": true,
+    "metal": false,
+    "tune": true,
+    "blow": true,
+    "plucked": false,
+    "invented": "old"
+   }
+  },
+  {
+   "id": "synthesizer",
+   "name": "Synthesizer",
+   "aliases": [
+    "synth"
+   ],
+   "pop": 28,
+   "tags": {
+    "family": "keyboard",
+    "brass": false,
+    "bow": false,
+    "electric": true,
+    "orchestra": false,
+    "march": false,
+    "metal": false,
+    "tune": true,
+    "blow": false,
+    "plucked": false,
+    "invented": "modern",
+    "from": "americas"
+   }
+  },
+  {
+   "id": "mandolin",
+   "name": "Mandolin",
+   "pop": 26,
+   "tags": {
+    "family": "strings",
+    "brass": false,
+    "bow": false,
+    "electric": false,
+    "orchestra": false,
+    "march": true,
+    "metal": false,
+    "tune": true,
+    "blow": false,
+    "plucked": true,
+    "invented": "old",
+    "from": "europe"
+   }
+  },
+  {
+   "id": "piccolo",
+   "name": "Piccolo",
+   "pop": 24,
+   "tags": {
+    "family": "wind",
+    "brass": false,
+    "bow": false,
+    "electric": false,
+    "orchestra": true,
+    "march": true,
+    "metal": true,
+    "tune": true,
+    "blow": true,
+    "plucked": false,
+    "invented": "old",
+    "from": "europe"
+   }
+  },
+  {
+   "id": "sitar",
+   "name": "Sitar",
+   "pop": 22,
+   "tags": {
+    "family": "strings",
+    "brass": false,
+    "bow": false,
+    "electric": false,
+    "orchestra": false,
+    "march": false,
+    "metal": false,
+    "tune": true,
+    "blow": false,
+    "plucked": true,
+    "invented": "old",
+    "from": "asia"
+   }
+  },
+  {
+   "id": "bongos",
+   "name": "Bongos",
+   "aliases": [
+    "bongo drums"
+   ],
+   "pop": 22,
+   "tags": {
+    "family": "percussion",
+    "brass": false,
+    "bow": false,
+    "electric": false,
+    "orchestra": false,
+    "march": false,
+    "metal": false,
+    "tune": false,
+    "blow": false,
+    "plucked": false,
+    "from": "americas"
+   }
+  },
+  {
+   "id": "maracas",
+   "name": "Maracas",
+   "pop": 22,
+   "tags": {
+    "family": "percussion",
+    "brass": false,
+    "bow": false,
+    "electric": false,
+    "orchestra": false,
+    "march": true,
+    "metal": false,
+    "tune": false,
+    "blow": false,
+    "plucked": false,
+    "invented": "old",
+    "from": "americas"
+   }
+  },
+  {
+   "id": "snare-drum",
+   "name": "Snare drum",
+   "aliases": [
+    "snare"
+   ],
+   "pop": 20,
+   "tags": {
+    "family": "percussion",
+    "brass": false,
+    "bow": false,
+    "electric": false,
+    "orchestra": true,
+    "march": true,
+    "metal": false,
+    "tune": false,
+    "blow": false,
+    "plucked": false,
+    "invented": "old",
+    "from": "europe"
+   }
+  },
+  {
+   "id": "timpani",
+   "name": "Timpani",
+   "aliases": [
+    "kettle drums",
+    "kettledrum"
+   ],
+   "pop": 18,
+   "tags": {
+    "family": "percussion",
+    "brass": false,
+    "bow": false,
+    "electric": false,
+    "orchestra": true,
+    "march": false,
+    "metal": true,
+    "tune": true,
+    "blow": false,
+    "plucked": false,
+    "invented": "old"
+   }
+  },
+  {
+   "id": "glockenspiel",
+   "name": "Glockenspiel",
+   "pop": 16,
+   "tags": {
+    "family": "percussion",
+    "brass": false,
+    "bow": false,
+    "electric": false,
+    "orchestra": true,
+    "march": true,
+    "metal": true,
+    "tune": true,
+    "blow": false,
+    "plucked": false,
+    "from": "europe"
+   }
+  },
+  {
+   "id": "marimba",
+   "name": "Marimba",
+   "pop": 16,
+   "tags": {
+    "family": "percussion",
+    "brass": false,
+    "bow": false,
+    "electric": false,
+    "orchestra": false,
+    "march": false,
+    "metal": false,
+    "tune": true,
+    "blow": false,
+    "plucked": false
+   }
+  },
+  {
+   "id": "harpsichord",
+   "name": "Harpsichord",
+   "pop": 16,
+   "tags": {
+    "family": "keyboard",
+    "brass": false,
+    "bow": false,
+    "electric": false,
+    "orchestra": false,
+    "march": false,
+    "metal": false,
+    "tune": true,
+    "blow": false,
+    "plucked": false,
+    "invented": "old",
+    "from": "europe"
+   }
+  },
+  {
+   "id": "didgeridoo",
+   "name": "Didgeridoo",
+   "aliases": [
+    "didjeridu"
+   ],
+   "pop": 16,
+   "tags": {
+    "family": "wind",
+    "brass": false,
+    "bow": false,
+    "electric": false,
+    "orchestra": false,
+    "march": false,
+    "metal": false,
+    "tune": false,
+    "blow": true,
+    "plucked": false,
+    "invented": "old",
+    "from": "oceania"
+   }
+  },
+  {
+   "id": "kazoo",
+   "name": "Kazoo",
+   "pop": 15,
+   "tags": {
+    "family": "wind",
+    "brass": false,
+    "bow": false,
+    "electric": false,
+    "orchestra": false,
+    "march": true,
+    "metal": false,
+    "tune": true,
+    "blow": true,
+    "plucked": false,
+    "invented": "modern",
+    "from": "americas"
+   }
+  },
+  {
+   "id": "cowbell",
+   "name": "Cowbell",
+   "pop": 14,
+   "tags": {
+    "family": "percussion",
+    "brass": false,
+    "bow": false,
+    "electric": false,
+    "orchestra": false,
+    "march": true,
+    "metal": true,
+    "tune": false,
+    "blow": false,
+    "plucked": false
+   }
+  },
+  {
+   "id": "steel-drum",
+   "name": "Steel drum",
+   "aliases": [
+    "steelpan",
+    "steel pan",
+    "steel drums"
+   ],
+   "pop": 14,
+   "tags": {
+    "family": "percussion",
+    "brass": false,
+    "bow": false,
+    "electric": false,
+    "orchestra": false,
+    "march": false,
+    "metal": true,
+    "tune": true,
+    "blow": false,
+    "plucked": false,
+    "invented": "modern",
+    "from": "americas"
+   }
+  },
+  {
+   "id": "conga",
+   "name": "Conga",
+   "aliases": [
+    "conga drum",
+    "congas"
+   ],
+   "pop": 12,
+   "tags": {
+    "family": "percussion",
+    "brass": false,
+    "bow": false,
+    "electric": false,
+    "orchestra": false,
+    "march": false,
+    "metal": false,
+    "tune": false,
+    "blow": false,
+    "plucked": false,
+    "from": "americas"
+   }
+  },
+  {
+   "id": "djembe",
+   "name": "Djembe",
+   "pop": 12,
+   "tags": {
+    "family": "percussion",
+    "brass": false,
+    "bow": false,
+    "electric": false,
+    "orchestra": false,
+    "march": true,
+    "metal": false,
+    "tune": false,
+    "blow": false,
+    "plucked": false,
+    "invented": "old",
+    "from": "africa"
+   }
+  },
+  {
+   "id": "gong",
+   "name": "Gong",
+   "aliases": [
+    "tam-tam"
+   ],
+   "pop": 12,
+   "tags": {
+    "family": "percussion",
+    "brass": false,
+    "bow": false,
+    "electric": false,
+    "orchestra": true,
+    "march": false,
+    "metal": true,
+    "tune": false,
+    "blow": false,
+    "plucked": false,
+    "invented": "old",
+    "from": "asia"
+   }
+  },
+  {
+   "id": "castanets",
+   "name": "Castanets",
+   "pop": 12,
+   "tags": {
+    "family": "percussion",
+    "brass": false,
+    "bow": false,
+    "electric": false,
+    "orchestra": false,
+    "march": true,
+    "metal": false,
+    "tune": false,
+    "blow": false,
+    "plucked": false,
+    "invented": "old",
+    "from": "europe"
+   }
+  },
+  {
+   "id": "ocarina",
+   "name": "Ocarina",
+   "pop": 12,
+   "tags": {
+    "family": "wind",
+    "brass": false,
+    "bow": false,
+    "electric": false,
+    "orchestra": false,
+    "march": true,
+    "metal": false,
+    "tune": true,
+    "blow": true,
+    "plucked": false
+   }
+  },
+  {
+   "id": "pan-flute",
+   "name": "Pan flute",
+   "aliases": [
+    "panpipes",
+    "pan pipes",
+    "pan pipe"
+   ],
+   "pop": 12,
+   "tags": {
+    "family": "wind",
+    "brass": false,
+    "bow": false,
+    "electric": false,
+    "orchestra": false,
+    "march": true,
+    "metal": false,
+    "tune": true,
+    "blow": true,
+    "plucked": false,
+    "invented": "old"
+   }
+  },
+  {
+   "id": "lute",
+   "name": "Lute",
+   "pop": 12,
+   "tags": {
+    "family": "strings",
+    "brass": false,
+    "bow": false,
+    "electric": false,
+    "orchestra": false,
+    "march": true,
+    "metal": false,
+    "tune": true,
+    "blow": false,
+    "plucked": true,
+    "invented": "old"
+   }
+  },
+  {
+   "id": "tabla",
+   "name": "Tabla",
+   "pop": 10,
+   "tags": {
+    "family": "percussion",
+    "brass": false,
+    "bow": false,
+    "electric": false,
+    "orchestra": false,
+    "march": false,
+    "metal": false,
+    "tune": false,
+    "blow": false,
+    "plucked": false,
+    "invented": "old",
+    "from": "asia"
+   }
+  },
+  {
+   "id": "lyre",
+   "name": "Lyre",
+   "pop": 10,
+   "tags": {
+    "family": "strings",
+    "brass": false,
+    "bow": false,
+    "electric": false,
+    "orchestra": false,
+    "march": true,
+    "metal": false,
+    "tune": true,
+    "blow": false,
+    "plucked": true,
+    "invented": "old"
+   }
+  },
+  {
+   "id": "bugle",
+   "name": "Bugle",
+   "pop": 10,
+   "tags": {
+    "family": "wind",
+    "brass": true,
+    "bow": false,
+    "electric": false,
+    "orchestra": false,
+    "march": true,
+    "metal": true,
+    "tune": true,
+    "blow": true,
+    "plucked": false,
+    "from": "europe"
+   }
+  },
+  {
+   "id": "cornet",
+   "name": "Cornet",
+   "pop": 10,
+   "tags": {
+    "family": "wind",
+    "brass": true,
+    "bow": false,
+    "electric": false,
+    "orchestra": false,
+    "march": true,
+    "metal": true,
+    "tune": true,
+    "blow": true,
+    "plucked": false,
+    "invented": "modern",
+    "from": "europe"
+   }
+  },
+  {
+   "id": "bass-drum",
+   "name": "Bass drum",
+   "aliases": [
+    "kick drum"
+   ],
+   "pop": 10,
+   "tags": {
+    "family": "percussion",
+    "brass": false,
+    "bow": false,
+    "electric": false,
+    "orchestra": true,
+    "march": true,
+    "metal": false,
+    "tune": false,
+    "blow": false,
+    "plucked": false,
+    "invented": "old"
+   }
+  },
+  {
+   "id": "keytar",
+   "name": "Keytar",
+   "pop": 8,
+   "tags": {
+    "family": "keyboard",
+    "brass": false,
+    "bow": false,
+    "electric": true,
+    "orchestra": false,
+    "march": true,
+    "metal": false,
+    "tune": true,
+    "blow": false,
+    "plucked": false,
+    "invented": "modern",
+    "from": "americas"
+   }
+  },
+  {
+   "id": "theremin",
+   "name": "Theremin",
+   "pop": 8,
+   "tags": {
+    "family": "electronic",
+    "brass": false,
+    "bow": false,
+    "electric": true,
+    "orchestra": false,
+    "march": false,
+    "metal": false,
+    "tune": true,
+    "blow": false,
+    "plucked": false,
+    "invented": "modern",
+    "from": "europe"
+   }
+  },
+  {
+   "id": "melodica",
+   "name": "Melodica",
+   "pop": 8,
+   "tags": {
+    "family": "keyboard",
+    "brass": false,
+    "bow": false,
+    "electric": false,
+    "orchestra": false,
+    "march": true,
+    "metal": false,
+    "tune": true,
+    "blow": true,
+    "plucked": false,
+    "invented": "modern",
+    "from": "europe"
+   }
+  },
+  {
+   "id": "euphonium",
+   "name": "Euphonium",
+   "pop": 8,
+   "tags": {
+    "family": "wind",
+    "brass": true,
+    "bow": false,
+    "electric": false,
+    "orchestra": false,
+    "march": true,
+    "metal": true,
+    "tune": true,
+    "blow": true,
+    "plucked": false,
+    "invented": "modern",
+    "from": "europe"
+   }
+  },
+  {
+   "id": "sousaphone",
+   "name": "Sousaphone",
+   "pop": 8,
+   "tags": {
+    "family": "wind",
+    "brass": true,
+    "bow": false,
+    "electric": false,
+    "orchestra": false,
+    "march": true,
+    "metal": true,
+    "tune": true,
+    "blow": true,
+    "plucked": false,
+    "invented": "modern",
+    "from": "americas"
+   }
+  },
+  {
+   "id": "vibraphone",
+   "name": "Vibraphone",
+   "aliases": [
+    "vibes"
+   ],
+   "pop": 8,
+   "tags": {
+    "family": "percussion",
+    "brass": false,
+    "bow": false,
+    "electric": false,
+    "orchestra": false,
+    "march": false,
+    "metal": true,
+    "tune": true,
+    "blow": false,
+    "plucked": false,
+    "invented": "modern",
+    "from": "americas"
+   }
+  },
+  {
+   "id": "kalimba",
+   "name": "Kalimba",
+   "aliases": [
+    "thumb piano",
+    "mbira"
+   ],
+   "pop": 8,
+   "tags": {
+    "family": "percussion",
+    "brass": false,
+    "bow": false,
+    "electric": false,
+    "orchestra": false,
+    "march": true,
+    "metal": false,
+    "tune": true,
+    "blow": false,
+    "plucked": false,
+    "from": "africa"
+   }
+  },
+  {
+   "id": "flugelhorn",
+   "name": "Flugelhorn",
+   "pop": 6,
+   "tags": {
+    "family": "wind",
+    "brass": true,
+    "bow": false,
+    "electric": false,
+    "orchestra": false,
+    "march": true,
+    "metal": true,
+    "tune": true,
+    "blow": true,
+    "plucked": false,
+    "invented": "modern",
+    "from": "europe"
+   }
+  },
+  {
+   "id": "cor-anglais",
+   "name": "Cor anglais",
+   "aliases": [
+    "english horn"
+   ],
+   "pop": 6,
+   "tags": {
+    "family": "wind",
+    "brass": false,
+    "bow": false,
+    "electric": false,
+    "orchestra": true,
+    "march": true,
+    "metal": false,
+    "tune": true,
+    "blow": true,
+    "plucked": false,
+    "invented": "old",
+    "from": "europe"
+   }
+  },
+  {
+   "id": "zither",
+   "name": "Zither",
+   "pop": 6,
+   "tags": {
+    "family": "strings",
+    "brass": false,
+    "bow": false,
+    "electric": false,
+    "orchestra": false,
+    "march": false,
+    "metal": false,
+    "tune": true,
+    "blow": false,
+    "plucked": true,
+    "from": "europe"
+   }
+  },
+  {
+   "id": "cajon",
+   "name": "Cajón",
+   "aliases": [
+    "cajon"
+   ],
+   "pop": 6,
+   "tags": {
+    "family": "percussion",
+    "brass": false,
+    "bow": false,
+    "electric": false,
+    "orchestra": false,
+    "march": false,
+    "metal": false,
+    "tune": false,
+    "blow": false,
+    "plucked": false,
+    "from": "americas"
+   }
+  },
+  {
+   "id": "balalaika",
+   "name": "Balalaika",
+   "pop": 6,
+   "tags": {
+    "family": "strings",
+    "brass": false,
+    "bow": false,
+    "electric": false,
+    "orchestra": false,
+    "march": true,
+    "metal": false,
+    "tune": true,
+    "blow": false,
+    "plucked": true,
+    "invented": "old",
+    "from": "europe"
+   }
+  },
+  {
+   "id": "tin-whistle",
+   "name": "Tin whistle",
+   "aliases": [
+    "penny whistle",
+    "irish whistle"
+   ],
+   "pop": 6,
+   "tags": {
+    "family": "wind",
+    "brass": false,
+    "bow": false,
+    "electric": false,
+    "orchestra": false,
+    "march": true,
+    "metal": true,
+    "tune": true,
+    "blow": true,
+    "plucked": false,
+    "from": "europe"
+   }
+  },
+  {
+   "id": "drum-machine",
+   "name": "Drum machine",
+   "pop": 6,
+   "tags": {
+    "family": "electronic",
+    "brass": false,
+    "bow": false,
+    "electric": true,
+    "orchestra": false,
+    "march": false,
+    "metal": false,
+    "tune": false,
+    "blow": false,
+    "plucked": false,
+    "invented": "modern"
+   }
+  },
+  {
+   "id": "koto",
+   "name": "Koto",
+   "pop": 5,
+   "tags": {
+    "family": "strings",
+    "brass": false,
+    "bow": false,
+    "electric": false,
+    "orchestra": false,
+    "march": false,
+    "metal": false,
+    "tune": true,
+    "blow": false,
+    "plucked": true,
+    "invented": "old",
+    "from": "asia"
+   }
+  },
+  {
+   "id": "bodhran",
+   "name": "Bodhrán",
+   "aliases": [
+    "bodhran"
+   ],
+   "pop": 5,
+   "tags": {
+    "family": "percussion",
+    "brass": false,
+    "bow": false,
+    "electric": false,
+    "orchestra": false,
+    "march": true,
+    "metal": false,
+    "tune": false,
+    "blow": false,
+    "plucked": false,
+    "from": "europe"
+   }
+  },
+  {
+   "id": "handpan",
+   "name": "Handpan",
+   "aliases": [
+    "hang drum",
+    "hang"
+   ],
+   "pop": 5,
+   "tags": {
+    "family": "percussion",
+    "brass": false,
+    "bow": false,
+    "electric": false,
+    "orchestra": false,
+    "march": false,
+    "metal": true,
+    "tune": true,
+    "blow": false,
+    "plucked": false,
+    "invented": "modern",
+    "from": "europe"
+   }
+  },
+  {
+   "id": "bouzouki",
+   "name": "Bouzouki",
+   "pop": 5,
+   "tags": {
+    "family": "strings",
+    "brass": false,
+    "bow": false,
+    "electric": false,
+    "orchestra": false,
+    "march": true,
+    "metal": false,
+    "tune": true,
+    "blow": false,
+    "plucked": true,
+    "from": "europe"
+   }
+  },
+  {
+   "id": "dulcimer",
+   "name": "Dulcimer",
+   "aliases": [
+    "hammered dulcimer"
+   ],
+   "pop": 5,
+   "tags": {
+    "family": "strings",
+    "brass": false,
+    "bow": false,
+    "electric": false,
+    "orchestra": false,
+    "march": false,
+    "metal": false,
+    "tune": true,
+    "blow": false,
+    "plucked": false,
+    "invented": "old"
+   }
+  },
+  {
+   "id": "hurdy-gurdy",
+   "name": "Hurdy-gurdy",
+   "aliases": [
+    "hurdy gurdy"
+   ],
+   "pop": 5,
+   "tags": {
+    "family": "strings",
+    "brass": false,
+    "bow": false,
+    "electric": false,
+    "orchestra": false,
+    "march": true,
+    "metal": false,
+    "tune": true,
+    "blow": false,
+    "plucked": false,
+    "invented": "old",
+    "from": "europe"
+   }
+  },
+  {
+   "id": "electric-piano",
+   "name": "Electric piano",
+   "pop": 5,
+   "tags": {
+    "family": "keyboard",
+    "brass": false,
+    "bow": false,
+    "electric": true,
+    "orchestra": false,
+    "march": false,
+    "metal": false,
+    "tune": true,
+    "blow": false,
+    "plucked": false,
+    "invented": "modern"
+   }
+  },
+  {
+   "id": "sleigh-bells",
+   "name": "Sleigh bells",
+   "pop": 5,
+   "tags": {
+    "family": "percussion",
+    "brass": false,
+    "bow": false,
+    "electric": false,
+    "orchestra": false,
+    "march": true,
+    "metal": true,
+    "tune": false,
+    "blow": false,
+    "plucked": false,
+    "invented": "old"
+   }
+  },
+  {
+   "id": "celesta",
+   "name": "Celesta",
+   "aliases": [
+    "celeste"
+   ],
+   "pop": 4,
+   "tags": {
+    "family": "keyboard",
+    "brass": false,
+    "bow": false,
+    "electric": false,
+    "orchestra": true,
+    "march": false,
+    "metal": false,
+    "tune": true,
+    "blow": false,
+    "plucked": false,
+    "invented": "modern",
+    "from": "europe"
+   }
+  },
+  {
+   "id": "tubular-bells",
+   "name": "Tubular bells",
+   "aliases": [
+    "chimes"
+   ],
+   "pop": 4,
+   "tags": {
+    "family": "percussion",
+    "brass": false,
+    "bow": false,
+    "electric": false,
+    "orchestra": true,
+    "march": false,
+    "metal": true,
+    "tune": true,
+    "blow": false,
+    "plucked": false,
+    "invented": "modern",
+    "from": "europe"
+   }
+  },
+  {
+   "id": "contrabassoon",
+   "name": "Contrabassoon",
+   "aliases": [
+    "double bassoon"
+   ],
+   "pop": 4,
+   "tags": {
+    "family": "wind",
+    "brass": false,
+    "bow": false,
+    "electric": false,
+    "orchestra": true,
+    "march": false,
+    "metal": false,
+    "tune": true,
+    "blow": true,
+    "plucked": false,
+    "invented": "old",
+    "from": "europe"
+   }
+  },
+  {
+   "id": "jaw-harp",
+   "name": "Jaw harp",
+   "aliases": [
+    "jew's harp",
+    "mouth harp"
+   ],
+   "pop": 4,
+   "tags": {
+    "family": "percussion",
+    "brass": false,
+    "bow": false,
+    "electric": false,
+    "orchestra": false,
+    "march": true,
+    "metal": true,
+    "tune": true,
+    "blow": false,
+    "plucked": false,
+    "invented": "old"
+   }
+  },
+  {
+   "id": "erhu",
+   "name": "Erhu",
+   "pop": 4,
+   "tags": {
+    "family": "strings",
+    "brass": false,
+    "bow": true,
+    "electric": false,
+    "orchestra": false,
+    "march": false,
+    "metal": false,
+    "tune": true,
+    "blow": false,
+    "plucked": false,
+    "invented": "old",
+    "from": "asia"
+   }
+  },
+  {
+   "id": "shamisen",
+   "name": "Shamisen",
+   "pop": 4,
+   "tags": {
+    "family": "strings",
+    "brass": false,
+    "bow": false,
+    "electric": false,
+    "orchestra": false,
+    "march": false,
+    "metal": false,
+    "tune": true,
+    "blow": false,
+    "plucked": true,
+    "invented": "old",
+    "from": "asia"
+   }
+  },
+  {
+   "id": "fife",
+   "name": "Fife",
+   "pop": 4,
+   "tags": {
+    "family": "wind",
+    "brass": false,
+    "bow": false,
+    "electric": false,
+    "orchestra": false,
+    "march": true,
+    "metal": false,
+    "tune": true,
+    "blow": true,
+    "plucked": false,
+    "invented": "old",
+    "from": "europe"
+   }
+  },
+  {
+   "id": "wood-block",
+   "name": "Wood block",
+   "aliases": [
+    "woodblock"
+   ],
+   "pop": 4,
+   "tags": {
+    "family": "percussion",
+    "brass": false,
+    "bow": false,
+    "electric": false,
+    "orchestra": false,
+    "march": true,
+    "metal": false,
+    "tune": false,
+    "blow": false,
+    "plucked": false
+   }
+  },
+  {
+   "id": "rainstick",
+   "name": "Rainstick",
+   "aliases": [
+    "rain stick"
+   ],
+   "pop": 4,
+   "tags": {
+    "family": "percussion",
+    "brass": false,
+    "bow": false,
+    "electric": false,
+    "orchestra": false,
+    "march": true,
+    "metal": false,
+    "tune": false,
+    "blow": false,
+    "plucked": false,
+    "invented": "old",
+    "from": "americas"
+   }
+  },
+  {
+   "id": "oud",
+   "name": "Oud",
+   "pop": 4,
+   "tags": {
+    "family": "strings",
+    "brass": false,
+    "bow": false,
+    "electric": false,
+    "orchestra": false,
+    "march": true,
+    "metal": false,
+    "tune": true,
+    "blow": false,
+    "plucked": true,
+    "invented": "old",
+    "from": "asia"
+   }
+  },
+  {
+   "id": "alphorn",
+   "name": "Alphorn",
+   "aliases": [
+    "alpenhorn"
+   ],
+   "pop": 4,
+   "tags": {
+    "family": "wind",
+    "brass": true,
+    "bow": false,
+    "electric": false,
+    "orchestra": false,
+    "march": false,
+    "metal": false,
+    "tune": true,
+    "blow": true,
+    "plucked": false,
+    "invented": "old",
+    "from": "europe"
+   }
+  },
+  {
+   "id": "shakuhachi",
+   "name": "Shakuhachi",
+   "pop": 3,
+   "tags": {
+    "family": "wind",
+    "brass": false,
+    "bow": false,
+    "electric": false,
+    "orchestra": false,
+    "march": true,
+    "metal": false,
+    "tune": true,
+    "blow": true,
+    "plucked": false,
+    "invented": "old",
+    "from": "asia"
+   }
+  },
+  {
+   "id": "clavichord",
+   "name": "Clavichord",
+   "pop": 3,
+   "tags": {
+    "family": "keyboard",
+    "brass": false,
+    "bow": false,
+    "electric": false,
+    "orchestra": false,
+    "march": false,
+    "metal": false,
+    "tune": true,
+    "blow": false,
+    "plucked": false,
+    "invented": "old",
+    "from": "europe"
+   }
+  },
+  {
+   "id": "guiro",
+   "name": "Guiro",
+   "aliases": [
+    "güiro"
+   ],
+   "pop": 3,
+   "tags": {
+    "family": "percussion",
+    "brass": false,
+    "bow": false,
+    "electric": false,
+    "orchestra": false,
+    "march": true,
+    "metal": false,
+    "tune": false,
+    "blow": false,
+    "plucked": false,
+    "invented": "old",
+    "from": "americas"
+   }
+  },
+  {
+   "id": "claves",
+   "name": "Claves",
+   "pop": 3,
+   "tags": {
+    "family": "percussion",
+    "brass": false,
+    "bow": false,
+    "electric": false,
+    "orchestra": false,
+    "march": true,
+    "metal": false,
+    "tune": false,
+    "blow": false,
+    "plucked": false,
+    "from": "americas"
+   }
+  },
+  {
+   "id": "kora",
+   "name": "Kora",
+   "pop": 3,
+   "tags": {
+    "family": "strings",
+    "brass": false,
+    "bow": false,
+    "electric": false,
+    "orchestra": false,
+    "march": false,
+    "metal": false,
+    "tune": true,
+    "blow": false,
+    "plucked": true,
+    "invented": "old",
+    "from": "africa"
+   }
+  },
+  {
+   "id": "charango",
+   "name": "Charango",
+   "pop": 2,
+   "tags": {
+    "family": "strings",
+    "brass": false,
+    "bow": false,
+    "electric": false,
+    "orchestra": false,
+    "march": true,
+    "metal": false,
+    "tune": true,
+    "blow": false,
+    "plucked": true,
+    "invented": "old",
+    "from": "americas"
+   }
+  },
+  {
+   "id": "duduk",
+   "name": "Duduk",
+   "pop": 2,
+   "tags": {
+    "family": "wind",
+    "brass": false,
+    "bow": false,
+    "electric": false,
+    "orchestra": false,
+    "march": true,
+    "metal": false,
+    "tune": true,
+    "blow": true,
+    "plucked": false,
+    "invented": "old"
+   }
+  }
+ ]
+}

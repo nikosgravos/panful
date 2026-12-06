@@ -13,7 +13,7 @@ export interface Surroundings {
   place: Place
   /** Nugs' little rain cloud (a Fool's Gold result). */
   rain: boolean
-  /** The Claim Jumper is here: birds hush, the wind picks up. */
+  /** The last pan: birds hush, the wind picks up. */
   tense: boolean
 }
 
@@ -110,7 +110,7 @@ export class Nature {
     if (!this.ready) return
     this.beds.fire?.pan.pan.setTargetAtTime(soundstage.fire * 0.8, t, 0.3)
     if (t >= this.nextBird) {
-      // Birds hush in the rain and for the Claim Jumper.
+      // Birds hush in the rain and on the last pan.
       const quiet = this.around.rain || this.around.tense
       if (!quiet) this.bird()
       this.nextBird = t + (quiet ? 4 : between(m.rnd, 3.5, 9))

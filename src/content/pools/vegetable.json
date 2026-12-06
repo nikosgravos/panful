@@ -1,0 +1,1932 @@
+{
+ "id": "vegetable",
+ "title": "Vegetables",
+ "rules": "A vegetable as cooks use the word, by its everyday name: roots, leaves, stems, bulbs, pods, mushrooms and the \"vegetable fruits\" (tomato, pepper, cucumber, aubergine, courgette, pumpkin, avocado doesn't count). Herbs, grains and nuts don't count. part = the part you eat: root (incl. tubers like potatoes), leaf, stem (incl. shoots and stalks), bulb, flower (broccoli, cauliflower, artichoke), fruit (tomatoes, peppers, squash), seed (peas, beans, corn), fungus. colours = the colours it's commonly sold in. raw = commonly eaten raw. underground = the part you eat grows underground. pod = grows in a pod. cabbage = in the cabbage family (broccoli, kale, Brussels sprouts, radishes, turnips). onion = in the onion family (garlic, leeks, shallots, chives). spicy = known for being hot or sharp to eat (chilli, radish, onion, garlic, horseradish). americas = first grown in the Americas (potatoes, tomatoes, peppers, corn, squash, beans).",
+ "source": "Hand-made list: scripts/pools/lists/vegetable.txt (npm run pool:list vegetable)",
+ "built": "2026-12-05",
+ "answers": [
+  {
+   "id": "carrot",
+   "name": "Carrot",
+   "aliases": [
+    "carrots"
+   ],
+   "pop": 100,
+   "tags": {
+    "part": "root",
+    "colours": [
+     "orange"
+    ],
+    "raw": true,
+    "underground": true,
+    "pod": false,
+    "cabbage": false,
+    "onion": false,
+    "spicy": false,
+    "americas": false
+   }
+  },
+  {
+   "id": "potato",
+   "name": "Potato",
+   "aliases": [
+    "potatoes",
+    "spud"
+   ],
+   "pop": 95,
+   "tags": {
+    "part": "root",
+    "colours": [
+     "brown",
+     "yellow",
+     "red"
+    ],
+    "raw": false,
+    "underground": true,
+    "pod": false,
+    "cabbage": false,
+    "onion": false,
+    "spicy": false,
+    "americas": true
+   }
+  },
+  {
+   "id": "broccoli",
+   "name": "Broccoli",
+   "pop": 92,
+   "tags": {
+    "part": "flower",
+    "colours": [
+     "green"
+    ],
+    "raw": true,
+    "underground": false,
+    "pod": false,
+    "cabbage": true,
+    "onion": false,
+    "spicy": false,
+    "americas": false
+   }
+  },
+  {
+   "id": "tomato",
+   "name": "Tomato",
+   "aliases": [
+    "tomatoes"
+   ],
+   "pop": 88,
+   "tags": {
+    "part": "fruit",
+    "colours": [
+     "red"
+    ],
+    "raw": true,
+    "underground": false,
+    "pod": false,
+    "cabbage": false,
+    "onion": false,
+    "spicy": false,
+    "americas": true
+   }
+  },
+  {
+   "id": "lettuce",
+   "name": "Lettuce",
+   "aliases": [
+    "iceberg lettuce",
+    "romaine"
+   ],
+   "pop": 85,
+   "tags": {
+    "part": "leaf",
+    "colours": [
+     "green"
+    ],
+    "raw": true,
+    "underground": false,
+    "pod": false,
+    "cabbage": false,
+    "onion": false,
+    "spicy": false,
+    "americas": false
+   }
+  },
+  {
+   "id": "onion",
+   "name": "Onion",
+   "aliases": [
+    "onions"
+   ],
+   "pop": 85,
+   "tags": {
+    "part": "bulb",
+    "colours": [
+     "brown",
+     "red",
+     "white"
+    ],
+    "raw": true,
+    "underground": true,
+    "pod": false,
+    "cabbage": false,
+    "onion": true,
+    "spicy": true,
+    "americas": false
+   }
+  },
+  {
+   "id": "cucumber",
+   "name": "Cucumber",
+   "aliases": [
+    "cucumbers"
+   ],
+   "pop": 80,
+   "tags": {
+    "part": "fruit",
+    "colours": [
+     "green"
+    ],
+    "raw": true,
+    "underground": false,
+    "pod": false,
+    "cabbage": false,
+    "onion": false,
+    "spicy": false,
+    "americas": false
+   }
+  },
+  {
+   "id": "spinach",
+   "name": "Spinach",
+   "pop": 78,
+   "tags": {
+    "part": "leaf",
+    "colours": [
+     "green"
+    ],
+    "raw": true,
+    "underground": false,
+    "pod": false,
+    "cabbage": false,
+    "onion": false,
+    "spicy": false,
+    "americas": false
+   }
+  },
+  {
+   "id": "corn",
+   "name": "Corn",
+   "aliases": [
+    "sweetcorn",
+    "maize",
+    "corn on the cob"
+   ],
+   "pop": 78,
+   "tags": {
+    "part": "seed",
+    "colours": [
+     "yellow"
+    ],
+    "raw": false,
+    "underground": false,
+    "pod": false,
+    "cabbage": false,
+    "onion": false,
+    "spicy": false,
+    "americas": true
+   }
+  },
+  {
+   "id": "peas",
+   "name": "Peas",
+   "aliases": [
+    "pea",
+    "green peas",
+    "garden peas"
+   ],
+   "pop": 75,
+   "tags": {
+    "part": "seed",
+    "colours": [
+     "green"
+    ],
+    "raw": true,
+    "underground": false,
+    "pod": true,
+    "cabbage": false,
+    "onion": false,
+    "spicy": false,
+    "americas": false
+   }
+  },
+  {
+   "id": "cabbage",
+   "name": "Cabbage",
+   "pop": 75,
+   "tags": {
+    "part": "leaf",
+    "colours": [
+     "green",
+     "red"
+    ],
+    "raw": true,
+    "underground": false,
+    "pod": false,
+    "cabbage": true,
+    "onion": false,
+    "spicy": false,
+    "americas": false
+   }
+  },
+  {
+   "id": "cauliflower",
+   "name": "Cauliflower",
+   "pop": 72,
+   "tags": {
+    "part": "flower",
+    "colours": [
+     "white"
+    ],
+    "raw": true,
+    "underground": false,
+    "pod": false,
+    "cabbage": true,
+    "onion": false,
+    "spicy": false,
+    "americas": false
+   }
+  },
+  {
+   "id": "pepper",
+   "name": "Pepper",
+   "aliases": [
+    "bell pepper",
+    "capsicum",
+    "sweet pepper",
+    "peppers"
+   ],
+   "pop": 72,
+   "tags": {
+    "part": "fruit",
+    "colours": [
+     "red",
+     "green",
+     "yellow",
+     "orange"
+    ],
+    "raw": true,
+    "underground": false,
+    "pod": false,
+    "cabbage": false,
+    "onion": false,
+    "spicy": false,
+    "americas": true
+   }
+  },
+  {
+   "id": "garlic",
+   "name": "Garlic",
+   "pop": 70,
+   "tags": {
+    "part": "bulb",
+    "colours": [
+     "white"
+    ],
+    "raw": true,
+    "underground": true,
+    "pod": false,
+    "cabbage": false,
+    "onion": true,
+    "spicy": true,
+    "americas": false
+   }
+  },
+  {
+   "id": "celery",
+   "name": "Celery",
+   "pop": 68,
+   "tags": {
+    "part": "stem",
+    "colours": [
+     "green"
+    ],
+    "raw": true,
+    "underground": false,
+    "pod": false,
+    "cabbage": false,
+    "onion": false,
+    "spicy": false,
+    "americas": false
+   }
+  },
+  {
+   "id": "green-beans",
+   "name": "Green beans",
+   "aliases": [
+    "string beans",
+    "french beans",
+    "runner beans"
+   ],
+   "pop": 65,
+   "tags": {
+    "part": "seed",
+    "colours": [
+     "green"
+    ],
+    "raw": false,
+    "underground": false,
+    "pod": true,
+    "cabbage": false,
+    "onion": false,
+    "spicy": false,
+    "americas": true
+   }
+  },
+  {
+   "id": "mushroom",
+   "name": "Mushroom",
+   "aliases": [
+    "mushrooms"
+   ],
+   "pop": 65,
+   "tags": {
+    "part": "fungus",
+    "colours": [
+     "white",
+     "brown"
+    ],
+    "raw": true,
+    "underground": false,
+    "pod": false,
+    "cabbage": false,
+    "onion": false,
+    "spicy": false,
+    "americas": false
+   }
+  },
+  {
+   "id": "zucchini",
+   "name": "Zucchini",
+   "aliases": [
+    "courgette"
+   ],
+   "pop": 62,
+   "tags": {
+    "part": "fruit",
+    "colours": [
+     "green"
+    ],
+    "raw": true,
+    "underground": false,
+    "pod": false,
+    "cabbage": false,
+    "onion": false,
+    "spicy": false,
+    "americas": true
+   }
+  },
+  {
+   "id": "eggplant",
+   "name": "Eggplant",
+   "aliases": [
+    "aubergine",
+    "brinjal"
+   ],
+   "pop": 60,
+   "tags": {
+    "part": "fruit",
+    "colours": [
+     "purple"
+    ],
+    "raw": false,
+    "underground": false,
+    "pod": false,
+    "cabbage": false,
+    "onion": false,
+    "spicy": false,
+    "americas": false
+   }
+  },
+  {
+   "id": "pumpkin",
+   "name": "Pumpkin",
+   "pop": 60,
+   "tags": {
+    "part": "fruit",
+    "colours": [
+     "orange"
+    ],
+    "raw": false,
+    "underground": false,
+    "pod": false,
+    "cabbage": false,
+    "onion": false,
+    "spicy": false,
+    "americas": true
+   }
+  },
+  {
+   "id": "sweet-potato",
+   "name": "Sweet potato",
+   "aliases": [
+    "yam",
+    "sweet potatoes"
+   ],
+   "pop": 60,
+   "tags": {
+    "part": "root",
+    "colours": [
+     "orange"
+    ],
+    "raw": false,
+    "underground": true,
+    "pod": false,
+    "cabbage": false,
+    "onion": false,
+    "spicy": false,
+    "americas": true
+   }
+  },
+  {
+   "id": "asparagus",
+   "name": "Asparagus",
+   "pop": 55,
+   "tags": {
+    "part": "stem",
+    "colours": [
+     "green",
+     "white"
+    ],
+    "raw": false,
+    "underground": false,
+    "pod": false,
+    "cabbage": false,
+    "onion": false,
+    "spicy": false,
+    "americas": false
+   }
+  },
+  {
+   "id": "kale",
+   "name": "Kale",
+   "pop": 55,
+   "tags": {
+    "part": "leaf",
+    "colours": [
+     "green"
+    ],
+    "raw": true,
+    "underground": false,
+    "pod": false,
+    "cabbage": true,
+    "onion": false,
+    "spicy": false,
+    "americas": false
+   }
+  },
+  {
+   "id": "brussels-sprouts",
+   "name": "Brussels sprouts",
+   "aliases": [
+    "brussel sprouts",
+    "sprouts"
+   ],
+   "pop": 55,
+   "tags": {
+    "part": "leaf",
+    "colours": [
+     "green"
+    ],
+    "raw": false,
+    "underground": false,
+    "pod": false,
+    "cabbage": true,
+    "onion": false,
+    "spicy": false,
+    "americas": false
+   }
+  },
+  {
+   "id": "beetroot",
+   "name": "Beetroot",
+   "aliases": [
+    "beet",
+    "beets"
+   ],
+   "pop": 52,
+   "tags": {
+    "part": "root",
+    "colours": [
+     "red"
+    ],
+    "raw": true,
+    "underground": true,
+    "pod": false,
+    "cabbage": false,
+    "onion": false,
+    "spicy": false,
+    "americas": false
+   }
+  },
+  {
+   "id": "radish",
+   "name": "Radish",
+   "aliases": [
+    "radishes"
+   ],
+   "pop": 50,
+   "tags": {
+    "part": "root",
+    "colours": [
+     "red",
+     "white"
+    ],
+    "raw": true,
+    "underground": true,
+    "pod": false,
+    "cabbage": true,
+    "onion": false,
+    "spicy": true,
+    "americas": false
+   }
+  },
+  {
+   "id": "leek",
+   "name": "Leek",
+   "aliases": [
+    "leeks"
+   ],
+   "pop": 45,
+   "tags": {
+    "part": "stem",
+    "colours": [
+     "green",
+     "white"
+    ],
+    "raw": false,
+    "underground": false,
+    "pod": false,
+    "cabbage": false,
+    "onion": true,
+    "spicy": false,
+    "americas": false
+   }
+  },
+  {
+   "id": "chili-pepper",
+   "name": "Chili pepper",
+   "aliases": [
+    "chilli",
+    "chili",
+    "chile",
+    "jalapeño",
+    "jalapeno"
+   ],
+   "pop": 45,
+   "tags": {
+    "part": "fruit",
+    "colours": [
+     "red",
+     "green"
+    ],
+    "raw": true,
+    "underground": false,
+    "pod": false,
+    "cabbage": false,
+    "onion": false,
+    "spicy": true,
+    "americas": true
+   }
+  },
+  {
+   "id": "artichoke",
+   "name": "Artichoke",
+   "aliases": [
+    "globe artichoke"
+   ],
+   "pop": 42,
+   "tags": {
+    "part": "flower",
+    "colours": [
+     "green"
+    ],
+    "raw": false,
+    "underground": false,
+    "pod": false,
+    "cabbage": false,
+    "onion": false,
+    "spicy": false,
+    "americas": false
+   }
+  },
+  {
+   "id": "turnip",
+   "name": "Turnip",
+   "pop": 40,
+   "tags": {
+    "part": "root",
+    "colours": [
+     "white",
+     "purple"
+    ],
+    "raw": false,
+    "underground": true,
+    "pod": false,
+    "cabbage": true,
+    "onion": false,
+    "spicy": false,
+    "americas": false
+   }
+  },
+  {
+   "id": "squash",
+   "name": "Squash",
+   "aliases": [
+    "butternut squash",
+    "butternut"
+   ],
+   "pop": 40,
+   "tags": {
+    "part": "fruit",
+    "colours": [
+     "orange",
+     "yellow"
+    ],
+    "raw": false,
+    "underground": false,
+    "pod": false,
+    "cabbage": false,
+    "onion": false,
+    "spicy": false,
+    "americas": true
+   }
+  },
+  {
+   "id": "okra",
+   "name": "Okra",
+   "aliases": [
+    "ladies' fingers"
+   ],
+   "pop": 38,
+   "tags": {
+    "part": "fruit",
+    "colours": [
+     "green"
+    ],
+    "raw": false,
+    "underground": false,
+    "pod": false,
+    "cabbage": false,
+    "onion": false,
+    "spicy": false,
+    "americas": false
+   }
+  },
+  {
+   "id": "parsnip",
+   "name": "Parsnip",
+   "aliases": [
+    "parsnips"
+   ],
+   "pop": 38,
+   "tags": {
+    "part": "root",
+    "colours": [
+     "white"
+    ],
+    "raw": false,
+    "underground": true,
+    "pod": false,
+    "cabbage": false,
+    "onion": false,
+    "spicy": false,
+    "americas": false
+   }
+  },
+  {
+   "id": "spring-onion",
+   "name": "Spring onion",
+   "aliases": [
+    "scallion",
+    "green onion",
+    "scallions"
+   ],
+   "pop": 38,
+   "tags": {
+    "part": "bulb",
+    "colours": [
+     "green",
+     "white"
+    ],
+    "raw": true,
+    "underground": false,
+    "pod": false,
+    "cabbage": false,
+    "onion": true,
+    "spicy": true,
+    "americas": false
+   }
+  },
+  {
+   "id": "ginger",
+   "name": "Ginger",
+   "aliases": [
+    "ginger root"
+   ],
+   "pop": 35,
+   "tags": {
+    "part": "root",
+    "colours": [
+     "brown"
+    ],
+    "raw": true,
+    "underground": true,
+    "pod": false,
+    "cabbage": false,
+    "onion": false,
+    "spicy": true,
+    "americas": false
+   }
+  },
+  {
+   "id": "shallot",
+   "name": "Shallot",
+   "aliases": [
+    "shallots"
+   ],
+   "pop": 32,
+   "tags": {
+    "part": "bulb",
+    "colours": [
+     "brown",
+     "purple"
+    ],
+    "raw": true,
+    "underground": true,
+    "pod": false,
+    "cabbage": false,
+    "onion": true,
+    "spicy": true,
+    "americas": false
+   }
+  },
+  {
+   "id": "bok-choy",
+   "name": "Bok choy",
+   "aliases": [
+    "pak choi",
+    "chinese cabbage"
+   ],
+   "pop": 32,
+   "tags": {
+    "part": "leaf",
+    "colours": [
+     "green",
+     "white"
+    ],
+    "raw": true,
+    "underground": false,
+    "pod": false,
+    "cabbage": true,
+    "onion": false,
+    "spicy": false,
+    "americas": false
+   }
+  },
+  {
+   "id": "arugula",
+   "name": "Arugula",
+   "aliases": [
+    "rocket"
+   ],
+   "pop": 32,
+   "tags": {
+    "part": "leaf",
+    "colours": [
+     "green"
+    ],
+    "raw": true,
+    "underground": false,
+    "pod": false,
+    "cabbage": true,
+    "onion": false,
+    "spicy": true,
+    "americas": false
+   }
+  },
+  {
+   "id": "edamame",
+   "name": "Edamame",
+   "aliases": [
+    "soybean",
+    "soybeans"
+   ],
+   "pop": 30,
+   "tags": {
+    "part": "seed",
+    "colours": [
+     "green"
+    ],
+    "raw": false,
+    "underground": false,
+    "pod": true,
+    "cabbage": false,
+    "onion": false,
+    "spicy": false,
+    "americas": false
+   }
+  },
+  {
+   "id": "chickpeas",
+   "name": "Chickpeas",
+   "aliases": [
+    "garbanzo beans",
+    "chickpea"
+   ],
+   "pop": 28,
+   "tags": {
+    "part": "seed",
+    "colours": [
+     "yellow"
+    ],
+    "raw": false,
+    "underground": false,
+    "pod": true,
+    "cabbage": false,
+    "onion": false,
+    "spicy": false,
+    "americas": false
+   }
+  },
+  {
+   "id": "snow-peas",
+   "name": "Snow peas",
+   "aliases": [
+    "mangetout",
+    "sugar snap peas",
+    "snap peas"
+   ],
+   "pop": 25,
+   "tags": {
+    "part": "seed",
+    "colours": [
+     "green"
+    ],
+    "raw": true,
+    "underground": false,
+    "pod": true,
+    "cabbage": false,
+    "onion": false,
+    "spicy": false,
+    "americas": false
+   }
+  },
+  {
+   "id": "broad-beans",
+   "name": "Broad beans",
+   "aliases": [
+    "fava beans"
+   ],
+   "pop": 25,
+   "tags": {
+    "part": "seed",
+    "colours": [
+     "green"
+    ],
+    "raw": false,
+    "underground": false,
+    "pod": true,
+    "cabbage": false,
+    "onion": false,
+    "spicy": false,
+    "americas": false
+   }
+  },
+  {
+   "id": "lentils",
+   "name": "Lentils",
+   "aliases": [
+    "lentil"
+   ],
+   "pop": 25,
+   "tags": {
+    "part": "seed",
+    "colours": [
+     "brown",
+     "green",
+     "red"
+    ],
+    "raw": false,
+    "underground": false,
+    "pod": true,
+    "cabbage": false,
+    "onion": false,
+    "spicy": false,
+    "americas": false
+   }
+  },
+  {
+   "id": "fennel",
+   "name": "Fennel",
+   "pop": 25,
+   "tags": {
+    "part": "bulb",
+    "colours": [
+     "white",
+     "green"
+    ],
+    "raw": true,
+    "underground": false,
+    "pod": false,
+    "cabbage": false,
+    "onion": false,
+    "spicy": false,
+    "americas": false
+   }
+  },
+  {
+   "id": "olive",
+   "name": "Olive",
+   "aliases": [
+    "olives"
+   ],
+   "pop": 25,
+   "tags": {
+    "part": "fruit",
+    "colours": [
+     "green",
+     "black"
+    ],
+    "raw": false,
+    "underground": false,
+    "pod": false,
+    "cabbage": false,
+    "onion": false,
+    "spicy": false,
+    "americas": false
+   }
+  },
+  {
+   "id": "kidney-beans",
+   "name": "Kidney beans",
+   "pop": 22,
+   "tags": {
+    "part": "seed",
+    "colours": [
+     "red"
+    ],
+    "raw": false,
+    "underground": false,
+    "pod": true,
+    "cabbage": false,
+    "onion": false,
+    "spicy": false,
+    "americas": true
+   }
+  },
+  {
+   "id": "watercress",
+   "name": "Watercress",
+   "aliases": [
+    "cress"
+   ],
+   "pop": 22,
+   "tags": {
+    "part": "leaf",
+    "colours": [
+     "green"
+    ],
+    "raw": true,
+    "underground": false,
+    "pod": false,
+    "cabbage": true,
+    "onion": false,
+    "spicy": true,
+    "americas": false
+   }
+  },
+  {
+   "id": "rhubarb",
+   "name": "Rhubarb",
+   "pop": 22,
+   "tags": {
+    "part": "stem",
+    "colours": [
+     "red",
+     "green"
+    ],
+    "raw": false,
+    "underground": false,
+    "pod": false,
+    "cabbage": false,
+    "onion": false,
+    "spicy": false,
+    "americas": false
+   }
+  },
+  {
+   "id": "chard",
+   "name": "Chard",
+   "aliases": [
+    "swiss chard"
+   ],
+   "pop": 20,
+   "tags": {
+    "part": "leaf",
+    "colours": [
+     "green"
+    ],
+    "raw": false,
+    "underground": false,
+    "pod": false,
+    "cabbage": false,
+    "onion": false,
+    "spicy": false,
+    "americas": false
+   }
+  },
+  {
+   "id": "cassava",
+   "name": "Cassava",
+   "aliases": [
+    "yuca",
+    "manioc"
+   ],
+   "pop": 20,
+   "tags": {
+    "part": "root",
+    "colours": [
+     "brown"
+    ],
+    "raw": false,
+    "underground": true,
+    "pod": false,
+    "cabbage": false,
+    "onion": false,
+    "spicy": false,
+    "americas": true
+   }
+  },
+  {
+   "id": "chives",
+   "name": "Chives",
+   "pop": 20,
+   "tags": {
+    "part": "leaf",
+    "colours": [
+     "green"
+    ],
+    "raw": true,
+    "underground": false,
+    "pod": false,
+    "cabbage": false,
+    "onion": true,
+    "spicy": true,
+    "americas": false
+   }
+  },
+  {
+   "id": "black-beans",
+   "name": "Black beans",
+   "pop": 18,
+   "tags": {
+    "part": "seed",
+    "colours": [
+     "black"
+    ],
+    "raw": false,
+    "underground": false,
+    "pod": true,
+    "cabbage": false,
+    "onion": false,
+    "spicy": false,
+    "americas": true
+   }
+  },
+  {
+   "id": "horseradish",
+   "name": "Horseradish",
+   "pop": 18,
+   "tags": {
+    "part": "root",
+    "colours": [
+     "white"
+    ],
+    "raw": true,
+    "underground": true,
+    "pod": false,
+    "cabbage": true,
+    "onion": false,
+    "spicy": true,
+    "americas": false
+   }
+  },
+  {
+   "id": "bean-sprouts",
+   "name": "Bean sprouts",
+   "aliases": [
+    "beansprouts"
+   ],
+   "pop": 18,
+   "tags": {
+    "part": "seed",
+    "colours": [
+     "white"
+    ],
+    "raw": true,
+    "underground": false,
+    "pod": false,
+    "cabbage": false,
+    "onion": false,
+    "spicy": false,
+    "americas": false
+   }
+  },
+  {
+   "id": "seaweed",
+   "name": "Seaweed",
+   "aliases": [
+    "nori",
+    "kelp"
+   ],
+   "pop": 18,
+   "tags": {
+    "part": "leaf",
+    "colours": [
+     "green",
+     "black"
+    ],
+    "raw": true,
+    "underground": false,
+    "pod": false,
+    "cabbage": false,
+    "onion": false,
+    "spicy": false,
+    "americas": false
+   }
+  },
+  {
+   "id": "kohlrabi",
+   "name": "Kohlrabi",
+   "pop": 15,
+   "tags": {
+    "part": "stem",
+    "colours": [
+     "green",
+     "purple"
+    ],
+    "raw": true,
+    "underground": false,
+    "pod": false,
+    "cabbage": true,
+    "onion": false,
+    "spicy": false,
+    "americas": false
+   }
+  },
+  {
+   "id": "rutabaga",
+   "name": "Rutabaga",
+   "aliases": [
+    "swede"
+   ],
+   "pop": 15,
+   "tags": {
+    "part": "root",
+    "colours": [
+     "yellow",
+     "purple"
+    ],
+    "raw": false,
+    "underground": true,
+    "pod": false,
+    "cabbage": true,
+    "onion": false,
+    "spicy": false,
+    "americas": false
+   }
+  },
+  {
+   "id": "bamboo-shoots",
+   "name": "Bamboo shoots",
+   "aliases": [
+    "bamboo shoot"
+   ],
+   "pop": 15,
+   "tags": {
+    "part": "stem",
+    "colours": [
+     "yellow"
+    ],
+    "raw": false,
+    "underground": false,
+    "pod": false,
+    "cabbage": false,
+    "onion": false,
+    "spicy": false,
+    "americas": false
+   }
+  },
+  {
+   "id": "plantain",
+   "name": "Plantain",
+   "aliases": [
+    "plantains"
+   ],
+   "pop": 15,
+   "tags": {
+    "part": "fruit",
+    "colours": [
+     "green",
+     "yellow"
+    ],
+    "raw": false,
+    "underground": false,
+    "pod": false,
+    "cabbage": false,
+    "onion": false,
+    "spicy": false,
+    "americas": false
+   }
+  },
+  {
+   "id": "gherkin",
+   "name": "Gherkin",
+   "aliases": [
+    "pickle",
+    "pickles",
+    "cornichon"
+   ],
+   "pop": 15,
+   "tags": {
+    "part": "fruit",
+    "colours": [
+     "green"
+    ],
+    "raw": false,
+    "underground": false,
+    "pod": false,
+    "cabbage": false,
+    "onion": false,
+    "spicy": false,
+    "americas": false
+   }
+  },
+  {
+   "id": "truffle",
+   "name": "Truffle",
+   "aliases": [
+    "truffles"
+   ],
+   "pop": 15,
+   "tags": {
+    "part": "fungus",
+    "colours": [
+     "black",
+     "white"
+    ],
+    "raw": true,
+    "underground": true,
+    "pod": false,
+    "cabbage": false,
+    "onion": false,
+    "spicy": false,
+    "americas": false
+   }
+  },
+  {
+   "id": "shiitake",
+   "name": "Shiitake",
+   "aliases": [
+    "shiitake mushroom"
+   ],
+   "pop": 15,
+   "tags": {
+    "part": "fungus",
+    "colours": [
+     "brown"
+    ],
+    "raw": false,
+    "underground": false,
+    "pod": false,
+    "cabbage": false,
+    "onion": false,
+    "spicy": false,
+    "americas": false
+   }
+  },
+  {
+   "id": "celeriac",
+   "name": "Celeriac",
+   "aliases": [
+    "celery root"
+   ],
+   "pop": 12,
+   "tags": {
+    "part": "root",
+    "colours": [
+     "white"
+    ],
+    "raw": false,
+    "underground": true,
+    "pod": false,
+    "cabbage": false,
+    "onion": false,
+    "spicy": false,
+    "americas": false
+   }
+  },
+  {
+   "id": "taro",
+   "name": "Taro",
+   "pop": 12,
+   "tags": {
+    "part": "root",
+    "colours": [
+     "brown",
+     "purple"
+    ],
+    "raw": false,
+    "underground": true,
+    "pod": false,
+    "cabbage": false,
+    "onion": false,
+    "spicy": false,
+    "americas": false
+   }
+  },
+  {
+   "id": "endive",
+   "name": "Endive",
+   "aliases": [
+    "chicory"
+   ],
+   "pop": 12,
+   "tags": {
+    "part": "leaf",
+    "colours": [
+     "white",
+     "green"
+    ],
+    "raw": true,
+    "underground": false,
+    "pod": false,
+    "cabbage": false,
+    "onion": false,
+    "spicy": false,
+    "americas": false
+   }
+  },
+  {
+   "id": "collard-greens",
+   "name": "Collard greens",
+   "aliases": [
+    "collards"
+   ],
+   "pop": 12,
+   "tags": {
+    "part": "leaf",
+    "colours": [
+     "green"
+    ],
+    "raw": false,
+    "underground": false,
+    "pod": false,
+    "cabbage": true,
+    "onion": false,
+    "spicy": false,
+    "americas": false
+   }
+  },
+  {
+   "id": "daikon",
+   "name": "Daikon",
+   "aliases": [
+    "mooli",
+    "white radish"
+   ],
+   "pop": 12,
+   "tags": {
+    "part": "root",
+    "colours": [
+     "white"
+    ],
+    "raw": true,
+    "underground": true,
+    "pod": false,
+    "cabbage": true,
+    "onion": false,
+    "spicy": true,
+    "americas": false
+   }
+  },
+  {
+   "id": "butter-beans",
+   "name": "Butter beans",
+   "aliases": [
+    "lima beans"
+   ],
+   "pop": 12,
+   "tags": {
+    "part": "seed",
+    "colours": [
+     "white",
+     "green"
+    ],
+    "raw": false,
+    "underground": false,
+    "pod": true,
+    "cabbage": false,
+    "onion": false,
+    "spicy": false,
+    "americas": true
+   }
+  },
+  {
+   "id": "portobello",
+   "name": "Portobello",
+   "aliases": [
+    "portobello mushroom"
+   ],
+   "pop": 12,
+   "tags": {
+    "part": "fungus",
+    "colours": [
+     "brown"
+    ],
+    "raw": false,
+    "underground": false,
+    "pod": false,
+    "cabbage": false,
+    "onion": false,
+    "spicy": false,
+    "americas": false
+   }
+  },
+  {
+   "id": "wasabi",
+   "name": "Wasabi",
+   "pop": 12,
+   "tags": {
+    "part": "root",
+    "colours": [
+     "green"
+    ],
+    "raw": true,
+    "underground": true,
+    "pod": false,
+    "cabbage": true,
+    "onion": false,
+    "spicy": true,
+    "americas": false
+   }
+  },
+  {
+   "id": "jerusalem-artichoke",
+   "name": "Jerusalem artichoke",
+   "aliases": [
+    "sunchoke"
+   ],
+   "pop": 10,
+   "tags": {
+    "part": "root",
+    "colours": [
+     "brown"
+    ],
+    "raw": false,
+    "underground": true,
+    "pod": false,
+    "cabbage": false,
+    "onion": false,
+    "spicy": false,
+    "americas": true
+   }
+  },
+  {
+   "id": "water-chestnut",
+   "name": "Water chestnut",
+   "aliases": [
+    "water chestnuts"
+   ],
+   "pop": 10,
+   "tags": {
+    "part": "root",
+    "colours": [
+     "white"
+    ],
+    "raw": true,
+    "underground": true,
+    "pod": false,
+    "cabbage": false,
+    "onion": false,
+    "spicy": false,
+    "americas": false
+   }
+  },
+  {
+   "id": "radicchio",
+   "name": "Radicchio",
+   "pop": 10,
+   "tags": {
+    "part": "leaf",
+    "colours": [
+     "red"
+    ],
+    "raw": true,
+    "underground": false,
+    "pod": false,
+    "cabbage": false,
+    "onion": false,
+    "spicy": false,
+    "americas": false
+   }
+  },
+  {
+   "id": "romanesco",
+   "name": "Romanesco",
+   "aliases": [
+    "romanesco broccoli"
+   ],
+   "pop": 10,
+   "tags": {
+    "part": "flower",
+    "colours": [
+     "green"
+    ],
+    "raw": false,
+    "underground": false,
+    "pod": false,
+    "cabbage": true,
+    "onion": false,
+    "spicy": false,
+    "americas": false
+   }
+  },
+  {
+   "id": "black-eyed-peas",
+   "name": "Black-eyed peas",
+   "aliases": [
+    "black eyed peas"
+   ],
+   "pop": 10,
+   "tags": {
+    "part": "seed",
+    "colours": [
+     "white"
+    ],
+    "raw": false,
+    "underground": false,
+    "pod": true,
+    "cabbage": false,
+    "onion": false,
+    "spicy": false,
+    "americas": false
+   }
+  },
+  {
+   "id": "pinto-beans",
+   "name": "Pinto beans",
+   "pop": 10,
+   "tags": {
+    "part": "seed",
+    "colours": [
+     "brown"
+    ],
+    "raw": false,
+    "underground": false,
+    "pod": true,
+    "cabbage": false,
+    "onion": false,
+    "spicy": false,
+    "americas": true
+   }
+  },
+  {
+   "id": "marrow",
+   "name": "Marrow",
+   "pop": 10,
+   "tags": {
+    "part": "fruit",
+    "colours": [
+     "green"
+    ],
+    "raw": false,
+    "underground": false,
+    "pod": false,
+    "cabbage": false,
+    "onion": false,
+    "spicy": false,
+    "americas": true
+   }
+  },
+  {
+   "id": "tomatillo",
+   "name": "Tomatillo",
+   "pop": 8,
+   "tags": {
+    "part": "fruit",
+    "colours": [
+     "green"
+    ],
+    "raw": true,
+    "underground": false,
+    "pod": false,
+    "cabbage": false,
+    "onion": false,
+    "spicy": false,
+    "americas": true
+   }
+  },
+  {
+   "id": "jicama",
+   "name": "Jicama",
+   "pop": 8,
+   "tags": {
+    "part": "root",
+    "colours": [
+     "brown"
+    ],
+    "raw": true,
+    "underground": true,
+    "pod": false,
+    "cabbage": false,
+    "onion": false,
+    "spicy": false,
+    "americas": true
+   }
+  },
+  {
+   "id": "lotus-root",
+   "name": "Lotus root",
+   "pop": 8,
+   "tags": {
+    "part": "stem",
+    "colours": [
+     "white"
+    ],
+    "raw": false,
+    "underground": false,
+    "pod": false,
+    "cabbage": false,
+    "onion": false,
+    "spicy": false,
+    "americas": false
+   }
+  },
+  {
+   "id": "mung-beans",
+   "name": "Mung beans",
+   "pop": 8,
+   "tags": {
+    "part": "seed",
+    "colours": [
+     "green"
+    ],
+    "raw": false,
+    "underground": false,
+    "pod": true,
+    "cabbage": false,
+    "onion": false,
+    "spicy": false,
+    "americas": false
+   }
+  },
+  {
+   "id": "navy-beans",
+   "name": "Navy beans",
+   "aliases": [
+    "haricot beans"
+   ],
+   "pop": 8,
+   "tags": {
+    "part": "seed",
+    "colours": [
+     "white"
+    ],
+    "raw": false,
+    "underground": false,
+    "pod": true,
+    "cabbage": false,
+    "onion": false,
+    "spicy": false,
+    "americas": true
+   }
+  },
+  {
+   "id": "mustard-greens",
+   "name": "Mustard greens",
+   "pop": 8,
+   "tags": {
+    "part": "leaf",
+    "colours": [
+     "green"
+    ],
+    "raw": false,
+    "underground": false,
+    "pod": false,
+    "cabbage": true,
+    "onion": false,
+    "spicy": true,
+    "americas": false
+   }
+  },
+  {
+   "id": "microgreens",
+   "name": "Microgreens",
+   "pop": 8,
+   "tags": {
+    "part": "leaf",
+    "colours": [
+     "green"
+    ],
+    "raw": true,
+    "underground": false,
+    "pod": false,
+    "cabbage": false,
+    "onion": false,
+    "spicy": false,
+    "americas": false
+   }
+  },
+  {
+   "id": "alfalfa-sprouts",
+   "name": "Alfalfa sprouts",
+   "aliases": [
+    "alfalfa"
+   ],
+   "pop": 8,
+   "tags": {
+    "part": "seed",
+    "colours": [
+     "green"
+    ],
+    "raw": true,
+    "underground": false,
+    "pod": false,
+    "cabbage": false,
+    "onion": false,
+    "spicy": false,
+    "americas": false
+   }
+  },
+  {
+   "id": "nettle",
+   "name": "Nettle",
+   "aliases": [
+    "nettles",
+    "stinging nettle"
+   ],
+   "pop": 8,
+   "tags": {
+    "part": "leaf",
+    "colours": [
+     "green"
+    ],
+    "raw": false,
+    "underground": false,
+    "pod": false,
+    "cabbage": false,
+    "onion": false,
+    "spicy": false,
+    "americas": false
+   }
+  },
+  {
+   "id": "acorn-squash",
+   "name": "Acorn squash",
+   "pop": 8,
+   "tags": {
+    "part": "fruit",
+    "colours": [
+     "green"
+    ],
+    "raw": false,
+    "underground": false,
+    "pod": false,
+    "cabbage": false,
+    "onion": false,
+    "spicy": false,
+    "americas": true
+   }
+  },
+  {
+   "id": "spaghetti-squash",
+   "name": "Spaghetti squash",
+   "pop": 8,
+   "tags": {
+    "part": "fruit",
+    "colours": [
+     "yellow"
+    ],
+    "raw": false,
+    "underground": false,
+    "pod": false,
+    "cabbage": false,
+    "onion": false,
+    "spicy": false,
+    "americas": true
+   }
+  },
+  {
+   "id": "bitter-melon",
+   "name": "Bitter melon",
+   "aliases": [
+    "bitter gourd",
+    "karela"
+   ],
+   "pop": 6,
+   "tags": {
+    "part": "fruit",
+    "colours": [
+     "green"
+    ],
+    "raw": false,
+    "underground": false,
+    "pod": false,
+    "cabbage": false,
+    "onion": false,
+    "spicy": false,
+    "americas": false
+   }
+  },
+  {
+   "id": "courgette-flower",
+   "name": "Courgette flower",
+   "aliases": [
+    "zucchini flower",
+    "squash blossom"
+   ],
+   "pop": 5,
+   "tags": {
+    "part": "flower",
+    "colours": [
+     "yellow"
+    ],
+    "raw": false,
+    "underground": false,
+    "pod": false,
+    "cabbage": false,
+    "onion": false,
+    "spicy": false,
+    "americas": true
+   }
+  },
+  {
+   "id": "salsify",
+   "name": "Salsify",
+   "pop": 5,
+   "tags": {
+    "part": "root",
+    "colours": [
+     "white"
+    ],
+    "raw": false,
+    "underground": true,
+    "pod": false,
+    "cabbage": false,
+    "onion": false,
+    "spicy": false,
+    "americas": false
+   }
+  },
+  {
+   "id": "samphire",
+   "name": "Samphire",
+   "aliases": [
+    "sea asparagus"
+   ],
+   "pop": 5,
+   "tags": {
+    "part": "stem",
+    "colours": [
+     "green"
+    ],
+    "raw": true,
+    "underground": false,
+    "pod": false,
+    "cabbage": false,
+    "onion": false,
+    "spicy": false,
+    "americas": false
+   }
+  },
+  {
+   "id": "dandelion-greens",
+   "name": "Dandelion greens",
+   "pop": 5,
+   "tags": {
+    "part": "leaf",
+    "colours": [
+     "green"
+    ],
+    "raw": true,
+    "underground": false,
+    "pod": false,
+    "cabbage": false,
+    "onion": false,
+    "spicy": false,
+    "americas": false
+   }
+  }
+ ]
+}

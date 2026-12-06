@@ -1,55 +1,25 @@
 import { describe, expect, it } from 'vitest'
-import { PUZZLES } from '../content'
+import { DAYS, PUZZLES } from '../content'
 import { migrateResults } from './results'
 
 describe('saved results', () => {
-  it('belong to permanent puzzle ids, not dates', () => {
+  it('are kept per day, and rounds have permanent ids', () => {
     const ids = PUZZLES.map((p) => p.id)
     expect(new Set(ids).size).toBe(ids.length)
     for (const id of ids) expect(id).toMatch(/^[a-z0-9]+(-[a-z0-9]+)*$/)
-    for (const id of ids) expect(id).not.toMatch(/^pan-\d{4}/)
+    expect(new Set(DAYS.map((d) => d.id)).size).toBe(DAYS.length)
   })
 
-  it('moves scores saved under old date keys to the puzzle that had that date', () => {
+  it('re-ranks results saved under older tiers by the current ones, dropping broken ones', () => {
     const { results, changed } = migrateResults({
-      'pan-2026-11-29': { gold: 2500, tier: 'golden' }, // the solo-hits song pan, before puzzles moved
-      'pan-2026-11-28': { gold: 900, tier: 'copper' }, // the video game pan
-      'pan-2026-11-22': { gold: 700, tier: 'copper' }, // a pan that has since been removed
-      'dogs-big-mainland-europe': { gold: 1700, tier: 'silver' }, // already a permanent id
+      '2026-12-06': { gold: 2500, tier: 'golden' }, // perfect: Diamond
+      '2026-12-07': { gold: 2300, tier: 'golden' }, // now Platinum
+      '2026-12-08': { gold: 1500, tier: 'silver' }, // still Silver
+      '2026-12-09': { tier: 'silver' } as never,
     })
     expect(changed).toBe(true)
-    expect(results).toEqual({
-      'songs-solo-hits': { gold: 2500, tier: 'diamond' },
-      'video-games-easy': { gold: 900, tier: 'bronze' },
-      'dogs-big-mainland-europe': { gold: 1700, tier: 'silver' },
-    })
+    expect(Object.fromEntries(Object.entries(results).map(([id, r]) => [id, r.tier]))).toEqual({ '2026-12-06': 'diamond', '2026-12-07': 'platinum', '2026-12-08': 'silver' })
     expect(migrateResults(results).changed).toBe(false)
-  })
-
-  it('keeps the best score when two old keys meet the same puzzle', () => {
-    const { results } = migrateResults({ 'pan-2026-11-28': { gold: 400, tier: 'fool' }, 'pan-2026-11-30': { gold: 1800, tier: 'silver' } })
-    expect(results['video-games-easy']).toEqual({ gold: 1800, tier: 'golden' })
-  })
-
-  it('re-ranks results saved under older tiers by the current ones', () => {
-    const { results, changed } = migrateResults({
-      'songs-solo-hits': { gold: 2500, tier: 'golden' }, // a perfect pan, from before Diamond
-      'video-games-easy': { gold: 2300, tier: 'golden' }, // now Platinum
-      'sport-medium': { gold: 900, tier: 'copper' }, // now Bronze
-      'cheese-medium': { gold: 1500, tier: 'silver' }, // still Silver
-    })
-    expect(changed).toBe(true)
-    expect(Object.fromEntries(Object.entries(results).map(([id, r]) => [id, r.tier]))).toEqual({ 'songs-solo-hits': 'diamond', 'video-games-easy': 'platinum', 'sport-medium': 'bronze', 'cheese-medium': 'silver' })
-    expect(migrateResults(results).changed).toBe(false)
-  })
-
-  it('every old date key points at a real puzzle', async () => {
-    // Taken off the schedule (2026-12-01) to be rebuilt with fair coin-flip filters; they return
-    // under the same ids, so their saved scores are kept for them.
-    const BEING_REBUILT = ['video-games-easy', 'songs-solo-hits']
-    const ids = new Set([...PUZZLES.map((p) => p.id), ...BEING_REBUILT])
-    const { results } = migrateResults(Object.fromEntries(Array.from({ length: 12 }, (_, i) => [`pan-2026-${i < 11 ? `11-${20 + i}` : '12-01'}`, { gold: 100 + i, tier: 'fool' as const }])))
-    for (const id of Object.keys(results)) expect(ids.has(id), id).toBe(true)
   })
 })
 

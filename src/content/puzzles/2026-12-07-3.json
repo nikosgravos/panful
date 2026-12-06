@@ -1,0 +1,50 @@
+{
+  "id": "boardgame-ancient-asia",
+  "area": "games",
+  "prompt": "Name a board game",
+  "poolId": "boardgame",
+  "difficulty": "medium",
+  "vein": "Ancient dice races from Asia",
+  "filters": [
+    {
+      "rule": "No cards",
+      "test": {
+        "tag": "cards",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Played on a board",
+      "test": {
+        "tag": "board",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "Over 500 years old",
+      "test": {
+        "tag": "ancient",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "Invented in Asia",
+      "test": {
+        "tag": "from",
+        "op": "==",
+        "value": "asia"
+      }
+    },
+    {
+      "rule": "You roll dice",
+      "test": {
+        "tag": "dice",
+        "op": "==",
+        "value": true
+      }
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 import { evaluateTagTest } from './filters'
 import type { Answer, Puzzle } from './types'
 
-/** Every puzzle has five filters. The Claim Jumper comes after them and is not a filter. */
+/** Every puzzle has five sieves. */
 export const FILTER_COUNT = 5
 
 /**
@@ -12,12 +12,10 @@ export interface PuzzleContext {
   puzzle: Puzzle
   pool: readonly Answer[]
   byId: ReadonlyMap<string, Answer>
-  /** `survivors[k]` = ids still in after the first k filters (`survivors[0]` is the whole pool). */
+  /** `survivors[k]` = ids through the first k sieves (`survivors[0]` is the whole pool). */
   survivors: readonly (readonly string[])[]
-  /** The answer the Claim Jumper takes: the most-picked one that fits all five filters. */
-  claimTarget: string | null
-  /** Answers that fit all five filters and are not the Claim Jumper's target. */
-  finalists: readonly string[]
+  /** The gold vein: every answer that passes all five sieves. */
+  vein: readonly string[]
   /** Share of players who pick each answer (sums to 1). Missing ids are 0. */
   shares: ReadonlyMap<string, number>
 }
@@ -66,12 +64,10 @@ export function createPuzzleContext(puzzle: Puzzle, pool: readonly Answer[]): Pu
   puzzle.filters.forEach((filter, k) => {
     survivors.push(survivors[k].filter((id) => evaluateTagTest(byId.get(id)!, filter.test)))
   })
-  const last = survivors[survivors.length - 1]
-  const claimTarget = mostPicked((id) => shares.get(id) ?? 0, last)
-  return { puzzle, pool, byId, survivors, claimTarget, finalists: last.filter((id) => id !== claimTarget), shares }
+  return { puzzle, pool, byId, survivors, vein: survivors[survivors.length - 1], shares }
 }
 
-/** Does the answer pass filter `k`? */
+/** Does the answer pass sieve `k`? */
 export function fitsFilter(ctx: PuzzleContext, answerId: string, k: number): boolean {
   const answer = ctx.byId.get(answerId)
   const filter = ctx.puzzle.filters[k]
@@ -84,51 +80,34 @@ export function firstMiss(ctx: PuzzleContext, answerId: string, count: number): 
   return -1
 }
 
-/** Does the answer pass every one of the first `count` filters? */
+/** Does the answer pass every one of the first `count` sieves? */
 export function fitsFirst(ctx: PuzzleContext, answerId: string, count: number): boolean {
   return ctx.byId.has(answerId) && firstMiss(ctx, answerId, count) === -1
+}
+
+/** How many sieves the answer washes through before one catches it (5 = the vein). */
+export function sievesPassed(ctx: PuzzleContext, answerId: string): number {
+  if (!ctx.byId.has(answerId)) return 0
+  const miss = firstMiss(ctx, answerId, ctx.puzzle.filters.length)
+  return miss === -1 ? ctx.puzzle.filters.length : miss
 }
 
 const OPS = ['==', '!=', '<', '<=', '>', '>=', 'includes', 'excludes']
 
 /**
- * The order a filter's two sides are shown in before its reveal: `['pass', 'fail']` or
- * `['fail', 'pass']`, mixed per puzzle and filter so the first side isn't always the one that
- * stays in. Stable: the same puzzle always shows the same order.
- */
-export function sideOrder(puzzle: Pick<Puzzle, 'id'>, k: number): readonly ['pass', 'fail'] | readonly ['fail', 'pass'] {
-  // FNV-1a, then a full avalanche (murmur3's finaliser): without it the lowest bit just
-  // alternates with k, and players would learn the pattern.
-  let h = 2166136261
-  for (const ch of `${puzzle.id}:${k}`) h = Math.imul(h ^ ch.charCodeAt(0), 16777619)
-  h ^= h >>> 16
-  h = Math.imul(h, 0x85ebca6b)
-  h ^= h >>> 13
-  h = Math.imul(h, 0xc2b2ae35)
-  h ^= h >>> 16
-  return h >>> 31 === 0 ? (['pass', 'fail'] as const) : (['fail', 'pass'] as const)
-}
-
-/**
- * Checks a puzzle against the rules: five filters, each a tag test with a known op, a label,
- * two sides (the half that stays in and the other), slip text and a receipt; picks reference
- * pool answers. Returns a list of problems; empty means valid.
+ * Checks a puzzle against the rules: five sieves, each a tag test with a known op and a rule to
+ * show; picks reference pool answers. Returns a list of problems; empty means valid.
  */
 export function validatePuzzle(puzzle: Puzzle, pool: readonly Answer[]): string[] {
   const problems: string[] = []
   const ids = new Set(pool.map((a) => a.id))
   if (ids.size !== pool.length) problems.push('pool has duplicate ids')
-  if (puzzle.filters.length !== FILTER_COUNT) problems.push(`expected ${FILTER_COUNT} filters, got ${puzzle.filters.length}`)
-  if (puzzle.difficulty !== undefined && !['easy', 'medium', 'hard', 'expert'].includes(puzzle.difficulty)) problems.push(`unknown difficulty "${puzzle.difficulty}"`)
+  if (puzzle.filters.length !== FILTER_COUNT) problems.push(`expected ${FILTER_COUNT} sieves, got ${puzzle.filters.length}`)
+  if (puzzle.difficulty !== undefined && !['easy', 'medium', 'hard'].includes(puzzle.difficulty)) problems.push(`unknown difficulty "${puzzle.difficulty}"`)
   puzzle.filters.forEach((f, k) => {
-    for (const field of ['label', 'text', 'receipt'] as const) {
-      if (typeof f[field] !== 'string' || !f[field].trim()) problems.push(`filter ${k + 1}: missing ${field}`)
-    }
-    for (const side of ['pass', 'fail'] as const) {
-      if (typeof f.sides?.[side] !== 'string' || !f.sides[side].trim()) problems.push(`filter ${k + 1}: missing sides.${side}`)
-    }
-    if (!f.test || typeof f.test.tag !== 'string') problems.push(`filter ${k + 1}: the test needs a tag`)
-    else if (!OPS.includes(f.test.op)) problems.push(`filter ${k + 1}: unknown op "${f.test.op}"`)
+    if (typeof f.rule !== 'string' || !f.rule.trim()) problems.push(`sieve ${k + 1}: missing rule`)
+    if (!f.test || typeof f.test.tag !== 'string') problems.push(`sieve ${k + 1}: the test needs a tag`)
+    else if (!OPS.includes(f.test.op)) problems.push(`sieve ${k + 1}: unknown op "${f.test.op}"`)
   })
   if (puzzle.picks) {
     for (const [id, share] of Object.entries(puzzle.picks)) {

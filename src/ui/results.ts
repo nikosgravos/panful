@@ -1,60 +1,35 @@
 import { tierForGold, type Tier } from '../engine'
 
-// Finished pans, kept in this browser so the archive can show how each one went. Keyed by each
-// puzzle's permanent id (in its file), never by its date, so moving a puzzle keeps its score.
+// Finished days, kept in this browser so the archive can show how each went. Keyed by the day (its
+// date). Scores from the old one-puzzle-a-day format lived under other keys and are cleared.
 
 export interface SavedResult {
   gold: number
   tier: Tier
 }
 
-const KEY = 'panful:results'
+const KEY = 'panful:scores'
+const OLD_KEYS = ['panful:results', 'sieve:results', 'sieve:days']
 
-/**
- * Results used to be keyed by date ("pan-2026-11-29"), so moving puzzles moved scores between
- * them. Each old date key goes to the puzzle that had that date when it was last used. Keys for
- * puzzles that have since been removed are dropped.
- */
-const LEGACY: Record<string, string> = {
-  'pan-2026-11-28': 'video-games-easy',
-  'pan-2026-11-29': 'songs-solo-hits',
-  'pan-2026-11-30': 'video-games-easy',
-}
-
-/**
- * Brings saved results up to date: moves those saved under old date keys to permanent ids (keeping
- * the best for each), and re-ranks every one by the current tiers. A tier depends only on the gold,
- * so a 2,500 saved as a Golden Pan before Diamond existed becomes a Diamond Pan, a 2,300 a Platinum
- * Pan, and so on.
- */
+/** Re-ranks saved results by the current tiers (a tier depends only on the gold) and drops broken entries. */
 export function migrateResults(all: Record<string, SavedResult>): { results: Record<string, SavedResult>; changed: boolean } {
   const results: Record<string, SavedResult> = {}
   let changed = false
-  for (const [key, saved] of Object.entries(all)) {
-    const id = key.startsWith('pan-') ? LEGACY[key] : key
-    if (id !== key) changed = true
-    if (!id || typeof saved?.gold !== 'number') continue
+  for (const [id, saved] of Object.entries(all)) {
+    if (typeof saved?.gold !== 'number') {
+      changed = true
+      continue
+    }
     const tier = tierForGold(saved.gold)
     if (tier !== saved.tier) changed = true
-    const result = { gold: saved.gold, tier }
-    if (!results[id] || results[id].gold < result.gold) results[id] = result
+    results[id] = { gold: saved.gold, tier }
   }
   return { results, changed }
 }
 
-/** Scores saved before the game became Panful (under sieve:…) were reset; clear the leftovers. */
-function dropOldKeys(): void {
-  try {
-    localStorage.removeItem('sieve:results')
-    localStorage.removeItem('sieve:days')
-  } catch {
-    // Storage unavailable: nothing to clear.
-  }
-}
-
 export function loadResults(): Record<string, SavedResult> {
-  dropOldKeys()
   try {
+    for (const k of OLD_KEYS) localStorage.removeItem(k)
     const { results, changed } = migrateResults(JSON.parse(localStorage.getItem(KEY) ?? '{}') as Record<string, SavedResult>)
     if (changed) localStorage.setItem(KEY, JSON.stringify(results))
     return results
@@ -63,11 +38,11 @@ export function loadResults(): Record<string, SavedResult> {
   }
 }
 
-/** Keeps the best result for each puzzle (by its permanent id). */
-export function saveResult(puzzleId: string, result: SavedResult): void {
+/** Keeps the best result for each day. */
+export function saveResult(dayId: string, result: SavedResult): void {
   try {
     const all = loadResults()
-    if (!all[puzzleId] || all[puzzleId].gold < result.gold) all[puzzleId] = result
+    if (!all[dayId] || all[dayId].gold < result.gold) all[dayId] = result
     localStorage.setItem(KEY, JSON.stringify(all))
   } catch {
     // Private mode or storage full: results just aren't remembered.

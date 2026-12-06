@@ -1,11 +1,13 @@
 // Typed client for the admin API (scripts/admin/api.mjs), served by `npm run admin`.
-import type { Difficulty, Filter, TagValue } from '../engine'
+import type { Area, Difficulty, Filter, TagValue } from '../engine'
 
-export const LEVELS: Difficulty[] = ['easy', 'medium', 'hard', 'expert']
+export const LEVELS: Difficulty[] = ['easy', 'medium', 'hard']
+export const AREA_IDS: Area[] = ['screen', 'music', 'games', 'food', 'nature', 'world', 'culture']
 
 /** A puzzle being written: a puzzle file, possibly incomplete, with an id once scheduled. */
 export interface Draft {
   id?: string
+  area?: Area
   prompt: string
   poolId: string
   difficulty: Difficulty
@@ -16,11 +18,14 @@ export interface Draft {
 }
 
 export interface Scheduled {
+  /** "YYYY-MM-DD-N": round N of that day. */
+  key: string
   date: string
+  round: number
   number: number
   status: 'past' | 'live' | 'queued'
   puzzle: Draft & { id: string }
-  summary: { strike: number; verdict: string; trap: string | null; goldCount: number; fresh: number; freshOk: boolean } | null
+  summary: { vein: number; verdict: string; favourite: string | null; veinCount: number; fresh: number; freshOk: boolean } | null
   warnings: string[]
 }
 
@@ -76,7 +81,7 @@ export interface Named {
 }
 
 export interface Freshness {
-  filters: { k: number; label: string; kind: string; test: string; verdict: 'fresh' | 'STALE' | 'REPEAT'; where: string[] }[]
+  filters: { k: number; rule: string; kind: string; test: string; verdict: 'fresh' | 'STALE' | 'REPEAT'; where: string[] }[]
   notes: string[]
   fresh: number
   timePlace: number
@@ -85,15 +90,12 @@ export interface Freshness {
 }
 
 export interface Step {
-  label: string
-  sides: { pass: string; fail: string }
+  rule: string
   before: number
   after: number
-  cut: number
-  /** Of the panners still in, the share on the side that stays in. */
+  /** Of the first answers that reach this sieve, the share it lets through. */
   keep: number
-  balanced: boolean
-  wording: string[]
+  inBand: boolean
   stillIn: number
   missing: number
   kept: Named[]
@@ -105,14 +107,16 @@ export interface Preview {
   poolSize?: number
   mostPicked?: Named[]
   steps?: Step[]
-  balance?: { bigger: number; mixed: boolean; allInBand: boolean; wordingOk: boolean; ok: boolean }
-  trap?: { name: string; shareOfLeft: number } | null
-  gold?: { count: number; share: number; names: string[] }
+  shape?: { allInBand: boolean; broadFirst: boolean; shortRules: boolean; ok: boolean }
+  repeats?: string[]
+  favourite?: Named | null
+  vein?: { count: number; share: number; names: string[] }
   difficulty?: {
     level: Difficulty
-    strike: { value: number; min: number; max: number; verdict: string }
+    vein: { value: number; min: number; max: number; verdict: string }
     firstKeeps: { value: number; min: number; verdict: string }
-    atClaim: { value: number; max: number; verdict: string }
+    notable: { value: number; min: number; verdict: string }
+    famous: { value: number; names: string[]; max: number; verdict: string }
   }
   onTarget?: boolean
   verify?: { name: string; why: string }[]
@@ -137,15 +141,16 @@ export const api = {
   state: () => call<State>('GET', '/api/state'),
   pools: () => call<PoolInfo[]>('GET', '/api/pools'),
   find: (poolId: string, q: string) => call<Found[]>('GET', `/api/pool/${poolId}/find?q=${encodeURIComponent(q)}`),
+  /** `date`: a day or a round's key; the preview's freshness compares with what comes before it. */
   preview: (draft: Draft, date?: string) => call<Preview>('POST', '/api/preview', { draft, date }),
   move: (from: string, to: string) => call<{ swapped: boolean }>('POST', '/api/move', { from, to }),
-  scheduleFile: (file: string, date: string) => call<{ date: string; id: string }>('POST', '/api/schedule', { file, date }),
-  unschedule: (date: string) => call<{ file: string }>('POST', '/api/unschedule', { date }),
-  updatePuzzle: (date: string, draft: Draft) => call('POST', '/api/puzzle', { date, draft }),
+  scheduleFile: (file: string, date: string) => call<{ key: string; date: string; id: string }>('POST', '/api/schedule', { file, date }),
+  unschedule: (key: string) => call<{ file: string }>('POST', '/api/unschedule', { key }),
+  updatePuzzle: (key: string, draft: Draft) => call('POST', '/api/puzzle', { key, draft }),
   saveDraft: (draft: Draft, file?: string) => call<{ file: string }>('POST', '/api/draft', { draft, file }),
   deleteDraft: (file: string) => call('POST', '/api/draft/delete', { file }),
-  /** A new draft (optionally meant for `forDate`), or a revision of a draft ({ file }) or scheduled pan ({ date }). */
-  claude: (request: string, opts: { target?: { file: string } | { date: string }; forDate?: string } = {}) => call<{ id: string }>('POST', '/api/claude', { request, ...opts }),
+  /** A new draft (optionally meant for `forDate`), or a revision of a draft ({ file }) or scheduled round ({ key }). */
+  claude: (request: string, opts: { target?: { file: string } | { key: string }; forDate?: string } = {}) => call<{ id: string }>('POST', '/api/claude', { request, ...opts }),
   git: () => call<{ changes: string[] }>('GET', '/api/git'),
   publish: (message: string) => call<{ id: string }>('POST', '/api/publish', { message }),
 }

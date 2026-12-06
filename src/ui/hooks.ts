@@ -1,6 +1,6 @@
-import { useDeferredValue, useMemo, useState, useSyncExternalStore } from 'react'
-import { todaysPuzzle } from '../content'
-import type { Puzzle, PuzzleContext } from '../engine'
+import { useDeferredValue, useMemo, useSyncExternalStore } from 'react'
+import { todaysDay } from '../content'
+import type { Day, GameState, PuzzleContext } from '../engine'
 import { readTyped } from './typed'
 
 // Small external-store hooks, so components never read the clock or window during render.
@@ -62,19 +62,8 @@ export function useNow(): number {
 }
 
 /** Today's puzzle. Re-renders only when the day turns, not every second. */
-export function useToday(): Puzzle {
-  return useSyncExternalStore(subscribeClock, () => todaysPuzzle(now), () => todaysPuzzle(now))
-}
-
-/**
- * A stopwatch started when the component mounts (each answer step remounts its controls), for
- * the pay clock: `elapsed` for display, updated once a second, and `read()` for the exact time
- * when the player submits.
- */
-export function useStopwatch(): { elapsed: number; read: () => number } {
-  const [start] = useState(() => Date.now())
-  const current = useNow()
-  return { elapsed: Math.max(0, current - start), read: () => Date.now() - start }
+export function useToday(): Day {
+  return useSyncExternalStore(subscribeClock, () => todaysDay(now), () => todaysDay(now))
 }
 
 /**
@@ -82,12 +71,12 @@ export function useStopwatch(): { elapsed: number; read: () => number } {
  * the player sees the correction before submitting; `null` while it reads as typed or matches
  * nothing. Matched in the background (deferred), so typing never waits on a big list.
  */
-export function useAutocorrect(ctx: PuzzleContext, value: string, fits = 0, hintFilter = fits): string | null {
+export function useAutocorrect(ctx: PuzzleContext, value: string, game?: Pick<GameState, 'pans'>): string | null {
   const typed = useDeferredValue(value)
   return useMemo(() => {
-    const t = readTyped(ctx, typed, fits, hintFilter)
+    const t = readTyped(ctx, typed, game)
     return t.kind === 'match' && t.corrected ? t.answer.name : null
-  }, [ctx, typed, fits, hintFilter])
+  }, [ctx, typed, game])
 }
 
 /** Mouse or trackpad: safe to autofocus inputs without popping up a touch keyboard. */

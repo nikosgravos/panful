@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import type { GameEvent } from '../engine'
+import type { Pan } from '../engine'
 import { aroundFor, cuesFor, moodFor, type Moment, type Screen } from './cues'
 import { campfire, crickets, midiHz, pluck, rain, river, seamless } from './dsp'
 import { BASS, GUITAR, Player, TUNES, readBar, type Mood } from './music'
@@ -7,53 +7,47 @@ import { mulberry } from './rand'
 import { DEFAULT_SOUND, loudness, readSettings } from './settings'
 import { gust } from './weather'
 
-const at = (screen: Screen, log: GameEvent[] = [], more: Partial<Moment['game']> = {}): Moment => ({ screen, game: { puzzleId: 'p', log, status: 'panning', end: null, ...more } })
-const reveal = (filterIndex: number, survived: boolean, pace = 1): GameEvent => ({ type: 'reveal', filterIndex, answerId: 'a', survived, pace, gold: survived ? 100 : 0 })
+const at = (screen: Screen, pans: Pan[] = [], more: Partial<Moment['game']> = {}): Moment => ({ screen, game: { puzzleId: 'p', pans, status: 'panning', end: null, ...more } })
+const pan = (passed: number, answerId = `a${passed}`): Pan => ({ answerId, passed })
 const names = (a: Moment, b: Moment, tier: Parameters<typeof cuesFor>[2] = null) => cuesFor(a, b, tier).map((c) => c.cue)
 
 describe('cues', () => {
-  it('drops the answer in, shakes, then tells pass from miss', () => {
-    expect(cuesFor(at('pan'), at('shake', [reveal(0, true, 0.5)]), null)).toEqual([{ cue: 'drop' }, { cue: 'shake' }, { cue: 'pass', n: 1, pay: 0.5 }])
-    expect(names(at('shake', [reveal(0, true)]), at('shake', [reveal(0, true), reveal(1, false)]))).toEqual(['shake', 'miss'])
-    const swap: GameEvent = { type: 'repan', from: 'a', to: 'b', afterReveal: 1, gold: 0 }
-    expect(names(at('shake', [reveal(0, true)]), at('shake', [reveal(0, true), swap, reveal(1, true)]))).toEqual(['drop', 'shake', 'pass'])
+  it('drops each answer in, shakes, and washes it down the sieves', () => {
+    expect(cuesFor(at('play'), at('play', [pan(2)]), null)).toEqual([{ cue: 'drop' }, { cue: 'shake' }, { cue: 'wash', passed: 2, caught: true }])
+    expect(cuesFor(at('play', [pan(2)]), at('play', [pan(2), pan(0)]), null).at(-1)).toEqual({ cue: 'wash', passed: 0, caught: true })
   })
 
-  it('tells a rescue from a bust from leaving', () => {
-    const miss = [reveal(0, false)]
-    const salvage = (to: string | null, ok: boolean): GameEvent => ({ type: 'salvage', filterIndex: 0, from: 'a', to, ok, pace: 1, gold: 0 })
-    expect(names(at('shake', miss), at('shake', [...miss, salvage('b', true)]))).toEqual(['rescue'])
-    expect(names(at('shake', miss), at('shake', [...miss, salvage('b', false)]))).toEqual(['bust'])
-    expect(names(at('shake', miss), at('shake', [...miss, salvage(null, false)]))).toEqual(['leave'])
+  it('strikes the vein, and ends dry', () => {
+    expect(cuesFor(at('play', [pan(1)]), at('play', [pan(1), pan(5)], { status: 'done', end: 'struck' }), null).slice(2)).toEqual([{ cue: 'wash', passed: 5, caught: false }, { cue: 'strike' }])
+    const five = [1, 2, 3, 2, 4].map((n, i) => pan(n, `x${i}`))
+    expect(cuesFor(at('play', five), at('play', [...five, pan(3)], { status: 'done', end: 'dry' }), null).at(-1)).toEqual({ cue: 'dry', after: 3 })
   })
 
-  it('covers the Claim Jumper and the result', () => {
-    expect(names(at('shake'), at('claim'))).toEqual(['jumper'])
-    const claim = (jumped: boolean): GameEvent => ({ type: 'claim', from: 'a', answerId: 'a', target: 'b', jumped, gold: 0 })
-    expect(names(at('claim'), at('claim', [claim(true)]))).toEqual(['jumped'])
-    expect(names(at('claim'), at('claim', [claim(false)]))).toEqual(['dodged'])
-    expect(names(at('claim'), at('claim', [{ type: 'walk', answerId: 'a', target: 'b', gold: 0 }]))).toEqual(['walk'])
-    expect(cuesFor(at('claim'), at('result'), 'diamond')).toEqual([{ cue: 'tier', tier: 'diamond' }])
+  it('moves between screens', () => {
+    expect(names(at('title'), at('play'))).toEqual(['start'])
+    expect(names(at('title'), at('archive'))).toEqual(['page'])
+    expect(cuesFor(at('play'), at('result'), 'diamond')).toEqual([{ cue: 'tier', tier: 'diamond' }])
   })
 
   it('says nothing when nothing happened, or when another pan is opened', () => {
-    expect(names(at('shake', [reveal(0, true)]), at('shake', [reveal(0, true)]))).toEqual([])
-    expect(names(at('result', [reveal(0, true)]), at('title', [], { puzzleId: 'q' }))).toEqual(['camp'])
+    expect(names(at('play', [pan(1)]), at('play', [pan(1)]))).toEqual([])
+    expect(names(at('result', [pan(1)]), at('title', [], { puzzleId: 'q' }))).toEqual(['camp'])
   })
 
   it('sets the mood and the weather', () => {
     expect(moodFor(at('title'), null)).toBe('camp')
-    expect(moodFor(at('claim'), null)).toBe('jumper')
-    expect(moodFor(at('claim', [], { status: 'done', end: 'held' }), 'golden')).toBe('gold')
+    expect(moodFor(at('play'), null)).toBe('work')
+    expect(moodFor(at('play', [1, 2, 3, 4, 0].map((n, i) => pan(n, `x${i}`))), null)).toBe('tense')
+    expect(moodFor(at('play', [pan(5)], { status: 'done', end: 'struck' }), null)).toBe('gold')
     expect(moodFor(at('result'), 'fool')).toBe('dusk')
     expect(aroundFor(at('result'), 'fool')).toEqual({ place: 'river', rain: true, tense: false })
-    expect(aroundFor(at('claim'), null).tense).toBe(true)
+    expect(aroundFor(at('play', [1, 2, 3, 4, 0].map((n, i) => pan(n, `x${i}`))), null).tense).toBe(true)
     expect(aroundFor(at('archive'), null).place).toBe('mine')
   })
 })
 
 describe('music', () => {
-  const MOODS: Mood[] = ['camp', 'work', 'jumper', 'gold', 'dusk']
+  const MOODS: Mood[] = ['camp', 'work', 'tense', 'gold', 'dusk']
   const pc = (m: number) => ((m % 12) + 12) % 12
 
   it('writes whole bars', () => {

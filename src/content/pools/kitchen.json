@@ -1,0 +1,1847 @@
+{
+ "id": "kitchen",
+ "title": "Kitchen things",
+ "rules": "A tool, utensil, appliance, container or piece of cookware found in a home kitchen, by its everyday name. Food and furniture don't count. electric = needs electricity (plugged in or battery). blade = has a blade or a sharp cutting edge. metal = usually made mostly of metal. baking = mainly used for baking. heats = heats or cooks food itself. hand = you hold it in one hand to use it. drawer = usually kept in a drawer. kind = utensil (held to cut, stir, serve or eat), cookware (pots, pans, trays), appliance (machines), container (holds food or drink), other. invented = modern (invented after 1850, like the toaster, microwave, can opener, Tupperware and Moka pot) or old (in kitchens before 1850, like knives, pots, graters and corkscrews); blank where its history is unclear.",
+ "source": "Hand-made list: scripts/pools/lists/kitchen.txt (npm run pool:list kitchen)",
+ "built": "2026-12-05",
+ "answers": [
+  {
+   "id": "knife",
+   "name": "Knife",
+   "aliases": [
+    "knives",
+    "kitchen knife",
+    "chef's knife"
+   ],
+   "pop": 100,
+   "tags": {
+    "electric": false,
+    "blade": true,
+    "metal": true,
+    "baking": false,
+    "heats": false,
+    "hand": true,
+    "drawer": true,
+    "kind": "utensil",
+    "invented": "old"
+   }
+  },
+  {
+   "id": "fork",
+   "name": "Fork",
+   "aliases": [
+    "forks"
+   ],
+   "pop": 95,
+   "tags": {
+    "electric": false,
+    "blade": false,
+    "metal": true,
+    "baking": false,
+    "heats": false,
+    "hand": true,
+    "drawer": true,
+    "kind": "utensil",
+    "invented": "old"
+   }
+  },
+  {
+   "id": "spoon",
+   "name": "Spoon",
+   "aliases": [
+    "spoons",
+    "teaspoon",
+    "tablespoon"
+   ],
+   "pop": 95,
+   "tags": {
+    "electric": false,
+    "blade": false,
+    "metal": true,
+    "baking": false,
+    "heats": false,
+    "hand": true,
+    "drawer": true,
+    "kind": "utensil",
+    "invented": "old"
+   }
+  },
+  {
+   "id": "fridge",
+   "name": "Fridge",
+   "aliases": [
+    "refrigerator",
+    "frig"
+   ],
+   "pop": 92,
+   "tags": {
+    "electric": true,
+    "blade": false,
+    "metal": true,
+    "baking": false,
+    "heats": false,
+    "hand": false,
+    "drawer": false,
+    "kind": "appliance",
+    "invented": "modern"
+   }
+  },
+  {
+   "id": "oven",
+   "name": "Oven",
+   "aliases": [
+    "ovens"
+   ],
+   "pop": 90,
+   "tags": {
+    "electric": true,
+    "blade": false,
+    "metal": true,
+    "baking": true,
+    "heats": true,
+    "hand": false,
+    "drawer": false,
+    "kind": "appliance",
+    "invented": "old"
+   }
+  },
+  {
+   "id": "microwave",
+   "name": "Microwave",
+   "aliases": [
+    "microwave oven"
+   ],
+   "pop": 88,
+   "tags": {
+    "electric": true,
+    "blade": false,
+    "metal": true,
+    "baking": false,
+    "heats": true,
+    "hand": false,
+    "drawer": false,
+    "kind": "appliance",
+    "invented": "modern"
+   }
+  },
+  {
+   "id": "pan",
+   "name": "Pan",
+   "aliases": [
+    "frying pan",
+    "skillet",
+    "frypan"
+   ],
+   "pop": 85,
+   "tags": {
+    "electric": false,
+    "blade": false,
+    "metal": true,
+    "baking": false,
+    "heats": false,
+    "hand": false,
+    "drawer": false,
+    "kind": "cookware",
+    "invented": "old"
+   }
+  },
+  {
+   "id": "pot",
+   "name": "Pot",
+   "aliases": [
+    "saucepan",
+    "cooking pot",
+    "stockpot"
+   ],
+   "pop": 85,
+   "tags": {
+    "electric": false,
+    "blade": false,
+    "metal": true,
+    "baking": false,
+    "heats": false,
+    "hand": false,
+    "drawer": false,
+    "kind": "cookware",
+    "invented": "old"
+   }
+  },
+  {
+   "id": "toaster",
+   "name": "Toaster",
+   "pop": 80,
+   "tags": {
+    "electric": true,
+    "blade": false,
+    "metal": true,
+    "baking": false,
+    "heats": true,
+    "hand": false,
+    "drawer": false,
+    "kind": "appliance",
+    "invented": "modern"
+   }
+  },
+  {
+   "id": "kettle",
+   "name": "Kettle",
+   "aliases": [
+    "electric kettle"
+   ],
+   "pop": 78,
+   "tags": {
+    "electric": true,
+    "blade": false,
+    "metal": true,
+    "baking": false,
+    "heats": true,
+    "hand": false,
+    "drawer": false,
+    "kind": "appliance",
+    "invented": "old"
+   }
+  },
+  {
+   "id": "plate",
+   "name": "Plate",
+   "aliases": [
+    "plates",
+    "dish"
+   ],
+   "pop": 78,
+   "tags": {
+    "electric": false,
+    "blade": false,
+    "metal": false,
+    "baking": false,
+    "heats": false,
+    "hand": false,
+    "drawer": false,
+    "kind": "container",
+    "invented": "old"
+   }
+  },
+  {
+   "id": "cup",
+   "name": "Cup",
+   "aliases": [
+    "cups"
+   ],
+   "pop": 75,
+   "tags": {
+    "electric": false,
+    "blade": false,
+    "metal": false,
+    "baking": false,
+    "heats": false,
+    "hand": true,
+    "drawer": false,
+    "kind": "container",
+    "invented": "old"
+   }
+  },
+  {
+   "id": "bowl",
+   "name": "Bowl",
+   "aliases": [
+    "bowls"
+   ],
+   "pop": 75,
+   "tags": {
+    "electric": false,
+    "blade": false,
+    "metal": false,
+    "baking": false,
+    "heats": false,
+    "hand": false,
+    "drawer": false,
+    "kind": "container",
+    "invented": "old"
+   }
+  },
+  {
+   "id": "spatula",
+   "name": "Spatula",
+   "aliases": [
+    "turner",
+    "fish slice"
+   ],
+   "pop": 75,
+   "tags": {
+    "electric": false,
+    "blade": false,
+    "metal": false,
+    "baking": false,
+    "heats": false,
+    "hand": true,
+    "drawer": true,
+    "kind": "utensil",
+    "invented": "old"
+   }
+  },
+  {
+   "id": "blender",
+   "name": "Blender",
+   "pop": 72,
+   "tags": {
+    "electric": true,
+    "blade": true,
+    "metal": false,
+    "baking": false,
+    "heats": false,
+    "hand": false,
+    "drawer": false,
+    "kind": "appliance",
+    "invented": "modern"
+   }
+  },
+  {
+   "id": "stove",
+   "name": "Stove",
+   "aliases": [
+    "hob",
+    "cooktop",
+    "cooker",
+    "range"
+   ],
+   "pop": 72,
+   "tags": {
+    "electric": true,
+    "blade": false,
+    "metal": true,
+    "baking": false,
+    "heats": true,
+    "hand": false,
+    "drawer": false,
+    "kind": "appliance",
+    "invented": "old"
+   }
+  },
+  {
+   "id": "mug",
+   "name": "Mug",
+   "aliases": [
+    "mugs"
+   ],
+   "pop": 70,
+   "tags": {
+    "electric": false,
+    "blade": false,
+    "metal": false,
+    "baking": false,
+    "heats": false,
+    "hand": true,
+    "drawer": false,
+    "kind": "container",
+    "invented": "old"
+   }
+  },
+  {
+   "id": "glass",
+   "name": "Glass",
+   "aliases": [
+    "glasses",
+    "drinking glass"
+   ],
+   "pop": 68,
+   "tags": {
+    "electric": false,
+    "blade": false,
+    "metal": false,
+    "baking": false,
+    "heats": false,
+    "hand": true,
+    "drawer": false,
+    "kind": "container",
+    "invented": "old"
+   }
+  },
+  {
+   "id": "whisk",
+   "name": "Whisk",
+   "pop": 68,
+   "tags": {
+    "electric": false,
+    "blade": false,
+    "metal": true,
+    "baking": true,
+    "heats": false,
+    "hand": true,
+    "drawer": true,
+    "kind": "utensil",
+    "invented": "old"
+   }
+  },
+  {
+   "id": "dishwasher",
+   "name": "Dishwasher",
+   "pop": 65,
+   "tags": {
+    "electric": true,
+    "blade": false,
+    "metal": true,
+    "baking": false,
+    "heats": false,
+    "hand": false,
+    "drawer": false,
+    "kind": "appliance",
+    "invented": "modern"
+   }
+  },
+  {
+   "id": "cutting-board",
+   "name": "Cutting board",
+   "aliases": [
+    "chopping board"
+   ],
+   "pop": 65,
+   "tags": {
+    "electric": false,
+    "blade": false,
+    "metal": false,
+    "baking": false,
+    "heats": false,
+    "hand": false,
+    "drawer": false,
+    "kind": "other",
+    "invented": "old"
+   }
+  },
+  {
+   "id": "ladle",
+   "name": "Ladle",
+   "pop": 62,
+   "tags": {
+    "electric": false,
+    "blade": false,
+    "metal": true,
+    "baking": false,
+    "heats": false,
+    "hand": true,
+    "drawer": true,
+    "kind": "utensil",
+    "invented": "old"
+   }
+  },
+  {
+   "id": "coffee-maker",
+   "name": "Coffee maker",
+   "aliases": [
+    "coffee machine",
+    "coffeemaker"
+   ],
+   "pop": 62,
+   "tags": {
+    "electric": true,
+    "blade": false,
+    "metal": false,
+    "baking": false,
+    "heats": true,
+    "hand": false,
+    "drawer": false,
+    "kind": "appliance",
+    "invented": "modern"
+   }
+  },
+  {
+   "id": "peeler",
+   "name": "Peeler",
+   "aliases": [
+    "potato peeler",
+    "vegetable peeler"
+   ],
+   "pop": 58,
+   "tags": {
+    "electric": false,
+    "blade": true,
+    "metal": true,
+    "baking": false,
+    "heats": false,
+    "hand": true,
+    "drawer": true,
+    "kind": "utensil"
+   }
+  },
+  {
+   "id": "can-opener",
+   "name": "Can opener",
+   "aliases": [
+    "tin opener"
+   ],
+   "pop": 58,
+   "tags": {
+    "electric": false,
+    "blade": true,
+    "metal": true,
+    "baking": false,
+    "heats": false,
+    "hand": true,
+    "drawer": true,
+    "kind": "utensil",
+    "invented": "modern"
+   }
+  },
+  {
+   "id": "grater",
+   "name": "Grater",
+   "aliases": [
+    "cheese grater"
+   ],
+   "pop": 58,
+   "tags": {
+    "electric": false,
+    "blade": true,
+    "metal": true,
+    "baking": false,
+    "heats": false,
+    "hand": true,
+    "drawer": false,
+    "kind": "utensil",
+    "invented": "old"
+   }
+  },
+  {
+   "id": "rolling-pin",
+   "name": "Rolling pin",
+   "pop": 58,
+   "tags": {
+    "electric": false,
+    "blade": false,
+    "metal": false,
+    "baking": true,
+    "heats": false,
+    "hand": false,
+    "drawer": true,
+    "kind": "utensil",
+    "invented": "old"
+   }
+  },
+  {
+   "id": "tongs",
+   "name": "Tongs",
+   "pop": 55,
+   "tags": {
+    "electric": false,
+    "blade": false,
+    "metal": true,
+    "baking": false,
+    "heats": false,
+    "hand": true,
+    "drawer": true,
+    "kind": "utensil",
+    "invented": "old"
+   }
+  },
+  {
+   "id": "colander",
+   "name": "Colander",
+   "aliases": [
+    "strainer",
+    "sieve"
+   ],
+   "pop": 55,
+   "tags": {
+    "electric": false,
+    "blade": false,
+    "metal": true,
+    "baking": false,
+    "heats": false,
+    "hand": false,
+    "drawer": false,
+    "kind": "other",
+    "invented": "old"
+   }
+  },
+  {
+   "id": "wok",
+   "name": "Wok",
+   "pop": 52,
+   "tags": {
+    "electric": false,
+    "blade": false,
+    "metal": true,
+    "baking": false,
+    "heats": false,
+    "hand": false,
+    "drawer": false,
+    "kind": "cookware",
+    "invented": "old"
+   }
+  },
+  {
+   "id": "baking-tray",
+   "name": "Baking tray",
+   "aliases": [
+    "baking sheet",
+    "cookie sheet",
+    "oven tray"
+   ],
+   "pop": 52,
+   "tags": {
+    "electric": false,
+    "blade": false,
+    "metal": true,
+    "baking": true,
+    "heats": false,
+    "hand": false,
+    "drawer": false,
+    "kind": "cookware"
+   }
+  },
+  {
+   "id": "measuring-cup",
+   "name": "Measuring cup",
+   "aliases": [
+    "measuring jug",
+    "measuring cups"
+   ],
+   "pop": 50,
+   "tags": {
+    "electric": false,
+    "blade": false,
+    "metal": false,
+    "baking": true,
+    "heats": false,
+    "hand": true,
+    "drawer": false,
+    "kind": "other"
+   }
+  },
+  {
+   "id": "air-fryer",
+   "name": "Air fryer",
+   "aliases": [
+    "airfryer"
+   ],
+   "pop": 50,
+   "tags": {
+    "electric": true,
+    "blade": false,
+    "metal": false,
+    "baking": false,
+    "heats": true,
+    "hand": false,
+    "drawer": false,
+    "kind": "appliance",
+    "invented": "modern"
+   }
+  },
+  {
+   "id": "freezer",
+   "name": "Freezer",
+   "pop": 50,
+   "tags": {
+    "electric": true,
+    "blade": false,
+    "metal": true,
+    "baking": false,
+    "heats": false,
+    "hand": false,
+    "drawer": false,
+    "kind": "appliance",
+    "invented": "modern"
+   }
+  },
+  {
+   "id": "wooden-spoon",
+   "name": "Wooden spoon",
+   "pop": 50,
+   "tags": {
+    "electric": false,
+    "blade": false,
+    "metal": false,
+    "baking": false,
+    "heats": false,
+    "hand": true,
+    "drawer": true,
+    "kind": "utensil",
+    "invented": "old"
+   }
+  },
+  {
+   "id": "mixing-bowl",
+   "name": "Mixing bowl",
+   "pop": 48,
+   "tags": {
+    "electric": false,
+    "blade": false,
+    "metal": false,
+    "baking": true,
+    "heats": false,
+    "hand": false,
+    "drawer": false,
+    "kind": "container",
+    "invented": "old"
+   }
+  },
+  {
+   "id": "food-processor",
+   "name": "Food processor",
+   "pop": 45,
+   "tags": {
+    "electric": true,
+    "blade": true,
+    "metal": false,
+    "baking": false,
+    "heats": false,
+    "hand": false,
+    "drawer": false,
+    "kind": "appliance",
+    "invented": "modern"
+   }
+  },
+  {
+   "id": "teapot",
+   "name": "Teapot",
+   "aliases": [
+    "tea pot"
+   ],
+   "pop": 45,
+   "tags": {
+    "electric": false,
+    "blade": false,
+    "metal": false,
+    "baking": false,
+    "heats": false,
+    "hand": true,
+    "drawer": false,
+    "kind": "container",
+    "invented": "old"
+   }
+  },
+  {
+   "id": "scissors",
+   "name": "Scissors",
+   "aliases": [
+    "kitchen scissors",
+    "shears"
+   ],
+   "pop": 45,
+   "tags": {
+    "electric": false,
+    "blade": true,
+    "metal": true,
+    "baking": false,
+    "heats": false,
+    "hand": true,
+    "drawer": true,
+    "kind": "utensil",
+    "invented": "old"
+   }
+  },
+  {
+   "id": "stand-mixer",
+   "name": "Stand mixer",
+   "aliases": [
+    "mixer",
+    "kitchenaid",
+    "hand mixer"
+   ],
+   "pop": 42,
+   "tags": {
+    "electric": true,
+    "blade": false,
+    "metal": true,
+    "baking": true,
+    "heats": false,
+    "hand": false,
+    "drawer": false,
+    "kind": "appliance",
+    "invented": "modern"
+   }
+  },
+  {
+   "id": "slow-cooker",
+   "name": "Slow cooker",
+   "aliases": [
+    "crock-pot",
+    "crockpot"
+   ],
+   "pop": 42,
+   "tags": {
+    "electric": true,
+    "blade": false,
+    "metal": false,
+    "baking": false,
+    "heats": true,
+    "hand": false,
+    "drawer": false,
+    "kind": "appliance",
+    "invented": "modern"
+   }
+  },
+  {
+   "id": "corkscrew",
+   "name": "Corkscrew",
+   "aliases": [
+    "wine opener"
+   ],
+   "pop": 42,
+   "tags": {
+    "electric": false,
+    "blade": false,
+    "metal": true,
+    "baking": false,
+    "heats": false,
+    "hand": true,
+    "drawer": true,
+    "kind": "utensil",
+    "invented": "old"
+   }
+  },
+  {
+   "id": "pressure-cooker",
+   "name": "Pressure cooker",
+   "aliases": [
+    "instant pot"
+   ],
+   "pop": 40,
+   "tags": {
+    "electric": true,
+    "blade": false,
+    "metal": true,
+    "baking": false,
+    "heats": true,
+    "hand": false,
+    "drawer": false,
+    "kind": "appliance",
+    "invented": "old"
+   }
+  },
+  {
+   "id": "rice-cooker",
+   "name": "Rice cooker",
+   "pop": 40,
+   "tags": {
+    "electric": true,
+    "blade": false,
+    "metal": false,
+    "baking": false,
+    "heats": true,
+    "hand": false,
+    "drawer": false,
+    "kind": "appliance",
+    "invented": "modern"
+   }
+  },
+  {
+   "id": "bottle-opener",
+   "name": "Bottle opener",
+   "pop": 40,
+   "tags": {
+    "electric": false,
+    "blade": false,
+    "metal": true,
+    "baking": false,
+    "heats": false,
+    "hand": true,
+    "drawer": true,
+    "kind": "utensil",
+    "invented": "modern"
+   }
+  },
+  {
+   "id": "chopsticks",
+   "name": "Chopsticks",
+   "pop": 40,
+   "tags": {
+    "electric": false,
+    "blade": false,
+    "metal": false,
+    "baking": false,
+    "heats": false,
+    "hand": true,
+    "drawer": true,
+    "kind": "utensil",
+    "invented": "old"
+   }
+  },
+  {
+   "id": "pizza-cutter",
+   "name": "Pizza cutter",
+   "aliases": [
+    "pizza wheel"
+   ],
+   "pop": 35,
+   "tags": {
+    "electric": false,
+    "blade": true,
+    "metal": true,
+    "baking": false,
+    "heats": false,
+    "hand": true,
+    "drawer": true,
+    "kind": "utensil",
+    "invented": "modern"
+   }
+  },
+  {
+   "id": "oven-mitt",
+   "name": "Oven mitt",
+   "aliases": [
+    "oven glove",
+    "pot holder"
+   ],
+   "pop": 35,
+   "tags": {
+    "electric": false,
+    "blade": false,
+    "metal": false,
+    "baking": false,
+    "heats": false,
+    "hand": false,
+    "drawer": true,
+    "kind": "other"
+   }
+  },
+  {
+   "id": "kitchen-scale",
+   "name": "Kitchen scale",
+   "aliases": [
+    "scales",
+    "weighing scale"
+   ],
+   "pop": 32,
+   "tags": {
+    "electric": true,
+    "blade": false,
+    "metal": false,
+    "baking": true,
+    "heats": false,
+    "hand": false,
+    "drawer": false,
+    "kind": "other"
+   }
+  },
+  {
+   "id": "sponge",
+   "name": "Sponge",
+   "pop": 32,
+   "tags": {
+    "electric": false,
+    "blade": false,
+    "metal": false,
+    "baking": false,
+    "heats": false,
+    "hand": true,
+    "drawer": false,
+    "kind": "other",
+    "invented": "old"
+   }
+  },
+  {
+   "id": "tupperware",
+   "name": "Tupperware",
+   "aliases": [
+    "food container",
+    "lunchbox"
+   ],
+   "pop": 32,
+   "tags": {
+    "electric": false,
+    "blade": false,
+    "metal": false,
+    "baking": false,
+    "heats": false,
+    "hand": false,
+    "drawer": false,
+    "kind": "container",
+    "invented": "modern"
+   }
+  },
+  {
+   "id": "ice-cream-scoop",
+   "name": "Ice cream scoop",
+   "aliases": [
+    "scoop"
+   ],
+   "pop": 30,
+   "tags": {
+    "electric": false,
+    "blade": false,
+    "metal": true,
+    "baking": false,
+    "heats": false,
+    "hand": true,
+    "drawer": true,
+    "kind": "utensil",
+    "invented": "modern"
+   }
+  },
+  {
+   "id": "garlic-press",
+   "name": "Garlic press",
+   "pop": 30,
+   "tags": {
+    "electric": false,
+    "blade": false,
+    "metal": true,
+    "baking": false,
+    "heats": false,
+    "hand": true,
+    "drawer": true,
+    "kind": "utensil"
+   }
+  },
+  {
+   "id": "mortar-and-pestle",
+   "name": "Mortar and pestle",
+   "aliases": [
+    "pestle and mortar",
+    "mortar"
+   ],
+   "pop": 30,
+   "tags": {
+    "electric": false,
+    "blade": false,
+    "metal": false,
+    "baking": false,
+    "heats": false,
+    "hand": false,
+    "drawer": false,
+    "kind": "other",
+    "invented": "old"
+   }
+  },
+  {
+   "id": "muffin-tin",
+   "name": "Muffin tin",
+   "aliases": [
+    "muffin pan",
+    "cupcake tray"
+   ],
+   "pop": 30,
+   "tags": {
+    "electric": false,
+    "blade": false,
+    "metal": true,
+    "baking": true,
+    "heats": false,
+    "hand": false,
+    "drawer": false,
+    "kind": "cookware"
+   }
+  },
+  {
+   "id": "cake-tin",
+   "name": "Cake tin",
+   "aliases": [
+    "cake pan"
+   ],
+   "pop": 30,
+   "tags": {
+    "electric": false,
+    "blade": false,
+    "metal": true,
+    "baking": true,
+    "heats": false,
+    "hand": false,
+    "drawer": false,
+    "kind": "cookware"
+   }
+  },
+  {
+   "id": "casserole-dish",
+   "name": "Casserole dish",
+   "aliases": [
+    "dutch oven",
+    "casserole"
+   ],
+   "pop": 30,
+   "tags": {
+    "electric": false,
+    "blade": false,
+    "metal": false,
+    "baking": false,
+    "heats": false,
+    "hand": false,
+    "drawer": false,
+    "kind": "cookware"
+   }
+  },
+  {
+   "id": "waffle-maker",
+   "name": "Waffle maker",
+   "aliases": [
+    "waffle iron"
+   ],
+   "pop": 30,
+   "tags": {
+    "electric": true,
+    "blade": false,
+    "metal": true,
+    "baking": false,
+    "heats": true,
+    "hand": false,
+    "drawer": false,
+    "kind": "appliance"
+   }
+  },
+  {
+   "id": "juicer",
+   "name": "Juicer",
+   "aliases": [
+    "citrus juicer",
+    "lemon squeezer"
+   ],
+   "pop": 30,
+   "tags": {
+    "blade": false,
+    "metal": false,
+    "baking": false,
+    "heats": false,
+    "hand": false,
+    "drawer": false,
+    "kind": "other"
+   }
+  },
+  {
+   "id": "apron",
+   "name": "Apron",
+   "pop": 30,
+   "tags": {
+    "electric": false,
+    "blade": false,
+    "metal": false,
+    "baking": false,
+    "heats": false,
+    "hand": false,
+    "drawer": false,
+    "kind": "other",
+    "invented": "old"
+   }
+  },
+  {
+   "id": "trash-can",
+   "name": "Trash can",
+   "aliases": [
+    "bin",
+    "garbage can",
+    "rubbish bin"
+   ],
+   "pop": 30,
+   "tags": {
+    "electric": false,
+    "blade": false,
+    "metal": false,
+    "baking": false,
+    "heats": false,
+    "hand": false,
+    "drawer": false,
+    "kind": "container"
+   }
+  },
+  {
+   "id": "jar",
+   "name": "Jar",
+   "aliases": [
+    "jars",
+    "mason jar"
+   ],
+   "pop": 30,
+   "tags": {
+    "electric": false,
+    "blade": false,
+    "metal": false,
+    "baking": false,
+    "heats": false,
+    "hand": false,
+    "drawer": false,
+    "kind": "container",
+    "invented": "old"
+   }
+  },
+  {
+   "id": "timer",
+   "name": "Timer",
+   "aliases": [
+    "egg timer",
+    "kitchen timer"
+   ],
+   "pop": 28,
+   "tags": {
+    "blade": false,
+    "metal": false,
+    "baking": false,
+    "heats": false,
+    "hand": true,
+    "drawer": false,
+    "kind": "other"
+   }
+  },
+  {
+   "id": "tea-towel",
+   "name": "Tea towel",
+   "aliases": [
+    "dish towel",
+    "dishcloth"
+   ],
+   "pop": 28,
+   "tags": {
+    "electric": false,
+    "blade": false,
+    "metal": false,
+    "baking": false,
+    "heats": false,
+    "hand": false,
+    "drawer": true,
+    "kind": "other"
+   }
+  },
+  {
+   "id": "aluminium-foil",
+   "name": "Aluminium foil",
+   "aliases": [
+    "tin foil",
+    "foil",
+    "aluminum foil"
+   ],
+   "pop": 28,
+   "tags": {
+    "electric": false,
+    "blade": false,
+    "metal": true,
+    "baking": false,
+    "heats": false,
+    "hand": false,
+    "drawer": true,
+    "kind": "other",
+    "invented": "modern"
+   }
+  },
+  {
+   "id": "salt-shaker",
+   "name": "Salt shaker",
+   "aliases": [
+    "salt and pepper shakers"
+   ],
+   "pop": 28,
+   "tags": {
+    "electric": false,
+    "blade": false,
+    "metal": false,
+    "baking": false,
+    "heats": false,
+    "hand": true,
+    "drawer": false,
+    "kind": "container"
+   }
+  },
+  {
+   "id": "pepper-grinder",
+   "name": "Pepper grinder",
+   "aliases": [
+    "pepper mill"
+   ],
+   "pop": 28,
+   "tags": {
+    "electric": false,
+    "blade": false,
+    "metal": false,
+    "baking": false,
+    "heats": false,
+    "hand": true,
+    "drawer": false,
+    "kind": "other"
+   }
+  },
+  {
+   "id": "potato-masher",
+   "name": "Potato masher",
+   "aliases": [
+    "masher"
+   ],
+   "pop": 28,
+   "tags": {
+    "electric": false,
+    "blade": false,
+    "metal": true,
+    "baking": false,
+    "heats": false,
+    "hand": true,
+    "drawer": true,
+    "kind": "utensil"
+   }
+  },
+  {
+   "id": "cling-film",
+   "name": "Cling film",
+   "aliases": [
+    "plastic wrap",
+    "saran wrap"
+   ],
+   "pop": 25,
+   "tags": {
+    "electric": false,
+    "blade": false,
+    "metal": false,
+    "baking": false,
+    "heats": false,
+    "hand": false,
+    "drawer": true,
+    "kind": "other",
+    "invented": "modern"
+   }
+  },
+  {
+   "id": "pitcher",
+   "name": "Pitcher",
+   "aliases": [
+    "jug"
+   ],
+   "pop": 25,
+   "tags": {
+    "electric": false,
+    "blade": false,
+    "metal": false,
+    "baking": false,
+    "heats": false,
+    "hand": true,
+    "drawer": false,
+    "kind": "container",
+    "invented": "old"
+   }
+  },
+  {
+   "id": "bread-knife",
+   "name": "Bread knife",
+   "pop": 25,
+   "tags": {
+    "electric": false,
+    "blade": true,
+    "metal": true,
+    "baking": false,
+    "heats": false,
+    "hand": true,
+    "drawer": true,
+    "kind": "utensil"
+   }
+  },
+  {
+   "id": "butter-knife",
+   "name": "Butter knife",
+   "pop": 25,
+   "tags": {
+    "electric": false,
+    "blade": false,
+    "metal": true,
+    "baking": false,
+    "heats": false,
+    "hand": true,
+    "drawer": true,
+    "kind": "utensil"
+   }
+  },
+  {
+   "id": "thermos",
+   "name": "Thermos",
+   "aliases": [
+    "flask",
+    "vacuum flask"
+   ],
+   "pop": 22,
+   "tags": {
+    "electric": false,
+    "blade": false,
+    "metal": true,
+    "baking": false,
+    "heats": false,
+    "hand": true,
+    "drawer": false,
+    "kind": "container",
+    "invented": "modern"
+   }
+  },
+  {
+   "id": "cleaver",
+   "name": "Cleaver",
+   "aliases": [
+    "meat cleaver"
+   ],
+   "pop": 22,
+   "tags": {
+    "electric": false,
+    "blade": true,
+    "metal": true,
+    "baking": false,
+    "heats": false,
+    "hand": true,
+    "drawer": true,
+    "kind": "utensil",
+    "invented": "old"
+   }
+  },
+  {
+   "id": "cookie-cutter",
+   "name": "Cookie cutter",
+   "pop": 22,
+   "tags": {
+    "electric": false,
+    "blade": false,
+    "metal": true,
+    "baking": true,
+    "heats": false,
+    "hand": true,
+    "drawer": true,
+    "kind": "utensil"
+   }
+  },
+  {
+   "id": "hand-blender",
+   "name": "Hand blender",
+   "aliases": [
+    "stick blender",
+    "immersion blender"
+   ],
+   "pop": 22,
+   "tags": {
+    "electric": true,
+    "blade": true,
+    "metal": false,
+    "baking": false,
+    "heats": false,
+    "hand": true,
+    "drawer": false,
+    "kind": "appliance",
+    "invented": "modern"
+   }
+  },
+  {
+   "id": "ice-tray",
+   "name": "Ice tray",
+   "aliases": [
+    "ice cube tray"
+   ],
+   "pop": 22,
+   "tags": {
+    "electric": false,
+    "blade": false,
+    "metal": false,
+    "baking": false,
+    "heats": false,
+    "hand": false,
+    "drawer": false,
+    "kind": "container",
+    "invented": "modern"
+   }
+  },
+  {
+   "id": "paper-towel",
+   "name": "Paper towel",
+   "aliases": [
+    "kitchen roll",
+    "paper towels"
+   ],
+   "pop": 22,
+   "tags": {
+    "electric": false,
+    "blade": false,
+    "metal": false,
+    "baking": false,
+    "heats": false,
+    "hand": false,
+    "drawer": false,
+    "kind": "other",
+    "invented": "modern"
+   }
+  },
+  {
+   "id": "napkin",
+   "name": "Napkin",
+   "aliases": [
+    "napkins",
+    "serviette"
+   ],
+   "pop": 22,
+   "tags": {
+    "electric": false,
+    "blade": false,
+    "metal": false,
+    "baking": false,
+    "heats": false,
+    "hand": false,
+    "drawer": true,
+    "kind": "other",
+    "invented": "old"
+   }
+  },
+  {
+   "id": "french-press",
+   "name": "French press",
+   "aliases": [
+    "cafetière",
+    "plunger"
+   ],
+   "pop": 22,
+   "tags": {
+    "electric": false,
+    "blade": false,
+    "metal": false,
+    "baking": false,
+    "heats": false,
+    "hand": false,
+    "drawer": false,
+    "kind": "other",
+    "invented": "modern"
+   }
+  },
+  {
+   "id": "tray",
+   "name": "Tray",
+   "aliases": [
+    "serving tray"
+   ],
+   "pop": 20,
+   "tags": {
+    "electric": false,
+    "blade": false,
+    "metal": false,
+    "baking": false,
+    "heats": false,
+    "hand": false,
+    "drawer": false,
+    "kind": "other",
+    "invented": "old"
+   }
+  },
+  {
+   "id": "meat-thermometer",
+   "name": "Meat thermometer",
+   "aliases": [
+    "thermometer"
+   ],
+   "pop": 18,
+   "tags": {
+    "blade": false,
+    "metal": true,
+    "baking": false,
+    "heats": false,
+    "hand": true,
+    "drawer": true,
+    "kind": "other"
+   }
+  },
+  {
+   "id": "pastry-brush",
+   "name": "Pastry brush",
+   "aliases": [
+    "basting brush"
+   ],
+   "pop": 18,
+   "tags": {
+    "electric": false,
+    "blade": false,
+    "metal": false,
+    "baking": true,
+    "heats": false,
+    "hand": true,
+    "drawer": true,
+    "kind": "utensil"
+   }
+  },
+  {
+   "id": "funnel",
+   "name": "Funnel",
+   "pop": 18,
+   "tags": {
+    "electric": false,
+    "blade": false,
+    "metal": false,
+    "baking": false,
+    "heats": false,
+    "hand": true,
+    "drawer": true,
+    "kind": "other",
+    "invented": "old"
+   }
+  },
+  {
+   "id": "skewer",
+   "name": "Skewer",
+   "aliases": [
+    "skewers"
+   ],
+   "pop": 18,
+   "tags": {
+    "electric": false,
+    "blade": false,
+    "metal": true,
+    "baking": false,
+    "heats": false,
+    "hand": true,
+    "drawer": true,
+    "kind": "utensil",
+    "invented": "old"
+   }
+  },
+  {
+   "id": "grill-pan",
+   "name": "Grill pan",
+   "aliases": [
+    "griddle"
+   ],
+   "pop": 18,
+   "tags": {
+    "electric": false,
+    "blade": false,
+    "metal": true,
+    "baking": false,
+    "heats": false,
+    "hand": false,
+    "drawer": false,
+    "kind": "cookware"
+   }
+  },
+  {
+   "id": "roasting-tin",
+   "name": "Roasting tin",
+   "aliases": [
+    "roasting pan"
+   ],
+   "pop": 18,
+   "tags": {
+    "electric": false,
+    "blade": false,
+    "metal": true,
+    "baking": false,
+    "heats": false,
+    "hand": false,
+    "drawer": false,
+    "kind": "cookware"
+   }
+  },
+  {
+   "id": "bread-maker",
+   "name": "Bread maker",
+   "aliases": [
+    "bread machine"
+   ],
+   "pop": 18,
+   "tags": {
+    "electric": true,
+    "blade": false,
+    "metal": false,
+    "baking": true,
+    "heats": true,
+    "hand": false,
+    "drawer": false,
+    "kind": "appliance",
+    "invented": "modern"
+   }
+  },
+  {
+   "id": "sandwich-maker",
+   "name": "Sandwich maker",
+   "aliases": [
+    "toastie maker",
+    "panini press"
+   ],
+   "pop": 18,
+   "tags": {
+    "electric": true,
+    "blade": false,
+    "metal": true,
+    "baking": false,
+    "heats": true,
+    "hand": false,
+    "drawer": false,
+    "kind": "appliance",
+    "invented": "modern"
+   }
+  },
+  {
+   "id": "lid",
+   "name": "Lid",
+   "aliases": [
+    "pot lid"
+   ],
+   "pop": 18,
+   "tags": {
+    "electric": false,
+    "blade": false,
+    "metal": true,
+    "baking": false,
+    "heats": false,
+    "hand": false,
+    "drawer": false,
+    "kind": "other",
+    "invented": "old"
+   }
+  },
+  {
+   "id": "mandoline",
+   "name": "Mandoline",
+   "aliases": [
+    "mandoline slicer"
+   ],
+   "pop": 15,
+   "tags": {
+    "electric": false,
+    "blade": true,
+    "metal": false,
+    "baking": false,
+    "heats": false,
+    "hand": false,
+    "drawer": false,
+    "kind": "utensil"
+   }
+  },
+  {
+   "id": "loaf-tin",
+   "name": "Loaf tin",
+   "aliases": [
+    "loaf pan",
+    "bread tin"
+   ],
+   "pop": 15,
+   "tags": {
+    "electric": false,
+    "blade": false,
+    "metal": true,
+    "baking": true,
+    "heats": false,
+    "hand": false,
+    "drawer": false,
+    "kind": "cookware"
+   }
+  },
+  {
+   "id": "spice-rack",
+   "name": "Spice rack",
+   "pop": 15,
+   "tags": {
+    "electric": false,
+    "blade": false,
+    "metal": false,
+    "baking": false,
+    "heats": false,
+    "hand": false,
+    "drawer": false,
+    "kind": "other"
+   }
+  },
+  {
+   "id": "dish-rack",
+   "name": "Dish rack",
+   "aliases": [
+    "dish drainer",
+    "drying rack"
+   ],
+   "pop": 15,
+   "tags": {
+    "electric": false,
+    "blade": false,
+    "metal": true,
+    "baking": false,
+    "heats": false,
+    "hand": false,
+    "drawer": false,
+    "kind": "other"
+   }
+  },
+  {
+   "id": "moka-pot",
+   "name": "Moka pot",
+   "aliases": [
+    "stovetop espresso maker"
+   ],
+   "pop": 15,
+   "tags": {
+    "electric": false,
+    "blade": false,
+    "metal": true,
+    "baking": false,
+    "heats": false,
+    "hand": false,
+    "drawer": false,
+    "kind": "cookware",
+    "invented": "modern"
+   }
+  },
+  {
+   "id": "toaster-oven",
+   "name": "Toaster oven",
+   "pop": 15,
+   "tags": {
+    "electric": true,
+    "blade": false,
+    "metal": true,
+    "baking": true,
+    "heats": true,
+    "hand": false,
+    "drawer": false,
+    "kind": "appliance",
+    "invented": "modern"
+   }
+  },
+  {
+   "id": "baster",
+   "name": "Baster",
+   "aliases": [
+    "turkey baster"
+   ],
+   "pop": 12,
+   "tags": {
+    "electric": false,
+    "blade": false,
+    "metal": false,
+    "baking": false,
+    "heats": false,
+    "hand": true,
+    "drawer": true,
+    "kind": "utensil"
+   }
+  },
+  {
+   "id": "electric-whisk",
+   "name": "Electric whisk",
+   "pop": 12,
+   "tags": {
+    "electric": true,
+    "blade": false,
+    "metal": true,
+    "baking": true,
+    "heats": false,
+    "hand": true,
+    "drawer": false,
+    "kind": "appliance",
+    "invented": "modern"
+   }
+  },
+  {
+   "id": "popcorn-maker",
+   "name": "Popcorn maker",
+   "aliases": [
+    "popcorn machine"
+   ],
+   "pop": 12,
+   "tags": {
+    "electric": true,
+    "blade": false,
+    "metal": false,
+    "baking": false,
+    "heats": true,
+    "hand": false,
+    "drawer": false,
+    "kind": "appliance",
+    "invented": "modern"
+   }
+  },
+  {
+   "id": "egg-slicer",
+   "name": "Egg slicer",
+   "pop": 10,
+   "tags": {
+    "electric": false,
+    "blade": true,
+    "metal": true,
+    "baking": false,
+    "heats": false,
+    "hand": false,
+    "drawer": true,
+    "kind": "utensil",
+    "invented": "modern"
+   }
+  }
+ ]
+}

@@ -1,0 +1,50 @@
+{
+  "id": "drink-plain-fruit",
+  "area": "food",
+  "prompt": "Name a drink",
+  "poolId": "drink",
+  "difficulty": "easy",
+  "vein": "Still fruit drinks, no brands, not American",
+  "filters": [
+    {
+      "rule": "No milk or cream",
+      "test": {
+        "tag": "milk",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Not fizzy",
+      "test": {
+        "tag": "fizzy",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Not from the USA",
+      "test": {
+        "tag": "from",
+        "op": "!=",
+        "value": "usa"
+      }
+    },
+    {
+      "rule": "Not a brand name",
+      "test": {
+        "tag": "brand",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Made from fruit",
+      "test": {
+        "tag": "base",
+        "op": "==",
+        "value": "fruit"
+      }
+    }
+  ]
+}

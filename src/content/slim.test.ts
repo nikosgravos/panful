@@ -24,8 +24,8 @@ describe('packed answer lists (what players download)', () => {
     expect(wrong).toBe(0)
   })
 
-  it('finds the facts a puzzle tests and shows', () => {
-    const use = tagsInUse([{ poolId: 'p', filters: [{ test: { tag: 'year' }, receipt: '{answer} is from {country}.' }, { test: { tag: 'letters' } }] }])
+  it('finds the facts a puzzle tests', () => {
+    const use = tagsInUse([{ poolId: 'p', filters: [{ test: { tag: 'year' } }, { test: { tag: 'country' } }, { test: { tag: 'letters' } }] }])
     expect([...use.get('p')!]).toEqual(['year', 'country'])
   })
 })

@@ -1,0 +1,50 @@
+{
+  "id": "vgchar-armed-nintendo-heroes",
+  "area": "games",
+  "prompt": "Name a video game character",
+  "poolId": "vgchar",
+  "difficulty": "medium",
+  "vein": "Armed Nintendo heroes in Smash",
+  "filters": [
+    {
+      "rule": "First appeared before 2000",
+      "test": {
+        "tag": "debut",
+        "op": "<",
+        "value": 2000
+      }
+    },
+    {
+      "rule": "A fighter in Smash Bros.",
+      "test": {
+        "tag": "smash",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "From a Nintendo series",
+      "test": {
+        "tag": "nintendo",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "Fights with a weapon",
+      "test": {
+        "tag": "weapon",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "The series' main hero",
+      "test": {
+        "tag": "hero",
+        "op": "==",
+        "value": true
+      }
+    }
+  ]
+}

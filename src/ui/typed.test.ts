@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
-import { PUZZLES, loadPuzzle } from '../content'
-import { answerNoun, notInPool, readTyped } from './typed'
+import { panAnswer, startGame } from '../engine'
+import { zooContext } from '../engine/testFixture'
+import { answerNoun, readTyped } from './typed'
 
 describe('answerNoun', () => {
   it('reads what the prompt asks for', () => {
@@ -10,19 +11,19 @@ describe('answerNoun', () => {
   })
 })
 
-describe('typing a side instead of an answer', async () => {
-  // Filter 1: "A one-word name" or "Two words or more".
-  const sport = PUZZLES.find((p) => p.id === 'sport-medium')!
-  const ctx = await loadPuzzle(sport)
+describe('readTyped', () => {
+  const ctx = zooContext()
 
-  it('explains the sides when a number or words from a side are typed', () => {
-    for (const typed of ['4', 'one word', 'two words', 'Two words or more']) {
-      expect(readTyped(ctx, typed).kind, typed).toBe('unknown')
-      expect(notInPool(ctx, typed, 0), typed).toMatch(/You don't pick a side/)
-    }
+  it('takes names, aliases and typos', () => {
+    expect(readTyped(ctx, '')).toEqual({ kind: 'empty' })
+    expect(readTyped(ctx, 'zzzzqx')).toEqual({ kind: 'unknown' })
+    expect(readTyped(ctx, 'giraffe')).toMatchObject({ kind: 'match', corrected: false, answer: { id: 'giraffe' } })
+    expect(readTyped(ctx, 'hippo')).toMatchObject({ kind: 'match', corrected: true, answer: { id: 'hippopotamus' } })
+    expect(readTyped(ctx, 'girafe')).toMatchObject({ kind: 'match', corrected: true, answer: { id: 'giraffe' } })
   })
 
-  it('says plainly when a real-looking answer is missing', () => {
-    expect(notInPool(ctx, 'Zzyzx Rd Ball', 0)).toBe("“Zzyzx Rd Ball” isn't a sport in today's pool. Try another.")
+  it('still reads an answer already panned (the game then says so)', () => {
+    const game = panAnswer(startGame(ctx), ctx, 'lion')
+    expect(readTyped(ctx, 'lion', game)).toMatchObject({ kind: 'match', answer: { id: 'lion' } })
   })
 })

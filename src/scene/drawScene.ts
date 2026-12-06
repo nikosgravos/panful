@@ -31,7 +31,7 @@ export interface SceneOptions {
   reserve?: number
   /**
    * Filters revealed so far (0–5). The pan starts heaped with gravel and silt, with only Nugs' hat
-   * showing; each filter washes some of it out, so Nugs is fully uncovered by the Claim Jumper.
+   * showing; each filter washes some of it out, so Nugs is fully uncovered at the vein.
    */
   stage?: number
   /** Changes on each reveal: the pan shakes for a moment, then settles. */

@@ -16,13 +16,9 @@
     "puzzle:add": "node scripts/puzzles/queue.mjs add",
     "puzzle:list": "node scripts/puzzles/queue.mjs list",
     "puzzle:fresh": "node scripts/puzzles/queue.mjs fresh",
-    "puzzle:splits": "node scripts/puzzles/splits.mjs",
     "puzzle:search": "node scripts/puzzles/search.mjs",
-    "pool:check": "node scripts/pools/check.mjs",
-    "pool:new": "node scripts/pools/new.mjs",
-    "pool:build": "node scripts/pools/build.mjs",
-    "pool:facts": "node scripts/pools/facts.mjs",
-    "pool:probe": "node scripts/pools/probe.mjs"
+    "pool:list": "node scripts/pools/list.mjs",
+    "refs:collect": "node scripts/refs/collect.mjs"
   },
   "dependencies": {
     "react": "^19.3.1",
@@ -38,6 +34,7 @@
     "eslint-plugin-react-hooks": "^7.1.1",
     "eslint-plugin-react-refresh": "^0.5.8",
     "globals": "^17.14.0",
+    "playwright-core": "^1.65.2",
     "typescript": "~6.0.3",
     "typescript-eslint": "^8.73.0",
     "vite": "^8.4.0",

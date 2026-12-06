@@ -1,0 +1,50 @@
+{
+  "id": "instrument-modern-acoustic",
+  "area": "music",
+  "prompt": "Name a musical instrument",
+  "poolId": "instrument",
+  "difficulty": "medium",
+  "vein": "Modern acoustic instruments outside the orchestra",
+  "filters": [
+    {
+      "rule": "Not in a symphony orchestra",
+      "test": {
+        "tag": "orchestra",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Invented after 1800",
+      "test": {
+        "tag": "invented",
+        "op": "==",
+        "value": "modern"
+      }
+    },
+    {
+      "rule": "Can play a tune",
+      "test": {
+        "tag": "tune",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "You don't blow into it",
+      "test": {
+        "tag": "blow",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "No electricity needed",
+      "test": {
+        "tag": "electric",
+        "op": "==",
+        "value": false
+      }
+    }
+  ]
+}

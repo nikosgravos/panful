@@ -1,24 +1,23 @@
 import { useState } from 'react'
-import { playablePuzzles } from '../content'
-import { TIER_NAME, formatGold, type Puzzle } from '../engine'
+import { playableDays } from '../content'
+import { TIER_NAME, formatGold, type Day } from '../engine'
 import { dateMs, formatPanDate } from '../ui/format'
 import { useNow } from '../ui/hooks'
 import { FONT, buttonReset, darkButton, inset, label, walnut } from '../ui/pixel'
 import { loadResults } from '../ui/results'
 import { TIER_COLOR } from '../ui/tiers'
-import { DifficultyTag } from '../ui/Difficulty'
 import { SoundButton } from '../ui/SoundButton'
 
 export interface ArchiveProps {
-  onChoose: (puzzle: Puzzle) => void
+  onChoose: (day: Day) => void
   onBack: () => void
 }
 
-/** Every pan up to today, newest first, with how each went in this browser. */
+/** Every day up to today, newest first, with how each went in this browser. */
 export function Archive({ onChoose, onBack }: ArchiveProps) {
   const now = useNow()
   const [results] = useState(loadResults)
-  const puzzles = playablePuzzles(now)
+  const days = playableDays(now)
 
   return (
     <>
@@ -31,22 +30,19 @@ export function Archive({ onChoose, onBack }: ArchiveProps) {
             <SoundButton size={30} />
           </div>
           <ol style={{ listStyle: 'none', margin: 0, padding: 0, display: 'flex', flexDirection: 'column', gap: 8 }}>
-            {puzzles.map((p, i) => {
-              const r = results[p.id]
+            {days.map((d, i) => {
+              const r = results[d.id]
               return (
-                <li key={p.id}>
+                <li key={d.id}>
                   <button
                     type="button"
-                    onClick={() => onChoose(p)}
+                    onClick={() => onChoose(d)}
                     style={{ ...buttonReset, width: '100%', display: 'grid', gridTemplateColumns: '1fr auto', alignItems: 'center', gap: 10, padding: '9px 12px', textAlign: 'left', textTransform: 'none', background: '#f3dfb4', color: '#3a1a1e', boxShadow: inset(2, '#7a4c22') }}
                   >
-                    <span style={{ display: 'flex', flexDirection: 'column', gap: 2, minWidth: 0 }}>
-                      <span style={label('#7a4c22', 11)}>
-                        Pan #{p.number} · {i === 0 ? 'Today' : formatPanDate(dateMs(p.date!))}
+                    <span style={{ display: 'flex', flexDirection: 'column', gap: 3, minWidth: 0 }}>
+                      <span style={{ fontFamily: FONT.rye, fontSize: 17, lineHeight: 1.2 }}>
+                        #{d.number} · {i === 0 ? 'Today' : formatPanDate(dateMs(d.date))}
                       </span>
-                      <span style={{ fontFamily: FONT.elite, fontSize: 18, lineHeight: 1.2 }}>{p.prompt}</span>
-                      <DifficultyTag level={p.difficulty} on="light" />
-                      {r && p.vein && <span style={{ fontFamily: FONT.elite, fontSize: 12, color: '#7a4c22' }}>Vein: {p.vein}</span>}
                     </span>
                     <span style={{ ...label(r ? '#3a1a1e' : '#9a7a52', 11), textAlign: 'right' }}>
                       {r ? (
@@ -58,7 +54,7 @@ export function Archive({ onChoose, onBack }: ArchiveProps) {
                           </span>
                         </>
                       ) : (
-                        'Not played'
+                        '—'
                       )}
                     </span>
                   </button>

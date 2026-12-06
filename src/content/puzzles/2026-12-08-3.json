@@ -1,0 +1,50 @@
+{
+  "id": "carbrand-animal-luxury",
+  "area": "culture",
+  "prompt": "Name a car brand",
+  "poolId": "carbrand",
+  "difficulty": "medium",
+  "vein": "Luxury badges with animals, free of VW",
+  "filters": [
+    {
+      "rule": "Founded in 1920 or later",
+      "test": {
+        "tag": "founded",
+        "op": ">=",
+        "value": 1920
+      }
+    },
+    {
+      "rule": "Not Japanese",
+      "test": {
+        "tag": "country",
+        "op": "!=",
+        "value": "japan"
+      }
+    },
+    {
+      "rule": "A luxury or sports brand",
+      "test": {
+        "tag": "luxury",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "An animal on its logo",
+      "test": {
+        "tag": "animal",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "Not owned by Volkswagen",
+      "test": {
+        "tag": "vw",
+        "op": "==",
+        "value": false
+      }
+    }
+  ]
+}

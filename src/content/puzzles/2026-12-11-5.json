@@ -1,0 +1,50 @@
+{
+  "id": "kitchen-plastic-blades",
+  "area": "home",
+  "prompt": "Name something in a kitchen",
+  "poolId": "kitchen",
+  "difficulty": "hard",
+  "vein": "Plastic machines with spinning blades",
+  "filters": [
+    {
+      "rule": "Not a utensil",
+      "test": {
+        "tag": "kind",
+        "op": "!=",
+        "value": "utensil"
+      }
+    },
+    {
+      "rule": "Needs electricity",
+      "test": {
+        "tag": "electric",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "Invented after 1850",
+      "test": {
+        "tag": "invented",
+        "op": "==",
+        "value": "modern"
+      }
+    },
+    {
+      "rule": "Not mostly metal",
+      "test": {
+        "tag": "metal",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Has a blade",
+      "test": {
+        "tag": "blade",
+        "op": "==",
+        "value": true
+      }
+    }
+  ]
+}

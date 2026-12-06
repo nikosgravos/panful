@@ -25,13 +25,28 @@ export function addDays(date, n) {
   return new Date(Date.UTC(y, m - 1, d + n)).toISOString().slice(0, 10)
 }
 
-/** Scheduled puzzles, oldest first: { date, number, file, puzzle }. */
+/** Rounds in a day. */
+export const ROUND_COUNT = 5
+
+/** The areas; a day's five rounds come from five different ones. Mirrors AREAS in src/engine/game.ts. */
+export const AREAS = ['food', 'home', 'nature', 'world', 'sport', 'music', 'screen', 'games', 'culture']
+
+/** A round's file name: YYYY-MM-DD-N.json, N = the round (1–5). Its key is the name without .json. */
+export const SLOT_FILE = /^(\d{4}-\d{2}-\d{2})-([1-5])\.json$/
+export const SLOT_KEY = /^(\d{4}-\d{2}-\d{2})-([1-5])$/
+
+/**
+ * Scheduled rounds, oldest first: { key, date, round, number, file, puzzle }. `number` is the
+ * day's number (the earliest day is #1); `key` is "YYYY-MM-DD-N".
+ */
 export function scheduled() {
   if (!existsSync(PUZZLES_DIR)) return []
-  return readdirSync(PUZZLES_DIR)
-    .filter((f) => /^\d{4}-\d{2}-\d{2}\.json$/.test(f))
-    .sort()
-    .map((f, i) => ({ date: f.slice(0, 10), number: i + 1, file: join(PUZZLES_DIR, f), puzzle: JSON.parse(readFileSync(join(PUZZLES_DIR, f), 'utf8')) }))
+  const files = readdirSync(PUZZLES_DIR).filter((f) => SLOT_FILE.test(f)).sort()
+  const days = [...new Set(files.map((f) => f.slice(0, 10)))]
+  return files.map((f) => {
+    const [, date, round] = SLOT_FILE.exec(f)
+    return { key: f.slice(0, -5), date, round: Number(round), number: days.indexOf(date) + 1, file: join(PUZZLES_DIR, f), puzzle: JSON.parse(readFileSync(join(PUZZLES_DIR, f), 'utf8')) }
+  })
 }
 
 /** Pool ids in src/content/pools. */
@@ -44,7 +59,7 @@ const pools = new Map()
 const loadedAt = new Map()
 export function loadPool(id) {
   const file = join(POOLS_DIR, `${id}.json`)
-  if (!existsSync(file)) throw new Error(`No pool "${id}" in src/content/pools (build it with: npm run pool:build ${id})`)
+  if (!existsSync(file)) throw new Error(`No pool "${id}" in src/content/pools (write scripts/pools/lists/${id}.txt, then: npm run pool:list ${id})`)
   const mtime = statSync(file).mtimeMs
   if (!pools.has(id) || loadedAt.get(id) !== mtime) {
     loadedAt.set(id, mtime)
@@ -62,55 +77,19 @@ export function loadPool(id) {
 const OPS = ['==', '!=', '<', '<=', '>', '>=', 'includes', 'excludes']
 
 /**
- * Difficulty levels: the share of panners who should strike gold, how many filter 1 should keep and
- * how many may reach the Claim Jumper. Mirrors DIFFICULTY, BALANCE and NEGATION in
- * src/engine/audit.ts (src/content/sync.test.ts fails if they drift). `npm run check-puzzles` runs
- * the full audit.
+ * Difficulty levels, as the audit's targets: the share of first answers already in the vein, how
+ * much sieve 1 lets through, how many answers the vein holds, how many are well known, and how many of the 10
+ * best-known answers may be in the vein. Mirrors DIFFICULTY in src/engine/audit.ts
+ * (src/content/sync.test.ts fails if they drift). `npm run check-puzzles` runs the full audit.
  */
 export const DIFFICULTY = {
-  easy: { min: 0.04, max: 0.12, firstKeeps: 0.5, atClaim: 0.2 },
-  medium: { min: 0.015, max: 0.06, firstKeeps: 0.4, atClaim: 0.12 },
-  hard: { min: 0.005, max: 0.03, firstKeeps: 0.35, atClaim: 0.07 },
-  expert: { min: 0.0015, max: 0.012, firstKeeps: 0.35, atClaim: 0.04 },
+  easy: { min: 0.04, max: 0.2, firstKeeps: 0.5, notable: 3, famous: 2, size: [4, 10] },
+  medium: { min: 0.015, max: 0.1, firstKeeps: 0.4, notable: 2, famous: 1, size: [3, 8] },
+  hard: { min: 0.005, max: 0.05, firstKeeps: 0.35, notable: 1, famous: 1, size: [3, 6] },
 }
 
-/** Coin-flip sides: the share kept by each filter, and how often the smaller and bigger side must stay in. */
-export const BALANCE = { min: 0.35, max: 0.65, minEachWay: 1 }
-
-/** A catch-all side ("not X", "outside X", "another…"): the safe bet to any logical player. */
-export const NEGATION = /\b(not|non|no|never|none|neither|nor|without|other|others|another|else|elsewhere|anywhere|anything|everything|something|anyone|outside|rest)\b|n't\b/i
-
-const alternatives = (s) => String(s).split(/\s*(?:,|\bor\b|\/)\s*/).filter((x) => x.trim()).length
-
-/** Wording problems with a filter's sides (mirrors sideWording in the engine). */
-export function sideWording(sides) {
-  const out = []
-  for (const [k, s] of Object.entries(sides ?? {})) {
-    const which = k === 'pass' ? 'stays-in' : 'knocked-out'
-    if (NEGATION.test(s)) out.push(`the ${which} side "${s}" is a catch-all ("not X", "outside X", "another…"); name what it is instead`)
-    else if (/…|\.\.\.|\betc\b/i.test(s)) out.push(`the ${which} side "${s}" trails off ("…"), so it reads as everything else; name what it is`)
-  }
-  if (sides?.pass && sides?.fail) {
-    const [p, f] = [alternatives(sides.pass), alternatives(sides.fail)]
-    if (Math.max(p, f) >= 3 && Math.min(p, f) === 1) out.push(`one side lists ${Math.max(p, f)} groups against a single one ("${sides.pass}" / "${sides.fail}"); the longer list looks like the safe bet`)
-  }
-  const words = (s) => String(s).trim().split(/\s+/).length
-  if (sides?.pass && sides?.fail && Math.abs(words(sides.pass) - words(sides.fail)) > 3) out.push(`the sides differ a lot in length ("${sides.pass}" / "${sides.fail}"); a much longer side looks like the catch-all`)
-  return out
-}
-
-/**
- * Coin-flip problems of a draft (lopsided splits, catch-all sides), from its preview: these must be
- * fixed before it can be scheduled. Empty = fair.
- */
-export function coinFlipProblems(preview) {
-  const out = []
-  ;(preview.steps ?? []).forEach((s, k) => {
-    if (!s.balanced) out.push(`filter ${k + 1} (${s.label}) splits ${Math.round(s.keep * 100)}/${Math.round((1 - s.keep) * 100)}; the side that stays in must hold ${Math.round(BALANCE.min * 100)}–${Math.round(BALANCE.max * 100)}% of the panners still in`)
-    for (const w of s.wording) out.push(`filter ${k + 1} (${s.label}): ${w}`)
-  })
-  return out
-}
+/** What each sieve should let through of the first answers that reach it, and how much broader than the one above it it may be. Mirrors AUDIT_TARGETS. */
+export const SHAPE = { min: 0.15, max: 0.85, reorder: 0.2, ruleLength: 30 }
 
 export function fits(answer, test) {
   const v = answer.tags[test.tag]
@@ -134,9 +113,10 @@ export function checkDraft(draft) {
   const problems = []
   if (!draft.prompt?.trim()) problems.push('missing "prompt"')
   if (!draft.poolId) problems.push('missing "poolId"')
-  if (!Array.isArray(draft.filters) || draft.filters.length !== 5) problems.push('needs exactly 5 filters')
-  if (!draft.vein?.trim?.()) problems.push('needs a "vein": a short name for what the gold answers share, revealed after the pan (e.g. "Solo hits sung only by women")')
+  if (!Array.isArray(draft.filters) || draft.filters.length !== 5) problems.push('needs exactly 5 sieves ("filters")')
+  if (!draft.vein?.trim?.()) problems.push('needs a "vein": a short name for what the vein answers share, revealed after the day (e.g. "Spiders with two-word names")')
   if (!DIFFICULTY[draft.difficulty]) problems.push(`needs "difficulty": one of ${Object.keys(DIFFICULTY).join(', ')}`)
+  if (!AREAS.includes(draft.area)) problems.push(`needs "area": one of ${AREAS.join(', ')} (a day's five rounds come from five different areas)`)
   let pool = null
   try {
     pool = draft.poolId ? loadPool(draft.poolId) : null
@@ -144,18 +124,18 @@ export function checkDraft(draft) {
     problems.push(e.message)
   }
   ;(draft.filters ?? []).forEach((f, k) => {
-    for (const field of ['label', 'text', 'receipt']) if (!f[field]?.trim?.()) problems.push(`filter ${k + 1}: missing "${field}"`)
-    for (const side of ['pass', 'fail']) if (!f.sides?.[side]?.trim?.()) problems.push(`filter ${k + 1}: missing "sides.${side}" (the two halves shown before the reveal)`)
-    if (f.hint !== undefined) problems.push(`filter ${k + 1}: "hint" is no longer used; show the cutoff as "sides": { "pass", "fail" }`)
-    if (!f.test?.tag) problems.push(`filter ${k + 1}: missing test.tag`)
-    else if (!OPS.includes(f.test.op)) problems.push(`filter ${k + 1}: unknown op "${f.test.op}"`)
-    else if (pool && !pool.answers.some((a) => a.tags[f.test.tag] !== undefined)) problems.push(`filter ${k + 1}: no answer in pool "${draft.poolId}" has a "${f.test.tag}" tag`)
+    if (!f.rule?.trim?.()) problems.push(`sieve ${k + 1}: missing "rule" (what it lets through, in a few plain words)`)
+    else if (f.rule.length > SHAPE.ruleLength) problems.push(`sieve ${k + 1}: "${f.rule}" is ${f.rule.length} characters; keep rules to ${SHAPE.ruleLength} so they read in a glance`)
+    for (const old of ['label', 'sides', 'text', 'receipt', 'missingReceipt', 'hint']) if (f[old] !== undefined) problems.push(`sieve ${k + 1}: "${old}" is no longer used; a sieve is just { rule, test, ifMissing? }`)
+    if (!f.test?.tag) problems.push(`sieve ${k + 1}: missing test.tag`)
+    else if (!OPS.includes(f.test.op)) problems.push(`sieve ${k + 1}: unknown op "${f.test.op}"`)
+    else if (pool && !pool.answers.some((a) => a.tags[f.test.tag] !== undefined)) problems.push(`sieve ${k + 1}: no answer in pool "${draft.poolId}" has a "${f.test.tag}" tag`)
   })
   return problems
 }
 
-/** The answer the Claim Jumper takes in a puzzle: the most-picked answer that fits all five. */
-export function trapOf(puzzle) {
+/** The vein's favourite: the most-picked answer that passes all five (the obvious strike). */
+export function favouriteOf(puzzle) {
   let pool
   try {
     pool = loadPool(puzzle.poolId).answers
@@ -169,7 +149,7 @@ export function trapOf(puzzle) {
   return best?.name ?? null
 }
 
-/** The ids of a puzzle's gold answers: everything that fits all five except the Claim Jumper's target. */
+/** The ids of a puzzle's vein: every answer that passes all five sieves. */
 export function goldOf(puzzle) {
   let pool
   try {
@@ -177,7 +157,5 @@ export function goldOf(puzzle) {
   } catch {
     return null
   }
-  const fitting = pool.filter((a) => puzzle.filters.every((f) => fits(a, f.test)))
-  const trap = trapOf(puzzle)
-  return new Set(fitting.filter((a) => a.name !== trap).map((a) => a.id))
+  return new Set(pool.filter((a) => puzzle.filters.every((f) => fits(a, f.test))).map((a) => a.id))
 }

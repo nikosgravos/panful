@@ -1,0 +1,50 @@
+{
+  "id": "superhero-early-avengers",
+  "area": "screen",
+  "prompt": "Name a superhero",
+  "poolId": "superhero",
+  "difficulty": "easy",
+  "vein": "Unmasked early Avengers who can't fly",
+  "filters": [
+    {
+      "rule": "A Marvel hero",
+      "test": {
+        "tag": "publisher",
+        "op": "==",
+        "value": "marvel"
+      }
+    },
+    {
+      "rule": "Can't fly",
+      "test": {
+        "tag": "flies",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "First appeared before 1965",
+      "test": {
+        "tag": "debut",
+        "op": "<",
+        "value": 1965
+      }
+    },
+    {
+      "rule": "An Avenger",
+      "test": {
+        "tag": "team",
+        "op": "==",
+        "value": "avengers"
+      }
+    },
+    {
+      "rule": "No mask",
+      "test": {
+        "tag": "mask",
+        "op": "==",
+        "value": false
+      }
+    }
+  ]
+}

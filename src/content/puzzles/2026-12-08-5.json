@@ -1,0 +1,50 @@
+{
+  "id": "vegetable-green-americas",
+  "area": "food",
+  "prompt": "Name a vegetable",
+  "poolId": "vegetable",
+  "difficulty": "hard",
+  "vein": "Green, cooked, and first grown in the Americas",
+  "filters": [
+    {
+      "rule": "Not in the cabbage family",
+      "test": {
+        "tag": "cabbage",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "First grown in the Americas",
+      "test": {
+        "tag": "americas",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "Grows above ground",
+      "test": {
+        "tag": "underground",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Sold green",
+      "test": {
+        "tag": "colours",
+        "op": "includes",
+        "value": "green"
+      }
+    },
+    {
+      "rule": "Usually eaten cooked",
+      "test": {
+        "tag": "raw",
+        "op": "==",
+        "value": false
+      }
+    }
+  ]
+}

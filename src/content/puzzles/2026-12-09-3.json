@@ -1,0 +1,50 @@
+{
+  "id": "country-crown-kingdoms",
+  "area": "world",
+  "prompt": "Name a country",
+  "poolId": "country",
+  "difficulty": "medium",
+  "vein": "Scandinavian crowns",
+  "filters": [
+    {
+      "rule": "Under 60 million people",
+      "test": {
+        "tag": "population",
+        "op": "<",
+        "value": 60000000
+      }
+    },
+    {
+      "rule": "Bigger than 300,000 km²",
+      "test": {
+        "tag": "areaKm2",
+        "op": ">=",
+        "value": 300000
+      }
+    },
+    {
+      "rule": "Capital is the biggest city",
+      "test": {
+        "tag": "capitalLargest",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "Has a king or queen",
+      "test": {
+        "tag": "monarchy",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "Currency called a crown",
+      "test": {
+        "tag": "currency",
+        "op": "==",
+        "value": "crown"
+      }
+    }
+  ]
+}

@@ -18,21 +18,21 @@ export const ZOO: Answer[] = [
   a('wildebeest', 'Wildebeest', 4, ['africa'], 'herbivore', 200, ['gnu']),
 ]
 
-// Survivors: 9 → 8 (four legs) → 7 (Africa) → 6 (no meat) → 4 (7+ letters) → 3 (> 500 kg), then the Claim Jumper takes 1
+// Survivors: 9 → 8 (four legs) → 7 (Africa) → 6 (no meat) → 4 (7+ letters) → 3 (> 500 kg): the vein is
+// Giraffe, Elephant and Hippopotamus.
 export const ZOO_PUZZLE: Puzzle = {
   id: 'zoo-7',
   number: 7,
   prompt: 'Name an animal',
   poolId: 'zoo',
   filters: [
-    { label: 'Body', text: '…has four legs', sides: { pass: 'Has four legs', fail: "Doesn't have four legs" }, test: { tag: 'legs', op: '==', value: 4 }, receipt: "{answer} doesn't have four legs." },
-    { label: 'Habitat', text: '…found in the wild in Africa', sides: { pass: 'Found in the wild in Africa', fail: 'Not found in the wild in Africa' }, test: { tag: 'regions', op: 'includes', value: 'africa' }, receipt: "{answer} isn't found in the wild in Africa." },
-    { label: 'Diet', text: "…doesn't eat meat", sides: { pass: "Doesn't eat meat", fail: 'Eats meat' }, test: { tag: 'diet', op: '==', value: 'herbivore' }, receipt: '{answer} eats meat.' },
-    { label: 'Name', text: '…has a name with 7+ letters', sides: { pass: 'Name has 7 or more letters', fail: 'Name has 6 letters or fewer' }, test: { tag: 'letters', op: '>=', value: 7 }, receipt: '“{answer}” has only {letters} letters.' },
-    { label: 'Size', text: '…is heavier than a grand piano', sides: { pass: 'Heavier than a grand piano', fail: 'A grand piano or lighter' }, test: { tag: 'massKg', op: '>', value: 500 }, receipt: '{answer} is lighter than a grand piano.' },
+    { rule: 'Four legs', test: { tag: 'legs', op: '==', value: 4 } },
+    { rule: 'Lives wild in Africa', test: { tag: 'regions', op: 'includes', value: 'africa' } },
+    { rule: 'Eats no meat', test: { tag: 'diet', op: '==', value: 'herbivore' } },
+    { rule: 'Name of 7+ letters', test: { tag: 'letters', op: '>=', value: 7 } },
+    { rule: 'Over 500 kg', test: { tag: 'massKg', op: '>', value: 500 } },
   ],
-  // Lion is the most-picked overall but is knocked out by "no meat",
-  // so the Claim Jumper takes Elephant, the most-picked answer that fits all five filters.
+  // Lion is the most-picked overall but is caught by "No meat"; the vein's favourite is Elephant.
   picks: { lion: 0.3, elephant: 0.25, tiger: 0.15, giraffe: 0.1, zebra: 0.1, hippopotamus: 0.05, ostrich: 0.05 },
 }
 

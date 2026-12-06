@@ -1,4 +1,4 @@
-import { MAX_GOLD } from './game'
+import { MAX_GOLD, ROUND_COUNT } from './game'
 import type { Difficulty } from './types'
 
 // How a day's panners scored: a histogram of real scores, drawn as a smooth curve on the result
@@ -74,21 +74,21 @@ export function curveHeight(d: ScoreDistribution, gold: number): number {
   return Math.max(0, Math.min(1, (2 * k3 - 3 * k2 + 1) * y0 + (k3 - 2 * k2 + k) * m0 + (-2 * k3 + 3 * k2) * y1 + (k3 - k2) * m1))
 }
 
-/** A typical day at each difficulty: the average score and how widely scores spread around it. */
-const TYPICAL: Readonly<Record<Difficulty, { mean: number; sd: number }>> = {
-  easy: { mean: 1350, sd: 385 },
-  medium: { mean: 1200, sd: 385 },
-  hard: { mean: 1050, sd: 360 },
-  expert: { mean: 930, sd: 330 },
-}
+/** A typical round's gold at each difficulty (a day adds up its five rounds). */
+const TYPICAL_ROUND: Readonly<Record<Difficulty, number>> = { easy: 330, medium: 280, hard: 225 }
+
+/** How widely a day's scores spread around its average. */
+const TYPICAL_SD = 430
 
 /**
- * An estimated day: `players` panners in a normal distribution around the difficulty's average,
- * nudged a little by the seed (some themes are kinder). The same seed gives the same day.
+ * An estimated day: `players` panners in a normal distribution around the average of its rounds'
+ * difficulties (one difficulty = five rounds of it), nudged a little by the seed (some themes are
+ * kinder). The same seed gives the same day.
  */
-export function typicalDay(difficulty: Difficulty, seed: number, players = 4000): ScoreDistribution {
+export function typicalDay(difficulty: Difficulty | readonly Difficulty[], seed: number, players = 4000): ScoreDistribution {
+  const levels = typeof difficulty === 'string' ? Array<Difficulty>(ROUND_COUNT).fill(difficulty) : difficulty
   const nudge = (((Math.imul(seed ^ (seed >>> 15), 0x2c1b3c6d) >>> 8) % 1000) / 999 - 0.5) * 120
-  const mean = TYPICAL[difficulty].mean + nudge, { sd } = TYPICAL[difficulty]
+  const mean = levels.reduce((s, d) => s + TYPICAL_ROUND[d], 0) + nudge, sd = TYPICAL_SD
   const width = MAX_GOLD / BINS
   const bell = Array.from({ length: BINS }, (_, i) => Math.exp(-(((i + 0.5) * width - mean) ** 2) / (2 * sd * sd)))
   const total = bell.reduce((a, b) => a + b, 0)

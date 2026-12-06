@@ -1,19 +1,20 @@
 // The admin page's API (npm run admin). A Vite plugin, so it only exists in the local admin
 // server: never in the built site. It reads and writes the same files as the puzzle scripts:
-// src/content/puzzles/YYYY-MM-DD.json (the schedule) and drafts/*.json (drafts, not committed).
+// src/content/puzzles/YYYY-MM-DD-N.json (round N of a day; its key is the name without .json) and
+// drafts/*.json (drafts, not committed).
 //
 //   GET  /api/state                     schedule (with previews and warnings), drafts, jobs
 //   GET  /api/pools                     every pool with a summary of its tags
 //   GET  /api/pool/<id>/find?q=…        answers matching q, with their tags
 //   POST /api/preview     { draft, date? }        funnel, verdict and freshness for a draft
-//   POST /api/move        { from, to }            move a puzzle (swaps when `to` is taken)
-//   POST /api/schedule    { file? | draft, date } put a draft on a day
-//   POST /api/unschedule  { date }                take a puzzle back to the drafts
-//   POST /api/puzzle      { date, draft }         save changes to a scheduled puzzle
+//   POST /api/move        { from, to }            move a round (from: a key; to: a key, swapping, or a date)
+//   POST /api/schedule    { file? | draft, date } put a draft on a day (date) or in a round (key)
+//   POST /api/unschedule  { key }                 take a round back to the drafts
+//   POST /api/puzzle      { key, draft }          save changes to a scheduled round
 //   POST /api/draft       { file?, draft }        save a draft
 //   POST /api/draft/delete { file }
 //   POST /api/claude      { request, target?, forDate? }  Claude Code designs a new draft, or revises
-//                                                 a draft ({ file }) or scheduled pan ({ date }) (background job)
+//                                                 a draft ({ file }) or scheduled round ({ key }) (background job)
 //   GET  /api/git                               uncommitted content changes
 //   POST /api/publish     { message }             lint, test, build, commit and push (background job)
 
@@ -21,7 +22,7 @@ import { spawn } from 'node:child_process'
 import { mkdtempSync, readFileSync, statSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { POOLS_DIR, ROOT, localDate, loadPool, poolIds, scheduled } from '../puzzles/common.mjs'
+import { POOLS_DIR, ROOT, ROUND_COUNT, localDate, loadPool, poolIds, scheduled } from '../puzzles/common.mjs'
 import { previewDraft } from '../puzzles/preview.mjs'
 import { normalize as norm } from '../util.mjs'
 import { deleteDraft, draftFile, listDrafts, movePuzzle, queueDraft, saveDraft, unschedulePuzzle, updatePuzzle } from '../puzzles/schedule.mjs'
@@ -46,22 +47,15 @@ function cachedPreview(puzzle, history) {
   return previews.get(key)
 }
 
-/** Rhythm warnings across days: the same list too often, too many hard pans in a row. */
+/** Rhythm warnings: a day's rounds sharing an area, the same list on consecutive days, a day without five rounds. */
 function rhythm(all, i) {
   const out = []
-  const p = all[i].puzzle
-  const run = (pred) => {
-    let n = 1
-    for (let j = i - 1; j >= 0 && pred(all[j].puzzle); j--) n++
-    return n
-  }
-  const samePool = run((q) => q.poolId === p.poolId)
-  if (samePool > 2) out.push(`${samePool} days running on the "${p.poolId}" list`)
-  const hard = (q) => q.difficulty === 'hard' || q.difficulty === 'expert'
-  if (hard(p)) {
-    const n = run(hard)
-    if (n > 2) out.push(`${n} hard or expert pans in a row`)
-  }
+  const { date, key, puzzle: p } = all[i]
+  const sameDay = all.filter((q) => q.date === date)
+  if (sameDay.some((q) => q.key !== key && q.puzzle.area === p.area)) out.push(`another round that day is also "${p.area}"`)
+  if (sameDay.length < ROUND_COUNT) out.push(`the day has only ${sameDay.length} of ${ROUND_COUNT} rounds`)
+  const yesterday = new Date(Date.parse(`${date}T12:00:00Z`) - 86400000).toISOString().slice(0, 10)
+  if (all.some((q) => q.date === yesterday && q.puzzle.poolId === p.poolId)) out.push(`the "${p.poolId}" list was also used the day before`)
   return out
 }
 
@@ -73,29 +67,32 @@ function state() {
     const warnings = [...rhythm(all, i)]
     if (pv.problems.length) warnings.push(...pv.problems)
     else {
-      if (pv.difficulty.strike.verdict !== 'on target') warnings.push(`off target for ${p.puzzle.difficulty}: ${pv.difficulty.strike.verdict.toLowerCase()} (${(pv.difficulty.strike.value * 100).toFixed(1)}% strike gold)`)
+      for (const [k, m] of Object.entries(pv.difficulty)) if (m.verdict && m.verdict !== 'on target') warnings.push(`off target for ${p.puzzle.difficulty}: ${k} ${m.verdict.toLowerCase()}`)
       pv.steps.forEach((s, k) => {
-        if (!s.balanced) warnings.push(`filter ${k + 1} splits ${Math.round(s.keep * 100)}/${Math.round((1 - s.keep) * 100)}: one side looks like the safe bet`)
-        for (const wd of s.wording) warnings.push(`filter ${k + 1}: ${wd}`)
+        if (!s.inBand) warnings.push(`sieve ${k + 1} lets through ${Math.round(s.keep * 100)}% of what reaches it`)
       })
-      if (!pv.balance.mixed) warnings.push(`the bigger side stays in at ${pv.balance.bigger} of 5 filters: predictable`)
-      if (!pv.freshness.ok) warnings.push(...pv.freshness.filters.filter((f) => f.verdict !== 'fresh').map((f) => `${f.label}: ${f.verdict.toLowerCase()} (${f.where.join(', ')})`), ...pv.freshness.notes)
+      if (!pv.shape.broadFirst) warnings.push('a broad sieve sits under a sharp one: put broad sieves first')
+      if (!pv.shape.shortRules) warnings.push('a rule is too long to read in a glance')
+      warnings.push(...pv.repeats)
+      if (!pv.freshness.ok) warnings.push(...pv.freshness.filters.filter((f) => f.verdict !== 'fresh').map((f) => `${f.rule}: ${f.verdict.toLowerCase()} (${f.where.join(', ')})`), ...pv.freshness.notes)
     }
     return {
+      key: p.key,
       date: p.date,
+      round: p.round,
       number: p.number,
       status: p.date < today ? 'past' : p.date === today ? 'live' : 'queued',
       puzzle: p.puzzle,
-      summary: pv.problems.length ? null : { strike: pv.difficulty.strike.value, verdict: pv.difficulty.strike.verdict, trap: pv.trap?.name ?? null, goldCount: pv.gold.count, fresh: pv.freshness.fresh, freshOk: pv.freshness.ok },
+      summary: pv.problems.length ? null : { vein: pv.difficulty.vein.value, verdict: pv.difficulty.vein.verdict, favourite: pv.favourite?.name ?? null, veinCount: pv.vein.count, fresh: pv.freshness.fresh, freshOk: pv.freshness.ok },
       warnings,
     }
   })
   return { today, puzzles, drafts: listDrafts(), jobs: jobList() }
 }
 
-/** History for previewing a draft: the puzzles before `date`, or all of them (leaving out `id`). */
-function historyFor(date, id) {
-  return scheduled().filter((p) => (date ? p.date < date : true) && (!id || p.puzzle.id !== id))
+/** History for previewing a draft: the rounds before `where` (a date or a key), or all of them (leaving out `id`). */
+function historyFor(where, id) {
+  return scheduled().filter((p) => (where ? (where.length > 10 ? p.key < where : p.date < where) : true) && (!id || p.puzzle.id !== id))
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -195,7 +192,7 @@ const CLAUDE_TOOLS = ['Read', 'Write', 'Edit', 'Glob', 'Grep', 'WebSearch', 'Web
 
 const HEADLESS = 'You are running headless from the PANFUL admin page, so you cannot ask questions: choose sensible defaults and say what you chose.'
 const NO_PUBLISH = 'Do not run puzzle:add, do not move puzzles between dates, and do not commit or push: the admin schedules and publishes.'
-const CARD = 'End with a short design card: prompt, difficulty and verdict, vein, the five filters, trap, gold answers, and the file you wrote.'
+const CARD = 'End with a short design card: prompt, area, difficulty and verdict, vein, the five sieves, the best-known vein answers, and the file you wrote.'
 
 /**
  * Claude Code designs a new draft, or revises one: `target` is { file } for a draft or { date }
@@ -204,14 +201,14 @@ const CARD = 'End with a short design card: prompt, difficulty and verdict, vein
 function startClaude(request, { target, forDate } = {}) {
   let title = request
   let lines
-  if (target?.date) {
-    const file = `src/content/puzzles/${target.date}.json`
-    title = `Revise ${target.date}: ${request}`
+  if (target?.key) {
+    const file = `src/content/puzzles/${target.key}.json`
+    title = `Revise ${target.key}: ${request}`
     lines = [
       `/panful-puzzle Revise the scheduled pan in ${file}: ${request}`,
       '',
       HEADLESS,
-      `Edit ${file} in place and keep its "id" exactly (saved scores are keyed by it). Extend the answer pool if needed. Check it with npm run puzzle:try ${file} until it is on target and fresh, and touch no other puzzle.`,
+      `Edit ${file} in place and keep its "id" exactly (saved scores are keyed by it). Extend the answer pool if needed. Keep its "area". Check it with npm run puzzle:try ${file} until it is on target and fresh, and touch no other round.`,
       NO_PUBLISH,
       CARD,
     ]
@@ -230,7 +227,7 @@ function startClaude(request, { target, forDate } = {}) {
       `/panful-puzzle ${request}`,
       '',
       `${HEADLESS} Use medium if no difficulty is given.`,
-      ...(forDate ? [`The pan is meant for ${forDate} (${new Date(`${forDate}T12:00:00Z`).toLocaleDateString('en-US', { weekday: 'long', timeZone: 'UTC' })}): consider calendar tie-ins, and the pans around that date for rhythm and freshness (npm run puzzle:list).`] : []),
+      ...(forDate ? [`The round is meant for ${forDate} (${new Date(`${forDate}T12:00:00Z`).toLocaleDateString('en-US', { weekday: 'long', timeZone: 'UTC' })}): consider calendar tie-ins, pick an area that day doesn't have yet (npm run puzzle:list), and check the days around it for freshness.`] : []),
       'Build or extend an answer pool if needed. Finish by writing the draft to drafts/<slug>.json and checking it with npm run puzzle:try until it is on target and fresh. Do not edit src/content/puzzles.',
       NO_PUBLISH,
       CARD,
@@ -305,8 +302,8 @@ const routes = {
   'POST /api/preview': ({ draft, date }) => previewDraft(draft, historyFor(date, draft.id)),
   'POST /api/move': ({ from, to }) => movePuzzle(from, to),
   'POST /api/schedule': ({ file, draft, date }) => (file ? queueDraft(JSON.parse(readFileSync(draftFile(file), 'utf8')), date, { file: draftFile(file) }) : queueDraft(draft, date, { name: draft.vein ?? draft.prompt })),
-  'POST /api/unschedule': ({ date }) => unschedulePuzzle(date),
-  'POST /api/puzzle': ({ date, draft }) => (updatePuzzle(date, draft), { ok: true }),
+  'POST /api/unschedule': ({ key }) => unschedulePuzzle(key),
+  'POST /api/puzzle': ({ key, draft }) => (updatePuzzle(key, draft), { ok: true }),
   'POST /api/draft': ({ file, draft }) => ({ file: saveDraft(draft, file) }),
   'POST /api/draft/delete': ({ file }) => (deleteDraft(file), { ok: true }),
   'POST /api/claude': ({ request, target, forDate }) => {

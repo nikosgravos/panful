@@ -1,0 +1,50 @@
+{
+  "id": "sport-solo-judged",
+  "area": "sport",
+  "prompt": "Name a sport",
+  "poolId": "sport",
+  "difficulty": "easy",
+  "vein": "Solo Olympic sports scored by judges",
+  "filters": [
+    {
+      "rule": "In the Olympics",
+      "test": {
+        "tag": "olympic",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "Done on your own",
+      "test": {
+        "tag": "team",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "No net",
+      "test": {
+        "tag": "net",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Not aiming at a target",
+      "test": {
+        "tag": "target",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Scored by judges",
+      "test": {
+        "tag": "judged",
+        "op": "==",
+        "value": true
+      }
+    }
+  ]
+}

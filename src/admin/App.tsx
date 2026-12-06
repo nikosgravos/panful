@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react'
-import { api, dayLabel, type Draft, type PoolInfo, type State } from './api'
+import { api, dayLabel, type Draft, type PoolInfo, type Scheduled, type State } from './api'
 import { Calendar } from './Calendar'
 import type { Drag } from './drag'
 import { Editor, type EditorMode } from './Editor'
@@ -67,27 +67,33 @@ export function App() {
 
   if (!state) return <div className="adm-loading">{error || 'Loading the schedule…'}</div>
   const { today, puzzles, drafts } = state
-  const byDate = new Map(puzzles.map((p) => [p.date, p]))
+  const byDate = new Map<string, Scheduled[]>()
+  for (const p of puzzles) byDate.set(p.date, [...(byDate.get(p.date) ?? []), p])
+  const byKey = new Map(puzzles.map((p) => [p.key, p]))
   const released = (date: string) => date <= today
+  const full = (date: string) => (byDate.get(date)?.length ?? 0) >= 3
 
-  /** Drop handling: the rules of the calendar. */
+  /** Drop handling: the rules of the calendar. `target` is a day, a round's key, or the drafts tray. */
   const drop = (drag: Drag, target: string | 'tray') => {
+    const targetDate = target.slice(0, 10)
     if (drag.type === 'puzzle') {
-      const p = byDate.get(drag.date)
+      const p = byKey.get(drag.key)
       if (!p) return
       if (target === 'tray') {
-        if (!confirm(`Take #${p.number} "${p.puzzle.prompt}" off ${p.date}? It goes back to the drafts.${released(p.date) ? '\n\nPlayers have already seen this pan, and the pans after it will be renumbered.' : ''}`)) return
-        return act(() => api.unschedule(p.date), `#${p.number} is back in the drafts`)
+        if (!confirm(`Take "${p.puzzle.prompt}" off day #${p.number} (${p.date})? It goes back to the drafts.${released(p.date) ? '\n\nPlayers have already seen this day.' : ''}`)) return
+        return act(() => api.unschedule(p.key), `“${p.puzzle.prompt}” is back in the drafts`)
       }
-      if (target === drag.date) return
-      const other = byDate.get(target)
-      if ((released(drag.date) || released(target)) && !confirm(`This changes a day players have already seen (${[drag.date, target].filter(released).join(' and ')}). Continue?`)) return
-      return act(() => api.move(drag.date, target), other ? `Swapped “${p.puzzle.prompt}” and “${other.puzzle.prompt}”` : `Moved “${p.puzzle.prompt}” to ${dayLabel(target)}`)
+      if (target === drag.key || target === p.date) return
+      const other = byKey.get(target)
+      if (!other && full(targetDate)) return alert(`${targetDate} already has its five rounds. Drop onto one of them to swap.`)
+      if ((released(p.date) || released(targetDate)) && !confirm(`This changes a day players have already seen (${[p.date, targetDate].filter(released).join(' and ')}). Continue?`)) return
+      return act(() => api.move(drag.key, target), other ? `Swapped “${p.puzzle.prompt}” and “${other.puzzle.prompt}”` : `Moved “${p.puzzle.prompt}” to ${dayLabel(targetDate)}`)
     }
     if (target === 'tray') return
     const d = drafts.find((x) => x.file === drag.file)
     if (!d?.draft) return
-    if (byDate.has(target)) return alert(`${target} already has a pan. Drop the draft on a free day, or move that pan first.`)
+    target = targetDate
+    if (full(target)) return alert(`${target} already has its five rounds. Drop the draft on a day with room.`)
     if (d.problems.length) {
       alert(`This draft isn't finished yet:\n- ${d.problems.join('\n- ')}`)
       return setOpen({ draft: d.draft, mode: { kind: 'draft', file: d.file } })
@@ -106,7 +112,7 @@ export function App() {
         <div className="adm-today">Today · {dayLabel(today)}</div>
         <div className="adm-actions">
           <button className="btn-gold" onClick={() => setDialog({ kind: 'claude' })}>
-            ✦ New pan
+            ✦ New round
           </button>
           <button className="btn-dark" onClick={() => setDialog({ kind: 'publish' })}>
             Publish
@@ -119,7 +125,7 @@ export function App() {
           today={today}
           byDate={byDate}
           onDrop={drop}
-          onOpen={(p) => setOpen({ draft: p.puzzle, mode: { kind: 'scheduled', date: p.date, number: p.number, released: released(p.date) } })}
+          onOpen={(p) => setOpen({ draft: p.puzzle, mode: { kind: 'scheduled', key: p.key, date: p.date, round: p.round, number: p.number, released: released(p.date) } })}
           onAsk={(date) => setDialog({ kind: 'claude', forDate: date })}
         />
         <aside className="adm-side">
@@ -134,7 +140,7 @@ export function App() {
           mode={open.mode}
           pools={pools}
           today={today}
-          isTaken={(date) => byDate.has(date)}
+          isTaken={full}
           onClose={() => setOpen(null)}
           onDone={async (msg) => {
             setOpen(null)
@@ -142,7 +148,7 @@ export function App() {
             await refresh()
           }}
           onRevise={(request) => {
-            const target = open.mode.kind === 'draft' ? { file: open.mode.file } : { date: open.mode.date }
+            const target = open.mode.kind === 'draft' ? { file: open.mode.file } : { key: open.mode.key }
             api.claude(request, { target }).then(() => started('Claude is revising it: follow along under Jobs'), (e: Error) => alert(e.message))
           }}
         />

@@ -1,0 +1,50 @@
+{
+  "id": "boardgame-american-teams",
+  "area": "games",
+  "prompt": "Name a board game",
+  "poolId": "boardgame",
+  "difficulty": "hard",
+  "vein": "American dice games played in teams",
+  "filters": [
+    {
+      "rule": "Invented in the USA",
+      "test": {
+        "tag": "from",
+        "op": "==",
+        "value": "usa"
+      }
+    },
+    {
+      "rule": "Not just for two players",
+      "test": {
+        "tag": "twoPlayer",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "You roll dice",
+      "test": {
+        "tag": "dice",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "No play money",
+      "test": {
+        "tag": "money",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Played in teams",
+      "test": {
+        "tag": "teams",
+        "op": "==",
+        "value": true
+      }
+    }
+  ]
+}

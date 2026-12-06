@@ -120,7 +120,7 @@ export function Publish({ puzzles, today, onClose, onStarted }: { puzzles: Sched
   return (
     <Modal title="Publish" onClose={onClose}>
       <p className="modal-note">
-        Checks everything (lint, tests, fairness audit, build), then commits the pans and answer lists and pushes. The site updates in a minute or two. {queued} pan{queued === 1 ? '' : 's'} queued after today.
+        Checks everything (lint, tests, fairness audit, build), then commits the pans and answer lists and pushes. The site updates in a minute or two. {queued} round{queued === 1 ? '' : 's'} queued after today.
       </p>
       {warned.length > 0 && (
         <div className="modal-warn">

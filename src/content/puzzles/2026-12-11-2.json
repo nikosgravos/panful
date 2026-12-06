@@ -1,0 +1,50 @@
+{
+  "id": "carbrand-f1-founders",
+  "area": "culture",
+  "prompt": "Name a car brand",
+  "poolId": "carbrand",
+  "difficulty": "easy",
+  "vein": "Luxury racing names, none of them Italian",
+  "filters": [
+    {
+      "rule": "Not only electric",
+      "test": {
+        "tag": "electric",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Named after a person",
+      "test": {
+        "tag": "namedPerson",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "A luxury or sports brand",
+      "test": {
+        "tag": "luxury",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "Not Italian",
+      "test": {
+        "tag": "country",
+        "op": "!=",
+        "value": "italy"
+      }
+    },
+    {
+      "rule": "Has raced in Formula One",
+      "test": {
+        "tag": "f1",
+        "op": "==",
+        "value": true
+      }
+    }
+  ]
+}

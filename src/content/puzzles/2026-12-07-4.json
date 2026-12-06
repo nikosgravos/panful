@@ -1,0 +1,50 @@
+{
+  "id": "villain-singing-sorcerers",
+  "area": "screen",
+  "prompt": "Name a villain from an animated film",
+  "poolId": "villain",
+  "difficulty": "medium",
+  "vein": "Modern sorcerers with their own song",
+  "filters": [
+    {
+      "rule": "Not a Pixar film",
+      "test": {
+        "tag": "studio",
+        "op": "!=",
+        "value": "pixar"
+      }
+    },
+    {
+      "rule": "Sings their own song",
+      "test": {
+        "tag": "sings",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "Uses magic or powers",
+      "test": {
+        "tag": "magic",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "A human or an animal",
+      "test": {
+        "tag": "kind",
+        "op": "!=",
+        "value": "other"
+      }
+    },
+    {
+      "rule": "Film from 2000 or later",
+      "test": {
+        "tag": "year",
+        "op": ">=",
+        "value": 2000
+      }
+    }
+  ]
+}

@@ -4,7 +4,7 @@ Stack, costs and a step-by-step migration. Prices checked November 2026; confirm
 
 ## Today, and why it can't scale
 
-Puzzles and answer lists ship as static files on GitHub Pages; the browser unlocks pans at New York midnight and checks every filter itself; scores live in localStorage (`panful:results` by puzzle id, `panful:days`); "most picked" is modelled from familiarity.
+Puzzles and answer lists ship as static files on GitHub Pages; the browser unlocks pans at New York midnight and checks every sieve itself; scores live in localStorage (`panful:results` by puzzle id, `panful:days`); "most picked" is modelled from familiarity.
 
 1. **Spoilers:** future puzzles and every answer's tags are in the public bundle.
 2. **Scheduling is a deploy.**
@@ -18,9 +18,9 @@ Each step is shippable alone and maps to one folder (see the README's Layout).
 | Step | Change | Folder |
 |---|---|---|
 | 1. Sync without accounts | Random device id in localStorage; `plays` table; scores and streaks computed on the server in New York days | `src/ui/results.ts` → API |
-| 2. Puzzles from a database | `GET /api/pan/today` returns prompt, sides and payouts, never future pans or which side stays; CDN-cached until midnight | `src/content/` → `puzzles` table |
+| 2. Puzzles from a database | `GET /api/pan/today` returns the prompt and pan count, never future pans or the sieves' rules (they come back one pan at a time); CDN-cached until midnight | `src/content/` → `puzzles` table |
 | 3. Server-side checking | `POST /api/pan/:id/step` runs the engine on the server; the browser gets names and aliases only (a few hundred KB) | `src/engine/` shared by client and API |
-| 4. Real picks | `picks` counts; real scores for the result screen's curve and "Beat X%" (`setScoreSource` in `src/content/scores.ts`, now an estimated bell curve); stats screen; calibrate `popPower` from data. The live Claim Jumper target stays fixed in advance | API + `scripts/puzzles/` |
+| 4. Real picks | `picks` counts; real scores for the result screen's curve and "Beat X%" (`setScoreSource` in `src/content/scores.ts`, now an estimated bell curve); stats screen; calibrate `popPower` from data. Results and scores are per day (five rounds) | API + `scripts/puzzles/` |
 | 5. Admin online | Same admin page and endpoints, backed by the `puzzles` table behind a login; the audit blocks unfair pans | `src/admin/`, `scripts/admin/api.mjs` |
 | 6. Money (optional) | Ads once traffic qualifies; paid themed packs via Stripe | — |
 
@@ -35,7 +35,7 @@ Answer lists stay offline jobs (`scripts/pools/`), published as immutable versio
 | Users | Postgres `users`: device id first, optional Google/email login that links history |
 | Plays | `plays(user_id, puzzle_id, first_answer, events jsonb, score, walked, finished_at)` |
 | Pick counts | `picks(puzzle_id, answer_id, count)`; Redis counters at scale |
-| Analytics | PostHog or Google Analytics: funnels, drop-off per filter, pay-clock timing |
+| Analytics | PostHog or Google Analytics: funnels, drop-off per sieve, pans used per day |
 
 Privacy: keep scores and pick counts, discard guests' raw answers, hash IPs (salted) for rate limiting, publish a privacy policy and offer deletion (GDPR).
 

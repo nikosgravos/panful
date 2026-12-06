@@ -1,0 +1,50 @@
+{
+  "id": "country-green-crowds",
+  "area": "world",
+  "prompt": "Name a country",
+  "poolId": "country",
+  "difficulty": "hard",
+  "vein": "Giants with green flags, driving on the right",
+  "filters": [
+    {
+      "rule": "Not in Europe",
+      "test": {
+        "tag": "continents",
+        "op": "excludes",
+        "value": "europe"
+      }
+    },
+    {
+      "rule": "Never hosted Summer Olympics",
+      "test": {
+        "tag": "summerOlympics",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Green on its flag",
+      "test": {
+        "tag": "flag",
+        "op": "includes",
+        "value": "green"
+      }
+    },
+    {
+      "rule": "Drives on the right",
+      "test": {
+        "tag": "drivesLeft",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Over 60 million people",
+      "test": {
+        "tag": "population",
+        "op": ">=",
+        "value": 60000000
+      }
+    }
+  ]
+}

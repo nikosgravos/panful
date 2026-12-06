@@ -1,0 +1,2203 @@
+{
+ "id": "flower",
+ "title": "Flowers",
+ "rules": "A flower people grow, pick or give, by its everyday name (a kind, not a variety). Blossoms of trees count (\"cherry blossom\"). colours = the colours its flowers commonly come in. bulb = grows from a bulb, corm or tuber (tulips, crocuses, dahlias); irises, peonies and lotuses grow from rhizomes or roots and don't count. woody = grows on a bush, a tree or a woody climber (roses, magnolias, wisteria, lavender). person = named after a real person (the dahlia after Anders Dahl, the poinsettia after Joel Poinsett). daisy = in the daisy family (sunflowers, dandelions, dahlias and marigolds are). scent = famous for its strong scent. climber = grows as a climbing or trailing plant up walls and fences (wisteria, clematis, sweet peas). native = the one continent it comes from in the wild: europe (the Mediterranean counts), asia, africa, americas, australia; blank if it grows wild on several.",
+ "source": "Hand-made list: scripts/pools/lists/flower.txt (npm run pool:list flower)",
+ "built": "2026-12-05",
+ "answers": [
+  {
+   "id": "rose",
+   "name": "Rose",
+   "aliases": [
+    "roses"
+   ],
+   "pop": 100,
+   "tags": {
+    "colours": [
+     "red",
+     "pink",
+     "white",
+     "yellow",
+     "orange"
+    ],
+    "bulb": false,
+    "woody": true,
+    "person": false,
+    "daisy": false,
+    "scent": true,
+    "climber": false
+   }
+  },
+  {
+   "id": "sunflower",
+   "name": "Sunflower",
+   "pop": 88,
+   "tags": {
+    "colours": [
+     "yellow"
+    ],
+    "bulb": false,
+    "woody": false,
+    "person": false,
+    "daisy": true,
+    "scent": false,
+    "climber": false,
+    "native": "americas"
+   }
+  },
+  {
+   "id": "tulip",
+   "name": "Tulip",
+   "pop": 86,
+   "tags": {
+    "colours": [
+     "red",
+     "pink",
+     "yellow",
+     "white",
+     "purple",
+     "orange"
+    ],
+    "bulb": true,
+    "woody": false,
+    "person": false,
+    "daisy": false,
+    "scent": false,
+    "climber": false,
+    "native": "asia"
+   }
+  },
+  {
+   "id": "daisy",
+   "name": "Daisy",
+   "aliases": [
+    "oxeye daisy",
+    "common daisy"
+   ],
+   "pop": 82,
+   "tags": {
+    "colours": [
+     "white"
+    ],
+    "bulb": false,
+    "woody": false,
+    "person": false,
+    "daisy": true,
+    "scent": false,
+    "climber": false,
+    "native": "europe"
+   }
+  },
+  {
+   "id": "lily",
+   "name": "Lily",
+   "aliases": [
+    "tiger lily",
+    "lilies"
+   ],
+   "pop": 76,
+   "tags": {
+    "colours": [
+     "white",
+     "pink",
+     "orange",
+     "yellow"
+    ],
+    "bulb": true,
+    "woody": false,
+    "person": false,
+    "daisy": false,
+    "scent": true,
+    "climber": false
+   }
+  },
+  {
+   "id": "orchid",
+   "name": "Orchid",
+   "pop": 70,
+   "tags": {
+    "colours": [
+     "purple",
+     "pink",
+     "white"
+    ],
+    "bulb": false,
+    "woody": false,
+    "person": false,
+    "daisy": false,
+    "scent": false,
+    "climber": false
+   }
+  },
+  {
+   "id": "daffodil",
+   "name": "Daffodil",
+   "aliases": [
+    "narcissus",
+    "jonquil"
+   ],
+   "pop": 62,
+   "tags": {
+    "colours": [
+     "yellow",
+     "white"
+    ],
+    "bulb": true,
+    "woody": false,
+    "person": false,
+    "daisy": false,
+    "scent": false,
+    "climber": false,
+    "native": "europe"
+   }
+  },
+  {
+   "id": "lavender",
+   "name": "Lavender",
+   "pop": 58,
+   "tags": {
+    "colours": [
+     "purple"
+    ],
+    "bulb": false,
+    "woody": true,
+    "person": false,
+    "daisy": false,
+    "scent": true,
+    "climber": false,
+    "native": "europe"
+   }
+  },
+  {
+   "id": "carnation",
+   "name": "Carnation",
+   "aliases": [
+    "dianthus"
+   ],
+   "pop": 46,
+   "tags": {
+    "colours": [
+     "pink",
+     "red",
+     "white"
+    ],
+    "bulb": false,
+    "woody": false,
+    "person": false,
+    "daisy": false,
+    "scent": true,
+    "climber": false,
+    "native": "europe"
+   }
+  },
+  {
+   "id": "poppy",
+   "name": "Poppy",
+   "pop": 46,
+   "tags": {
+    "colours": [
+     "red",
+     "orange"
+    ],
+    "bulb": false,
+    "woody": false,
+    "person": false,
+    "daisy": false,
+    "scent": false,
+    "climber": false
+   }
+  },
+  {
+   "id": "dandelion",
+   "name": "Dandelion",
+   "pop": 44,
+   "tags": {
+    "colours": [
+     "yellow"
+    ],
+    "bulb": false,
+    "woody": false,
+    "person": false,
+    "daisy": true,
+    "scent": false,
+    "climber": false
+   }
+  },
+  {
+   "id": "hydrangea",
+   "name": "Hydrangea",
+   "pop": 40,
+   "tags": {
+    "colours": [
+     "blue",
+     "pink",
+     "white",
+     "purple"
+    ],
+    "bulb": false,
+    "woody": true,
+    "person": false,
+    "daisy": false,
+    "scent": false,
+    "climber": false
+   }
+  },
+  {
+   "id": "peony",
+   "name": "Peony",
+   "aliases": [
+    "peonies"
+   ],
+   "pop": 38,
+   "tags": {
+    "colours": [
+     "pink",
+     "red",
+     "white"
+    ],
+    "bulb": false,
+    "woody": false,
+    "person": false,
+    "daisy": false,
+    "scent": true,
+    "climber": false
+   }
+  },
+  {
+   "id": "iris",
+   "name": "Iris",
+   "pop": 38,
+   "tags": {
+    "colours": [
+     "purple",
+     "blue",
+     "yellow",
+     "white"
+    ],
+    "bulb": false,
+    "woody": false,
+    "person": false,
+    "daisy": false,
+    "scent": false,
+    "climber": false
+   }
+  },
+  {
+   "id": "chrysanthemum",
+   "name": "Chrysanthemum",
+   "aliases": [
+    "mum",
+    "mums"
+   ],
+   "pop": 36,
+   "tags": {
+    "colours": [
+     "yellow",
+     "white",
+     "orange",
+     "pink",
+     "red"
+    ],
+    "bulb": false,
+    "woody": false,
+    "person": false,
+    "daisy": true,
+    "scent": false,
+    "climber": false,
+    "native": "asia"
+   }
+  },
+  {
+   "id": "marigold",
+   "name": "Marigold",
+   "pop": 36,
+   "tags": {
+    "colours": [
+     "orange",
+     "yellow"
+    ],
+    "bulb": false,
+    "woody": false,
+    "person": false,
+    "daisy": true,
+    "scent": false,
+    "climber": false,
+    "native": "americas"
+   }
+  },
+  {
+   "id": "jasmine",
+   "name": "Jasmine",
+   "pop": 36,
+   "tags": {
+    "colours": [
+     "white"
+    ],
+    "bulb": false,
+    "woody": true,
+    "person": false,
+    "daisy": false,
+    "scent": true,
+    "climber": true
+   }
+  },
+  {
+   "id": "lotus",
+   "name": "Lotus",
+   "aliases": [
+    "lotus flower"
+   ],
+   "pop": 34,
+   "tags": {
+    "colours": [
+     "pink",
+     "white"
+    ],
+    "bulb": false,
+    "woody": false,
+    "person": false,
+    "daisy": false,
+    "scent": true,
+    "climber": false,
+    "native": "asia"
+   }
+  },
+  {
+   "id": "violet",
+   "name": "Violet",
+   "aliases": [
+    "sweet violet"
+   ],
+   "pop": 34,
+   "tags": {
+    "colours": [
+     "purple",
+     "blue"
+    ],
+    "bulb": false,
+    "woody": false,
+    "person": false,
+    "daisy": false,
+    "scent": true,
+    "climber": false
+   }
+  },
+  {
+   "id": "magnolia",
+   "name": "Magnolia",
+   "pop": 30,
+   "tags": {
+    "colours": [
+     "white",
+     "pink"
+    ],
+    "bulb": false,
+    "woody": true,
+    "person": true,
+    "daisy": false,
+    "scent": true,
+    "climber": false
+   }
+  },
+  {
+   "id": "cherry-blossom",
+   "name": "Cherry blossom",
+   "aliases": [
+    "sakura"
+   ],
+   "pop": 30,
+   "tags": {
+    "colours": [
+     "pink",
+     "white"
+    ],
+    "bulb": false,
+    "woody": true,
+    "person": false,
+    "daisy": false,
+    "scent": false,
+    "climber": false,
+    "native": "asia"
+   }
+  },
+  {
+   "id": "hibiscus",
+   "name": "Hibiscus",
+   "pop": 30,
+   "tags": {
+    "colours": [
+     "red",
+     "pink",
+     "yellow",
+     "orange"
+    ],
+    "bulb": false,
+    "woody": true,
+    "person": false,
+    "daisy": false,
+    "scent": false,
+    "climber": false
+   }
+  },
+  {
+   "id": "lilac",
+   "name": "Lilac",
+   "pop": 30,
+   "tags": {
+    "colours": [
+     "purple",
+     "white"
+    ],
+    "bulb": false,
+    "woody": true,
+    "person": false,
+    "daisy": false,
+    "scent": true,
+    "climber": false,
+    "native": "europe"
+   }
+  },
+  {
+   "id": "pansy",
+   "name": "Pansy",
+   "pop": 28,
+   "tags": {
+    "colours": [
+     "purple",
+     "yellow",
+     "blue",
+     "white"
+    ],
+    "bulb": false,
+    "woody": false,
+    "person": false,
+    "daisy": false,
+    "scent": false,
+    "climber": false,
+    "native": "europe"
+   }
+  },
+  {
+   "id": "dahlia",
+   "name": "Dahlia",
+   "pop": 28,
+   "tags": {
+    "colours": [
+     "red",
+     "pink",
+     "orange",
+     "yellow",
+     "purple",
+     "white"
+    ],
+    "bulb": true,
+    "woody": false,
+    "person": true,
+    "daisy": true,
+    "scent": false,
+    "climber": false,
+    "native": "americas"
+   }
+  },
+  {
+   "id": "buttercup",
+   "name": "Buttercup",
+   "pop": 28,
+   "tags": {
+    "colours": [
+     "yellow"
+    ],
+    "bulb": false,
+    "woody": false,
+    "person": false,
+    "daisy": false,
+    "scent": false,
+    "climber": false
+   }
+  },
+  {
+   "id": "petunia",
+   "name": "Petunia",
+   "pop": 24,
+   "tags": {
+    "colours": [
+     "purple",
+     "pink",
+     "white",
+     "red"
+    ],
+    "bulb": false,
+    "woody": false,
+    "person": false,
+    "daisy": false,
+    "scent": false,
+    "climber": false,
+    "native": "americas"
+   }
+  },
+  {
+   "id": "geranium",
+   "name": "Geranium",
+   "aliases": [
+    "pelargonium"
+   ],
+   "pop": 24,
+   "tags": {
+    "colours": [
+     "red",
+     "pink"
+    ],
+    "bulb": false,
+    "woody": false,
+    "person": false,
+    "daisy": false,
+    "scent": false,
+    "climber": false,
+    "native": "africa"
+   }
+  },
+  {
+   "id": "begonia",
+   "name": "Begonia",
+   "pop": 20,
+   "tags": {
+    "colours": [
+     "red",
+     "pink",
+     "orange",
+     "white"
+    ],
+    "bulb": false,
+    "woody": false,
+    "person": true,
+    "daisy": false,
+    "scent": false,
+    "climber": false
+   }
+  },
+  {
+   "id": "gardenia",
+   "name": "Gardenia",
+   "pop": 20,
+   "tags": {
+    "colours": [
+     "white"
+    ],
+    "bulb": false,
+    "woody": true,
+    "person": true,
+    "daisy": false,
+    "scent": true,
+    "climber": false
+   }
+  },
+  {
+   "id": "azalea",
+   "name": "Azalea",
+   "pop": 20,
+   "tags": {
+    "colours": [
+     "pink",
+     "red",
+     "white",
+     "purple"
+    ],
+    "bulb": false,
+    "woody": true,
+    "person": false,
+    "daisy": false,
+    "scent": false,
+    "climber": false
+   }
+  },
+  {
+   "id": "bluebell",
+   "name": "Bluebell",
+   "pop": 20,
+   "tags": {
+    "colours": [
+     "blue"
+    ],
+    "bulb": true,
+    "woody": false,
+    "person": false,
+    "daisy": false,
+    "scent": false,
+    "climber": false,
+    "native": "europe"
+   }
+  },
+  {
+   "id": "camellia",
+   "name": "Camellia",
+   "pop": 18,
+   "tags": {
+    "colours": [
+     "pink",
+     "red",
+     "white"
+    ],
+    "bulb": false,
+    "woody": true,
+    "person": true,
+    "daisy": false,
+    "scent": false,
+    "climber": false,
+    "native": "asia"
+   }
+  },
+  {
+   "id": "snowdrop",
+   "name": "Snowdrop",
+   "pop": 18,
+   "tags": {
+    "colours": [
+     "white"
+    ],
+    "bulb": true,
+    "woody": false,
+    "person": false,
+    "daisy": false,
+    "scent": false,
+    "climber": false,
+    "native": "europe"
+   }
+  },
+  {
+   "id": "crocus",
+   "name": "Crocus",
+   "pop": 18,
+   "tags": {
+    "colours": [
+     "purple",
+     "yellow",
+     "white"
+    ],
+    "bulb": true,
+    "woody": false,
+    "person": false,
+    "daisy": false,
+    "scent": false,
+    "climber": false
+   }
+  },
+  {
+   "id": "hyacinth",
+   "name": "Hyacinth",
+   "pop": 18,
+   "tags": {
+    "colours": [
+     "purple",
+     "blue",
+     "pink",
+     "white"
+    ],
+    "bulb": true,
+    "woody": false,
+    "person": false,
+    "daisy": false,
+    "scent": true,
+    "climber": false,
+    "native": "asia"
+   }
+  },
+  {
+   "id": "rhododendron",
+   "name": "Rhododendron",
+   "pop": 16,
+   "tags": {
+    "colours": [
+     "pink",
+     "purple",
+     "red",
+     "white"
+    ],
+    "bulb": false,
+    "woody": true,
+    "person": false,
+    "daisy": false,
+    "scent": false,
+    "climber": false
+   }
+  },
+  {
+   "id": "gladiolus",
+   "name": "Gladiolus",
+   "aliases": [
+    "gladioli",
+    "glad"
+   ],
+   "pop": 16,
+   "tags": {
+    "colours": [
+     "red",
+     "pink",
+     "white",
+     "orange",
+     "yellow",
+     "purple"
+    ],
+    "bulb": true,
+    "woody": false,
+    "person": false,
+    "daisy": false,
+    "scent": false,
+    "climber": false,
+    "native": "africa"
+   }
+  },
+  {
+   "id": "lily-of-the-valley",
+   "name": "Lily of the valley",
+   "pop": 16,
+   "tags": {
+    "colours": [
+     "white"
+    ],
+    "bulb": false,
+    "woody": false,
+    "person": false,
+    "daisy": false,
+    "scent": true,
+    "climber": false
+   }
+  },
+  {
+   "id": "forget-me-not",
+   "name": "Forget-me-not",
+   "aliases": [
+    "forget me not"
+   ],
+   "pop": 16,
+   "tags": {
+    "colours": [
+     "blue"
+    ],
+    "bulb": false,
+    "woody": false,
+    "person": false,
+    "daisy": false,
+    "scent": false,
+    "climber": false
+   }
+  },
+  {
+   "id": "freesia",
+   "name": "Freesia",
+   "pop": 14,
+   "tags": {
+    "colours": [
+     "yellow",
+     "white",
+     "pink",
+     "red",
+     "purple"
+    ],
+    "bulb": true,
+    "woody": false,
+    "person": true,
+    "daisy": false,
+    "scent": true,
+    "climber": false,
+    "native": "africa"
+   }
+  },
+  {
+   "id": "gerbera",
+   "name": "Gerbera",
+   "aliases": [
+    "gerbera daisy"
+   ],
+   "pop": 14,
+   "tags": {
+    "colours": [
+     "red",
+     "orange",
+     "pink",
+     "yellow"
+    ],
+    "bulb": false,
+    "woody": false,
+    "person": true,
+    "daisy": true,
+    "scent": false,
+    "climber": false,
+    "native": "africa"
+   }
+  },
+  {
+   "id": "zinnia",
+   "name": "Zinnia",
+   "pop": 14,
+   "tags": {
+    "colours": [
+     "red",
+     "orange",
+     "pink",
+     "yellow"
+    ],
+    "bulb": false,
+    "woody": false,
+    "person": true,
+    "daisy": true,
+    "scent": false,
+    "climber": false,
+    "native": "americas"
+   }
+  },
+  {
+   "id": "morning-glory",
+   "name": "Morning glory",
+   "pop": 14,
+   "tags": {
+    "colours": [
+     "blue",
+     "purple",
+     "pink"
+    ],
+    "bulb": false,
+    "woody": false,
+    "person": false,
+    "daisy": false,
+    "scent": false,
+    "climber": true,
+    "native": "americas"
+   }
+  },
+  {
+   "id": "sweet-pea",
+   "name": "Sweet pea",
+   "pop": 14,
+   "tags": {
+    "colours": [
+     "pink",
+     "purple",
+     "white"
+    ],
+    "bulb": false,
+    "woody": false,
+    "person": false,
+    "daisy": false,
+    "scent": true,
+    "climber": true,
+    "native": "europe"
+   }
+  },
+  {
+   "id": "foxglove",
+   "name": "Foxglove",
+   "aliases": [
+    "digitalis"
+   ],
+   "pop": 14,
+   "tags": {
+    "colours": [
+     "purple",
+     "pink",
+     "white"
+    ],
+    "bulb": false,
+    "woody": false,
+    "person": false,
+    "daisy": false,
+    "scent": false,
+    "climber": false,
+    "native": "europe"
+   }
+  },
+  {
+   "id": "primrose",
+   "name": "Primrose",
+   "pop": 14,
+   "tags": {
+    "colours": [
+     "yellow"
+    ],
+    "bulb": false,
+    "woody": false,
+    "person": false,
+    "daisy": false,
+    "scent": false,
+    "climber": false,
+    "native": "europe"
+   }
+  },
+  {
+   "id": "snapdragon",
+   "name": "Snapdragon",
+   "pop": 14,
+   "tags": {
+    "colours": [
+     "pink",
+     "red",
+     "yellow",
+     "white"
+    ],
+    "bulb": false,
+    "woody": false,
+    "person": false,
+    "daisy": false,
+    "scent": false,
+    "climber": false,
+    "native": "europe"
+   }
+  },
+  {
+   "id": "honeysuckle",
+   "name": "Honeysuckle",
+   "pop": 14,
+   "tags": {
+    "colours": [
+     "yellow",
+     "white",
+     "pink"
+    ],
+    "bulb": false,
+    "woody": true,
+    "person": false,
+    "daisy": false,
+    "scent": true,
+    "climber": true
+   }
+  },
+  {
+   "id": "wisteria",
+   "name": "Wisteria",
+   "aliases": [
+    "wistaria"
+   ],
+   "pop": 14,
+   "tags": {
+    "colours": [
+     "purple"
+    ],
+    "bulb": false,
+    "woody": true,
+    "person": true,
+    "daisy": false,
+    "scent": true,
+    "climber": true
+   }
+  },
+  {
+   "id": "poinsettia",
+   "name": "Poinsettia",
+   "pop": 14,
+   "tags": {
+    "colours": [
+     "red"
+    ],
+    "bulb": false,
+    "woody": true,
+    "person": true,
+    "daisy": false,
+    "scent": false,
+    "climber": false,
+    "native": "americas"
+   }
+  },
+  {
+   "id": "water-lily",
+   "name": "Water lily",
+   "aliases": [
+    "waterlily"
+   ],
+   "pop": 14,
+   "tags": {
+    "colours": [
+     "white",
+     "pink",
+     "yellow"
+    ],
+    "bulb": false,
+    "woody": false,
+    "person": false,
+    "daisy": false,
+    "scent": false,
+    "climber": false
+   }
+  },
+  {
+   "id": "cosmos",
+   "name": "Cosmos",
+   "pop": 12,
+   "tags": {
+    "colours": [
+     "pink",
+     "white"
+    ],
+    "bulb": false,
+    "woody": false,
+    "person": false,
+    "daisy": true,
+    "scent": false,
+    "climber": false,
+    "native": "americas"
+   }
+  },
+  {
+   "id": "aster",
+   "name": "Aster",
+   "pop": 12,
+   "tags": {
+    "colours": [
+     "purple"
+    ],
+    "bulb": false,
+    "woody": false,
+    "person": false,
+    "daisy": true,
+    "scent": false,
+    "climber": false
+   }
+  },
+  {
+   "id": "bougainvillea",
+   "name": "Bougainvillea",
+   "pop": 12,
+   "tags": {
+    "colours": [
+     "pink",
+     "purple",
+     "red"
+    ],
+    "bulb": false,
+    "woody": true,
+    "person": true,
+    "daisy": false,
+    "scent": false,
+    "climber": true,
+    "native": "americas"
+   }
+  },
+  {
+   "id": "amaryllis",
+   "name": "Amaryllis",
+   "pop": 12,
+   "tags": {
+    "colours": [
+     "red",
+     "white",
+     "pink"
+    ],
+    "bulb": true,
+    "woody": false,
+    "person": false,
+    "daisy": false,
+    "scent": false,
+    "climber": false
+   }
+  },
+  {
+   "id": "calla-lily",
+   "name": "Calla lily",
+   "aliases": [
+    "calla",
+    "arum lily"
+   ],
+   "pop": 12,
+   "tags": {
+    "colours": [
+     "white",
+     "yellow",
+     "pink"
+    ],
+    "bulb": true,
+    "woody": false,
+    "person": false,
+    "daisy": false,
+    "scent": false,
+    "climber": false,
+    "native": "africa"
+   }
+  },
+  {
+   "id": "bird-of-paradise",
+   "name": "Bird of paradise",
+   "aliases": [
+    "strelitzia"
+   ],
+   "pop": 12,
+   "tags": {
+    "colours": [
+     "orange"
+    ],
+    "bulb": false,
+    "woody": false,
+    "person": false,
+    "daisy": false,
+    "scent": false,
+    "climber": false,
+    "native": "africa"
+   }
+  },
+  {
+   "id": "anemone",
+   "name": "Anemone",
+   "aliases": [
+    "windflower"
+   ],
+   "pop": 10,
+   "tags": {
+    "colours": [
+     "red",
+     "purple",
+     "white",
+     "pink",
+     "blue"
+    ],
+    "bulb": true,
+    "woody": false,
+    "person": false,
+    "daisy": false,
+    "scent": false,
+    "climber": false
+   }
+  },
+  {
+   "id": "lupin",
+   "name": "Lupin",
+   "aliases": [
+    "lupine"
+   ],
+   "pop": 10,
+   "tags": {
+    "colours": [
+     "purple",
+     "blue",
+     "pink"
+    ],
+    "bulb": false,
+    "woody": false,
+    "person": false,
+    "daisy": false,
+    "scent": false,
+    "climber": false
+   }
+  },
+  {
+   "id": "heather",
+   "name": "Heather",
+   "aliases": [
+    "heath"
+   ],
+   "pop": 10,
+   "tags": {
+    "colours": [
+     "purple",
+     "pink"
+    ],
+    "bulb": false,
+    "woody": true,
+    "person": false,
+    "daisy": false,
+    "scent": false,
+    "climber": false,
+    "native": "europe"
+   }
+  },
+  {
+   "id": "edelweiss",
+   "name": "Edelweiss",
+   "pop": 10,
+   "tags": {
+    "colours": [
+     "white"
+    ],
+    "bulb": false,
+    "woody": false,
+    "person": false,
+    "daisy": true,
+    "scent": false,
+    "climber": false,
+    "native": "europe"
+   }
+  },
+  {
+   "id": "clover",
+   "name": "Clover",
+   "pop": 10,
+   "tags": {
+    "colours": [
+     "white",
+     "pink"
+    ],
+    "bulb": false,
+    "woody": false,
+    "person": false,
+    "daisy": false,
+    "scent": false,
+    "climber": false
+   }
+  },
+  {
+   "id": "thistle",
+   "name": "Thistle",
+   "pop": 10,
+   "tags": {
+    "colours": [
+     "purple"
+    ],
+    "bulb": false,
+    "woody": false,
+    "person": false,
+    "daisy": true,
+    "scent": false,
+    "climber": false
+   }
+  },
+  {
+   "id": "fuchsia",
+   "name": "Fuchsia",
+   "pop": 10,
+   "tags": {
+    "colours": [
+     "pink",
+     "purple",
+     "red"
+    ],
+    "bulb": false,
+    "woody": true,
+    "person": true,
+    "daisy": false,
+    "scent": false,
+    "climber": false,
+    "native": "americas"
+   }
+  },
+  {
+   "id": "chamomile",
+   "name": "Chamomile",
+   "aliases": [
+    "camomile"
+   ],
+   "pop": 10,
+   "tags": {
+    "colours": [
+     "white"
+    ],
+    "bulb": false,
+    "woody": false,
+    "person": false,
+    "daisy": true,
+    "scent": false,
+    "climber": false,
+    "native": "europe"
+   }
+  },
+  {
+   "id": "ranunculus",
+   "name": "Ranunculus",
+   "aliases": [
+    "persian buttercup"
+   ],
+   "pop": 8,
+   "tags": {
+    "colours": [
+     "pink",
+     "orange",
+     "red",
+     "yellow",
+     "white"
+    ],
+    "bulb": true,
+    "woody": false,
+    "person": false,
+    "daisy": false,
+    "scent": false,
+    "climber": false,
+    "native": "asia"
+   }
+  },
+  {
+   "id": "delphinium",
+   "name": "Delphinium",
+   "aliases": [
+    "larkspur"
+   ],
+   "pop": 8,
+   "tags": {
+    "colours": [
+     "blue",
+     "purple"
+    ],
+    "bulb": false,
+    "woody": false,
+    "person": false,
+    "daisy": false,
+    "scent": false,
+    "climber": false
+   }
+  },
+  {
+   "id": "hollyhock",
+   "name": "Hollyhock",
+   "pop": 8,
+   "tags": {
+    "colours": [
+     "pink",
+     "red",
+     "white"
+    ],
+    "bulb": false,
+    "woody": false,
+    "person": false,
+    "daisy": false,
+    "scent": false,
+    "climber": false,
+    "native": "asia"
+   }
+  },
+  {
+   "id": "cornflower",
+   "name": "Cornflower",
+   "aliases": [
+    "bachelor's button"
+   ],
+   "pop": 8,
+   "tags": {
+    "colours": [
+     "blue"
+    ],
+    "bulb": false,
+    "woody": false,
+    "person": false,
+    "daisy": true,
+    "scent": false,
+    "climber": false,
+    "native": "europe"
+   }
+  },
+  {
+   "id": "nasturtium",
+   "name": "Nasturtium",
+   "pop": 8,
+   "tags": {
+    "colours": [
+     "orange",
+     "yellow",
+     "red"
+    ],
+    "bulb": false,
+    "woody": false,
+    "person": false,
+    "daisy": false,
+    "scent": false,
+    "climber": true,
+    "native": "americas"
+   }
+  },
+  {
+   "id": "black-eyed-susan",
+   "name": "Black-eyed Susan",
+   "aliases": [
+    "rudbeckia"
+   ],
+   "pop": 8,
+   "tags": {
+    "colours": [
+     "yellow"
+    ],
+    "bulb": false,
+    "woody": false,
+    "person": false,
+    "daisy": true,
+    "scent": false,
+    "climber": false,
+    "native": "americas"
+   }
+  },
+  {
+   "id": "plumeria",
+   "name": "Plumeria",
+   "aliases": [
+    "frangipani"
+   ],
+   "pop": 8,
+   "tags": {
+    "colours": [
+     "white",
+     "pink",
+     "yellow"
+    ],
+    "bulb": false,
+    "woody": true,
+    "person": true,
+    "daisy": false,
+    "scent": true,
+    "climber": false,
+    "native": "americas"
+   }
+  },
+  {
+   "id": "impatiens",
+   "name": "Impatiens",
+   "aliases": [
+    "busy lizzie"
+   ],
+   "pop": 6,
+   "tags": {
+    "colours": [
+     "pink",
+     "red",
+     "white",
+     "orange"
+    ],
+    "bulb": false,
+    "woody": false,
+    "person": false,
+    "daisy": false,
+    "scent": false,
+    "climber": false,
+    "native": "africa"
+   }
+  },
+  {
+   "id": "echinacea",
+   "name": "Echinacea",
+   "aliases": [
+    "coneflower",
+    "purple coneflower"
+   ],
+   "pop": 6,
+   "tags": {
+    "colours": [
+     "purple",
+     "pink"
+    ],
+    "bulb": false,
+    "woody": false,
+    "person": false,
+    "daisy": true,
+    "scent": false,
+    "climber": false,
+    "native": "americas"
+   }
+  },
+  {
+   "id": "calendula",
+   "name": "Calendula",
+   "aliases": [
+    "pot marigold"
+   ],
+   "pop": 6,
+   "tags": {
+    "colours": [
+     "orange",
+     "yellow"
+    ],
+    "bulb": false,
+    "woody": false,
+    "person": false,
+    "daisy": true,
+    "scent": false,
+    "climber": false,
+    "native": "europe"
+   }
+  },
+  {
+   "id": "alstroemeria",
+   "name": "Alstroemeria",
+   "aliases": [
+    "peruvian lily"
+   ],
+   "pop": 6,
+   "tags": {
+    "colours": [
+     "pink",
+     "orange",
+     "yellow",
+     "purple",
+     "white"
+    ],
+    "bulb": true,
+    "woody": false,
+    "person": true,
+    "daisy": false,
+    "scent": false,
+    "climber": false,
+    "native": "americas"
+   }
+  },
+  {
+   "id": "protea",
+   "name": "Protea",
+   "pop": 6,
+   "tags": {
+    "colours": [
+     "pink"
+    ],
+    "bulb": false,
+    "woody": true,
+    "person": false,
+    "daisy": false,
+    "scent": false,
+    "climber": false,
+    "native": "africa"
+   }
+  },
+  {
+   "id": "oleander",
+   "name": "Oleander",
+   "pop": 6,
+   "tags": {
+    "colours": [
+     "pink",
+     "white",
+     "red"
+    ],
+    "bulb": false,
+    "woody": true,
+    "person": false,
+    "daisy": false,
+    "scent": false,
+    "climber": false
+   }
+  },
+  {
+   "id": "forsythia",
+   "name": "Forsythia",
+   "pop": 6,
+   "tags": {
+    "colours": [
+     "yellow"
+    ],
+    "bulb": false,
+    "woody": true,
+    "person": true,
+    "daisy": false,
+    "scent": false,
+    "climber": false,
+    "native": "asia"
+   }
+  },
+  {
+   "id": "clematis",
+   "name": "Clematis",
+   "pop": 6,
+   "tags": {
+    "colours": [
+     "purple",
+     "white",
+     "pink"
+    ],
+    "bulb": false,
+    "woody": true,
+    "person": false,
+    "daisy": false,
+    "scent": false,
+    "climber": true
+   }
+  },
+  {
+   "id": "gypsophila",
+   "name": "Gypsophila",
+   "aliases": [
+    "baby's breath"
+   ],
+   "pop": 6,
+   "tags": {
+    "colours": [
+     "white"
+    ],
+    "bulb": false,
+    "woody": false,
+    "person": false,
+    "daisy": false,
+    "scent": false,
+    "climber": false
+   }
+  },
+  {
+   "id": "african-violet",
+   "name": "African violet",
+   "aliases": [
+    "saintpaulia"
+   ],
+   "pop": 6,
+   "tags": {
+    "colours": [
+     "purple"
+    ],
+    "bulb": false,
+    "woody": false,
+    "person": false,
+    "daisy": false,
+    "scent": false,
+    "climber": false,
+    "native": "africa"
+   }
+  },
+  {
+   "id": "cyclamen",
+   "name": "Cyclamen",
+   "pop": 6,
+   "tags": {
+    "colours": [
+     "pink",
+     "red",
+     "white"
+    ],
+    "bulb": true,
+    "woody": false,
+    "person": false,
+    "daisy": false,
+    "scent": false,
+    "climber": false,
+    "native": "europe"
+   }
+  },
+  {
+   "id": "passionflower",
+   "name": "Passionflower",
+   "aliases": [
+    "passion flower"
+   ],
+   "pop": 6,
+   "tags": {
+    "colours": [
+     "purple",
+     "white"
+    ],
+    "bulb": false,
+    "woody": true,
+    "person": false,
+    "daisy": false,
+    "scent": false,
+    "climber": true,
+    "native": "americas"
+   }
+  },
+  {
+   "id": "allium",
+   "name": "Allium",
+   "aliases": [
+    "ornamental onion"
+   ],
+   "pop": 4,
+   "tags": {
+    "colours": [
+     "purple"
+    ],
+    "bulb": true,
+    "woody": false,
+    "person": false,
+    "daisy": false,
+    "scent": false,
+    "climber": false
+   }
+  },
+  {
+   "id": "tuberose",
+   "name": "Tuberose",
+   "pop": 4,
+   "tags": {
+    "colours": [
+     "white"
+    ],
+    "bulb": true,
+    "woody": false,
+    "person": false,
+    "daisy": false,
+    "scent": true,
+    "climber": false,
+    "native": "americas"
+   }
+  },
+  {
+   "id": "stock",
+   "name": "Stock",
+   "pop": 4,
+   "tags": {
+    "colours": [
+     "pink",
+     "purple",
+     "white"
+    ],
+    "bulb": false,
+    "woody": false,
+    "person": false,
+    "daisy": false,
+    "scent": true,
+    "climber": false,
+    "native": "europe"
+   }
+  },
+  {
+   "id": "verbena",
+   "name": "Verbena",
+   "pop": 4,
+   "tags": {
+    "colours": [
+     "purple",
+     "pink",
+     "red"
+    ],
+    "bulb": false,
+    "woody": false,
+    "person": false,
+    "daisy": false,
+    "scent": false,
+    "climber": false,
+    "native": "americas"
+   }
+  },
+  {
+   "id": "sweet-william",
+   "name": "Sweet William",
+   "pop": 4,
+   "tags": {
+    "colours": [
+     "pink",
+     "red",
+     "white"
+    ],
+    "bulb": false,
+    "woody": false,
+    "person": false,
+    "daisy": false,
+    "scent": false,
+    "climber": false,
+    "native": "europe"
+   }
+  },
+  {
+   "id": "lobelia",
+   "name": "Lobelia",
+   "pop": 4,
+   "tags": {
+    "colours": [
+     "blue",
+     "purple"
+    ],
+    "bulb": false,
+    "woody": false,
+    "person": true,
+    "daisy": false,
+    "scent": false,
+    "climber": false
+   }
+  },
+  {
+   "id": "phlox",
+   "name": "Phlox",
+   "pop": 4,
+   "tags": {
+    "colours": [
+     "pink",
+     "purple",
+     "white"
+    ],
+    "bulb": false,
+    "woody": false,
+    "person": false,
+    "daisy": false,
+    "scent": false,
+    "climber": false,
+    "native": "americas"
+   }
+  },
+  {
+   "id": "yarrow",
+   "name": "Yarrow",
+   "aliases": [
+    "achillea"
+   ],
+   "pop": 4,
+   "tags": {
+    "colours": [
+     "white",
+     "yellow",
+     "pink"
+    ],
+    "bulb": false,
+    "woody": false,
+    "person": false,
+    "daisy": true,
+    "scent": false,
+    "climber": false
+   }
+  },
+  {
+   "id": "queen-anne-s-lace",
+   "name": "Queen Anne's lace",
+   "aliases": [
+    "wild carrot"
+   ],
+   "pop": 4,
+   "tags": {
+    "colours": [
+     "white"
+    ],
+    "bulb": false,
+    "woody": false,
+    "person": true,
+    "daisy": false,
+    "scent": false,
+    "climber": false,
+    "native": "europe"
+   }
+  },
+  {
+   "id": "red-hot-poker",
+   "name": "Red hot poker",
+   "aliases": [
+    "kniphofia",
+    "torch lily"
+   ],
+   "pop": 4,
+   "tags": {
+    "colours": [
+     "red",
+     "orange",
+     "yellow"
+    ],
+    "bulb": false,
+    "woody": false,
+    "person": false,
+    "daisy": false,
+    "scent": false,
+    "climber": false,
+    "native": "africa"
+   }
+  },
+  {
+   "id": "bleeding-heart",
+   "name": "Bleeding heart",
+   "pop": 4,
+   "tags": {
+    "colours": [
+     "pink"
+    ],
+    "bulb": false,
+    "woody": false,
+    "person": false,
+    "daisy": false,
+    "scent": false,
+    "climber": false,
+    "native": "asia"
+   }
+  },
+  {
+   "id": "hellebore",
+   "name": "Hellebore",
+   "aliases": [
+    "christmas rose",
+    "lenten rose"
+   ],
+   "pop": 4,
+   "tags": {
+    "colours": [
+     "white",
+     "pink",
+     "purple"
+    ],
+    "bulb": false,
+    "woody": false,
+    "person": false,
+    "daisy": false,
+    "scent": false,
+    "climber": false,
+    "native": "europe"
+   }
+  },
+  {
+   "id": "periwinkle",
+   "name": "Periwinkle",
+   "aliases": [
+    "vinca"
+   ],
+   "pop": 4,
+   "tags": {
+    "colours": [
+     "blue",
+     "purple"
+    ],
+    "bulb": false,
+    "woody": false,
+    "person": false,
+    "daisy": false,
+    "scent": false,
+    "climber": false,
+    "native": "europe"
+   }
+  },
+  {
+   "id": "wallflower",
+   "name": "Wallflower",
+   "pop": 4,
+   "tags": {
+    "colours": [
+     "yellow",
+     "orange",
+     "red"
+    ],
+    "bulb": false,
+    "woody": false,
+    "person": false,
+    "daisy": false,
+    "scent": true,
+    "climber": false,
+    "native": "europe"
+   }
+  },
+  {
+   "id": "mimosa",
+   "name": "Mimosa",
+   "aliases": [
+    "wattle",
+    "acacia"
+   ],
+   "pop": 4,
+   "tags": {
+    "colours": [
+     "yellow"
+    ],
+    "bulb": false,
+    "woody": true,
+    "person": false,
+    "daisy": false,
+    "scent": true,
+    "climber": false,
+    "native": "australia"
+   }
+  },
+  {
+   "id": "columbine",
+   "name": "Columbine",
+   "aliases": [
+    "aquilegia"
+   ],
+   "pop": 4,
+   "tags": {
+    "colours": [
+     "purple",
+     "blue",
+     "red",
+     "yellow"
+    ],
+    "bulb": false,
+    "woody": false,
+    "person": false,
+    "daisy": false,
+    "scent": false,
+    "climber": false
+   }
+  },
+  {
+   "id": "orange-blossom",
+   "name": "Orange blossom",
+   "pop": 4,
+   "tags": {
+    "colours": [
+     "white"
+    ],
+    "bulb": false,
+    "woody": true,
+    "person": false,
+    "daisy": false,
+    "scent": true,
+    "climber": false,
+    "native": "asia"
+   }
+  },
+  {
+   "id": "jacaranda",
+   "name": "Jacaranda",
+   "pop": 4,
+   "tags": {
+    "colours": [
+     "purple"
+    ],
+    "bulb": false,
+    "woody": true,
+    "person": false,
+    "daisy": false,
+    "scent": false,
+    "climber": false,
+    "native": "americas"
+   }
+  },
+  {
+   "id": "california-poppy",
+   "name": "California poppy",
+   "aliases": [
+    "golden poppy"
+   ],
+   "pop": 4,
+   "tags": {
+    "colours": [
+     "orange",
+     "yellow"
+    ],
+    "bulb": false,
+    "woody": false,
+    "person": false,
+    "daisy": false,
+    "scent": false,
+    "climber": false,
+    "native": "americas"
+   }
+  },
+  {
+   "id": "cowslip",
+   "name": "Cowslip",
+   "pop": 3,
+   "tags": {
+    "colours": [
+     "yellow"
+    ],
+    "bulb": false,
+    "woody": false,
+    "person": false,
+    "daisy": false,
+    "scent": false,
+    "climber": false,
+    "native": "europe"
+   }
+  },
+  {
+   "id": "gentian",
+   "name": "Gentian",
+   "pop": 3,
+   "tags": {
+    "colours": [
+     "blue"
+    ],
+    "bulb": false,
+    "woody": false,
+    "person": true,
+    "daisy": false,
+    "scent": false,
+    "climber": false
+   }
+  },
+  {
+   "id": "lantana",
+   "name": "Lantana",
+   "pop": 3,
+   "tags": {
+    "colours": [
+     "orange",
+     "pink",
+     "yellow"
+    ],
+    "bulb": false,
+    "woody": true,
+    "person": false,
+    "daisy": false,
+    "scent": false,
+    "climber": false,
+    "native": "americas"
+   }
+  },
+  {
+   "id": "bluebonnet",
+   "name": "Bluebonnet",
+   "pop": 3,
+   "tags": {
+    "colours": [
+     "blue"
+    ],
+    "bulb": false,
+    "woody": false,
+    "person": false,
+    "daisy": false,
+    "scent": false,
+    "climber": false,
+    "native": "americas"
+   }
+  },
+  {
+   "id": "apple-blossom",
+   "name": "Apple blossom",
+   "pop": 3,
+   "tags": {
+    "colours": [
+     "white",
+     "pink"
+    ],
+    "bulb": false,
+    "woody": true,
+    "person": false,
+    "daisy": false,
+    "scent": false,
+    "climber": false,
+    "native": "asia"
+   }
+  },
+  {
+   "id": "heliotrope",
+   "name": "Heliotrope",
+   "pop": 2,
+   "tags": {
+    "colours": [
+     "purple"
+    ],
+    "bulb": false,
+    "woody": false,
+    "person": false,
+    "daisy": false,
+    "scent": true,
+    "climber": false,
+    "native": "americas"
+   }
+  },
+  {
+   "id": "trillium",
+   "name": "Trillium",
+   "pop": 2,
+   "tags": {
+    "colours": [
+     "white"
+    ],
+    "bulb": false,
+    "woody": false,
+    "person": false,
+    "daisy": false,
+    "scent": false,
+    "climber": false
+   }
+  },
+  {
+   "id": "gazania",
+   "name": "Gazania",
+   "aliases": [
+    "treasure flower"
+   ],
+   "pop": 2,
+   "tags": {
+    "colours": [
+     "orange",
+     "yellow"
+    ],
+    "bulb": false,
+    "woody": false,
+    "person": true,
+    "daisy": true,
+    "scent": false,
+    "climber": false,
+    "native": "africa"
+   }
+  },
+  {
+   "id": "kangaroo-paw",
+   "name": "Kangaroo paw",
+   "pop": 2,
+   "tags": {
+    "colours": [
+     "red",
+     "green",
+     "yellow"
+    ],
+    "bulb": false,
+    "woody": false,
+    "person": false,
+    "daisy": false,
+    "scent": false,
+    "climber": false,
+    "native": "australia"
+   }
+  }
+ ]
+}

@@ -1,0 +1,50 @@
+{
+  "id": "vgchar-talking-heroes",
+  "area": "games",
+  "prompt": "Name a video game character",
+  "poolId": "vgchar",
+  "difficulty": "medium",
+  "vein": "Talking human heroes from before 1995",
+  "filters": [
+    {
+      "rule": "First appeared before 1995",
+      "test": {
+        "tag": "debut",
+        "op": "<",
+        "value": 1995
+      }
+    },
+    {
+      "rule": "Talks in full sentences",
+      "test": {
+        "tag": "speaks",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "Human",
+      "test": {
+        "tag": "human",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "Male",
+      "test": {
+        "tag": "female",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "The series' main hero",
+      "test": {
+        "tag": "hero",
+        "op": "==",
+        "value": true
+      }
+    }
+  ]
+}

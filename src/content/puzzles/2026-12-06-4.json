@@ -1,0 +1,50 @@
+{
+  "id": "country-big-g20",
+  "area": "world",
+  "prompt": "Name a country",
+  "poolId": "country",
+  "difficulty": "medium",
+  "vein": "Big G20 countries outside Asia and NATO",
+  "filters": [
+    {
+      "rule": "Over 10 million people",
+      "test": {
+        "tag": "population",
+        "op": ">=",
+        "value": 10000000
+      }
+    },
+    {
+      "rule": "Over 500,000 km² in area",
+      "test": {
+        "tag": "areaKm2",
+        "op": ">=",
+        "value": 500000
+      }
+    },
+    {
+      "rule": "A G20 member",
+      "test": {
+        "tag": "g20",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "Not in Asia",
+      "test": {
+        "tag": "continents",
+        "op": "excludes",
+        "value": "asia"
+      }
+    },
+    {
+      "rule": "Not in NATO",
+      "test": {
+        "tag": "nato",
+        "op": "==",
+        "value": false
+      }
+    }
+  ]
+}

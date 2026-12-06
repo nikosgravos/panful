@@ -1,0 +1,1803 @@
+{
+ "id": "villain",
+ "title": "Animated film villains",
+ "rules": "The main villain (or a main villain) of a feature film by Walt Disney Animation, Pixar, DreamWorks Animation, Illumination, Sony Pictures Animation or Blue Sky Studios, by the name fans use. studio = disney (Walt Disney Animation Studios), pixar, dreamworks, other (Illumination, Sony Pictures Animation, Blue Sky). kind = human (or human-shaped, like a skeleton), animal, other (toys, cars, robots, monsters, gods, fairies, sea witches). female = the villain is female. magic = uses magic or superpowers (spells, curses, fire breath; gadgets and kung fu don't count). sings = sings a song of their own in the film. royal = is a king, queen, prince, princess or emperor by title at some point in the film. year = the year the film came out. dies = dies or is destroyed by the end of their first film (a fatal fall counts; trapped, shrunk, arrested, chased off or turned into something else doesn't); blank where the film leaves it unclear. sidekick = has a named henchman, pet or sidekick at their side (Iago, Flotsam and Jetsam, Mr. Smee, LeFou, Pain and Panic, Kronk, Sir Hiss).",
+ "source": "Hand-made list: scripts/pools/lists/villain.txt (npm run pool:list villain)",
+ "built": "2026-12-06",
+ "answers": [
+  {
+   "id": "scar",
+   "name": "Scar",
+   "pop": 90,
+   "tags": {
+    "studio": "disney",
+    "kind": "animal",
+    "female": false,
+    "magic": false,
+    "sings": true,
+    "royal": true,
+    "year": 1994,
+    "dies": true,
+    "sidekick": true
+   }
+  },
+  {
+   "id": "ursula",
+   "name": "Ursula",
+   "aliases": [
+    "sea witch"
+   ],
+   "pop": 90,
+   "tags": {
+    "studio": "disney",
+    "kind": "other",
+    "female": true,
+    "magic": true,
+    "sings": true,
+    "royal": false,
+    "year": 1989,
+    "dies": true,
+    "sidekick": true
+   }
+  },
+  {
+   "id": "jafar",
+   "name": "Jafar",
+   "pop": 88,
+   "tags": {
+    "studio": "disney",
+    "kind": "human",
+    "female": false,
+    "magic": true,
+    "sings": true,
+    "royal": true,
+    "year": 1992,
+    "dies": false,
+    "sidekick": true
+   }
+  },
+  {
+   "id": "maleficent",
+   "name": "Maleficent",
+   "pop": 88,
+   "tags": {
+    "studio": "disney",
+    "kind": "other",
+    "female": true,
+    "magic": true,
+    "sings": false,
+    "royal": false,
+    "year": 1959,
+    "dies": true,
+    "sidekick": true
+   }
+  },
+  {
+   "id": "cruella-de-vil",
+   "name": "Cruella de Vil",
+   "aliases": [
+    "cruella",
+    "cruella deville"
+   ],
+   "pop": 85,
+   "tags": {
+    "studio": "disney",
+    "kind": "human",
+    "female": true,
+    "magic": false,
+    "sings": false,
+    "royal": false,
+    "year": 1961,
+    "dies": false,
+    "sidekick": true
+   }
+  },
+  {
+   "id": "captain-hook",
+   "name": "Captain Hook",
+   "aliases": [
+    "hook",
+    "james hook"
+   ],
+   "pop": 82,
+   "tags": {
+    "studio": "disney",
+    "kind": "human",
+    "female": false,
+    "magic": false,
+    "sings": true,
+    "royal": false,
+    "year": 1953,
+    "dies": false,
+    "sidekick": true
+   }
+  },
+  {
+   "id": "gaston",
+   "name": "Gaston",
+   "pop": 80,
+   "tags": {
+    "studio": "disney",
+    "kind": "human",
+    "female": false,
+    "magic": false,
+    "sings": true,
+    "royal": false,
+    "year": 1991,
+    "dies": true,
+    "sidekick": true
+   }
+  },
+  {
+   "id": "hades",
+   "name": "Hades",
+   "pop": 75,
+   "tags": {
+    "studio": "disney",
+    "kind": "other",
+    "female": false,
+    "magic": true,
+    "sings": false,
+    "royal": false,
+    "year": 1997,
+    "dies": false,
+    "sidekick": true
+   }
+  },
+  {
+   "id": "evil-queen",
+   "name": "Evil Queen",
+   "aliases": [
+    "the queen",
+    "wicked queen",
+    "queen grimhilde"
+   ],
+   "pop": 75,
+   "tags": {
+    "studio": "disney",
+    "kind": "human",
+    "female": true,
+    "magic": true,
+    "sings": false,
+    "royal": true,
+    "year": 1937,
+    "dies": true,
+    "sidekick": false
+   }
+  },
+  {
+   "id": "mother-gothel",
+   "name": "Mother Gothel",
+   "aliases": [
+    "gothel"
+   ],
+   "pop": 65,
+   "tags": {
+    "studio": "disney",
+    "kind": "human",
+    "female": true,
+    "magic": false,
+    "sings": true,
+    "royal": false,
+    "year": 2010,
+    "dies": true,
+    "sidekick": false
+   }
+  },
+  {
+   "id": "lord-farquaad",
+   "name": "Lord Farquaad",
+   "aliases": [
+    "farquaad"
+   ],
+   "pop": 60,
+   "tags": {
+    "studio": "dreamworks",
+    "kind": "human",
+    "female": false,
+    "magic": false,
+    "sings": false,
+    "royal": false,
+    "year": 2001,
+    "dies": true,
+    "sidekick": true
+   }
+  },
+  {
+   "id": "prince-hans",
+   "name": "Prince Hans",
+   "aliases": [
+    "hans"
+   ],
+   "pop": 60,
+   "tags": {
+    "studio": "disney",
+    "kind": "human",
+    "female": false,
+    "magic": false,
+    "sings": true,
+    "royal": true,
+    "year": 2013,
+    "dies": false,
+    "sidekick": false
+   }
+  },
+  {
+   "id": "syndrome",
+   "name": "Syndrome",
+   "aliases": [
+    "buddy pine"
+   ],
+   "pop": 55,
+   "tags": {
+    "studio": "pixar",
+    "kind": "human",
+    "female": false,
+    "magic": false,
+    "sings": false,
+    "royal": false,
+    "year": 2004,
+    "dies": true,
+    "sidekick": true
+   }
+  },
+  {
+   "id": "shere-khan",
+   "name": "Shere Khan",
+   "pop": 55,
+   "tags": {
+    "studio": "disney",
+    "kind": "animal",
+    "female": false,
+    "magic": false,
+    "sings": false,
+    "royal": false,
+    "year": 1967,
+    "dies": false,
+    "sidekick": false
+   }
+  },
+  {
+   "id": "queen-of-hearts",
+   "name": "Queen of Hearts",
+   "pop": 55,
+   "tags": {
+    "studio": "disney",
+    "kind": "human",
+    "female": true,
+    "magic": false,
+    "sings": false,
+    "royal": true,
+    "year": 1951,
+    "dies": false,
+    "sidekick": false
+   }
+  },
+  {
+   "id": "bowser",
+   "name": "Bowser",
+   "aliases": [
+    "king koopa"
+   ],
+   "pop": 55,
+   "tags": {
+    "studio": "other",
+    "kind": "animal",
+    "female": false,
+    "magic": true,
+    "sings": true,
+    "royal": true,
+    "year": 2023,
+    "dies": false,
+    "sidekick": true
+   }
+  },
+  {
+   "id": "lotso",
+   "name": "Lotso",
+   "aliases": [
+    "lots-o'-huggin' bear",
+    "lotso huggin bear"
+   ],
+   "pop": 50,
+   "tags": {
+    "studio": "pixar",
+    "kind": "other",
+    "female": false,
+    "magic": false,
+    "sings": false,
+    "royal": false,
+    "year": 2010,
+    "dies": false,
+    "sidekick": true
+   }
+  },
+  {
+   "id": "lady-tremaine",
+   "name": "Lady Tremaine",
+   "aliases": [
+    "wicked stepmother",
+    "stepmother"
+   ],
+   "pop": 50,
+   "tags": {
+    "studio": "disney",
+    "kind": "human",
+    "female": true,
+    "magic": false,
+    "sings": false,
+    "royal": false,
+    "year": 1950,
+    "dies": false,
+    "sidekick": true
+   }
+  },
+  {
+   "id": "frollo",
+   "name": "Frollo",
+   "aliases": [
+    "claude frollo",
+    "judge frollo"
+   ],
+   "pop": 50,
+   "tags": {
+    "studio": "disney",
+    "kind": "human",
+    "female": false,
+    "magic": false,
+    "sings": true,
+    "royal": false,
+    "year": 1996,
+    "dies": true,
+    "sidekick": false
+   }
+  },
+  {
+   "id": "dr-facilier",
+   "name": "Dr. Facilier",
+   "aliases": [
+    "facilier",
+    "shadow man"
+   ],
+   "pop": 45,
+   "tags": {
+    "studio": "disney",
+    "kind": "human",
+    "female": false,
+    "magic": true,
+    "sings": true,
+    "royal": false,
+    "year": 2009,
+    "dies": true,
+    "sidekick": true
+   }
+  },
+  {
+   "id": "tai-lung",
+   "name": "Tai Lung",
+   "pop": 45,
+   "tags": {
+    "studio": "dreamworks",
+    "kind": "animal",
+    "female": false,
+    "magic": false,
+    "sings": false,
+    "royal": false,
+    "year": 2008,
+    "dies": true,
+    "sidekick": false
+   }
+  },
+  {
+   "id": "yzma",
+   "name": "Yzma",
+   "pop": 45,
+   "tags": {
+    "studio": "disney",
+    "kind": "human",
+    "female": true,
+    "magic": false,
+    "sings": false,
+    "royal": false,
+    "year": 2000,
+    "dies": false,
+    "sidekick": true
+   }
+  },
+  {
+   "id": "kaa",
+   "name": "Kaa",
+   "pop": 40,
+   "tags": {
+    "studio": "disney",
+    "kind": "animal",
+    "female": false,
+    "magic": true,
+    "sings": true,
+    "royal": false,
+    "year": 1967,
+    "dies": false,
+    "sidekick": false
+   }
+  },
+  {
+   "id": "randall",
+   "name": "Randall",
+   "aliases": [
+    "randall boggs"
+   ],
+   "pop": 40,
+   "tags": {
+    "studio": "pixar",
+    "kind": "other",
+    "female": false,
+    "magic": false,
+    "sings": false,
+    "royal": false,
+    "year": 2001,
+    "dies": false,
+    "sidekick": true
+   }
+  },
+  {
+   "id": "sid",
+   "name": "Sid",
+   "aliases": [
+    "sid phillips"
+   ],
+   "pop": 40,
+   "tags": {
+    "studio": "pixar",
+    "kind": "human",
+    "female": false,
+    "magic": false,
+    "sings": false,
+    "royal": false,
+    "year": 1995,
+    "dies": false,
+    "sidekick": true
+   }
+  },
+  {
+   "id": "zurg",
+   "name": "Zurg",
+   "aliases": [
+    "emperor zurg"
+   ],
+   "pop": 40,
+   "tags": {
+    "studio": "pixar",
+    "kind": "other",
+    "female": false,
+    "magic": false,
+    "sings": false,
+    "royal": true,
+    "year": 1999,
+    "dies": false,
+    "sidekick": false
+   }
+  },
+  {
+   "id": "the-grinch",
+   "name": "The Grinch",
+   "aliases": [
+    "grinch"
+   ],
+   "pop": 40,
+   "tags": {
+    "studio": "other",
+    "kind": "other",
+    "female": false,
+    "magic": false,
+    "sings": false,
+    "royal": false,
+    "year": 2018,
+    "dies": false,
+    "sidekick": true
+   }
+  },
+  {
+   "id": "fairy-godmother",
+   "name": "Fairy Godmother",
+   "pop": 40,
+   "tags": {
+    "studio": "dreamworks",
+    "kind": "other",
+    "female": true,
+    "magic": true,
+    "sings": true,
+    "royal": false,
+    "year": 2004,
+    "dies": true,
+    "sidekick": false
+   }
+  },
+  {
+   "id": "stinky-pete",
+   "name": "Stinky Pete",
+   "aliases": [
+    "the prospector",
+    "prospector"
+   ],
+   "pop": 35,
+   "tags": {
+    "studio": "pixar",
+    "kind": "other",
+    "female": false,
+    "magic": false,
+    "sings": false,
+    "royal": false,
+    "year": 1999,
+    "dies": false,
+    "sidekick": false
+   }
+  },
+  {
+   "id": "shan-yu",
+   "name": "Shan Yu",
+   "pop": 35,
+   "tags": {
+    "studio": "disney",
+    "kind": "human",
+    "female": false,
+    "magic": false,
+    "sings": false,
+    "royal": false,
+    "year": 1998,
+    "dies": true,
+    "sidekick": true
+   }
+  },
+  {
+   "id": "king-candy",
+   "name": "King Candy",
+   "aliases": [
+    "turbo"
+   ],
+   "pop": 35,
+   "tags": {
+    "studio": "disney",
+    "kind": "other",
+    "female": false,
+    "magic": false,
+    "sings": false,
+    "royal": true,
+    "year": 2012,
+    "dies": true,
+    "sidekick": true
+   }
+  },
+  {
+   "id": "tamatoa",
+   "name": "Tamatoa",
+   "pop": 35,
+   "tags": {
+    "studio": "disney",
+    "kind": "animal",
+    "female": false,
+    "magic": false,
+    "sings": true,
+    "royal": false,
+    "year": 2016,
+    "dies": false,
+    "sidekick": false
+   }
+  },
+  {
+   "id": "prince-charming",
+   "name": "Prince Charming",
+   "aliases": [
+    "charming"
+   ],
+   "pop": 35,
+   "tags": {
+    "studio": "dreamworks",
+    "kind": "human",
+    "female": false,
+    "magic": false,
+    "sings": false,
+    "royal": true,
+    "year": 2004,
+    "sidekick": false
+   }
+  },
+  {
+   "id": "ernesto-de-la-cruz",
+   "name": "Ernesto de la Cruz",
+   "aliases": [
+    "ernesto"
+   ],
+   "pop": 35,
+   "tags": {
+    "studio": "pixar",
+    "kind": "human",
+    "female": false,
+    "magic": false,
+    "sings": true,
+    "royal": false,
+    "year": 2017,
+    "dies": false,
+    "sidekick": false
+   }
+  },
+  {
+   "id": "hopper",
+   "name": "Hopper",
+   "pop": 30,
+   "tags": {
+    "studio": "pixar",
+    "kind": "animal",
+    "female": false,
+    "magic": false,
+    "sings": false,
+    "royal": false,
+    "year": 1998,
+    "dies": true,
+    "sidekick": true
+   }
+  },
+  {
+   "id": "governor-ratcliffe",
+   "name": "Governor Ratcliffe",
+   "aliases": [
+    "ratcliffe"
+   ],
+   "pop": 30,
+   "tags": {
+    "studio": "disney",
+    "kind": "human",
+    "female": false,
+    "magic": false,
+    "sings": true,
+    "royal": false,
+    "year": 1995,
+    "dies": false,
+    "sidekick": true
+   }
+  },
+  {
+   "id": "prince-john",
+   "name": "Prince John",
+   "pop": 30,
+   "tags": {
+    "studio": "disney",
+    "kind": "animal",
+    "female": false,
+    "magic": false,
+    "sings": false,
+    "royal": true,
+    "year": 1973,
+    "dies": false,
+    "sidekick": true
+   }
+  },
+  {
+   "id": "bellwether",
+   "name": "Bellwether",
+   "aliases": [
+    "dawn bellwether"
+   ],
+   "pop": 30,
+   "tags": {
+    "studio": "disney",
+    "kind": "animal",
+    "female": true,
+    "magic": false,
+    "sings": false,
+    "royal": false,
+    "year": 2016,
+    "dies": false,
+    "sidekick": true
+   }
+  },
+  {
+   "id": "rumpelstiltskin",
+   "name": "Rumpelstiltskin",
+   "aliases": [
+    "rumpel"
+   ],
+   "pop": 30,
+   "tags": {
+    "studio": "dreamworks",
+    "kind": "other",
+    "female": false,
+    "magic": true,
+    "sings": false,
+    "royal": false,
+    "year": 2010,
+    "dies": false,
+    "sidekick": true
+   }
+  },
+  {
+   "id": "vector",
+   "name": "Vector",
+   "aliases": [
+    "victor perkins"
+   ],
+   "pop": 30,
+   "tags": {
+    "studio": "other",
+    "kind": "human",
+    "female": false,
+    "magic": false,
+    "sings": false,
+    "royal": false,
+    "year": 2010,
+    "dies": false,
+    "sidekick": false
+   }
+  },
+  {
+   "id": "chef-skinner",
+   "name": "Chef Skinner",
+   "aliases": [
+    "skinner"
+   ],
+   "pop": 25,
+   "tags": {
+    "studio": "pixar",
+    "kind": "human",
+    "female": false,
+    "magic": false,
+    "sings": false,
+    "royal": false,
+    "year": 2007,
+    "dies": false,
+    "sidekick": false
+   }
+  },
+  {
+   "id": "waternoose",
+   "name": "Waternoose",
+   "aliases": [
+    "henry j. waternoose"
+   ],
+   "pop": 25,
+   "tags": {
+    "studio": "pixar",
+    "kind": "other",
+    "female": false,
+    "magic": false,
+    "sings": false,
+    "royal": false,
+    "year": 2001,
+    "dies": false,
+    "sidekick": true
+   }
+  },
+  {
+   "id": "chick-hicks",
+   "name": "Chick Hicks",
+   "pop": 25,
+   "tags": {
+    "studio": "pixar",
+    "kind": "other",
+    "female": false,
+    "magic": false,
+    "sings": false,
+    "royal": false,
+    "year": 2006,
+    "dies": false,
+    "sidekick": false
+   }
+  },
+  {
+   "id": "charles-muntz",
+   "name": "Charles Muntz",
+   "aliases": [
+    "muntz"
+   ],
+   "pop": 25,
+   "tags": {
+    "studio": "pixar",
+    "kind": "human",
+    "female": false,
+    "magic": false,
+    "sings": false,
+    "royal": false,
+    "year": 2009,
+    "dies": true,
+    "sidekick": true
+   }
+  },
+  {
+   "id": "auto",
+   "name": "AUTO",
+   "aliases": [
+    "auto"
+   ],
+   "pop": 25,
+   "tags": {
+    "studio": "pixar",
+    "kind": "other",
+    "female": false,
+    "magic": false,
+    "sings": false,
+    "royal": false,
+    "year": 2008,
+    "dies": false,
+    "sidekick": true
+   }
+  },
+  {
+   "id": "ratigan",
+   "name": "Ratigan",
+   "aliases": [
+    "professor ratigan"
+   ],
+   "pop": 25,
+   "tags": {
+    "studio": "disney",
+    "kind": "animal",
+    "female": false,
+    "magic": false,
+    "sings": true,
+    "royal": false,
+    "year": 1986,
+    "dies": true,
+    "sidekick": true
+   }
+  },
+  {
+   "id": "professor-callaghan",
+   "name": "Professor Callaghan",
+   "aliases": [
+    "callaghan",
+    "yokai"
+   ],
+   "pop": 25,
+   "tags": {
+    "studio": "disney",
+    "kind": "human",
+    "female": false,
+    "magic": false,
+    "sings": false,
+    "royal": false,
+    "year": 2014,
+    "dies": false,
+    "sidekick": false
+   }
+  },
+  {
+   "id": "lord-shen",
+   "name": "Lord Shen",
+   "aliases": [
+    "shen"
+   ],
+   "pop": 25,
+   "tags": {
+    "studio": "dreamworks",
+    "kind": "animal",
+    "female": false,
+    "magic": false,
+    "sings": false,
+    "royal": false,
+    "year": 2011,
+    "dies": true,
+    "sidekick": true
+   }
+  },
+  {
+   "id": "drago-bludvist",
+   "name": "Drago Bludvist",
+   "aliases": [
+    "drago"
+   ],
+   "pop": 25,
+   "tags": {
+    "studio": "dreamworks",
+    "kind": "human",
+    "female": false,
+    "magic": false,
+    "sings": false,
+    "royal": false,
+    "year": 2014,
+    "dies": false,
+    "sidekick": false
+   }
+  },
+  {
+   "id": "pitch-black",
+   "name": "Pitch Black",
+   "aliases": [
+    "pitch",
+    "the boogeyman"
+   ],
+   "pop": 25,
+   "tags": {
+    "studio": "dreamworks",
+    "kind": "other",
+    "female": false,
+    "magic": true,
+    "sings": false,
+    "royal": false,
+    "year": 2012,
+    "dies": false,
+    "sidekick": false
+   }
+  },
+  {
+   "id": "kingpin",
+   "name": "Kingpin",
+   "aliases": [
+    "wilson fisk"
+   ],
+   "pop": 25,
+   "tags": {
+    "studio": "other",
+    "kind": "human",
+    "female": false,
+    "magic": false,
+    "sings": false,
+    "royal": false,
+    "year": 2018,
+    "dies": false,
+    "sidekick": true
+   }
+  },
+  {
+   "id": "scarlet-overkill",
+   "name": "Scarlet Overkill",
+   "aliases": [
+    "scarlet"
+   ],
+   "pop": 25,
+   "tags": {
+    "studio": "other",
+    "kind": "human",
+    "female": true,
+    "magic": false,
+    "sings": false,
+    "royal": true,
+    "year": 2015,
+    "dies": false,
+    "sidekick": true
+   }
+  },
+  {
+   "id": "kai",
+   "name": "Kai",
+   "pop": 20,
+   "tags": {
+    "studio": "dreamworks",
+    "kind": "animal",
+    "female": false,
+    "magic": true,
+    "sings": false,
+    "royal": false,
+    "year": 2016,
+    "dies": false,
+    "sidekick": false
+   }
+  },
+  {
+   "id": "evelyn-deavor",
+   "name": "Evelyn Deavor",
+   "aliases": [
+    "evelyn",
+    "screenslaver"
+   ],
+   "pop": 20,
+   "tags": {
+    "studio": "pixar",
+    "kind": "human",
+    "female": true,
+    "magic": false,
+    "sings": false,
+    "royal": false,
+    "year": 2018,
+    "dies": false,
+    "sidekick": false
+   }
+  },
+  {
+   "id": "mor-du",
+   "name": "Mor'du",
+   "aliases": [
+    "mordu"
+   ],
+   "pop": 20,
+   "tags": {
+    "studio": "pixar",
+    "kind": "animal",
+    "female": false,
+    "magic": false,
+    "sings": false,
+    "royal": true,
+    "year": 2012,
+    "dies": true,
+    "sidekick": false
+   }
+  },
+  {
+   "id": "darla",
+   "name": "Darla",
+   "aliases": [
+    "darla sherman"
+   ],
+   "pop": 20,
+   "tags": {
+    "studio": "pixar",
+    "kind": "human",
+    "female": true,
+    "magic": false,
+    "sings": false,
+    "royal": false,
+    "year": 2003,
+    "dies": false,
+    "sidekick": false
+   }
+  },
+  {
+   "id": "madame-medusa",
+   "name": "Madame Medusa",
+   "aliases": [
+    "medusa"
+   ],
+   "pop": 20,
+   "tags": {
+    "studio": "disney",
+    "kind": "human",
+    "female": true,
+    "magic": false,
+    "sings": false,
+    "royal": false,
+    "year": 1977,
+    "dies": false,
+    "sidekick": true
+   }
+  },
+  {
+   "id": "madam-mim",
+   "name": "Madam Mim",
+   "aliases": [
+    "mad madam mim"
+   ],
+   "pop": 20,
+   "tags": {
+    "studio": "disney",
+    "kind": "human",
+    "female": true,
+    "magic": true,
+    "sings": true,
+    "royal": false,
+    "year": 1963,
+    "dies": false,
+    "sidekick": false
+   }
+  },
+  {
+   "id": "clayton",
+   "name": "Clayton",
+   "pop": 20,
+   "tags": {
+    "studio": "disney",
+    "kind": "human",
+    "female": false,
+    "magic": false,
+    "sings": false,
+    "royal": false,
+    "year": 1999,
+    "dies": true,
+    "sidekick": false
+   }
+  },
+  {
+   "id": "te-ka",
+   "name": "Te Kā",
+   "aliases": [
+    "te ka"
+   ],
+   "pop": 20,
+   "tags": {
+    "studio": "disney",
+    "kind": "other",
+    "female": true,
+    "magic": true,
+    "sings": false,
+    "royal": false,
+    "year": 2016,
+    "dies": false,
+    "sidekick": false
+   }
+  },
+  {
+   "id": "king-magnifico",
+   "name": "King Magnifico",
+   "aliases": [
+    "magnifico"
+   ],
+   "pop": 20,
+   "tags": {
+    "studio": "disney",
+    "kind": "human",
+    "female": false,
+    "magic": true,
+    "sings": true,
+    "royal": true,
+    "year": 2023,
+    "dies": false,
+    "sidekick": false
+   }
+  },
+  {
+   "id": "el-macho",
+   "name": "El Macho",
+   "aliases": [
+    "eduardo perez"
+   ],
+   "pop": 20,
+   "tags": {
+    "studio": "other",
+    "kind": "human",
+    "female": false,
+    "magic": false,
+    "sings": false,
+    "royal": false,
+    "year": 2013,
+    "dies": false,
+    "sidekick": true
+   }
+  },
+  {
+   "id": "chantel-dubois",
+   "name": "Chantel DuBois",
+   "aliases": [
+    "captain dubois",
+    "dubois"
+   ],
+   "pop": 15,
+   "tags": {
+    "studio": "dreamworks",
+    "kind": "human",
+    "female": true,
+    "magic": false,
+    "sings": true,
+    "royal": false,
+    "year": 2012,
+    "dies": false,
+    "sidekick": false
+   }
+  },
+  {
+   "id": "horned-king",
+   "name": "Horned King",
+   "aliases": [
+    "the horned king"
+   ],
+   "pop": 15,
+   "tags": {
+    "studio": "disney",
+    "kind": "other",
+    "female": false,
+    "magic": true,
+    "sings": false,
+    "royal": true,
+    "year": 1985,
+    "dies": true,
+    "sidekick": true
+   }
+  },
+  {
+   "id": "edgar",
+   "name": "Edgar",
+   "aliases": [
+    "edgar balthazar"
+   ],
+   "pop": 15,
+   "tags": {
+    "studio": "disney",
+    "kind": "human",
+    "female": false,
+    "magic": false,
+    "sings": false,
+    "royal": false,
+    "year": 1970,
+    "dies": false,
+    "sidekick": false
+   }
+  },
+  {
+   "id": "gantu",
+   "name": "Gantu",
+   "aliases": [
+    "captain gantu"
+   ],
+   "pop": 15,
+   "tags": {
+    "studio": "disney",
+    "kind": "other",
+    "female": false,
+    "magic": false,
+    "sings": false,
+    "royal": false,
+    "year": 2002,
+    "dies": false,
+    "sidekick": false
+   }
+  },
+  {
+   "id": "chernabog",
+   "name": "Chernabog",
+   "pop": 15,
+   "tags": {
+    "studio": "disney",
+    "kind": "other",
+    "female": false,
+    "magic": true,
+    "sings": false,
+    "royal": false,
+    "year": 1940,
+    "dies": false,
+    "sidekick": false
+   }
+  },
+  {
+   "id": "stromboli",
+   "name": "Stromboli",
+   "pop": 15,
+   "tags": {
+    "studio": "disney",
+    "kind": "human",
+    "female": false,
+    "magic": false,
+    "sings": false,
+    "royal": false,
+    "year": 1940,
+    "dies": false,
+    "sidekick": false
+   }
+  },
+  {
+   "id": "grimmel",
+   "name": "Grimmel",
+   "aliases": [
+    "grimmel the grisly"
+   ],
+   "pop": 15,
+   "tags": {
+    "studio": "dreamworks",
+    "kind": "human",
+    "female": false,
+    "magic": false,
+    "sings": false,
+    "royal": false,
+    "year": 2019,
+    "dies": true,
+    "sidekick": false
+   }
+  },
+  {
+   "id": "balthazar-bratt",
+   "name": "Balthazar Bratt",
+   "aliases": [
+    "bratt"
+   ],
+   "pop": 15,
+   "tags": {
+    "studio": "other",
+    "kind": "human",
+    "female": false,
+    "magic": false,
+    "sings": false,
+    "royal": false,
+    "year": 2017,
+    "dies": false,
+    "sidekick": true
+   }
+  },
+  {
+   "id": "snowball",
+   "name": "Snowball",
+   "pop": 15,
+   "tags": {
+    "studio": "other",
+    "kind": "animal",
+    "female": false,
+    "magic": false,
+    "sings": false,
+    "royal": false,
+    "year": 2016,
+    "dies": false,
+    "sidekick": false
+   }
+  },
+  {
+   "id": "big-jack-horner",
+   "name": "Big Jack Horner",
+   "aliases": [
+    "jack horner"
+   ],
+   "pop": 15,
+   "tags": {
+    "studio": "dreamworks",
+    "kind": "human",
+    "female": false,
+    "magic": true,
+    "sings": false,
+    "royal": false,
+    "year": 2022,
+    "dies": true,
+    "sidekick": true
+   }
+  },
+  {
+   "id": "gabby-gabby",
+   "name": "Gabby Gabby",
+   "pop": 15,
+   "tags": {
+    "studio": "pixar",
+    "kind": "other",
+    "female": true,
+    "magic": false,
+    "sings": false,
+    "royal": false,
+    "year": 2019,
+    "dies": false,
+    "sidekick": true
+   }
+  },
+  {
+   "id": "rameses",
+   "name": "Rameses",
+   "aliases": [
+    "ramses"
+   ],
+   "pop": 15,
+   "tags": {
+    "studio": "dreamworks",
+    "kind": "human",
+    "female": false,
+    "magic": false,
+    "sings": false,
+    "royal": true,
+    "year": 1998,
+    "dies": false,
+    "sidekick": true
+   }
+  },
+  {
+   "id": "captain-gutt",
+   "name": "Captain Gutt",
+   "aliases": [
+    "gutt"
+   ],
+   "pop": 15,
+   "tags": {
+    "studio": "other",
+    "kind": "animal",
+    "female": false,
+    "magic": false,
+    "sings": true,
+    "royal": false,
+    "year": 2012,
+    "dies": false,
+    "sidekick": false
+   }
+  },
+  {
+   "id": "nigel",
+   "name": "Nigel",
+   "pop": 15,
+   "tags": {
+    "studio": "other",
+    "kind": "animal",
+    "female": false,
+    "magic": false,
+    "sings": true,
+    "royal": false,
+    "year": 2011,
+    "dies": false,
+    "sidekick": false
+   }
+  },
+  {
+   "id": "the-spot",
+   "name": "The Spot",
+   "aliases": [
+    "spot"
+   ],
+   "pop": 15,
+   "tags": {
+    "studio": "other",
+    "kind": "human",
+    "female": false,
+    "magic": true,
+    "sings": false,
+    "royal": false,
+    "year": 2023,
+    "dies": false,
+    "sidekick": false
+   }
+  },
+  {
+   "id": "rourke",
+   "name": "Rourke",
+   "aliases": [
+    "commander rourke",
+    "lyle rourke"
+   ],
+   "pop": 15,
+   "tags": {
+    "studio": "disney",
+    "kind": "human",
+    "female": false,
+    "magic": false,
+    "sings": false,
+    "royal": false,
+    "year": 2001,
+    "dies": true,
+    "sidekick": true
+   }
+  },
+  {
+   "id": "sheriff-of-nottingham",
+   "name": "Sheriff of Nottingham",
+   "aliases": [
+    "sheriff"
+   ],
+   "pop": 12,
+   "tags": {
+    "studio": "disney",
+    "kind": "animal",
+    "female": false,
+    "magic": false,
+    "sings": false,
+    "royal": false,
+    "year": 1973,
+    "dies": false,
+    "sidekick": false
+   }
+  },
+  {
+   "id": "honest-john",
+   "name": "Honest John",
+   "aliases": [
+    "j. worthington foulfellow"
+   ],
+   "pop": 12,
+   "tags": {
+    "studio": "disney",
+    "kind": "animal",
+    "female": false,
+    "magic": false,
+    "sings": true,
+    "royal": false,
+    "year": 1940,
+    "dies": false,
+    "sidekick": true
+   }
+  },
+  {
+   "id": "soto",
+   "name": "Soto",
+   "pop": 12,
+   "tags": {
+    "studio": "other",
+    "kind": "animal",
+    "female": false,
+    "magic": false,
+    "sings": false,
+    "royal": false,
+    "year": 2002,
+    "dies": true,
+    "sidekick": false
+   }
+  },
+  {
+   "id": "professor-marmalade",
+   "name": "Professor Marmalade",
+   "aliases": [
+    "marmalade"
+   ],
+   "pop": 12,
+   "tags": {
+    "studio": "dreamworks",
+    "kind": "animal",
+    "female": false,
+    "magic": false,
+    "sings": false,
+    "royal": false,
+    "year": 2022,
+    "dies": false,
+    "sidekick": false
+   }
+  },
+  {
+   "id": "professor-z",
+   "name": "Professor Z",
+   "aliases": [
+    "zündapp"
+   ],
+   "pop": 10,
+   "tags": {
+    "studio": "pixar",
+    "kind": "other",
+    "female": false,
+    "magic": false,
+    "sings": false,
+    "royal": false,
+    "year": 2011,
+    "dies": false,
+    "sidekick": true
+   }
+  },
+  {
+   "id": "mcleach",
+   "name": "McLeach",
+   "aliases": [
+    "percival mcleach"
+   ],
+   "pop": 10,
+   "tags": {
+    "studio": "disney",
+    "kind": "human",
+    "female": false,
+    "magic": false,
+    "sings": false,
+    "royal": false,
+    "year": 1990,
+    "dies": true,
+    "sidekick": true
+   }
+  },
+  {
+   "id": "sykes",
+   "name": "Sykes",
+   "pop": 10,
+   "tags": {
+    "studio": "disney",
+    "kind": "human",
+    "female": false,
+    "magic": false,
+    "sings": false,
+    "royal": false,
+    "year": 1988,
+    "dies": true,
+    "sidekick": true
+   }
+  },
+  {
+   "id": "chester-v",
+   "name": "Chester V",
+   "pop": 10,
+   "tags": {
+    "studio": "other",
+    "kind": "human",
+    "female": false,
+    "magic": false,
+    "sings": false,
+    "royal": false,
+    "year": 2013,
+    "dies": false,
+    "sidekick": true
+   }
+  },
+  {
+   "id": "van-helsing",
+   "name": "Van Helsing",
+   "aliases": [
+    "abraham van helsing"
+   ],
+   "pop": 10,
+   "tags": {
+    "studio": "other",
+    "kind": "human",
+    "female": false,
+    "magic": false,
+    "sings": false,
+    "royal": false,
+    "year": 2018,
+    "dies": false,
+    "sidekick": false
+   }
+  },
+  {
+   "id": "pal",
+   "name": "PAL",
+   "pop": 10,
+   "tags": {
+    "studio": "other",
+    "kind": "other",
+    "female": true,
+    "magic": false,
+    "sings": false,
+    "royal": false,
+    "year": 2021,
+    "dies": false,
+    "sidekick": false
+   }
+  },
+  {
+   "id": "general-mandible",
+   "name": "General Mandible",
+   "aliases": [
+    "mandible"
+   ],
+   "pop": 10,
+   "tags": {
+    "studio": "dreamworks",
+    "kind": "animal",
+    "female": false,
+    "magic": false,
+    "sings": false,
+    "royal": false,
+    "year": 1998,
+    "dies": true,
+    "sidekick": true
+   }
+  },
+  {
+   "id": "gallaxhar",
+   "name": "Gallaxhar",
+   "pop": 10,
+   "tags": {
+    "studio": "dreamworks",
+    "kind": "other",
+    "female": false,
+    "magic": false,
+    "sings": false,
+    "royal": false,
+    "year": 2009,
+    "dies": true,
+    "sidekick": false
+   }
+  },
+  {
+   "id": "titan",
+   "name": "Titan",
+   "aliases": [
+    "hal stewart",
+    "tighten"
+   ],
+   "pop": 10,
+   "tags": {
+    "studio": "dreamworks",
+    "kind": "human",
+    "female": false,
+    "magic": true,
+    "sings": false,
+    "royal": false,
+    "year": 2010,
+    "sidekick": false
+   }
+  },
+  {
+   "id": "eris",
+   "name": "Eris",
+   "pop": 10,
+   "tags": {
+    "studio": "dreamworks",
+    "kind": "other",
+    "female": true,
+    "magic": true,
+    "sings": false,
+    "royal": false,
+    "year": 2003,
+    "dies": false,
+    "sidekick": false
+   }
+  },
+  {
+   "id": "dave",
+   "name": "Dave",
+   "aliases": [
+    "dr. octavius brine"
+   ],
+   "pop": 10,
+   "tags": {
+    "studio": "dreamworks",
+    "kind": "animal",
+    "female": false,
+    "magic": false,
+    "sings": false,
+    "royal": false,
+    "year": 2014,
+    "dies": false,
+    "sidekick": false
+   }
+  },
+  {
+   "id": "mandrake",
+   "name": "Mandrake",
+   "pop": 8,
+   "tags": {
+    "studio": "other",
+    "kind": "other",
+    "female": false,
+    "magic": true,
+    "sings": false,
+    "royal": false,
+    "year": 2013,
+    "sidekick": true
+   }
+  },
+  {
+   "id": "bowler-hat-guy",
+   "name": "Bowler Hat Guy",
+   "pop": 8,
+   "tags": {
+    "studio": "disney",
+    "kind": "human",
+    "female": false,
+    "magic": false,
+    "sings": false,
+    "royal": false,
+    "year": 2007,
+    "dies": false,
+    "sidekick": true
+   }
+  },
+  {
+   "id": "amos-slade",
+   "name": "Amos Slade",
+   "pop": 8,
+   "tags": {
+    "studio": "disney",
+    "kind": "human",
+    "female": false,
+    "magic": false,
+    "sings": false,
+    "royal": false,
+    "year": 1981,
+    "dies": false,
+    "sidekick": true
+   }
+  },
+  {
+   "id": "the-coachman",
+   "name": "The Coachman",
+   "aliases": [
+    "coachman"
+   ],
+   "pop": 8,
+   "tags": {
+    "studio": "disney",
+    "kind": "human",
+    "female": false,
+    "magic": false,
+    "sings": false,
+    "royal": false,
+    "year": 1940,
+    "dies": false,
+    "sidekick": false
+   }
+  },
+  {
+   "id": "mayor-shelbourne",
+   "name": "Mayor Shelbourne",
+   "aliases": [
+    "the mayor"
+   ],
+   "pop": 8,
+   "tags": {
+    "studio": "other",
+    "kind": "human",
+    "female": false,
+    "magic": false,
+    "sings": false,
+    "royal": false,
+    "year": 2009,
+    "dies": false,
+    "sidekick": false
+   }
+  },
+  {
+   "id": "alameda-slim",
+   "name": "Alameda Slim",
+   "pop": 5,
+   "tags": {
+    "studio": "disney",
+    "kind": "human",
+    "female": false,
+    "magic": false,
+    "sings": true,
+    "royal": false,
+    "year": 2004,
+    "dies": false,
+    "sidekick": true
+   }
+  }
+ ]
+}

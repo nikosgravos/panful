@@ -1,0 +1,50 @@
+{
+  "id": "drink-brown-bottles",
+  "area": "food",
+  "prompt": "Name a drink",
+  "poolId": "drink",
+  "difficulty": "easy",
+  "vein": "Brown caffeinated drinks in a bottle or can",
+  "filters": [
+    {
+      "rule": "Has caffeine",
+      "test": {
+        "tag": "caffeine",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "Not made from coffee",
+      "test": {
+        "tag": "base",
+        "op": "!=",
+        "value": "coffee"
+      }
+    },
+    {
+      "rule": "Not invented in China",
+      "test": {
+        "tag": "from",
+        "op": "!=",
+        "value": "china"
+      }
+    },
+    {
+      "rule": "Sold in a bottle or can",
+      "test": {
+        "tag": "bottle",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "Brown",
+      "test": {
+        "tag": "colour",
+        "op": "==",
+        "value": "brown"
+      }
+    }
+  ]
+}

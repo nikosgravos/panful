@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { AREAS } from '../engine'
 import { addDays, pct, type Scheduled } from './api'
 import { dragData, dragStart, type Drag } from './drag'
 
@@ -15,7 +16,7 @@ function grid(year: number, month: number) {
 
 interface Props {
   today: string
-  byDate: Map<string, Scheduled>
+  byDate: Map<string, Scheduled[]>
   onDrop: (drag: Drag, date: string) => void
   onOpen: (p: Scheduled) => void
   onAsk: (date: string) => void
@@ -43,7 +44,7 @@ export function Calendar({ today, byDate, onDrop, onOpen, onAsk }: Props) {
         <button className="btn-dark sm" onClick={() => setYm({ y: Number(today.slice(0, 4)), m: Number(today.slice(5, 7)) - 1 })}>
           Today
         </button>
-        <span className="cal-help">Drag to move or swap · drag drafts onto a free day · double-click a free day to ask Claude for a pan</span>
+        <span className="cal-help">Five rounds a day · drag a round onto a day to move it, onto another round to swap · drag drafts onto a day with room · double-click a day with room to ask Claude for a round</span>
       </div>
       <div className="cal-grid">
         {WEEKDAYS.map((w) => (
@@ -52,8 +53,9 @@ export function Calendar({ today, byDate, onDrop, onOpen, onAsk }: Props) {
           </div>
         ))}
         {days.map((d) => {
-          const p = byDate.get(d)
-          const cls = ['cal-day', inMonth(d) ? '' : 'out', d < today ? 'past' : '', d === today ? 'today' : '', over === d ? 'over' : '', p ? 'full' : ''].join(' ')
+          const rounds = byDate.get(d) ?? []
+          const room = rounds.length < 3
+          const cls = ['cal-day', inMonth(d) ? '' : 'out', d < today ? 'past' : '', d === today ? 'today' : '', over === d ? 'over' : '', room ? '' : 'full'].join(' ')
           return (
             <div
               key={d}
@@ -69,14 +71,24 @@ export function Calendar({ today, byDate, onDrop, onOpen, onAsk }: Props) {
                 const drag = dragData(e)
                 if (drag) onDrop(drag, d)
               }}
-              onDoubleClick={() => !p && d > today && onAsk(d)}
-              title={!p && d > today ? 'Double-click to ask Claude for a pan on this day' : undefined}
+              onDoubleClick={() => room && d > today && onAsk(d)}
+              title={room && d > today ? 'Double-click to ask Claude for a round on this day' : undefined}
             >
               <div className="cal-date">
                 {Number(d.slice(8))}
                 {d === today && <span className="cal-live">Today</span>}
               </div>
-              {p && <Card p={p} onOpen={() => onOpen(p)} />}
+              {rounds.map((p) => (
+                <Card
+                  key={p.key}
+                  p={p}
+                  onOpen={() => onOpen(p)}
+                  onDrop={(drag) => {
+                    setOver(null)
+                    onDrop(drag, p.key)
+                  }}
+                />
+              ))}
             </div>
           )
         })}
@@ -85,7 +97,7 @@ export function Calendar({ today, byDate, onDrop, onOpen, onAsk }: Props) {
   )
 }
 
-function Card({ p, onOpen }: { p: Scheduled; onOpen: () => void }) {
+function Card({ p, onOpen, onDrop }: { p: Scheduled; onOpen: () => void; onDrop: (drag: Drag) => void }) {
   const s = p.summary
   return (
     <div
@@ -93,8 +105,15 @@ function Card({ p, onOpen }: { p: Scheduled; onOpen: () => void }) {
       draggable
       tabIndex={0}
       role="button"
-      aria-label={`Pan #${p.number}, ${p.puzzle.prompt}, ${p.puzzle.difficulty}${p.warnings.length ? `, ${p.warnings.length} warnings` : ''}`}
-      onDragStart={(e) => dragStart(e, { type: 'puzzle', date: p.date })}
+      aria-label={`Day #${p.number} round ${p.round}, ${p.puzzle.prompt}, ${p.puzzle.difficulty}${p.warnings.length ? `, ${p.warnings.length} warnings` : ''}`}
+      onDragStart={(e) => dragStart(e, { type: 'puzzle', key: p.key })}
+      onDragOver={(e) => e.preventDefault()}
+      onDrop={(e) => {
+        e.preventDefault()
+        e.stopPropagation()
+        const drag = dragData(e)
+        if (drag) onDrop(drag)
+      }}
       onClick={onOpen}
       onKeyDown={(e) => e.key === 'Enter' && onOpen()}
     >
@@ -110,13 +129,13 @@ function Card({ p, onOpen }: { p: Scheduled; onOpen: () => void }) {
         </div>
       )}
       <div className="slip-top">
-        <span className="slip-num">#{p.number}</span>
+        <span className="slip-num">{p.round}. {p.puzzle.area ? AREAS[p.puzzle.area].name : '?'}</span>
         <span className="lvl-dot" />
         <span className="slip-lvl">{p.puzzle.difficulty}</span>
         {p.status === 'live' ? <span className="stamp">Live</span> : p.warnings.length > 0 && <span className="slip-warn">⚠{p.warnings.length}</span>}
       </div>
       <div className="slip-prompt">{p.puzzle.prompt.replace(/^Name an? (\w)/, (_, c: string) => c.toUpperCase())}</div>
-      <div className="slip-meta">{s ? `${pct(s.strike)} gold · ${s.trap ?? 'no trap'}` : p.puzzle.poolId}</div>
+      <div className="slip-meta">{s ? `${pct(s.vein)} in the vein · ${s.veinCount} answers` : p.puzzle.poolId}</div>
     </div>
   )
 }

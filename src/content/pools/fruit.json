@@ -1,0 +1,1865 @@
+{
+ "id": "fruit",
+ "title": "Fruits",
+ "rules": "A fruit people eat, by its everyday name (a kind, not a variety: \"apple\", not \"Granny Smith\"). Kitchen \"fruits\" like rhubarb and botanical ones like tomatoes and olives count; nuts and vegetables don't. colours = the colours its skin commonly has when ripe (red, orange, yellow, green, blue, purple, pink, brown, black). grows = what it grows on: tree (palms count), bush (shrubs and canes), vine (climbing or trailing, melons too), plant (low plants; bananas and pineapples count, a banana plant isn't a tree), cactus. tropical = grown mainly in the hot tropics (bananas, mangoes, pineapples, avocados); citrus, dates, figs, pomegranates and olives count as not tropical. citrus = a citrus fruit (oranges, lemons, limes and their family). stone = one big seed or stone in the middle (peaches, mangoes, avocados, dates; a coconut counts). size = small (smaller than a golf ball, eaten a handful at a time), medium (fits in one hand), large (needs two hands). peel = you peel it, or cut or scoop it out of its skin, before eating (bananas, oranges, mangoes, melons, kiwis, avocados); fruits eaten skin and all (apples, grapes, berries, plums, kumquats) don't; blank where it's eaten both ways or isn't eaten fresh. dried = commonly sold dried as a snack or for baking (raisins, prunes, dates, figs, dried apricots, cranberries and mango, desiccated coconut, goji berries).",
+ "source": "Hand-made list: scripts/pools/lists/fruit.txt (npm run pool:list fruit)",
+ "built": "2026-12-05",
+ "answers": [
+  {
+   "id": "apple",
+   "name": "Apple",
+   "pop": 100,
+   "tags": {
+    "colours": [
+     "red",
+     "green",
+     "yellow"
+    ],
+    "grows": "tree",
+    "tropical": false,
+    "citrus": false,
+    "stone": false,
+    "size": "medium",
+    "peel": false
+   }
+  },
+  {
+   "id": "banana",
+   "name": "Banana",
+   "pop": 98,
+   "tags": {
+    "colours": [
+     "yellow"
+    ],
+    "grows": "plant",
+    "tropical": true,
+    "citrus": false,
+    "stone": false,
+    "size": "medium",
+    "peel": true
+   }
+  },
+  {
+   "id": "orange",
+   "name": "Orange",
+   "pop": 95,
+   "tags": {
+    "colours": [
+     "orange"
+    ],
+    "grows": "tree",
+    "tropical": false,
+    "citrus": true,
+    "stone": false,
+    "size": "medium",
+    "peel": true,
+    "dried": false
+   }
+  },
+  {
+   "id": "strawberry",
+   "name": "Strawberry",
+   "pop": 90,
+   "tags": {
+    "colours": [
+     "red"
+    ],
+    "grows": "plant",
+    "tropical": false,
+    "citrus": false,
+    "stone": false,
+    "size": "small",
+    "peel": false
+   }
+  },
+  {
+   "id": "grape",
+   "name": "Grape",
+   "pop": 88,
+   "tags": {
+    "colours": [
+     "green",
+     "purple",
+     "red"
+    ],
+    "grows": "vine",
+    "tropical": false,
+    "citrus": false,
+    "stone": false,
+    "size": "small",
+    "peel": false,
+    "dried": true
+   }
+  },
+  {
+   "id": "watermelon",
+   "name": "Watermelon",
+   "aliases": [
+    "water melon"
+   ],
+   "pop": 86,
+   "tags": {
+    "colours": [
+     "green"
+    ],
+    "grows": "vine",
+    "tropical": false,
+    "citrus": false,
+    "stone": false,
+    "size": "large",
+    "peel": true,
+    "dried": false
+   }
+  },
+  {
+   "id": "pineapple",
+   "name": "Pineapple",
+   "aliases": [
+    "ananas"
+   ],
+   "pop": 82,
+   "tags": {
+    "colours": [
+     "brown",
+     "yellow"
+    ],
+    "grows": "plant",
+    "tropical": true,
+    "citrus": false,
+    "stone": false,
+    "size": "large",
+    "peel": true
+   }
+  },
+  {
+   "id": "mango",
+   "name": "Mango",
+   "pop": 80,
+   "tags": {
+    "colours": [
+     "green",
+     "yellow",
+     "red",
+     "orange"
+    ],
+    "grows": "tree",
+    "tropical": true,
+    "citrus": false,
+    "stone": true,
+    "size": "medium",
+    "peel": true,
+    "dried": true
+   }
+  },
+  {
+   "id": "pear",
+   "name": "Pear",
+   "pop": 78,
+   "tags": {
+    "colours": [
+     "green",
+     "yellow",
+     "brown"
+    ],
+    "grows": "tree",
+    "tropical": false,
+    "citrus": false,
+    "stone": false,
+    "size": "medium",
+    "peel": false
+   }
+  },
+  {
+   "id": "cherry",
+   "name": "Cherry",
+   "pop": 77,
+   "tags": {
+    "colours": [
+     "red"
+    ],
+    "grows": "tree",
+    "tropical": false,
+    "citrus": false,
+    "stone": true,
+    "size": "small",
+    "peel": false
+   }
+  },
+  {
+   "id": "peach",
+   "name": "Peach",
+   "pop": 76,
+   "tags": {
+    "colours": [
+     "orange",
+     "red"
+    ],
+    "grows": "tree",
+    "tropical": false,
+    "citrus": false,
+    "stone": true,
+    "size": "medium",
+    "peel": false
+   }
+  },
+  {
+   "id": "blueberry",
+   "name": "Blueberry",
+   "pop": 74,
+   "tags": {
+    "colours": [
+     "blue"
+    ],
+    "grows": "bush",
+    "tropical": false,
+    "citrus": false,
+    "stone": false,
+    "size": "small",
+    "peel": false
+   }
+  },
+  {
+   "id": "kiwi",
+   "name": "Kiwi",
+   "aliases": [
+    "kiwifruit",
+    "kiwi fruit",
+    "chinese gooseberry"
+   ],
+   "pop": 72,
+   "tags": {
+    "colours": [
+     "brown"
+    ],
+    "grows": "vine",
+    "tropical": false,
+    "citrus": false,
+    "stone": false,
+    "size": "medium",
+    "peel": true
+   }
+  },
+  {
+   "id": "lemon",
+   "name": "Lemon",
+   "pop": 70,
+   "tags": {
+    "colours": [
+     "yellow"
+    ],
+    "grows": "tree",
+    "tropical": false,
+    "citrus": true,
+    "stone": false,
+    "size": "medium",
+    "dried": false
+   }
+  },
+  {
+   "id": "raspberry",
+   "name": "Raspberry",
+   "pop": 68,
+   "tags": {
+    "colours": [
+     "red"
+    ],
+    "grows": "bush",
+    "tropical": false,
+    "citrus": false,
+    "stone": false,
+    "size": "small",
+    "peel": false
+   }
+  },
+  {
+   "id": "plum",
+   "name": "Plum",
+   "pop": 64,
+   "tags": {
+    "colours": [
+     "purple",
+     "red"
+    ],
+    "grows": "tree",
+    "tropical": false,
+    "citrus": false,
+    "stone": true,
+    "size": "medium",
+    "peel": false,
+    "dried": true
+   }
+  },
+  {
+   "id": "lime",
+   "name": "Lime",
+   "pop": 62,
+   "tags": {
+    "colours": [
+     "green"
+    ],
+    "grows": "tree",
+    "tropical": false,
+    "citrus": true,
+    "stone": false,
+    "size": "medium",
+    "dried": false
+   }
+  },
+  {
+   "id": "coconut",
+   "name": "Coconut",
+   "pop": 60,
+   "tags": {
+    "colours": [
+     "brown"
+    ],
+    "grows": "tree",
+    "tropical": true,
+    "citrus": false,
+    "stone": true,
+    "size": "large",
+    "peel": true,
+    "dried": true
+   }
+  },
+  {
+   "id": "avocado",
+   "name": "Avocado",
+   "aliases": [
+    "avo",
+    "avocado pear"
+   ],
+   "pop": 58,
+   "tags": {
+    "colours": [
+     "green",
+     "black"
+    ],
+    "grows": "tree",
+    "tropical": true,
+    "citrus": false,
+    "stone": true,
+    "size": "medium",
+    "peel": true,
+    "dried": false
+   }
+  },
+  {
+   "id": "pomegranate",
+   "name": "Pomegranate",
+   "pop": 56,
+   "tags": {
+    "colours": [
+     "red"
+    ],
+    "grows": "tree",
+    "tropical": false,
+    "citrus": false,
+    "stone": false,
+    "size": "medium",
+    "peel": true,
+    "dried": false
+   }
+  },
+  {
+   "id": "grapefruit",
+   "name": "Grapefruit",
+   "pop": 55,
+   "tags": {
+    "colours": [
+     "yellow"
+    ],
+    "grows": "tree",
+    "tropical": false,
+    "citrus": true,
+    "stone": false,
+    "size": "medium",
+    "peel": true,
+    "dried": false
+   }
+  },
+  {
+   "id": "blackberry",
+   "name": "Blackberry",
+   "aliases": [
+    "bramble"
+   ],
+   "pop": 54,
+   "tags": {
+    "colours": [
+     "black"
+    ],
+    "grows": "bush",
+    "tropical": false,
+    "citrus": false,
+    "stone": false,
+    "size": "small",
+    "peel": false,
+    "dried": false
+   }
+  },
+  {
+   "id": "apricot",
+   "name": "Apricot",
+   "pop": 52,
+   "tags": {
+    "colours": [
+     "orange"
+    ],
+    "grows": "tree",
+    "tropical": false,
+    "citrus": false,
+    "stone": true,
+    "size": "medium",
+    "peel": false,
+    "dried": true
+   }
+  },
+  {
+   "id": "cantaloupe",
+   "name": "Cantaloupe",
+   "aliases": [
+    "rockmelon",
+    "muskmelon"
+   ],
+   "pop": 50,
+   "tags": {
+    "colours": [
+     "brown"
+    ],
+    "grows": "vine",
+    "tropical": false,
+    "citrus": false,
+    "stone": false,
+    "size": "large",
+    "peel": true,
+    "dried": false
+   }
+  },
+  {
+   "id": "papaya",
+   "name": "Papaya",
+   "aliases": [
+    "pawpaw fruit"
+   ],
+   "pop": 50,
+   "tags": {
+    "colours": [
+     "green",
+     "yellow",
+     "orange"
+    ],
+    "grows": "tree",
+    "tropical": true,
+    "citrus": false,
+    "stone": false,
+    "size": "large",
+    "peel": true
+   }
+  },
+  {
+   "id": "melon",
+   "name": "Melon",
+   "pop": 48,
+   "tags": {
+    "colours": [
+     "green",
+     "yellow"
+    ],
+    "grows": "vine",
+    "tropical": false,
+    "citrus": false,
+    "stone": false,
+    "size": "large",
+    "peel": true,
+    "dried": false
+   }
+  },
+  {
+   "id": "tangerine",
+   "name": "Tangerine",
+   "pop": 46,
+   "tags": {
+    "colours": [
+     "orange"
+    ],
+    "grows": "tree",
+    "tropical": false,
+    "citrus": true,
+    "stone": false,
+    "size": "medium",
+    "peel": true,
+    "dried": false
+   }
+  },
+  {
+   "id": "nectarine",
+   "name": "Nectarine",
+   "pop": 45,
+   "tags": {
+    "colours": [
+     "red",
+     "orange"
+    ],
+    "grows": "tree",
+    "tropical": false,
+    "citrus": false,
+    "stone": true,
+    "size": "medium",
+    "peel": false,
+    "dried": false
+   }
+  },
+  {
+   "id": "dragon-fruit",
+   "name": "Dragon fruit",
+   "aliases": [
+    "pitaya",
+    "pitahaya"
+   ],
+   "pop": 44,
+   "tags": {
+    "colours": [
+     "pink",
+     "yellow"
+    ],
+    "grows": "cactus",
+    "tropical": true,
+    "citrus": false,
+    "stone": false,
+    "size": "medium",
+    "peel": true,
+    "dried": false
+   }
+  },
+  {
+   "id": "fig",
+   "name": "Fig",
+   "pop": 44,
+   "tags": {
+    "colours": [
+     "purple",
+     "green"
+    ],
+    "grows": "tree",
+    "tropical": false,
+    "citrus": false,
+    "stone": false,
+    "size": "medium",
+    "peel": false,
+    "dried": true
+   }
+  },
+  {
+   "id": "passion-fruit",
+   "name": "Passion fruit",
+   "aliases": [
+    "passionfruit",
+    "maracuja"
+   ],
+   "pop": 42,
+   "tags": {
+    "colours": [
+     "purple",
+     "yellow"
+    ],
+    "grows": "vine",
+    "tropical": true,
+    "citrus": false,
+    "stone": false,
+    "size": "medium",
+    "peel": true,
+    "dried": false
+   }
+  },
+  {
+   "id": "cranberry",
+   "name": "Cranberry",
+   "pop": 42,
+   "tags": {
+    "colours": [
+     "red"
+    ],
+    "grows": "bush",
+    "tropical": false,
+    "citrus": false,
+    "stone": false,
+    "size": "small",
+    "peel": false,
+    "dried": true
+   }
+  },
+  {
+   "id": "mandarin",
+   "name": "Mandarin",
+   "aliases": [
+    "mandarin orange"
+   ],
+   "pop": 40,
+   "tags": {
+    "colours": [
+     "orange"
+    ],
+    "grows": "tree",
+    "tropical": false,
+    "citrus": true,
+    "stone": false,
+    "size": "medium",
+    "peel": true,
+    "dried": false
+   }
+  },
+  {
+   "id": "lychee",
+   "name": "Lychee",
+   "aliases": [
+    "litchi",
+    "lichee"
+   ],
+   "pop": 40,
+   "tags": {
+    "colours": [
+     "red"
+    ],
+    "grows": "tree",
+    "tropical": true,
+    "citrus": false,
+    "stone": true,
+    "size": "small",
+    "peel": true,
+    "dried": false
+   }
+  },
+  {
+   "id": "clementine",
+   "name": "Clementine",
+   "pop": 40,
+   "tags": {
+    "colours": [
+     "orange"
+    ],
+    "grows": "tree",
+    "tropical": false,
+    "citrus": true,
+    "stone": false,
+    "size": "medium",
+    "peel": true,
+    "dried": false
+   }
+  },
+  {
+   "id": "honeydew",
+   "name": "Honeydew",
+   "aliases": [
+    "honeydew melon"
+   ],
+   "pop": 40,
+   "tags": {
+    "colours": [
+     "green"
+    ],
+    "grows": "vine",
+    "tropical": false,
+    "citrus": false,
+    "stone": false,
+    "size": "large",
+    "peel": true,
+    "dried": false
+   }
+  },
+  {
+   "id": "guava",
+   "name": "Guava",
+   "pop": 36,
+   "tags": {
+    "colours": [
+     "green",
+     "yellow"
+    ],
+    "grows": "tree",
+    "tropical": true,
+    "citrus": false,
+    "stone": false,
+    "size": "medium",
+    "peel": false,
+    "dried": false
+   }
+  },
+  {
+   "id": "date",
+   "name": "Date",
+   "pop": 36,
+   "tags": {
+    "colours": [
+     "brown"
+    ],
+    "grows": "tree",
+    "tropical": false,
+    "citrus": false,
+    "stone": true,
+    "size": "small",
+    "peel": false,
+    "dried": true
+   }
+  },
+  {
+   "id": "tomato",
+   "name": "Tomato",
+   "pop": 30,
+   "tags": {
+    "colours": [
+     "red"
+    ],
+    "grows": "vine",
+    "tropical": false,
+    "citrus": false,
+    "stone": false,
+    "size": "medium",
+    "peel": false,
+    "dried": false
+   }
+  },
+  {
+   "id": "jackfruit",
+   "name": "Jackfruit",
+   "pop": 26,
+   "tags": {
+    "colours": [
+     "green"
+    ],
+    "grows": "tree",
+    "tropical": true,
+    "citrus": false,
+    "stone": false,
+    "size": "large",
+    "peel": true,
+    "dried": false
+   }
+  },
+  {
+   "id": "star-fruit",
+   "name": "Star fruit",
+   "aliases": [
+    "starfruit",
+    "carambola"
+   ],
+   "pop": 26,
+   "tags": {
+    "colours": [
+     "yellow",
+     "green"
+    ],
+    "grows": "tree",
+    "tropical": true,
+    "citrus": false,
+    "stone": false,
+    "size": "medium",
+    "peel": false,
+    "dried": false
+   }
+  },
+  {
+   "id": "durian",
+   "name": "Durian",
+   "pop": 24,
+   "tags": {
+    "colours": [
+     "green"
+    ],
+    "grows": "tree",
+    "tropical": true,
+    "citrus": false,
+    "stone": false,
+    "size": "large",
+    "peel": true,
+    "dried": false
+   }
+  },
+  {
+   "id": "persimmon",
+   "name": "Persimmon",
+   "aliases": [
+    "sharon fruit",
+    "kaki"
+   ],
+   "pop": 24,
+   "tags": {
+    "colours": [
+     "orange"
+    ],
+    "grows": "tree",
+    "tropical": false,
+    "citrus": false,
+    "stone": false,
+    "size": "medium"
+   }
+  },
+  {
+   "id": "plantain",
+   "name": "Plantain",
+   "pop": 22,
+   "tags": {
+    "colours": [
+     "green",
+     "yellow"
+    ],
+    "grows": "plant",
+    "tropical": true,
+    "citrus": false,
+    "stone": false,
+    "size": "medium",
+    "peel": true,
+    "dried": false
+   }
+  },
+  {
+   "id": "gooseberry",
+   "name": "Gooseberry",
+   "pop": 22,
+   "tags": {
+    "colours": [
+     "green"
+    ],
+    "grows": "bush",
+    "tropical": false,
+    "citrus": false,
+    "stone": false,
+    "size": "small",
+    "peel": false,
+    "dried": false
+   }
+  },
+  {
+   "id": "blood-orange",
+   "name": "Blood orange",
+   "pop": 20,
+   "tags": {
+    "colours": [
+     "orange",
+     "red"
+    ],
+    "grows": "tree",
+    "tropical": false,
+    "citrus": true,
+    "stone": false,
+    "size": "medium",
+    "peel": true,
+    "dried": false
+   }
+  },
+  {
+   "id": "quince",
+   "name": "Quince",
+   "pop": 18,
+   "tags": {
+    "colours": [
+     "yellow"
+    ],
+    "grows": "tree",
+    "tropical": false,
+    "citrus": false,
+    "stone": false,
+    "size": "medium",
+    "dried": false
+   }
+  },
+  {
+   "id": "mulberry",
+   "name": "Mulberry",
+   "pop": 18,
+   "tags": {
+    "colours": [
+     "black",
+     "purple"
+    ],
+    "grows": "tree",
+    "tropical": false,
+    "citrus": false,
+    "stone": false,
+    "size": "small",
+    "peel": false
+   }
+  },
+  {
+   "id": "kumquat",
+   "name": "Kumquat",
+   "aliases": [
+    "cumquat"
+   ],
+   "pop": 18,
+   "tags": {
+    "colours": [
+     "orange"
+    ],
+    "grows": "tree",
+    "tropical": false,
+    "citrus": true,
+    "stone": false,
+    "size": "small",
+    "peel": false,
+    "dried": false
+   }
+  },
+  {
+   "id": "satsuma",
+   "name": "Satsuma",
+   "pop": 18,
+   "tags": {
+    "colours": [
+     "orange"
+    ],
+    "grows": "tree",
+    "tropical": false,
+    "citrus": true,
+    "stone": false,
+    "size": "medium",
+    "peel": true,
+    "dried": false
+   }
+  },
+  {
+   "id": "blackcurrant",
+   "name": "Blackcurrant",
+   "aliases": [
+    "black currant"
+   ],
+   "pop": 18,
+   "tags": {
+    "colours": [
+     "black"
+    ],
+    "grows": "bush",
+    "tropical": false,
+    "citrus": false,
+    "stone": false,
+    "size": "small",
+    "peel": false
+   }
+  },
+  {
+   "id": "rambutan",
+   "name": "Rambutan",
+   "pop": 16,
+   "tags": {
+    "colours": [
+     "red"
+    ],
+    "grows": "tree",
+    "tropical": true,
+    "citrus": false,
+    "stone": true,
+    "size": "small",
+    "peel": true,
+    "dried": false
+   }
+  },
+  {
+   "id": "rhubarb",
+   "name": "Rhubarb",
+   "pop": 15,
+   "tags": {
+    "colours": [
+     "red",
+     "green"
+    ],
+    "grows": "plant",
+    "tropical": false,
+    "citrus": false,
+    "stone": false,
+    "size": "large",
+    "dried": false
+   }
+  },
+  {
+   "id": "olive",
+   "name": "Olive",
+   "pop": 15,
+   "tags": {
+    "colours": [
+     "green",
+     "black"
+    ],
+    "grows": "tree",
+    "tropical": false,
+    "citrus": false,
+    "stone": true,
+    "size": "small",
+    "dried": false
+   }
+  },
+  {
+   "id": "elderberry",
+   "name": "Elderberry",
+   "pop": 14,
+   "tags": {
+    "colours": [
+     "black"
+    ],
+    "grows": "bush",
+    "tropical": false,
+    "citrus": false,
+    "stone": false,
+    "size": "small",
+    "peel": false,
+    "dried": false
+   }
+  },
+  {
+   "id": "boysenberry",
+   "name": "Boysenberry",
+   "pop": 14,
+   "tags": {
+    "colours": [
+     "purple"
+    ],
+    "grows": "bush",
+    "tropical": false,
+    "citrus": false,
+    "stone": false,
+    "size": "small",
+    "peel": false,
+    "dried": false
+   }
+  },
+  {
+   "id": "mangosteen",
+   "name": "Mangosteen",
+   "pop": 14,
+   "tags": {
+    "colours": [
+     "purple"
+    ],
+    "grows": "tree",
+    "tropical": true,
+    "citrus": false,
+    "stone": false,
+    "size": "medium",
+    "peel": true,
+    "dried": false
+   }
+  },
+  {
+   "id": "pomelo",
+   "name": "Pomelo",
+   "aliases": [
+    "pummelo",
+    "shaddock"
+   ],
+   "pop": 14,
+   "tags": {
+    "colours": [
+     "green",
+     "yellow"
+    ],
+    "grows": "tree",
+    "tropical": false,
+    "citrus": true,
+    "stone": false,
+    "size": "large",
+    "peel": true,
+    "dried": false
+   }
+  },
+  {
+   "id": "yuzu",
+   "name": "Yuzu",
+   "pop": 14,
+   "tags": {
+    "colours": [
+     "yellow"
+    ],
+    "grows": "tree",
+    "tropical": false,
+    "citrus": true,
+    "stone": false,
+    "size": "medium",
+    "dried": false
+   }
+  },
+  {
+   "id": "acai",
+   "name": "Acai",
+   "aliases": [
+    "açaí",
+    "acai berry"
+   ],
+   "pop": 14,
+   "tags": {
+    "colours": [
+     "purple",
+     "black"
+    ],
+    "grows": "tree",
+    "tropical": true,
+    "citrus": false,
+    "stone": true,
+    "size": "small"
+   }
+  },
+  {
+   "id": "goji-berry",
+   "name": "Goji berry",
+   "aliases": [
+    "goji",
+    "wolfberry"
+   ],
+   "pop": 14,
+   "tags": {
+    "colours": [
+     "red"
+    ],
+    "grows": "bush",
+    "tropical": false,
+    "citrus": false,
+    "stone": false,
+    "size": "small",
+    "peel": false,
+    "dried": true
+   }
+  },
+  {
+   "id": "redcurrant",
+   "name": "Redcurrant",
+   "aliases": [
+    "red currant"
+   ],
+   "pop": 12,
+   "tags": {
+    "colours": [
+     "red"
+    ],
+    "grows": "bush",
+    "tropical": false,
+    "citrus": false,
+    "stone": false,
+    "size": "small",
+    "peel": false,
+    "dried": false
+   }
+  },
+  {
+   "id": "huckleberry",
+   "name": "Huckleberry",
+   "pop": 12,
+   "tags": {
+    "colours": [
+     "blue",
+     "purple"
+    ],
+    "grows": "bush",
+    "tropical": false,
+    "citrus": false,
+    "stone": false,
+    "size": "small",
+    "peel": false,
+    "dried": false
+   }
+  },
+  {
+   "id": "tamarind",
+   "name": "Tamarind",
+   "pop": 12,
+   "tags": {
+    "colours": [
+     "brown"
+    ],
+    "grows": "tree",
+    "tropical": true,
+    "citrus": false,
+    "stone": false,
+    "size": "medium",
+    "peel": true
+   }
+  },
+  {
+   "id": "prickly-pear",
+   "name": "Prickly pear",
+   "aliases": [
+    "cactus pear",
+    "cactus fruit"
+   ],
+   "pop": 12,
+   "tags": {
+    "colours": [
+     "red",
+     "green"
+    ],
+    "grows": "cactus",
+    "tropical": false,
+    "citrus": false,
+    "stone": false,
+    "size": "medium",
+    "peel": true,
+    "dried": false
+   }
+  },
+  {
+   "id": "asian-pear",
+   "name": "Asian pear",
+   "aliases": [
+    "nashi",
+    "nashi pear"
+   ],
+   "pop": 10,
+   "tags": {
+    "colours": [
+     "brown",
+     "yellow"
+    ],
+    "grows": "tree",
+    "tropical": false,
+    "citrus": false,
+    "stone": false,
+    "size": "medium",
+    "peel": false,
+    "dried": false
+   }
+  },
+  {
+   "id": "longan",
+   "name": "Longan",
+   "pop": 10,
+   "tags": {
+    "colours": [
+     "brown"
+    ],
+    "grows": "tree",
+    "tropical": true,
+    "citrus": false,
+    "stone": true,
+    "size": "small",
+    "peel": true,
+    "dried": false
+   }
+  },
+  {
+   "id": "soursop",
+   "name": "Soursop",
+   "aliases": [
+    "graviola",
+    "guanabana"
+   ],
+   "pop": 10,
+   "tags": {
+    "colours": [
+     "green"
+    ],
+    "grows": "tree",
+    "tropical": true,
+    "citrus": false,
+    "stone": false,
+    "size": "large",
+    "peel": true,
+    "dried": false
+   }
+  },
+  {
+   "id": "breadfruit",
+   "name": "Breadfruit",
+   "pop": 10,
+   "tags": {
+    "colours": [
+     "green"
+    ],
+    "grows": "tree",
+    "tropical": true,
+    "citrus": false,
+    "stone": false,
+    "size": "large",
+    "peel": true,
+    "dried": false
+   }
+  },
+  {
+   "id": "lingonberry",
+   "name": "Lingonberry",
+   "aliases": [
+    "cowberry"
+   ],
+   "pop": 10,
+   "tags": {
+    "colours": [
+     "red"
+    ],
+    "grows": "bush",
+    "tropical": false,
+    "citrus": false,
+    "stone": false,
+    "size": "small",
+    "peel": false
+   }
+  },
+  {
+   "id": "crab-apple",
+   "name": "Crab apple",
+   "aliases": [
+    "crabapple"
+   ],
+   "pop": 10,
+   "tags": {
+    "colours": [
+     "red",
+     "yellow"
+    ],
+    "grows": "tree",
+    "tropical": false,
+    "citrus": false,
+    "stone": false,
+    "size": "small",
+    "dried": false
+   }
+  },
+  {
+   "id": "cherimoya",
+   "name": "Cherimoya",
+   "pop": 8,
+   "tags": {
+    "colours": [
+     "green"
+    ],
+    "grows": "tree",
+    "tropical": true,
+    "citrus": false,
+    "stone": false,
+    "size": "medium",
+    "peel": true,
+    "dried": false
+   }
+  },
+  {
+   "id": "custard-apple",
+   "name": "Custard apple",
+   "aliases": [
+    "sugar apple",
+    "sweetsop"
+   ],
+   "pop": 8,
+   "tags": {
+    "colours": [
+     "green"
+    ],
+    "grows": "tree",
+    "tropical": true,
+    "citrus": false,
+    "stone": false,
+    "size": "medium",
+    "peel": true,
+    "dried": false
+   }
+  },
+  {
+   "id": "feijoa",
+   "name": "Feijoa",
+   "aliases": [
+    "pineapple guava"
+   ],
+   "pop": 8,
+   "tags": {
+    "colours": [
+     "green"
+    ],
+    "grows": "tree",
+    "tropical": false,
+    "citrus": false,
+    "stone": false,
+    "size": "medium",
+    "peel": true,
+    "dried": false
+   }
+  },
+  {
+   "id": "loquat",
+   "name": "Loquat",
+   "pop": 8,
+   "tags": {
+    "colours": [
+     "orange",
+     "yellow"
+    ],
+    "grows": "tree",
+    "tropical": false,
+    "citrus": false,
+    "stone": false,
+    "size": "small",
+    "dried": false
+   }
+  },
+  {
+   "id": "jujube",
+   "name": "Jujube",
+   "aliases": [
+    "chinese date",
+    "red date"
+   ],
+   "pop": 8,
+   "tags": {
+    "colours": [
+     "red"
+    ],
+    "grows": "tree",
+    "tropical": false,
+    "citrus": false,
+    "stone": true,
+    "size": "small",
+    "peel": false,
+    "dried": true
+   }
+  },
+  {
+   "id": "cloudberry",
+   "name": "Cloudberry",
+   "pop": 8,
+   "tags": {
+    "colours": [
+     "orange"
+    ],
+    "grows": "plant",
+    "tropical": false,
+    "citrus": false,
+    "stone": false,
+    "size": "small",
+    "peel": false,
+    "dried": false
+   }
+  },
+  {
+   "id": "pawpaw",
+   "name": "Pawpaw",
+   "pop": 8,
+   "tags": {
+    "colours": [
+     "green"
+    ],
+    "grows": "tree",
+    "tropical": false,
+    "citrus": false,
+    "stone": false,
+    "size": "medium",
+    "peel": true,
+    "dried": false
+   }
+  },
+  {
+   "id": "ugli-fruit",
+   "name": "Ugli fruit",
+   "aliases": [
+    "ugli",
+    "uniq fruit"
+   ],
+   "pop": 8,
+   "tags": {
+    "colours": [
+     "green",
+     "yellow"
+    ],
+    "grows": "tree",
+    "tropical": false,
+    "citrus": true,
+    "stone": false,
+    "size": "medium",
+    "peel": true,
+    "dried": false
+   }
+  },
+  {
+   "id": "tangelo",
+   "name": "Tangelo",
+   "pop": 8,
+   "tags": {
+    "colours": [
+     "orange"
+    ],
+    "grows": "tree",
+    "tropical": false,
+    "citrus": true,
+    "stone": false,
+    "size": "medium",
+    "peel": true,
+    "dried": false
+   }
+  },
+  {
+   "id": "citron",
+   "name": "Citron",
+   "pop": 8,
+   "tags": {
+    "colours": [
+     "yellow"
+    ],
+    "grows": "tree",
+    "tropical": false,
+    "citrus": true,
+    "stone": false,
+    "size": "medium",
+    "dried": false
+   }
+  },
+  {
+   "id": "damson",
+   "name": "Damson",
+   "pop": 6,
+   "tags": {
+    "colours": [
+     "purple"
+    ],
+    "grows": "tree",
+    "tropical": false,
+    "citrus": false,
+    "stone": true,
+    "size": "small",
+    "dried": false
+   }
+  },
+  {
+   "id": "pluot",
+   "name": "Pluot",
+   "aliases": [
+    "plumcot"
+   ],
+   "pop": 6,
+   "tags": {
+    "colours": [
+     "purple",
+     "red"
+    ],
+    "grows": "tree",
+    "tropical": false,
+    "citrus": false,
+    "stone": true,
+    "size": "medium",
+    "peel": false,
+    "dried": false
+   }
+  },
+  {
+   "id": "physalis",
+   "name": "Physalis",
+   "aliases": [
+    "cape gooseberry",
+    "golden berry"
+   ],
+   "pop": 6,
+   "tags": {
+    "colours": [
+     "orange"
+    ],
+    "grows": "plant",
+    "tropical": false,
+    "citrus": false,
+    "stone": false,
+    "size": "small",
+    "peel": true
+   }
+  },
+  {
+   "id": "kiwano",
+   "name": "Kiwano",
+   "aliases": [
+    "horned melon"
+   ],
+   "pop": 6,
+   "tags": {
+    "colours": [
+     "orange"
+    ],
+    "grows": "vine",
+    "tropical": false,
+    "citrus": false,
+    "stone": false,
+    "size": "medium",
+    "peel": true,
+    "dried": false
+   }
+  },
+  {
+   "id": "ackee",
+   "name": "Ackee",
+   "aliases": [
+    "akee"
+   ],
+   "pop": 6,
+   "tags": {
+    "colours": [
+     "red"
+    ],
+    "grows": "tree",
+    "tropical": true,
+    "citrus": false,
+    "stone": false,
+    "size": "medium",
+    "peel": true,
+    "dried": false
+   }
+  },
+  {
+   "id": "sapodilla",
+   "name": "Sapodilla",
+   "aliases": [
+    "chikoo",
+    "naseberry"
+   ],
+   "pop": 6,
+   "tags": {
+    "colours": [
+     "brown"
+    ],
+    "grows": "tree",
+    "tropical": true,
+    "citrus": false,
+    "stone": false,
+    "size": "medium",
+    "peel": true,
+    "dried": false
+   }
+  },
+  {
+   "id": "bergamot",
+   "name": "Bergamot",
+   "pop": 6,
+   "tags": {
+    "colours": [
+     "green",
+     "yellow"
+    ],
+    "grows": "tree",
+    "tropical": false,
+    "citrus": true,
+    "stone": false,
+    "size": "medium",
+    "dried": false
+   }
+  },
+  {
+   "id": "bilberry",
+   "name": "Bilberry",
+   "aliases": [
+    "whortleberry"
+   ],
+   "pop": 6,
+   "tags": {
+    "colours": [
+     "blue"
+    ],
+    "grows": "bush",
+    "tropical": false,
+    "citrus": false,
+    "stone": false,
+    "size": "small",
+    "peel": false,
+    "dried": false
+   }
+  },
+  {
+   "id": "mamey",
+   "name": "Mamey",
+   "aliases": [
+    "mamey sapote"
+   ],
+   "pop": 4,
+   "tags": {
+    "colours": [
+     "brown"
+    ],
+    "grows": "tree",
+    "tropical": true,
+    "citrus": false,
+    "stone": true,
+    "size": "large",
+    "peel": true,
+    "dried": false
+   }
+  },
+  {
+   "id": "salak",
+   "name": "Salak",
+   "aliases": [
+    "snake fruit"
+   ],
+   "pop": 4,
+   "tags": {
+    "colours": [
+     "brown"
+    ],
+    "grows": "tree",
+    "tropical": true,
+    "citrus": false,
+    "stone": false,
+    "size": "small",
+    "peel": true,
+    "dried": false
+   }
+  },
+  {
+   "id": "medlar",
+   "name": "Medlar",
+   "pop": 4,
+   "tags": {
+    "colours": [
+     "brown"
+    ],
+    "grows": "tree",
+    "tropical": false,
+    "citrus": false,
+    "stone": false,
+    "size": "small",
+    "dried": false
+   }
+  },
+  {
+   "id": "sloe",
+   "name": "Sloe",
+   "pop": 4,
+   "tags": {
+    "colours": [
+     "blue",
+     "black"
+    ],
+    "grows": "bush",
+    "tropical": false,
+    "citrus": false,
+    "stone": true,
+    "size": "small",
+    "dried": false
+   }
+  },
+  {
+   "id": "finger-lime",
+   "name": "Finger lime",
+   "pop": 4,
+   "tags": {
+    "colours": [
+     "green"
+    ],
+    "grows": "tree",
+    "tropical": false,
+    "citrus": true,
+    "stone": false,
+    "size": "small",
+    "dried": false
+   }
+  },
+  {
+   "id": "buddha-s-hand",
+   "name": "Buddha's hand",
+   "aliases": [
+    "fingered citron"
+   ],
+   "pop": 4,
+   "tags": {
+    "colours": [
+     "yellow"
+    ],
+    "grows": "tree",
+    "tropical": false,
+    "citrus": true,
+    "stone": false,
+    "size": "medium",
+    "dried": false
+   }
+  },
+  {
+   "id": "galia-melon",
+   "name": "Galia melon",
+   "pop": 4,
+   "tags": {
+    "colours": [
+     "yellow"
+    ],
+    "grows": "vine",
+    "tropical": false,
+    "citrus": false,
+    "stone": false,
+    "size": "large",
+    "peel": true,
+    "dried": false
+   }
+  },
+  {
+   "id": "loganberry",
+   "name": "Loganberry",
+   "pop": 4,
+   "tags": {
+    "colours": [
+     "red"
+    ],
+    "grows": "bush",
+    "tropical": false,
+    "citrus": false,
+    "stone": false,
+    "size": "small",
+    "peel": false,
+    "dried": false
+   }
+  },
+  {
+   "id": "greengage",
+   "name": "Greengage",
+   "pop": 4,
+   "tags": {
+    "colours": [
+     "green"
+    ],
+    "grows": "tree",
+    "tropical": false,
+    "citrus": false,
+    "stone": true,
+    "size": "small",
+    "peel": false,
+    "dried": false
+   }
+  },
+  {
+   "id": "miracle-fruit",
+   "name": "Miracle fruit",
+   "aliases": [
+    "miracle berry"
+   ],
+   "pop": 4,
+   "tags": {
+    "colours": [
+     "red"
+    ],
+    "grows": "bush",
+    "tropical": true,
+    "citrus": false,
+    "stone": true,
+    "size": "small",
+    "peel": false,
+    "dried": false
+   }
+  },
+  {
+   "id": "marula",
+   "name": "Marula",
+   "pop": 3,
+   "tags": {
+    "colours": [
+     "yellow"
+    ],
+    "grows": "tree",
+    "tropical": false,
+    "citrus": false,
+    "stone": true,
+    "size": "small",
+    "peel": true,
+    "dried": false
+   }
+  },
+  {
+   "id": "noni",
+   "name": "Noni",
+   "pop": 3,
+   "tags": {
+    "colours": [
+     "green"
+    ],
+    "grows": "tree",
+    "tropical": true,
+    "citrus": false,
+    "stone": false,
+    "size": "medium",
+    "dried": false
+   }
+  }
+ ]
+}

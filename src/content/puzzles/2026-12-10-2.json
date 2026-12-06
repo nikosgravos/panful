@@ -1,0 +1,50 @@
+{
+  "id": "country-mainland-crowds",
+  "area": "world",
+  "prompt": "Name a country",
+  "poolId": "country",
+  "difficulty": "easy",
+  "vein": "Crowded mainland nations outside the English world",
+  "filters": [
+    {
+      "rule": "Smaller than 900,000 km²",
+      "test": {
+        "tag": "areaKm2",
+        "op": "<",
+        "value": 900000
+      }
+    },
+    {
+      "rule": "Over 45 million people",
+      "test": {
+        "tag": "population",
+        "op": ">=",
+        "value": 45000000
+      }
+    },
+    {
+      "rule": "Not in the EU",
+      "test": {
+        "tag": "eu",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "English isn't official",
+      "test": {
+        "tag": "englishOfficial",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Not an island nation",
+      "test": {
+        "tag": "island",
+        "op": "==",
+        "value": false
+      }
+    }
+  ]
+}

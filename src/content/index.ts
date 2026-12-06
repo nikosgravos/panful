@@ -1,11 +1,11 @@
-import { createPuzzleContext, makeAnswer, prepareMatchingGently, validatePuzzle, type Answer, type Difficulty, type Filter, type Puzzle, type PuzzleContext, type Tags } from '../engine'
+import { createPuzzleContext, makeAnswer, prepareMatchingGently, validatePuzzle, type Answer, type Area, type Day, type Difficulty, type Filter, type Puzzle, type PuzzleContext, type Tags } from '../engine'
 import { panDate } from './panTime'
 import { unpackPool, type SlimPool } from './slim'
 
 // Content layout (Stage 1: everything lives in the repo):
-//   pools/<id>.json          answer pools, built from Wikidata by scripts/pools/build.mjs
-//   puzzles/YYYY-MM-DD.json  one puzzle per day; the date is the file name
-// Puzzles are numbered by date (the earliest is #1). Pools load on demand, one chunk each.
+//   pools/<id>.json          answer lists, built from the tables in scripts/pools/lists (npm run pool:list)
+//   puzzles/YYYY-MM-DD-N.json  round N (1–5) of that day; a day is five rounds from five areas
+// Days are numbered by date (the earliest is #1). Pools load on demand, one chunk each.
 
 /** An answer list as kept in the repo. (Built for players, it is packed: see slim.ts.) */
 export interface PoolFile {
@@ -18,12 +18,13 @@ export interface PoolFile {
 }
 
 /**
- * A puzzle file: a Puzzle without number or date (they come from the file name). `id` is permanent:
+ * A round's file: a Puzzle without number, date or round (they come from the file name). `id` is permanent:
  * saved results are kept under it, so a puzzle can move to another date without taking anyone's
  * score with it.
  */
 export interface PuzzleFile {
   id: string
+  area: Area
   prompt: string
   poolId: string
   filters: Filter[]
@@ -39,27 +40,42 @@ const poolFiles = import.meta.glob<PoolFile | { slim: SlimPool }>('./pools/*.jso
 /** Every answer list in the repo, used by a puzzle or not. */
 export const POOL_IDS: readonly string[] = Object.keys(poolFiles).map((path) => /([^/]+)\.json$/.exec(path)![1]).sort()
 
-const dateOf = (path: string) => /(\d{4}-\d{2}-\d{2})\.json$/.exec(path)?.[1]
+const SLOT = /(\d{4}-\d{2}-\d{2})-([1-5])\.json$/
 
-/** Every puzzle, oldest first. */
-export const PUZZLES: readonly Puzzle[] = Object.entries(puzzleFiles)
-  .map(([path, file]) => ({ date: dateOf(path), file }))
-  .filter((p): p is { date: string; file: PuzzleFile } => !!p.date)
-  .sort((a, b) => a.date.localeCompare(b.date))
-  .map(({ date, file }, i) => ({ ...file, id: file.id, number: i + 1, date }))
+/** Every day, oldest first, each with its rounds in order. */
+export const DAYS: readonly Day[] = (() => {
+  const byDate = new Map<string, { round: number; file: PuzzleFile }[]>()
+  for (const [path, file] of Object.entries(puzzleFiles)) {
+    const m = SLOT.exec(path)
+    if (!m) continue
+    byDate.set(m[1], [...(byDate.get(m[1]) ?? []), { round: Number(m[2]), file }])
+  }
+  return [...byDate.keys()].sort().map((date, i) => ({
+    id: date,
+    number: i + 1,
+    date,
+    rounds: byDate
+      .get(date)!
+      .sort((a, b) => a.round - b.round)
+      .map(({ round, file }): Puzzle => ({ ...file, number: i + 1, date, round })),
+  }))
+})()
+
+/** Every round of every day, oldest first. */
+export const PUZZLES: readonly Puzzle[] = DAYS.flatMap((d) => d.rounds)
 
 export { PAN_TIME_ZONE, nextPanAt, panDate } from './panTime'
 export { loadScores, mockScoreSource, setScoreSource, type ScoreSource } from './scores'
 
-/** Puzzles that can be played at `ms`: today's (by New York's date) and every earlier one, newest first. */
-export function playablePuzzles(ms: number): Puzzle[] {
+/** Days that can be played at `ms`: today's (by New York's date) and every earlier one, newest first. */
+export function playableDays(ms: number): Day[] {
   const today = panDate(ms)
-  return PUZZLES.filter((p) => p.date! <= today).reverse()
+  return DAYS.filter((d) => d.date <= today).reverse()
 }
 
-/** Today's puzzle: the newest one dated today or earlier. */
-export function todaysPuzzle(ms: number): Puzzle {
-  return playablePuzzles(ms)[0] ?? PUZZLES[0]
+/** Today's day: the newest one dated today or earlier. */
+export function todaysDay(ms: number): Day {
+  return playableDays(ms)[0] ?? DAYS[0]
 }
 
 /** Lets the page draw a frame and answer input. */

@@ -1,0 +1,50 @@
+{
+  "id": "animal-wild-omnivore-birds",
+  "area": "nature",
+  "prompt": "Name an animal",
+  "poolId": "animal",
+  "difficulty": "hard",
+  "vein": "Wild flying birds that eat anything",
+  "filters": [
+    {
+      "rule": "Not a pet",
+      "test": {
+        "tag": "pet",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Fewer than four legs",
+      "test": {
+        "tag": "legs",
+        "op": "<",
+        "value": 4
+      }
+    },
+    {
+      "rule": "A bird",
+      "test": {
+        "tag": "class",
+        "op": "==",
+        "value": "bird"
+      }
+    },
+    {
+      "rule": "Eats plants and meat",
+      "test": {
+        "tag": "diet",
+        "op": "==",
+        "value": "both"
+      }
+    },
+    {
+      "rule": "Can fly",
+      "test": {
+        "tag": "flies",
+        "op": "==",
+        "value": true
+      }
+    }
+  ]
+}

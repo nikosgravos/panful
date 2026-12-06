@@ -1,162 +1,53 @@
-# Filter palettes by domain
+# Sieve palettes for the hand-made lists
 
-For each domain this file gives:
-- example prompts;
-- the **counting rules** to settle before tagging;
-- objective attributes, by kind of filter;
-- **pitfalls**: facts that look objective but aren't, or that change over time.
+What each list in `scripts/pools/lists/` can test, ideas for new columns, and the pitfalls found so far. A list burns five facts per round, and a fact stays stale for its next 3 rounds, so keep adding columns: a list with 12+ tags can be used every few days.
 
-Name-form filters (`letters`, `words`, first letter, contains a number or a person's name) work in every domain and are not repeated below.
+Pick sieves of different kinds (at least two per round): traits make good openers, numbers and dates good middle sieves, surprising facts good last sieves. A rule names what passes in 30 characters or fewer ("Served cold", "Fewer than four legs", "Has raced in Formula One"). Check with `npm run puzzle:try`.
 
-Pick filters of different kinds. Category and place filters make good openers; time and number filters make good middle cuts; relations make good final cuts.
-
-These are **facts**, not sides. When you turn one into a filter, write both sides as named, comparable halves that split the panners still in about evenly (SKILL.md rule 4): "Metal / Gas or non-metal solid" becomes "A metal" / "A gas or brittle solid", and "non-English language" becomes "In English" / "In Spanish" (once earlier filters leave mostly those two). Check with `npm run puzzle:splits`.
+Name-form tags (`words`, `letters`) work everywhere but make dull sieves; searches pass `--avoid words,letters`.
 
 ---
 
-## TV
-- **Prompts:** Name a TV show · a sitcom · a TV detective · a reality show.
-- **Counting rules:** Series vs miniseries vs TV film. Do revivals and reboots extend the original? Are spin-offs separate shows? Which country counts for co-productions?
-- **Category:** animated / live action; scripted / unscripted; anthology; network vs streaming original; half-hour vs hour.
-- **Place:** production country; set in a real city; set in the US / UK / space.
-- **Time:** first year; last year (ended before X); decade it premiered.
-- **Number:** seasons; episodes (100+); Emmy wins; years on air.
-- **Relation:** based on a book, comic or film; has a spin-off; created by a showrunner who also made X.
-- **Pitfalls:** "Still airing" changes over time; pin it with a date or avoid it. Genre is subjective (comedy-drama). Season counts differ between countries (split seasons, "parts"). Streaming "seasons" vs volumes.
+## The lists
 
-## Cinema
-- **Prompts:** Name a film · a Pixar film · a Best Picture winner · a horror film.
-- **Counting rules:** Original vs remake (same title). Theatrical vs streaming release. Release year by first release anywhere, or US release?
-- **Category:** animated; sequel / original; black and white; silent; musical (canonical); rating (PG, R).
-- **Place:** production country; non-English language; set in a real city.
-- **Time:** release year or decade; runtime over 2 hours; won before or after 2000.
-- **Number:** Oscar wins or nominations; box office over $1B (inflation not adjusted; say so); sequels count.
-- **Relation:** based on a novel, a true story or a play; same director as X; stars an actor who also…
-- **Pitfalls:** Box office figures change with re-releases; use a cited figure and date. "Based on a true story" is loose. Rotten Tomatoes scores change.
+| List | Prompt | Tags |
+|---|---|---|
+| animal | Name an animal | class · diet · flies · water · stripes · spots · spikes · shell · big · pet · farm · native (worldwide for animals on several continents) · legs |
+| boardgame | Name a board game | dice · cards · board · words · teams · twoPlayer · ancient · capture · money · from |
+| carbrand | Name a car brand | country · luxury · electric · animal (logo) · founded · active · vw · namedPerson · f1 |
+| country | Name a country | continents[] · population · areaKm2 · drivesLeft · landlocked · island · eu · nato · commonwealth · englishOfficial · g20 · monarchy · capitalLargest · summerOlympics · flag[] (colours) · currency |
+| drink | Name a drink | base · hot · milk · fizzy · caffeine · brand · from · colour · bottle |
+| flower | Name a flower | colours[] · bulb · woody · person · daisy · scent · climber · native |
+| fruit | Name a fruit | colours[] · grows · tropical · citrus · stone · size · peel · dried |
+| instrument | Name a musical instrument | family · brass · bow · electric · orchestra · march · metal · tune · blow · plucked · invented · from |
+| kitchen | Name something in a kitchen | electric · blade · metal · baking · heats · hand · drawer · kind · invented |
+| sport | Name a sport | ball · team · players · water · winter · olympic · hitWith · from · combat · target · net · horse · judged |
+| superhero | Name a superhero | publisher · female · flies · powers · mask · cape · team · human · debut |
+| vegetable | Name a vegetable | part · colours[] · raw · underground · pod · cabbage · onion · spicy · americas |
+| vgchar | Name a video game character | female · human · nintendo · hero · weapon · fighting · speaks · debut · smash |
+| villain | Name a villain from an animated film | studio · kind · female · magic · sings · royal · year · dies · sidekick |
 
-## Music: artists and bands
-- **Prompts:** Name a band · a solo artist · a rapper · a composer.
-- **Counting rules:** Solo vs group. Stage name vs real name (aliases!). Country of origin is where the act formed, not where members were born.
-- **Category:** solo / group; genre only if canonical (classical vs pop is fine; indie vs alternative is not).
-- **Place:** country or city of origin; sings mainly in English.
-- **Time:** debut year; decade of first hit; disbanded before X (pin reunions).
-- **Number:** members at formation; studio albums; Grammy wins; number-one singles in the US / UK charts (name the chart).
-- **Relation:** has a member who went solo; covered by X; headlined Glastonbury.
-- **Pitfalls:** Member counts change; use at formation. Charts differ by country. "Active" status changes.
+**Running low** (add columns before the next round): flower, fruit, drink, vegetable and animal.
 
-## Music: songs and albums
-- **Prompts:** Name a Beatles song · a number-one single · a debut album.
-- **Counting rules:** original vs cover; single vs album track; which version's release year.
-- **Category:** single / album track; instrumental; duet or feature.
-- **Time:** release year; decade.
-- **Number:** chart peak (name the chart); length over 5 minutes; track number.
-- **Relation:** title names a person or place; title is in the chorus; from a film soundtrack.
-- **Pitfalls:** remasters and re-releases change the years; live versions.
+## Column ideas
 
-## Theatre
-- **Prompts:** Name a musical · a Shakespeare play · a play.
-- **Counting rules:** Play vs musical vs opera vs operetta (is *Les Mis* a musical? yes; *Carmen*? opera). Revivals vs originals. Broadway vs West End premiere.
-- **Category:** musical / play; tragedy / comedy / history (canonical for Shakespeare); sung-through; jukebox musical.
-- **Place:** premiered on Broadway or the West End; setting (Paris, Italy, the US).
-- **Time:** year of premiere; still running (pin a date); century written.
-- **Number:** Tony / Olivier wins; acts; performances in the original run (1,000+).
-- **Relation:** adapted from a film or book; has a film adaptation; composer also wrote X.
-- **Pitfalls:** Long-running shows close and reopen. Genre of Shakespeare's "problem plays". Many works share titles with their sources.
+- **Fruit:** berry in its name · grows in Europe · sold canned · used in jam.
+- **Drink:** served with ice · sweetened · from Asia · has a famous mascot.
+- **Vegetable:** sold frozen · eaten in salads · grows on a vine · purple variety exists.
+- **Animal:** nocturnal · lays eggs · lives in groups · has a tail · black and white.
+- **Flower:** edible · a national flower · blooms in spring · grows wild by roads.
+- **Country:** hosted the World Cup · has a desert · name ends in -ia/-stan · flag has a star · borders the sea on two sides.
+- **Superhero:** has a film of their own · secret identity known to the public · uses a shield, hammer or bow.
+- **Board game:** made before 1950 · has a timer · played with tiles · plays in under 30 minutes.
+- **New lists from the reference prompts** ([prompts.md](prompts.md)): coffee or tea drinks, currencies, ice cream brands, things that fasten, bags and luggage, cats, sources of protein, teams of heroes.
 
-## History: people
-- **Prompts:** Name a Roman emperor · a US president · a famous scientist · a queen.
-- **Counting rules:** Which list counts (co-emperors, usurpers, regents)? Name forms and regnal numbers (aliases: "Elizabeth I", "Queen Elizabeth").
-- **Category:** ruler / not; military leader; woman; saint; dynasty.
-- **Place:** born in X; ruled from X; buried in X.
-- **Time:** century of birth; reigned before or after X; lived past 70.
-- **Number:** years in office or reigning; age at death; number of spouses.
-- **Relation:** assassinated; succeeded a parent; has a city named after them; appears on currency.
-- **Pitfalls:** Disputed dates (use the standard reference and say which). "Born in" for places that changed countries; use the present-day country and say so.
+## Pitfalls
 
-## History: events, battles, empires
-- **Prompts:** Name a battle · a war · an empire · a revolution.
-- **Counting rules:** start and end dates (use the standard reference); which empire successor counts.
-- **Category:** land / naval; civil war; empire / kingdom / republic.
-- **Place:** continent; modern country; coastal capital.
-- **Time:** century; lasted under a year; before or after 1500.
-- **Number:** casualties (orders of magnitude only, contested); peak area; years it lasted.
-- **Relation:** named after a place / person; part of a larger war; led to a treaty named after a city.
-- **Pitfalls:** casualty figures and empire areas vary widely by source; prefer coarse cutoffs, far from contested values.
-
-## Literature
-- **Prompts:** Name a novel · a children's book · a poet · a Dickens novel.
-- **Counting rules:** original language title vs translation (aliases); series book vs standalone; year of first publication.
-- **Category:** novel / poetry / play; series / standalone; children's / adult (only if canonical).
-- **Place:** author's country; set in a real city.
-- **Time:** published before X; century.
-- **Number:** pages (editions vary; avoid or use coarse cutoffs); books in the series; film adaptations.
-- **Relation:** has a film adaptation; written under a pen name; author won the Nobel.
-- **Pitfalls:** page counts; posthumous publication dates.
-
-## Sport
-- **Prompts:** Name a footballer · an NBA team · an Olympic sport · a tennis champion.
-- **Counting rules:** current vs historical teams (relocations); players' nationality for dual nationals.
-- **Category:** team / individual sport; position; men's / women's.
-- **Place:** country; team city; continent of the club.
-- **Time:** retired before X (pin a date); career started in decade X; founded before X.
-- **Number:** championships / majors / Ballon d'Ors; career goals (pin a date); Olympic golds.
-- **Relation:** played for club X; coached after playing; has a stadium named after them.
-- **Pitfalls:** Active careers change every week; freeze stats "as of" a date in the filter text. Transfers.
-
-## Geography
-- **Prompts:** Name a country · a capital city · a river · a mountain · an island.
-- **Counting rules:** Which list of countries (UN members? include Kosovo, Taiwan?). Transcontinental countries. River length sources differ.
-- **Category:** landlocked; island nation; monarchy; uses the euro.
-- **Place:** continent; borders X; in the Northern Hemisphere.
-- **Time:** independence after 1900; capital moved.
-- **Number:** population (coarse, dated); area; number of neighbours; official languages.
-- **Relation:** flag has a star or red; name contains another country; capital shares its name.
-- **Pitfalls:** populations change (cite the year); borders count disputed territories.
-
-## Science and inventions
-- **Prompts:** Name a chemical element · a planet or moon · a scientist · an invention.
-- **Counting rules:** the definitive list (IUPAC elements, IAU planets, Pluto?).
-- **Category:** metal / non-metal; gas at room temperature; radioactive; moon vs planet.
-- **Place:** discovered or invented in country X.
-- **Time:** discovered before 1800; invented in the 20th century.
-- **Number:** atomic number; moons; Nobel prizes.
-- **Relation:** named after a person or place; symbol doesn't match its English name (Fe, Au).
-- **Pitfalls:** disputed inventors (telephone, light bulb); prefer discovery or naming facts.
-
-## Art
-- **Prompts:** Name a painter · a famous painting · a sculptor · an art movement.
-- **Counting rules:** attribution disputes; the artist's nationality across changing borders.
-- **Category:** painting / sculpture; movement (canonical: Impressionism, Cubism).
-- **Place:** artist's country; museum that holds the work.
-- **Time:** century; painted before or after 1900.
-- **Number:** artist's age at death; works sold over $100M.
-- **Relation:** self-portrait; stolen at some point; artist cut off an ear (keep it factual!).
-- **Pitfalls:** dates of undated works; movement labels for borderline artists.
-
-## Video games
-- **Prompts:** Name a video game · a Nintendo character · a game console.
-- **Counting rules:** series vs single game; remakes vs originals; release platform.
-- **Category:** genre (canonical: platformer, racing); multiplayer; open world; first-party.
-- **Place:** developer's country.
-- **Time:** release year; console generation.
-- **Number:** sales (cited, dated); sequels; maximum players.
-- **Relation:** has a film adaptation; mascot appears in Smash Bros.
-- **Pitfalls:** sales figures update; remasters muddy years.
-
-## Mythology and religion
-- **Prompts:** Name a Greek god · a mythical creature · a Norse figure.
-- **Counting rules:** which tradition (Greek vs Roman names as aliases or separate answers).
-- **Category:** god / hero / monster; Olympian; mortal.
-- **Place:** pantheon; associated city.
-- **Number:** heads, eyes or legs (canonical depictions only); children (contested; avoid).
-- **Relation:** has a planet or moon named after them; child of Zeus; appears in the *Odyssey*.
-- **Pitfalls:** myths vary by source; stick to the standard handbook version.
-
-## Food and drink
-- **Prompts:** Name a cheese · a cocktail · a pasta shape · a fruit.
-- **Counting rules:** botanical vs culinary categories (tomato); regional names (aliases).
-- **Category:** fruit / vegetable (say which sense); alcoholic; protected origin (PDO).
-- **Place:** country of origin.
-- **Number:** ingredients in the classic recipe; calories (coarse).
-- **Relation:** named after a person or place; main ingredient is X.
-- **Pitfalls:** origin claims are disputed (pizza, croissant); recipes vary.
+- **Blanks on popular answers fail the audit.** If Monkey has no `native`, it can never pass "Lives in the ocean", even though the honest answer is plain. Give a value (`worldwide`) instead of a blank wherever a well-known answer could reach the sieve.
+- **Positive tests and blanks:** a blank fails every test. Leave blanks only for genuinely disputed cases (whether Samus "talks", whether a villain truly dies) and keep those answers away from that sieve.
+- **Cutoffs on moving numbers:** populations change and lists go stale (Iraq, Sudan and Ukraine had old figures). Check every answer within about 10% of a population or area cutoff, and prefer round cutoffs far from famous answers.
+- **Transcontinental and disputed places:** Georgia, Turkey, Russia and Egypt span continents; Israel and the Caucasus count as Asia. Say so in the tag note.
+- **What things are made of** surprises people: timpani are copper; a saxophone is brass but a woodwind; blenders are mostly plastic.
+- **Botanical versus everyday names:** a banana "tree" is a plant; tomatoes and olives are fruit; radish, horseradish and wasabi are in the cabbage family. Write the everyday reading into the tag note.
+- **Two tags, one question:** `SAME_FACT` in `scripts/puzzles/freshness.mjs` groups tags that ask the same thing (family / brass / blow; eu / currency; continents / native / from). Add a group whenever a list gains overlapping tags.
+- **Vein overlap:** a new vein should share under 30% of the answers of any earlier vein on the same list, measured against the smaller vein. One shared answer with a 3-answer vein is already 33%.

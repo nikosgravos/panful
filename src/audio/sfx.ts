@@ -2,7 +2,7 @@
 // falling horn is a miss, a dry buzz is "not accepted", a rattle is danger, a fanfare is a win. Happy
 // ones are in G, the key of the music, and the music ducks under anything that matters.
 import type { Tier } from '../engine'
-import type { Cue } from './cues'
+import { SIEVE_MS, VERDICT_MS, type Cue } from './cues'
 import { midiHz } from './dsp'
 import type { Mixer } from './mixer'
 import { between } from './rand'
@@ -11,8 +11,9 @@ import { soundstage, type Thing } from './soundstage'
 /** How long the pan shakes after a reveal, and how fast it rocks: as drawn (SHAKE_S, sw in drawScene.ts). */
 const SHAKE_S = 1.5
 const ROCK = 8
-/** When the verdict lands after a reveal: as the assay stamp comes down. */
-const VERDICT = 0.42
+/** When the first sieve's verdict lands after the drop, and each next one after that: as the sluice draws it (sieveAt in cues.ts). */
+const VERDICT = VERDICT_MS / 1000
+const STEP = SIEVE_MS / 1000
 
 export class Sfx {
   private readonly m: Mixer
@@ -31,22 +32,14 @@ export class Sfx {
       case 'camp': return this.camp(t)
       case 'drop': return this.plop(t, soundstage.pan, 1)
       case 'shake': return this.shake(t + 0.05)
-      case 'pass': return this.pass(t + VERDICT, c.n, c.pay)
-      case 'miss': return this.miss(t + VERDICT)
-      case 'rescue': return this.rescue(t, c.pay)
-      case 'bust': return this.bust(t)
-      case 'leave': return this.leave(t)
-      case 'jumper': return this.jumper(t)
-      case 'dodged': return this.dodged(t)
-      case 'jumped': return this.jumped(t)
-      case 'walk': return this.walk(t)
+      case 'wash': return this.washDown(t, c.passed, c.caught)
+      case 'strike': return this.strike(t + VERDICT + 5 * STEP + 0.2)
+      case 'dry': return this.bust(t + VERDICT + (c.after + 1) * STEP + 0.7)
       case 'tier': return this.tier(t, c.tier)
       case 'tap': return this.tap(t)
       case 'type': return this.key(t, true)
       case 'erase': return this.key(t, false)
       case 'wrong': return this.wrong(t)
-      case 'swap': return this.swap(t)
-      case 'late': return this.late(t)
       case 'share': return this.share(t)
       case 'poke': return this.poke(t, c.thing, c.pan)
     }
@@ -217,17 +210,21 @@ export class Sfx {
     for (let i = 0; i < 3; i++) this.plop(t + 0.8 + r() * 0.6, soundstage.pan + (i % 2 ? 0.5 : -0.5) * between(r, 0.6, 1), between(r, 0.8, 1.3), 0.12)
   }
 
-  /** Stayed in: "ding-DING", two clean notes rising, a step higher each filter (three at the fifth). */
-  private pass(t: number, n: number, pay: number) {
+  /** Down the sluice: a chime for each sieve passed, a step higher each time, then a horn if one caught it. */
+  private washDown(t: number, passed: number, caught: boolean) {
+    for (let k = 0; k < passed; k++) this.pass(t + VERDICT + k * STEP, k + 1)
+    if (caught) this.miss(t + VERDICT + passed * STEP)
+  }
+
+  /** Through a sieve: "ding-DING", two clean notes rising, a step higher each sieve (three at the fifth). */
+  private pass(t: number, n: number) {
     const step = [[74, 79], [76, 81], [79, 83], [81, 86], [83, 86, 91]][Math.max(0, Math.min(4, n - 1))]
     this.m.duck(t, 0.7, 0.55)
     step.forEach((midi, i) => this.chime(t + i * 0.12, midi, i === step.length - 1 ? 0.2 : 0.15, -0.08 + i * 0.14))
-    // Full pay drops a coin per filter; a slow answer gets only one.
-    const coins = pay < 1 ? 1 : n
-    for (let i = 0; i < coins; i++) this.coin(t + 0.3 + i * 0.075, 0.02, between(this.m.rnd, -0.2, 0.3))
+    this.coin(t + 0.25, 0.02, between(this.m.rnd, -0.2, 0.3))
   }
 
-  /** Missed: "dun-DUNN", a thud and two low horn notes falling. */
+  /** Caught: "dun-DUNN", a thud and two low horn notes falling. */
   private miss(t: number) {
     this.m.duck(t, 0.9, 0.5)
     this.m.tone({ bus: 'sfx', when: t, hz: 120, to: 45, dur: 0.35, gain: 0.28 })
@@ -235,16 +232,7 @@ export class Sfx {
     this.horn(t + 0.2, 51, 0.5, 0.2, 49.6)
   }
 
-  /** Rescued: hauled up out of the water, a slide up into a bright chord. */
-  private rescue(t: number, pay: number) {
-    this.m.duck(t, 1, 0.55)
-    this.wash(t, 0.5, 0.26)
-    this.m.tone({ bus: 'sfx', when: t, hz: 190, to: 590, dur: 0.42, attack: 0.05, type: 'triangle', hold: true, gain: 0.12, echo: 0.1 })
-    ;[67, 71, 74, 79].forEach((n, i) => this.chime(t + 0.4 + i * 0.06, n, 0.14, -0.15 + i * 0.1))
-    if (pay === 1) this.coin(t + 0.75, 0.02)
-  }
-
-  /** The pan is lost: four heavy steps down, and it sinks. */
+  /** The day ends dry: four heavy steps down, and the pan sinks. */
   private bust(t: number) {
     const { m } = this
     m.duck(t, 2.4, 0.35)
@@ -255,28 +243,10 @@ export class Sfx {
     for (let i = 0; i < 6; i++) m.tone({ bus: 'sfx', when: t + 1 + i * 0.15, hz: 420 - i * 45, to: 640 - i * 60, dur: 0.07, gain: 0.05 * (1 - i * 0.12), pan: between(m.rnd, -0.15, 0.15) })
   }
 
-  /** Leaving with the gold: boots on gravel going away, and a last quiet chord. */
-  private leave(t: number) {
-    this.steps(t, 5, 0.27, 0.18, true)
-    ;[55, 62, 67].forEach((n, i) => this.m.felt(n, { bus: 'sfx', when: t + 0.5 + i * 0.05, gain: 0.08, echo: 0.25 }))
-  }
+  // ---- the vein ------------------------------------------------------------------------------
 
-  // ---- the Claim Jumper ----------------------------------------------------------------------
-
-  /** Danger: a rattlesnake, a low sting, and slow boots coming closer. */
-  private jumper(t: number) {
-    const { m } = this
-    m.duck(t, 2.6, 0.35)
-    for (let i = 0; i < 46; i++) {
-      const at = i * 0.024, swell = Math.sin((i / 46) * Math.PI)
-      m.noise({ bus: 'sfx', when: t + at, hz: 5600, dur: 0.02, q: 1.6, attack: 0.001, gain: 0.26 * swell, pan: 0.5 })
-    }
-    for (const [n, g] of [[40, 0.2], [46, 0.13], [52, 0.1]]) this.horn(t + 0.75, n, 1.3, g)
-    for (let i = 0; i < 3; i++) m.tone({ bus: 'sfx', when: t + 1.1 + i * 0.5, hz: 88, to: 46, dur: 0.18, gain: 0.2 + i * 0.07, pan: 0.5 - i * 0.22, echo: 0.2 })
-  }
-
-  /** He grabbed the wrong claim: a held breath, then a clean, open fanfare. */
-  private dodged(t: number) {
+  /** The vein struck: a held breath, then a clean, open fanfare. */
+  private strike(t: number) {
     const { m } = this, hit = t + 0.62
     m.duck(t, 2.8, 0.25)
     this.drum(t)
@@ -288,19 +258,7 @@ export class Sfx {
     for (let i = 0; i < 10; i++) this.coin(hit + 0.75 + i * 0.08, 0.02, between(m.rnd, -0.6, 0.6))
   }
 
-  /** He took yours: a whip-crack, a sinking "wah-waaah", and the coins running out. */
-  private jumped(t: number) {
-    const { m } = this, hit = t + 0.62
-    m.duck(t, 2.6, 0.3)
-    this.drum(t)
-    m.noise({ bus: 'sfx', when: hit - 0.06, hz: 900, to: 5200, dur: 0.08, attack: 0.04, q: 0.8, gain: 0.3, pan: 0.2 })
-    m.noise({ bus: 'sfx', when: hit, hz: 3400, dur: 0.05, q: 0.6, attack: 0.001, gain: 0.5, pan: 0.2, echo: 0.3 })
-    this.slide(hit + 0.12, 59, 58, 0.34, 0.15)
-    this.slide(hit + 0.52, 57, 52, 0.95, 0.17)
-    for (let i = 0; i < 9; i++) this.coin(hit + 0.2 + i * (0.07 + i * 0.01), 0.026 * (1 - i / 12), -0.1 + i * 0.1, 2000 * 0.93 ** i)
-  }
-
-  /** A soft roll before the claim is settled. */
+  /** A soft roll before the vein opens. */
   private drum(t: number) {
     const { m } = this
     for (let i = 0; i < 11; i++) {
@@ -308,13 +266,6 @@ export class Sfx {
       m.tone({ bus: 'sfx', when: at, hz: 150, to: 105, dur: 0.08, gain: 0.05 + i * 0.013, pan: i % 2 ? 0.08 : -0.08 })
       m.noise({ bus: 'sfx', when: at, hz: 900, dur: 0.04, q: 0.6, gain: 0.05 + i * 0.012 })
     }
-  }
-
-  /** Walked away: steady boots, gold safe in the bag, a settled chord. */
-  private walk(t: number) {
-    this.steps(t, 6, 0.3, 0.18, true)
-    for (let i = 0; i < 3; i++) this.coin(t + 0.3 + i * 0.6, 0.014, 0.15 + i * 0.2, 1500)
-    ;[55, 59, 62, 67].forEach((n, i) => this.m.felt(n, { bus: 'sfx', when: t + 0.7 + i * 0.05, gain: 0.08, echo: 0.25 }))
   }
 
   // ---- the result ----------------------------------------------------------------------------
@@ -400,21 +351,6 @@ export class Sfx {
       for (const hz of [207, 220]) this.reed(t + d, hz, len, 0.1)
       this.m.noise({ bus: 'sfx', when: t + d, hz: 2600, dur: 0.025, q: 0.8, attack: 0.001, gain: 0.2 })
     }
-  }
-
-  /** A free swap before the Claim Jumper: one out, one in. */
-  private swap(t: number) {
-    this.chime(t, 79, 0.09, 0.15)
-    this.chime(t + 0.11, 74, 0.09, -0.15)
-    this.plop(t + 0.14, 0, 1, 0.5)
-  }
-
-  /** The pay clock ran down to half: "tick-tock", and a note steps down. */
-  private late(t: number) {
-    this.wood(t, 1150, 0.09)
-    this.wood(t + 0.22, 860, 0.09)
-    this.chime(t + 0.46, 67, 0.06)
-    this.chime(t + 0.6, 64, 0.06)
   }
 
   /** Off it goes: a swish away, and a bright "sent". */

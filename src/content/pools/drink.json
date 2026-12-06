@@ -1,0 +1,1900 @@
+{
+ "id": "drink",
+ "title": "Drinks",
+ "rules": "A non-alcoholic drink, by its everyday name: a kind of drink (latte, lemonade) or a famous brand (Coca-Cola). Cocktails, beer, wine and spirits don't count. base = what it's mainly made from: coffee, tea, fruit (juices and fruit drinks), milk (incl. milkshakes and yogurt drinks), soda (fizzy soft drinks), water, chocolate, other. hot = usually served hot. milk = usually made with milk or cream. fizzy = fizzy (carbonated). caffeine = usually has caffeine. brand = a brand name, not a kind of drink. from = the country it comes from: usa, uk, italy, india, china, japan, mexico, other. colour = the colour it looks in the glass: brown (coffee, cola, black tea), white, clear, orange, yellow, red, pink, green, purple; blank when it comes in many colours or flavours. bottle = usually bought ready-made in a bottle, can or carton (sodas, juices, bottled water, milks, energy and sports drinks); made fresh in a cup or from a powder doesn't count.",
+ "source": "Hand-made list: scripts/pools/lists/drink.txt (npm run pool:list drink)",
+ "built": "2026-12-05",
+ "answers": [
+  {
+   "id": "coffee",
+   "name": "Coffee",
+   "aliases": [
+    "black coffee",
+    "cup of coffee"
+   ],
+   "pop": 100,
+   "tags": {
+    "base": "coffee",
+    "hot": true,
+    "milk": false,
+    "fizzy": false,
+    "caffeine": true,
+    "brand": false,
+    "from": "other",
+    "colour": "brown",
+    "bottle": false
+   }
+  },
+  {
+   "id": "tea",
+   "name": "Tea",
+   "aliases": [
+    "cup of tea",
+    "black tea"
+   ],
+   "pop": 98,
+   "tags": {
+    "base": "tea",
+    "hot": true,
+    "milk": false,
+    "fizzy": false,
+    "caffeine": true,
+    "brand": false,
+    "from": "china",
+    "colour": "brown",
+    "bottle": false
+   }
+  },
+  {
+   "id": "water",
+   "name": "Water",
+   "pop": 95,
+   "tags": {
+    "base": "water",
+    "hot": false,
+    "milk": false,
+    "fizzy": false,
+    "caffeine": false,
+    "brand": false,
+    "from": "other",
+    "colour": "clear",
+    "bottle": true
+   }
+  },
+  {
+   "id": "orange-juice",
+   "name": "Orange juice",
+   "aliases": [
+    "oj"
+   ],
+   "pop": 90,
+   "tags": {
+    "base": "fruit",
+    "hot": false,
+    "milk": false,
+    "fizzy": false,
+    "caffeine": false,
+    "brand": false,
+    "from": "other",
+    "colour": "orange",
+    "bottle": true
+   }
+  },
+  {
+   "id": "coca-cola",
+   "name": "Coca-Cola",
+   "aliases": [
+    "coke",
+    "coca cola",
+    "cola"
+   ],
+   "pop": 90,
+   "tags": {
+    "base": "soda",
+    "hot": false,
+    "milk": false,
+    "fizzy": true,
+    "caffeine": true,
+    "brand": true,
+    "from": "usa",
+    "colour": "brown",
+    "bottle": true
+   }
+  },
+  {
+   "id": "milk",
+   "name": "Milk",
+   "pop": 88,
+   "tags": {
+    "base": "milk",
+    "hot": false,
+    "milk": true,
+    "fizzy": false,
+    "caffeine": false,
+    "brand": false,
+    "from": "other",
+    "colour": "white",
+    "bottle": true
+   }
+  },
+  {
+   "id": "hot-chocolate",
+   "name": "Hot chocolate",
+   "aliases": [
+    "hot cocoa",
+    "cocoa"
+   ],
+   "pop": 85,
+   "tags": {
+    "base": "chocolate",
+    "hot": true,
+    "milk": true,
+    "fizzy": false,
+    "caffeine": false,
+    "brand": false,
+    "from": "other",
+    "colour": "brown",
+    "bottle": false
+   }
+  },
+  {
+   "id": "lemonade",
+   "name": "Lemonade",
+   "pop": 82,
+   "tags": {
+    "base": "fruit",
+    "hot": false,
+    "milk": false,
+    "fizzy": false,
+    "caffeine": false,
+    "brand": false,
+    "from": "other",
+    "bottle": true
+   }
+  },
+  {
+   "id": "latte",
+   "name": "Latte",
+   "aliases": [
+    "caffè latte",
+    "caffe latte"
+   ],
+   "pop": 80,
+   "tags": {
+    "base": "coffee",
+    "hot": true,
+    "milk": true,
+    "fizzy": false,
+    "caffeine": true,
+    "brand": false,
+    "from": "italy",
+    "colour": "brown",
+    "bottle": false
+   }
+  },
+  {
+   "id": "cappuccino",
+   "name": "Cappuccino",
+   "pop": 80,
+   "tags": {
+    "base": "coffee",
+    "hot": true,
+    "milk": true,
+    "fizzy": false,
+    "caffeine": true,
+    "brand": false,
+    "from": "italy",
+    "colour": "brown",
+    "bottle": false
+   }
+  },
+  {
+   "id": "espresso",
+   "name": "Espresso",
+   "pop": 75,
+   "tags": {
+    "base": "coffee",
+    "hot": true,
+    "milk": false,
+    "fizzy": false,
+    "caffeine": true,
+    "brand": false,
+    "from": "italy",
+    "colour": "brown",
+    "bottle": false
+   }
+  },
+  {
+   "id": "pepsi",
+   "name": "Pepsi",
+   "pop": 75,
+   "tags": {
+    "base": "soda",
+    "hot": false,
+    "milk": false,
+    "fizzy": true,
+    "caffeine": true,
+    "brand": true,
+    "from": "usa",
+    "colour": "brown",
+    "bottle": true
+   }
+  },
+  {
+   "id": "apple-juice",
+   "name": "Apple juice",
+   "pop": 72,
+   "tags": {
+    "base": "fruit",
+    "hot": false,
+    "milk": false,
+    "fizzy": false,
+    "caffeine": false,
+    "brand": false,
+    "from": "other",
+    "colour": "yellow",
+    "bottle": true
+   }
+  },
+  {
+   "id": "milkshake",
+   "name": "Milkshake",
+   "aliases": [
+    "shake"
+   ],
+   "pop": 72,
+   "tags": {
+    "base": "milk",
+    "hot": false,
+    "milk": true,
+    "fizzy": false,
+    "caffeine": false,
+    "brand": false,
+    "from": "usa",
+    "bottle": false
+   }
+  },
+  {
+   "id": "smoothie",
+   "name": "Smoothie",
+   "aliases": [
+    "smoothies"
+   ],
+   "pop": 70,
+   "tags": {
+    "base": "fruit",
+    "hot": false,
+    "milk": false,
+    "fizzy": false,
+    "caffeine": false,
+    "brand": false,
+    "from": "usa",
+    "bottle": false
+   }
+  },
+  {
+   "id": "sprite",
+   "name": "Sprite",
+   "pop": 65,
+   "tags": {
+    "base": "soda",
+    "hot": false,
+    "milk": false,
+    "fizzy": true,
+    "caffeine": false,
+    "brand": true,
+    "from": "usa",
+    "colour": "clear",
+    "bottle": true
+   }
+  },
+  {
+   "id": "iced-tea",
+   "name": "Iced tea",
+   "aliases": [
+    "ice tea"
+   ],
+   "pop": 65,
+   "tags": {
+    "base": "tea",
+    "hot": false,
+    "milk": false,
+    "fizzy": false,
+    "caffeine": true,
+    "brand": false,
+    "from": "usa",
+    "colour": "brown",
+    "bottle": true
+   }
+  },
+  {
+   "id": "green-tea",
+   "name": "Green tea",
+   "pop": 62,
+   "tags": {
+    "base": "tea",
+    "hot": true,
+    "milk": false,
+    "fizzy": false,
+    "caffeine": true,
+    "brand": false,
+    "from": "china",
+    "colour": "green",
+    "bottle": false
+   }
+  },
+  {
+   "id": "sparkling-water",
+   "name": "Sparkling water",
+   "aliases": [
+    "soda water",
+    "seltzer",
+    "club soda",
+    "fizzy water"
+   ],
+   "pop": 60,
+   "tags": {
+    "base": "water",
+    "hot": false,
+    "milk": false,
+    "fizzy": true,
+    "caffeine": false,
+    "brand": false,
+    "from": "other",
+    "colour": "clear",
+    "bottle": true
+   }
+  },
+  {
+   "id": "fanta",
+   "name": "Fanta",
+   "pop": 58,
+   "tags": {
+    "base": "soda",
+    "hot": false,
+    "milk": false,
+    "fizzy": true,
+    "caffeine": false,
+    "brand": true,
+    "from": "other",
+    "colour": "orange",
+    "bottle": true
+   }
+  },
+  {
+   "id": "red-bull",
+   "name": "Red Bull",
+   "pop": 55,
+   "tags": {
+    "base": "soda",
+    "hot": false,
+    "milk": false,
+    "fizzy": true,
+    "caffeine": true,
+    "brand": true,
+    "from": "other",
+    "colour": "yellow",
+    "bottle": true
+   }
+  },
+  {
+   "id": "americano",
+   "name": "Americano",
+   "aliases": [
+    "caffè americano"
+   ],
+   "pop": 55,
+   "tags": {
+    "base": "coffee",
+    "hot": true,
+    "milk": false,
+    "fizzy": false,
+    "caffeine": true,
+    "brand": false,
+    "from": "italy",
+    "colour": "brown",
+    "bottle": false
+   }
+  },
+  {
+   "id": "mocha",
+   "name": "Mocha",
+   "aliases": [
+    "caffè mocha",
+    "mochaccino"
+   ],
+   "pop": 55,
+   "tags": {
+    "base": "coffee",
+    "hot": true,
+    "milk": true,
+    "fizzy": false,
+    "caffeine": true,
+    "brand": false,
+    "from": "other",
+    "colour": "brown",
+    "bottle": false
+   }
+  },
+  {
+   "id": "iced-coffee",
+   "name": "Iced coffee",
+   "pop": 55,
+   "tags": {
+    "base": "coffee",
+    "hot": false,
+    "milk": false,
+    "fizzy": false,
+    "caffeine": true,
+    "brand": false,
+    "from": "other",
+    "colour": "brown",
+    "bottle": false
+   }
+  },
+  {
+   "id": "chai",
+   "name": "Chai",
+   "aliases": [
+    "masala chai",
+    "chai latte",
+    "chai tea"
+   ],
+   "pop": 55,
+   "tags": {
+    "base": "tea",
+    "hot": true,
+    "milk": true,
+    "fizzy": false,
+    "caffeine": true,
+    "brand": false,
+    "from": "india",
+    "colour": "brown",
+    "bottle": false
+   }
+  },
+  {
+   "id": "bubble-tea",
+   "name": "Bubble tea",
+   "aliases": [
+    "boba",
+    "boba tea",
+    "pearl milk tea"
+   ],
+   "pop": 52,
+   "tags": {
+    "base": "tea",
+    "hot": false,
+    "milk": true,
+    "fizzy": false,
+    "caffeine": true,
+    "brand": false,
+    "from": "other",
+    "bottle": false
+   }
+  },
+  {
+   "id": "root-beer",
+   "name": "Root beer",
+   "pop": 50,
+   "tags": {
+    "base": "soda",
+    "hot": false,
+    "milk": false,
+    "fizzy": true,
+    "caffeine": false,
+    "brand": false,
+    "from": "usa",
+    "colour": "brown",
+    "bottle": true
+   }
+  },
+  {
+   "id": "dr-pepper",
+   "name": "Dr Pepper",
+   "aliases": [
+    "dr. pepper"
+   ],
+   "pop": 50,
+   "tags": {
+    "base": "soda",
+    "hot": false,
+    "milk": false,
+    "fizzy": true,
+    "caffeine": true,
+    "brand": true,
+    "from": "usa",
+    "colour": "brown",
+    "bottle": true
+   }
+  },
+  {
+   "id": "ginger-ale",
+   "name": "Ginger ale",
+   "pop": 48,
+   "tags": {
+    "base": "soda",
+    "hot": false,
+    "milk": false,
+    "fizzy": true,
+    "caffeine": false,
+    "brand": false,
+    "from": "other",
+    "colour": "yellow",
+    "bottle": true
+   }
+  },
+  {
+   "id": "macchiato",
+   "name": "Macchiato",
+   "aliases": [
+    "caffè macchiato",
+    "latte macchiato"
+   ],
+   "pop": 48,
+   "tags": {
+    "base": "coffee",
+    "hot": true,
+    "milk": true,
+    "fizzy": false,
+    "caffeine": true,
+    "brand": false,
+    "from": "italy",
+    "colour": "brown",
+    "bottle": false
+   }
+  },
+  {
+   "id": "frappuccino",
+   "name": "Frappuccino",
+   "pop": 48,
+   "tags": {
+    "base": "coffee",
+    "hot": false,
+    "milk": true,
+    "fizzy": false,
+    "caffeine": true,
+    "brand": true,
+    "from": "usa",
+    "colour": "brown",
+    "bottle": false
+   }
+  },
+  {
+   "id": "flat-white",
+   "name": "Flat white",
+   "pop": 45,
+   "tags": {
+    "base": "coffee",
+    "hot": true,
+    "milk": true,
+    "fizzy": false,
+    "caffeine": true,
+    "brand": false,
+    "from": "other",
+    "colour": "brown",
+    "bottle": false
+   }
+  },
+  {
+   "id": "mountain-dew",
+   "name": "Mountain Dew",
+   "pop": 45,
+   "tags": {
+    "base": "soda",
+    "hot": false,
+    "milk": false,
+    "fizzy": true,
+    "caffeine": true,
+    "brand": true,
+    "from": "usa",
+    "bottle": true
+   }
+  },
+  {
+   "id": "7-up",
+   "name": "7 Up",
+   "aliases": [
+    "7up",
+    "seven up"
+   ],
+   "pop": 42,
+   "tags": {
+    "base": "soda",
+    "hot": false,
+    "milk": false,
+    "fizzy": true,
+    "caffeine": false,
+    "brand": true,
+    "from": "usa",
+    "colour": "clear",
+    "bottle": true
+   }
+  },
+  {
+   "id": "chocolate-milk",
+   "name": "Chocolate milk",
+   "pop": 42,
+   "tags": {
+    "base": "milk",
+    "hot": false,
+    "milk": true,
+    "fizzy": false,
+    "caffeine": false,
+    "brand": false,
+    "from": "other",
+    "colour": "brown",
+    "bottle": true
+   }
+  },
+  {
+   "id": "cranberry-juice",
+   "name": "Cranberry juice",
+   "pop": 40,
+   "tags": {
+    "base": "fruit",
+    "hot": false,
+    "milk": false,
+    "fizzy": false,
+    "caffeine": false,
+    "brand": false,
+    "from": "usa",
+    "colour": "red",
+    "bottle": true
+   }
+  },
+  {
+   "id": "grape-juice",
+   "name": "Grape juice",
+   "pop": 40,
+   "tags": {
+    "base": "fruit",
+    "hot": false,
+    "milk": false,
+    "fizzy": false,
+    "caffeine": false,
+    "brand": false,
+    "from": "usa",
+    "colour": "purple",
+    "bottle": true
+   }
+  },
+  {
+   "id": "matcha",
+   "name": "Matcha",
+   "aliases": [
+    "matcha latte"
+   ],
+   "pop": 40,
+   "tags": {
+    "base": "tea",
+    "hot": true,
+    "milk": false,
+    "fizzy": false,
+    "caffeine": true,
+    "brand": false,
+    "from": "japan",
+    "colour": "green",
+    "bottle": false
+   }
+  },
+  {
+   "id": "monster",
+   "name": "Monster",
+   "aliases": [
+    "monster energy"
+   ],
+   "pop": 40,
+   "tags": {
+    "base": "soda",
+    "hot": false,
+    "milk": false,
+    "fizzy": true,
+    "caffeine": true,
+    "brand": true,
+    "from": "usa",
+    "bottle": true
+   }
+  },
+  {
+   "id": "gatorade",
+   "name": "Gatorade",
+   "pop": 40,
+   "tags": {
+    "base": "other",
+    "hot": false,
+    "milk": false,
+    "fizzy": false,
+    "caffeine": false,
+    "brand": true,
+    "from": "usa",
+    "bottle": true
+   }
+  },
+  {
+   "id": "diet-coke",
+   "name": "Diet Coke",
+   "aliases": [
+    "coke zero",
+    "coca-cola zero"
+   ],
+   "pop": 40,
+   "tags": {
+    "base": "soda",
+    "hot": false,
+    "milk": false,
+    "fizzy": true,
+    "caffeine": true,
+    "brand": true,
+    "from": "usa",
+    "colour": "brown",
+    "bottle": true
+   }
+  },
+  {
+   "id": "coconut-water",
+   "name": "Coconut water",
+   "pop": 38,
+   "tags": {
+    "base": "other",
+    "hot": false,
+    "milk": false,
+    "fizzy": false,
+    "caffeine": false,
+    "brand": false,
+    "from": "other",
+    "colour": "clear",
+    "bottle": true
+   }
+  },
+  {
+   "id": "herbal-tea",
+   "name": "Herbal tea",
+   "aliases": [
+    "tisane",
+    "herbal infusion"
+   ],
+   "pop": 38,
+   "tags": {
+    "base": "tea",
+    "hot": true,
+    "milk": false,
+    "fizzy": false,
+    "caffeine": false,
+    "brand": false,
+    "from": "other",
+    "bottle": false
+   }
+  },
+  {
+   "id": "earl-grey",
+   "name": "Earl Grey",
+   "pop": 38,
+   "tags": {
+    "base": "tea",
+    "hot": true,
+    "milk": false,
+    "fizzy": false,
+    "caffeine": true,
+    "brand": false,
+    "from": "uk",
+    "colour": "brown",
+    "bottle": false
+   }
+  },
+  {
+   "id": "pineapple-juice",
+   "name": "Pineapple juice",
+   "pop": 35,
+   "tags": {
+    "base": "fruit",
+    "hot": false,
+    "milk": false,
+    "fizzy": false,
+    "caffeine": false,
+    "brand": false,
+    "from": "other",
+    "colour": "yellow",
+    "bottle": true
+   }
+  },
+  {
+   "id": "chamomile-tea",
+   "name": "Chamomile tea",
+   "aliases": [
+    "camomile tea"
+   ],
+   "pop": 35,
+   "tags": {
+    "base": "tea",
+    "hot": true,
+    "milk": false,
+    "fizzy": false,
+    "caffeine": false,
+    "brand": false,
+    "from": "other",
+    "colour": "yellow",
+    "bottle": false
+   }
+  },
+  {
+   "id": "kombucha",
+   "name": "Kombucha",
+   "pop": 35,
+   "tags": {
+    "base": "tea",
+    "hot": false,
+    "milk": false,
+    "fizzy": true,
+    "caffeine": true,
+    "brand": false,
+    "from": "china",
+    "bottle": true
+   }
+  },
+  {
+   "id": "tomato-juice",
+   "name": "Tomato juice",
+   "pop": 32,
+   "tags": {
+    "base": "other",
+    "hot": false,
+    "milk": false,
+    "fizzy": false,
+    "caffeine": false,
+    "brand": false,
+    "from": "other",
+    "colour": "red",
+    "bottle": true
+   }
+  },
+  {
+   "id": "peppermint-tea",
+   "name": "Peppermint tea",
+   "aliases": [
+    "mint tea"
+   ],
+   "pop": 32,
+   "tags": {
+    "base": "tea",
+    "hot": true,
+    "milk": false,
+    "fizzy": false,
+    "caffeine": false,
+    "brand": false,
+    "from": "other",
+    "bottle": false
+   }
+  },
+  {
+   "id": "lassi",
+   "name": "Lassi",
+   "aliases": [
+    "mango lassi"
+   ],
+   "pop": 30,
+   "tags": {
+    "base": "milk",
+    "hot": false,
+    "milk": true,
+    "fizzy": false,
+    "caffeine": false,
+    "brand": false,
+    "from": "india",
+    "colour": "white",
+    "bottle": false
+   }
+  },
+  {
+   "id": "cold-brew",
+   "name": "Cold brew",
+   "aliases": [
+    "cold brew coffee"
+   ],
+   "pop": 30,
+   "tags": {
+    "base": "coffee",
+    "hot": false,
+    "milk": false,
+    "fizzy": false,
+    "caffeine": true,
+    "brand": false,
+    "from": "other",
+    "colour": "brown",
+    "bottle": false
+   }
+  },
+  {
+   "id": "mineral-water",
+   "name": "Mineral water",
+   "pop": 30,
+   "tags": {
+    "base": "water",
+    "hot": false,
+    "milk": false,
+    "fizzy": false,
+    "caffeine": false,
+    "brand": false,
+    "from": "other",
+    "colour": "clear",
+    "bottle": true
+   }
+  },
+  {
+   "id": "energy-drink",
+   "name": "Energy drink",
+   "pop": 30,
+   "tags": {
+    "base": "soda",
+    "hot": false,
+    "milk": false,
+    "fizzy": true,
+    "caffeine": true,
+    "brand": false,
+    "from": "other",
+    "bottle": true
+   }
+  },
+  {
+   "id": "horchata",
+   "name": "Horchata",
+   "pop": 28,
+   "tags": {
+    "base": "other",
+    "hot": false,
+    "milk": true,
+    "fizzy": false,
+    "caffeine": false,
+    "brand": false,
+    "from": "mexico",
+    "colour": "white",
+    "bottle": false
+   }
+  },
+  {
+   "id": "eggnog",
+   "name": "Eggnog",
+   "pop": 28,
+   "tags": {
+    "base": "milk",
+    "hot": false,
+    "milk": true,
+    "fizzy": false,
+    "caffeine": false,
+    "brand": false,
+    "from": "uk",
+    "bottle": true
+   }
+  },
+  {
+   "id": "almond-milk",
+   "name": "Almond milk",
+   "pop": 28,
+   "tags": {
+    "base": "other",
+    "hot": false,
+    "milk": false,
+    "fizzy": false,
+    "caffeine": false,
+    "brand": false,
+    "from": "other",
+    "colour": "white",
+    "bottle": true
+   }
+  },
+  {
+   "id": "powerade",
+   "name": "Powerade",
+   "pop": 25,
+   "tags": {
+    "base": "other",
+    "hot": false,
+    "milk": false,
+    "fizzy": false,
+    "caffeine": false,
+    "brand": true,
+    "from": "usa",
+    "bottle": true
+   }
+  },
+  {
+   "id": "lipton",
+   "name": "Lipton",
+   "aliases": [
+    "lipton iced tea"
+   ],
+   "pop": 25,
+   "tags": {
+    "base": "tea",
+    "hot": false,
+    "milk": false,
+    "fizzy": false,
+    "caffeine": true,
+    "brand": true,
+    "from": "uk",
+    "colour": "brown",
+    "bottle": true
+   }
+  },
+  {
+   "id": "yerba-mate",
+   "name": "Yerba mate",
+   "aliases": [
+    "mate",
+    "maté"
+   ],
+   "pop": 25,
+   "tags": {
+    "base": "tea",
+    "hot": true,
+    "milk": false,
+    "fizzy": false,
+    "caffeine": true,
+    "brand": false,
+    "from": "other",
+    "bottle": false
+   }
+  },
+  {
+   "id": "turkish-coffee",
+   "name": "Turkish coffee",
+   "pop": 25,
+   "tags": {
+    "base": "coffee",
+    "hot": true,
+    "milk": false,
+    "fizzy": false,
+    "caffeine": true,
+    "brand": false,
+    "from": "other",
+    "colour": "brown",
+    "bottle": false
+   }
+  },
+  {
+   "id": "irish-coffee",
+   "name": "Irish coffee",
+   "pop": 25,
+   "tags": {
+    "base": "coffee",
+    "hot": true,
+    "milk": true,
+    "fizzy": false,
+    "caffeine": true,
+    "brand": false,
+    "from": "other",
+    "colour": "brown",
+    "bottle": false
+   }
+  },
+  {
+   "id": "pumpkin-spice-latte",
+   "name": "Pumpkin spice latte",
+   "aliases": [
+    "psl"
+   ],
+   "pop": 25,
+   "tags": {
+    "base": "coffee",
+    "hot": true,
+    "milk": true,
+    "fizzy": false,
+    "caffeine": true,
+    "brand": false,
+    "from": "usa",
+    "colour": "brown",
+    "bottle": false
+   }
+  },
+  {
+   "id": "tonic-water",
+   "name": "Tonic water",
+   "aliases": [
+    "tonic"
+   ],
+   "pop": 25,
+   "tags": {
+    "base": "water",
+    "hot": false,
+    "milk": false,
+    "fizzy": true,
+    "caffeine": false,
+    "brand": false,
+    "from": "uk",
+    "colour": "clear",
+    "bottle": true
+   }
+  },
+  {
+   "id": "capri-sun",
+   "name": "Capri-Sun",
+   "aliases": [
+    "capri sun"
+   ],
+   "pop": 25,
+   "tags": {
+    "base": "fruit",
+    "hot": false,
+    "milk": false,
+    "fizzy": false,
+    "caffeine": false,
+    "brand": true,
+    "from": "other",
+    "bottle": true
+   }
+  },
+  {
+   "id": "fruit-punch",
+   "name": "Fruit punch",
+   "aliases": [
+    "punch",
+    "hawaiian punch"
+   ],
+   "pop": 25,
+   "tags": {
+    "base": "fruit",
+    "hot": false,
+    "milk": false,
+    "fizzy": false,
+    "caffeine": false,
+    "brand": false,
+    "from": "other",
+    "colour": "red",
+    "bottle": true
+   }
+  },
+  {
+   "id": "soy-milk",
+   "name": "Soy milk",
+   "aliases": [
+    "soya milk"
+   ],
+   "pop": 25,
+   "tags": {
+    "base": "other",
+    "hot": false,
+    "milk": false,
+    "fizzy": false,
+    "caffeine": false,
+    "brand": false,
+    "from": "china",
+    "colour": "white",
+    "bottle": true
+   }
+  },
+  {
+   "id": "oat-milk",
+   "name": "Oat milk",
+   "pop": 25,
+   "tags": {
+    "base": "other",
+    "hot": false,
+    "milk": false,
+    "fizzy": false,
+    "caffeine": false,
+    "brand": false,
+    "from": "other",
+    "colour": "white",
+    "bottle": true
+   }
+  },
+  {
+   "id": "ginger-beer",
+   "name": "Ginger beer",
+   "pop": 25,
+   "tags": {
+    "base": "soda",
+    "hot": false,
+    "milk": false,
+    "fizzy": true,
+    "caffeine": false,
+    "brand": false,
+    "from": "uk",
+    "bottle": true
+   }
+  },
+  {
+   "id": "snapple",
+   "name": "Snapple",
+   "pop": 22,
+   "tags": {
+    "base": "tea",
+    "hot": false,
+    "milk": false,
+    "fizzy": false,
+    "caffeine": true,
+    "brand": true,
+    "from": "usa",
+    "bottle": true
+   }
+  },
+  {
+   "id": "rooibos",
+   "name": "Rooibos",
+   "aliases": [
+    "red bush tea",
+    "rooibos tea"
+   ],
+   "pop": 22,
+   "tags": {
+    "base": "tea",
+    "hot": true,
+    "milk": false,
+    "fizzy": false,
+    "caffeine": false,
+    "brand": false,
+    "from": "other",
+    "colour": "red",
+    "bottle": false
+   }
+  },
+  {
+   "id": "cortado",
+   "name": "Cortado",
+   "pop": 22,
+   "tags": {
+    "base": "coffee",
+    "hot": true,
+    "milk": true,
+    "fizzy": false,
+    "caffeine": true,
+    "brand": false,
+    "from": "other",
+    "colour": "brown",
+    "bottle": false
+   }
+  },
+  {
+   "id": "kool-aid",
+   "name": "Kool-Aid",
+   "aliases": [
+    "kool aid"
+   ],
+   "pop": 22,
+   "tags": {
+    "base": "fruit",
+    "hot": false,
+    "milk": false,
+    "fizzy": false,
+    "caffeine": false,
+    "brand": true,
+    "from": "usa",
+    "bottle": false
+   }
+  },
+  {
+   "id": "protein-shake",
+   "name": "Protein shake",
+   "pop": 22,
+   "tags": {
+    "base": "milk",
+    "hot": false,
+    "milk": true,
+    "fizzy": false,
+    "caffeine": false,
+    "brand": false,
+    "from": "other",
+    "bottle": false
+   }
+  },
+  {
+   "id": "sweet-tea",
+   "name": "Sweet tea",
+   "pop": 22,
+   "tags": {
+    "base": "tea",
+    "hot": false,
+    "milk": false,
+    "fizzy": false,
+    "caffeine": true,
+    "brand": false,
+    "from": "usa",
+    "colour": "brown",
+    "bottle": false
+   }
+  },
+  {
+   "id": "oolong",
+   "name": "Oolong",
+   "aliases": [
+    "oolong tea"
+   ],
+   "pop": 20,
+   "tags": {
+    "base": "tea",
+    "hot": true,
+    "milk": false,
+    "fizzy": false,
+    "caffeine": true,
+    "brand": false,
+    "from": "china",
+    "colour": "brown",
+    "bottle": false
+   }
+  },
+  {
+   "id": "jasmine-tea",
+   "name": "Jasmine tea",
+   "pop": 20,
+   "tags": {
+    "base": "tea",
+    "hot": true,
+    "milk": false,
+    "fizzy": false,
+    "caffeine": true,
+    "brand": false,
+    "from": "china",
+    "bottle": false
+   }
+  },
+  {
+   "id": "affogato",
+   "name": "Affogato",
+   "pop": 20,
+   "tags": {
+    "base": "coffee",
+    "hot": false,
+    "milk": true,
+    "fizzy": false,
+    "caffeine": true,
+    "brand": false,
+    "from": "italy",
+    "colour": "brown",
+    "bottle": false
+   }
+  },
+  {
+   "id": "cherry-coke",
+   "name": "Cherry Coke",
+   "pop": 20,
+   "tags": {
+    "base": "soda",
+    "hot": false,
+    "milk": false,
+    "fizzy": true,
+    "caffeine": true,
+    "brand": true,
+    "from": "usa",
+    "colour": "brown",
+    "bottle": true
+   }
+  },
+  {
+   "id": "cream-soda",
+   "name": "Cream soda",
+   "pop": 20,
+   "tags": {
+    "base": "soda",
+    "hot": false,
+    "milk": false,
+    "fizzy": true,
+    "caffeine": false,
+    "brand": false,
+    "from": "usa",
+    "bottle": true
+   }
+  },
+  {
+   "id": "grapefruit-juice",
+   "name": "Grapefruit juice",
+   "pop": 20,
+   "tags": {
+    "base": "fruit",
+    "hot": false,
+    "milk": false,
+    "fizzy": false,
+    "caffeine": false,
+    "brand": false,
+    "from": "other",
+    "bottle": true
+   }
+  },
+  {
+   "id": "irn-bru",
+   "name": "Irn-Bru",
+   "aliases": [
+    "irn bru"
+   ],
+   "pop": 18,
+   "tags": {
+    "base": "soda",
+    "hot": false,
+    "milk": false,
+    "fizzy": true,
+    "caffeine": true,
+    "brand": true,
+    "from": "uk",
+    "colour": "orange",
+    "bottle": true
+   }
+  },
+  {
+   "id": "schweppes",
+   "name": "Schweppes",
+   "pop": 18,
+   "tags": {
+    "base": "soda",
+    "hot": false,
+    "milk": false,
+    "fizzy": true,
+    "caffeine": false,
+    "brand": true,
+    "from": "other",
+    "bottle": true
+   }
+  },
+  {
+   "id": "nesquik",
+   "name": "Nesquik",
+   "pop": 18,
+   "tags": {
+    "base": "chocolate",
+    "hot": false,
+    "milk": true,
+    "fizzy": false,
+    "caffeine": false,
+    "brand": true,
+    "from": "other",
+    "colour": "brown",
+    "bottle": false
+   }
+  },
+  {
+   "id": "limeade",
+   "name": "Limeade",
+   "pop": 18,
+   "tags": {
+    "base": "fruit",
+    "hot": false,
+    "milk": false,
+    "fizzy": false,
+    "caffeine": false,
+    "brand": false,
+    "from": "other",
+    "bottle": false
+   }
+  },
+  {
+   "id": "mango-juice",
+   "name": "Mango juice",
+   "pop": 18,
+   "tags": {
+    "base": "fruit",
+    "hot": false,
+    "milk": false,
+    "fizzy": false,
+    "caffeine": false,
+    "brand": false,
+    "from": "india",
+    "colour": "orange",
+    "bottle": true
+   }
+  },
+  {
+   "id": "white-tea",
+   "name": "White tea",
+   "pop": 15,
+   "tags": {
+    "base": "tea",
+    "hot": true,
+    "milk": false,
+    "fizzy": false,
+    "caffeine": true,
+    "brand": false,
+    "from": "china",
+    "bottle": false
+   }
+  },
+  {
+   "id": "ristretto",
+   "name": "Ristretto",
+   "pop": 15,
+   "tags": {
+    "base": "coffee",
+    "hot": true,
+    "milk": false,
+    "fizzy": false,
+    "caffeine": true,
+    "brand": false,
+    "from": "italy",
+    "colour": "brown",
+    "bottle": false
+   }
+  },
+  {
+   "id": "frappe",
+   "name": "Frappé",
+   "aliases": [
+    "greek frappe"
+   ],
+   "pop": 15,
+   "tags": {
+    "base": "coffee",
+    "hot": false,
+    "milk": true,
+    "fizzy": false,
+    "caffeine": true,
+    "brand": false,
+    "from": "other",
+    "colour": "brown",
+    "bottle": false
+   }
+  },
+  {
+   "id": "dalgona-coffee",
+   "name": "Dalgona coffee",
+   "aliases": [
+    "whipped coffee"
+   ],
+   "pop": 15,
+   "tags": {
+    "base": "coffee",
+    "hot": false,
+    "milk": true,
+    "fizzy": false,
+    "caffeine": true,
+    "brand": false,
+    "from": "other",
+    "colour": "brown",
+    "bottle": false
+   }
+  },
+  {
+   "id": "vietnamese-coffee",
+   "name": "Vietnamese coffee",
+   "aliases": [
+    "ca phe sua da"
+   ],
+   "pop": 15,
+   "tags": {
+    "base": "coffee",
+    "hot": false,
+    "milk": true,
+    "fizzy": false,
+    "caffeine": true,
+    "brand": false,
+    "from": "other",
+    "colour": "brown",
+    "bottle": false
+   }
+  },
+  {
+   "id": "thai-iced-tea",
+   "name": "Thai iced tea",
+   "aliases": [
+    "cha yen"
+   ],
+   "pop": 15,
+   "tags": {
+    "base": "tea",
+    "hot": false,
+    "milk": true,
+    "fizzy": false,
+    "caffeine": true,
+    "brand": false,
+    "from": "other",
+    "colour": "orange",
+    "bottle": false
+   }
+  },
+  {
+   "id": "lemon-tea",
+   "name": "Lemon tea",
+   "pop": 15,
+   "tags": {
+    "base": "tea",
+    "hot": true,
+    "milk": false,
+    "fizzy": false,
+    "caffeine": true,
+    "brand": false,
+    "from": "other",
+    "colour": "brown",
+    "bottle": false
+   }
+  },
+  {
+   "id": "ginger-tea",
+   "name": "Ginger tea",
+   "pop": 15,
+   "tags": {
+    "base": "tea",
+    "hot": true,
+    "milk": false,
+    "fizzy": false,
+    "caffeine": false,
+    "brand": false,
+    "from": "other",
+    "bottle": false
+   }
+  },
+  {
+   "id": "orangina",
+   "name": "Orangina",
+   "pop": 15,
+   "tags": {
+    "base": "soda",
+    "hot": false,
+    "milk": false,
+    "fizzy": true,
+    "caffeine": false,
+    "brand": true,
+    "from": "other",
+    "colour": "orange",
+    "bottle": true
+   }
+  },
+  {
+   "id": "ribena",
+   "name": "Ribena",
+   "pop": 15,
+   "tags": {
+    "base": "fruit",
+    "hot": false,
+    "milk": false,
+    "fizzy": false,
+    "caffeine": false,
+    "brand": true,
+    "from": "uk",
+    "colour": "purple",
+    "bottle": true
+   }
+  },
+  {
+   "id": "tropicana",
+   "name": "Tropicana",
+   "pop": 15,
+   "tags": {
+    "base": "fruit",
+    "hot": false,
+    "milk": false,
+    "fizzy": false,
+    "caffeine": false,
+    "brand": true,
+    "from": "usa",
+    "colour": "orange",
+    "bottle": true
+   }
+  },
+  {
+   "id": "ovaltine",
+   "name": "Ovaltine",
+   "aliases": [
+    "milo"
+   ],
+   "pop": 15,
+   "tags": {
+    "base": "chocolate",
+    "hot": true,
+    "milk": true,
+    "fizzy": false,
+    "caffeine": false,
+    "brand": true,
+    "from": "other",
+    "colour": "brown",
+    "bottle": false
+   }
+  },
+  {
+   "id": "lucozade",
+   "name": "Lucozade",
+   "pop": 15,
+   "tags": {
+    "base": "soda",
+    "hot": false,
+    "milk": false,
+    "fizzy": true,
+    "caffeine": true,
+    "brand": true,
+    "from": "uk",
+    "colour": "orange",
+    "bottle": true
+   }
+  },
+  {
+   "id": "pink-lemonade",
+   "name": "Pink lemonade",
+   "pop": 15,
+   "tags": {
+    "base": "fruit",
+    "hot": false,
+    "milk": false,
+    "fizzy": false,
+    "caffeine": false,
+    "brand": false,
+    "from": "usa",
+    "colour": "pink",
+    "bottle": true
+   }
+  },
+  {
+   "id": "agua-fresca",
+   "name": "Agua fresca",
+   "aliases": [
+    "aguas frescas"
+   ],
+   "pop": 15,
+   "tags": {
+    "base": "fruit",
+    "hot": false,
+    "milk": false,
+    "fizzy": false,
+    "caffeine": false,
+    "brand": false,
+    "from": "mexico",
+    "bottle": false
+   }
+  },
+  {
+   "id": "kefir",
+   "name": "Kefir",
+   "pop": 15,
+   "tags": {
+    "base": "milk",
+    "hot": false,
+    "milk": true,
+    "fizzy": true,
+    "caffeine": false,
+    "brand": false,
+    "from": "other",
+    "colour": "white",
+    "bottle": true
+   }
+  },
+  {
+   "id": "buttermilk",
+   "name": "Buttermilk",
+   "pop": 15,
+   "tags": {
+    "base": "milk",
+    "hot": false,
+    "milk": true,
+    "fizzy": false,
+    "caffeine": false,
+    "brand": false,
+    "from": "other",
+    "colour": "white",
+    "bottle": true
+   }
+  },
+  {
+   "id": "arnold-palmer",
+   "name": "Arnold Palmer",
+   "aliases": [
+    "half and half"
+   ],
+   "pop": 15,
+   "tags": {
+    "base": "tea",
+    "hot": false,
+    "milk": false,
+    "fizzy": false,
+    "caffeine": true,
+    "brand": false,
+    "from": "usa",
+    "colour": "brown",
+    "bottle": true
+   }
+  },
+  {
+   "id": "shirley-temple",
+   "name": "Shirley Temple",
+   "pop": 15,
+   "tags": {
+    "base": "soda",
+    "hot": false,
+    "milk": false,
+    "fizzy": true,
+    "caffeine": false,
+    "brand": false,
+    "from": "usa",
+    "bottle": false
+   }
+  },
+  {
+   "id": "hibiscus-tea",
+   "name": "Hibiscus tea",
+   "aliases": [
+    "agua de jamaica"
+   ],
+   "pop": 12,
+   "tags": {
+    "base": "tea",
+    "hot": false,
+    "milk": false,
+    "fizzy": false,
+    "caffeine": false,
+    "brand": false,
+    "from": "mexico",
+    "colour": "red",
+    "bottle": false
+   }
+  },
+  {
+   "id": "vitaminwater",
+   "name": "Vitaminwater",
+   "aliases": [
+    "vitamin water"
+   ],
+   "pop": 12,
+   "tags": {
+    "base": "water",
+    "hot": false,
+    "milk": false,
+    "fizzy": false,
+    "caffeine": false,
+    "brand": true,
+    "from": "usa",
+    "bottle": true
+   }
+  },
+  {
+   "id": "carrot-juice",
+   "name": "Carrot juice",
+   "pop": 12,
+   "tags": {
+    "base": "other",
+    "hot": false,
+    "milk": false,
+    "fizzy": false,
+    "caffeine": false,
+    "brand": false,
+    "from": "other",
+    "colour": "orange",
+    "bottle": true
+   }
+  },
+  {
+   "id": "ayran",
+   "name": "Ayran",
+   "pop": 12,
+   "tags": {
+    "base": "milk",
+    "hot": false,
+    "milk": true,
+    "fizzy": false,
+    "caffeine": false,
+    "brand": false,
+    "from": "other",
+    "colour": "white",
+    "bottle": true
+   }
+  },
+  {
+   "id": "golden-milk",
+   "name": "Golden milk",
+   "aliases": [
+    "turmeric latte",
+    "haldi doodh"
+   ],
+   "pop": 12,
+   "tags": {
+    "base": "milk",
+    "hot": true,
+    "milk": true,
+    "fizzy": false,
+    "caffeine": false,
+    "brand": false,
+    "from": "india",
+    "colour": "yellow",
+    "bottle": false
+   }
+  },
+  {
+   "id": "london-fog",
+   "name": "London Fog",
+   "pop": 10,
+   "tags": {
+    "base": "tea",
+    "hot": true,
+    "milk": true,
+    "fizzy": false,
+    "caffeine": true,
+    "brand": false,
+    "from": "other",
+    "colour": "brown",
+    "bottle": false
+   }
+  }
+ ]
+}

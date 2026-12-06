@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { BALANCE, DIFFICULTY, NEGATION, countLetters, countWords, normalize, sideWording } from '../engine'
+import { AREAS, AUDIT_TARGETS, DIFFICULTY, ROUND_COUNT, countLetters, countWords, normalize } from '../engine'
 import * as scripts from '../../scripts/puzzles/common.mjs'
 import * as util from '../../scripts/util.mjs'
 import { POOL_IDS, loadPool } from './index'
@@ -33,23 +33,17 @@ describe('scripts compare and count names exactly as the engine does', () => {
 describe('puzzle scripts mirror the engine audit', () => {
   it('has the same difficulty targets', () => {
     for (const [level, d] of Object.entries(DIFFICULTY)) {
-      expect(scripts.DIFFICULTY[level], level).toEqual({ min: d.struckGold.min, max: d.struckGold.max, firstKeeps: d.minStillInAfterFirst, atClaim: d.maxStillInAtClaim })
+      expect(scripts.DIFFICULTY[level], level).toEqual({ min: d.veinShare.min, max: d.veinShare.max, firstKeeps: d.minFirstKeep, notable: d.notableVein, famous: d.famousInVein, size: [d.veinSize.min, d.veinSize.max] })
     }
   })
 
-  it('has the same balance rule and side wording check', () => {
-    expect(scripts.BALANCE).toEqual(BALANCE)
-    expect(String(scripts.NEGATION)).toBe(String(NEGATION))
-    const sides = [
-      { pass: 'Born in Europe', fail: 'Not born in Europe' },
-      { pass: 'A gas', fail: 'A solid or liquid' },
-      { pass: 'One word', fail: 'Two words or more, including a subtitle or a number' },
-      { pass: 'In Europe', fail: 'Outside Europe' },
-      { pass: 'A Stan Lee co-creation', fail: "Another creator's hero" },
-      { pass: 'From Japan', fail: 'From Korea, China or India' },
-      { pass: 'Pizza, chicken, subs…', fail: 'A burger chain' },
-      { pass: 'Before 2000', fail: '2000 or later' },
-    ]
-    for (const s of sides) expect(scripts.sideWording(s)).toEqual(sideWording(s))
+  it('has the same areas and rounds a day', () => {
+    expect(scripts.AREAS).toEqual(Object.keys(AREAS))
+    expect(scripts.ROUND_COUNT).toBe(ROUND_COUNT)
+  })
+
+  it('has the same sluice shape', () => {
+    const T = AUDIT_TARGETS
+    expect(scripts.SHAPE).toEqual({ min: T.keep.min, max: T.keep.max, reorder: T.reorder, ruleLength: T.ruleLength })
   })
 })

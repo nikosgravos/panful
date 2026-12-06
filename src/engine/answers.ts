@@ -180,11 +180,6 @@ function subtitles(name: string): string[] {
   return parts.length > 1 ? parts.slice(1).map((_, i) => parts.slice(i + 1).join(' ')) : []
 }
 
-/** Edit distance with adjacent swaps ("giarffe" → "giraffe" is 1). */
-export function typoDistance(a: string, b: string): number {
-  return boundedDistance(a, b, Infinity)
-}
-
 /**
  * Damerau–Levenshtein distance over characters (code points: an emoji is one), or `limit + 1` as
  * soon as it's certain to exceed `limit`.
@@ -297,12 +292,7 @@ function indexOf(pool: readonly Answer[]): PoolIndex {
   }
 }
 
-/** Builds a pool's matching index ahead of time, so the first keystroke doesn't pay for it. */
-export function prepareMatching(pool: readonly Answer[]): void {
-  indexOf(pool)
-}
-
-/** The same, pausing whenever it has held the page for `budget` ms, so animation never stutters. */
+/** Builds a pool's matching index ahead of time, pausing whenever it has held the page for `budget` ms, so animation never stutters. */
 export async function prepareMatchingGently(pool: readonly Answer[], pause: () => Promise<void>, budget = 8): Promise<void> {
   if (indexes.has(pool)) return
   const steps = building(pool)

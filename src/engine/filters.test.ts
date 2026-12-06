@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { countLetters, looseKey, makeAnswer, matchTyped, resolveAnswer } from './answers'
-import { evaluateTagTest, fillReceipt, receiptFor } from './filters'
+import { evaluateTagTest } from './filters'
 import { ZOO } from './testFixture'
 
 const okapi = makeAnswer({ id: 'okapi', name: 'Okapi', tags: { legs: 4, regions: ['africa'], diet: 'herbivore', massKg: 250, wild: true } })
@@ -56,22 +56,6 @@ describe('answers', () => {
     expect(resolveAnswer(ZOO, 'zebras')?.id).toBe('zebra')
     expect(resolveAnswer(ZOO, 'unicorn')).toBeNull()
     expect(resolveAnswer(ZOO, '   ')).toBeNull()
-  })
-})
-
-describe('fillReceipt', () => {
-  it('fills the answer name and tag values', () => {
-    expect(fillReceipt('“{answer}” has only {letters} letters.', okapi)).toBe('“Okapi” has only 5 letters.')
-    expect(fillReceipt('{answer} lives in {regions}.', okapi)).toBe('Okapi lives in africa.')
-    expect(fillReceipt('Keeps {unknown} as is.', okapi)).toBe('Keeps {unknown} as is.')
-  })
-
-  it('formats big numbers and uses the missing-data receipt when there is one', () => {
-    const city = makeAnswer({ id: 'c', name: 'Denver', tags: { population: 715522 } })
-    expect(fillReceipt('{answer} has {population} people.', city)).toBe('Denver has 715,522 people.')
-    const filter = { label: 'Era', text: '', sides: { pass: 'Died before 1900', fail: 'Died in 1900 or later' }, test: { tag: 'deathYear', op: '<' as const, value: 1900 }, receipt: '{answer} died in {deathYear}.', missingReceipt: '{answer} is still alive.' }
-    expect(receiptFor(filter, okapi)).toBe('Okapi is still alive.')
-    expect(receiptFor({ ...filter, missingReceipt: undefined }, okapi)).toBe('Okapi died in {deathYear}.')
   })
 })
 

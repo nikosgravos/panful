@@ -18,9 +18,9 @@ input:focus-visible { outline-offset: 0 }
 /* ---------------------------------------------------------------------------
    Game layout (see App.tsx). The pixel scene always covers the whole window.
    
-   Phone (default): one column. The top slot is a slim bar at the top (progress,
-   gold, the last filter), the bottom slot a compact dock (next filter, pay clock,
-   input, Keep), and the pan and scene stay visible in between.
+   Phone (default): one column. The top slot holds the prompt and the sluice, the
+   bottom slot a compact dock (pans left, the answer box), and the pan and scene
+   stay visible in between.
    Wide screens: both slots stack in one column on the right (see below).
    --------------------------------------------------------------------------- */
 .layout {
@@ -55,47 +55,14 @@ input:focus-visible { outline-offset: 0 }
   display: flex;
   flex-direction: column;
   gap: 8px;
+  flex-shrink: 0;
   animation: enter 260ms ease-out backwards;
 }
 .layout-bottom { animation-delay: 60ms }
 .layout-gap { flex: 1 0 16px }
-/* "Your nugget" tag, just above the pan. The scene is bottom-anchored on tall
-   screens (100% - 1.215 × width) and height-fitted on wide ones (43.8%). */
-.nugget {
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: max(43.8%, calc(100% - 121.5vw));
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  pointer-events: none;
-  animation: enter 260ms ease-out backwards;
-}
-.desktop-only { display: none !important }
-/* The filter list: always on wide screens (below your move), on phones only when opened (under the slip). */
-.track { display: flex }
-.track[data-open='false'] { display: none }
 .title-top { padding-top: 36px; gap: 14px; align-items: center }
-/* The How to play card opens as an overlay above everything (on every screen size), scrolling if
-   it's taller than the screen. Its column is lifted above the bottom slot while it's open. */
-.title-top.how-open { z-index: 5 }
-.how-backdrop { position: fixed; inset: 0; z-index: 2; background: #0a0605b8 }
-.how-panel {
-  position: fixed;
-  top: 50%;
-  left: 50%;
-  z-index: 3;
-  width: min(400px, calc(100vw - 24px));
-  max-height: calc(100dvh - 24px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
-  overflow-y: auto;
-  overscroll-behavior: contain;
-  box-sizing: border-box;
-  transform: translate(-50%, -50%);
-}
-.how-panel[data-open='false'] { display: none }
 /* Wide screens: the pan and one column of UI side by side, centred together in the window. The
-   column (440px) is read top to bottom: status, what just happened, your move, the history.
+   column (440px) is read top to bottom: the prompt, the sluice, your answer.
    
    The scene's design is 130u wide, u = the scale (see drawScene.ts and WIDE_LAYOUT in
    src/ui/hooks.ts; keep the numbers in sync). The group is [scene 130u][24px gap][column 440px],
@@ -119,141 +86,7 @@ input:focus-visible { outline-offset: 0 }
   .layout-top { margin-top: auto }
   .layout-bottom { margin-bottom: auto }
   .layout-gap { display: none }
-  /* Over the pan: centred 232px left of the window's centre, 158u above the bottom. */
-  .nugget { position: fixed; right: 464px; top: calc(100% - 158 * var(--u)) }
-  .desktop-only { display: flex !important }
-  .mobile-only { display: none !important }
-  .track[data-open='false'] { display: flex }
   .title-top { padding-top: 0 }
-}
-/* ---------------------------------------------------------------------------
-   The two halves of a filter, face to face (NextFilter, RevealedSides).
-   --------------------------------------------------------------------------- */
-.sides {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  padding: 9px 10px 10px;
-  background: #f3dfb4;
-  color: #3a1a1e;
-  box-shadow: inset 0 0 0 2px #7a4c22;
-}
-.sides-head { display: flex; align-items: center; justify-content: space-between; gap: 8px }
-/* What the answer pays (PayChip): a soft gold fill drains slowly behind the amount while full pay
-   lasts. Calm on purpose: no seconds, no warning colours, no pulsing. */
-.pay-chip {
-  position: relative;
-  display: inline-flex;
-  align-items: baseline;
-  gap: 5px;
-  overflow: hidden;
-  font: 600 13px/1 'Oswald', sans-serif;
-  letter-spacing: 1px;
-  padding: 4px 8px;
-  color: #3a1a1e;
-  background: #3a1a1e12;
-  box-shadow: inset 0 0 0 1px #c9a46a;
-  font-variant-numeric: tabular-nums;
-}
-.pay-fill {
-  position: absolute;
-  inset: 0;
-  transform-origin: left;
-  background: linear-gradient(90deg, #f2b32566, #ffd34d99);
-  transition: transform 1s linear;
-}
-.pay-amt, .pay-was { position: relative }
-.pay-chip.late { color: #6a5a42; box-shadow: inset 0 0 0 1px #d4bf96 }
-.pay-was { font-weight: 500; font-size: 11px; color: #a08a68; text-decoration-thickness: 1.5px }
-/* The same chip on a dark panel (the rescue dock): light text. */
-.pay-chip.on-dark { color: #fbe8c0; background: #ffffff10; box-shadow: inset 0 0 0 1px #7a4c22 }
-.pay-chip.on-dark .pay-fill { background: linear-gradient(90deg, #f2b32540, #ffd34d66) }
-.pay-chip.on-dark.late { color: #e8d3a8; box-shadow: inset 0 0 0 1px #5e3a1a }
-.pay-chip.on-dark .pay-was { color: #a8916c }
-@media (prefers-reduced-motion: reduce) {
-  .pay-fill { transition: none }
-}
-.sides-row { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: stretch }
-.side {
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  min-height: 52px;
-  padding: 8px 12px;
-  text-align: center;
-  font-family: 'Special Elite', monospace;
-  font-size: 17px;
-  line-height: 1.15;
-  text-wrap: balance;
-  overflow-wrap: anywhere;
-  background: #fbeed0;
-  box-shadow: inset 0 0 0 2px #c9a46a;
-}
-/* The coin between the halves. */
-.vs {
-  z-index: 1;
-  align-self: center;
-  width: 30px;
-  height: 30px;
-  margin: 0 -9px;
-  display: grid;
-  place-items: center;
-  border-radius: 50%;
-  font: 600 11px/1 'Oswald', sans-serif;
-  letter-spacing: 0.5px;
-  text-transform: uppercase;
-  color: #3a1a1e;
-  background: radial-gradient(circle at 35% 30%, #fff3b0 0 15%, #ffd34d 35%, #e09a14 100%);
-  box-shadow: 0 0 0 2px #3a1a1e;
-}
-.sides-caption { font-family: 'Special Elite', monospace; font-size: 13px; color: #5a3a2a; text-align: center }
-.side-mark { font: 600 15px/1 'Oswald', sans-serif }
-.sides-row.revealed .side { min-height: 40px; font-size: 15px; padding-block: 6px }
-.side.won { background: #e6f2d6; box-shadow: inset 0 0 0 2px #2f7d3b; color: #1f4a24 }
-.side.won .side-mark { color: #2f7d3b }
-.side.lost {
-  background: #efe2c6;
-  box-shadow: inset 0 0 0 2px #d4bf96;
-  color: #9a7f62;
-}
-.side.lost .side-text { text-decoration: line-through #a1301f99 2px }
-/* Room for the coin that overlaps the halves' inner edges. */
-.side:first-child { padding: 8px 15px 8px 8px }
-.side:last-child { padding: 8px 8px 8px 15px }
-.side.lost .side-mark { color: #a1301f }
-.sides-row.revealed .vs { width: 24px; height: 24px; font-size: 9px; margin: 0 -7px }
-/* The Claim Jumper's stakes: the two outcomes, side by side. */
-.stakes { display: grid; grid-template-columns: 1fr 1fr; gap: 8px }
-.stake {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 2px;
-  padding: 6px 8px 7px;
-  font: 24px/1 'Rye', serif;
-  background: #1a0f0b;
-}
-.stake small {
-  font: 500 10px/1.2 'Oswald', sans-serif;
-  letter-spacing: 1.5px;
-  text-transform: uppercase;
-  color: #c9b48c;
-}
-.stake.bad { color: #ff8a73; box-shadow: inset 0 0 0 2px #a1301f }
-.stake.good { color: #9be3a0; box-shadow: inset 0 0 0 2px #2f7d3b }
-/* Keyboard hint inside a button (fine pointers only). */
-.kbd {
-  margin-left: 10px;
-  padding: 1px 5px;
-  font: 500 11px/1.3 'Oswald', sans-serif;
-  letter-spacing: 0.5px;
-  border: 1.5px solid currentColor;
-  opacity: 0.55;
-}
-@media (pointer: coarse) {
-  .kbd { display: none }
 }
 @keyframes enter {
   from { opacity: 0; transform: translateY(10px) }
@@ -264,32 +97,6 @@ input:focus-visible { outline-offset: 0 }
   50% { transform: translateY(-4px) rotate(2deg) }
 }
 .nugs-badge { animation: nugs-bob 2.4s ease-in-out infinite; transform-origin: 50% 100% }
-/* The assay stamp lands on each reveal. */
-@keyframes stamp-in {
-  from { opacity: 0; transform: rotate(-6deg) scale(1.6) }
-  to { opacity: 1; transform: rotate(-6deg) scale(1) }
-}
-.stamp { animation: stamp-in 260ms cubic-bezier(0.2, 0.8, 0.3, 1.2) 200ms both }
-/* The gold counter's coin, and the change in gold floating up beside it. */
-.coin {
-  flex: none;
-  width: 16px;
-  height: 16px;
-  border-radius: 50%;
-  background: radial-gradient(circle at 35% 30%, #fff3b0 0 18%, #ffd34d 30%, #e09a14 70%, #9a5a08 100%);
-  box-shadow: 0 0 0 2px #3a1a1e, 0 0 10px #ffd34d66;
-}
-@keyframes gold-pop {
-  0% { opacity: 0; transform: translateY(6px) scale(0.8) }
-  15% { opacity: 1; transform: translateY(0) scale(1.15) }
-  70% { opacity: 1; transform: translateY(-2px) scale(1) }
-  100% { opacity: 0; transform: translateY(-7px) }
-}
-.gold-pop {
-  pointer-events: none;
-  text-shadow: 0 1px 0 #1a0f0b, 0 0 8px #1a0f0b;
-  animation: gold-pop 1400ms ease-out 250ms both;
-}
 /* The glint on your coin in the score curve, once the gold has poured in. */
 @keyframes curve-glint {
   0%, 100% { opacity: 0; transform: scale(0.4) }
@@ -299,22 +106,13 @@ input:focus-visible { outline-offset: 0 }
 .curve-glint { transform-box: fill-box; transform-origin: center; animation: curve-glint 2.8s ease-out 200ms infinite both }
 @media (prefers-reduced-motion: reduce) {
   .curve-glint { animation: none; opacity: 0.85 }
-  .layout-col, .nugget, .nugs-badge, .stamp { animation: none }
-  .gold-pop { display: none }
+  .layout-col, .nugs-badge, .appear { animation: none !important }
+  .sand.rinse, .tint.out { display: none }
+  .ripple, .sparkles { display: none }
 }
-/* Sound: the speaker in the title's corner, and its panel (a portal over everything). */
+/* Sound: the speaker in the title's corner (one tap: on or off). */
 .sound-corner { position: absolute; z-index: 2; top: max(8px, env(safe-area-inset-top)); right: 10px }
 .sound-button::after { content: ''; position: absolute; inset: -7px }
-.sound-backdrop {
-  position: fixed;
-  inset: 0;
-  z-index: 20;
-  display: grid;
-  place-items: center;
-  background: #0a0605b8;
-  font-family: 'Oswald', 'Arial Narrow', sans-serif;
-}
-.fader { width: 100%; min-width: 0; height: 28px; margin: 0; accent-color: #c97a0e; color-scheme: light }
 @media (min-width: 1000px) and (min-height: 560px) {
   .sound-corner { position: fixed; top: 20px; right: 20px }
 }
@@ -336,4 +134,333 @@ input:focus-visible { outline-offset: 0 }
   /* The scene is 281u tall, with the pan's foot 84u from the bottom (drawScene.ts): what follows starts below it. */
   .layout-ui[data-screen='result'] .layout-top { min-height: calc(100dvh - 18px - 82 * min(100vw / 130, 100dvh / 281)) }
   .result-gap { flex: 0 0 8px }
+}
+/* ---------------------------------------------------------------------------
+   A round (Play.tsx): a wooden sign with the prompt, then the gold pan seen
+   from above: five rings of sand round the vein. A ring is under sand until an
+   answer reaches it; each new pan rolls in as a nugget, one ring every 300 ms
+   after a 420 ms drop (--d on each ring; sieveAt in src/audio/cues.ts).
+   --------------------------------------------------------------------------- */
+/* Wood. Planks with grain, knots, seams and nailed butt joints; iron brackets on the corners; and a
+   darker grain for the walnut panels (walnut() in src/ui/pixel.ts). */
+:root {
+  --wood: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='260' height='46'><rect width='260' height='23' fill='%237c4a27'/><rect x='172' width='88' height='23' fill='%23784625'/><rect y='23' width='260' height='23' fill='%23724322'/><rect y='23' width='72' height='23' fill='%236c3f20'/><g fill='none' stroke-linecap='round'><path d='M0 5 C40 3 70 8 110 5 S190 2 260 6' stroke='%235a3418' stroke-opacity='.55'/><path d='M0 11 C50 13 90 9 140 12 S220 14 260 11' stroke='%23955e34' stroke-opacity='.5'/><path d='M0 16 C30 15 80 18 130 16 S210 13 260 17' stroke='%235a3418' stroke-opacity='.45'/><path d='M118 9 c6 -4 16 -4 22 0 c-6 5 -16 5 -22 0z' stroke='%234a2a12' stroke-opacity='.7'/><path d='M112 9 c8 -7 26 -7 34 0 c-8 7 -26 7 -34 0z' stroke='%235a3418' stroke-opacity='.35'/><path d='M0 28 C50 26 100 31 150 28 S220 26 260 29' stroke='%235a3418' stroke-opacity='.5'/><path d='M0 34 C40 36 90 32 140 35 S210 37 260 34' stroke='%23946035' stroke-opacity='.45'/><path d='M0 40 C60 39 110 42 170 40 S230 38 260 41' stroke='%235a3418' stroke-opacity='.45'/><path d='M200 33 c5 -3 13 -3 18 0 c-5 4 -13 4 -18 0z' stroke='%234a2a12' stroke-opacity='.7'/></g><ellipse cx='129' cy='9' rx='4' ry='2' fill='%234a2a12' fill-opacity='.8'/><ellipse cx='209' cy='33' rx='3' ry='1.6' fill='%234a2a12' fill-opacity='.8'/><rect width='260' height='1' fill='%23a06a3c' fill-opacity='.7'/><rect y='23' width='260' height='1' fill='%23a06a3c' fill-opacity='.7'/><rect y='21' width='260' height='2' fill='%233a2414'/><rect y='44' width='260' height='2' fill='%233a2414'/><rect x='172' width='2' height='21' fill='%233a2414'/><rect x='72' y='23' width='2' height='21' fill='%233a2414'/><g fill='%23c9a46a' stroke='%233a2414' stroke-width='.8'><circle cx='167' cy='11' r='1.4'/><circle cx='178' cy='11' r='1.4'/><circle cx='67' cy='34' r='1.4'/><circle cx='78' cy='34' r='1.4'/></g></svg>");
+  --iron: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='22' height='22' viewBox='0 0 28 28'><path d='M1 1H27V9H9V27H1Z' fill='%234a4a52' stroke='%231a1a1e' stroke-width='2'/><path d='M3 3H25M3 3V25' stroke='%238a8a94' stroke-width='1.2'/><g fill='%23b8b8c0' stroke='%231a1a1e' stroke-width='.8'><circle cx='5' cy='5' r='1.9'/><circle cx='20' cy='5' r='1.6'/><circle cx='5' cy='20' r='1.6'/></g></svg>");
+  --iron-tr: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='22' height='22' viewBox='0 0 28 28'><g transform='matrix(-1 0 0 1 28 0)'><path d='M1 1H27V9H9V27H1Z' fill='%234a4a52' stroke='%231a1a1e' stroke-width='2'/><path d='M3 3H25M3 3V25' stroke='%238a8a94' stroke-width='1.2'/><g fill='%23b8b8c0' stroke='%231a1a1e' stroke-width='.8'><circle cx='5' cy='5' r='1.9'/><circle cx='20' cy='5' r='1.6'/><circle cx='5' cy='20' r='1.6'/></g></g></svg>");
+  --iron-bl: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='22' height='22' viewBox='0 0 28 28'><g transform='matrix(1 0 0 -1 0 28)'><path d='M1 1H27V9H9V27H1Z' fill='%234a4a52' stroke='%231a1a1e' stroke-width='2'/><path d='M3 3H25M3 3V25' stroke='%236a6a74' stroke-width='1.2'/><g fill='%23b8b8c0' stroke='%231a1a1e' stroke-width='.8'><circle cx='5' cy='5' r='1.9'/><circle cx='20' cy='5' r='1.6'/><circle cx='5' cy='20' r='1.6'/></g></g></svg>");
+  --iron-br: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='22' height='22' viewBox='0 0 28 28'><g transform='matrix(-1 0 0 -1 28 28)'><path d='M1 1H27V9H9V27H1Z' fill='%234a4a52' stroke='%231a1a1e' stroke-width='2'/><path d='M3 3H25M3 3V25' stroke='%236a6a74' stroke-width='1.2'/><g fill='%23b8b8c0' stroke='%231a1a1e' stroke-width='.8'><circle cx='5' cy='5' r='1.9'/><circle cx='20' cy='5' r='1.6'/><circle cx='5' cy='20' r='1.6'/></g></g></svg>");
+  --grain-dark: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='44'><g fill='none' stroke-linecap='round'><path d='M0 6 C50 4 90 9 140 6 S210 3 240 7' stroke='%23000' stroke-opacity='.22'/><path d='M0 15 C40 17 100 13 150 16 S220 18 240 15' stroke='%23fff' stroke-opacity='.035'/><path d='M0 26 C60 24 110 29 170 26 S220 24 240 27' stroke='%23000' stroke-opacity='.2'/><path d='M0 37 C30 39 90 35 140 38 S210 40 240 37' stroke='%23fff' stroke-opacity='.035'/><path d='M60 21 c6 -4 16 -4 22 0 c-6 5 -16 5 -22 0z' stroke='%23000' stroke-opacity='.25'/></g></svg>");
+}
+/* Planks: the sign and the dock are the same weathered wood, bracketed with iron. */
+.sign, .dock {
+  background:
+    var(--iron) left 3px top 3px no-repeat,
+    var(--iron-tr) right 3px top 3px no-repeat,
+    var(--iron-bl) left 3px bottom 3px no-repeat,
+    var(--iron-br) right 3px bottom 3px no-repeat,
+    linear-gradient(180deg, #ffffff0d, transparent 40%, #00000024),
+    var(--wood) 0 0 / 260px 46px,
+    #744424;
+  box-shadow: 0 -3px 0 #1a0f0b, 0 3px 0 #1a0f0b, -3px 0 0 #1a0f0b, 3px 0 0 #1a0f0b, inset 0 3px 0 #9a6236, inset 0 -3px 0 #4a2a16, inset 0 0 14px #2a14084d, 0 9px 0 -3px #1a0f0bcc;
+}
+.sign {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 16px;
+}
+.sign-prompt {
+  margin: 0;
+  font: 400 clamp(18px, 5.4vw, 24px)/1.1 'Rye', serif;
+  color: #fbe8c0;
+  text-shadow: 2px 2px 0 #2a1408, 0 0 1px #2a1408;
+  text-wrap: balance;
+}
+/* The day's rounds, as three brass-rimmed tokens burned into the sign. */
+.rounds { display: flex; gap: 5px; margin: 0; padding: 0; list-style: none }
+.rounds li {
+  width: 26px;
+  height: 26px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  font: 400 14px/1 'Rye', serif;
+  color: #c9a46a;
+  background: radial-gradient(circle at 40% 35%, #4a2c16, #2a1408 70%);
+  box-shadow: inset 0 0 0 2px #8a6a3a, inset 0 2px 3px #00000080, 0 0 0 2px #2a1408;
+}
+.rounds li.later { opacity: 0.5 }
+.rounds li.now { color: #ffd34d; box-shadow: inset 0 0 0 2px #ffd34d, inset 0 2px 3px #00000080, 0 0 0 2px #2a1408, 0 0 9px #ffd34d88 }
+.rounds li.struck { color: #3a1a1e; background: radial-gradient(circle at 35% 30%, #fff3b0 0 15%, #ffd34d 45%, #c97a0e 100%); box-shadow: inset 0 0 0 2px #8a5208, 0 0 0 2px #2a1408 }
+.rounds li.dry { color: #e8d3a8; background: radial-gradient(circle at 40% 35%, #8a8f94, #4e555b 75%); box-shadow: inset 0 0 0 2px #2a2e32, 0 0 0 2px #2a1408 }
+/* How to play, on the title: a small text toggle, and four short lines under it. No sign. */
+.how-menu { align-self: center; max-width: 340px; text-align: left }
+.how-menu summary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 4px 8px;
+  cursor: pointer;
+  list-style: none;
+  font: 500 12px/1 'Oswald', sans-serif;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #fbe8c0;
+  text-shadow: 1px 1px 0 #0a2a2f, 0 0 4px #0a2a2f;
+}
+.how-menu summary span { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: #ffd34d99 }
+.how-menu summary::-webkit-details-marker { display: none }
+.how-menu summary::after {
+  content: '';
+  border-left: 4px solid transparent;
+  border-right: 4px solid transparent;
+  border-top: 5px solid #ffd34d;
+  transition: transform 160ms;
+}
+.how-menu[open] summary::after { transform: rotate(180deg) }
+.how-menu summary:focus-visible { outline: 2px solid #ffd34d; outline-offset: 2px }
+.how { display: flex; flex-direction: column; gap: 3px; margin: 6px 0 2px; padding: 0 0 0 20px; list-style: decimal }
+.how li { font: 13px/1.35 'Special Elite', monospace; color: #fbe8c0; text-shadow: 1px 1px 0 #0a2a2f, 0 0 4px #0a2a2f }
+.how li::marker { color: #ffd34d; font-family: 'Rye', serif }
+/* The gold pan, from above (GoldPan in Play.tsx): an SVG, sized to fit the column and the window. */
+.goldpan {
+  position: relative;
+  container-type: inline-size;
+  width: min(100%, max(240px, calc(100dvh - 330px)));
+  margin: 2px auto 0;
+  aspect-ratio: 400 / 408;
+}
+.goldpan svg { display: block; width: 100%; height: 100%; overflow: visible }
+/* A ring's colour says where you stand: sand = hidden, red = the rule catching you, clean = passed. */
+.sand.flat { fill: none; stroke: url(#gp-sand) }
+/* Sand washing off a ring: it swirls round the pan as it thins away. */
+.sand.rinse { animation: sand-out 620ms ease-in both; animation-delay: var(--d); transform-origin: 200px 200px }
+@keyframes sand-out {
+  0% { opacity: 1; transform: none }
+  100% { opacity: 0; transform: rotate(38deg) scale(1.015) }
+}
+/* The pan sits in the river: ripples spread from it (as from Nugs' pan) and foam rides its waterline. */
+.ripple { fill: none; stroke: #9ff0e2; stroke-width: 1.6; stroke-dasharray: 9 6; transform-origin: 200px 205px; animation: ripple 6.6s linear infinite }
+@keyframes ripple {
+  0% { opacity: 0; transform: scale(1) }
+  12% { opacity: 0.75 }
+  55% { stroke: #5fd0c4 }
+  100% { opacity: 0; transform: scale(1.17); stroke: #5fd0c4 }
+}
+.foam { fill: none; stroke: #dffff6; stroke-opacity: 0.8; stroke-width: 1.6; stroke-dasharray: 8 5; animation: foam 5s linear infinite }
+@keyframes foam { to { stroke-dashoffset: -26 } }
+/* On the water in the pan: the low sun glittering, sparkles on the ripples, its edge sloshing against the wall. */
+.glitter line { stroke: #fff6cc; stroke-width: 2.2; stroke-linecap: round; opacity: 0.5; animation: glitter 2.4s ease-in-out infinite }
+@keyframes glitter {
+  0%, 100% { opacity: 0.15 }
+  50% { opacity: 1 }
+}
+.sparkles line { stroke: #ffffff; stroke-width: 1.3; stroke-linecap: round; opacity: 0; transform-box: fill-box; transform-origin: center; animation: sparkle 5.4s ease-in-out infinite }
+@keyframes sparkle {
+  0%, 30%, 100% { opacity: 0; transform: scaleX(0.2) }
+  15% { opacity: 0.75; transform: scaleX(1) }
+}
+.slosh { transform-origin: 200px 200px; animation: slosh 5.5s ease-in-out infinite alternate }
+@keyframes slosh {
+  from { transform: rotate(-5deg) translateY(1px) }
+  to { transform: rotate(5deg) translateY(-1px) }
+}
+.tint { fill: none; stroke: #d8432f; opacity: 0.62 }
+.tint.in { animation: tint-in 500ms ease-out var(--d) both }
+.tint.out { animation: tint-out 500ms ease-in var(--d) both }
+@keyframes tint-in { from { opacity: 0 } }
+@keyframes tint-out { to { opacity: 0 } }
+.ridge { fill: none; stroke: #3e454b; stroke-opacity: 0.85; stroke-width: 2.4 }
+.ridge-lit { fill: none; stroke: #f0f6fa; stroke-width: 1; opacity: 0.6 }
+.ring.cleared .ridge-lit { stroke: #ffd34d; opacity: 0.95 }
+.ring.blocking .ridge { stroke: #7a1c12 }
+.ring.blocking .ridge-lit { stroke: #ff8a70; opacity: 0.7 }
+/* Under sand the riffle is buried: the sand's own crest marks the ring. */
+.ring.silted .ridge, .ring.silted .ridge-lit { display: none }
+.flash { fill: none; opacity: 0 }
+.flash.pass { stroke: #ffd34d; animation: flash 640ms ease-out var(--d) both }
+.flash.caught { stroke: #e0533d; animation: flash 760ms ease-out var(--d) both }
+@keyframes flash {
+  0% { opacity: 0 }
+  30% { opacity: 0.8 }
+  100% { opacity: 0 }
+}
+.ring.caught { animation: knock 460ms ease-out var(--d) both; transform-origin: 200px 200px }
+/* The ✓ or ✗ on each ring that has shown its rule. */
+.badge circle { stroke: #1e1418; stroke-width: 2 }
+.badge path { fill: none; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round }
+.badge.cleared circle { fill: url(#gp-gold) }
+.badge.cleared path { stroke: #3a1a1e }
+.badge.blocking circle { fill: #c0392b }
+.badge.blocking path { stroke: #fbe8c0 }
+.badge.in { animation: badge-in 300ms cubic-bezier(0.2, 0.8, 0.3, 1.4) var(--d) both }
+@keyframes badge-in { from { opacity: 0; transform: scale(0.3) } }
+.badge { transform-box: fill-box; transform-origin: center }
+/* A rule, along the top of its ring: cream with a dark edge, readable over steel, water or red. */
+.rule {
+  font-family: 'Special Elite', monospace;
+  fill: #fff6e0;
+  stroke: #14110e;
+  stroke-width: 3.4px;
+  stroke-linejoin: round;
+  paint-order: stroke;
+}
+.ring.cleared .rule { fill: #ffe9a8 }
+.ring.late .rule { fill: #d8c8a8 }
+/* The answers a ring caught, along its bottom: grey river stones. */
+.stones {
+  font-family: 'Oswald', sans-serif;
+  font-weight: 500;
+  letter-spacing: 0.3px;
+  fill: #e4e0d6;
+  stroke: #14110e;
+  stroke-width: 3px;
+  stroke-linejoin: round;
+  paint-order: stroke;
+}
+.stones.new { animation: stone-in 420ms ease-out var(--d) both }
+@keyframes stone-in {
+  0% { opacity: 0; fill: #ffd34d }
+  40% { opacity: 1; fill: #ffd34d }
+  100% { fill: #e4e0d6 }
+}
+.vein .flecks circle { fill: #ffd34d }
+.vein .flecks { animation: twinkle 2.6s ease-in-out infinite }
+.vein.struck .vein-gold { animation: strike 800ms ease-out var(--d) both; transform-origin: 200px 200px; filter: drop-shadow(0 0 10px #ffd34daa) }
+.vein.struck .flecks { display: none }
+.vein.shown .vein-gold { opacity: 1; filter: saturate(0.85); animation: appear-soft 500ms ease-out 300ms both }
+.vein-label {
+  position: absolute;
+  left: 50%;
+  top: 49%;
+  width: 24%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  text-align: center;
+  pointer-events: none;
+  animation: appear-soft 400ms ease-out var(--d) both;
+}
+.vein-name { font: 400 clamp(10px, 3.7cqw, 15px)/1.05 'Rye', serif; color: #3a1a1e; overflow-wrap: anywhere; text-shadow: 0 0 3px #fff3b0, 0 0 2px #fff3b0 }
+.vein-plus { font: 400 clamp(12px, 4.2cqw, 17px)/1 'Rye', serif; color: #3a1a1e; text-shadow: 0 0 3px #fff3b0 }
+.vein-label.shown .vein-name { color: #fff3c4; text-shadow: 1px 1px 0 #3a1a1e }
+/* The latest pan: a nugget dropped onto the outer ring, rolling in ring by ring. */
+.nugget-drop { animation: nugget-drop 420ms cubic-bezier(0.3, 0.7, 0.4, 1.2) both }
+.nugget-roll { animation: nugget-roll var(--t) linear 420ms both }
+.nugget { transform-box: fill-box; transform-origin: center; fill: url(#gp-gold); stroke: #8a5208; stroke-width: 1.6; animation: nugget-out 260ms ease-in var(--d) both }
+@keyframes nugget-drop {
+  0% { opacity: 0; transform: scale(2.6) }
+  60% { opacity: 1; transform: scale(0.9) }
+  100% { transform: none }
+}
+@keyframes nugget-roll {
+  from { transform: translateX(0) rotate(0) }
+  to { transform: translateX(var(--to)) rotate(300deg) }
+}
+@keyframes nugget-out { to { opacity: 0; transform: scale(0.5) } }
+@keyframes twinkle {
+  0%, 100% { opacity: 0.45 }
+  45% { opacity: 1 }
+}
+@keyframes knock {
+  0% { transform: translateX(0) }
+  20% { transform: translateX(-4px) }
+  40% { transform: translateX(3px) }
+  60% { transform: translateX(-2px) }
+  80% { transform: translateX(1px) }
+  100% { transform: translateX(0) }
+}
+@keyframes strike {
+  0% { opacity: 0; transform: scale(0.6) }
+  40% { opacity: 1; transform: scale(1.08) }
+  100% { transform: none }
+}
+@keyframes appear-soft {
+  from { opacity: 0 }
+}
+@keyframes pop {
+  from { opacity: 0; transform: scale(0.4) }
+}
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap }
+.appear { animation: enter 260ms ease-out both }
+/* The dock: the pans left and the answer box, or the round's gold and the way on. */
+.dock { position: relative; z-index: 1; display: flex; flex-direction: column; gap: 9px; padding: 11px }
+.dock-next { display: flex; align-items: center; gap: 12px; transition: opacity 200ms }
+.round-gold { min-width: 76px; text-align: center; font: 400 26px/1 'Rye', serif; color: #ffd34d; text-shadow: 2px 2px 0 #2a1408 }
+/* The pans left: six little steel pans with water in them, drained once used. */
+.pips { display: flex; justify-content: center; gap: 7px; margin: 0; padding: 0; list-style: none }
+.pips li {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 46% 42%, #8ce6dc 0 18%, #46beb6 36%, #2e9c98 44%, #b4bcc1 47% 60%, #f0f4f6 66% 72%, #7e878d 80%);
+  box-shadow: 0 0 0 2px #1e1418, 0 3px 0 1px #1a0f0b99;
+  transition: opacity 300ms, filter 300ms;
+}
+.pips li.used { opacity: 0.35; filter: grayscale(1) brightness(0.8) }
+.pips li.next { box-shadow: 0 0 0 2px #1e1418, 0 0 9px 2px #ffd34dcc }
+/* The result: a block per round, its pans as rows of five cells. */
+.day-rounds { display: flex; flex-direction: column; gap: 8px; margin: 0; padding: 0; list-style: none }
+.day-round { display: grid; grid-template-columns: 26px minmax(0, 1fr) auto; align-items: start; gap: 4px 10px }
+.day-round-num { font: 400 15px/22px 'Rye', serif; color: #c9a46a; text-align: center }
+.day-round-prompt { font: 15px/1.2 'Special Elite', monospace; color: #fbe8c0 }
+.day-round-gold { font: 18px/22px 'Rye', serif; color: #ffd34d }
+.day-round-gold.dry { color: #c9b48c }
+.day-round .grid { grid-column: 2 / -1 }
+.grid { display: flex; flex-direction: column; gap: 3px; margin: 0; padding: 0; list-style: none }
+.grid li { display: flex; align-items: center; gap: 10px }
+.cells { display: flex; gap: 3px; flex: none }
+.cells i { width: 13px; height: 13px; box-shadow: inset 0 0 0 2px #1a0f0b55 }
+.cells .pass { background: #f2b325 }
+.cells .caught { background: #c0392b }
+.cells .mud { position: static; background: #4a2e16; box-shadow: inset 0 0 0 2px #2a1a0e }
+.grid-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-family: 'Special Elite', monospace; font-size: 13px; color: #e8d3a8 }
+.grid li.struck .grid-name { color: #ffd34d }
+.vein-list { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none }
+.vein-list li { padding: 3px 8px; font-family: 'Special Elite', monospace; font-size: 14px; color: #3a1a1e; background: #f3dfb4; box-shadow: inset 0 0 0 2px #c9a46a }
+.vein-list li.more { background: none; box-shadow: none; color: #c9b48c }
+/* The rounds struck, as three gold dots on the result card. */
+.struck-dots { display: inline-flex; gap: 5px; vertical-align: middle }
+.struck-dots i { width: 12px; height: 12px; border-radius: 50%; background: #4a2e16; box-shadow: inset 0 0 0 2px #2a1a0e }
+.struck-dots i.on { background: radial-gradient(circle at 35% 30%, #fff3b0 0 15%, #ffd34d 45%, #c97a0e 100%); box-shadow: 0 0 0 2px #2a1408 }
+/* Every accepted answer of a round, behind a dropdown. */
+.answers {
+  background: var(--grain-dark) 0 0 / 240px 44px, #2a1a14;
+  box-shadow: inset 0 0 0 3px #ffd34d, 0 0 0 3px #1a0f0b, 0 7px 0 -1px #1a0f0bcc;
+}
+.answers summary {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr) 14px;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  cursor: pointer;
+  list-style: none;
+}
+.answers summary::-webkit-details-marker { display: none }
+.answers summary::after {
+  content: '';
+  width: 0;
+  height: 0;
+  border-left: 6px solid transparent;
+  border-right: 6px solid transparent;
+  border-top: 8px solid #ffd34d;
+  transition: transform 160ms;
+}
+.answers[open] summary::after { transform: rotate(180deg) }
+.answers summary:focus-visible { outline: 3px solid #ffd34d; outline-offset: 2px }
+.answers-round { font: 400 16px/1 'Rye', serif; color: #c9a46a; text-align: center }
+.answers-title { display: flex; flex-direction: column; gap: 2px; min-width: 0 }
+.answers-prompt { font: 400 17px/1.15 'Rye', serif; color: #fbe8c0 }
+.answers-count { font: 500 12px/1.2 'Oswald', sans-serif; letter-spacing: 1px; text-transform: uppercase; color: #ffd34d }
+.answers .vein-list { max-height: 260px; overflow-y: auto; padding: 0 14px 14px; scrollbar-width: thin; scrollbar-color: #7a4c22 #1a0f0b }
+@media (prefers-reduced-motion: reduce) {
+  .ring, .goldpan *, .vein-label { animation: none !important }
+  .flash, .nugget-drop { display: none }
 }

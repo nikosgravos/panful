@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest'
-import { matchTyped, normalize, validatePuzzle } from '../engine'
-import { POOL_IDS, PUZZLES, loadPool, loadPuzzle, nextPanAt, panDate, playablePuzzles, todaysPuzzle } from './index'
+import { AREAS, ROUND_COUNT, matchTyped, normalize, validatePuzzle } from '../engine'
+import { DAYS, POOL_IDS, PUZZLES, loadPool, loadPuzzle, nextPanAt, panDate, playableDays, todaysDay } from './index'
 
 // Answer lists are large JSON files (the film list is 10 MB); the first one to load also pays for
 // transforming them, which takes longer than vitest's 5 s default on CI runners.
@@ -9,7 +9,7 @@ vi.setConfig({ testTimeout: 60_000 })
 describe.each(POOL_IDS)('pool %s', (poolId) => {
   it('has unique ids and unique names, most familiar first', async () => {
     const pool = await loadPool(poolId)
-    expect(pool.length).toBeGreaterThan(100)
+    expect(pool.length).toBeGreaterThanOrEqual(80)
     expect(new Set(pool.map((a) => a.id)).size).toBe(pool.length)
     const names = pool.map((a) => normalize(a.name))
     expect(new Set(names).size).toBe(names.length)
@@ -48,51 +48,91 @@ describe.each(POOL_IDS)('typing every answer in the %s list', (poolId) => {
   })
 })
 
-// Each puzzle's design, pinned: the Claim Jumper's trap, some gold answers, and the filter (1–5)
-// where key decoys fall, keyed by the puzzle's permanent id (so moving a puzzle to another day
-// doesn't break it). A pool rebuild that changes these fails here.
-const PINS: Record<string, { trap: string; gold: string[]; out: Record<number, string[]> }> = {
-  'video-games-easy': { trap: 'The Legend of Zelda: Ocarina of Time', gold: ['Super Mario 64', "The Legend of Zelda: Majora's Mask", 'The Legend of Zelda: A Link to the Past', 'Resident Evil – Code: Veronica'], out: { 1: ['Minecraft', 'Grand Theft Auto V'], 2: ['Wordle'], 3: ['Grand Theft Auto: Vice City'], 4: ['Resident Evil 4', 'Final Fantasy VII'], 5: ['The Legend of Zelda: Breath of the Wild', 'Super Mario Galaxy'] } },
-  'songs-solo-hits': { trap: 'Billie Jean', gold: ['Beat It', 'Thriller', 'My Way', 'Hallelujah'], out: { 1: ['Gangnam Style', 'Despacito'], 2: ['Bohemian Rhapsody', 'Hotel California'], 3: ['I Will Always Love You', 'All I Want for Christmas Is You'], 4: ['Take Me Home, Country Roads', 'Never Gonna Give You Up'], 5: ['Imagine', 'Space Oddity'] } },
-  'dogs-big-mainland-europe': { trap: 'West Highland White Terrier', gold: ['English Cocker Spaniel', 'Shetland Sheepdog', 'Welsh Corgi', 'Miniature Schnauzer'], out: { 1: ['German Shepherd', 'Labrador Retriever'], 2: ['Golden Retriever', 'Rottweiler'], 3: ['Dachshund', 'Chihuahua'], 4: ['Shih Tzu', 'Yorkshire Terrier'], 5: ['Samoyed', 'Chow Chow'] } },
+// Each round's design, pinned: some vein answers, and the sieve (1–5) that catches key decoys,
+// keyed by the round's permanent id (so moving it to another day doesn't break it). A pool rebuild
+// that changes these fails here.
+const PINS: Record<string, { gold: string[]; out: Record<number, string[]> }> = {
+  'fruit-tropical-stones': { gold: ['Mango', 'Coconut', 'Avocado'], out: { 1: ['Grape', 'Watermelon'], 2: ['Strawberry', 'Cherry'], 3: ['Orange', 'Lemon'], 4: ['Apple', 'Banana'], 5: ['Peach', 'Plum'] } },
+  'sport-water-solo': { gold: ['Swimming', 'Surfing', 'Diving'], out: { 1: ['Cricket'], 2: ['Football', 'Basketball'], 3: ['Tennis', 'Golf'], 4: ['Boxing', 'Judo'], 5: ['Athletics', 'Cycling'] } },
+  'instrument-orchestra-wood': { gold: ['Harp', 'Xylophone', 'Bassoon'], out: { 1: ['Piano'], 2: ['Guitar', 'Drums'], 3: ['Flute', 'Trumpet'], 4: ['Violin', 'Cello'], 5: ['Clarinet', 'Oboe'] } },
+  'country-big-g20': { gold: ['Australia', 'Brazil', 'Mexico'], out: { 3: ['Egypt'], 2: ['Japan', 'Germany'], 4: ['China', 'India'], 5: ['United States', 'Canada'] } },
+  'flower-orange-americas': { gold: ['Marigold', 'Zinnia', 'Nasturtium'], out: { 1: ['Sunflower', 'Daisy'], 2: ['Rose', 'Hibiscus'], 3: ['Lily'], 4: ['Tulip', 'Dahlia'], 5: ['Poppy', 'Gerbera'] } },
+  'drink-plain-fruit': { gold: ['Orange juice', 'Lemonade', 'Apple juice'], out: { 1: ['Milk', 'Hot chocolate'], 2: ['Coca-Cola', 'Pepsi'], 3: ['Smoothie', 'Iced tea'], 4: ['Lipton', 'Capri-Sun'], 5: ['Coffee', 'Tea'] } },
+  'animal-big-sea-hunters': { gold: ['Dolphin', 'Shark', 'Whale'], out: { 1: ['Dog', 'Cat'], 2: ['Horse', 'Cow'], 3: ['Lion', 'Elephant'], 4: ['Crab', 'Lobster'], 5: ['Octopus', 'Jellyfish'] } },
+  'boardgame-ancient-asia': { gold: ['Snakes and Ladders', 'Backgammon', 'Royal Game of Ur'], out: { 1: ['Monopoly', 'Uno'], 2: ['Jenga', 'Connect Four'], 3: ['Scrabble', 'Battleship'], 4: ['Checkers', 'Mancala'], 5: ['Chess', 'Go'] } },
+  'villain-singing-sorcerers': { gold: ['Bowser', 'Dr. Facilier', 'King Magnifico'], out: { 1: ['Syndrome', 'Lotso'], 2: ['Maleficent', 'Cruella de Vil'], 3: ['Scar', 'Captain Hook'], 4: ['Ursula', 'Fairy Godmother'], 5: ['Jafar', 'Kaa'] } },
+  'country-green-crowds': { gold: ['Nigeria', 'Iran', 'Ethiopia'], out: { 1: ['France', 'Germany'], 2: ['United States', 'Japan'], 3: ['Argentina', 'Egypt'], 4: ['India', 'South Africa'], 5: ['Morocco', 'Saudi Arabia'] } },
+  'sport-solo-judged': { gold: ['Gymnastics', 'Surfing', 'Skateboarding'], out: { 1: ['Baseball', 'American football'], 2: ['Football', 'Basketball'], 3: ['Tennis', 'Badminton'], 4: ['Golf', 'Archery'], 5: ['Swimming', 'Running'] } },
+  'kitchen-old-handheld': { gold: ['Cup', 'Mug', 'Glass'], out: { 1: ['Knife', 'Fork'], 2: ['Oven', 'Microwave'], 3: ['Fridge', 'Blender'], 4: ['Pan', 'Pot'], 5: ['Plate', 'Bowl'] } },
+  'carbrand-animal-luxury': { gold: ['Ferrari', 'Jaguar', 'Shelby'], out: { 1: ['Ford', 'BMW'], 2: ['Toyota', 'Honda'], 3: ['Tesla', 'Volkswagen'], 4: ['Mercedes-Benz', 'Land Rover'], 5: ['Lamborghini', 'Porsche'] } },
+  'instrument-modern-acoustic': { gold: ['Ukulele', 'Accordion', 'Steel drum'], out: { 1: ['Violin', 'Flute'], 2: ['Piano', 'Guitar'], 3: ['Drums', 'Drum machine'], 4: ['Saxophone', 'Harmonica'], 5: ['Bass guitar', 'Keyboard'] } },
+  'vegetable-green-americas': { gold: ['Green beans', 'Butter beans', 'Marrow'], out: { 1: ['Broccoli', 'Cabbage'], 2: ['Carrot', 'Lettuce'], 3: ['Potato', 'Sweet potato'], 4: ['Tomato', 'Corn'], 5: ['Pepper', 'Zucchini'] } },
+  'superhero-early-avengers': { gold: ['Hulk', 'Black Widow', 'Hawkeye'], out: { 1: ['Batman', 'Superman'], 2: ['Iron Man', 'Thor'], 3: ['Black Panther', 'Wolverine'], 4: ['Groot', 'Daredevil'], 5: ['Spider-Man', 'Captain America'] } },
+  'drink-brown-bottles': { gold: ['Coca-Cola', 'Pepsi', 'Iced tea'], out: { 1: ['Water', 'Orange juice'], 2: ['Coffee', 'Latte'], 3: ['Tea', 'Green tea'], 4: ['Chai', 'Bubble tea'], 5: ['Red Bull', 'Mountain Dew'] } },
+  'country-crown-kingdoms': { gold: ['Sweden', 'Norway', 'Denmark'], out: { 1: ['United States', 'France'], 2: ['Greece', 'Portugal'], 3: ['Canada', 'Australia'], 4: ['Italy', 'Argentina'], 5: ['Spain', 'Saudi Arabia'] } },
+  'vgchar-talking-heroes': { gold: ['Ryu', 'Solid Snake', 'Mega Man'], out: { 1: ['Pikachu', 'Lara Croft'], 2: ['Mario', 'Link'], 3: ['Sonic', 'Bowser'], 4: ['Princess Peach', 'Zelda'], 5: ['Ganondorf', 'Scorpion'] } },
+  'animal-wild-omnivore-birds': { gold: ['Duck', 'Flamingo', 'Peacock'], out: { 1: ['Dog', 'Cat'], 2: ['Lion', 'Elephant'], 3: ['Monkey', 'Dolphin'], 4: ['Penguin', 'Eagle'], 5: ['Chicken', 'Ostrich'] } },
+  'sport-snow-ice': { gold: ['Ice hockey', 'Skiing', 'Snowboarding'], out: { 1: ['Football', 'Baseball'], 2: ['Tennis', 'Golf'], 3: ['Basketball', 'Volleyball'], 4: ['Boxing', 'Wrestling'], 5: ['Swimming', 'Running'] } },
+  'country-mainland-crowds': { gold: ['Turkey', 'South Korea', 'Thailand'], out: { 1: ['United States', 'China'], 2: ['Greece', 'Portugal'], 3: ['France', 'Germany'], 4: ['United Kingdom', 'Kenya'], 5: ['Japan'] } },
+  'superhero-flying-humans': { gold: ['Doctor Strange', 'Green Lantern', 'Shazam'], out: { 1: ['Spider-Man', 'Batman'], 2: ['Storm', 'Star-Lord'], 3: ['Superman', 'Wonder Woman'], 4: ['Iron Man', 'Falcon'], 5: ['Captain Marvel', 'Scarlet Witch'] } },
+  'vegetable-onion-family': { gold: ['Onion', 'Garlic', 'Shallot'], out: { 1: ['Lettuce', 'Spinach'], 2: ['Potato', 'Tomato'], 3: ['Broccoli', 'Cucumber'], 4: ['Carrot', 'Beetroot'], 5: ['Radish', 'Ginger'] } },
+  'boardgame-american-teams': { gold: ['Pictionary', 'Dungeons & Dragons', 'Cranium'], out: { 1: ['Chess', 'Checkers'], 2: ['Battleship', 'Connect Four'], 3: ['Scrabble', 'Uno'], 4: ['Monopoly'], 5: ['Yahtzee', 'Boggle'] } },
+  'instrument-european-metal': { gold: ['Flute', 'Saxophone', 'Harmonica'], out: { 1: ['Piano', 'Drums'], 2: ['Guitar', 'Bass guitar'], 3: ['Tambourine', 'Cymbals'], 4: ['Violin', 'Clarinet'], 5: ['Trumpet', 'Trombone'] } },
+  'carbrand-f1-founders': { gold: ['Mercedes-Benz', 'Audi', 'Porsche'], out: { 1: ['Tesla', 'Rivian'], 2: ['BMW', 'Volkswagen'], 3: ['Toyota', 'Ford'], 4: ['Ferrari', 'Lamborghini'], 5: ['Rolls-Royce', 'Bentley'] } },
+  'villain-doomed-henchmen': { gold: ['Gaston', 'Lord Farquaad', 'Shan Yu'], out: { 1: ['Scar', 'Jafar'], 2: ['Cruella de Vil', 'Captain Hook'], 3: ['Ursula', 'Maleficent'], 4: ['Mother Gothel', 'Syndrome'], 5: ['Frollo', 'Clayton'] } },
+  'vgchar-armed-nintendo-heroes': { gold: ['Link', 'Samus', 'Fox McCloud'], out: { 1: ['Master Chief', 'Kratos'], 2: ['Lara Croft', 'Crash Bandicoot'], 3: ['Sonic', 'Pac-Man'], 4: ['Mario', 'Pikachu'], 5: ['Ganondorf', 'Diddy Kong'] } },
+  'kitchen-plastic-blades': { gold: ['Blender', 'Food processor', 'Hand blender'], out: { 1: ['Knife', 'Fork'], 2: ['Pan', 'Pot'], 3: ['Oven', 'Kettle'], 4: ['Fridge', 'Microwave'], 5: ['Coffee maker', 'Air fryer'] } },
 }
 
 describe.each(PUZZLES.filter((p) => PINS[p.id]).map((p) => [p.id, p] as const))('puzzle %s plays as designed', (id, puzzle) => {
   const pin = PINS[id]
-  it('has the intended trap, gold answers and decoys', async () => {
+  it('has the intended vein answers and decoys', async () => {
     const ctx = await loadPuzzle(puzzle)
     const id = (name: string) => ctx.pool.find((a) => a.name === name)?.id ?? `missing: ${name}`
-    expect(ctx.byId.get(ctx.claimTarget!)?.name).toBe(pin.trap)
-    for (const g of pin.gold) expect(ctx.finalists, g).toContain(id(g))
+    for (const g of pin.gold) expect(ctx.vein, g).toContain(id(g))
     for (const [k, names] of Object.entries(pin.out)) {
       for (const n of names) {
-        expect(ctx.survivors[Number(k) - 1], `${n} reaches filter ${k}`).toContain(id(n))
-        expect(ctx.survivors[Number(k)], `${n} falls at filter ${k}`).not.toContain(id(n))
+        expect(ctx.survivors[Number(k) - 1], `${n} reaches sieve ${k}`).toContain(id(n))
+        expect(ctx.survivors[Number(k)], `${n} is caught at sieve ${k}`).not.toContain(id(n))
       }
     }
   })
 })
 
-describe('puzzles', () => {
+describe('days', () => {
   it('are numbered by date from #1', () => {
-    expect(PUZZLES.map((p) => p.number)).toEqual(PUZZLES.map((_, i) => i + 1))
-    expect([...PUZZLES.map((p) => p.date)].sort()).toEqual(PUZZLES.map((p) => p.date))
+    expect(DAYS.map((d) => d.number)).toEqual(DAYS.map((_, i) => i + 1))
+    expect([...DAYS.map((d) => d.date)].sort()).toEqual(DAYS.map((d) => d.date))
+  })
+
+  it.each(DAYS.map((d) => [d.date, d] as const))('%s has five rounds from five different areas, never getting easier', (_, day) => {
+    expect(day.rounds.map((r) => r.round)).toEqual([1, 2, 3, 4, 5].slice(0, ROUND_COUNT))
+    for (const r of day.rounds) expect(Object.keys(AREAS)).toContain(r.area)
+    expect(new Set(day.rounds.map((r) => r.area)).size).toBe(ROUND_COUNT)
+    const level = (d?: string) => ['easy', 'medium', 'hard'].indexOf(d ?? 'medium')
+    for (let i = 1; i < ROUND_COUNT; i++) expect(level(day.rounds[i - 1].difficulty)).toBeLessThanOrEqual(level(day.rounds[i].difficulty))
+  })
+})
+
+describe('rounds', () => {
+  it.each(PUZZLES.map((p) => [p.id, p] as const))('%s has rules short enough to read in a glance', (_, p) => {
+    for (const f of p.filters) expect(f.rule.length, f.rule).toBeLessThanOrEqual(30)
   })
 
   it.each(PUZZLES.map((p) => [p.date, p] as const))('%s is valid', async (_, puzzle) => {
     const ctx = await loadPuzzle(puzzle)
     expect(validatePuzzle(puzzle, ctx.pool)).toEqual([])
-    expect(ctx.claimTarget).not.toBeNull()
+    expect(ctx.vein.length).toBeGreaterThanOrEqual(3)
   })
 
-  it("picks today's puzzle by New York's date, and never a future one", () => {
-    const first = PUZZLES[0]
-    const [y, m, d] = first.date!.split('-').map(Number)
+  it("picks today's day by New York's date, and never a future one", () => {
+    const first = DAYS[0]
+    const [y, m, d] = first.date.split('-').map(Number)
     const day = Date.UTC(y, m - 1, d, 17) // noon in New York
     expect(panDate(day)).toBe(first.date)
-    expect(todaysPuzzle(day).id).toBe(first.id)
-    expect(playablePuzzles(day).map((p) => p.id)).toEqual([first.id])
-    expect(playablePuzzles(day + 365 * 86400000).length).toBe(PUZZLES.length)
+    expect(todaysDay(day).id).toBe(first.id)
+    expect(playableDays(day).map((p) => p.id)).toEqual([first.id])
+    expect(playableDays(day + 365 * 86400000).length).toBe(DAYS.length)
   })
 })
 

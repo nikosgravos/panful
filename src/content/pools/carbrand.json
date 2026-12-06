@@ -1,0 +1,1698 @@
+{
+ "id": "carbrand",
+ "title": "Car brands",
+ "rules": "A brand of cars, past or present, by the name on the car. Truck-only, motorbike-only and coachbuilder brands don't count. country = where the brand started: germany, japan, usa, italy, uk, france, korea, china, sweden, other. luxury = known as a luxury or sports-car brand. electric = makes only electric cars. animal = its logo shows an animal. founded = the year the brand was founded. active = still sells new cars under that name. vw = owned by the Volkswagen Group today. namedPerson = named after a real person, usually a founder (Ford, Ferrari, Porsche, Honda, Toyota for the Toyoda family, Mercedes for a founder's daughter, Lincoln for Abraham Lincoln, Cadillac for the founder of Detroit, Tesla for Nikola Tesla). f1 = has raced its own team (a constructor) in Formula One, past or present; supplying engines only doesn't count.",
+ "source": "Hand-made list: scripts/pools/lists/carbrand.txt (npm run pool:list carbrand)",
+ "built": "2026-12-05",
+ "answers": [
+  {
+   "id": "toyota",
+   "name": "Toyota",
+   "pop": 100,
+   "tags": {
+    "country": "japan",
+    "luxury": false,
+    "electric": false,
+    "animal": false,
+    "founded": 1937,
+    "active": true,
+    "vw": false,
+    "namedPerson": true,
+    "f1": true
+   }
+  },
+  {
+   "id": "ford",
+   "name": "Ford",
+   "pop": 98,
+   "tags": {
+    "country": "usa",
+    "luxury": false,
+    "electric": false,
+    "animal": false,
+    "founded": 1903,
+    "active": true,
+    "vw": false,
+    "namedPerson": true,
+    "f1": false
+   }
+  },
+  {
+   "id": "bmw",
+   "name": "BMW",
+   "aliases": [
+    "bayerische motoren werke"
+   ],
+   "pop": 95,
+   "tags": {
+    "country": "germany",
+    "luxury": true,
+    "electric": false,
+    "animal": false,
+    "founded": 1916,
+    "active": true,
+    "vw": false,
+    "namedPerson": false,
+    "f1": true
+   }
+  },
+  {
+   "id": "mercedes-benz",
+   "name": "Mercedes-Benz",
+   "aliases": [
+    "mercedes",
+    "benz",
+    "merc"
+   ],
+   "pop": 95,
+   "tags": {
+    "country": "germany",
+    "luxury": true,
+    "electric": false,
+    "animal": false,
+    "founded": 1926,
+    "active": true,
+    "vw": false,
+    "namedPerson": true,
+    "f1": true
+   }
+  },
+  {
+   "id": "honda",
+   "name": "Honda",
+   "pop": 92,
+   "tags": {
+    "country": "japan",
+    "luxury": false,
+    "electric": false,
+    "animal": false,
+    "founded": 1948,
+    "active": true,
+    "vw": false,
+    "namedPerson": true,
+    "f1": true
+   }
+  },
+  {
+   "id": "tesla",
+   "name": "Tesla",
+   "pop": 92,
+   "tags": {
+    "country": "usa",
+    "luxury": false,
+    "electric": true,
+    "animal": false,
+    "founded": 2003,
+    "active": true,
+    "vw": false,
+    "namedPerson": true,
+    "f1": false
+   }
+  },
+  {
+   "id": "ferrari",
+   "name": "Ferrari",
+   "pop": 90,
+   "tags": {
+    "country": "italy",
+    "luxury": true,
+    "electric": false,
+    "animal": true,
+    "founded": 1939,
+    "active": true,
+    "vw": false,
+    "namedPerson": true,
+    "f1": true
+   }
+  },
+  {
+   "id": "volkswagen",
+   "name": "Volkswagen",
+   "aliases": [
+    "vw"
+   ],
+   "pop": 88,
+   "tags": {
+    "country": "germany",
+    "luxury": false,
+    "electric": false,
+    "animal": false,
+    "founded": 1937,
+    "active": true,
+    "vw": true,
+    "namedPerson": false,
+    "f1": false
+   }
+  },
+  {
+   "id": "audi",
+   "name": "Audi",
+   "pop": 85,
+   "tags": {
+    "country": "germany",
+    "luxury": true,
+    "electric": false,
+    "animal": false,
+    "founded": 1909,
+    "active": true,
+    "vw": true,
+    "namedPerson": true,
+    "f1": true
+   }
+  },
+  {
+   "id": "chevrolet",
+   "name": "Chevrolet",
+   "aliases": [
+    "chevy"
+   ],
+   "pop": 85,
+   "tags": {
+    "country": "usa",
+    "luxury": false,
+    "electric": false,
+    "animal": false,
+    "founded": 1911,
+    "active": true,
+    "vw": false,
+    "namedPerson": true,
+    "f1": false
+   }
+  },
+  {
+   "id": "lamborghini",
+   "name": "Lamborghini",
+   "aliases": [
+    "lambo"
+   ],
+   "pop": 82,
+   "tags": {
+    "country": "italy",
+    "luxury": true,
+    "electric": false,
+    "animal": true,
+    "founded": 1963,
+    "active": true,
+    "vw": true,
+    "namedPerson": true,
+    "f1": false
+   }
+  },
+  {
+   "id": "porsche",
+   "name": "Porsche",
+   "pop": 82,
+   "tags": {
+    "country": "germany",
+    "luxury": true,
+    "electric": false,
+    "animal": true,
+    "founded": 1931,
+    "active": true,
+    "vw": true,
+    "namedPerson": true,
+    "f1": true
+   }
+  },
+  {
+   "id": "nissan",
+   "name": "Nissan",
+   "aliases": [
+    "datsun"
+   ],
+   "pop": 80,
+   "tags": {
+    "country": "japan",
+    "luxury": false,
+    "electric": false,
+    "animal": false,
+    "founded": 1933,
+    "active": true,
+    "vw": false,
+    "namedPerson": false,
+    "f1": false
+   }
+  },
+  {
+   "id": "hyundai",
+   "name": "Hyundai",
+   "pop": 75,
+   "tags": {
+    "country": "korea",
+    "luxury": false,
+    "electric": false,
+    "animal": false,
+    "founded": 1967,
+    "active": true,
+    "vw": false,
+    "namedPerson": false,
+    "f1": false
+   }
+  },
+  {
+   "id": "jeep",
+   "name": "Jeep",
+   "pop": 72,
+   "tags": {
+    "country": "usa",
+    "luxury": false,
+    "electric": false,
+    "animal": false,
+    "founded": 1941,
+    "active": true,
+    "vw": false,
+    "namedPerson": false,
+    "f1": false
+   }
+  },
+  {
+   "id": "kia",
+   "name": "Kia",
+   "pop": 72,
+   "tags": {
+    "country": "korea",
+    "luxury": false,
+    "electric": false,
+    "animal": false,
+    "founded": 1944,
+    "active": true,
+    "vw": false,
+    "namedPerson": false,
+    "f1": false
+   }
+  },
+  {
+   "id": "mazda",
+   "name": "Mazda",
+   "pop": 70,
+   "tags": {
+    "country": "japan",
+    "luxury": false,
+    "electric": false,
+    "animal": false,
+    "founded": 1920,
+    "active": true,
+    "vw": false,
+    "namedPerson": true,
+    "f1": false
+   }
+  },
+  {
+   "id": "subaru",
+   "name": "Subaru",
+   "pop": 68,
+   "tags": {
+    "country": "japan",
+    "luxury": false,
+    "electric": false,
+    "animal": false,
+    "founded": 1953,
+    "active": true,
+    "vw": false,
+    "namedPerson": false,
+    "f1": false
+   }
+  },
+  {
+   "id": "lexus",
+   "name": "Lexus",
+   "pop": 65,
+   "tags": {
+    "country": "japan",
+    "luxury": true,
+    "electric": false,
+    "animal": false,
+    "founded": 1989,
+    "active": true,
+    "vw": false,
+    "namedPerson": false,
+    "f1": false
+   }
+  },
+  {
+   "id": "jaguar",
+   "name": "Jaguar",
+   "aliases": [
+    "jag"
+   ],
+   "pop": 65,
+   "tags": {
+    "country": "uk",
+    "luxury": true,
+    "electric": false,
+    "animal": true,
+    "founded": 1922,
+    "active": true,
+    "vw": false,
+    "namedPerson": false,
+    "f1": true
+   }
+  },
+  {
+   "id": "volvo",
+   "name": "Volvo",
+   "pop": 65,
+   "tags": {
+    "country": "sweden",
+    "luxury": false,
+    "electric": false,
+    "animal": false,
+    "founded": 1927,
+    "active": true,
+    "vw": false,
+    "namedPerson": false,
+    "f1": false
+   }
+  },
+  {
+   "id": "fiat",
+   "name": "Fiat",
+   "pop": 62,
+   "tags": {
+    "country": "italy",
+    "luxury": false,
+    "electric": false,
+    "animal": false,
+    "founded": 1899,
+    "active": true,
+    "vw": false,
+    "namedPerson": false,
+    "f1": false
+   }
+  },
+  {
+   "id": "peugeot",
+   "name": "Peugeot",
+   "pop": 62,
+   "tags": {
+    "country": "france",
+    "luxury": false,
+    "electric": false,
+    "animal": true,
+    "founded": 1810,
+    "active": true,
+    "vw": false,
+    "namedPerson": true,
+    "f1": false
+   }
+  },
+  {
+   "id": "dodge",
+   "name": "Dodge",
+   "pop": 62,
+   "tags": {
+    "country": "usa",
+    "luxury": false,
+    "electric": false,
+    "animal": false,
+    "founded": 1900,
+    "active": true,
+    "vw": false,
+    "namedPerson": true,
+    "f1": false
+   }
+  },
+  {
+   "id": "rolls-royce",
+   "name": "Rolls-Royce",
+   "aliases": [
+    "rolls royce",
+    "rolls"
+   ],
+   "pop": 62,
+   "tags": {
+    "country": "uk",
+    "luxury": true,
+    "electric": false,
+    "animal": false,
+    "founded": 1904,
+    "active": true,
+    "vw": false,
+    "namedPerson": true,
+    "f1": false
+   }
+  },
+  {
+   "id": "bugatti",
+   "name": "Bugatti",
+   "pop": 60,
+   "tags": {
+    "country": "france",
+    "luxury": true,
+    "electric": false,
+    "animal": false,
+    "founded": 1909,
+    "active": true,
+    "vw": false,
+    "namedPerson": true,
+    "f1": true
+   }
+  },
+  {
+   "id": "land-rover",
+   "name": "Land Rover",
+   "aliases": [
+    "range rover"
+   ],
+   "pop": 58,
+   "tags": {
+    "country": "uk",
+    "luxury": true,
+    "electric": false,
+    "animal": false,
+    "founded": 1948,
+    "active": true,
+    "vw": false,
+    "namedPerson": false,
+    "f1": false
+   }
+  },
+  {
+   "id": "cadillac",
+   "name": "Cadillac",
+   "aliases": [
+    "caddy"
+   ],
+   "pop": 58,
+   "tags": {
+    "country": "usa",
+    "luxury": true,
+    "electric": false,
+    "animal": false,
+    "founded": 1902,
+    "active": true,
+    "vw": false,
+    "namedPerson": true,
+    "f1": true
+   }
+  },
+  {
+   "id": "mclaren",
+   "name": "McLaren",
+   "pop": 58,
+   "tags": {
+    "country": "uk",
+    "luxury": true,
+    "electric": false,
+    "animal": false,
+    "founded": 1963,
+    "active": true,
+    "vw": false,
+    "namedPerson": true,
+    "f1": true
+   }
+  },
+  {
+   "id": "aston-martin",
+   "name": "Aston Martin",
+   "pop": 58,
+   "tags": {
+    "country": "uk",
+    "luxury": true,
+    "electric": false,
+    "animal": false,
+    "founded": 1913,
+    "active": true,
+    "vw": false,
+    "namedPerson": true,
+    "f1": true
+   }
+  },
+  {
+   "id": "bentley",
+   "name": "Bentley",
+   "pop": 55,
+   "tags": {
+    "country": "uk",
+    "luxury": true,
+    "electric": false,
+    "animal": false,
+    "founded": 1919,
+    "active": true,
+    "vw": true,
+    "namedPerson": true,
+    "f1": false
+   }
+  },
+  {
+   "id": "maserati",
+   "name": "Maserati",
+   "pop": 55,
+   "tags": {
+    "country": "italy",
+    "luxury": true,
+    "electric": false,
+    "animal": false,
+    "founded": 1914,
+    "active": true,
+    "vw": false,
+    "namedPerson": true,
+    "f1": true
+   }
+  },
+  {
+   "id": "renault",
+   "name": "Renault",
+   "pop": 55,
+   "tags": {
+    "country": "france",
+    "luxury": false,
+    "electric": false,
+    "animal": false,
+    "founded": 1899,
+    "active": true,
+    "vw": false,
+    "namedPerson": true,
+    "f1": true
+   }
+  },
+  {
+   "id": "mitsubishi",
+   "name": "Mitsubishi",
+   "pop": 52,
+   "tags": {
+    "country": "japan",
+    "luxury": false,
+    "electric": false,
+    "animal": false,
+    "founded": 1870,
+    "active": true,
+    "vw": false,
+    "namedPerson": false,
+    "f1": false
+   }
+  },
+  {
+   "id": "suzuki",
+   "name": "Suzuki",
+   "pop": 50,
+   "tags": {
+    "country": "japan",
+    "luxury": false,
+    "electric": false,
+    "animal": false,
+    "founded": 1909,
+    "active": true,
+    "vw": false,
+    "namedPerson": true,
+    "f1": false
+   }
+  },
+  {
+   "id": "mini",
+   "name": "Mini",
+   "aliases": [
+    "mini cooper"
+   ],
+   "pop": 50,
+   "tags": {
+    "country": "uk",
+    "luxury": false,
+    "electric": false,
+    "animal": false,
+    "founded": 1959,
+    "active": true,
+    "vw": false,
+    "namedPerson": false,
+    "f1": false
+   }
+  },
+  {
+   "id": "buick",
+   "name": "Buick",
+   "pop": 45,
+   "tags": {
+    "country": "usa",
+    "luxury": false,
+    "electric": false,
+    "animal": false,
+    "founded": 1903,
+    "active": true,
+    "vw": false,
+    "namedPerson": true,
+    "f1": false
+   }
+  },
+  {
+   "id": "chrysler",
+   "name": "Chrysler",
+   "pop": 45,
+   "tags": {
+    "country": "usa",
+    "luxury": false,
+    "electric": false,
+    "animal": false,
+    "founded": 1925,
+    "active": true,
+    "vw": false,
+    "namedPerson": true,
+    "f1": false
+   }
+  },
+  {
+   "id": "alfa-romeo",
+   "name": "Alfa Romeo",
+   "aliases": [
+    "alfa"
+   ],
+   "pop": 45,
+   "tags": {
+    "country": "italy",
+    "luxury": true,
+    "electric": false,
+    "animal": true,
+    "founded": 1910,
+    "active": true,
+    "vw": false,
+    "namedPerson": true,
+    "f1": true
+   }
+  },
+  {
+   "id": "citroen",
+   "name": "Citroën",
+   "aliases": [
+    "citroen"
+   ],
+   "pop": 45,
+   "tags": {
+    "country": "france",
+    "luxury": false,
+    "electric": false,
+    "animal": false,
+    "founded": 1919,
+    "active": true,
+    "vw": false,
+    "namedPerson": true,
+    "f1": false
+   }
+  },
+  {
+   "id": "gmc",
+   "name": "GMC",
+   "pop": 42,
+   "tags": {
+    "country": "usa",
+    "luxury": false,
+    "electric": false,
+    "animal": false,
+    "founded": 1911,
+    "active": true,
+    "vw": false,
+    "namedPerson": false,
+    "f1": false
+   }
+  },
+  {
+   "id": "skoda",
+   "name": "Skoda",
+   "aliases": [
+    "škoda"
+   ],
+   "pop": 42,
+   "tags": {
+    "country": "other",
+    "luxury": false,
+    "electric": false,
+    "animal": false,
+    "founded": 1895,
+    "active": true,
+    "vw": true,
+    "namedPerson": true,
+    "f1": false
+   }
+  },
+  {
+   "id": "opel",
+   "name": "Opel",
+   "pop": 42,
+   "tags": {
+    "country": "germany",
+    "luxury": false,
+    "electric": false,
+    "animal": false,
+    "founded": 1862,
+    "active": true,
+    "vw": false,
+    "namedPerson": true,
+    "f1": false
+   }
+  },
+  {
+   "id": "lincoln",
+   "name": "Lincoln",
+   "pop": 42,
+   "tags": {
+    "country": "usa",
+    "luxury": true,
+    "electric": false,
+    "animal": false,
+    "founded": 1917,
+    "active": true,
+    "vw": false,
+    "namedPerson": true,
+    "f1": false
+   }
+  },
+  {
+   "id": "acura",
+   "name": "Acura",
+   "pop": 38,
+   "tags": {
+    "country": "japan",
+    "luxury": true,
+    "electric": false,
+    "animal": false,
+    "founded": 1986,
+    "active": true,
+    "vw": false,
+    "namedPerson": false,
+    "f1": false
+   }
+  },
+  {
+   "id": "pontiac",
+   "name": "Pontiac",
+   "pop": 38,
+   "tags": {
+    "country": "usa",
+    "luxury": false,
+    "electric": false,
+    "animal": false,
+    "founded": 1926,
+    "active": false,
+    "vw": false,
+    "namedPerson": true,
+    "f1": false
+   }
+  },
+  {
+   "id": "seat",
+   "name": "Seat",
+   "pop": 35,
+   "tags": {
+    "country": "other",
+    "luxury": false,
+    "electric": false,
+    "animal": false,
+    "founded": 1950,
+    "active": true,
+    "vw": true,
+    "namedPerson": false,
+    "f1": false
+   }
+  },
+  {
+   "id": "infiniti",
+   "name": "Infiniti",
+   "pop": 35,
+   "tags": {
+    "country": "japan",
+    "luxury": true,
+    "electric": false,
+    "animal": false,
+    "founded": 1989,
+    "active": true,
+    "vw": false,
+    "namedPerson": false,
+    "f1": false
+   }
+  },
+  {
+   "id": "hummer",
+   "name": "Hummer",
+   "pop": 35,
+   "tags": {
+    "country": "usa",
+    "luxury": false,
+    "electric": false,
+    "animal": false,
+    "founded": 1992,
+    "vw": false,
+    "namedPerson": false,
+    "f1": false
+   }
+  },
+  {
+   "id": "lotus",
+   "name": "Lotus",
+   "pop": 35,
+   "tags": {
+    "country": "uk",
+    "luxury": true,
+    "electric": false,
+    "animal": false,
+    "founded": 1948,
+    "active": true,
+    "vw": false,
+    "namedPerson": false,
+    "f1": true
+   }
+  },
+  {
+   "id": "byd",
+   "name": "BYD",
+   "aliases": [
+    "build your dreams"
+   ],
+   "pop": 35,
+   "tags": {
+    "country": "china",
+    "luxury": false,
+    "electric": false,
+    "animal": false,
+    "founded": 1995,
+    "active": true,
+    "vw": false,
+    "namedPerson": false,
+    "f1": false
+   }
+  },
+  {
+   "id": "pagani",
+   "name": "Pagani",
+   "pop": 30,
+   "tags": {
+    "country": "italy",
+    "luxury": true,
+    "electric": false,
+    "animal": false,
+    "founded": 1992,
+    "active": true,
+    "vw": false,
+    "namedPerson": true,
+    "f1": false
+   }
+  },
+  {
+   "id": "koenigsegg",
+   "name": "Koenigsegg",
+   "pop": 30,
+   "tags": {
+    "country": "sweden",
+    "luxury": true,
+    "electric": false,
+    "animal": false,
+    "founded": 1994,
+    "active": true,
+    "vw": false,
+    "namedPerson": true,
+    "f1": false
+   }
+  },
+  {
+   "id": "rivian",
+   "name": "Rivian",
+   "pop": 30,
+   "tags": {
+    "country": "usa",
+    "luxury": false,
+    "electric": true,
+    "animal": false,
+    "founded": 2009,
+    "active": true,
+    "vw": false,
+    "namedPerson": false,
+    "f1": false
+   }
+  },
+  {
+   "id": "saab",
+   "name": "Saab",
+   "pop": 30,
+   "tags": {
+    "country": "sweden",
+    "luxury": false,
+    "electric": false,
+    "founded": 1945,
+    "active": false,
+    "vw": false,
+    "namedPerson": false,
+    "f1": false
+   }
+  },
+  {
+   "id": "dacia",
+   "name": "Dacia",
+   "pop": 30,
+   "tags": {
+    "country": "other",
+    "luxury": false,
+    "electric": false,
+    "animal": false,
+    "founded": 1966,
+    "active": true,
+    "vw": false,
+    "namedPerson": false,
+    "f1": false
+   }
+  },
+  {
+   "id": "ram",
+   "name": "Ram",
+   "aliases": [
+    "ram trucks"
+   ],
+   "pop": 30,
+   "tags": {
+    "country": "usa",
+    "luxury": false,
+    "electric": false,
+    "animal": true,
+    "founded": 2010,
+    "active": true,
+    "vw": false,
+    "namedPerson": false,
+    "f1": false
+   }
+  },
+  {
+   "id": "delorean",
+   "name": "DeLorean",
+   "pop": 30,
+   "tags": {
+    "country": "usa",
+    "luxury": false,
+    "electric": false,
+    "animal": false,
+    "founded": 1975,
+    "active": false,
+    "vw": false,
+    "namedPerson": true,
+    "f1": false
+   }
+  },
+  {
+   "id": "polestar",
+   "name": "Polestar",
+   "pop": 25,
+   "tags": {
+    "country": "sweden",
+    "luxury": false,
+    "electric": true,
+    "animal": false,
+    "founded": 2017,
+    "active": true,
+    "vw": false,
+    "namedPerson": false,
+    "f1": false
+   }
+  },
+  {
+   "id": "smart",
+   "name": "Smart",
+   "pop": 25,
+   "tags": {
+    "country": "germany",
+    "luxury": false,
+    "electric": true,
+    "animal": false,
+    "founded": 1994,
+    "active": true,
+    "vw": false,
+    "namedPerson": false,
+    "f1": false
+   }
+  },
+  {
+   "id": "genesis",
+   "name": "Genesis",
+   "pop": 25,
+   "tags": {
+    "country": "korea",
+    "luxury": true,
+    "electric": false,
+    "animal": false,
+    "founded": 2015,
+    "active": true,
+    "vw": false,
+    "namedPerson": false,
+    "f1": false
+   }
+  },
+  {
+   "id": "lancia",
+   "name": "Lancia",
+   "pop": 25,
+   "tags": {
+    "country": "italy",
+    "luxury": false,
+    "electric": false,
+    "animal": false,
+    "founded": 1906,
+    "active": true,
+    "vw": false,
+    "namedPerson": true,
+    "f1": true
+   }
+  },
+  {
+   "id": "plymouth",
+   "name": "Plymouth",
+   "pop": 25,
+   "tags": {
+    "country": "usa",
+    "luxury": false,
+    "electric": false,
+    "animal": false,
+    "founded": 1928,
+    "active": false,
+    "vw": false,
+    "namedPerson": false,
+    "f1": false
+   }
+  },
+  {
+   "id": "oldsmobile",
+   "name": "Oldsmobile",
+   "aliases": [
+    "olds"
+   ],
+   "pop": 25,
+   "tags": {
+    "country": "usa",
+    "luxury": false,
+    "electric": false,
+    "animal": false,
+    "founded": 1897,
+    "active": false,
+    "vw": false,
+    "namedPerson": true,
+    "f1": false
+   }
+  },
+  {
+   "id": "lada",
+   "name": "Lada",
+   "pop": 25,
+   "tags": {
+    "country": "other",
+    "luxury": false,
+    "electric": false,
+    "animal": false,
+    "founded": 1966,
+    "active": true,
+    "vw": false,
+    "namedPerson": false,
+    "f1": false
+   }
+  },
+  {
+   "id": "tata",
+   "name": "Tata",
+   "aliases": [
+    "tata motors"
+   ],
+   "pop": 25,
+   "tags": {
+    "country": "other",
+    "luxury": false,
+    "electric": false,
+    "animal": false,
+    "founded": 1945,
+    "active": true,
+    "vw": false,
+    "namedPerson": true,
+    "f1": false
+   }
+  },
+  {
+   "id": "mg",
+   "name": "MG",
+   "aliases": [
+    "morris garages"
+   ],
+   "pop": 25,
+   "tags": {
+    "country": "uk",
+    "luxury": false,
+    "electric": false,
+    "animal": false,
+    "founded": 1924,
+    "active": true,
+    "vw": false,
+    "namedPerson": false,
+    "f1": false
+   }
+  },
+  {
+   "id": "isuzu",
+   "name": "Isuzu",
+   "pop": 25,
+   "tags": {
+    "country": "japan",
+    "luxury": false,
+    "electric": false,
+    "animal": false,
+    "founded": 1916,
+    "active": true,
+    "vw": false,
+    "namedPerson": false,
+    "f1": false
+   }
+  },
+  {
+   "id": "maybach",
+   "name": "Maybach",
+   "pop": 25,
+   "tags": {
+    "country": "germany",
+    "luxury": true,
+    "electric": false,
+    "animal": false,
+    "founded": 1909,
+    "active": true,
+    "vw": false,
+    "namedPerson": true,
+    "f1": false
+   }
+  },
+  {
+   "id": "lucid",
+   "name": "Lucid",
+   "aliases": [
+    "lucid motors"
+   ],
+   "pop": 22,
+   "tags": {
+    "country": "usa",
+    "luxury": true,
+    "electric": true,
+    "animal": false,
+    "founded": 2007,
+    "active": true,
+    "vw": false,
+    "namedPerson": false,
+    "f1": false
+   }
+  },
+  {
+   "id": "mercury",
+   "name": "Mercury",
+   "pop": 22,
+   "tags": {
+    "country": "usa",
+    "luxury": false,
+    "electric": false,
+    "animal": false,
+    "founded": 1938,
+    "active": false,
+    "vw": false,
+    "namedPerson": false,
+    "f1": false
+   }
+  },
+  {
+   "id": "saturn",
+   "name": "Saturn",
+   "pop": 22,
+   "tags": {
+    "country": "usa",
+    "luxury": false,
+    "electric": false,
+    "animal": false,
+    "founded": 1985,
+    "active": false,
+    "vw": false,
+    "namedPerson": false,
+    "f1": false
+   }
+  },
+  {
+   "id": "holden",
+   "name": "Holden",
+   "pop": 22,
+   "tags": {
+    "country": "other",
+    "luxury": false,
+    "electric": false,
+    "animal": true,
+    "founded": 1856,
+    "active": false,
+    "vw": false,
+    "namedPerson": true,
+    "f1": false
+   }
+  },
+  {
+   "id": "daewoo",
+   "name": "Daewoo",
+   "pop": 20,
+   "tags": {
+    "country": "korea",
+    "luxury": false,
+    "electric": false,
+    "animal": false,
+    "founded": 1967,
+    "active": false,
+    "vw": false,
+    "namedPerson": false,
+    "f1": false
+   }
+  },
+  {
+   "id": "daihatsu",
+   "name": "Daihatsu",
+   "pop": 20,
+   "tags": {
+    "country": "japan",
+    "luxury": false,
+    "electric": false,
+    "animal": false,
+    "founded": 1907,
+    "active": true,
+    "vw": false,
+    "namedPerson": false,
+    "f1": false
+   }
+  },
+  {
+   "id": "shelby",
+   "name": "Shelby",
+   "pop": 18,
+   "tags": {
+    "country": "usa",
+    "luxury": true,
+    "electric": false,
+    "animal": true,
+    "founded": 1962,
+    "active": true,
+    "vw": false,
+    "namedPerson": true,
+    "f1": false
+   }
+  },
+  {
+   "id": "mahindra",
+   "name": "Mahindra",
+   "pop": 18,
+   "tags": {
+    "country": "other",
+    "luxury": false,
+    "electric": false,
+    "animal": false,
+    "founded": 1945,
+    "active": true,
+    "vw": false,
+    "namedPerson": true,
+    "f1": false
+   }
+  },
+  {
+   "id": "geely",
+   "name": "Geely",
+   "pop": 18,
+   "tags": {
+    "country": "china",
+    "luxury": false,
+    "electric": false,
+    "animal": false,
+    "founded": 1986,
+    "active": true,
+    "vw": false,
+    "namedPerson": false,
+    "f1": false
+   }
+  },
+  {
+   "id": "nio",
+   "name": "NIO",
+   "aliases": [
+    "nio"
+   ],
+   "pop": 18,
+   "tags": {
+    "country": "china",
+    "luxury": false,
+    "electric": true,
+    "animal": false,
+    "founded": 2014,
+    "active": true,
+    "vw": false,
+    "namedPerson": false,
+    "f1": false
+   }
+  },
+  {
+   "id": "rover",
+   "name": "Rover",
+   "pop": 18,
+   "tags": {
+    "country": "uk",
+    "luxury": false,
+    "electric": false,
+    "animal": false,
+    "founded": 1878,
+    "active": false,
+    "vw": false,
+    "namedPerson": false,
+    "f1": false
+   }
+  },
+  {
+   "id": "vauxhall",
+   "name": "Vauxhall",
+   "pop": 18,
+   "tags": {
+    "country": "uk",
+    "luxury": false,
+    "electric": false,
+    "animal": false,
+    "founded": 1857,
+    "active": true,
+    "vw": false,
+    "namedPerson": false,
+    "f1": false
+   }
+  },
+  {
+   "id": "abarth",
+   "name": "Abarth",
+   "pop": 18,
+   "tags": {
+    "country": "italy",
+    "luxury": false,
+    "electric": false,
+    "animal": true,
+    "founded": 1949,
+    "active": true,
+    "vw": false,
+    "namedPerson": true,
+    "f1": false
+   }
+  },
+  {
+   "id": "trabant",
+   "name": "Trabant",
+   "pop": 15,
+   "tags": {
+    "country": "germany",
+    "luxury": false,
+    "electric": false,
+    "animal": false,
+    "founded": 1957,
+    "active": false,
+    "vw": false,
+    "namedPerson": false,
+    "f1": false
+   }
+  },
+  {
+   "id": "morris",
+   "name": "Morris",
+   "pop": 15,
+   "tags": {
+    "country": "uk",
+    "luxury": false,
+    "electric": false,
+    "animal": false,
+    "founded": 1912,
+    "active": false,
+    "vw": false,
+    "namedPerson": true,
+    "f1": false
+   }
+  },
+  {
+   "id": "austin",
+   "name": "Austin",
+   "pop": 15,
+   "tags": {
+    "country": "uk",
+    "luxury": false,
+    "electric": false,
+    "animal": false,
+    "founded": 1905,
+    "active": false,
+    "vw": false,
+    "namedPerson": true,
+    "f1": false
+   }
+  },
+  {
+   "id": "triumph",
+   "name": "Triumph",
+   "pop": 15,
+   "tags": {
+    "country": "uk",
+    "luxury": false,
+    "electric": false,
+    "animal": false,
+    "founded": 1885,
+    "active": false,
+    "vw": false,
+    "namedPerson": false,
+    "f1": false
+   }
+  },
+  {
+   "id": "cupra",
+   "name": "Cupra",
+   "pop": 15,
+   "tags": {
+    "country": "other",
+    "luxury": false,
+    "electric": false,
+    "animal": false,
+    "founded": 2018,
+    "active": true,
+    "vw": true,
+    "namedPerson": false,
+    "f1": false
+   }
+  },
+  {
+   "id": "alpine",
+   "name": "Alpine",
+   "pop": 15,
+   "tags": {
+    "country": "france",
+    "luxury": true,
+    "electric": false,
+    "animal": false,
+    "founded": 1955,
+    "active": true,
+    "vw": false,
+    "namedPerson": false,
+    "f1": true
+   }
+  },
+  {
+   "id": "scion",
+   "name": "Scion",
+   "pop": 12,
+   "tags": {
+    "country": "japan",
+    "luxury": false,
+    "electric": false,
+    "animal": false,
+    "founded": 2003,
+    "active": false,
+    "vw": false,
+    "namedPerson": false,
+    "f1": false
+   }
+  },
+  {
+   "id": "studebaker",
+   "name": "Studebaker",
+   "pop": 12,
+   "tags": {
+    "country": "usa",
+    "luxury": false,
+    "electric": false,
+    "animal": false,
+    "founded": 1852,
+    "active": false,
+    "vw": false,
+    "namedPerson": true,
+    "f1": false
+   }
+  },
+  {
+   "id": "proton",
+   "name": "Proton",
+   "pop": 12,
+   "tags": {
+    "country": "other",
+    "luxury": false,
+    "electric": false,
+    "animal": true,
+    "founded": 1983,
+    "active": true,
+    "vw": false,
+    "namedPerson": false,
+    "f1": false
+   }
+  },
+  {
+   "id": "ssangyong",
+   "name": "SsangYong",
+   "aliases": [
+    "kgm"
+   ],
+   "pop": 12,
+   "tags": {
+    "country": "korea",
+    "luxury": false,
+    "electric": false,
+    "animal": false,
+    "founded": 1954,
+    "active": false,
+    "vw": false,
+    "namedPerson": false,
+    "f1": false
+   }
+  },
+  {
+   "id": "rimac",
+   "name": "Rimac",
+   "pop": 12,
+   "tags": {
+    "country": "other",
+    "luxury": true,
+    "electric": true,
+    "animal": false,
+    "founded": 2009,
+    "active": true,
+    "vw": false,
+    "namedPerson": true,
+    "f1": false
+   }
+  },
+  {
+   "id": "hennessey",
+   "name": "Hennessey",
+   "pop": 10,
+   "tags": {
+    "country": "usa",
+    "luxury": true,
+    "electric": false,
+    "animal": false,
+    "founded": 1991,
+    "active": true,
+    "vw": false,
+    "namedPerson": true,
+    "f1": false
+   }
+  },
+  {
+   "id": "xpeng",
+   "name": "Xpeng",
+   "pop": 10,
+   "tags": {
+    "country": "china",
+    "luxury": false,
+    "electric": true,
+    "animal": false,
+    "founded": 2014,
+    "active": true,
+    "vw": false,
+    "namedPerson": true,
+    "f1": false
+   }
+  },
+  {
+   "id": "amc",
+   "name": "AMC",
+   "aliases": [
+    "american motors"
+   ],
+   "pop": 10,
+   "tags": {
+    "country": "usa",
+    "luxury": false,
+    "electric": false,
+    "animal": false,
+    "founded": 1954,
+    "active": false,
+    "vw": false,
+    "namedPerson": false,
+    "f1": false
+   }
+  },
+  {
+   "id": "packard",
+   "name": "Packard",
+   "pop": 10,
+   "tags": {
+    "country": "usa",
+    "luxury": true,
+    "electric": false,
+    "animal": false,
+    "founded": 1899,
+    "active": false,
+    "vw": false,
+    "namedPerson": true,
+    "f1": false
+   }
+  },
+  {
+   "id": "fisker",
+   "name": "Fisker",
+   "pop": 10,
+   "tags": {
+    "country": "usa",
+    "luxury": false,
+    "electric": true,
+    "animal": false,
+    "founded": 2016,
+    "active": false,
+    "vw": false,
+    "namedPerson": true,
+    "f1": false
+   }
+  },
+  {
+   "id": "ds",
+   "name": "DS",
+   "aliases": [
+    "ds automobiles"
+   ],
+   "pop": 10,
+   "tags": {
+    "country": "france",
+    "luxury": true,
+    "electric": false,
+    "animal": false,
+    "founded": 2009,
+    "active": true,
+    "vw": false,
+    "namedPerson": false,
+    "f1": false
+   }
+  },
+  {
+   "id": "hillman",
+   "name": "Hillman",
+   "pop": 8,
+   "tags": {
+    "country": "uk",
+    "luxury": false,
+    "electric": false,
+    "animal": false,
+    "founded": 1907,
+    "active": false,
+    "vw": false,
+    "namedPerson": true,
+    "f1": false
+   }
+  },
+  {
+   "id": "spyker",
+   "name": "Spyker",
+   "pop": 8,
+   "tags": {
+    "country": "other",
+    "luxury": true,
+    "electric": false,
+    "animal": false,
+    "founded": 1880,
+    "active": false,
+    "vw": false,
+    "namedPerson": false,
+    "f1": true
+   }
+  }
+ ]
+}

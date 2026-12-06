@@ -1,0 +1,50 @@
+{
+  "id": "sport-snow-ice",
+  "area": "sport",
+  "prompt": "Name a sport",
+  "poolId": "sport",
+  "difficulty": "easy",
+  "vein": "Winter sports on snow and ice",
+  "filters": [
+    {
+      "rule": "Six or fewer a side",
+      "test": {
+        "tag": "players",
+        "op": "<",
+        "value": 7
+      }
+    },
+    {
+      "rule": "Not invented in Britain",
+      "test": {
+        "tag": "from",
+        "op": "!=",
+        "value": "uk"
+      }
+    },
+    {
+      "rule": "No ball",
+      "test": {
+        "tag": "ball",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Not a fighting sport",
+      "test": {
+        "tag": "combat",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "On snow or ice",
+      "test": {
+        "tag": "winter",
+        "op": "==",
+        "value": true
+      }
+    }
+  ]
+}

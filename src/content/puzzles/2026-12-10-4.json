@@ -1,0 +1,50 @@
+{
+  "id": "vegetable-onion-family",
+  "area": "food",
+  "prompt": "Name a vegetable",
+  "poolId": "vegetable",
+  "difficulty": "medium",
+  "vein": "The sharp onion family underground",
+  "filters": [
+    {
+      "rule": "Not eaten for its leaves",
+      "test": {
+        "tag": "part",
+        "op": "!=",
+        "value": "leaf"
+      }
+    },
+    {
+      "rule": "Not from the Americas",
+      "test": {
+        "tag": "americas",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Grows underground",
+      "test": {
+        "tag": "underground",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "Sharp or hot to eat",
+      "test": {
+        "tag": "spicy",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "In the onion family",
+      "test": {
+        "tag": "onion",
+        "op": "==",
+        "value": true
+      }
+    }
+  ]
+}

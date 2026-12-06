@@ -1,7 +1,7 @@
 import type { DragEvent } from 'react'
 
-/** What's being dragged: a scheduled puzzle (by date) or a draft (by file). */
-export type Drag = { type: 'puzzle'; date: string } | { type: 'draft'; file: string }
+/** What's being dragged: a scheduled round (by key) or a draft (by file). */
+export type Drag = { type: 'puzzle'; key: string } | { type: 'draft'; file: string }
 
 const MIME = 'application/x-panful'
 

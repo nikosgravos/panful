@@ -4,7 +4,7 @@ export type TagScalar = string | number | boolean
 export type TagValue = TagScalar | readonly string[]
 export type Tags = Readonly<Record<string, TagValue>>
 
-/** One entry in an answer pool. `tags` drive every filter. */
+/** One entry in an answer pool. `tags` drive every sieve. */
 export interface Answer {
   id: string
   name: string
@@ -28,50 +28,46 @@ export interface TagTest {
 }
 
 /**
- * The two halves a filter splits the answers into, both shown before it's revealed (in an order
- * that doesn't give away which one stays in). The player doesn't know which half stays in the pan.
+ * One sieve in the sluice: a hidden rule, covered in mud until an answer reaches it. Then it shows
+ * its rule, and the answer either passes through or is caught.
  */
-export interface FilterSides {
-  /** The half that stays in, e.g. "Ran 3 seasons or fewer". */
-  pass: string
-  /** The other half, e.g. "Ran more than 3 seasons". */
-  fail: string
-}
-
 export interface Filter {
-  /** Free-text name for the filter, e.g. "Seasons". Shown before the shake with its two sides. */
-  label: string
-  /** Shown on the assay slip once revealed, e.g. "…has four legs". */
-  text: string
-  /** The cutoff, shown before the shake as a choice between two halves. */
-  sides: FilterSides
+  /** What the sieve lets through, in a few plain words: "Female", "Released before 2000". */
+  rule: string
   test: TagTest
-  /** One line explaining a miss. `{answer}` is the answer's name; `{tag}` is that tag's value. */
-  receipt: string
   /**
-   * `'fails'`: an answer without this tag rightly doesn't fit (e.g. living painters have no death
-   * year, so they can't have "died before 1900"). The audit then doesn't flag missing data here.
+   * `'fails'`: an answer without this tag rightly doesn't fit (living painters have no death year,
+   * so they didn't "die before 1900"). The audit then doesn't flag the missing data.
    */
   ifMissing?: 'fails'
-  /** The receipt for an answer that has no value for this filter's tag, e.g. "{answer} is still alive." */
-  missingReceipt?: string
 }
 
-/**
- * How hard a puzzle is meant to be. It sets the audit's targets (how many players strike gold, how
- * gently the filters cut) and is shown to players. See DIFFICULTY in audit.ts.
- */
-export type Difficulty = 'easy' | 'medium' | 'hard' | 'expert'
+/** Another name for a filter, as the game shows it. */
+export type Sieve = Filter
 
 /**
- * A daily puzzle: five filters, then the Claim Jumper, which is not a filter but its own final
- * phase. He takes the most-picked answer that fits all five filters.
+ * How hard a puzzle is meant to be. It sets the audit's targets (how big the vein is, how many
+ * famous answers reach it). See DIFFICULTY in audit.ts.
+ */
+export type Difficulty = 'easy' | 'medium' | 'hard'
+
+/** The area a round belongs to. A day's five rounds come from five different areas. */
+export type Area = 'food' | 'home' | 'nature' | 'world' | 'sport' | 'music' | 'screen' | 'games' | 'culture'
+
+/**
+ * One round of a day: a prompt and five sieves, broad first and sharp last. The answers that pass
+ * all five are the gold vein.
  */
 export interface Puzzle {
   id: string
+  /** The day's number (the earliest day is #1). */
   number: number
+  /** Which of the day's rounds it is (1–5). */
+  round?: number
+  area?: Area
   prompt: string
   poolId: string
+  /** The five sieves, top to bottom. */
   filters: readonly Filter[]
   /** The day it's played (YYYY-MM-DD, New York's date: pans change at midnight New York time). */
   date?: string
@@ -84,52 +80,35 @@ export interface Puzzle {
   popPower?: number
   /** The intended difficulty (default 'medium'). */
   difficulty?: Difficulty
-  /**
-   * The vein: a short name for what the gold answers have in common ("Solo hits sung only by
-   * women"), revealed after the pan. It's the "aha" that makes the ending feel designed.
-   */
+  /** A short name for what the vein's answers have in common ("Spiders with two-word names"). */
   vein?: string
 }
 
-/**
- * - `commit`: nothing in the pan yet.
- * - `panning`: between shakes; keep the answer or switch it (free) before the next filter.
- * - `salvage`: the last filter missed; name an answer on the side that stayed in (that fits every
- *   filter so far) for half pay, or leave with the gold so far.
- * - `claim`: all five passed; challenge the Claim Jumper (keep or switch the claim) or walk away.
- * - `done`: see `GameState.end`.
- */
-export type GameStatus = 'commit' | 'panning' | 'salvage' | 'claim' | 'done'
+/** One answer washed down the sluice. `passed`: how many sieves it got through (5 = the vein). */
+export interface Pan {
+  answerId: string
+  passed: number
+}
 
-/**
- * How a finished pan ended: `busted` (a miss not rescued, or the player left), `held` or `jumped`
- * (the Claim Jumper missed or took the claim), or `walked` (walked away instead of challenging him).
- */
-export type GameEnd = 'busted' | 'held' | 'jumped' | 'walked'
-
-/** Every event carries the gold it earned (or lost), so totals and breakdowns come from the log. */
-export type GameEvent =
-  /** `pace`: the share of pay the answer earned on the pay clock (1 = full, or PACE.late when slow). */
-  | { type: 'reveal'; filterIndex: number; answerId: string; survived: boolean; pace: number; gold: number }
-  /** A free switch before a filter. */
-  | { type: 'repan'; from: string; to: string; afterReveal: number; gold: number }
-  /** A rescue after a miss. `to` is `null` when the player chose to leave instead. */
-  | { type: 'salvage'; filterIndex: number; from: string; to: string | null; ok: boolean; pace: number; gold: number }
-  | { type: 'claim'; from: string; answerId: string; target: string | null; jumped: boolean; gold: number }
-  /** Walked away from the Claim Jumper with the gold so far. */
-  | { type: 'walk'; answerId: string; target: string | null; gold: number }
+/** How a finished round ended: `struck` the vein, or `dry` (six pans and no vein). */
+export type GameEnd = 'struck' | 'dry'
 
 export interface GameState {
   puzzleId: string
-  status: GameStatus
+  status: 'panning' | 'done'
   /** Set once `status` is `done`. */
   end: GameEnd | null
-  /** The answer currently in the pan. `null` until committed. */
-  answerId: string | null
-  /** How many filters have been revealed (0–5). */
-  revealed: number
-  /** Gold so far: the sum of every event's `gold`. */
+  /** Every answer so far, in order. */
+  pans: readonly Pan[]
+  /** Set once the round is done. */
   gold: number
-  repans: number
-  log: readonly GameEvent[]
+}
+
+/** A day: five rounds from five different areas, easiest first, played in order. */
+export interface Day {
+  /** Its date (YYYY-MM-DD): saved results are kept under it. */
+  id: string
+  number: number
+  date: string
+  rounds: readonly Puzzle[]
 }

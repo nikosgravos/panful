@@ -1,0 +1,1853 @@
+{
+ "id": "boardgame",
+ "title": "Board and tabletop games",
+ "rules": "A board, card, tile, dice or party game played around a table, by its everyday name. Sports, video games and plain card-deck games (poker, rummy, solitaire) don't count. dice = you roll dice to play. cards = uses cards (its own or a standard deck). board = played on a board. words = a word or spelling game. teams = usually played in teams. twoPlayer = made for exactly two players. ancient = invented more than 500 years ago. capture = you win or score by capturing the other side's pieces. money = uses play money. from = where it was invented: usa, europe, asia, africa, other.",
+ "source": "Hand-made list: scripts/pools/lists/boardgame.txt (npm run pool:list boardgame)",
+ "built": "2026-12-05",
+ "answers": [
+  {
+   "id": "monopoly",
+   "name": "Monopoly",
+   "pop": 100,
+   "tags": {
+    "dice": true,
+    "cards": true,
+    "board": true,
+    "words": false,
+    "teams": false,
+    "twoPlayer": false,
+    "ancient": false,
+    "capture": false,
+    "money": true,
+    "from": "usa"
+   }
+  },
+  {
+   "id": "chess",
+   "name": "Chess",
+   "pop": 98,
+   "tags": {
+    "dice": false,
+    "cards": false,
+    "board": true,
+    "words": false,
+    "teams": false,
+    "twoPlayer": true,
+    "ancient": true,
+    "capture": true,
+    "money": false,
+    "from": "asia"
+   }
+  },
+  {
+   "id": "scrabble",
+   "name": "Scrabble",
+   "pop": 85,
+   "tags": {
+    "dice": false,
+    "cards": false,
+    "board": true,
+    "words": true,
+    "teams": false,
+    "twoPlayer": false,
+    "ancient": false,
+    "capture": false,
+    "money": false,
+    "from": "usa"
+   }
+  },
+  {
+   "id": "uno",
+   "name": "Uno",
+   "pop": 85,
+   "tags": {
+    "dice": false,
+    "cards": true,
+    "board": false,
+    "words": false,
+    "teams": false,
+    "twoPlayer": false,
+    "ancient": false,
+    "capture": false,
+    "money": false,
+    "from": "usa"
+   }
+  },
+  {
+   "id": "checkers",
+   "name": "Checkers",
+   "aliases": [
+    "draughts"
+   ],
+   "pop": 80,
+   "tags": {
+    "dice": false,
+    "cards": false,
+    "board": true,
+    "words": false,
+    "teams": false,
+    "twoPlayer": true,
+    "ancient": true,
+    "capture": true,
+    "money": false,
+    "from": "europe"
+   }
+  },
+  {
+   "id": "clue",
+   "name": "Clue",
+   "aliases": [
+    "cluedo"
+   ],
+   "pop": 75,
+   "tags": {
+    "dice": true,
+    "cards": true,
+    "board": true,
+    "words": false,
+    "teams": false,
+    "twoPlayer": false,
+    "ancient": false,
+    "capture": false,
+    "money": false,
+    "from": "europe"
+   }
+  },
+  {
+   "id": "jenga",
+   "name": "Jenga",
+   "pop": 72,
+   "tags": {
+    "dice": false,
+    "cards": false,
+    "board": false,
+    "words": false,
+    "teams": false,
+    "twoPlayer": false,
+    "ancient": false,
+    "capture": false,
+    "money": false,
+    "from": "europe"
+   }
+  },
+  {
+   "id": "battleship",
+   "name": "Battleship",
+   "aliases": [
+    "battleships"
+   ],
+   "pop": 65,
+   "tags": {
+    "dice": false,
+    "cards": false,
+    "board": true,
+    "words": false,
+    "teams": false,
+    "twoPlayer": true,
+    "ancient": false,
+    "capture": false,
+    "money": false,
+    "from": "usa"
+   }
+  },
+  {
+   "id": "risk",
+   "name": "Risk",
+   "pop": 65,
+   "tags": {
+    "dice": true,
+    "cards": true,
+    "board": true,
+    "words": false,
+    "teams": false,
+    "twoPlayer": false,
+    "ancient": false,
+    "capture": true,
+    "money": false,
+    "from": "europe"
+   }
+  },
+  {
+   "id": "connect-four",
+   "name": "Connect Four",
+   "aliases": [
+    "connect 4"
+   ],
+   "pop": 62,
+   "tags": {
+    "dice": false,
+    "cards": false,
+    "board": false,
+    "words": false,
+    "teams": false,
+    "twoPlayer": true,
+    "ancient": false,
+    "capture": false,
+    "money": false,
+    "from": "usa"
+   }
+  },
+  {
+   "id": "the-game-of-life",
+   "name": "The Game of Life",
+   "aliases": [
+    "game of life",
+    "life"
+   ],
+   "pop": 62,
+   "tags": {
+    "dice": false,
+    "cards": true,
+    "board": true,
+    "words": false,
+    "teams": false,
+    "twoPlayer": false,
+    "ancient": false,
+    "capture": false,
+    "money": true,
+    "from": "usa"
+   }
+  },
+  {
+   "id": "snakes-and-ladders",
+   "name": "Snakes and Ladders",
+   "aliases": [
+    "chutes and ladders"
+   ],
+   "pop": 62,
+   "tags": {
+    "dice": true,
+    "cards": false,
+    "board": true,
+    "words": false,
+    "teams": false,
+    "twoPlayer": false,
+    "ancient": true,
+    "capture": false,
+    "money": false,
+    "from": "asia"
+   }
+  },
+  {
+   "id": "trivial-pursuit",
+   "name": "Trivial Pursuit",
+   "pop": 60,
+   "tags": {
+    "dice": true,
+    "cards": true,
+    "board": true,
+    "words": false,
+    "teams": true,
+    "twoPlayer": false,
+    "ancient": false,
+    "capture": false,
+    "money": false,
+    "from": "other"
+   }
+  },
+  {
+   "id": "pictionary",
+   "name": "Pictionary",
+   "pop": 58,
+   "tags": {
+    "dice": true,
+    "cards": true,
+    "board": true,
+    "words": false,
+    "teams": true,
+    "twoPlayer": false,
+    "ancient": false,
+    "capture": false,
+    "money": false,
+    "from": "usa"
+   }
+  },
+  {
+   "id": "backgammon",
+   "name": "Backgammon",
+   "pop": 58,
+   "tags": {
+    "dice": true,
+    "cards": false,
+    "board": true,
+    "words": false,
+    "teams": false,
+    "twoPlayer": true,
+    "ancient": true,
+    "capture": false,
+    "money": false,
+    "from": "asia"
+   }
+  },
+  {
+   "id": "catan",
+   "name": "Catan",
+   "aliases": [
+    "settlers of catan",
+    "the settlers of catan"
+   ],
+   "pop": 58,
+   "tags": {
+    "dice": true,
+    "cards": true,
+    "board": true,
+    "words": false,
+    "teams": false,
+    "twoPlayer": false,
+    "ancient": false,
+    "capture": false,
+    "money": false,
+    "from": "europe"
+   }
+  },
+  {
+   "id": "sorry",
+   "name": "Sorry!",
+   "aliases": [
+    "sorry"
+   ],
+   "pop": 55,
+   "tags": {
+    "dice": false,
+    "cards": true,
+    "board": true,
+    "words": false,
+    "teams": false,
+    "twoPlayer": false,
+    "ancient": false,
+    "capture": false,
+    "money": false,
+    "from": "europe"
+   }
+  },
+  {
+   "id": "operation",
+   "name": "Operation",
+   "pop": 52,
+   "tags": {
+    "dice": false,
+    "cards": true,
+    "board": true,
+    "words": false,
+    "teams": false,
+    "twoPlayer": false,
+    "ancient": false,
+    "capture": false,
+    "money": true,
+    "from": "usa"
+   }
+  },
+  {
+   "id": "guess-who",
+   "name": "Guess Who?",
+   "aliases": [
+    "guess who"
+   ],
+   "pop": 52,
+   "tags": {
+    "dice": false,
+    "cards": false,
+    "board": false,
+    "words": false,
+    "teams": false,
+    "twoPlayer": true,
+    "ancient": false,
+    "capture": false,
+    "money": false,
+    "from": "europe"
+   }
+  },
+  {
+   "id": "ludo",
+   "name": "Ludo",
+   "aliases": [
+    "parcheesi",
+    "pachisi"
+   ],
+   "pop": 50,
+   "tags": {
+    "dice": true,
+    "cards": false,
+    "board": true,
+    "words": false,
+    "teams": false,
+    "twoPlayer": false,
+    "ancient": false,
+    "capture": false,
+    "money": false,
+    "from": "europe"
+   }
+  },
+  {
+   "id": "candy-land",
+   "name": "Candy Land",
+   "aliases": [
+    "candyland"
+   ],
+   "pop": 50,
+   "tags": {
+    "dice": false,
+    "cards": true,
+    "board": true,
+    "words": false,
+    "teams": false,
+    "twoPlayer": false,
+    "ancient": false,
+    "capture": false,
+    "money": false,
+    "from": "usa"
+   }
+  },
+  {
+   "id": "yahtzee",
+   "name": "Yahtzee",
+   "pop": 50,
+   "tags": {
+    "dice": true,
+    "cards": false,
+    "board": false,
+    "words": false,
+    "teams": false,
+    "twoPlayer": false,
+    "ancient": false,
+    "capture": false,
+    "money": false,
+    "from": "usa"
+   }
+  },
+  {
+   "id": "mahjong",
+   "name": "Mahjong",
+   "aliases": [
+    "mah-jongg",
+    "mahjongg"
+   ],
+   "pop": 50,
+   "tags": {
+    "dice": true,
+    "cards": false,
+    "board": false,
+    "words": false,
+    "teams": false,
+    "twoPlayer": false,
+    "ancient": false,
+    "capture": false,
+    "money": false,
+    "from": "asia"
+   }
+  },
+  {
+   "id": "dominoes",
+   "name": "Dominoes",
+   "aliases": [
+    "domino"
+   ],
+   "pop": 48,
+   "tags": {
+    "dice": false,
+    "cards": false,
+    "board": false,
+    "words": false,
+    "teams": false,
+    "twoPlayer": false,
+    "ancient": true,
+    "capture": false,
+    "money": false,
+    "from": "asia"
+   }
+  },
+  {
+   "id": "go",
+   "name": "Go",
+   "aliases": [
+    "weiqi",
+    "baduk"
+   ],
+   "pop": 48,
+   "tags": {
+    "dice": false,
+    "cards": false,
+    "board": true,
+    "words": false,
+    "teams": false,
+    "twoPlayer": true,
+    "ancient": true,
+    "capture": true,
+    "money": false,
+    "from": "asia"
+   }
+  },
+  {
+   "id": "taboo",
+   "name": "Taboo",
+   "pop": 45,
+   "tags": {
+    "dice": false,
+    "cards": true,
+    "board": false,
+    "words": true,
+    "teams": true,
+    "twoPlayer": false,
+    "ancient": false,
+    "capture": false,
+    "money": false,
+    "from": "usa"
+   }
+  },
+  {
+   "id": "boggle",
+   "name": "Boggle",
+   "pop": 42,
+   "tags": {
+    "dice": true,
+    "cards": false,
+    "board": false,
+    "words": true,
+    "teams": false,
+    "twoPlayer": false,
+    "ancient": false,
+    "capture": false,
+    "money": false,
+    "from": "usa"
+   }
+  },
+  {
+   "id": "exploding-kittens",
+   "name": "Exploding Kittens",
+   "pop": 40,
+   "tags": {
+    "dice": false,
+    "cards": true,
+    "board": false,
+    "words": false,
+    "teams": false,
+    "twoPlayer": false,
+    "ancient": false,
+    "capture": false,
+    "money": false,
+    "from": "usa"
+   }
+  },
+  {
+   "id": "codenames",
+   "name": "Codenames",
+   "pop": 40,
+   "tags": {
+    "dice": false,
+    "cards": true,
+    "board": false,
+    "words": true,
+    "teams": true,
+    "twoPlayer": false,
+    "ancient": false,
+    "capture": false,
+    "money": false,
+    "from": "europe"
+   }
+  },
+  {
+   "id": "tic-tac-toe",
+   "name": "Tic-tac-toe",
+   "aliases": [
+    "noughts and crosses",
+    "tic tac toe"
+   ],
+   "pop": 40,
+   "tags": {
+    "dice": false,
+    "cards": false,
+    "board": false,
+    "words": false,
+    "teams": false,
+    "twoPlayer": true,
+    "ancient": true,
+    "capture": false,
+    "money": false,
+    "from": "other"
+   }
+  },
+  {
+   "id": "stratego",
+   "name": "Stratego",
+   "pop": 38,
+   "tags": {
+    "dice": false,
+    "cards": false,
+    "board": true,
+    "words": false,
+    "teams": false,
+    "twoPlayer": true,
+    "ancient": false,
+    "capture": true,
+    "money": false,
+    "from": "europe"
+   }
+  },
+  {
+   "id": "mouse-trap",
+   "name": "Mouse Trap",
+   "aliases": [
+    "mousetrap"
+   ],
+   "pop": 38,
+   "tags": {
+    "dice": true,
+    "cards": false,
+    "board": true,
+    "words": false,
+    "teams": false,
+    "twoPlayer": false,
+    "ancient": false,
+    "capture": false,
+    "money": false,
+    "from": "usa"
+   }
+  },
+  {
+   "id": "hungry-hungry-hippos",
+   "name": "Hungry Hungry Hippos",
+   "aliases": [
+    "hungry hippos"
+   ],
+   "pop": 38,
+   "tags": {
+    "dice": false,
+    "cards": false,
+    "board": false,
+    "words": false,
+    "teams": false,
+    "twoPlayer": false,
+    "ancient": false,
+    "capture": false,
+    "money": false,
+    "from": "usa"
+   }
+  },
+  {
+   "id": "ticket-to-ride",
+   "name": "Ticket to Ride",
+   "pop": 38,
+   "tags": {
+    "dice": false,
+    "cards": true,
+    "board": true,
+    "words": false,
+    "teams": false,
+    "twoPlayer": false,
+    "ancient": false,
+    "capture": false,
+    "money": false,
+    "from": "usa"
+   }
+  },
+  {
+   "id": "twister",
+   "name": "Twister",
+   "pop": 36,
+   "tags": {
+    "dice": false,
+    "cards": false,
+    "board": false,
+    "words": false,
+    "teams": false,
+    "twoPlayer": false,
+    "ancient": false,
+    "capture": false,
+    "money": false,
+    "from": "usa"
+   }
+  },
+  {
+   "id": "cards-against-humanity",
+   "name": "Cards Against Humanity",
+   "pop": 36,
+   "tags": {
+    "dice": false,
+    "cards": true,
+    "board": false,
+    "words": false,
+    "teams": false,
+    "twoPlayer": false,
+    "ancient": false,
+    "capture": false,
+    "money": false,
+    "from": "usa"
+   }
+  },
+  {
+   "id": "mancala",
+   "name": "Mancala",
+   "aliases": [
+    "oware",
+    "bao"
+   ],
+   "pop": 35,
+   "tags": {
+    "dice": false,
+    "cards": false,
+    "board": true,
+    "words": false,
+    "teams": false,
+    "twoPlayer": true,
+    "ancient": true,
+    "capture": true,
+    "money": false,
+    "from": "africa"
+   }
+  },
+  {
+   "id": "othello",
+   "name": "Othello",
+   "aliases": [
+    "reversi"
+   ],
+   "pop": 35,
+   "tags": {
+    "dice": false,
+    "cards": false,
+    "board": true,
+    "words": false,
+    "teams": false,
+    "twoPlayer": true,
+    "ancient": false,
+    "capture": false,
+    "money": false,
+    "from": "asia"
+   }
+  },
+  {
+   "id": "dungeons-dragons",
+   "name": "Dungeons & Dragons",
+   "aliases": [
+    "d&d",
+    "dnd",
+    "dungeons and dragons"
+   ],
+   "pop": 35,
+   "tags": {
+    "dice": true,
+    "cards": false,
+    "board": false,
+    "words": false,
+    "teams": true,
+    "twoPlayer": false,
+    "ancient": false,
+    "capture": false,
+    "money": false,
+    "from": "usa"
+   }
+  },
+  {
+   "id": "apples-to-apples",
+   "name": "Apples to Apples",
+   "pop": 32,
+   "tags": {
+    "dice": false,
+    "cards": true,
+    "board": false,
+    "words": false,
+    "teams": false,
+    "twoPlayer": false,
+    "ancient": false,
+    "capture": false,
+    "money": false,
+    "from": "usa"
+   }
+  },
+  {
+   "id": "pandemic",
+   "name": "Pandemic",
+   "pop": 32,
+   "tags": {
+    "dice": false,
+    "cards": true,
+    "board": true,
+    "words": false,
+    "teams": true,
+    "twoPlayer": false,
+    "ancient": false,
+    "capture": false,
+    "money": false,
+    "from": "usa"
+   }
+  },
+  {
+   "id": "carcassonne",
+   "name": "Carcassonne",
+   "pop": 30,
+   "tags": {
+    "dice": false,
+    "cards": false,
+    "board": false,
+    "words": false,
+    "teams": false,
+    "twoPlayer": false,
+    "ancient": false,
+    "capture": false,
+    "money": false,
+    "from": "europe"
+   }
+  },
+  {
+   "id": "rummikub",
+   "name": "Rummikub",
+   "pop": 30,
+   "tags": {
+    "dice": false,
+    "cards": false,
+    "board": false,
+    "words": false,
+    "teams": false,
+    "twoPlayer": false,
+    "ancient": false,
+    "capture": false,
+    "money": false,
+    "from": "asia"
+   }
+  },
+  {
+   "id": "chinese-checkers",
+   "name": "Chinese checkers",
+   "aliases": [
+    "sternhalma",
+    "halma"
+   ],
+   "pop": 30,
+   "tags": {
+    "dice": false,
+    "cards": false,
+    "board": true,
+    "words": false,
+    "teams": false,
+    "twoPlayer": false,
+    "ancient": false,
+    "capture": false,
+    "money": false,
+    "from": "europe"
+   }
+  },
+  {
+   "id": "mastermind",
+   "name": "Mastermind",
+   "aliases": [
+    "master mind"
+   ],
+   "pop": 30,
+   "tags": {
+    "dice": false,
+    "cards": false,
+    "board": true,
+    "words": false,
+    "teams": false,
+    "twoPlayer": true,
+    "ancient": false,
+    "capture": false,
+    "money": false,
+    "from": "asia"
+   }
+  },
+  {
+   "id": "magic-the-gathering",
+   "name": "Magic: The Gathering",
+   "aliases": [
+    "magic the gathering",
+    "mtg"
+   ],
+   "pop": 30,
+   "tags": {
+    "dice": false,
+    "cards": true,
+    "board": false,
+    "words": false,
+    "teams": false,
+    "twoPlayer": true,
+    "ancient": false,
+    "capture": false,
+    "money": false,
+    "from": "usa"
+   }
+  },
+  {
+   "id": "bingo",
+   "name": "Bingo",
+   "pop": 30,
+   "tags": {
+    "dice": false,
+    "cards": true,
+    "board": false,
+    "words": false,
+    "teams": false,
+    "twoPlayer": false,
+    "ancient": false,
+    "capture": false,
+    "money": false,
+    "from": "europe"
+   }
+  },
+  {
+   "id": "dixit",
+   "name": "Dixit",
+   "pop": 28,
+   "tags": {
+    "dice": false,
+    "cards": true,
+    "board": true,
+    "words": false,
+    "teams": false,
+    "twoPlayer": false,
+    "ancient": false,
+    "capture": false,
+    "money": false,
+    "from": "europe"
+   }
+  },
+  {
+   "id": "kerplunk",
+   "name": "Kerplunk",
+   "aliases": [
+    "ker-plunk"
+   ],
+   "pop": 28,
+   "tags": {
+    "dice": false,
+    "cards": false,
+    "board": false,
+    "words": false,
+    "teams": false,
+    "twoPlayer": false,
+    "ancient": false,
+    "capture": false,
+    "money": false,
+    "from": "usa"
+   }
+  },
+  {
+   "id": "cranium",
+   "name": "Cranium",
+   "pop": 28,
+   "tags": {
+    "dice": true,
+    "cards": true,
+    "board": true,
+    "words": false,
+    "teams": true,
+    "twoPlayer": false,
+    "ancient": false,
+    "capture": false,
+    "money": false,
+    "from": "usa"
+   }
+  },
+  {
+   "id": "scattergories",
+   "name": "Scattergories",
+   "pop": 28,
+   "tags": {
+    "dice": true,
+    "cards": true,
+    "board": false,
+    "words": true,
+    "teams": false,
+    "twoPlayer": false,
+    "ancient": false,
+    "capture": false,
+    "money": false,
+    "from": "usa"
+   }
+  },
+  {
+   "id": "bananagrams",
+   "name": "Bananagrams",
+   "pop": 25,
+   "tags": {
+    "dice": false,
+    "cards": false,
+    "board": false,
+    "words": true,
+    "teams": false,
+    "twoPlayer": false,
+    "ancient": false,
+    "capture": false,
+    "money": false,
+    "from": "usa"
+   }
+  },
+  {
+   "id": "blokus",
+   "name": "Blokus",
+   "pop": 25,
+   "tags": {
+    "dice": false,
+    "cards": false,
+    "board": true,
+    "words": false,
+    "teams": false,
+    "twoPlayer": false,
+    "ancient": false,
+    "capture": false,
+    "money": false,
+    "from": "europe"
+   }
+  },
+  {
+   "id": "azul",
+   "name": "Azul",
+   "pop": 25,
+   "tags": {
+    "dice": false,
+    "cards": false,
+    "board": true,
+    "words": false,
+    "teams": false,
+    "twoPlayer": false,
+    "ancient": false,
+    "capture": false,
+    "money": false,
+    "from": "europe"
+   }
+  },
+  {
+   "id": "warhammer",
+   "name": "Warhammer",
+   "aliases": [
+    "warhammer 40,000",
+    "warhammer 40k"
+   ],
+   "pop": 25,
+   "tags": {
+    "dice": true,
+    "cards": false,
+    "board": false,
+    "words": false,
+    "teams": false,
+    "twoPlayer": false,
+    "ancient": false,
+    "capture": true,
+    "money": false,
+    "from": "europe"
+   }
+  },
+  {
+   "id": "top-trumps",
+   "name": "Top Trumps",
+   "pop": 25,
+   "tags": {
+    "dice": false,
+    "cards": true,
+    "board": false,
+    "words": false,
+    "teams": false,
+    "twoPlayer": false,
+    "ancient": false,
+    "capture": false,
+    "money": false,
+    "from": "europe"
+   }
+  },
+  {
+   "id": "charades",
+   "name": "Charades",
+   "pop": 25,
+   "tags": {
+    "dice": false,
+    "cards": false,
+    "board": false,
+    "words": false,
+    "teams": true,
+    "twoPlayer": false,
+    "ancient": false,
+    "capture": false,
+    "money": false,
+    "from": "europe"
+   }
+  },
+  {
+   "id": "splendor",
+   "name": "Splendor",
+   "pop": 22,
+   "tags": {
+    "dice": false,
+    "cards": true,
+    "board": false,
+    "words": false,
+    "teams": false,
+    "twoPlayer": false,
+    "ancient": false,
+    "capture": false,
+    "money": false,
+    "from": "europe"
+   }
+  },
+  {
+   "id": "wingspan",
+   "name": "Wingspan",
+   "pop": 22,
+   "tags": {
+    "dice": true,
+    "cards": true,
+    "board": true,
+    "words": false,
+    "teams": false,
+    "twoPlayer": false,
+    "ancient": false,
+    "capture": false,
+    "money": false,
+    "from": "usa"
+   }
+  },
+  {
+   "id": "werewolf",
+   "name": "Werewolf",
+   "aliases": [
+    "mafia",
+    "one night ultimate werewolf"
+   ],
+   "pop": 22,
+   "tags": {
+    "dice": false,
+    "cards": true,
+    "board": false,
+    "words": false,
+    "teams": true,
+    "twoPlayer": false,
+    "ancient": false,
+    "capture": false,
+    "money": false,
+    "from": "europe"
+   }
+  },
+  {
+   "id": "pokemon-trading-card-game",
+   "name": "Pokémon Trading Card Game",
+   "aliases": [
+    "pokemon cards",
+    "pokémon tcg",
+    "pokemon tcg"
+   ],
+   "pop": 22,
+   "tags": {
+    "dice": true,
+    "cards": true,
+    "board": false,
+    "words": false,
+    "teams": false,
+    "twoPlayer": true,
+    "ancient": false,
+    "capture": false,
+    "money": false,
+    "from": "asia"
+   }
+  },
+  {
+   "id": "phase-10",
+   "name": "Phase 10",
+   "pop": 22,
+   "tags": {
+    "dice": false,
+    "cards": true,
+    "board": false,
+    "words": false,
+    "teams": false,
+    "twoPlayer": false,
+    "ancient": false,
+    "capture": false,
+    "money": false,
+    "from": "usa"
+   }
+  },
+  {
+   "id": "terraforming-mars",
+   "name": "Terraforming Mars",
+   "pop": 20,
+   "tags": {
+    "dice": false,
+    "cards": true,
+    "board": true,
+    "words": false,
+    "teams": false,
+    "twoPlayer": false,
+    "ancient": false,
+    "capture": false,
+    "money": false,
+    "from": "europe"
+   }
+  },
+  {
+   "id": "7-wonders",
+   "name": "7 Wonders",
+   "aliases": [
+    "seven wonders"
+   ],
+   "pop": 20,
+   "tags": {
+    "dice": false,
+    "cards": true,
+    "board": false,
+    "words": false,
+    "teams": false,
+    "twoPlayer": false,
+    "ancient": false,
+    "capture": false,
+    "money": false,
+    "from": "europe"
+   }
+  },
+  {
+   "id": "yu-gi-oh",
+   "name": "Yu-Gi-Oh!",
+   "aliases": [
+    "yu-gi-oh",
+    "yugioh"
+   ],
+   "pop": 20,
+   "tags": {
+    "dice": false,
+    "cards": true,
+    "board": false,
+    "words": false,
+    "teams": false,
+    "twoPlayer": true,
+    "ancient": false,
+    "capture": false,
+    "money": false,
+    "from": "asia"
+   }
+  },
+  {
+   "id": "kingdomino",
+   "name": "Kingdomino",
+   "pop": 18,
+   "tags": {
+    "dice": false,
+    "cards": false,
+    "board": false,
+    "words": false,
+    "teams": false,
+    "twoPlayer": false,
+    "ancient": false,
+    "capture": false,
+    "money": false,
+    "from": "europe"
+   }
+  },
+  {
+   "id": "gloomhaven",
+   "name": "Gloomhaven",
+   "pop": 18,
+   "tags": {
+    "dice": false,
+    "cards": true,
+    "board": true,
+    "words": false,
+    "teams": true,
+    "twoPlayer": false,
+    "ancient": false,
+    "capture": false,
+    "money": false,
+    "from": "usa"
+   }
+  },
+  {
+   "id": "dominion",
+   "name": "Dominion",
+   "pop": 18,
+   "tags": {
+    "dice": false,
+    "cards": true,
+    "board": false,
+    "words": false,
+    "teams": false,
+    "twoPlayer": false,
+    "ancient": false,
+    "capture": false,
+    "money": false,
+    "from": "usa"
+   }
+  },
+  {
+   "id": "sequence",
+   "name": "Sequence",
+   "pop": 18,
+   "tags": {
+    "dice": false,
+    "cards": true,
+    "board": true,
+    "words": false,
+    "teams": true,
+    "twoPlayer": false,
+    "ancient": false,
+    "capture": false,
+    "money": false,
+    "from": "usa"
+   }
+  },
+  {
+   "id": "scotland-yard",
+   "name": "Scotland Yard",
+   "pop": 18,
+   "tags": {
+    "dice": false,
+    "cards": true,
+    "board": true,
+    "words": false,
+    "teams": false,
+    "twoPlayer": false,
+    "ancient": false,
+    "capture": false,
+    "money": false,
+    "from": "europe"
+   }
+  },
+  {
+   "id": "skip-bo",
+   "name": "Skip-Bo",
+   "aliases": [
+    "skip bo"
+   ],
+   "pop": 18,
+   "tags": {
+    "dice": false,
+    "cards": true,
+    "board": false,
+    "words": false,
+    "teams": false,
+    "twoPlayer": false,
+    "ancient": false,
+    "capture": false,
+    "money": false,
+    "from": "usa"
+   }
+  },
+  {
+   "id": "hedbanz",
+   "name": "Hedbanz",
+   "pop": 15,
+   "tags": {
+    "dice": false,
+    "cards": true,
+    "board": false,
+    "words": false,
+    "teams": false,
+    "twoPlayer": false,
+    "ancient": false,
+    "capture": false,
+    "money": false,
+    "from": "usa"
+   }
+  },
+  {
+   "id": "love-letter",
+   "name": "Love Letter",
+   "pop": 15,
+   "tags": {
+    "dice": false,
+    "cards": true,
+    "board": false,
+    "words": false,
+    "teams": false,
+    "twoPlayer": false,
+    "ancient": false,
+    "capture": false,
+    "money": false,
+    "from": "asia"
+   }
+  },
+  {
+   "id": "coup",
+   "name": "Coup",
+   "pop": 15,
+   "tags": {
+    "dice": false,
+    "cards": true,
+    "board": false,
+    "words": false,
+    "teams": false,
+    "twoPlayer": false,
+    "ancient": false,
+    "capture": false,
+    "money": false,
+    "from": "europe"
+   }
+  },
+  {
+   "id": "secret-hitler",
+   "name": "Secret Hitler",
+   "pop": 15,
+   "tags": {
+    "dice": false,
+    "cards": true,
+    "board": true,
+    "words": false,
+    "teams": true,
+    "twoPlayer": false,
+    "ancient": false,
+    "capture": false,
+    "money": false,
+    "from": "usa"
+   }
+  },
+  {
+   "id": "shogi",
+   "name": "Shogi",
+   "aliases": [
+    "japanese chess"
+   ],
+   "pop": 15,
+   "tags": {
+    "dice": false,
+    "cards": false,
+    "board": true,
+    "words": false,
+    "teams": false,
+    "twoPlayer": true,
+    "ancient": true,
+    "capture": true,
+    "money": false,
+    "from": "asia"
+   }
+  },
+  {
+   "id": "perfection",
+   "name": "Perfection",
+   "pop": 15,
+   "tags": {
+    "dice": false,
+    "cards": false,
+    "board": false,
+    "words": false,
+    "teams": false,
+    "twoPlayer": false,
+    "ancient": false,
+    "capture": false,
+    "money": false,
+    "from": "usa"
+   }
+  },
+  {
+   "id": "labyrinth",
+   "name": "Labyrinth",
+   "aliases": [
+    "the amazing labyrinth"
+   ],
+   "pop": 15,
+   "tags": {
+    "dice": false,
+    "cards": true,
+    "board": true,
+    "words": false,
+    "teams": false,
+    "twoPlayer": false,
+    "ancient": false,
+    "capture": false,
+    "money": false,
+    "from": "europe"
+   }
+  },
+  {
+   "id": "qwirkle",
+   "name": "Qwirkle",
+   "pop": 15,
+   "tags": {
+    "dice": false,
+    "cards": false,
+    "board": false,
+    "words": false,
+    "teams": false,
+    "twoPlayer": false,
+    "ancient": false,
+    "capture": false,
+    "money": false,
+    "from": "usa"
+   }
+  },
+  {
+   "id": "sushi-go",
+   "name": "Sushi Go!",
+   "aliases": [
+    "sushi go"
+   ],
+   "pop": 15,
+   "tags": {
+    "dice": false,
+    "cards": true,
+    "board": false,
+    "words": false,
+    "teams": false,
+    "twoPlayer": false,
+    "ancient": false,
+    "capture": false,
+    "money": false,
+    "from": "other"
+   }
+  },
+  {
+   "id": "balderdash",
+   "name": "Balderdash",
+   "pop": 15,
+   "tags": {
+    "dice": false,
+    "cards": true,
+    "board": true,
+    "words": true,
+    "teams": false,
+    "twoPlayer": false,
+    "ancient": false,
+    "capture": false,
+    "money": false,
+    "from": "other"
+   }
+  },
+  {
+   "id": "heads-up",
+   "name": "Heads Up!",
+   "aliases": [
+    "heads up"
+   ],
+   "pop": 15,
+   "tags": {
+    "dice": false,
+    "cards": true,
+    "board": false,
+    "words": true,
+    "teams": true,
+    "twoPlayer": false,
+    "ancient": false,
+    "capture": false,
+    "money": false,
+    "from": "usa"
+   }
+  },
+  {
+   "id": "the-resistance",
+   "name": "The Resistance",
+   "aliases": [
+    "resistance"
+   ],
+   "pop": 12,
+   "tags": {
+    "dice": false,
+    "cards": true,
+    "board": false,
+    "words": false,
+    "teams": true,
+    "twoPlayer": false,
+    "ancient": false,
+    "capture": false,
+    "money": false,
+    "from": "usa"
+   }
+  },
+  {
+   "id": "betrayal-at-house-on-the-hill",
+   "name": "Betrayal at House on the Hill",
+   "aliases": [
+    "betrayal"
+   ],
+   "pop": 12,
+   "tags": {
+    "dice": true,
+    "cards": true,
+    "board": true,
+    "words": false,
+    "teams": true,
+    "twoPlayer": false,
+    "ancient": false,
+    "capture": false,
+    "money": false,
+    "from": "usa"
+   }
+  },
+  {
+   "id": "arkham-horror",
+   "name": "Arkham Horror",
+   "pop": 12,
+   "tags": {
+    "dice": true,
+    "cards": true,
+    "board": true,
+    "words": false,
+    "teams": true,
+    "twoPlayer": false,
+    "ancient": false,
+    "capture": false,
+    "money": false,
+    "from": "usa"
+   }
+  },
+  {
+   "id": "xiangqi",
+   "name": "Xiangqi",
+   "aliases": [
+    "chinese chess"
+   ],
+   "pop": 12,
+   "tags": {
+    "dice": false,
+    "cards": false,
+    "board": true,
+    "words": false,
+    "teams": false,
+    "twoPlayer": true,
+    "ancient": true,
+    "capture": true,
+    "money": false,
+    "from": "asia"
+   }
+  },
+  {
+   "id": "nine-men-s-morris",
+   "name": "Nine Men's Morris",
+   "aliases": [
+    "mill",
+    "merels"
+   ],
+   "pop": 12,
+   "tags": {
+    "dice": false,
+    "cards": false,
+    "board": true,
+    "words": false,
+    "teams": false,
+    "twoPlayer": true,
+    "ancient": true,
+    "capture": true,
+    "money": false,
+    "from": "europe"
+   }
+  },
+  {
+   "id": "don-t-break-the-ice",
+   "name": "Don't Break the Ice",
+   "pop": 12,
+   "tags": {
+    "dice": false,
+    "cards": false,
+    "board": false,
+    "words": false,
+    "teams": false,
+    "twoPlayer": false,
+    "ancient": false,
+    "capture": false,
+    "money": false,
+    "from": "usa"
+   }
+  },
+  {
+   "id": "pass-the-pigs",
+   "name": "Pass the Pigs",
+   "pop": 12,
+   "tags": {
+    "cards": false,
+    "board": false,
+    "words": false,
+    "teams": false,
+    "twoPlayer": false,
+    "ancient": false,
+    "capture": false,
+    "money": false,
+    "from": "usa"
+   }
+  },
+  {
+   "id": "hive",
+   "name": "Hive",
+   "pop": 12,
+   "tags": {
+    "dice": false,
+    "cards": false,
+    "board": false,
+    "words": false,
+    "teams": false,
+    "twoPlayer": true,
+    "ancient": false,
+    "capture": true,
+    "money": false,
+    "from": "europe"
+   }
+  },
+  {
+   "id": "hero-quest",
+   "name": "Hero Quest",
+   "aliases": [
+    "heroquest"
+   ],
+   "pop": 12,
+   "tags": {
+    "dice": true,
+    "cards": true,
+    "board": true,
+    "words": false,
+    "teams": true,
+    "twoPlayer": false,
+    "ancient": false,
+    "capture": false,
+    "money": false,
+    "from": "europe"
+   }
+  },
+  {
+   "id": "articulate",
+   "name": "Articulate!",
+   "aliases": [
+    "articulate"
+   ],
+   "pop": 12,
+   "tags": {
+    "dice": true,
+    "cards": true,
+    "board": true,
+    "words": true,
+    "teams": true,
+    "twoPlayer": false,
+    "ancient": false,
+    "capture": false,
+    "money": false,
+    "from": "europe"
+   }
+  },
+  {
+   "id": "liar-s-dice",
+   "name": "Liar's Dice",
+   "aliases": [
+    "perudo"
+   ],
+   "pop": 12,
+   "tags": {
+    "dice": true,
+    "cards": false,
+    "board": false,
+    "words": false,
+    "teams": false,
+    "twoPlayer": false,
+    "ancient": false,
+    "capture": false,
+    "money": false,
+    "from": "other"
+   }
+  },
+  {
+   "id": "upwords",
+   "name": "Upwords",
+   "pop": 10,
+   "tags": {
+    "dice": false,
+    "cards": false,
+    "board": true,
+    "words": true,
+    "teams": false,
+    "twoPlayer": false,
+    "ancient": false,
+    "capture": false,
+    "money": false,
+    "from": "usa"
+   }
+  },
+  {
+   "id": "halli-galli",
+   "name": "Halli Galli",
+   "pop": 10,
+   "tags": {
+    "dice": false,
+    "cards": true,
+    "board": false,
+    "words": false,
+    "teams": false,
+    "twoPlayer": false,
+    "ancient": false,
+    "capture": false,
+    "money": false,
+    "from": "asia"
+   }
+  },
+  {
+   "id": "senet",
+   "name": "Senet",
+   "pop": 10,
+   "tags": {
+    "dice": false,
+    "cards": false,
+    "board": true,
+    "words": false,
+    "teams": false,
+    "twoPlayer": true,
+    "ancient": true,
+    "money": false,
+    "from": "africa"
+   }
+  },
+  {
+   "id": "royal-game-of-ur",
+   "name": "Royal Game of Ur",
+   "aliases": [
+    "game of ur"
+   ],
+   "pop": 10,
+   "tags": {
+    "dice": true,
+    "cards": false,
+    "board": true,
+    "words": false,
+    "teams": false,
+    "twoPlayer": true,
+    "ancient": true,
+    "capture": true,
+    "money": false,
+    "from": "asia"
+   }
+  },
+  {
+   "id": "pictureka",
+   "name": "Pictureka",
+   "pop": 8,
+   "tags": {
+    "dice": false,
+    "cards": true,
+    "board": true,
+    "words": false,
+    "teams": false,
+    "twoPlayer": false,
+    "ancient": false,
+    "capture": false,
+    "money": false,
+    "from": "usa"
+   }
+  },
+  {
+   "id": "scene-it",
+   "name": "Scene It?",
+   "aliases": [
+    "scene it"
+   ],
+   "pop": 8,
+   "tags": {
+    "dice": false,
+    "cards": true,
+    "board": true,
+    "words": false,
+    "teams": false,
+    "twoPlayer": false,
+    "ancient": false,
+    "capture": false,
+    "money": false,
+    "from": "usa"
+   }
+  },
+  {
+   "id": "fox-and-geese",
+   "name": "Fox and Geese",
+   "pop": 5,
+   "tags": {
+    "dice": false,
+    "cards": false,
+    "board": true,
+    "words": false,
+    "teams": false,
+    "twoPlayer": true,
+    "ancient": true,
+    "capture": true,
+    "money": false,
+    "from": "europe"
+   }
+  }
+ ]
+}

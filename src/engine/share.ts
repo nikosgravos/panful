@@ -1,60 +1,42 @@
-import { TIER_NAME, tierForGold } from './game'
-import type { PuzzleContext } from './puzzle'
-import { percent, poolFunnel, struckGoldShare } from './stats'
-import type { GameState } from './types'
+import { PAN_COUNT, TIER_NAME, summarizeDay, tierForGold } from './game'
+import { FILTER_COUNT } from './puzzle'
+import type { GameState, Pan } from './types'
 
-/**
- * One mark per step: a passed filter, a switch before a filter, a rescued miss, a miss that
- * ended the pan, and the Claim Jumper (dodged, jumped, or walked away from).
- */
-export type ShareMark = 'coin' | 'repan' | 'salvage' | 'rock' | 'held' | 'jumped' | 'walked'
+/** One cell per sieve: passed, caught there, or never reached. */
+export type Cell = 'pass' | 'caught' | 'mud'
 
-export const SHARE_EMOJI: Record<ShareMark, string> = {
-  coin: '🪙',
-  repan: '🔄',
-  salvage: '🛟',
-  rock: '🪨',
-  held: '💰',
-  jumped: '⛏️',
-  walked: '🏕️',
-}
+/** A pan as one square, warmer the deeper it got: ⬛ 🟫 🟥 🟧 🟨, and 🟩 for the vein. */
+export const DEPTH_EMOJI: readonly string[] = ['⬛', '🟫', '🟥', '🟧', '🟨', '🟩']
 
 /** "2,350" */
 export function formatGold(n: number): string {
   return Math.round(n).toLocaleString('en-US')
 }
 
-/** The five filters in play order (switches where they happened), and the Claim Jumper's mark, if reached. */
-export function shareMarks(state: GameState): { filters: ShareMark[]; claim: ShareMark | null } {
-  const filters: ShareMark[] = []
-  let claim: ShareMark | null = null
-  for (const e of state.log) {
-    if (e.type === 'reveal' && e.survived) filters.push('coin')
-    else if (e.type === 'repan') filters.push('repan')
-    else if (e.type === 'salvage') filters.push(e.ok ? 'salvage' : 'rock')
-    else if (e.type === 'claim') claim = e.jumped ? 'jumped' : 'held'
-    else if (e.type === 'walk') claim = 'walked'
-  }
-  return { filters, claim }
+/** A pan's five cells, top sieve first. */
+export function panCells(pan: Pan): Cell[] {
+  return Array.from({ length: FILTER_COUNT }, (_, k) => (k < pan.passed ? 'pass' : k === pan.passed ? 'caught' : 'mud'))
+}
+
+/** A round as one line: its number, then a square per pan. */
+export function roundLine(state: Pick<GameState, 'pans'>, round = 1): string {
+  return `${round} ${state.pans.map((p) => DEPTH_EMOJI[Math.min(p.passed, FILTER_COUNT)]).join('')}`
 }
 
 /**
- * The spoiler-free share text. Never includes the answer.
+ * The spoiler-free share text: a line per round. Never includes an answer.
  *
- *   PANFUL #1 · Name an animal
- *   🪙🔄🪙🪙🛟🪙 💰
- *   2,200 gold · GOLDEN PAN
- *   64 → 3 · 7% struck gold
+ *   PANFUL #10 · 1,940 gold · Golden Pan
+ *   1 🟫🟧🟩
+ *   2 🟥🟨🟨🟧🟨🟩
+ *   3 🟥⬛🟧🟨🟨🟨
  */
-export function shareText(state: GameState, ctx: PuzzleContext): string {
-  const { puzzle } = ctx
-  const { filters, claim } = shareMarks(state)
-  const row = filters.map((m) => SHARE_EMOJI[m]).join('') + (claim ? ` ${SHARE_EMOJI[claim]}` : '')
-  const funnel = poolFunnel(ctx)
-  return [
-    `PANFUL #${puzzle.number} · ${puzzle.prompt}`,
-    row,
-    `${formatGold(state.gold)} gold · ${TIER_NAME[tierForGold(state.gold)].toUpperCase()}`,
-    `${funnel[0]} → ${funnel[funnel.length - 1]} · ${percent(struckGoldShare(ctx))}% struck gold`,
-  ].join('\n')
+export function shareText(games: readonly Pick<GameState, 'pans' | 'status' | 'end' | 'gold'>[], day: { number: number }): string {
+  const { gold } = summarizeDay(games)
+  return [`PANFUL #${day.number} · ${formatGold(gold)} gold · ${TIER_NAME[tierForGold(gold)]}`, ...games.map((g, i) => roundLine(g, i + 1))].join('\n')
+}
+
+/** "3/6", or "X/6" for a dry round. */
+export function roundScoreLine(state: Pick<GameState, 'pans' | 'end'>): string {
+  return `${state.end === 'struck' ? state.pans.length : 'X'}/${PAN_COUNT}`
 }

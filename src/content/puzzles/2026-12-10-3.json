@@ -1,0 +1,50 @@
+{
+  "id": "superhero-flying-humans",
+  "area": "screen",
+  "prompt": "Name a superhero",
+  "poolId": "superhero",
+  "difficulty": "medium",
+  "vein": "Old-school flying men with real powers",
+  "filters": [
+    {
+      "rule": "Can fly",
+      "test": {
+        "tag": "flies",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "First appeared before 1970",
+      "test": {
+        "tag": "debut",
+        "op": "<",
+        "value": 1970
+      }
+    },
+    {
+      "rule": "Born a human on Earth",
+      "test": {
+        "tag": "human",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "Has superpowers",
+      "test": {
+        "tag": "powers",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "Male",
+      "test": {
+        "tag": "female",
+        "op": "==",
+        "value": false
+      }
+    }
+  ]
+}

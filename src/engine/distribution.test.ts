@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest'
+﻿import { describe, expect, it } from 'vitest'
 import { BINS, curveHeight, distributionOf, shareBelow, typicalDay } from './distribution'
 import { MAX_GOLD } from './game'
 import type { Difficulty } from './types'
@@ -54,24 +54,28 @@ describe('a typical day', () => {
     expect(typicalDay('easy', 9)).not.toEqual(typicalDay('easy', 10))
   })
 
-  it.each(['easy', 'medium', 'hard', 'expert'] as const)('%s is a bell: one hump over the average, low at both ends', (d) => {
+  it.each(['easy', 'medium', 'hard'] as const)('%s is a bell: one hump over the average, lower at both ends', (d) => {
     for (const seed of [1, 77, 123456]) {
       const day = typicalDay(d, seed)
       const top = day.bins.indexOf(Math.max(...day.bins))
       expect(Math.abs((top + 0.5) * 100 - day.mean)).toBeLessThan(110)
       day.bins.forEach((n, i) => i > 0 && (i <= top ? expect(n).toBeGreaterThanOrEqual(day.bins[i - 1]) : expect(n).toBeLessThanOrEqual(day.bins[i - 1])))
-      expect(curveHeight(day, 50)).toBeLessThan(0.09)
-      expect(curveHeight(day, MAX_GOLD - 50)).toBeLessThan(0.09)
+      expect(curveHeight(day, 50)).toBeLessThan(0.25)
+      expect(curveHeight(day, MAX_GOLD - 50)).toBeLessThan(0.25)
       // About two thirds within one spread of the average.
-      expect(shareBelow(day, day.mean + 365) - shareBelow(day, day.mean - 365)).toBeGreaterThan(0.6)
-      expect(shareBelow(day, day.mean + 365) - shareBelow(day, day.mean - 365)).toBeLessThan(0.76)
+      expect(shareBelow(day, day.mean + 430) - shareBelow(day, day.mean - 430)).toBeGreaterThan(0.6)
+      expect(shareBelow(day, day.mean + 430) - shareBelow(day, day.mean - 430)).toBeLessThan(0.76)
     }
   })
 
+  it('adds up a day of mixed rounds', () => {
+    expect(typicalDay(['easy', 'easy', 'medium', 'medium', 'hard'], 3).mean).toBeGreaterThan(typicalDay('medium', 3).mean)
+    expect(typicalDay(['easy', 'easy', 'medium', 'medium', 'hard'], 3).mean).toBeLessThan(typicalDay('easy', 3).mean)
+  })
+
   it('harder pans score lower', () => {
-    const [easy, medium, hard, expert] = (['easy', 'medium', 'hard', 'expert'] as const).map(mean)
+    const [easy, medium, hard] = (['easy', 'medium', 'hard'] as const).map(mean)
     expect(easy).toBeGreaterThan(medium)
     expect(medium).toBeGreaterThan(hard)
-    expect(hard).toBeGreaterThan(expert)
   })
 })

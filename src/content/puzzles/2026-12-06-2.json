@@ -1,0 +1,50 @@
+{
+  "id": "sport-water-solo",
+  "area": "sport",
+  "prompt": "Name a sport",
+  "poolId": "sport",
+  "difficulty": "easy",
+  "vein": "Olympic sports you do alone on the water",
+  "filters": [
+    {
+      "rule": "In the Olympics",
+      "test": {
+        "tag": "olympic",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "Played on your own",
+      "test": {
+        "tag": "team",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "No ball",
+      "test": {
+        "tag": "ball",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Not a fighting sport",
+      "test": {
+        "tag": "combat",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Done in or on water",
+      "test": {
+        "tag": "water",
+        "op": "==",
+        "value": true
+      }
+    }
+  ]
+}

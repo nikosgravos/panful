@@ -1,0 +1,50 @@
+{
+  "id": "instrument-orchestra-wood",
+  "area": "music",
+  "prompt": "Name a musical instrument",
+  "poolId": "instrument",
+  "difficulty": "medium",
+  "vein": "Wooden orchestra instruments you can't march with",
+  "filters": [
+    {
+      "rule": "Not a keyboard instrument",
+      "test": {
+        "tag": "family",
+        "op": "!=",
+        "value": "keyboard"
+      }
+    },
+    {
+      "rule": "Plays in a symphony orchestra",
+      "test": {
+        "tag": "orchestra",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "Not made of metal",
+      "test": {
+        "tag": "metal",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Not played with a bow",
+      "test": {
+        "tag": "bow",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Can't be played marching",
+      "test": {
+        "tag": "march",
+        "op": "==",
+        "value": false
+      }
+    }
+  ]
+}

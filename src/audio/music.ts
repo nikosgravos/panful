@@ -6,8 +6,8 @@ import { midiHz, type PluckStyle } from './dsp'
 import type { Mixer } from './mixer'
 import { between, type Rnd } from './rand'
 
-/** camp: the title. work: panning. jumper: the Claim Jumper. gold: a good result. dusk: a pan that ended badly. */
-export type Mood = 'camp' | 'work' | 'jumper' | 'gold' | 'dusk'
+/** camp: the title. work: panning. tense: the last pan of a round. gold: a good result. dusk: a pan that ended badly. */
+export type Mood = 'camp' | 'work' | 'tense' | 'gold' | 'dusk'
 export type Instrument = 'guitar' | 'piano' | 'bass' | 'strings' | 'flute' | 'kalimba' | 'boots'
 
 export interface Note {
@@ -62,8 +62,8 @@ export const TUNES = {
     chords: [G, G, C, C, Em, Em, C, D],
     melody: ['r:4 D5:4', 'r:8', 'r:4 E5:4', 'r:8', 'r:4 B4:4', 'r:8', 'r:4 G4:4', 'r:4 A4:4'],
   },
-  // The Claim Jumper: low and waiting.
-  jumper: {
+  // The last pan: low and waiting.
+  tense: {
     chords: [Em, Em, C, C, Am, Am, Bm, Bm],
     melody: ['r:4 E4:4', 'r:8', 'r:4 G4:4', 'r:8', 'r:4 A4:4', 'r:8', 'r:4 F#4:4', 'r:8'],
   },
@@ -108,7 +108,7 @@ export const ARRANGEMENT: Record<Mood, readonly Section[]> = {
     { tune: 'river', guitar: FLOW, strings: 0.55 },
     { tune: 'pan', guitar: null, strings: 0.5, bars: 4 },
   ],
-  jumper: [{ tune: 'jumper', guitar: null, lead: 'piano', strings: 0.9, bass: true, boots: true }],
+  tense: [{ tune: 'tense', guitar: null, lead: 'piano', strings: 0.9, bass: true, boots: true }],
   gold: [
     { tune: 'river', guitar: ROLL, lead: 'flute', strings: 0.8, bass: true, kalimba: true },
     { tune: 'hills', guitar: ROLL, lead: 'piano', strings: 0.8, bass: true, kalimba: true },

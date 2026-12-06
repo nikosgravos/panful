@@ -71,21 +71,18 @@ export function unpackPool(s: SlimPool): PoolAnswer[] {
 interface PuzzleLike {
   poolId: string
   picks?: Readonly<Record<string, number>>
-  filters: readonly { test: { tag: string }; text?: string; receipt?: string; missingReceipt?: string }[]
+  filters: readonly { test: { tag: string } }[]
 }
 
-/** The facts a set of puzzles needs from each list: the ones they test, and any {tag} their texts show. */
+/** The facts a set of puzzles needs from each list: the ones their sieves test. */
 export function tagsInUse(puzzles: readonly PuzzleLike[]): Map<string, Set<string>> {
   const use = new Map<string, Set<string>>()
   for (const p of puzzles) {
     const tags = use.get(p.poolId) ?? new Set<string>()
     use.set(p.poolId, tags)
-    for (const f of p.filters) {
-      tags.add(f.test.tag)
-      for (const m of `${f.text ?? ''} ${f.receipt ?? ''} ${f.missingReceipt ?? ''}`.matchAll(/\{(\w+)\}/g)) tags.add(m[1])
-    }
+    for (const f of p.filters) tags.add(f.test.tag)
     // Derived from the name when loaded.
-    for (const t of ['answer', 'letters', 'words']) tags.delete(t)
+    for (const t of ['letters', 'words']) tags.delete(t)
   }
   return use
 }

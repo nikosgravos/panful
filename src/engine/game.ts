@@ -1,55 +1,59 @@
-import { FILTER_COUNT, fitsFirst, fitsFilter, type PuzzleContext } from './puzzle'
-import type { Answer, Filter, GameEnd, GameEvent, GameState } from './types'
+import { FILTER_COUNT, sievesPassed, type PuzzleContext } from './puzzle'
+import type { Answer, Area, GameEnd, GameState, Pan } from './types'
 
-// The game is a sequence of pure state transitions:
+// The Muddy Sluice, as pure state transitions. A day is five rounds; each round is:
 //
-//   startGame → commitAnswer → revealNext ─┬─ passed → (repan*) → revealNext … → claim
-//                                          └─ missed → salvage ─┬─ ok → (repan*) → revealNext …
-//                                                               └─ failed or gave up → done (busted)
-//   claim ─┬─ stakeClaim → done (held | jumped)
-//          └─ walkAway → done (walked)
+//   startGame → panAnswer ×(up to 6) ─┬─ an answer passes all five sieves → done (struck)
+//                                     └─ six pans without one → done (dry)
 //
-// Every filter's cutoff is shown before it's revealed, as two halves (see Filter.sides); the
-// player just doesn't know which half stays in. Scoring: deeper filters pay more, whether you
-// kept your answer or re-panned it (re-panning is free). A miss can be rescued with an answer from
-// the half that stayed in, for half that filter's pay. Every answer is on a pay clock (PACE): full
-// pay when made within 30 seconds, half after that, never ending the pan. Dodging the
-// Claim Jumper (no clock) pays a big bonus; getting jumped costs half your gold; walking away keeps
-// what you have.
+// Each answer washes down five hidden sieves. Every sieve it reaches is rinsed and shows its rule;
+// it passes, or is caught there and the sieves below stay muddy. Each answer must be new. The aim
+// is an answer that passes all five: the gold vein.
+//
+// Scoring is about deduction, not luck: pan 1 is a blind guess, so striking on pan 1 or 2 pays the
+// same; after that each pan costs a little. A dry round still pays for how far the best pan got,
+// but always less than any strike. Striking all five rounds adds a bonus.
 
-/** What each filter pays, in order. Later filters are harder, so they're worth more. */
-export const FILTER_GOLD: readonly number[] = Array.from({ length: FILTER_COUNT }, (_, k) => (k + 1) * 100)
+/** How many answers a round allows. */
+export const PAN_COUNT = 6
 
-/** Dodging the Claim Jumper. */
-export const CLAIM_GOLD = 1000
+/** Rounds in a day. */
+export const ROUND_COUNT = 5
 
-/** The most gold a pan can earn: every filter at full pay and the claim held. */
-export const MAX_GOLD = FILTER_GOLD.reduce((s, g) => s + g, 0) + CLAIM_GOLD
+/** Striking the vein on pan 1, 2, … 6. */
+export const STRIKE_GOLD: readonly number[] = [450, 450, 400, 350, 300, 250]
 
-/** What filter `k` pays: full, or half when a miss was rescued (before the pay clock). */
-export function filterPay(k: number, rescued = false): number {
-  const full = FILTER_GOLD[k] ?? 0
-  return rescued ? full / 2 : full
+/** No vein: this much for each sieve the best pan got through (at most 4 × 50 = 200, under any strike). */
+export const SIEVE_GOLD = 50
+
+/** Striking all five rounds. */
+export const SWEEP_GOLD = 250
+
+/** The most gold a round can earn. */
+export const MAX_ROUND_GOLD = STRIKE_GOLD[0]
+
+/** The most gold a day can earn: every round struck within two pans. */
+export const MAX_GOLD = ROUND_COUNT * MAX_ROUND_GOLD + SWEEP_GOLD
+
+/** The trivia areas. */
+export const AREAS: Record<Area, { name: string }> = {
+  food: { name: 'Food & drink' },
+  home: { name: 'Home & life' },
+  nature: { name: 'Nature' },
+  world: { name: 'World' },
+  sport: { name: 'Sport' },
+  music: { name: 'Music' },
+  screen: { name: 'Film & TV' },
+  games: { name: 'Games' },
+  culture: { name: 'Pop culture' },
 }
 
-/**
- * The pay clock, one simple rule: an answer (the first one, each keep or re-pan, each rescue) made
- * within `fullMs` earns full pay; a slower one earns `late` of it. Taking your time never ends the
- * pan. The Claim Jumper has no clock.
- */
-export const PACE = { fullMs: 30_000, late: 0.5 } as const
-
-/** The share of pay an answer earns after `elapsedMs` of thinking: 1, or PACE.late once slow. */
-export function paceFactor(elapsedMs: number): number {
-  return elapsedMs > PACE.fullMs ? PACE.late : 1
+/** The gold for striking the vein on pan `n` (1-based). */
+export function strikeGold(n: number): number {
+  return STRIKE_GOLD[n - 1] ?? 0
 }
 
-/** `base` gold after `elapsedMs` on the pay clock, rounded to the nearest 5. */
-export function pacedPay(base: number, elapsedMs: number): number {
-  return Math.round((base * paceFactor(elapsedMs)) / 5) * 5
-}
-
-export type MoveError = 'wrong-phase' | 'unknown-answer' | 'nothing-revealed' | 'same-answer' | 'does-not-fit'
+export type MoveError = 'wrong-phase' | 'unknown-answer' | 'repeat'
 
 export class GameRuleError extends Error {
   readonly reason: MoveError
@@ -60,7 +64,7 @@ export class GameRuleError extends Error {
   }
 }
 
-/** Result tiers, from total gold: Fool's Gold, Copper, Bronze, Silver, Golden, Platinum, and Diamond for a perfect pan. */
+/** Result tiers, from a day's gold: Fool's Gold, Copper, Bronze, Silver, Golden, Platinum, and Diamond for a perfect day. */
 export type Tier = 'diamond' | 'platinum' | 'golden' | 'silver' | 'bronze' | 'copper' | 'fool'
 
 export const TIER_NAME: Record<Tier, string> = {
@@ -74,8 +78,9 @@ export const TIER_NAME: Record<Tier, string> = {
 }
 
 /**
- * The least gold for each tier, best first. Diamond is a perfect pan: every filter at full pay and
- * the Claim Jumper dodged. Golden is within reach of any pan that dodges him.
+ * The least gold for each tier, best first. Diamond: all five struck within two pans. Platinum:
+ * all five, mostly early. Golden: all five, or four quickly. Silver: three strikes. Bronze: two.
+ * Copper: one strike, or some progress.
  */
 export const TIER_GOLD: readonly { tier: Exclude<Tier, 'fool'>; min: number }[] = [
   { tier: 'diamond', min: MAX_GOLD },
@@ -91,205 +96,91 @@ export function tierForGold(gold: number): Tier {
 }
 
 export function startGame(ctx: Pick<PuzzleContext, 'puzzle'>): GameState {
-  return { puzzleId: ctx.puzzle.id, status: 'commit', end: null, answerId: null, revealed: 0, gold: 0, repans: 0, log: [] }
-}
-
-const push = (state: GameState, event: GameEvent, next: Partial<GameState>): GameState => ({
-  ...state,
-  ...next,
-  gold: state.gold + event.gold,
-  log: [...state.log, event],
-})
-
-/** What the next filter pays if the answer in the pan fits it (kept or switched alike). */
-export function nextPay(state: GameState): number {
-  return filterPay(state.revealed)
-}
-
-/** Locks in the first answer. Only possible before any filter is seen. */
-export function commitAnswer(state: GameState, ctx: PuzzleContext, answerId: string): GameState {
-  if (state.status !== 'commit') throw new GameRuleError('wrong-phase', 'An answer is already in the pan')
-  if (!ctx.byId.has(answerId)) throw new GameRuleError('unknown-answer', `"${answerId}" is not in the pool`)
-  return { ...state, status: 'panning', answerId }
-}
-
-/**
- * Reveals the next filter. A pass earns gold; a miss opens the rescue. `elapsedMs` is how long the
- * player took over the answer for this filter (the first answer, or keeping or switching), which
- * sets the pay on the pay clock (see PACE).
- */
-export function revealNext(state: GameState, ctx: PuzzleContext, elapsedMs = 0): GameState {
-  if (state.status !== 'panning' || state.answerId === null || state.revealed >= FILTER_COUNT) {
-    throw new GameRuleError('wrong-phase', 'There is no filter left to reveal')
-  }
-  const k = state.revealed
-  const survived = fitsFilter(ctx, state.answerId, k)
-  const revealed = k + 1
-  const pace = paceFactor(elapsedMs)
-  return push(
-    state,
-    { type: 'reveal', filterIndex: k, answerId: state.answerId, survived, pace, gold: survived ? pacedPay(nextPay(state), elapsedMs) : 0 },
-    { revealed, status: !survived ? 'salvage' : revealed === FILTER_COUNT ? 'claim' : 'panning' },
-  )
+  return { puzzleId: ctx.puzzle.id, status: 'panning', end: null, pans: [], gold: 0 }
 }
 
 export type MoveCheck = { ok: true } | { ok: false; reason: MoveError }
 
-/**
- * The switch rule. Switching is allowed between shakes while the answer is still in (after at
- * least one reveal, before the fifth), only to a different pool answer that fits every filter
- * revealed so far. It's free: the next filter pays the same as keeping.
- */
-export function checkRepan(state: GameState, ctx: PuzzleContext, answerId: string): MoveCheck {
-  if (state.status !== 'panning' || state.answerId === null) return { ok: false, reason: 'wrong-phase' }
-  if (state.revealed === 0) return { ok: false, reason: 'nothing-revealed' }
-  return checkSwitch(state, ctx, answerId)
-}
-
-/** Shared by switches and rescues: a different pool answer that fits the filters so far. */
-function checkSwitch(state: GameState, ctx: PuzzleContext, answerId: string): MoveCheck {
+/** Any pool answer not panned yet, while pans are left. */
+export function checkPan(state: GameState, ctx: PuzzleContext, answerId: string): MoveCheck {
+  if (state.status !== 'panning') return { ok: false, reason: 'wrong-phase' }
   if (!ctx.byId.has(answerId)) return { ok: false, reason: 'unknown-answer' }
-  if (answerId === state.answerId) return { ok: false, reason: 'same-answer' }
-  if (!fitsFirst(ctx, answerId, state.revealed)) return { ok: false, reason: 'does-not-fit' }
+  if (state.pans.some((p) => p.answerId === answerId)) return { ok: false, reason: 'repeat' }
   return { ok: true }
 }
 
 const MESSAGES: Record<MoveError, string> = {
-  'wrong-phase': "That move isn't open right now",
-  'nothing-revealed': 'Nothing has been revealed yet',
+  'wrong-phase': 'No pans left',
   'unknown-answer': 'That answer is not in the pool',
-  'same-answer': 'That answer is already in the pan',
-  'does-not-fit': 'It must fit every filter revealed so far',
+  repeat: 'That answer has been panned already',
 }
 
-const fail = (reason: MoveError): never => {
-  throw new GameRuleError(reason, MESSAGES[reason])
+/** The best any pan got through so far (0–5). */
+export function bestPassed(state: Pick<GameState, 'pans'>): number {
+  return state.pans.reduce((m, p) => Math.max(m, p.passed), 0)
 }
 
-export function repan(state: GameState, ctx: PuzzleContext, answerId: string): GameState {
-  const check = checkRepan(state, ctx, answerId)
-  if (!check.ok) fail(check.reason)
-  return push(state, { type: 'repan', from: state.answerId!, to: answerId, afterReveal: state.revealed, gold: 0 }, { answerId, repans: state.repans + 1 })
+/** How many sieves have been rinsed (their rules shown): every sieve some pan reached. */
+export function sievesShown(state: Pick<GameState, 'pans'>): number {
+  return state.pans.reduce((m, p) => Math.max(m, Math.min(FILTER_COUNT, p.passed + 1)), 0)
 }
 
-/** Answers the player could switch to right now (pool order). Empty when a switch isn't allowed. */
-export function repanOptions(state: GameState, ctx: PuzzleContext): Answer[] {
-  return ctx.pool.filter((a) => checkRepan(state, ctx, a.id).ok)
-}
-
-/**
- * The rescue, open after every miss: a pool answer from the half that stayed in (one that fits
- * every filter revealed so far) stays in, and the missed filter pays half. A pool answer that
- * doesn't fit ends the pan. Throws (without using the try) for the wrong phase, an unknown answer,
- * or the same answer. `elapsedMs` (time taken to name the rescue) sets the pay on the pay clock.
- */
-export function salvage(state: GameState, ctx: PuzzleContext, answerId: string, elapsedMs = 0): GameState {
-  if (state.status !== 'salvage' || state.answerId === null) fail('wrong-phase')
-  const check = checkSwitch(state, ctx, answerId)
-  if (!check.ok && check.reason !== 'does-not-fit') fail(check.reason)
-  const from = state.answerId!
-  const filterIndex = state.revealed - 1
-  const pace = paceFactor(elapsedMs)
-  if (!check.ok) return push(state, { type: 'salvage', filterIndex, from, to: answerId, ok: false, pace, gold: 0 }, { status: 'done', end: 'busted' })
-  return push(
-    state,
-    { type: 'salvage', filterIndex, from, to: answerId, ok: true, pace, gold: pacedPay(filterPay(filterIndex, true), elapsedMs) },
-    { answerId, status: state.revealed === FILTER_COUNT ? 'claim' : 'panning' },
-  )
-}
-
-/** After a miss, leave instead of naming a rescue: the pan ends and the gold so far is kept. */
-export function giveUp(state: GameState): GameState {
-  if (state.status !== 'salvage' || state.answerId === null) fail('wrong-phase')
-  return push(state, { type: 'salvage', filterIndex: state.revealed - 1, from: state.answerId!, to: null, ok: false, pace: 1, gold: 0 }, { status: 'done', end: 'busted' })
-}
-
-/** At the Claim Jumper, walk away instead of challenging him: the pan ends with the gold so far. */
-export function walkAway(state: GameState, ctx: PuzzleContext): GameState {
-  if (state.status !== 'claim' || state.answerId === null) fail('wrong-phase')
-  return push(state, { type: 'walk', answerId: state.answerId!, target: ctx.claimTarget, gold: 0 }, { status: 'done', end: 'walked' })
-}
-
-/** The claim may be any pool answer that fits all five filters (keeping the current one is fine). */
-export function checkClaim(state: GameState, ctx: PuzzleContext, answerId: string): MoveCheck {
-  if (state.status !== 'claim') return { ok: false, reason: 'wrong-phase' }
-  if (!ctx.byId.has(answerId)) return { ok: false, reason: 'unknown-answer' }
-  if (!fitsFirst(ctx, answerId, FILTER_COUNT)) return { ok: false, reason: 'does-not-fit' }
-  return { ok: true }
-}
-
-/** What the Claim Jumper steals if he takes your claim: half your gold. */
-export function jumpLoss(gold: number): number {
-  return Math.floor(gold / 2)
-}
-
-/** Stakes the claim (free and untimed), then the Claim Jumper strikes the most-picked finalist. */
-export function stakeClaim(state: GameState, ctx: PuzzleContext, answerId: string): GameState {
-  const check = checkClaim(state, ctx, answerId)
-  if (!check.ok) fail(check.reason)
-  const jumped = answerId === ctx.claimTarget
-  return push(
-    state,
-    { type: 'claim', from: state.answerId!, answerId, target: ctx.claimTarget, jumped, gold: jumped ? -jumpLoss(state.gold) : CLAIM_GOLD },
-    { answerId, status: 'done', end: jumped ? 'jumped' : 'held' },
-  )
+/** Washes an answer down the sluice. Throws a GameRuleError for an illegal move. */
+export function panAnswer(state: GameState, ctx: PuzzleContext, answerId: string): GameState {
+  const check = checkPan(state, ctx, answerId)
+  if (!check.ok) throw new GameRuleError(check.reason, MESSAGES[check.reason])
+  const pan: Pan = { answerId, passed: sievesPassed(ctx, answerId) }
+  const pans = [...state.pans, pan]
+  if (pan.passed === FILTER_COUNT) return { ...state, pans, status: 'done', end: 'struck', gold: strikeGold(pans.length) }
+  if (pans.length >= PAN_COUNT) return { ...state, pans, status: 'done', end: 'dry', gold: bestPassed({ pans }) * SIEVE_GOLD }
+  return { ...state, pans }
 }
 
 export function isOver(state: GameState): boolean {
   return state.status === 'done'
 }
 
-/** The most gold still reachable from here, if every remaining step goes right. */
-export function bestGold(state: GameState): number {
-  if (state.status === 'done') return state.gold
-  let best = state.gold + CLAIM_GOLD
-  if (state.status === 'salvage') best += filterPay(state.revealed - 1, true)
-  for (let k = state.revealed; k < FILTER_COUNT; k++) best += filterPay(k)
-  return best
-}
-
 export interface GameSummary {
-  /** Final tier, or `null` while still panning. */
-  tier: Tier | null
-  /** The best tier still reachable. */
-  onTrackFor: Tier
   gold: number
   end: GameEnd | null
-  answer: Answer | null
-  /** Filters passed outright, and missed filters rescued. */
-  passed: number
-  salvaged: number
-  repans: number
-  /** 1-based number of the filter that ended the pan (a miss that wasn't rescued). */
-  bustedAt: number | null
-  bustedBy: Filter | null
-  /** The answer the Claim Jumper took, once he has struck. */
-  claimTarget: Answer | null
+  /** The pan (1–6) that struck the vein. */
+  struckOn: number | null
+  /** The answer that struck it. */
+  strike: Answer | null
+  /** The most sieves any pan got through. */
+  best: number
 }
 
+/** How a round went. */
 export function summarize(state: GameState, ctx: PuzzleContext): GameSummary {
-  let passed = 0
-  let salvaged = 0
-  let bustedAt: number | null = null
-  let claimTarget: Answer | null = null
-  for (const e of state.log) {
-    if (e.type === 'reveal' && e.survived) passed++
-    else if (e.type === 'salvage') {
-      if (e.ok) salvaged++
-      else bustedAt = e.filterIndex + 1
-    } else if ((e.type === 'claim' || e.type === 'walk') && e.target) claimTarget = ctx.byId.get(e.target) ?? null
-  }
+  const hit = state.pans.findIndex((p) => p.passed === FILTER_COUNT)
   return {
-    tier: state.status === 'done' ? tierForGold(state.gold) : null,
-    onTrackFor: tierForGold(bestGold(state)),
     gold: state.gold,
     end: state.end,
-    answer: state.answerId ? (ctx.byId.get(state.answerId) ?? null) : null,
-    passed,
-    salvaged,
-    repans: state.repans,
-    bustedAt,
-    bustedBy: bustedAt ? ctx.puzzle.filters[bustedAt - 1] : null,
-    claimTarget,
+    struckOn: hit >= 0 ? hit + 1 : null,
+    strike: hit >= 0 ? (ctx.byId.get(state.pans[hit].answerId) ?? null) : null,
+    best: bestPassed(state),
   }
+}
+
+export interface DaySummary {
+  /** Gold from each round played so far. */
+  rounds: number[]
+  /** The sweep bonus, once all five rounds are struck. */
+  bonus: number
+  gold: number
+  /** Rounds struck. */
+  struck: number
+  /** Final tier, or `null` until every round is done. */
+  tier: Tier | null
+}
+
+/** A day's total: its rounds' gold, plus the bonus for striking all five. */
+export function summarizeDay(games: readonly Pick<GameState, 'status' | 'end' | 'gold'>[]): DaySummary {
+  const rounds = games.map((g) => g.gold)
+  const struck = games.filter((g) => g.end === 'struck').length
+  const done = games.length >= ROUND_COUNT && games.every((g) => g.status === 'done')
+  const bonus = done && struck === ROUND_COUNT ? SWEEP_GOLD : 0
+  const gold = rounds.reduce((a, b) => a + b, 0) + bonus
+  return { rounds, bonus, gold, struck, tier: done ? tierForGold(gold) : null }
 }
