@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { GameRuleError, MAX_GOLD, PAN_COUNT, SIEVE_GOLD, STRIKE_GOLD, SWEEP_GOLD, bestPassed, checkPan, isOver, panAnswer, sievesShown, startGame, strikeGold, summarize, summarizeDay, tierForGold } from './game'
+import { GameRuleError, MAX_GOLD, PAN_COUNT, SIEVE_GOLD, STRIKE_GOLD, SWEEP_GOLD, bestPassed, checkPan, isOver, panAnswer, sievesShown, startGame, strikeGold, summarize, summarizeDay, tierForGold, timeOutPan } from './game'
 import { zooContext } from './testFixture'
 import type { GameState } from './types'
 
@@ -91,6 +91,17 @@ describe('panning', () => {
     expect(reason(() => panAnswer(s, ctx, 'unicorn'))).toBe('unknown-answer')
     expect(reason(() => panAnswer(pan('giraffe'), ctx, 'lion'))).toBe('wrong-phase')
     expect(checkPan(s, ctx, 'tiger')).toEqual({ ok: true })
+  })
+
+  it('uses up a pan whose time ran out, showing nothing, and ends dry after six', () => {
+    const s = timeOutPan(startGame(ctx))
+    expect(s.pans).toEqual([{ answerId: '', passed: 0, timedOut: true }])
+    expect(sievesShown(s)).toBe(0)
+    expect(bestPassed(s)).toBe(0)
+    expect(checkPan(s, ctx, 'lion')).toEqual({ ok: true })
+    const dry = [1, 2, 3, 4].reduce((g) => timeOutPan(g), panAnswer(s, ctx, 'lion'))
+    expect(dry).toMatchObject({ status: 'done', end: 'dry', gold: 2 * SIEVE_GOLD })
+    expect(reason(() => timeOutPan(dry))).toBe('wrong-phase')
   })
 
   it('summarizes a round still in progress', () => {

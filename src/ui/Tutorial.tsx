@@ -4,7 +4,8 @@ import { markTutorialSeen } from './tutorialSeen'
 
 // How to play, in four pictures: name an answer, it washes through five hidden rules, use what each
 // pan shows you, strike gold. Each picture plays a short animation once (tap it to play it again).
-// It opens by itself the first time someone taps Pan, and from "How to play" on the title.
+// It opens by itself the first time someone taps Pan, and from "Picture guide" on the title.
+// Swipe, tap the dots, or use the arrow keys to move between pictures.
 
 export interface TutorialProps {
   /** The label on the last step's button ("Start panning" when it opened from Pan). */
@@ -26,7 +27,7 @@ const STEPS: Step[] = [
     text: 'Your answer washes through five rings, each a secret rule. It stops at the first rule it breaks.',
     art: () => <SieveArt />,
   },
-  { title: 'Use what you learn', text: 'Every rule you reach stays shown. Aim your next pan at them. You get 6 pans.', art: () => <LearnArt /> },
+  { title: 'Use what you learn', text: 'Every rule you reach stays shown. Aim your next pan at them. You get 6 pans, a minute each.', art: () => <LearnArt /> },
   { title: 'Strike gold', text: 'Pass all five rules to hit the vein. The fewer pans, the more gold.', art: () => <GoldArt /> },
 ]
 
@@ -34,6 +35,8 @@ export function Tutorial({ doneLabel, onDone, onClose }: TutorialProps) {
   const [step, setStep] = useState(0)
   const [replay, setReplay] = useState(0)
   const panel = useRef<HTMLDivElement>(null)
+  const swipe = useRef<{ x: number; y: number } | null>(null)
+  const go = (to: number) => setStep(Math.max(0, Math.min(STEPS.length - 1, to)))
   const last = step === STEPS.length - 1
   const { title, text, art } = STEPS[step]
 
@@ -51,7 +54,22 @@ export function Tutorial({ doneLabel, onDone, onClose }: TutorialProps) {
 
   return (
     <div className="tut-backdrop" onClick={(e) => e.target === e.currentTarget && onClose()}>
-      <div ref={panel} className="tut" role="dialog" aria-modal="true" aria-labelledby="tut-title" tabIndex={-1}>
+      <div
+        ref={panel}
+        className="tut"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="tut-title"
+        tabIndex={-1}
+        onPointerDown={(e) => (swipe.current = { x: e.clientX, y: e.clientY })}
+        onPointerUp={(e) => {
+          const from = swipe.current
+          swipe.current = null
+          if (!from) return
+          const dx = e.clientX - from.x, dy = e.clientY - from.y
+          if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.5) go(step + (dx < 0 ? 1 : -1))
+        }}
+      >
         <button type="button" className="tut-close" onClick={onClose} aria-label="Close how to play">
           ×
         </button>
@@ -65,9 +83,11 @@ export function Tutorial({ doneLabel, onDone, onClose }: TutorialProps) {
           {title}
         </h2>
         <p className="tut-text">{text}</p>
-        <ol className="tut-dots" aria-hidden="true">
+        <ol className="tut-dots">
           {STEPS.map((s, i) => (
-            <li key={s.title} className={i === step ? 'on' : undefined} />
+            <li key={s.title}>
+              <button type="button" className={i === step ? 'on' : undefined} onClick={() => go(i)} aria-label={`Picture ${i + 1}: ${s.title}`} aria-current={i === step ? 'step' : undefined} />
+            </li>
           ))}
         </ol>
         <div className="tut-nav">

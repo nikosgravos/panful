@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { sound } from '../audio/sound'
 import { loadScores } from '../content'
-import { FILTER_COUNT, SWEEP_GOLD, TIER_NAME, formatGold, panCells, pickShare, roundScoreLine, shareText, summarizeDay, type Day, type GameState, type PuzzleContext, type ScoreDistribution } from '../engine'
+import { FILTER_COUNT, SWEEP_GOLD, TIER_NAME, formatGold, pickShare, shareText, summarizeDay, type Day, type GameState, type PuzzleContext, type ScoreDistribution } from '../engine'
 import { dateMs, formatPanDate, untilMidnight } from '../ui/format'
 import { ScoreCurve } from '../ui/ScoreCurve'
 import { SoundButton } from '../ui/SoundButton'
@@ -63,7 +63,7 @@ export function Result({ day, ctxs, games, isToday, onBack }: ResultProps) {
   return (
     <>
       <div className="layout-col layout-top">
-        <section ref={sectionRef} tabIndex={-1} aria-label="Your result" style={{ ...walnut(TIER_COLOR[tier]), display: 'flex', flexDirection: 'column', gap: 10, padding: '12px 14px', outline: 'none' }}>
+        <section ref={sectionRef} tabIndex={-1} aria-label="Your result" style={{ ...walnut(TIER_COLOR[tier]), display: 'flex', flexDirection: 'column', gap: 8, padding: '10px 14px 12px', outline: 'none' }}>
           <span style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}>
             <span style={label('#e8d3a8', 11)}>
               #{day.number} · {isToday ? 'Today' : formatPanDate(dateMs(day.date))}
@@ -85,32 +85,25 @@ export function Result({ day, ctxs, games, isToday, onBack }: ResultProps) {
             </div>
             <span style={{ marginLeft: 'auto', flex: 'none', fontFamily: FONT.rye, fontSize: 32, lineHeight: 1, color: '#ffd34d' }}>{formatGold(sum.gold)}</span>
           </div>
+          {/* One line a round: its prompt, a square per pan (warmer the deeper it got), its gold. */}
           <ol className="day-rounds" aria-label="Your rounds">
             {games.map((g, i) => {
               const ctx = ctxs[i]
               const r = day.rounds[i]
               const name = (id: string) => ctx?.byId.get(id)?.name ?? id
+              const said = (p: GameState['pans'][number]) => (p.timedOut ? 'time ran out' : `${name(p.answerId)}: ${p.passed >= FILTER_COUNT ? 'struck gold' : `${p.passed} of ${FILTER_COUNT}`}`)
               return (
                 <li key={g.puzzleId} className="day-round">
                   <span className="day-round-num" aria-hidden>
                     {i + 1}
                   </span>
-                  <span className="day-round-prompt">
-                    {r.prompt} · {roundScoreLine(g)}
+                  <span className="day-round-prompt">{r.prompt}</span>
+                  <span className="day-round-pans" role="img" aria-label={g.pans.map(said).join(', ')}>
+                    {g.pans.map((p, j) => (
+                      <i key={j} className={p.timedOut ? 'lost' : `d${Math.min(p.passed, FILTER_COUNT)}`} title={said(p)} />
+                    ))}
                   </span>
                   <span className={`day-round-gold${g.end === 'struck' ? '' : ' dry'}`}>{formatGold(g.gold)}</span>
-                  <ol className="grid" aria-label={`Pans in ${r.prompt}`}>
-                    {g.pans.map((p) => (
-                      <li key={p.answerId} className={p.passed >= FILTER_COUNT ? 'struck' : undefined}>
-                        <span className="cells" aria-hidden>
-                          {panCells(p).map((c, k) => (
-                            <i key={k} className={c} />
-                          ))}
-                        </span>
-                        <span className="grid-name">{name(p.answerId)}</span>
-                      </li>
-                    ))}
-                  </ol>
                 </li>
               )
             })}
@@ -143,8 +136,7 @@ export function Result({ day, ctxs, games, isToday, onBack }: ResultProps) {
                 <span className="answers-title">
                   <span className="answers-prompt">{r.prompt}</span>
                   <span className="answers-count">
-                    {formatGold(all.length)} {all.length === 1 ? 'answer' : 'answers'}
-                    {r.vein ? ` · ${r.vein}` : ''}
+                    {r.vein ? `The vein: ${r.vein}` : 'The vein'} · {formatGold(all.length)} {all.length === 1 ? 'answer' : 'answers'}
                   </span>
                 </span>
               </summary>

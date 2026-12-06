@@ -13,14 +13,22 @@ export function formatGold(n: number): string {
   return Math.round(n).toLocaleString('en-US')
 }
 
-/** A pan's five cells, top sieve first. */
+/** A pan whose time ran out, in the share text. */
+export const TIMED_OUT_EMOJI = '⬜'
+
+/** A pan's five cells, top sieve first (all mud when its time ran out). */
 export function panCells(pan: Pan): Cell[] {
-  return Array.from({ length: FILTER_COUNT }, (_, k) => (k < pan.passed ? 'pass' : k === pan.passed ? 'caught' : 'mud'))
+  return Array.from({ length: FILTER_COUNT }, (_, k) => (pan.timedOut ? 'mud' : k < pan.passed ? 'pass' : k === pan.passed ? 'caught' : 'mud'))
+}
+
+/** A pan as one square, warmer the deeper it got. */
+export function panEmoji(pan: Pan): string {
+  return pan.timedOut ? TIMED_OUT_EMOJI : DEPTH_EMOJI[Math.min(pan.passed, FILTER_COUNT)]
 }
 
 /** A round as one line: its number, then a square per pan. */
 export function roundLine(state: Pick<GameState, 'pans'>, round = 1): string {
-  return `${round} ${state.pans.map((p) => DEPTH_EMOJI[Math.min(p.passed, FILTER_COUNT)]).join('')}`
+  return `${round} ${state.pans.map(panEmoji).join('')}`
 }
 
 /**

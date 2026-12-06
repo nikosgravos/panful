@@ -1,13 +1,13 @@
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from 'react'
 import { SIEVE_MS, sieveAt } from '../audio/cues'
-import { FILTER_COUNT, PAN_COUNT, bestPassed, checkPan, formatGold, pickShare, sievesShown, type Day, type GameState, type PuzzleContext } from '../engine'
+import { FILTER_COUNT, PAN_COUNT, PAN_TIME_MS, bestPassed, checkPan, formatGold, pickShare, sievesShown, type Day, type GameState, type PuzzleContext } from '../engine'
 import { AnswerBar } from '../ui/AnswerBar'
 import { FINE_POINTER, useAutocorrect, useReducedMotion, useWide } from '../ui/hooks'
 import { goldButton } from '../ui/pixel'
 import { MiniPan } from '../ui/MiniPan'
-import { HelpButton } from '../ui/HelpButton'
 import { SoundButton } from '../ui/SoundButton'
-import { PAN_FLOOR, PAN_VEIN, panArt } from './panArt'
+import { ANCHOR_FOOT, ANCHOR_HAT, sceneAnchor } from '../scene/anchor'
+import { GOLD_SPREAD, PAN_FLOOR, PAN_VEIN, panArt } from './panArt'
 import { RIPPLE_BOX, SURFACE_BOX, boxStyle, usePanWater, type Flecks } from './panWater'
 import { answerNoun, readTyped } from '../ui/typed'
 
@@ -21,6 +21,8 @@ export interface PlayProps {
   /** The next round's pool has loaded. */
   nextReady: boolean
   onPan: (answerId: string) => void
+  /** The pan's minute ran out with nothing fair typed: the pan is lost. */
+  onTimeout: () => void
   onNext: () => void
 }
 
@@ -34,7 +36,7 @@ const delay = (ms: number) => ({ '--d': `${ms}ms` }) as CSSProperties
  * A round: the prompt on a sign, the sluice box (five muddy riffles and the vein), and the answer
  * box with the pans left. Nothing to read first: type, pan, watch.
  */
-export function Play({ day, round, games, ctx, game, nextReady, onPan, onNext }: PlayProps) {
+export function Play({ day, round, games, ctx, game, nextReady, onPan, onTimeout, onNext }: PlayProps) {
   const { puzzle } = ctx
   const [value, setValue] = useState('')
   const [note, setNote] = useState<{ text: string; error: boolean } | null>(null)
@@ -53,16 +55,60 @@ export function Play({ day, round, games, ctx, game, nextReady, onPan, onNext }:
   const [settled, setSettled] = useState(n)
   const busy = settled !== n
   const [over, setOver] = useState(game.status === 'done')
+  // Each pan gets a minute, counted while it's yours to pan (not while an answer washes down, nor
+  // while the game is hidden). Once the last pan has washed down, the next one gets a fresh minute.
+  const [left, setLeft] = useState(PAN_TIME_MS)
+  const panning = game.status === 'panning'
   useEffect(() => {
     if (!latest) return
     const strike = latest.passed >= FILTER_COUNT
-    const washed = reduced ? 0 : sieveAt(Math.min(latest.passed, FILTER_COUNT - 1)) + 260
-    const timers = [window.setTimeout(() => setSettled(n), washed)]
+    const washed = reduced || latest.timedOut ? 0 : sieveAt(Math.min(latest.passed, FILTER_COUNT - 1)) + 260
+    const timers = [
+      window.setTimeout(() => {
+        setSettled(n)
+        setLeft(PAN_TIME_MS)
+      }, washed),
+    ]
     if (game.status === 'done') timers.push(window.setTimeout(() => setOver(true), reduced ? 200 : strike ? sieveAt(FILTER_COUNT) + STRIKE_PAUSE_MS : washed + DRY_PAUSE_MS))
     return () => timers.forEach((t) => window.clearTimeout(t))
     // Once per pan.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [n])
+
+  // Time's up: a fair answer already typed still counts; otherwise the pan is lost.
+  const expire = useRef(() => {})
+  useEffect(() => {
+    expire.current = () => {
+      const t = readTyped(ctx, value, game)
+      setValue('')
+      if (t.kind === 'match' && checkPan(game, ctx, t.answer.id).ok) {
+        setNote(null)
+        onPan(t.answer.id)
+      } else {
+        setNote({ text: "Time's up: that pan is lost", error: true })
+        onTimeout()
+      }
+    }
+  })
+  // The clock runs from a full minute whenever a pan is yours (it was reset as the last one settled).
+  useEffect(() => {
+    if (!panning || busy) return
+    let remaining = PAN_TIME_MS
+    let last = performance.now()
+    const id = window.setInterval(() => {
+      const now = performance.now()
+      const dt = now - last
+      last = now
+      if (document.hidden) return
+      remaining = Math.max(0, remaining - dt)
+      setLeft(remaining)
+      if (remaining === 0) {
+        window.clearInterval(id)
+        expire.current()
+      }
+    }, 200)
+    return () => window.clearInterval(id)
+  }, [panning, busy])
 
   const submit = () => {
     const t = readTyped(ctx, value, game)
@@ -84,10 +130,7 @@ export function Play({ day, round, games, ctx, game, nextReady, onPan, onNext }:
           <h1 id="prompt" ref={promptRef} className="sign-prompt">
             {puzzle.prompt}
           </h1>
-          <div className="sign-tools">
-            <HelpButton size={28} />
-            <SoundButton size={28} />
-          </div>
+          <SoundButton size={28} />
         </header>
         <GoldPan ctx={ctx} game={game} revealed={over} />
       </div>
@@ -97,7 +140,8 @@ export function Play({ day, round, games, ctx, game, nextReady, onPan, onNext }:
       <div className="layout-col layout-bottom">
         <section className="dock" aria-label="Your answer">
           <Pips used={n} done={game.status === 'done'} />
-          {game.status === 'panning' ? (
+          {panning && <PanTimer left={left} paused={busy} />}
+          {panning ? (
             <AnswerBar
               value={value}
               onChange={(v) => {
@@ -106,7 +150,7 @@ export function Play({ day, round, games, ctx, game, nextReady, onPan, onNext }:
               }}
               onSubmit={submit}
               submitLabel="Pan"
-              placeholder={`${puzzle.prompt}…`}
+              placeholder={`Type ${noun.a}…`}
               note={note}
               correction={correction}
               busy={busy}
@@ -125,6 +169,22 @@ export function Play({ day, round, games, ctx, game, nextReady, onPan, onNext }:
         </section>
       </div>
     </>
+  )
+}
+
+/** The pan's minute: a fuse burning down, red for the last ten seconds. */
+function PanTimer({ left, paused }: { left: number; paused: boolean }) {
+  const secs = Math.ceil(left / 1000)
+  const low = secs <= 10 && !paused
+  return (
+    <div className={`pan-timer${low ? ' low' : ''}${paused ? ' paused' : ''}`} role="timer" aria-label={`${secs} seconds left for this pan`}>
+      <span className="pan-timer-track" aria-hidden>
+        <i style={{ transform: `scaleX(${left / PAN_TIME_MS})` }} />
+      </span>
+      <span className="pan-timer-secs" aria-hidden>
+        0:{String(secs).padStart(2, '0')}
+      </span>
+    </div>
   )
 }
 
@@ -170,8 +230,10 @@ const ringMid = (k: number) => FLOOR - BAND * k - BAND / 2
 const RULE_SPAN = 186
 const STONE_SPAN = 128
 const BADGE_AT = 12
-const RULE_FONT = 15
-const STONE_FONT = 12.5
+const RULE_FONT = 18
+const STONE_FONT = 14
+/** The rules' font (Oswald, narrow and clear) is about this wide per letter, in ems. */
+const RULE_EM = 0.47
 
 const at = (r: number, deg: number) => `${(C + r * Math.cos((deg * Math.PI) / 180)).toFixed(2)} ${(C + r * Math.sin((deg * Math.PI) / 180)).toFixed(2)}`
 const xy = (r: number, deg: number) => [C + r * Math.cos((deg * Math.PI) / 180), C + r * Math.sin((deg * Math.PI) / 180)] as const
@@ -182,11 +244,11 @@ const bottomArc = (r: number) => `M ${at(r, 90 + STONE_SPAN / 2)} A ${r} ${r} 0 
 const arcLength = (r: number, span: number) => (Math.PI * r * span) / 180
 
 /** A rule's font size: as big as fits along its ring. */
-const ruleFont = (k: number, rule: string) => Math.min(RULE_FONT, arcLength(ringMid(k), RULE_SPAN) / (rule.length * 0.6))
+const ruleFont = (k: number, rule: string) => Math.min(RULE_FONT, arcLength(ringMid(k), RULE_SPAN) / (rule.length * RULE_EM))
 
 /** The answers a ring caught, newest first, as many as fit along its bottom ("+2 · …" for the rest). */
 function stoneText(k: number, names: string[]): string {
-  const room = Math.floor(arcLength(ringMid(k), STONE_SPAN) / (STONE_FONT * 0.5))
+  const room = Math.floor(arcLength(ringMid(k), STONE_SPAN) / (STONE_FONT * 0.46))
   const out: string[] = []
   for (let i = names.length - 1; i >= 0; i--) {
     const next = [names[i], ...out].join(' · ')
@@ -269,35 +331,47 @@ function usePromptFit(ref: React.RefObject<HTMLElement | null>, text: string) {
   }, [ref, text])
 }
 
-/** The smallest the pan gets on a phone, even if that means overlapping Nugs. */
-const PAN_MIN_PX = 210
+/** The smallest the pan gets on a phone. */
+const PAN_MIN_PX = 200
 
 /**
- * On phones the canyon scene shows below the pan, with Nugs sitting in the river pan: the pan here
- * shrinks to end above Nugs' hat (but never below PAN_MIN_PX). On wide screens the CSS sizes it.
+ * On phones Nugs stands in the river pan right on top of the dock (the scene is told where it is),
+ * and the gold pan fills the room between the sign and Nugs' hat. Everything is measured in the
+ * game's own box, never the window: a phone's keyboard and toolbars change the window's height,
+ * and the pan mustn't jump while you type. While the answer box has focus nothing moves at all,
+ * unless the phone turns. On wide screens the CSS sizes the pan.
  */
 function usePanFit(ref: React.RefObject<HTMLElement | null>): number | undefined {
   const wide = useWide()
   const [size, setSize] = useState<number>()
   useLayoutEffect(() => {
-    if (wide) return
+    const el = ref.current
+    const ui = el?.closest('.layout-ui')
+    const stage = el?.closest('.layout')
+    if (wide || !el || !ui || !stage) return
+    let width = -1
     const fit = () => {
-      const el = ref.current
-      if (!el?.parentElement) return
-      const W = window.innerWidth, H = window.innerHeight
-      // The scene's scale and the top of Nugs' hat (drawScene.ts: 130 × 281 units, bottom-aligned; the hat reaches y ≈ 144).
-      const u = Math.min(W / 130, H / 281)
-      const hat = H - (281 - 144) * u
-      const room = (hat - el.getBoundingClientRect().top - 6) * (400 / 408)
+      const dock = ui.querySelector('.dock')
+      if (!dock || !el.parentElement) return
+      if (document.activeElement instanceof HTMLInputElement && stage.clientWidth === width) return
+      width = stage.clientWidth
+      const top = stage.getBoundingClientRect().top
+      // The scene's scale (drawScene.ts: 130 × 281 units filling the game's box).
+      const u = Math.min(stage.clientWidth / 130, stage.clientHeight / 281)
+      const floor = dock.getBoundingClientRect().top - top
+      sceneAnchor.floor = floor
+      const hat = floor - (ANCHOR_FOOT - ANCHOR_HAT) * u
+      const room = (hat - (el.getBoundingClientRect().top - top) - 4) * (400 / 408)
       setSize(Math.floor(Math.max(PAN_MIN_PX, Math.min(el.parentElement.clientWidth, room))))
     }
     // The observer reports once straight away (before the first paint), then on every change.
     const ro = new ResizeObserver(fit)
-    if (ref.current?.parentElement) ro.observe(ref.current.parentElement)
+    for (const box of [stage, ui, el.parentElement, ui.querySelector('.dock')]) if (box) ro.observe(box)
     window.addEventListener('resize', fit)
     return () => {
       ro.disconnect()
       window.removeEventListener('resize', fit)
+      sceneAnchor.floor = null
     }
   }, [wide, ref])
   return wide ? undefined : size
@@ -319,7 +393,7 @@ export function GoldPan({ ctx, game, revealed = false }: { ctx: PuzzleContext; g
   const example = !struck && revealed ? [...ctx.vein].sort((a, b) => pickShare(ctx, b) - pickShare(ctx, a))[0] : undefined
   const veinName = struck ? name(latest.answerId) : example ? name(example) : ''
   // The nugget starts on the outer ring, at nine o'clock, and rolls in one ring per sieve.
-  const roll = latest ? (struck ? ringMid(0) : BAND * latest.passed) : 0
+  const roll = latest && !latest.timedOut ? (struck ? ringMid(0) : BAND * latest.passed) : 0
   const box = { x: C - FLOOR - 1, y: C - FLOOR - 1, width: (FLOOR + 1) * 2, height: (FLOOR + 1) * 2 }
   /** A ring of the sand bed: the painted bed seen through the ring's uneven mask, with a dark crest at its edges like the heap under Nugs. */
   const sand = (k: number) =>
@@ -463,7 +537,7 @@ export function GoldPan({ ctx, game, revealed = false }: { ctx: PuzzleContext; g
           {(struck || example) &&
             (art ? (
               <g className="vein-gold">
-                <image href={art.gold} x={C - VEIN} y={C - VEIN} width={VEIN * 2} height={VEIN * 2} mask="url(#gp-vein-mask)" />
+                <image href={art.gold} x={C - VEIN * GOLD_SPREAD} y={C - VEIN * GOLD_SPREAD} width={VEIN * GOLD_SPREAD * 2} height={VEIN * GOLD_SPREAD * 2} />
               </g>
             ) : (
               <g className="vein-gold">
@@ -479,7 +553,8 @@ export function GoldPan({ ctx, game, revealed = false }: { ctx: PuzzleContext; g
         <circle cx={C} cy={C} r={FLOOR + 1} fill="url(#gp-water)" />
         <circle cx={C} cy={C} r={FLOOR + 1} fill="url(#gp-sky)" />
         <circle cx={C} cy={C} r={FLOOR + 1} fill="url(#gp-wall)" />
-        <circle cx={C} cy={C} r={VEIN + 0.5} fill="none" stroke="#ffd34d" strokeOpacity={0.35} strokeWidth={1} strokeDasharray="2 5" />
+        {/* The vein's faint edge, until gold covers it (and spills past it). */}
+        {!struck && !example && <circle cx={C} cy={C} r={VEIN + 0.5} fill="none" stroke="#ffd34d" strokeOpacity={0.35} strokeWidth={1} strokeDasharray="2 5" />}
       </svg>
       {/* Its surface: the sun glittering in a column on the far side, sparkles coming and going, the water's edge sloshing against the wall, and foam outside on the waterline (panWater.ts). */}
       <canvas ref={surfaceRef} className="gp-water" style={boxStyle(SURFACE_BOX)} aria-hidden />
@@ -487,8 +562,8 @@ export function GoldPan({ ctx, game, revealed = false }: { ctx: PuzzleContext; g
         {/* Over the water: each ring's colour, its rule, the answers it caught, its riffle and badge. */}
         {rings.map(({ f, k, now, was, late }) => {
           const open = k < shown || revealed
-          const flash = !latest || late ? null : k < latest.passed ? 'pass' : k === latest.passed ? 'caught' : null
-          const caught = game.pans.filter((p) => p.passed === k).map((p) => name(p.answerId))
+          const flash = !latest || late || latest.timedOut ? null : k < latest.passed ? 'pass' : k === latest.passed ? 'caught' : null
+          const caught = game.pans.filter((p) => p.passed === k && !p.timedOut).map((p) => name(p.answerId))
           const [bx, by] = xy(ringMid(k), BADGE_AT)
           return (
             <g key={`${k}-${n}`} className={`ring ${late && revealed ? 'late' : now}${flash === 'caught' ? ' caught' : ''}`} style={delay(sieveAt(k))}>
@@ -536,7 +611,7 @@ export function GoldPan({ ctx, game, revealed = false }: { ctx: PuzzleContext; g
         <circle cx={128} cy={30} r={26} fill="url(#gp-glint)" />
 
         {/* The latest pan: a nugget dropped on the outer ring, rolling in. */}
-        {latest && (
+        {latest && !latest.timedOut && (
           <g key={`nugget-${n}`} transform={`translate(${C - ringMid(0)} ${C})`}>
             <g className="nugget-drop">
               <g className="nugget-roll" style={{ '--to': `${roll}px`, '--t': `${Math.max(1, latest.passed) * SIEVE_MS}ms` } as CSSProperties}>
@@ -552,13 +627,14 @@ export function GoldPan({ ctx, game, revealed = false }: { ctx: PuzzleContext; g
       </svg>
       {veinName && (
         <div className={`vein-label${struck ? ' struck' : ' shown'}`} style={delay(struck ? sieveAt(FILTER_COUNT) : 300)}>
+          <span className="vein-tag">The vein</span>
           <span className="vein-name">{veinName}</span>
           {struck && <span className="vein-plus">+{formatGold(game.gold)}</span>}
         </div>
       )}
       <ol className="sr-only">
         {filters.map((f, k) => {
-          const caught = game.pans.filter((p) => p.passed === k).map((p) => name(p.answerId))
+          const caught = game.pans.filter((p) => p.passed === k && !p.timedOut).map((p) => name(p.answerId))
           const st = stateOf(k, game.pans)
           return <li key={k}>{k < shown || revealed ? `Ring ${k + 1}: ${f.rule}${st === 'cleared' ? ', passed' : st === 'blocking' ? ', not passed yet' : ''}${caught.length ? `. Caught: ${caught.join(', ')}` : ''}` : `Ring ${k + 1}: hidden`}</li>
         })}

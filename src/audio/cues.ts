@@ -61,6 +61,8 @@ export function cuesFor(prev: Moment, next: Moment, tier: Tier | null): Cue[] {
   if (a === 'play' && b === 'play' && prev.game.puzzleId && prev.game.puzzleId !== next.game.puzzleId) out.push({ cue: 'start' })
   if (prev.game.puzzleId !== next.game.puzzleId || next.game.pans.length <= prev.game.pans.length) return out
   for (const p of next.game.pans.slice(prev.game.pans.length)) {
+    // A pan lost to the clock washes nothing down (the answer box knocks for it).
+    if (p.timedOut) continue
     const vein = p.passed >= 5
     out.push({ cue: 'drop' }, { cue: 'shake' }, { cue: 'wash', passed: p.passed, caught: !vein })
     if (vein) out.push({ cue: 'strike' })

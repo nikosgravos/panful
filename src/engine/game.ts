@@ -17,6 +17,9 @@ import type { Answer, Area, GameEnd, GameState, Pan } from './types'
 /** How many answers a round allows. */
 export const PAN_COUNT = 6
 
+/** How long each pan may take before it's lost, in milliseconds. */
+export const PAN_TIME_MS = 60_000
+
 /** Rounds in a day. */
 export const ROUND_COUNT = 5
 
@@ -122,14 +125,23 @@ export function bestPassed(state: Pick<GameState, 'pans'>): number {
 
 /** How many sieves have been rinsed (their rules shown): every sieve some pan reached. */
 export function sievesShown(state: Pick<GameState, 'pans'>): number {
-  return state.pans.reduce((m, p) => Math.max(m, Math.min(FILTER_COUNT, p.passed + 1)), 0)
+  return state.pans.reduce((m, p) => (p.timedOut ? m : Math.max(m, Math.min(FILTER_COUNT, p.passed + 1))), 0)
 }
 
 /** Washes an answer down the sluice. Throws a GameRuleError for an illegal move. */
 export function panAnswer(state: GameState, ctx: PuzzleContext, answerId: string): GameState {
   const check = checkPan(state, ctx, answerId)
   if (!check.ok) throw new GameRuleError(check.reason, MESSAGES[check.reason])
-  const pan: Pan = { answerId, passed: sievesPassed(ctx, answerId) }
+  return addPan(state, { answerId, passed: sievesPassed(ctx, answerId) })
+}
+
+/** The pan's minute ran out with nothing panned: the pan is used up, and shows nothing. */
+export function timeOutPan(state: GameState): GameState {
+  if (state.status !== 'panning') throw new GameRuleError('wrong-phase', MESSAGES['wrong-phase'])
+  return addPan(state, { answerId: '', passed: 0, timedOut: true })
+}
+
+function addPan(state: GameState, pan: Pan): GameState {
   const pans = [...state.pans, pan]
   if (pan.passed === FILTER_COUNT) return { ...state, pans, status: 'done', end: 'struck', gold: strikeGold(pans.length) }
   if (pans.length >= PAN_COUNT) return { ...state, pans, status: 'done', end: 'dry', gold: bestPassed({ pans }) * SIEVE_GOLD }

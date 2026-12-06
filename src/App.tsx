@@ -2,7 +2,7 @@ import { useEffect, useReducer } from 'react'
 import type { Screen } from './audio/cues'
 import { useGameSound } from './audio/useSound'
 import { loadPuzzle, todaysDay } from './content'
-import { GameRuleError, ROUND_COUNT, bestPassed, panAnswer, startGame, summarizeDay, type Day, type GameState, type PuzzleContext } from './engine'
+import { GameRuleError, ROUND_COUNT, bestPassed, panAnswer, startGame, summarizeDay, timeOutPan, type Day, type GameState, type PuzzleContext } from './engine'
 import type { SceneVariant } from './scene/drawScene'
 import { Scene } from './scene/Scene'
 import { Archive } from './screens/Archive'
@@ -35,6 +35,7 @@ type Action =
   | { type: 'choose'; day: Day }
   | { type: 'start' }
   | { type: 'pan'; answerId: string }
+  | { type: 'timeout' }
   | { type: 'next' }
   | { type: 'camp'; today: Day }
 
@@ -64,6 +65,8 @@ function reducer(state: AppState, action: Action): AppState {
         const ctx = ctxs[round]
         return screen === 'play' && ctx && game ? { ...state, games: games.map((g, i) => (i === round ? panAnswer(g, ctx, action.answerId) : g)) } : state
       }
+      case 'timeout':
+        return screen === 'play' && game ? { ...state, games: games.map((g, i) => (i === round ? timeOutPan(g) : g)) } : state
       case 'next': {
         if (screen !== 'play' || game?.status !== 'done') return state
         if (round + 1 >= Math.min(ROUND_COUNT, day.rounds.length)) return { ...state, screen: 'result' }
@@ -146,6 +149,7 @@ export default function App() {
             game={game}
             nextReady={round + 1 >= day.rounds.length || !!ctxs[round + 1]}
             onPan={(answerId) => dispatch({ type: 'pan', answerId })}
+            onTimeout={() => dispatch({ type: 'timeout' })}
             onNext={() => dispatch({ type: 'next' })}
           />
         )}

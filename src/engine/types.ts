@@ -84,10 +84,15 @@ export interface Puzzle {
   vein?: string
 }
 
-/** One answer washed down the sluice. `passed`: how many sieves it got through (5 = the vein). */
+/**
+ * One answer washed down the sluice. `passed`: how many sieves it got through (5 = the vein).
+ * A pan whose minute ran out before anything was panned is `timedOut`: no answer (`answerId` is
+ * empty), nothing passed and nothing shown.
+ */
 export interface Pan {
   answerId: string
   passed: number
+  timedOut?: true
 }
 
 /** How a finished round ended: `struck` the vein, or `dry` (six pans and no vein). */

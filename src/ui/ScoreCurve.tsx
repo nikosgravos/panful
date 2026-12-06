@@ -5,12 +5,12 @@ import { FONT, inset, label } from './pixel'
 import { beatPercent, standingText } from './verdict'
 
 /** The curve's drawing area: its height, the room above the peak and at the sides for the coin, and the scale under it. */
-const H = 76
+const H = 56
 const TOP = 9
 const SIDE = 9
 const AXIS = 15
 /** Height of the whole card, reserved while the scores load so nothing jumps. */
-const CARD_HEIGHT = 130
+const CARD_HEIGHT = 110
 /** How long the gold takes to pour along the curve to your score. */
 const SWEEP_MS = 1100
 const TICKS = [500, 1000, 1500, 2000]

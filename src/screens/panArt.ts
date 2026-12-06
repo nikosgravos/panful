@@ -9,7 +9,7 @@ import { FILTER_COUNT } from '../engine'
 export interface PanArt {
   /** The bed of sand, gravel and black sand over the whole floor, 744 px square (2 px per pan unit). */
   bed: string
-  /** The vein once struck: gold dust and nuggets, 330 px square for its 104-unit circle. */
+  /** The vein once struck: a heap of gold dust and nuggets, 440 px square, GOLD_SPREAD times the vein's size. */
   gold: string
   /** The rolling nugget, 48 px. */
   nugget: string
@@ -18,6 +18,8 @@ export interface PanArt {
 /** The pan's geometry, in pan units (the SVG is 400 wide): the floor's radius and the vein's. */
 export const PAN_FLOOR = 185
 export const PAN_VEIN = 52
+/** The gold picture covers this many times the vein's radius: its dust and strays spill past the black sand. */
+export const GOLD_SPREAD = 1.3
 
 let cached: PanArt | null | undefined
 const done: Partial<PanArt> = {}
@@ -273,26 +275,66 @@ function paintBed(): string {
   return c.toDataURL('image/jpeg', 0.9)
 }
 
-/** The vein struck: a pile of gold dust lit from above, with nuggets round its edge (clear of the answer's name). */
+/**
+ * The vein struck: a heap of gold dust as it settles in a real pan, uneven and a little off-centre,
+ * thinning into scattered grains at its edge, with nuggets in and around it and a few that spilled
+ * past the black sand. Transparent round the heap, so the black sand shows between the strays.
+ * Painted GOLD_SPREAD times the vein's radius, for the spill.
+ */
 function paintGold(): string {
-  const S = 330, R = S / 2
+  const S = 440, R = S / 2, V = R / GOLD_SPREAD
   const [c, g] = canvas(S)
   const r = rng(91)
-  g.fillStyle = radial(g, R * 0.85, R * 0.7, R * 1.25, [[0, '#fff3b0'], [0.45, '#ffd34d'], [0.8, '#e0a028'], [1, '#b8700c']])
-  g.fillRect(0, 0, S, S)
-  for (let k = 0; k < 900; k++) {
-    const x = r() * S, y = r() * S, s = 0.8 + r() * 1.6
+  // The heap: a lumpy outline (never a circle), its shadow on the sand, then the dust lit from above.
+  const heap = lumpy(R + V * 0.05, R + V * 0.04, V * 0.8, V * 0.74, r, 13, 0.42)
+  g.save()
+  g.translate(V * 0.04, V * 0.08)
+  blob(g, heap)
+  g.fillStyle = 'rgba(30,18,4,0.4)'
+  g.filter = `blur(${V * 0.06}px)`
+  g.fill()
+  g.restore()
+  g.filter = 'none'
+  blob(g, heap)
+  g.fillStyle = radial(g, R - V * 0.25, R - V * 0.3, V * 1.15, [[0, '#fff3b0'], [0.4, '#ffd34d'], [0.78, '#e0a028'], [1, '#b8700c']])
+  g.fill()
+  g.save()
+  blob(g, heap)
+  g.clip()
+  for (let k = 0; k < 700; k++) {
+    const x = R + (r() - 0.5) * 2 * V, y = R + (r() - 0.5) * 2 * V, s = 0.8 + r() * 1.6
     ellipse(g, x, y, s * 1.3, s, r() * 3)
     g.fillStyle = k % 3 ? 'rgba(255,246,200,0.7)' : 'rgba(160,96,10,0.45)'
     g.fill()
   }
-  const lumps: { x: number; y: number; s: number }[] = []
-  for (let k = 0; k < 22; k++) {
-    const a = (k / 22) * TAU + r() * 0.3, d = 0.68 + r() * 0.3
-    lumps.push({ x: R + Math.cos(a) * d * R, y: R + Math.sin(a) * d * R, s: 10 + r() * 14 * d })
+  // A little black sand still mixed in, in streaks.
+  for (let k = 0; k < 40; k++) {
+    const a = r() * TAU, d = V * (0.35 + r() * 0.5)
+    ellipse(g, R + Math.cos(a) * d, R + Math.sin(a) * d, 2 + r() * 4, 1 + r() * 1.5, a + Math.PI / 2)
+    g.fillStyle = 'rgba(42,36,32,0.35)'
+    g.fill()
   }
-  lumps.sort((a, b) => a.y - b.y).forEach(({ x, y, s }) => nugget(g, x, y, s, r))
-  return c.toDataURL('image/jpeg', 0.9)
+  g.restore()
+  // The heap thins out: gold grains scattered round its edge, fewer the further they are.
+  for (let k = 0; k < 520; k++) {
+    const a = r() * TAU, d = V * (0.62 + r() ** 1.8 * 0.72), s = 0.7 + r() * 1.5
+    ellipse(g, R + Math.cos(a) * d, R + Math.sin(a) * d, s * 1.2, s, r() * 3)
+    g.fillStyle = k % 4 ? 'rgba(255,214,90,0.85)' : 'rgba(255,246,200,0.9)'
+    g.fill()
+  }
+  // Nuggets: a ring of them round the heap (clear of the answer's name in the middle), at uneven
+  // distances, and a few strays that rolled further out.
+  const lumps: { x: number; y: number; s: number }[] = []
+  for (let k = 0; k < 15; k++) {
+    const a = (k / 15) * TAU + (r() - 0.5) * 0.5, d = V * (0.58 + r() * 0.38)
+    lumps.push({ x: R + Math.cos(a) * d, y: R + Math.sin(a) * d, s: 8 + r() * 12 })
+  }
+  for (let k = 0; k < 5; k++) {
+    const a = r() * TAU, d = V * (1.02 + r() * 0.22)
+    lumps.push({ x: R + Math.cos(a) * d, y: R + Math.sin(a) * d, s: 5 + r() * 5 })
+  }
+  lumps.sort((p, q) => p.y - q.y).forEach(({ x, y, s }) => nugget(g, x, y, s, r))
+  return c.toDataURL('image/png')
 }
 
 function paintNugget(): string {

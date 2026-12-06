@@ -3,6 +3,7 @@ import { sound } from '../audio/sound'
 import { soundstage } from '../audio/soundstage'
 import { useReducedMotion } from '../ui/hooks'
 import { onFrame } from '../ui/ticker'
+import { sceneAnchor } from './anchor'
 import type { NugsVariant } from './nugs'
 import { createSceneRenderer, sceneLabel, type SceneOutcome, type SceneRenderer, type SceneVariant } from './drawScene'
 
@@ -80,7 +81,9 @@ export function Scene({ variant = 'title', outcome = 'gold', nugs = 'golden', la
         }
       }
       try {
-        renderer.draw(cv, { variant, outcome, nugs, reducedMotion, stage, shakeKey, ...(layout && { shift: layout.shift * (cv.width / Math.max(1, cv.clientWidth)), reserve: layout.reserve * (cv.width / Math.max(1, cv.clientWidth)) }) })
+        const k = cv.width / Math.max(1, cv.clientWidth)
+        const floor = sceneAnchor.floor === null ? undefined : sceneAnchor.floor * k
+        renderer.draw(cv, { variant, outcome, nugs, reducedMotion, stage, shakeKey, floor, ...(layout && { shift: layout.shift * (cv.width / Math.max(1, cv.clientWidth)), reserve: layout.reserve * (cv.width / Math.max(1, cv.clientWidth)) }) })
       } catch (e) {
         if (import.meta.env.DEV) console.error(e)
       }

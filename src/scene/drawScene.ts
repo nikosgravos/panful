@@ -36,7 +36,12 @@ export interface SceneOptions {
   stage?: number
   /** Changes on each reveal: the pan shakes for a moment, then settles. */
   shakeKey?: number
+  /** Canvas pixels from the top to where the river pan should stand (the dock's top, on phones): the design moves so its pan's foot is there. */
+  floor?: number
 }
+
+/** Where the river pan's foot is, in design units (its base reaches y = 189). */
+const PAN_FOOT = 192
 
 /** How long the pan shakes after a reveal, in seconds. */
 const SHAKE_S = 1.5
@@ -132,9 +137,9 @@ export function createSceneRenderer() {
   const bits: { x: number; y: number; vx: number; vy: number; at: number; life: number; color: string; star: boolean; fall: number }[] = []
   let hopAt = -Infinity, knockAt = -Infinity, flareAt = -Infinity
   const startle = [-Infinity, -Infinity, -Infinity]
-  let frame: { W: number; u: number; X: (x: number) => number; hz: number; sand: number; H: number; title: boolean; birds: (Pt | null)[]; nugs: Pt; nugsSize: number; waterW: number; still: boolean } | null = null
+  let frame: { W: number; u: number; oy: number; X: (x: number) => number; hz: number; sand: number; H: number; title: boolean; birds: (Pt | null)[]; nugs: Pt; nugsSize: number; waterW: number; still: boolean } | null = null
 
-  function draw(cv: HTMLCanvasElement, { variant: v, outcome: out, nugs: look, reducedMotion, shift = 0, reserve = 0, stage: stageIn = 0, shakeKey }: SceneOptions) {
+  function draw(cv: HTMLCanvasElement, { variant: v, outcome: out, nugs: look, reducedMotion, shift = 0, reserve = 0, stage: stageIn = 0, shakeKey, floor }: SceneOptions) {
     const W = cv.width, H = cv.height
     if (W < 4 || H < 4) return
     const ctx = cv.getContext('2d', { alpha: false }); if (!ctx) return
@@ -160,7 +165,9 @@ export function createSceneRenderer() {
 
     // Centred, or `shift` left of centre beside a UI column, leaving `reserve` of width for it.
     const u = Math.min(Math.max(4, W - reserve) / 130, H / 281)
-    const ox = W / 2 - shift - 65 * u, oy = H - 281 * u
+    // Bottom-aligned, or standing the river pan on `floor` (whole pixels, so the cached background
+    // isn't redrawn for a sub-pixel change).
+    const ox = W / 2 - shift - 65 * u, oy = floor === undefined ? H - 281 * u : Math.round(floor - PAN_FOOT * u)
     const X = (x: number) => ox + x * u
     const Y = (y: number) => oy + y * u
     const title = v === 'title'
@@ -175,7 +182,7 @@ export function createSceneRenderer() {
     if (!reducedMotion) life.tick(air)
     const panOf = (x: number) => Math.max(-1, Math.min(1, (x / W) * 2 - 1))
     const birds: (Pt | null)[] = [null, null, null]
-    frame = { W, H, u, X, hz, sand, title, birds, nugs: [X(58.5), hz - 11 * u], nugsSize: 16 * Math.max(1, Math.round(u * 0.8)), waterW: Math.max(40, W - reserve), still: reducedMotion }
+    frame = { W, H, u, oy, X, hz, sand, title, birds, nugs: [X(58.5), hz - 11 * u], nugsSize: 16 * Math.max(1, Math.round(u * 0.8)), waterW: Math.max(40, W - reserve), still: reducedMotion }
     /** Nugs' hop when tapped. */
     const hopK = (t - hopAt) / 0.5
     const tapHop = !reducedMotion && hopK < 1 ? Math.sin(hopK * Math.PI) * 5 * u : 0
@@ -220,7 +227,7 @@ export function createSceneRenderer() {
     // ---- cached background ------------------------------------------------------------------
     // Keyed on title vs river, not the variant: 'pan' and 'shake' share a background, and
     // redrawing it when the variant flips at a reveal caused a visible hitch mid-shake.
-    const key = `${title ? 'title' : 'river'}:${W}x${H}:${Math.round(shift)}:${Math.round(reserve)}`
+    const key = `${title ? 'title' : 'river'}:${W}x${H}:${Math.round(shift)}:${Math.round(reserve)}:${oy}`
     const frontY = Math.floor(hz - 40 * u), frontH = Math.ceil(sand + 30 * u) - frontY
     if (bgKey !== key || !bg || !front) {
       bg = makeCanvas(W, H)
@@ -903,7 +910,7 @@ export function createSceneRenderer() {
       if (x > X(-3) && x < X(42) && y > hz - 36 * u && y < hz + 3 * u) return 'mine'
       if (x > X(82) && x < X(100) && y > hz - 16 * u && y < hz + 3 * u) return 'cactus'
     } else {
-      const ex = (x - X(65)) / (46 * u), ey = (y - (f.H - 281 * u + 166 * u + 2 * u)) / (21 * u)
+      const ex = (x - X(65)) / (46 * u), ey = (y - (f.oy + 166 * u + 2 * u)) / (21 * u)
       if (ex * ex + ey * ey < 1) return 'pan'
       if (Math.abs(x - X(FIRE)) < 5 * u && y > hz - 8 * u && y < hz + 5 * u) return 'fire'
       if (Math.abs(x - X(20)) < 8 * u && y > hz - 10 * u && y < hz + 3 * u) return 'tent'
@@ -950,7 +957,7 @@ export function createSceneRenderer() {
     if (!f || document.hidden) return null
     for (let tries = 0; tries < 12; tries++) {
       const x = (0.06 + Math.random() * 0.88) * f.waterW, y = f.sand + (8 + Math.random() * 34) * f.u
-      const ex = (x - f.X(65)) / (54 * f.u), ey = (y - (f.H - 281 * f.u + 168 * f.u)) / (30 * f.u)
+      const ex = (x - f.X(65)) / (54 * f.u), ey = (y - (f.oy + 168 * f.u)) / (30 * f.u)
       if (y > f.H - 4 * f.u || (!f.title && ex * ex + ey * ey < 1)) continue
       ripples.push({ x, y, at: clock(), size: 0.8, fish: Math.random() < 0.5 ? -1 : 1 })
       return Math.max(-1, Math.min(1, (x / f.W) * 2 - 1))

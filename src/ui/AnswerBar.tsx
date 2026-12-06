@@ -55,7 +55,7 @@ export function AnswerBar({ value, onChange, onSubmit, submitLabel, placeholder,
           spellCheck={false}
           enterKeyHint="go"
           autoFocus={FINE_POINTER}
-          style={{ flex: 1, minWidth: 0, height: 40, padding: '0 10px', border: 'none', background: '#2a1a14', color: '#fbe8c0', fontFamily: FONT.elite, fontSize: 17, boxShadow: inset(2, '#7a4c22'), outlineColor: '#ffd34d' }}
+          style={{ flex: 1, minWidth: 0, height: 40, padding: '0 10px', border: 'none', background: '#2a1a14', color: '#fff6e0', fontFamily: FONT.ui, fontWeight: 500, fontSize: 19, letterSpacing: 0.5, boxShadow: inset(2, '#7a4c22'), outlineColor: '#ffd34d' }}
         />
         <button type="submit" disabled={busy} style={{ ...buttonReset, opacity: busy ? 0.55 : 1, flex: 'none', height: 40, padding: '0 12px', background: '#f2b325', color: '#2a1a14', fontSize: 14, fontWeight: 600, letterSpacing: 1, boxShadow: key('#c97a0e', 4), whiteSpace: 'nowrap' }}>
           {submitLabel}
