@@ -147,13 +147,13 @@ export class Mixer {
     this.play(this.note(kind, midi), r)
   }
 
-  /** Renders chimes ahead, one per idle moment, so the first pan's run of them isn't built mid-pan. */
-  prepareChimes(midis: readonly number[]) {
+  /** Renders notes ahead, one per idle moment, so a run of them isn't built mid-animation. */
+  prepare(kind: 'kalimba' | 'chime', midis: readonly number[]) {
     if (typeof requestIdleCallback !== 'function') return
     const next = (i: number) => {
       if (i < midis.length)
         requestIdleCallback(() => {
-          this.note('chime', midis[i])
+          this.note(kind, midis[i])
           next(i + 1)
         })
     }

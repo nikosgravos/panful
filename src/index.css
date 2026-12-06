@@ -59,6 +59,8 @@ input:focus-visible { outline-offset: 0 }
   animation: enter 260ms ease-out backwards;
 }
 .layout-bottom { animation-delay: 60ms }
+/* A round's columns only fade in: the pan is fitted, and Nugs stood on the dock, from where they lie. */
+.layout-ui[data-screen='play'] .layout-col { animation-name: appear-soft }
 .layout-gap { flex: 1 0 16px }
 .title-top { padding-top: 36px; gap: 14px; align-items: center }
 /* Wide screens: the pan and one column of UI side by side, centred together in the window. The

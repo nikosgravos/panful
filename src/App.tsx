@@ -141,7 +141,6 @@ export default function App() {
         {screen === 'archive' && <Archive onChoose={(d) => dispatch({ type: 'choose', day: d })} onBack={() => dispatch({ type: 'choose', day })} />}
         {ctx && screen === 'play' && (
           <Play
-            key={round}
             day={day}
             round={round}
             games={games}

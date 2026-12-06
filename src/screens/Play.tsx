@@ -55,6 +55,16 @@ export function Play({ day, round, games, ctx, game, nextReady, onPan, onTimeout
   const [settled, setSettled] = useState(n)
   const busy = settled !== n
   const [over, setOver] = useState(game.status === 'done')
+  // A new round resets just this: the screen stays mounted, so the pan keeps its layers, pictures
+  // and canvases instead of being rebuilt (a stutter as each round came in).
+  const [shownRound, setShownRound] = useState(round)
+  if (shownRound !== round) {
+    setShownRound(round)
+    setValue('')
+    setNote(null)
+    setSettled(n)
+    setOver(game.status === 'done')
+  }
   const panning = game.status === 'panning'
   useEffect(() => {
     if (!latest) return

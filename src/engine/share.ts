@@ -8,9 +8,12 @@ export type Cell = 'pass' | 'caught' | 'mud'
 /** A pan as one square, warmer the deeper it got: ⬛ 🟫 🟥 🟧 🟨, and 🟩 for the vein. */
 export const DEPTH_EMOJI: readonly string[] = ['⬛', '🟫', '🟥', '🟧', '🟨', '🟩']
 
+/** One formatter, made once (toLocaleString builds a new one on every call). */
+const GOLD = new Intl.NumberFormat('en-US')
+
 /** "2,350" */
 export function formatGold(n: number): string {
-  return Math.round(n).toLocaleString('en-US')
+  return GOLD.format(Math.round(n))
 }
 
 /** A pan whose time ran out, in the share text. */

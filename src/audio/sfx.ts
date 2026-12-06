@@ -21,8 +21,9 @@ export class Sfx {
 
   constructor(m: Mixer) {
     this.m = m
-    // The chimes rung as an answer passes each sieve (pass()).
-    m.prepareChimes([74, 79, 76, 81, 83, 86, 91])
+    // The notes of the sieve chimes (pass()) and the day's fanfare (tier()), built ahead.
+    m.prepare('chime', [74, 79, 76, 81, 83, 86, 91, 67, 71, 95])
+    m.prepare('kalimba', [55, 59, 62, 67, 69, 71, 74, 76, 79, 81, 83, 86, 88, 91, 93, 95, 98])
   }
 
   /** Plays a cue now, or at `at` (the audio clock). */
