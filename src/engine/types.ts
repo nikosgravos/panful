@@ -86,8 +86,8 @@ export interface Puzzle {
 
 /**
  * One answer washed down the sluice. `passed`: how many sieves it got through (5 = the vein).
- * A pan whose minute ran out before anything was panned is `timedOut`: no answer (`answerId` is
- * empty), nothing passed and nothing shown.
+ * A pan whose time ran out before anything was panned is `timedOut`: no answer (`answerId` is
+ * empty), nothing passed and nothing shown. It ends the round.
  */
 export interface Pan {
   answerId: string

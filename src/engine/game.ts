@@ -17,8 +17,8 @@ import type { Answer, Area, GameEnd, GameState, Pan } from './types'
 /** How many answers a round allows. */
 export const PAN_COUNT = 6
 
-/** How long each pan may take before it's lost, in milliseconds. */
-export const PAN_TIME_MS = 60_000
+/** How long each pan may take, in milliseconds. Running out ends the round. */
+export const PAN_TIME_MS = 45_000
 
 /** Rounds in a day. */
 export const ROUND_COUNT = 5
@@ -135,10 +135,11 @@ export function panAnswer(state: GameState, ctx: PuzzleContext, answerId: string
   return addPan(state, { answerId, passed: sievesPassed(ctx, answerId) })
 }
 
-/** The pan's minute ran out with nothing panned: the pan is used up, and shows nothing. */
+/** The pan's time ran out with nothing panned: the round ends there, paid for its best pan so far. */
 export function timeOutPan(state: GameState): GameState {
   if (state.status !== 'panning') throw new GameRuleError('wrong-phase', MESSAGES['wrong-phase'])
-  return addPan(state, { answerId: '', passed: 0, timedOut: true })
+  const pans = [...state.pans, { answerId: '', passed: 0, timedOut: true as const }]
+  return { ...state, pans, status: 'done', end: 'dry', gold: bestPassed({ pans }) * SIEVE_GOLD }
 }
 
 function addPan(state: GameState, pan: Pan): GameState {

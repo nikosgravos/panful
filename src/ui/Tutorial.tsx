@@ -27,7 +27,7 @@ const STEPS: Step[] = [
     text: 'Your answer washes through five rings, each a secret rule. It stops at the first rule it breaks.',
     art: () => <SieveArt />,
   },
-  { title: 'Use what you learn', text: 'Every rule you reach stays shown. Aim your next pan at them. You get 6 pans, a minute each.', art: () => <LearnArt /> },
+  { title: 'Use what you learn', text: 'Every rule you reach stays shown. Aim your next pan at them. You get 6 pans, 45 seconds each: run out and the prompt ends.', art: () => <LearnArt /> },
   { title: 'Strike gold', text: 'Pass all five rules to hit the vein. The fewer pans, the more gold.', art: () => <GoldArt /> },
 ]
 

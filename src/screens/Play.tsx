@@ -21,7 +21,7 @@ export interface PlayProps {
   /** The next round's pool has loaded. */
   nextReady: boolean
   onPan: (answerId: string) => void
-  /** The pan's minute ran out with nothing fair typed: the pan is lost. */
+  /** The pan's time ran out with nothing fair typed: the round is over. */
   onTimeout: () => void
   onNext: () => void
 }
@@ -79,7 +79,7 @@ export function Play({ day, round, games, ctx, game, nextReady, onPan, onTimeout
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [n])
 
-  // Time's up: a fair answer already typed still counts; otherwise the pan is lost.
+  // Time's up: a fair answer already typed still counts; otherwise the round ends.
   const expire = useRef(() => {})
   useEffect(() => {
     expire.current = () => {
@@ -89,7 +89,7 @@ export function Play({ day, round, games, ctx, game, nextReady, onPan, onTimeout
         setNote(null)
         onPan(t.answer.id)
       } else {
-        setNote({ text: "Time's up: that pan is lost", error: true })
+        setNote({ text: "Time's up: the round is over", error: true })
         onTimeout()
       }
     }
@@ -163,7 +163,7 @@ export function Play({ day, round, games, ctx, game, nextReady, onPan, onTimeout
 const PAN_SECS = PAN_TIME_MS / 1000
 
 /**
- * The pan's minute: a fuse burning down, red for the last ten seconds. One per pan (keyed by it).
+ * The pan's time: a fuse burning down, red for the last ten seconds. One per pan (keyed by it).
  * It counts while `running` (not while an answer washes down) and the game is in view. The clock
  * lives here, not in the round, so its ticks re-render only this: the fuse is moved straight on
  * the page, and the seconds re-render once a second.
@@ -171,7 +171,7 @@ const PAN_SECS = PAN_TIME_MS / 1000
 function PanTimer({ running, onExpire }: { running: boolean; onExpire: () => void }) {
   const [secs, setSecs] = useState(PAN_SECS)
   const fuse = useRef<HTMLElement>(null)
-  // Kept across a pause, so the minute carries on rather than starting again.
+  // Kept across a pause, so the time carries on rather than starting again.
   const left = useRef(PAN_TIME_MS)
   useEffect(() => {
     if (!running) return
@@ -626,7 +626,6 @@ export const GoldPan = memo(function GoldPan({ ctx, game, revealed = false }: { 
       </svg>
       {veinName && (
         <div className={`vein-label${struck ? ' struck' : ' shown'}`} style={delay(struck ? sieveAt(FILTER_COUNT) : 300)}>
-          <span className="vein-tag">The vein</span>
           <span className="vein-name">{veinName}</span>
           {struck && <span className="vein-plus">+{formatGold(game.gold)}</span>}
         </div>

@@ -93,15 +93,13 @@ describe('panning', () => {
     expect(checkPan(s, ctx, 'tiger')).toEqual({ ok: true })
   })
 
-  it('uses up a pan whose time ran out, showing nothing, and ends dry after six', () => {
+  it('ends the round when a pan runs out of time, showing nothing, paid for the best pan so far', () => {
     const s = timeOutPan(startGame(ctx))
-    expect(s.pans).toEqual([{ answerId: '', passed: 0, timedOut: true }])
+    expect(s).toMatchObject({ status: 'done', end: 'dry', gold: 0, pans: [{ answerId: '', passed: 0, timedOut: true }] })
     expect(sievesShown(s)).toBe(0)
-    expect(bestPassed(s)).toBe(0)
-    expect(checkPan(s, ctx, 'lion')).toEqual({ ok: true })
-    const dry = [1, 2, 3, 4].reduce((g) => timeOutPan(g), panAnswer(s, ctx, 'lion'))
-    expect(dry).toMatchObject({ status: 'done', end: 'dry', gold: 2 * SIEVE_GOLD })
-    expect(reason(() => timeOutPan(dry))).toBe('wrong-phase')
+    const late = timeOutPan(panAnswer(startGame(ctx), ctx, 'lion'))
+    expect(late).toMatchObject({ status: 'done', end: 'dry', gold: 2 * SIEVE_GOLD })
+    expect(reason(() => timeOutPan(late))).toBe('wrong-phase')
   })
 
   it('summarizes a round still in progress', () => {

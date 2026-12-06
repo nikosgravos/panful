@@ -71,7 +71,7 @@ export function Title({ day, isToday, ready, loadError, onStart, onArchive, onTo
                 <li>Name anything that fits the prompt.</li>
                 <li>Each ring of the pan hides a rule. Red: it caught you. Gold: you got through.</li>
                 <li>Clear all five to strike gold. Fewer pans, more gold.</li>
-                <li>5 prompts a day, 6 pans each, a minute per pan.</li>
+                <li>5 prompts a day, 6 pans each, 45 seconds per pan. Run out of time and the prompt ends.</li>
               </ol>
             </details>
             <button type="button" className="guide-link" onClick={() => setTutorial('guide')}>
