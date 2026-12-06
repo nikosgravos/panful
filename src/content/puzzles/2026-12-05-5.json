@@ -1,0 +1,50 @@
+{
+  "id": "fairytale-numbered-animals",
+  "area": "culture",
+  "prompt": "Name a fairy tale",
+  "poolId": "fairytale",
+  "difficulty": "hard",
+  "vein": "Animal tales with a number in the title",
+  "filters": [
+    {
+      "rule": "No witch in the story",
+      "test": {
+        "tag": "witch",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Doesn't end with a wedding",
+      "test": {
+        "tag": "wedding",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "An animal talks",
+      "test": {
+        "tag": "talkingAnimal",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "The hero is an animal",
+      "test": {
+        "tag": "animalHero",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "A number in its title",
+      "test": {
+        "tag": "number",
+        "op": "==",
+        "value": true
+      }
+    }
+  ]
+}

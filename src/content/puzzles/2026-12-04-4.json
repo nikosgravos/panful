@@ -1,0 +1,50 @@
+{
+  "id": "alien-green-cartoons",
+  "area": "screen",
+  "prompt": "Name a fictional alien",
+  "poolId": "alien",
+  "difficulty": "medium",
+  "vein": "Green cartoon aliens living among us",
+  "filters": [
+    {
+      "rule": "First seen in 1980 or later",
+      "test": {
+        "tag": "debut",
+        "op": ">=",
+        "value": 1980
+      }
+    },
+    {
+      "rule": "Its stories are set on Earth",
+      "test": {
+        "tag": "earth",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "No superpowers",
+      "test": {
+        "tag": "powers",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Began as a cartoon",
+      "test": {
+        "tag": "animated",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "Mostly green",
+      "test": {
+        "tag": "green",
+        "op": "==",
+        "value": true
+      }
+    }
+  ]
+}

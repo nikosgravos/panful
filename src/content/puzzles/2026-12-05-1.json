@@ -1,0 +1,50 @@
+{
+  "id": "office-paper",
+  "area": "home",
+  "prompt": "Name an office supply",
+  "poolId": "office",
+  "difficulty": "easy",
+  "vein": "Paper you write on or post",
+  "filters": [
+    {
+      "rule": "Not kept in a pencil case",
+      "test": {
+        "tag": "pencilCase",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Too big for a pocket",
+      "test": {
+        "tag": "size",
+        "op": "!=",
+        "value": "pocket"
+      }
+    },
+    {
+      "rule": "Doesn't need power",
+      "test": {
+        "tag": "electric",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Gets used up",
+      "test": {
+        "tag": "usedUp",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "Sheets, pads or cards",
+      "test": {
+        "tag": "kind",
+        "op": "==",
+        "value": "paper"
+      }
+    }
+  ]
+}

@@ -149,11 +149,16 @@ export function ScoreCurve({ dist, gold, animate = true }: { dist: ScoreDistribu
           <line x1={coinX} x2={coinX} y1={Math.min(coinY, H - 8)} y2={H + 3} stroke="#fbe8c0" strokeWidth={1.5} />
           <circle cx={coinX} cy={Math.min(coinY, H - 6)} r={5.5} fill={`url(#${id}-coin)`} stroke="#3a1a1e" strokeWidth={1.5} />
           <circle cx={coinX} cy={Math.min(coinY, H - 6)} r={2.6} fill="none" stroke="#c97a0e" strokeWidth={1} opacity={0.9} />
-          {done && <path className="curve-glint" d={`M${coinX + 6},${Math.min(coinY, H - 6) - 9} l1.2,3 3,1.2 -3,1.2 -1.2,3 -1.2,-3 -3,-1.2 3,-1.2 Z`} fill="#fffbe6" />}
           <text x={youX} y={H + 13} textAnchor="middle" style={{ fontFamily: FONT.ui, fontSize: 10, fontWeight: 600, letterSpacing: 1.2, opacity: done ? 1 : 0, transition: 'opacity 240ms ease-out' }} fill="#ffd34d">
             YOU
           </text>
         </svg>
+        {/* The glint, in its own little picture so its twinkle runs on the compositor. */}
+        {done && (
+          <svg className="curve-glint" width={9} height={9} viewBox="-4.5 -4.5 9 9" style={{ position: 'absolute', left: coinX + 6 - 4.5, top: Math.min(coinY, H - 6) - 9 + 4.2 - 4.5, overflow: 'visible', pointerEvents: 'none' }}>
+            <path d="M0,-4.2 l1.2,3 3,1.2 -3,1.2 -1.2,3 -1.2,-3 -3,-1.2 3,-1.2 Z" fill="#fffbe6" />
+          </svg>
+        )}
       </div>
     </figure>
   )

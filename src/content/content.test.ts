@@ -82,6 +82,16 @@ const PINS: Record<string, { gold: string[]; out: Record<number, string[]> }> = 
   'villain-doomed-henchmen': { gold: ['Gaston', 'Lord Farquaad', 'Shan Yu'], out: { 1: ['Scar', 'Jafar'], 2: ['Cruella de Vil', 'Captain Hook'], 3: ['Ursula', 'Maleficent'], 4: ['Mother Gothel', 'Syndrome'], 5: ['Frollo', 'Clayton'] } },
   'vgchar-armed-nintendo-heroes': { gold: ['Link', 'Samus', 'Fox McCloud'], out: { 1: ['Master Chief', 'Kratos'], 2: ['Lara Croft', 'Crash Bandicoot'], 3: ['Sonic', 'Pac-Man'], 4: ['Mario', 'Pikachu'], 5: ['Ganondorf', 'Diddy Kong'] } },
   'kitchen-plastic-blades': { gold: ['Blender', 'Food processor', 'Hand blender'], out: { 1: ['Knife', 'Fork'], 2: ['Pan', 'Pot'], 3: ['Oven', 'Kettle'], 4: ['Fridge', 'Microwave'], 5: ['Coffee maker', 'Air fryer'] } },
+  'office-sticky': { gold: ['Sticky notes', 'Sticky tape', 'Glue stick'], out: { 1: ['Pen', 'Highlighter'], 2: ['Stapler', 'Paper clip'], 3: ['Ruler', 'Calculator'], 4: ['Pencil', 'Paper'], 5: ['Envelope', 'Glue'] } },
+  'fairytale-disney': { gold: ['Cinderella', 'Rapunzel', 'Beauty and the Beast'], out: { 1: ['Jack and the Beanstalk', 'The Three Little Pigs'], 2: ['Little Red Riding Hood', 'Hansel and Gretel'], 3: ['Rumpelstiltskin', 'The Princess and the Pea'], 4: ['Snow White', 'Sleeping Beauty'], 5: ['The Little Mermaid', 'The Snow Queen'] } },
+  'bread-european-loaves': { gold: ['Ciabatta', 'Rye bread', 'Pumpernickel'], out: { 1: ['Tortilla', 'Chapati'], 2: ['Banana bread', 'Soda bread'], 3: ['Brioche', 'Panettone'], 4: ['Sourdough', 'Naan'], 5: ['Baguette', 'Focaccia'] } },
+  'alien-green-cartoons': { gold: ['Kang and Kodos', 'Toy Story aliens', 'Zim'], out: { 1: ['Superman', 'Chewbacca'], 2: ['Yoda', 'Grogu'], 3: ['E.T.', 'Stitch'], 4: ['Predator', 'Alf'], 5: ['Optimus Prime', 'Megamind'] } },
+  'animal-black-white': { gold: ['Penguin', 'Skunk', 'Badger'], out: { 1: ['Dog', 'Cat'], 2: ['Elephant', 'Zebra'], 3: ['Dolphin', 'Shark'], 4: ['Snake', 'Seal'], 5: ['Lion', 'Tiger'] } },
+  'office-paper': { gold: ['Paper', 'Notebook', 'Envelope'], out: { 1: ['Pen', 'Pencil'], 2: ['Paper clip', 'Sticky notes'], 3: ['Calculator', 'Printer'], 4: ['Stapler', 'Folder'], 5: ['Sticky tape', 'Glue'] } },
+  'genre-club': { gold: ['EDM', 'Techno', 'House'], out: { 1: ['Rock', 'Heavy metal'], 2: ['Jazz', 'Classical'], 3: ['Pop', 'R&B'], 4: ['Hip hop', 'Trap'], 5: ['K-pop', 'Reggaeton'] } },
+  'country-asian-islands': { gold: ['Japan', 'Indonesia', 'Philippines'], out: { 1: ['France', 'Germany'], 2: ['United Kingdom', 'India'], 3: ['Norway', 'Iceland'], 4: ['United States', 'China'], 5: ['Madagascar'] } },
+  'bread-eggy': { gold: ['Brioche', 'Cinnamon roll', 'Scone'], out: { 1: ['Tortilla', 'Cornbread'], 2: ['Naan', 'Pita'], 3: ['Banana bread', 'Hamburger bun'], 4: ['Baguette', 'Sourdough'], 5: ['Challah', 'Panettone'] } },
+  'fairytale-numbered-animals': { gold: ['The Three Little Pigs', 'Three Billy Goats Gruff', 'The Wolf and the Seven Young Goats'], out: { 1: ['Snow White', 'Sleeping Beauty'], 2: ['Cinderella', 'The Frog Prince'], 3: ['Jack and the Beanstalk', 'Rumpelstiltskin'], 4: ['Little Red Riding Hood', 'Goldilocks and the Three Bears'], 5: ['The Ugly Duckling', 'The Tortoise and the Hare'] } },
 }
 
 describe.each(PUZZLES.filter((p) => PINS[p.id]).map((p) => [p.id, p] as const))('puzzle %s plays as designed', (id, puzzle) => {

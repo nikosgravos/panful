@@ -1,0 +1,50 @@
+{
+  "id": "office-sticky",
+  "area": "home",
+  "prompt": "Name an office supply",
+  "poolId": "office",
+  "difficulty": "easy",
+  "vein": "Sticky supplies with two-word names",
+  "filters": [
+    {
+      "rule": "Doesn't use ink",
+      "test": {
+        "tag": "ink",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Not made of metal",
+      "test": {
+        "tag": "material",
+        "op": "!=",
+        "value": "metal"
+      }
+    },
+    {
+      "rule": "Gets used up",
+      "test": {
+        "tag": "usedUp",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "Sticky",
+      "test": {
+        "tag": "sticky",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "Name is two words or more",
+      "test": {
+        "tag": "words",
+        "op": ">=",
+        "value": 2
+      }
+    }
+  ]
+}

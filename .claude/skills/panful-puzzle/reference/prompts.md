@@ -7,6 +7,44 @@ common, Abyss the rarest, Past/Future the oldest or newest. Survey-style prompts
 miss on vacation") have no closed list and rarely suit Panful; category prompts ("a feline", "a car
 brand", "an instrument you blow into") usually do.
 
+## 2026-12-06 · Krillion #144
+
+| Prompt |
+|---|
+| Name a type of bread or flatbread |
+| Name a country whose name is two words long |
+| Name a fictional prince or princess |
+| Name a type of glue or tape |
+| Name a type of whale, penguin, or seal (all cetaceans and pinnipeds count) |
+| Name an empire or ruling dynasty from history |
+| Name a video game published by Nintendo |
+
+## 2026-12-06 · Wonderhop day 63
+
+| Mode | Theme | Prompt |
+|---|---|---|
+| Sky | culture | Name a reason someone might be awake at three in the morning. |
+| Sky | bouffe | Name a takeout food a family might have for dinner. |
+| Sky | culture | Name something that piles up before you have time to deal with it. |
+| Sky | culture | Name something people don't like to see come to an end. |
+| Sky | culture | Name something people swallow by accident. |
+| Sky | culture | Name something all little kids hate. |
+| Sky | nature | Name something really slow |
+| Abyss | bouffe | Name a fried food, such as fries |
+| Abyss | culture | Name an office supply |
+| Abyss | nature | Name a source of light (sun…) |
+| Abyss | culture | Name a job where you wear a uniform |
+| Abyss | nature | Name a black-and-white animal |
+| Abyss | culture | Name a fairy tale or folk tale (Cinderella…) |
+| Abyss | geographie | Name a country that is an island |
+| Past/Future | culture | Name a tool (year it was invented) |
+| Past/Future | culture | Name an object used to protect yourself (year it was invented) |
+| Past/Future | bouffe | Name a rice dish (year it was invented) |
+| Past/Future | sport | Name a sport played in or on the water (year it was invented) |
+| Past/Future | geographie | Name a country in the Americas (year of its independence) |
+| Past/Future | pop | Name a fictional alien (year of first appearance) |
+| Past/Future | culture | Name an object used to make noise (year it was invented) |
+
 ## 2026-12-05 · Krillion #143
 
 | Prompt |

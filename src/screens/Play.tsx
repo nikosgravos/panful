@@ -6,6 +6,7 @@ import { FINE_POINTER, useAutocorrect, useReducedMotion, useWide } from '../ui/h
 import { goldButton } from '../ui/pixel'
 import { SoundButton } from '../ui/SoundButton'
 import { PAN_FLOOR, PAN_VEIN, panArt } from './panArt'
+import { RIPPLE_BOX, SURFACE_BOX, boxStyle, usePanWater, type Flecks } from './panWater'
 import { answerNoun, readTyped } from '../ui/typed'
 
 export interface PlayProps {
@@ -39,6 +40,8 @@ export function Play({ day, round, games, ctx, game, nextReady, onPan, onNext }:
   const correction = useAutocorrect(ctx, value, game)
   const reduced = useReducedMotion()
   const inputRef = useRef<HTMLInputElement>(null)
+  const promptRef = useRef<HTMLHeadingElement>(null)
+  usePromptFit(promptRef, puzzle.prompt)
   const last = round + 1 >= day.rounds.length
 
   // While an answer washes down, the next one waits; once the round is done, the whole sluice is
@@ -76,7 +79,7 @@ export function Play({ day, round, games, ctx, game, nextReady, onPan, onNext }:
       <div className="layout-col layout-top">
         <header className="sign">
           <Rounds day={day} round={round} games={games} />
-          <h1 id="prompt" className="sign-prompt">
+          <h1 id="prompt" ref={promptRef} className="sign-prompt">
             {puzzle.prompt}
           </h1>
           <SoundButton size={28} />
@@ -137,14 +140,32 @@ function Rounds({ day, round, games }: { day: Day; round: number; games: readonl
   )
 }
 
-/** The pans left: one gold pan each, dimmed once used. */
+/** The pans left: a little steel pan of sand and gold in a slot carved in the dock, the slot empty once used. */
 function Pips({ used, done }: { used: number; done: boolean }) {
   return (
     <ol className="pips" aria-label={`${PAN_COUNT - used} of ${PAN_COUNT} pans left`}>
       {Array.from({ length: PAN_COUNT }, (_, i) => (
-        <li key={i} className={i < used ? 'used' : i === used && !done ? 'next' : undefined} />
+        <li key={i} className={i < used ? 'used' : i === used && !done ? 'next' : undefined}>
+          {i >= used && <MiniPan />}
+        </li>
       ))}
     </ol>
+  )
+}
+
+/** A pan seen from the river bank: steel rim, sand inside, a dark vein with gold in the middle. */
+function MiniPan() {
+  return (
+    <svg width={28} height={17} viewBox="0 0 28 17" aria-hidden="true">
+      <ellipse cx={14} cy={9.6} rx={12.6} ry={6.6} fill="#5e676d" />
+      <ellipse cx={14} cy={8.4} rx={12.6} ry={6.6} fill="#c9d0d4" stroke="#1e1418" strokeWidth={1.4} />
+      <ellipse cx={14} cy={8.9} rx={9.4} ry={4.4} fill="#b8995f" stroke="#7e878d" strokeWidth={0.8} />
+      <ellipse cx={14} cy={9.3} rx={4.4} ry={2.1} fill="#3a3027" />
+      <circle cx={12.4} cy={9.1} r={0.8} fill="#ffd34d" />
+      <circle cx={15.3} cy={9.7} r={0.7} fill="#ffe98a" />
+      <circle cx={14.4} cy={8.6} r={0.55} fill="#ffd34d" />
+      <path d="M4 6.2 Q14 0.9 24 6.2" fill="none" stroke="#f4f7f8" strokeWidth={1} strokeLinecap="round" opacity={0.9} />
+    </svg>
   )
 }
 
@@ -204,15 +225,8 @@ const NUGGETS: readonly [number, number, number][] = [0, 47, 95, 140, 188, 232, 
  * gold, the one that catches it flashes red and keeps it (its name lies in the ring). Through all
  * five, it reaches the vein in the middle. Once the round is over, the rest of the sand washes away.
  */
-/** The low sun glittering on the far side of the water, as on the river: short strokes in a column, narrowing toward you. [x, y, half-length] */
-const GLITTER: readonly [number, number, number][] = Array.from({ length: 9 }, (_, row) => {
-  const y = 24 + row * 5, w = 17 - row * 1.3
-  return [0, 1, 2].map((s) => [196 + (s - 1) * w * 1.15 + Math.sin(row * 1.7) * 3, y, w * 0.3] as [number, number, number])
-}).flat()
-/** Where the sun sparkles on the ripples now and then. */
 /** How far the pan's outer wall shows below its rim (the river pan is seen from a little above, so is this one). */
 const BODY = 6
-const SPARKLES: readonly [number, number][] = [[118, 150], [272, 118], [146, 292], [292, 262], [228, 214], [92, 238]]
 
 /** A ring's outline, a little uneven (as sand lies), as a closed path round radius `r`. */
 function wobbleRing(r: number, seed: number): string {
@@ -225,9 +239,53 @@ function wobbleRing(r: number, seed: number): string {
   return `M ${pts[0]} L ${pts.slice(1).join(' ')} Z`
 }
 
+/** The smallest the prompt shrinks to stay on one line; past that it wraps, a little smaller still. */
+const PROMPT_MIN_PX = 15
+const PROMPT_WRAP_PX = 17
+const PROMPT_TWO_MIN_PX = 13
+
+/**
+ * Keeps the sign one line tall where it can, so a longer prompt doesn't push the pan down onto Nugs:
+ * a prompt that would wrap shrinks to fit (down to PROMPT_MIN_PX); one too long even then wraps onto
+ * two tighter lines, at most PROMPT_WRAP_PX.
+ */
+function usePromptFit(ref: React.RefObject<HTMLElement | null>, text: string) {
+  useLayoutEffect(() => {
+    const el = ref.current
+    if (!el) return
+    const fit = () => {
+      const s = el.style
+      s.fontSize = ''; s.lineHeight = ''; s.whiteSpace = 'nowrap'
+      const base = parseFloat(getComputedStyle(el).fontSize)
+      const room = el.clientWidth, need = el.scrollWidth
+      s.whiteSpace = ''
+      if (need <= room || !room) return
+      const one = Math.floor(base * (room / need) * 0.98 * 2) / 2
+      if (one >= PROMPT_MIN_PX) { s.fontSize = `${one}px`; s.whiteSpace = 'nowrap'; return }
+      // Two lines, as big as fit (down to PROMPT_TWO_MIN_PX).
+      s.lineHeight = '1.05'
+      for (let f = Math.min(base, PROMPT_WRAP_PX); ; f -= 0.5) {
+        s.fontSize = `${f}px`
+        if (f <= PROMPT_TWO_MIN_PX || el.getBoundingClientRect().height <= f * 1.05 * 2 + 1) break
+      }
+    }
+    fit()
+    // Again once the sign's font has loaded, and whenever its width changes.
+    let width = el.clientWidth
+    const ro = new ResizeObserver(() => { if (el.clientWidth !== width) { width = el.clientWidth; fit() } })
+    ro.observe(el)
+    let live = true
+    void document.fonts?.ready.then(() => { if (live) fit() })
+    return () => { live = false; ro.disconnect() }
+  }, [ref, text])
+}
+
+/** The smallest the pan gets on a phone, even if that means overlapping Nugs. */
+const PAN_MIN_PX = 210
+
 /**
  * On phones the canyon scene shows below the pan, with Nugs sitting in the river pan: the pan here
- * shrinks to end above Nugs' hat (but never below 250 px). On wide screens the CSS sizes it.
+ * shrinks to end above Nugs' hat (but never below PAN_MIN_PX). On wide screens the CSS sizes it.
  */
 function usePanFit(ref: React.RefObject<HTMLElement | null>): number | undefined {
   const wide = useWide()
@@ -242,7 +300,7 @@ function usePanFit(ref: React.RefObject<HTMLElement | null>): number | undefined
       const u = Math.min(W / 130, H / 281)
       const hat = H - (281 - 144) * u
       const room = (hat - el.getBoundingClientRect().top - 6) * (400 / 408)
-      setSize(Math.floor(Math.max(250, Math.min(el.parentElement.clientWidth, room))))
+      setSize(Math.floor(Math.max(PAN_MIN_PX, Math.min(el.parentElement.clientWidth, room))))
     }
     // The observer reports once straight away (before the first paint), then on every change.
     const ro = new ResizeObserver(fit)
@@ -275,23 +333,45 @@ export function GoldPan({ ctx, game, revealed = false }: { ctx: PuzzleContext; g
   const roll = latest ? (struck ? ringMid(0) : BAND * latest.passed) : 0
   const box = { x: C - FLOOR - 1, y: C - FLOOR - 1, width: (FLOOR + 1) * 2, height: (FLOOR + 1) * 2 }
   /** A ring of the sand bed: the painted bed seen through the ring's uneven mask, with a dark crest at its edges like the heap under Nugs. */
-  const sand = (k: number, cls: string, style?: CSSProperties) =>
+  const sand = (k: number) =>
     art ? (
-      <g className={`sand ${cls}`} style={style}>
+      <g className="sand">
         <path d={wobbleRing(ringMid(k), k * 1.7 + 0.4)} fill="none" stroke="#5a3c1e" strokeOpacity={0.6} strokeWidth={BAND + 6} />
         <image href={art.bed} {...box} mask={`url(#gp-ring-${k})`} />
       </g>
     ) : (
-      <circle className={`sand flat ${cls}`} cx={C} cy={C} r={ringMid(k)} strokeWidth={BAND + 0.6} style={style} />
+      <circle className="sand flat" cx={C} cy={C} r={ringMid(k)} strokeWidth={BAND + 0.6} />
     )
   const rings = filters.map((f, k) => {
     const now = stateOf(k, game.pans)
     return { f, k, now, was: latest ? stateOf(k, before) : now, late: k >= shown }
   })
+  // Sand washes off a ring (swirling round the pan) as the nugget first reaches it, and off every
+  // ring left once the round is over. A ring washing off is on a layer of its own, so its swirl
+  // moves the layer instead of repainting the pan. Washing rings are always outside the ones still
+  // under sand, so they sit below them, as in one picture.
+  const rinsing = rings.flatMap(({ k, now, was }) =>
+    was === 'silted' && now !== 'silted' ? [{ k, d: sieveAt(k) - 150 }] : now === 'silted' && revealed ? [{ k, d: 260 + (k - shown) * 180 }] : [],
+  )
+  const silted = rings.filter(({ now }) => now === 'silted' && !revealed).map(({ k }) => k)
+
+  // The moving water, on two canvases between the pan's still layers (panWater.ts).
+  const ripplesRef = useRef<HTMLCanvasElement>(null)
+  const surfaceRef = useRef<HTMLCanvasElement>(null)
+  const flecks = useRef<Flecks>({ since: null, goldAt: null })
+  // The flecks twinkle from each new pan (the vein was redrawn for it), hide once it strikes, and
+  // fade under the gold shown at the end of a dry round.
+  useLayoutEffect(() => {
+    flecks.current = { since: struck ? null : performance.now() / 1000, goldAt: null }
+  }, [n, struck])
+  useLayoutEffect(() => {
+    flecks.current = { ...flecks.current, goldAt: example ? performance.now() / 1000 : null }
+  }, [example])
+  usePanWater(ref, ripplesRef, surfaceRef, flecks, reduced)
 
   return (
     <section ref={ref} className="goldpan" aria-label="The pan" style={size ? { width: size } : undefined}>
-      <svg viewBox="0 0 400 408" aria-hidden>
+      <svg className="gp-layer" viewBox="0 0 400 408" aria-hidden>
         <defs>
           {/* Steel in the river pan's colours (drawScene.ts), lit from the far side where the sun sets. */}
           <linearGradient id="gp-rim" x1="0" y1="0" x2="0" y2="1">
@@ -349,9 +429,6 @@ export function GoldPan({ ctx, game, revealed = false }: { ctx: PuzzleContext; g
           <mask id="gp-vein-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="400" height="408">
             <path d={wobbleRing(VEIN - 1, 2.2)} fill="#fff" />
           </mask>
-          <clipPath id="gp-floor-clip">
-            <circle cx={C} cy={C} r={FLOOR + 1} />
-          </clipPath>
           <radialGradient id="gp-gold" cx="0.38" cy="0.32" r="0.75">
             <stop offset="0" stopColor="#fff3b0" />
             <stop offset="0.45" stopColor="#ffd34d" />
@@ -371,30 +448,29 @@ export function GoldPan({ ctx, game, revealed = false }: { ctx: PuzzleContext; g
 
         {/* In the river: the pan's shadow in the water, ripples spreading from it, foam where the water meets the rim. */}
         <circle cx={C} cy={C + 14} r={224} fill="url(#gp-shadow)" />
-        {!reduced && [0, 1, 2].map((k) => <circle key={`rip${k}`} className="ripple" cx={C} cy={C + 8} r={202} style={{ animationDelay: `${-k * 2.2}s` }} />)}
+      </svg>
+      {/* In the river: ripples spreading from the pan (panWater.ts). */}
+      {!reduced && <canvas ref={ripplesRef} className="gp-water" style={boxStyle(RIPPLE_BOX)} aria-hidden />}
+      <svg className="gp-layer" viewBox="0 0 400 408" aria-hidden>
         <circle cx={C} cy={C + BODY} r={197.5} fill="url(#gp-body)" stroke="#141018" strokeWidth={3} />
-        <circle className="foam" cx={C} cy={C + BODY + 1} r={199.2} />
-
         {/* Under the water: the steel floor, then the bed of sand on it, ring by ring. */}
         <circle cx={C} cy={C} r={FLOOR + 1} fill="url(#gp-floor)" />
-        {rings.map(({ k, now, was }) => (
-          <g key={`sand-${k}-${n}`}>
-            {/* Sand washes off (swirling round the pan) as the nugget first reaches the ring. */}
-            {was === 'silted' && now !== 'silted' && sand(k, 'rinse', delay(sieveAt(k) - 150))}
-            {now === 'silted' && !revealed && sand(k, '')}
-            {now === 'silted' && revealed && sand(k, 'rinse', delay(260 + (k - shown) * 180))}
-          </g>
+      </svg>
+      {!reduced &&
+        rinsing.map(({ k, d }) => (
+          <svg key={`rinse-${k}-${n}`} className="gp-layer gp-rinse" viewBox="0 0 400 408" style={delay(d)} aria-hidden>
+            {sand(k)}
+          </svg>
+        ))}
+      <svg className="gp-layer" viewBox="0 0 400 408" aria-hidden>
+        {silted.map((k) => (
+          <g key={k}>{sand(k)}</g>
         ))}
         {/* The vein: the black sand in the middle of the same bed, and a pile of gold once struck. */}
         <path d={wobbleRing(VEIN - 1, 2.2)} fill="none" stroke="#2a2420" strokeOpacity={0.55} strokeWidth={2.4} />
         {art ? <image href={art.bed} {...box} mask="url(#gp-vein-mask)" /> : <circle cx={C} cy={C} r={VEIN} fill="#3c342e" />}
+        {/* (Its gold flecks are drawn with the water's surface, tinted by the water.) */}
         <g key={`vein-${n}`} className={`vein${struck ? ' struck' : ''}${example ? ' shown' : ''}`} style={delay(sieveAt(FILTER_COUNT))}>
-          <g className="flecks">
-            <circle cx={C - 22} cy={C - 14} r={1.3} />
-            <circle cx={C + 17} cy={C - 26} r={1.1} />
-            <circle cx={C + 26} cy={C + 12} r={1.3} />
-            <circle cx={C - 8} cy={C + 27} r={1.1} />
-          </g>
           {(struck || example) &&
             (art ? (
               <g className="vein-gold">
@@ -415,25 +491,10 @@ export function GoldPan({ ctx, game, revealed = false }: { ctx: PuzzleContext; g
         <circle cx={C} cy={C} r={FLOOR + 1} fill="url(#gp-sky)" />
         <circle cx={C} cy={C} r={FLOOR + 1} fill="url(#gp-wall)" />
         <circle cx={C} cy={C} r={VEIN + 0.5} fill="none" stroke="#ffd34d" strokeOpacity={0.35} strokeWidth={1} strokeDasharray="2 5" />
-        {/* Its surface: the sun glittering in a column on the far side, sparkles coming and going, and the water's edge sloshing against the wall. */}
-        <g clipPath="url(#gp-floor-clip)" className="surface">
-          <g className="glitter">
-            {GLITTER.map(([x, y, w], i) => (
-              <line key={i} x1={x - w} y1={y} x2={x + w} y2={y} style={{ animationDelay: `${-((i * 0.37) % 2.4)}s` }} />
-            ))}
-          </g>
-          <g className="sparkles">
-            {SPARKLES.map(([x, y], i) => (
-              <line key={i} x1={x - 6} y1={y} x2={x + 6} y2={y} style={{ animationDelay: `${-i * 0.9}s` }} />
-            ))}
-          </g>
-          <g className="slosh">
-            <path d={`M ${at(FLOOR - 6, 198)} A ${FLOOR - 6} ${FLOOR - 6} 0 0 1 ${at(FLOOR - 6, 342)}`} fill="none" stroke="#dffff6" strokeOpacity={0.85} strokeWidth={1.8} strokeLinecap="round" />
-            <path d={`M ${at(FLOOR - 13, 214)} A ${FLOOR - 13} ${FLOOR - 13} 0 0 1 ${at(FLOOR - 13, 296)}`} fill="none" stroke="#dffff6" strokeOpacity={0.4} strokeWidth={1.2} strokeLinecap="round" />
-            <path d={`M ${at(FLOOR - 5, 30)} A ${FLOOR - 5} ${FLOOR - 5} 0 0 1 ${at(FLOOR - 5, 150)}`} fill="none" stroke="#dffff6" strokeOpacity={0.3} strokeWidth={1.2} strokeLinecap="round" strokeDasharray="10 7" />
-          </g>
-        </g>
-
+      </svg>
+      {/* Its surface: the sun glittering in a column on the far side, sparkles coming and going, the water's edge sloshing against the wall, and foam outside on the waterline (panWater.ts). */}
+      <canvas ref={surfaceRef} className="gp-water" style={boxStyle(SURFACE_BOX)} aria-hidden />
+      <svg className="gp-layer" viewBox="0 0 400 408" aria-hidden>
         {/* Over the water: each ring's colour, its rule, the answers it caught, its riffle and badge. */}
         {rings.map(({ f, k, now, was, late }) => {
           const open = k < shown || revealed

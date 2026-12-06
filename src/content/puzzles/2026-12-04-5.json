@@ -1,0 +1,50 @@
+{
+  "id": "animal-black-white",
+  "area": "nature",
+  "prompt": "Name an animal",
+  "poolId": "animal",
+  "difficulty": "hard",
+  "vein": "Wild meat-eaters in black and white",
+  "filters": [
+    {
+      "rule": "Not usually kept as a pet",
+      "test": {
+        "tag": "pet",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Eats some meat",
+      "test": {
+        "tag": "diet",
+        "op": "!=",
+        "value": "plants"
+      }
+    },
+    {
+      "rule": "Doesn't live only in water",
+      "test": {
+        "tag": "water",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Walks on legs",
+      "test": {
+        "tag": "legs",
+        "op": ">=",
+        "value": 2
+      }
+    },
+    {
+      "rule": "Black and white",
+      "test": {
+        "tag": "blackWhite",
+        "op": "==",
+        "value": true
+      }
+    }
+  ]
+}

@@ -11,7 +11,7 @@ import { soundstage, type Event, type Thing } from '../audio/soundstage'
 import { gust } from '../audio/weather'
 import { createLife, type Air } from './life'
 import { NUGS, type NugsVariant } from './nugs'
-import { INK, blob, ellipse, glow, hash, lin, makeCanvas, rad, rgba, rng, roundPoly, curve, smooth, sparkle, type G, type Pt } from './paint'
+import { INK, blob, ellipse, falloff, glow, glowExact, hash, light, lin, makeCanvas, rad, rgba, rng, roundPoly, curve, smooth, sparkle, type G, type Pt } from './paint'
 import { FIRE, createProps } from './props'
 
 export type SceneVariant = 'title' | 'pan' | 'shake' | 'result'
@@ -48,7 +48,11 @@ const PEBBLES_LEFT = [26, 20, 15, 10, 6, 3]
 const SILT = [0.72, 0.58, 0.44, 0.3, 0.15, 0]
 
 const SLOW_WATER = 0.25
-const SKY = ['#4a2350', '#7a2c5c', '#b83d5a', '#d4505a', '#ea7352', '#f59a58', '#fbbf6a', '#ffdf8c']
+/** The sun's glints on the water: 16 strengths in each of two colours (far, then near). */
+const GLINT_STYLES = Array.from({ length: 32 }, (_, i) => rgba(i >= 16 ? '#fff0b0' : '#ffd27a', (i % 16) / 15))
+/** Campfire smoke: a soft puff, as a share of its strength. */
+const SMOKE: readonly (readonly [number, string, number])[] = [[0, '#d8c8c0', 1], [0.6, '#e8d0c8', 0.5], [1, '#e8d0c8', 0]]
+const SKY =['#4a2350', '#7a2c5c', '#b83d5a', '#d4505a', '#ea7352', '#f59a58', '#fbbf6a', '#ffdf8c']
 const RIVER = ['#2aa7a8', '#1f8f97', '#187a86', '#126673', '#0d5460', '#0a4450', '#083a45']
 export function sceneLabel(variant: SceneVariant): string {
   return variant === 'title'
@@ -90,7 +94,20 @@ export function createSceneRenderer() {
   let front: HTMLCanvasElement | null = null
   /** Clouds, pebbles, falling coins and the sand heap, each drawn once and reused. */
   let cloudArt: HTMLCanvasElement[] = []
-  const pebbleArt = new Map<string, HTMLCanvasElement>()
+  /** Pebbles by seed and size (seed × 4096 + size in quarter pixels). */
+  const pebbleArt = new Map<number, HTMLCanvasElement>()
+  /** Things that stay the same from frame to frame for one layout (tables, gradients), made on first use. Cleared with the background. */
+  const fixed = new Map<string, unknown>()
+  const once = <T>(key: string, make: () => T): T => {
+    let v = fixed.get(key) as T | undefined
+    if (v === undefined) fixed.set(key, (v = make()))
+    return v
+  }
+  /** The heap's outline for the last crest and width it was drawn at. */
+  let heapPath: Path2D | null = null
+  let heapPathKey = ''
+  /** The film grain as a pattern, per canvas it's drawn on. */
+  const grainPatterns = new WeakMap<G, CanvasPattern | null>()
   const coinArt = new Map<string, HTMLCanvasElement>()
   let heapArt: HTMLCanvasElement | null = null
   let heapKey = ''
@@ -153,7 +170,6 @@ export function createSceneRenderer() {
     const lw = Math.max(1, 0.55 * u) // outline width
     // The wind (shared with the sound): still air leans nothing.
     const wind = calm * gust(performance.now() / 1000)
-    const CLOUDS = Array.from({ length: Math.max(4, Math.round((4 * W) / (130 * u))) })
     const air: Air = { t, W, H, u, X, hz, sand, title, wind, lw, view: Math.max(40, W - reserve) }
     lastAir = air
     if (!reducedMotion) life.tick(air)
@@ -166,7 +182,8 @@ export function createSceneRenderer() {
 
     /** Fine film grain, over what's already on a layer (inside its clip). */
     const addGrain = (b: G, x: number, y: number, w: number, h: number) => {
-      const p = b.createPattern(grain, 'repeat')
+      let p = grainPatterns.get(b)
+      if (p === undefined) grainPatterns.set(b, (p = b.createPattern(grain, 'repeat')))
       if (!p) return
       b.save(); b.globalCompositeOperation = 'overlay'; b.globalAlpha = 0.16
       b.fillStyle = p; b.fillRect(x, y, w, h)
@@ -228,8 +245,8 @@ export function createSceneRenderer() {
       }
       b0.globalAlpha = 1
       // Clouds, with the grain baked in.
-      cloudArt = CLOUDS.map((_, k) => cloud(k))
-      pebbleArt.clear(); coinArt.clear(); heapKey = ''
+      cloudArt = Array.from({ length: Math.max(4, Math.round((4 * W) / (130 * u))) }, (_, k) => cloud(k))
+      pebbleArt.clear(); coinArt.clear(); fixed.clear(); heapKey = ''; heapPathKey = ''; heapPath = null
       bgKey = key
     }
     g.globalCompositeOperation = 'source-over'; g.globalAlpha = 1
@@ -241,8 +258,8 @@ export function createSceneRenderer() {
       const sky = b.createLinearGradient(0, 0, 0, hz)
       SKY.forEach((c, i) => sky.addColorStop(Math.pow(i / (SKY.length - 1), 1 / 0.85), c))
       b.fillStyle = sky; b.fillRect(0, 0, W, hz + 1)
-      glow(b, sunX, sunY, 70 * u, '#ffd27a', 0.35)
-      glow(b, sunX, sunY, 32 * u, '#fff0c0', 0.55)
+      glowExact(b, sunX, sunY, 70 * u, '#ffd27a', 0.35)
+      glowExact(b, sunX, sunY, 32 * u, '#fff0c0', 0.55)
       b.save(); b.globalCompositeOperation = 'screen'
       for (let k = 0; k < 16; k++) {
         const a = k / 16 * Math.PI * 2 + 0.1, w = 0.05
@@ -311,7 +328,7 @@ export function createSceneRenderer() {
         for (const T of dark) { roundPoly(b, map(T), 0.8 * u); b.fillStyle = 'rgba(110,40,30,0.45)'; b.fill() }
         b.strokeStyle = 'rgba(90,30,24,0.8)'; b.lineWidth = 0.5 * u
         for (const T of cracks) { b.beginPath(); curve(b, map(T)); b.stroke() }
-        glow(b, x0 + 65 * u, hz - 60 * s * u, 70 * u, '#ffb070', 0.12)
+        glowExact(b, x0 + 65 * u, hz - 60 * s * u, 70 * u, '#ffb070', 0.12)
         b.restore()
         roundPoly(b, shape, 1.6 * u); b.strokeStyle = '#3a1a1e'; b.lineWidth = lw; b.stroke()
       }
@@ -435,9 +452,10 @@ export function createSceneRenderer() {
       const tw2 = Math.sin(t * (1 + hash(k) * 2) + k)
       if (tw2 < -0.3) continue
       const sx = hash(k * 7.7) * W, sy = hash(k * 3.3) * hz * 0.28
-      g.fillStyle = rgba(hash(k * 2) > 0.6 ? '#fff0de' : '#e8b8d0', 0.35 + 0.5 * (tw2 + 0.3) / 1.3)
+      g.fillStyle = hash(k * 2) > 0.6 ? '#fff0de' : '#e8b8d0'; g.globalAlpha = 0.35 + 0.5 * (tw2 + 0.3) / 1.3
       ellipse(g, sx, sy, 0.35 * u, 0.35 * u); g.fill()
     }
+    g.globalAlpha = 1
     for (let k = 0; k < cloudArt.length; k++) {
       const cy = Y(10 + hash(k + 3) * 32); if (cy > hz - 22 * u) continue
       const span = W + 60 * u, sc = (0.8 + hash(k + 8) * 0.6) * u
@@ -474,7 +492,7 @@ export function createSceneRenderer() {
       }
     }
     g.lineWidth = 0.45 * u
-    glints.forEach((path, i) => { g.strokeStyle = rgba(i >= 16 ? '#fff0b0' : '#ffd27a', (i % 16) / 15); g.stroke(path) })
+    glints.forEach((path, i) => { g.strokeStyle = GLINT_STYLES[i]; g.stroke(path) })
     g.restore()
     const streaks = [new Path2D(), new Path2D(), new Path2D()]
     for (let y = hz + 9 * u, row = 0; y < H; y += 2 * u, row++) {
@@ -509,8 +527,7 @@ export function createSceneRenderer() {
       for (let k = 0; k < 6; k++) {
         const ph = (t * 0.22 + k / 6) % 1, sx2 = fx + Math.sin(ph * 5 + t * 0.7) * 2.5 * u + ph * (4 + wind * 16) * u, sy2 = fb - (5 + ph * (20 - wind * 6)) * u, r = (1.2 + ph * 3) * u
         const a = smooth(0, 0.15, ph) * (1 - ph) * 0.5
-        g.fillStyle = rad(g, sx2, sy2, r, [[0, rgba('#d8c8c0', a)], [0.6, rgba('#e8d0c8', a * 0.5)], [1, rgba('#e8d0c8', 0)]])
-        g.fillRect(sx2 - r, sy2 - r, r * 2, r * 2)
+        light(g, falloff(SMOKE), sx2, sy2, r, a)
       }
       const flare = Math.max(0, 1 - (t - flareAt) / 0.9)
       const fl = 1 + Math.sin(t * 11) * 0.1 + Math.sin(t * 17) * 0.07 + flare * 0.5
@@ -573,7 +590,7 @@ export function createSceneRenderer() {
       g.beginPath(); g.moveTo(lx, hz - 20 * u); g.lineTo(lx, ly - 3.4 * u); g.strokeStyle = INK; g.lineWidth = 0.25 * u; g.stroke()
       g.beginPath(); g.arc(lx, ly - 3.1 * u, 1.1 * u, Math.PI, 0); g.lineWidth = 0.3 * u; g.stroke()
       g.beginPath(); g.moveTo(lx - 1.6 * u, ly - 2.4 * u); g.lineTo(lx - 0.8 * u, ly - 3.3 * u); g.lineTo(lx + 0.8 * u, ly - 3.3 * u); g.lineTo(lx + 1.6 * u, ly - 2.4 * u); g.closePath(); g.fillStyle = '#5a3a26'; g.fill(); g.strokeStyle = INK; g.lineWidth = lw * 0.6; g.stroke()
-      g.beginPath(); g.roundRect(lx - 1.25 * u, ly - 2.4 * u, 2.5 * u, 3.2 * u, 0.5 * u); g.fillStyle = rad(g, lx, ly - 0.6 * u, 2 * u, [[0, '#fffbe6'], [0.5, '#ffe9a8'], [1, '#f5b058']]); g.fill(); g.strokeStyle = INK; g.lineWidth = lw * 0.7; g.stroke()
+      g.beginPath(); g.roundRect(lx - 1.25 * u, ly - 2.4 * u, 2.5 * u, 3.2 * u, 0.5 * u); g.fillStyle = once('lantern', () => rad(g, lx, ly - 0.6 * u, 2 * u, [[0, '#fffbe6'], [0.5, '#ffe9a8'], [1, '#f5b058']])); g.fill(); g.strokeStyle = INK; g.lineWidth = lw * 0.7; g.stroke()
       g.beginPath(); g.moveTo(lx, ly - 2.3 * u); g.lineTo(lx, ly + 0.7 * u); g.strokeStyle = 'rgba(58,36,20,0.8)'; g.lineWidth = 0.25 * u; g.stroke()
       g.beginPath(); g.roundRect(lx - 1.6 * u, ly + 0.8 * u, 3.2 * u, 0.9 * u, 0.3 * u); g.fillStyle = '#5a3a26'; g.fill(); g.strokeStyle = INK; g.lineWidth = lw * 0.6; g.stroke()
       glow(g, lx, ly - 0.6 * u, 3.5 * u * flick, '#fff3c4', 0.5)
@@ -612,15 +629,15 @@ export function createSceneRenderer() {
     g.setLineDash([])
     // A soft shadow under the pan.
     g.save(); g.translate(cx, cy + 12 * u); g.scale(1, 0.3)
-    g.fillStyle = rad(g, 0, 0, 54 * u, [[0, 'rgba(5,38,46,0.55)'], [0.6, 'rgba(5,38,46,0.35)'], [1, 'rgba(5,38,46,0)']]); g.fillRect(-54 * u, -54 * u, 108 * u, 108 * u)
+    g.fillStyle = once('panShadow', () => rad(g, 0, 0, 54 * u, [[0, 'rgba(5,38,46,0.55)'], [0.6, 'rgba(5,38,46,0.35)'], [1, 'rgba(5,38,46,0)']])); g.fillRect(-54 * u, -54 * u, 108 * u, 108 * u)
     g.restore()
 
     // The pan, drawn in its own rotated frame.
     g.save(); g.translate(pcx, pcy); g.rotate(tilt)
-    ellipse(g, 0, 4 * u, 46 * u, 19 * u); g.fillStyle = lin(g, 0, -15 * u, 0, 23 * u, ['#5a6268', '#3e454b', '#2a3036']); g.fill(); g.strokeStyle = '#141018'; g.lineWidth = lw; g.stroke()
-    ellipse(g, 0, 0, 46 * u, 19 * u); g.fillStyle = lin(g, 0, -19 * u, 0, 19 * u, ['#b8c0c6', '#8a9298', '#6b737a', '#5a6268']); g.fill(); g.strokeStyle = '#1e1418'; g.lineWidth = lw; g.stroke()
+    ellipse(g, 0, 4 * u, 46 * u, 19 * u); g.fillStyle = once('panBase', () => lin(g, 0, -15 * u, 0, 23 * u, ['#5a6268', '#3e454b', '#2a3036'])); g.fill(); g.strokeStyle = '#141018'; g.lineWidth = lw; g.stroke()
+    ellipse(g, 0, 0, 46 * u, 19 * u); g.fillStyle = once('panRim', () => lin(g, 0, -19 * u, 0, 19 * u, ['#b8c0c6', '#8a9298', '#6b737a', '#5a6268'])); g.fill(); g.strokeStyle = '#1e1418'; g.lineWidth = lw; g.stroke()
     g.beginPath(); g.ellipse(0, 0, 44.6 * u, 17.8 * u, 0, Math.PI * 1.08, Math.PI * 1.92); g.strokeStyle = 'rgba(240,246,250,0.75)'; g.lineWidth = 0.6 * u; g.stroke()
-    ellipse(g, 0, -1.2 * u, 40 * u, 15.5 * u); g.fillStyle = lin(g, 0, -16.7 * u, 0, 14.3 * u, ['#d0d6da', '#b0b8bd', '#9ea7ad', '#7e878d']); g.fill()
+    ellipse(g, 0, -1.2 * u, 40 * u, 15.5 * u); g.fillStyle = once('panFloor', () => lin(g, 0, -16.7 * u, 0, 14.3 * u, ['#d0d6da', '#b0b8bd', '#9ea7ad', '#7e878d'])); g.fill()
     g.strokeStyle = 'rgba(60,66,72,0.8)'; g.lineWidth = 0.5 * u; g.beginPath(); g.ellipse(0, -1.2 * u, 40 * u, 15.5 * u, 0, 0.1, Math.PI - 0.1); g.stroke()
     for (const k of [0.84, 0.7]) {
       g.beginPath(); g.ellipse(0, -1.2 * u, 40 * u * k, 15.5 * u * k, 0, 0.25, Math.PI - 0.25); g.strokeStyle = 'rgba(90,98,104,0.6)'; g.lineWidth = 0.45 * u; g.stroke()
@@ -628,7 +645,7 @@ export function createSceneRenderer() {
     }
     // Water pooled in the pan, sloshing.
     g.save(); ellipse(g, 0, -1.2 * u, 40 * u, 15.5 * u); g.clip()
-    ellipse(g, slosh, u, 29 * u, 9.5 * u); g.fillStyle = lin(g, 0, -8.5 * u, 0, 10.5 * u, ['rgba(140,230,220,0.9)', 'rgba(70,190,182,0.92)', 'rgba(40,150,148,0.95)']); g.fill()
+    ellipse(g, slosh, u, 29 * u, 9.5 * u); g.fillStyle = once('panWater', () => lin(g, 0, -8.5 * u, 0, 10.5 * u, ['rgba(140,230,220,0.9)', 'rgba(70,190,182,0.92)', 'rgba(40,150,148,0.95)'])); g.fill()
     g.beginPath(); g.ellipse(slosh, u, 28 * u, 9 * u, 0, Math.PI * 1.1, Math.PI * 1.9); g.strokeStyle = 'rgba(223,255,246,0.85)'; g.lineWidth = 0.45 * u; g.stroke()
     for (let k = 0; k < 3; k++) { const ph = (t * 0.8 + k * 0.33) % 1; if (ph < 0.5) { const gx = (-14 + k * 13) * u + slosh * 0.6, gy = (-2 + (k % 2) * 4) * u, w = Math.sin(ph * Math.PI) * 2.2 * u; g.beginPath(); g.moveTo(gx - w, gy); g.lineTo(gx + w, gy); g.strokeStyle = rgba('#ffffff', 0.7 * Math.sin(ph * Math.PI)); g.lineWidth = 0.35 * u; g.stroke() } }
     g.restore()
@@ -639,7 +656,7 @@ export function createSceneRenderer() {
 
     // Gravel in the pan: smooth shaded pebbles.
     const pebble = (x: number, y: number, s: number, seed: number) => {
-      const key2 = `${seed}:${Math.round(s * 4)}`
+      const key2 = seed * 4096 + Math.round(s * 4)
       let art = pebbleArt.get(key2)
       if (!art) {
         art = makeCanvas(Math.ceil(s * 3.2), Math.ceil(s * 3))
@@ -795,12 +812,17 @@ export function createSceneRenderer() {
       const xs: number[] = [-halfW]
       for (let x = Math.ceil(-halfW / (0.5 * u)) * 0.5 * u; x < halfW; x += 0.5 * u) xs.push(x)
       xs.push(halfW)
-      const heap = (b: G) => {
-        b.beginPath(); b.moveTo(xs[0], top(xs[0]))
-        for (const x of xs) b.lineTo(x, top(x))
-        for (let n = xs.length - 1; n >= 0; n--) b.lineTo(xs[n], Math.max(top(xs[n]), floor(xs[n])))
-        b.closePath()
+      // The outline, traced once for each shape (it holds still whenever the pan does).
+      const pathKey = `${crest}:${halfW}:${u}`
+      if (!heapPath || heapPathKey !== pathKey) {
+        const p = new Path2D()
+        p.moveTo(xs[0], top(xs[0]))
+        for (const x of xs) p.lineTo(x, top(x))
+        for (let n = xs.length - 1; n >= 0; n--) p.lineTo(xs[n], Math.max(top(xs[n]), floor(xs[n])))
+        p.closePath()
+        heapPath = p; heapPathKey = pathKey
       }
+      const hp = heapPath
       // The sand itself is painted once for each height and reused until it changes.
       const hx = 41 * u, hy = 20 * u + SILT[0] * 16 * k, key2 = `${Math.round(crest * 4)}:${Math.round(halfW * 4)}:${u}`
       if (!heapArt || heapKey !== key2) {
@@ -816,8 +838,8 @@ export function createSceneRenderer() {
         // A soft shadow on the pan floor, cast away from the sun.
         ellipse(b, -3 * u, edge + 1.5 * u, halfW * 1.05, 4.5 * u); b.fillStyle = 'rgba(25,45,50,0.2)'; b.fill()
         // Wet riverbank sand: sunlit at the upper right, darker and wetter toward the waterline.
-        heap(b); b.fillStyle = lin(b, halfW * 0.6, crest, -halfW * 0.5, edge + 5 * u, ['#e2bc78', '#c99a5c', '#a07a46', '#7c5e38']); b.fill()
-        b.save(); heap(b); b.clip()
+        b.fillStyle = lin(b, halfW * 0.6, crest, -halfW * 0.5, edge + 5 * u, ['#e2bc78', '#c99a5c', '#a07a46', '#7c5e38']); b.fill(hp)
+        b.save(); b.clip(hp)
         b.fillStyle = rad(b, halfW * 0.35, crest + 2 * u, halfW * 0.9, [[0, 'rgba(255,228,168,0.38)'], [1, 'rgba(255,228,168,0)']]); b.fillRect(-halfW, crest - 2 * u, halfW * 2, 30 * u)
         // Shade where Nugs sits in the sand.
         b.fillStyle = rad(b, 0, crest + 1.5 * u, 9 * k, [[0, 'rgba(60,38,18,0.38)'], [1, 'rgba(60,38,18,0)']]); b.fillRect(-halfW, crest - 4 * u, halfW * 2, 30 * u)
@@ -838,7 +860,7 @@ export function createSceneRenderer() {
         b.strokeStyle = 'rgba(255,238,196,0.5)'; b.lineWidth = 0.45 * u; b.stroke()
         b.restore()
       }
-      function addGrainTo(b: G) { b.save(); heap(b); b.clip(); addGrain(b, -halfW, crest - 4 * u, halfW * 2, 34 * u); b.restore() }
+      function addGrainTo(b: G) { b.save(); b.clip(hp); addGrain(b, -halfW, crest - 4 * u, halfW * 2, 34 * u); b.restore() }
       function grainAt(n: number): Pt {
         const x = (hash(n + 101) - 0.5) * 2 * 34 * u * 0.96, t0y = top(x) + 0.5 * u
         return [x, t0y + hash(n + 131) * Math.max(0, floor(x) - t0y)]
@@ -848,7 +870,7 @@ export function createSceneRenderer() {
       // The pan's water laps the bottom of the heap: wet sand darkens into a teal tint below the
       // waterline (deepening toward the floor), with a bright line where the water meets it.
       ellipse(g, 0, -1.2 * u, 40 * u, 15.5 * u); g.clip()
-      heap(g); g.clip()
+      g.clip(hp)
       for (let n = 0; n < 90; n += 13) {
         const ph = (t * 0.7 + n * 0.13) % 2
         if (shaking || ph >= 0.5) continue

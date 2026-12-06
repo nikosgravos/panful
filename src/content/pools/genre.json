@@ -1,0 +1,1948 @@
+{
+ "id": "genre",
+ "title": "Music genres",
+ "rules": "A genre or style of music, by its everyday name. Instruments, bands and eras of one composer don't count. debut = roughly when it began, as the first year of its decade (1970 for the 1970s); for older styles, the first year of the century or the year it took shape. from = where it began: usa, uk, europe (mainland Europe), latin (Latin America and the Caribbean, Latino New York too), jamaica, africa, asia, other (many places at once). electronic = made mainly with synthesisers, drum machines, samplers or computers. guitar = built around the guitar (electric or acoustic). dance = made for dancing (clubs, dance halls, partner dances). rock = a kind of rock or metal (punk and grunge count). rap = rapping is central to it. instrumental = often has no singing at all. english = usually sung in English (mostly instrumental styles don't count). placeName = its name includes a place or people (K-pop, Britpop, Afrobeat, Motown, Dixieland, Italo disco). religious = made for worship or faith.",
+ "source": "Hand-made list: scripts/pools/lists/genre.txt (npm run pool:list genre)",
+ "built": "2026-12-06",
+ "answers": [
+  {
+   "id": "rock",
+   "name": "Rock",
+   "aliases": [
+    "rock music"
+   ],
+   "pop": 98,
+   "tags": {
+    "debut": 1950,
+    "from": "usa",
+    "electronic": false,
+    "guitar": true,
+    "dance": false,
+    "rock": true,
+    "rap": false,
+    "instrumental": false,
+    "english": true,
+    "placeName": false,
+    "religious": false
+   }
+  },
+  {
+   "id": "pop",
+   "name": "Pop",
+   "aliases": [
+    "pop music"
+   ],
+   "pop": 97,
+   "tags": {
+    "debut": 1950,
+    "from": "usa",
+    "electronic": false,
+    "guitar": false,
+    "dance": false,
+    "rock": false,
+    "rap": false,
+    "instrumental": false,
+    "english": true,
+    "placeName": false,
+    "religious": false
+   }
+  },
+  {
+   "id": "hip-hop",
+   "name": "Hip hop",
+   "aliases": [
+    "hip-hop",
+    "rap",
+    "rap music",
+    "hiphop"
+   ],
+   "pop": 92,
+   "tags": {
+    "debut": 1970,
+    "from": "usa",
+    "electronic": true,
+    "guitar": false,
+    "dance": false,
+    "rock": false,
+    "rap": true,
+    "instrumental": false,
+    "english": true,
+    "placeName": false,
+    "religious": false
+   }
+  },
+  {
+   "id": "jazz",
+   "name": "Jazz",
+   "aliases": [
+    "jazz music"
+   ],
+   "pop": 90,
+   "tags": {
+    "debut": 1910,
+    "from": "usa",
+    "electronic": false,
+    "guitar": false,
+    "dance": false,
+    "rock": false,
+    "rap": false,
+    "instrumental": true,
+    "english": false,
+    "placeName": false,
+    "religious": false
+   }
+  },
+  {
+   "id": "classical",
+   "name": "Classical",
+   "aliases": [
+    "classical music"
+   ],
+   "pop": 88,
+   "tags": {
+    "debut": 1750,
+    "from": "europe",
+    "electronic": false,
+    "guitar": false,
+    "dance": false,
+    "rock": false,
+    "rap": false,
+    "instrumental": true,
+    "english": false,
+    "placeName": false,
+    "religious": false
+   }
+  },
+  {
+   "id": "country",
+   "name": "Country",
+   "aliases": [
+    "country music",
+    "country and western"
+   ],
+   "pop": 88,
+   "tags": {
+    "debut": 1920,
+    "from": "usa",
+    "electronic": false,
+    "guitar": true,
+    "dance": false,
+    "rock": false,
+    "rap": false,
+    "instrumental": false,
+    "english": true,
+    "placeName": false,
+    "religious": false
+   }
+  },
+  {
+   "id": "blues",
+   "name": "Blues",
+   "aliases": [
+    "the blues"
+   ],
+   "pop": 82,
+   "tags": {
+    "debut": 1900,
+    "from": "usa",
+    "electronic": false,
+    "guitar": true,
+    "dance": false,
+    "rock": false,
+    "rap": false,
+    "instrumental": false,
+    "english": true,
+    "placeName": false,
+    "religious": false
+   }
+  },
+  {
+   "id": "heavy-metal",
+   "name": "Heavy metal",
+   "aliases": [
+    "metal",
+    "heavy metal music"
+   ],
+   "pop": 80,
+   "tags": {
+    "debut": 1960,
+    "from": "uk",
+    "electronic": false,
+    "guitar": true,
+    "dance": false,
+    "rock": true,
+    "rap": false,
+    "instrumental": false,
+    "english": true,
+    "placeName": false,
+    "religious": false
+   }
+  },
+  {
+   "id": "r-b",
+   "name": "R&B",
+   "aliases": [
+    "rnb",
+    "r and b",
+    "rhythm and blues"
+   ],
+   "pop": 78,
+   "tags": {
+    "debut": 1940,
+    "from": "usa",
+    "electronic": false,
+    "guitar": false,
+    "dance": false,
+    "rock": false,
+    "rap": false,
+    "instrumental": false,
+    "english": true,
+    "placeName": false,
+    "religious": false
+   }
+  },
+  {
+   "id": "reggae",
+   "name": "Reggae",
+   "pop": 78,
+   "tags": {
+    "debut": 1960,
+    "from": "jamaica",
+    "electronic": false,
+    "guitar": false,
+    "dance": false,
+    "rock": false,
+    "rap": false,
+    "instrumental": false,
+    "english": true,
+    "placeName": false,
+    "religious": false
+   }
+  },
+  {
+   "id": "punk",
+   "name": "Punk",
+   "aliases": [
+    "punk rock"
+   ],
+   "pop": 72,
+   "tags": {
+    "debut": 1970,
+    "from": "usa",
+    "electronic": false,
+    "guitar": true,
+    "dance": false,
+    "rock": true,
+    "rap": false,
+    "instrumental": false,
+    "english": true,
+    "placeName": false,
+    "religious": false
+   }
+  },
+  {
+   "id": "edm",
+   "name": "EDM",
+   "aliases": [
+    "electronic dance music",
+    "dance music"
+   ],
+   "pop": 70,
+   "tags": {
+    "debut": 1980,
+    "from": "other",
+    "electronic": true,
+    "guitar": false,
+    "dance": true,
+    "rock": false,
+    "rap": false,
+    "instrumental": true,
+    "english": false,
+    "placeName": false,
+    "religious": false
+   }
+  },
+  {
+   "id": "disco",
+   "name": "Disco",
+   "pop": 68,
+   "tags": {
+    "debut": 1970,
+    "from": "usa",
+    "electronic": false,
+    "guitar": false,
+    "dance": true,
+    "rock": false,
+    "rap": false,
+    "instrumental": false,
+    "english": true,
+    "placeName": false,
+    "religious": false
+   }
+  },
+  {
+   "id": "soul",
+   "name": "Soul",
+   "aliases": [
+    "soul music"
+   ],
+   "pop": 66,
+   "tags": {
+    "debut": 1950,
+    "from": "usa",
+    "electronic": false,
+    "guitar": false,
+    "dance": false,
+    "rock": false,
+    "rap": false,
+    "instrumental": false,
+    "english": true,
+    "placeName": false,
+    "religious": false
+   }
+  },
+  {
+   "id": "techno",
+   "name": "Techno",
+   "pop": 65,
+   "tags": {
+    "debut": 1980,
+    "from": "usa",
+    "electronic": true,
+    "guitar": false,
+    "dance": true,
+    "rock": false,
+    "rap": false,
+    "instrumental": true,
+    "english": false,
+    "placeName": false,
+    "religious": false
+   }
+  },
+  {
+   "id": "folk",
+   "name": "Folk",
+   "aliases": [
+    "folk music"
+   ],
+   "pop": 65,
+   "tags": {
+    "debut": 1900,
+    "from": "other",
+    "electronic": false,
+    "guitar": true,
+    "dance": false,
+    "rock": false,
+    "rap": false,
+    "instrumental": false,
+    "english": false,
+    "placeName": false,
+    "religious": false
+   }
+  },
+  {
+   "id": "house",
+   "name": "House",
+   "aliases": [
+    "house music"
+   ],
+   "pop": 62,
+   "tags": {
+    "debut": 1980,
+    "from": "usa",
+    "electronic": true,
+    "guitar": false,
+    "dance": true,
+    "rock": false,
+    "rap": false,
+    "instrumental": true,
+    "english": false,
+    "placeName": false,
+    "religious": false
+   }
+  },
+  {
+   "id": "funk",
+   "name": "Funk",
+   "pop": 62,
+   "tags": {
+    "debut": 1960,
+    "from": "usa",
+    "electronic": false,
+    "guitar": false,
+    "dance": true,
+    "rock": false,
+    "rap": false,
+    "instrumental": false,
+    "english": true,
+    "placeName": false,
+    "religious": false
+   }
+  },
+  {
+   "id": "opera",
+   "name": "Opera",
+   "pop": 60,
+   "tags": {
+    "debut": 1600,
+    "from": "europe",
+    "electronic": false,
+    "guitar": false,
+    "dance": false,
+    "rock": false,
+    "rap": false,
+    "instrumental": false,
+    "english": false,
+    "placeName": false,
+    "religious": false
+   }
+  },
+  {
+   "id": "k-pop",
+   "name": "K-pop",
+   "aliases": [
+    "kpop",
+    "korean pop"
+   ],
+   "pop": 60,
+   "tags": {
+    "debut": 1990,
+    "from": "asia",
+    "electronic": true,
+    "guitar": false,
+    "dance": true,
+    "rock": false,
+    "rap": false,
+    "instrumental": false,
+    "english": false,
+    "placeName": true,
+    "religious": false
+   }
+  },
+  {
+   "id": "indie",
+   "name": "Indie",
+   "aliases": [
+    "indie rock",
+    "indie music"
+   ],
+   "pop": 58,
+   "tags": {
+    "debut": 1980,
+    "from": "uk",
+    "electronic": false,
+    "guitar": true,
+    "dance": false,
+    "rock": true,
+    "rap": false,
+    "instrumental": false,
+    "english": true,
+    "placeName": false,
+    "religious": false
+   }
+  },
+  {
+   "id": "electronic",
+   "name": "Electronic",
+   "aliases": [
+    "electronic music",
+    "electronica"
+   ],
+   "pop": 55,
+   "tags": {
+    "debut": 1950,
+    "from": "europe",
+    "electronic": true,
+    "guitar": false,
+    "dance": false,
+    "rock": false,
+    "rap": false,
+    "instrumental": true,
+    "english": false,
+    "placeName": false,
+    "religious": false
+   }
+  },
+  {
+   "id": "rock-and-roll",
+   "name": "Rock and roll",
+   "aliases": [
+    "rock n roll",
+    "rock 'n' roll",
+    "rock & roll"
+   ],
+   "pop": 55,
+   "tags": {
+    "debut": 1950,
+    "from": "usa",
+    "electronic": false,
+    "guitar": true,
+    "dance": true,
+    "rock": true,
+    "rap": false,
+    "instrumental": false,
+    "english": true,
+    "placeName": false,
+    "religious": false
+   }
+  },
+  {
+   "id": "grunge",
+   "name": "Grunge",
+   "pop": 55,
+   "tags": {
+    "debut": 1980,
+    "from": "usa",
+    "electronic": false,
+    "guitar": true,
+    "dance": false,
+    "rock": true,
+    "rap": false,
+    "instrumental": false,
+    "english": true,
+    "placeName": false,
+    "religious": false
+   }
+  },
+  {
+   "id": "gospel",
+   "name": "Gospel",
+   "aliases": [
+    "gospel music"
+   ],
+   "pop": 55,
+   "tags": {
+    "debut": 1920,
+    "from": "usa",
+    "electronic": false,
+    "guitar": false,
+    "dance": false,
+    "rock": false,
+    "rap": false,
+    "instrumental": false,
+    "english": true,
+    "placeName": false,
+    "religious": true
+   }
+  },
+  {
+   "id": "alternative-rock",
+   "name": "Alternative rock",
+   "aliases": [
+    "alternative",
+    "alt rock",
+    "alt-rock"
+   ],
+   "pop": 55,
+   "tags": {
+    "debut": 1980,
+    "from": "usa",
+    "electronic": false,
+    "guitar": true,
+    "dance": false,
+    "rock": true,
+    "rap": false,
+    "instrumental": false,
+    "english": true,
+    "placeName": false,
+    "religious": false
+   }
+  },
+  {
+   "id": "reggaeton",
+   "name": "Reggaeton",
+   "aliases": [
+    "reggaetón"
+   ],
+   "pop": 55,
+   "tags": {
+    "debut": 1990,
+    "from": "latin",
+    "electronic": true,
+    "guitar": false,
+    "dance": true,
+    "rock": false,
+    "rap": true,
+    "instrumental": false,
+    "english": false,
+    "placeName": false,
+    "religious": false
+   }
+  },
+  {
+   "id": "salsa",
+   "name": "Salsa",
+   "pop": 50,
+   "tags": {
+    "debut": 1960,
+    "from": "latin",
+    "electronic": false,
+    "guitar": false,
+    "dance": true,
+    "rock": false,
+    "rap": false,
+    "instrumental": false,
+    "english": false,
+    "placeName": false,
+    "religious": false
+   }
+  },
+  {
+   "id": "dubstep",
+   "name": "Dubstep",
+   "pop": 50,
+   "tags": {
+    "debut": 2000,
+    "from": "uk",
+    "electronic": true,
+    "guitar": false,
+    "dance": true,
+    "rock": false,
+    "rap": false,
+    "instrumental": true,
+    "english": false,
+    "placeName": false,
+    "religious": false
+   }
+  },
+  {
+   "id": "trap",
+   "name": "Trap",
+   "aliases": [
+    "trap music"
+   ],
+   "pop": 45,
+   "tags": {
+    "debut": 2000,
+    "from": "usa",
+    "electronic": true,
+    "guitar": false,
+    "dance": false,
+    "rock": false,
+    "rap": true,
+    "instrumental": false,
+    "english": true,
+    "placeName": false,
+    "religious": false
+   }
+  },
+  {
+   "id": "ska",
+   "name": "Ska",
+   "pop": 45,
+   "tags": {
+    "debut": 1950,
+    "from": "jamaica",
+    "electronic": false,
+    "guitar": false,
+    "dance": true,
+    "rock": false,
+    "rap": false,
+    "instrumental": false,
+    "english": true,
+    "placeName": false,
+    "religious": false
+   }
+  },
+  {
+   "id": "trance",
+   "name": "Trance",
+   "aliases": [
+    "trance music"
+   ],
+   "pop": 40,
+   "tags": {
+    "debut": 1990,
+    "from": "europe",
+    "electronic": true,
+    "guitar": false,
+    "dance": true,
+    "rock": false,
+    "rap": false,
+    "instrumental": true,
+    "english": false,
+    "placeName": false,
+    "religious": false
+   }
+  },
+  {
+   "id": "swing",
+   "name": "Swing",
+   "aliases": [
+    "big band",
+    "swing music"
+   ],
+   "pop": 40,
+   "tags": {
+    "debut": 1930,
+    "from": "usa",
+    "electronic": false,
+    "guitar": false,
+    "dance": true,
+    "rock": false,
+    "rap": false,
+    "instrumental": true,
+    "english": false,
+    "placeName": false,
+    "religious": false
+   }
+  },
+  {
+   "id": "samba",
+   "name": "Samba",
+   "pop": 40,
+   "tags": {
+    "debut": 1910,
+    "from": "latin",
+    "electronic": false,
+    "guitar": false,
+    "dance": true,
+    "rock": false,
+    "rap": false,
+    "instrumental": false,
+    "english": false,
+    "placeName": false,
+    "religious": false
+   }
+  },
+  {
+   "id": "afrobeats",
+   "name": "Afrobeats",
+   "aliases": [
+    "afropop",
+    "afro beats"
+   ],
+   "pop": 40,
+   "tags": {
+    "debut": 2000,
+    "from": "africa",
+    "electronic": true,
+    "guitar": false,
+    "dance": true,
+    "rock": false,
+    "rap": false,
+    "instrumental": false,
+    "english": false,
+    "placeName": true,
+    "religious": false
+   }
+  },
+  {
+   "id": "tango",
+   "name": "Tango",
+   "pop": 38,
+   "tags": {
+    "debut": 1880,
+    "from": "latin",
+    "electronic": false,
+    "guitar": false,
+    "dance": true,
+    "rock": false,
+    "rap": false,
+    "instrumental": false,
+    "english": false,
+    "placeName": false,
+    "religious": false
+   }
+  },
+  {
+   "id": "bluegrass",
+   "name": "Bluegrass",
+   "pop": 38,
+   "tags": {
+    "debut": 1940,
+    "from": "usa",
+    "electronic": false,
+    "guitar": true,
+    "dance": false,
+    "rock": false,
+    "rap": false,
+    "instrumental": false,
+    "english": true,
+    "placeName": false,
+    "religious": false
+   }
+  },
+  {
+   "id": "drum-and-bass",
+   "name": "Drum and bass",
+   "aliases": [
+    "drum & bass",
+    "dnb",
+    "d&b"
+   ],
+   "pop": 38,
+   "tags": {
+    "debut": 1990,
+    "from": "uk",
+    "electronic": true,
+    "guitar": false,
+    "dance": true,
+    "rock": false,
+    "rap": false,
+    "instrumental": true,
+    "english": false,
+    "placeName": false,
+    "religious": false
+   }
+  },
+  {
+   "id": "flamenco",
+   "name": "Flamenco",
+   "pop": 35,
+   "tags": {
+    "debut": 1750,
+    "from": "europe",
+    "electronic": false,
+    "guitar": true,
+    "dance": true,
+    "rock": false,
+    "rap": false,
+    "instrumental": false,
+    "english": false,
+    "placeName": false,
+    "religious": false
+   }
+  },
+  {
+   "id": "emo",
+   "name": "Emo",
+   "pop": 35,
+   "tags": {
+    "debut": 1980,
+    "from": "usa",
+    "electronic": false,
+    "guitar": true,
+    "dance": false,
+    "rock": true,
+    "rap": false,
+    "instrumental": false,
+    "english": true,
+    "placeName": false,
+    "religious": false
+   }
+  },
+  {
+   "id": "motown",
+   "name": "Motown",
+   "pop": 32,
+   "tags": {
+    "debut": 1960,
+    "from": "usa",
+    "electronic": false,
+    "guitar": false,
+    "dance": false,
+    "rock": false,
+    "rap": false,
+    "instrumental": false,
+    "english": true,
+    "placeName": true,
+    "religious": false
+   }
+  },
+  {
+   "id": "hard-rock",
+   "name": "Hard rock",
+   "pop": 30,
+   "tags": {
+    "debut": 1960,
+    "from": "uk",
+    "electronic": false,
+    "guitar": true,
+    "dance": false,
+    "rock": true,
+    "rap": false,
+    "instrumental": false,
+    "english": true,
+    "placeName": false,
+    "religious": false
+   }
+  },
+  {
+   "id": "bossa-nova",
+   "name": "Bossa nova",
+   "pop": 30,
+   "tags": {
+    "debut": 1950,
+    "from": "latin",
+    "electronic": false,
+    "guitar": true,
+    "dance": false,
+    "rock": false,
+    "rap": false,
+    "instrumental": false,
+    "english": false,
+    "placeName": false,
+    "religious": false
+   }
+  },
+  {
+   "id": "ambient",
+   "name": "Ambient",
+   "aliases": [
+    "ambient music"
+   ],
+   "pop": 30,
+   "tags": {
+    "debut": 1970,
+    "from": "uk",
+    "electronic": true,
+    "guitar": false,
+    "dance": false,
+    "rock": false,
+    "rap": false,
+    "instrumental": true,
+    "english": false,
+    "placeName": false,
+    "religious": false
+   }
+  },
+  {
+   "id": "synth-pop",
+   "name": "Synth-pop",
+   "aliases": [
+    "synthpop",
+    "synth pop"
+   ],
+   "pop": 30,
+   "tags": {
+    "debut": 1970,
+    "from": "uk",
+    "electronic": true,
+    "guitar": false,
+    "dance": false,
+    "rock": false,
+    "rap": false,
+    "instrumental": false,
+    "english": true,
+    "placeName": false,
+    "religious": false
+   }
+  },
+  {
+   "id": "new-wave",
+   "name": "New wave",
+   "pop": 30,
+   "tags": {
+    "debut": 1970,
+    "from": "uk",
+    "electronic": false,
+    "guitar": true,
+    "dance": false,
+    "rock": true,
+    "rap": false,
+    "instrumental": false,
+    "english": true,
+    "placeName": false,
+    "religious": false
+   }
+  },
+  {
+   "id": "j-pop",
+   "name": "J-pop",
+   "aliases": [
+    "jpop",
+    "japanese pop"
+   ],
+   "pop": 30,
+   "tags": {
+    "debut": 1990,
+    "from": "asia",
+    "electronic": true,
+    "guitar": false,
+    "dance": false,
+    "rock": false,
+    "rap": false,
+    "instrumental": false,
+    "english": false,
+    "placeName": true,
+    "religious": false
+   }
+  },
+  {
+   "id": "bollywood",
+   "name": "Bollywood",
+   "aliases": [
+    "filmi",
+    "bollywood music"
+   ],
+   "pop": 30,
+   "tags": {
+    "debut": 1930,
+    "from": "asia",
+    "electronic": false,
+    "guitar": false,
+    "dance": true,
+    "rock": false,
+    "rap": false,
+    "instrumental": false,
+    "english": false,
+    "placeName": true,
+    "religious": false
+   }
+  },
+  {
+   "id": "drill",
+   "name": "Drill",
+   "aliases": [
+    "drill music"
+   ],
+   "pop": 30,
+   "tags": {
+    "debut": 2010,
+    "from": "usa",
+    "electronic": true,
+    "guitar": false,
+    "dance": false,
+    "rock": false,
+    "rap": true,
+    "instrumental": false,
+    "english": true,
+    "placeName": false,
+    "religious": false
+   }
+  },
+  {
+   "id": "grime",
+   "name": "Grime",
+   "pop": 30,
+   "tags": {
+    "debut": 2000,
+    "from": "uk",
+    "electronic": true,
+    "guitar": false,
+    "dance": false,
+    "rock": false,
+    "rap": true,
+    "instrumental": false,
+    "english": true,
+    "placeName": false,
+    "religious": false
+   }
+  },
+  {
+   "id": "mariachi",
+   "name": "Mariachi",
+   "pop": 28,
+   "tags": {
+    "debut": 1850,
+    "from": "latin",
+    "electronic": false,
+    "guitar": true,
+    "dance": false,
+    "rock": false,
+    "rap": false,
+    "instrumental": false,
+    "english": false,
+    "placeName": false,
+    "religious": false
+   }
+  },
+  {
+   "id": "britpop",
+   "name": "Britpop",
+   "aliases": [
+    "brit pop"
+   ],
+   "pop": 28,
+   "tags": {
+    "debut": 1990,
+    "from": "uk",
+    "electronic": false,
+    "guitar": true,
+    "dance": false,
+    "rock": true,
+    "rap": false,
+    "instrumental": false,
+    "english": true,
+    "placeName": true,
+    "religious": false
+   }
+  },
+  {
+   "id": "progressive-rock",
+   "name": "Progressive rock",
+   "aliases": [
+    "prog rock",
+    "prog"
+   ],
+   "pop": 25,
+   "tags": {
+    "debut": 1960,
+    "from": "uk",
+    "electronic": false,
+    "guitar": true,
+    "dance": false,
+    "rock": true,
+    "rap": false,
+    "instrumental": false,
+    "english": true,
+    "placeName": false,
+    "religious": false
+   }
+  },
+  {
+   "id": "psychedelic-rock",
+   "name": "Psychedelic rock",
+   "aliases": [
+    "psychedelia",
+    "psych rock"
+   ],
+   "pop": 25,
+   "tags": {
+    "debut": 1960,
+    "from": "usa",
+    "electronic": false,
+    "guitar": true,
+    "dance": false,
+    "rock": true,
+    "rap": false,
+    "instrumental": false,
+    "english": true,
+    "placeName": false,
+    "religious": false
+   }
+  },
+  {
+   "id": "death-metal",
+   "name": "Death metal",
+   "pop": 25,
+   "tags": {
+    "debut": 1980,
+    "from": "usa",
+    "electronic": false,
+    "guitar": true,
+    "dance": false,
+    "rock": true,
+    "rap": false,
+    "instrumental": false,
+    "english": true,
+    "placeName": false,
+    "religious": false
+   }
+  },
+  {
+   "id": "soft-rock",
+   "name": "Soft rock",
+   "pop": 25,
+   "tags": {
+    "debut": 1970,
+    "from": "usa",
+    "electronic": false,
+    "guitar": true,
+    "dance": false,
+    "rock": true,
+    "rap": false,
+    "instrumental": false,
+    "english": true,
+    "placeName": false,
+    "religious": false
+   }
+  },
+  {
+   "id": "pop-punk",
+   "name": "Pop punk",
+   "aliases": [
+    "pop-punk"
+   ],
+   "pop": 25,
+   "tags": {
+    "debut": 1990,
+    "from": "usa",
+    "electronic": false,
+    "guitar": true,
+    "dance": false,
+    "rock": true,
+    "rap": false,
+    "instrumental": false,
+    "english": true,
+    "placeName": false,
+    "religious": false
+   }
+  },
+  {
+   "id": "dancehall",
+   "name": "Dancehall",
+   "pop": 25,
+   "tags": {
+    "debut": 1970,
+    "from": "jamaica",
+    "electronic": true,
+    "guitar": false,
+    "dance": true,
+    "rock": false,
+    "rap": false,
+    "instrumental": false,
+    "english": true,
+    "placeName": false,
+    "religious": false
+   }
+  },
+  {
+   "id": "bachata",
+   "name": "Bachata",
+   "pop": 25,
+   "tags": {
+    "debut": 1960,
+    "from": "latin",
+    "electronic": false,
+    "guitar": true,
+    "dance": true,
+    "rock": false,
+    "rap": false,
+    "instrumental": false,
+    "english": false,
+    "placeName": false,
+    "religious": false
+   }
+  },
+  {
+   "id": "cumbia",
+   "name": "Cumbia",
+   "pop": 25,
+   "tags": {
+    "debut": 1850,
+    "from": "latin",
+    "electronic": false,
+    "guitar": false,
+    "dance": true,
+    "rock": false,
+    "rap": false,
+    "instrumental": false,
+    "english": false,
+    "placeName": false,
+    "religious": false
+   }
+  },
+  {
+   "id": "calypso",
+   "name": "Calypso",
+   "pop": 25,
+   "tags": {
+    "debut": 1900,
+    "from": "latin",
+    "electronic": false,
+    "guitar": false,
+    "dance": true,
+    "rock": false,
+    "rap": false,
+    "instrumental": false,
+    "english": true,
+    "placeName": false,
+    "religious": false
+   }
+  },
+  {
+   "id": "polka",
+   "name": "Polka",
+   "pop": 25,
+   "tags": {
+    "debut": 1830,
+    "from": "europe",
+    "electronic": false,
+    "guitar": false,
+    "dance": true,
+    "rock": false,
+    "rap": false,
+    "instrumental": true,
+    "english": false,
+    "placeName": false,
+    "religious": false
+   }
+  },
+  {
+   "id": "waltz",
+   "name": "Waltz",
+   "pop": 25,
+   "tags": {
+    "debut": 1750,
+    "from": "europe",
+    "electronic": false,
+    "guitar": false,
+    "dance": true,
+    "rock": false,
+    "rap": false,
+    "instrumental": true,
+    "english": false,
+    "placeName": false,
+    "religious": false
+   }
+  },
+  {
+   "id": "glam-rock",
+   "name": "Glam rock",
+   "aliases": [
+    "glam"
+   ],
+   "pop": 22,
+   "tags": {
+    "debut": 1970,
+    "from": "uk",
+    "electronic": false,
+    "guitar": true,
+    "dance": false,
+    "rock": true,
+    "rap": false,
+    "instrumental": false,
+    "english": true,
+    "placeName": false,
+    "religious": false
+   }
+  },
+  {
+   "id": "merengue",
+   "name": "Merengue",
+   "pop": 22,
+   "tags": {
+    "debut": 1850,
+    "from": "latin",
+    "electronic": false,
+    "guitar": false,
+    "dance": true,
+    "rock": false,
+    "rap": false,
+    "instrumental": false,
+    "english": false,
+    "placeName": false,
+    "religious": false
+   }
+  },
+  {
+   "id": "doo-wop",
+   "name": "Doo-wop",
+   "aliases": [
+    "doo wop"
+   ],
+   "pop": 22,
+   "tags": {
+    "debut": 1940,
+    "from": "usa",
+    "electronic": false,
+    "guitar": false,
+    "dance": false,
+    "rock": false,
+    "rap": false,
+    "instrumental": false,
+    "english": true,
+    "placeName": false,
+    "religious": false
+   }
+  },
+  {
+   "id": "ragtime",
+   "name": "Ragtime",
+   "pop": 22,
+   "tags": {
+    "debut": 1890,
+    "from": "usa",
+    "electronic": false,
+    "guitar": false,
+    "dance": false,
+    "rock": false,
+    "rap": false,
+    "instrumental": true,
+    "english": false,
+    "placeName": false,
+    "religious": false
+   }
+  },
+  {
+   "id": "afrobeat",
+   "name": "Afrobeat",
+   "aliases": [
+    "afro-beat"
+   ],
+   "pop": 20,
+   "tags": {
+    "debut": 1960,
+    "from": "africa",
+    "electronic": false,
+    "guitar": false,
+    "dance": true,
+    "rock": false,
+    "rap": false,
+    "instrumental": false,
+    "english": true,
+    "placeName": true,
+    "religious": false
+   }
+  },
+  {
+   "id": "baroque",
+   "name": "Baroque",
+   "aliases": [
+    "baroque music"
+   ],
+   "pop": 20,
+   "tags": {
+    "debut": 1600,
+    "from": "europe",
+    "electronic": false,
+    "guitar": false,
+    "dance": false,
+    "rock": false,
+    "rap": false,
+    "instrumental": true,
+    "english": false,
+    "placeName": false,
+    "religious": false
+   }
+  },
+  {
+   "id": "nu-metal",
+   "name": "Nu metal",
+   "aliases": [
+    "nu-metal",
+    "rap metal"
+   ],
+   "pop": 20,
+   "tags": {
+    "debut": 1990,
+    "from": "usa",
+    "electronic": false,
+    "guitar": true,
+    "dance": false,
+    "rock": true,
+    "rap": true,
+    "instrumental": false,
+    "english": true,
+    "placeName": false,
+    "religious": false
+   }
+  },
+  {
+   "id": "industrial",
+   "name": "Industrial",
+   "aliases": [
+    "industrial music"
+   ],
+   "pop": 20,
+   "tags": {
+    "debut": 1970,
+    "from": "uk",
+    "electronic": true,
+    "guitar": false,
+    "dance": false,
+    "rock": false,
+    "rap": false,
+    "instrumental": false,
+    "english": true,
+    "placeName": false,
+    "religious": false
+   }
+  },
+  {
+   "id": "gregorian-chant",
+   "name": "Gregorian chant",
+   "aliases": [
+    "plainchant",
+    "plainsong"
+   ],
+   "pop": 18,
+   "tags": {
+    "debut": 900,
+    "from": "europe",
+    "electronic": false,
+    "guitar": false,
+    "dance": false,
+    "rock": false,
+    "rap": false,
+    "instrumental": false,
+    "english": false,
+    "placeName": false,
+    "religious": true
+   }
+  },
+  {
+   "id": "thrash-metal",
+   "name": "Thrash metal",
+   "aliases": [
+    "thrash"
+   ],
+   "pop": 18,
+   "tags": {
+    "debut": 1980,
+    "from": "usa",
+    "electronic": false,
+    "guitar": true,
+    "dance": false,
+    "rock": true,
+    "rap": false,
+    "instrumental": false,
+    "english": true,
+    "placeName": false,
+    "religious": false
+   }
+  },
+  {
+   "id": "rockabilly",
+   "name": "Rockabilly",
+   "pop": 18,
+   "tags": {
+    "debut": 1950,
+    "from": "usa",
+    "electronic": false,
+    "guitar": true,
+    "dance": true,
+    "rock": true,
+    "rap": false,
+    "instrumental": false,
+    "english": true,
+    "placeName": false,
+    "religious": false
+   }
+  },
+  {
+   "id": "eurodance",
+   "name": "Eurodance",
+   "pop": 18,
+   "tags": {
+    "debut": 1990,
+    "from": "europe",
+    "electronic": true,
+    "guitar": false,
+    "dance": true,
+    "rock": false,
+    "rap": false,
+    "instrumental": false,
+    "english": true,
+    "placeName": true,
+    "religious": false
+   }
+  },
+  {
+   "id": "smooth-jazz",
+   "name": "Smooth jazz",
+   "pop": 18,
+   "tags": {
+    "debut": 1970,
+    "from": "usa",
+    "electronic": false,
+    "guitar": false,
+    "dance": false,
+    "rock": false,
+    "rap": false,
+    "instrumental": true,
+    "english": false,
+    "placeName": false,
+    "religious": false
+   }
+  },
+  {
+   "id": "amapiano",
+   "name": "Amapiano",
+   "pop": 18,
+   "tags": {
+    "debut": 2010,
+    "from": "africa",
+    "electronic": true,
+    "guitar": false,
+    "dance": true,
+    "rock": false,
+    "rap": false,
+    "instrumental": false,
+    "english": false,
+    "placeName": false,
+    "religious": false
+   }
+  },
+  {
+   "id": "barbershop",
+   "name": "Barbershop",
+   "aliases": [
+    "barbershop quartet"
+   ],
+   "pop": 15,
+   "tags": {
+    "debut": 1900,
+    "from": "usa",
+    "electronic": false,
+    "guitar": false,
+    "dance": false,
+    "rock": false,
+    "rap": false,
+    "instrumental": false,
+    "english": true,
+    "placeName": false,
+    "religious": false
+   }
+  },
+  {
+   "id": "bebop",
+   "name": "Bebop",
+   "aliases": [
+    "bop"
+   ],
+   "pop": 15,
+   "tags": {
+    "debut": 1940,
+    "from": "usa",
+    "electronic": false,
+    "guitar": false,
+    "dance": false,
+    "rock": false,
+    "rap": false,
+    "instrumental": true,
+    "english": false,
+    "placeName": false,
+    "religious": false
+   }
+  },
+  {
+   "id": "neo-soul",
+   "name": "Neo soul",
+   "aliases": [
+    "neo-soul"
+   ],
+   "pop": 15,
+   "tags": {
+    "debut": 1990,
+    "from": "usa",
+    "electronic": false,
+    "guitar": false,
+    "dance": false,
+    "rock": false,
+    "rap": false,
+    "instrumental": false,
+    "english": true,
+    "placeName": false,
+    "religious": false
+   }
+  },
+  {
+   "id": "new-age",
+   "name": "New age",
+   "aliases": [
+    "new-age"
+   ],
+   "pop": 15,
+   "tags": {
+    "debut": 1970,
+    "from": "usa",
+    "electronic": true,
+    "guitar": false,
+    "dance": false,
+    "rock": false,
+    "rap": false,
+    "instrumental": true,
+    "english": false,
+    "placeName": false,
+    "religious": false
+   }
+  },
+  {
+   "id": "dub",
+   "name": "Dub",
+   "pop": 15,
+   "tags": {
+    "debut": 1960,
+    "from": "jamaica",
+    "electronic": false,
+    "guitar": false,
+    "dance": false,
+    "rock": false,
+    "rap": false,
+    "instrumental": true,
+    "english": false,
+    "placeName": false,
+    "religious": false
+   }
+  },
+  {
+   "id": "trip-hop",
+   "name": "Trip hop",
+   "aliases": [
+    "trip-hop"
+   ],
+   "pop": 15,
+   "tags": {
+    "debut": 1990,
+    "from": "uk",
+    "electronic": true,
+    "guitar": false,
+    "dance": false,
+    "rock": false,
+    "rap": false,
+    "instrumental": false,
+    "english": true,
+    "placeName": false,
+    "religious": false
+   }
+  },
+  {
+   "id": "uk-garage",
+   "name": "UK garage",
+   "aliases": [
+    "garage",
+    "2-step",
+    "uk garage music"
+   ],
+   "pop": 15,
+   "tags": {
+    "debut": 1990,
+    "from": "uk",
+    "electronic": true,
+    "guitar": false,
+    "dance": true,
+    "rock": false,
+    "rap": false,
+    "instrumental": false,
+    "english": true,
+    "placeName": true,
+    "religious": false
+   }
+  },
+  {
+   "id": "surf-rock",
+   "name": "Surf rock",
+   "aliases": [
+    "surf music"
+   ],
+   "pop": 15,
+   "tags": {
+    "debut": 1960,
+    "from": "usa",
+    "electronic": false,
+    "guitar": true,
+    "dance": false,
+    "rock": true,
+    "rap": false,
+    "instrumental": true,
+    "english": false,
+    "placeName": false,
+    "religious": false
+   }
+  },
+  {
+   "id": "jungle",
+   "name": "Jungle",
+   "pop": 15,
+   "tags": {
+    "debut": 1990,
+    "from": "uk",
+    "electronic": true,
+    "guitar": false,
+    "dance": true,
+    "rock": false,
+    "rap": false,
+    "instrumental": true,
+    "english": false,
+    "placeName": false,
+    "religious": false
+   }
+  },
+  {
+   "id": "soca",
+   "name": "Soca",
+   "pop": 15,
+   "tags": {
+    "debut": 1970,
+    "from": "latin",
+    "electronic": false,
+    "guitar": false,
+    "dance": true,
+    "rock": false,
+    "rap": false,
+    "instrumental": false,
+    "english": true,
+    "placeName": false,
+    "religious": false
+   }
+  },
+  {
+   "id": "boogie-woogie",
+   "name": "Boogie-woogie",
+   "aliases": [
+    "boogie woogie"
+   ],
+   "pop": 12,
+   "tags": {
+    "debut": 1920,
+    "from": "usa",
+    "electronic": false,
+    "guitar": false,
+    "dance": true,
+    "rock": false,
+    "rap": false,
+    "instrumental": true,
+    "english": false,
+    "placeName": false,
+    "religious": false
+   }
+  },
+  {
+   "id": "dixieland",
+   "name": "Dixieland",
+   "aliases": [
+    "dixieland jazz",
+    "new orleans jazz",
+    "trad jazz"
+   ],
+   "pop": 12,
+   "tags": {
+    "debut": 1910,
+    "from": "usa",
+    "electronic": false,
+    "guitar": false,
+    "dance": false,
+    "rock": false,
+    "rap": false,
+    "instrumental": true,
+    "english": false,
+    "placeName": true,
+    "religious": false
+   }
+  },
+  {
+   "id": "italo-disco",
+   "name": "Italo disco",
+   "aliases": [
+    "italo"
+   ],
+   "pop": 12,
+   "tags": {
+    "debut": 1980,
+    "from": "europe",
+    "electronic": true,
+    "guitar": false,
+    "dance": true,
+    "rock": false,
+    "rap": false,
+    "instrumental": false,
+    "english": true,
+    "placeName": true,
+    "religious": false
+   }
+  },
+  {
+   "id": "highlife",
+   "name": "Highlife",
+   "pop": 12,
+   "tags": {
+    "debut": 1900,
+    "from": "africa",
+    "electronic": false,
+    "guitar": true,
+    "dance": true,
+    "rock": false,
+    "rap": false,
+    "instrumental": false,
+    "english": false,
+    "placeName": false,
+    "religious": false
+   }
+  },
+  {
+   "id": "fado",
+   "name": "Fado",
+   "pop": 12,
+   "tags": {
+    "debut": 1820,
+    "from": "europe",
+    "electronic": false,
+    "guitar": true,
+    "dance": false,
+    "rock": false,
+    "rap": false,
+    "instrumental": false,
+    "english": false,
+    "placeName": false,
+    "religious": false
+   }
+  },
+  {
+   "id": "schlager",
+   "name": "Schlager",
+   "pop": 10,
+   "tags": {
+    "debut": 1950,
+    "from": "europe",
+    "electronic": false,
+    "guitar": false,
+    "dance": false,
+    "rock": false,
+    "rap": false,
+    "instrumental": false,
+    "english": false,
+    "placeName": false,
+    "religious": false
+   }
+  },
+  {
+   "id": "qawwali",
+   "name": "Qawwali",
+   "pop": 10,
+   "tags": {
+    "debut": 1300,
+    "from": "asia",
+    "electronic": false,
+    "guitar": false,
+    "dance": false,
+    "rock": false,
+    "rap": false,
+    "instrumental": false,
+    "english": false,
+    "placeName": false,
+    "religious": true
+   }
+  },
+  {
+   "id": "zydeco",
+   "name": "Zydeco",
+   "pop": 10,
+   "tags": {
+    "debut": 1920,
+    "from": "usa",
+    "electronic": false,
+    "guitar": false,
+    "dance": true,
+    "rock": false,
+    "rap": false,
+    "instrumental": false,
+    "english": true,
+    "placeName": false,
+    "religious": false
+   }
+  },
+  {
+   "id": "chiptune",
+   "name": "Chiptune",
+   "aliases": [
+    "8-bit music",
+    "chip music"
+   ],
+   "pop": 10,
+   "tags": {
+    "debut": 1980,
+    "from": "other",
+    "electronic": true,
+    "guitar": false,
+    "dance": false,
+    "rock": false,
+    "rap": false,
+    "instrumental": true,
+    "english": false,
+    "placeName": false,
+    "religious": false
+   }
+  },
+  {
+   "id": "rocksteady",
+   "name": "Rocksteady",
+   "pop": 8,
+   "tags": {
+    "debut": 1960,
+    "from": "jamaica",
+    "electronic": false,
+    "guitar": false,
+    "dance": true,
+    "rock": false,
+    "rap": false,
+    "instrumental": false,
+    "english": true,
+    "placeName": false,
+    "religious": false
+   }
+  }
+ ]
+}

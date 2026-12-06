@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { sound } from '../audio/sound'
 import { soundstage } from '../audio/soundstage'
 import { useReducedMotion } from '../ui/hooks'
+import { onFrame } from '../ui/ticker'
 import type { NugsVariant } from './nugs'
 import { createSceneRenderer, sceneLabel, type SceneOutcome, type SceneRenderer, type SceneVariant } from './drawScene'
 
@@ -61,14 +62,12 @@ export function Scene({ variant = 'title', outcome = 'gold', nugs = 'golden', la
     // One renderer per mounted canvas, so the clock and cached background survive prop changes.
     rendererRef.current ??= createSceneRenderer()
     const renderer = rendererRef.current
-    const interval = 1000 / (reducedMotion ? FPS_REDUCED : lean > 1 ? FPS / 2 : FPS)
-    let raf = 0
+    const fps = reducedMotion ? FPS_REDUCED : lean > 1 ? FPS / 2 : FPS
+    const interval = 1000 / fps
     let last = -Infinity
     // How long frames really take, measured over a couple of seconds at a time.
     let frames = 0, late = 0
     const frame = (now: number) => {
-      raf = requestAnimationFrame(frame)
-      if (now - last < interval - 2) return
       const gap = now - last
       last = now
       // (A long gap is a hidden tab or a loading hitch, not a slow picture.)
@@ -86,8 +85,7 @@ export function Scene({ variant = 'title', outcome = 'gold', nugs = 'golden', la
         if (import.meta.env.DEV) console.error(e)
       }
     }
-    raf = requestAnimationFrame(frame)
-    return () => cancelAnimationFrame(raf)
+    return onFrame(fps, frame)
   }, [variant, outcome, nugs, reducedMotion, layout, stage, shakeKey, lean])
 
   // Tapping the scene: the river splashes, the fire flares, birds scatter. Purely decorative, so it

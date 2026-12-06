@@ -1,0 +1,50 @@
+{
+  "id": "bread-eggy",
+  "area": "food",
+  "prompt": "Name a bread",
+  "poolId": "bread",
+  "difficulty": "medium",
+  "vein": "Eggy breads for any day of the year",
+  "filters": [
+    {
+      "rule": "Made from wheat flour",
+      "test": {
+        "tag": "grain",
+        "op": "==",
+        "value": "wheat"
+      }
+    },
+    {
+      "rule": "Not a flatbread",
+      "test": {
+        "tag": "flat",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Not from the Americas",
+      "test": {
+        "tag": "from",
+        "op": "!=",
+        "value": "americas"
+      }
+    },
+    {
+      "rule": "Eggs in the dough",
+      "test": {
+        "tag": "egg",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "Not baked for a holiday",
+      "test": {
+        "tag": "holiday",
+        "op": "==",
+        "value": false
+      }
+    }
+  ]
+}

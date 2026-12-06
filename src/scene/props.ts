@@ -1,7 +1,7 @@
 // The things standing in the canyon: the mine and its track on the title, the prospector's camp by
 // the river. All drawn once into a cached layer. The sun is low on the right, so right-hand faces
 // are lit and shadows fall to the left; rock uses the canyon walls' own colours and strata.
-import { INK, blob, curve, ellipse, glow, hash, lin, rad, rgba, rng, roundPoly, type G, type Pt } from './paint'
+import { INK, blob, curve, ellipse, glowExact, hash, lin, rad, rgba, rng, roundPoly, type G, type Pt } from './paint'
 
 /** Where the campfire burns (design x). */
 export const FIRE = 39.5
@@ -150,7 +150,7 @@ export function createProps(b: G, { W, u, X, hz, sand, lw }: Place) {
     }
     b.lineCap = 'round'
     // A lamp somewhere down there, and daylight on the right wall.
-    glow(b, X(21.2), hz - 9 * u, 6 * u, '#ff9a40', 0.28)
+    glowExact(b, X(21.2), hz - 9 * u, 6 * u, '#ff9a40', 0.28)
     b.fillStyle = lin(b, X(29.2), 0, X(24), 0, ['rgba(226,140,84,0.34)', 'rgba(226,140,84,0)']); b.fillRect(X(24), hz - 21 * u, 6 * u, 24 * u)
     b.restore()
 
@@ -217,7 +217,7 @@ export function createProps(b: G, { W, u, X, hz, sand, lw }: Place) {
 
     cart()
     pick()
-    glow(b, X(58), hz - 12 * u, 12 * u, '#ffe08a', 0.35)
+    glowExact(b, X(58), hz - 12 * u, 12 * u, '#ffe08a', 0.35)
   }
 
   /** A shovel stuck in a mound of sand. */

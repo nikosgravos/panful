@@ -1,0 +1,50 @@
+{
+  "id": "genre-club",
+  "area": "music",
+  "prompt": "Name a music genre",
+  "poolId": "genre",
+  "difficulty": "easy",
+  "vein": "Electronic club music, mostly without words",
+  "filters": [
+    {
+      "rule": "Not a kind of rock or metal",
+      "test": {
+        "tag": "rock",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Began in the 1940s or later",
+      "test": {
+        "tag": "debut",
+        "op": ">=",
+        "value": 1940
+      }
+    },
+    {
+      "rule": "Made mainly with electronics",
+      "test": {
+        "tag": "electronic",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "Made for dancing",
+      "test": {
+        "tag": "dance",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "Often has no singing",
+      "test": {
+        "tag": "instrumental",
+        "op": "==",
+        "value": true
+      }
+    }
+  ]
+}

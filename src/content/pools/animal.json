@@ -1,9 +1,9 @@
 {
  "id": "animal",
  "title": "Animals",
- "rules": "An animal, by its everyday name: a kind of animal, not a breed or a single species' Latin name. Bugs, fish and sea creatures count. class = mammal, bird, reptile, amphibian, fish, insect, other (spiders, scorpions, crabs, lobsters, shrimp, octopuses, squid, jellyfish, starfish, snails, worms). diet = what it mainly eats: meat (insects and fish count), plants (fruit, nuts, nectar and seeds count), both. flies = can fly properly (chickens, penguins and ostriches can't). water = spends its whole life in water (fish, whales, octopuses; seals, penguins, frogs and ducks don't). stripes = known for stripes on its body. spots = known for spots on its body (patches, like a cow's, don't count). spikes = covered in spikes, spines or quills. shell = has a hard shell (a turtle's, a snail's, a crab's, an armadillo's). big = a typical adult is heavier than an adult person (about 70 kg). pet = commonly kept as a pet at home. farm = a classic farmyard animal. native = where most of them live in the wild: africa, asia, europe, americas, oceania (Australia and New Zealand), oceans, arctic, antarctica; worldwide for farm and household animals and for animals found wild on several continents. legs = how many legs it has, not counting arms, wings or flippers (birds, apes, monkeys, kangaroos and bats 2; insects 6; spiders 8; crabs and lobsters 10; snakes, fish, whales, snails and worms 0); blank for animals with flippers, arms or tube feet but no legs (seals, walruses, octopuses, squid, starfish, sea urchins).",
+ "rules": "An animal, by its everyday name: a kind of animal, not a breed or a single species' Latin name. Bugs, fish and sea creatures count. class = mammal, bird, reptile, amphibian, fish, insect, other (spiders, scorpions, crabs, lobsters, shrimp, octopuses, squid, jellyfish, starfish, snails, worms). diet = what it mainly eats: meat (insects and fish count), plants (fruit, nuts, nectar and seeds count), both. flies = can fly properly (chickens, penguins and ostriches can't). water = spends its whole life in water (fish, whales, octopuses; seals, penguins, frogs and ducks don't). stripes = known for stripes on its body. spots = known for spots on its body (patches, like a cow's, don't count). spikes = covered in spikes, spines or quills. shell = has a hard shell (a turtle's, a snail's, a crab's, an armadillo's). big = a typical adult is heavier than an adult person (about 70 kg). pet = commonly kept as a pet at home. farm = a classic farmyard animal. native = where most of them live in the wild: africa, asia, europe, americas, oceania (Australia and New Zealand), oceans, arctic, antarctica; worldwide for farm and household animals and for animals found wild on several continents. legs = how many legs it has, not counting arms, wings or flippers (birds, apes, monkeys, kangaroos and bats 2; insects 6; spiders 8; crabs and lobsters 10; snakes, fish, whales, snails and worms 0); blank for animals with flippers, arms or tube feet but no legs (seals, walruses, octopuses, squid, starfish, sea urchins). blackWhite = mainly black and white, in most of its kind (zebras, pandas, penguins, skunks, orcas, badgers, white storks); cows don't count, as most aren't.",
  "source": "Hand-made list: scripts/pools/lists/animal.txt (npm run pool:list animal)",
- "built": "2026-12-05",
+ "built": "2026-12-06",
  "answers": [
   {
    "id": "dog",
@@ -27,7 +27,8 @@
     "pet": true,
     "farm": false,
     "native": "worldwide",
-    "legs": 4
+    "legs": 4,
+    "blackWhite": false
    }
   },
   {
@@ -52,7 +53,8 @@
     "pet": true,
     "farm": false,
     "native": "worldwide",
-    "legs": 4
+    "legs": 4,
+    "blackWhite": false
    }
   },
   {
@@ -76,7 +78,8 @@
     "pet": false,
     "farm": false,
     "native": "africa",
-    "legs": 4
+    "legs": 4,
+    "blackWhite": false
    }
   },
   {
@@ -99,7 +102,8 @@
     "pet": false,
     "farm": false,
     "native": "africa",
-    "legs": 4
+    "legs": 4,
+    "blackWhite": false
    }
   },
   {
@@ -122,7 +126,8 @@
     "pet": false,
     "farm": false,
     "native": "asia",
-    "legs": 4
+    "legs": 4,
+    "blackWhite": false
    }
   },
   {
@@ -145,7 +150,8 @@
     "pet": false,
     "farm": false,
     "native": "africa",
-    "legs": 4
+    "legs": 4,
+    "blackWhite": false
    }
   },
   {
@@ -170,7 +176,8 @@
     "pet": false,
     "farm": true,
     "native": "worldwide",
-    "legs": 4
+    "legs": 4,
+    "blackWhite": false
    }
   },
   {
@@ -193,7 +200,8 @@
     "pet": false,
     "farm": false,
     "native": "worldwide",
-    "legs": 2
+    "legs": 2,
+    "blackWhite": false
    }
   },
   {
@@ -219,7 +227,8 @@
     "pet": false,
     "farm": false,
     "native": "worldwide",
-    "legs": 4
+    "legs": 4,
+    "blackWhite": false
    }
   },
   {
@@ -245,7 +254,8 @@
     "pet": false,
     "farm": true,
     "native": "worldwide",
-    "legs": 4
+    "legs": 4,
+    "blackWhite": false
    }
   },
   {
@@ -268,7 +278,8 @@
     "pet": false,
     "farm": false,
     "native": "africa",
-    "legs": 4
+    "legs": 4,
+    "blackWhite": true
    }
   },
   {
@@ -291,7 +302,8 @@
     "pet": false,
     "farm": false,
     "native": "antarctica",
-    "legs": 2
+    "legs": 2,
+    "blackWhite": true
    }
   },
   {
@@ -314,7 +326,8 @@
     "pet": false,
     "farm": false,
     "native": "oceans",
-    "legs": 0
+    "legs": 0,
+    "blackWhite": false
    }
   },
   {
@@ -338,7 +351,8 @@
     "pet": false,
     "farm": false,
     "native": "oceans",
-    "legs": 0
+    "legs": 0,
+    "blackWhite": false
    }
   },
   {
@@ -363,7 +377,8 @@
     "pet": false,
     "farm": false,
     "native": "oceans",
-    "legs": 0
+    "legs": 0,
+    "blackWhite": false
    }
   },
   {
@@ -386,7 +401,8 @@
     "pet": false,
     "farm": false,
     "native": "worldwide",
-    "legs": 0
+    "legs": 0,
+    "blackWhite": false
    }
   },
   {
@@ -411,7 +427,8 @@
     "pet": false,
     "farm": true,
     "native": "worldwide",
-    "legs": 4
+    "legs": 4,
+    "blackWhite": false
    }
   },
   {
@@ -435,7 +452,8 @@
     "pet": true,
     "farm": false,
     "native": "worldwide",
-    "legs": 4
+    "legs": 4,
+    "blackWhite": false
    }
   },
   {
@@ -461,7 +479,8 @@
     "pet": false,
     "farm": true,
     "native": "worldwide",
-    "legs": 2
+    "legs": 2,
+    "blackWhite": false
    }
   },
   {
@@ -484,7 +503,8 @@
     "pet": false,
     "farm": false,
     "native": "worldwide",
-    "legs": 4
+    "legs": 4,
+    "blackWhite": false
    }
   },
   {
@@ -507,7 +527,8 @@
     "pet": false,
     "farm": false,
     "native": "worldwide",
-    "legs": 4
+    "legs": 4,
+    "blackWhite": false
    }
   },
   {
@@ -531,7 +552,8 @@
     "pet": false,
     "farm": false,
     "native": "worldwide",
-    "legs": 2
+    "legs": 2,
+    "blackWhite": false
    }
   },
   {
@@ -554,7 +576,8 @@
     "pet": false,
     "farm": false,
     "native": "worldwide",
-    "legs": 2
+    "legs": 2,
+    "blackWhite": false
    }
   },
   {
@@ -578,7 +601,8 @@
     "pet": false,
     "farm": true,
     "native": "worldwide",
-    "legs": 2
+    "legs": 2,
+    "blackWhite": false
    }
   },
   {
@@ -601,7 +625,8 @@
     "pet": false,
     "farm": false,
     "native": "oceania",
-    "legs": 2
+    "legs": 2,
+    "blackWhite": false
    }
   },
   {
@@ -625,7 +650,8 @@
     "pet": false,
     "farm": false,
     "native": "asia",
-    "legs": 4
+    "legs": 4,
+    "blackWhite": true
    }
   },
   {
@@ -649,7 +675,8 @@
     "pet": false,
     "farm": false,
     "native": "worldwide",
-    "legs": 4
+    "legs": 4,
+    "blackWhite": false
    }
   },
   {
@@ -672,7 +699,8 @@
     "pet": false,
     "farm": false,
     "native": "africa",
-    "legs": 2
+    "legs": 2,
+    "blackWhite": false
    }
   },
   {
@@ -695,7 +723,8 @@
     "pet": false,
     "farm": false,
     "native": "worldwide",
-    "legs": 4
+    "legs": 4,
+    "blackWhite": false
    }
   },
   {
@@ -719,7 +748,8 @@
     "pet": false,
     "farm": false,
     "native": "oceania",
-    "legs": 4
+    "legs": 4,
+    "blackWhite": false
    }
   },
   {
@@ -743,7 +773,8 @@
     "pet": true,
     "farm": false,
     "native": "worldwide",
-    "legs": 4
+    "legs": 4,
+    "blackWhite": false
    }
   },
   {
@@ -766,7 +797,8 @@
     "pet": false,
     "farm": false,
     "native": "arctic",
-    "legs": 4
+    "legs": 4,
+    "blackWhite": false
    }
   },
   {
@@ -789,7 +821,8 @@
     "pet": false,
     "farm": false,
     "native": "worldwide",
-    "legs": 4
+    "legs": 4,
+    "blackWhite": false
    }
   },
   {
@@ -813,7 +846,8 @@
     "pet": false,
     "farm": false,
     "native": "africa",
-    "legs": 4
+    "legs": 4,
+    "blackWhite": false
    }
   },
   {
@@ -836,7 +870,8 @@
     "pet": false,
     "farm": false,
     "native": "africa",
-    "legs": 4
+    "legs": 4,
+    "blackWhite": false
    }
   },
   {
@@ -861,7 +896,8 @@
     "pet": false,
     "farm": false,
     "native": "worldwide",
-    "legs": 6
+    "legs": 6,
+    "blackWhite": false
    }
   },
   {
@@ -885,7 +921,8 @@
     "pet": false,
     "farm": true,
     "native": "worldwide",
-    "legs": 4
+    "legs": 4,
+    "blackWhite": false
    }
   },
   {
@@ -908,7 +945,8 @@
     "pet": true,
     "farm": false,
     "native": "worldwide",
-    "legs": 4
+    "legs": 4,
+    "blackWhite": false
    }
   },
   {
@@ -932,7 +970,8 @@
     "pet": true,
     "farm": false,
     "native": "worldwide",
-    "legs": 2
+    "legs": 2,
+    "blackWhite": false
    }
   },
   {
@@ -956,7 +995,8 @@
     "pet": false,
     "farm": false,
     "native": "africa",
-    "legs": 4
+    "legs": 4,
+    "blackWhite": false
    }
   },
   {
@@ -979,7 +1019,8 @@
     "pet": false,
     "farm": false,
     "native": "worldwide",
-    "legs": 6
+    "legs": 6,
+    "blackWhite": false
    }
   },
   {
@@ -1003,7 +1044,8 @@
     "pet": false,
     "farm": false,
     "native": "worldwide",
-    "legs": 4
+    "legs": 4,
+    "blackWhite": false
    }
   },
   {
@@ -1026,7 +1068,8 @@
     "pet": false,
     "farm": false,
     "native": "africa",
-    "legs": 4
+    "legs": 4,
+    "blackWhite": false
    }
   },
   {
@@ -1049,7 +1092,8 @@
     "big": false,
     "pet": false,
     "farm": false,
-    "native": "oceans"
+    "native": "oceans",
+    "blackWhite": false
    }
   },
   {
@@ -1072,7 +1116,8 @@
     "pet": false,
     "farm": false,
     "native": "worldwide",
-    "legs": 8
+    "legs": 8,
+    "blackWhite": false
    }
   },
   {
@@ -1095,7 +1140,8 @@
     "pet": false,
     "farm": true,
     "native": "worldwide",
-    "legs": 4
+    "legs": 4,
+    "blackWhite": false
    }
   },
   {
@@ -1118,7 +1164,8 @@
     "pet": true,
     "farm": false,
     "native": "asia",
-    "legs": 4
+    "legs": 4,
+    "blackWhite": false
    }
   },
   {
@@ -1141,7 +1188,8 @@
     "pet": false,
     "farm": false,
     "native": "worldwide",
-    "legs": 4
+    "legs": 4,
+    "blackWhite": false
    }
   },
   {
@@ -1164,7 +1212,8 @@
     "pet": true,
     "farm": false,
     "native": "asia",
-    "legs": 0
+    "legs": 0,
+    "blackWhite": false
    }
   },
   {
@@ -1187,7 +1236,8 @@
     "pet": false,
     "farm": false,
     "native": "worldwide",
-    "legs": 6
+    "legs": 6,
+    "blackWhite": false
    }
   },
   {
@@ -1210,7 +1260,8 @@
     "pet": false,
     "farm": false,
     "native": "worldwide",
-    "legs": 4
+    "legs": 4,
+    "blackWhite": false
    }
   },
   {
@@ -1233,7 +1284,8 @@
     "pet": false,
     "farm": false,
     "native": "worldwide",
-    "legs": 4
+    "legs": 4,
+    "blackWhite": false
    }
   },
   {
@@ -1256,7 +1308,8 @@
     "pet": false,
     "farm": false,
     "native": "worldwide",
-    "legs": 2
+    "legs": 2,
+    "blackWhite": false
    }
   },
   {
@@ -1278,7 +1331,8 @@
     "pet": false,
     "farm": false,
     "native": "oceans",
-    "legs": 10
+    "legs": 10,
+    "blackWhite": false
    }
   },
   {
@@ -1301,7 +1355,8 @@
     "big": true,
     "pet": false,
     "farm": false,
-    "native": "oceans"
+    "native": "oceans",
+    "blackWhite": false
    }
   },
   {
@@ -1324,7 +1379,8 @@
     "pet": false,
     "farm": false,
     "native": "americas",
-    "legs": 4
+    "legs": 4,
+    "blackWhite": false
    }
   },
   {
@@ -1348,7 +1404,8 @@
     "pet": true,
     "farm": false,
     "native": "americas",
-    "legs": 4
+    "legs": 4,
+    "blackWhite": false
    }
   },
   {
@@ -1371,7 +1428,8 @@
     "pet": false,
     "farm": false,
     "native": "oceans",
-    "legs": 0
+    "legs": 0,
+    "blackWhite": false
    }
   },
   {
@@ -1395,7 +1453,8 @@
     "pet": false,
     "farm": false,
     "native": "worldwide",
-    "legs": 2
+    "legs": 2,
+    "blackWhite": false
    }
   },
   {
@@ -1418,7 +1477,8 @@
     "pet": false,
     "farm": false,
     "native": "africa",
-    "legs": 2
+    "legs": 2,
+    "blackWhite": false
    }
   },
   {
@@ -1441,7 +1501,8 @@
     "pet": false,
     "farm": false,
     "native": "worldwide",
-    "legs": 0
+    "legs": 0,
+    "blackWhite": false
    }
   },
   {
@@ -1464,7 +1525,8 @@
     "pet": false,
     "farm": false,
     "native": "americas",
-    "legs": 4
+    "legs": 4,
+    "blackWhite": false
    }
   },
   {
@@ -1488,7 +1550,8 @@
     "pet": false,
     "farm": true,
     "native": "worldwide",
-    "legs": 4
+    "legs": 4,
+    "blackWhite": false
    }
   },
   {
@@ -1512,7 +1575,8 @@
     "pet": false,
     "farm": false,
     "native": "africa",
-    "legs": 2
+    "legs": 2,
+    "blackWhite": false
    }
   },
   {
@@ -1535,7 +1599,8 @@
     "pet": false,
     "farm": false,
     "native": "americas",
-    "legs": 4
+    "legs": 4,
+    "blackWhite": false
    }
   },
   {
@@ -1558,7 +1623,8 @@
     "pet": false,
     "farm": false,
     "native": "americas",
-    "legs": 4
+    "legs": 4,
+    "blackWhite": false
    }
   },
   {
@@ -1582,7 +1648,8 @@
     "pet": false,
     "farm": false,
     "native": "asia",
-    "legs": 2
+    "legs": 2,
+    "blackWhite": false
    }
   },
   {
@@ -1606,7 +1673,8 @@
     "pet": false,
     "farm": false,
     "native": "worldwide",
-    "legs": 6
+    "legs": 6,
+    "blackWhite": false
    }
   },
   {
@@ -1629,7 +1697,8 @@
     "pet": false,
     "farm": false,
     "native": "oceans",
-    "legs": 10
+    "legs": 10,
+    "blackWhite": false
    }
   },
   {
@@ -1651,7 +1720,8 @@
     "big": false,
     "pet": false,
     "farm": false,
-    "native": "oceans"
+    "native": "oceans",
+    "blackWhite": false
    }
   },
   {
@@ -1674,7 +1744,8 @@
     "pet": true,
     "farm": false,
     "native": "worldwide",
-    "legs": 4
+    "legs": 4,
+    "blackWhite": false
    }
   },
   {
@@ -1697,7 +1768,8 @@
     "pet": false,
     "farm": false,
     "native": "worldwide",
-    "legs": 4
+    "legs": 4,
+    "blackWhite": false
    }
   },
   {
@@ -1720,7 +1792,8 @@
     "pet": false,
     "farm": false,
     "native": "worldwide",
-    "legs": 4
+    "legs": 4,
+    "blackWhite": false
    }
   },
   {
@@ -1744,7 +1817,8 @@
     "pet": false,
     "farm": false,
     "native": "americas",
-    "legs": 4
+    "legs": 4,
+    "blackWhite": false
    }
   },
   {
@@ -1768,7 +1842,8 @@
     "pet": false,
     "farm": false,
     "native": "worldwide",
-    "legs": 4
+    "legs": 4,
+    "blackWhite": false
    }
   },
   {
@@ -1792,7 +1867,8 @@
     "pet": false,
     "farm": false,
     "native": "worldwide",
-    "legs": 2
+    "legs": 2,
+    "blackWhite": false
    }
   },
   {
@@ -1814,7 +1890,8 @@
     "pet": false,
     "farm": true,
     "native": "americas",
-    "legs": 2
+    "legs": 2,
+    "blackWhite": false
    }
   },
   {
@@ -1837,7 +1914,8 @@
     "pet": false,
     "farm": false,
     "native": "worldwide",
-    "legs": 2
+    "legs": 2,
+    "blackWhite": false
    }
   },
   {
@@ -1860,7 +1938,8 @@
     "pet": false,
     "farm": false,
     "native": "americas",
-    "legs": 4
+    "legs": 4,
+    "blackWhite": false
    }
   },
   {
@@ -1883,7 +1962,8 @@
     "pet": false,
     "farm": true,
     "native": "worldwide",
-    "legs": 2
+    "legs": 2,
+    "blackWhite": false
    }
   },
   {
@@ -1907,7 +1987,8 @@
     "pet": false,
     "farm": false,
     "native": "worldwide",
-    "legs": 6
+    "legs": 6,
+    "blackWhite": false
    }
   },
   {
@@ -1931,7 +2012,8 @@
     "pet": false,
     "farm": false,
     "native": "worldwide",
-    "legs": 6
+    "legs": 6,
+    "blackWhite": false
    }
   },
   {
@@ -1954,7 +2036,8 @@
     "pet": false,
     "farm": false,
     "native": "americas",
-    "legs": 4
+    "legs": 4,
+    "blackWhite": true
    }
   },
   {
@@ -1976,7 +2059,8 @@
     "big": true,
     "pet": false,
     "farm": false,
-    "native": "arctic"
+    "native": "arctic",
+    "blackWhite": false
    }
   },
   {
@@ -1999,7 +2083,8 @@
     "pet": false,
     "farm": false,
     "native": "asia",
-    "legs": 2
+    "legs": 2,
+    "blackWhite": false
    }
   },
   {
@@ -2023,7 +2108,8 @@
     "pet": false,
     "farm": false,
     "native": "africa",
-    "legs": 4
+    "legs": 4,
+    "blackWhite": false
    }
   },
   {
@@ -2047,7 +2133,8 @@
     "pet": false,
     "farm": false,
     "native": "worldwide",
-    "legs": 4
+    "legs": 4,
+    "blackWhite": false
    }
   },
   {
@@ -2071,7 +2158,8 @@
     "pet": false,
     "farm": false,
     "native": "oceans",
-    "legs": 0
+    "legs": 0,
+    "blackWhite": true
    }
   },
   {
@@ -2095,7 +2183,8 @@
     "pet": false,
     "farm": false,
     "native": "worldwide",
-    "legs": 2
+    "legs": 2,
+    "blackWhite": false
    }
   },
   {
@@ -2115,7 +2204,8 @@
     "pet": false,
     "farm": false,
     "native": "oceans",
-    "legs": 0
+    "legs": 0,
+    "blackWhite": false
    }
   },
   {
@@ -2139,7 +2229,8 @@
     "pet": false,
     "farm": false,
     "native": "oceans",
-    "legs": 0
+    "legs": 0,
+    "blackWhite": false
    }
   },
   {
@@ -2163,7 +2254,8 @@
     "pet": false,
     "farm": false,
     "native": "oceans",
-    "legs": 0
+    "legs": 0,
+    "blackWhite": false
    }
   },
   {
@@ -2186,7 +2278,8 @@
     "pet": false,
     "farm": false,
     "native": "americas",
-    "legs": 2
+    "legs": 2,
+    "blackWhite": false
    }
   },
   {
@@ -2209,7 +2302,8 @@
     "pet": false,
     "farm": false,
     "native": "africa",
-    "legs": 4
+    "legs": 4,
+    "blackWhite": false
    }
   },
   {
@@ -2233,7 +2327,8 @@
     "pet": false,
     "farm": false,
     "native": "worldwide",
-    "legs": 0
+    "legs": 0,
+    "blackWhite": false
    }
   },
   {
@@ -2256,7 +2351,8 @@
     "pet": false,
     "farm": false,
     "native": "oceania",
-    "legs": 4
+    "legs": 4,
+    "blackWhite": false
    }
   },
   {
@@ -2279,7 +2375,8 @@
     "pet": false,
     "farm": false,
     "native": "americas",
-    "legs": 2
+    "legs": 2,
+    "blackWhite": false
    }
   },
   {
@@ -2303,7 +2400,8 @@
     "pet": false,
     "farm": false,
     "native": "worldwide",
-    "legs": 2
+    "legs": 2,
+    "blackWhite": false
    }
   },
   {
@@ -2326,7 +2424,8 @@
     "pet": false,
     "farm": false,
     "native": "africa",
-    "legs": 4
+    "legs": 4,
+    "blackWhite": false
    }
   },
   {
@@ -2349,7 +2448,8 @@
     "pet": false,
     "farm": false,
     "native": "worldwide",
-    "legs": 8
+    "legs": 8,
+    "blackWhite": false
    }
   },
   {
@@ -2372,7 +2472,8 @@
     "pet": false,
     "farm": false,
     "native": "arctic",
-    "legs": 4
+    "legs": 4,
+    "blackWhite": false
    }
   },
   {
@@ -2395,7 +2496,8 @@
     "pet": false,
     "farm": false,
     "native": "oceania",
-    "legs": 2
+    "legs": 2,
+    "blackWhite": false
    }
   },
   {
@@ -2417,7 +2519,8 @@
     "pet": false,
     "farm": false,
     "native": "americas",
-    "legs": 4
+    "legs": 4,
+    "blackWhite": false
    }
   },
   {
@@ -2440,7 +2543,8 @@
     "big": false,
     "pet": false,
     "farm": false,
-    "native": "oceans"
+    "native": "oceans",
+    "blackWhite": false
    }
   },
   {
@@ -2464,7 +2568,8 @@
     "pet": false,
     "farm": false,
     "native": "worldwide",
-    "legs": 6
+    "legs": 6,
+    "blackWhite": false
    }
   },
   {
@@ -2489,7 +2594,8 @@
     "pet": false,
     "farm": false,
     "native": "worldwide",
-    "legs": 6
+    "legs": 6,
+    "blackWhite": false
    }
   },
   {
@@ -2511,7 +2617,8 @@
     "pet": false,
     "farm": false,
     "native": "africa",
-    "legs": 2
+    "legs": 2,
+    "blackWhite": false
    }
   },
   {
@@ -2534,7 +2641,8 @@
     "pet": false,
     "farm": false,
     "native": "worldwide",
-    "legs": 4
+    "legs": 4,
+    "blackWhite": true
    }
   },
   {
@@ -2557,7 +2665,8 @@
     "pet": false,
     "farm": false,
     "native": "africa",
-    "legs": 4
+    "legs": 4,
+    "blackWhite": false
    }
   },
   {
@@ -2580,7 +2689,8 @@
     "pet": false,
     "farm": false,
     "native": "americas",
-    "legs": 4
+    "legs": 4,
+    "blackWhite": false
    }
   },
   {
@@ -2603,7 +2713,8 @@
     "pet": false,
     "farm": false,
     "native": "worldwide",
-    "legs": 0
+    "legs": 0,
+    "blackWhite": false
    }
   },
   {
@@ -2626,7 +2737,8 @@
     "pet": false,
     "farm": false,
     "native": "worldwide",
-    "legs": 0
+    "legs": 0,
+    "blackWhite": false
    }
   },
   {
@@ -2649,7 +2761,8 @@
     "pet": false,
     "farm": false,
     "native": "americas",
-    "legs": 4
+    "legs": 4,
+    "blackWhite": false
    }
   },
   {
@@ -2672,7 +2785,8 @@
     "pet": false,
     "farm": false,
     "native": "oceania",
-    "legs": 2
+    "legs": 2,
+    "blackWhite": false
    }
   },
   {
@@ -2696,7 +2810,8 @@
     "pet": false,
     "farm": false,
     "native": "americas",
-    "legs": 4
+    "legs": 4,
+    "blackWhite": false
    }
   },
   {
@@ -2718,7 +2833,8 @@
     "pet": false,
     "farm": false,
     "native": "americas",
-    "legs": 0
+    "legs": 0,
+    "blackWhite": false
    }
   },
   {
@@ -2743,7 +2859,8 @@
     "pet": false,
     "farm": false,
     "native": "oceans",
-    "legs": 0
+    "legs": 0,
+    "blackWhite": false
    }
   },
   {
@@ -2767,7 +2884,8 @@
     "pet": false,
     "farm": false,
     "native": "oceans",
-    "legs": 10
+    "legs": 10,
+    "blackWhite": false
    }
   },
   {
@@ -2790,7 +2908,8 @@
     "pet": false,
     "farm": false,
     "native": "worldwide",
-    "legs": 6
+    "legs": 6,
+    "blackWhite": false
    }
   },
   {
@@ -2813,7 +2932,8 @@
     "pet": false,
     "farm": false,
     "native": "worldwide",
-    "legs": 6
+    "legs": 6,
+    "blackWhite": false
    }
   },
   {
@@ -2836,7 +2956,8 @@
     "pet": false,
     "farm": false,
     "native": "worldwide",
-    "legs": 4
+    "legs": 4,
+    "blackWhite": false
    }
   },
   {
@@ -2859,7 +2980,8 @@
     "pet": false,
     "farm": false,
     "native": "asia",
-    "legs": 4
+    "legs": 4,
+    "blackWhite": false
    }
   },
   {
@@ -2882,7 +3004,8 @@
     "pet": false,
     "farm": false,
     "native": "africa",
-    "legs": 4
+    "legs": 4,
+    "blackWhite": false
    }
   },
   {
@@ -2905,7 +3028,8 @@
     "pet": false,
     "farm": false,
     "native": "americas",
-    "legs": 4
+    "legs": 4,
+    "blackWhite": false
    }
   },
   {
@@ -2928,7 +3052,8 @@
     "pet": false,
     "farm": false,
     "native": "americas",
-    "legs": 4
+    "legs": 4,
+    "blackWhite": false
    }
   },
   {
@@ -2951,7 +3076,8 @@
     "pet": false,
     "farm": false,
     "native": "worldwide",
-    "legs": 2
+    "legs": 2,
+    "blackWhite": false
    }
   },
   {
@@ -2974,7 +3100,8 @@
     "pet": false,
     "farm": false,
     "native": "worldwide",
-    "legs": 2
+    "legs": 2,
+    "blackWhite": false
    }
   },
   {
@@ -2997,7 +3124,8 @@
     "pet": false,
     "farm": false,
     "native": "worldwide",
-    "legs": 2
+    "legs": 2,
+    "blackWhite": false
    }
   },
   {
@@ -3019,7 +3147,8 @@
     "pet": false,
     "farm": false,
     "native": "worldwide",
-    "legs": 6
+    "legs": 6,
+    "blackWhite": false
    }
   },
   {
@@ -3042,7 +3171,8 @@
     "pet": false,
     "farm": false,
     "native": "worldwide",
-    "legs": 4
+    "legs": 4,
+    "blackWhite": false
    }
   },
   {
@@ -3066,7 +3196,8 @@
     "pet": true,
     "farm": false,
     "native": "oceania",
-    "legs": 2
+    "legs": 2,
+    "blackWhite": false
    }
   },
   {
@@ -3089,7 +3220,8 @@
     "pet": false,
     "farm": false,
     "native": "worldwide",
-    "legs": 0
+    "legs": 0,
+    "blackWhite": false
    }
   },
   {
@@ -3112,7 +3244,8 @@
     "pet": false,
     "farm": false,
     "native": "worldwide",
-    "legs": 2
+    "legs": 2,
+    "blackWhite": false
    }
   },
   {
@@ -3135,7 +3268,8 @@
     "pet": false,
     "farm": false,
     "native": "oceans",
-    "legs": 0
+    "legs": 0,
+    "blackWhite": false
    }
   },
   {
@@ -3158,7 +3292,8 @@
     "pet": false,
     "farm": false,
     "native": "worldwide",
-    "legs": 2
+    "legs": 2,
+    "blackWhite": false
    }
   },
   {
@@ -3181,7 +3316,8 @@
     "pet": true,
     "farm": false,
     "native": "worldwide",
-    "legs": 2
+    "legs": 2,
+    "blackWhite": false
    }
   },
   {
@@ -3204,7 +3340,8 @@
     "pet": false,
     "farm": false,
     "native": "worldwide",
-    "legs": 2
+    "legs": 2,
+    "blackWhite": false
    }
   },
   {
@@ -3227,7 +3364,8 @@
     "pet": true,
     "farm": false,
     "native": "worldwide",
-    "legs": 4
+    "legs": 4,
+    "blackWhite": false
    }
   },
   {
@@ -3251,7 +3389,8 @@
     "pet": false,
     "farm": false,
     "native": "americas",
-    "legs": 0
+    "legs": 0,
+    "blackWhite": false
    }
   },
   {
@@ -3271,7 +3410,8 @@
     "pet": false,
     "farm": false,
     "native": "oceans",
-    "legs": 0
+    "legs": 0,
+    "blackWhite": false
    }
   },
   {
@@ -3294,7 +3434,8 @@
     "pet": false,
     "farm": false,
     "native": "africa",
-    "legs": 4
+    "legs": 4,
+    "blackWhite": false
    }
   },
   {
@@ -3317,7 +3458,8 @@
     "pet": false,
     "farm": false,
     "native": "oceania",
-    "legs": 4
+    "legs": 4,
+    "blackWhite": false
    }
   },
   {
@@ -3340,7 +3482,8 @@
     "pet": false,
     "farm": false,
     "native": "americas",
-    "legs": 4
+    "legs": 4,
+    "blackWhite": false
    }
   },
   {
@@ -3363,7 +3506,8 @@
     "pet": false,
     "farm": false,
     "native": "americas",
-    "legs": 0
+    "legs": 0,
+    "blackWhite": false
    }
   },
   {
@@ -3386,7 +3530,8 @@
     "pet": false,
     "farm": false,
     "native": "worldwide",
-    "legs": 4
+    "legs": 4,
+    "blackWhite": false
    }
   },
   {
@@ -3409,7 +3554,8 @@
     "pet": false,
     "farm": false,
     "native": "worldwide",
-    "legs": 8
+    "legs": 8,
+    "blackWhite": false
    }
   },
   {
@@ -3432,7 +3578,8 @@
     "pet": false,
     "farm": false,
     "native": "worldwide",
-    "legs": 6
+    "legs": 6,
+    "blackWhite": false
    }
   },
   {
@@ -3455,7 +3602,8 @@
     "pet": false,
     "farm": false,
     "native": "worldwide",
-    "legs": 4
+    "legs": 4,
+    "blackWhite": false
    }
   },
   {
@@ -3478,7 +3626,8 @@
     "pet": false,
     "farm": false,
     "native": "worldwide",
-    "legs": 4
+    "legs": 4,
+    "blackWhite": false
    }
   },
   {
@@ -3501,7 +3650,8 @@
     "pet": false,
     "farm": false,
     "native": "worldwide",
-    "legs": 2
+    "legs": 2,
+    "blackWhite": true
    }
   },
   {
@@ -3524,7 +3674,8 @@
     "pet": false,
     "farm": false,
     "native": "arctic",
-    "legs": 0
+    "legs": 0,
+    "blackWhite": false
    }
   },
   {
@@ -3544,7 +3695,8 @@
     "pet": false,
     "farm": false,
     "native": "oceania",
-    "legs": 4
+    "legs": 4,
+    "blackWhite": false
    }
   },
   {
@@ -3567,7 +3719,8 @@
     "pet": false,
     "farm": false,
     "native": "worldwide",
-    "legs": 4
+    "legs": 4,
+    "blackWhite": false
    }
   },
   {
@@ -3589,7 +3742,8 @@
     "big": false,
     "pet": false,
     "farm": false,
-    "native": "oceans"
+    "native": "oceans",
+    "blackWhite": false
    }
   },
   {
@@ -3613,7 +3767,8 @@
     "pet": false,
     "farm": false,
     "native": "oceans",
-    "legs": 0
+    "legs": 0,
+    "blackWhite": false
    }
   },
   {
@@ -3636,7 +3791,8 @@
     "pet": false,
     "farm": false,
     "native": "oceania",
-    "legs": 4
+    "legs": 4,
+    "blackWhite": false
    }
   }
  ]

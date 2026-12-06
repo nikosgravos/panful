@@ -1,0 +1,1817 @@
+{
+ "id": "office",
+ "title": "Office supplies",
+ "rules": "Stationery and office equipment, by its everyday name. Furniture (desks, chairs, filing cabinets) and computers and their parts don't count. kind = what it's for: write (pens, pencils, markers, crayons, chalk), cut (blades and scissors), join (fastens or sticks things together: staples, clips, pins, tape, glue), paper (sheets, pads and cards to write on or send), store (holds or organises: folders, binders, trays, cases), machine (plugs in or runs on batteries: printers, calculators, shredders), tool (other desk tools: rulers, erasers, sharpeners, hole punches, stamps, boards). material = what it's mainly made of: plastic, metal, paper (card counts), wood, other (rubber, wax, chalk, cork, fabric, glass, glue). electric = needs mains power or batteries. sharp = has a blade or point that can cut or prick you (scissors, knives, pins, staples, a compass). ink = works with liquid ink or toner (pens, markers, highlighters, stamps, printers). sticky = sticky or works by sticking (tape, glue, sticky notes, labels, putty). size = pocket (fits in a trouser pocket), desk (sits on or in a desk), big (stands on the floor or hangs on a wall). usedUp = gets used up as you use it, so you buy more (pens, pencils, paper, tape, glue, staples). pencilCase = usually kept in a school pencil case (pens, pencils, eraser, sharpener, ruler, glue stick). oneWord = its name is one word.",
+ "source": "Hand-made list: scripts/pools/lists/office.txt (npm run pool:list office)",
+ "built": "2026-12-06",
+ "answers": [
+  {
+   "id": "pen",
+   "name": "Pen",
+   "aliases": [
+    "pens",
+    "ballpoint pen",
+    "ballpoint",
+    "biro",
+    "gel pen",
+    "ink pen"
+   ],
+   "pop": 100,
+   "tags": {
+    "kind": "write",
+    "material": "plastic",
+    "electric": false,
+    "sharp": false,
+    "ink": true,
+    "sticky": false,
+    "size": "pocket",
+    "usedUp": true,
+    "pencilCase": true,
+    "oneWord": true
+   }
+  },
+  {
+   "id": "pencil",
+   "name": "Pencil",
+   "aliases": [
+    "pencils",
+    "lead pencil"
+   ],
+   "pop": 95,
+   "tags": {
+    "kind": "write",
+    "material": "wood",
+    "electric": false,
+    "sharp": false,
+    "ink": false,
+    "sticky": false,
+    "size": "pocket",
+    "usedUp": true,
+    "pencilCase": true,
+    "oneWord": true
+   }
+  },
+  {
+   "id": "stapler",
+   "name": "Stapler",
+   "aliases": [
+    "staplers"
+   ],
+   "pop": 92,
+   "tags": {
+    "kind": "join",
+    "material": "metal",
+    "electric": false,
+    "sharp": false,
+    "ink": false,
+    "sticky": false,
+    "size": "desk",
+    "usedUp": false,
+    "pencilCase": false,
+    "oneWord": true
+   }
+  },
+  {
+   "id": "paper-clip",
+   "name": "Paper clip",
+   "aliases": [
+    "paperclip",
+    "paper clips",
+    "paperclips"
+   ],
+   "pop": 88,
+   "tags": {
+    "kind": "join",
+    "material": "metal",
+    "electric": false,
+    "sharp": false,
+    "ink": false,
+    "sticky": false,
+    "size": "pocket",
+    "usedUp": false,
+    "pencilCase": false,
+    "oneWord": false
+   }
+  },
+  {
+   "id": "scissors",
+   "name": "Scissors",
+   "aliases": [
+    "pair of scissors"
+   ],
+   "pop": 85,
+   "tags": {
+    "kind": "cut",
+    "material": "metal",
+    "electric": false,
+    "sharp": true,
+    "ink": false,
+    "sticky": false,
+    "size": "desk",
+    "usedUp": false,
+    "pencilCase": true,
+    "oneWord": true
+   }
+  },
+  {
+   "id": "sticky-notes",
+   "name": "Sticky notes",
+   "aliases": [
+    "post-it",
+    "post-it notes",
+    "post-its",
+    "sticky note",
+    "postit"
+   ],
+   "pop": 82,
+   "tags": {
+    "kind": "paper",
+    "material": "paper",
+    "electric": false,
+    "sharp": false,
+    "ink": false,
+    "sticky": true,
+    "size": "pocket",
+    "usedUp": true,
+    "pencilCase": false,
+    "oneWord": false
+   }
+  },
+  {
+   "id": "eraser",
+   "name": "Eraser",
+   "aliases": [
+    "rubber",
+    "erasers"
+   ],
+   "pop": 80,
+   "tags": {
+    "kind": "tool",
+    "material": "other",
+    "electric": false,
+    "sharp": false,
+    "ink": false,
+    "sticky": false,
+    "size": "pocket",
+    "usedUp": true,
+    "pencilCase": true,
+    "oneWord": true
+   }
+  },
+  {
+   "id": "highlighter",
+   "name": "Highlighter",
+   "aliases": [
+    "highlighters",
+    "highlighter pen"
+   ],
+   "pop": 80,
+   "tags": {
+    "kind": "write",
+    "material": "plastic",
+    "electric": false,
+    "sharp": false,
+    "ink": true,
+    "sticky": false,
+    "size": "pocket",
+    "usedUp": true,
+    "pencilCase": true,
+    "oneWord": true
+   }
+  },
+  {
+   "id": "paper",
+   "name": "Paper",
+   "aliases": [
+    "printer paper",
+    "a4 paper",
+    "copy paper",
+    "sheet of paper",
+    "lined paper"
+   ],
+   "pop": 80,
+   "tags": {
+    "kind": "paper",
+    "material": "paper",
+    "electric": false,
+    "sharp": false,
+    "ink": false,
+    "sticky": false,
+    "size": "desk",
+    "usedUp": true,
+    "pencilCase": false,
+    "oneWord": true
+   }
+  },
+  {
+   "id": "sticky-tape",
+   "name": "Sticky tape",
+   "aliases": [
+    "tape",
+    "scotch tape",
+    "sellotape",
+    "clear tape"
+   ],
+   "pop": 78,
+   "tags": {
+    "kind": "join",
+    "material": "plastic",
+    "electric": false,
+    "sharp": false,
+    "ink": false,
+    "sticky": true,
+    "size": "desk",
+    "usedUp": true,
+    "pencilCase": false,
+    "oneWord": false
+   }
+  },
+  {
+   "id": "ruler",
+   "name": "Ruler",
+   "aliases": [
+    "rulers"
+   ],
+   "pop": 76,
+   "tags": {
+    "kind": "tool",
+    "material": "plastic",
+    "electric": false,
+    "sharp": false,
+    "ink": false,
+    "sticky": false,
+    "size": "desk",
+    "usedUp": false,
+    "pencilCase": true,
+    "oneWord": true
+   }
+  },
+  {
+   "id": "marker",
+   "name": "Marker",
+   "aliases": [
+    "markers",
+    "felt-tip pen",
+    "felt tip",
+    "felt-tip",
+    "fineliner",
+    "marker pen"
+   ],
+   "pop": 75,
+   "tags": {
+    "kind": "write",
+    "material": "plastic",
+    "electric": false,
+    "sharp": false,
+    "ink": true,
+    "sticky": false,
+    "size": "pocket",
+    "usedUp": true,
+    "pencilCase": true,
+    "oneWord": true
+   }
+  },
+  {
+   "id": "notebook",
+   "name": "Notebook",
+   "aliases": [
+    "notebooks",
+    "exercise book",
+    "jotter"
+   ],
+   "pop": 75,
+   "tags": {
+    "kind": "paper",
+    "material": "paper",
+    "electric": false,
+    "sharp": false,
+    "ink": false,
+    "sticky": false,
+    "size": "desk",
+    "usedUp": true,
+    "pencilCase": false,
+    "oneWord": true
+   }
+  },
+  {
+   "id": "calculator",
+   "name": "Calculator",
+   "aliases": [
+    "calculators",
+    "pocket calculator"
+   ],
+   "pop": 72,
+   "tags": {
+    "kind": "machine",
+    "material": "plastic",
+    "electric": true,
+    "sharp": false,
+    "ink": false,
+    "sticky": false,
+    "size": "desk",
+    "usedUp": false,
+    "pencilCase": false,
+    "oneWord": true
+   }
+  },
+  {
+   "id": "glue-stick",
+   "name": "Glue stick",
+   "aliases": [
+    "glue sticks",
+    "pritt stick",
+    "pritt"
+   ],
+   "pop": 70,
+   "tags": {
+    "kind": "join",
+    "material": "plastic",
+    "electric": false,
+    "sharp": false,
+    "ink": false,
+    "sticky": true,
+    "size": "pocket",
+    "usedUp": true,
+    "pencilCase": true,
+    "oneWord": false
+   }
+  },
+  {
+   "id": "envelope",
+   "name": "Envelope",
+   "aliases": [
+    "envelopes"
+   ],
+   "pop": 70,
+   "tags": {
+    "kind": "paper",
+    "material": "paper",
+    "electric": false,
+    "sharp": false,
+    "ink": false,
+    "sticky": true,
+    "size": "desk",
+    "usedUp": true,
+    "pencilCase": false,
+    "oneWord": true
+   }
+  },
+  {
+   "id": "hole-punch",
+   "name": "Hole punch",
+   "aliases": [
+    "hole puncher",
+    "paper punch"
+   ],
+   "pop": 68,
+   "tags": {
+    "kind": "tool",
+    "material": "metal",
+    "electric": false,
+    "sharp": false,
+    "ink": false,
+    "sticky": false,
+    "size": "desk",
+    "usedUp": false,
+    "pencilCase": false,
+    "oneWord": false
+   }
+  },
+  {
+   "id": "printer",
+   "name": "Printer",
+   "aliases": [
+    "printers",
+    "inkjet",
+    "laser printer"
+   ],
+   "pop": 68,
+   "tags": {
+    "kind": "machine",
+    "material": "plastic",
+    "electric": true,
+    "sharp": false,
+    "ink": true,
+    "sticky": false,
+    "size": "desk",
+    "usedUp": false,
+    "pencilCase": false,
+    "oneWord": true
+   }
+  },
+  {
+   "id": "folder",
+   "name": "Folder",
+   "aliases": [
+    "folders",
+    "file folder",
+    "manila folder"
+   ],
+   "pop": 66,
+   "tags": {
+    "kind": "store",
+    "material": "paper",
+    "electric": false,
+    "sharp": false,
+    "ink": false,
+    "sticky": false,
+    "size": "desk",
+    "usedUp": false,
+    "pencilCase": false,
+    "oneWord": true
+   }
+  },
+  {
+   "id": "notepad",
+   "name": "Notepad",
+   "aliases": [
+    "notepads",
+    "legal pad",
+    "writing pad",
+    "note pad"
+   ],
+   "pop": 64,
+   "tags": {
+    "kind": "paper",
+    "material": "paper",
+    "electric": false,
+    "sharp": false,
+    "ink": false,
+    "sticky": false,
+    "size": "desk",
+    "usedUp": true,
+    "pencilCase": false,
+    "oneWord": true
+   }
+  },
+  {
+   "id": "pencil-sharpener",
+   "name": "Pencil sharpener",
+   "aliases": [
+    "sharpener",
+    "sharpeners"
+   ],
+   "pop": 64,
+   "tags": {
+    "kind": "tool",
+    "material": "plastic",
+    "electric": false,
+    "sharp": true,
+    "ink": false,
+    "sticky": false,
+    "size": "pocket",
+    "usedUp": false,
+    "pencilCase": true,
+    "oneWord": false
+   }
+  },
+  {
+   "id": "binder-clip",
+   "name": "Binder clip",
+   "aliases": [
+    "bulldog clip",
+    "binder clips",
+    "bulldog clips",
+    "foldback clip"
+   ],
+   "pop": 60,
+   "tags": {
+    "kind": "join",
+    "material": "metal",
+    "electric": false,
+    "sharp": false,
+    "ink": false,
+    "sticky": false,
+    "size": "pocket",
+    "usedUp": false,
+    "pencilCase": false,
+    "oneWord": false
+   }
+  },
+  {
+   "id": "glue",
+   "name": "Glue",
+   "aliases": [
+    "pva",
+    "white glue",
+    "school glue",
+    "craft glue"
+   ],
+   "pop": 60,
+   "tags": {
+    "kind": "join",
+    "material": "other",
+    "electric": false,
+    "sharp": false,
+    "ink": false,
+    "sticky": true,
+    "size": "desk",
+    "usedUp": true,
+    "pencilCase": false,
+    "oneWord": true
+   }
+  },
+  {
+   "id": "thumbtack",
+   "name": "Thumbtack",
+   "aliases": [
+    "drawing pin",
+    "push pin",
+    "pushpin",
+    "thumbtacks",
+    "drawing pins"
+   ],
+   "pop": 60,
+   "tags": {
+    "kind": "join",
+    "material": "metal",
+    "electric": false,
+    "sharp": true,
+    "ink": false,
+    "sticky": false,
+    "size": "pocket",
+    "usedUp": false,
+    "pencilCase": false,
+    "oneWord": true
+   }
+  },
+  {
+   "id": "ring-binder",
+   "name": "Ring binder",
+   "aliases": [
+    "binder",
+    "binders",
+    "lever arch file",
+    "ring binders",
+    "file"
+   ],
+   "pop": 58,
+   "tags": {
+    "kind": "store",
+    "material": "plastic",
+    "electric": false,
+    "sharp": false,
+    "ink": false,
+    "sticky": false,
+    "size": "desk",
+    "usedUp": false,
+    "pencilCase": false,
+    "oneWord": false
+   }
+  },
+  {
+   "id": "rubber-band",
+   "name": "Rubber band",
+   "aliases": [
+    "elastic band",
+    "rubber bands",
+    "elastic bands"
+   ],
+   "pop": 58,
+   "tags": {
+    "kind": "join",
+    "material": "other",
+    "electric": false,
+    "sharp": false,
+    "ink": false,
+    "sticky": false,
+    "size": "pocket",
+    "usedUp": false,
+    "pencilCase": false,
+    "oneWord": false
+   }
+  },
+  {
+   "id": "permanent-marker",
+   "name": "Permanent marker",
+   "aliases": [
+    "sharpie",
+    "sharpies",
+    "permanent markers"
+   ],
+   "pop": 55,
+   "tags": {
+    "kind": "write",
+    "material": "plastic",
+    "electric": false,
+    "sharp": false,
+    "ink": true,
+    "sticky": false,
+    "size": "pocket",
+    "usedUp": true,
+    "pencilCase": true,
+    "oneWord": false
+   }
+  },
+  {
+   "id": "whiteboard-marker",
+   "name": "Whiteboard marker",
+   "aliases": [
+    "dry erase marker",
+    "dry-erase marker",
+    "whiteboard pen",
+    "expo marker"
+   ],
+   "pop": 52,
+   "tags": {
+    "kind": "write",
+    "material": "plastic",
+    "electric": false,
+    "sharp": false,
+    "ink": true,
+    "sticky": false,
+    "size": "pocket",
+    "usedUp": true,
+    "pencilCase": false,
+    "oneWord": false
+   }
+  },
+  {
+   "id": "shredder",
+   "name": "Shredder",
+   "aliases": [
+    "paper shredder"
+   ],
+   "pop": 52,
+   "tags": {
+    "kind": "machine",
+    "material": "plastic",
+    "electric": true,
+    "sharp": true,
+    "ink": false,
+    "sticky": false,
+    "size": "big",
+    "usedUp": false,
+    "pencilCase": false,
+    "oneWord": true
+   }
+  },
+  {
+   "id": "clipboard",
+   "name": "Clipboard",
+   "aliases": [
+    "clipboards"
+   ],
+   "pop": 52,
+   "tags": {
+    "kind": "store",
+    "material": "wood",
+    "electric": false,
+    "sharp": false,
+    "ink": false,
+    "sticky": false,
+    "size": "desk",
+    "usedUp": false,
+    "pencilCase": false,
+    "oneWord": true
+   }
+  },
+  {
+   "id": "correction-fluid",
+   "name": "Correction fluid",
+   "aliases": [
+    "tipp-ex",
+    "tippex",
+    "white-out",
+    "whiteout",
+    "liquid paper"
+   ],
+   "pop": 50,
+   "tags": {
+    "kind": "tool",
+    "material": "other",
+    "electric": false,
+    "sharp": false,
+    "ink": false,
+    "sticky": false,
+    "size": "pocket",
+    "usedUp": true,
+    "pencilCase": true,
+    "oneWord": false
+   }
+  },
+  {
+   "id": "staples",
+   "name": "Staples",
+   "aliases": [
+    "staple"
+   ],
+   "pop": 50,
+   "tags": {
+    "kind": "join",
+    "material": "metal",
+    "electric": false,
+    "sharp": true,
+    "ink": false,
+    "sticky": false,
+    "size": "pocket",
+    "usedUp": true,
+    "pencilCase": false,
+    "oneWord": true
+   }
+  },
+  {
+   "id": "whiteboard",
+   "name": "Whiteboard",
+   "aliases": [
+    "white board",
+    "dry erase board"
+   ],
+   "pop": 50,
+   "tags": {
+    "kind": "tool",
+    "material": "other",
+    "electric": false,
+    "sharp": false,
+    "ink": false,
+    "sticky": false,
+    "size": "big",
+    "usedUp": false,
+    "pencilCase": false,
+    "oneWord": true
+   }
+  },
+  {
+   "id": "calendar",
+   "name": "Calendar",
+   "aliases": [
+    "calendars",
+    "wall calendar",
+    "desk calendar"
+   ],
+   "pop": 48,
+   "tags": {
+    "kind": "paper",
+    "material": "paper",
+    "electric": false,
+    "sharp": false,
+    "ink": false,
+    "sticky": false,
+    "size": "desk",
+    "usedUp": false,
+    "pencilCase": false,
+    "oneWord": true
+   }
+  },
+  {
+   "id": "crayon",
+   "name": "Crayon",
+   "aliases": [
+    "crayons",
+    "wax crayon"
+   ],
+   "pop": 48,
+   "tags": {
+    "kind": "write",
+    "material": "other",
+    "electric": false,
+    "sharp": false,
+    "ink": false,
+    "sticky": false,
+    "size": "pocket",
+    "usedUp": true,
+    "pencilCase": true,
+    "oneWord": true
+   }
+  },
+  {
+   "id": "coloured-pencil",
+   "name": "Coloured pencil",
+   "aliases": [
+    "colored pencil",
+    "coloured pencils",
+    "colored pencils",
+    "colouring pencil",
+    "crayola"
+   ],
+   "pop": 48,
+   "tags": {
+    "kind": "write",
+    "material": "wood",
+    "electric": false,
+    "sharp": false,
+    "ink": false,
+    "sticky": false,
+    "size": "pocket",
+    "usedUp": true,
+    "pencilCase": true,
+    "oneWord": false
+   }
+  },
+  {
+   "id": "fountain-pen",
+   "name": "Fountain pen",
+   "aliases": [
+    "fountain pens",
+    "ink pen nib"
+   ],
+   "pop": 46,
+   "tags": {
+    "kind": "write",
+    "material": "metal",
+    "electric": false,
+    "sharp": true,
+    "ink": true,
+    "sticky": false,
+    "size": "pocket",
+    "usedUp": false,
+    "pencilCase": true,
+    "oneWord": false
+   }
+  },
+  {
+   "id": "mechanical-pencil",
+   "name": "Mechanical pencil",
+   "aliases": [
+    "propelling pencil",
+    "clutch pencil",
+    "mechanical pencils"
+   ],
+   "pop": 45,
+   "tags": {
+    "kind": "write",
+    "material": "plastic",
+    "electric": false,
+    "sharp": false,
+    "ink": false,
+    "sticky": false,
+    "size": "pocket",
+    "usedUp": false,
+    "pencilCase": true,
+    "oneWord": false
+   }
+  },
+  {
+   "id": "tape-dispenser",
+   "name": "Tape dispenser",
+   "aliases": [
+    "tape holder"
+   ],
+   "pop": 45,
+   "tags": {
+    "kind": "tool",
+    "material": "plastic",
+    "electric": false,
+    "sharp": true,
+    "ink": false,
+    "sticky": false,
+    "size": "desk",
+    "usedUp": false,
+    "pencilCase": false,
+    "oneWord": false
+   }
+  },
+  {
+   "id": "stamp",
+   "name": "Stamp",
+   "aliases": [
+    "rubber stamp",
+    "date stamp",
+    "stamps"
+   ],
+   "pop": 45,
+   "tags": {
+    "kind": "tool",
+    "material": "other",
+    "electric": false,
+    "sharp": false,
+    "ink": true,
+    "sticky": false,
+    "size": "desk",
+    "usedUp": false,
+    "pencilCase": false,
+    "oneWord": true
+   }
+  },
+  {
+   "id": "laminator",
+   "name": "Laminator",
+   "aliases": [
+    "laminating machine"
+   ],
+   "pop": 42,
+   "tags": {
+    "kind": "machine",
+    "material": "plastic",
+    "electric": true,
+    "sharp": false,
+    "ink": false,
+    "sticky": false,
+    "size": "desk",
+    "usedUp": false,
+    "pencilCase": false,
+    "oneWord": true
+   }
+  },
+  {
+   "id": "index-card",
+   "name": "Index card",
+   "aliases": [
+    "index cards",
+    "flash card",
+    "flashcards",
+    "cue card"
+   ],
+   "pop": 40,
+   "tags": {
+    "kind": "paper",
+    "material": "paper",
+    "electric": false,
+    "sharp": false,
+    "ink": false,
+    "sticky": false,
+    "size": "pocket",
+    "usedUp": true,
+    "pencilCase": false,
+    "oneWord": false
+   }
+  },
+  {
+   "id": "masking-tape",
+   "name": "Masking tape",
+   "aliases": [
+    "painter's tape"
+   ],
+   "pop": 40,
+   "tags": {
+    "kind": "join",
+    "material": "paper",
+    "electric": false,
+    "sharp": false,
+    "ink": false,
+    "sticky": true,
+    "size": "desk",
+    "usedUp": true,
+    "pencilCase": false,
+    "oneWord": false
+   }
+  },
+  {
+   "id": "craft-knife",
+   "name": "Craft knife",
+   "aliases": [
+    "box cutter",
+    "utility knife",
+    "stanley knife",
+    "x-acto knife",
+    "scalpel"
+   ],
+   "pop": 40,
+   "tags": {
+    "kind": "cut",
+    "material": "metal",
+    "electric": false,
+    "sharp": true,
+    "ink": false,
+    "sticky": false,
+    "size": "pocket",
+    "usedUp": false,
+    "pencilCase": false,
+    "oneWord": false
+   }
+  },
+  {
+   "id": "compass",
+   "name": "Compass",
+   "aliases": [
+    "pair of compasses",
+    "compasses",
+    "drawing compass"
+   ],
+   "pop": 40,
+   "tags": {
+    "kind": "tool",
+    "material": "metal",
+    "electric": false,
+    "sharp": true,
+    "ink": false,
+    "sticky": false,
+    "size": "pocket",
+    "usedUp": false,
+    "pencilCase": true,
+    "oneWord": true
+   }
+  },
+  {
+   "id": "pencil-case",
+   "name": "Pencil case",
+   "aliases": [
+    "pencil cases",
+    "pencil pouch"
+   ],
+   "pop": 40,
+   "tags": {
+    "kind": "store",
+    "material": "other",
+    "electric": false,
+    "sharp": false,
+    "ink": false,
+    "sticky": false,
+    "size": "desk",
+    "usedUp": false,
+    "pencilCase": false,
+    "oneWord": false
+   }
+  },
+  {
+   "id": "label-maker",
+   "name": "Label maker",
+   "aliases": [
+    "labeller",
+    "label printer",
+    "dymo"
+   ],
+   "pop": 38,
+   "tags": {
+    "kind": "machine",
+    "material": "plastic",
+    "electric": true,
+    "sharp": false,
+    "ink": true,
+    "sticky": false,
+    "size": "desk",
+    "usedUp": false,
+    "pencilCase": false,
+    "oneWord": false
+   }
+  },
+  {
+   "id": "labels",
+   "name": "Labels",
+   "aliases": [
+    "label",
+    "sticky labels",
+    "address labels"
+   ],
+   "pop": 38,
+   "tags": {
+    "kind": "paper",
+    "material": "paper",
+    "electric": false,
+    "sharp": false,
+    "ink": false,
+    "sticky": true,
+    "size": "pocket",
+    "usedUp": true,
+    "pencilCase": false,
+    "oneWord": true
+   }
+  },
+  {
+   "id": "protractor",
+   "name": "Protractor",
+   "aliases": [
+    "protractors"
+   ],
+   "pop": 38,
+   "tags": {
+    "kind": "tool",
+    "material": "plastic",
+    "electric": false,
+    "sharp": false,
+    "ink": false,
+    "sticky": false,
+    "size": "pocket",
+    "usedUp": false,
+    "pencilCase": true,
+    "oneWord": true
+   }
+  },
+  {
+   "id": "blu-tack",
+   "name": "Blu Tack",
+   "aliases": [
+    "blu-tack",
+    "blutack",
+    "poster putty",
+    "sticky tack"
+   ],
+   "pop": 38,
+   "tags": {
+    "kind": "join",
+    "material": "other",
+    "electric": false,
+    "sharp": false,
+    "ink": false,
+    "sticky": true,
+    "size": "pocket",
+    "usedUp": false,
+    "pencilCase": false,
+    "oneWord": false
+   }
+  },
+  {
+   "id": "chalk",
+   "name": "Chalk",
+   "aliases": [
+    "chalks",
+    "blackboard chalk"
+   ],
+   "pop": 38,
+   "tags": {
+    "kind": "write",
+    "material": "other",
+    "electric": false,
+    "sharp": false,
+    "ink": false,
+    "sticky": false,
+    "size": "pocket",
+    "usedUp": true,
+    "pencilCase": false,
+    "oneWord": true
+   }
+  },
+  {
+   "id": "staple-remover",
+   "name": "Staple remover",
+   "aliases": [
+    "staple puller"
+   ],
+   "pop": 36,
+   "tags": {
+    "kind": "tool",
+    "material": "metal",
+    "electric": false,
+    "sharp": true,
+    "ink": false,
+    "sticky": false,
+    "size": "pocket",
+    "usedUp": false,
+    "pencilCase": false,
+    "oneWord": false
+   }
+  },
+  {
+   "id": "photocopier",
+   "name": "Photocopier",
+   "aliases": [
+    "copier",
+    "copy machine",
+    "photocopy machine",
+    "xerox"
+   ],
+   "pop": 36,
+   "tags": {
+    "kind": "machine",
+    "material": "plastic",
+    "electric": true,
+    "sharp": false,
+    "ink": true,
+    "sticky": false,
+    "size": "big",
+    "usedUp": false,
+    "pencilCase": false,
+    "oneWord": true
+   }
+  },
+  {
+   "id": "duct-tape",
+   "name": "Duct tape",
+   "aliases": [
+    "gaffer tape",
+    "duck tape",
+    "gaffa tape"
+   ],
+   "pop": 35,
+   "tags": {
+    "kind": "join",
+    "material": "other",
+    "electric": false,
+    "sharp": false,
+    "ink": false,
+    "sticky": true,
+    "size": "desk",
+    "usedUp": true,
+    "pencilCase": false,
+    "oneWord": false
+   }
+  },
+  {
+   "id": "corkboard",
+   "name": "Corkboard",
+   "aliases": [
+    "bulletin board",
+    "pinboard",
+    "notice board",
+    "cork board"
+   ],
+   "pop": 35,
+   "tags": {
+    "kind": "tool",
+    "material": "other",
+    "electric": false,
+    "sharp": false,
+    "ink": false,
+    "sticky": false,
+    "size": "big",
+    "usedUp": false,
+    "pencilCase": false,
+    "oneWord": true
+   }
+  },
+  {
+   "id": "correction-tape",
+   "name": "Correction tape",
+   "aliases": [
+    "correction tape roller",
+    "tipp-ex mouse"
+   ],
+   "pop": 34,
+   "tags": {
+    "kind": "tool",
+    "material": "plastic",
+    "electric": false,
+    "sharp": false,
+    "ink": false,
+    "sticky": false,
+    "size": "pocket",
+    "usedUp": true,
+    "pencilCase": true,
+    "oneWord": false
+   }
+  },
+  {
+   "id": "super-glue",
+   "name": "Super glue",
+   "aliases": [
+    "superglue",
+    "krazy glue"
+   ],
+   "pop": 34,
+   "tags": {
+    "kind": "join",
+    "material": "other",
+    "electric": false,
+    "sharp": false,
+    "ink": false,
+    "sticky": true,
+    "size": "pocket",
+    "usedUp": true,
+    "pencilCase": false,
+    "oneWord": false
+   }
+  },
+  {
+   "id": "ink-pad",
+   "name": "Ink pad",
+   "aliases": [
+    "stamp pad",
+    "inkpad"
+   ],
+   "pop": 32,
+   "tags": {
+    "kind": "tool",
+    "material": "other",
+    "electric": false,
+    "sharp": false,
+    "ink": true,
+    "sticky": false,
+    "size": "desk",
+    "usedUp": true,
+    "pencilCase": false,
+    "oneWord": false
+   }
+  },
+  {
+   "id": "in-tray",
+   "name": "In-tray",
+   "aliases": [
+    "letter tray",
+    "paper tray",
+    "desk tray",
+    "filing tray",
+    "inbox tray"
+   ],
+   "pop": 32,
+   "tags": {
+    "kind": "store",
+    "material": "plastic",
+    "electric": false,
+    "sharp": false,
+    "ink": false,
+    "sticky": false,
+    "size": "desk",
+    "usedUp": false,
+    "pencilCase": false,
+    "oneWord": true
+   }
+  },
+  {
+   "id": "pen-holder",
+   "name": "Pen holder",
+   "aliases": [
+    "pen pot",
+    "pencil holder",
+    "pen cup",
+    "desk tidy",
+    "desk organizer",
+    "desk organiser"
+   ],
+   "pop": 30,
+   "tags": {
+    "kind": "store",
+    "material": "plastic",
+    "electric": false,
+    "sharp": false,
+    "ink": false,
+    "sticky": false,
+    "size": "desk",
+    "usedUp": false,
+    "pencilCase": false,
+    "oneWord": false
+   }
+  },
+  {
+   "id": "hot-glue-gun",
+   "name": "Hot glue gun",
+   "aliases": [
+    "glue gun"
+   ],
+   "pop": 30,
+   "tags": {
+    "kind": "join",
+    "material": "plastic",
+    "electric": true,
+    "sharp": false,
+    "ink": false,
+    "sticky": true,
+    "size": "desk",
+    "usedUp": false,
+    "pencilCase": false,
+    "oneWord": false
+   }
+  },
+  {
+   "id": "letter-opener",
+   "name": "Letter opener",
+   "aliases": [
+    "paper knife",
+    "envelope opener"
+   ],
+   "pop": 30,
+   "tags": {
+    "kind": "cut",
+    "material": "metal",
+    "electric": false,
+    "sharp": true,
+    "ink": false,
+    "sticky": false,
+    "size": "pocket",
+    "usedUp": false,
+    "pencilCase": false,
+    "oneWord": false
+   }
+  },
+  {
+   "id": "desk-lamp",
+   "name": "Desk lamp",
+   "aliases": [
+    "lamp",
+    "reading lamp",
+    "anglepoise"
+   ],
+   "pop": 30,
+   "tags": {
+    "kind": "machine",
+    "material": "metal",
+    "electric": true,
+    "sharp": false,
+    "ink": false,
+    "sticky": false,
+    "size": "desk",
+    "usedUp": false,
+    "pencilCase": false,
+    "oneWord": false
+   }
+  },
+  {
+   "id": "diary",
+   "name": "Diary",
+   "aliases": [
+    "planner",
+    "agenda",
+    "daily planner",
+    "organiser"
+   ],
+   "pop": 30,
+   "tags": {
+    "kind": "paper",
+    "material": "paper",
+    "electric": false,
+    "sharp": false,
+    "ink": false,
+    "sticky": false,
+    "size": "desk",
+    "usedUp": false,
+    "pencilCase": false,
+    "oneWord": true
+   }
+  },
+  {
+   "id": "ink-cartridge",
+   "name": "Ink cartridge",
+   "aliases": [
+    "ink cartridges",
+    "toner",
+    "toner cartridge",
+    "printer ink"
+   ],
+   "pop": 28,
+   "tags": {
+    "kind": "tool",
+    "material": "plastic",
+    "electric": false,
+    "sharp": false,
+    "ink": true,
+    "sticky": false,
+    "size": "pocket",
+    "usedUp": true,
+    "pencilCase": false,
+    "oneWord": false
+   }
+  },
+  {
+   "id": "set-square",
+   "name": "Set square",
+   "aliases": [
+    "triangle ruler",
+    "set squares"
+   ],
+   "pop": 26,
+   "tags": {
+    "kind": "tool",
+    "material": "plastic",
+    "electric": false,
+    "sharp": false,
+    "ink": false,
+    "sticky": false,
+    "size": "pocket",
+    "usedUp": false,
+    "pencilCase": true,
+    "oneWord": false
+   }
+  },
+  {
+   "id": "usb-stick",
+   "name": "USB stick",
+   "aliases": [
+    "flash drive",
+    "usb drive",
+    "memory stick",
+    "thumb drive",
+    "pen drive"
+   ],
+   "pop": 26,
+   "tags": {
+    "kind": "machine",
+    "material": "plastic",
+    "electric": true,
+    "sharp": false,
+    "ink": false,
+    "sticky": false,
+    "size": "pocket",
+    "usedUp": false,
+    "pencilCase": false,
+    "oneWord": false
+   }
+  },
+  {
+   "id": "business-card",
+   "name": "Business card",
+   "aliases": [
+    "business cards",
+    "visiting card"
+   ],
+   "pop": 26,
+   "tags": {
+    "kind": "paper",
+    "material": "paper",
+    "electric": false,
+    "sharp": false,
+    "ink": false,
+    "sticky": false,
+    "size": "pocket",
+    "usedUp": true,
+    "pencilCase": false,
+    "oneWord": false
+   }
+  },
+  {
+   "id": "sheet-protector",
+   "name": "Sheet protector",
+   "aliases": [
+    "plastic wallet",
+    "punched pocket",
+    "plastic sleeve",
+    "poly pocket"
+   ],
+   "pop": 24,
+   "tags": {
+    "kind": "store",
+    "material": "plastic",
+    "electric": false,
+    "sharp": false,
+    "ink": false,
+    "sticky": false,
+    "size": "desk",
+    "usedUp": false,
+    "pencilCase": false,
+    "oneWord": false
+   }
+  },
+  {
+   "id": "typewriter",
+   "name": "Typewriter",
+   "aliases": [
+    "typewriters"
+   ],
+   "pop": 24,
+   "tags": {
+    "kind": "machine",
+    "material": "metal",
+    "electric": false,
+    "sharp": false,
+    "ink": true,
+    "sticky": false,
+    "size": "desk",
+    "usedUp": false,
+    "pencilCase": false,
+    "oneWord": true
+   }
+  },
+  {
+   "id": "paperweight",
+   "name": "Paperweight",
+   "aliases": [
+    "paper weight"
+   ],
+   "pop": 22,
+   "tags": {
+    "kind": "tool",
+    "material": "other",
+    "electric": false,
+    "sharp": false,
+    "ink": false,
+    "sticky": false,
+    "size": "desk",
+    "usedUp": false,
+    "pencilCase": false,
+    "oneWord": true
+   }
+  },
+  {
+   "id": "fax-machine",
+   "name": "Fax machine",
+   "aliases": [
+    "fax"
+   ],
+   "pop": 22,
+   "tags": {
+    "kind": "machine",
+    "material": "plastic",
+    "electric": true,
+    "sharp": false,
+    "ink": true,
+    "sticky": false,
+    "size": "desk",
+    "usedUp": false,
+    "pencilCase": false,
+    "oneWord": false
+   }
+  },
+  {
+   "id": "postage-stamp",
+   "name": "Postage stamp",
+   "aliases": [
+    "postage stamps",
+    "first class stamp"
+   ],
+   "pop": 22,
+   "tags": {
+    "kind": "paper",
+    "material": "paper",
+    "electric": false,
+    "sharp": false,
+    "ink": false,
+    "sticky": true,
+    "size": "pocket",
+    "usedUp": true,
+    "pencilCase": false,
+    "oneWord": false
+   }
+  },
+  {
+   "id": "box-file",
+   "name": "Box file",
+   "aliases": [
+    "archive box",
+    "file box",
+    "storage box"
+   ],
+   "pop": 20,
+   "tags": {
+    "kind": "store",
+    "material": "paper",
+    "electric": false,
+    "sharp": false,
+    "ink": false,
+    "sticky": false,
+    "size": "desk",
+    "usedUp": false,
+    "pencilCase": false,
+    "oneWord": false
+   }
+  },
+  {
+   "id": "bookend",
+   "name": "Bookend",
+   "aliases": [
+    "bookends",
+    "book end"
+   ],
+   "pop": 20,
+   "tags": {
+    "kind": "store",
+    "material": "metal",
+    "electric": false,
+    "sharp": false,
+    "ink": false,
+    "sticky": false,
+    "size": "desk",
+    "usedUp": false,
+    "pencilCase": false,
+    "oneWord": true
+   }
+  },
+  {
+   "id": "mouse-mat",
+   "name": "Mouse mat",
+   "aliases": [
+    "mouse pad",
+    "mousepad"
+   ],
+   "pop": 20,
+   "tags": {
+    "kind": "tool",
+    "material": "other",
+    "electric": false,
+    "sharp": false,
+    "ink": false,
+    "sticky": false,
+    "size": "desk",
+    "usedUp": false,
+    "pencilCase": false,
+    "oneWord": false
+   }
+  },
+  {
+   "id": "whiteboard-eraser",
+   "name": "Whiteboard eraser",
+   "aliases": [
+    "board rubber",
+    "whiteboard rubber",
+    "board eraser"
+   ],
+   "pop": 20,
+   "tags": {
+    "kind": "tool",
+    "material": "other",
+    "electric": false,
+    "sharp": false,
+    "ink": false,
+    "sticky": false,
+    "size": "desk",
+    "usedUp": false,
+    "pencilCase": false,
+    "oneWord": false
+   }
+  },
+  {
+   "id": "graph-paper",
+   "name": "Graph paper",
+   "aliases": [
+    "squared paper",
+    "grid paper"
+   ],
+   "pop": 18,
+   "tags": {
+    "kind": "paper",
+    "material": "paper",
+    "electric": false,
+    "sharp": false,
+    "ink": false,
+    "sticky": false,
+    "size": "desk",
+    "usedUp": true,
+    "pencilCase": false,
+    "oneWord": false
+   }
+  },
+  {
+   "id": "split-pin",
+   "name": "Split pin",
+   "aliases": [
+    "brass fastener",
+    "paper fastener",
+    "split pins"
+   ],
+   "pop": 16,
+   "tags": {
+    "kind": "join",
+    "material": "metal",
+    "electric": false,
+    "sharp": true,
+    "ink": false,
+    "sticky": false,
+    "size": "pocket",
+    "usedUp": false,
+    "pencilCase": false,
+    "oneWord": false
+   }
+  },
+  {
+   "id": "lanyard",
+   "name": "Lanyard",
+   "aliases": [
+    "lanyards",
+    "badge holder"
+   ],
+   "pop": 16,
+   "tags": {
+    "kind": "store",
+    "material": "other",
+    "electric": false,
+    "sharp": false,
+    "ink": false,
+    "sticky": false,
+    "size": "pocket",
+    "usedUp": false,
+    "pencilCase": false,
+    "oneWord": true
+   }
+  },
+  {
+   "id": "magnetic-clip",
+   "name": "Magnetic clip",
+   "aliases": [
+    "fridge magnet",
+    "magnets",
+    "magnet"
+   ],
+   "pop": 12,
+   "tags": {
+    "kind": "join",
+    "material": "metal",
+    "electric": false,
+    "sharp": false,
+    "ink": false,
+    "sticky": false,
+    "size": "pocket",
+    "usedUp": false,
+    "pencilCase": false,
+    "oneWord": false
+   }
+  },
+  {
+   "id": "hole-reinforcements",
+   "name": "Hole reinforcements",
+   "aliases": [
+    "reinforcement rings",
+    "ring reinforcements"
+   ],
+   "pop": 10,
+   "tags": {
+    "kind": "paper",
+    "material": "paper",
+    "electric": false,
+    "sharp": false,
+    "ink": false,
+    "sticky": true,
+    "size": "pocket",
+    "usedUp": true,
+    "pencilCase": false,
+    "oneWord": false
+   }
+  },
+  {
+   "id": "envelope-moistener",
+   "name": "Envelope moistener",
+   "aliases": [
+    "envelope sponge"
+   ],
+   "pop": 8,
+   "tags": {
+    "kind": "tool",
+    "material": "other",
+    "electric": false,
+    "sharp": false,
+    "ink": false,
+    "sticky": false,
+    "size": "desk",
+    "usedUp": false,
+    "pencilCase": false,
+    "oneWord": false
+   }
+  }
+ ]
+}

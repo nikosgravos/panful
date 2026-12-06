@@ -103,12 +103,11 @@ input:focus-visible { outline-offset: 0 }
   15% { opacity: 1; transform: scale(1) }
   40% { opacity: 0; transform: scale(0.6) }
 }
-.curve-glint { transform-box: fill-box; transform-origin: center; animation: curve-glint 2.8s ease-out 200ms infinite both }
+.curve-glint { transform-origin: 50% 50%; animation: curve-glint 2.8s ease-out 200ms infinite both }
 @media (prefers-reduced-motion: reduce) {
   .curve-glint { animation: none; opacity: 0.85 }
   .layout-col, .nugs-badge, .appear { animation: none !important }
-  .sand.rinse, .tint.out { display: none }
-  .ripple, .sparkles { display: none }
+  .tint.out { display: none }
 }
 /* Sound: the speaker in the title's corner (one tap: on or off). */
 .sound-corner { position: absolute; z-index: 2; top: max(8px, env(safe-area-inset-top)); right: 10px }
@@ -235,39 +234,18 @@ input:focus-visible { outline-offset: 0 }
   aspect-ratio: 400 / 408;
 }
 .goldpan svg { display: block; width: 100%; height: 100%; overflow: visible }
+/* The pan is a stack of still layers with its moving water on canvases between them (panWater.ts),
+   so nothing that moves makes the browser repaint the pan itself. */
+.goldpan .gp-layer, .goldpan .gp-water { position: absolute; inset: 0; pointer-events: none }
+.goldpan .gp-water { inset: auto }
 /* A ring's colour says where you stand: sand = hidden, red = the rule catching you, clean = passed. */
 .sand.flat { fill: none; stroke: url(#gp-sand) }
-/* Sand washing off a ring: it swirls round the pan as it thins away. */
-.sand.rinse { animation: sand-out 620ms ease-in both; animation-delay: var(--d); transform-origin: 200px 200px }
+/* Sand washing off a ring: it swirls round the pan as it thins away. Each washing ring is a layer of
+   its own, turning round the pan's centre (200, 200 of 400 × 408), so the swirl never repaints. */
+.gp-rinse { animation: sand-out 620ms ease-in both; animation-delay: var(--d); transform-origin: 50% 49.0196% }
 @keyframes sand-out {
   0% { opacity: 1; transform: none }
   100% { opacity: 0; transform: rotate(38deg) scale(1.015) }
-}
-/* The pan sits in the river: ripples spread from it (as from Nugs' pan) and foam rides its waterline. */
-.ripple { fill: none; stroke: #9ff0e2; stroke-width: 1.6; stroke-dasharray: 9 6; transform-origin: 200px 205px; animation: ripple 6.6s linear infinite }
-@keyframes ripple {
-  0% { opacity: 0; transform: scale(1) }
-  12% { opacity: 0.75 }
-  55% { stroke: #5fd0c4 }
-  100% { opacity: 0; transform: scale(1.17); stroke: #5fd0c4 }
-}
-.foam { fill: none; stroke: #dffff6; stroke-opacity: 0.8; stroke-width: 1.6; stroke-dasharray: 8 5; animation: foam 5s linear infinite }
-@keyframes foam { to { stroke-dashoffset: -26 } }
-/* On the water in the pan: the low sun glittering, sparkles on the ripples, its edge sloshing against the wall. */
-.glitter line { stroke: #fff6cc; stroke-width: 2.2; stroke-linecap: round; opacity: 0.5; animation: glitter 2.4s ease-in-out infinite }
-@keyframes glitter {
-  0%, 100% { opacity: 0.15 }
-  50% { opacity: 1 }
-}
-.sparkles line { stroke: #ffffff; stroke-width: 1.3; stroke-linecap: round; opacity: 0; transform-box: fill-box; transform-origin: center; animation: sparkle 5.4s ease-in-out infinite }
-@keyframes sparkle {
-  0%, 30%, 100% { opacity: 0; transform: scaleX(0.2) }
-  15% { opacity: 0.75; transform: scaleX(1) }
-}
-.slosh { transform-origin: 200px 200px; animation: slosh 5.5s ease-in-out infinite alternate }
-@keyframes slosh {
-  from { transform: rotate(-5deg) translateY(1px) }
-  to { transform: rotate(5deg) translateY(-1px) }
 }
 .tint { fill: none; stroke: #d8432f; opacity: 0.62 }
 .tint.in { animation: tint-in 500ms ease-out var(--d) both }
@@ -328,10 +306,7 @@ input:focus-visible { outline-offset: 0 }
   40% { opacity: 1; fill: #ffd34d }
   100% { fill: #e4e0d6 }
 }
-.vein .flecks circle { fill: #ffd34d }
-.vein .flecks { animation: twinkle 2.6s ease-in-out infinite }
 .vein.struck .vein-gold { animation: strike 800ms ease-out var(--d) both; transform-origin: 200px 200px; filter: drop-shadow(0 0 10px #ffd34daa) }
-.vein.struck .flecks { display: none }
 .vein.shown .vein-gold { opacity: 1; filter: saturate(0.85); animation: appear-soft 500ms ease-out 300ms both }
 .vein-label {
   position: absolute;
@@ -364,10 +339,6 @@ input:focus-visible { outline-offset: 0 }
   to { transform: translateX(var(--to)) rotate(300deg) }
 }
 @keyframes nugget-out { to { opacity: 0; transform: scale(0.5) } }
-@keyframes twinkle {
-  0%, 100% { opacity: 0.45 }
-  45% { opacity: 1 }
-}
 @keyframes knock {
   0% { transform: translateX(0) }
   20% { transform: translateX(-4px) }
@@ -394,17 +365,25 @@ input:focus-visible { outline-offset: 0 }
 .dock-next { display: flex; align-items: center; gap: 12px; transition: opacity 200ms }
 .round-gold { min-width: 76px; text-align: center; font: 400 26px/1 'Rye', serif; color: #ffd34d; text-shadow: 2px 2px 0 #2a1408 }
 /* The pans left: six little steel pans with water in them, drained once used. */
-.pips { display: flex; justify-content: center; gap: 7px; margin: 0; padding: 0; list-style: none }
+/* The pans left: slots carved in the dock like the round chips on the sign, each holding a small pan. */
+.pips { display: flex; justify-content: center; gap: 6px; margin: 0; padding: 0; list-style: none }
 .pips li {
-  width: 22px;
-  height: 22px;
+  width: 38px;
+  height: 26px;
+  display: grid;
+  place-items: center;
   border-radius: 50%;
-  background: radial-gradient(circle at 46% 42%, #8ce6dc 0 18%, #46beb6 36%, #2e9c98 44%, #b4bcc1 47% 60%, #f0f4f6 66% 72%, #7e878d 80%);
-  box-shadow: 0 0 0 2px #1e1418, 0 3px 0 1px #1a0f0b99;
-  transition: opacity 300ms, filter 300ms;
+  background: radial-gradient(ellipse at 50% 35%, #4a2c16, #2a1408 70%);
+  box-shadow: inset 0 0 0 2px #8a6a3a, inset 0 2px 3px #00000080, 0 0 0 2px #2a1408;
+  transition: box-shadow 300ms;
 }
-.pips li.used { opacity: 0.35; filter: grayscale(1) brightness(0.8) }
-.pips li.next { box-shadow: 0 0 0 2px #1e1418, 0 0 9px 2px #ffd34dcc }
+.pips li svg { display: block; margin-top: 1px }
+.pips li.used { box-shadow: inset 0 0 0 2px #5e4526, inset 0 2px 4px #000000a0, 0 0 0 2px #2a1408 }
+.pips li.next { box-shadow: inset 0 0 0 2px #ffd34d, inset 0 2px 3px #00000080, 0 0 0 2px #2a1408, 0 0 9px #ffd34d88 }
+@media (max-width: 340px) {
+  .pips { gap: 4px }
+  .pips li { width: 34px }
+}
 /* The result: a block per round, its pans as rows of five cells. */
 .day-rounds { display: flex; flex-direction: column; gap: 8px; margin: 0; padding: 0; list-style: none }
 .day-round { display: grid; grid-template-columns: 26px minmax(0, 1fr) auto; align-items: start; gap: 4px 10px }

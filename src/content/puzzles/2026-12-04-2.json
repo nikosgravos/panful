@@ -1,0 +1,50 @@
+{
+  "id": "fairytale-disney",
+  "area": "culture",
+  "prompt": "Name a fairy tale",
+  "poolId": "fairytale",
+  "difficulty": "easy",
+  "vein": "Disney princess tales Andersen never wrote",
+  "filters": [
+    {
+      "rule": "The hero is a girl or woman",
+      "test": {
+        "tag": "girl",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "A prince appears",
+      "test": {
+        "tag": "prince",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "Made into a Disney film",
+      "test": {
+        "tag": "disney",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "Nobody falls into magic sleep",
+      "test": {
+        "tag": "sleep",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Not by Hans Christian Andersen",
+      "test": {
+        "tag": "collector",
+        "op": "!=",
+        "value": "andersen"
+      }
+    }
+  ]
+}
