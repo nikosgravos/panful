@@ -661,8 +661,8 @@ export function createSceneRenderer() {
     const [rimX, rimY] = rp(-30 * u, -12 * u)
     glow(g, rimX, rimY, 9 * u, '#fff3c4', 0.3)
 
-    // Gravel in the pan: smooth shaded pebbles.
-    const pebble = (x: number, y: number, s: number, seed: number) => {
+    // Gravel in the pan: smooth shaded pebbles, each painted once and kept (drawn `k` times its size).
+    const pebble = (x: number, y: number, s: number, seed: number, k = 1) => {
       const key2 = seed * 4096 + Math.round(s * 4)
       let art = pebbleArt.get(key2)
       if (!art) {
@@ -671,8 +671,10 @@ export function createSceneRenderer() {
         if (pebbleArt.size > 300) pebbleArt.clear()
         pebbleArt.set(key2, art)
       }
-      g.drawImage(art, x - s * 1.5, y - s * 1.4)
+      g.drawImage(art, x - s * 1.5 * k, y - s * 1.4 * k, art.width * k, art.height * k)
     }
+    // Each pebble keeps its own look as the gravel washes out (seeded by its place in GRAVEL).
+    const pebbleSeed = (j: number) => j * 17 + 5
     const paintPebble = (g: G, x: number, y: number, s: number, seed: number) => {
       const r = rng(seed), n = 7, pts: Pt[] = []
       for (let k = 0; k < n; k++) { const a = k / n * Math.PI * 2 + r() * 0.4, q = s * (0.8 + r() * 0.25); pts.push([x + Math.cos(a) * q * 1.2, y + Math.sin(a) * q * 0.8]) }
@@ -692,9 +694,9 @@ export function createSceneRenderer() {
       g.translate(pcx, pcy); g.rotate(tilt); ellipse(g, 0, -1.2 * u, 40 * u, 15.5 * u); g.rotate(-tilt); g.translate(-pcx, -pcy)
       g.clip()
       for (let i = 0; i < kept; i++) {
-        const p = GRAVEL[GRAVEL.length - kept + i]
+        const j = GRAVEL.length - kept + i, p = GRAVEL[j]
         const [gx, gy] = rp(p[0] * u + jig(i), p[1] * u - Math.abs(jig(i + 2)))
-        pebble(gx, gy, p[2] * u, i * 17 + 5)
+        pebble(gx, gy, p[2] * u, pebbleSeed(j))
       }
       g.restore()
     }
@@ -702,23 +704,33 @@ export function createSceneRenderer() {
     const wash = (t - washAt) / 1.3
     if (wash >= 0 && wash < 1 && washFrom > washTo) {
       for (let i = washTo; i < washFrom; i++) {
-        const p = GRAVEL[GRAVEL.length - washFrom + (i - washTo)]
+        const j = GRAVEL.length - washFrom + (i - washTo), p = GRAVEL[j]
         const dir = p[0] >= 0 ? 1 : -1, ph = Math.min(1, wash * (1.1 + hash(i) * 0.5))
         const [sx, sy] = rp(p[0] * u, p[1] * u)
         const x = sx + dir * ph * (22 + hash(i + 3) * 16) * u
         const y = sy - (Math.sin(ph * Math.PI) * (14 + hash(i + 7) * 10) - ph * ph * 16) * u
         g.globalAlpha = 1 - smooth(0.75, 1, ph)
-        pebble(x, y, p[2] * u * (1 - ph * 0.2), i * 17 + 5)
+        pebble(x, y, p[2] * u, pebbleSeed(j), 1 - ph * 0.2)
         g.globalAlpha = 1
       }
     }
 
     if (shaking) {
       g.globalAlpha = Math.min(1, sh * 1.4)
+      // A drop, painted once and stamped at each size: filled with a live gradient, the first
+      // shake of a visit made the GPU stop to build a new shader for it.
+      const r0 = 0.9 * u, pad = 1
+      const drop = once('drop', () => {
+        const c = makeCanvas(Math.ceil(r0 * 2 + pad * 2), Math.ceil(r0 * 2.4 + pad * 2)), b = c.getContext('2d')!
+        const x = r0 + pad, y = r0 * 1.2 + pad
+        ellipse(b, x, y, r0, r0 * 1.2); b.fillStyle = rad(b, x - r0 * 0.3, y - r0 * 0.3, r0 * 1.3, [[0, '#ffffff'], [0.4, '#dffff6'], [1, 'rgba(127,227,214,0.6)']]); b.fill()
+        return c
+      })
       for (let k = 0; k < 8; k++) {
         const ph = (t * 0.8 + k / 8) % 1, dir = k % 2 ? 1 : -1
         const x = cx + dir * (30 + ph * 42) * u, y = cy - (4 + Math.sin(ph * Math.PI) * 36 - ph * ph * 22) * u
-        const r = 0.9 * u * (1 - ph * 0.4); ellipse(g, x, y, r, r * 1.2); g.fillStyle = rad(g, x - r * 0.3, y - r * 0.3, r * 1.3, [[0, '#ffffff'], [0.4, '#dffff6'], [1, 'rgba(127,227,214,0.6)']]); g.fill()
+        const s = 1 - ph * 0.4
+        g.drawImage(drop, x - (r0 + pad) * s, y - (r0 * 1.2 + pad) * s, drop.width * s, drop.height * s)
       }
       g.globalAlpha = 1
       for (const side of [-1, 1]) {

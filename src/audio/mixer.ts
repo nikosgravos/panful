@@ -136,11 +136,28 @@ export class Mixer {
     this.play(b, r)
   }
 
-  private struck(kind: 'felt' | 'kalimba' | 'chime', midi: number, r: Route & { lowpass?: number }) {
+  private note(kind: 'felt' | 'kalimba' | 'chime', midi: number): AudioBuffer {
     const key = `${kind}:${midi}`
     let b = this.strings.get(key)
     if (!b) this.strings.set(key, (b = this.buffer([{ felt, kalimba, chime }[kind](this.ctx.sampleRate, midiHz(midi))])))
-    this.play(b, r)
+    return b
+  }
+
+  private struck(kind: 'felt' | 'kalimba' | 'chime', midi: number, r: Route & { lowpass?: number }) {
+    this.play(this.note(kind, midi), r)
+  }
+
+  /** Renders chimes ahead, one per idle moment, so the first pan's run of them isn't built mid-pan. */
+  prepareChimes(midis: readonly number[]) {
+    if (typeof requestIdleCallback !== 'function') return
+    const next = (i: number) => {
+      if (i < midis.length)
+        requestIdleCallback(() => {
+          this.note('chime', midis[i])
+          next(i + 1)
+        })
+    }
+    next(0)
   }
 
   felt(midi: number, r: Route & { lowpass?: number }) {

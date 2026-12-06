@@ -7,7 +7,7 @@ import { goldButton } from '../ui/pixel'
 import { MiniPan } from '../ui/MiniPan'
 import { SoundButton } from '../ui/SoundButton'
 import { ANCHOR_FOOT, ANCHOR_HAT, sceneAnchor } from '../scene/anchor'
-import { GOLD_SPREAD, PAN_FLOOR, PAN_VEIN, panArt } from './panArt'
+import { GOLD_SPREAD, PAN_BAND, PAN_C, PAN_FLOOR, PAN_VEIN, RING_BOX, VEIN_BOX, VEIN_SEED, panArt, panRingMid, wobbleRingPath } from './panArt'
 import { RIPPLE_BOX, SURFACE_BOX, boxStyle, usePanWater, type Flecks } from './panWater'
 import { answerNoun, readTyped } from '../ui/typed'
 
@@ -229,11 +229,13 @@ function Pips({ used, done }: { used: number; done: boolean }) {
 // The pan, seen from above, in viewBox units: the same light steel pan as the one in the river, with
 // turquoise water in it. Five rings of sand and gravel (sieve 1 on the outside, sieve 5 inside it)
 // round the vein of black sand and gold in the middle, where gold settles in a real pan.
-const C = 200
+const C = PAN_C
 const FLOOR = PAN_FLOOR
 const VEIN = PAN_VEIN
-const BAND = (FLOOR - VEIN) / FILTER_COUNT
-const ringMid = (k: number) => FLOOR - BAND * k - BAND / 2
+const BAND = PAN_BAND
+const ringMid = panRingMid
+/** An SVG element's position over a box of the pan's art. */
+const svgBox = ([x, y, width, height]: readonly number[]) => ({ x, y, width, height })
 /** Rules run along the top of their ring, the answers it caught along the bottom, its badge at 3 o'clock. */
 const RULE_SPAN = 186
 const STONE_SPAN = 128
@@ -287,27 +289,8 @@ const NUGGETS: readonly [number, number, number][] = [0, 47, 95, 140, 188, 232, 
 /** How far the pan's outer wall shows below its rim (the river pan is seen from a little above, so is this one). */
 const BODY = 6
 
-const wobbleCache = new Map<string, string>()
-
-/** A ring's outline, a little uneven (as sand lies), as a closed path round radius `r` (worked out once). */
-function wobbleRing(r: number, seed: number): string {
-  const key = `${r}:${seed}`
-  const hit = wobbleCache.get(key)
-  if (hit) return hit
-  const path = wobbleRingPath(r, seed)
-  wobbleCache.set(key, path)
-  return path
-}
-
-function wobbleRingPath(r: number, seed: number): string {
-  const pts: string[] = []
-  for (let i = 0; i < 120; i++) {
-    const a = (i / 120) * Math.PI * 2
-    const rr = r + 1.4 * Math.sin(5 * a + seed) + 0.9 * Math.sin(11 * a + seed * 2.3) + 0.5 * Math.sin(19 * a + seed * 0.7)
-    pts.push(`${(C + rr * Math.cos(a)).toFixed(1)} ${(C + rr * Math.sin(a)).toFixed(1)}`)
-  }
-  return `M ${pts[0]} L ${pts.slice(1).join(' ')} Z`
-}
+/** The black sand's uneven edge. */
+const VEIN_EDGE = wobbleRingPath(VEIN - 1, VEIN_SEED)
 
 /** The smallest the prompt shrinks to stay on one line; past that it wraps, a little smaller still. */
 const PROMPT_MIN_PX = 15
@@ -416,14 +399,10 @@ export const GoldPan = memo(function GoldPan({ ctx, game, revealed = false }: { 
   const veinName = struck ? name(latest.answerId) : example ? name(example) : ''
   // The nugget starts on the outer ring, at nine o'clock, and rolls in one ring per sieve.
   const roll = latest && !latest.timedOut ? (struck ? ringMid(0) : BAND * latest.passed) : 0
-  const box = { x: C - FLOOR - 1, y: C - FLOOR - 1, width: (FLOOR + 1) * 2, height: (FLOOR + 1) * 2 }
-  /** A ring of the sand bed: the painted bed seen through the ring's uneven mask, with a dark crest at its edges like the heap under Nugs. */
+  /** A ring of the sand bed: the painted bed cut to the ring's uneven outline (panArt.ts), with a dark crest at its edges like the heap under Nugs. */
   const sand = (k: number) =>
     art ? (
-      <g className="sand">
-        <path d={wobbleRing(ringMid(k), k * 1.7 + 0.4)} fill="none" stroke="#5a3c1e" strokeOpacity={0.6} strokeWidth={BAND + 6} />
-        <image href={art.bed} {...box} mask={`url(#gp-ring-${k})`} />
-      </g>
+      <image className="sand" href={art.rings[k]} {...svgBox(RING_BOX)} />
     ) : (
       <circle className="sand flat" cx={C} cy={C} r={ringMid(k)} strokeWidth={BAND + 0.6} />
     )
@@ -506,14 +485,6 @@ export const GoldPan = memo(function GoldPan({ ctx, game, revealed = false }: { 
             <ellipse cx="12" cy="10" rx="12" ry="5" fill="#e2bc78" />
             <circle cx="28" cy="26" r="3" fill="#9a8e78" stroke="#2a2420" />
           </pattern>
-          {filters.map((_, k) => (
-            <mask key={`m${k}`} id={`gp-ring-${k}`} maskUnits="userSpaceOnUse" x="0" y="0" width="400" height="408">
-              <path d={wobbleRing(ringMid(k), k * 1.7 + 0.4)} fill="none" stroke="#fff" strokeWidth={BAND + 3} />
-            </mask>
-          ))}
-          <mask id="gp-vein-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="400" height="408">
-            <path d={wobbleRing(VEIN - 1, 2.2)} fill="#fff" />
-          </mask>
           <radialGradient id="gp-gold" cx="0.38" cy="0.32" r="0.75">
             <stop offset="0" stopColor="#fff3b0" />
             <stop offset="0.45" stopColor="#ffd34d" />
@@ -541,19 +512,15 @@ export const GoldPan = memo(function GoldPan({ ctx, game, revealed = false }: { 
         {/* Under the water: the steel floor, then the bed of sand on it, ring by ring. */}
         <circle cx={C} cy={C} r={FLOOR + 1} fill="url(#gp-floor)" />
       </svg>
-      {!reduced &&
-        rinsing.map(({ k, d }) => (
-          <svg key={`rinse-${k}-${n}`} className="gp-layer gp-rinse" viewBox="0 0 400 408" style={delay(d)} aria-hidden>
-            {sand(k)}
-          </svg>
-        ))}
+      {/* A plain picture, so its swirl only moves it: nothing is repainted. */}
+      {!reduced && art && rinsing.map(({ k, d }) => <img key={`rinse-${k}-${n}`} className="gp-rinse" src={art.rings[k]} alt="" style={{ ...boxStyle(RING_BOX), ...delay(d) }} aria-hidden />)}
       <svg className="gp-layer" viewBox="0 0 400 408" aria-hidden>
         {silted.map((k) => (
           <g key={k}>{sand(k)}</g>
         ))}
         {/* The vein: the black sand in the middle of the same bed, and a pile of gold once struck. */}
-        <path d={wobbleRing(VEIN - 1, 2.2)} fill="none" stroke="#2a2420" strokeOpacity={0.55} strokeWidth={2.4} />
-        {art ? <image href={art.bed} {...box} mask="url(#gp-vein-mask)" /> : <circle cx={C} cy={C} r={VEIN} fill="#3c342e" />}
+        <path d={VEIN_EDGE} fill="none" stroke="#2a2420" strokeOpacity={0.55} strokeWidth={2.4} />
+        {art ? <image href={art.vein} {...svgBox(VEIN_BOX)} /> : <circle cx={C} cy={C} r={VEIN} fill="#3c342e" />}
         {/* (Its gold flecks are drawn with the water's surface, tinted by the water.) */}
         <g key={`vein-${n}`} className={`vein${struck ? ' struck' : ''}${example ? ' shown' : ''}`} style={delay(sieveAt(FILTER_COUNT))}>
           {(struck || example) &&

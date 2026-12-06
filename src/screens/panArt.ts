@@ -3,6 +3,10 @@
 // sand with its speckle of grains, outlined river pebbles, black sand in the middle, a pile of gold
 // and a nugget. Each is a blob URL used as an SVG <image>. Without a canvas (old browsers, tests)
 // there's no art and the pan falls back to plain fills.
+//
+// Each ring of sand (and the black sand in the middle) is its own picture, the bed already cut to the
+// ring's uneven outline: drawn through an SVG mask instead, every pan made the browser re-mask the
+// whole bed for each sandy ring, a long stall on a phone's GPU.
 
 import { FILTER_COUNT } from '../engine'
 
@@ -13,6 +17,10 @@ export interface PanArt {
   gold: string
   /** The rolling nugget, 48 px. */
   nugget: string
+  /** Each ring's sand (sieve 1 outermost), the bed cut to its outline with a dark edge, over RING_BOX. */
+  rings: string[]
+  /** The black sand in the middle, the bed cut to its outline, over VEIN_BOX. */
+  vein: string
 }
 
 /** The pan's geometry, in pan units (the SVG is 400 wide): the floor's radius and the vein's. */
@@ -21,17 +29,57 @@ export const PAN_VEIN = 52
 /** The gold picture covers this many times the vein's radius: its dust and strays spill past the black sand. */
 export const GOLD_SPREAD = 1.3
 
+/** The pan's centre in its SVG, and the width of each ring of sand. */
+export const PAN_C = 200
+export const PAN_BAND = (PAN_FLOOR - PAN_VEIN) / FILTER_COUNT
+/** The middle of ring `k` (sieve 1 is ring 0, outermost). */
+export const panRingMid = (k: number) => PAN_FLOOR - PAN_BAND * k - PAN_BAND / 2
+/** Each ring's outline wobbles its own way. */
+const ringSeed = (k: number) => k * 1.7 + 0.4
+export const VEIN_SEED = 2.2
+
+/** A ring's outline, a little uneven (as sand lies), as a closed SVG path round radius `r`. */
+export function wobbleRingPath(r: number, seed: number): string {
+  const pts: string[] = []
+  for (let i = 0; i < 120; i++) {
+    const a = (i / 120) * Math.PI * 2
+    const rr = r + 1.4 * Math.sin(5 * a + seed) + 0.9 * Math.sin(11 * a + seed * 2.3) + 0.5 * Math.sin(19 * a + seed * 0.7)
+    pts.push(`${(PAN_C + rr * Math.cos(a)).toFixed(1)} ${(PAN_C + rr * Math.sin(a)).toFixed(1)}`)
+  }
+  return `M ${pts[0]} L ${pts.slice(1).join(' ')} Z`
+}
+
+/** Areas in SVG units (x, y, width, height). The rings' reaches past the floor for the outer ring's dark edge. */
+type Box = readonly [number, number, number, number]
+const square = (r: number): Box => [PAN_C - r, PAN_C - r, r * 2, r * 2]
+const BED_BOX = square(PAN_FLOOR + 1)
+export const RING_BOX = square(PAN_FLOOR + 8)
+export const VEIN_BOX = square(PAN_VEIN + 3)
+/** The bed is painted 2 px per pan unit (744 px), and so is everything cut from it. */
+const ART_U = 2
+
 let cached: PanArt | null | undefined
-const done: Partial<PanArt> = {}
-const ORDER = ['bed', 'gold', 'nugget'] as const
+const parts: Partial<Omit<PanArt, 'rings'>> & { rings: string[] } = { rings: [] }
+/** The bed's canvas, kept until the rings and vein are cut from it. */
+let bedCanvas: HTMLCanvasElement | null = null
+/** Painted in this order, one step at a time while the browser is idle. */
+const STEPS: (() => unknown)[] = [
+  () => (parts.bed ??= paintBed()),
+  () => (parts.gold ??= paintGold()),
+  () => (parts.nugget ??= paintNugget()),
+  ...Array.from({ length: FILTER_COUNT }, (_, k) => () => (parts.rings[k] ??= paintRing(k))),
+  () => (parts.vein ??= paintVein()),
+]
+let next = 0
 
 /** The pan's art, painting whatever isn't ready yet (null without a canvas). */
 export function panArt(): PanArt | null {
   if (cached !== undefined) return cached
   try {
     if (typeof document === 'undefined') throw new Error('no document')
-    for (const k of ORDER) done[k] ??= PAINTERS[k]()
-    cached = done as PanArt
+    while (next < STEPS.length) STEPS[next++]()
+    cached = parts as PanArt
+    bedCanvas = null
   } catch {
     cached = null
   }
@@ -44,10 +92,9 @@ export function preparePanArt() {
   const later = (fn: () => void) => (typeof window.requestIdleCallback === 'function' ? window.requestIdleCallback(fn, { timeout: 2000 }) : window.setTimeout(fn, 40))
   const step = () => {
     if (cached !== undefined) return
-    const k = ORDER.find((key) => !done[key])
-    if (!k) return void panArt()
+    if (next >= STEPS.length) return void panArt()
     try {
-      done[k] = PAINTERS[k]()
+      STEPS[next++]()
     } catch {
       cached = null
       return
@@ -287,7 +334,45 @@ function paintBed(): string {
   }
   for (let k = 0; k < 26; k++) fleck(at((PAN_VEIN + 6 + r() * (PAN_FLOOR - PAN_VEIN - 10)) * U, r() * TAU), (0.8 + r() * 0.7) * U)
   for (let k = 0; k < 30; k++) fleck(at(r() ** 0.7 * vein, r() * TAU), (0.8 + r() * 0.9) * U)
+  bedCanvas = c
   return imageURL(c, 'image/jpeg', 0.9)
+}
+
+/** A transparent canvas over `box`, drawn on in pan units. */
+function boxCanvas([x, y, w, h]: Box): [HTMLCanvasElement, G] {
+  const [c, g] = canvas(w * ART_U, h * ART_U)
+  g.setTransform(ART_U, 0, 0, ART_U, -x * ART_U, -y * ART_U)
+  return [c, g]
+}
+
+/** Paints the bed into whatever has been drawn so far. */
+function fillWithBed(g: G) {
+  if (!bedCanvas) throw new Error('no bed')
+  const [x, y, w, h] = BED_BOX
+  g.globalCompositeOperation = 'source-in'
+  g.drawImage(bedCanvas, x, y, w, h)
+}
+
+/** Ring `k`'s sand: a band of the bed along its uneven outline, on a slightly wider dark edge. */
+function paintRing(k: number): string {
+  const ring = new Path2D(wobbleRingPath(panRingMid(k), ringSeed(k)))
+  const [c, g] = boxCanvas(RING_BOX)
+  g.lineWidth = PAN_BAND + 3
+  g.stroke(ring)
+  fillWithBed(g)
+  g.globalCompositeOperation = 'destination-over'
+  g.lineWidth = PAN_BAND + 6
+  g.strokeStyle = 'rgba(90, 60, 30, 0.6)'
+  g.stroke(ring)
+  return imageURL(c, 'image/png')
+}
+
+/** The black sand in the middle of the bed, cut to its uneven outline. */
+function paintVein(): string {
+  const [c, g] = boxCanvas(VEIN_BOX)
+  g.fill(new Path2D(wobbleRingPath(PAN_VEIN - 1, VEIN_SEED)))
+  fillWithBed(g)
+  return imageURL(c, 'image/png')
 }
 
 /**
@@ -358,4 +443,3 @@ function paintNugget(): string {
   return imageURL(c, 'image/png')
 }
 
-const PAINTERS: Record<keyof PanArt, () => string> = { bed: paintBed, gold: paintGold, nugget: paintNugget }

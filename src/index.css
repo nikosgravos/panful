@@ -362,9 +362,9 @@ input:focus-visible { outline-offset: 0 }
 .goldpan .gp-water { inset: auto }
 /* A ring's colour says where you stand: sand = hidden, red = the rule catching you, clean = passed. */
 .sand.flat { fill: none; stroke: url(#gp-sand) }
-/* Sand washing off a ring: it swirls round the pan as it thins away. Each washing ring is a layer of
-   its own, turning round the pan's centre (200, 200 of 400 × 408), so the swirl never repaints. */
-.gp-rinse { animation: sand-out 620ms ease-in both; animation-delay: var(--d); transform-origin: 50% 49.0196% }
+/* Sand washing off a ring: it swirls round the pan as it thins away. Each washing ring is a picture of
+   its own, centred on the pan, so the swirl never repaints. */
+.gp-rinse { position: absolute; display: block; pointer-events: none; animation: sand-out 620ms ease-in both; animation-delay: var(--d) }
 @keyframes sand-out {
   0% { opacity: 1; transform: none }
   100% { opacity: 0; transform: rotate(38deg) scale(1.015) }

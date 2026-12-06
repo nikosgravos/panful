@@ -70,8 +70,15 @@ class Sound {
 
   cue(c: Cue) {
     if (!this.settings.on || this.settings.sfx === 0 || document.hidden) return
-    if (this.engine) this.engine.sfx.play(c)
-    else if (this.ctx) this.waiting = { cue: c, at: performance.now() }
+    const e = this.engine
+    if (!e) {
+      if (this.ctx) this.waiting = { cue: c, at: performance.now() }
+      return
+    }
+    // Built just after the frame showing the move: a pan's sound is dozens of little audio nodes,
+    // and making them in the same frame held its picture up. Timed from now, so it lands as before.
+    const at = e.mixer.now
+    requestAnimationFrame(() => setTimeout(() => e.sfx.play(c, at), 0))
   }
 
   // ---- starting and stopping -----------------------------------------------------------------
