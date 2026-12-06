@@ -1,0 +1,50 @@
+{
+  "id": "prickly-eaten",
+  "area": "nature",
+  "prompt": "Name something prickly",
+  "poolId": "prickly",
+  "difficulty": "easy",
+  "vein": "Prickly things people eat, from outside Europe",
+  "filters": [
+    {
+      "rule": "Not from Europe",
+      "test": {
+        "tag": "from",
+        "op": "!=",
+        "value": "europe"
+      }
+    },
+    {
+      "rule": "Not a plant (fruit is fine)",
+      "test": {
+        "tag": "kind",
+        "op": "!=",
+        "value": "plant"
+      }
+    },
+    {
+      "rule": "Not made of metal",
+      "test": {
+        "tag": "metal",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "People eat it",
+      "test": {
+        "tag": "eaten",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "Name is one word",
+      "test": {
+        "tag": "words",
+        "op": "==",
+        "value": 1
+      }
+    }
+  ]
+}

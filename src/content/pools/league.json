@@ -1,0 +1,1423 @@
+{
+ "id": "league",
+ "title": "Sports leagues and competitions",
+ "rules": "A sports league, cup or tournament, by its everyday name. Single teams, stadiums and one-off matches between two teams (a friendly) don't count. sport = football (soccer), american football, basketball, baseball, ice hockey, rugby, cricket, tennis, golf, motor racing, many (several sports), other. from = where it's based: usa, uk, europe (mainland and Ireland), asia, americas (outside the USA), worldwide (moves between continents), other (Africa, Australia). founded = the year it was first held. nations = the teams are countries (national teams), not clubs. teamCount = how many teams or players usually take part. yearly = held every year. knockout = the winner is decided by knockout games, playoffs or a final. women = women only. individual = won by single players or drivers, not teams.",
+ "source": "Hand-made list: scripts/pools/lists/league.txt (npm run pool:list league)",
+ "built": "2026-12-06",
+ "answers": [
+  {
+   "id": "premier-league",
+   "name": "Premier League",
+   "aliases": [
+    "epl",
+    "english premier league",
+    "premiership"
+   ],
+   "pop": 98,
+   "tags": {
+    "sport": "football",
+    "from": "uk",
+    "founded": 1992,
+    "nations": false,
+    "teamCount": 20,
+    "yearly": true,
+    "knockout": false,
+    "women": false,
+    "individual": false
+   }
+  },
+  {
+   "id": "nfl",
+   "name": "NFL",
+   "aliases": [
+    "national football league"
+   ],
+   "pop": 96,
+   "tags": {
+    "sport": "american football",
+    "from": "usa",
+    "founded": 1920,
+    "nations": false,
+    "teamCount": 32,
+    "yearly": true,
+    "knockout": true,
+    "women": false,
+    "individual": false
+   }
+  },
+  {
+   "id": "fifa-world-cup",
+   "name": "FIFA World Cup",
+   "aliases": [
+    "world cup",
+    "football world cup"
+   ],
+   "pop": 94,
+   "tags": {
+    "sport": "football",
+    "from": "worldwide",
+    "founded": 1930,
+    "nations": true,
+    "teamCount": 48,
+    "yearly": false,
+    "knockout": true,
+    "women": false,
+    "individual": false
+   }
+  },
+  {
+   "id": "nba",
+   "name": "NBA",
+   "aliases": [
+    "national basketball association"
+   ],
+   "pop": 94,
+   "tags": {
+    "sport": "basketball",
+    "from": "usa",
+    "founded": 1946,
+    "nations": false,
+    "teamCount": 30,
+    "yearly": true,
+    "knockout": true,
+    "women": false,
+    "individual": false
+   }
+  },
+  {
+   "id": "champions-league",
+   "name": "Champions League",
+   "aliases": [
+    "uefa champions league",
+    "ucl",
+    "european cup"
+   ],
+   "pop": 92,
+   "tags": {
+    "sport": "football",
+    "from": "europe",
+    "founded": 1955,
+    "nations": false,
+    "teamCount": 36,
+    "yearly": true,
+    "knockout": true,
+    "women": false,
+    "individual": false
+   }
+  },
+  {
+   "id": "olympics",
+   "name": "Olympics",
+   "aliases": [
+    "olympic games",
+    "the olympics"
+   ],
+   "pop": 90,
+   "tags": {
+    "sport": "many",
+    "from": "worldwide",
+    "founded": 1896,
+    "nations": true,
+    "teamCount": 206,
+    "yearly": false,
+    "knockout": true,
+    "women": false,
+    "individual": false
+   }
+  },
+  {
+   "id": "mlb",
+   "name": "MLB",
+   "aliases": [
+    "major league baseball"
+   ],
+   "pop": 88,
+   "tags": {
+    "sport": "baseball",
+    "from": "usa",
+    "founded": 1903,
+    "nations": false,
+    "teamCount": 30,
+    "yearly": true,
+    "knockout": true,
+    "women": false,
+    "individual": false
+   }
+  },
+  {
+   "id": "la-liga",
+   "name": "La Liga",
+   "aliases": [
+    "spanish league",
+    "laliga"
+   ],
+   "pop": 88,
+   "tags": {
+    "sport": "football",
+    "from": "europe",
+    "founded": 1929,
+    "nations": false,
+    "teamCount": 20,
+    "yearly": true,
+    "knockout": false,
+    "women": false,
+    "individual": false
+   }
+  },
+  {
+   "id": "nhl",
+   "name": "NHL",
+   "aliases": [
+    "national hockey league"
+   ],
+   "pop": 84,
+   "tags": {
+    "sport": "ice hockey",
+    "from": "americas",
+    "founded": 1917,
+    "nations": false,
+    "teamCount": 32,
+    "yearly": true,
+    "knockout": true,
+    "women": false,
+    "individual": false
+   }
+  },
+  {
+   "id": "formula-1",
+   "name": "Formula 1",
+   "aliases": [
+    "f1",
+    "formula one",
+    "formula 1 world championship"
+   ],
+   "pop": 84,
+   "tags": {
+    "sport": "motor racing",
+    "from": "worldwide",
+    "founded": 1950,
+    "nations": false,
+    "teamCount": 10,
+    "yearly": true,
+    "knockout": false,
+    "women": false,
+    "individual": true
+   }
+  },
+  {
+   "id": "bundesliga",
+   "name": "Bundesliga",
+   "aliases": [
+    "german league"
+   ],
+   "pop": 82,
+   "tags": {
+    "sport": "football",
+    "from": "europe",
+    "founded": 1963,
+    "nations": false,
+    "teamCount": 18,
+    "yearly": true,
+    "knockout": false,
+    "women": false,
+    "individual": false
+   }
+  },
+  {
+   "id": "serie-a",
+   "name": "Serie A",
+   "aliases": [
+    "italian league"
+   ],
+   "pop": 80,
+   "tags": {
+    "sport": "football",
+    "from": "europe",
+    "founded": 1929,
+    "nations": false,
+    "teamCount": 20,
+    "yearly": true,
+    "knockout": false,
+    "women": false,
+    "individual": false
+   }
+  },
+  {
+   "id": "wimbledon",
+   "name": "Wimbledon",
+   "aliases": [
+    "the championships"
+   ],
+   "pop": 80,
+   "tags": {
+    "sport": "tennis",
+    "from": "uk",
+    "founded": 1877,
+    "nations": false,
+    "teamCount": 128,
+    "yearly": true,
+    "knockout": true,
+    "women": false,
+    "individual": true
+   }
+  },
+  {
+   "id": "super-bowl",
+   "name": "Super Bowl",
+   "pop": 80,
+   "tags": {
+    "sport": "american football",
+    "from": "usa",
+    "founded": 1967,
+    "nations": false,
+    "teamCount": 2,
+    "yearly": true,
+    "knockout": true,
+    "women": false,
+    "individual": false
+   }
+  },
+  {
+   "id": "tour-de-france",
+   "name": "Tour de France",
+   "aliases": [
+    "le tour"
+   ],
+   "pop": 76,
+   "tags": {
+    "sport": "other",
+    "from": "europe",
+    "founded": 1903,
+    "nations": false,
+    "teamCount": 23,
+    "yearly": true,
+    "knockout": false,
+    "women": false,
+    "individual": true
+   }
+  },
+  {
+   "id": "euros",
+   "name": "Euros",
+   "aliases": [
+    "european championship",
+    "euro",
+    "uefa euro",
+    "euros"
+   ],
+   "pop": 74,
+   "tags": {
+    "sport": "football",
+    "from": "europe",
+    "founded": 1960,
+    "nations": true,
+    "teamCount": 24,
+    "yearly": false,
+    "knockout": true,
+    "women": false,
+    "individual": false
+   }
+  },
+  {
+   "id": "mls",
+   "name": "MLS",
+   "aliases": [
+    "major league soccer"
+   ],
+   "pop": 72,
+   "tags": {
+    "sport": "football",
+    "from": "usa",
+    "founded": 1996,
+    "nations": false,
+    "teamCount": 30,
+    "yearly": true,
+    "knockout": true,
+    "women": false,
+    "individual": false
+   }
+  },
+  {
+   "id": "fa-cup",
+   "name": "FA Cup",
+   "pop": 70,
+   "tags": {
+    "sport": "football",
+    "from": "uk",
+    "founded": 1871,
+    "nations": false,
+    "teamCount": 700,
+    "yearly": true,
+    "knockout": true,
+    "women": false,
+    "individual": false
+   }
+  },
+  {
+   "id": "ligue-1",
+   "name": "Ligue 1",
+   "aliases": [
+    "french league"
+   ],
+   "pop": 66,
+   "tags": {
+    "sport": "football",
+    "from": "europe",
+    "founded": 1932,
+    "nations": false,
+    "teamCount": 18,
+    "yearly": true,
+    "knockout": false,
+    "women": false,
+    "individual": false
+   }
+  },
+  {
+   "id": "rugby-world-cup",
+   "name": "Rugby World Cup",
+   "pop": 66,
+   "tags": {
+    "sport": "rugby",
+    "from": "worldwide",
+    "founded": 1987,
+    "nations": true,
+    "teamCount": 20,
+    "yearly": false,
+    "knockout": true,
+    "women": false,
+    "individual": false
+   }
+  },
+  {
+   "id": "ipl",
+   "name": "IPL",
+   "aliases": [
+    "indian premier league"
+   ],
+   "pop": 66,
+   "tags": {
+    "sport": "cricket",
+    "from": "asia",
+    "founded": 2008,
+    "nations": false,
+    "teamCount": 10,
+    "yearly": true,
+    "knockout": true,
+    "women": false,
+    "individual": false
+   }
+  },
+  {
+   "id": "nascar",
+   "name": "NASCAR",
+   "aliases": [
+    "nascar cup series"
+   ],
+   "pop": 66,
+   "tags": {
+    "sport": "motor racing",
+    "from": "usa",
+    "founded": 1949,
+    "nations": false,
+    "teamCount": 36,
+    "yearly": true,
+    "knockout": true,
+    "women": false,
+    "individual": true
+   }
+  },
+  {
+   "id": "six-nations",
+   "name": "Six Nations",
+   "aliases": [
+    "six nations championship"
+   ],
+   "pop": 64,
+   "tags": {
+    "sport": "rugby",
+    "from": "europe",
+    "founded": 1883,
+    "nations": true,
+    "teamCount": 6,
+    "yearly": true,
+    "knockout": false,
+    "women": false,
+    "individual": false
+   }
+  },
+  {
+   "id": "cricket-world-cup",
+   "name": "Cricket World Cup",
+   "pop": 64,
+   "tags": {
+    "sport": "cricket",
+    "from": "worldwide",
+    "founded": 1975,
+    "nations": true,
+    "teamCount": 10,
+    "yearly": false,
+    "knockout": true,
+    "women": false,
+    "individual": false
+   }
+  },
+  {
+   "id": "europa-league",
+   "name": "Europa League",
+   "aliases": [
+    "uefa europa league"
+   ],
+   "pop": 60,
+   "tags": {
+    "sport": "football",
+    "from": "europe",
+    "founded": 1971,
+    "nations": false,
+    "teamCount": 36,
+    "yearly": true,
+    "knockout": true,
+    "women": false,
+    "individual": false
+   }
+  },
+  {
+   "id": "world-series",
+   "name": "World Series",
+   "pop": 60,
+   "tags": {
+    "sport": "baseball",
+    "from": "usa",
+    "founded": 1903,
+    "nations": false,
+    "teamCount": 2,
+    "yearly": true,
+    "knockout": true,
+    "women": false,
+    "individual": false
+   }
+  },
+  {
+   "id": "the-masters",
+   "name": "The Masters",
+   "aliases": [
+    "masters",
+    "augusta",
+    "masters tournament"
+   ],
+   "pop": 60,
+   "tags": {
+    "sport": "golf",
+    "from": "usa",
+    "founded": 1934,
+    "nations": false,
+    "teamCount": 90,
+    "yearly": true,
+    "knockout": false,
+    "women": false,
+    "individual": true
+   }
+  },
+  {
+   "id": "the-ashes",
+   "name": "The Ashes",
+   "aliases": [
+    "ashes"
+   ],
+   "pop": 58,
+   "tags": {
+    "sport": "cricket",
+    "from": "uk",
+    "founded": 1882,
+    "nations": true,
+    "teamCount": 2,
+    "yearly": false,
+    "knockout": false,
+    "women": false,
+    "individual": false
+   }
+  },
+  {
+   "id": "copa-america",
+   "name": "Copa América",
+   "aliases": [
+    "copa america"
+   ],
+   "pop": 54,
+   "tags": {
+    "sport": "football",
+    "from": "americas",
+    "founded": 1916,
+    "nations": true,
+    "teamCount": 16,
+    "yearly": false,
+    "knockout": true,
+    "women": false,
+    "individual": false
+   }
+  },
+  {
+   "id": "march-madness",
+   "name": "March Madness",
+   "aliases": [
+    "ncaa tournament",
+    "ncaa march madness"
+   ],
+   "pop": 54,
+   "tags": {
+    "sport": "basketball",
+    "from": "usa",
+    "founded": 1939,
+    "nations": false,
+    "teamCount": 68,
+    "yearly": true,
+    "knockout": true,
+    "women": false,
+    "individual": false
+   }
+  },
+  {
+   "id": "paralympics",
+   "name": "Paralympics",
+   "aliases": [
+    "paralympic games"
+   ],
+   "pop": 52,
+   "tags": {
+    "sport": "many",
+    "from": "worldwide",
+    "founded": 1960,
+    "nations": true,
+    "teamCount": 168,
+    "yearly": false,
+    "knockout": true,
+    "women": false,
+    "individual": false
+   }
+  },
+  {
+   "id": "stanley-cup",
+   "name": "Stanley Cup",
+   "aliases": [
+    "stanley cup playoffs"
+   ],
+   "pop": 50,
+   "tags": {
+    "sport": "ice hockey",
+    "from": "americas",
+    "founded": 1893,
+    "nations": false,
+    "teamCount": 16,
+    "yearly": true,
+    "knockout": true,
+    "women": false,
+    "individual": false
+   }
+  },
+  {
+   "id": "ryder-cup",
+   "name": "Ryder Cup",
+   "pop": 50,
+   "tags": {
+    "sport": "golf",
+    "from": "uk",
+    "founded": 1927,
+    "nations": false,
+    "teamCount": 2,
+    "yearly": false,
+    "knockout": false,
+    "women": false,
+    "individual": false
+   }
+  },
+  {
+   "id": "us-open",
+   "name": "US Open",
+   "aliases": [
+    "us open tennis"
+   ],
+   "pop": 50,
+   "tags": {
+    "sport": "tennis",
+    "from": "usa",
+    "founded": 1881,
+    "nations": false,
+    "teamCount": 128,
+    "yearly": true,
+    "knockout": true,
+    "women": false,
+    "individual": true
+   }
+  },
+  {
+   "id": "commonwealth-games",
+   "name": "Commonwealth Games",
+   "pop": 46,
+   "tags": {
+    "sport": "many",
+    "from": "worldwide",
+    "founded": 1930,
+    "nations": true,
+    "teamCount": 72,
+    "yearly": false,
+    "knockout": true,
+    "women": false,
+    "individual": false
+   }
+  },
+  {
+   "id": "motogp",
+   "name": "MotoGP",
+   "pop": 46,
+   "tags": {
+    "sport": "motor racing",
+    "from": "worldwide",
+    "founded": 1949,
+    "nations": false,
+    "teamCount": 11,
+    "yearly": true,
+    "knockout": false,
+    "women": false,
+    "individual": true
+   }
+  },
+  {
+   "id": "women-s-world-cup",
+   "name": "Women's World Cup",
+   "aliases": [
+    "fifa women's world cup",
+    "womens world cup"
+   ],
+   "pop": 46,
+   "tags": {
+    "sport": "football",
+    "from": "worldwide",
+    "founded": 1991,
+    "nations": true,
+    "teamCount": 32,
+    "yearly": false,
+    "knockout": true,
+    "women": true,
+    "individual": false
+   }
+  },
+  {
+   "id": "french-open",
+   "name": "French Open",
+   "aliases": [
+    "roland garros",
+    "roland-garros"
+   ],
+   "pop": 44,
+   "tags": {
+    "sport": "tennis",
+    "from": "europe",
+    "founded": 1891,
+    "nations": false,
+    "teamCount": 128,
+    "yearly": true,
+    "knockout": true,
+    "women": false,
+    "individual": true
+   }
+  },
+  {
+   "id": "wnba",
+   "name": "WNBA",
+   "pop": 44,
+   "tags": {
+    "sport": "basketball",
+    "from": "usa",
+    "founded": 1997,
+    "nations": false,
+    "teamCount": 13,
+    "yearly": true,
+    "knockout": true,
+    "women": true,
+    "individual": false
+   }
+  },
+  {
+   "id": "africa-cup-of-nations",
+   "name": "Africa Cup of Nations",
+   "aliases": [
+    "afcon"
+   ],
+   "pop": 40,
+   "tags": {
+    "sport": "football",
+    "from": "other",
+    "founded": 1957,
+    "nations": true,
+    "teamCount": 24,
+    "yearly": false,
+    "knockout": true,
+    "women": false,
+    "individual": false
+   }
+  },
+  {
+   "id": "copa-libertadores",
+   "name": "Copa Libertadores",
+   "aliases": [
+    "libertadores"
+   ],
+   "pop": 40,
+   "tags": {
+    "sport": "football",
+    "from": "americas",
+    "founded": 1960,
+    "nations": false,
+    "teamCount": 32,
+    "yearly": true,
+    "knockout": true,
+    "women": false,
+    "individual": false
+   }
+  },
+  {
+   "id": "championship",
+   "name": "Championship",
+   "aliases": [
+    "efl championship"
+   ],
+   "pop": 40,
+   "tags": {
+    "sport": "football",
+    "from": "uk",
+    "founded": 2004,
+    "nations": false,
+    "teamCount": 24,
+    "yearly": true,
+    "knockout": false,
+    "women": false,
+    "individual": false
+   }
+  },
+  {
+   "id": "the-open",
+   "name": "The Open",
+   "aliases": [
+    "open championship",
+    "british open"
+   ],
+   "pop": 40,
+   "tags": {
+    "sport": "golf",
+    "from": "uk",
+    "founded": 1860,
+    "nations": false,
+    "teamCount": 156,
+    "yearly": true,
+    "knockout": false,
+    "women": false,
+    "individual": true
+   }
+  },
+  {
+   "id": "australian-open",
+   "name": "Australian Open",
+   "pop": 40,
+   "tags": {
+    "sport": "tennis",
+    "from": "other",
+    "founded": 1905,
+    "nations": false,
+    "teamCount": 128,
+    "yearly": true,
+    "knockout": true,
+    "women": false,
+    "individual": true
+   }
+  },
+  {
+   "id": "saudi-pro-league",
+   "name": "Saudi Pro League",
+   "aliases": [
+    "saudi league"
+   ],
+   "pop": 36,
+   "tags": {
+    "sport": "football",
+    "from": "asia",
+    "founded": 1976,
+    "nations": false,
+    "teamCount": 18,
+    "yearly": true,
+    "knockout": false,
+    "women": false,
+    "individual": false
+   }
+  },
+  {
+   "id": "carabao-cup",
+   "name": "Carabao Cup",
+   "aliases": [
+    "league cup",
+    "efl cup"
+   ],
+   "pop": 34,
+   "tags": {
+    "sport": "football",
+    "from": "uk",
+    "founded": 1960,
+    "nations": false,
+    "teamCount": 92,
+    "yearly": true,
+    "knockout": true,
+    "women": false,
+    "individual": false
+   }
+  },
+  {
+   "id": "t20-world-cup",
+   "name": "T20 World Cup",
+   "pop": 34,
+   "tags": {
+    "sport": "cricket",
+    "from": "worldwide",
+    "founded": 2007,
+    "nations": true,
+    "teamCount": 20,
+    "yearly": false,
+    "knockout": true,
+    "women": false,
+    "individual": false
+   }
+  },
+  {
+   "id": "club-world-cup",
+   "name": "Club World Cup",
+   "aliases": [
+    "fifa club world cup"
+   ],
+   "pop": 30,
+   "tags": {
+    "sport": "football",
+    "from": "worldwide",
+    "founded": 2000,
+    "nations": false,
+    "teamCount": 32,
+    "yearly": false,
+    "knockout": true,
+    "women": false,
+    "individual": false
+   }
+  },
+  {
+   "id": "davis-cup",
+   "name": "Davis Cup",
+   "pop": 30,
+   "tags": {
+    "sport": "tennis",
+    "from": "worldwide",
+    "founded": 1900,
+    "nations": true,
+    "teamCount": 16,
+    "yearly": true,
+    "knockout": true,
+    "women": false,
+    "individual": false
+   }
+  },
+  {
+   "id": "eredivisie",
+   "name": "Eredivisie",
+   "aliases": [
+    "dutch league"
+   ],
+   "pop": 30,
+   "tags": {
+    "sport": "football",
+    "from": "europe",
+    "founded": 1956,
+    "nations": false,
+    "teamCount": 18,
+    "yearly": true,
+    "knockout": false,
+    "women": false,
+    "individual": false
+   }
+  },
+  {
+   "id": "scottish-premiership",
+   "name": "Scottish Premiership",
+   "aliases": [
+    "spfl",
+    "scottish premier league",
+    "scottish league"
+   ],
+   "pop": 30,
+   "tags": {
+    "sport": "football",
+    "from": "uk",
+    "founded": 1890,
+    "nations": false,
+    "teamCount": 12,
+    "yearly": true,
+    "knockout": false,
+    "women": false,
+    "individual": false
+   }
+  },
+  {
+   "id": "copa-del-rey",
+   "name": "Copa del Rey",
+   "pop": 30,
+   "tags": {
+    "sport": "football",
+    "from": "europe",
+    "founded": 1903,
+    "nations": false,
+    "teamCount": 116,
+    "yearly": true,
+    "knockout": true,
+    "women": false,
+    "individual": false
+   }
+  },
+  {
+   "id": "afl",
+   "name": "AFL",
+   "aliases": [
+    "australian football league"
+   ],
+   "pop": 30,
+   "tags": {
+    "sport": "other",
+    "from": "other",
+    "founded": 1897,
+    "nations": false,
+    "teamCount": 18,
+    "yearly": true,
+    "knockout": true,
+    "women": false,
+    "individual": false
+   }
+  },
+  {
+   "id": "indycar",
+   "name": "IndyCar",
+   "aliases": [
+    "indycar series"
+   ],
+   "pop": 30,
+   "tags": {
+    "sport": "motor racing",
+    "from": "usa",
+    "founded": 1996,
+    "nations": false,
+    "teamCount": 27,
+    "yearly": true,
+    "knockout": false,
+    "women": false,
+    "individual": true
+   }
+  },
+  {
+   "id": "grand-national",
+   "name": "Grand National",
+   "pop": 30,
+   "tags": {
+    "sport": "other",
+    "from": "uk",
+    "founded": 1839,
+    "nations": false,
+    "teamCount": 34,
+    "yearly": true,
+    "knockout": false,
+    "women": false,
+    "individual": true
+   }
+  },
+  {
+   "id": "kentucky-derby",
+   "name": "Kentucky Derby",
+   "pop": 30,
+   "tags": {
+    "sport": "other",
+    "from": "usa",
+    "founded": 1875,
+    "nations": false,
+    "teamCount": 20,
+    "yearly": true,
+    "knockout": false,
+    "women": false,
+    "individual": true
+   }
+  },
+  {
+   "id": "liga-mx",
+   "name": "Liga MX",
+   "aliases": [
+    "mexican league"
+   ],
+   "pop": 26,
+   "tags": {
+    "sport": "football",
+    "from": "americas",
+    "founded": 1943,
+    "nations": false,
+    "teamCount": 18,
+    "yearly": true,
+    "knockout": true,
+    "women": false,
+    "individual": false
+   }
+  },
+  {
+   "id": "college-football-playoff",
+   "name": "College Football Playoff",
+   "aliases": [
+    "cfp"
+   ],
+   "pop": 24,
+   "tags": {
+    "sport": "american football",
+    "from": "usa",
+    "founded": 2014,
+    "nations": false,
+    "teamCount": 12,
+    "yearly": true,
+    "knockout": true,
+    "women": false,
+    "individual": false
+   }
+  },
+  {
+   "id": "euroleague",
+   "name": "EuroLeague",
+   "aliases": [
+    "euroleague basketball"
+   ],
+   "pop": 24,
+   "tags": {
+    "sport": "basketball",
+    "from": "europe",
+    "founded": 2000,
+    "nations": false,
+    "teamCount": 18,
+    "yearly": true,
+    "knockout": true,
+    "women": false,
+    "individual": false
+   }
+  },
+  {
+   "id": "super-rugby",
+   "name": "Super Rugby",
+   "pop": 24,
+   "tags": {
+    "sport": "rugby",
+    "from": "other",
+    "founded": 1996,
+    "nations": false,
+    "teamCount": 11,
+    "yearly": true,
+    "knockout": true,
+    "women": false,
+    "individual": false
+   }
+  },
+  {
+   "id": "nrl",
+   "name": "NRL",
+   "aliases": [
+    "national rugby league"
+   ],
+   "pop": 24,
+   "tags": {
+    "sport": "rugby",
+    "from": "other",
+    "founded": 1998,
+    "nations": false,
+    "teamCount": 17,
+    "yearly": true,
+    "knockout": true,
+    "women": false,
+    "individual": false
+   }
+  },
+  {
+   "id": "big-bash",
+   "name": "Big Bash",
+   "aliases": [
+    "big bash league",
+    "bbl"
+   ],
+   "pop": 24,
+   "tags": {
+    "sport": "cricket",
+    "from": "other",
+    "founded": 2011,
+    "nations": false,
+    "teamCount": 8,
+    "yearly": true,
+    "knockout": true,
+    "women": false,
+    "individual": false
+   }
+  },
+  {
+   "id": "asian-games",
+   "name": "Asian Games",
+   "pop": 24,
+   "tags": {
+    "sport": "many",
+    "from": "asia",
+    "founded": 1951,
+    "nations": true,
+    "teamCount": 45,
+    "yearly": false,
+    "knockout": true,
+    "women": false,
+    "individual": false
+   }
+  },
+  {
+   "id": "america-s-cup",
+   "name": "America's Cup",
+   "aliases": [
+    "americas cup"
+   ],
+   "pop": 24,
+   "tags": {
+    "sport": "other",
+    "from": "worldwide",
+    "founded": 1851,
+    "nations": false,
+    "teamCount": 6,
+    "yearly": false,
+    "knockout": true,
+    "women": false,
+    "individual": false
+   }
+  },
+  {
+   "id": "league-of-legends-worlds",
+   "name": "League of Legends Worlds",
+   "aliases": [
+    "lol worlds",
+    "worlds"
+   ],
+   "pop": 24,
+   "tags": {
+    "sport": "other",
+    "from": "worldwide",
+    "founded": 2011,
+    "nations": false,
+    "teamCount": 16,
+    "yearly": true,
+    "knockout": true,
+    "women": false,
+    "individual": false
+   }
+  },
+  {
+   "id": "nations-league",
+   "name": "Nations League",
+   "aliases": [
+    "uefa nations league"
+   ],
+   "pop": 22,
+   "tags": {
+    "sport": "football",
+    "from": "europe",
+    "founded": 2018,
+    "nations": true,
+    "teamCount": 54,
+    "yearly": false,
+    "knockout": true,
+    "women": false,
+    "individual": false
+   }
+  },
+  {
+   "id": "super-league",
+   "name": "Super League",
+   "aliases": [
+    "rugby super league"
+   ],
+   "pop": 20,
+   "tags": {
+    "sport": "rugby",
+    "from": "uk",
+    "founded": 1996,
+    "nations": false,
+    "teamCount": 12,
+    "yearly": true,
+    "knockout": true,
+    "women": false,
+    "individual": false
+   }
+  },
+  {
+   "id": "cfl",
+   "name": "CFL",
+   "aliases": [
+    "canadian football league"
+   ],
+   "pop": 18,
+   "tags": {
+    "sport": "other",
+    "from": "americas",
+    "founded": 1958,
+    "nations": false,
+    "teamCount": 9,
+    "yearly": true,
+    "knockout": true,
+    "women": false,
+    "individual": false
+   }
+  },
+  {
+   "id": "gold-cup",
+   "name": "Gold Cup",
+   "aliases": [
+    "concacaf gold cup"
+   ],
+   "pop": 18,
+   "tags": {
+    "sport": "football",
+    "from": "americas",
+    "founded": 1991,
+    "nations": true,
+    "teamCount": 16,
+    "yearly": false,
+    "knockout": true,
+    "women": false,
+    "individual": false
+   }
+  },
+  {
+   "id": "asian-cup",
+   "name": "Asian Cup",
+   "aliases": [
+    "afc asian cup"
+   ],
+   "pop": 18,
+   "tags": {
+    "sport": "football",
+    "from": "asia",
+    "founded": 1956,
+    "nations": true,
+    "teamCount": 24,
+    "yearly": false,
+    "knockout": true,
+    "women": false,
+    "individual": false
+   }
+  },
+  {
+   "id": "j1-league",
+   "name": "J1 League",
+   "aliases": [
+    "j-league",
+    "j league"
+   ],
+   "pop": 16,
+   "tags": {
+    "sport": "football",
+    "from": "asia",
+    "founded": 1993,
+    "nations": false,
+    "teamCount": 20,
+    "yearly": true,
+    "knockout": false,
+    "women": false,
+    "individual": false
+   }
+  },
+  {
+   "id": "a-league",
+   "name": "A-League",
+   "pop": 16,
+   "tags": {
+    "sport": "football",
+    "from": "other",
+    "founded": 2005,
+    "nations": false,
+    "teamCount": 13,
+    "yearly": true,
+    "knockout": true,
+    "women": false,
+    "individual": false
+   }
+  },
+  {
+   "id": "all-ireland",
+   "name": "All-Ireland",
+   "aliases": [
+    "all-ireland championship"
+   ],
+   "pop": 16,
+   "tags": {
+    "sport": "other",
+    "from": "europe",
+    "founded": 1887,
+    "nations": false,
+    "teamCount": 33,
+    "yearly": true,
+    "knockout": true,
+    "women": false,
+    "individual": false
+   }
+  },
+  {
+   "id": "pan-american-games",
+   "name": "Pan American Games",
+   "aliases": [
+    "pan am games"
+   ],
+   "pop": 16,
+   "tags": {
+    "sport": "many",
+    "from": "americas",
+    "founded": 1951,
+    "nations": true,
+    "teamCount": 41,
+    "yearly": false,
+    "knockout": true,
+    "women": false,
+    "individual": false
+   }
+  },
+  {
+   "id": "dfb-pokal",
+   "name": "DFB-Pokal",
+   "aliases": [
+    "german cup"
+   ],
+   "pop": 14,
+   "tags": {
+    "sport": "football",
+    "from": "europe",
+    "founded": 1935,
+    "nations": false,
+    "teamCount": 64,
+    "yearly": true,
+    "knockout": true,
+    "women": false,
+    "individual": false
+   }
+  },
+  {
+   "id": "coppa-italia",
+   "name": "Coppa Italia",
+   "aliases": [
+    "italian cup"
+   ],
+   "pop": 14,
+   "tags": {
+    "sport": "football",
+    "from": "europe",
+    "founded": 1922,
+    "nations": false,
+    "teamCount": 44,
+    "yearly": true,
+    "knockout": true,
+    "women": false,
+    "individual": false
+   }
+  }
+ ]
+}

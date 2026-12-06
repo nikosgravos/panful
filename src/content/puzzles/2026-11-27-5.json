@@ -1,0 +1,50 @@
+{
+  "id": "rabbitbearfox-toons",
+  "area": "screen",
+  "prompt": "Name a rabbit, bear or fox",
+  "poolId": "rabbitbearfox",
+  "difficulty": "hard",
+  "vein": "Talking, clothed rabbits from screen and games",
+  "filters": [
+    {
+      "rule": "Not from a book",
+      "test": {
+        "tag": "medium",
+        "op": "!=",
+        "value": "book"
+      }
+    },
+    {
+      "rule": "First seen before 1995",
+      "test": {
+        "tag": "debut",
+        "op": "<",
+        "value": 1995
+      }
+    },
+    {
+      "rule": "A rabbit or hare",
+      "test": {
+        "tag": "animal",
+        "op": "==",
+        "value": "rabbit"
+      }
+    },
+    {
+      "rule": "Wears clothes",
+      "test": {
+        "tag": "clothes",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "Talks",
+      "test": {
+        "tag": "talks",
+        "op": "==",
+        "value": true
+      }
+    }
+  ]
+}

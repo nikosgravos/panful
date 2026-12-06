@@ -1,0 +1,1332 @@
+{
+ "id": "coffeetea",
+ "title": "Coffees and teas",
+ "rules": "A kind of coffee drink, tea or herbal tea, by its everyday name. Brands, hot chocolate and soft drinks don't count. drink = coffee, tea (from the tea plant: green, black, oolong, white, matcha), herbal (anything else steeped: chamomile, rooibos, mint, yerba mate). milk = served with milk as usually made. iced = served cold. sweet = sweetened as usually made. espresso = made with espresso. flavoured = has an added flavour beyond the coffee or tea, milk and sugar (chocolate, caramel, spice, bergamot, flowers, fruit, whiskey). foam = known for a thick layer of foam or cream on top. caffeine = has caffeine (decaf and most herbal teas don't). origin = where the drink began: europe, asia (the Middle East counts), americas, africa, oceania, worldwide (everyday drinks made everywhere: black coffee, iced coffee, mocha). italianName = its name is Italian (espresso, latte, macchiato).",
+ "source": "Hand-made list: scripts/pools/lists/coffeetea.txt (npm run pool:list coffeetea)",
+ "built": "2026-12-06",
+ "answers": [
+  {
+   "id": "espresso",
+   "name": "Espresso",
+   "aliases": [
+    "expresso",
+    "shot of espresso"
+   ],
+   "pop": 96,
+   "tags": {
+    "drink": "coffee",
+    "milk": false,
+    "iced": false,
+    "sweet": false,
+    "espresso": true,
+    "flavoured": false,
+    "foam": false,
+    "caffeine": true,
+    "origin": "europe",
+    "italianName": true
+   }
+  },
+  {
+   "id": "cappuccino",
+   "name": "Cappuccino",
+   "aliases": [
+    "capuccino"
+   ],
+   "pop": 95,
+   "tags": {
+    "drink": "coffee",
+    "milk": true,
+    "iced": false,
+    "sweet": false,
+    "espresso": true,
+    "flavoured": false,
+    "foam": true,
+    "caffeine": true,
+    "origin": "europe",
+    "italianName": true
+   }
+  },
+  {
+   "id": "latte",
+   "name": "Latte",
+   "aliases": [
+    "caffe latte",
+    "café latte",
+    "cafe latte"
+   ],
+   "pop": 94,
+   "tags": {
+    "drink": "coffee",
+    "milk": true,
+    "iced": false,
+    "sweet": false,
+    "espresso": true,
+    "flavoured": false,
+    "foam": false,
+    "caffeine": true,
+    "origin": "europe",
+    "italianName": true
+   }
+  },
+  {
+   "id": "green-tea",
+   "name": "Green tea",
+   "pop": 90,
+   "tags": {
+    "drink": "tea",
+    "milk": false,
+    "iced": false,
+    "sweet": false,
+    "espresso": false,
+    "flavoured": false,
+    "foam": false,
+    "caffeine": true,
+    "origin": "asia",
+    "italianName": false
+   }
+  },
+  {
+   "id": "americano",
+   "name": "Americano",
+   "aliases": [
+    "caffè americano",
+    "long black"
+   ],
+   "pop": 88,
+   "tags": {
+    "drink": "coffee",
+    "milk": false,
+    "iced": false,
+    "sweet": false,
+    "espresso": true,
+    "flavoured": false,
+    "foam": false,
+    "caffeine": true,
+    "origin": "europe",
+    "italianName": true
+   }
+  },
+  {
+   "id": "black-tea",
+   "name": "Black tea",
+   "pop": 84,
+   "tags": {
+    "drink": "tea",
+    "milk": false,
+    "iced": false,
+    "sweet": false,
+    "espresso": false,
+    "flavoured": false,
+    "foam": false,
+    "caffeine": true,
+    "origin": "asia",
+    "italianName": false
+   }
+  },
+  {
+   "id": "mocha",
+   "name": "Mocha",
+   "aliases": [
+    "cafe mocha",
+    "mochaccino"
+   ],
+   "pop": 84,
+   "tags": {
+    "drink": "coffee",
+    "milk": true,
+    "iced": false,
+    "sweet": true,
+    "espresso": true,
+    "flavoured": true,
+    "foam": true,
+    "caffeine": true,
+    "origin": "worldwide",
+    "italianName": false
+   }
+  },
+  {
+   "id": "earl-grey",
+   "name": "Earl Grey",
+   "aliases": [
+    "earl gray"
+   ],
+   "pop": 82,
+   "tags": {
+    "drink": "tea",
+    "milk": false,
+    "iced": false,
+    "sweet": false,
+    "espresso": false,
+    "flavoured": true,
+    "foam": false,
+    "caffeine": true,
+    "origin": "europe",
+    "italianName": false
+   }
+  },
+  {
+   "id": "flat-white",
+   "name": "Flat white",
+   "pop": 80,
+   "tags": {
+    "drink": "coffee",
+    "milk": true,
+    "iced": false,
+    "sweet": false,
+    "espresso": true,
+    "flavoured": false,
+    "foam": false,
+    "caffeine": true,
+    "origin": "oceania",
+    "italianName": false
+   }
+  },
+  {
+   "id": "macchiato",
+   "name": "Macchiato",
+   "aliases": [
+    "espresso macchiato"
+   ],
+   "pop": 80,
+   "tags": {
+    "drink": "coffee",
+    "milk": true,
+    "iced": false,
+    "sweet": false,
+    "espresso": true,
+    "flavoured": false,
+    "foam": true,
+    "caffeine": true,
+    "origin": "europe",
+    "italianName": true
+   }
+  },
+  {
+   "id": "chamomile",
+   "name": "Chamomile",
+   "aliases": [
+    "camomile",
+    "chamomile tea"
+   ],
+   "pop": 80,
+   "tags": {
+    "drink": "herbal",
+    "milk": false,
+    "iced": false,
+    "sweet": false,
+    "espresso": false,
+    "flavoured": false,
+    "foam": false,
+    "caffeine": false,
+    "origin": "europe",
+    "italianName": false
+   }
+  },
+  {
+   "id": "matcha",
+   "name": "Matcha",
+   "aliases": [
+    "matcha latte"
+   ],
+   "pop": 80,
+   "tags": {
+    "drink": "tea",
+    "milk": false,
+    "iced": false,
+    "sweet": false,
+    "espresso": false,
+    "flavoured": false,
+    "foam": true,
+    "caffeine": true,
+    "origin": "asia",
+    "italianName": false
+   }
+  },
+  {
+   "id": "iced-coffee",
+   "name": "Iced coffee",
+   "pop": 78,
+   "tags": {
+    "drink": "coffee",
+    "milk": true,
+    "iced": true,
+    "sweet": true,
+    "espresso": false,
+    "flavoured": false,
+    "foam": false,
+    "caffeine": true,
+    "origin": "worldwide",
+    "italianName": false
+   }
+  },
+  {
+   "id": "chai",
+   "name": "Chai",
+   "aliases": [
+    "masala chai",
+    "chai tea",
+    "spiced tea"
+   ],
+   "pop": 78,
+   "tags": {
+    "drink": "tea",
+    "milk": true,
+    "iced": false,
+    "sweet": true,
+    "espresso": false,
+    "flavoured": true,
+    "foam": false,
+    "caffeine": true,
+    "origin": "asia",
+    "italianName": false
+   }
+  },
+  {
+   "id": "bubble-tea",
+   "name": "Bubble tea",
+   "aliases": [
+    "boba",
+    "boba tea",
+    "pearl milk tea"
+   ],
+   "pop": 74,
+   "tags": {
+    "drink": "tea",
+    "milk": true,
+    "iced": true,
+    "sweet": true,
+    "espresso": false,
+    "flavoured": false,
+    "foam": false,
+    "caffeine": true,
+    "origin": "asia",
+    "italianName": false
+   }
+  },
+  {
+   "id": "iced-tea",
+   "name": "Iced tea",
+   "pop": 74,
+   "tags": {
+    "drink": "tea",
+    "milk": false,
+    "iced": true,
+    "sweet": true,
+    "espresso": false,
+    "flavoured": true,
+    "foam": false,
+    "caffeine": true,
+    "origin": "americas",
+    "italianName": false
+   }
+  },
+  {
+   "id": "peppermint-tea",
+   "name": "Peppermint tea",
+   "aliases": [
+    "mint tea",
+    "peppermint"
+   ],
+   "pop": 72,
+   "tags": {
+    "drink": "herbal",
+    "milk": false,
+    "iced": false,
+    "sweet": false,
+    "espresso": false,
+    "flavoured": false,
+    "foam": false,
+    "caffeine": false,
+    "origin": "europe",
+    "italianName": false
+   }
+  },
+  {
+   "id": "english-breakfast",
+   "name": "English breakfast",
+   "aliases": [
+    "english breakfast tea",
+    "breakfast tea"
+   ],
+   "pop": 72,
+   "tags": {
+    "drink": "tea",
+    "milk": true,
+    "iced": false,
+    "sweet": false,
+    "espresso": false,
+    "flavoured": false,
+    "foam": false,
+    "caffeine": true,
+    "origin": "europe",
+    "italianName": false
+   }
+  },
+  {
+   "id": "frappuccino",
+   "name": "Frappuccino",
+   "aliases": [
+    "frapuccino",
+    "blended coffee"
+   ],
+   "pop": 70,
+   "tags": {
+    "drink": "coffee",
+    "milk": true,
+    "iced": true,
+    "sweet": true,
+    "espresso": false,
+    "flavoured": true,
+    "foam": true,
+    "caffeine": true,
+    "origin": "americas",
+    "italianName": false
+   }
+  },
+  {
+   "id": "cold-brew",
+   "name": "Cold brew",
+   "aliases": [
+    "cold brew coffee"
+   ],
+   "pop": 64,
+   "tags": {
+    "drink": "coffee",
+    "milk": false,
+    "iced": true,
+    "sweet": false,
+    "espresso": false,
+    "flavoured": false,
+    "foam": false,
+    "caffeine": true,
+    "origin": "worldwide",
+    "italianName": false
+   }
+  },
+  {
+   "id": "black-coffee",
+   "name": "Black coffee",
+   "aliases": [
+    "filter coffee",
+    "drip coffee",
+    "brewed coffee",
+    "coffee"
+   ],
+   "pop": 64,
+   "tags": {
+    "drink": "coffee",
+    "milk": false,
+    "iced": false,
+    "sweet": false,
+    "espresso": false,
+    "flavoured": false,
+    "foam": false,
+    "caffeine": true,
+    "origin": "worldwide",
+    "italianName": false
+   }
+  },
+  {
+   "id": "turkish-coffee",
+   "name": "Turkish coffee",
+   "pop": 62,
+   "tags": {
+    "drink": "coffee",
+    "milk": false,
+    "iced": false,
+    "sweet": false,
+    "espresso": false,
+    "flavoured": false,
+    "foam": true,
+    "caffeine": true,
+    "origin": "asia",
+    "italianName": false
+   }
+  },
+  {
+   "id": "oolong",
+   "name": "Oolong",
+   "aliases": [
+    "oolong tea"
+   ],
+   "pop": 58,
+   "tags": {
+    "drink": "tea",
+    "milk": false,
+    "iced": false,
+    "sweet": false,
+    "espresso": false,
+    "flavoured": false,
+    "foam": false,
+    "caffeine": true,
+    "origin": "asia",
+    "italianName": false
+   }
+  },
+  {
+   "id": "irish-coffee",
+   "name": "Irish coffee",
+   "pop": 58,
+   "tags": {
+    "drink": "coffee",
+    "milk": false,
+    "iced": false,
+    "sweet": true,
+    "espresso": false,
+    "flavoured": true,
+    "foam": true,
+    "caffeine": true,
+    "origin": "europe",
+    "italianName": false
+   }
+  },
+  {
+   "id": "cortado",
+   "name": "Cortado",
+   "pop": 54,
+   "tags": {
+    "drink": "coffee",
+    "milk": true,
+    "iced": false,
+    "sweet": false,
+    "espresso": true,
+    "flavoured": false,
+    "foam": false,
+    "caffeine": true,
+    "origin": "europe",
+    "italianName": false
+   }
+  },
+  {
+   "id": "caramel-macchiato",
+   "name": "Caramel macchiato",
+   "pop": 54,
+   "tags": {
+    "drink": "coffee",
+    "milk": true,
+    "iced": false,
+    "sweet": true,
+    "espresso": true,
+    "flavoured": true,
+    "foam": true,
+    "caffeine": true,
+    "origin": "americas",
+    "italianName": false
+   }
+  },
+  {
+   "id": "rooibos",
+   "name": "Rooibos",
+   "aliases": [
+    "red bush tea",
+    "redbush"
+   ],
+   "pop": 52,
+   "tags": {
+    "drink": "herbal",
+    "milk": false,
+    "iced": false,
+    "sweet": false,
+    "espresso": false,
+    "flavoured": false,
+    "foam": false,
+    "caffeine": false,
+    "origin": "africa",
+    "italianName": false
+   }
+  },
+  {
+   "id": "jasmine-tea",
+   "name": "Jasmine tea",
+   "aliases": [
+    "jasmine"
+   ],
+   "pop": 52,
+   "tags": {
+    "drink": "tea",
+    "milk": false,
+    "iced": false,
+    "sweet": false,
+    "espresso": false,
+    "flavoured": true,
+    "foam": false,
+    "caffeine": true,
+    "origin": "asia",
+    "italianName": false
+   }
+  },
+  {
+   "id": "pumpkin-spice-latte",
+   "name": "Pumpkin spice latte",
+   "aliases": [
+    "psl",
+    "pumpkin spice"
+   ],
+   "pop": 52,
+   "tags": {
+    "drink": "coffee",
+    "milk": true,
+    "iced": false,
+    "sweet": true,
+    "espresso": true,
+    "flavoured": true,
+    "foam": false,
+    "caffeine": true,
+    "origin": "americas",
+    "italianName": false
+   }
+  },
+  {
+   "id": "chai-latte",
+   "name": "Chai latte",
+   "aliases": [
+    "dirty chai"
+   ],
+   "pop": 52,
+   "tags": {
+    "drink": "tea",
+    "milk": true,
+    "iced": false,
+    "sweet": true,
+    "espresso": false,
+    "flavoured": true,
+    "foam": true,
+    "caffeine": true,
+    "origin": "americas",
+    "italianName": false
+   }
+  },
+  {
+   "id": "instant-coffee",
+   "name": "Instant coffee",
+   "aliases": [
+    "nescafe",
+    "instant"
+   ],
+   "pop": 50,
+   "tags": {
+    "drink": "coffee",
+    "milk": false,
+    "iced": false,
+    "sweet": false,
+    "espresso": false,
+    "flavoured": false,
+    "foam": false,
+    "caffeine": true,
+    "origin": "worldwide",
+    "italianName": false
+   }
+  },
+  {
+   "id": "decaf",
+   "name": "Decaf",
+   "aliases": [
+    "decaf coffee",
+    "decaffeinated coffee"
+   ],
+   "pop": 48,
+   "tags": {
+    "drink": "coffee",
+    "milk": false,
+    "iced": false,
+    "sweet": false,
+    "espresso": false,
+    "flavoured": false,
+    "foam": false,
+    "caffeine": false,
+    "origin": "worldwide",
+    "italianName": false
+   }
+  },
+  {
+   "id": "affogato",
+   "name": "Affogato",
+   "pop": 48,
+   "tags": {
+    "drink": "coffee",
+    "milk": false,
+    "iced": false,
+    "sweet": true,
+    "espresso": true,
+    "flavoured": false,
+    "foam": false,
+    "caffeine": true,
+    "origin": "europe",
+    "italianName": true
+   }
+  },
+  {
+   "id": "white-tea",
+   "name": "White tea",
+   "pop": 46,
+   "tags": {
+    "drink": "tea",
+    "milk": false,
+    "iced": false,
+    "sweet": false,
+    "espresso": false,
+    "flavoured": false,
+    "foam": false,
+    "caffeine": true,
+    "origin": "asia",
+    "italianName": false
+   }
+  },
+  {
+   "id": "cafe-au-lait",
+   "name": "Café au lait",
+   "aliases": [
+    "cafe au lait",
+    "white coffee"
+   ],
+   "pop": 44,
+   "tags": {
+    "drink": "coffee",
+    "milk": true,
+    "iced": false,
+    "sweet": false,
+    "espresso": false,
+    "flavoured": false,
+    "foam": false,
+    "caffeine": true,
+    "origin": "europe",
+    "italianName": false
+   }
+  },
+  {
+   "id": "ristretto",
+   "name": "Ristretto",
+   "pop": 40,
+   "tags": {
+    "drink": "coffee",
+    "milk": false,
+    "iced": false,
+    "sweet": false,
+    "espresso": true,
+    "flavoured": false,
+    "foam": false,
+    "caffeine": true,
+    "origin": "europe",
+    "italianName": true
+   }
+  },
+  {
+   "id": "darjeeling",
+   "name": "Darjeeling",
+   "aliases": [
+    "darjeeling tea"
+   ],
+   "pop": 40,
+   "tags": {
+    "drink": "tea",
+    "milk": false,
+    "iced": false,
+    "sweet": false,
+    "espresso": false,
+    "flavoured": false,
+    "foam": false,
+    "caffeine": true,
+    "origin": "asia",
+    "italianName": false
+   }
+  },
+  {
+   "id": "yerba-mate",
+   "name": "Yerba mate",
+   "aliases": [
+    "mate",
+    "maté"
+   ],
+   "pop": 40,
+   "tags": {
+    "drink": "herbal",
+    "milk": false,
+    "iced": false,
+    "sweet": false,
+    "espresso": false,
+    "flavoured": false,
+    "foam": false,
+    "caffeine": true,
+    "origin": "americas",
+    "italianName": false
+   }
+  },
+  {
+   "id": "vietnamese-coffee",
+   "name": "Vietnamese coffee",
+   "aliases": [
+    "ca phe sua da",
+    "vietnamese iced coffee"
+   ],
+   "pop": 36,
+   "tags": {
+    "drink": "coffee",
+    "milk": true,
+    "iced": true,
+    "sweet": true,
+    "espresso": false,
+    "flavoured": false,
+    "foam": false,
+    "caffeine": true,
+    "origin": "asia",
+    "italianName": false
+   }
+  },
+  {
+   "id": "lungo",
+   "name": "Lungo",
+   "pop": 34,
+   "tags": {
+    "drink": "coffee",
+    "milk": false,
+    "iced": false,
+    "sweet": false,
+    "espresso": true,
+    "flavoured": false,
+    "foam": false,
+    "caffeine": true,
+    "origin": "europe",
+    "italianName": true
+   }
+  },
+  {
+   "id": "doppio",
+   "name": "Doppio",
+   "aliases": [
+    "double espresso"
+   ],
+   "pop": 34,
+   "tags": {
+    "drink": "coffee",
+    "milk": false,
+    "iced": false,
+    "sweet": false,
+    "espresso": true,
+    "flavoured": false,
+    "foam": false,
+    "caffeine": true,
+    "origin": "europe",
+    "italianName": true
+   }
+  },
+  {
+   "id": "dalgona-coffee",
+   "name": "Dalgona coffee",
+   "aliases": [
+    "dalgona",
+    "whipped coffee"
+   ],
+   "pop": 34,
+   "tags": {
+    "drink": "coffee",
+    "milk": true,
+    "iced": true,
+    "sweet": true,
+    "espresso": false,
+    "flavoured": false,
+    "foam": true,
+    "caffeine": true,
+    "origin": "asia",
+    "italianName": false
+   }
+  },
+  {
+   "id": "assam",
+   "name": "Assam",
+   "aliases": [
+    "assam tea"
+   ],
+   "pop": 34,
+   "tags": {
+    "drink": "tea",
+    "milk": true,
+    "iced": false,
+    "sweet": false,
+    "espresso": false,
+    "flavoured": false,
+    "foam": false,
+    "caffeine": true,
+    "origin": "asia",
+    "italianName": false
+   }
+  },
+  {
+   "id": "sweet-tea",
+   "name": "Sweet tea",
+   "aliases": [
+    "southern sweet tea"
+   ],
+   "pop": 34,
+   "tags": {
+    "drink": "tea",
+    "milk": false,
+    "iced": true,
+    "sweet": true,
+    "espresso": false,
+    "flavoured": false,
+    "foam": false,
+    "caffeine": true,
+    "origin": "americas",
+    "italianName": false
+   }
+  },
+  {
+   "id": "ginger-tea",
+   "name": "Ginger tea",
+   "pop": 32,
+   "tags": {
+    "drink": "herbal",
+    "milk": false,
+    "iced": false,
+    "sweet": false,
+    "espresso": false,
+    "flavoured": false,
+    "foam": false,
+    "caffeine": false,
+    "origin": "asia",
+    "italianName": false
+   }
+  },
+  {
+   "id": "lemon-tea",
+   "name": "Lemon tea",
+   "aliases": [
+    "tea with lemon"
+   ],
+   "pop": 32,
+   "tags": {
+    "drink": "tea",
+    "milk": false,
+    "iced": false,
+    "sweet": false,
+    "espresso": false,
+    "flavoured": true,
+    "foam": false,
+    "caffeine": true,
+    "origin": "worldwide",
+    "italianName": false
+   }
+  },
+  {
+   "id": "thai-iced-tea",
+   "name": "Thai iced tea",
+   "aliases": [
+    "thai tea",
+    "cha yen"
+   ],
+   "pop": 32,
+   "tags": {
+    "drink": "tea",
+    "milk": true,
+    "iced": true,
+    "sweet": true,
+    "espresso": false,
+    "flavoured": true,
+    "foam": false,
+    "caffeine": true,
+    "origin": "asia",
+    "italianName": false
+   }
+  },
+  {
+   "id": "kombucha",
+   "name": "Kombucha",
+   "pop": 32,
+   "tags": {
+    "drink": "tea",
+    "milk": false,
+    "iced": true,
+    "sweet": true,
+    "espresso": false,
+    "flavoured": false,
+    "foam": false,
+    "caffeine": true,
+    "origin": "asia",
+    "italianName": false
+   }
+  },
+  {
+   "id": "fruit-tea",
+   "name": "Fruit tea",
+   "aliases": [
+    "fruit infusion"
+   ],
+   "pop": 32,
+   "tags": {
+    "drink": "herbal",
+    "milk": false,
+    "iced": false,
+    "sweet": false,
+    "espresso": false,
+    "flavoured": true,
+    "foam": false,
+    "caffeine": false,
+    "origin": "europe",
+    "italianName": false
+   }
+  },
+  {
+   "id": "hibiscus-tea",
+   "name": "Hibiscus tea",
+   "aliases": [
+    "hibiscus",
+    "karkade"
+   ],
+   "pop": 30,
+   "tags": {
+    "drink": "herbal",
+    "milk": false,
+    "iced": false,
+    "sweet": false,
+    "espresso": false,
+    "flavoured": false,
+    "foam": false,
+    "caffeine": false,
+    "origin": "africa",
+    "italianName": false
+   }
+  },
+  {
+   "id": "moroccan-mint-tea",
+   "name": "Moroccan mint tea",
+   "aliases": [
+    "maghrebi mint tea",
+    "atay"
+   ],
+   "pop": 30,
+   "tags": {
+    "drink": "tea",
+    "milk": false,
+    "iced": false,
+    "sweet": true,
+    "espresso": false,
+    "flavoured": true,
+    "foam": true,
+    "caffeine": true,
+    "origin": "africa",
+    "italianName": false
+   }
+  },
+  {
+   "id": "greek-frappe",
+   "name": "Greek frappé",
+   "aliases": [
+    "greek frappe"
+   ],
+   "pop": 26,
+   "tags": {
+    "drink": "coffee",
+    "milk": true,
+    "iced": true,
+    "sweet": true,
+    "espresso": false,
+    "flavoured": false,
+    "foam": true,
+    "caffeine": true,
+    "origin": "europe",
+    "italianName": false
+   }
+  },
+  {
+   "id": "lapsang-souchong",
+   "name": "Lapsang souchong",
+   "aliases": [
+    "lapsang"
+   ],
+   "pop": 26,
+   "tags": {
+    "drink": "tea",
+    "milk": false,
+    "iced": false,
+    "sweet": false,
+    "espresso": false,
+    "flavoured": false,
+    "foam": false,
+    "caffeine": true,
+    "origin": "asia",
+    "italianName": false
+   }
+  },
+  {
+   "id": "sencha",
+   "name": "Sencha",
+   "pop": 26,
+   "tags": {
+    "drink": "tea",
+    "milk": false,
+    "iced": false,
+    "sweet": false,
+    "espresso": false,
+    "flavoured": false,
+    "foam": false,
+    "caffeine": true,
+    "origin": "asia",
+    "italianName": false
+   }
+  },
+  {
+   "id": "builder-s-tea",
+   "name": "Builder's tea",
+   "aliases": [
+    "builders tea",
+    "cuppa",
+    "tea with milk",
+    "milk tea"
+   ],
+   "pop": 26,
+   "tags": {
+    "drink": "tea",
+    "milk": true,
+    "iced": false,
+    "sweet": true,
+    "espresso": false,
+    "flavoured": false,
+    "foam": false,
+    "caffeine": true,
+    "origin": "europe",
+    "italianName": false
+   }
+  },
+  {
+   "id": "piccolo",
+   "name": "Piccolo",
+   "aliases": [
+    "piccolo latte"
+   ],
+   "pop": 24,
+   "tags": {
+    "drink": "coffee",
+    "milk": true,
+    "iced": false,
+    "sweet": false,
+    "espresso": true,
+    "flavoured": false,
+    "foam": false,
+    "caffeine": true,
+    "origin": "oceania",
+    "italianName": true
+   }
+  },
+  {
+   "id": "hong-kong-milk-tea",
+   "name": "Hong Kong milk tea",
+   "aliases": [
+    "hk milk tea",
+    "silk stocking tea"
+   ],
+   "pop": 24,
+   "tags": {
+    "drink": "tea",
+    "milk": true,
+    "iced": false,
+    "sweet": true,
+    "espresso": false,
+    "flavoured": false,
+    "foam": false,
+    "caffeine": true,
+    "origin": "asia",
+    "italianName": false
+   }
+  },
+  {
+   "id": "pu-erh",
+   "name": "Pu-erh",
+   "aliases": [
+    "puer",
+    "pu'er"
+   ],
+   "pop": 22,
+   "tags": {
+    "drink": "tea",
+    "milk": false,
+    "iced": false,
+    "sweet": false,
+    "espresso": false,
+    "flavoured": false,
+    "foam": false,
+    "caffeine": true,
+    "origin": "asia",
+    "italianName": false
+   }
+  },
+  {
+   "id": "ceylon",
+   "name": "Ceylon",
+   "aliases": [
+    "ceylon tea"
+   ],
+   "pop": 22,
+   "tags": {
+    "drink": "tea",
+    "milk": false,
+    "iced": false,
+    "sweet": false,
+    "espresso": false,
+    "flavoured": false,
+    "foam": false,
+    "caffeine": true,
+    "origin": "asia",
+    "italianName": false
+   }
+  },
+  {
+   "id": "red-eye",
+   "name": "Red eye",
+   "aliases": [
+    "shot in the dark"
+   ],
+   "pop": 20,
+   "tags": {
+    "drink": "coffee",
+    "milk": false,
+    "iced": false,
+    "sweet": false,
+    "espresso": true,
+    "flavoured": false,
+    "foam": false,
+    "caffeine": true,
+    "origin": "americas",
+    "italianName": false
+   }
+  },
+  {
+   "id": "london-fog",
+   "name": "London Fog",
+   "aliases": [
+    "earl grey latte"
+   ],
+   "pop": 20,
+   "tags": {
+    "drink": "tea",
+    "milk": true,
+    "iced": false,
+    "sweet": true,
+    "espresso": false,
+    "flavoured": true,
+    "foam": true,
+    "caffeine": true,
+    "origin": "americas",
+    "italianName": false
+   }
+  },
+  {
+   "id": "genmaicha",
+   "name": "Genmaicha",
+   "aliases": [
+    "brown rice tea"
+   ],
+   "pop": 18,
+   "tags": {
+    "drink": "tea",
+    "milk": false,
+    "iced": false,
+    "sweet": false,
+    "espresso": false,
+    "flavoured": true,
+    "foam": false,
+    "caffeine": true,
+    "origin": "asia",
+    "italianName": false
+   }
+  },
+  {
+   "id": "lady-grey",
+   "name": "Lady Grey",
+   "pop": 18,
+   "tags": {
+    "drink": "tea",
+    "milk": false,
+    "iced": false,
+    "sweet": false,
+    "espresso": false,
+    "flavoured": true,
+    "foam": false,
+    "caffeine": true,
+    "origin": "europe",
+    "italianName": false
+   }
+  },
+  {
+   "id": "teh-tarik",
+   "name": "Teh tarik",
+   "aliases": [
+    "pulled tea"
+   ],
+   "pop": 18,
+   "tags": {
+    "drink": "tea",
+    "milk": true,
+    "iced": false,
+    "sweet": true,
+    "espresso": false,
+    "flavoured": false,
+    "foam": true,
+    "caffeine": true,
+    "origin": "asia",
+    "italianName": false
+   }
+  },
+  {
+   "id": "vienna-coffee",
+   "name": "Vienna coffee",
+   "aliases": [
+    "einspänner",
+    "wiener melange",
+    "melange"
+   ],
+   "pop": 18,
+   "tags": {
+    "drink": "coffee",
+    "milk": true,
+    "iced": false,
+    "sweet": false,
+    "espresso": true,
+    "flavoured": false,
+    "foam": true,
+    "caffeine": true,
+    "origin": "europe",
+    "italianName": false
+   }
+  },
+  {
+   "id": "bulletproof-coffee",
+   "name": "Bulletproof coffee",
+   "aliases": [
+    "butter coffee"
+   ],
+   "pop": 16,
+   "tags": {
+    "drink": "coffee",
+    "milk": false,
+    "iced": false,
+    "sweet": false,
+    "espresso": false,
+    "flavoured": true,
+    "foam": true,
+    "caffeine": true,
+    "origin": "americas",
+    "italianName": false
+   }
+  },
+  {
+   "id": "gunpowder-tea",
+   "name": "Gunpowder tea",
+   "aliases": [
+    "gunpowder"
+   ],
+   "pop": 14,
+   "tags": {
+    "drink": "tea",
+    "milk": false,
+    "iced": false,
+    "sweet": false,
+    "espresso": false,
+    "flavoured": false,
+    "foam": false,
+    "caffeine": true,
+    "origin": "asia",
+    "italianName": false
+   }
+  }
+ ]
+}

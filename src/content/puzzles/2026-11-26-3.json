@@ -1,0 +1,50 @@
+{
+  "id": "dance-solostage",
+  "area": "music",
+  "prompt": "Name a dance",
+  "poolId": "dance",
+  "difficulty": "medium",
+  "vein": "Solo stage dances from abroad",
+  "filters": [
+    {
+      "rule": "Not danced as a couple",
+      "test": {
+        "tag": "partner",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Not a crowd doing set steps",
+      "test": {
+        "tag": "group",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Performed on a stage",
+      "test": {
+        "tag": "stage",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "No flips, spins or lifts",
+      "test": {
+        "tag": "acrobatic",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Didn't start in the USA",
+      "test": {
+        "tag": "from",
+        "op": "!=",
+        "value": "usa"
+      }
+    }
+  ]
+}

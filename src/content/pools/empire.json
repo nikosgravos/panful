@@ -1,0 +1,1179 @@
+{
+ "id": "empire",
+ "title": "Empires and dynasties",
+ "rules": "An empire, caliphate or ruling dynasty from history, by its everyday name. Single rulers, modern countries and fictional empires don't count. continent = where its heartland was: europe, asia (the Middle East counts), africa, americas. began = roughly when it began (negative for BC). dynasty = called a dynasty, house or family (Ming dynasty, Tudors, House of Habsburg), not an empire or caliphate. overseas = ruled colonies across an ocean. religion = the main faith of its rulers for most of its history: christian, muslim, eastern (Buddhist, Hindu, Confucian, Shinto), other (ancient and local gods). emperor = its ruler was usually called an emperor (pharaohs, kings, sultans, shahs, khans and caliphs don't count).",
+ "source": "Hand-made list: scripts/pools/lists/empire.txt (npm run pool:list empire)",
+ "built": "2026-12-06",
+ "answers": [
+  {
+   "id": "roman-empire",
+   "name": "Roman Empire",
+   "aliases": [
+    "romans",
+    "rome",
+    "ancient rome",
+    "the roman empire"
+   ],
+   "pop": 98,
+   "tags": {
+    "continent": "europe",
+    "began": -27,
+    "dynasty": false,
+    "overseas": false,
+    "religion": "other",
+    "emperor": true
+   }
+  },
+  {
+   "id": "british-empire",
+   "name": "British Empire",
+   "aliases": [
+    "the british empire"
+   ],
+   "pop": 94,
+   "tags": {
+    "continent": "europe",
+    "began": 1600,
+    "dynasty": false,
+    "overseas": true,
+    "religion": "christian",
+    "emperor": false
+   }
+  },
+  {
+   "id": "ottoman-empire",
+   "name": "Ottoman Empire",
+   "aliases": [
+    "ottomans",
+    "turkish empire"
+   ],
+   "pop": 90,
+   "tags": {
+    "continent": "asia",
+    "began": 1299,
+    "dynasty": false,
+    "overseas": false,
+    "religion": "muslim",
+    "emperor": false
+   }
+  },
+  {
+   "id": "mongol-empire",
+   "name": "Mongol Empire",
+   "aliases": [
+    "mongols",
+    "genghis khan's empire"
+   ],
+   "pop": 88,
+   "tags": {
+    "continent": "asia",
+    "began": 1206,
+    "dynasty": false,
+    "overseas": false,
+    "religion": "other",
+    "emperor": false
+   }
+  },
+  {
+   "id": "persian-empire",
+   "name": "Persian Empire",
+   "aliases": [
+    "achaemenid empire",
+    "persia",
+    "achaemenids"
+   ],
+   "pop": 82,
+   "tags": {
+    "continent": "asia",
+    "began": -550,
+    "dynasty": false,
+    "overseas": false,
+    "religion": "other",
+    "emperor": false
+   }
+  },
+  {
+   "id": "byzantine-empire",
+   "name": "Byzantine Empire",
+   "aliases": [
+    "byzantium",
+    "eastern roman empire",
+    "byzantines"
+   ],
+   "pop": 80,
+   "tags": {
+    "continent": "europe",
+    "began": 330,
+    "dynasty": false,
+    "overseas": false,
+    "religion": "christian",
+    "emperor": true
+   }
+  },
+  {
+   "id": "holy-roman-empire",
+   "name": "Holy Roman Empire",
+   "pop": 78,
+   "tags": {
+    "continent": "europe",
+    "began": 800,
+    "dynasty": false,
+    "overseas": false,
+    "religion": "christian",
+    "emperor": true
+   }
+  },
+  {
+   "id": "aztec-empire",
+   "name": "Aztec Empire",
+   "aliases": [
+    "aztecs",
+    "mexica"
+   ],
+   "pop": 78,
+   "tags": {
+    "continent": "americas",
+    "began": 1428,
+    "dynasty": false,
+    "overseas": false,
+    "religion": "other",
+    "emperor": true
+   }
+  },
+  {
+   "id": "inca-empire",
+   "name": "Inca Empire",
+   "aliases": [
+    "incas",
+    "inca",
+    "tawantinsuyu"
+   ],
+   "pop": 76,
+   "tags": {
+    "continent": "americas",
+    "began": 1438,
+    "dynasty": false,
+    "overseas": false,
+    "religion": "other",
+    "emperor": true
+   }
+  },
+  {
+   "id": "ancient-egypt",
+   "name": "Ancient Egypt",
+   "aliases": [
+    "egyptian empire",
+    "pharaohs",
+    "egypt"
+   ],
+   "pop": 76,
+   "tags": {
+    "continent": "africa",
+    "began": -3100,
+    "dynasty": false,
+    "overseas": false,
+    "religion": "other",
+    "emperor": false
+   }
+  },
+  {
+   "id": "ming-dynasty",
+   "name": "Ming dynasty",
+   "aliases": [
+    "ming"
+   ],
+   "pop": 70,
+   "tags": {
+    "continent": "asia",
+    "began": 1368,
+    "dynasty": true,
+    "overseas": false,
+    "religion": "eastern",
+    "emperor": true
+   }
+  },
+  {
+   "id": "qing-dynasty",
+   "name": "Qing dynasty",
+   "aliases": [
+    "qing",
+    "manchu dynasty"
+   ],
+   "pop": 66,
+   "tags": {
+    "continent": "asia",
+    "began": 1644,
+    "dynasty": true,
+    "overseas": false,
+    "religion": "eastern",
+    "emperor": true
+   }
+  },
+  {
+   "id": "mughal-empire",
+   "name": "Mughal Empire",
+   "aliases": [
+    "mughals",
+    "mogul empire",
+    "moghul"
+   ],
+   "pop": 64,
+   "tags": {
+    "continent": "asia",
+    "began": 1526,
+    "dynasty": false,
+    "overseas": false,
+    "religion": "muslim",
+    "emperor": true
+   }
+  },
+  {
+   "id": "spanish-empire",
+   "name": "Spanish Empire",
+   "aliases": [
+    "spanish"
+   ],
+   "pop": 64,
+   "tags": {
+    "continent": "europe",
+    "began": 1492,
+    "dynasty": false,
+    "overseas": true,
+    "religion": "christian",
+    "emperor": false
+   }
+  },
+  {
+   "id": "han-dynasty",
+   "name": "Han dynasty",
+   "aliases": [
+    "han"
+   ],
+   "pop": 62,
+   "tags": {
+    "continent": "asia",
+    "began": -202,
+    "dynasty": true,
+    "overseas": false,
+    "religion": "eastern",
+    "emperor": true
+   }
+  },
+  {
+   "id": "russian-empire",
+   "name": "Russian Empire",
+   "aliases": [
+    "tsarist russia",
+    "imperial russia"
+   ],
+   "pop": 62,
+   "tags": {
+    "continent": "europe",
+    "began": 1721,
+    "dynasty": false,
+    "overseas": false,
+    "religion": "christian",
+    "emperor": true
+   }
+  },
+  {
+   "id": "tang-dynasty",
+   "name": "Tang dynasty",
+   "aliases": [
+    "tang"
+   ],
+   "pop": 56,
+   "tags": {
+    "continent": "asia",
+    "began": 618,
+    "dynasty": true,
+    "overseas": false,
+    "religion": "eastern",
+    "emperor": true
+   }
+  },
+  {
+   "id": "austro-hungarian-empire",
+   "name": "Austro-Hungarian Empire",
+   "aliases": [
+    "austria-hungary",
+    "habsburg empire"
+   ],
+   "pop": 54,
+   "tags": {
+    "continent": "europe",
+    "began": 1867,
+    "dynasty": false,
+    "overseas": false,
+    "religion": "christian",
+    "emperor": true
+   }
+  },
+  {
+   "id": "french-empire",
+   "name": "French Empire",
+   "aliases": [
+    "napoleonic empire",
+    "first french empire",
+    "napoleon's empire"
+   ],
+   "pop": 52,
+   "tags": {
+    "continent": "europe",
+    "began": 1804,
+    "dynasty": false,
+    "overseas": false,
+    "religion": "christian",
+    "emperor": true
+   }
+  },
+  {
+   "id": "portuguese-empire",
+   "name": "Portuguese Empire",
+   "pop": 50,
+   "tags": {
+    "continent": "europe",
+    "began": 1415,
+    "dynasty": false,
+    "overseas": true,
+    "religion": "christian",
+    "emperor": false
+   }
+  },
+  {
+   "id": "macedonian-empire",
+   "name": "Macedonian Empire",
+   "aliases": [
+    "alexander's empire",
+    "macedon",
+    "macedonia"
+   ],
+   "pop": 50,
+   "tags": {
+    "continent": "europe",
+    "began": -336,
+    "dynasty": false,
+    "overseas": false,
+    "religion": "other",
+    "emperor": false
+   }
+  },
+  {
+   "id": "empire-of-japan",
+   "name": "Empire of Japan",
+   "aliases": [
+    "japanese empire",
+    "imperial japan"
+   ],
+   "pop": 48,
+   "tags": {
+    "continent": "asia",
+    "began": 1868,
+    "dynasty": false,
+    "overseas": true,
+    "religion": "eastern",
+    "emperor": true
+   }
+  },
+  {
+   "id": "song-dynasty",
+   "name": "Song dynasty",
+   "aliases": [
+    "song"
+   ],
+   "pop": 46,
+   "tags": {
+    "continent": "asia",
+    "began": 960,
+    "dynasty": true,
+    "overseas": false,
+    "religion": "eastern",
+    "emperor": true
+   }
+  },
+  {
+   "id": "qin-dynasty",
+   "name": "Qin dynasty",
+   "aliases": [
+    "qin",
+    "chin"
+   ],
+   "pop": 46,
+   "tags": {
+    "continent": "asia",
+    "began": -221,
+    "dynasty": true,
+    "overseas": false,
+    "religion": "eastern",
+    "emperor": true
+   }
+  },
+  {
+   "id": "german-empire",
+   "name": "German Empire",
+   "aliases": [
+    "second reich",
+    "kaiserreich"
+   ],
+   "pop": 46,
+   "tags": {
+    "continent": "europe",
+    "began": 1871,
+    "dynasty": false,
+    "overseas": true,
+    "religion": "christian",
+    "emperor": true
+   }
+  },
+  {
+   "id": "babylonian-empire",
+   "name": "Babylonian Empire",
+   "aliases": [
+    "babylon",
+    "babylonians"
+   ],
+   "pop": 46,
+   "tags": {
+    "continent": "asia",
+    "began": -1800,
+    "dynasty": false,
+    "overseas": false,
+    "religion": "other",
+    "emperor": false
+   }
+  },
+  {
+   "id": "tudor-dynasty",
+   "name": "Tudor dynasty",
+   "aliases": [
+    "tudors",
+    "house of tudor"
+   ],
+   "pop": 46,
+   "tags": {
+    "continent": "europe",
+    "began": 1485,
+    "dynasty": true,
+    "overseas": false,
+    "religion": "christian",
+    "emperor": false
+   }
+  },
+  {
+   "id": "romanov-dynasty",
+   "name": "Romanov dynasty",
+   "aliases": [
+    "romanovs",
+    "house of romanov"
+   ],
+   "pop": 42,
+   "tags": {
+    "continent": "europe",
+    "began": 1613,
+    "dynasty": true,
+    "overseas": false,
+    "religion": "christian",
+    "emperor": true
+   }
+  },
+  {
+   "id": "yuan-dynasty",
+   "name": "Yuan dynasty",
+   "aliases": [
+    "yuan"
+   ],
+   "pop": 40,
+   "tags": {
+    "continent": "asia",
+    "began": 1271,
+    "dynasty": true,
+    "overseas": false,
+    "religion": "eastern",
+    "emperor": true
+   }
+  },
+  {
+   "id": "mali-empire",
+   "name": "Mali Empire",
+   "aliases": [
+    "mali"
+   ],
+   "pop": 40,
+   "tags": {
+    "continent": "africa",
+    "began": 1235,
+    "dynasty": false,
+    "overseas": false,
+    "religion": "muslim",
+    "emperor": true
+   }
+  },
+  {
+   "id": "house-of-habsburg",
+   "name": "House of Habsburg",
+   "aliases": [
+    "habsburgs",
+    "hapsburg",
+    "habsburg dynasty"
+   ],
+   "pop": 40,
+   "tags": {
+    "continent": "europe",
+    "began": 1273,
+    "dynasty": true,
+    "overseas": true,
+    "religion": "christian",
+    "emperor": true
+   }
+  },
+  {
+   "id": "assyrian-empire",
+   "name": "Assyrian Empire",
+   "aliases": [
+    "assyria",
+    "assyrians"
+   ],
+   "pop": 36,
+   "tags": {
+    "continent": "asia",
+    "began": -900,
+    "dynasty": false,
+    "overseas": false,
+    "religion": "other",
+    "emperor": false
+   }
+  },
+  {
+   "id": "carthage",
+   "name": "Carthage",
+   "aliases": [
+    "carthaginian empire",
+    "carthaginians"
+   ],
+   "pop": 36,
+   "tags": {
+    "continent": "africa",
+    "began": -814,
+    "dynasty": false,
+    "overseas": false,
+    "religion": "other",
+    "emperor": false
+   }
+  },
+  {
+   "id": "maurya-empire",
+   "name": "Maurya Empire",
+   "aliases": [
+    "mauryan empire",
+    "mauryas"
+   ],
+   "pop": 34,
+   "tags": {
+    "continent": "asia",
+    "began": -322,
+    "dynasty": false,
+    "overseas": false,
+    "religion": "eastern",
+    "emperor": true
+   }
+  },
+  {
+   "id": "carolingian-empire",
+   "name": "Carolingian Empire",
+   "aliases": [
+    "carolingians",
+    "charlemagne's empire",
+    "frankish empire"
+   ],
+   "pop": 34,
+   "tags": {
+    "continent": "europe",
+    "began": 800,
+    "dynasty": false,
+    "overseas": false,
+    "religion": "christian",
+    "emperor": true
+   }
+  },
+  {
+   "id": "abbasid-caliphate",
+   "name": "Abbasid Caliphate",
+   "aliases": [
+    "abbasids"
+   ],
+   "pop": 34,
+   "tags": {
+    "continent": "asia",
+    "began": 750,
+    "dynasty": false,
+    "overseas": false,
+    "religion": "muslim",
+    "emperor": false
+   }
+  },
+  {
+   "id": "house-of-windsor",
+   "name": "House of Windsor",
+   "aliases": [
+    "windsors"
+   ],
+   "pop": 34,
+   "tags": {
+    "continent": "europe",
+    "began": 1917,
+    "dynasty": true,
+    "overseas": true,
+    "religion": "christian",
+    "emperor": false
+   }
+  },
+  {
+   "id": "dutch-empire",
+   "name": "Dutch Empire",
+   "aliases": [
+    "dutch"
+   ],
+   "pop": 34,
+   "tags": {
+    "continent": "europe",
+    "began": 1600,
+    "dynasty": false,
+    "overseas": true,
+    "religion": "christian",
+    "emperor": false
+   }
+  },
+  {
+   "id": "khmer-empire",
+   "name": "Khmer Empire",
+   "aliases": [
+    "angkor",
+    "khmer"
+   ],
+   "pop": 32,
+   "tags": {
+    "continent": "asia",
+    "began": 802,
+    "dynasty": false,
+    "overseas": false,
+    "religion": "eastern",
+    "emperor": false
+   }
+  },
+  {
+   "id": "zhou-dynasty",
+   "name": "Zhou dynasty",
+   "aliases": [
+    "zhou"
+   ],
+   "pop": 30,
+   "tags": {
+    "continent": "asia",
+    "began": -1046,
+    "dynasty": true,
+    "overseas": false,
+    "religion": "eastern",
+    "emperor": false
+   }
+  },
+  {
+   "id": "gupta-empire",
+   "name": "Gupta Empire",
+   "aliases": [
+    "guptas"
+   ],
+   "pop": 30,
+   "tags": {
+    "continent": "asia",
+    "began": 320,
+    "dynasty": false,
+    "overseas": false,
+    "religion": "eastern",
+    "emperor": true
+   }
+  },
+  {
+   "id": "zulu-kingdom",
+   "name": "Zulu Kingdom",
+   "aliases": [
+    "zulu empire",
+    "zulus"
+   ],
+   "pop": 30,
+   "tags": {
+    "continent": "africa",
+    "began": 1816,
+    "dynasty": false,
+    "overseas": false,
+    "religion": "other",
+    "emperor": false
+   }
+  },
+  {
+   "id": "umayyad-caliphate",
+   "name": "Umayyad Caliphate",
+   "aliases": [
+    "umayyads"
+   ],
+   "pop": 30,
+   "tags": {
+    "continent": "asia",
+    "began": 661,
+    "dynasty": false,
+    "overseas": false,
+    "religion": "muslim",
+    "emperor": false
+   }
+  },
+  {
+   "id": "shang-dynasty",
+   "name": "Shang dynasty",
+   "aliases": [
+    "shang"
+   ],
+   "pop": 26,
+   "tags": {
+    "continent": "asia",
+    "began": -1600,
+    "dynasty": true,
+    "overseas": false,
+    "religion": "other",
+    "emperor": false
+   }
+  },
+  {
+   "id": "songhai-empire",
+   "name": "Songhai Empire",
+   "aliases": [
+    "songhai"
+   ],
+   "pop": 26,
+   "tags": {
+    "continent": "africa",
+    "began": 1464,
+    "dynasty": false,
+    "overseas": false,
+    "religion": "muslim",
+    "emperor": true
+   }
+  },
+  {
+   "id": "ethiopian-empire",
+   "name": "Ethiopian Empire",
+   "aliases": [
+    "abyssinia"
+   ],
+   "pop": 26,
+   "tags": {
+    "continent": "africa",
+    "began": 1270,
+    "dynasty": false,
+    "overseas": false,
+    "religion": "christian",
+    "emperor": true
+   }
+  },
+  {
+   "id": "plantagenet-dynasty",
+   "name": "Plantagenet dynasty",
+   "aliases": [
+    "plantagenets",
+    "house of plantagenet"
+   ],
+   "pop": 26,
+   "tags": {
+    "continent": "europe",
+    "began": 1154,
+    "dynasty": true,
+    "overseas": false,
+    "religion": "christian",
+    "emperor": false
+   }
+  },
+  {
+   "id": "house-of-bourbon",
+   "name": "House of Bourbon",
+   "aliases": [
+    "bourbons",
+    "bourbon dynasty"
+   ],
+   "pop": 26,
+   "tags": {
+    "continent": "europe",
+    "began": 1589,
+    "dynasty": true,
+    "overseas": true,
+    "religion": "christian",
+    "emperor": false
+   }
+  },
+  {
+   "id": "medici",
+   "name": "Medici",
+   "aliases": [
+    "the medici",
+    "house of medici"
+   ],
+   "pop": 26,
+   "tags": {
+    "continent": "europe",
+    "began": 1434,
+    "dynasty": true,
+    "overseas": false,
+    "religion": "christian",
+    "emperor": false
+   }
+  },
+  {
+   "id": "tokugawa-shogunate",
+   "name": "Tokugawa shogunate",
+   "aliases": [
+    "tokugawa",
+    "edo shogunate"
+   ],
+   "pop": 26,
+   "tags": {
+    "continent": "asia",
+    "began": 1603,
+    "dynasty": false,
+    "overseas": false,
+    "religion": "eastern",
+    "emperor": false
+   }
+  },
+  {
+   "id": "hittite-empire",
+   "name": "Hittite Empire",
+   "aliases": [
+    "hittites"
+   ],
+   "pop": 24,
+   "tags": {
+    "continent": "asia",
+    "began": -1650,
+    "dynasty": false,
+    "overseas": false,
+    "religion": "other",
+    "emperor": false
+   }
+  },
+  {
+   "id": "sasanian-empire",
+   "name": "Sasanian Empire",
+   "aliases": [
+    "sassanids",
+    "sasanids"
+   ],
+   "pop": 24,
+   "tags": {
+    "continent": "asia",
+    "began": 224,
+    "dynasty": false,
+    "overseas": false,
+    "religion": "other",
+    "emperor": false
+   }
+  },
+  {
+   "id": "joseon-dynasty",
+   "name": "Joseon dynasty",
+   "aliases": [
+    "joseon"
+   ],
+   "pop": 24,
+   "tags": {
+    "continent": "asia",
+    "began": 1392,
+    "dynasty": true,
+    "overseas": false,
+    "religion": "eastern",
+    "emperor": false
+   }
+  },
+  {
+   "id": "ghana-empire",
+   "name": "Ghana Empire",
+   "aliases": [
+    "wagadou"
+   ],
+   "pop": 22,
+   "tags": {
+    "continent": "africa",
+    "began": 300,
+    "dynasty": false,
+    "overseas": false,
+    "religion": "other",
+    "emperor": false
+   }
+  },
+  {
+   "id": "safavid-empire",
+   "name": "Safavid Empire",
+   "aliases": [
+    "safavids"
+   ],
+   "pop": 20,
+   "tags": {
+    "continent": "asia",
+    "began": 1501,
+    "dynasty": false,
+    "overseas": false,
+    "religion": "muslim",
+    "emperor": false
+   }
+  },
+  {
+   "id": "ptolemaic-dynasty",
+   "name": "Ptolemaic dynasty",
+   "aliases": [
+    "ptolemies",
+    "ptolemaic kingdom"
+   ],
+   "pop": 20,
+   "tags": {
+    "continent": "africa",
+    "began": -305,
+    "dynasty": true,
+    "overseas": false,
+    "religion": "other",
+    "emperor": false
+   }
+  },
+  {
+   "id": "seljuk-empire",
+   "name": "Seljuk Empire",
+   "aliases": [
+    "seljuks"
+   ],
+   "pop": 18,
+   "tags": {
+    "continent": "asia",
+    "began": 1037,
+    "dynasty": false,
+    "overseas": false,
+    "religion": "muslim",
+    "emperor": false
+   }
+  },
+  {
+   "id": "golden-horde",
+   "name": "Golden Horde",
+   "pop": 18,
+   "tags": {
+    "continent": "europe",
+    "began": 1242,
+    "dynasty": false,
+    "overseas": false,
+    "religion": "other",
+    "emperor": false
+   }
+  },
+  {
+   "id": "fatimid-caliphate",
+   "name": "Fatimid Caliphate",
+   "aliases": [
+    "fatimids"
+   ],
+   "pop": 16,
+   "tags": {
+    "continent": "africa",
+    "began": 909,
+    "dynasty": false,
+    "overseas": false,
+    "religion": "muslim",
+    "emperor": false
+   }
+  },
+  {
+   "id": "timurid-empire",
+   "name": "Timurid Empire",
+   "aliases": [
+    "timurids"
+   ],
+   "pop": 16,
+   "tags": {
+    "continent": "asia",
+    "began": 1370,
+    "dynasty": false,
+    "overseas": false,
+    "religion": "muslim",
+    "emperor": false
+   }
+  },
+  {
+   "id": "chola-dynasty",
+   "name": "Chola dynasty",
+   "aliases": [
+    "cholas"
+   ],
+   "pop": 16,
+   "tags": {
+    "continent": "asia",
+    "began": 848,
+    "dynasty": true,
+    "overseas": false,
+    "religion": "eastern",
+    "emperor": false
+   }
+  },
+  {
+   "id": "benin-empire",
+   "name": "Benin Empire",
+   "aliases": [
+    "kingdom of benin"
+   ],
+   "pop": 16,
+   "tags": {
+    "continent": "africa",
+    "began": 1180,
+    "dynasty": false,
+    "overseas": false,
+    "religion": "other",
+    "emperor": false
+   }
+  },
+  {
+   "id": "swedish-empire",
+   "name": "Swedish Empire",
+   "pop": 16,
+   "tags": {
+    "continent": "europe",
+    "began": 1611,
+    "dynasty": false,
+    "overseas": false,
+    "religion": "christian",
+    "emperor": false
+   }
+  },
+  {
+   "id": "empire-of-brazil",
+   "name": "Empire of Brazil",
+   "aliases": [
+    "brazilian empire"
+   ],
+   "pop": 16,
+   "tags": {
+    "continent": "americas",
+    "began": 1822,
+    "dynasty": false,
+    "overseas": false,
+    "religion": "christian",
+    "emperor": true
+   }
+  },
+  {
+   "id": "seleucid-empire",
+   "name": "Seleucid Empire",
+   "aliases": [
+    "seleucids"
+   ],
+   "pop": 16,
+   "tags": {
+    "continent": "asia",
+    "began": -312,
+    "dynasty": false,
+    "overseas": false,
+    "religion": "other",
+    "emperor": false
+   }
+  },
+  {
+   "id": "parthian-empire",
+   "name": "Parthian Empire",
+   "aliases": [
+    "parthians"
+   ],
+   "pop": 16,
+   "tags": {
+    "continent": "asia",
+    "began": -247,
+    "dynasty": false,
+    "overseas": false,
+    "religion": "other",
+    "emperor": false
+   }
+  },
+  {
+   "id": "vijayanagara-empire",
+   "name": "Vijayanagara Empire",
+   "aliases": [
+    "vijayanagara"
+   ],
+   "pop": 14,
+   "tags": {
+    "continent": "asia",
+    "began": 1336,
+    "dynasty": false,
+    "overseas": false,
+    "religion": "eastern",
+    "emperor": false
+   }
+  },
+  {
+   "id": "majapahit",
+   "name": "Majapahit",
+   "aliases": [
+    "majapahit empire"
+   ],
+   "pop": 14,
+   "tags": {
+    "continent": "asia",
+    "began": 1293,
+    "dynasty": false,
+    "overseas": false,
+    "religion": "eastern",
+    "emperor": false
+   }
+  },
+  {
+   "id": "kingdom-of-aksum",
+   "name": "Kingdom of Aksum",
+   "aliases": [
+    "aksum",
+    "axum",
+    "aksumite empire"
+   ],
+   "pop": 14,
+   "tags": {
+    "continent": "africa",
+    "began": 100,
+    "dynasty": false,
+    "overseas": false,
+    "religion": "christian",
+    "emperor": false
+   }
+  },
+  {
+   "id": "mexican-empire",
+   "name": "Mexican Empire",
+   "aliases": [
+    "first mexican empire"
+   ],
+   "pop": 14,
+   "tags": {
+    "continent": "americas",
+    "began": 1821,
+    "dynasty": false,
+    "overseas": false,
+    "religion": "christian",
+    "emperor": true
+   }
+  },
+  {
+   "id": "kushan-empire",
+   "name": "Kushan Empire",
+   "aliases": [
+    "kushans"
+   ],
+   "pop": 12,
+   "tags": {
+    "continent": "asia",
+    "began": 30,
+    "dynasty": false,
+    "overseas": false,
+    "religion": "eastern",
+    "emperor": false
+   }
+  }
+ ]
+}

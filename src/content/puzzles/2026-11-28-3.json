@@ -1,0 +1,50 @@
+{
+  "id": "flag-europe",
+  "area": "world",
+  "prompt": "Name a symbol on a flag",
+  "poolId": "flag",
+  "difficulty": "medium",
+  "vein": "Rare man-made symbols on European flags",
+  "filters": [
+    {
+      "rule": "Drawn with curves",
+      "test": {
+        "tag": "curved",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "On fewer than 7 flags today",
+      "test": {
+        "tag": "flagCount",
+        "op": "<",
+        "value": 7
+      }
+    },
+    {
+      "rule": "Not red",
+      "test": {
+        "tag": "colour",
+        "op": "!=",
+        "value": "red"
+      }
+    },
+    {
+      "rule": "Made by people",
+      "test": {
+        "tag": "kind",
+        "op": "==",
+        "value": "object"
+      }
+    },
+    {
+      "rule": "Mostly on European flags",
+      "test": {
+        "tag": "where",
+        "op": "==",
+        "value": "europe"
+      }
+    }
+  ]
+}

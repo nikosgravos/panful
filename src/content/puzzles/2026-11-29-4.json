@@ -1,0 +1,50 @@
+{
+  "id": "superherofilm-dcone",
+  "area": "screen",
+  "prompt": "Name a superhero film",
+  "poolId": "superherofilm",
+  "difficulty": "medium",
+  "vein": "One-word DC films before 2015",
+  "filters": [
+    {
+      "rule": "Came out before 2015",
+      "test": {
+        "tag": "year",
+        "op": "<",
+        "value": 2015
+      }
+    },
+    {
+      "rule": "About one hero, not a team",
+      "test": {
+        "tag": "team",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "A DC hero",
+      "test": {
+        "tag": "studio",
+        "op": "==",
+        "value": "dc"
+      }
+    },
+    {
+      "rule": "Not a sequel",
+      "test": {
+        "tag": "sequel",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Title is one word",
+      "test": {
+        "tag": "words",
+        "op": "==",
+        "value": 1
+      }
+    }
+  ]
+}

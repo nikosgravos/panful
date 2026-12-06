@@ -1,0 +1,1468 @@
+{
+ "id": "dog",
+ "title": "Dog breeds",
+ "rules": "A dog breed or popular crossbreed (Labradoodle, Cockapoo), by its everyday name. Wild dogs (wolves, foxes) and mongrels don't count. size = small (lap-sized), medium, large, giant (can outweigh a person). from = where the breed was developed: uk (Ireland counts), germany, france, europe (the rest of Europe), asia (Siberia and the Middle East count), americas, other (Africa, Australia). job = what it was bred for: herding, hunting (retrievers, spaniels, pointers, hounds), working (guarding, sled pulling, rescue, carting), terrier, toy (lap and companion dogs), other. coat = short, long (long or thick and fluffy), curly (curly, wiry or corded), hairless. flatFace = has a short, flat or squashed face. pointyEars = its ears naturally stand up in points. wrinkly = known for wrinkly skin or a wrinkled face. spotted = known for spots. namedAfter = named after a place, a people or a person (Labrador, Chihuahua, Doberman).",
+ "source": "Hand-made list: scripts/pools/lists/dog.txt (npm run pool:list dog)",
+ "built": "2026-12-06",
+ "answers": [
+  {
+   "id": "labrador-retriever",
+   "name": "Labrador Retriever",
+   "aliases": [
+    "labrador",
+    "lab",
+    "labrador retriever"
+   ],
+   "pop": 98,
+   "tags": {
+    "size": "large",
+    "from": "uk",
+    "job": "hunting",
+    "coat": "short",
+    "flatFace": false,
+    "pointyEars": false,
+    "wrinkly": false,
+    "spotted": false,
+    "namedAfter": true
+   }
+  },
+  {
+   "id": "german-shepherd",
+   "name": "German Shepherd",
+   "aliases": [
+    "alsatian",
+    "german shepherd dog"
+   ],
+   "pop": 96,
+   "tags": {
+    "size": "large",
+    "from": "germany",
+    "job": "herding",
+    "coat": "long",
+    "flatFace": false,
+    "pointyEars": true,
+    "wrinkly": false,
+    "spotted": false,
+    "namedAfter": true
+   }
+  },
+  {
+   "id": "golden-retriever",
+   "name": "Golden Retriever",
+   "aliases": [
+    "golden",
+    "goldie"
+   ],
+   "pop": 94,
+   "tags": {
+    "size": "large",
+    "from": "uk",
+    "job": "hunting",
+    "coat": "long",
+    "flatFace": false,
+    "pointyEars": false,
+    "wrinkly": false,
+    "spotted": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "poodle",
+   "name": "Poodle",
+   "aliases": [
+    "standard poodle",
+    "toy poodle",
+    "miniature poodle"
+   ],
+   "pop": 90,
+   "tags": {
+    "size": "medium",
+    "from": "france",
+    "job": "other",
+    "coat": "curly",
+    "flatFace": false,
+    "pointyEars": false,
+    "wrinkly": false,
+    "spotted": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "bulldog",
+   "name": "Bulldog",
+   "aliases": [
+    "english bulldog",
+    "british bulldog"
+   ],
+   "pop": 88,
+   "tags": {
+    "size": "medium",
+    "from": "uk",
+    "job": "other",
+    "coat": "short",
+    "flatFace": true,
+    "pointyEars": false,
+    "wrinkly": true,
+    "spotted": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "french-bulldog",
+   "name": "French Bulldog",
+   "aliases": [
+    "frenchie",
+    "french bulldog"
+   ],
+   "pop": 88,
+   "tags": {
+    "size": "small",
+    "from": "france",
+    "job": "toy",
+    "coat": "short",
+    "flatFace": true,
+    "pointyEars": true,
+    "wrinkly": true,
+    "spotted": false,
+    "namedAfter": true
+   }
+  },
+  {
+   "id": "chihuahua",
+   "name": "Chihuahua",
+   "pop": 88,
+   "tags": {
+    "size": "small",
+    "from": "americas",
+    "job": "toy",
+    "coat": "short",
+    "flatFace": false,
+    "pointyEars": true,
+    "wrinkly": false,
+    "spotted": false,
+    "namedAfter": true
+   }
+  },
+  {
+   "id": "siberian-husky",
+   "name": "Siberian Husky",
+   "aliases": [
+    "husky",
+    "huskies"
+   ],
+   "pop": 88,
+   "tags": {
+    "size": "large",
+    "from": "asia",
+    "job": "working",
+    "coat": "long",
+    "flatFace": false,
+    "pointyEars": true,
+    "wrinkly": false,
+    "spotted": false,
+    "namedAfter": true
+   }
+  },
+  {
+   "id": "beagle",
+   "name": "Beagle",
+   "pop": 86,
+   "tags": {
+    "size": "medium",
+    "from": "uk",
+    "job": "hunting",
+    "coat": "short",
+    "flatFace": false,
+    "pointyEars": false,
+    "wrinkly": false,
+    "spotted": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "dachshund",
+   "name": "Dachshund",
+   "aliases": [
+    "sausage dog",
+    "wiener dog",
+    "doxie"
+   ],
+   "pop": 84,
+   "tags": {
+    "size": "small",
+    "from": "germany",
+    "job": "hunting",
+    "coat": "short",
+    "flatFace": false,
+    "pointyEars": false,
+    "wrinkly": false,
+    "spotted": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "pug",
+   "name": "Pug",
+   "pop": 84,
+   "tags": {
+    "size": "small",
+    "from": "asia",
+    "job": "toy",
+    "coat": "short",
+    "flatFace": true,
+    "pointyEars": false,
+    "wrinkly": true,
+    "spotted": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "rottweiler",
+   "name": "Rottweiler",
+   "aliases": [
+    "rottie"
+   ],
+   "pop": 80,
+   "tags": {
+    "size": "large",
+    "from": "germany",
+    "job": "working",
+    "coat": "short",
+    "flatFace": false,
+    "pointyEars": false,
+    "wrinkly": false,
+    "spotted": false,
+    "namedAfter": true
+   }
+  },
+  {
+   "id": "yorkshire-terrier",
+   "name": "Yorkshire Terrier",
+   "aliases": [
+    "yorkie"
+   ],
+   "pop": 78,
+   "tags": {
+    "size": "small",
+    "from": "uk",
+    "job": "terrier",
+    "coat": "long",
+    "flatFace": false,
+    "pointyEars": true,
+    "wrinkly": false,
+    "spotted": false,
+    "namedAfter": true
+   }
+  },
+  {
+   "id": "boxer",
+   "name": "Boxer",
+   "pop": 76,
+   "tags": {
+    "size": "large",
+    "from": "germany",
+    "job": "working",
+    "coat": "short",
+    "flatFace": true,
+    "pointyEars": false,
+    "wrinkly": true,
+    "spotted": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "great-dane",
+   "name": "Great Dane",
+   "pop": 76,
+   "tags": {
+    "size": "giant",
+    "from": "germany",
+    "job": "working",
+    "coat": "short",
+    "flatFace": false,
+    "pointyEars": false,
+    "wrinkly": false,
+    "spotted": false,
+    "namedAfter": true
+   }
+  },
+  {
+   "id": "dalmatian",
+   "name": "Dalmatian",
+   "pop": 76,
+   "tags": {
+    "size": "large",
+    "from": "europe",
+    "job": "other",
+    "coat": "short",
+    "flatFace": false,
+    "pointyEars": false,
+    "wrinkly": false,
+    "spotted": true,
+    "namedAfter": true
+   }
+  },
+  {
+   "id": "border-collie",
+   "name": "Border Collie",
+   "aliases": [
+    "collie"
+   ],
+   "pop": 74,
+   "tags": {
+    "size": "medium",
+    "from": "uk",
+    "job": "herding",
+    "coat": "long",
+    "flatFace": false,
+    "pointyEars": false,
+    "wrinkly": false,
+    "spotted": false,
+    "namedAfter": true
+   }
+  },
+  {
+   "id": "corgi",
+   "name": "Corgi",
+   "aliases": [
+    "welsh corgi",
+    "pembroke welsh corgi",
+    "pembroke"
+   ],
+   "pop": 74,
+   "tags": {
+    "size": "small",
+    "from": "uk",
+    "job": "herding",
+    "coat": "short",
+    "flatFace": false,
+    "pointyEars": true,
+    "wrinkly": false,
+    "spotted": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "shih-tzu",
+   "name": "Shih Tzu",
+   "aliases": [
+    "shih-tzu"
+   ],
+   "pop": 72,
+   "tags": {
+    "size": "small",
+    "from": "asia",
+    "job": "toy",
+    "coat": "long",
+    "flatFace": true,
+    "pointyEars": false,
+    "wrinkly": false,
+    "spotted": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "doberman",
+   "name": "Doberman",
+   "aliases": [
+    "dobermann",
+    "doberman pinscher"
+   ],
+   "pop": 72,
+   "tags": {
+    "size": "large",
+    "from": "germany",
+    "job": "working",
+    "coat": "short",
+    "flatFace": false,
+    "pointyEars": true,
+    "wrinkly": false,
+    "spotted": false,
+    "namedAfter": true
+   }
+  },
+  {
+   "id": "pomeranian",
+   "name": "Pomeranian",
+   "aliases": [
+    "pom"
+   ],
+   "pop": 70,
+   "tags": {
+    "size": "small",
+    "from": "germany",
+    "job": "toy",
+    "coat": "long",
+    "flatFace": false,
+    "pointyEars": true,
+    "wrinkly": false,
+    "spotted": false,
+    "namedAfter": true
+   }
+  },
+  {
+   "id": "cocker-spaniel",
+   "name": "Cocker Spaniel",
+   "aliases": [
+    "cocker"
+   ],
+   "pop": 66,
+   "tags": {
+    "size": "medium",
+    "from": "uk",
+    "job": "hunting",
+    "coat": "long",
+    "flatFace": false,
+    "pointyEars": false,
+    "wrinkly": false,
+    "spotted": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "jack-russell",
+   "name": "Jack Russell",
+   "aliases": [
+    "jack russell terrier",
+    "parson russell terrier"
+   ],
+   "pop": 66,
+   "tags": {
+    "size": "small",
+    "from": "uk",
+    "job": "terrier",
+    "coat": "short",
+    "flatFace": false,
+    "pointyEars": false,
+    "wrinkly": false,
+    "spotted": false,
+    "namedAfter": true
+   }
+  },
+  {
+   "id": "greyhound",
+   "name": "Greyhound",
+   "pop": 66,
+   "tags": {
+    "size": "large",
+    "from": "uk",
+    "job": "hunting",
+    "coat": "short",
+    "flatFace": false,
+    "pointyEars": false,
+    "wrinkly": false,
+    "spotted": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "saint-bernard",
+   "name": "Saint Bernard",
+   "aliases": [
+    "st bernard",
+    "st. bernard"
+   ],
+   "pop": 66,
+   "tags": {
+    "size": "giant",
+    "from": "europe",
+    "job": "working",
+    "coat": "long",
+    "flatFace": false,
+    "pointyEars": false,
+    "wrinkly": false,
+    "spotted": false,
+    "namedAfter": true
+   }
+  },
+  {
+   "id": "pit-bull",
+   "name": "Pit Bull",
+   "aliases": [
+    "pitbull",
+    "american pit bull terrier"
+   ],
+   "pop": 66,
+   "tags": {
+    "size": "medium",
+    "from": "americas",
+    "job": "terrier",
+    "coat": "short",
+    "flatFace": false,
+    "pointyEars": false,
+    "wrinkly": false,
+    "spotted": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "shiba-inu",
+   "name": "Shiba Inu",
+   "aliases": [
+    "shiba"
+   ],
+   "pop": 60,
+   "tags": {
+    "size": "medium",
+    "from": "asia",
+    "job": "hunting",
+    "coat": "short",
+    "flatFace": false,
+    "pointyEars": true,
+    "wrinkly": false,
+    "spotted": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "cavalier-king-charles-spaniel",
+   "name": "Cavalier King Charles Spaniel",
+   "aliases": [
+    "cavalier",
+    "king charles spaniel"
+   ],
+   "pop": 56,
+   "tags": {
+    "size": "small",
+    "from": "uk",
+    "job": "toy",
+    "coat": "long",
+    "flatFace": false,
+    "pointyEars": false,
+    "wrinkly": false,
+    "spotted": false,
+    "namedAfter": true
+   }
+  },
+  {
+   "id": "labradoodle",
+   "name": "Labradoodle",
+   "pop": 56,
+   "tags": {
+    "size": "medium",
+    "from": "other",
+    "job": "other",
+    "coat": "curly",
+    "flatFace": false,
+    "pointyEars": false,
+    "wrinkly": false,
+    "spotted": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "maltese",
+   "name": "Maltese",
+   "pop": 54,
+   "tags": {
+    "size": "small",
+    "from": "europe",
+    "job": "toy",
+    "coat": "long",
+    "flatFace": false,
+    "pointyEars": false,
+    "wrinkly": false,
+    "spotted": false,
+    "namedAfter": true
+   }
+  },
+  {
+   "id": "basset-hound",
+   "name": "Basset Hound",
+   "aliases": [
+    "basset"
+   ],
+   "pop": 54,
+   "tags": {
+    "size": "medium",
+    "from": "france",
+    "job": "hunting",
+    "coat": "short",
+    "flatFace": false,
+    "pointyEars": false,
+    "wrinkly": true,
+    "spotted": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "bichon-frise",
+   "name": "Bichon Frise",
+   "aliases": [
+    "bichon",
+    "bichon frisé"
+   ],
+   "pop": 50,
+   "tags": {
+    "size": "small",
+    "from": "france",
+    "job": "toy",
+    "coat": "curly",
+    "flatFace": false,
+    "pointyEars": false,
+    "wrinkly": false,
+    "spotted": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "akita",
+   "name": "Akita",
+   "aliases": [
+    "akita inu"
+   ],
+   "pop": 50,
+   "tags": {
+    "size": "large",
+    "from": "asia",
+    "job": "working",
+    "coat": "short",
+    "flatFace": false,
+    "pointyEars": true,
+    "wrinkly": false,
+    "spotted": false,
+    "namedAfter": true
+   }
+  },
+  {
+   "id": "chow-chow",
+   "name": "Chow Chow",
+   "aliases": [
+    "chow"
+   ],
+   "pop": 50,
+   "tags": {
+    "size": "medium",
+    "from": "asia",
+    "job": "working",
+    "coat": "long",
+    "flatFace": false,
+    "pointyEars": true,
+    "wrinkly": false,
+    "spotted": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "bernese-mountain-dog",
+   "name": "Bernese Mountain Dog",
+   "aliases": [
+    "bernese"
+   ],
+   "pop": 50,
+   "tags": {
+    "size": "large",
+    "from": "europe",
+    "job": "working",
+    "coat": "long",
+    "flatFace": false,
+    "pointyEars": false,
+    "wrinkly": false,
+    "spotted": false,
+    "namedAfter": true
+   }
+  },
+  {
+   "id": "schnauzer",
+   "name": "Schnauzer",
+   "aliases": [
+    "miniature schnauzer",
+    "giant schnauzer"
+   ],
+   "pop": 50,
+   "tags": {
+    "size": "medium",
+    "from": "germany",
+    "job": "terrier",
+    "coat": "curly",
+    "flatFace": false,
+    "pointyEars": false,
+    "wrinkly": false,
+    "spotted": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "cockapoo",
+   "name": "Cockapoo",
+   "pop": 46,
+   "tags": {
+    "size": "small",
+    "from": "americas",
+    "job": "other",
+    "coat": "curly",
+    "flatFace": false,
+    "pointyEars": false,
+    "wrinkly": false,
+    "spotted": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "australian-shepherd",
+   "name": "Australian Shepherd",
+   "aliases": [
+    "aussie"
+   ],
+   "pop": 46,
+   "tags": {
+    "size": "medium",
+    "from": "americas",
+    "job": "herding",
+    "coat": "long",
+    "flatFace": false,
+    "pointyEars": false,
+    "wrinkly": false,
+    "spotted": false,
+    "namedAfter": true
+   }
+  },
+  {
+   "id": "staffordshire-bull-terrier",
+   "name": "Staffordshire Bull Terrier",
+   "aliases": [
+    "staffy",
+    "staffie",
+    "staffordshire terrier"
+   ],
+   "pop": 46,
+   "tags": {
+    "size": "medium",
+    "from": "uk",
+    "job": "terrier",
+    "coat": "short",
+    "flatFace": false,
+    "pointyEars": false,
+    "wrinkly": false,
+    "spotted": false,
+    "namedAfter": true
+   }
+  },
+  {
+   "id": "mastiff",
+   "name": "Mastiff",
+   "aliases": [
+    "english mastiff"
+   ],
+   "pop": 44,
+   "tags": {
+    "size": "giant",
+    "from": "uk",
+    "job": "working",
+    "coat": "short",
+    "flatFace": true,
+    "pointyEars": false,
+    "wrinkly": true,
+    "spotted": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "whippet",
+   "name": "Whippet",
+   "pop": 44,
+   "tags": {
+    "size": "medium",
+    "from": "uk",
+    "job": "hunting",
+    "coat": "short",
+    "flatFace": false,
+    "pointyEars": false,
+    "wrinkly": false,
+    "spotted": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "bloodhound",
+   "name": "Bloodhound",
+   "pop": 44,
+   "tags": {
+    "size": "large",
+    "from": "europe",
+    "job": "hunting",
+    "coat": "short",
+    "flatFace": false,
+    "pointyEars": false,
+    "wrinkly": true,
+    "spotted": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "bull-terrier",
+   "name": "Bull Terrier",
+   "aliases": [
+    "english bull terrier"
+   ],
+   "pop": 44,
+   "tags": {
+    "size": "medium",
+    "from": "uk",
+    "job": "terrier",
+    "coat": "short",
+    "flatFace": false,
+    "pointyEars": true,
+    "wrinkly": false,
+    "spotted": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "springer-spaniel",
+   "name": "Springer Spaniel",
+   "aliases": [
+    "english springer spaniel",
+    "springer"
+   ],
+   "pop": 44,
+   "tags": {
+    "size": "medium",
+    "from": "uk",
+    "job": "hunting",
+    "coat": "long",
+    "flatFace": false,
+    "pointyEars": false,
+    "wrinkly": false,
+    "spotted": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "samoyed",
+   "name": "Samoyed",
+   "pop": 44,
+   "tags": {
+    "size": "large",
+    "from": "asia",
+    "job": "working",
+    "coat": "long",
+    "flatFace": false,
+    "pointyEars": true,
+    "wrinkly": false,
+    "spotted": false,
+    "namedAfter": true
+   }
+  },
+  {
+   "id": "afghan-hound",
+   "name": "Afghan Hound",
+   "aliases": [
+    "afghan"
+   ],
+   "pop": 40,
+   "tags": {
+    "size": "large",
+    "from": "asia",
+    "job": "hunting",
+    "coat": "long",
+    "flatFace": false,
+    "pointyEars": false,
+    "wrinkly": false,
+    "spotted": false,
+    "namedAfter": true
+   }
+  },
+  {
+   "id": "newfoundland",
+   "name": "Newfoundland",
+   "aliases": [
+    "newfie"
+   ],
+   "pop": 40,
+   "tags": {
+    "size": "giant",
+    "from": "americas",
+    "job": "working",
+    "coat": "long",
+    "flatFace": false,
+    "pointyEars": false,
+    "wrinkly": false,
+    "spotted": false,
+    "namedAfter": true
+   }
+  },
+  {
+   "id": "rough-collie",
+   "name": "Rough Collie",
+   "aliases": [
+    "lassie dog"
+   ],
+   "pop": 40,
+   "tags": {
+    "size": "large",
+    "from": "uk",
+    "job": "herding",
+    "coat": "long",
+    "flatFace": false,
+    "pointyEars": false,
+    "wrinkly": false,
+    "spotted": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "alaskan-malamute",
+   "name": "Alaskan Malamute",
+   "aliases": [
+    "malamute"
+   ],
+   "pop": 40,
+   "tags": {
+    "size": "large",
+    "from": "americas",
+    "job": "working",
+    "coat": "long",
+    "flatFace": false,
+    "pointyEars": true,
+    "wrinkly": false,
+    "spotted": false,
+    "namedAfter": true
+   }
+  },
+  {
+   "id": "goldendoodle",
+   "name": "Goldendoodle",
+   "aliases": [
+    "groodle"
+   ],
+   "pop": 40,
+   "tags": {
+    "size": "large",
+    "from": "americas",
+    "job": "other",
+    "coat": "curly",
+    "flatFace": false,
+    "pointyEars": false,
+    "wrinkly": false,
+    "spotted": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "boston-terrier",
+   "name": "Boston Terrier",
+   "pop": 40,
+   "tags": {
+    "size": "small",
+    "from": "americas",
+    "job": "toy",
+    "coat": "short",
+    "flatFace": true,
+    "pointyEars": true,
+    "wrinkly": false,
+    "spotted": false,
+    "namedAfter": true
+   }
+  },
+  {
+   "id": "west-highland-terrier",
+   "name": "West Highland Terrier",
+   "aliases": [
+    "westie",
+    "west highland white terrier"
+   ],
+   "pop": 40,
+   "tags": {
+    "size": "small",
+    "from": "uk",
+    "job": "terrier",
+    "coat": "curly",
+    "flatFace": false,
+    "pointyEars": true,
+    "wrinkly": false,
+    "spotted": false,
+    "namedAfter": true
+   }
+  },
+  {
+   "id": "irish-wolfhound",
+   "name": "Irish Wolfhound",
+   "aliases": [
+    "wolfhound"
+   ],
+   "pop": 36,
+   "tags": {
+    "size": "giant",
+    "from": "uk",
+    "job": "hunting",
+    "coat": "curly",
+    "flatFace": false,
+    "pointyEars": false,
+    "wrinkly": false,
+    "spotted": false,
+    "namedAfter": true
+   }
+  },
+  {
+   "id": "shar-pei",
+   "name": "Shar Pei",
+   "aliases": [
+    "shar-pei",
+    "chinese shar-pei"
+   ],
+   "pop": 36,
+   "tags": {
+    "size": "medium",
+    "from": "asia",
+    "job": "working",
+    "coat": "short",
+    "flatFace": false,
+    "pointyEars": false,
+    "wrinkly": true,
+    "spotted": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "pekingese",
+   "name": "Pekingese",
+   "aliases": [
+    "peke"
+   ],
+   "pop": 36,
+   "tags": {
+    "size": "small",
+    "from": "asia",
+    "job": "toy",
+    "coat": "long",
+    "flatFace": true,
+    "pointyEars": false,
+    "wrinkly": false,
+    "spotted": false,
+    "namedAfter": true
+   }
+  },
+  {
+   "id": "weimaraner",
+   "name": "Weimaraner",
+   "pop": 36,
+   "tags": {
+    "size": "large",
+    "from": "germany",
+    "job": "hunting",
+    "coat": "short",
+    "flatFace": false,
+    "pointyEars": false,
+    "wrinkly": false,
+    "spotted": false,
+    "namedAfter": true
+   }
+  },
+  {
+   "id": "scottish-terrier",
+   "name": "Scottish Terrier",
+   "aliases": [
+    "scottie"
+   ],
+   "pop": 36,
+   "tags": {
+    "size": "small",
+    "from": "uk",
+    "job": "terrier",
+    "coat": "curly",
+    "flatFace": false,
+    "pointyEars": true,
+    "wrinkly": false,
+    "spotted": false,
+    "namedAfter": true
+   }
+  },
+  {
+   "id": "belgian-malinois",
+   "name": "Belgian Malinois",
+   "aliases": [
+    "malinois"
+   ],
+   "pop": 34,
+   "tags": {
+    "size": "large",
+    "from": "europe",
+    "job": "working",
+    "coat": "short",
+    "flatFace": false,
+    "pointyEars": true,
+    "wrinkly": false,
+    "spotted": false,
+    "namedAfter": true
+   }
+  },
+  {
+   "id": "shetland-sheepdog",
+   "name": "Shetland Sheepdog",
+   "aliases": [
+    "sheltie"
+   ],
+   "pop": 34,
+   "tags": {
+    "size": "small",
+    "from": "uk",
+    "job": "herding",
+    "coat": "long",
+    "flatFace": false,
+    "pointyEars": false,
+    "wrinkly": false,
+    "spotted": false,
+    "namedAfter": true
+   }
+  },
+  {
+   "id": "old-english-sheepdog",
+   "name": "Old English Sheepdog",
+   "pop": 34,
+   "tags": {
+    "size": "large",
+    "from": "uk",
+    "job": "herding",
+    "coat": "long",
+    "flatFace": false,
+    "pointyEars": false,
+    "wrinkly": false,
+    "spotted": false,
+    "namedAfter": true
+   }
+  },
+  {
+   "id": "cane-corso",
+   "name": "Cane Corso",
+   "pop": 30,
+   "tags": {
+    "size": "large",
+    "from": "europe",
+    "job": "working",
+    "coat": "short",
+    "flatFace": false,
+    "pointyEars": false,
+    "wrinkly": false,
+    "spotted": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "pointer",
+   "name": "Pointer",
+   "aliases": [
+    "english pointer"
+   ],
+   "pop": 30,
+   "tags": {
+    "size": "large",
+    "from": "uk",
+    "job": "hunting",
+    "coat": "short",
+    "flatFace": false,
+    "pointyEars": false,
+    "wrinkly": false,
+    "spotted": true,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "lhasa-apso",
+   "name": "Lhasa Apso",
+   "pop": 26,
+   "tags": {
+    "size": "small",
+    "from": "asia",
+    "job": "toy",
+    "coat": "long",
+    "flatFace": false,
+    "pointyEars": false,
+    "wrinkly": false,
+    "spotted": false,
+    "namedAfter": true
+   }
+  },
+  {
+   "id": "papillon",
+   "name": "Papillon",
+   "pop": 26,
+   "tags": {
+    "size": "small",
+    "from": "france",
+    "job": "toy",
+    "coat": "long",
+    "flatFace": false,
+    "pointyEars": true,
+    "wrinkly": false,
+    "spotted": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "vizsla",
+   "name": "Vizsla",
+   "pop": 26,
+   "tags": {
+    "size": "large",
+    "from": "europe",
+    "job": "hunting",
+    "coat": "short",
+    "flatFace": false,
+    "pointyEars": false,
+    "wrinkly": false,
+    "spotted": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "rhodesian-ridgeback",
+   "name": "Rhodesian Ridgeback",
+   "aliases": [
+    "ridgeback"
+   ],
+   "pop": 26,
+   "tags": {
+    "size": "large",
+    "from": "other",
+    "job": "hunting",
+    "coat": "short",
+    "flatFace": false,
+    "pointyEars": false,
+    "wrinkly": false,
+    "spotted": false,
+    "namedAfter": true
+   }
+  },
+  {
+   "id": "great-pyrenees",
+   "name": "Great Pyrenees",
+   "aliases": [
+    "pyrenean mountain dog"
+   ],
+   "pop": 26,
+   "tags": {
+    "size": "giant",
+    "from": "france",
+    "job": "working",
+    "coat": "long",
+    "flatFace": false,
+    "pointyEars": false,
+    "wrinkly": false,
+    "spotted": false,
+    "namedAfter": true
+   }
+  },
+  {
+   "id": "miniature-pinscher",
+   "name": "Miniature Pinscher",
+   "aliases": [
+    "min pin"
+   ],
+   "pop": 26,
+   "tags": {
+    "size": "small",
+    "from": "germany",
+    "job": "toy",
+    "coat": "short",
+    "flatFace": false,
+    "pointyEars": true,
+    "wrinkly": false,
+    "spotted": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "basenji",
+   "name": "Basenji",
+   "pop": 24,
+   "tags": {
+    "size": "medium",
+    "from": "other",
+    "job": "hunting",
+    "coat": "short",
+    "flatFace": false,
+    "pointyEars": true,
+    "wrinkly": true,
+    "spotted": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "airedale-terrier",
+   "name": "Airedale Terrier",
+   "aliases": [
+    "airedale"
+   ],
+   "pop": 24,
+   "tags": {
+    "size": "medium",
+    "from": "uk",
+    "job": "terrier",
+    "coat": "curly",
+    "flatFace": false,
+    "pointyEars": false,
+    "wrinkly": false,
+    "spotted": false,
+    "namedAfter": true
+   }
+  },
+  {
+   "id": "american-bulldog",
+   "name": "American Bulldog",
+   "pop": 24,
+   "tags": {
+    "size": "large",
+    "from": "americas",
+    "job": "working",
+    "coat": "short",
+    "flatFace": false,
+    "pointyEars": false,
+    "wrinkly": false,
+    "spotted": false,
+    "namedAfter": true
+   }
+  },
+  {
+   "id": "havanese",
+   "name": "Havanese",
+   "pop": 24,
+   "tags": {
+    "size": "small",
+    "from": "americas",
+    "job": "toy",
+    "coat": "long",
+    "flatFace": false,
+    "pointyEars": false,
+    "wrinkly": false,
+    "spotted": false,
+    "namedAfter": true
+   }
+  },
+  {
+   "id": "chinese-crested",
+   "name": "Chinese Crested",
+   "pop": 22,
+   "tags": {
+    "size": "small",
+    "from": "asia",
+    "job": "toy",
+    "coat": "hairless",
+    "flatFace": false,
+    "pointyEars": true,
+    "wrinkly": false,
+    "spotted": false,
+    "namedAfter": true
+   }
+  },
+  {
+   "id": "italian-greyhound",
+   "name": "Italian Greyhound",
+   "aliases": [
+    "iggy"
+   ],
+   "pop": 22,
+   "tags": {
+    "size": "small",
+    "from": "europe",
+    "job": "toy",
+    "coat": "short",
+    "flatFace": false,
+    "pointyEars": false,
+    "wrinkly": false,
+    "spotted": false,
+    "namedAfter": true
+   }
+  },
+  {
+   "id": "dogo-argentino",
+   "name": "Dogo Argentino",
+   "pop": 20,
+   "tags": {
+    "size": "large",
+    "from": "americas",
+    "job": "hunting",
+    "coat": "short",
+    "flatFace": false,
+    "pointyEars": false,
+    "wrinkly": false,
+    "spotted": false,
+    "namedAfter": true
+   }
+  },
+  {
+   "id": "tibetan-mastiff",
+   "name": "Tibetan Mastiff",
+   "pop": 20,
+   "tags": {
+    "size": "giant",
+    "from": "asia",
+    "job": "working",
+    "coat": "long",
+    "flatFace": false,
+    "pointyEars": false,
+    "wrinkly": false,
+    "spotted": false,
+    "namedAfter": true
+   }
+  },
+  {
+   "id": "xoloitzcuintli",
+   "name": "Xoloitzcuintli",
+   "aliases": [
+    "xolo",
+    "mexican hairless"
+   ],
+   "pop": 18,
+   "tags": {
+    "size": "medium",
+    "from": "americas",
+    "job": "other",
+    "coat": "hairless",
+    "flatFace": false,
+    "pointyEars": true,
+    "wrinkly": false,
+    "spotted": false,
+    "namedAfter": true
+   }
+  },
+  {
+   "id": "neapolitan-mastiff",
+   "name": "Neapolitan Mastiff",
+   "pop": 16,
+   "tags": {
+    "size": "giant",
+    "from": "europe",
+    "job": "working",
+    "coat": "short",
+    "flatFace": true,
+    "pointyEars": false,
+    "wrinkly": true,
+    "spotted": false,
+    "namedAfter": true
+   }
+  },
+  {
+   "id": "leonberger",
+   "name": "Leonberger",
+   "pop": 14,
+   "tags": {
+    "size": "giant",
+    "from": "germany",
+    "job": "working",
+    "coat": "long",
+    "flatFace": false,
+    "pointyEars": false,
+    "wrinkly": false,
+    "spotted": false,
+    "namedAfter": true
+   }
+  },
+  {
+   "id": "puli",
+   "name": "Puli",
+   "pop": 14,
+   "tags": {
+    "size": "medium",
+    "from": "europe",
+    "job": "herding",
+    "coat": "curly",
+    "flatFace": false,
+    "pointyEars": false,
+    "wrinkly": false,
+    "spotted": false,
+    "namedAfter": false
+   }
+  }
+ ]
+}

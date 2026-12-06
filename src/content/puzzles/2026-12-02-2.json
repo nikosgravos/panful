@@ -1,0 +1,50 @@
+{
+  "id": "instrument-european-metal",
+  "area": "music",
+  "prompt": "Name a musical instrument",
+  "poolId": "instrument",
+  "difficulty": "easy",
+  "vein": "European metal instruments that aren't brass",
+  "filters": [
+    {
+      "rule": "Can be played marching",
+      "test": {
+        "tag": "march",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "Not plucked",
+      "test": {
+        "tag": "plucked",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "First made in Europe",
+      "test": {
+        "tag": "from",
+        "op": "==",
+        "value": "europe"
+      }
+    },
+    {
+      "rule": "Mostly metal",
+      "test": {
+        "tag": "metal",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "Not a brass instrument",
+      "test": {
+        "tag": "brass",
+        "op": "==",
+        "value": false
+      }
+    }
+  ]
+}

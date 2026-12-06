@@ -1,0 +1,50 @@
+{
+  "id": "fried-plaindeep",
+  "area": "food",
+  "prompt": "Name a fried food",
+  "poolId": "fried",
+  "difficulty": "easy",
+  "vein": "Plain deep-fried snacks from outside the Americas",
+  "filters": [
+    {
+      "rule": "No meat",
+      "test": {
+        "tag": "meat",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Not from the Americas",
+      "test": {
+        "tag": "from",
+        "op": "!=",
+        "value": "americas"
+      }
+    },
+    {
+      "rule": "No batter or breadcrumbs",
+      "test": {
+        "tag": "coated",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Not made from a dough",
+      "test": {
+        "tag": "dough",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Deep-fried",
+      "test": {
+        "tag": "deep",
+        "op": "==",
+        "value": true
+      }
+    }
+  ]
+}

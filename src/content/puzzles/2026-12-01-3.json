@@ -1,0 +1,50 @@
+{
+  "id": "league-solo",
+  "area": "sport",
+  "prompt": "Name a sports league or competition",
+  "poolId": "league",
+  "difficulty": "medium",
+  "vein": "Yearly races won by one rider or driver",
+  "filters": [
+    {
+      "rule": "Name is two words or more",
+      "test": {
+        "tag": "words",
+        "op": ">=",
+        "value": 2
+      }
+    },
+    {
+      "rule": "Fewer than 30 teams or players",
+      "test": {
+        "tag": "teamCount",
+        "op": "<",
+        "value": 30
+      }
+    },
+    {
+      "rule": "Not football (soccer)",
+      "test": {
+        "tag": "sport",
+        "op": "!=",
+        "value": "football"
+      }
+    },
+    {
+      "rule": "No knockout games or final",
+      "test": {
+        "tag": "knockout",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Won by one player or driver",
+      "test": {
+        "tag": "individual",
+        "op": "==",
+        "value": true
+      }
+    }
+  ]
+}

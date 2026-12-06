@@ -9,7 +9,9 @@ vi.setConfig({ testTimeout: 60_000 })
 describe.each(POOL_IDS)('pool %s', (poolId) => {
   it('has unique ids and unique names, most familiar first', async () => {
     const pool = await loadPool(poolId)
-    expect(pool.length).toBeGreaterThanOrEqual(80)
+    // Open lists aim for 80+ answers (the list build warns below that); closed sets such as the
+    // countries of the Americas or today's monarchies simply have fewer members.
+    expect(pool.length).toBeGreaterThanOrEqual(30)
     expect(new Set(pool.map((a) => a.id)).size).toBe(pool.length)
     const names = pool.map((a) => normalize(a.name))
     expect(new Set(names).size).toBe(names.length)
@@ -92,6 +94,46 @@ const PINS: Record<string, { gold: string[]; out: Record<number, string[]> }> = 
   'country-asian-islands': { gold: ['Japan', 'Indonesia', 'Philippines'], out: { 1: ['France', 'Germany'], 2: ['United Kingdom', 'India'], 3: ['Norway', 'Iceland'], 4: ['United States', 'China'], 5: ['Madagascar'] } },
   'bread-eggy': { gold: ['Brioche', 'Cinnamon roll', 'Scone'], out: { 1: ['Tortilla', 'Cornbread'], 2: ['Naan', 'Pita'], 3: ['Banana bread', 'Hamburger bun'], 4: ['Baguette', 'Sourdough'], 5: ['Challah', 'Panettone'] } },
   'fairytale-numbered-animals': { gold: ['The Three Little Pigs', 'Three Billy Goats Gruff', 'The Wolf and the Seven Young Goats'], out: { 1: ['Snow White', 'Sleeping Beauty'], 2: ['Cinderella', 'The Frog Prince'], 3: ['Jack and the Beanstalk', 'Rumpelstiltskin'], 4: ['Little Red Riding Hood', 'Goldilocks and the Three Bears'], 5: ['The Ugly Duckling', 'The Tortoise and the Hare'] } },
+  'pizza-styles': { gold: ['Neapolitan', 'Chicago deep dish', 'New York-style'], out: { 1: ['Pepperoni', 'Hawaiian'], 2: ['Cheese pizza', 'BBQ chicken'], 3: ['Four cheese', 'Marinara'], 4: ['Margherita', 'Napoletana'], 5: ['Sicilian', 'Detroit-style'] } },
+  'tool-oldhand': { gold: ['Saw', 'Pliers', 'Chisel'], out: { 1: ['Shovel', 'Chainsaw'], 2: ['Tape measure', 'Axe'], 3: ['Hammer', 'Mallet'], 4: ['Drill', 'Jigsaw'], 5: ['Screwdriver', 'Wrench'] } },
+  'superherofilm-dcone': { gold: ['Batman', 'Superman', 'Catwoman'], out: { 1: ['Avengers: Endgame', 'Avengers: Infinity War'], 2: ['The Avengers', 'Guardians of the Galaxy'], 3: ['Iron Man', 'Spider-Man'], 4: ['The Dark Knight', 'The Dark Knight Rises'], 5: ['Batman Begins', 'Man of Steel'] } },
+  'watersport-poolteam': { gold: ['Water polo', 'Artistic swimming', 'Synchronised diving'], out: { 1: ['Surfing', 'Sailing'], 2: ['Water skiing', 'Wakeboarding'], 3: ['Swimming', 'Diving'], 4: ['White-water rafting', 'Dragon boat racing'], 5: ['Rowing'] } },
+  'monarchy-micro': { gold: ['Liechtenstein', 'Vatican City', 'Andorra'], out: { 1: ['Japan', 'Saudi Arabia'], 2: ['United Kingdom', 'Spain'], 3: ['Sweden', 'Denmark'], 4: ['Norway'], 5: ['Monaco'] } },
+  'icecream-chocchunks': { gold: ['Cookies and cream', 'Cookie dough', 'Chocolate chip'], out: { 1: ['Strawberry', 'Neapolitan'], 2: ['Pistachio', 'Rocky road'], 3: ['Vanilla', 'Salted caramel'], 4: ['Chocolate', 'Stracciatella'], 5: ['Mint chocolate chip'] } },
+  'nintendo-together': { gold: ['Super Smash Bros. Ultimate', 'Wii Sports', 'Splatoon'], out: { 1: ['Super Mario Bros.', 'Pokémon Red and Blue'], 2: ['Super Mario 64', 'The Legend of Zelda: Ocarina of Time'], 3: ['Mario Kart 8', 'Super Mario Odyssey'], 4: ['The Legend of Zelda: Breath of the Wild', 'The Legend of Zelda: Tears of the Kingdom'], 5: ['Animal Crossing: New Horizons', 'Pokémon Scarlet and Violet'] } },
+  'cat-americas': { gold: ['Cougar', 'Sphynx', 'Munchkin'], out: { 1: ['Cheetah', 'Leopard'], 2: ['Lion', 'Tiger'], 3: ['Persian', 'Maine Coon'], 4: ['House cat', 'British Shorthair'], 5: ['Siamese', 'Tabby'] } },
+  'americas-starflag': { gold: ['Chile', 'Venezuela', 'Paraguay'], out: { 1: ['United States', 'Canada'], 2: ['Brazil', 'Jamaica'], 3: ['Colombia', 'Ecuador'], 4: ['Argentina', 'Peru'], 5: ['Cuba', 'Panama'] } },
+  'monster-undead': { gold: ['Freddy Krueger', 'Bride of Frankenstein', 'La Llorona'], out: { 1: ['Werewolf', 'Witch'], 2: ['Vampire', 'Zombie'], 3: ['Ghost', 'Mummy'], 4: ['Frankenstein\'s monster', 'Headless Horseman'], 5: ['Jason Voorhees'] } },
+  'dance-solostage': { gold: ['Flamenco', 'Belly dance', 'Highland dance'], out: { 1: ['Waltz', 'Tango'], 2: ['Macarena', 'Gangnam Style'], 3: ['Hip hop', 'Breakdancing'], 4: ['Ballet', 'Contemporary'], 5: ['Tap dance', 'Modern dance'] } },
+  'myth-planetarmed': { gold: ['Jupiter', 'Mars', 'Neptune'], out: { 1: ['Athena', 'Aphrodite'], 2: ['Hades', 'Anubis'], 3: ['Zeus', 'Poseidon'], 4: ['Thor', 'Odin'], 5: ['Shiva', 'Vishnu'] } },
+  'dog-bigplain': { gold: ['Rottweiler', 'Great Dane', 'Dalmatian'], out: { 1: ['French Bulldog', 'Chihuahua'], 2: ['Labrador Retriever', 'Golden Retriever'], 3: ['Poodle', 'Bulldog'], 4: ['German Shepherd', 'Siberian Husky'], 5: ['Border Collie', 'Saint Bernard'] } },
+  'disneyfilm-pixaroscar': { gold: ['Finding Nemo', 'Monsters, Inc.', 'Up'], out: { 1: ['Frozen', 'Aladdin'], 2: ['Peter Pan', 'The Jungle Book'], 3: ['Inside Out', 'Coco'], 4: ['The Lion King', 'Lilo & Stitch'], 5: ['Toy Story', 'Cars'] } },
+  'cardgame-usatricks': { gold: ['Bridge', 'Hearts', 'Spades'], out: { 1: ['Uno', 'Go Fish'], 2: ['Magic: The Gathering', 'Pokémon cards'], 3: ['Rummy', 'Crazy Eights'], 4: ['Solitaire', 'Blackjack'], 5: ['Poker', 'Gin rummy'] } },
+  'chocolate-oldplain': { gold: ['Toblerone', 'Milka', 'Butterfinger'], out: { 1: ['Snickers', 'Twix'], 2: ['Kit Kat', 'Dairy Milk'], 3: ['Bounty', 'Aero'], 4: ['Hershey\'s', 'Mounds'], 5: ['Crunchie', 'Flake'] } },
+  'aimsport-pub': { gold: ['Pool', 'Snooker', 'Billiards'], out: { 1: ['Basketball', 'Curling'], 2: ['Archery', 'Golf'], 3: ['Mini golf', 'Horseshoes'], 4: ['Darts', 'Axe throwing'], 5: ['Bowling', 'Candlepin bowling'] } },
+  'bag-travel': { gold: ['Duffel bag', 'Garment bag', 'Trolley bag'], out: { 1: ['Handbag', 'Tote bag'], 2: ['Sleeping bag', 'Tea bag'], 3: ['Backpack', 'Suitcase'], 4: ['Plastic bag', 'Paper bag'], 5: ['Bin bag', 'Gym bag'] } },
+  'duo-notusa': { gold: ['Wallace and Gromit', 'Asterix and Obelix', 'Goku and Vegeta'], out: { 1: ['Woody and Buzz', 'SpongeBob and Patrick'], 2: ['Tom and Jerry', 'Batman and Robin'], 3: ['Sherlock Holmes and Dr. Watson', 'Romeo and Juliet'], 4: ['Mario and Luigi'], 5: ['Tintin and Snowy'] } },
+  'nodice-oldfamily': { gold: ['Dominoes', 'Chinese checkers', 'Pick-up sticks'], out: { 1: ['Chess', 'Checkers'], 2: ['Jenga', 'Twister'], 3: ['Candy Land', 'Operation'], 4: ['Uno', 'Sorry!'], 5: ['Scrabble', 'The Game of Life'] } },
+  'currency-weight': { gold: ['Pound', 'Peso', 'Lira'], out: { 1: ['Drachma', 'Deutsche Mark'], 2: ['Euro', 'Ruble'], 3: ['Franc', 'Real'], 4: ['Colón'], 5: ['Dollar', 'Yen'] } },
+  'fried-plaindeep': { gold: ['French fries', 'Potato chips', 'Falafel'], out: { 1: ['Fried chicken', 'Chicken nuggets'], 2: ['Doughnut', 'Onion rings'], 3: ['Fish and chips', 'Tempura'], 4: ['Churros', 'Samosa'], 5: ['Fried egg', 'Fried rice'] } },
+  'seaanimal-smallfish': { gold: ['Seahorse', 'Clownfish', 'Barracuda'], out: { 1: ['Sea turtle', 'Blue whale'], 2: ['Shark', 'Dolphin'], 3: ['Octopus', 'Crab'], 4: ['Jellyfish', 'Stingray'], 5: ['Starfish', 'Penguin'] } },
+  'uniform-outdoor': { gold: ['Postman', 'Sailor', 'Jockey'], out: { 1: ['Nurse', 'Doctor'], 2: ['Police officer', 'Security guard'], 3: ['Pilot', 'Chef'], 4: ['Firefighter', 'Sheriff'], 5: ['Soldier', 'Marine'] } },
+  'rabbitbearfox-toons': { gold: ['Roger Rabbit', 'Buster Bunny', 'Usagi Yojimbo'], out: { 1: ['Winnie the Pooh', 'Paddington'], 2: ['Po', 'Judy Hopps'], 3: ['Yogi Bear', 'Tails'], 4: ['Bugs Bunny', 'Thumper'], 5: ['Easter Bunny', 'Harvey'] } },
+  'coffeetea-milky': { gold: ['Latte', 'Flat white', 'Iced coffee'], out: { 1: ['Green tea', 'Black tea'], 2: ['Earl Grey', 'Chamomile'], 3: ['Espresso', 'Americano'], 4: ['Mocha', 'Frappuccino'], 5: ['Cappuccino', 'Macchiato'] } },
+  'fastener-building': { gold: ['Screw', 'Nail', 'Nut and bolt'], out: { 1: ['Velcro', 'Shoelace'], 2: ['Zip', 'Safety pin'], 3: ['Button', 'Lid'], 4: ['Padlock'], 5: ['Buckle', 'Hook and eye'] } },
+  'gamegirl-weapon': { gold: ['Kitana', 'Amy Rose', 'Mileena'], out: { 1: ['Princess Peach', 'Princess Zelda'], 2: ['Chun-Li', 'Ms. Pac-Man'], 3: ['Ellie', 'Aloy'], 4: ['Lara Croft'], 5: ['Jill Valentine', 'Ada Wong'] } },
+  'athletics-newfield': { gold: ['Javelin', 'Decathlon', 'Heptathlon'], out: { 1: ['100 metres', 'Hurdles'], 2: ['Marathon', 'Race walk'], 3: ['Long jump', 'High jump'], 4: ['Hammer throw', 'Standing long jump'], 5: ['Pentathlon'] } },
+  'empire-asia': { gold: ['Mughal Empire', 'Tokugawa shogunate', 'Safavid Empire'], out: { 1: ['Roman Empire', 'Mongol Empire'], 2: ['Ottoman Empire', 'Byzantine Empire'], 3: ['British Empire', 'Spanish Empire'], 4: ['Russian Empire', 'Austro-Hungarian Empire'], 5: ['Qing dynasty'] } },
+  'salad-cooked': { gold: ['Potato salad', 'Pasta salad', 'Niçoise salad'], out: { 1: ['Caesar salad', 'Greek salad'], 2: ['Coleslaw', 'Waldorf salad'], 3: ['Fruit salad', 'Som tam'], 4: ['Tabbouleh', 'Fattoush'], 5: ['Garden salad', 'Seaweed salad'] } },
+  'prickly-eaten': { gold: ['Pineapple', 'Pufferfish', 'Durian'], out: { 1: ['Hedgehog', 'Thistle'], 2: ['Cactus', 'Rose'], 3: ['Needle', 'Barbed wire'], 4: ['Porcupine', 'Echidna'], 5: ['Sea urchin', 'Dragon fruit'] } },
+  'heroteam-nopowers': { gold: ['Mystery Inc.', 'Suicide Squad', 'Gatchaman'], out: { 1: ['Teenage Mutant Ninja Turtles', 'Power Rangers'], 2: ['Avengers', 'X-Men'], 3: ['Justice League', 'Teen Titans'], 4: ['Thunderbirds', 'Fellowship of the Ring'], 5: ['Three Musketeers', 'Magnificent Seven'] } },
+  'strategygame-usawar': { gold: ['Command & Conquer', 'Warcraft', 'Heroes of Might and Magic'], out: { 1: ['Chess', 'Risk'], 2: ['Civilization', 'Age of Empires'], 3: ['The Sims', 'Plants vs. Zombies'], 4: ['StarCraft', 'Warhammer 40,000'], 5: ['XCOM', 'Advance Wars'] } },
+  'philosopher-ancient': { gold: ['Sun Tzu', 'Avicenna', 'Zhuangzi'], out: { 1: ['Friedrich Nietzsche', 'René Descartes'], 2: ['Plato', 'Aristotle'], 3: ['Pythagoras', 'Lao Tzu'], 4: ['Socrates', 'Hypatia'], 5: ['Diogenes', 'Epicurus'] } },
+  'rice-spicymeat': { gold: ['Biryani', 'Jambalaya', 'Nasi goreng'], out: { 1: ['Fried rice', 'Sushi'], 2: ['Risotto', 'Arancini'], 3: ['Rice pudding', 'Mango sticky rice'], 4: ['Rice and beans', 'Pilaf'], 5: ['Paella', 'Arroz con pollo'] } },
+  'light-coolout': { gold: ['Moon', 'Firefly', 'Lighthouse'], out: { 1: ['Candle', 'Torch'], 2: ['Sun', 'Light bulb'], 3: ['Stars', 'Lightning'], 4: ['TV', 'Fairy lights'], 5: ['Traffic light', 'Neon sign'] } },
+  'flag-europe': { gold: ['Hammer and sickle', 'Map', 'Crown'], out: { 1: ['Star', 'Stripes'], 2: ['Crescent', 'Sun'], 3: ['Maple leaf', 'Circle'], 4: ['Dragon', 'Lion'], 5: ['Wheel', 'Sword'] } },
+  'league-solo': { gold: ['Formula 1', 'Tour de France', 'Kentucky Derby'], out: { 1: ['NFL', 'NBA'], 2: ['FIFA World Cup', 'Champions League'], 3: ['Premier League', 'La Liga'], 4: ['Super Bowl', 'Rugby World Cup'], 5: ['Six Nations', 'The Ashes'] } },
+  'martialarts-hkcomedy': { gold: ['Drunken Master', 'Snake in the Eagle\'s Shadow', 'Wing Chun'], out: { 1: ['Kung Fu Panda', 'The Karate Kid'], 2: ['Kill Bill', 'Rush Hour'], 3: ['Enter the Dragon', 'Shaolin Soccer'], 4: ['Kung Fu Hustle', 'Ip Man'], 5: ['Fist of Fury', 'Once Upon a Time in China'] } },
 }
 
 describe.each(PUZZLES.filter((p) => PINS[p.id]).map((p) => [p.id, p] as const))('puzzle %s plays as designed', (id, puzzle) => {

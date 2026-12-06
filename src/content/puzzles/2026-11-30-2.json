@@ -1,0 +1,50 @@
+{
+  "id": "aimsport-pub",
+  "area": "sport",
+  "prompt": "Name a sport where you aim",
+  "poolId": "aimsport",
+  "difficulty": "easy",
+  "vein": "Solo indoor ball games you find in pubs",
+  "filters": [
+    {
+      "rule": "Played on your own",
+      "test": {
+        "tag": "team",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Not at the Olympics",
+      "test": {
+        "tag": "olympic",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Played indoors",
+      "test": {
+        "tag": "outdoors",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "You aim a ball",
+      "test": {
+        "tag": "ball",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "Often played in pubs",
+      "test": {
+        "tag": "pub",
+        "op": "==",
+        "value": true
+      }
+    }
+  ]
+}

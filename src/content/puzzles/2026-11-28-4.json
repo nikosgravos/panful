@@ -1,0 +1,50 @@
+{
+  "id": "uniform-outdoor",
+  "area": "culture",
+  "prompt": "Name a job with a uniform",
+  "poolId": "uniform",
+  "difficulty": "medium",
+  "vein": "Unarmed hat-wearers working outdoors",
+  "filters": [
+    {
+      "rule": "Wears a hat or helmet",
+      "test": {
+        "tag": "hat",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "Job name is one word",
+      "test": {
+        "tag": "words",
+        "op": "==",
+        "value": 1
+      }
+    },
+    {
+      "rule": "Works mainly outdoors",
+      "test": {
+        "tag": "outdoors",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "Not an emergency service",
+      "test": {
+        "tag": "emergency",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Doesn't carry a weapon",
+      "test": {
+        "tag": "armed",
+        "op": "==",
+        "value": false
+      }
+    }
+  ]
+}

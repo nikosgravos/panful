@@ -1,0 +1,50 @@
+{
+  "id": "monarchy-micro",
+  "area": "world",
+  "prompt": "Name a country with a king or queen",
+  "poolId": "monarchy",
+  "difficulty": "hard",
+  "vein": "Landlocked European microstates",
+  "filters": [
+    {
+      "rule": "In Europe",
+      "test": {
+        "tag": "continent",
+        "op": "==",
+        "value": "europe"
+      }
+    },
+    {
+      "rule": "Under 15 million people",
+      "test": {
+        "tag": "population",
+        "op": "<",
+        "value": 15000000
+      }
+    },
+    {
+      "rule": "Not in the EU",
+      "test": {
+        "tag": "eu",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Ruler isn't a king or queen",
+      "test": {
+        "tag": "title",
+        "op": "!=",
+        "value": "king"
+      }
+    },
+    {
+      "rule": "Landlocked",
+      "test": {
+        "tag": "landlocked",
+        "op": "==",
+        "value": true
+      }
+    }
+  ]
+}

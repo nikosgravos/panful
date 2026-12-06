@@ -1,0 +1,50 @@
+{
+  "id": "athletics-newfield",
+  "area": "sport",
+  "prompt": "Name a track and field event",
+  "poolId": "athletics",
+  "difficulty": "medium",
+  "vein": "One-word Olympic field events newer than 1896",
+  "filters": [
+    {
+      "rule": "Not held on the track",
+      "test": {
+        "tag": "track",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Not a race",
+      "test": {
+        "tag": "metres",
+        "op": "==",
+        "value": 0
+      }
+    },
+    {
+      "rule": "Not at the 1896 Olympics",
+      "test": {
+        "tag": "first",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Name is one word",
+      "test": {
+        "tag": "words",
+        "op": "==",
+        "value": 1
+      }
+    },
+    {
+      "rule": "At the Paris 2024 Olympics",
+      "test": {
+        "tag": "olympic",
+        "op": "==",
+        "value": true
+      }
+    }
+  ]
+}

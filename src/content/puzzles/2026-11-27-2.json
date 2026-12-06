@@ -1,0 +1,50 @@
+{
+  "id": "tool-oldhand",
+  "area": "home",
+  "prompt": "Name a tool",
+  "poolId": "tool",
+  "difficulty": "easy",
+  "vein": "Ancient hand tools for the toolbox",
+  "filters": [
+    {
+      "rule": "Not a garden tool",
+      "test": {
+        "tag": "garden",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Toolbox-sized",
+      "test": {
+        "tag": "size",
+        "op": "==",
+        "value": "medium"
+      }
+    },
+    {
+      "rule": "Not for hitting",
+      "test": {
+        "tag": "job",
+        "op": "!=",
+        "value": "hit"
+      }
+    },
+    {
+      "rule": "No power needed",
+      "test": {
+        "tag": "electric",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Used before the year 1500",
+      "test": {
+        "tag": "ancient",
+        "op": "==",
+        "value": true
+      }
+    }
+  ]
+}

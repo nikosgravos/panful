@@ -1,0 +1,1228 @@
+{
+ "id": "currency",
+ "title": "Currencies",
+ "rules": "A national currency, today's or a famous old one, by its everyday name (\"dollar\", \"yen\"); country forms like \"Canadian dollar\" count as the plain name. Cryptocurrencies (Bitcoin) don't count. continent = where it's mainly used: europe, asia (the Middle East counts), africa, americas, oceania, several (widely used on more than one continent: dollar, pound, franc, dinar, dirham). current = still in use today (Bulgaria swapped the lev for the euro in 2026). shared = used by more than one country under that name (dollar, peso, franc, rupee). symbol = has a sign of its own that isn't just letters: € $ £ ¥ ₹ ₽ ₩ ₺ ₪ ฿ ₫ ₴ ₦ ₵ ₲ ₡ (the peso's $ counts). g20 = the main currency of a G20 country (the euro counts, through Germany, France and Italy). namedAfterPerson = named after a person (Bolívar, Balboa, Columbus for the colón). meaning = what its name first meant: weight (a unit of weight: pound, lira, peso, mark, shekel, baht), round (yen, yuan, won), metal (gold, silver or copper: zloty, guilder, rupee, dong), royal (a crown or king: krona, real, riyal), coin (an older coin: dinar, dirham), place (a place or people: euro, franc, rand; the dollar is from Joachimsthal), person, animal (leu, kuna, quetzal), other.",
+ "source": "Hand-made list: scripts/pools/lists/currency.txt (npm run pool:list currency)",
+ "built": "2026-12-06",
+ "answers": [
+  {
+   "id": "dollar",
+   "name": "Dollar",
+   "aliases": [
+    "us dollar",
+    "american dollar",
+    "canadian dollar",
+    "australian dollar",
+    "usd",
+    "buck"
+   ],
+   "pop": 99,
+   "tags": {
+    "continent": "several",
+    "current": true,
+    "shared": true,
+    "symbol": true,
+    "g20": true,
+    "namedAfterPerson": false,
+    "meaning": "place"
+   }
+  },
+  {
+   "id": "euro",
+   "name": "Euro",
+   "aliases": [
+    "euros",
+    "eur"
+   ],
+   "pop": 98,
+   "tags": {
+    "continent": "europe",
+    "current": true,
+    "shared": true,
+    "symbol": true,
+    "g20": true,
+    "namedAfterPerson": false,
+    "meaning": "place"
+   }
+  },
+  {
+   "id": "pound",
+   "name": "Pound",
+   "aliases": [
+    "pound sterling",
+    "sterling",
+    "british pound",
+    "gbp",
+    "quid"
+   ],
+   "pop": 94,
+   "tags": {
+    "continent": "several",
+    "current": true,
+    "shared": true,
+    "symbol": true,
+    "g20": true,
+    "namedAfterPerson": false,
+    "meaning": "weight"
+   }
+  },
+  {
+   "id": "yen",
+   "name": "Yen",
+   "aliases": [
+    "japanese yen",
+    "jpy"
+   ],
+   "pop": 92,
+   "tags": {
+    "continent": "asia",
+    "current": true,
+    "shared": false,
+    "symbol": true,
+    "g20": true,
+    "namedAfterPerson": false,
+    "meaning": "round"
+   }
+  },
+  {
+   "id": "yuan",
+   "name": "Yuan",
+   "aliases": [
+    "renminbi",
+    "rmb",
+    "chinese yuan",
+    "cny"
+   ],
+   "pop": 84,
+   "tags": {
+    "continent": "asia",
+    "current": true,
+    "shared": false,
+    "symbol": true,
+    "g20": true,
+    "namedAfterPerson": false,
+    "meaning": "round"
+   }
+  },
+  {
+   "id": "rupee",
+   "name": "Rupee",
+   "aliases": [
+    "indian rupee",
+    "rupees",
+    "inr"
+   ],
+   "pop": 84,
+   "tags": {
+    "continent": "asia",
+    "current": true,
+    "shared": true,
+    "symbol": true,
+    "g20": true,
+    "namedAfterPerson": false,
+    "meaning": "metal"
+   }
+  },
+  {
+   "id": "peso",
+   "name": "Peso",
+   "aliases": [
+    "mexican peso",
+    "argentine peso",
+    "pesos"
+   ],
+   "pop": 84,
+   "tags": {
+    "continent": "americas",
+    "current": true,
+    "shared": true,
+    "symbol": true,
+    "g20": true,
+    "namedAfterPerson": false,
+    "meaning": "weight"
+   }
+  },
+  {
+   "id": "franc",
+   "name": "Franc",
+   "aliases": [
+    "swiss franc",
+    "french franc",
+    "cfa franc",
+    "francs"
+   ],
+   "pop": 80,
+   "tags": {
+    "continent": "several",
+    "current": true,
+    "shared": true,
+    "symbol": false,
+    "g20": false,
+    "namedAfterPerson": false,
+    "meaning": "place"
+   }
+  },
+  {
+   "id": "ruble",
+   "name": "Ruble",
+   "aliases": [
+    "rouble",
+    "russian ruble"
+   ],
+   "pop": 78,
+   "tags": {
+    "continent": "europe",
+    "current": true,
+    "shared": true,
+    "symbol": true,
+    "g20": true,
+    "namedAfterPerson": false,
+    "meaning": "other"
+   }
+  },
+  {
+   "id": "won",
+   "name": "Won",
+   "aliases": [
+    "korean won"
+   ],
+   "pop": 66,
+   "tags": {
+    "continent": "asia",
+    "current": true,
+    "shared": true,
+    "symbol": true,
+    "g20": true,
+    "namedAfterPerson": false,
+    "meaning": "round"
+   }
+  },
+  {
+   "id": "lira",
+   "name": "Lira",
+   "aliases": [
+    "turkish lira",
+    "italian lira"
+   ],
+   "pop": 66,
+   "tags": {
+    "continent": "asia",
+    "current": true,
+    "shared": true,
+    "symbol": true,
+    "g20": true,
+    "namedAfterPerson": false,
+    "meaning": "weight"
+   }
+  },
+  {
+   "id": "real",
+   "name": "Real",
+   "aliases": [
+    "brazilian real",
+    "reais"
+   ],
+   "pop": 64,
+   "tags": {
+    "continent": "americas",
+    "current": true,
+    "shared": false,
+    "symbol": false,
+    "g20": true,
+    "namedAfterPerson": false,
+    "meaning": "royal"
+   }
+  },
+  {
+   "id": "rand",
+   "name": "Rand",
+   "aliases": [
+    "south african rand"
+   ],
+   "pop": 58,
+   "tags": {
+    "continent": "africa",
+    "current": true,
+    "shared": false,
+    "symbol": false,
+    "g20": true,
+    "namedAfterPerson": false,
+    "meaning": "place"
+   }
+  },
+  {
+   "id": "krona",
+   "name": "Krona",
+   "aliases": [
+    "swedish krona",
+    "kronor",
+    "icelandic krona"
+   ],
+   "pop": 56,
+   "tags": {
+    "continent": "europe",
+    "current": true,
+    "shared": true,
+    "symbol": false,
+    "g20": false,
+    "namedAfterPerson": false,
+    "meaning": "royal"
+   }
+  },
+  {
+   "id": "dinar",
+   "name": "Dinar",
+   "aliases": [
+    "dinars"
+   ],
+   "pop": 56,
+   "tags": {
+    "continent": "several",
+    "current": true,
+    "shared": true,
+    "symbol": false,
+    "g20": false,
+    "namedAfterPerson": false,
+    "meaning": "coin"
+   }
+  },
+  {
+   "id": "krone",
+   "name": "Krone",
+   "aliases": [
+    "danish krone",
+    "norwegian krone",
+    "kroner"
+   ],
+   "pop": 52,
+   "tags": {
+    "continent": "europe",
+    "current": true,
+    "shared": true,
+    "symbol": false,
+    "g20": false,
+    "namedAfterPerson": false,
+    "meaning": "royal"
+   }
+  },
+  {
+   "id": "dirham",
+   "name": "Dirham",
+   "aliases": [
+    "dirhams"
+   ],
+   "pop": 52,
+   "tags": {
+    "continent": "several",
+    "current": true,
+    "shared": true,
+    "symbol": false,
+    "g20": false,
+    "namedAfterPerson": false,
+    "meaning": "coin"
+   }
+  },
+  {
+   "id": "riyal",
+   "name": "Riyal",
+   "aliases": [
+    "rial",
+    "saudi riyal",
+    "qatari riyal"
+   ],
+   "pop": 52,
+   "tags": {
+    "continent": "asia",
+    "current": true,
+    "shared": true,
+    "symbol": false,
+    "g20": true,
+    "namedAfterPerson": false,
+    "meaning": "royal"
+   }
+  },
+  {
+   "id": "drachma",
+   "name": "Drachma",
+   "aliases": [
+    "drachmas",
+    "greek drachma"
+   ],
+   "pop": 50,
+   "tags": {
+    "continent": "europe",
+    "current": false,
+    "shared": false,
+    "symbol": false,
+    "g20": false,
+    "namedAfterPerson": false,
+    "meaning": "other"
+   }
+  },
+  {
+   "id": "shekel",
+   "name": "Shekel",
+   "aliases": [
+    "new shekel",
+    "sheqel"
+   ],
+   "pop": 48,
+   "tags": {
+    "continent": "asia",
+    "current": true,
+    "shared": false,
+    "symbol": true,
+    "g20": false,
+    "namedAfterPerson": false,
+    "meaning": "weight"
+   }
+  },
+  {
+   "id": "baht",
+   "name": "Baht",
+   "aliases": [
+    "thai baht"
+   ],
+   "pop": 48,
+   "tags": {
+    "continent": "asia",
+    "current": true,
+    "shared": false,
+    "symbol": true,
+    "g20": false,
+    "namedAfterPerson": false,
+    "meaning": "weight"
+   }
+  },
+  {
+   "id": "deutsche-mark",
+   "name": "Deutsche Mark",
+   "aliases": [
+    "mark",
+    "german mark",
+    "deutschmark"
+   ],
+   "pop": 48,
+   "tags": {
+    "continent": "europe",
+    "current": false,
+    "shared": false,
+    "symbol": false,
+    "g20": false,
+    "namedAfterPerson": false,
+    "meaning": "weight"
+   }
+  },
+  {
+   "id": "zloty",
+   "name": "Zloty",
+   "aliases": [
+    "złoty",
+    "polish zloty"
+   ],
+   "pop": 46,
+   "tags": {
+    "continent": "europe",
+    "current": true,
+    "shared": false,
+    "symbol": false,
+    "g20": false,
+    "namedAfterPerson": false,
+    "meaning": "metal"
+   }
+  },
+  {
+   "id": "rupiah",
+   "name": "Rupiah",
+   "aliases": [
+    "indonesian rupiah"
+   ],
+   "pop": 44,
+   "tags": {
+    "continent": "asia",
+    "current": true,
+    "shared": false,
+    "symbol": false,
+    "g20": true,
+    "namedAfterPerson": false,
+    "meaning": "metal"
+   }
+  },
+  {
+   "id": "peseta",
+   "name": "Peseta",
+   "aliases": [
+    "spanish peseta"
+   ],
+   "pop": 44,
+   "tags": {
+    "continent": "europe",
+    "current": false,
+    "shared": false,
+    "symbol": false,
+    "g20": false,
+    "namedAfterPerson": false,
+    "meaning": "weight"
+   }
+  },
+  {
+   "id": "dong",
+   "name": "Dong",
+   "aliases": [
+    "vietnamese dong"
+   ],
+   "pop": 42,
+   "tags": {
+    "continent": "asia",
+    "current": true,
+    "shared": false,
+    "symbol": true,
+    "g20": false,
+    "namedAfterPerson": false,
+    "meaning": "metal"
+   }
+  },
+  {
+   "id": "ringgit",
+   "name": "Ringgit",
+   "aliases": [
+    "malaysian ringgit"
+   ],
+   "pop": 40,
+   "tags": {
+    "continent": "asia",
+    "current": true,
+    "shared": false,
+    "symbol": false,
+    "g20": false,
+    "namedAfterPerson": false,
+    "meaning": "other"
+   }
+  },
+  {
+   "id": "forint",
+   "name": "Forint",
+   "aliases": [
+    "hungarian forint"
+   ],
+   "pop": 40,
+   "tags": {
+    "continent": "europe",
+    "current": true,
+    "shared": false,
+    "symbol": false,
+    "g20": false,
+    "namedAfterPerson": false,
+    "meaning": "place"
+   }
+  },
+  {
+   "id": "shilling",
+   "name": "Shilling",
+   "aliases": [
+    "kenyan shilling",
+    "shillings"
+   ],
+   "pop": 40,
+   "tags": {
+    "continent": "africa",
+    "current": true,
+    "shared": true,
+    "symbol": false,
+    "g20": false,
+    "namedAfterPerson": false,
+    "meaning": "other"
+   }
+  },
+  {
+   "id": "koruna",
+   "name": "Koruna",
+   "aliases": [
+    "czech koruna",
+    "crown"
+   ],
+   "pop": 34,
+   "tags": {
+    "continent": "europe",
+    "current": true,
+    "shared": false,
+    "symbol": false,
+    "g20": false,
+    "namedAfterPerson": false,
+    "meaning": "royal"
+   }
+  },
+  {
+   "id": "naira",
+   "name": "Naira",
+   "aliases": [
+    "nigerian naira"
+   ],
+   "pop": 34,
+   "tags": {
+    "continent": "africa",
+    "current": true,
+    "shared": false,
+    "symbol": true,
+    "g20": false,
+    "namedAfterPerson": false,
+    "meaning": "place"
+   }
+  },
+  {
+   "id": "hryvnia",
+   "name": "Hryvnia",
+   "aliases": [
+    "ukrainian hryvnia"
+   ],
+   "pop": 32,
+   "tags": {
+    "continent": "europe",
+    "current": true,
+    "shared": false,
+    "symbol": true,
+    "g20": false,
+    "namedAfterPerson": false,
+    "meaning": "other"
+   }
+  },
+  {
+   "id": "guilder",
+   "name": "Guilder",
+   "aliases": [
+    "dutch guilder",
+    "gulden",
+    "florin"
+   ],
+   "pop": 32,
+   "tags": {
+    "continent": "europe",
+    "current": false,
+    "shared": false,
+    "symbol": false,
+    "g20": false,
+    "namedAfterPerson": false,
+    "meaning": "metal"
+   }
+  },
+  {
+   "id": "leu",
+   "name": "Leu",
+   "aliases": [
+    "romanian leu",
+    "lei"
+   ],
+   "pop": 30,
+   "tags": {
+    "continent": "europe",
+    "current": true,
+    "shared": true,
+    "symbol": false,
+    "g20": false,
+    "namedAfterPerson": false,
+    "meaning": "animal"
+   }
+  },
+  {
+   "id": "lev",
+   "name": "Lev",
+   "aliases": [
+    "bulgarian lev",
+    "leva"
+   ],
+   "pop": 30,
+   "tags": {
+    "continent": "europe",
+    "current": false,
+    "shared": false,
+    "symbol": false,
+    "g20": false,
+    "namedAfterPerson": false,
+    "meaning": "animal"
+   }
+  },
+  {
+   "id": "escudo",
+   "name": "Escudo",
+   "aliases": [
+    "portuguese escudo"
+   ],
+   "pop": 28,
+   "tags": {
+    "continent": "africa",
+    "current": true,
+    "shared": false,
+    "symbol": false,
+    "g20": false,
+    "namedAfterPerson": false,
+    "meaning": "other"
+   }
+  },
+  {
+   "id": "bolivar",
+   "name": "Bolívar",
+   "aliases": [
+    "bolivar"
+   ],
+   "pop": 28,
+   "tags": {
+    "continent": "americas",
+    "current": true,
+    "shared": false,
+    "symbol": false,
+    "g20": false,
+    "namedAfterPerson": true,
+    "meaning": "person"
+   }
+  },
+  {
+   "id": "schilling",
+   "name": "Schilling",
+   "aliases": [
+    "austrian schilling"
+   ],
+   "pop": 24,
+   "tags": {
+    "continent": "europe",
+    "current": false,
+    "shared": false,
+    "symbol": false,
+    "g20": false,
+    "namedAfterPerson": false,
+    "meaning": "other"
+   }
+  },
+  {
+   "id": "cedi",
+   "name": "Cedi",
+   "aliases": [
+    "ghanaian cedi"
+   ],
+   "pop": 24,
+   "tags": {
+    "continent": "africa",
+    "current": true,
+    "shared": false,
+    "symbol": true,
+    "g20": false,
+    "namedAfterPerson": false,
+    "meaning": "other"
+   }
+  },
+  {
+   "id": "sol",
+   "name": "Sol",
+   "aliases": [
+    "peruvian sol",
+    "nuevo sol"
+   ],
+   "pop": 24,
+   "tags": {
+    "continent": "americas",
+    "current": true,
+    "shared": false,
+    "symbol": false,
+    "g20": false,
+    "namedAfterPerson": false,
+    "meaning": "other"
+   }
+  },
+  {
+   "id": "kuna",
+   "name": "Kuna",
+   "aliases": [
+    "croatian kuna"
+   ],
+   "pop": 22,
+   "tags": {
+    "continent": "europe",
+    "current": false,
+    "shared": false,
+    "symbol": false,
+    "g20": false,
+    "namedAfterPerson": false,
+    "meaning": "animal"
+   }
+  },
+  {
+   "id": "tenge",
+   "name": "Tenge",
+   "aliases": [
+    "kazakh tenge"
+   ],
+   "pop": 22,
+   "tags": {
+    "continent": "asia",
+    "current": true,
+    "shared": false,
+    "symbol": true,
+    "g20": false,
+    "namedAfterPerson": false,
+    "meaning": "coin"
+   }
+  },
+  {
+   "id": "quetzal",
+   "name": "Quetzal",
+   "pop": 22,
+   "tags": {
+    "continent": "americas",
+    "current": true,
+    "shared": false,
+    "symbol": false,
+    "g20": false,
+    "namedAfterPerson": false,
+    "meaning": "animal"
+   }
+  },
+  {
+   "id": "colon",
+   "name": "Colón",
+   "aliases": [
+    "colon"
+   ],
+   "pop": 22,
+   "tags": {
+    "continent": "americas",
+    "current": true,
+    "shared": false,
+    "symbol": true,
+    "g20": false,
+    "namedAfterPerson": true,
+    "meaning": "person"
+   }
+  },
+  {
+   "id": "denarius",
+   "name": "Denarius",
+   "aliases": [
+    "denarii"
+   ],
+   "pop": 22,
+   "tags": {
+    "continent": "europe",
+    "current": false,
+    "shared": false,
+    "symbol": false,
+    "g20": false,
+    "namedAfterPerson": false,
+    "meaning": "other"
+   }
+  },
+  {
+   "id": "taka",
+   "name": "Taka",
+   "aliases": [
+    "bangladeshi taka"
+   ],
+   "pop": 20,
+   "tags": {
+    "continent": "asia",
+    "current": true,
+    "shared": false,
+    "symbol": true,
+    "g20": false,
+    "namedAfterPerson": false,
+    "meaning": "coin"
+   }
+  },
+  {
+   "id": "doubloon",
+   "name": "Doubloon",
+   "aliases": [
+    "doubloons"
+   ],
+   "pop": 20,
+   "tags": {
+    "continent": "europe",
+    "current": false,
+    "shared": false,
+    "symbol": false,
+    "g20": false,
+    "namedAfterPerson": false,
+    "meaning": "other"
+   }
+  },
+  {
+   "id": "birr",
+   "name": "Birr",
+   "aliases": [
+    "ethiopian birr"
+   ],
+   "pop": 18,
+   "tags": {
+    "continent": "africa",
+    "current": true,
+    "shared": false,
+    "symbol": false,
+    "g20": false,
+    "namedAfterPerson": false,
+    "meaning": "metal"
+   }
+  },
+  {
+   "id": "kwacha",
+   "name": "Kwacha",
+   "pop": 18,
+   "tags": {
+    "continent": "africa",
+    "current": true,
+    "shared": true,
+    "symbol": false,
+    "g20": false,
+    "namedAfterPerson": false,
+    "meaning": "other"
+   }
+  },
+  {
+   "id": "lari",
+   "name": "Lari",
+   "aliases": [
+    "georgian lari"
+   ],
+   "pop": 18,
+   "tags": {
+    "continent": "asia",
+    "current": true,
+    "shared": false,
+    "symbol": true,
+    "g20": false,
+    "namedAfterPerson": false,
+    "meaning": "other"
+   }
+  },
+  {
+   "id": "manat",
+   "name": "Manat",
+   "pop": 18,
+   "tags": {
+    "continent": "asia",
+    "current": true,
+    "shared": true,
+    "symbol": true,
+    "g20": false,
+    "namedAfterPerson": false,
+    "meaning": "coin"
+   }
+  },
+  {
+   "id": "afghani",
+   "name": "Afghani",
+   "pop": 18,
+   "tags": {
+    "continent": "asia",
+    "current": true,
+    "shared": false,
+    "symbol": true,
+    "g20": false,
+    "namedAfterPerson": false,
+    "meaning": "place"
+   }
+  },
+  {
+   "id": "lempira",
+   "name": "Lempira",
+   "pop": 18,
+   "tags": {
+    "continent": "americas",
+    "current": true,
+    "shared": false,
+    "symbol": false,
+    "g20": false,
+    "namedAfterPerson": true,
+    "meaning": "person"
+   }
+  },
+  {
+   "id": "cordoba",
+   "name": "Córdoba",
+   "aliases": [
+    "cordoba"
+   ],
+   "pop": 18,
+   "tags": {
+    "continent": "americas",
+    "current": true,
+    "shared": false,
+    "symbol": false,
+    "g20": false,
+    "namedAfterPerson": true,
+    "meaning": "person"
+   }
+  },
+  {
+   "id": "balboa",
+   "name": "Balboa",
+   "pop": 18,
+   "tags": {
+    "continent": "americas",
+    "current": true,
+    "shared": false,
+    "symbol": false,
+    "g20": false,
+    "namedAfterPerson": true,
+    "meaning": "person"
+   }
+  },
+  {
+   "id": "boliviano",
+   "name": "Boliviano",
+   "pop": 18,
+   "tags": {
+    "continent": "americas",
+    "current": true,
+    "shared": false,
+    "symbol": false,
+    "g20": false,
+    "namedAfterPerson": false,
+    "meaning": "place"
+   }
+  },
+  {
+   "id": "markka",
+   "name": "Markka",
+   "aliases": [
+    "finnish markka"
+   ],
+   "pop": 16,
+   "tags": {
+    "continent": "europe",
+    "current": false,
+    "shared": false,
+    "symbol": false,
+    "g20": false,
+    "namedAfterPerson": false,
+    "meaning": "weight"
+   }
+  },
+  {
+   "id": "dram",
+   "name": "Dram",
+   "aliases": [
+    "armenian dram"
+   ],
+   "pop": 16,
+   "tags": {
+    "continent": "asia",
+    "current": true,
+    "shared": false,
+    "symbol": true,
+    "g20": false,
+    "namedAfterPerson": false,
+    "meaning": "coin"
+   }
+  },
+  {
+   "id": "guarani",
+   "name": "Guaraní",
+   "aliases": [
+    "guarani"
+   ],
+   "pop": 16,
+   "tags": {
+    "continent": "americas",
+    "current": true,
+    "shared": false,
+    "symbol": true,
+    "g20": false,
+    "namedAfterPerson": false,
+    "meaning": "place"
+   }
+  },
+  {
+   "id": "ducat",
+   "name": "Ducat",
+   "aliases": [
+    "ducats"
+   ],
+   "pop": 16,
+   "tags": {
+    "continent": "europe",
+    "current": false,
+    "shared": false,
+    "symbol": false,
+    "g20": false,
+    "namedAfterPerson": false,
+    "meaning": "royal"
+   }
+  },
+  {
+   "id": "pula",
+   "name": "Pula",
+   "pop": 14,
+   "tags": {
+    "continent": "africa",
+    "current": true,
+    "shared": false,
+    "symbol": false,
+    "g20": false,
+    "namedAfterPerson": false,
+    "meaning": "other"
+   }
+  },
+  {
+   "id": "kwanza",
+   "name": "Kwanza",
+   "pop": 14,
+   "tags": {
+    "continent": "africa",
+    "current": true,
+    "shared": false,
+    "symbol": false,
+    "g20": false,
+    "namedAfterPerson": false,
+    "meaning": "place"
+   }
+  },
+  {
+   "id": "som",
+   "name": "Som",
+   "aliases": [
+    "sum"
+   ],
+   "pop": 14,
+   "tags": {
+    "continent": "asia",
+    "current": true,
+    "shared": true,
+    "symbol": false,
+    "g20": false,
+    "namedAfterPerson": false,
+    "meaning": "other"
+   }
+  },
+  {
+   "id": "kyat",
+   "name": "Kyat",
+   "pop": 14,
+   "tags": {
+    "continent": "asia",
+    "current": true,
+    "shared": false,
+    "symbol": false,
+    "g20": false,
+    "namedAfterPerson": false,
+    "meaning": "weight"
+   }
+  },
+  {
+   "id": "kip",
+   "name": "Kip",
+   "pop": 14,
+   "tags": {
+    "continent": "asia",
+    "current": true,
+    "shared": false,
+    "symbol": true,
+    "g20": false,
+    "namedAfterPerson": false,
+    "meaning": "other"
+   }
+  },
+  {
+   "id": "riel",
+   "name": "Riel",
+   "pop": 14,
+   "tags": {
+    "continent": "asia",
+    "current": true,
+    "shared": false,
+    "symbol": true,
+    "g20": false,
+    "namedAfterPerson": false,
+    "meaning": "other"
+   }
+  },
+  {
+   "id": "tugrik",
+   "name": "Tugrik",
+   "aliases": [
+    "tögrög"
+   ],
+   "pop": 12,
+   "tags": {
+    "continent": "asia",
+    "current": true,
+    "shared": false,
+    "symbol": true,
+    "g20": false,
+    "namedAfterPerson": false,
+    "meaning": "round"
+   }
+  },
+  {
+   "id": "rufiyaa",
+   "name": "Rufiyaa",
+   "pop": 10,
+   "tags": {
+    "continent": "asia",
+    "current": true,
+    "shared": false,
+    "symbol": false,
+    "g20": false,
+    "namedAfterPerson": false,
+    "meaning": "metal"
+   }
+  },
+  {
+   "id": "kina",
+   "name": "Kina",
+   "pop": 10,
+   "tags": {
+    "continent": "oceania",
+    "current": true,
+    "shared": false,
+    "symbol": false,
+    "g20": false,
+    "namedAfterPerson": false,
+    "meaning": "other"
+   }
+  },
+  {
+   "id": "vatu",
+   "name": "Vatu",
+   "pop": 8,
+   "tags": {
+    "continent": "oceania",
+    "current": true,
+    "shared": false,
+    "symbol": false,
+    "g20": false,
+    "namedAfterPerson": false,
+    "meaning": "other"
+   }
+  },
+  {
+   "id": "tala",
+   "name": "Tala",
+   "pop": 8,
+   "tags": {
+    "continent": "oceania",
+    "current": true,
+    "shared": false,
+    "symbol": false,
+    "g20": false,
+    "namedAfterPerson": false,
+    "meaning": "place"
+   }
+  },
+  {
+   "id": "paʻanga",
+   "name": "Paʻanga",
+   "aliases": [
+    "pa'anga",
+    "paanga"
+   ],
+   "pop": 8,
+   "tags": {
+    "continent": "oceania",
+    "current": true,
+    "shared": false,
+    "symbol": false,
+    "g20": false,
+    "namedAfterPerson": false,
+    "meaning": "other"
+   }
+  }
+ ]
+}

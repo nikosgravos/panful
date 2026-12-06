@@ -1,0 +1,50 @@
+{
+  "id": "philosopher-ancient",
+  "area": "culture",
+  "prompt": "Name a philosopher",
+  "poolId": "philosopher",
+  "difficulty": "hard",
+  "vein": "Ancient non-Greek thinkers who died in peace",
+  "filters": [
+    {
+      "rule": "Born before the year 1000",
+      "test": {
+        "tag": "born",
+        "op": "<",
+        "value": 1000
+      }
+    },
+    {
+      "rule": "Not famous for politics",
+      "test": {
+        "tag": "politics",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Not a religious figure",
+      "test": {
+        "tag": "religious",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Not put to death",
+      "test": {
+        "tag": "executed",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Not Greek",
+      "test": {
+        "tag": "from",
+        "op": "!=",
+        "value": "greece"
+      }
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "id": "chocolate-oldplain",
+  "area": "food",
+  "prompt": "Name a chocolate bar",
+  "poolId": "chocolate",
+  "difficulty": "easy",
+  "vein": "Old one-word bars from outside Britain",
+  "filters": [
+    {
+      "rule": "No caramel or toffee",
+      "test": {
+        "tag": "caramel",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Name is one word",
+      "test": {
+        "tag": "words",
+        "op": "==",
+        "value": 1
+      }
+    },
+    {
+      "rule": "On sale before 1935",
+      "test": {
+        "tag": "launched",
+        "op": "<",
+        "value": 1935
+      }
+    },
+    {
+      "rule": "Not made by Hershey's",
+      "test": {
+        "tag": "maker",
+        "op": "!=",
+        "value": "hershey"
+      }
+    },
+    {
+      "rule": "Not first sold in the UK",
+      "test": {
+        "tag": "from",
+        "op": "!=",
+        "value": "uk"
+      }
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "id": "pizza-styles",
+  "area": "food",
+  "prompt": "Name a pizza",
+  "poolId": "pizza",
+  "difficulty": "easy",
+  "vein": "Round pizza styles named after places",
+  "filters": [
+    {
+      "rule": "No pork on it",
+      "test": {
+        "tag": "pork",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Thin or thick crust",
+      "test": {
+        "tag": "crust",
+        "op": "!=",
+        "value": "regular"
+      }
+    },
+    {
+      "rule": "Named after a place or person",
+      "test": {
+        "tag": "namedAfter",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "A style, not a topping",
+      "test": {
+        "tag": "kind",
+        "op": "==",
+        "value": "style"
+      }
+    },
+    {
+      "rule": "Round, not square",
+      "test": {
+        "tag": "square",
+        "op": "==",
+        "value": false
+      }
+    }
+  ]
+}

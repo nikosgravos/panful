@@ -1,0 +1,1813 @@
+{
+ "id": "philosopher",
+ "title": "Philosophers",
+ "rules": "A real philosopher or great thinker, by the name people know them by. Religious founders count if they are taught as philosophers (Confucius, Buddha, Lao Tzu). from = where they lived and worked: greece, italy (Rome counts), china, india, germany (Austria and Prussia count), france, uk (Ireland counts), usa, other. born = roughly the year they were born (negative for BC). female = a woman. maths = also a famous mathematician or scientist. politics = famous for ideas about government, society or rights. economist = also known as an economist. religious = was a monk, priest, saint or religious teacher. fiction = also wrote famous novels, plays or poems. nobel = won a Nobel Prize. executed = was put to death or killed for their ideas or politics. oneName = known by one name only (Plato, Voltaire, Confucius).",
+ "source": "Hand-made list: scripts/pools/lists/philosopher.txt (npm run pool:list philosopher)",
+ "built": "2026-12-06",
+ "answers": [
+  {
+   "id": "socrates",
+   "name": "Socrates",
+   "pop": 98,
+   "tags": {
+    "from": "greece",
+    "born": -470,
+    "female": false,
+    "maths": false,
+    "politics": false,
+    "economist": false,
+    "religious": false,
+    "fiction": false,
+    "nobel": false,
+    "executed": true,
+    "oneName": true
+   }
+  },
+  {
+   "id": "plato",
+   "name": "Plato",
+   "pop": 96,
+   "tags": {
+    "from": "greece",
+    "born": -428,
+    "female": false,
+    "maths": false,
+    "politics": true,
+    "economist": false,
+    "religious": false,
+    "fiction": false,
+    "nobel": false,
+    "executed": false,
+    "oneName": true
+   }
+  },
+  {
+   "id": "aristotle",
+   "name": "Aristotle",
+   "pop": 96,
+   "tags": {
+    "from": "greece",
+    "born": -384,
+    "female": false,
+    "maths": true,
+    "politics": true,
+    "economist": false,
+    "religious": false,
+    "fiction": false,
+    "nobel": false,
+    "executed": false,
+    "oneName": true
+   }
+  },
+  {
+   "id": "confucius",
+   "name": "Confucius",
+   "aliases": [
+    "kong fuzi",
+    "kongzi"
+   ],
+   "pop": 90,
+   "tags": {
+    "from": "china",
+    "born": -551,
+    "female": false,
+    "maths": false,
+    "politics": true,
+    "economist": false,
+    "religious": true,
+    "fiction": false,
+    "nobel": false,
+    "executed": false,
+    "oneName": true
+   }
+  },
+  {
+   "id": "friedrich-nietzsche",
+   "name": "Friedrich Nietzsche",
+   "aliases": [
+    "nietzsche"
+   ],
+   "pop": 88,
+   "tags": {
+    "from": "germany",
+    "born": 1844,
+    "female": false,
+    "maths": false,
+    "politics": false,
+    "economist": false,
+    "religious": false,
+    "fiction": true,
+    "nobel": false,
+    "executed": false,
+    "oneName": false
+   }
+  },
+  {
+   "id": "rene-descartes",
+   "name": "René Descartes",
+   "aliases": [
+    "descartes",
+    "rene descartes"
+   ],
+   "pop": 86,
+   "tags": {
+    "from": "france",
+    "born": 1596,
+    "female": false,
+    "maths": true,
+    "politics": false,
+    "economist": false,
+    "religious": false,
+    "fiction": false,
+    "nobel": false,
+    "executed": false,
+    "oneName": false
+   }
+  },
+  {
+   "id": "immanuel-kant",
+   "name": "Immanuel Kant",
+   "aliases": [
+    "kant"
+   ],
+   "pop": 84,
+   "tags": {
+    "from": "germany",
+    "born": 1724,
+    "female": false,
+    "maths": false,
+    "politics": false,
+    "economist": false,
+    "religious": false,
+    "fiction": false,
+    "nobel": false,
+    "executed": false,
+    "oneName": false
+   }
+  },
+  {
+   "id": "karl-marx",
+   "name": "Karl Marx",
+   "aliases": [
+    "marx"
+   ],
+   "pop": 84,
+   "tags": {
+    "from": "germany",
+    "born": 1818,
+    "female": false,
+    "maths": false,
+    "politics": true,
+    "economist": true,
+    "religious": false,
+    "fiction": false,
+    "nobel": false,
+    "executed": false,
+    "oneName": false
+   }
+  },
+  {
+   "id": "pythagoras",
+   "name": "Pythagoras",
+   "pop": 78,
+   "tags": {
+    "from": "greece",
+    "born": -570,
+    "female": false,
+    "maths": true,
+    "politics": false,
+    "economist": false,
+    "religious": true,
+    "fiction": false,
+    "nobel": false,
+    "executed": false,
+    "oneName": true
+   }
+  },
+  {
+   "id": "jean-paul-sartre",
+   "name": "Jean-Paul Sartre",
+   "aliases": [
+    "sartre",
+    "jean paul sartre"
+   ],
+   "pop": 74,
+   "tags": {
+    "from": "france",
+    "born": 1905,
+    "female": false,
+    "maths": false,
+    "politics": true,
+    "economist": false,
+    "religious": false,
+    "fiction": true,
+    "nobel": true,
+    "executed": false,
+    "oneName": false
+   }
+  },
+  {
+   "id": "niccolo-machiavelli",
+   "name": "Niccolò Machiavelli",
+   "aliases": [
+    "machiavelli",
+    "niccolo machiavelli"
+   ],
+   "pop": 74,
+   "tags": {
+    "from": "italy",
+    "born": 1469,
+    "female": false,
+    "maths": false,
+    "politics": true,
+    "economist": false,
+    "religious": false,
+    "fiction": true,
+    "nobel": false,
+    "executed": false,
+    "oneName": false
+   }
+  },
+  {
+   "id": "lao-tzu",
+   "name": "Lao Tzu",
+   "aliases": [
+    "laozi",
+    "lao tse",
+    "lao-tzu"
+   ],
+   "pop": 72,
+   "tags": {
+    "from": "china",
+    "born": -571,
+    "female": false,
+    "maths": false,
+    "politics": false,
+    "economist": false,
+    "religious": true,
+    "fiction": false,
+    "nobel": false,
+    "executed": false,
+    "oneName": false
+   }
+  },
+  {
+   "id": "john-locke",
+   "name": "John Locke",
+   "aliases": [
+    "locke"
+   ],
+   "pop": 72,
+   "tags": {
+    "from": "uk",
+    "born": 1632,
+    "female": false,
+    "maths": false,
+    "politics": true,
+    "economist": false,
+    "religious": false,
+    "fiction": false,
+    "nobel": false,
+    "executed": false,
+    "oneName": false
+   }
+  },
+  {
+   "id": "buddha",
+   "name": "Buddha",
+   "aliases": [
+    "the buddha",
+    "siddhartha gautama",
+    "gautama buddha",
+    "siddhartha"
+   ],
+   "pop": 70,
+   "tags": {
+    "from": "india",
+    "born": -563,
+    "female": false,
+    "maths": false,
+    "politics": false,
+    "economist": false,
+    "religious": true,
+    "fiction": false,
+    "nobel": false,
+    "executed": false,
+    "oneName": false
+   }
+  },
+  {
+   "id": "marcus-aurelius",
+   "name": "Marcus Aurelius",
+   "pop": 70,
+   "tags": {
+    "from": "italy",
+    "born": 121,
+    "female": false,
+    "maths": false,
+    "politics": true,
+    "economist": false,
+    "religious": false,
+    "fiction": false,
+    "nobel": false,
+    "executed": false,
+    "oneName": false
+   }
+  },
+  {
+   "id": "thomas-hobbes",
+   "name": "Thomas Hobbes",
+   "aliases": [
+    "hobbes"
+   ],
+   "pop": 66,
+   "tags": {
+    "from": "uk",
+    "born": 1588,
+    "female": false,
+    "maths": false,
+    "politics": true,
+    "economist": false,
+    "religious": false,
+    "fiction": false,
+    "nobel": false,
+    "executed": false,
+    "oneName": false
+   }
+  },
+  {
+   "id": "sun-tzu",
+   "name": "Sun Tzu",
+   "aliases": [
+    "sunzi"
+   ],
+   "pop": 66,
+   "tags": {
+    "from": "china",
+    "born": -544,
+    "female": false,
+    "maths": false,
+    "politics": false,
+    "economist": false,
+    "religious": false,
+    "fiction": false,
+    "nobel": false,
+    "executed": false,
+    "oneName": false
+   }
+  },
+  {
+   "id": "bertrand-russell",
+   "name": "Bertrand Russell",
+   "aliases": [
+    "russell"
+   ],
+   "pop": 62,
+   "tags": {
+    "from": "uk",
+    "born": 1872,
+    "female": false,
+    "maths": true,
+    "politics": true,
+    "economist": false,
+    "religious": false,
+    "fiction": false,
+    "nobel": true,
+    "executed": false,
+    "oneName": false
+   }
+  },
+  {
+   "id": "voltaire",
+   "name": "Voltaire",
+   "pop": 62,
+   "tags": {
+    "from": "france",
+    "born": 1694,
+    "female": false,
+    "maths": false,
+    "politics": true,
+    "economist": false,
+    "religious": false,
+    "fiction": true,
+    "nobel": false,
+    "executed": false,
+    "oneName": true
+   }
+  },
+  {
+   "id": "albert-camus",
+   "name": "Albert Camus",
+   "aliases": [
+    "camus"
+   ],
+   "pop": 58,
+   "tags": {
+    "from": "france",
+    "born": 1913,
+    "female": false,
+    "maths": false,
+    "politics": false,
+    "economist": false,
+    "religious": false,
+    "fiction": true,
+    "nobel": true,
+    "executed": false,
+    "oneName": false
+   }
+  },
+  {
+   "id": "jean-jacques-rousseau",
+   "name": "Jean-Jacques Rousseau",
+   "aliases": [
+    "rousseau",
+    "jean jacques rousseau"
+   ],
+   "pop": 58,
+   "tags": {
+    "from": "other",
+    "born": 1712,
+    "female": false,
+    "maths": false,
+    "politics": true,
+    "economist": false,
+    "religious": false,
+    "fiction": true,
+    "nobel": false,
+    "executed": false,
+    "oneName": false
+   }
+  },
+  {
+   "id": "adam-smith",
+   "name": "Adam Smith",
+   "pop": 56,
+   "tags": {
+    "from": "uk",
+    "born": 1723,
+    "female": false,
+    "maths": false,
+    "politics": true,
+    "economist": true,
+    "religious": false,
+    "fiction": false,
+    "nobel": false,
+    "executed": false,
+    "oneName": false
+   }
+  },
+  {
+   "id": "simone-de-beauvoir",
+   "name": "Simone de Beauvoir",
+   "aliases": [
+    "de beauvoir",
+    "beauvoir"
+   ],
+   "pop": 56,
+   "tags": {
+    "from": "france",
+    "born": 1908,
+    "female": true,
+    "maths": false,
+    "politics": true,
+    "economist": false,
+    "religious": false,
+    "fiction": true,
+    "nobel": false,
+    "executed": false,
+    "oneName": false
+   }
+  },
+  {
+   "id": "seneca",
+   "name": "Seneca",
+   "aliases": [
+    "seneca the younger"
+   ],
+   "pop": 54,
+   "tags": {
+    "from": "italy",
+    "born": -4,
+    "female": false,
+    "maths": false,
+    "politics": true,
+    "economist": false,
+    "religious": false,
+    "fiction": true,
+    "nobel": false,
+    "executed": true,
+    "oneName": true
+   }
+  },
+  {
+   "id": "diogenes",
+   "name": "Diogenes",
+   "aliases": [
+    "diogenes of sinope"
+   ],
+   "pop": 54,
+   "tags": {
+    "from": "greece",
+    "born": -412,
+    "female": false,
+    "maths": false,
+    "politics": false,
+    "economist": false,
+    "religious": false,
+    "fiction": false,
+    "nobel": false,
+    "executed": false,
+    "oneName": true
+   }
+  },
+  {
+   "id": "ludwig-wittgenstein",
+   "name": "Ludwig Wittgenstein",
+   "aliases": [
+    "wittgenstein"
+   ],
+   "pop": 54,
+   "tags": {
+    "from": "germany",
+    "born": 1889,
+    "female": false,
+    "maths": false,
+    "politics": false,
+    "economist": false,
+    "religious": false,
+    "fiction": false,
+    "nobel": false,
+    "executed": false,
+    "oneName": false
+   }
+  },
+  {
+   "id": "søren-kierkegaard",
+   "name": "Søren Kierkegaard",
+   "aliases": [
+    "kierkegaard",
+    "soren kierkegaard"
+   ],
+   "pop": 52,
+   "tags": {
+    "from": "other",
+    "born": 1813,
+    "female": false,
+    "maths": false,
+    "politics": false,
+    "economist": false,
+    "religious": false,
+    "fiction": false,
+    "nobel": false,
+    "executed": false,
+    "oneName": false
+   }
+  },
+  {
+   "id": "georg-hegel",
+   "name": "Georg Hegel",
+   "aliases": [
+    "hegel",
+    "gwf hegel"
+   ],
+   "pop": 50,
+   "tags": {
+    "from": "germany",
+    "born": 1770,
+    "female": false,
+    "maths": false,
+    "politics": false,
+    "economist": false,
+    "religious": false,
+    "fiction": false,
+    "nobel": false,
+    "executed": false,
+    "oneName": false
+   }
+  },
+  {
+   "id": "david-hume",
+   "name": "David Hume",
+   "aliases": [
+    "hume"
+   ],
+   "pop": 50,
+   "tags": {
+    "from": "uk",
+    "born": 1711,
+    "female": false,
+    "maths": false,
+    "politics": false,
+    "economist": false,
+    "religious": false,
+    "fiction": false,
+    "nobel": false,
+    "executed": false,
+    "oneName": false
+   }
+  },
+  {
+   "id": "john-stuart-mill",
+   "name": "John Stuart Mill",
+   "aliases": [
+    "mill",
+    "js mill"
+   ],
+   "pop": 50,
+   "tags": {
+    "from": "uk",
+    "born": 1806,
+    "female": false,
+    "maths": false,
+    "politics": true,
+    "economist": true,
+    "religious": false,
+    "fiction": false,
+    "nobel": false,
+    "executed": false,
+    "oneName": false
+   }
+  },
+  {
+   "id": "noam-chomsky",
+   "name": "Noam Chomsky",
+   "aliases": [
+    "chomsky"
+   ],
+   "pop": 50,
+   "tags": {
+    "from": "usa",
+    "born": 1928,
+    "female": false,
+    "maths": false,
+    "politics": true,
+    "economist": false,
+    "religious": false,
+    "fiction": false,
+    "nobel": false,
+    "executed": false,
+    "oneName": false
+   }
+  },
+  {
+   "id": "epicurus",
+   "name": "Epicurus",
+   "pop": 46,
+   "tags": {
+    "from": "greece",
+    "born": -341,
+    "female": false,
+    "maths": false,
+    "politics": false,
+    "economist": false,
+    "religious": false,
+    "fiction": false,
+    "nobel": false,
+    "executed": false,
+    "oneName": true
+   }
+  },
+  {
+   "id": "arthur-schopenhauer",
+   "name": "Arthur Schopenhauer",
+   "aliases": [
+    "schopenhauer"
+   ],
+   "pop": 46,
+   "tags": {
+    "from": "germany",
+    "born": 1788,
+    "female": false,
+    "maths": false,
+    "politics": false,
+    "economist": false,
+    "religious": false,
+    "fiction": false,
+    "nobel": false,
+    "executed": false,
+    "oneName": false
+   }
+  },
+  {
+   "id": "hannah-arendt",
+   "name": "Hannah Arendt",
+   "aliases": [
+    "arendt"
+   ],
+   "pop": 46,
+   "tags": {
+    "from": "germany",
+    "born": 1906,
+    "female": true,
+    "maths": false,
+    "politics": true,
+    "economist": false,
+    "religious": false,
+    "fiction": false,
+    "nobel": false,
+    "executed": false,
+    "oneName": false
+   }
+  },
+  {
+   "id": "ayn-rand",
+   "name": "Ayn Rand",
+   "aliases": [
+    "rand"
+   ],
+   "pop": 46,
+   "tags": {
+    "from": "usa",
+    "born": 1905,
+    "female": true,
+    "maths": false,
+    "politics": true,
+    "economist": false,
+    "religious": false,
+    "fiction": true,
+    "nobel": false,
+    "executed": false,
+    "oneName": false
+   }
+  },
+  {
+   "id": "thomas-aquinas",
+   "name": "Thomas Aquinas",
+   "aliases": [
+    "aquinas",
+    "saint thomas aquinas"
+   ],
+   "pop": 46,
+   "tags": {
+    "from": "italy",
+    "born": 1225,
+    "female": false,
+    "maths": false,
+    "politics": false,
+    "economist": false,
+    "religious": true,
+    "fiction": false,
+    "nobel": false,
+    "executed": false,
+    "oneName": false
+   }
+  },
+  {
+   "id": "augustine",
+   "name": "Augustine",
+   "aliases": [
+    "saint augustine",
+    "augustine of hippo",
+    "st augustine"
+   ],
+   "pop": 44,
+   "tags": {
+    "from": "other",
+    "born": 354,
+    "female": false,
+    "maths": false,
+    "politics": false,
+    "economist": false,
+    "religious": true,
+    "fiction": false,
+    "nobel": false,
+    "executed": false,
+    "oneName": false
+   }
+  },
+  {
+   "id": "martin-heidegger",
+   "name": "Martin Heidegger",
+   "aliases": [
+    "heidegger"
+   ],
+   "pop": 40,
+   "tags": {
+    "from": "germany",
+    "born": 1889,
+    "female": false,
+    "maths": false,
+    "politics": false,
+    "economist": false,
+    "religious": false,
+    "fiction": false,
+    "nobel": false,
+    "executed": false,
+    "oneName": false
+   }
+  },
+  {
+   "id": "michel-foucault",
+   "name": "Michel Foucault",
+   "aliases": [
+    "foucault"
+   ],
+   "pop": 40,
+   "tags": {
+    "from": "france",
+    "born": 1926,
+    "female": false,
+    "maths": false,
+    "politics": true,
+    "economist": false,
+    "religious": false,
+    "fiction": false,
+    "nobel": false,
+    "executed": false,
+    "oneName": false
+   }
+  },
+  {
+   "id": "baruch-spinoza",
+   "name": "Baruch Spinoza",
+   "aliases": [
+    "spinoza"
+   ],
+   "pop": 40,
+   "tags": {
+    "from": "other",
+    "born": 1632,
+    "female": false,
+    "maths": false,
+    "politics": false,
+    "economist": false,
+    "religious": false,
+    "fiction": false,
+    "nobel": false,
+    "executed": false,
+    "oneName": false
+   }
+  },
+  {
+   "id": "gottfried-leibniz",
+   "name": "Gottfried Leibniz",
+   "aliases": [
+    "leibniz"
+   ],
+   "pop": 40,
+   "tags": {
+    "from": "germany",
+    "born": 1646,
+    "female": false,
+    "maths": true,
+    "politics": false,
+    "economist": false,
+    "religious": false,
+    "fiction": false,
+    "nobel": false,
+    "executed": false,
+    "oneName": false
+   }
+  },
+  {
+   "id": "blaise-pascal",
+   "name": "Blaise Pascal",
+   "aliases": [
+    "pascal"
+   ],
+   "pop": 40,
+   "tags": {
+    "from": "france",
+    "born": 1623,
+    "female": false,
+    "maths": true,
+    "politics": false,
+    "economist": false,
+    "religious": false,
+    "fiction": false,
+    "nobel": false,
+    "executed": false,
+    "oneName": false
+   }
+  },
+  {
+   "id": "mary-wollstonecraft",
+   "name": "Mary Wollstonecraft",
+   "aliases": [
+    "wollstonecraft"
+   ],
+   "pop": 40,
+   "tags": {
+    "from": "uk",
+    "born": 1759,
+    "female": true,
+    "maths": false,
+    "politics": true,
+    "economist": false,
+    "religious": false,
+    "fiction": true,
+    "nobel": false,
+    "executed": false,
+    "oneName": false
+   }
+  },
+  {
+   "id": "heraclitus",
+   "name": "Heraclitus",
+   "pop": 36,
+   "tags": {
+    "from": "greece",
+    "born": -535,
+    "female": false,
+    "maths": false,
+    "politics": false,
+    "economist": false,
+    "religious": false,
+    "fiction": false,
+    "nobel": false,
+    "executed": false,
+    "oneName": true
+   }
+  },
+  {
+   "id": "cicero",
+   "name": "Cicero",
+   "pop": 36,
+   "tags": {
+    "from": "italy",
+    "born": -106,
+    "female": false,
+    "maths": false,
+    "politics": true,
+    "economist": false,
+    "religious": false,
+    "fiction": false,
+    "nobel": false,
+    "executed": true,
+    "oneName": true
+   }
+  },
+  {
+   "id": "francis-bacon",
+   "name": "Francis Bacon",
+   "aliases": [
+    "bacon"
+   ],
+   "pop": 34,
+   "tags": {
+    "from": "uk",
+    "born": 1561,
+    "female": false,
+    "maths": true,
+    "politics": true,
+    "economist": false,
+    "religious": false,
+    "fiction": false,
+    "nobel": false,
+    "executed": false,
+    "oneName": false
+   }
+  },
+  {
+   "id": "hypatia",
+   "name": "Hypatia",
+   "aliases": [
+    "hypatia of alexandria"
+   ],
+   "pop": 34,
+   "tags": {
+    "from": "other",
+    "born": 360,
+    "female": true,
+    "maths": true,
+    "politics": false,
+    "economist": false,
+    "religious": false,
+    "fiction": false,
+    "nobel": false,
+    "executed": true,
+    "oneName": true
+   }
+  },
+  {
+   "id": "jeremy-bentham",
+   "name": "Jeremy Bentham",
+   "aliases": [
+    "bentham"
+   ],
+   "pop": 34,
+   "tags": {
+    "from": "uk",
+    "born": 1748,
+    "female": false,
+    "maths": false,
+    "politics": true,
+    "economist": true,
+    "religious": false,
+    "fiction": false,
+    "nobel": false,
+    "executed": false,
+    "oneName": false
+   }
+  },
+  {
+   "id": "henry-david-thoreau",
+   "name": "Henry David Thoreau",
+   "aliases": [
+    "thoreau"
+   ],
+   "pop": 34,
+   "tags": {
+    "from": "usa",
+    "born": 1817,
+    "female": false,
+    "maths": false,
+    "politics": true,
+    "economist": false,
+    "religious": false,
+    "fiction": true,
+    "nobel": false,
+    "executed": false,
+    "oneName": false
+   }
+  },
+  {
+   "id": "slavoj-zizek",
+   "name": "Slavoj Žižek",
+   "aliases": [
+    "zizek",
+    "slavoj zizek"
+   ],
+   "pop": 34,
+   "tags": {
+    "from": "other",
+    "born": 1949,
+    "female": false,
+    "maths": false,
+    "politics": true,
+    "economist": false,
+    "religious": false,
+    "fiction": false,
+    "nobel": false,
+    "executed": false,
+    "oneName": false
+   }
+  },
+  {
+   "id": "rumi",
+   "name": "Rumi",
+   "aliases": [
+    "jalal ad-din rumi"
+   ],
+   "pop": 34,
+   "tags": {
+    "from": "other",
+    "born": 1207,
+    "female": false,
+    "maths": false,
+    "politics": false,
+    "economist": false,
+    "religious": true,
+    "fiction": true,
+    "nobel": false,
+    "executed": false,
+    "oneName": true
+   }
+  },
+  {
+   "id": "thales",
+   "name": "Thales",
+   "aliases": [
+    "thales of miletus"
+   ],
+   "pop": 30,
+   "tags": {
+    "from": "greece",
+    "born": -624,
+    "female": false,
+    "maths": true,
+    "politics": false,
+    "economist": false,
+    "religious": false,
+    "fiction": false,
+    "nobel": false,
+    "executed": false,
+    "oneName": true
+   }
+  },
+  {
+   "id": "democritus",
+   "name": "Democritus",
+   "pop": 30,
+   "tags": {
+    "from": "greece",
+    "born": -460,
+    "female": false,
+    "maths": true,
+    "politics": false,
+    "economist": false,
+    "religious": false,
+    "fiction": false,
+    "nobel": false,
+    "executed": false,
+    "oneName": true
+   }
+  },
+  {
+   "id": "epictetus",
+   "name": "Epictetus",
+   "pop": 30,
+   "tags": {
+    "from": "greece",
+    "born": 50,
+    "female": false,
+    "maths": false,
+    "politics": false,
+    "economist": false,
+    "religious": false,
+    "fiction": false,
+    "nobel": false,
+    "executed": false,
+    "oneName": true
+   }
+  },
+  {
+   "id": "erasmus",
+   "name": "Erasmus",
+   "aliases": [
+    "desiderius erasmus"
+   ],
+   "pop": 30,
+   "tags": {
+    "from": "other",
+    "born": 1466,
+    "female": false,
+    "maths": false,
+    "politics": false,
+    "economist": false,
+    "religious": true,
+    "fiction": true,
+    "nobel": false,
+    "executed": false,
+    "oneName": true
+   }
+  },
+  {
+   "id": "thomas-more",
+   "name": "Thomas More",
+   "aliases": [
+    "sir thomas more",
+    "saint thomas more"
+   ],
+   "pop": 30,
+   "tags": {
+    "from": "uk",
+    "born": 1478,
+    "female": false,
+    "maths": false,
+    "politics": true,
+    "economist": false,
+    "religious": true,
+    "fiction": true,
+    "nobel": false,
+    "executed": true,
+    "oneName": false
+   }
+  },
+  {
+   "id": "thomas-paine",
+   "name": "Thomas Paine",
+   "aliases": [
+    "paine",
+    "tom paine"
+   ],
+   "pop": 30,
+   "tags": {
+    "from": "uk",
+    "born": 1737,
+    "female": false,
+    "maths": false,
+    "politics": true,
+    "economist": false,
+    "religious": false,
+    "fiction": false,
+    "nobel": false,
+    "executed": false,
+    "oneName": false
+   }
+  },
+  {
+   "id": "ralph-waldo-emerson",
+   "name": "Ralph Waldo Emerson",
+   "aliases": [
+    "emerson"
+   ],
+   "pop": 30,
+   "tags": {
+    "from": "usa",
+    "born": 1803,
+    "female": false,
+    "maths": false,
+    "politics": false,
+    "economist": false,
+    "religious": false,
+    "fiction": true,
+    "nobel": false,
+    "executed": false,
+    "oneName": false
+   }
+  },
+  {
+   "id": "friedrich-engels",
+   "name": "Friedrich Engels",
+   "aliases": [
+    "engels"
+   ],
+   "pop": 30,
+   "tags": {
+    "from": "germany",
+    "born": 1820,
+    "female": false,
+    "maths": false,
+    "politics": true,
+    "economist": true,
+    "religious": false,
+    "fiction": false,
+    "nobel": false,
+    "executed": false,
+    "oneName": false
+   }
+  },
+  {
+   "id": "zeno",
+   "name": "Zeno",
+   "aliases": [
+    "zeno of elea"
+   ],
+   "pop": 28,
+   "tags": {
+    "from": "greece",
+    "born": -490,
+    "female": false,
+    "maths": false,
+    "politics": false,
+    "economist": false,
+    "religious": false,
+    "fiction": false,
+    "nobel": false,
+    "executed": false,
+    "oneName": true
+   }
+  },
+  {
+   "id": "montesquieu",
+   "name": "Montesquieu",
+   "pop": 26,
+   "tags": {
+    "from": "france",
+    "born": 1689,
+    "female": false,
+    "maths": false,
+    "politics": true,
+    "economist": false,
+    "religious": false,
+    "fiction": true,
+    "nobel": false,
+    "executed": false,
+    "oneName": true
+   }
+  },
+  {
+   "id": "avicenna",
+   "name": "Avicenna",
+   "aliases": [
+    "ibn sina"
+   ],
+   "pop": 26,
+   "tags": {
+    "from": "other",
+    "born": 980,
+    "female": false,
+    "maths": true,
+    "politics": false,
+    "economist": false,
+    "religious": false,
+    "fiction": false,
+    "nobel": false,
+    "executed": false,
+    "oneName": true
+   }
+  },
+  {
+   "id": "karl-popper",
+   "name": "Karl Popper",
+   "aliases": [
+    "popper"
+   ],
+   "pop": 26,
+   "tags": {
+    "from": "germany",
+    "born": 1902,
+    "female": false,
+    "maths": false,
+    "politics": true,
+    "economist": false,
+    "religious": false,
+    "fiction": false,
+    "nobel": false,
+    "executed": false,
+    "oneName": false
+   }
+  },
+  {
+   "id": "john-rawls",
+   "name": "John Rawls",
+   "aliases": [
+    "rawls"
+   ],
+   "pop": 24,
+   "tags": {
+    "from": "usa",
+    "born": 1921,
+    "female": false,
+    "maths": false,
+    "politics": true,
+    "economist": false,
+    "religious": false,
+    "fiction": false,
+    "nobel": false,
+    "executed": false,
+    "oneName": false
+   }
+  },
+  {
+   "id": "mencius",
+   "name": "Mencius",
+   "aliases": [
+    "mengzi"
+   ],
+   "pop": 22,
+   "tags": {
+    "from": "china",
+    "born": -372,
+    "female": false,
+    "maths": false,
+    "politics": true,
+    "economist": false,
+    "religious": false,
+    "fiction": false,
+    "nobel": false,
+    "executed": false,
+    "oneName": true
+   }
+  },
+  {
+   "id": "chanakya",
+   "name": "Chanakya",
+   "aliases": [
+    "kautilya"
+   ],
+   "pop": 22,
+   "tags": {
+    "from": "india",
+    "born": -375,
+    "female": false,
+    "maths": false,
+    "politics": true,
+    "economist": true,
+    "religious": false,
+    "fiction": false,
+    "nobel": false,
+    "executed": false,
+    "oneName": true
+   }
+  },
+  {
+   "id": "denis-diderot",
+   "name": "Denis Diderot",
+   "aliases": [
+    "diderot"
+   ],
+   "pop": 22,
+   "tags": {
+    "from": "france",
+    "born": 1713,
+    "female": false,
+    "maths": false,
+    "politics": false,
+    "economist": false,
+    "religious": false,
+    "fiction": true,
+    "nobel": false,
+    "executed": false,
+    "oneName": false
+   }
+  },
+  {
+   "id": "simone-weil",
+   "name": "Simone Weil",
+   "pop": 20,
+   "tags": {
+    "from": "france",
+    "born": 1909,
+    "female": true,
+    "maths": false,
+    "politics": true,
+    "economist": false,
+    "religious": false,
+    "fiction": false,
+    "nobel": false,
+    "executed": false,
+    "oneName": false
+   }
+  },
+  {
+   "id": "giordano-bruno",
+   "name": "Giordano Bruno",
+   "aliases": [
+    "bruno"
+   ],
+   "pop": 20,
+   "tags": {
+    "from": "italy",
+    "born": 1548,
+    "female": false,
+    "maths": true,
+    "politics": false,
+    "economist": false,
+    "religious": true,
+    "fiction": false,
+    "nobel": false,
+    "executed": true,
+    "oneName": false
+   }
+  },
+  {
+   "id": "alan-watts",
+   "name": "Alan Watts",
+   "pop": 20,
+   "tags": {
+    "from": "uk",
+    "born": 1915,
+    "female": false,
+    "maths": false,
+    "politics": false,
+    "economist": false,
+    "religious": false,
+    "fiction": false,
+    "nobel": false,
+    "executed": false,
+    "oneName": false
+   }
+  },
+  {
+   "id": "zhuangzi",
+   "name": "Zhuangzi",
+   "aliases": [
+    "chuang tzu",
+    "zhuang zhou"
+   ],
+   "pop": 18,
+   "tags": {
+    "from": "china",
+    "born": -369,
+    "female": false,
+    "maths": false,
+    "politics": false,
+    "economist": false,
+    "religious": false,
+    "fiction": false,
+    "nobel": false,
+    "executed": false,
+    "oneName": true
+   }
+  },
+  {
+   "id": "parmenides",
+   "name": "Parmenides",
+   "pop": 18,
+   "tags": {
+    "from": "greece",
+    "born": -515,
+    "female": false,
+    "maths": false,
+    "politics": false,
+    "economist": false,
+    "religious": false,
+    "fiction": false,
+    "nobel": false,
+    "executed": false,
+    "oneName": true
+   }
+  },
+  {
+   "id": "averroes",
+   "name": "Averroes",
+   "aliases": [
+    "ibn rushd"
+   ],
+   "pop": 18,
+   "tags": {
+    "from": "other",
+    "born": 1126,
+    "female": false,
+    "maths": true,
+    "politics": false,
+    "economist": false,
+    "religious": false,
+    "fiction": false,
+    "nobel": false,
+    "executed": false,
+    "oneName": true
+   }
+  },
+  {
+   "id": "hildegard-of-bingen",
+   "name": "Hildegard of Bingen",
+   "aliases": [
+    "hildegard"
+   ],
+   "pop": 18,
+   "tags": {
+    "from": "germany",
+    "born": 1098,
+    "female": true,
+    "maths": true,
+    "politics": false,
+    "economist": false,
+    "religious": true,
+    "fiction": false,
+    "nobel": false,
+    "executed": false,
+    "oneName": false
+   }
+  },
+  {
+   "id": "iris-murdoch",
+   "name": "Iris Murdoch",
+   "aliases": [
+    "murdoch"
+   ],
+   "pop": 18,
+   "tags": {
+    "from": "uk",
+    "born": 1919,
+    "female": true,
+    "maths": false,
+    "politics": false,
+    "economist": false,
+    "religious": false,
+    "fiction": true,
+    "nobel": false,
+    "executed": false,
+    "oneName": false
+   }
+  },
+  {
+   "id": "judith-butler",
+   "name": "Judith Butler",
+   "aliases": [
+    "butler"
+   ],
+   "pop": 18,
+   "tags": {
+    "from": "usa",
+    "born": 1956,
+    "female": true,
+    "maths": false,
+    "politics": true,
+    "economist": false,
+    "religious": false,
+    "fiction": false,
+    "nobel": false,
+    "executed": false,
+    "oneName": false
+   }
+  },
+  {
+   "id": "henri-bergson",
+   "name": "Henri Bergson",
+   "aliases": [
+    "bergson"
+   ],
+   "pop": 18,
+   "tags": {
+    "from": "france",
+    "born": 1859,
+    "female": false,
+    "maths": false,
+    "politics": false,
+    "economist": false,
+    "religious": false,
+    "fiction": false,
+    "nobel": true,
+    "executed": false,
+    "oneName": false
+   }
+  },
+  {
+   "id": "peter-singer",
+   "name": "Peter Singer",
+   "aliases": [
+    "singer"
+   ],
+   "pop": 18,
+   "tags": {
+    "from": "other",
+    "born": 1946,
+    "female": false,
+    "maths": false,
+    "politics": true,
+    "economist": false,
+    "religious": false,
+    "fiction": false,
+    "nobel": false,
+    "executed": false,
+    "oneName": false
+   }
+  },
+  {
+   "id": "john-dewey",
+   "name": "John Dewey",
+   "aliases": [
+    "dewey"
+   ],
+   "pop": 18,
+   "tags": {
+    "from": "usa",
+    "born": 1859,
+    "female": false,
+    "maths": false,
+    "politics": true,
+    "economist": false,
+    "religious": false,
+    "fiction": false,
+    "nobel": false,
+    "executed": false,
+    "oneName": false
+   }
+  },
+  {
+   "id": "william-james",
+   "name": "William James",
+   "pop": 18,
+   "tags": {
+    "from": "usa",
+    "born": 1842,
+    "female": false,
+    "maths": true,
+    "politics": false,
+    "economist": false,
+    "religious": false,
+    "fiction": false,
+    "nobel": false,
+    "executed": false,
+    "oneName": false
+   }
+  },
+  {
+   "id": "ibn-khaldun",
+   "name": "Ibn Khaldun",
+   "pop": 16,
+   "tags": {
+    "from": "other",
+    "born": 1332,
+    "female": false,
+    "maths": false,
+    "politics": true,
+    "economist": true,
+    "religious": false,
+    "fiction": false,
+    "nobel": false,
+    "executed": false,
+    "oneName": false
+   }
+  },
+  {
+   "id": "protagoras",
+   "name": "Protagoras",
+   "pop": 16,
+   "tags": {
+    "from": "greece",
+    "born": -490,
+    "female": false,
+    "maths": false,
+    "politics": false,
+    "economist": false,
+    "religious": false,
+    "fiction": false,
+    "nobel": false,
+    "executed": false,
+    "oneName": true
+   }
+  },
+  {
+   "id": "plotinus",
+   "name": "Plotinus",
+   "pop": 16,
+   "tags": {
+    "from": "other",
+    "born": 204,
+    "female": false,
+    "maths": false,
+    "politics": false,
+    "economist": false,
+    "religious": false,
+    "fiction": false,
+    "nobel": false,
+    "executed": false,
+    "oneName": true
+   }
+  },
+  {
+   "id": "martha-nussbaum",
+   "name": "Martha Nussbaum",
+   "aliases": [
+    "nussbaum"
+   ],
+   "pop": 14,
+   "tags": {
+    "from": "usa",
+    "born": 1947,
+    "female": true,
+    "maths": false,
+    "politics": true,
+    "economist": false,
+    "religious": false,
+    "fiction": false,
+    "nobel": false,
+    "executed": false,
+    "oneName": false
+   }
+  },
+  {
+   "id": "boethius",
+   "name": "Boethius",
+   "pop": 14,
+   "tags": {
+    "from": "italy",
+    "born": 477,
+    "female": false,
+    "maths": false,
+    "politics": false,
+    "economist": false,
+    "religious": false,
+    "fiction": false,
+    "nobel": false,
+    "executed": true,
+    "oneName": true
+   }
+  },
+  {
+   "id": "adi-shankara",
+   "name": "Adi Shankara",
+   "aliases": [
+    "shankara",
+    "adi shankaracharya"
+   ],
+   "pop": 14,
+   "tags": {
+    "from": "india",
+    "born": 788,
+    "female": false,
+    "maths": false,
+    "politics": false,
+    "economist": false,
+    "religious": true,
+    "fiction": false,
+    "nobel": false,
+    "executed": false,
+    "oneName": false
+   }
+  },
+  {
+   "id": "jiddu-krishnamurti",
+   "name": "Jiddu Krishnamurti",
+   "aliases": [
+    "krishnamurti"
+   ],
+   "pop": 14,
+   "tags": {
+    "from": "india",
+    "born": 1895,
+    "female": false,
+    "maths": false,
+    "politics": false,
+    "economist": false,
+    "religious": false,
+    "fiction": false,
+    "nobel": false,
+    "executed": false,
+    "oneName": false
+   }
+  },
+  {
+   "id": "mozi",
+   "name": "Mozi",
+   "pop": 10,
+   "tags": {
+    "from": "china",
+    "born": -470,
+    "female": false,
+    "maths": false,
+    "politics": true,
+    "economist": false,
+    "religious": false,
+    "fiction": false,
+    "nobel": false,
+    "executed": false,
+    "oneName": true
+   }
+  }
+ ]
+}

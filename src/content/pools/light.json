@@ -1,0 +1,1207 @@
+{
+ "id": "light",
+ "title": "Sources of light",
+ "rules": "Something that gives off light or glows, by its everyday name. The Moon and planets count. Colours and things that only reflect light (mirrors) don't count. natural = not made by people. alive = a living thing. flame = the light comes from a flame or burning. electric = runs on electricity (mains or battery). carried = small enough to carry around in your hand. sky = seen in the sky. sea = found in or by the sea. outdoor = mainly found outdoors. home = often found inside homes. battery = usually runs on batteries. hot = too hot to touch. colour = the usual colour of its light: white, yellow (warm, orange), red, green, blue, many.",
+ "source": "Hand-made list: scripts/pools/lists/light.txt (npm run pool:list light)",
+ "built": "2026-12-06",
+ "answers": [
+  {
+   "id": "sun",
+   "name": "Sun",
+   "aliases": [
+    "the sun",
+    "sunlight",
+    "sunshine"
+   ],
+   "pop": 98,
+   "tags": {
+    "natural": true,
+    "alive": false,
+    "flame": false,
+    "electric": false,
+    "carried": false,
+    "sky": true,
+    "sea": false,
+    "outdoor": true,
+    "home": false,
+    "battery": false,
+    "hot": true,
+    "colour": "yellow"
+   }
+  },
+  {
+   "id": "light-bulb",
+   "name": "Light bulb",
+   "aliases": [
+    "bulb",
+    "lightbulb",
+    "light"
+   ],
+   "pop": 96,
+   "tags": {
+    "natural": false,
+    "alive": false,
+    "flame": false,
+    "electric": true,
+    "carried": false,
+    "sky": false,
+    "sea": false,
+    "outdoor": false,
+    "home": true,
+    "battery": false,
+    "hot": true,
+    "colour": "yellow"
+   }
+  },
+  {
+   "id": "candle",
+   "name": "Candle",
+   "aliases": [
+    "candles",
+    "candlelight"
+   ],
+   "pop": 94,
+   "tags": {
+    "natural": false,
+    "alive": false,
+    "flame": true,
+    "electric": false,
+    "carried": true,
+    "sky": false,
+    "sea": false,
+    "outdoor": false,
+    "home": true,
+    "battery": false,
+    "hot": true,
+    "colour": "yellow"
+   }
+  },
+  {
+   "id": "torch",
+   "name": "Torch",
+   "aliases": [
+    "flashlight"
+   ],
+   "pop": 90,
+   "tags": {
+    "natural": false,
+    "alive": false,
+    "flame": false,
+    "electric": true,
+    "carried": true,
+    "sky": false,
+    "sea": false,
+    "outdoor": false,
+    "home": true,
+    "battery": true,
+    "hot": false,
+    "colour": "white"
+   }
+  },
+  {
+   "id": "moon",
+   "name": "Moon",
+   "aliases": [
+    "the moon",
+    "moonlight"
+   ],
+   "pop": 88,
+   "tags": {
+    "natural": true,
+    "alive": false,
+    "flame": false,
+    "electric": false,
+    "carried": false,
+    "sky": true,
+    "sea": false,
+    "outdoor": true,
+    "home": false,
+    "battery": false,
+    "hot": false,
+    "colour": "white"
+   }
+  },
+  {
+   "id": "fire",
+   "name": "Fire",
+   "aliases": [
+    "campfire",
+    "bonfire",
+    "flames"
+   ],
+   "pop": 84,
+   "tags": {
+    "natural": false,
+    "alive": false,
+    "flame": true,
+    "electric": false,
+    "carried": false,
+    "sky": false,
+    "sea": false,
+    "outdoor": true,
+    "home": false,
+    "battery": false,
+    "hot": true,
+    "colour": "yellow"
+   }
+  },
+  {
+   "id": "stars",
+   "name": "Stars",
+   "aliases": [
+    "star",
+    "starlight"
+   ],
+   "pop": 84,
+   "tags": {
+    "natural": true,
+    "alive": false,
+    "flame": false,
+    "electric": false,
+    "carried": false,
+    "sky": true,
+    "sea": false,
+    "outdoor": true,
+    "home": false,
+    "battery": false,
+    "hot": true,
+    "colour": "white"
+   }
+  },
+  {
+   "id": "lamp",
+   "name": "Lamp",
+   "aliases": [
+    "desk lamp",
+    "table lamp",
+    "floor lamp"
+   ],
+   "pop": 82,
+   "tags": {
+    "natural": false,
+    "alive": false,
+    "flame": false,
+    "electric": true,
+    "carried": false,
+    "sky": false,
+    "sea": false,
+    "outdoor": false,
+    "home": true,
+    "battery": false,
+    "hot": false,
+    "colour": "yellow"
+   }
+  },
+  {
+   "id": "lightning",
+   "name": "Lightning",
+   "aliases": [
+    "lightning bolt"
+   ],
+   "pop": 80,
+   "tags": {
+    "natural": true,
+    "alive": false,
+    "flame": false,
+    "electric": true,
+    "carried": false,
+    "sky": true,
+    "sea": false,
+    "outdoor": true,
+    "home": false,
+    "battery": false,
+    "hot": true,
+    "colour": "white"
+   }
+  },
+  {
+   "id": "firefly",
+   "name": "Firefly",
+   "aliases": [
+    "fireflies",
+    "lightning bug",
+    "lightning bugs"
+   ],
+   "pop": 80,
+   "tags": {
+    "natural": true,
+    "alive": true,
+    "flame": false,
+    "electric": false,
+    "carried": false,
+    "sky": false,
+    "sea": false,
+    "outdoor": true,
+    "home": false,
+    "battery": false,
+    "hot": false,
+    "colour": "green"
+   }
+  },
+  {
+   "id": "lighthouse",
+   "name": "Lighthouse",
+   "pop": 76,
+   "tags": {
+    "natural": false,
+    "alive": false,
+    "flame": false,
+    "electric": true,
+    "carried": false,
+    "sky": false,
+    "sea": true,
+    "outdoor": true,
+    "home": false,
+    "battery": false,
+    "hot": false,
+    "colour": "white"
+   }
+  },
+  {
+   "id": "fireworks",
+   "name": "Fireworks",
+   "aliases": [
+    "firework"
+   ],
+   "pop": 74,
+   "tags": {
+    "natural": false,
+    "alive": false,
+    "flame": true,
+    "electric": false,
+    "carried": false,
+    "sky": true,
+    "sea": false,
+    "outdoor": true,
+    "home": false,
+    "battery": false,
+    "hot": true,
+    "colour": "many"
+   }
+  },
+  {
+   "id": "traffic-light",
+   "name": "Traffic light",
+   "aliases": [
+    "traffic lights",
+    "stoplight",
+    "stop light"
+   ],
+   "pop": 72,
+   "tags": {
+    "natural": false,
+    "alive": false,
+    "flame": false,
+    "electric": true,
+    "carried": false,
+    "sky": false,
+    "sea": false,
+    "outdoor": true,
+    "home": false,
+    "battery": false,
+    "hot": false,
+    "colour": "many"
+   }
+  },
+  {
+   "id": "phone-screen",
+   "name": "Phone screen",
+   "aliases": [
+    "phone",
+    "mobile phone",
+    "smartphone",
+    "phone torch"
+   ],
+   "pop": 70,
+   "tags": {
+    "natural": false,
+    "alive": false,
+    "flame": false,
+    "electric": true,
+    "carried": true,
+    "sky": false,
+    "sea": false,
+    "outdoor": false,
+    "home": true,
+    "battery": true,
+    "hot": false,
+    "colour": "white"
+   }
+  },
+  {
+   "id": "tv",
+   "name": "TV",
+   "aliases": [
+    "television",
+    "tv screen"
+   ],
+   "pop": 70,
+   "tags": {
+    "natural": false,
+    "alive": false,
+    "flame": false,
+    "electric": true,
+    "carried": false,
+    "sky": false,
+    "sea": false,
+    "outdoor": false,
+    "home": true,
+    "battery": false,
+    "hot": false,
+    "colour": "many"
+   }
+  },
+  {
+   "id": "neon-sign",
+   "name": "Neon sign",
+   "aliases": [
+    "neon",
+    "neon light"
+   ],
+   "pop": 66,
+   "tags": {
+    "natural": false,
+    "alive": false,
+    "flame": false,
+    "electric": true,
+    "carried": false,
+    "sky": false,
+    "sea": false,
+    "outdoor": true,
+    "home": false,
+    "battery": false,
+    "hot": false,
+    "colour": "many"
+   }
+  },
+  {
+   "id": "street-light",
+   "name": "Street light",
+   "aliases": [
+    "streetlamp",
+    "street lamp",
+    "lamppost",
+    "streetlight"
+   ],
+   "pop": 66,
+   "tags": {
+    "natural": false,
+    "alive": false,
+    "flame": false,
+    "electric": true,
+    "carried": false,
+    "sky": false,
+    "sea": false,
+    "outdoor": true,
+    "home": false,
+    "battery": false,
+    "hot": false,
+    "colour": "yellow"
+   }
+  },
+  {
+   "id": "glow-stick",
+   "name": "Glow stick",
+   "aliases": [
+    "glowstick",
+    "light stick"
+   ],
+   "pop": 60,
+   "tags": {
+    "natural": false,
+    "alive": false,
+    "flame": false,
+    "electric": false,
+    "carried": true,
+    "sky": false,
+    "sea": false,
+    "outdoor": false,
+    "home": false,
+    "battery": false,
+    "hot": false,
+    "colour": "green"
+   }
+  },
+  {
+   "id": "lantern",
+   "name": "Lantern",
+   "aliases": [
+    "paper lantern",
+    "oil lantern",
+    "lanterns"
+   ],
+   "pop": 60,
+   "tags": {
+    "natural": false,
+    "alive": false,
+    "flame": true,
+    "electric": false,
+    "carried": true,
+    "sky": false,
+    "sea": false,
+    "outdoor": true,
+    "home": false,
+    "battery": false,
+    "hot": true,
+    "colour": "yellow"
+   }
+  },
+  {
+   "id": "match",
+   "name": "Match",
+   "aliases": [
+    "matches",
+    "matchstick"
+   ],
+   "pop": 58,
+   "tags": {
+    "natural": false,
+    "alive": false,
+    "flame": true,
+    "electric": false,
+    "carried": true,
+    "sky": false,
+    "sea": false,
+    "outdoor": false,
+    "home": true,
+    "battery": false,
+    "hot": true,
+    "colour": "yellow"
+   }
+  },
+  {
+   "id": "lighter",
+   "name": "Lighter",
+   "aliases": [
+    "cigarette lighter"
+   ],
+   "pop": 56,
+   "tags": {
+    "natural": false,
+    "alive": false,
+    "flame": true,
+    "electric": false,
+    "carried": true,
+    "sky": false,
+    "sea": false,
+    "outdoor": false,
+    "home": true,
+    "battery": false,
+    "hot": true,
+    "colour": "yellow"
+   }
+  },
+  {
+   "id": "aurora",
+   "name": "Aurora",
+   "aliases": [
+    "northern lights",
+    "aurora borealis",
+    "southern lights"
+   ],
+   "pop": 54,
+   "tags": {
+    "natural": true,
+    "alive": false,
+    "flame": false,
+    "electric": false,
+    "carried": false,
+    "sky": true,
+    "sea": false,
+    "outdoor": true,
+    "home": false,
+    "battery": false,
+    "hot": false,
+    "colour": "green"
+   }
+  },
+  {
+   "id": "sparkler",
+   "name": "Sparkler",
+   "aliases": [
+    "sparklers"
+   ],
+   "pop": 50,
+   "tags": {
+    "natural": false,
+    "alive": false,
+    "flame": true,
+    "electric": false,
+    "carried": true,
+    "sky": false,
+    "sea": false,
+    "outdoor": true,
+    "home": false,
+    "battery": false,
+    "hot": true,
+    "colour": "white"
+   }
+  },
+  {
+   "id": "fairy-lights",
+   "name": "Fairy lights",
+   "aliases": [
+    "christmas lights",
+    "string lights"
+   ],
+   "pop": 50,
+   "tags": {
+    "natural": false,
+    "alive": false,
+    "flame": false,
+    "electric": true,
+    "carried": false,
+    "sky": false,
+    "sea": false,
+    "outdoor": false,
+    "home": true,
+    "battery": false,
+    "hot": false,
+    "colour": "many"
+   }
+  },
+  {
+   "id": "headlights",
+   "name": "Headlights",
+   "aliases": [
+    "car headlights",
+    "headlight"
+   ],
+   "pop": 50,
+   "tags": {
+    "natural": false,
+    "alive": false,
+    "flame": false,
+    "electric": true,
+    "carried": false,
+    "sky": false,
+    "sea": false,
+    "outdoor": true,
+    "home": false,
+    "battery": false,
+    "hot": false,
+    "colour": "white"
+   }
+  },
+  {
+   "id": "laser",
+   "name": "Laser",
+   "aliases": [
+    "laser pointer"
+   ],
+   "pop": 50,
+   "tags": {
+    "natural": false,
+    "alive": false,
+    "flame": false,
+    "electric": true,
+    "carried": true,
+    "sky": false,
+    "sea": false,
+    "outdoor": false,
+    "home": false,
+    "battery": true,
+    "hot": false,
+    "colour": "red"
+   }
+  },
+  {
+   "id": "lava",
+   "name": "Lava",
+   "aliases": [
+    "magma",
+    "volcano"
+   ],
+   "pop": 50,
+   "tags": {
+    "natural": true,
+    "alive": false,
+    "flame": false,
+    "electric": false,
+    "carried": false,
+    "sky": false,
+    "sea": false,
+    "outdoor": true,
+    "home": false,
+    "battery": false,
+    "hot": true,
+    "colour": "red"
+   }
+  },
+  {
+   "id": "anglerfish",
+   "name": "Anglerfish",
+   "aliases": [
+    "angler fish"
+   ],
+   "pop": 50,
+   "tags": {
+    "natural": true,
+    "alive": true,
+    "flame": false,
+    "electric": false,
+    "carried": false,
+    "sky": false,
+    "sea": true,
+    "outdoor": false,
+    "home": false,
+    "battery": false,
+    "hot": false,
+    "colour": "blue"
+   }
+  },
+  {
+   "id": "led",
+   "name": "LED",
+   "aliases": [
+    "led light",
+    "leds"
+   ],
+   "pop": 50,
+   "tags": {
+    "natural": false,
+    "alive": false,
+    "flame": false,
+    "electric": true,
+    "carried": false,
+    "sky": false,
+    "sea": false,
+    "outdoor": false,
+    "home": true,
+    "battery": false,
+    "hot": false,
+    "colour": "white"
+   }
+  },
+  {
+   "id": "lava-lamp",
+   "name": "Lava lamp",
+   "pop": 46,
+   "tags": {
+    "natural": false,
+    "alive": false,
+    "flame": false,
+    "electric": true,
+    "carried": false,
+    "sky": false,
+    "sea": false,
+    "outdoor": false,
+    "home": true,
+    "battery": false,
+    "hot": false,
+    "colour": "many"
+   }
+  },
+  {
+   "id": "computer-screen",
+   "name": "Computer screen",
+   "aliases": [
+    "monitor",
+    "screen",
+    "laptop"
+   ],
+   "pop": 46,
+   "tags": {
+    "natural": false,
+    "alive": false,
+    "flame": false,
+    "electric": true,
+    "carried": false,
+    "sky": false,
+    "sea": false,
+    "outdoor": false,
+    "home": true,
+    "battery": false,
+    "hot": false,
+    "colour": "white"
+   }
+  },
+  {
+   "id": "jellyfish",
+   "name": "Jellyfish",
+   "aliases": [
+    "glowing jellyfish"
+   ],
+   "pop": 40,
+   "tags": {
+    "natural": true,
+    "alive": true,
+    "flame": false,
+    "electric": false,
+    "carried": false,
+    "sky": false,
+    "sea": true,
+    "outdoor": false,
+    "home": false,
+    "battery": false,
+    "hot": false,
+    "colour": "blue"
+   }
+  },
+  {
+   "id": "oil-lamp",
+   "name": "Oil lamp",
+   "pop": 40,
+   "tags": {
+    "natural": false,
+    "alive": false,
+    "flame": true,
+    "electric": false,
+    "carried": true,
+    "sky": false,
+    "sea": false,
+    "outdoor": false,
+    "home": true,
+    "battery": false,
+    "hot": true,
+    "colour": "yellow"
+   }
+  },
+  {
+   "id": "meteor",
+   "name": "Meteor",
+   "aliases": [
+    "shooting star",
+    "meteorite"
+   ],
+   "pop": 40,
+   "tags": {
+    "natural": true,
+    "alive": false,
+    "flame": false,
+    "electric": false,
+    "carried": false,
+    "sky": true,
+    "sea": false,
+    "outdoor": true,
+    "home": false,
+    "battery": false,
+    "hot": true,
+    "colour": "white"
+   }
+  },
+  {
+   "id": "spotlight",
+   "name": "Spotlight",
+   "aliases": [
+    "searchlight",
+    "spot light"
+   ],
+   "pop": 40,
+   "tags": {
+    "natural": false,
+    "alive": false,
+    "flame": false,
+    "electric": true,
+    "carried": false,
+    "sky": false,
+    "sea": false,
+    "outdoor": false,
+    "home": false,
+    "battery": false,
+    "hot": true,
+    "colour": "white"
+   }
+  },
+  {
+   "id": "chandelier",
+   "name": "Chandelier",
+   "pop": 40,
+   "tags": {
+    "natural": false,
+    "alive": false,
+    "flame": false,
+    "electric": true,
+    "carried": false,
+    "sky": false,
+    "sea": false,
+    "outdoor": false,
+    "home": true,
+    "battery": false,
+    "hot": false,
+    "colour": "yellow"
+   }
+  },
+  {
+   "id": "fireplace",
+   "name": "Fireplace",
+   "aliases": [
+    "open fire",
+    "hearth"
+   ],
+   "pop": 40,
+   "tags": {
+    "natural": false,
+    "alive": false,
+    "flame": true,
+    "electric": false,
+    "carried": false,
+    "sky": false,
+    "sea": false,
+    "outdoor": false,
+    "home": true,
+    "battery": false,
+    "hot": true,
+    "colour": "yellow"
+   }
+  },
+  {
+   "id": "comet",
+   "name": "Comet",
+   "pop": 36,
+   "tags": {
+    "natural": true,
+    "alive": false,
+    "flame": false,
+    "electric": false,
+    "carried": false,
+    "sky": true,
+    "sea": false,
+    "outdoor": true,
+    "home": false,
+    "battery": false,
+    "hot": false,
+    "colour": "white"
+   }
+  },
+  {
+   "id": "flaming-torch",
+   "name": "Flaming torch",
+   "aliases": [
+    "tiki torch",
+    "burning torch"
+   ],
+   "pop": 36,
+   "tags": {
+    "natural": false,
+    "alive": false,
+    "flame": true,
+    "electric": false,
+    "carried": true,
+    "sky": false,
+    "sea": false,
+    "outdoor": true,
+    "home": false,
+    "battery": false,
+    "hot": true,
+    "colour": "yellow"
+   }
+  },
+  {
+   "id": "night-light",
+   "name": "Night light",
+   "aliases": [
+    "nightlight"
+   ],
+   "pop": 36,
+   "tags": {
+    "natural": false,
+    "alive": false,
+    "flame": false,
+    "electric": true,
+    "carried": false,
+    "sky": false,
+    "sea": false,
+    "outdoor": false,
+    "home": true,
+    "battery": false,
+    "hot": false,
+    "colour": "yellow"
+   }
+  },
+  {
+   "id": "flare",
+   "name": "Flare",
+   "aliases": [
+    "distress flare",
+    "flare gun"
+   ],
+   "pop": 36,
+   "tags": {
+    "natural": false,
+    "alive": false,
+    "flame": true,
+    "electric": false,
+    "carried": true,
+    "sky": false,
+    "sea": false,
+    "outdoor": true,
+    "home": false,
+    "battery": false,
+    "hot": true,
+    "colour": "red"
+   }
+  },
+  {
+   "id": "jack-o-lantern",
+   "name": "Jack-o'-lantern",
+   "aliases": [
+    "jack o lantern",
+    "pumpkin lantern"
+   ],
+   "pop": 36,
+   "tags": {
+    "natural": false,
+    "alive": false,
+    "flame": true,
+    "electric": false,
+    "carried": false,
+    "sky": false,
+    "sea": false,
+    "outdoor": true,
+    "home": false,
+    "battery": false,
+    "hot": true,
+    "colour": "yellow"
+   }
+  },
+  {
+   "id": "glow-worm",
+   "name": "Glow-worm",
+   "aliases": [
+    "glow worm",
+    "glowworm"
+   ],
+   "pop": 34,
+   "tags": {
+    "natural": true,
+    "alive": true,
+    "flame": false,
+    "electric": false,
+    "carried": false,
+    "sky": false,
+    "sea": false,
+    "outdoor": true,
+    "home": false,
+    "battery": false,
+    "hot": false,
+    "colour": "green"
+   }
+  },
+  {
+   "id": "tea-light",
+   "name": "Tea light",
+   "aliases": [
+    "tealight"
+   ],
+   "pop": 30,
+   "tags": {
+    "natural": false,
+    "alive": false,
+    "flame": true,
+    "electric": false,
+    "carried": true,
+    "sky": false,
+    "sea": false,
+    "outdoor": false,
+    "home": true,
+    "battery": false,
+    "hot": true,
+    "colour": "yellow"
+   }
+  },
+  {
+   "id": "glow-in-the-dark-stars",
+   "name": "Glow-in-the-dark stars",
+   "aliases": [
+    "glow in the dark stickers",
+    "glow in the dark stars"
+   ],
+   "pop": 30,
+   "tags": {
+    "natural": false,
+    "alive": false,
+    "flame": false,
+    "electric": false,
+    "carried": false,
+    "sky": false,
+    "sea": false,
+    "outdoor": false,
+    "home": true,
+    "battery": false,
+    "hot": false,
+    "colour": "green"
+   }
+  },
+  {
+   "id": "disco-lights",
+   "name": "Disco lights",
+   "aliases": [
+    "disco ball",
+    "strobe",
+    "strobe light"
+   ],
+   "pop": 30,
+   "tags": {
+    "natural": false,
+    "alive": false,
+    "flame": false,
+    "electric": true,
+    "carried": false,
+    "sky": false,
+    "sea": false,
+    "outdoor": false,
+    "home": false,
+    "battery": false,
+    "hot": false,
+    "colour": "many"
+   }
+  },
+  {
+   "id": "headlamp",
+   "name": "Headlamp",
+   "aliases": [
+    "head torch"
+   ],
+   "pop": 26,
+   "tags": {
+    "natural": false,
+    "alive": false,
+    "flame": false,
+    "electric": true,
+    "carried": true,
+    "sky": false,
+    "sea": false,
+    "outdoor": true,
+    "home": false,
+    "battery": true,
+    "hot": false,
+    "colour": "white"
+   }
+  },
+  {
+   "id": "fluorescent-tube",
+   "name": "Fluorescent tube",
+   "aliases": [
+    "strip light",
+    "fluorescent light"
+   ],
+   "pop": 26,
+   "tags": {
+    "natural": false,
+    "alive": false,
+    "flame": false,
+    "electric": true,
+    "carried": false,
+    "sky": false,
+    "sea": false,
+    "outdoor": false,
+    "home": false,
+    "battery": false,
+    "hot": false,
+    "colour": "white"
+   }
+  },
+  {
+   "id": "bike-light",
+   "name": "Bike light",
+   "aliases": [
+    "bicycle light"
+   ],
+   "pop": 22,
+   "tags": {
+    "natural": false,
+    "alive": false,
+    "flame": false,
+    "electric": true,
+    "carried": true,
+    "sky": false,
+    "sea": false,
+    "outdoor": true,
+    "home": false,
+    "battery": true,
+    "hot": false,
+    "colour": "white"
+   }
+  },
+  {
+   "id": "bioluminescent-plankton",
+   "name": "Bioluminescent plankton",
+   "aliases": [
+    "plankton",
+    "sea sparkle",
+    "glowing plankton"
+   ],
+   "pop": 22,
+   "tags": {
+    "natural": true,
+    "alive": true,
+    "flame": false,
+    "electric": false,
+    "carried": false,
+    "sky": false,
+    "sea": true,
+    "outdoor": false,
+    "home": false,
+    "battery": false,
+    "hot": false,
+    "colour": "blue"
+   }
+  },
+  {
+   "id": "gas-lamp",
+   "name": "Gas lamp",
+   "aliases": [
+    "gaslight",
+    "gas light"
+   ],
+   "pop": 20,
+   "tags": {
+    "natural": false,
+    "alive": false,
+    "flame": true,
+    "electric": false,
+    "carried": false,
+    "sky": false,
+    "sea": false,
+    "outdoor": true,
+    "home": false,
+    "battery": false,
+    "hot": true,
+    "colour": "yellow"
+   }
+  },
+  {
+   "id": "bunsen-burner",
+   "name": "Bunsen burner",
+   "pop": 20,
+   "tags": {
+    "natural": false,
+    "alive": false,
+    "flame": true,
+    "electric": false,
+    "carried": false,
+    "sky": false,
+    "sea": false,
+    "outdoor": false,
+    "home": false,
+    "battery": false,
+    "hot": true,
+    "colour": "blue"
+   }
+  },
+  {
+   "id": "glowing-mushroom",
+   "name": "Glowing mushroom",
+   "aliases": [
+    "foxfire",
+    "glowing fungus"
+   ],
+   "pop": 14,
+   "tags": {
+    "natural": true,
+    "alive": true,
+    "flame": false,
+    "electric": false,
+    "carried": false,
+    "sky": false,
+    "sea": false,
+    "outdoor": true,
+    "home": false,
+    "battery": false,
+    "hot": false,
+    "colour": "green"
+   }
+  }
+ ]
+}

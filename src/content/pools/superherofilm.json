@@ -1,0 +1,1697 @@
+{
+ "id": "superherofilm",
+ "title": "Superhero films",
+ "rules": "A feature film about superheroes, by its title. TV series don't count. studio = whose heroes: marvel (Marvel comics, whoever made the film), dc (DC comics), other. year = the year it came out. sequel = a sequel or later entry in a series of films about the same hero or team (team-up films like The Avengers count when the heroes had films before). team = about a team of heroes rather than one hero. femaleLead = the main hero is a woman or girl. animated = an animated film. oscar = won at least one Oscar. rRated = rated R in the US (restricted: under 17s need an adult). origin = tells how the main hero got their powers or became a hero. heroName = its title is just the hero's or team's name (Batman, Thor, Venom), with no subtitle or number.",
+ "source": "Hand-made list: scripts/pools/lists/superherofilm.txt (npm run pool:list superherofilm)",
+ "built": "2026-12-06",
+ "answers": [
+  {
+   "id": "the-avengers",
+   "name": "The Avengers",
+   "aliases": [
+    "avengers",
+    "marvel's the avengers",
+    "avengers assemble"
+   ],
+   "pop": 95,
+   "tags": {
+    "studio": "marvel",
+    "year": 2012,
+    "sequel": true,
+    "team": true,
+    "femaleLead": false,
+    "animated": false,
+    "oscar": false,
+    "rRated": false,
+    "origin": false,
+    "heroName": true
+   }
+  },
+  {
+   "id": "avengers-endgame",
+   "name": "Avengers: Endgame",
+   "aliases": [
+    "endgame"
+   ],
+   "pop": 92,
+   "tags": {
+    "studio": "marvel",
+    "year": 2019,
+    "sequel": true,
+    "team": true,
+    "femaleLead": false,
+    "animated": false,
+    "oscar": false,
+    "rRated": false,
+    "origin": false,
+    "heroName": false
+   }
+  },
+  {
+   "id": "avengers-infinity-war",
+   "name": "Avengers: Infinity War",
+   "aliases": [
+    "infinity war"
+   ],
+   "pop": 88,
+   "tags": {
+    "studio": "marvel",
+    "year": 2018,
+    "sequel": true,
+    "team": true,
+    "femaleLead": false,
+    "animated": false,
+    "oscar": false,
+    "rRated": false,
+    "origin": false,
+    "heroName": false
+   }
+  },
+  {
+   "id": "iron-man",
+   "name": "Iron Man",
+   "aliases": [
+    "iron man 1"
+   ],
+   "pop": 88,
+   "tags": {
+    "studio": "marvel",
+    "year": 2008,
+    "sequel": false,
+    "team": false,
+    "femaleLead": false,
+    "animated": false,
+    "oscar": false,
+    "rRated": false,
+    "origin": true,
+    "heroName": true
+   }
+  },
+  {
+   "id": "the-dark-knight",
+   "name": "The Dark Knight",
+   "aliases": [
+    "dark knight"
+   ],
+   "pop": 88,
+   "tags": {
+    "studio": "dc",
+    "year": 2008,
+    "sequel": true,
+    "team": false,
+    "femaleLead": false,
+    "animated": false,
+    "oscar": true,
+    "rRated": false,
+    "origin": false,
+    "heroName": false
+   }
+  },
+  {
+   "id": "spider-man",
+   "name": "Spider-Man",
+   "aliases": [
+    "spiderman",
+    "spider-man 2002"
+   ],
+   "pop": 86,
+   "tags": {
+    "studio": "marvel",
+    "year": 2002,
+    "sequel": false,
+    "team": false,
+    "femaleLead": false,
+    "animated": false,
+    "oscar": false,
+    "rRated": false,
+    "origin": true,
+    "heroName": true
+   }
+  },
+  {
+   "id": "black-panther",
+   "name": "Black Panther",
+   "pop": 82,
+   "tags": {
+    "studio": "marvel",
+    "year": 2018,
+    "sequel": false,
+    "team": false,
+    "femaleLead": false,
+    "animated": false,
+    "oscar": true,
+    "rRated": false,
+    "origin": false,
+    "heroName": true
+   }
+  },
+  {
+   "id": "guardians-of-the-galaxy",
+   "name": "Guardians of the Galaxy",
+   "aliases": [
+    "guardians"
+   ],
+   "pop": 82,
+   "tags": {
+    "studio": "marvel",
+    "year": 2014,
+    "sequel": false,
+    "team": true,
+    "femaleLead": false,
+    "animated": false,
+    "oscar": false,
+    "rRated": false,
+    "origin": true,
+    "heroName": true
+   }
+  },
+  {
+   "id": "batman",
+   "name": "Batman",
+   "aliases": [
+    "batman 1989"
+   ],
+   "pop": 80,
+   "tags": {
+    "studio": "dc",
+    "year": 1989,
+    "sequel": false,
+    "team": false,
+    "femaleLead": false,
+    "animated": false,
+    "oscar": true,
+    "rRated": false,
+    "origin": false,
+    "heroName": true
+   }
+  },
+  {
+   "id": "wonder-woman",
+   "name": "Wonder Woman",
+   "pop": 80,
+   "tags": {
+    "studio": "dc",
+    "year": 2017,
+    "sequel": false,
+    "team": false,
+    "femaleLead": true,
+    "animated": false,
+    "oscar": false,
+    "rRated": false,
+    "origin": true,
+    "heroName": true
+   }
+  },
+  {
+   "id": "deadpool",
+   "name": "Deadpool",
+   "pop": 80,
+   "tags": {
+    "studio": "marvel",
+    "year": 2016,
+    "sequel": false,
+    "team": false,
+    "femaleLead": false,
+    "animated": false,
+    "oscar": false,
+    "rRated": true,
+    "origin": true,
+    "heroName": true
+   }
+  },
+  {
+   "id": "the-incredibles",
+   "name": "The Incredibles",
+   "aliases": [
+    "incredibles"
+   ],
+   "pop": 78,
+   "tags": {
+    "studio": "other",
+    "year": 2004,
+    "sequel": false,
+    "team": true,
+    "femaleLead": false,
+    "animated": true,
+    "oscar": true,
+    "rRated": false,
+    "origin": false,
+    "heroName": true
+   }
+  },
+  {
+   "id": "superman",
+   "name": "Superman",
+   "aliases": [
+    "superman the movie",
+    "superman 1978"
+   ],
+   "pop": 76,
+   "tags": {
+    "studio": "dc",
+    "year": 1978,
+    "sequel": false,
+    "team": false,
+    "femaleLead": false,
+    "animated": false,
+    "oscar": true,
+    "rRated": false,
+    "origin": true,
+    "heroName": true
+   }
+  },
+  {
+   "id": "spider-man-into-the-spider-verse",
+   "name": "Spider-Man: Into the Spider-Verse",
+   "aliases": [
+    "into the spider-verse",
+    "spider-verse",
+    "spiderverse"
+   ],
+   "pop": 76,
+   "tags": {
+    "studio": "marvel",
+    "year": 2018,
+    "sequel": false,
+    "team": false,
+    "femaleLead": false,
+    "animated": true,
+    "oscar": true,
+    "rRated": false,
+    "origin": true,
+    "heroName": false
+   }
+  },
+  {
+   "id": "spider-man-no-way-home",
+   "name": "Spider-Man: No Way Home",
+   "aliases": [
+    "no way home"
+   ],
+   "pop": 76,
+   "tags": {
+    "studio": "marvel",
+    "year": 2021,
+    "sequel": true,
+    "team": false,
+    "femaleLead": false,
+    "animated": false,
+    "oscar": false,
+    "rRated": false,
+    "origin": false,
+    "heroName": false
+   }
+  },
+  {
+   "id": "batman-begins",
+   "name": "Batman Begins",
+   "pop": 72,
+   "tags": {
+    "studio": "dc",
+    "year": 2005,
+    "sequel": false,
+    "team": false,
+    "femaleLead": false,
+    "animated": false,
+    "oscar": false,
+    "rRated": false,
+    "origin": true,
+    "heroName": false
+   }
+  },
+  {
+   "id": "the-batman",
+   "name": "The Batman",
+   "aliases": [
+    "the batman 2022"
+   ],
+   "pop": 72,
+   "tags": {
+    "studio": "dc",
+    "year": 2022,
+    "sequel": false,
+    "team": false,
+    "femaleLead": false,
+    "animated": false,
+    "oscar": false,
+    "rRated": false,
+    "origin": false,
+    "heroName": true
+   }
+  },
+  {
+   "id": "captain-america-the-first-avenger",
+   "name": "Captain America: The First Avenger",
+   "aliases": [
+    "captain america",
+    "the first avenger"
+   ],
+   "pop": 70,
+   "tags": {
+    "studio": "marvel",
+    "year": 2011,
+    "sequel": false,
+    "team": false,
+    "femaleLead": false,
+    "animated": false,
+    "oscar": false,
+    "rRated": false,
+    "origin": true,
+    "heroName": false
+   }
+  },
+  {
+   "id": "thor",
+   "name": "Thor",
+   "aliases": [
+    "thor 2011"
+   ],
+   "pop": 70,
+   "tags": {
+    "studio": "marvel",
+    "year": 2011,
+    "sequel": false,
+    "team": false,
+    "femaleLead": false,
+    "animated": false,
+    "oscar": false,
+    "rRated": false,
+    "origin": true,
+    "heroName": true
+   }
+  },
+  {
+   "id": "logan",
+   "name": "Logan",
+   "pop": 70,
+   "tags": {
+    "studio": "marvel",
+    "year": 2017,
+    "sequel": true,
+    "team": false,
+    "femaleLead": false,
+    "animated": false,
+    "oscar": false,
+    "rRated": true,
+    "origin": false,
+    "heroName": true
+   }
+  },
+  {
+   "id": "joker",
+   "name": "Joker",
+   "aliases": [
+    "joker 2019"
+   ],
+   "pop": 70,
+   "tags": {
+    "studio": "dc",
+    "year": 2019,
+    "sequel": false,
+    "team": false,
+    "femaleLead": false,
+    "animated": false,
+    "oscar": true,
+    "rRated": true,
+    "origin": true,
+    "heroName": true
+   }
+  },
+  {
+   "id": "x-men",
+   "name": "X-Men",
+   "aliases": [
+    "x-men 2000",
+    "x men"
+   ],
+   "pop": 68,
+   "tags": {
+    "studio": "marvel",
+    "year": 2000,
+    "sequel": false,
+    "team": true,
+    "femaleLead": false,
+    "animated": false,
+    "oscar": false,
+    "rRated": false,
+    "origin": false,
+    "heroName": true
+   }
+  },
+  {
+   "id": "captain-marvel",
+   "name": "Captain Marvel",
+   "pop": 66,
+   "tags": {
+    "studio": "marvel",
+    "year": 2019,
+    "sequel": false,
+    "team": false,
+    "femaleLead": true,
+    "animated": false,
+    "oscar": false,
+    "rRated": false,
+    "origin": true,
+    "heroName": true
+   }
+  },
+  {
+   "id": "doctor-strange",
+   "name": "Doctor Strange",
+   "aliases": [
+    "dr strange"
+   ],
+   "pop": 64,
+   "tags": {
+    "studio": "marvel",
+    "year": 2016,
+    "sequel": false,
+    "team": false,
+    "femaleLead": false,
+    "animated": false,
+    "oscar": false,
+    "rRated": false,
+    "origin": true,
+    "heroName": true
+   }
+  },
+  {
+   "id": "big-hero-6",
+   "name": "Big Hero 6",
+   "pop": 64,
+   "tags": {
+    "studio": "marvel",
+    "year": 2014,
+    "sequel": false,
+    "team": true,
+    "femaleLead": false,
+    "animated": true,
+    "oscar": true,
+    "rRated": false,
+    "origin": true,
+    "heroName": true
+   }
+  },
+  {
+   "id": "thor-ragnarok",
+   "name": "Thor: Ragnarok",
+   "aliases": [
+    "ragnarok"
+   ],
+   "pop": 64,
+   "tags": {
+    "studio": "marvel",
+    "year": 2017,
+    "sequel": true,
+    "team": false,
+    "femaleLead": false,
+    "animated": false,
+    "oscar": false,
+    "rRated": false,
+    "origin": false,
+    "heroName": false
+   }
+  },
+  {
+   "id": "the-dark-knight-rises",
+   "name": "The Dark Knight Rises",
+   "aliases": [
+    "dark knight rises"
+   ],
+   "pop": 64,
+   "tags": {
+    "studio": "dc",
+    "year": 2012,
+    "sequel": true,
+    "team": false,
+    "femaleLead": false,
+    "animated": false,
+    "oscar": false,
+    "rRated": false,
+    "origin": false,
+    "heroName": false
+   }
+  },
+  {
+   "id": "ant-man",
+   "name": "Ant-Man",
+   "aliases": [
+    "antman"
+   ],
+   "pop": 62,
+   "tags": {
+    "studio": "marvel",
+    "year": 2015,
+    "sequel": false,
+    "team": false,
+    "femaleLead": false,
+    "animated": false,
+    "oscar": false,
+    "rRated": false,
+    "origin": true,
+    "heroName": true
+   }
+  },
+  {
+   "id": "man-of-steel",
+   "name": "Man of Steel",
+   "pop": 62,
+   "tags": {
+    "studio": "dc",
+    "year": 2013,
+    "sequel": false,
+    "team": false,
+    "femaleLead": false,
+    "animated": false,
+    "oscar": false,
+    "rRated": false,
+    "origin": true,
+    "heroName": false
+   }
+  },
+  {
+   "id": "captain-america-the-winter-soldier",
+   "name": "Captain America: The Winter Soldier",
+   "aliases": [
+    "the winter soldier",
+    "winter soldier"
+   ],
+   "pop": 62,
+   "tags": {
+    "studio": "marvel",
+    "year": 2014,
+    "sequel": true,
+    "team": false,
+    "femaleLead": false,
+    "animated": false,
+    "oscar": false,
+    "rRated": false,
+    "origin": false,
+    "heroName": false
+   }
+  },
+  {
+   "id": "captain-america-civil-war",
+   "name": "Captain America: Civil War",
+   "aliases": [
+    "civil war"
+   ],
+   "pop": 62,
+   "tags": {
+    "studio": "marvel",
+    "year": 2016,
+    "sequel": true,
+    "team": true,
+    "femaleLead": false,
+    "animated": false,
+    "oscar": false,
+    "rRated": false,
+    "origin": false,
+    "heroName": false
+   }
+  },
+  {
+   "id": "aquaman",
+   "name": "Aquaman",
+   "pop": 60,
+   "tags": {
+    "studio": "dc",
+    "year": 2018,
+    "sequel": false,
+    "team": false,
+    "femaleLead": false,
+    "animated": false,
+    "oscar": false,
+    "rRated": false,
+    "origin": true,
+    "heroName": true
+   }
+  },
+  {
+   "id": "venom",
+   "name": "Venom",
+   "aliases": [
+    "venom 2018"
+   ],
+   "pop": 60,
+   "tags": {
+    "studio": "marvel",
+    "year": 2018,
+    "sequel": false,
+    "team": false,
+    "femaleLead": false,
+    "animated": false,
+    "oscar": false,
+    "rRated": false,
+    "origin": true,
+    "heroName": true
+   }
+  },
+  {
+   "id": "justice-league",
+   "name": "Justice League",
+   "aliases": [
+    "justice league 2017",
+    "zack snyder's justice league"
+   ],
+   "pop": 60,
+   "tags": {
+    "studio": "dc",
+    "year": 2017,
+    "sequel": true,
+    "team": true,
+    "femaleLead": false,
+    "animated": false,
+    "oscar": false,
+    "rRated": false,
+    "origin": false,
+    "heroName": true
+   }
+  },
+  {
+   "id": "spider-man-2",
+   "name": "Spider-Man 2",
+   "aliases": [
+    "spider-man 2 2004"
+   ],
+   "pop": 60,
+   "tags": {
+    "studio": "marvel",
+    "year": 2004,
+    "sequel": true,
+    "team": false,
+    "femaleLead": false,
+    "animated": false,
+    "oscar": true,
+    "rRated": false,
+    "origin": false,
+    "heroName": false
+   }
+  },
+  {
+   "id": "spider-man-homecoming",
+   "name": "Spider-Man: Homecoming",
+   "aliases": [
+    "homecoming"
+   ],
+   "pop": 60,
+   "tags": {
+    "studio": "marvel",
+    "year": 2017,
+    "sequel": true,
+    "team": false,
+    "femaleLead": false,
+    "animated": false,
+    "oscar": false,
+    "rRated": false,
+    "origin": false,
+    "heroName": false
+   }
+  },
+  {
+   "id": "deadpool-wolverine",
+   "name": "Deadpool & Wolverine",
+   "aliases": [
+    "deadpool and wolverine",
+    "deadpool 3"
+   ],
+   "pop": 60,
+   "tags": {
+    "studio": "marvel",
+    "year": 2024,
+    "sequel": true,
+    "team": false,
+    "femaleLead": false,
+    "animated": false,
+    "oscar": false,
+    "rRated": true,
+    "origin": false,
+    "heroName": false
+   }
+  },
+  {
+   "id": "batman-v-superman-dawn-of-justice",
+   "name": "Batman v Superman: Dawn of Justice",
+   "aliases": [
+    "batman v superman",
+    "batman vs superman",
+    "dawn of justice"
+   ],
+   "pop": 58,
+   "tags": {
+    "studio": "dc",
+    "year": 2016,
+    "sequel": true,
+    "team": false,
+    "femaleLead": false,
+    "animated": false,
+    "oscar": false,
+    "rRated": false,
+    "origin": false,
+    "heroName": false
+   }
+  },
+  {
+   "id": "suicide-squad",
+   "name": "Suicide Squad",
+   "aliases": [
+    "suicide squad 2016"
+   ],
+   "pop": 58,
+   "tags": {
+    "studio": "dc",
+    "year": 2016,
+    "sequel": false,
+    "team": true,
+    "femaleLead": false,
+    "animated": false,
+    "oscar": true,
+    "rRated": false,
+    "origin": false,
+    "heroName": true
+   }
+  },
+  {
+   "id": "avengers-age-of-ultron",
+   "name": "Avengers: Age of Ultron",
+   "aliases": [
+    "age of ultron"
+   ],
+   "pop": 58,
+   "tags": {
+    "studio": "marvel",
+    "year": 2015,
+    "sequel": true,
+    "team": true,
+    "femaleLead": false,
+    "animated": false,
+    "oscar": false,
+    "rRated": false,
+    "origin": false,
+    "heroName": false
+   }
+  },
+  {
+   "id": "the-amazing-spider-man",
+   "name": "The Amazing Spider-Man",
+   "aliases": [
+    "amazing spider-man"
+   ],
+   "pop": 56,
+   "tags": {
+    "studio": "marvel",
+    "year": 2012,
+    "sequel": false,
+    "team": false,
+    "femaleLead": false,
+    "animated": false,
+    "oscar": false,
+    "rRated": false,
+    "origin": true,
+    "heroName": false
+   }
+  },
+  {
+   "id": "deadpool-2",
+   "name": "Deadpool 2",
+   "pop": 56,
+   "tags": {
+    "studio": "marvel",
+    "year": 2018,
+    "sequel": true,
+    "team": false,
+    "femaleLead": false,
+    "animated": false,
+    "oscar": false,
+    "rRated": true,
+    "origin": false,
+    "heroName": false
+   }
+  },
+  {
+   "id": "spider-man-across-the-spider-verse",
+   "name": "Spider-Man: Across the Spider-Verse",
+   "aliases": [
+    "across the spider-verse"
+   ],
+   "pop": 56,
+   "tags": {
+    "studio": "marvel",
+    "year": 2023,
+    "sequel": true,
+    "team": false,
+    "femaleLead": false,
+    "animated": true,
+    "oscar": false,
+    "rRated": false,
+    "origin": false,
+    "heroName": false
+   }
+  },
+  {
+   "id": "iron-man-2",
+   "name": "Iron Man 2",
+   "pop": 55,
+   "tags": {
+    "studio": "marvel",
+    "year": 2010,
+    "sequel": true,
+    "team": false,
+    "femaleLead": false,
+    "animated": false,
+    "oscar": false,
+    "rRated": false,
+    "origin": false,
+    "heroName": false
+   }
+  },
+  {
+   "id": "iron-man-3",
+   "name": "Iron Man 3",
+   "pop": 55,
+   "tags": {
+    "studio": "marvel",
+    "year": 2013,
+    "sequel": true,
+    "team": false,
+    "femaleLead": false,
+    "animated": false,
+    "oscar": false,
+    "rRated": false,
+    "origin": false,
+    "heroName": false
+   }
+  },
+  {
+   "id": "black-widow",
+   "name": "Black Widow",
+   "pop": 52,
+   "tags": {
+    "studio": "marvel",
+    "year": 2021,
+    "sequel": false,
+    "team": false,
+    "femaleLead": true,
+    "animated": false,
+    "oscar": false,
+    "rRated": false,
+    "origin": false,
+    "heroName": true
+   }
+  },
+  {
+   "id": "incredibles-2",
+   "name": "Incredibles 2",
+   "aliases": [
+    "the incredibles 2"
+   ],
+   "pop": 52,
+   "tags": {
+    "studio": "other",
+    "year": 2018,
+    "sequel": true,
+    "team": true,
+    "femaleLead": true,
+    "animated": true,
+    "oscar": false,
+    "rRated": false,
+    "origin": false,
+    "heroName": false
+   }
+  },
+  {
+   "id": "guardians-of-the-galaxy-vol-2",
+   "name": "Guardians of the Galaxy Vol. 2",
+   "aliases": [
+    "guardians 2",
+    "guardians of the galaxy 2"
+   ],
+   "pop": 50,
+   "tags": {
+    "studio": "marvel",
+    "year": 2017,
+    "sequel": true,
+    "team": true,
+    "femaleLead": false,
+    "animated": false,
+    "oscar": false,
+    "rRated": false,
+    "origin": false,
+    "heroName": false
+   }
+  },
+  {
+   "id": "shang-chi-and-the-legend-of-the-ten-rings",
+   "name": "Shang-Chi and the Legend of the Ten Rings",
+   "aliases": [
+    "shang-chi",
+    "shang chi"
+   ],
+   "pop": 50,
+   "tags": {
+    "studio": "marvel",
+    "year": 2021,
+    "sequel": false,
+    "team": false,
+    "femaleLead": false,
+    "animated": false,
+    "oscar": false,
+    "rRated": false,
+    "origin": true,
+    "heroName": false
+   }
+  },
+  {
+   "id": "black-panther-wakanda-forever",
+   "name": "Black Panther: Wakanda Forever",
+   "aliases": [
+    "wakanda forever"
+   ],
+   "pop": 48,
+   "tags": {
+    "studio": "marvel",
+    "year": 2022,
+    "sequel": true,
+    "team": false,
+    "femaleLead": true,
+    "animated": false,
+    "oscar": true,
+    "rRated": false,
+    "origin": false,
+    "heroName": false
+   }
+  },
+  {
+   "id": "shazam",
+   "name": "Shazam!",
+   "aliases": [
+    "shazam"
+   ],
+   "pop": 46,
+   "tags": {
+    "studio": "dc",
+    "year": 2019,
+    "sequel": false,
+    "team": false,
+    "femaleLead": false,
+    "animated": false,
+    "oscar": false,
+    "rRated": false,
+    "origin": true,
+    "heroName": true
+   }
+  },
+  {
+   "id": "batman-returns",
+   "name": "Batman Returns",
+   "pop": 46,
+   "tags": {
+    "studio": "dc",
+    "year": 1992,
+    "sequel": true,
+    "team": false,
+    "femaleLead": false,
+    "animated": false,
+    "oscar": false,
+    "rRated": false,
+    "origin": false,
+    "heroName": false
+   }
+  },
+  {
+   "id": "fantastic-four",
+   "name": "Fantastic Four",
+   "aliases": [
+    "fantastic 4",
+    "the fantastic four"
+   ],
+   "pop": 46,
+   "tags": {
+    "studio": "marvel",
+    "year": 2005,
+    "sequel": false,
+    "team": true,
+    "femaleLead": false,
+    "animated": false,
+    "oscar": false,
+    "rRated": false,
+    "origin": true,
+    "heroName": true
+   }
+  },
+  {
+   "id": "x-men-first-class",
+   "name": "X-Men: First Class",
+   "aliases": [
+    "first class"
+   ],
+   "pop": 46,
+   "tags": {
+    "studio": "marvel",
+    "year": 2011,
+    "sequel": true,
+    "team": true,
+    "femaleLead": false,
+    "animated": false,
+    "oscar": false,
+    "rRated": false,
+    "origin": true,
+    "heroName": false
+   }
+  },
+  {
+   "id": "x-men-days-of-future-past",
+   "name": "X-Men: Days of Future Past",
+   "aliases": [
+    "days of future past"
+   ],
+   "pop": 46,
+   "tags": {
+    "studio": "marvel",
+    "year": 2014,
+    "sequel": true,
+    "team": true,
+    "femaleLead": false,
+    "animated": false,
+    "oscar": false,
+    "rRated": false,
+    "origin": false,
+    "heroName": false
+   }
+  },
+  {
+   "id": "watchmen",
+   "name": "Watchmen",
+   "pop": 44,
+   "tags": {
+    "studio": "dc",
+    "year": 2009,
+    "sequel": false,
+    "team": true,
+    "femaleLead": false,
+    "animated": false,
+    "oscar": false,
+    "rRated": true,
+    "origin": false,
+    "heroName": true
+   }
+  },
+  {
+   "id": "megamind",
+   "name": "Megamind",
+   "pop": 44,
+   "tags": {
+    "studio": "other",
+    "year": 2010,
+    "sequel": false,
+    "team": false,
+    "femaleLead": false,
+    "animated": true,
+    "oscar": false,
+    "rRated": false,
+    "origin": true,
+    "heroName": true
+   }
+  },
+  {
+   "id": "blade",
+   "name": "Blade",
+   "aliases": [
+    "blade 1998"
+   ],
+   "pop": 44,
+   "tags": {
+    "studio": "marvel",
+    "year": 1998,
+    "sequel": false,
+    "team": false,
+    "femaleLead": false,
+    "animated": false,
+    "oscar": false,
+    "rRated": true,
+    "origin": false,
+    "heroName": true
+   }
+  },
+  {
+   "id": "kick-ass",
+   "name": "Kick-Ass",
+   "aliases": [
+    "kick ass"
+   ],
+   "pop": 42,
+   "tags": {
+    "studio": "other",
+    "year": 2010,
+    "sequel": false,
+    "team": false,
+    "femaleLead": false,
+    "animated": false,
+    "oscar": false,
+    "rRated": true,
+    "origin": true,
+    "heroName": true
+   }
+  },
+  {
+   "id": "eternals",
+   "name": "Eternals",
+   "aliases": [
+    "the eternals"
+   ],
+   "pop": 40,
+   "tags": {
+    "studio": "marvel",
+    "year": 2021,
+    "sequel": false,
+    "team": true,
+    "femaleLead": false,
+    "animated": false,
+    "oscar": false,
+    "rRated": false,
+    "origin": true,
+    "heroName": true
+   }
+  },
+  {
+   "id": "the-suicide-squad",
+   "name": "The Suicide Squad",
+   "aliases": [
+    "the suicide squad 2021"
+   ],
+   "pop": 40,
+   "tags": {
+    "studio": "dc",
+    "year": 2021,
+    "sequel": true,
+    "team": true,
+    "femaleLead": false,
+    "animated": false,
+    "oscar": false,
+    "rRated": true,
+    "origin": false,
+    "heroName": true
+   }
+  },
+  {
+   "id": "green-lantern",
+   "name": "Green Lantern",
+   "aliases": [
+    "green lantern 2011"
+   ],
+   "pop": 40,
+   "tags": {
+    "studio": "dc",
+    "year": 2011,
+    "sequel": false,
+    "team": false,
+    "femaleLead": false,
+    "animated": false,
+    "oscar": false,
+    "rRated": false,
+    "origin": true,
+    "heroName": true
+   }
+  },
+  {
+   "id": "the-flash",
+   "name": "The Flash",
+   "aliases": [
+    "flash 2023"
+   ],
+   "pop": 40,
+   "tags": {
+    "studio": "dc",
+    "year": 2023,
+    "sequel": false,
+    "team": false,
+    "femaleLead": false,
+    "animated": false,
+    "oscar": false,
+    "rRated": false,
+    "origin": false,
+    "heroName": true
+   }
+  },
+  {
+   "id": "the-lego-batman-movie",
+   "name": "The Lego Batman Movie",
+   "aliases": [
+    "lego batman"
+   ],
+   "pop": 40,
+   "tags": {
+    "studio": "dc",
+    "year": 2017,
+    "sequel": false,
+    "team": false,
+    "femaleLead": false,
+    "animated": true,
+    "oscar": false,
+    "rRated": false,
+    "origin": false,
+    "heroName": false
+   }
+  },
+  {
+   "id": "unbreakable",
+   "name": "Unbreakable",
+   "pop": 40,
+   "tags": {
+    "studio": "other",
+    "year": 2000,
+    "sequel": false,
+    "team": false,
+    "femaleLead": false,
+    "animated": false,
+    "oscar": false,
+    "rRated": false,
+    "origin": true,
+    "heroName": false
+   }
+  },
+  {
+   "id": "hancock",
+   "name": "Hancock",
+   "pop": 40,
+   "tags": {
+    "studio": "other",
+    "year": 2008,
+    "sequel": false,
+    "team": false,
+    "femaleLead": false,
+    "animated": false,
+    "oscar": false,
+    "rRated": false,
+    "origin": false,
+    "heroName": true
+   }
+  },
+  {
+   "id": "hellboy",
+   "name": "Hellboy",
+   "aliases": [
+    "hellboy 2004"
+   ],
+   "pop": 40,
+   "tags": {
+    "studio": "other",
+    "year": 2004,
+    "sequel": false,
+    "team": false,
+    "femaleLead": false,
+    "animated": false,
+    "oscar": false,
+    "rRated": false,
+    "origin": true,
+    "heroName": true
+   }
+  },
+  {
+   "id": "x2",
+   "name": "X2",
+   "aliases": [
+    "x-men 2",
+    "x2 x-men united"
+   ],
+   "pop": 40,
+   "tags": {
+    "studio": "marvel",
+    "year": 2003,
+    "sequel": true,
+    "team": true,
+    "femaleLead": false,
+    "animated": false,
+    "oscar": false,
+    "rRated": false,
+    "origin": false,
+    "heroName": false
+   }
+  },
+  {
+   "id": "x-men-origins-wolverine",
+   "name": "X-Men Origins: Wolverine",
+   "aliases": [
+    "wolverine origins",
+    "x-men origins"
+   ],
+   "pop": 40,
+   "tags": {
+    "studio": "marvel",
+    "year": 2009,
+    "sequel": true,
+    "team": false,
+    "femaleLead": false,
+    "animated": false,
+    "oscar": false,
+    "rRated": false,
+    "origin": true,
+    "heroName": false
+   }
+  },
+  {
+   "id": "birds-of-prey",
+   "name": "Birds of Prey",
+   "aliases": [
+    "harley quinn birds of prey"
+   ],
+   "pop": 38,
+   "tags": {
+    "studio": "dc",
+    "year": 2020,
+    "sequel": false,
+    "team": true,
+    "femaleLead": true,
+    "animated": false,
+    "oscar": false,
+    "rRated": true,
+    "origin": false,
+    "heroName": false
+   }
+  },
+  {
+   "id": "batman-forever",
+   "name": "Batman Forever",
+   "pop": 36,
+   "tags": {
+    "studio": "dc",
+    "year": 1995,
+    "sequel": true,
+    "team": false,
+    "femaleLead": false,
+    "animated": false,
+    "oscar": false,
+    "rRated": false,
+    "origin": false,
+    "heroName": false
+   }
+  },
+  {
+   "id": "the-fantastic-four-first-steps",
+   "name": "The Fantastic Four: First Steps",
+   "aliases": [
+    "first steps"
+   ],
+   "pop": 36,
+   "tags": {
+    "studio": "marvel",
+    "year": 2025,
+    "sequel": false,
+    "team": true,
+    "femaleLead": false,
+    "animated": false,
+    "oscar": false,
+    "rRated": false,
+    "origin": false,
+    "heroName": false
+   }
+  },
+  {
+   "id": "superman-returns",
+   "name": "Superman Returns",
+   "pop": 34,
+   "tags": {
+    "studio": "dc",
+    "year": 2006,
+    "sequel": true,
+    "team": false,
+    "femaleLead": false,
+    "animated": false,
+    "oscar": false,
+    "rRated": false,
+    "origin": false,
+    "heroName": false
+   }
+  },
+  {
+   "id": "batman-robin",
+   "name": "Batman & Robin",
+   "aliases": [
+    "batman and robin"
+   ],
+   "pop": 34,
+   "tags": {
+    "studio": "dc",
+    "year": 1997,
+    "sequel": true,
+    "team": true,
+    "femaleLead": false,
+    "animated": false,
+    "oscar": false,
+    "rRated": false,
+    "origin": false,
+    "heroName": false
+   }
+  },
+  {
+   "id": "the-wolverine",
+   "name": "The Wolverine",
+   "pop": 34,
+   "tags": {
+    "studio": "marvel",
+    "year": 2013,
+    "sequel": true,
+    "team": false,
+    "femaleLead": false,
+    "animated": false,
+    "oscar": false,
+    "rRated": false,
+    "origin": false,
+    "heroName": true
+   }
+  },
+  {
+   "id": "the-marvels",
+   "name": "The Marvels",
+   "pop": 34,
+   "tags": {
+    "studio": "marvel",
+    "year": 2023,
+    "sequel": true,
+    "team": true,
+    "femaleLead": true,
+    "animated": false,
+    "oscar": false,
+    "rRated": false,
+    "origin": false,
+    "heroName": true
+   }
+  },
+  {
+   "id": "thunderbolts",
+   "name": "Thunderbolts*",
+   "aliases": [
+    "thunderbolts"
+   ],
+   "pop": 34,
+   "tags": {
+    "studio": "marvel",
+    "year": 2025,
+    "sequel": false,
+    "team": true,
+    "femaleLead": true,
+    "animated": false,
+    "oscar": false,
+    "rRated": false,
+    "origin": false,
+    "heroName": true
+   }
+  },
+  {
+   "id": "ghost-rider",
+   "name": "Ghost Rider",
+   "pop": 32,
+   "tags": {
+    "studio": "marvel",
+    "year": 2007,
+    "sequel": false,
+    "team": false,
+    "femaleLead": false,
+    "animated": false,
+    "oscar": false,
+    "rRated": false,
+    "origin": true,
+    "heroName": true
+   }
+  },
+  {
+   "id": "daredevil",
+   "name": "Daredevil",
+   "aliases": [
+    "daredevil 2003"
+   ],
+   "pop": 32,
+   "tags": {
+    "studio": "marvel",
+    "year": 2003,
+    "sequel": false,
+    "team": false,
+    "femaleLead": false,
+    "animated": false,
+    "oscar": false,
+    "rRated": false,
+    "origin": true,
+    "heroName": true
+   }
+  },
+  {
+   "id": "catwoman",
+   "name": "Catwoman",
+   "aliases": [
+    "catwoman 2004"
+   ],
+   "pop": 30,
+   "tags": {
+    "studio": "dc",
+    "year": 2004,
+    "sequel": false,
+    "team": false,
+    "femaleLead": true,
+    "animated": false,
+    "oscar": false,
+    "rRated": false,
+    "origin": true,
+    "heroName": true
+   }
+  },
+  {
+   "id": "blue-beetle",
+   "name": "Blue Beetle",
+   "pop": 26,
+   "tags": {
+    "studio": "dc",
+    "year": 2023,
+    "sequel": false,
+    "team": false,
+    "femaleLead": false,
+    "animated": false,
+    "oscar": false,
+    "rRated": false,
+    "origin": true,
+    "heroName": true
+   }
+  },
+  {
+   "id": "morbius",
+   "name": "Morbius",
+   "pop": 26,
+   "tags": {
+    "studio": "marvel",
+    "year": 2022,
+    "sequel": false,
+    "team": false,
+    "femaleLead": false,
+    "animated": false,
+    "oscar": false,
+    "rRated": false,
+    "origin": true,
+    "heroName": true
+   }
+  },
+  {
+   "id": "sky-high",
+   "name": "Sky High",
+   "pop": 24,
+   "tags": {
+    "studio": "other",
+    "year": 2005,
+    "sequel": false,
+    "team": false,
+    "femaleLead": false,
+    "animated": false,
+    "oscar": false,
+    "rRated": false,
+    "origin": true,
+    "heroName": false
+   }
+  },
+  {
+   "id": "chronicle",
+   "name": "Chronicle",
+   "pop": 24,
+   "tags": {
+    "studio": "other",
+    "year": 2012,
+    "sequel": false,
+    "team": true,
+    "femaleLead": false,
+    "animated": false,
+    "oscar": false,
+    "rRated": false,
+    "origin": true,
+    "heroName": false
+   }
+  },
+  {
+   "id": "supergirl",
+   "name": "Supergirl",
+   "aliases": [
+    "supergirl 1984"
+   ],
+   "pop": 22,
+   "tags": {
+    "studio": "dc",
+    "year": 1984,
+    "sequel": false,
+    "team": false,
+    "femaleLead": true,
+    "animated": false,
+    "oscar": false,
+    "rRated": false,
+    "origin": false,
+    "heroName": true
+   }
+  },
+  {
+   "id": "glass",
+   "name": "Glass",
+   "pop": 22,
+   "tags": {
+    "studio": "other",
+    "year": 2019,
+    "sequel": true,
+    "team": true,
+    "femaleLead": false,
+    "animated": false,
+    "oscar": false,
+    "rRated": false,
+    "origin": false,
+    "heroName": false
+   }
+  },
+  {
+   "id": "elektra",
+   "name": "Elektra",
+   "pop": 20,
+   "tags": {
+    "studio": "marvel",
+    "year": 2005,
+    "sequel": true,
+    "team": false,
+    "femaleLead": true,
+    "animated": false,
+    "oscar": false,
+    "rRated": false,
+    "origin": false,
+    "heroName": true
+   }
+  },
+  {
+   "id": "dredd",
+   "name": "Dredd",
+   "pop": 20,
+   "tags": {
+    "studio": "other",
+    "year": 2012,
+    "sequel": false,
+    "team": false,
+    "femaleLead": false,
+    "animated": false,
+    "oscar": false,
+    "rRated": true,
+    "origin": false,
+    "heroName": true
+   }
+  }
+ ]
+}

@@ -1,0 +1,1399 @@
+{
+ "id": "tool",
+ "title": "Tools",
+ "rules": "A hand tool, power tool or garden tool, by its everyday name. Kitchen utensils, machines too big to carry (tractors, lathes) and weapons don't count. job = what it's mainly for: cut (saws, knives, shears), hit (hammers, mallets, axes count as cut), turn (screwdrivers, spanners, wrenches), grip (pliers, clamps, vices), measure (rulers, levels, tape measures), dig (spades, shovels, rakes, hoes), make holes (drills, awls, punches), smooth (files, sandpaper, planes, sanders), other. electric = usually runs on mains power, batteries or fuel. garden = used mainly in the garden or on the land. blade = has a cutting edge or teeth. metal = its working end is metal. twoHands = usually held with both hands. wood = made mainly for woodwork. ancient = in use before the year 1500. size = small (fits in a pocket or the palm), medium (a toolbox tool), large (taller than your knee).",
+ "source": "Hand-made list: scripts/pools/lists/tool.txt (npm run pool:list tool)",
+ "built": "2026-12-06",
+ "answers": [
+  {
+   "id": "hammer",
+   "name": "Hammer",
+   "aliases": [
+    "claw hammer",
+    "hammers"
+   ],
+   "pop": 99,
+   "tags": {
+    "job": "hit",
+    "electric": false,
+    "garden": false,
+    "blade": false,
+    "metal": true,
+    "twoHands": false,
+    "wood": false,
+    "ancient": true,
+    "size": "medium"
+   }
+  },
+  {
+   "id": "screwdriver",
+   "name": "Screwdriver",
+   "aliases": [
+    "screwdrivers",
+    "phillips screwdriver",
+    "flathead"
+   ],
+   "pop": 95,
+   "tags": {
+    "job": "turn",
+    "electric": false,
+    "garden": false,
+    "blade": false,
+    "metal": true,
+    "twoHands": false,
+    "wood": false,
+    "ancient": false,
+    "size": "medium"
+   }
+  },
+  {
+   "id": "wrench",
+   "name": "Wrench",
+   "aliases": [
+    "adjustable wrench",
+    "monkey wrench",
+    "adjustable spanner"
+   ],
+   "pop": 88,
+   "tags": {
+    "job": "turn",
+    "electric": false,
+    "garden": false,
+    "blade": false,
+    "metal": true,
+    "twoHands": false,
+    "wood": false,
+    "ancient": false,
+    "size": "medium"
+   }
+  },
+  {
+   "id": "saw",
+   "name": "Saw",
+   "aliases": [
+    "handsaw",
+    "hand saw",
+    "saws"
+   ],
+   "pop": 86,
+   "tags": {
+    "job": "cut",
+    "electric": false,
+    "garden": false,
+    "blade": true,
+    "metal": true,
+    "twoHands": false,
+    "wood": true,
+    "ancient": true,
+    "size": "medium"
+   }
+  },
+  {
+   "id": "drill",
+   "name": "Drill",
+   "aliases": [
+    "power drill",
+    "electric drill",
+    "cordless drill"
+   ],
+   "pop": 85,
+   "tags": {
+    "job": "make holes",
+    "electric": true,
+    "garden": false,
+    "blade": false,
+    "metal": true,
+    "twoHands": false,
+    "wood": false,
+    "ancient": false,
+    "size": "medium"
+   }
+  },
+  {
+   "id": "pliers",
+   "name": "Pliers",
+   "aliases": [
+    "plier",
+    "needle-nose pliers"
+   ],
+   "pop": 84,
+   "tags": {
+    "job": "grip",
+    "electric": false,
+    "garden": false,
+    "blade": false,
+    "metal": true,
+    "twoHands": false,
+    "wood": false,
+    "ancient": true,
+    "size": "medium"
+   }
+  },
+  {
+   "id": "tape-measure",
+   "name": "Tape measure",
+   "aliases": [
+    "measuring tape",
+    "tape"
+   ],
+   "pop": 75,
+   "tags": {
+    "job": "measure",
+    "electric": false,
+    "garden": false,
+    "blade": false,
+    "metal": true,
+    "twoHands": false,
+    "wood": false,
+    "ancient": false,
+    "size": "small"
+   }
+  },
+  {
+   "id": "axe",
+   "name": "Axe",
+   "aliases": [
+    "ax",
+    "hatchet"
+   ],
+   "pop": 75,
+   "tags": {
+    "job": "cut",
+    "electric": false,
+    "garden": false,
+    "blade": true,
+    "metal": true,
+    "twoHands": true,
+    "wood": true,
+    "ancient": true,
+    "size": "large"
+   }
+  },
+  {
+   "id": "shovel",
+   "name": "Shovel",
+   "aliases": [
+    "shovels"
+   ],
+   "pop": 74,
+   "tags": {
+    "job": "dig",
+    "electric": false,
+    "garden": true,
+    "blade": false,
+    "metal": true,
+    "twoHands": true,
+    "wood": false,
+    "ancient": true,
+    "size": "large"
+   }
+  },
+  {
+   "id": "chainsaw",
+   "name": "Chainsaw",
+   "aliases": [
+    "chain saw"
+   ],
+   "pop": 72,
+   "tags": {
+    "job": "cut",
+    "electric": true,
+    "garden": true,
+    "blade": true,
+    "metal": true,
+    "twoHands": true,
+    "wood": true,
+    "ancient": false,
+    "size": "large"
+   }
+  },
+  {
+   "id": "rake",
+   "name": "Rake",
+   "aliases": [
+    "garden rake",
+    "leaf rake"
+   ],
+   "pop": 68,
+   "tags": {
+    "job": "dig",
+    "electric": false,
+    "garden": true,
+    "blade": false,
+    "metal": true,
+    "twoHands": true,
+    "wood": false,
+    "ancient": true,
+    "size": "large"
+   }
+  },
+  {
+   "id": "chisel",
+   "name": "Chisel",
+   "aliases": [
+    "wood chisel",
+    "chisels"
+   ],
+   "pop": 62,
+   "tags": {
+    "job": "cut",
+    "electric": false,
+    "garden": false,
+    "blade": true,
+    "metal": true,
+    "twoHands": false,
+    "wood": true,
+    "ancient": true,
+    "size": "medium"
+   }
+  },
+  {
+   "id": "level",
+   "name": "Level",
+   "aliases": [
+    "spirit level",
+    "bubble level"
+   ],
+   "pop": 60,
+   "tags": {
+    "job": "measure",
+    "electric": false,
+    "garden": false,
+    "blade": false,
+    "metal": false,
+    "twoHands": false,
+    "wood": false,
+    "ancient": false,
+    "size": "medium"
+   }
+  },
+  {
+   "id": "mallet",
+   "name": "Mallet",
+   "aliases": [
+    "rubber mallet",
+    "wooden mallet"
+   ],
+   "pop": 58,
+   "tags": {
+    "job": "hit",
+    "electric": false,
+    "garden": false,
+    "blade": false,
+    "metal": false,
+    "twoHands": false,
+    "wood": false,
+    "ancient": true,
+    "size": "medium"
+   }
+  },
+  {
+   "id": "allen-key",
+   "name": "Allen key",
+   "aliases": [
+    "hex key",
+    "allen wrench"
+   ],
+   "pop": 55,
+   "tags": {
+    "job": "turn",
+    "electric": false,
+    "garden": false,
+    "blade": false,
+    "metal": true,
+    "twoHands": false,
+    "wood": false,
+    "ancient": false,
+    "size": "small"
+   }
+  },
+  {
+   "id": "utility-knife",
+   "name": "Utility knife",
+   "aliases": [
+    "box cutter",
+    "stanley knife",
+    "craft knife",
+    "knife"
+   ],
+   "pop": 55,
+   "tags": {
+    "job": "cut",
+    "electric": false,
+    "garden": false,
+    "blade": true,
+    "metal": true,
+    "twoHands": false,
+    "wood": false,
+    "ancient": false,
+    "size": "small"
+   }
+  },
+  {
+   "id": "crowbar",
+   "name": "Crowbar",
+   "aliases": [
+    "pry bar",
+    "jemmy"
+   ],
+   "pop": 54,
+   "tags": {
+    "job": "other",
+    "electric": false,
+    "garden": false,
+    "blade": false,
+    "metal": true,
+    "twoHands": true,
+    "wood": false,
+    "ancient": true,
+    "size": "large"
+   }
+  },
+  {
+   "id": "sledgehammer",
+   "name": "Sledgehammer",
+   "aliases": [
+    "sledge hammer",
+    "sledge"
+   ],
+   "pop": 52,
+   "tags": {
+    "job": "hit",
+    "electric": false,
+    "garden": false,
+    "blade": false,
+    "metal": true,
+    "twoHands": true,
+    "wood": false,
+    "ancient": true,
+    "size": "large"
+   }
+  },
+  {
+   "id": "file",
+   "name": "File",
+   "aliases": [
+    "metal file",
+    "rasp"
+   ],
+   "pop": 50,
+   "tags": {
+    "job": "smooth",
+    "electric": false,
+    "garden": false,
+    "blade": true,
+    "metal": true,
+    "twoHands": false,
+    "wood": false,
+    "ancient": true,
+    "size": "medium"
+   }
+  },
+  {
+   "id": "sandpaper",
+   "name": "Sandpaper",
+   "aliases": [
+    "glasspaper",
+    "sand paper"
+   ],
+   "pop": 50,
+   "tags": {
+    "job": "smooth",
+    "electric": false,
+    "garden": false,
+    "blade": false,
+    "metal": false,
+    "twoHands": false,
+    "wood": true,
+    "ancient": false,
+    "size": "small"
+   }
+  },
+  {
+   "id": "hoe",
+   "name": "Hoe",
+   "aliases": [
+    "garden hoe"
+   ],
+   "pop": 48,
+   "tags": {
+    "job": "dig",
+    "electric": false,
+    "garden": true,
+    "blade": true,
+    "metal": true,
+    "twoHands": true,
+    "wood": false,
+    "ancient": true,
+    "size": "large"
+   }
+  },
+  {
+   "id": "pickaxe",
+   "name": "Pickaxe",
+   "aliases": [
+    "pick",
+    "pick axe",
+    "mattock"
+   ],
+   "pop": 48,
+   "tags": {
+    "job": "dig",
+    "electric": false,
+    "garden": false,
+    "blade": false,
+    "metal": true,
+    "twoHands": true,
+    "wood": false,
+    "ancient": true,
+    "size": "large"
+   }
+  },
+  {
+   "id": "jigsaw",
+   "name": "Jigsaw",
+   "aliases": [
+    "jig saw"
+   ],
+   "pop": 46,
+   "tags": {
+    "job": "cut",
+    "electric": true,
+    "garden": false,
+    "blade": true,
+    "metal": true,
+    "twoHands": false,
+    "wood": true,
+    "ancient": false,
+    "size": "medium"
+   }
+  },
+  {
+   "id": "circular-saw",
+   "name": "Circular saw",
+   "aliases": [
+    "buzz saw"
+   ],
+   "pop": 46,
+   "tags": {
+    "job": "cut",
+    "electric": true,
+    "garden": false,
+    "blade": true,
+    "metal": true,
+    "twoHands": true,
+    "wood": true,
+    "ancient": false,
+    "size": "medium"
+   }
+  },
+  {
+   "id": "lawn-mower",
+   "name": "Lawn mower",
+   "aliases": [
+    "lawnmower",
+    "mower"
+   ],
+   "pop": 46,
+   "tags": {
+    "job": "cut",
+    "electric": true,
+    "garden": true,
+    "blade": true,
+    "metal": true,
+    "twoHands": true,
+    "wood": false,
+    "ancient": false,
+    "size": "large"
+   }
+  },
+  {
+   "id": "clamp",
+   "name": "Clamp",
+   "aliases": [
+    "g-clamp",
+    "c-clamp",
+    "clamps"
+   ],
+   "pop": 45,
+   "tags": {
+    "job": "grip",
+    "electric": false,
+    "garden": false,
+    "blade": false,
+    "metal": true,
+    "twoHands": false,
+    "wood": true,
+    "ancient": false,
+    "size": "medium"
+   }
+  },
+  {
+   "id": "vice",
+   "name": "Vice",
+   "aliases": [
+    "vise",
+    "bench vice"
+   ],
+   "pop": 44,
+   "tags": {
+    "job": "grip",
+    "electric": false,
+    "garden": false,
+    "blade": false,
+    "metal": true,
+    "twoHands": false,
+    "wood": true,
+    "ancient": false,
+    "size": "medium"
+   }
+  },
+  {
+   "id": "plane",
+   "name": "Plane",
+   "aliases": [
+    "hand plane",
+    "wood plane"
+   ],
+   "pop": 44,
+   "tags": {
+    "job": "smooth",
+    "electric": false,
+    "garden": false,
+    "blade": true,
+    "metal": true,
+    "twoHands": true,
+    "wood": true,
+    "ancient": true,
+    "size": "medium"
+   }
+  },
+  {
+   "id": "hacksaw",
+   "name": "Hacksaw",
+   "aliases": [
+    "hack saw"
+   ],
+   "pop": 44,
+   "tags": {
+    "job": "cut",
+    "electric": false,
+    "garden": false,
+    "blade": true,
+    "metal": true,
+    "twoHands": false,
+    "wood": false,
+    "ancient": false,
+    "size": "medium"
+   }
+  },
+  {
+   "id": "pruning-shears",
+   "name": "Pruning shears",
+   "aliases": [
+    "secateurs",
+    "pruners",
+    "garden shears",
+    "shears"
+   ],
+   "pop": 42,
+   "tags": {
+    "job": "cut",
+    "electric": false,
+    "garden": true,
+    "blade": true,
+    "metal": true,
+    "twoHands": false,
+    "wood": false,
+    "ancient": true,
+    "size": "medium"
+   }
+  },
+  {
+   "id": "nail-gun",
+   "name": "Nail gun",
+   "aliases": [
+    "nailer",
+    "nail gun"
+   ],
+   "pop": 42,
+   "tags": {
+    "job": "hit",
+    "electric": true,
+    "garden": false,
+    "blade": false,
+    "metal": true,
+    "twoHands": false,
+    "wood": true,
+    "ancient": false,
+    "size": "medium"
+   }
+  },
+  {
+   "id": "soldering-iron",
+   "name": "Soldering iron",
+   "aliases": [
+    "solder"
+   ],
+   "pop": 40,
+   "tags": {
+    "job": "other",
+    "electric": true,
+    "garden": false,
+    "blade": false,
+    "metal": true,
+    "twoHands": false,
+    "wood": false,
+    "ancient": false,
+    "size": "medium"
+   }
+  },
+  {
+   "id": "wheelbarrow",
+   "name": "Wheelbarrow",
+   "aliases": [
+    "barrow"
+   ],
+   "pop": 40,
+   "tags": {
+    "job": "other",
+    "electric": false,
+    "garden": true,
+    "blade": false,
+    "metal": true,
+    "twoHands": true,
+    "wood": false,
+    "ancient": true,
+    "size": "large"
+   }
+  },
+  {
+   "id": "pitchfork",
+   "name": "Pitchfork",
+   "aliases": [
+    "fork",
+    "garden fork",
+    "hayfork"
+   ],
+   "pop": 40,
+   "tags": {
+    "job": "dig",
+    "electric": false,
+    "garden": true,
+    "blade": false,
+    "metal": true,
+    "twoHands": true,
+    "wood": false,
+    "ancient": true,
+    "size": "large"
+   }
+  },
+  {
+   "id": "sander",
+   "name": "Sander",
+   "aliases": [
+    "electric sander",
+    "orbital sander",
+    "belt sander"
+   ],
+   "pop": 38,
+   "tags": {
+    "job": "smooth",
+    "electric": true,
+    "garden": false,
+    "blade": false,
+    "metal": false,
+    "twoHands": false,
+    "wood": true,
+    "ancient": false,
+    "size": "medium"
+   }
+  },
+  {
+   "id": "wire-cutters",
+   "name": "Wire cutters",
+   "aliases": [
+    "wire cutter",
+    "side cutters",
+    "snips"
+   ],
+   "pop": 38,
+   "tags": {
+    "job": "cut",
+    "electric": false,
+    "garden": false,
+    "blade": true,
+    "metal": true,
+    "twoHands": false,
+    "wood": false,
+    "ancient": false,
+    "size": "medium"
+   }
+  },
+  {
+   "id": "spanner",
+   "name": "Spanner",
+   "aliases": [
+    "open-ended spanner",
+    "ring spanner"
+   ],
+   "pop": 36,
+   "tags": {
+    "job": "turn",
+    "electric": false,
+    "garden": false,
+    "blade": false,
+    "metal": true,
+    "twoHands": false,
+    "wood": false,
+    "ancient": false,
+    "size": "medium"
+   }
+  },
+  {
+   "id": "socket-wrench",
+   "name": "Socket wrench",
+   "aliases": [
+    "ratchet",
+    "socket set"
+   ],
+   "pop": 36,
+   "tags": {
+    "job": "turn",
+    "electric": false,
+    "garden": false,
+    "blade": false,
+    "metal": true,
+    "twoHands": false,
+    "wood": false,
+    "ancient": false,
+    "size": "medium"
+   }
+  },
+  {
+   "id": "trowel",
+   "name": "Trowel",
+   "aliases": [
+    "garden trowel",
+    "plastering trowel"
+   ],
+   "pop": 36,
+   "tags": {
+    "job": "dig",
+    "electric": false,
+    "garden": true,
+    "blade": false,
+    "metal": true,
+    "twoHands": false,
+    "wood": false,
+    "ancient": true,
+    "size": "small"
+   }
+  },
+  {
+   "id": "angle-grinder",
+   "name": "Angle grinder",
+   "aliases": [
+    "grinder",
+    "disc cutter"
+   ],
+   "pop": 34,
+   "tags": {
+    "job": "cut",
+    "electric": true,
+    "garden": false,
+    "blade": true,
+    "metal": true,
+    "twoHands": true,
+    "wood": false,
+    "ancient": false,
+    "size": "medium"
+   }
+  },
+  {
+   "id": "ruler",
+   "name": "Ruler",
+   "aliases": [
+    "metre rule",
+    "yardstick"
+   ],
+   "pop": 34,
+   "tags": {
+    "job": "measure",
+    "electric": false,
+    "garden": false,
+    "blade": false,
+    "metal": false,
+    "twoHands": false,
+    "wood": false,
+    "ancient": true,
+    "size": "medium"
+   }
+  },
+  {
+   "id": "leaf-blower",
+   "name": "Leaf blower",
+   "aliases": [
+    "blower"
+   ],
+   "pop": 34,
+   "tags": {
+    "job": "other",
+    "electric": true,
+    "garden": true,
+    "blade": false,
+    "metal": false,
+    "twoHands": true,
+    "wood": false,
+    "ancient": false,
+    "size": "large"
+   }
+  },
+  {
+   "id": "paintbrush",
+   "name": "Paintbrush",
+   "aliases": [
+    "paint brush",
+    "brush"
+   ],
+   "pop": 34,
+   "tags": {
+    "job": "other",
+    "electric": false,
+    "garden": false,
+    "blade": false,
+    "metal": false,
+    "twoHands": false,
+    "wood": false,
+    "ancient": true,
+    "size": "medium"
+   }
+  },
+  {
+   "id": "ladder",
+   "name": "Ladder",
+   "aliases": [
+    "stepladder",
+    "step ladder"
+   ],
+   "pop": 34,
+   "tags": {
+    "job": "other",
+    "electric": false,
+    "garden": false,
+    "blade": false,
+    "metal": true,
+    "twoHands": true,
+    "wood": false,
+    "ancient": true,
+    "size": "large"
+   }
+  },
+  {
+   "id": "hedge-trimmer",
+   "name": "Hedge trimmer",
+   "aliases": [
+    "hedge cutter",
+    "hedge clippers"
+   ],
+   "pop": 32,
+   "tags": {
+    "job": "cut",
+    "electric": true,
+    "garden": true,
+    "blade": true,
+    "metal": true,
+    "twoHands": true,
+    "wood": false,
+    "ancient": false,
+    "size": "large"
+   }
+  },
+  {
+   "id": "scythe",
+   "name": "Scythe",
+   "aliases": [
+    "sickle"
+   ],
+   "pop": 30,
+   "tags": {
+    "job": "cut",
+    "electric": false,
+    "garden": true,
+    "blade": true,
+    "metal": true,
+    "twoHands": true,
+    "wood": false,
+    "ancient": true,
+    "size": "large"
+   }
+  },
+  {
+   "id": "glue-gun",
+   "name": "Glue gun",
+   "aliases": [
+    "hot glue gun"
+   ],
+   "pop": 30,
+   "tags": {
+    "job": "other",
+    "electric": true,
+    "garden": false,
+    "blade": false,
+    "metal": false,
+    "twoHands": false,
+    "wood": false,
+    "ancient": false,
+    "size": "medium"
+   }
+  },
+  {
+   "id": "multi-tool",
+   "name": "Multi-tool",
+   "aliases": [
+    "swiss army knife",
+    "leatherman",
+    "multitool",
+    "penknife"
+   ],
+   "pop": 30,
+   "tags": {
+    "job": "other",
+    "electric": false,
+    "garden": false,
+    "blade": true,
+    "metal": true,
+    "twoHands": false,
+    "wood": false,
+    "ancient": false,
+    "size": "small"
+   }
+  },
+  {
+   "id": "jackhammer",
+   "name": "Jackhammer",
+   "aliases": [
+    "pneumatic drill",
+    "road drill"
+   ],
+   "pop": 30,
+   "tags": {
+    "job": "make holes",
+    "electric": true,
+    "garden": false,
+    "blade": false,
+    "metal": true,
+    "twoHands": true,
+    "wood": false,
+    "ancient": false,
+    "size": "large"
+   }
+  },
+  {
+   "id": "spade",
+   "name": "Spade",
+   "aliases": [
+    "garden spade"
+   ],
+   "pop": 30,
+   "tags": {
+    "job": "dig",
+    "electric": false,
+    "garden": true,
+    "blade": true,
+    "metal": true,
+    "twoHands": true,
+    "wood": false,
+    "ancient": true,
+    "size": "large"
+   }
+  },
+  {
+   "id": "plunger",
+   "name": "Plunger",
+   "aliases": [
+    "sink plunger"
+   ],
+   "pop": 30,
+   "tags": {
+    "job": "other",
+    "electric": false,
+    "garden": false,
+    "blade": false,
+    "metal": false,
+    "twoHands": false,
+    "wood": false,
+    "ancient": false,
+    "size": "medium"
+   }
+  },
+  {
+   "id": "paint-roller",
+   "name": "Paint roller",
+   "aliases": [
+    "roller"
+   ],
+   "pop": 28,
+   "tags": {
+    "job": "other",
+    "electric": false,
+    "garden": false,
+    "blade": false,
+    "metal": false,
+    "twoHands": false,
+    "wood": false,
+    "ancient": false,
+    "size": "medium"
+   }
+  },
+  {
+   "id": "watering-can",
+   "name": "Watering can",
+   "aliases": [
+    "watering pot"
+   ],
+   "pop": 28,
+   "tags": {
+    "job": "other",
+    "electric": false,
+    "garden": true,
+    "blade": false,
+    "metal": false,
+    "twoHands": false,
+    "wood": false,
+    "ancient": true,
+    "size": "medium"
+   }
+  },
+  {
+   "id": "staple-gun",
+   "name": "Staple gun",
+   "aliases": [
+    "stapler gun"
+   ],
+   "pop": 26,
+   "tags": {
+    "job": "hit",
+    "electric": false,
+    "garden": false,
+    "blade": false,
+    "metal": true,
+    "twoHands": false,
+    "wood": false,
+    "ancient": false,
+    "size": "medium"
+   }
+  },
+  {
+   "id": "strimmer",
+   "name": "Strimmer",
+   "aliases": [
+    "weed whacker",
+    "string trimmer",
+    "weed eater",
+    "line trimmer"
+   ],
+   "pop": 26,
+   "tags": {
+    "job": "cut",
+    "electric": true,
+    "garden": true,
+    "blade": true,
+    "metal": false,
+    "twoHands": true,
+    "wood": false,
+    "ancient": false,
+    "size": "large"
+   }
+  },
+  {
+   "id": "tweezers",
+   "name": "Tweezers",
+   "aliases": [
+    "tweezer"
+   ],
+   "pop": 26,
+   "tags": {
+    "job": "grip",
+    "electric": false,
+    "garden": false,
+    "blade": false,
+    "metal": true,
+    "twoHands": false,
+    "wood": false,
+    "ancient": true,
+    "size": "small"
+   }
+  },
+  {
+   "id": "pressure-washer",
+   "name": "Pressure washer",
+   "aliases": [
+    "power washer",
+    "jet washer"
+   ],
+   "pop": 26,
+   "tags": {
+    "job": "other",
+    "electric": true,
+    "garden": false,
+    "blade": false,
+    "metal": false,
+    "twoHands": true,
+    "wood": false,
+    "ancient": false,
+    "size": "large"
+   }
+  },
+  {
+   "id": "multimeter",
+   "name": "Multimeter",
+   "aliases": [
+    "voltmeter"
+   ],
+   "pop": 24,
+   "tags": {
+    "job": "measure",
+    "electric": true,
+    "garden": false,
+    "blade": false,
+    "metal": false,
+    "twoHands": false,
+    "wood": false,
+    "ancient": false,
+    "size": "medium"
+   }
+  },
+  {
+   "id": "hose",
+   "name": "Hose",
+   "aliases": [
+    "garden hose",
+    "hosepipe"
+   ],
+   "pop": 24,
+   "tags": {
+    "job": "other",
+    "electric": false,
+    "garden": true,
+    "blade": false,
+    "metal": false,
+    "twoHands": false,
+    "wood": false,
+    "ancient": false,
+    "size": "large"
+   }
+  },
+  {
+   "id": "stud-finder",
+   "name": "Stud finder",
+   "aliases": [
+    "stud detector"
+   ],
+   "pop": 22,
+   "tags": {
+    "job": "measure",
+    "electric": true,
+    "garden": false,
+    "blade": false,
+    "metal": false,
+    "twoHands": false,
+    "wood": false,
+    "ancient": false,
+    "size": "small"
+   }
+  },
+  {
+   "id": "awl",
+   "name": "Awl",
+   "aliases": [
+    "bradawl"
+   ],
+   "pop": 22,
+   "tags": {
+    "job": "make holes",
+    "electric": false,
+    "garden": false,
+    "blade": false,
+    "metal": true,
+    "twoHands": false,
+    "wood": true,
+    "ancient": true,
+    "size": "small"
+   }
+  },
+  {
+   "id": "pipe-wrench",
+   "name": "Pipe wrench",
+   "aliases": [
+    "stillson"
+   ],
+   "pop": 22,
+   "tags": {
+    "job": "turn",
+    "electric": false,
+    "garden": false,
+    "blade": false,
+    "metal": true,
+    "twoHands": false,
+    "wood": false,
+    "ancient": false,
+    "size": "medium"
+   }
+  },
+  {
+   "id": "bolt-cutters",
+   "name": "Bolt cutters",
+   "aliases": [
+    "bolt cutter"
+   ],
+   "pop": 22,
+   "tags": {
+    "job": "cut",
+    "electric": false,
+    "garden": false,
+    "blade": true,
+    "metal": true,
+    "twoHands": true,
+    "wood": false,
+    "ancient": false,
+    "size": "large"
+   }
+  },
+  {
+   "id": "anvil",
+   "name": "Anvil",
+   "aliases": [
+    "blacksmith's anvil"
+   ],
+   "pop": 22,
+   "tags": {
+    "job": "hit",
+    "electric": false,
+    "garden": false,
+    "blade": false,
+    "metal": true,
+    "twoHands": false,
+    "wood": false,
+    "ancient": true,
+    "size": "large"
+   }
+  },
+  {
+   "id": "tin-snips",
+   "name": "Tin snips",
+   "aliases": [
+    "metal shears"
+   ],
+   "pop": 18,
+   "tags": {
+    "job": "cut",
+    "electric": false,
+    "garden": false,
+    "blade": true,
+    "metal": true,
+    "twoHands": false,
+    "wood": false,
+    "ancient": false,
+    "size": "medium"
+   }
+  },
+  {
+   "id": "torque-wrench",
+   "name": "Torque wrench",
+   "aliases": [
+    "torque spanner"
+   ],
+   "pop": 18,
+   "tags": {
+    "job": "turn",
+    "electric": false,
+    "garden": false,
+    "blade": false,
+    "metal": true,
+    "twoHands": false,
+    "wood": false,
+    "ancient": false,
+    "size": "medium"
+   }
+  },
+  {
+   "id": "square",
+   "name": "Square",
+   "aliases": [
+    "try square",
+    "set square",
+    "carpenter's square"
+   ],
+   "pop": 18,
+   "tags": {
+    "job": "measure",
+    "electric": false,
+    "garden": false,
+    "blade": false,
+    "metal": true,
+    "twoHands": false,
+    "wood": true,
+    "ancient": true,
+    "size": "medium"
+   }
+  },
+  {
+   "id": "caulking-gun",
+   "name": "Caulking gun",
+   "aliases": [
+    "sealant gun"
+   ],
+   "pop": 18,
+   "tags": {
+    "job": "other",
+    "electric": false,
+    "garden": false,
+    "blade": false,
+    "metal": true,
+    "twoHands": false,
+    "wood": false,
+    "ancient": false,
+    "size": "medium"
+   }
+  },
+  {
+   "id": "wood-router",
+   "name": "Wood router",
+   "aliases": [
+    "router"
+   ],
+   "pop": 18,
+   "tags": {
+    "job": "cut",
+    "electric": true,
+    "garden": false,
+    "blade": true,
+    "metal": true,
+    "twoHands": true,
+    "wood": true,
+    "ancient": false,
+    "size": "medium"
+   }
+  },
+  {
+   "id": "heat-gun",
+   "name": "Heat gun",
+   "aliases": [
+    "hot air gun"
+   ],
+   "pop": 16,
+   "tags": {
+    "job": "other",
+    "electric": true,
+    "garden": false,
+    "blade": false,
+    "metal": false,
+    "twoHands": false,
+    "wood": false,
+    "ancient": false,
+    "size": "medium"
+   }
+  }
+ ]
+}

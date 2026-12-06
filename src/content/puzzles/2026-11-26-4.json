@@ -1,0 +1,50 @@
+{
+  "id": "heroteam-nopowers",
+  "area": "screen",
+  "prompt": "Name a team of heroes",
+  "poolId": "heroteam",
+  "difficulty": "medium",
+  "vein": "Old non-Marvel teams with no superpowers",
+  "filters": [
+    {
+      "rule": "First seen before 1975",
+      "test": {
+        "tag": "debut",
+        "op": "<",
+        "value": 1975
+      }
+    },
+    {
+      "rule": "Not Marvel characters",
+      "test": {
+        "tag": "studio",
+        "op": "!=",
+        "value": "marvel"
+      }
+    },
+    {
+      "rule": "No superpowers or magic",
+      "test": {
+        "tag": "powers",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Not created in the UK",
+      "test": {
+        "tag": "from",
+        "op": "!=",
+        "value": "uk"
+      }
+    },
+    {
+      "rule": "No number in its name",
+      "test": {
+        "tag": "numberName",
+        "op": "==",
+        "value": false
+      }
+    }
+  ]
+}

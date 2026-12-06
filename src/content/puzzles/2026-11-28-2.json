@@ -1,0 +1,50 @@
+{
+  "id": "icecream-chocchunks",
+  "area": "food",
+  "prompt": "Name an ice cream flavour",
+  "poolId": "icecream",
+  "difficulty": "easy",
+  "vein": "Chocolatey flavours with long names",
+  "filters": [
+    {
+      "rule": "Not fruity",
+      "test": {
+        "tag": "fruit",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "No nuts",
+      "test": {
+        "tag": "nut",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Has chocolate in it",
+      "test": {
+        "tag": "chocolate",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "Name is two words or more",
+      "test": {
+        "tag": "words",
+        "op": ">=",
+        "value": 2
+      }
+    },
+    {
+      "rule": "Not green",
+      "test": {
+        "tag": "colour",
+        "op": "!=",
+        "value": "green"
+      }
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "id": "monster-undead",
+  "area": "culture",
+  "prompt": "Name a Halloween monster",
+  "poolId": "monster",
+  "difficulty": "hard",
+  "vein": "Unmasked undead with full names",
+  "filters": [
+    {
+      "rule": "Dead but still around",
+      "test": {
+        "tag": "undead",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "Doesn't feed on people",
+      "test": {
+        "tag": "eats",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Name is two words or more",
+      "test": {
+        "tag": "words",
+        "op": ">=",
+        "value": 2
+      }
+    },
+    {
+      "rule": "Not from a book",
+      "test": {
+        "tag": "medium",
+        "op": "!=",
+        "value": "book"
+      }
+    },
+    {
+      "rule": "Doesn't wear a mask",
+      "test": {
+        "tag": "mask",
+        "op": "==",
+        "value": false
+      }
+    }
+  ]
+}

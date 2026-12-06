@@ -1,0 +1,50 @@
+{
+  "id": "americas-starflag",
+  "area": "world",
+  "prompt": "Name a country in the Americas",
+  "poolId": "americas",
+  "difficulty": "medium",
+  "vein": "Spanish speakers with a starry flag, free by 1900",
+  "filters": [
+    {
+      "rule": "Not in North America",
+      "test": {
+        "tag": "region",
+        "op": "!=",
+        "value": "north"
+      }
+    },
+    {
+      "rule": "Spanish-speaking",
+      "test": {
+        "tag": "language",
+        "op": "==",
+        "value": "spanish"
+      }
+    },
+    {
+      "rule": "The Equator doesn't cross it",
+      "test": {
+        "tag": "equator",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "A star on its flag",
+      "test": {
+        "tag": "flagStar",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "Independent before 1900",
+      "test": {
+        "tag": "independence",
+        "op": "<",
+        "value": 1900
+      }
+    }
+  ]
+}

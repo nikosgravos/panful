@@ -1,0 +1,50 @@
+{
+  "id": "empire-asia",
+  "area": "culture",
+  "prompt": "Name an empire or dynasty",
+  "poolId": "empire",
+  "difficulty": "hard",
+  "vein": "Asian empires from after 1450",
+  "filters": [
+    {
+      "rule": "Rulers followed a major faith",
+      "test": {
+        "tag": "religion",
+        "op": "!=",
+        "value": "other"
+      }
+    },
+    {
+      "rule": "Began after 1450",
+      "test": {
+        "tag": "began",
+        "op": ">=",
+        "value": 1450
+      }
+    },
+    {
+      "rule": "No colonies over the sea",
+      "test": {
+        "tag": "overseas",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Based in Asia",
+      "test": {
+        "tag": "continent",
+        "op": "==",
+        "value": "asia"
+      }
+    },
+    {
+      "rule": "Not called a dynasty",
+      "test": {
+        "tag": "dynasty",
+        "op": "==",
+        "value": false
+      }
+    }
+  ]
+}

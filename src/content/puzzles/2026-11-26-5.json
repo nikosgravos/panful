@@ -1,0 +1,50 @@
+{
+  "id": "myth-planetarmed",
+  "area": "culture",
+  "prompt": "Name a god or goddess",
+  "poolId": "myth",
+  "difficulty": "hard",
+  "vein": "Armed Roman gods with planets",
+  "filters": [
+    {
+      "rule": "A god, not a goddess",
+      "test": {
+        "tag": "female",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Carries a weapon",
+      "test": {
+        "tag": "weapon",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "Not from Greek myths",
+      "test": {
+        "tag": "myth",
+        "op": "!=",
+        "value": "greek"
+      }
+    },
+    {
+      "rule": "No weekday named after them",
+      "test": {
+        "tag": "weekday",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "A planet is named after them",
+      "test": {
+        "tag": "planet",
+        "op": "==",
+        "value": true
+      }
+    }
+  ]
+}

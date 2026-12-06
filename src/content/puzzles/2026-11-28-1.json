@@ -1,0 +1,50 @@
+{
+  "id": "nintendo-together",
+  "area": "games",
+  "prompt": "Name a Nintendo game",
+  "poolId": "nintendo",
+  "difficulty": "easy",
+  "vein": "Modern 3D games to play together, no Mario",
+  "filters": [
+    {
+      "rule": "Played in a 3D world",
+      "test": {
+        "tag": "threeD",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "Came out in 2005 or later",
+      "test": {
+        "tag": "year",
+        "op": ">=",
+        "value": 2005
+      }
+    },
+    {
+      "rule": "Not a Mario game",
+      "test": {
+        "tag": "series",
+        "op": "!=",
+        "value": "mario"
+      }
+    },
+    {
+      "rule": "Not an adventure game",
+      "test": {
+        "tag": "genre",
+        "op": "!=",
+        "value": "adventure"
+      }
+    },
+    {
+      "rule": "Made to play together",
+      "test": {
+        "tag": "together",
+        "op": "==",
+        "value": true
+      }
+    }
+  ]
+}

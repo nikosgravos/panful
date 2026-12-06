@@ -1,0 +1,1322 @@
+{
+ "id": "rice",
+ "title": "Rice dishes",
+ "rules": "A dish where rice is the main part, by its everyday name. Dishes that are only served with rice (curry, chilli) and drinks don't count. from = where it comes from: east asia (China, Japan, Korea), southeast asia, south asia (India and neighbours), middle east (Central Asia and Turkey count), europe, americas (Hawaii counts), africa. sweet = a sweet dish or dessert. fried = the rice (or the dish) is fried. meat = has meat as usually made (chicken counts; fish doesn't). seafood = has fish or seafood as usually made. egg = has egg as usually made. shaped = the rice is pressed or rolled into balls, rolls or cakes. wrapped = the rice is wrapped in or stuffed into something (seaweed, leaves, an omelette, a pepper). spicy = usually spicy hot. soupy = a porridge or soupy dish, eaten with a spoon. beans = has beans, peas or lentils as a main part. cheese = has cheese as usually made.",
+ "source": "Hand-made list: scripts/pools/lists/rice.txt (npm run pool:list rice)",
+ "built": "2026-12-06",
+ "answers": [
+  {
+   "id": "fried-rice",
+   "name": "Fried rice",
+   "aliases": [
+    "egg fried rice",
+    "chinese fried rice",
+    "special fried rice"
+   ],
+   "pop": 98,
+   "tags": {
+    "from": "east asia",
+    "sweet": false,
+    "fried": true,
+    "meat": false,
+    "seafood": false,
+    "egg": true,
+    "shaped": false,
+    "wrapped": false,
+    "spicy": false,
+    "soupy": false,
+    "beans": false,
+    "cheese": false
+   }
+  },
+  {
+   "id": "sushi",
+   "name": "Sushi",
+   "aliases": [
+    "maki",
+    "nigiri",
+    "hand roll",
+    "sushi roll",
+    "california roll"
+   ],
+   "pop": 96,
+   "tags": {
+    "from": "east asia",
+    "sweet": false,
+    "fried": false,
+    "meat": false,
+    "seafood": true,
+    "egg": false,
+    "shaped": true,
+    "wrapped": true,
+    "spicy": false,
+    "soupy": false,
+    "beans": false,
+    "cheese": false
+   }
+  },
+  {
+   "id": "paella",
+   "name": "Paella",
+   "pop": 92,
+   "tags": {
+    "from": "europe",
+    "sweet": false,
+    "fried": false,
+    "meat": true,
+    "seafood": true,
+    "egg": false,
+    "shaped": false,
+    "wrapped": false,
+    "spicy": false,
+    "soupy": false,
+    "beans": false,
+    "cheese": false
+   }
+  },
+  {
+   "id": "risotto",
+   "name": "Risotto",
+   "pop": 90,
+   "tags": {
+    "from": "europe",
+    "sweet": false,
+    "fried": false,
+    "meat": false,
+    "seafood": false,
+    "egg": false,
+    "shaped": false,
+    "wrapped": false,
+    "spicy": false,
+    "soupy": false,
+    "beans": false,
+    "cheese": true
+   }
+  },
+  {
+   "id": "biryani",
+   "name": "Biryani",
+   "aliases": [
+    "biriyani",
+    "briyani"
+   ],
+   "pop": 88,
+   "tags": {
+    "from": "south asia",
+    "sweet": false,
+    "fried": false,
+    "meat": true,
+    "seafood": false,
+    "egg": false,
+    "shaped": false,
+    "wrapped": false,
+    "spicy": true,
+    "soupy": false,
+    "beans": false,
+    "cheese": false
+   }
+  },
+  {
+   "id": "rice-pudding",
+   "name": "Rice pudding",
+   "aliases": [
+    "rice pud"
+   ],
+   "pop": 80,
+   "tags": {
+    "from": "europe",
+    "sweet": true,
+    "fried": false,
+    "meat": false,
+    "seafood": false,
+    "egg": false,
+    "shaped": false,
+    "wrapped": false,
+    "spicy": false,
+    "soupy": true,
+    "beans": false,
+    "cheese": false
+   }
+  },
+  {
+   "id": "jambalaya",
+   "name": "Jambalaya",
+   "pop": 70,
+   "tags": {
+    "from": "americas",
+    "sweet": false,
+    "fried": false,
+    "meat": true,
+    "seafood": true,
+    "egg": false,
+    "shaped": false,
+    "wrapped": false,
+    "spicy": true,
+    "soupy": false,
+    "beans": false,
+    "cheese": false
+   }
+  },
+  {
+   "id": "rice-and-beans",
+   "name": "Rice and beans",
+   "aliases": [
+    "rice and peas",
+    "gallo pinto",
+    "moros y cristianos"
+   ],
+   "pop": 66,
+   "tags": {
+    "from": "americas",
+    "sweet": false,
+    "fried": false,
+    "meat": false,
+    "seafood": false,
+    "egg": false,
+    "shaped": false,
+    "wrapped": false,
+    "spicy": false,
+    "soupy": false,
+    "beans": true,
+    "cheese": false
+   }
+  },
+  {
+   "id": "pilaf",
+   "name": "Pilaf",
+   "aliases": [
+    "pilau",
+    "plov",
+    "pilaff",
+    "pulao",
+    "pilav"
+   ],
+   "pop": 64,
+   "tags": {
+    "from": "middle east",
+    "sweet": false,
+    "fried": false,
+    "meat": false,
+    "seafood": false,
+    "egg": false,
+    "shaped": false,
+    "wrapped": false,
+    "spicy": false,
+    "soupy": false,
+    "beans": false,
+    "cheese": false
+   }
+  },
+  {
+   "id": "bibimbap",
+   "name": "Bibimbap",
+   "pop": 64,
+   "tags": {
+    "from": "east asia",
+    "sweet": false,
+    "fried": false,
+    "meat": true,
+    "seafood": false,
+    "egg": true,
+    "shaped": false,
+    "wrapped": false,
+    "spicy": true,
+    "soupy": false,
+    "beans": false,
+    "cheese": false
+   }
+  },
+  {
+   "id": "arancini",
+   "name": "Arancini",
+   "aliases": [
+    "arancine",
+    "arancino"
+   ],
+   "pop": 62,
+   "tags": {
+    "from": "europe",
+    "sweet": false,
+    "fried": true,
+    "meat": true,
+    "seafood": false,
+    "egg": false,
+    "shaped": true,
+    "wrapped": false,
+    "spicy": false,
+    "soupy": false,
+    "beans": false,
+    "cheese": true
+   }
+  },
+  {
+   "id": "nasi-goreng",
+   "name": "Nasi goreng",
+   "pop": 58,
+   "tags": {
+    "from": "southeast asia",
+    "sweet": false,
+    "fried": true,
+    "meat": true,
+    "seafood": false,
+    "egg": true,
+    "shaped": false,
+    "wrapped": false,
+    "spicy": true,
+    "soupy": false,
+    "beans": false,
+    "cheese": false
+   }
+  },
+  {
+   "id": "mochi",
+   "name": "Mochi",
+   "aliases": [
+    "daifuku"
+   ],
+   "pop": 58,
+   "tags": {
+    "from": "east asia",
+    "sweet": true,
+    "fried": false,
+    "meat": false,
+    "seafood": false,
+    "egg": false,
+    "shaped": true,
+    "wrapped": false,
+    "spicy": false,
+    "soupy": false,
+    "beans": true,
+    "cheese": false
+   }
+  },
+  {
+   "id": "onigiri",
+   "name": "Onigiri",
+   "aliases": [
+    "rice ball",
+    "omusubi"
+   ],
+   "pop": 56,
+   "tags": {
+    "from": "east asia",
+    "sweet": false,
+    "fried": false,
+    "meat": false,
+    "seafood": false,
+    "egg": false,
+    "shaped": true,
+    "wrapped": true,
+    "spicy": false,
+    "soupy": false,
+    "beans": false,
+    "cheese": false
+   }
+  },
+  {
+   "id": "congee",
+   "name": "Congee",
+   "aliases": [
+    "rice porridge",
+    "jook",
+    "juk"
+   ],
+   "pop": 54,
+   "tags": {
+    "from": "east asia",
+    "sweet": false,
+    "fried": false,
+    "meat": false,
+    "seafood": false,
+    "egg": false,
+    "shaped": false,
+    "wrapped": false,
+    "spicy": false,
+    "soupy": true,
+    "beans": false,
+    "cheese": false
+   }
+  },
+  {
+   "id": "jollof-rice",
+   "name": "Jollof rice",
+   "aliases": [
+    "jollof"
+   ],
+   "pop": 54,
+   "tags": {
+    "from": "africa",
+    "sweet": false,
+    "fried": false,
+    "meat": false,
+    "seafood": false,
+    "egg": false,
+    "shaped": false,
+    "wrapped": false,
+    "spicy": true,
+    "soupy": false,
+    "beans": false,
+    "cheese": false
+   }
+  },
+  {
+   "id": "mango-sticky-rice",
+   "name": "Mango sticky rice",
+   "aliases": [
+    "sticky rice with mango",
+    "khao niao mamuang"
+   ],
+   "pop": 50,
+   "tags": {
+    "from": "southeast asia",
+    "sweet": true,
+    "fried": false,
+    "meat": false,
+    "seafood": false,
+    "egg": false,
+    "shaped": false,
+    "wrapped": false,
+    "spicy": false,
+    "soupy": false,
+    "beans": false,
+    "cheese": false
+   }
+  },
+  {
+   "id": "poke-bowl",
+   "name": "Poke bowl",
+   "aliases": [
+    "poke"
+   ],
+   "pop": 50,
+   "tags": {
+    "from": "americas",
+    "sweet": false,
+    "fried": false,
+    "meat": false,
+    "seafood": true,
+    "egg": false,
+    "shaped": false,
+    "wrapped": false,
+    "spicy": false,
+    "soupy": false,
+    "beans": false,
+    "cheese": false
+   }
+  },
+  {
+   "id": "dolma",
+   "name": "Dolma",
+   "aliases": [
+    "dolmades",
+    "stuffed vine leaves",
+    "sarma",
+    "stuffed grape leaves"
+   ],
+   "pop": 48,
+   "tags": {
+    "from": "middle east",
+    "sweet": false,
+    "fried": false,
+    "meat": false,
+    "seafood": false,
+    "egg": false,
+    "shaped": false,
+    "wrapped": true,
+    "spicy": false,
+    "soupy": false,
+    "beans": false,
+    "cheese": false
+   }
+  },
+  {
+   "id": "dosa",
+   "name": "Dosa",
+   "aliases": [
+    "dosai",
+    "masala dosa"
+   ],
+   "pop": 46,
+   "tags": {
+    "from": "south asia",
+    "sweet": false,
+    "fried": true,
+    "meat": false,
+    "seafood": false,
+    "egg": false,
+    "shaped": false,
+    "wrapped": false,
+    "spicy": false,
+    "soupy": false,
+    "beans": true,
+    "cheese": false
+   }
+  },
+  {
+   "id": "donburi",
+   "name": "Donburi",
+   "aliases": [
+    "rice bowl",
+    "don"
+   ],
+   "pop": 40,
+   "tags": {
+    "from": "east asia",
+    "sweet": false,
+    "fried": false,
+    "meat": true,
+    "seafood": false,
+    "egg": true,
+    "shaped": false,
+    "wrapped": false,
+    "spicy": false,
+    "soupy": false,
+    "beans": false,
+    "cheese": false
+   }
+  },
+  {
+   "id": "kimbap",
+   "name": "Kimbap",
+   "aliases": [
+    "gimbap"
+   ],
+   "pop": 40,
+   "tags": {
+    "from": "east asia",
+    "sweet": false,
+    "fried": false,
+    "meat": true,
+    "seafood": false,
+    "egg": true,
+    "shaped": true,
+    "wrapped": true,
+    "spicy": false,
+    "soupy": false,
+    "beans": false,
+    "cheese": false
+   }
+  },
+  {
+   "id": "arroz-con-pollo",
+   "name": "Arroz con pollo",
+   "pop": 40,
+   "tags": {
+    "from": "americas",
+    "sweet": false,
+    "fried": false,
+    "meat": true,
+    "seafood": false,
+    "egg": false,
+    "shaped": false,
+    "wrapped": false,
+    "spicy": false,
+    "soupy": false,
+    "beans": false,
+    "cheese": false
+   }
+  },
+  {
+   "id": "chicken-rice",
+   "name": "Chicken rice",
+   "aliases": [
+    "hainanese chicken rice"
+   ],
+   "pop": 40,
+   "tags": {
+    "from": "southeast asia",
+    "sweet": false,
+    "fried": false,
+    "meat": true,
+    "seafood": false,
+    "egg": false,
+    "shaped": false,
+    "wrapped": false,
+    "spicy": false,
+    "soupy": false,
+    "beans": false,
+    "cheese": false
+   }
+  },
+  {
+   "id": "stuffed-peppers",
+   "name": "Stuffed peppers",
+   "pop": 40,
+   "tags": {
+    "from": "europe",
+    "sweet": false,
+    "fried": false,
+    "meat": true,
+    "seafood": false,
+    "egg": false,
+    "shaped": false,
+    "wrapped": true,
+    "spicy": false,
+    "soupy": false,
+    "beans": false,
+    "cheese": true
+   }
+  },
+  {
+   "id": "tteokbokki",
+   "name": "Tteokbokki",
+   "aliases": [
+    "ddeokbokki",
+    "rice cakes"
+   ],
+   "pop": 40,
+   "tags": {
+    "from": "east asia",
+    "sweet": false,
+    "fried": false,
+    "meat": false,
+    "seafood": false,
+    "egg": false,
+    "shaped": true,
+    "wrapped": false,
+    "spicy": true,
+    "soupy": false,
+    "beans": false,
+    "cheese": false
+   }
+  },
+  {
+   "id": "rice-krispie-treats",
+   "name": "Rice Krispie treats",
+   "aliases": [
+    "rice krispies treats",
+    "rice crispy treats"
+   ],
+   "pop": 36,
+   "tags": {
+    "from": "americas",
+    "sweet": true,
+    "fried": false,
+    "meat": false,
+    "seafood": false,
+    "egg": false,
+    "shaped": true,
+    "wrapped": false,
+    "spicy": false,
+    "soupy": false,
+    "beans": false,
+    "cheese": false
+   }
+  },
+  {
+   "id": "kedgeree",
+   "name": "Kedgeree",
+   "pop": 36,
+   "tags": {
+    "from": "europe",
+    "sweet": false,
+    "fried": false,
+    "meat": false,
+    "seafood": true,
+    "egg": true,
+    "shaped": false,
+    "wrapped": false,
+    "spicy": false,
+    "soupy": false,
+    "beans": false,
+    "cheese": false
+   }
+  },
+  {
+   "id": "omurice",
+   "name": "Omurice",
+   "aliases": [
+    "omu rice"
+   ],
+   "pop": 36,
+   "tags": {
+    "from": "east asia",
+    "sweet": false,
+    "fried": true,
+    "meat": true,
+    "seafood": false,
+    "egg": true,
+    "shaped": false,
+    "wrapped": true,
+    "spicy": false,
+    "soupy": false,
+    "beans": false,
+    "cheese": false
+   }
+  },
+  {
+   "id": "nasi-lemak",
+   "name": "Nasi lemak",
+   "pop": 34,
+   "tags": {
+    "from": "southeast asia",
+    "sweet": false,
+    "fried": false,
+    "meat": false,
+    "seafood": true,
+    "egg": true,
+    "shaped": false,
+    "wrapped": false,
+    "spicy": true,
+    "soupy": false,
+    "beans": false,
+    "cheese": false
+   }
+  },
+  {
+   "id": "kheer",
+   "name": "Kheer",
+   "aliases": [
+    "payasam"
+   ],
+   "pop": 32,
+   "tags": {
+    "from": "south asia",
+    "sweet": true,
+    "fried": false,
+    "meat": false,
+    "seafood": false,
+    "egg": false,
+    "shaped": false,
+    "wrapped": false,
+    "spicy": false,
+    "soupy": true,
+    "beans": false,
+    "cheese": false
+   }
+  },
+  {
+   "id": "spanish-rice",
+   "name": "Spanish rice",
+   "aliases": [
+    "mexican rice",
+    "arroz rojo"
+   ],
+   "pop": 32,
+   "tags": {
+    "from": "americas",
+    "sweet": false,
+    "fried": false,
+    "meat": false,
+    "seafood": false,
+    "egg": false,
+    "shaped": false,
+    "wrapped": false,
+    "spicy": false,
+    "soupy": false,
+    "beans": false,
+    "cheese": false
+   }
+  },
+  {
+   "id": "katsudon",
+   "name": "Katsudon",
+   "pop": 30,
+   "tags": {
+    "from": "east asia",
+    "sweet": false,
+    "fried": true,
+    "meat": true,
+    "seafood": false,
+    "egg": true,
+    "shaped": false,
+    "wrapped": false,
+    "spicy": false,
+    "soupy": false,
+    "beans": false,
+    "cheese": false
+   }
+  },
+  {
+   "id": "cabbage-rolls",
+   "name": "Cabbage rolls",
+   "aliases": [
+    "golabki",
+    "stuffed cabbage",
+    "holubtsi"
+   ],
+   "pop": 30,
+   "tags": {
+    "from": "europe",
+    "sweet": false,
+    "fried": false,
+    "meat": true,
+    "seafood": false,
+    "egg": false,
+    "shaped": false,
+    "wrapped": true,
+    "spicy": false,
+    "soupy": false,
+    "beans": false,
+    "cheese": false
+   }
+  },
+  {
+   "id": "red-beans-and-rice",
+   "name": "Red beans and rice",
+   "pop": 30,
+   "tags": {
+    "from": "americas",
+    "sweet": false,
+    "fried": false,
+    "meat": true,
+    "seafood": false,
+    "egg": false,
+    "shaped": false,
+    "wrapped": false,
+    "spicy": false,
+    "soupy": false,
+    "beans": true,
+    "cheese": false
+   }
+  },
+  {
+   "id": "idli",
+   "name": "Idli",
+   "pop": 30,
+   "tags": {
+    "from": "south asia",
+    "sweet": false,
+    "fried": false,
+    "meat": false,
+    "seafood": false,
+    "egg": false,
+    "shaped": true,
+    "wrapped": false,
+    "spicy": false,
+    "soupy": false,
+    "beans": true,
+    "cheese": false
+   }
+  },
+  {
+   "id": "zongzi",
+   "name": "Zongzi",
+   "aliases": [
+    "sticky rice dumplings",
+    "zong"
+   ],
+   "pop": 26,
+   "tags": {
+    "from": "east asia",
+    "sweet": false,
+    "fried": false,
+    "meat": true,
+    "seafood": false,
+    "egg": true,
+    "shaped": true,
+    "wrapped": true,
+    "spicy": false,
+    "soupy": false,
+    "beans": false,
+    "cheese": false
+   }
+  },
+  {
+   "id": "arroz-con-leche",
+   "name": "Arroz con leche",
+   "pop": 26,
+   "tags": {
+    "from": "americas",
+    "sweet": true,
+    "fried": false,
+    "meat": false,
+    "seafood": false,
+    "egg": false,
+    "shaped": false,
+    "wrapped": false,
+    "spicy": false,
+    "soupy": true,
+    "beans": false,
+    "cheese": false
+   }
+  },
+  {
+   "id": "khichdi",
+   "name": "Khichdi",
+   "aliases": [
+    "kitchari",
+    "khichri"
+   ],
+   "pop": 26,
+   "tags": {
+    "from": "south asia",
+    "sweet": false,
+    "fried": false,
+    "meat": false,
+    "seafood": false,
+    "egg": false,
+    "shaped": false,
+    "wrapped": false,
+    "spicy": false,
+    "soupy": true,
+    "beans": true,
+    "cheese": false
+   }
+  },
+  {
+   "id": "spam-musubi",
+   "name": "Spam musubi",
+   "aliases": [
+    "musubi"
+   ],
+   "pop": 26,
+   "tags": {
+    "from": "americas",
+    "sweet": false,
+    "fried": true,
+    "meat": true,
+    "seafood": false,
+    "egg": false,
+    "shaped": true,
+    "wrapped": true,
+    "spicy": false,
+    "soupy": false,
+    "beans": false,
+    "cheese": false
+   }
+  },
+  {
+   "id": "oyakodon",
+   "name": "Oyakodon",
+   "pop": 22,
+   "tags": {
+    "from": "east asia",
+    "sweet": false,
+    "fried": false,
+    "meat": true,
+    "seafood": false,
+    "egg": true,
+    "shaped": false,
+    "wrapped": false,
+    "spicy": false,
+    "soupy": false,
+    "beans": false,
+    "cheese": false
+   }
+  },
+  {
+   "id": "gyudon",
+   "name": "Gyudon",
+   "aliases": [
+    "beef bowl"
+   ],
+   "pop": 22,
+   "tags": {
+    "from": "east asia",
+    "sweet": false,
+    "fried": false,
+    "meat": true,
+    "seafood": false,
+    "egg": false,
+    "shaped": false,
+    "wrapped": false,
+    "spicy": false,
+    "soupy": false,
+    "beans": false,
+    "cheese": false
+   }
+  },
+  {
+   "id": "dirty-rice",
+   "name": "Dirty rice",
+   "aliases": [
+    "cajun rice"
+   ],
+   "pop": 22,
+   "tags": {
+    "from": "americas",
+    "sweet": false,
+    "fried": false,
+    "meat": true,
+    "seafood": false,
+    "egg": false,
+    "shaped": false,
+    "wrapped": false,
+    "spicy": true,
+    "soupy": false,
+    "beans": false,
+    "cheese": false
+   }
+  },
+  {
+   "id": "loco-moco",
+   "name": "Loco moco",
+   "pop": 22,
+   "tags": {
+    "from": "americas",
+    "sweet": false,
+    "fried": false,
+    "meat": true,
+    "seafood": false,
+    "egg": true,
+    "shaped": false,
+    "wrapped": false,
+    "spicy": false,
+    "soupy": false,
+    "beans": false,
+    "cheese": false
+   }
+  },
+  {
+   "id": "tahdig",
+   "name": "Tahdig",
+   "pop": 20,
+   "tags": {
+    "from": "middle east",
+    "sweet": false,
+    "fried": true,
+    "meat": false,
+    "seafood": false,
+    "egg": false,
+    "shaped": false,
+    "wrapped": false,
+    "spicy": false,
+    "soupy": false,
+    "beans": false,
+    "cheese": false
+   }
+  },
+  {
+   "id": "kabsa",
+   "name": "Kabsa",
+   "aliases": [
+    "machboos"
+   ],
+   "pop": 18,
+   "tags": {
+    "from": "middle east",
+    "sweet": false,
+    "fried": false,
+    "meat": true,
+    "seafood": false,
+    "egg": false,
+    "shaped": false,
+    "wrapped": false,
+    "spicy": false,
+    "soupy": false,
+    "beans": false,
+    "cheese": false
+   }
+  },
+  {
+   "id": "koshari",
+   "name": "Koshari",
+   "aliases": [
+    "kushari"
+   ],
+   "pop": 18,
+   "tags": {
+    "from": "africa",
+    "sweet": false,
+    "fried": false,
+    "meat": false,
+    "seafood": false,
+    "egg": false,
+    "shaped": false,
+    "wrapped": false,
+    "spicy": false,
+    "soupy": false,
+    "beans": true,
+    "cheese": false
+   }
+  },
+  {
+   "id": "lotus-leaf-rice",
+   "name": "Lotus leaf rice",
+   "aliases": [
+    "lo mai gai"
+   ],
+   "pop": 16,
+   "tags": {
+    "from": "east asia",
+    "sweet": false,
+    "fried": false,
+    "meat": true,
+    "seafood": false,
+    "egg": false,
+    "shaped": true,
+    "wrapped": true,
+    "spicy": false,
+    "soupy": false,
+    "beans": false,
+    "cheese": false
+   }
+  },
+  {
+   "id": "arroz-negro",
+   "name": "Arroz negro",
+   "aliases": [
+    "black rice"
+   ],
+   "pop": 16,
+   "tags": {
+    "from": "europe",
+    "sweet": false,
+    "fried": false,
+    "meat": false,
+    "seafood": true,
+    "egg": false,
+    "shaped": false,
+    "wrapped": false,
+    "spicy": false,
+    "soupy": false,
+    "beans": false,
+    "cheese": false
+   }
+  },
+  {
+   "id": "maqluba",
+   "name": "Maqluba",
+   "aliases": [
+    "upside-down rice"
+   ],
+   "pop": 16,
+   "tags": {
+    "from": "middle east",
+    "sweet": false,
+    "fried": true,
+    "meat": true,
+    "seafood": false,
+    "egg": false,
+    "shaped": false,
+    "wrapped": false,
+    "spicy": false,
+    "soupy": false,
+    "beans": false,
+    "cheese": false
+   }
+  },
+  {
+   "id": "mujaddara",
+   "name": "Mujaddara",
+   "aliases": [
+    "mujadara"
+   ],
+   "pop": 16,
+   "tags": {
+    "from": "middle east",
+    "sweet": false,
+    "fried": false,
+    "meat": false,
+    "seafood": false,
+    "egg": false,
+    "shaped": false,
+    "wrapped": false,
+    "spicy": false,
+    "soupy": false,
+    "beans": true,
+    "cheese": false
+   }
+  },
+  {
+   "id": "hoppin-john",
+   "name": "Hoppin' John",
+   "aliases": [
+    "hoppin john"
+   ],
+   "pop": 16,
+   "tags": {
+    "from": "americas",
+    "sweet": false,
+    "fried": false,
+    "meat": true,
+    "seafood": false,
+    "egg": false,
+    "shaped": false,
+    "wrapped": false,
+    "spicy": false,
+    "soupy": false,
+    "beans": true,
+    "cheese": false
+   }
+  },
+  {
+   "id": "lemon-rice",
+   "name": "Lemon rice",
+   "aliases": [
+    "chitranna"
+   ],
+   "pop": 16,
+   "tags": {
+    "from": "south asia",
+    "sweet": false,
+    "fried": true,
+    "meat": false,
+    "seafood": false,
+    "egg": false,
+    "shaped": false,
+    "wrapped": false,
+    "spicy": false,
+    "soupy": false,
+    "beans": false,
+    "cheese": false
+   }
+  },
+  {
+   "id": "chirashi",
+   "name": "Chirashi",
+   "aliases": [
+    "chirashi sushi",
+    "chirashizushi"
+   ],
+   "pop": 16,
+   "tags": {
+    "from": "east asia",
+    "sweet": false,
+    "fried": false,
+    "meat": false,
+    "seafood": true,
+    "egg": false,
+    "shaped": false,
+    "wrapped": false,
+    "spicy": false,
+    "soupy": false,
+    "beans": false,
+    "cheese": false
+   }
+  },
+  {
+   "id": "curd-rice",
+   "name": "Curd rice",
+   "aliases": [
+    "thayir sadam"
+   ],
+   "pop": 14,
+   "tags": {
+    "from": "south asia",
+    "sweet": false,
+    "fried": false,
+    "meat": false,
+    "seafood": false,
+    "egg": false,
+    "shaped": false,
+    "wrapped": false,
+    "spicy": false,
+    "soupy": false,
+    "beans": false,
+    "cheese": false
+   }
+  },
+  {
+   "id": "mansaf",
+   "name": "Mansaf",
+   "pop": 14,
+   "tags": {
+    "from": "middle east",
+    "sweet": false,
+    "fried": false,
+    "meat": true,
+    "seafood": false,
+    "egg": false,
+    "shaped": false,
+    "wrapped": false,
+    "spicy": false,
+    "soupy": false,
+    "beans": false,
+    "cheese": false
+   }
+  },
+  {
+   "id": "chelow-kebab",
+   "name": "Chelow kebab",
+   "pop": 12,
+   "tags": {
+    "from": "middle east",
+    "sweet": false,
+    "fried": false,
+    "meat": true,
+    "seafood": false,
+    "egg": false,
+    "shaped": false,
+    "wrapped": false,
+    "spicy": false,
+    "soupy": false,
+    "beans": false,
+    "cheese": false
+   }
+  },
+  {
+   "id": "suppli",
+   "name": "Supplì",
+   "aliases": [
+    "suppli"
+   ],
+   "pop": 12,
+   "tags": {
+    "from": "europe",
+    "sweet": false,
+    "fried": true,
+    "meat": false,
+    "seafood": false,
+    "egg": false,
+    "shaped": true,
+    "wrapped": false,
+    "spicy": false,
+    "soupy": false,
+    "beans": false,
+    "cheese": true
+   }
+  },
+  {
+   "id": "thieboudienne",
+   "name": "Thieboudienne",
+   "aliases": [
+    "ceebu jen"
+   ],
+   "pop": 12,
+   "tags": {
+    "from": "africa",
+    "sweet": false,
+    "fried": false,
+    "meat": false,
+    "seafood": true,
+    "egg": false,
+    "shaped": false,
+    "wrapped": false,
+    "spicy": false,
+    "soupy": false,
+    "beans": false,
+    "cheese": false
+   }
+  },
+  {
+   "id": "waakye",
+   "name": "Waakye",
+   "pop": 10,
+   "tags": {
+    "from": "africa",
+    "sweet": false,
+    "fried": false,
+    "meat": false,
+    "seafood": false,
+    "egg": false,
+    "shaped": false,
+    "wrapped": false,
+    "spicy": false,
+    "soupy": false,
+    "beans": true,
+    "cheese": false
+   }
+  },
+  {
+   "id": "risi-e-bisi",
+   "name": "Risi e bisi",
+   "pop": 10,
+   "tags": {
+    "from": "europe",
+    "sweet": false,
+    "fried": false,
+    "meat": false,
+    "seafood": false,
+    "egg": false,
+    "shaped": false,
+    "wrapped": false,
+    "spicy": false,
+    "soupy": true,
+    "beans": true,
+    "cheese": true
+   }
+  }
+ ]
+}

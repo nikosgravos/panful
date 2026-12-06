@@ -1,0 +1,50 @@
+{
+  "id": "dog-bigplain",
+  "area": "nature",
+  "prompt": "Name a dog breed",
+  "poolId": "dog",
+  "difficulty": "easy",
+  "vein": "Big short-coated dogs named after places",
+  "filters": [
+    {
+      "rule": "Not a small dog",
+      "test": {
+        "tag": "size",
+        "op": "!=",
+        "value": "small"
+      }
+    },
+    {
+      "rule": "Not bred for hunting",
+      "test": {
+        "tag": "job",
+        "op": "!=",
+        "value": "hunting"
+      }
+    },
+    {
+      "rule": "Named after a place or person",
+      "test": {
+        "tag": "namedAfter",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "Ears don't stand up",
+      "test": {
+        "tag": "pointyEars",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Doesn't have long fur",
+      "test": {
+        "tag": "coat",
+        "op": "!=",
+        "value": "long"
+      }
+    }
+  ]
+}

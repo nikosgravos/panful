@@ -1,47 +1,47 @@
 {
-  "id": "instrument-european-metal",
-  "area": "music",
-  "prompt": "Name a musical instrument",
-  "poolId": "instrument",
+  "id": "coffeetea-milky",
+  "area": "food",
+  "prompt": "Name a coffee or tea",
+  "poolId": "coffeetea",
   "difficulty": "easy",
-  "vein": "European metal instruments that aren't brass",
+  "vein": "Plain milky coffees without foam",
   "filters": [
     {
-      "rule": "Can be played marching",
+      "rule": "Didn't start in Asia",
       "test": {
-        "tag": "march",
+        "tag": "origin",
+        "op": "!=",
+        "value": "asia"
+      }
+    },
+    {
+      "rule": "A coffee",
+      "test": {
+        "tag": "drink",
+        "op": "==",
+        "value": "coffee"
+      }
+    },
+    {
+      "rule": "Made with milk",
+      "test": {
+        "tag": "milk",
         "op": "==",
         "value": true
       }
     },
     {
-      "rule": "Not plucked",
+      "rule": "No added flavour",
       "test": {
-        "tag": "plucked",
+        "tag": "flavoured",
         "op": "==",
         "value": false
       }
     },
     {
-      "rule": "First made in Europe",
+      "rule": "No thick foam on top",
       "test": {
-        "tag": "from",
-        "op": "==",
-        "value": "europe"
-      }
-    },
-    {
-      "rule": "Mostly metal",
-      "test": {
-        "tag": "metal",
-        "op": "==",
-        "value": true
-      }
-    },
-    {
-      "rule": "Not a brass instrument",
-      "test": {
-        "tag": "brass",
+        "tag": "foam",
         "op": "==",
         "value": false
       }

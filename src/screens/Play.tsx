@@ -5,6 +5,7 @@ import { AnswerBar } from '../ui/AnswerBar'
 import { FINE_POINTER, useAutocorrect, useReducedMotion, useWide } from '../ui/hooks'
 import { goldButton } from '../ui/pixel'
 import { MiniPan } from '../ui/MiniPan'
+import { HelpButton } from '../ui/HelpButton'
 import { SoundButton } from '../ui/SoundButton'
 import { PAN_FLOOR, PAN_VEIN, panArt } from './panArt'
 import { RIPPLE_BOX, SURFACE_BOX, boxStyle, usePanWater, type Flecks } from './panWater'
@@ -83,7 +84,10 @@ export function Play({ day, round, games, ctx, game, nextReady, onPan, onNext }:
           <h1 id="prompt" ref={promptRef} className="sign-prompt">
             {puzzle.prompt}
           </h1>
-          <SoundButton size={28} />
+          <div className="sign-tools">
+            <HelpButton size={28} />
+            <SoundButton size={28} />
+          </div>
         </header>
         <GoldPan ctx={ctx} game={game} revealed={over} />
       </div>

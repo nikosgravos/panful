@@ -1,0 +1,50 @@
+{
+  "id": "fastener-building",
+  "area": "home",
+  "prompt": "Name something that fastens",
+  "poolId": "fastener",
+  "difficulty": "easy",
+  "vein": "Old metal fixings for building",
+  "filters": [
+    {
+      "rule": "Has hard parts",
+      "test": {
+        "tag": "soft",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Invented before 1600",
+      "test": {
+        "tag": "invented",
+        "op": "<",
+        "value": 1600
+      }
+    },
+    {
+      "rule": "Made of metal",
+      "test": {
+        "tag": "metal",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "No key or code needed",
+      "test": {
+        "tag": "lock",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Used in building",
+      "test": {
+        "tag": "on",
+        "op": "==",
+        "value": "building"
+      }
+    }
+  ]
+}

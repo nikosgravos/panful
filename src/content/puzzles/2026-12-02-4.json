@@ -1,0 +1,50 @@
+{
+  "id": "duo-notusa",
+  "area": "screen",
+  "prompt": "Name a famous duo",
+  "poolId": "duo",
+  "difficulty": "medium",
+  "vein": "Old non-American duos, no sleuths or siblings",
+  "filters": [
+    {
+      "rule": "First seen before 1990",
+      "test": {
+        "tag": "debut",
+        "op": "<",
+        "value": 1990
+      }
+    },
+    {
+      "rule": "Not created in the USA",
+      "test": {
+        "tag": "from",
+        "op": "!=",
+        "value": "usa"
+      }
+    },
+    {
+      "rule": "Not from a book",
+      "test": {
+        "tag": "medium",
+        "op": "!=",
+        "value": "book"
+      }
+    },
+    {
+      "rule": "Not brothers or sisters",
+      "test": {
+        "tag": "siblings",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Don't fight crime",
+      "test": {
+        "tag": "crime",
+        "op": "==",
+        "value": false
+      }
+    }
+  ]
+}

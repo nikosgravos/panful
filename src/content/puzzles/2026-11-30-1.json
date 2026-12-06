@@ -1,0 +1,50 @@
+{
+  "id": "disneyfilm-pixaroscar",
+  "area": "screen",
+  "prompt": "Name a Disney or Pixar cartoon",
+  "poolId": "disneyfilm",
+  "difficulty": "easy",
+  "vein": "Original Oscar-winning Pixar films",
+  "filters": [
+    {
+      "rule": "No princess in the lead",
+      "test": {
+        "tag": "princess",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Not based on a book or tale",
+      "test": {
+        "tag": "based",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Came out before 2015",
+      "test": {
+        "tag": "year",
+        "op": "<",
+        "value": 2015
+      }
+    },
+    {
+      "rule": "Made by Pixar",
+      "test": {
+        "tag": "studio",
+        "op": "==",
+        "value": "pixar"
+      }
+    },
+    {
+      "rule": "Won an Oscar",
+      "test": {
+        "tag": "oscar",
+        "op": "==",
+        "value": true
+      }
+    }
+  ]
+}

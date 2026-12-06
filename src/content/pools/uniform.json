@@ -1,0 +1,1380 @@
+{
+ "id": "uniform",
+ "title": "Jobs with a uniform",
+ "rules": "A job where people usually wear a uniform, robes or a set outfit at work, by its everyday name. Jobs where people wear their own clothes don't count. emergency = an emergency service (police, fire, ambulance, coastguard). armed = often carries a weapon at work. hat = the uniform usually includes a hat, cap or helmet. medical = works in healthcare. transport = works on planes, trains, ships or buses. food = works with food or drink. ranks = has ranks (sergeant, captain, chief). religious = a religious role. sea = works at sea. colour = the uniform's usual main colour: blue, white, black, green, orange, other. outdoors = works mainly outdoors.",
+ "source": "Hand-made list: scripts/pools/lists/uniform.txt (npm run pool:list uniform)",
+ "built": "2026-12-06",
+ "answers": [
+  {
+   "id": "police-officer",
+   "name": "Police officer",
+   "aliases": [
+    "police",
+    "policeman",
+    "policewoman",
+    "cop",
+    "officer",
+    "constable"
+   ],
+   "pop": 98,
+   "tags": {
+    "emergency": true,
+    "armed": true,
+    "hat": true,
+    "medical": false,
+    "transport": false,
+    "food": false,
+    "ranks": true,
+    "religious": false,
+    "sea": false,
+    "colour": "blue",
+    "outdoors": true
+   }
+  },
+  {
+   "id": "firefighter",
+   "name": "Firefighter",
+   "aliases": [
+    "fireman",
+    "firewoman",
+    "fire fighter"
+   ],
+   "pop": 96,
+   "tags": {
+    "emergency": true,
+    "armed": false,
+    "hat": true,
+    "medical": false,
+    "transport": false,
+    "food": false,
+    "ranks": true,
+    "religious": false,
+    "sea": false,
+    "colour": "other",
+    "outdoors": true
+   }
+  },
+  {
+   "id": "nurse",
+   "name": "Nurse",
+   "aliases": [
+    "nurses"
+   ],
+   "pop": 94,
+   "tags": {
+    "emergency": false,
+    "armed": false,
+    "hat": false,
+    "medical": true,
+    "transport": false,
+    "food": false,
+    "ranks": false,
+    "religious": false,
+    "sea": false,
+    "colour": "blue",
+    "outdoors": false
+   }
+  },
+  {
+   "id": "soldier",
+   "name": "Soldier",
+   "aliases": [
+    "army",
+    "military",
+    "soldiers"
+   ],
+   "pop": 94,
+   "tags": {
+    "emergency": false,
+    "armed": true,
+    "hat": true,
+    "medical": false,
+    "transport": false,
+    "food": false,
+    "ranks": true,
+    "religious": false,
+    "sea": false,
+    "colour": "green",
+    "outdoors": true
+   }
+  },
+  {
+   "id": "pilot",
+   "name": "Pilot",
+   "aliases": [
+    "airline pilot"
+   ],
+   "pop": 90,
+   "tags": {
+    "emergency": false,
+    "armed": false,
+    "hat": true,
+    "medical": false,
+    "transport": true,
+    "food": false,
+    "ranks": true,
+    "religious": false,
+    "sea": false,
+    "colour": "other",
+    "outdoors": false
+   }
+  },
+  {
+   "id": "doctor",
+   "name": "Doctor",
+   "aliases": [
+    "physician",
+    "gp"
+   ],
+   "pop": 88,
+   "tags": {
+    "emergency": false,
+    "armed": false,
+    "hat": false,
+    "medical": true,
+    "transport": false,
+    "food": false,
+    "ranks": false,
+    "religious": false,
+    "sea": false,
+    "colour": "white",
+    "outdoors": false
+   }
+  },
+  {
+   "id": "chef",
+   "name": "Chef",
+   "aliases": [
+    "cook"
+   ],
+   "pop": 88,
+   "tags": {
+    "emergency": false,
+    "armed": false,
+    "hat": true,
+    "medical": false,
+    "transport": false,
+    "food": true,
+    "ranks": true,
+    "religious": false,
+    "sea": false,
+    "colour": "white",
+    "outdoors": false
+   }
+  },
+  {
+   "id": "flight-attendant",
+   "name": "Flight attendant",
+   "aliases": [
+    "air hostess",
+    "stewardess",
+    "steward",
+    "cabin crew"
+   ],
+   "pop": 86,
+   "tags": {
+    "emergency": false,
+    "armed": false,
+    "hat": false,
+    "medical": false,
+    "transport": true,
+    "food": true,
+    "ranks": false,
+    "religious": false,
+    "sea": false,
+    "colour": "other",
+    "outdoors": false
+   }
+  },
+  {
+   "id": "postman",
+   "name": "Postman",
+   "aliases": [
+    "mail carrier",
+    "postal worker",
+    "postwoman",
+    "mailman"
+   ],
+   "pop": 82,
+   "tags": {
+    "emergency": false,
+    "armed": false,
+    "hat": true,
+    "medical": false,
+    "transport": false,
+    "food": false,
+    "ranks": false,
+    "religious": false,
+    "sea": false,
+    "colour": "blue",
+    "outdoors": true
+   }
+  },
+  {
+   "id": "security-guard",
+   "name": "Security guard",
+   "aliases": [
+    "security",
+    "bouncer"
+   ],
+   "pop": 76,
+   "tags": {
+    "emergency": false,
+    "armed": false,
+    "hat": true,
+    "medical": false,
+    "transport": false,
+    "food": false,
+    "ranks": false,
+    "religious": false,
+    "sea": false,
+    "colour": "black",
+    "outdoors": false
+   }
+  },
+  {
+   "id": "paramedic",
+   "name": "Paramedic",
+   "aliases": [
+    "ambulance driver",
+    "emt"
+   ],
+   "pop": 76,
+   "tags": {
+    "emergency": true,
+    "armed": false,
+    "hat": false,
+    "medical": true,
+    "transport": false,
+    "food": false,
+    "ranks": false,
+    "religious": false,
+    "sea": false,
+    "colour": "green",
+    "outdoors": true
+   }
+  },
+  {
+   "id": "sailor",
+   "name": "Sailor",
+   "aliases": [
+    "navy",
+    "seaman"
+   ],
+   "pop": 74,
+   "tags": {
+    "emergency": false,
+    "armed": false,
+    "hat": true,
+    "medical": false,
+    "transport": false,
+    "food": false,
+    "ranks": true,
+    "religious": false,
+    "sea": true,
+    "colour": "white",
+    "outdoors": true
+   }
+  },
+  {
+   "id": "judge",
+   "name": "Judge",
+   "pop": 72,
+   "tags": {
+    "emergency": false,
+    "armed": false,
+    "hat": false,
+    "medical": false,
+    "transport": false,
+    "food": false,
+    "ranks": false,
+    "religious": false,
+    "sea": false,
+    "colour": "black",
+    "outdoors": false
+   }
+  },
+  {
+   "id": "waiter",
+   "name": "Waiter",
+   "aliases": [
+    "waitress",
+    "server"
+   ],
+   "pop": 70,
+   "tags": {
+    "emergency": false,
+    "armed": false,
+    "hat": false,
+    "medical": false,
+    "transport": false,
+    "food": true,
+    "ranks": false,
+    "religious": false,
+    "sea": false,
+    "colour": "black",
+    "outdoors": false
+   }
+  },
+  {
+   "id": "lifeguard",
+   "name": "Lifeguard",
+   "aliases": [
+    "life guard"
+   ],
+   "pop": 70,
+   "tags": {
+    "emergency": true,
+    "armed": false,
+    "hat": false,
+    "medical": false,
+    "transport": false,
+    "food": false,
+    "ranks": false,
+    "religious": false,
+    "sea": false,
+    "colour": "other",
+    "outdoors": true
+   }
+  },
+  {
+   "id": "astronaut",
+   "name": "Astronaut",
+   "aliases": [
+    "spaceman",
+    "cosmonaut"
+   ],
+   "pop": 70,
+   "tags": {
+    "emergency": false,
+    "armed": false,
+    "hat": true,
+    "medical": false,
+    "transport": false,
+    "food": false,
+    "ranks": true,
+    "religious": false,
+    "sea": false,
+    "colour": "white",
+    "outdoors": false
+   }
+  },
+  {
+   "id": "referee",
+   "name": "Referee",
+   "aliases": [
+    "umpire",
+    "ref"
+   ],
+   "pop": 60,
+   "tags": {
+    "emergency": false,
+    "armed": false,
+    "hat": false,
+    "medical": false,
+    "transport": false,
+    "food": false,
+    "ranks": false,
+    "religious": false,
+    "sea": false,
+    "colour": "black",
+    "outdoors": true
+   }
+  },
+  {
+   "id": "prison-guard",
+   "name": "Prison guard",
+   "aliases": [
+    "prison officer",
+    "jailer",
+    "corrections officer"
+   ],
+   "pop": 56,
+   "tags": {
+    "emergency": false,
+    "armed": true,
+    "hat": true,
+    "medical": false,
+    "transport": false,
+    "food": false,
+    "ranks": true,
+    "religious": false,
+    "sea": false,
+    "colour": "blue",
+    "outdoors": false
+   }
+  },
+  {
+   "id": "bus-driver",
+   "name": "Bus driver",
+   "pop": 56,
+   "tags": {
+    "emergency": false,
+    "armed": false,
+    "hat": false,
+    "medical": false,
+    "transport": true,
+    "food": false,
+    "ranks": false,
+    "religious": false,
+    "sea": false,
+    "colour": "blue",
+    "outdoors": false
+   }
+  },
+  {
+   "id": "priest",
+   "name": "Priest",
+   "aliases": [
+    "vicar",
+    "pastor",
+    "father"
+   ],
+   "pop": 52,
+   "tags": {
+    "emergency": false,
+    "armed": false,
+    "hat": false,
+    "medical": false,
+    "transport": false,
+    "food": false,
+    "ranks": true,
+    "religious": true,
+    "sea": false,
+    "colour": "black",
+    "outdoors": false
+   }
+  },
+  {
+   "id": "train-conductor",
+   "name": "Train conductor",
+   "aliases": [
+    "conductor",
+    "ticket inspector",
+    "guard"
+   ],
+   "pop": 50,
+   "tags": {
+    "emergency": false,
+    "armed": false,
+    "hat": true,
+    "medical": false,
+    "transport": true,
+    "food": false,
+    "ranks": false,
+    "religious": false,
+    "sea": false,
+    "colour": "blue",
+    "outdoors": false
+   }
+  },
+  {
+   "id": "mechanic",
+   "name": "Mechanic",
+   "aliases": [
+    "car mechanic"
+   ],
+   "pop": 50,
+   "tags": {
+    "emergency": false,
+    "armed": false,
+    "hat": false,
+    "medical": false,
+    "transport": false,
+    "food": false,
+    "ranks": false,
+    "religious": false,
+    "sea": false,
+    "colour": "blue",
+    "outdoors": false
+   }
+  },
+  {
+   "id": "dentist",
+   "name": "Dentist",
+   "pop": 50,
+   "tags": {
+    "emergency": false,
+    "armed": false,
+    "hat": false,
+    "medical": true,
+    "transport": false,
+    "food": false,
+    "ranks": false,
+    "religious": false,
+    "sea": false,
+    "colour": "white",
+    "outdoors": false
+   }
+  },
+  {
+   "id": "nun",
+   "name": "Nun",
+   "aliases": [
+    "sister"
+   ],
+   "pop": 50,
+   "tags": {
+    "emergency": false,
+    "armed": false,
+    "hat": true,
+    "medical": false,
+    "transport": false,
+    "food": false,
+    "ranks": false,
+    "religious": true,
+    "sea": false,
+    "colour": "black",
+    "outdoors": false
+   }
+  },
+  {
+   "id": "footballer",
+   "name": "Footballer",
+   "aliases": [
+    "football player",
+    "soccer player"
+   ],
+   "pop": 50,
+   "tags": {
+    "emergency": false,
+    "armed": false,
+    "hat": false,
+    "medical": false,
+    "transport": false,
+    "food": false,
+    "ranks": false,
+    "religious": false,
+    "sea": false,
+    "colour": "other",
+    "outdoors": true
+   }
+  },
+  {
+   "id": "construction-worker",
+   "name": "Construction worker",
+   "aliases": [
+    "builder",
+    "labourer"
+   ],
+   "pop": 50,
+   "tags": {
+    "emergency": false,
+    "armed": false,
+    "hat": true,
+    "medical": false,
+    "transport": false,
+    "food": false,
+    "ranks": false,
+    "religious": false,
+    "sea": false,
+    "colour": "orange",
+    "outdoors": true
+   }
+  },
+  {
+   "id": "butler",
+   "name": "Butler",
+   "pop": 46,
+   "tags": {
+    "emergency": false,
+    "armed": false,
+    "hat": false,
+    "medical": false,
+    "transport": false,
+    "food": false,
+    "ranks": false,
+    "religious": false,
+    "sea": false,
+    "colour": "black",
+    "outdoors": false
+   }
+  },
+  {
+   "id": "maid",
+   "name": "Maid",
+   "aliases": [
+    "housekeeper",
+    "cleaner",
+    "chambermaid"
+   ],
+   "pop": 44,
+   "tags": {
+    "emergency": false,
+    "armed": false,
+    "hat": false,
+    "medical": false,
+    "transport": false,
+    "food": false,
+    "ranks": false,
+    "religious": false,
+    "sea": false,
+    "colour": "black",
+    "outdoors": false
+   }
+  },
+  {
+   "id": "fast-food-worker",
+   "name": "Fast food worker",
+   "aliases": [
+    "mcdonald's worker",
+    "burger flipper"
+   ],
+   "pop": 44,
+   "tags": {
+    "emergency": false,
+    "armed": false,
+    "hat": true,
+    "medical": false,
+    "transport": false,
+    "food": true,
+    "ranks": false,
+    "religious": false,
+    "sea": false,
+    "colour": "other",
+    "outdoors": false
+   }
+  },
+  {
+   "id": "bellhop",
+   "name": "Bellhop",
+   "aliases": [
+    "porter",
+    "hotel porter",
+    "bellboy"
+   ],
+   "pop": 40,
+   "tags": {
+    "emergency": false,
+    "armed": false,
+    "hat": true,
+    "medical": false,
+    "transport": false,
+    "food": false,
+    "ranks": false,
+    "religious": false,
+    "sea": false,
+    "colour": "other",
+    "outdoors": false
+   }
+  },
+  {
+   "id": "monk",
+   "name": "Monk",
+   "pop": 40,
+   "tags": {
+    "emergency": false,
+    "armed": false,
+    "hat": false,
+    "medical": false,
+    "transport": false,
+    "food": false,
+    "ranks": false,
+    "religious": true,
+    "sea": false,
+    "colour": "other",
+    "outdoors": false
+   }
+  },
+  {
+   "id": "jockey",
+   "name": "Jockey",
+   "pop": 40,
+   "tags": {
+    "emergency": false,
+    "armed": false,
+    "hat": true,
+    "medical": false,
+    "transport": false,
+    "food": false,
+    "ranks": false,
+    "religious": false,
+    "sea": false,
+    "colour": "other",
+    "outdoors": true
+   }
+  },
+  {
+   "id": "park-ranger",
+   "name": "Park ranger",
+   "aliases": [
+    "ranger",
+    "forest ranger"
+   ],
+   "pop": 40,
+   "tags": {
+    "emergency": false,
+    "armed": false,
+    "hat": true,
+    "medical": false,
+    "transport": false,
+    "food": false,
+    "ranks": true,
+    "religious": false,
+    "sea": false,
+    "colour": "green",
+    "outdoors": true
+   }
+  },
+  {
+   "id": "sheriff",
+   "name": "Sheriff",
+   "aliases": [
+    "deputy"
+   ],
+   "pop": 40,
+   "tags": {
+    "emergency": true,
+    "armed": true,
+    "hat": true,
+    "medical": false,
+    "transport": false,
+    "food": false,
+    "ranks": true,
+    "religious": false,
+    "sea": false,
+    "colour": "other",
+    "outdoors": true
+   }
+  },
+  {
+   "id": "surgeon",
+   "name": "Surgeon",
+   "pop": 40,
+   "tags": {
+    "emergency": false,
+    "armed": false,
+    "hat": true,
+    "medical": true,
+    "transport": false,
+    "food": false,
+    "ranks": false,
+    "religious": false,
+    "sea": false,
+    "colour": "green",
+    "outdoors": false
+   }
+  },
+  {
+   "id": "delivery-driver",
+   "name": "Delivery driver",
+   "aliases": [
+    "courier",
+    "delivery man"
+   ],
+   "pop": 38,
+   "tags": {
+    "emergency": false,
+    "armed": false,
+    "hat": true,
+    "medical": false,
+    "transport": false,
+    "food": false,
+    "ranks": false,
+    "religious": false,
+    "sea": false,
+    "colour": "other",
+    "outdoors": true
+   }
+  },
+  {
+   "id": "zookeeper",
+   "name": "Zookeeper",
+   "aliases": [
+    "zoo keeper"
+   ],
+   "pop": 36,
+   "tags": {
+    "emergency": false,
+    "armed": false,
+    "hat": false,
+    "medical": false,
+    "transport": false,
+    "food": false,
+    "ranks": false,
+    "religious": false,
+    "sea": false,
+    "colour": "green",
+    "outdoors": true
+   }
+  },
+  {
+   "id": "traffic-warden",
+   "name": "Traffic warden",
+   "aliases": [
+    "parking attendant",
+    "meter maid"
+   ],
+   "pop": 36,
+   "tags": {
+    "emergency": false,
+    "armed": false,
+    "hat": true,
+    "medical": false,
+    "transport": false,
+    "food": false,
+    "ranks": false,
+    "religious": false,
+    "sea": false,
+    "colour": "black",
+    "outdoors": true
+   }
+  },
+  {
+   "id": "cashier",
+   "name": "Cashier",
+   "aliases": [
+    "checkout operator",
+    "shop assistant"
+   ],
+   "pop": 36,
+   "tags": {
+    "emergency": false,
+    "armed": false,
+    "hat": false,
+    "medical": false,
+    "transport": false,
+    "food": false,
+    "ranks": false,
+    "religious": false,
+    "sea": false,
+    "colour": "other",
+    "outdoors": false
+   }
+  },
+  {
+   "id": "vet",
+   "name": "Vet",
+   "aliases": [
+    "veterinarian",
+    "vet nurse"
+   ],
+   "pop": 36,
+   "tags": {
+    "emergency": false,
+    "armed": false,
+    "hat": false,
+    "medical": true,
+    "transport": false,
+    "food": false,
+    "ranks": false,
+    "religious": false,
+    "sea": false,
+    "colour": "blue",
+    "outdoors": false
+   }
+  },
+  {
+   "id": "barista",
+   "name": "Barista",
+   "pop": 36,
+   "tags": {
+    "emergency": false,
+    "armed": false,
+    "hat": false,
+    "medical": false,
+    "transport": false,
+    "food": true,
+    "ranks": false,
+    "religious": false,
+    "sea": false,
+    "colour": "black",
+    "outdoors": false
+   }
+  },
+  {
+   "id": "doorman",
+   "name": "Doorman",
+   "pop": 34,
+   "tags": {
+    "emergency": false,
+    "armed": false,
+    "hat": true,
+    "medical": false,
+    "transport": false,
+    "food": false,
+    "ranks": false,
+    "religious": false,
+    "sea": false,
+    "colour": "black",
+    "outdoors": true
+   }
+  },
+  {
+   "id": "bin-man",
+   "name": "Bin man",
+   "aliases": [
+    "garbage collector",
+    "refuse collector",
+    "binman",
+    "garbage man"
+   ],
+   "pop": 34,
+   "tags": {
+    "emergency": false,
+    "armed": false,
+    "hat": false,
+    "medical": false,
+    "transport": false,
+    "food": false,
+    "ranks": false,
+    "religious": false,
+    "sea": false,
+    "colour": "orange",
+    "outdoors": true
+   }
+  },
+  {
+   "id": "pharmacist",
+   "name": "Pharmacist",
+   "aliases": [
+    "chemist"
+   ],
+   "pop": 34,
+   "tags": {
+    "emergency": false,
+    "armed": false,
+    "hat": false,
+    "medical": true,
+    "transport": false,
+    "food": false,
+    "ranks": false,
+    "religious": false,
+    "sea": false,
+    "colour": "white",
+    "outdoors": false
+   }
+  },
+  {
+   "id": "marine",
+   "name": "Marine",
+   "aliases": [
+    "marines"
+   ],
+   "pop": 34,
+   "tags": {
+    "emergency": false,
+    "armed": true,
+    "hat": true,
+    "medical": false,
+    "transport": false,
+    "food": false,
+    "ranks": true,
+    "religious": false,
+    "sea": true,
+    "colour": "green",
+    "outdoors": true
+   }
+  },
+  {
+   "id": "ship-captain",
+   "name": "Ship captain",
+   "aliases": [
+    "captain",
+    "skipper"
+   ],
+   "pop": 34,
+   "tags": {
+    "emergency": false,
+    "armed": false,
+    "hat": true,
+    "medical": false,
+    "transport": true,
+    "food": false,
+    "ranks": true,
+    "religious": false,
+    "sea": true,
+    "colour": "white",
+    "outdoors": false
+   }
+  },
+  {
+   "id": "bartender",
+   "name": "Bartender",
+   "aliases": [
+    "barman",
+    "barmaid"
+   ],
+   "pop": 34,
+   "tags": {
+    "emergency": false,
+    "armed": false,
+    "hat": false,
+    "medical": false,
+    "transport": false,
+    "food": true,
+    "ranks": false,
+    "religious": false,
+    "sea": false,
+    "colour": "black",
+    "outdoors": false
+   }
+  },
+  {
+   "id": "royal-guard",
+   "name": "Royal guard",
+   "aliases": [
+    "queen's guard",
+    "king's guard",
+    "beefeater",
+    "guardsman"
+   ],
+   "pop": 34,
+   "tags": {
+    "emergency": false,
+    "armed": true,
+    "hat": true,
+    "medical": false,
+    "transport": false,
+    "food": false,
+    "ranks": true,
+    "religious": false,
+    "sea": false,
+    "colour": "other",
+    "outdoors": true
+   }
+  },
+  {
+   "id": "baker",
+   "name": "Baker",
+   "pop": 34,
+   "tags": {
+    "emergency": false,
+    "armed": false,
+    "hat": true,
+    "medical": false,
+    "transport": false,
+    "food": true,
+    "ranks": false,
+    "religious": false,
+    "sea": false,
+    "colour": "white",
+    "outdoors": false
+   }
+  },
+  {
+   "id": "customs-officer",
+   "name": "Customs officer",
+   "aliases": [
+    "border guard",
+    "border officer"
+   ],
+   "pop": 30,
+   "tags": {
+    "emergency": false,
+    "armed": false,
+    "hat": true,
+    "medical": false,
+    "transport": false,
+    "food": false,
+    "ranks": true,
+    "religious": false,
+    "sea": false,
+    "colour": "blue",
+    "outdoors": false
+   }
+  },
+  {
+   "id": "coastguard",
+   "name": "Coastguard",
+   "aliases": [
+    "coast guard"
+   ],
+   "pop": 30,
+   "tags": {
+    "emergency": true,
+    "armed": false,
+    "hat": true,
+    "medical": false,
+    "transport": false,
+    "food": false,
+    "ranks": true,
+    "religious": false,
+    "sea": true,
+    "colour": "blue",
+    "outdoors": true
+   }
+  },
+  {
+   "id": "train-driver",
+   "name": "Train driver",
+   "aliases": [
+    "engine driver",
+    "engineer"
+   ],
+   "pop": 30,
+   "tags": {
+    "emergency": false,
+    "armed": false,
+    "hat": true,
+    "medical": false,
+    "transport": true,
+    "food": false,
+    "ranks": false,
+    "religious": false,
+    "sea": false,
+    "colour": "blue",
+    "outdoors": false
+   }
+  },
+  {
+   "id": "barrister",
+   "name": "Barrister",
+   "aliases": [
+    "lawyer",
+    "advocate"
+   ],
+   "pop": 30,
+   "tags": {
+    "emergency": false,
+    "armed": false,
+    "hat": false,
+    "medical": false,
+    "transport": false,
+    "food": false,
+    "ranks": false,
+    "religious": false,
+    "sea": false,
+    "colour": "black",
+    "outdoors": false
+   }
+  },
+  {
+   "id": "janitor",
+   "name": "Janitor",
+   "aliases": [
+    "caretaker",
+    "custodian"
+   ],
+   "pop": 30,
+   "tags": {
+    "emergency": false,
+    "armed": false,
+    "hat": false,
+    "medical": false,
+    "transport": false,
+    "food": false,
+    "ranks": false,
+    "religious": false,
+    "sea": false,
+    "colour": "blue",
+    "outdoors": false
+   }
+  },
+  {
+   "id": "racing-driver",
+   "name": "Racing driver",
+   "aliases": [
+    "racecar driver",
+    "f1 driver"
+   ],
+   "pop": 30,
+   "tags": {
+    "emergency": false,
+    "armed": false,
+    "hat": true,
+    "medical": false,
+    "transport": false,
+    "food": false,
+    "ranks": false,
+    "religious": false,
+    "sea": false,
+    "colour": "other",
+    "outdoors": true
+   }
+  },
+  {
+   "id": "butcher",
+   "name": "Butcher",
+   "pop": 30,
+   "tags": {
+    "emergency": false,
+    "armed": false,
+    "hat": true,
+    "medical": false,
+    "transport": false,
+    "food": true,
+    "ranks": false,
+    "religious": false,
+    "sea": false,
+    "colour": "white",
+    "outdoors": false
+   }
+  },
+  {
+   "id": "air-force-pilot",
+   "name": "Air force pilot",
+   "aliases": [
+    "fighter pilot"
+   ],
+   "pop": 26,
+   "tags": {
+    "emergency": false,
+    "armed": true,
+    "hat": true,
+    "medical": false,
+    "transport": false,
+    "food": false,
+    "ranks": true,
+    "religious": false,
+    "sea": false,
+    "colour": "green",
+    "outdoors": false
+   }
+  },
+  {
+   "id": "lab-technician",
+   "name": "Lab technician",
+   "aliases": [
+    "scientist",
+    "lab tech"
+   ],
+   "pop": 24,
+   "tags": {
+    "emergency": false,
+    "armed": false,
+    "hat": false,
+    "medical": false,
+    "transport": false,
+    "food": false,
+    "ranks": false,
+    "religious": false,
+    "sea": false,
+    "colour": "white",
+    "outdoors": false
+   }
+  },
+  {
+   "id": "hairdresser",
+   "name": "Hairdresser",
+   "aliases": [
+    "barber"
+   ],
+   "pop": 20,
+   "tags": {
+    "emergency": false,
+    "armed": false,
+    "hat": false,
+    "medical": false,
+    "transport": false,
+    "food": false,
+    "ranks": false,
+    "religious": false,
+    "sea": false,
+    "colour": "black",
+    "outdoors": false
+   }
+  },
+  {
+   "id": "air-traffic-controller",
+   "name": "Air traffic controller",
+   "pop": 18,
+   "tags": {
+    "emergency": false,
+    "armed": false,
+    "hat": false,
+    "medical": false,
+    "transport": true,
+    "food": false,
+    "ranks": false,
+    "religious": false,
+    "sea": false,
+    "colour": "other",
+    "outdoors": false
+   }
+  },
+  {
+   "id": "usher",
+   "name": "Usher",
+   "pop": 18,
+   "tags": {
+    "emergency": false,
+    "armed": false,
+    "hat": false,
+    "medical": false,
+    "transport": false,
+    "food": false,
+    "ranks": false,
+    "religious": false,
+    "sea": false,
+    "colour": "black",
+    "outdoors": false
+   }
+  },
+  {
+   "id": "concierge",
+   "name": "Concierge",
+   "pop": 18,
+   "tags": {
+    "emergency": false,
+    "armed": false,
+    "hat": false,
+    "medical": false,
+    "transport": false,
+    "food": false,
+    "ranks": false,
+    "religious": false,
+    "sea": false,
+    "colour": "black",
+    "outdoors": false
+   }
+  },
+  {
+   "id": "scout-leader",
+   "name": "Scout leader",
+   "aliases": [
+    "scoutmaster"
+   ],
+   "pop": 16,
+   "tags": {
+    "emergency": false,
+    "armed": false,
+    "hat": false,
+    "medical": false,
+    "transport": false,
+    "food": false,
+    "ranks": true,
+    "religious": false,
+    "sea": false,
+    "colour": "green",
+    "outdoors": true
+   }
+  },
+  {
+   "id": "ski-instructor",
+   "name": "Ski instructor",
+   "pop": 16,
+   "tags": {
+    "emergency": false,
+    "armed": false,
+    "hat": true,
+    "medical": false,
+    "transport": false,
+    "food": false,
+    "ranks": false,
+    "religious": false,
+    "sea": false,
+    "colour": "other",
+    "outdoors": true
+   }
+  },
+  {
+   "id": "bus-conductor",
+   "name": "Bus conductor",
+   "pop": 14,
+   "tags": {
+    "emergency": false,
+    "armed": false,
+    "hat": true,
+    "medical": false,
+    "transport": true,
+    "food": false,
+    "ranks": false,
+    "religious": false,
+    "sea": false,
+    "colour": "blue",
+    "outdoors": false
+   }
+  }
+ ]
+}

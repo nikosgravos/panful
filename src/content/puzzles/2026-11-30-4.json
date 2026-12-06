@@ -1,0 +1,50 @@
+{
+  "id": "strategygame-usawar",
+  "area": "games",
+  "prompt": "Name a strategy or sim game",
+  "poolId": "strategygame",
+  "difficulty": "medium",
+  "vein": "American war series on Earth, not history",
+  "filters": [
+    {
+      "rule": "Has numbered sequels",
+      "test": {
+        "tag": "series",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "Not set in real history",
+      "test": {
+        "tag": "history",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "About war or battles",
+      "test": {
+        "tag": "war",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "Not set in space",
+      "test": {
+        "tag": "space",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Made in the USA",
+      "test": {
+        "tag": "from",
+        "op": "==",
+        "value": "usa"
+      }
+    }
+  ]
+}

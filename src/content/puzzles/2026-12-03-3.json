@@ -1,0 +1,50 @@
+{
+  "id": "cardgame-usatricks",
+  "area": "games",
+  "prompt": "Name a card game",
+  "poolId": "cardgame",
+  "difficulty": "medium",
+  "vein": "American trick-taking games",
+  "filters": [
+    {
+      "rule": "Not a game for young kids",
+      "test": {
+        "tag": "kids",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Uses a normal deck of cards",
+      "test": {
+        "tag": "deck",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "Not won by emptying your hand",
+      "test": {
+        "tag": "shedding",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "First played in the USA",
+      "test": {
+        "tag": "from",
+        "op": "==",
+        "value": "usa"
+      }
+    },
+    {
+      "rule": "You win tricks",
+      "test": {
+        "tag": "tricks",
+        "op": "==",
+        "value": true
+      }
+    }
+  ]
+}

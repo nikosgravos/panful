@@ -1,0 +1,1284 @@
+{
+ "id": "pizza",
+ "title": "Pizzas",
+ "rules": "A pizza, by the name of its toppings or its style. Calzones, flatbreads that aren't pizza (tarte flambée, lahmacun) and brands don't count. from = where it comes from: italy, usa, other. kind = toppings (named for what's on it: Margherita, Hawaiian) or style (a way of making the base and baking it: Neapolitan, Chicago deep dish). crust = thin, regular or thick (deep dish, pan, Sicilian and Detroit count as thick). tomato = has tomato sauce on the base. cheese = has cheese on it as usually made (a marinara has none). meat = has meat on it as usually made (styles are judged as usually served, plain cheese or tomato). pork = has pork on it (ham, bacon, salami, pepperoni, sausage, prosciutto). seafood = has fish or seafood on it (anchovies, tuna, prawns). veg = vegetables or mushrooms are a main topping. hot = chilli heat is the point (Diavola, Buffalo chicken, Calabrese). square = usually baked and served in squares or rectangles. namedAfter = named after a person or a place (Margherita after a queen; Neapolitan, Hawaiian, Chicago).",
+ "source": "Hand-made list: scripts/pools/lists/pizza.txt (npm run pool:list pizza)",
+ "built": "2026-12-06",
+ "answers": [
+  {
+   "id": "margherita",
+   "name": "Margherita",
+   "aliases": [
+    "margarita",
+    "margherita pizza"
+   ],
+   "pop": 98,
+   "tags": {
+    "from": "italy",
+    "kind": "toppings",
+    "crust": "thin",
+    "tomato": true,
+    "cheese": true,
+    "meat": false,
+    "pork": false,
+    "seafood": false,
+    "veg": false,
+    "hot": false,
+    "square": false,
+    "namedAfter": true
+   }
+  },
+  {
+   "id": "pepperoni",
+   "name": "Pepperoni",
+   "aliases": [
+    "pepperoni pizza"
+   ],
+   "pop": 97,
+   "tags": {
+    "from": "usa",
+    "kind": "toppings",
+    "crust": "regular",
+    "tomato": true,
+    "cheese": true,
+    "meat": true,
+    "pork": true,
+    "seafood": false,
+    "veg": false,
+    "hot": false,
+    "square": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "hawaiian",
+   "name": "Hawaiian",
+   "aliases": [
+    "hawaiian pizza",
+    "ham and pineapple",
+    "pineapple pizza"
+   ],
+   "pop": 90,
+   "tags": {
+    "from": "other",
+    "kind": "toppings",
+    "crust": "regular",
+    "tomato": true,
+    "cheese": true,
+    "meat": true,
+    "pork": true,
+    "seafood": false,
+    "veg": false,
+    "hot": false,
+    "square": false,
+    "namedAfter": true
+   }
+  },
+  {
+   "id": "cheese-pizza",
+   "name": "Cheese pizza",
+   "aliases": [
+    "cheese",
+    "plain pizza",
+    "plain cheese"
+   ],
+   "pop": 80,
+   "tags": {
+    "from": "usa",
+    "kind": "toppings",
+    "crust": "regular",
+    "tomato": true,
+    "cheese": true,
+    "meat": false,
+    "pork": false,
+    "seafood": false,
+    "veg": false,
+    "hot": false,
+    "square": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "meat-lovers",
+   "name": "Meat lovers",
+   "aliases": [
+    "meat feast",
+    "meat lover's",
+    "meat lovers pizza"
+   ],
+   "pop": 72,
+   "tags": {
+    "from": "usa",
+    "kind": "toppings",
+    "crust": "regular",
+    "tomato": true,
+    "cheese": true,
+    "meat": true,
+    "pork": true,
+    "seafood": false,
+    "veg": false,
+    "hot": false,
+    "square": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "supreme",
+   "name": "Supreme",
+   "aliases": [
+    "supreme pizza",
+    "deluxe"
+   ],
+   "pop": 70,
+   "tags": {
+    "from": "usa",
+    "kind": "toppings",
+    "crust": "regular",
+    "tomato": true,
+    "cheese": true,
+    "meat": true,
+    "pork": true,
+    "seafood": false,
+    "veg": true,
+    "hot": false,
+    "square": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "bbq-chicken",
+   "name": "BBQ chicken",
+   "aliases": [
+    "barbecue chicken",
+    "bbq chicken pizza"
+   ],
+   "pop": 70,
+   "tags": {
+    "from": "usa",
+    "kind": "toppings",
+    "crust": "regular",
+    "tomato": false,
+    "cheese": true,
+    "meat": true,
+    "pork": false,
+    "seafood": false,
+    "veg": true,
+    "hot": false,
+    "square": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "veggie",
+   "name": "Veggie",
+   "aliases": [
+    "vegetarian",
+    "vegetable pizza",
+    "veggie pizza",
+    "vegetariana"
+   ],
+   "pop": 70,
+   "tags": {
+    "from": "usa",
+    "kind": "toppings",
+    "crust": "regular",
+    "tomato": true,
+    "cheese": true,
+    "meat": false,
+    "pork": false,
+    "seafood": false,
+    "veg": true,
+    "hot": false,
+    "square": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "neapolitan",
+   "name": "Neapolitan",
+   "aliases": [
+    "napoletana style",
+    "neapolitan pizza",
+    "pizza napoletana"
+   ],
+   "pop": 68,
+   "tags": {
+    "from": "italy",
+    "kind": "style",
+    "crust": "thin",
+    "tomato": true,
+    "cheese": true,
+    "meat": false,
+    "pork": false,
+    "seafood": false,
+    "veg": false,
+    "hot": false,
+    "square": false,
+    "namedAfter": true
+   }
+  },
+  {
+   "id": "chicago-deep-dish",
+   "name": "Chicago deep dish",
+   "aliases": [
+    "deep dish",
+    "chicago style",
+    "chicago pizza",
+    "deep-dish"
+   ],
+   "pop": 66,
+   "tags": {
+    "from": "usa",
+    "kind": "style",
+    "crust": "thick",
+    "tomato": true,
+    "cheese": true,
+    "meat": false,
+    "pork": false,
+    "seafood": false,
+    "veg": false,
+    "hot": false,
+    "square": false,
+    "namedAfter": true
+   }
+  },
+  {
+   "id": "new-york-style",
+   "name": "New York-style",
+   "aliases": [
+    "new york style",
+    "ny style",
+    "new york pizza",
+    "new york slice"
+   ],
+   "pop": 64,
+   "tags": {
+    "from": "usa",
+    "kind": "style",
+    "crust": "thin",
+    "tomato": true,
+    "cheese": true,
+    "meat": false,
+    "pork": false,
+    "seafood": false,
+    "veg": false,
+    "hot": false,
+    "square": false,
+    "namedAfter": true
+   }
+  },
+  {
+   "id": "four-cheese",
+   "name": "Four cheese",
+   "aliases": [
+    "quattro formaggi",
+    "4 cheese",
+    "four cheeses"
+   ],
+   "pop": 62,
+   "tags": {
+    "from": "italy",
+    "kind": "toppings",
+    "crust": "thin",
+    "tomato": false,
+    "cheese": true,
+    "meat": false,
+    "pork": false,
+    "seafood": false,
+    "veg": false,
+    "hot": false,
+    "square": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "marinara",
+   "name": "Marinara",
+   "aliases": [
+    "pizza marinara"
+   ],
+   "pop": 58,
+   "tags": {
+    "from": "italy",
+    "kind": "toppings",
+    "crust": "thin",
+    "tomato": true,
+    "cheese": false,
+    "meat": false,
+    "pork": false,
+    "seafood": false,
+    "veg": false,
+    "hot": false,
+    "square": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "diavola",
+   "name": "Diavola",
+   "aliases": [
+    "diavolo",
+    "spicy salami",
+    "pizza diavola"
+   ],
+   "pop": 55,
+   "tags": {
+    "from": "italy",
+    "kind": "toppings",
+    "crust": "thin",
+    "tomato": true,
+    "cheese": true,
+    "meat": true,
+    "pork": true,
+    "seafood": false,
+    "veg": false,
+    "hot": true,
+    "square": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "mushroom",
+   "name": "Mushroom",
+   "aliases": [
+    "funghi",
+    "mushroom pizza",
+    "pizza funghi"
+   ],
+   "pop": 55,
+   "tags": {
+    "from": "italy",
+    "kind": "toppings",
+    "crust": "thin",
+    "tomato": true,
+    "cheese": true,
+    "meat": false,
+    "pork": false,
+    "seafood": false,
+    "veg": true,
+    "hot": false,
+    "square": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "sicilian",
+   "name": "Sicilian",
+   "aliases": [
+    "sfincione",
+    "sicilian pizza",
+    "sicilian style"
+   ],
+   "pop": 52,
+   "tags": {
+    "from": "italy",
+    "kind": "style",
+    "crust": "thick",
+    "tomato": true,
+    "cheese": true,
+    "meat": false,
+    "pork": false,
+    "seafood": false,
+    "veg": false,
+    "hot": false,
+    "square": true,
+    "namedAfter": true
+   }
+  },
+  {
+   "id": "detroit-style",
+   "name": "Detroit-style",
+   "aliases": [
+    "detroit style",
+    "detroit pizza"
+   ],
+   "pop": 50,
+   "tags": {
+    "from": "usa",
+    "kind": "style",
+    "crust": "thick",
+    "tomato": true,
+    "cheese": true,
+    "meat": false,
+    "pork": false,
+    "seafood": false,
+    "veg": false,
+    "hot": false,
+    "square": true,
+    "namedAfter": true
+   }
+  },
+  {
+   "id": "four-seasons",
+   "name": "Four seasons",
+   "aliases": [
+    "quattro stagioni"
+   ],
+   "pop": 50,
+   "tags": {
+    "from": "italy",
+    "kind": "toppings",
+    "crust": "thin",
+    "tomato": true,
+    "cheese": true,
+    "meat": true,
+    "pork": true,
+    "seafood": false,
+    "veg": true,
+    "hot": false,
+    "square": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "capricciosa",
+   "name": "Capricciosa",
+   "aliases": [
+    "pizza capricciosa"
+   ],
+   "pop": 48,
+   "tags": {
+    "from": "italy",
+    "kind": "toppings",
+    "crust": "thin",
+    "tomato": true,
+    "cheese": true,
+    "meat": true,
+    "pork": true,
+    "seafood": false,
+    "veg": true,
+    "hot": false,
+    "square": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "buffalo-chicken",
+   "name": "Buffalo chicken",
+   "aliases": [
+    "buffalo chicken pizza",
+    "buffalo pizza"
+   ],
+   "pop": 46,
+   "tags": {
+    "from": "usa",
+    "kind": "toppings",
+    "crust": "regular",
+    "tomato": false,
+    "cheese": true,
+    "meat": true,
+    "pork": false,
+    "seafood": false,
+    "veg": false,
+    "hot": true,
+    "square": false,
+    "namedAfter": true
+   }
+  },
+  {
+   "id": "sausage",
+   "name": "Sausage",
+   "aliases": [
+    "sausage pizza",
+    "italian sausage"
+   ],
+   "pop": 46,
+   "tags": {
+    "from": "usa",
+    "kind": "toppings",
+    "crust": "regular",
+    "tomato": true,
+    "cheese": true,
+    "meat": true,
+    "pork": true,
+    "seafood": false,
+    "veg": false,
+    "hot": false,
+    "square": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "white-pizza",
+   "name": "White pizza",
+   "aliases": [
+    "pizza bianca",
+    "bianca",
+    "white"
+   ],
+   "pop": 45,
+   "tags": {
+    "from": "italy",
+    "kind": "toppings",
+    "crust": "thin",
+    "tomato": false,
+    "cheese": true,
+    "meat": false,
+    "pork": false,
+    "seafood": false,
+    "veg": false,
+    "hot": false,
+    "square": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "prosciutto",
+   "name": "Prosciutto",
+   "aliases": [
+    "prosciutto pizza",
+    "parma ham pizza",
+    "prosciutto crudo"
+   ],
+   "pop": 44,
+   "tags": {
+    "from": "italy",
+    "kind": "toppings",
+    "crust": "thin",
+    "tomato": true,
+    "cheese": true,
+    "meat": true,
+    "pork": true,
+    "seafood": false,
+    "veg": false,
+    "hot": false,
+    "square": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "ham-and-mushroom",
+   "name": "Ham and mushroom",
+   "aliases": [
+    "prosciutto e funghi",
+    "ham mushroom"
+   ],
+   "pop": 44,
+   "tags": {
+    "from": "italy",
+    "kind": "toppings",
+    "crust": "thin",
+    "tomato": true,
+    "cheese": true,
+    "meat": true,
+    "pork": true,
+    "seafood": false,
+    "veg": true,
+    "hot": false,
+    "square": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "pesto-pizza",
+   "name": "Pesto pizza",
+   "aliases": [
+    "pesto",
+    "pizza al pesto"
+   ],
+   "pop": 40,
+   "tags": {
+    "from": "italy",
+    "kind": "toppings",
+    "crust": "thin",
+    "tomato": false,
+    "cheese": true,
+    "meat": false,
+    "pork": false,
+    "seafood": false,
+    "veg": false,
+    "hot": false,
+    "square": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "mexican",
+   "name": "Mexican",
+   "aliases": [
+    "mexicana",
+    "mexican pizza",
+    "taco pizza"
+   ],
+   "pop": 40,
+   "tags": {
+    "from": "usa",
+    "kind": "toppings",
+    "crust": "regular",
+    "tomato": true,
+    "cheese": true,
+    "meat": true,
+    "pork": false,
+    "seafood": false,
+    "veg": true,
+    "hot": true,
+    "square": false,
+    "namedAfter": true
+   }
+  },
+  {
+   "id": "seafood",
+   "name": "Seafood",
+   "aliases": [
+    "frutti di mare",
+    "seafood pizza"
+   ],
+   "pop": 40,
+   "tags": {
+    "from": "italy",
+    "kind": "toppings",
+    "crust": "thin",
+    "tomato": true,
+    "cheese": false,
+    "meat": false,
+    "pork": false,
+    "seafood": true,
+    "veg": false,
+    "hot": false,
+    "square": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "tuna",
+   "name": "Tuna",
+   "aliases": [
+    "tonno",
+    "tuna pizza",
+    "tuna and onion"
+   ],
+   "pop": 38,
+   "tags": {
+    "from": "italy",
+    "kind": "toppings",
+    "crust": "thin",
+    "tomato": true,
+    "cheese": true,
+    "meat": false,
+    "pork": false,
+    "seafood": true,
+    "veg": true,
+    "hot": false,
+    "square": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "calabrese",
+   "name": "Calabrese",
+   "aliases": [
+    "calabrian",
+    "nduja pizza",
+    "'nduja"
+   ],
+   "pop": 36,
+   "tags": {
+    "from": "italy",
+    "kind": "toppings",
+    "crust": "thin",
+    "tomato": true,
+    "cheese": true,
+    "meat": true,
+    "pork": true,
+    "seafood": false,
+    "veg": false,
+    "hot": true,
+    "square": false,
+    "namedAfter": true
+   }
+  },
+  {
+   "id": "napoletana",
+   "name": "Napoletana",
+   "aliases": [
+    "napoli",
+    "anchovy pizza",
+    "anchovies"
+   ],
+   "pop": 36,
+   "tags": {
+    "from": "italy",
+    "kind": "toppings",
+    "crust": "thin",
+    "tomato": true,
+    "cheese": true,
+    "meat": false,
+    "pork": false,
+    "seafood": true,
+    "veg": false,
+    "hot": false,
+    "square": false,
+    "namedAfter": true
+   }
+  },
+  {
+   "id": "roman",
+   "name": "Roman",
+   "aliases": [
+    "romana",
+    "roman style",
+    "pizza romana",
+    "pizza al taglio"
+   ],
+   "pop": 35,
+   "tags": {
+    "from": "italy",
+    "kind": "style",
+    "crust": "thin",
+    "tomato": true,
+    "cheese": true,
+    "meat": false,
+    "pork": false,
+    "seafood": false,
+    "veg": false,
+    "hot": false,
+    "square": true,
+    "namedAfter": true
+   }
+  },
+  {
+   "id": "pan-pizza",
+   "name": "Pan pizza",
+   "aliases": [
+    "pan",
+    "pan crust"
+   ],
+   "pop": 35,
+   "tags": {
+    "from": "usa",
+    "kind": "style",
+    "crust": "thick",
+    "tomato": true,
+    "cheese": true,
+    "meat": false,
+    "pork": false,
+    "seafood": false,
+    "veg": false,
+    "hot": false,
+    "square": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "stuffed-crust",
+   "name": "Stuffed crust",
+   "aliases": [
+    "stuffed crust pizza",
+    "cheese stuffed crust"
+   ],
+   "pop": 34,
+   "tags": {
+    "from": "usa",
+    "kind": "style",
+    "crust": "regular",
+    "tomato": true,
+    "cheese": true,
+    "meat": false,
+    "pork": false,
+    "seafood": false,
+    "veg": false,
+    "hot": false,
+    "square": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "chicken-tikka",
+   "name": "Chicken tikka",
+   "aliases": [
+    "tikka pizza",
+    "chicken tikka masala pizza"
+   ],
+   "pop": 32,
+   "tags": {
+    "from": "other",
+    "kind": "toppings",
+    "crust": "regular",
+    "tomato": true,
+    "cheese": true,
+    "meat": true,
+    "pork": false,
+    "seafood": false,
+    "veg": true,
+    "hot": true,
+    "square": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "breakfast-pizza",
+   "name": "Breakfast pizza",
+   "aliases": [
+    "breakfast"
+   ],
+   "pop": 30,
+   "tags": {
+    "from": "usa",
+    "kind": "toppings",
+    "crust": "regular",
+    "tomato": false,
+    "cheese": true,
+    "meat": true,
+    "pork": true,
+    "seafood": false,
+    "veg": false,
+    "hot": false,
+    "square": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "salami",
+   "name": "Salami",
+   "aliases": [
+    "salame",
+    "salami pizza"
+   ],
+   "pop": 30,
+   "tags": {
+    "from": "italy",
+    "kind": "toppings",
+    "crust": "thin",
+    "tomato": true,
+    "cheese": true,
+    "meat": true,
+    "pork": true,
+    "seafood": false,
+    "veg": false,
+    "hot": false,
+    "square": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "philly-cheesesteak",
+   "name": "Philly cheesesteak",
+   "aliases": [
+    "cheesesteak pizza",
+    "philly pizza"
+   ],
+   "pop": 28,
+   "tags": {
+    "from": "usa",
+    "kind": "toppings",
+    "crust": "regular",
+    "tomato": false,
+    "cheese": true,
+    "meat": true,
+    "pork": false,
+    "seafood": false,
+    "veg": true,
+    "hot": false,
+    "square": false,
+    "namedAfter": true
+   }
+  },
+  {
+   "id": "grandma-pizza",
+   "name": "Grandma pizza",
+   "aliases": [
+    "grandma",
+    "grandma pie"
+   ],
+   "pop": 28,
+   "tags": {
+    "from": "usa",
+    "kind": "style",
+    "crust": "thin",
+    "tomato": true,
+    "cheese": true,
+    "meat": false,
+    "pork": false,
+    "seafood": false,
+    "veg": false,
+    "hot": false,
+    "square": true,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "kebab-pizza",
+   "name": "Kebab pizza",
+   "aliases": [
+    "kebabpizza",
+    "doner pizza"
+   ],
+   "pop": 26,
+   "tags": {
+    "from": "other",
+    "kind": "toppings",
+    "crust": "regular",
+    "tomato": true,
+    "cheese": true,
+    "meat": true,
+    "pork": false,
+    "seafood": false,
+    "veg": true,
+    "hot": true,
+    "square": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "california-style",
+   "name": "California-style",
+   "aliases": [
+    "california pizza",
+    "california style"
+   ],
+   "pop": 26,
+   "tags": {
+    "from": "usa",
+    "kind": "style",
+    "crust": "thin",
+    "tomato": true,
+    "cheese": true,
+    "meat": false,
+    "pork": false,
+    "seafood": false,
+    "veg": true,
+    "hot": false,
+    "square": false,
+    "namedAfter": true
+   }
+  },
+  {
+   "id": "new-haven",
+   "name": "New Haven",
+   "aliases": [
+    "apizza",
+    "new haven style",
+    "white clam pizza"
+   ],
+   "pop": 24,
+   "tags": {
+    "from": "usa",
+    "kind": "style",
+    "crust": "thin",
+    "tomato": true,
+    "cheese": true,
+    "meat": false,
+    "pork": false,
+    "seafood": false,
+    "veg": false,
+    "hot": false,
+    "square": false,
+    "namedAfter": true
+   }
+  },
+  {
+   "id": "truffle-pizza",
+   "name": "Truffle pizza",
+   "aliases": [
+    "truffle",
+    "tartufo"
+   ],
+   "pop": 24,
+   "tags": {
+    "from": "italy",
+    "kind": "toppings",
+    "crust": "thin",
+    "tomato": false,
+    "cheese": true,
+    "meat": false,
+    "pork": false,
+    "seafood": false,
+    "veg": true,
+    "hot": false,
+    "square": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "chicken-and-sweetcorn",
+   "name": "Chicken and sweetcorn",
+   "aliases": [
+    "chicken sweetcorn"
+   ],
+   "pop": 22,
+   "tags": {
+    "from": "other",
+    "kind": "toppings",
+    "crust": "regular",
+    "tomato": true,
+    "cheese": true,
+    "meat": true,
+    "pork": false,
+    "seafood": false,
+    "veg": true,
+    "hot": false,
+    "square": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "spinach-and-ricotta",
+   "name": "Spinach and ricotta",
+   "aliases": [
+    "spinach ricotta",
+    "spinaci"
+   ],
+   "pop": 22,
+   "tags": {
+    "from": "italy",
+    "kind": "toppings",
+    "crust": "thin",
+    "tomato": true,
+    "cheese": true,
+    "meat": false,
+    "pork": false,
+    "seafood": false,
+    "veg": true,
+    "hot": false,
+    "square": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "bacon-pizza",
+   "name": "Bacon pizza",
+   "aliases": [
+    "bacon"
+   ],
+   "pop": 22,
+   "tags": {
+    "from": "usa",
+    "kind": "toppings",
+    "crust": "regular",
+    "tomato": true,
+    "cheese": true,
+    "meat": true,
+    "pork": true,
+    "seafood": false,
+    "veg": false,
+    "hot": false,
+    "square": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "garlic-pizza",
+   "name": "Garlic pizza",
+   "aliases": [
+    "garlic bread pizza",
+    "pizza bianca all'aglio"
+   ],
+   "pop": 22,
+   "tags": {
+    "from": "italy",
+    "kind": "toppings",
+    "crust": "thin",
+    "tomato": false,
+    "cheese": true,
+    "meat": false,
+    "pork": false,
+    "seafood": false,
+    "veg": false,
+    "hot": false,
+    "square": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "st-louis-style",
+   "name": "St. Louis-style",
+   "aliases": [
+    "st louis style",
+    "st louis pizza"
+   ],
+   "pop": 20,
+   "tags": {
+    "from": "usa",
+    "kind": "style",
+    "crust": "thin",
+    "tomato": true,
+    "cheese": true,
+    "meat": false,
+    "pork": false,
+    "seafood": false,
+    "veg": false,
+    "hot": false,
+    "square": true,
+    "namedAfter": true
+   }
+  },
+  {
+   "id": "ortolana",
+   "name": "Ortolana",
+   "aliases": [
+    "pizza ortolana",
+    "garden pizza"
+   ],
+   "pop": 18,
+   "tags": {
+    "from": "italy",
+    "kind": "toppings",
+    "crust": "thin",
+    "tomato": true,
+    "cheese": true,
+    "meat": false,
+    "pork": false,
+    "seafood": false,
+    "veg": true,
+    "hot": false,
+    "square": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "carbonara-pizza",
+   "name": "Carbonara pizza",
+   "aliases": [
+    "carbonara"
+   ],
+   "pop": 18,
+   "tags": {
+    "from": "italy",
+    "kind": "toppings",
+    "crust": "thin",
+    "tomato": false,
+    "cheese": true,
+    "meat": true,
+    "pork": true,
+    "seafood": false,
+    "veg": false,
+    "hot": false,
+    "square": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "pugliese",
+   "name": "Pugliese",
+   "aliases": [
+    "pizza pugliese"
+   ],
+   "pop": 18,
+   "tags": {
+    "from": "italy",
+    "kind": "toppings",
+    "crust": "thin",
+    "tomato": true,
+    "cheese": true,
+    "meat": false,
+    "pork": false,
+    "seafood": false,
+    "veg": true,
+    "hot": false,
+    "square": false,
+    "namedAfter": true
+   }
+  },
+  {
+   "id": "pinsa",
+   "name": "Pinsa",
+   "aliases": [
+    "pinsa romana"
+   ],
+   "pop": 18,
+   "tags": {
+    "from": "italy",
+    "kind": "style",
+    "crust": "thin",
+    "tomato": true,
+    "cheese": true,
+    "meat": false,
+    "pork": false,
+    "seafood": false,
+    "veg": false,
+    "hot": false,
+    "square": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "boscaiola",
+   "name": "Boscaiola",
+   "aliases": [
+    "pizza boscaiola"
+   ],
+   "pop": 16,
+   "tags": {
+    "from": "italy",
+    "kind": "toppings",
+    "crust": "thin",
+    "tomato": false,
+    "cheese": true,
+    "meat": true,
+    "pork": true,
+    "seafood": false,
+    "veg": true,
+    "hot": false,
+    "square": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "pineapple-and-jalapeno",
+   "name": "Pineapple and jalapeño",
+   "aliases": [
+    "pineapple jalapeno"
+   ],
+   "pop": 16,
+   "tags": {
+    "from": "usa",
+    "kind": "toppings",
+    "crust": "regular",
+    "tomato": true,
+    "cheese": true,
+    "meat": false,
+    "pork": false,
+    "seafood": false,
+    "veg": false,
+    "hot": true,
+    "square": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "quattro-carni",
+   "name": "Quattro carni",
+   "aliases": [
+    "four meats",
+    "four meat"
+   ],
+   "pop": 14,
+   "tags": {
+    "from": "italy",
+    "kind": "toppings",
+    "crust": "thin",
+    "tomato": true,
+    "cheese": true,
+    "meat": true,
+    "pork": true,
+    "seafood": false,
+    "veg": false,
+    "hot": false,
+    "square": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "fugazza",
+   "name": "Fugazza",
+   "aliases": [
+    "fugazzeta"
+   ],
+   "pop": 12,
+   "tags": {
+    "from": "other",
+    "kind": "style",
+    "crust": "thick",
+    "tomato": false,
+    "cheese": false,
+    "meat": false,
+    "pork": false,
+    "seafood": false,
+    "veg": true,
+    "hot": false,
+    "square": false,
+    "namedAfter": false
+   }
+  }
+ ]
+}

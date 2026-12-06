@@ -1,0 +1,1488 @@
+{
+ "id": "cat",
+ "title": "Cats",
+ "rules": "A cat: a wild species of the cat family, a domestic breed, or an everyday kind of pet cat (tabby, ginger). Cartoon cats and hybrids bred in zoos (ligers) don't count. wild = a wild species, not a pet breed or house cat. from = where it comes from: africa, asia (Turkey, Iran and Siberia count), europe, americas; worldwide for everyday house cats; for breeds, where the breed began (an Abyssinian counts as Africa). size = small (house-cat size or smaller), medium (dog size: lynx, caracal, serval, ocelot), large (heavier than a person); a black panther counts as a leopard. spots = known for spots or rosettes. stripes = known for stripes. longHair = known for a long or very thick, fluffy coat. roars = can roar (lions, tigers, leopards, jaguars). colourpoint = pale body with darker face, ears, paws and tail (Siamese, Ragdoll, Birman). tuftedEars = known for tufts of fur on its ear tips. water = known for liking water and swimming (tigers, jaguars, fishing cats, Turkish Vans).",
+ "source": "Hand-made list: scripts/pools/lists/cat.txt (npm run pool:list cat)",
+ "built": "2026-12-06",
+ "answers": [
+  {
+   "id": "lion",
+   "name": "Lion",
+   "aliases": [
+    "lions",
+    "lioness"
+   ],
+   "pop": 99,
+   "tags": {
+    "wild": true,
+    "from": "africa",
+    "size": "large",
+    "spots": false,
+    "stripes": false,
+    "longHair": false,
+    "roars": true,
+    "colourpoint": false,
+    "tuftedEars": false,
+    "water": false
+   }
+  },
+  {
+   "id": "tiger",
+   "name": "Tiger",
+   "aliases": [
+    "tigers",
+    "bengal tiger",
+    "siberian tiger"
+   ],
+   "pop": 97,
+   "tags": {
+    "wild": true,
+    "from": "asia",
+    "size": "large",
+    "spots": false,
+    "stripes": true,
+    "longHair": false,
+    "roars": true,
+    "colourpoint": false,
+    "tuftedEars": false,
+    "water": true
+   }
+  },
+  {
+   "id": "cheetah",
+   "name": "Cheetah",
+   "aliases": [
+    "cheetahs"
+   ],
+   "pop": 90,
+   "tags": {
+    "wild": true,
+    "from": "africa",
+    "size": "medium",
+    "spots": true,
+    "stripes": false,
+    "longHair": false,
+    "roars": false,
+    "colourpoint": false,
+    "tuftedEars": false,
+    "water": false
+   }
+  },
+  {
+   "id": "leopard",
+   "name": "Leopard",
+   "aliases": [
+    "leopards"
+   ],
+   "pop": 90,
+   "tags": {
+    "wild": true,
+    "from": "africa",
+    "size": "large",
+    "spots": true,
+    "stripes": false,
+    "longHair": false,
+    "roars": true,
+    "colourpoint": false,
+    "tuftedEars": false,
+    "water": false
+   }
+  },
+  {
+   "id": "jaguar",
+   "name": "Jaguar",
+   "aliases": [
+    "jaguars"
+   ],
+   "pop": 84,
+   "tags": {
+    "wild": true,
+    "from": "americas",
+    "size": "large",
+    "spots": true,
+    "stripes": false,
+    "longHair": false,
+    "roars": true,
+    "colourpoint": false,
+    "tuftedEars": false,
+    "water": true
+   }
+  },
+  {
+   "id": "panther",
+   "name": "Panther",
+   "aliases": [
+    "black panther",
+    "black leopard",
+    "black jaguar"
+   ],
+   "pop": 78,
+   "tags": {
+    "wild": true,
+    "from": "africa",
+    "size": "large",
+    "spots": false,
+    "stripes": false,
+    "longHair": false,
+    "roars": true,
+    "colourpoint": false,
+    "tuftedEars": false,
+    "water": false
+   }
+  },
+  {
+   "id": "cougar",
+   "name": "Cougar",
+   "aliases": [
+    "puma",
+    "mountain lion",
+    "catamount"
+   ],
+   "pop": 76,
+   "tags": {
+    "wild": true,
+    "from": "americas",
+    "size": "large",
+    "spots": false,
+    "stripes": false,
+    "longHair": false,
+    "roars": false,
+    "colourpoint": false,
+    "tuftedEars": false,
+    "water": false
+   }
+  },
+  {
+   "id": "siamese",
+   "name": "Siamese",
+   "aliases": [
+    "siamese cat"
+   ],
+   "pop": 76,
+   "tags": {
+    "wild": false,
+    "from": "asia",
+    "size": "small",
+    "spots": false,
+    "stripes": false,
+    "longHair": false,
+    "roars": false,
+    "colourpoint": true,
+    "tuftedEars": false,
+    "water": false
+   }
+  },
+  {
+   "id": "persian",
+   "name": "Persian",
+   "aliases": [
+    "persian cat"
+   ],
+   "pop": 76,
+   "tags": {
+    "wild": false,
+    "from": "asia",
+    "size": "small",
+    "spots": false,
+    "stripes": false,
+    "longHair": true,
+    "roars": false,
+    "colourpoint": false,
+    "tuftedEars": false,
+    "water": false
+   }
+  },
+  {
+   "id": "lynx",
+   "name": "Lynx",
+   "aliases": [
+    "eurasian lynx",
+    "lynxes"
+   ],
+   "pop": 75,
+   "tags": {
+    "wild": true,
+    "from": "europe",
+    "size": "medium",
+    "spots": true,
+    "stripes": false,
+    "longHair": false,
+    "roars": false,
+    "colourpoint": false,
+    "tuftedEars": true,
+    "water": false
+   }
+  },
+  {
+   "id": "snow-leopard",
+   "name": "Snow leopard",
+   "aliases": [
+    "ounce",
+    "snow leopards"
+   ],
+   "pop": 72,
+   "tags": {
+    "wild": true,
+    "from": "asia",
+    "size": "large",
+    "spots": true,
+    "stripes": false,
+    "longHair": true,
+    "roars": false,
+    "colourpoint": false,
+    "tuftedEars": false,
+    "water": false
+   }
+  },
+  {
+   "id": "maine-coon",
+   "name": "Maine Coon",
+   "aliases": [
+    "maine coon cat"
+   ],
+   "pop": 70,
+   "tags": {
+    "wild": false,
+    "from": "americas",
+    "size": "small",
+    "spots": false,
+    "stripes": false,
+    "longHair": true,
+    "roars": false,
+    "colourpoint": false,
+    "tuftedEars": true,
+    "water": false
+   }
+  },
+  {
+   "id": "house-cat",
+   "name": "House cat",
+   "aliases": [
+    "domestic cat",
+    "domestic shorthair",
+    "moggy",
+    "alley cat",
+    "pet cat",
+    "kitten"
+   ],
+   "pop": 70,
+   "tags": {
+    "wild": false,
+    "from": "worldwide",
+    "size": "small",
+    "spots": false,
+    "stripes": false,
+    "longHair": false,
+    "roars": false,
+    "colourpoint": false,
+    "tuftedEars": false,
+    "water": false
+   }
+  },
+  {
+   "id": "tabby",
+   "name": "Tabby",
+   "aliases": [
+    "tabby cat"
+   ],
+   "pop": 66,
+   "tags": {
+    "wild": false,
+    "from": "worldwide",
+    "size": "small",
+    "spots": false,
+    "stripes": true,
+    "longHair": false,
+    "roars": false,
+    "colourpoint": false,
+    "tuftedEars": false,
+    "water": false
+   }
+  },
+  {
+   "id": "sphynx",
+   "name": "Sphynx",
+   "aliases": [
+    "hairless cat",
+    "sphinx cat",
+    "sphynx cat"
+   ],
+   "pop": 64,
+   "tags": {
+    "wild": false,
+    "from": "americas",
+    "size": "small",
+    "spots": false,
+    "stripes": false,
+    "longHair": false,
+    "roars": false,
+    "colourpoint": false,
+    "tuftedEars": false,
+    "water": false
+   }
+  },
+  {
+   "id": "bobcat",
+   "name": "Bobcat",
+   "aliases": [
+    "bob cat"
+   ],
+   "pop": 62,
+   "tags": {
+    "wild": true,
+    "from": "americas",
+    "size": "medium",
+    "spots": true,
+    "stripes": false,
+    "longHair": false,
+    "roars": false,
+    "colourpoint": false,
+    "tuftedEars": true,
+    "water": false
+   }
+  },
+  {
+   "id": "ragdoll",
+   "name": "Ragdoll",
+   "aliases": [
+    "ragdoll cat"
+   ],
+   "pop": 62,
+   "tags": {
+    "wild": false,
+    "from": "americas",
+    "size": "small",
+    "spots": false,
+    "stripes": false,
+    "longHair": true,
+    "roars": false,
+    "colourpoint": true,
+    "tuftedEars": false,
+    "water": false
+   }
+  },
+  {
+   "id": "bengal",
+   "name": "Bengal",
+   "aliases": [
+    "bengal cat"
+   ],
+   "pop": 60,
+   "tags": {
+    "wild": false,
+    "from": "americas",
+    "size": "small",
+    "spots": true,
+    "stripes": false,
+    "longHair": false,
+    "roars": false,
+    "colourpoint": false,
+    "tuftedEars": false,
+    "water": true
+   }
+  },
+  {
+   "id": "ocelot",
+   "name": "Ocelot",
+   "pop": 58,
+   "tags": {
+    "wild": true,
+    "from": "americas",
+    "size": "medium",
+    "spots": true,
+    "stripes": false,
+    "longHair": false,
+    "roars": false,
+    "colourpoint": false,
+    "tuftedEars": false,
+    "water": false
+   }
+  },
+  {
+   "id": "british-shorthair",
+   "name": "British Shorthair",
+   "aliases": [
+    "british blue"
+   ],
+   "pop": 58,
+   "tags": {
+    "wild": false,
+    "from": "europe",
+    "size": "small",
+    "spots": false,
+    "stripes": false,
+    "longHair": false,
+    "roars": false,
+    "colourpoint": false,
+    "tuftedEars": false,
+    "water": false
+   }
+  },
+  {
+   "id": "ginger-cat",
+   "name": "Ginger cat",
+   "aliases": [
+    "ginger",
+    "orange cat",
+    "marmalade cat"
+   ],
+   "pop": 54,
+   "tags": {
+    "wild": false,
+    "from": "worldwide",
+    "size": "small",
+    "spots": false,
+    "stripes": true,
+    "longHair": false,
+    "roars": false,
+    "colourpoint": false,
+    "tuftedEars": false,
+    "water": false
+   }
+  },
+  {
+   "id": "black-cat",
+   "name": "Black cat",
+   "pop": 52,
+   "tags": {
+    "wild": false,
+    "from": "worldwide",
+    "size": "small",
+    "spots": false,
+    "stripes": false,
+    "longHair": false,
+    "roars": false,
+    "colourpoint": false,
+    "tuftedEars": false,
+    "water": false
+   }
+  },
+  {
+   "id": "scottish-fold",
+   "name": "Scottish Fold",
+   "pop": 50,
+   "tags": {
+    "wild": false,
+    "from": "europe",
+    "size": "small",
+    "spots": false,
+    "stripes": false,
+    "longHair": false,
+    "roars": false,
+    "colourpoint": false,
+    "tuftedEars": false,
+    "water": false
+   }
+  },
+  {
+   "id": "caracal",
+   "name": "Caracal",
+   "aliases": [
+    "desert lynx"
+   ],
+   "pop": 50,
+   "tags": {
+    "wild": true,
+    "from": "africa",
+    "size": "medium",
+    "spots": false,
+    "stripes": false,
+    "longHair": false,
+    "roars": false,
+    "colourpoint": false,
+    "tuftedEars": true,
+    "water": false
+   }
+  },
+  {
+   "id": "calico",
+   "name": "Calico",
+   "aliases": [
+    "calico cat"
+   ],
+   "pop": 48,
+   "tags": {
+    "wild": false,
+    "from": "worldwide",
+    "size": "small",
+    "spots": false,
+    "stripes": false,
+    "longHair": false,
+    "roars": false,
+    "colourpoint": false,
+    "tuftedEars": false,
+    "water": false
+   }
+  },
+  {
+   "id": "serval",
+   "name": "Serval",
+   "pop": 48,
+   "tags": {
+    "wild": true,
+    "from": "africa",
+    "size": "medium",
+    "spots": true,
+    "stripes": false,
+    "longHair": false,
+    "roars": false,
+    "colourpoint": false,
+    "tuftedEars": false,
+    "water": false
+   }
+  },
+  {
+   "id": "clouded-leopard",
+   "name": "Clouded leopard",
+   "pop": 44,
+   "tags": {
+    "wild": true,
+    "from": "asia",
+    "size": "medium",
+    "spots": true,
+    "stripes": false,
+    "longHair": false,
+    "roars": false,
+    "colourpoint": false,
+    "tuftedEars": false,
+    "water": false
+   }
+  },
+  {
+   "id": "russian-blue",
+   "name": "Russian Blue",
+   "pop": 44,
+   "tags": {
+    "wild": false,
+    "from": "europe",
+    "size": "small",
+    "spots": false,
+    "stripes": false,
+    "longHair": false,
+    "roars": false,
+    "colourpoint": false,
+    "tuftedEars": false,
+    "water": false
+   }
+  },
+  {
+   "id": "abyssinian",
+   "name": "Abyssinian",
+   "aliases": [
+    "aby"
+   ],
+   "pop": 42,
+   "tags": {
+    "wild": false,
+    "from": "africa",
+    "size": "small",
+    "spots": false,
+    "stripes": false,
+    "longHair": false,
+    "roars": false,
+    "colourpoint": false,
+    "tuftedEars": false,
+    "water": false
+   }
+  },
+  {
+   "id": "tortoiseshell",
+   "name": "Tortoiseshell",
+   "aliases": [
+    "tortie"
+   ],
+   "pop": 40,
+   "tags": {
+    "wild": false,
+    "from": "worldwide",
+    "size": "small",
+    "spots": false,
+    "stripes": false,
+    "longHair": false,
+    "roars": false,
+    "colourpoint": false,
+    "tuftedEars": false,
+    "water": false
+   }
+  },
+  {
+   "id": "norwegian-forest-cat",
+   "name": "Norwegian Forest Cat",
+   "aliases": [
+    "wegie",
+    "norwegian forest"
+   ],
+   "pop": 40,
+   "tags": {
+    "wild": false,
+    "from": "europe",
+    "size": "small",
+    "spots": false,
+    "stripes": false,
+    "longHair": true,
+    "roars": false,
+    "colourpoint": false,
+    "tuftedEars": true,
+    "water": false
+   }
+  },
+  {
+   "id": "savannah",
+   "name": "Savannah",
+   "aliases": [
+    "savannah cat"
+   ],
+   "pop": 38,
+   "tags": {
+    "wild": false,
+    "from": "americas",
+    "size": "small",
+    "spots": true,
+    "stripes": false,
+    "longHair": false,
+    "roars": false,
+    "colourpoint": false,
+    "tuftedEars": false,
+    "water": true
+   }
+  },
+  {
+   "id": "burmese",
+   "name": "Burmese",
+   "pop": 38,
+   "tags": {
+    "wild": false,
+    "from": "asia",
+    "size": "small",
+    "spots": false,
+    "stripes": false,
+    "longHair": false,
+    "roars": false,
+    "colourpoint": false,
+    "tuftedEars": false,
+    "water": false
+   }
+  },
+  {
+   "id": "himalayan",
+   "name": "Himalayan",
+   "aliases": [
+    "himmy"
+   ],
+   "pop": 34,
+   "tags": {
+    "wild": false,
+    "from": "americas",
+    "size": "small",
+    "spots": false,
+    "stripes": false,
+    "longHair": true,
+    "roars": false,
+    "colourpoint": true,
+    "tuftedEars": false,
+    "water": false
+   }
+  },
+  {
+   "id": "siberian",
+   "name": "Siberian",
+   "aliases": [
+    "siberian cat"
+   ],
+   "pop": 34,
+   "tags": {
+    "wild": false,
+    "from": "asia",
+    "size": "small",
+    "spots": false,
+    "stripes": false,
+    "longHair": true,
+    "roars": false,
+    "colourpoint": false,
+    "tuftedEars": true,
+    "water": false
+   }
+  },
+  {
+   "id": "manx",
+   "name": "Manx",
+   "aliases": [
+    "manx cat"
+   ],
+   "pop": 32,
+   "tags": {
+    "wild": false,
+    "from": "europe",
+    "size": "small",
+    "spots": false,
+    "stripes": false,
+    "longHair": false,
+    "roars": false,
+    "colourpoint": false,
+    "tuftedEars": false,
+    "water": false
+   }
+  },
+  {
+   "id": "birman",
+   "name": "Birman",
+   "aliases": [
+    "sacred cat of burma"
+   ],
+   "pop": 30,
+   "tags": {
+    "wild": false,
+    "from": "asia",
+    "size": "small",
+    "spots": false,
+    "stripes": false,
+    "longHair": true,
+    "roars": false,
+    "colourpoint": true,
+    "tuftedEars": false,
+    "water": false
+   }
+  },
+  {
+   "id": "devon-rex",
+   "name": "Devon Rex",
+   "pop": 30,
+   "tags": {
+    "wild": false,
+    "from": "europe",
+    "size": "small",
+    "spots": false,
+    "stripes": false,
+    "longHair": false,
+    "roars": false,
+    "colourpoint": false,
+    "tuftedEars": false,
+    "water": false
+   }
+  },
+  {
+   "id": "egyptian-mau",
+   "name": "Egyptian Mau",
+   "aliases": [
+    "mau"
+   ],
+   "pop": 30,
+   "tags": {
+    "wild": false,
+    "from": "africa",
+    "size": "small",
+    "spots": true,
+    "stripes": false,
+    "longHair": false,
+    "roars": false,
+    "colourpoint": false,
+    "tuftedEars": false,
+    "water": false
+   }
+  },
+  {
+   "id": "munchkin",
+   "name": "Munchkin",
+   "aliases": [
+    "munchkin cat"
+   ],
+   "pop": 30,
+   "tags": {
+    "wild": false,
+    "from": "americas",
+    "size": "small",
+    "spots": false,
+    "stripes": false,
+    "longHair": false,
+    "roars": false,
+    "colourpoint": false,
+    "tuftedEars": false,
+    "water": false
+   }
+  },
+  {
+   "id": "american-shorthair",
+   "name": "American Shorthair",
+   "pop": 30,
+   "tags": {
+    "wild": false,
+    "from": "americas",
+    "size": "small",
+    "spots": false,
+    "stripes": false,
+    "longHair": false,
+    "roars": false,
+    "colourpoint": false,
+    "tuftedEars": false,
+    "water": false
+   }
+  },
+  {
+   "id": "sand-cat",
+   "name": "Sand cat",
+   "aliases": [
+    "sand dune cat"
+   ],
+   "pop": 30,
+   "tags": {
+    "wild": true,
+    "from": "africa",
+    "size": "small",
+    "spots": false,
+    "stripes": false,
+    "longHair": false,
+    "roars": false,
+    "colourpoint": false,
+    "tuftedEars": false,
+    "water": false
+   }
+  },
+  {
+   "id": "pallas-s-cat",
+   "name": "Pallas's cat",
+   "aliases": [
+    "manul",
+    "pallas cat"
+   ],
+   "pop": 30,
+   "tags": {
+    "wild": true,
+    "from": "asia",
+    "size": "small",
+    "spots": false,
+    "stripes": false,
+    "longHair": true,
+    "roars": false,
+    "colourpoint": false,
+    "tuftedEars": false,
+    "water": false
+   }
+  },
+  {
+   "id": "wildcat",
+   "name": "Wildcat",
+   "aliases": [
+    "wild cat",
+    "european wildcat",
+    "scottish wildcat",
+    "african wildcat"
+   ],
+   "pop": 30,
+   "tags": {
+    "wild": true,
+    "from": "europe",
+    "size": "small",
+    "spots": false,
+    "stripes": true,
+    "longHair": false,
+    "roars": false,
+    "colourpoint": false,
+    "tuftedEars": false,
+    "water": false
+   }
+  },
+  {
+   "id": "exotic-shorthair",
+   "name": "Exotic Shorthair",
+   "aliases": [
+    "exotic"
+   ],
+   "pop": 28,
+   "tags": {
+    "wild": false,
+    "from": "americas",
+    "size": "small",
+    "spots": false,
+    "stripes": false,
+    "longHair": false,
+    "roars": false,
+    "colourpoint": false,
+    "tuftedEars": false,
+    "water": false
+   }
+  },
+  {
+   "id": "turkish-angora",
+   "name": "Turkish Angora",
+   "aliases": [
+    "angora"
+   ],
+   "pop": 28,
+   "tags": {
+    "wild": false,
+    "from": "asia",
+    "size": "small",
+    "spots": false,
+    "stripes": false,
+    "longHair": true,
+    "roars": false,
+    "colourpoint": false,
+    "tuftedEars": false,
+    "water": false
+   }
+  },
+  {
+   "id": "cornish-rex",
+   "name": "Cornish Rex",
+   "pop": 26,
+   "tags": {
+    "wild": false,
+    "from": "europe",
+    "size": "small",
+    "spots": false,
+    "stripes": false,
+    "longHair": false,
+    "roars": false,
+    "colourpoint": false,
+    "tuftedEars": false,
+    "water": false
+   }
+  },
+  {
+   "id": "bombay",
+   "name": "Bombay",
+   "pop": 26,
+   "tags": {
+    "wild": false,
+    "from": "americas",
+    "size": "small",
+    "spots": false,
+    "stripes": false,
+    "longHair": false,
+    "roars": false,
+    "colourpoint": false,
+    "tuftedEars": false,
+    "water": false
+   }
+  },
+  {
+   "id": "fishing-cat",
+   "name": "Fishing cat",
+   "pop": 26,
+   "tags": {
+    "wild": true,
+    "from": "asia",
+    "size": "small",
+    "spots": true,
+    "stripes": false,
+    "longHair": false,
+    "roars": false,
+    "colourpoint": false,
+    "tuftedEars": false,
+    "water": true
+   }
+  },
+  {
+   "id": "iberian-lynx",
+   "name": "Iberian lynx",
+   "aliases": [
+    "spanish lynx"
+   ],
+   "pop": 26,
+   "tags": {
+    "wild": true,
+    "from": "europe",
+    "size": "medium",
+    "spots": true,
+    "stripes": false,
+    "longHair": false,
+    "roars": false,
+    "colourpoint": false,
+    "tuftedEars": true,
+    "water": false
+   }
+  },
+  {
+   "id": "canada-lynx",
+   "name": "Canada lynx",
+   "aliases": [
+    "canadian lynx"
+   ],
+   "pop": 26,
+   "tags": {
+    "wild": true,
+    "from": "americas",
+    "size": "medium",
+    "spots": false,
+    "stripes": false,
+    "longHair": true,
+    "roars": false,
+    "colourpoint": false,
+    "tuftedEars": true,
+    "water": false
+   }
+  },
+  {
+   "id": "turkish-van",
+   "name": "Turkish Van",
+   "aliases": [
+    "van cat"
+   ],
+   "pop": 24,
+   "tags": {
+    "wild": false,
+    "from": "asia",
+    "size": "small",
+    "spots": false,
+    "stripes": false,
+    "longHair": true,
+    "roars": false,
+    "colourpoint": false,
+    "tuftedEars": false,
+    "water": true
+   }
+  },
+  {
+   "id": "margay",
+   "name": "Margay",
+   "pop": 22,
+   "tags": {
+    "wild": true,
+    "from": "americas",
+    "size": "small",
+    "spots": true,
+    "stripes": false,
+    "longHair": false,
+    "roars": false,
+    "colourpoint": false,
+    "tuftedEars": false,
+    "water": false
+   }
+  },
+  {
+   "id": "jaguarundi",
+   "name": "Jaguarundi",
+   "pop": 20,
+   "tags": {
+    "wild": true,
+    "from": "americas",
+    "size": "small",
+    "spots": false,
+    "stripes": false,
+    "longHair": false,
+    "roars": false,
+    "colourpoint": false,
+    "tuftedEars": false,
+    "water": false
+   }
+  },
+  {
+   "id": "toyger",
+   "name": "Toyger",
+   "pop": 18,
+   "tags": {
+    "wild": false,
+    "from": "americas",
+    "size": "small",
+    "spots": false,
+    "stripes": true,
+    "longHair": false,
+    "roars": false,
+    "colourpoint": false,
+    "tuftedEars": false,
+    "water": false
+   }
+  },
+  {
+   "id": "ocicat",
+   "name": "Ocicat",
+   "pop": 18,
+   "tags": {
+    "wild": false,
+    "from": "americas",
+    "size": "small",
+    "spots": true,
+    "stripes": false,
+    "longHair": false,
+    "roars": false,
+    "colourpoint": false,
+    "tuftedEars": false,
+    "water": false
+   }
+  },
+  {
+   "id": "tonkinese",
+   "name": "Tonkinese",
+   "aliases": [
+    "tonk"
+   ],
+   "pop": 18,
+   "tags": {
+    "wild": false,
+    "from": "americas",
+    "size": "small",
+    "spots": false,
+    "stripes": false,
+    "longHair": false,
+    "roars": false,
+    "colourpoint": true,
+    "tuftedEars": false,
+    "water": false
+   }
+  },
+  {
+   "id": "japanese-bobtail",
+   "name": "Japanese Bobtail",
+   "aliases": [
+    "bobtail"
+   ],
+   "pop": 18,
+   "tags": {
+    "wild": false,
+    "from": "asia",
+    "size": "small",
+    "spots": false,
+    "stripes": false,
+    "longHair": false,
+    "roars": false,
+    "colourpoint": false,
+    "tuftedEars": false,
+    "water": false
+   }
+  },
+  {
+   "id": "black-footed-cat",
+   "name": "Black-footed cat",
+   "pop": 18,
+   "tags": {
+    "wild": true,
+    "from": "africa",
+    "size": "small",
+    "spots": true,
+    "stripes": false,
+    "longHair": false,
+    "roars": false,
+    "colourpoint": false,
+    "tuftedEars": false,
+    "water": false
+   }
+  },
+  {
+   "id": "balinese",
+   "name": "Balinese",
+   "pop": 16,
+   "tags": {
+    "wild": false,
+    "from": "americas",
+    "size": "small",
+    "spots": false,
+    "stripes": false,
+    "longHair": true,
+    "roars": false,
+    "colourpoint": true,
+    "tuftedEars": false,
+    "water": false
+   }
+  },
+  {
+   "id": "chartreux",
+   "name": "Chartreux",
+   "pop": 16,
+   "tags": {
+    "wild": false,
+    "from": "europe",
+    "size": "small",
+    "spots": false,
+    "stripes": false,
+    "longHair": false,
+    "roars": false,
+    "colourpoint": false,
+    "tuftedEars": false,
+    "water": false
+   }
+  },
+  {
+   "id": "leopard-cat",
+   "name": "Leopard cat",
+   "pop": 16,
+   "tags": {
+    "wild": true,
+    "from": "asia",
+    "size": "small",
+    "spots": true,
+    "stripes": false,
+    "longHair": false,
+    "roars": false,
+    "colourpoint": false,
+    "tuftedEars": false,
+    "water": false
+   }
+  },
+  {
+   "id": "somali",
+   "name": "Somali",
+   "pop": 14,
+   "tags": {
+    "wild": false,
+    "from": "americas",
+    "size": "small",
+    "spots": false,
+    "stripes": false,
+    "longHair": true,
+    "roars": false,
+    "colourpoint": false,
+    "tuftedEars": true,
+    "water": false
+   }
+  },
+  {
+   "id": "oriental-shorthair",
+   "name": "Oriental Shorthair",
+   "aliases": [
+    "oriental"
+   ],
+   "pop": 14,
+   "tags": {
+    "wild": false,
+    "from": "europe",
+    "size": "small",
+    "spots": false,
+    "stripes": false,
+    "longHair": false,
+    "roars": false,
+    "colourpoint": false,
+    "tuftedEars": false,
+    "water": false
+   }
+  },
+  {
+   "id": "rusty-spotted-cat",
+   "name": "Rusty-spotted cat",
+   "pop": 14,
+   "tags": {
+    "wild": true,
+    "from": "asia",
+    "size": "small",
+    "spots": true,
+    "stripes": false,
+    "longHair": false,
+    "roars": false,
+    "colourpoint": false,
+    "tuftedEars": false,
+    "water": false
+   }
+  },
+  {
+   "id": "jungle-cat",
+   "name": "Jungle cat",
+   "aliases": [
+    "swamp cat"
+   ],
+   "pop": 14,
+   "tags": {
+    "wild": true,
+    "from": "asia",
+    "size": "small",
+    "spots": false,
+    "stripes": false,
+    "longHair": false,
+    "roars": false,
+    "colourpoint": false,
+    "tuftedEars": false,
+    "water": true
+   }
+  },
+  {
+   "id": "korat",
+   "name": "Korat",
+   "pop": 12,
+   "tags": {
+    "wild": false,
+    "from": "asia",
+    "size": "small",
+    "spots": false,
+    "stripes": false,
+    "longHair": false,
+    "roars": false,
+    "colourpoint": false,
+    "tuftedEars": false,
+    "water": false
+   }
+  },
+  {
+   "id": "singapura",
+   "name": "Singapura",
+   "pop": 12,
+   "tags": {
+    "wild": false,
+    "from": "asia",
+    "size": "small",
+    "spots": false,
+    "stripes": false,
+    "longHair": false,
+    "roars": false,
+    "colourpoint": false,
+    "tuftedEars": false,
+    "water": false
+   }
+  },
+  {
+   "id": "american-curl",
+   "name": "American Curl",
+   "pop": 12,
+   "tags": {
+    "wild": false,
+    "from": "americas",
+    "size": "small",
+    "spots": false,
+    "stripes": false,
+    "longHair": false,
+    "roars": false,
+    "colourpoint": false,
+    "tuftedEars": false,
+    "water": false
+   }
+  },
+  {
+   "id": "geoffroy-s-cat",
+   "name": "Geoffroy's cat",
+   "aliases": [
+    "geoffroy cat"
+   ],
+   "pop": 12,
+   "tags": {
+    "wild": true,
+    "from": "americas",
+    "size": "small",
+    "spots": true,
+    "stripes": false,
+    "longHair": false,
+    "roars": false,
+    "colourpoint": false,
+    "tuftedEars": false,
+    "water": false
+   }
+  },
+  {
+   "id": "havana-brown",
+   "name": "Havana Brown",
+   "aliases": [
+    "havana"
+   ],
+   "pop": 10,
+   "tags": {
+    "wild": false,
+    "from": "europe",
+    "size": "small",
+    "spots": false,
+    "stripes": false,
+    "longHair": false,
+    "roars": false,
+    "colourpoint": false,
+    "tuftedEars": false,
+    "water": false
+   }
+  },
+  {
+   "id": "selkirk-rex",
+   "name": "Selkirk Rex",
+   "pop": 10,
+   "tags": {
+    "wild": false,
+    "from": "americas",
+    "size": "small",
+    "spots": false,
+    "stripes": false,
+    "longHair": false,
+    "roars": false,
+    "colourpoint": false,
+    "tuftedEars": false,
+    "water": false
+   }
+  },
+  {
+   "id": "african-golden-cat",
+   "name": "African golden cat",
+   "pop": 10,
+   "tags": {
+    "wild": true,
+    "from": "africa",
+    "size": "small",
+    "spots": false,
+    "stripes": false,
+    "longHair": false,
+    "roars": false,
+    "colourpoint": false,
+    "tuftedEars": false,
+    "water": false
+   }
+  },
+  {
+   "id": "asian-golden-cat",
+   "name": "Asian golden cat",
+   "aliases": [
+    "temminck's cat"
+   ],
+   "pop": 10,
+   "tags": {
+    "wild": true,
+    "from": "asia",
+    "size": "medium",
+    "spots": false,
+    "stripes": false,
+    "longHair": false,
+    "roars": false,
+    "colourpoint": false,
+    "tuftedEars": false,
+    "water": false
+   }
+  },
+  {
+   "id": "marbled-cat",
+   "name": "Marbled cat",
+   "pop": 10,
+   "tags": {
+    "wild": true,
+    "from": "asia",
+    "size": "small",
+    "spots": true,
+    "stripes": false,
+    "longHair": false,
+    "roars": false,
+    "colourpoint": false,
+    "tuftedEars": false,
+    "water": false
+   }
+  },
+  {
+   "id": "kodkod",
+   "name": "Kodkod",
+   "aliases": [
+    "guiña"
+   ],
+   "pop": 8,
+   "tags": {
+    "wild": true,
+    "from": "americas",
+    "size": "small",
+    "spots": true,
+    "stripes": false,
+    "longHair": false,
+    "roars": false,
+    "colourpoint": false,
+    "tuftedEars": false,
+    "water": false
+   }
+  },
+  {
+   "id": "oncilla",
+   "name": "Oncilla",
+   "aliases": [
+    "little spotted cat"
+   ],
+   "pop": 8,
+   "tags": {
+    "wild": true,
+    "from": "americas",
+    "size": "small",
+    "spots": true,
+    "stripes": false,
+    "longHair": false,
+    "roars": false,
+    "colourpoint": false,
+    "tuftedEars": false,
+    "water": false
+   }
+  }
+ ]
+}

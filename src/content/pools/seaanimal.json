@@ -1,0 +1,1524 @@
+{
+ "id": "seaanimal",
+ "title": "Sea animals",
+ "rules": "An animal that lives in the sea for all or most of its life, by its everyday name (penguins, seals and sea turtles count). River and lake animals and seabirds that live on land (gulls, pelicans) don't count. class = mammal, fish (sharks and rays count), bird, reptile, mollusc (octopus, squid, snails, clams), crustacean (crabs, lobsters, shrimp), other (jellyfish, starfish, corals, urchins, sponges). shell = has a hard shell. arms = has tentacles or arms (octopus, squid, jellyfish, starfish, anemones). air = breathes air at the surface. big = a typical adult is heavier than an adult person. stings = can sting or poison you with a bite, spine or touch. eaten = commonly eaten by people. polar = lives mainly in Arctic or Antarctic waters. stuck = spends its adult life fixed in one place (corals, mussels, barnacles, anemones). predator = hunts other animals for food (fish and shrimp count as prey).",
+ "source": "Hand-made list: scripts/pools/lists/seaanimal.txt (npm run pool:list seaanimal)",
+ "built": "2026-12-06",
+ "answers": [
+  {
+   "id": "shark",
+   "name": "Shark",
+   "aliases": [
+    "sharks"
+   ],
+   "pop": 98,
+   "tags": {
+    "class": "fish",
+    "shell": false,
+    "arms": false,
+    "air": false,
+    "big": true,
+    "stings": false,
+    "eaten": false,
+    "polar": false,
+    "stuck": false,
+    "predator": true
+   }
+  },
+  {
+   "id": "dolphin",
+   "name": "Dolphin",
+   "aliases": [
+    "dolphins"
+   ],
+   "pop": 96,
+   "tags": {
+    "class": "mammal",
+    "shell": false,
+    "arms": false,
+    "air": true,
+    "big": true,
+    "stings": false,
+    "eaten": false,
+    "polar": false,
+    "stuck": false,
+    "predator": true
+   }
+  },
+  {
+   "id": "whale",
+   "name": "Whale",
+   "aliases": [
+    "whales"
+   ],
+   "pop": 96,
+   "tags": {
+    "class": "mammal",
+    "shell": false,
+    "arms": false,
+    "air": true,
+    "big": true,
+    "stings": false,
+    "eaten": false,
+    "polar": false,
+    "stuck": false,
+    "predator": true
+   }
+  },
+  {
+   "id": "octopus",
+   "name": "Octopus",
+   "aliases": [
+    "octopi",
+    "octopuses"
+   ],
+   "pop": 92,
+   "tags": {
+    "class": "mollusc",
+    "shell": false,
+    "arms": true,
+    "air": false,
+    "big": false,
+    "stings": false,
+    "eaten": true,
+    "polar": false,
+    "stuck": false,
+    "predator": true
+   }
+  },
+  {
+   "id": "jellyfish",
+   "name": "Jellyfish",
+   "aliases": [
+    "jelly fish",
+    "jellies"
+   ],
+   "pop": 90,
+   "tags": {
+    "class": "other",
+    "shell": false,
+    "arms": true,
+    "air": false,
+    "big": false,
+    "stings": true,
+    "eaten": false,
+    "polar": false,
+    "stuck": false,
+    "predator": true
+   }
+  },
+  {
+   "id": "starfish",
+   "name": "Starfish",
+   "aliases": [
+    "sea star",
+    "sea stars"
+   ],
+   "pop": 86,
+   "tags": {
+    "class": "other",
+    "shell": false,
+    "arms": true,
+    "air": false,
+    "big": false,
+    "stings": false,
+    "eaten": false,
+    "polar": false,
+    "stuck": false,
+    "predator": true
+   }
+  },
+  {
+   "id": "crab",
+   "name": "Crab",
+   "aliases": [
+    "crabs"
+   ],
+   "pop": 86,
+   "tags": {
+    "class": "crustacean",
+    "shell": true,
+    "arms": false,
+    "air": false,
+    "big": false,
+    "stings": false,
+    "eaten": true,
+    "polar": false,
+    "stuck": false,
+    "predator": true
+   }
+  },
+  {
+   "id": "seal",
+   "name": "Seal",
+   "aliases": [
+    "seals"
+   ],
+   "pop": 84,
+   "tags": {
+    "class": "mammal",
+    "shell": false,
+    "arms": false,
+    "air": true,
+    "big": true,
+    "stings": false,
+    "eaten": false,
+    "polar": false,
+    "stuck": false,
+    "predator": true
+   }
+  },
+  {
+   "id": "sea-turtle",
+   "name": "Sea turtle",
+   "aliases": [
+    "turtle",
+    "turtles",
+    "sea turtles",
+    "leatherback",
+    "green turtle"
+   ],
+   "pop": 82,
+   "tags": {
+    "class": "reptile",
+    "shell": true,
+    "arms": false,
+    "air": true,
+    "big": true,
+    "stings": false,
+    "eaten": false,
+    "polar": false,
+    "stuck": false,
+    "predator": false
+   }
+  },
+  {
+   "id": "lobster",
+   "name": "Lobster",
+   "aliases": [
+    "lobsters"
+   ],
+   "pop": 80,
+   "tags": {
+    "class": "crustacean",
+    "shell": true,
+    "arms": false,
+    "air": false,
+    "big": false,
+    "stings": false,
+    "eaten": true,
+    "polar": false,
+    "stuck": false,
+    "predator": true
+   }
+  },
+  {
+   "id": "seahorse",
+   "name": "Seahorse",
+   "aliases": [
+    "sea horse",
+    "seahorses"
+   ],
+   "pop": 80,
+   "tags": {
+    "class": "fish",
+    "shell": false,
+    "arms": false,
+    "air": false,
+    "big": false,
+    "stings": false,
+    "eaten": false,
+    "polar": false,
+    "stuck": false,
+    "predator": true
+   }
+  },
+  {
+   "id": "orca",
+   "name": "Orca",
+   "aliases": [
+    "killer whale",
+    "orcas"
+   ],
+   "pop": 80,
+   "tags": {
+    "class": "mammal",
+    "shell": false,
+    "arms": false,
+    "air": true,
+    "big": true,
+    "stings": false,
+    "eaten": false,
+    "polar": false,
+    "stuck": false,
+    "predator": true
+   }
+  },
+  {
+   "id": "squid",
+   "name": "Squid",
+   "aliases": [
+    "squids"
+   ],
+   "pop": 78,
+   "tags": {
+    "class": "mollusc",
+    "shell": false,
+    "arms": true,
+    "air": false,
+    "big": false,
+    "stings": false,
+    "eaten": true,
+    "polar": false,
+    "stuck": false,
+    "predator": true
+   }
+  },
+  {
+   "id": "clownfish",
+   "name": "Clownfish",
+   "aliases": [
+    "clown fish",
+    "nemo",
+    "anemonefish"
+   ],
+   "pop": 76,
+   "tags": {
+    "class": "fish",
+    "shell": false,
+    "arms": false,
+    "air": false,
+    "big": false,
+    "stings": false,
+    "eaten": false,
+    "polar": false,
+    "stuck": false,
+    "predator": true
+   }
+  },
+  {
+   "id": "stingray",
+   "name": "Stingray",
+   "aliases": [
+    "sting ray",
+    "ray"
+   ],
+   "pop": 74,
+   "tags": {
+    "class": "fish",
+    "shell": false,
+    "arms": false,
+    "air": false,
+    "big": false,
+    "stings": true,
+    "eaten": false,
+    "polar": false,
+    "stuck": false,
+    "predator": true
+   }
+  },
+  {
+   "id": "penguin",
+   "name": "Penguin",
+   "aliases": [
+    "penguins",
+    "emperor penguin"
+   ],
+   "pop": 74,
+   "tags": {
+    "class": "bird",
+    "shell": false,
+    "arms": false,
+    "air": true,
+    "big": false,
+    "stings": false,
+    "eaten": false,
+    "polar": true,
+    "stuck": false,
+    "predator": true
+   }
+  },
+  {
+   "id": "blue-whale",
+   "name": "Blue whale",
+   "pop": 72,
+   "tags": {
+    "class": "mammal",
+    "shell": false,
+    "arms": false,
+    "air": true,
+    "big": true,
+    "stings": false,
+    "eaten": false,
+    "polar": false,
+    "stuck": false,
+    "predator": true
+   }
+  },
+  {
+   "id": "great-white-shark",
+   "name": "Great white shark",
+   "aliases": [
+    "great white",
+    "white shark"
+   ],
+   "pop": 72,
+   "tags": {
+    "class": "fish",
+    "shell": false,
+    "arms": false,
+    "air": false,
+    "big": true,
+    "stings": false,
+    "eaten": false,
+    "polar": false,
+    "stuck": false,
+    "predator": true
+   }
+  },
+  {
+   "id": "sea-lion",
+   "name": "Sea lion",
+   "aliases": [
+    "sea lions"
+   ],
+   "pop": 70,
+   "tags": {
+    "class": "mammal",
+    "shell": false,
+    "arms": false,
+    "air": true,
+    "big": true,
+    "stings": false,
+    "eaten": false,
+    "polar": false,
+    "stuck": false,
+    "predator": true
+   }
+  },
+  {
+   "id": "walrus",
+   "name": "Walrus",
+   "aliases": [
+    "walruses"
+   ],
+   "pop": 70,
+   "tags": {
+    "class": "mammal",
+    "shell": false,
+    "arms": false,
+    "air": true,
+    "big": true,
+    "stings": false,
+    "eaten": false,
+    "polar": true,
+    "stuck": false,
+    "predator": true
+   }
+  },
+  {
+   "id": "shrimp",
+   "name": "Shrimp",
+   "aliases": [
+    "prawn",
+    "prawns",
+    "shrimps"
+   ],
+   "pop": 66,
+   "tags": {
+    "class": "crustacean",
+    "shell": true,
+    "arms": false,
+    "air": false,
+    "big": false,
+    "stings": false,
+    "eaten": true,
+    "polar": false,
+    "stuck": false,
+    "predator": false
+   }
+  },
+  {
+   "id": "narwhal",
+   "name": "Narwhal",
+   "aliases": [
+    "narwhals"
+   ],
+   "pop": 62,
+   "tags": {
+    "class": "mammal",
+    "shell": false,
+    "arms": false,
+    "air": true,
+    "big": true,
+    "stings": false,
+    "eaten": false,
+    "polar": true,
+    "stuck": false,
+    "predator": true
+   }
+  },
+  {
+   "id": "manta-ray",
+   "name": "Manta ray",
+   "aliases": [
+    "manta"
+   ],
+   "pop": 60,
+   "tags": {
+    "class": "fish",
+    "shell": false,
+    "arms": false,
+    "air": false,
+    "big": true,
+    "stings": false,
+    "eaten": false,
+    "polar": false,
+    "stuck": false,
+    "predator": false
+   }
+  },
+  {
+   "id": "humpback-whale",
+   "name": "Humpback whale",
+   "aliases": [
+    "humpback"
+   ],
+   "pop": 60,
+   "tags": {
+    "class": "mammal",
+    "shell": false,
+    "arms": false,
+    "air": true,
+    "big": true,
+    "stings": false,
+    "eaten": false,
+    "polar": false,
+    "stuck": false,
+    "predator": true
+   }
+  },
+  {
+   "id": "hammerhead-shark",
+   "name": "Hammerhead shark",
+   "aliases": [
+    "hammerhead"
+   ],
+   "pop": 60,
+   "tags": {
+    "class": "fish",
+    "shell": false,
+    "arms": false,
+    "air": false,
+    "big": true,
+    "stings": false,
+    "eaten": false,
+    "polar": false,
+    "stuck": false,
+    "predator": true
+   }
+  },
+  {
+   "id": "pufferfish",
+   "name": "Pufferfish",
+   "aliases": [
+    "puffer fish",
+    "blowfish",
+    "fugu"
+   ],
+   "pop": 60,
+   "tags": {
+    "class": "fish",
+    "shell": false,
+    "arms": false,
+    "air": false,
+    "big": false,
+    "stings": true,
+    "eaten": true,
+    "polar": false,
+    "stuck": false,
+    "predator": true
+   }
+  },
+  {
+   "id": "whale-shark",
+   "name": "Whale shark",
+   "pop": 58,
+   "tags": {
+    "class": "fish",
+    "shell": false,
+    "arms": false,
+    "air": false,
+    "big": true,
+    "stings": false,
+    "eaten": false,
+    "polar": false,
+    "stuck": false,
+    "predator": false
+   }
+  },
+  {
+   "id": "tuna",
+   "name": "Tuna",
+   "aliases": [
+    "bluefin tuna"
+   ],
+   "pop": 58,
+   "tags": {
+    "class": "fish",
+    "shell": false,
+    "arms": false,
+    "air": false,
+    "big": true,
+    "stings": false,
+    "eaten": true,
+    "polar": false,
+    "stuck": false,
+    "predator": true
+   }
+  },
+  {
+   "id": "coral",
+   "name": "Coral",
+   "aliases": [
+    "corals",
+    "coral reef"
+   ],
+   "pop": 56,
+   "tags": {
+    "class": "other",
+    "shell": false,
+    "arms": true,
+    "air": false,
+    "big": false,
+    "stings": true,
+    "eaten": false,
+    "polar": false,
+    "stuck": true,
+    "predator": true
+   }
+  },
+  {
+   "id": "eel",
+   "name": "Eel",
+   "aliases": [
+    "moray eel",
+    "moray",
+    "eels"
+   ],
+   "pop": 54,
+   "tags": {
+    "class": "fish",
+    "shell": false,
+    "arms": false,
+    "air": false,
+    "big": false,
+    "stings": false,
+    "eaten": true,
+    "polar": false,
+    "stuck": false,
+    "predator": true
+   }
+  },
+  {
+   "id": "beluga",
+   "name": "Beluga",
+   "aliases": [
+    "beluga whale",
+    "white whale"
+   ],
+   "pop": 54,
+   "tags": {
+    "class": "mammal",
+    "shell": false,
+    "arms": false,
+    "air": true,
+    "big": true,
+    "stings": false,
+    "eaten": false,
+    "polar": true,
+    "stuck": false,
+    "predator": true
+   }
+  },
+  {
+   "id": "sea-urchin",
+   "name": "Sea urchin",
+   "aliases": [
+    "urchin"
+   ],
+   "pop": 54,
+   "tags": {
+    "class": "other",
+    "shell": true,
+    "arms": false,
+    "air": false,
+    "big": false,
+    "stings": true,
+    "eaten": true,
+    "polar": false,
+    "stuck": false,
+    "predator": false
+   }
+  },
+  {
+   "id": "sperm-whale",
+   "name": "Sperm whale",
+   "pop": 52,
+   "tags": {
+    "class": "mammal",
+    "shell": false,
+    "arms": false,
+    "air": true,
+    "big": true,
+    "stings": false,
+    "eaten": false,
+    "polar": false,
+    "stuck": false,
+    "predator": true
+   }
+  },
+  {
+   "id": "oyster",
+   "name": "Oyster",
+   "aliases": [
+    "oysters"
+   ],
+   "pop": 52,
+   "tags": {
+    "class": "mollusc",
+    "shell": true,
+    "arms": false,
+    "air": false,
+    "big": false,
+    "stings": false,
+    "eaten": true,
+    "polar": false,
+    "stuck": true,
+    "predator": false
+   }
+  },
+  {
+   "id": "manatee",
+   "name": "Manatee",
+   "aliases": [
+    "sea cow",
+    "manatees"
+   ],
+   "pop": 52,
+   "tags": {
+    "class": "mammal",
+    "shell": false,
+    "arms": false,
+    "air": true,
+    "big": true,
+    "stings": false,
+    "eaten": false,
+    "polar": false,
+    "stuck": false,
+    "predator": false
+   }
+  },
+  {
+   "id": "swordfish",
+   "name": "Swordfish",
+   "pop": 50,
+   "tags": {
+    "class": "fish",
+    "shell": false,
+    "arms": false,
+    "air": false,
+    "big": true,
+    "stings": false,
+    "eaten": true,
+    "polar": false,
+    "stuck": false,
+    "predator": true
+   }
+  },
+  {
+   "id": "sea-otter",
+   "name": "Sea otter",
+   "aliases": [
+    "otter"
+   ],
+   "pop": 50,
+   "tags": {
+    "class": "mammal",
+    "shell": false,
+    "arms": false,
+    "air": true,
+    "big": false,
+    "stings": false,
+    "eaten": false,
+    "polar": false,
+    "stuck": false,
+    "predator": true
+   }
+  },
+  {
+   "id": "anglerfish",
+   "name": "Anglerfish",
+   "aliases": [
+    "angler fish",
+    "monkfish"
+   ],
+   "pop": 48,
+   "tags": {
+    "class": "fish",
+    "shell": false,
+    "arms": false,
+    "air": false,
+    "big": false,
+    "stings": false,
+    "eaten": true,
+    "polar": false,
+    "stuck": false,
+    "predator": true
+   }
+  },
+  {
+   "id": "clam",
+   "name": "Clam",
+   "aliases": [
+    "clams"
+   ],
+   "pop": 46,
+   "tags": {
+    "class": "mollusc",
+    "shell": true,
+    "arms": false,
+    "air": false,
+    "big": false,
+    "stings": false,
+    "eaten": true,
+    "polar": false,
+    "stuck": true,
+    "predator": false
+   }
+  },
+  {
+   "id": "mussel",
+   "name": "Mussel",
+   "aliases": [
+    "mussels"
+   ],
+   "pop": 44,
+   "tags": {
+    "class": "mollusc",
+    "shell": true,
+    "arms": false,
+    "air": false,
+    "big": false,
+    "stings": false,
+    "eaten": true,
+    "polar": false,
+    "stuck": true,
+    "predator": false
+   }
+  },
+  {
+   "id": "sea-anemone",
+   "name": "Sea anemone",
+   "aliases": [
+    "anemone"
+   ],
+   "pop": 44,
+   "tags": {
+    "class": "other",
+    "shell": false,
+    "arms": true,
+    "air": false,
+    "big": false,
+    "stings": true,
+    "eaten": false,
+    "polar": false,
+    "stuck": true,
+    "predator": true
+   }
+  },
+  {
+   "id": "barracuda",
+   "name": "Barracuda",
+   "pop": 40,
+   "tags": {
+    "class": "fish",
+    "shell": false,
+    "arms": false,
+    "air": false,
+    "big": false,
+    "stings": false,
+    "eaten": false,
+    "polar": false,
+    "stuck": false,
+    "predator": true
+   }
+  },
+  {
+   "id": "krill",
+   "name": "Krill",
+   "pop": 40,
+   "tags": {
+    "class": "crustacean",
+    "shell": true,
+    "arms": false,
+    "air": false,
+    "big": false,
+    "stings": false,
+    "eaten": false,
+    "polar": true,
+    "stuck": false,
+    "predator": false
+   }
+  },
+  {
+   "id": "salmon",
+   "name": "Salmon",
+   "pop": 40,
+   "tags": {
+    "class": "fish",
+    "shell": false,
+    "arms": false,
+    "air": false,
+    "big": false,
+    "stings": false,
+    "eaten": true,
+    "polar": false,
+    "stuck": false,
+    "predator": true
+   }
+  },
+  {
+   "id": "sea-cucumber",
+   "name": "Sea cucumber",
+   "pop": 38,
+   "tags": {
+    "class": "other",
+    "shell": false,
+    "arms": false,
+    "air": false,
+    "big": false,
+    "stings": false,
+    "eaten": true,
+    "polar": false,
+    "stuck": false,
+    "predator": false
+   }
+  },
+  {
+   "id": "cuttlefish",
+   "name": "Cuttlefish",
+   "pop": 38,
+   "tags": {
+    "class": "mollusc",
+    "shell": false,
+    "arms": true,
+    "air": false,
+    "big": false,
+    "stings": false,
+    "eaten": true,
+    "polar": false,
+    "stuck": false,
+    "predator": true
+   }
+  },
+  {
+   "id": "marlin",
+   "name": "Marlin",
+   "aliases": [
+    "blue marlin"
+   ],
+   "pop": 36,
+   "tags": {
+    "class": "fish",
+    "shell": false,
+    "arms": false,
+    "air": false,
+    "big": true,
+    "stings": false,
+    "eaten": true,
+    "polar": false,
+    "stuck": false,
+    "predator": true
+   }
+  },
+  {
+   "id": "lionfish",
+   "name": "Lionfish",
+   "pop": 36,
+   "tags": {
+    "class": "fish",
+    "shell": false,
+    "arms": false,
+    "air": false,
+    "big": false,
+    "stings": true,
+    "eaten": false,
+    "polar": false,
+    "stuck": false,
+    "predator": true
+   }
+  },
+  {
+   "id": "hermit-crab",
+   "name": "Hermit crab",
+   "pop": 36,
+   "tags": {
+    "class": "crustacean",
+    "shell": true,
+    "arms": false,
+    "air": false,
+    "big": false,
+    "stings": false,
+    "eaten": false,
+    "polar": false,
+    "stuck": false,
+    "predator": false
+   }
+  },
+  {
+   "id": "elephant-seal",
+   "name": "Elephant seal",
+   "pop": 34,
+   "tags": {
+    "class": "mammal",
+    "shell": false,
+    "arms": false,
+    "air": true,
+    "big": true,
+    "stings": false,
+    "eaten": false,
+    "polar": false,
+    "stuck": false,
+    "predator": true
+   }
+  },
+  {
+   "id": "cod",
+   "name": "Cod",
+   "pop": 34,
+   "tags": {
+    "class": "fish",
+    "shell": false,
+    "arms": false,
+    "air": false,
+    "big": false,
+    "stings": false,
+    "eaten": true,
+    "polar": false,
+    "stuck": false,
+    "predator": true
+   }
+  },
+  {
+   "id": "tiger-shark",
+   "name": "Tiger shark",
+   "pop": 34,
+   "tags": {
+    "class": "fish",
+    "shell": false,
+    "arms": false,
+    "air": false,
+    "big": true,
+    "stings": false,
+    "eaten": false,
+    "polar": false,
+    "stuck": false,
+    "predator": true
+   }
+  },
+  {
+   "id": "scallop",
+   "name": "Scallop",
+   "aliases": [
+    "scallops"
+   ],
+   "pop": 32,
+   "tags": {
+    "class": "mollusc",
+    "shell": true,
+    "arms": false,
+    "air": false,
+    "big": false,
+    "stings": false,
+    "eaten": true,
+    "polar": false,
+    "stuck": false,
+    "predator": false
+   }
+  },
+  {
+   "id": "sardine",
+   "name": "Sardine",
+   "aliases": [
+    "sardines",
+    "pilchard"
+   ],
+   "pop": 32,
+   "tags": {
+    "class": "fish",
+    "shell": false,
+    "arms": false,
+    "air": false,
+    "big": false,
+    "stings": false,
+    "eaten": true,
+    "polar": false,
+    "stuck": false,
+    "predator": false
+   }
+  },
+  {
+   "id": "giant-squid",
+   "name": "Giant squid",
+   "pop": 32,
+   "tags": {
+    "class": "mollusc",
+    "shell": false,
+    "arms": true,
+    "air": false,
+    "big": true,
+    "stings": false,
+    "eaten": false,
+    "polar": false,
+    "stuck": false,
+    "predator": true
+   }
+  },
+  {
+   "id": "leopard-seal",
+   "name": "Leopard seal",
+   "pop": 30,
+   "tags": {
+    "class": "mammal",
+    "shell": false,
+    "arms": false,
+    "air": true,
+    "big": true,
+    "stings": false,
+    "eaten": false,
+    "polar": true,
+    "stuck": false,
+    "predator": true
+   }
+  },
+  {
+   "id": "flying-fish",
+   "name": "Flying fish",
+   "pop": 30,
+   "tags": {
+    "class": "fish",
+    "shell": false,
+    "arms": false,
+    "air": false,
+    "big": false,
+    "stings": false,
+    "eaten": false,
+    "polar": false,
+    "stuck": false,
+    "predator": false
+   }
+  },
+  {
+   "id": "box-jellyfish",
+   "name": "Box jellyfish",
+   "aliases": [
+    "sea wasp"
+   ],
+   "pop": 30,
+   "tags": {
+    "class": "other",
+    "shell": false,
+    "arms": true,
+    "air": false,
+    "big": false,
+    "stings": true,
+    "eaten": false,
+    "polar": false,
+    "stuck": false,
+    "predator": true
+   }
+  },
+  {
+   "id": "portuguese-man-o-war",
+   "name": "Portuguese man o' war",
+   "aliases": [
+    "man o war",
+    "man of war",
+    "bluebottle"
+   ],
+   "pop": 30,
+   "tags": {
+    "class": "other",
+    "shell": false,
+    "arms": true,
+    "air": false,
+    "big": false,
+    "stings": true,
+    "eaten": false,
+    "polar": false,
+    "stuck": false,
+    "predator": true
+   }
+  },
+  {
+   "id": "porpoise",
+   "name": "Porpoise",
+   "aliases": [
+    "porpoises"
+   ],
+   "pop": 30,
+   "tags": {
+    "class": "mammal",
+    "shell": false,
+    "arms": false,
+    "air": true,
+    "big": false,
+    "stings": false,
+    "eaten": false,
+    "polar": false,
+    "stuck": false,
+    "predator": true
+   }
+  },
+  {
+   "id": "mackerel",
+   "name": "Mackerel",
+   "pop": 28,
+   "tags": {
+    "class": "fish",
+    "shell": false,
+    "arms": false,
+    "air": false,
+    "big": false,
+    "stings": false,
+    "eaten": true,
+    "polar": false,
+    "stuck": false,
+    "predator": true
+   }
+  },
+  {
+   "id": "dugong",
+   "name": "Dugong",
+   "pop": 28,
+   "tags": {
+    "class": "mammal",
+    "shell": false,
+    "arms": false,
+    "air": true,
+    "big": true,
+    "stings": false,
+    "eaten": false,
+    "polar": false,
+    "stuck": false,
+    "predator": false
+   }
+  },
+  {
+   "id": "herring",
+   "name": "Herring",
+   "pop": 26,
+   "tags": {
+    "class": "fish",
+    "shell": false,
+    "arms": false,
+    "air": false,
+    "big": false,
+    "stings": false,
+    "eaten": true,
+    "polar": false,
+    "stuck": false,
+    "predator": false
+   }
+  },
+  {
+   "id": "sunfish",
+   "name": "Sunfish",
+   "aliases": [
+    "ocean sunfish",
+    "mola"
+   ],
+   "pop": 26,
+   "tags": {
+    "class": "fish",
+    "shell": false,
+    "arms": false,
+    "air": false,
+    "big": true,
+    "stings": false,
+    "eaten": false,
+    "polar": false,
+    "stuck": false,
+    "predator": true
+   }
+  },
+  {
+   "id": "king-crab",
+   "name": "King crab",
+   "aliases": [
+    "alaskan king crab"
+   ],
+   "pop": 26,
+   "tags": {
+    "class": "crustacean",
+    "shell": true,
+    "arms": false,
+    "air": false,
+    "big": false,
+    "stings": false,
+    "eaten": true,
+    "polar": true,
+    "stuck": false,
+    "predator": true
+   }
+  },
+  {
+   "id": "sea-snake",
+   "name": "Sea snake",
+   "pop": 26,
+   "tags": {
+    "class": "reptile",
+    "shell": false,
+    "arms": false,
+    "air": true,
+    "big": false,
+    "stings": true,
+    "eaten": false,
+    "polar": false,
+    "stuck": false,
+    "predator": true
+   }
+  },
+  {
+   "id": "blobfish",
+   "name": "Blobfish",
+   "pop": 26,
+   "tags": {
+    "class": "fish",
+    "shell": false,
+    "arms": false,
+    "air": false,
+    "big": false,
+    "stings": false,
+    "eaten": false,
+    "polar": false,
+    "stuck": false,
+    "predator": false
+   }
+  },
+  {
+   "id": "horseshoe-crab",
+   "name": "Horseshoe crab",
+   "pop": 24,
+   "tags": {
+    "class": "other",
+    "shell": true,
+    "arms": false,
+    "air": false,
+    "big": false,
+    "stings": false,
+    "eaten": false,
+    "polar": false,
+    "stuck": false,
+    "predator": true
+   }
+  },
+  {
+   "id": "nautilus",
+   "name": "Nautilus",
+   "pop": 24,
+   "tags": {
+    "class": "mollusc",
+    "shell": true,
+    "arms": true,
+    "air": false,
+    "big": false,
+    "stings": false,
+    "eaten": false,
+    "polar": false,
+    "stuck": false,
+    "predator": true
+   }
+  },
+  {
+   "id": "barnacle",
+   "name": "Barnacle",
+   "aliases": [
+    "barnacles"
+   ],
+   "pop": 22,
+   "tags": {
+    "class": "crustacean",
+    "shell": true,
+    "arms": false,
+    "air": false,
+    "big": false,
+    "stings": false,
+    "eaten": false,
+    "polar": false,
+    "stuck": true,
+    "predator": false
+   }
+  },
+  {
+   "id": "sea-slug",
+   "name": "Sea slug",
+   "aliases": [
+    "nudibranch"
+   ],
+   "pop": 22,
+   "tags": {
+    "class": "mollusc",
+    "shell": false,
+    "arms": false,
+    "air": false,
+    "big": false,
+    "stings": true,
+    "eaten": false,
+    "polar": false,
+    "stuck": false,
+    "predator": true
+   }
+  },
+  {
+   "id": "sponge",
+   "name": "Sponge",
+   "aliases": [
+    "sea sponge"
+   ],
+   "pop": 22,
+   "tags": {
+    "class": "other",
+    "shell": false,
+    "arms": false,
+    "air": false,
+    "big": false,
+    "stings": false,
+    "eaten": false,
+    "polar": false,
+    "stuck": true,
+    "predator": false
+   }
+  },
+  {
+   "id": "stonefish",
+   "name": "Stonefish",
+   "pop": 22,
+   "tags": {
+    "class": "fish",
+    "shell": false,
+    "arms": false,
+    "air": false,
+    "big": false,
+    "stings": true,
+    "eaten": false,
+    "polar": false,
+    "stuck": false,
+    "predator": true
+   }
+  },
+  {
+   "id": "mantis-shrimp",
+   "name": "Mantis shrimp",
+   "pop": 22,
+   "tags": {
+    "class": "crustacean",
+    "shell": true,
+    "arms": false,
+    "air": false,
+    "big": false,
+    "stings": false,
+    "eaten": false,
+    "polar": false,
+    "stuck": false,
+    "predator": true
+   }
+  },
+  {
+   "id": "blue-ringed-octopus",
+   "name": "Blue-ringed octopus",
+   "pop": 20,
+   "tags": {
+    "class": "mollusc",
+    "shell": false,
+    "arms": true,
+    "air": false,
+    "big": false,
+    "stings": true,
+    "eaten": false,
+    "polar": false,
+    "stuck": false,
+    "predator": true
+   }
+  },
+  {
+   "id": "grouper",
+   "name": "Grouper",
+   "pop": 18,
+   "tags": {
+    "class": "fish",
+    "shell": false,
+    "arms": false,
+    "air": false,
+    "big": true,
+    "stings": false,
+    "eaten": true,
+    "polar": false,
+    "stuck": false,
+    "predator": true
+   }
+  },
+  {
+   "id": "albatross",
+   "name": "Albatross",
+   "pop": 16,
+   "tags": {
+    "class": "bird",
+    "shell": false,
+    "arms": false,
+    "air": true,
+    "big": false,
+    "stings": false,
+    "eaten": false,
+    "polar": false,
+    "stuck": false,
+    "predator": true
+   }
+  },
+  {
+   "id": "plankton",
+   "name": "Plankton",
+   "pop": 16,
+   "tags": {
+    "class": "other",
+    "shell": false,
+    "arms": false,
+    "air": false,
+    "big": false,
+    "stings": false,
+    "eaten": false,
+    "polar": false,
+    "stuck": false,
+    "predator": false
+   }
+  },
+  {
+   "id": "halibut",
+   "name": "Halibut",
+   "pop": 16,
+   "tags": {
+    "class": "fish",
+    "shell": false,
+    "arms": false,
+    "air": false,
+    "big": true,
+    "stings": false,
+    "eaten": true,
+    "polar": false,
+    "stuck": false,
+    "predator": true
+   }
+  }
+ ]
+}

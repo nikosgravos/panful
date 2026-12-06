@@ -1,0 +1,742 @@
+{
+ "id": "athletics",
+ "title": "Track and field events",
+ "rules": "An athletics event, by its everyday name: races on the track or road, jumps, throws and combined events. Other sports (swimming, cycling) don't count. type = sprint (400 m or less, hurdles excluded), middle (800 m to the mile), long (3000 m and longer, road races and walks included), hurdles (hurdles and steeplechase), relay, jump, throw, combined (decathlon, heptathlon, pentathlon). metres = how far the race is in metres (0 for jumps, throws and combined events). team = run as a team. olympic = an event at the Paris 2024 Olympics. first = at the first modern Olympics in 1896. barriers = you jump over hurdles, barriers or a bar. implement = you throw or use a piece of kit (pole, shot, discus, hammer, javelin). track = held on the oval track (jumps and throws are in the field; road races outside). women = held at the Olympics for women (the heptathlon is women only; the decathlon is men only).",
+ "source": "Hand-made list: scripts/pools/lists/athletics.txt (npm run pool:list athletics)",
+ "built": "2026-12-06",
+ "answers": [
+  {
+   "id": "100-metres",
+   "name": "100 metres",
+   "aliases": [
+    "100m",
+    "100 m",
+    "100 metre sprint",
+    "100m sprint",
+    "100 meters"
+   ],
+   "pop": 98,
+   "tags": {
+    "type": "sprint",
+    "metres": 100,
+    "team": false,
+    "olympic": true,
+    "first": true,
+    "barriers": false,
+    "implement": false,
+    "track": true,
+    "women": true
+   }
+  },
+  {
+   "id": "marathon",
+   "name": "Marathon",
+   "pop": 94,
+   "tags": {
+    "type": "long",
+    "metres": 42195,
+    "team": false,
+    "olympic": true,
+    "first": true,
+    "barriers": false,
+    "implement": false,
+    "track": false,
+    "women": true
+   }
+  },
+  {
+   "id": "long-jump",
+   "name": "Long jump",
+   "pop": 92,
+   "tags": {
+    "type": "jump",
+    "metres": 0,
+    "team": false,
+    "olympic": true,
+    "first": true,
+    "barriers": false,
+    "implement": false,
+    "track": false,
+    "women": true
+   }
+  },
+  {
+   "id": "high-jump",
+   "name": "High jump",
+   "pop": 92,
+   "tags": {
+    "type": "jump",
+    "metres": 0,
+    "team": false,
+    "olympic": true,
+    "first": true,
+    "barriers": true,
+    "implement": false,
+    "track": false,
+    "women": true
+   }
+  },
+  {
+   "id": "pole-vault",
+   "name": "Pole vault",
+   "pop": 88,
+   "tags": {
+    "type": "jump",
+    "metres": 0,
+    "team": false,
+    "olympic": true,
+    "first": true,
+    "barriers": true,
+    "implement": true,
+    "track": false,
+    "women": true
+   }
+  },
+  {
+   "id": "javelin",
+   "name": "Javelin",
+   "aliases": [
+    "javelin throw"
+   ],
+   "pop": 88,
+   "tags": {
+    "type": "throw",
+    "metres": 0,
+    "team": false,
+    "olympic": true,
+    "first": false,
+    "barriers": false,
+    "implement": true,
+    "track": false,
+    "women": true
+   }
+  },
+  {
+   "id": "shot-put",
+   "name": "Shot put",
+   "aliases": [
+    "shotput",
+    "shot"
+   ],
+   "pop": 86,
+   "tags": {
+    "type": "throw",
+    "metres": 0,
+    "team": false,
+    "olympic": true,
+    "first": true,
+    "barriers": false,
+    "implement": true,
+    "track": false,
+    "women": true
+   }
+  },
+  {
+   "id": "discus",
+   "name": "Discus",
+   "aliases": [
+    "discus throw"
+   ],
+   "pop": 84,
+   "tags": {
+    "type": "throw",
+    "metres": 0,
+    "team": false,
+    "olympic": true,
+    "first": true,
+    "barriers": false,
+    "implement": true,
+    "track": false,
+    "women": true
+   }
+  },
+  {
+   "id": "hurdles",
+   "name": "Hurdles",
+   "aliases": [
+    "110m hurdles",
+    "110 metres hurdles",
+    "100m hurdles",
+    "100 metres hurdles"
+   ],
+   "pop": 82,
+   "tags": {
+    "type": "hurdles",
+    "metres": 110,
+    "team": false,
+    "olympic": true,
+    "first": true,
+    "barriers": true,
+    "implement": false,
+    "track": true,
+    "women": true
+   }
+  },
+  {
+   "id": "triple-jump",
+   "name": "Triple jump",
+   "aliases": [
+    "hop skip and jump"
+   ],
+   "pop": 80,
+   "tags": {
+    "type": "jump",
+    "metres": 0,
+    "team": false,
+    "olympic": true,
+    "first": true,
+    "barriers": false,
+    "implement": false,
+    "track": false,
+    "women": true
+   }
+  },
+  {
+   "id": "hammer-throw",
+   "name": "Hammer throw",
+   "aliases": [
+    "hammer"
+   ],
+   "pop": 78,
+   "tags": {
+    "type": "throw",
+    "metres": 0,
+    "team": false,
+    "olympic": true,
+    "first": false,
+    "barriers": false,
+    "implement": true,
+    "track": false,
+    "women": true
+   }
+  },
+  {
+   "id": "200-metres",
+   "name": "200 metres",
+   "aliases": [
+    "200m",
+    "200 m",
+    "200 meters"
+   ],
+   "pop": 78,
+   "tags": {
+    "type": "sprint",
+    "metres": 200,
+    "team": false,
+    "olympic": true,
+    "first": false,
+    "barriers": false,
+    "implement": false,
+    "track": true,
+    "women": true
+   }
+  },
+  {
+   "id": "4-100-metres-relay",
+   "name": "4 × 100 metres relay",
+   "aliases": [
+    "4x100",
+    "4x100m relay",
+    "sprint relay",
+    "relay"
+   ],
+   "pop": 78,
+   "tags": {
+    "type": "relay",
+    "metres": 400,
+    "team": true,
+    "olympic": true,
+    "first": false,
+    "barriers": false,
+    "implement": false,
+    "track": true,
+    "women": true
+   }
+  },
+  {
+   "id": "400-metres",
+   "name": "400 metres",
+   "aliases": [
+    "400m",
+    "400 m",
+    "400 meters"
+   ],
+   "pop": 74,
+   "tags": {
+    "type": "sprint",
+    "metres": 400,
+    "team": false,
+    "olympic": true,
+    "first": true,
+    "barriers": false,
+    "implement": false,
+    "track": true,
+    "women": true
+   }
+  },
+  {
+   "id": "decathlon",
+   "name": "Decathlon",
+   "pop": 74,
+   "tags": {
+    "type": "combined",
+    "metres": 0,
+    "team": false,
+    "olympic": true,
+    "first": false,
+    "barriers": true,
+    "implement": true,
+    "track": false,
+    "women": false
+   }
+  },
+  {
+   "id": "800-metres",
+   "name": "800 metres",
+   "aliases": [
+    "800m",
+    "800 m",
+    "800 meters"
+   ],
+   "pop": 70,
+   "tags": {
+    "type": "middle",
+    "metres": 800,
+    "team": false,
+    "olympic": true,
+    "first": true,
+    "barriers": false,
+    "implement": false,
+    "track": true,
+    "women": true
+   }
+  },
+  {
+   "id": "1500-metres",
+   "name": "1500 metres",
+   "aliases": [
+    "1500m",
+    "1500 m",
+    "metric mile"
+   ],
+   "pop": 68,
+   "tags": {
+    "type": "middle",
+    "metres": 1500,
+    "team": false,
+    "olympic": true,
+    "first": true,
+    "barriers": false,
+    "implement": false,
+    "track": true,
+    "women": true
+   }
+  },
+  {
+   "id": "heptathlon",
+   "name": "Heptathlon",
+   "pop": 64,
+   "tags": {
+    "type": "combined",
+    "metres": 0,
+    "team": false,
+    "olympic": true,
+    "first": false,
+    "barriers": true,
+    "implement": true,
+    "track": false,
+    "women": true
+   }
+  },
+  {
+   "id": "mile",
+   "name": "Mile",
+   "aliases": [
+    "the mile",
+    "one mile"
+   ],
+   "pop": 62,
+   "tags": {
+    "type": "middle",
+    "metres": 1609,
+    "team": false,
+    "olympic": false,
+    "first": false,
+    "barriers": false,
+    "implement": false,
+    "track": true,
+    "women": false
+   }
+  },
+  {
+   "id": "5000-metres",
+   "name": "5000 metres",
+   "aliases": [
+    "5000m",
+    "5k",
+    "5000 m"
+   ],
+   "pop": 62,
+   "tags": {
+    "type": "long",
+    "metres": 5000,
+    "team": false,
+    "olympic": true,
+    "first": false,
+    "barriers": false,
+    "implement": false,
+    "track": true,
+    "women": true
+   }
+  },
+  {
+   "id": "10-000-metres",
+   "name": "10,000 metres",
+   "aliases": [
+    "10000m",
+    "10k",
+    "10,000 m",
+    "10000 metres"
+   ],
+   "pop": 62,
+   "tags": {
+    "type": "long",
+    "metres": 10000,
+    "team": false,
+    "olympic": true,
+    "first": false,
+    "barriers": false,
+    "implement": false,
+    "track": true,
+    "women": true
+   }
+  },
+  {
+   "id": "4-400-metres-relay",
+   "name": "4 × 400 metres relay",
+   "aliases": [
+    "4x400",
+    "4x400m relay"
+   ],
+   "pop": 62,
+   "tags": {
+    "type": "relay",
+    "metres": 1600,
+    "team": true,
+    "olympic": true,
+    "first": false,
+    "barriers": false,
+    "implement": false,
+    "track": true,
+    "women": true
+   }
+  },
+  {
+   "id": "steeplechase",
+   "name": "Steeplechase",
+   "aliases": [
+    "3000m steeplechase",
+    "3000 metres steeplechase"
+   ],
+   "pop": 60,
+   "tags": {
+    "type": "hurdles",
+    "metres": 3000,
+    "team": false,
+    "olympic": true,
+    "first": false,
+    "barriers": true,
+    "implement": false,
+    "track": true,
+    "women": true
+   }
+  },
+  {
+   "id": "400-metres-hurdles",
+   "name": "400 metres hurdles",
+   "aliases": [
+    "400m hurdles",
+    "400 m hurdles"
+   ],
+   "pop": 54,
+   "tags": {
+    "type": "hurdles",
+    "metres": 400,
+    "team": false,
+    "olympic": true,
+    "first": false,
+    "barriers": true,
+    "implement": false,
+    "track": true,
+    "women": true
+   }
+  },
+  {
+   "id": "race-walk",
+   "name": "Race walk",
+   "aliases": [
+    "racewalking",
+    "race walking",
+    "20km walk",
+    "speed walking"
+   ],
+   "pop": 52,
+   "tags": {
+    "type": "long",
+    "metres": 20000,
+    "team": false,
+    "olympic": true,
+    "first": false,
+    "barriers": false,
+    "implement": false,
+    "track": false,
+    "women": true
+   }
+  },
+  {
+   "id": "half-marathon",
+   "name": "Half marathon",
+   "aliases": [
+    "half-marathon"
+   ],
+   "pop": 52,
+   "tags": {
+    "type": "long",
+    "metres": 21097,
+    "team": false,
+    "olympic": false,
+    "first": false,
+    "barriers": false,
+    "implement": false,
+    "track": false,
+    "women": false
+   }
+  },
+  {
+   "id": "cross-country",
+   "name": "Cross country",
+   "aliases": [
+    "cross-country running",
+    "cross country running"
+   ],
+   "pop": 46,
+   "tags": {
+    "type": "long",
+    "metres": 10000,
+    "team": false,
+    "olympic": false,
+    "first": false,
+    "barriers": false,
+    "implement": false,
+    "track": false,
+    "women": false
+   }
+  },
+  {
+   "id": "ultramarathon",
+   "name": "Ultramarathon",
+   "aliases": [
+    "ultra",
+    "ultra marathon"
+   ],
+   "pop": 34,
+   "tags": {
+    "type": "long",
+    "metres": 50000,
+    "team": false,
+    "olympic": false,
+    "first": false,
+    "barriers": false,
+    "implement": false,
+    "track": false,
+    "women": false
+   }
+  },
+  {
+   "id": "60-metres",
+   "name": "60 metres",
+   "aliases": [
+    "60m",
+    "60 m"
+   ],
+   "pop": 32,
+   "tags": {
+    "type": "sprint",
+    "metres": 60,
+    "team": false,
+    "olympic": false,
+    "first": false,
+    "barriers": false,
+    "implement": false,
+    "track": true,
+    "women": false
+   }
+  },
+  {
+   "id": "pentathlon",
+   "name": "Pentathlon",
+   "aliases": [
+    "indoor pentathlon"
+   ],
+   "pop": 30,
+   "tags": {
+    "type": "combined",
+    "metres": 0,
+    "team": false,
+    "olympic": false,
+    "first": false,
+    "barriers": true,
+    "implement": true,
+    "track": false,
+    "women": false
+   }
+  },
+  {
+   "id": "mixed-relay",
+   "name": "Mixed relay",
+   "aliases": [
+    "mixed 4x400",
+    "mixed 4x400m relay"
+   ],
+   "pop": 30,
+   "tags": {
+    "type": "relay",
+    "metres": 1600,
+    "team": true,
+    "olympic": true,
+    "first": false,
+    "barriers": false,
+    "implement": false,
+    "track": true,
+    "women": true
+   }
+  },
+  {
+   "id": "3000-metres",
+   "name": "3000 metres",
+   "aliases": [
+    "3000m",
+    "3000 m"
+   ],
+   "pop": 28,
+   "tags": {
+    "type": "long",
+    "metres": 3000,
+    "team": false,
+    "olympic": false,
+    "first": false,
+    "barriers": false,
+    "implement": false,
+    "track": true,
+    "women": false
+   }
+  },
+  {
+   "id": "marathon-race-walk-relay",
+   "name": "Marathon race walk relay",
+   "aliases": [
+    "marathon walk relay",
+    "walk relay"
+   ],
+   "pop": 18,
+   "tags": {
+    "type": "relay",
+    "metres": 42195,
+    "team": true,
+    "olympic": true,
+    "first": false,
+    "barriers": false,
+    "implement": false,
+    "track": false,
+    "women": true
+   }
+  },
+  {
+   "id": "standing-long-jump",
+   "name": "Standing long jump",
+   "pop": 18,
+   "tags": {
+    "type": "jump",
+    "metres": 0,
+    "team": false,
+    "olympic": false,
+    "first": false,
+    "barriers": false,
+    "implement": false,
+    "track": false,
+    "women": false
+   }
+  },
+  {
+   "id": "50-km-race-walk",
+   "name": "50 km race walk",
+   "aliases": [
+    "50km walk",
+    "50k walk"
+   ],
+   "pop": 16,
+   "tags": {
+    "type": "long",
+    "metres": 50000,
+    "team": false,
+    "olympic": false,
+    "first": false,
+    "barriers": false,
+    "implement": false,
+    "track": false,
+    "women": false
+   }
+  },
+  {
+   "id": "weight-throw",
+   "name": "Weight throw",
+   "pop": 12,
+   "tags": {
+    "type": "throw",
+    "metres": 0,
+    "team": false,
+    "olympic": false,
+    "first": false,
+    "barriers": false,
+    "implement": true,
+    "track": false,
+    "women": false
+   }
+  },
+  {
+   "id": "shuttle-hurdle-relay",
+   "name": "Shuttle hurdle relay",
+   "pop": 8,
+   "tags": {
+    "type": "relay",
+    "metres": 440,
+    "team": true,
+    "olympic": false,
+    "first": false,
+    "barriers": true,
+    "implement": false,
+    "track": true,
+    "women": false
+   }
+  },
+  {
+   "id": "sprint-medley-relay",
+   "name": "Sprint medley relay",
+   "aliases": [
+    "medley relay"
+   ],
+   "pop": 8,
+   "tags": {
+    "type": "relay",
+    "metres": 1000,
+    "team": true,
+    "olympic": false,
+    "first": false,
+    "barriers": false,
+    "implement": false,
+    "track": true,
+    "women": false
+   }
+  }
+ ]
+}

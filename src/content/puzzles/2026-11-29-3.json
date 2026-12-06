@@ -1,0 +1,50 @@
+{
+  "id": "bag-travel",
+  "area": "home",
+  "prompt": "Name a type of bag",
+  "poolId": "bag",
+  "difficulty": "medium",
+  "vein": "Big two-word bags for travelling",
+  "filters": [
+    {
+      "rule": "Not a fashion accessory",
+      "test": {
+        "tag": "fashion",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Made for carrying things",
+      "test": {
+        "tag": "notCarrying",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Name is two words or more",
+      "test": {
+        "tag": "words",
+        "op": ">=",
+        "value": 2
+      }
+    },
+    {
+      "rule": "Large",
+      "test": {
+        "tag": "size",
+        "op": "==",
+        "value": "large"
+      }
+    },
+    {
+      "rule": "Made for travelling",
+      "test": {
+        "tag": "travel",
+        "op": "==",
+        "value": true
+      }
+    }
+  ]
+}

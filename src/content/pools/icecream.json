@@ -1,0 +1,1361 @@
+{
+ "id": "icecream",
+ "title": "Ice cream flavours",
+ "rules": "An ice cream or gelato flavour, by its everyday name. Brands, desserts (sundaes, banana splits) and lollies don't count. fruit = tastes mainly of fruit. nut = has nuts or tastes of nuts (peanut butter, hazelnut, pistachio). chocolate = has chocolate in it (chips, swirls, sauce or a chocolate base). chunks = has pieces mixed in (chips, cookies, nuts, fudge, marshmallows, fruit pieces). colour = its main colour: white, brown, pink, green, yellow, orange, red, purple, other. tropical = a tropical fruit flavour (mango, coconut, banana, passion fruit, pineapple). italianName = its usual name is Italian (stracciatella, tiramisu). spice = tastes of a spice (cinnamon, ginger, cardamom, pumpkin spice). dairy = made with milk or cream as usual (sorbets made with water don't count). asian = a flavour that's mainly loved in East or Southeast Asia (matcha, red bean, ube).",
+ "source": "Hand-made list: scripts/pools/lists/icecream.txt (npm run pool:list icecream)",
+ "built": "2026-12-06",
+ "answers": [
+  {
+   "id": "vanilla",
+   "name": "Vanilla",
+   "aliases": [
+    "french vanilla",
+    "vanilla bean"
+   ],
+   "pop": 99,
+   "tags": {
+    "fruit": false,
+    "nut": false,
+    "chocolate": false,
+    "chunks": false,
+    "colour": "white",
+    "tropical": false,
+    "italianName": false,
+    "spice": false,
+    "dairy": true,
+    "asian": false
+   }
+  },
+  {
+   "id": "chocolate",
+   "name": "Chocolate",
+   "aliases": [
+    "choc",
+    "chocolate ice cream"
+   ],
+   "pop": 98,
+   "tags": {
+    "fruit": false,
+    "nut": false,
+    "chocolate": true,
+    "chunks": false,
+    "colour": "brown",
+    "tropical": false,
+    "italianName": false,
+    "spice": false,
+    "dairy": true,
+    "asian": false
+   }
+  },
+  {
+   "id": "strawberry",
+   "name": "Strawberry",
+   "aliases": [
+    "strawberry ice cream"
+   ],
+   "pop": 95,
+   "tags": {
+    "fruit": true,
+    "nut": false,
+    "chocolate": false,
+    "chunks": false,
+    "colour": "pink",
+    "tropical": false,
+    "italianName": false,
+    "spice": false,
+    "dairy": true,
+    "asian": false
+   }
+  },
+  {
+   "id": "mint-chocolate-chip",
+   "name": "Mint chocolate chip",
+   "aliases": [
+    "mint choc chip",
+    "mint chip",
+    "mint chocolate"
+   ],
+   "pop": 88,
+   "tags": {
+    "fruit": false,
+    "nut": false,
+    "chocolate": true,
+    "chunks": true,
+    "colour": "green",
+    "tropical": false,
+    "italianName": false,
+    "spice": false,
+    "dairy": true,
+    "asian": false
+   }
+  },
+  {
+   "id": "cookies-and-cream",
+   "name": "Cookies and cream",
+   "aliases": [
+    "cookies 'n' cream",
+    "cookies n cream",
+    "oreo"
+   ],
+   "pop": 85,
+   "tags": {
+    "fruit": false,
+    "nut": false,
+    "chocolate": true,
+    "chunks": true,
+    "colour": "white",
+    "tropical": false,
+    "italianName": false,
+    "spice": false,
+    "dairy": true,
+    "asian": false
+   }
+  },
+  {
+   "id": "cookie-dough",
+   "name": "Cookie dough",
+   "aliases": [
+    "chocolate chip cookie dough"
+   ],
+   "pop": 78,
+   "tags": {
+    "fruit": false,
+    "nut": false,
+    "chocolate": true,
+    "chunks": true,
+    "colour": "white",
+    "tropical": false,
+    "italianName": false,
+    "spice": false,
+    "dairy": true,
+    "asian": false
+   }
+  },
+  {
+   "id": "pistachio",
+   "name": "Pistachio",
+   "aliases": [
+    "pistacchio"
+   ],
+   "pop": 75,
+   "tags": {
+    "fruit": false,
+    "nut": true,
+    "chocolate": false,
+    "chunks": false,
+    "colour": "green",
+    "tropical": false,
+    "italianName": false,
+    "spice": false,
+    "dairy": true,
+    "asian": false
+   }
+  },
+  {
+   "id": "rocky-road",
+   "name": "Rocky road",
+   "pop": 70,
+   "tags": {
+    "fruit": false,
+    "nut": true,
+    "chocolate": true,
+    "chunks": true,
+    "colour": "brown",
+    "tropical": false,
+    "italianName": false,
+    "spice": false,
+    "dairy": true,
+    "asian": false
+   }
+  },
+  {
+   "id": "salted-caramel",
+   "name": "Salted caramel",
+   "aliases": [
+    "sea salt caramel"
+   ],
+   "pop": 70,
+   "tags": {
+    "fruit": false,
+    "nut": false,
+    "chocolate": false,
+    "chunks": false,
+    "colour": "yellow",
+    "tropical": false,
+    "italianName": false,
+    "spice": false,
+    "dairy": true,
+    "asian": false
+   }
+  },
+  {
+   "id": "coffee",
+   "name": "Coffee",
+   "aliases": [
+    "caffè",
+    "coffee ice cream"
+   ],
+   "pop": 66,
+   "tags": {
+    "fruit": false,
+    "nut": false,
+    "chocolate": false,
+    "chunks": false,
+    "colour": "brown",
+    "tropical": false,
+    "italianName": false,
+    "spice": false,
+    "dairy": true,
+    "asian": false
+   }
+  },
+  {
+   "id": "neapolitan",
+   "name": "Neapolitan",
+   "pop": 64,
+   "tags": {
+    "fruit": true,
+    "nut": false,
+    "chocolate": true,
+    "chunks": false,
+    "colour": "other",
+    "tropical": false,
+    "italianName": false,
+    "spice": false,
+    "dairy": true,
+    "asian": false
+   }
+  },
+  {
+   "id": "mango",
+   "name": "Mango",
+   "aliases": [
+    "mango sorbet"
+   ],
+   "pop": 62,
+   "tags": {
+    "fruit": true,
+    "nut": false,
+    "chocolate": false,
+    "chunks": false,
+    "colour": "orange",
+    "tropical": true,
+    "italianName": false,
+    "spice": false,
+    "dairy": true,
+    "asian": false
+   }
+  },
+  {
+   "id": "butter-pecan",
+   "name": "Butter pecan",
+   "pop": 58,
+   "tags": {
+    "fruit": false,
+    "nut": true,
+    "chocolate": false,
+    "chunks": true,
+    "colour": "yellow",
+    "tropical": false,
+    "italianName": false,
+    "spice": false,
+    "dairy": true,
+    "asian": false
+   }
+  },
+  {
+   "id": "lemon",
+   "name": "Lemon",
+   "aliases": [
+    "lemon sorbet",
+    "limone"
+   ],
+   "pop": 58,
+   "tags": {
+    "fruit": true,
+    "nut": false,
+    "chocolate": false,
+    "chunks": false,
+    "colour": "yellow",
+    "tropical": false,
+    "italianName": false,
+    "spice": false,
+    "dairy": false,
+    "asian": false
+   }
+  },
+  {
+   "id": "chocolate-chip",
+   "name": "Chocolate chip",
+   "aliases": [
+    "choc chip",
+    "vanilla chocolate chip"
+   ],
+   "pop": 56,
+   "tags": {
+    "fruit": false,
+    "nut": false,
+    "chocolate": true,
+    "chunks": true,
+    "colour": "white",
+    "tropical": false,
+    "italianName": false,
+    "spice": false,
+    "dairy": true,
+    "asian": false
+   }
+  },
+  {
+   "id": "rum-and-raisin",
+   "name": "Rum and raisin",
+   "aliases": [
+    "rum raisin"
+   ],
+   "pop": 52,
+   "tags": {
+    "fruit": true,
+    "nut": false,
+    "chocolate": false,
+    "chunks": true,
+    "colour": "yellow",
+    "tropical": false,
+    "italianName": false,
+    "spice": false,
+    "dairy": true,
+    "asian": false
+   }
+  },
+  {
+   "id": "coconut",
+   "name": "Coconut",
+   "aliases": [
+    "cocco"
+   ],
+   "pop": 52,
+   "tags": {
+    "fruit": true,
+    "nut": false,
+    "chocolate": false,
+    "chunks": false,
+    "colour": "white",
+    "tropical": true,
+    "italianName": false,
+    "spice": false,
+    "dairy": true,
+    "asian": false
+   }
+  },
+  {
+   "id": "matcha",
+   "name": "Matcha",
+   "aliases": [
+    "green tea",
+    "green tea ice cream"
+   ],
+   "pop": 52,
+   "tags": {
+    "fruit": false,
+    "nut": false,
+    "chocolate": false,
+    "chunks": false,
+    "colour": "green",
+    "tropical": false,
+    "italianName": false,
+    "spice": false,
+    "dairy": true,
+    "asian": true
+   }
+  },
+  {
+   "id": "raspberry",
+   "name": "Raspberry",
+   "aliases": [
+    "raspberry sorbet"
+   ],
+   "pop": 50,
+   "tags": {
+    "fruit": true,
+    "nut": false,
+    "chocolate": false,
+    "chunks": false,
+    "colour": "pink",
+    "tropical": false,
+    "italianName": false,
+    "spice": false,
+    "dairy": false,
+    "asian": false
+   }
+  },
+  {
+   "id": "banana",
+   "name": "Banana",
+   "pop": 50,
+   "tags": {
+    "fruit": true,
+    "nut": false,
+    "chocolate": false,
+    "chunks": false,
+    "colour": "yellow",
+    "tropical": true,
+    "italianName": false,
+    "spice": false,
+    "dairy": true,
+    "asian": false
+   }
+  },
+  {
+   "id": "stracciatella",
+   "name": "Stracciatella",
+   "pop": 50,
+   "tags": {
+    "fruit": false,
+    "nut": false,
+    "chocolate": true,
+    "chunks": true,
+    "colour": "white",
+    "tropical": false,
+    "italianName": true,
+    "spice": false,
+    "dairy": true,
+    "asian": false
+   }
+  },
+  {
+   "id": "hazelnut",
+   "name": "Hazelnut",
+   "aliases": [
+    "nocciola"
+   ],
+   "pop": 48,
+   "tags": {
+    "fruit": false,
+    "nut": true,
+    "chocolate": false,
+    "chunks": false,
+    "colour": "brown",
+    "tropical": false,
+    "italianName": false,
+    "spice": false,
+    "dairy": true,
+    "asian": false
+   }
+  },
+  {
+   "id": "cherry",
+   "name": "Cherry",
+   "aliases": [
+    "black cherry",
+    "cherry garcia",
+    "amarena"
+   ],
+   "pop": 46,
+   "tags": {
+    "fruit": true,
+    "nut": false,
+    "chocolate": false,
+    "chunks": true,
+    "colour": "red",
+    "tropical": false,
+    "italianName": false,
+    "spice": false,
+    "dairy": true,
+    "asian": false
+   }
+  },
+  {
+   "id": "peanut-butter",
+   "name": "Peanut butter",
+   "aliases": [
+    "peanut butter cup"
+   ],
+   "pop": 46,
+   "tags": {
+    "fruit": false,
+    "nut": true,
+    "chocolate": false,
+    "chunks": false,
+    "colour": "brown",
+    "tropical": false,
+    "italianName": false,
+    "spice": false,
+    "dairy": true,
+    "asian": false
+   }
+  },
+  {
+   "id": "bubblegum",
+   "name": "Bubblegum",
+   "aliases": [
+    "bubble gum"
+   ],
+   "pop": 44,
+   "tags": {
+    "fruit": false,
+    "nut": false,
+    "chocolate": false,
+    "chunks": false,
+    "colour": "pink",
+    "tropical": false,
+    "italianName": false,
+    "spice": false,
+    "dairy": true,
+    "asian": false
+   }
+  },
+  {
+   "id": "caramel",
+   "name": "Caramel",
+   "pop": 44,
+   "tags": {
+    "fruit": false,
+    "nut": false,
+    "chocolate": false,
+    "chunks": false,
+    "colour": "yellow",
+    "tropical": false,
+    "italianName": false,
+    "spice": false,
+    "dairy": true,
+    "asian": false
+   }
+  },
+  {
+   "id": "birthday-cake",
+   "name": "Birthday cake",
+   "aliases": [
+    "cake batter",
+    "funfetti"
+   ],
+   "pop": 42,
+   "tags": {
+    "fruit": false,
+    "nut": false,
+    "chocolate": false,
+    "chunks": true,
+    "colour": "white",
+    "tropical": false,
+    "italianName": false,
+    "spice": false,
+    "dairy": true,
+    "asian": false
+   }
+  },
+  {
+   "id": "dulce-de-leche",
+   "name": "Dulce de leche",
+   "pop": 40,
+   "tags": {
+    "fruit": false,
+    "nut": false,
+    "chocolate": false,
+    "chunks": false,
+    "colour": "brown",
+    "tropical": false,
+    "italianName": false,
+    "spice": false,
+    "dairy": true,
+    "asian": false
+   }
+  },
+  {
+   "id": "tutti-frutti",
+   "name": "Tutti frutti",
+   "aliases": [
+    "tutti-frutti"
+   ],
+   "pop": 40,
+   "tags": {
+    "fruit": true,
+    "nut": false,
+    "chocolate": false,
+    "chunks": true,
+    "colour": "other",
+    "tropical": false,
+    "italianName": true,
+    "spice": false,
+    "dairy": true,
+    "asian": false
+   }
+  },
+  {
+   "id": "honeycomb",
+   "name": "Honeycomb",
+   "aliases": [
+    "hokey pokey"
+   ],
+   "pop": 36,
+   "tags": {
+    "fruit": false,
+    "nut": false,
+    "chocolate": false,
+    "chunks": true,
+    "colour": "yellow",
+    "tropical": false,
+    "italianName": false,
+    "spice": false,
+    "dairy": true,
+    "asian": false
+   }
+  },
+  {
+   "id": "toffee",
+   "name": "Toffee",
+   "aliases": [
+    "toffee crunch"
+   ],
+   "pop": 36,
+   "tags": {
+    "fruit": false,
+    "nut": false,
+    "chocolate": false,
+    "chunks": true,
+    "colour": "yellow",
+    "tropical": false,
+    "italianName": false,
+    "spice": false,
+    "dairy": true,
+    "asian": false
+   }
+  },
+  {
+   "id": "butterscotch",
+   "name": "Butterscotch",
+   "pop": 36,
+   "tags": {
+    "fruit": false,
+    "nut": false,
+    "chocolate": false,
+    "chunks": false,
+    "colour": "yellow",
+    "tropical": false,
+    "italianName": false,
+    "spice": false,
+    "dairy": true,
+    "asian": false
+   }
+  },
+  {
+   "id": "moose-tracks",
+   "name": "Moose tracks",
+   "pop": 34,
+   "tags": {
+    "fruit": false,
+    "nut": true,
+    "chocolate": true,
+    "chunks": true,
+    "colour": "white",
+    "tropical": false,
+    "italianName": false,
+    "spice": false,
+    "dairy": true,
+    "asian": false
+   }
+  },
+  {
+   "id": "double-chocolate",
+   "name": "Double chocolate",
+   "aliases": [
+    "chocolate fudge",
+    "triple chocolate"
+   ],
+   "pop": 34,
+   "tags": {
+    "fruit": false,
+    "nut": false,
+    "chocolate": true,
+    "chunks": true,
+    "colour": "brown",
+    "tropical": false,
+    "italianName": false,
+    "spice": false,
+    "dairy": true,
+    "asian": false
+   }
+  },
+  {
+   "id": "peach",
+   "name": "Peach",
+   "pop": 32,
+   "tags": {
+    "fruit": true,
+    "nut": false,
+    "chocolate": false,
+    "chunks": false,
+    "colour": "orange",
+    "tropical": false,
+    "italianName": false,
+    "spice": false,
+    "dairy": true,
+    "asian": false
+   }
+  },
+  {
+   "id": "blueberry",
+   "name": "Blueberry",
+   "pop": 32,
+   "tags": {
+    "fruit": true,
+    "nut": false,
+    "chocolate": false,
+    "chunks": false,
+    "colour": "purple",
+    "tropical": false,
+    "italianName": false,
+    "spice": false,
+    "dairy": true,
+    "asian": false
+   }
+  },
+  {
+   "id": "mint",
+   "name": "Mint",
+   "aliases": [
+    "peppermint",
+    "spearmint"
+   ],
+   "pop": 32,
+   "tags": {
+    "fruit": false,
+    "nut": false,
+    "chocolate": false,
+    "chunks": false,
+    "colour": "green",
+    "tropical": false,
+    "italianName": false,
+    "spice": false,
+    "dairy": true,
+    "asian": false
+   }
+  },
+  {
+   "id": "passion-fruit",
+   "name": "Passion fruit",
+   "aliases": [
+    "passionfruit"
+   ],
+   "pop": 30,
+   "tags": {
+    "fruit": true,
+    "nut": false,
+    "chocolate": false,
+    "chunks": false,
+    "colour": "yellow",
+    "tropical": true,
+    "italianName": false,
+    "spice": false,
+    "dairy": false,
+    "asian": false
+   }
+  },
+  {
+   "id": "cheesecake",
+   "name": "Cheesecake",
+   "aliases": [
+    "new york cheesecake"
+   ],
+   "pop": 30,
+   "tags": {
+    "fruit": false,
+    "nut": false,
+    "chocolate": false,
+    "chunks": true,
+    "colour": "white",
+    "tropical": false,
+    "italianName": false,
+    "spice": false,
+    "dairy": true,
+    "asian": false
+   }
+  },
+  {
+   "id": "brownie",
+   "name": "Brownie",
+   "aliases": [
+    "chocolate brownie",
+    "fudge brownie"
+   ],
+   "pop": 30,
+   "tags": {
+    "fruit": false,
+    "nut": false,
+    "chocolate": true,
+    "chunks": true,
+    "colour": "brown",
+    "tropical": false,
+    "italianName": false,
+    "spice": false,
+    "dairy": true,
+    "asian": false
+   }
+  },
+  {
+   "id": "cotton-candy",
+   "name": "Cotton candy",
+   "aliases": [
+    "candy floss"
+   ],
+   "pop": 30,
+   "tags": {
+    "fruit": false,
+    "nut": false,
+    "chocolate": false,
+    "chunks": false,
+    "colour": "pink",
+    "tropical": false,
+    "italianName": false,
+    "spice": false,
+    "dairy": true,
+    "asian": false
+   }
+  },
+  {
+   "id": "tiramisu",
+   "name": "Tiramisu",
+   "aliases": [
+    "tiramisù"
+   ],
+   "pop": 30,
+   "tags": {
+    "fruit": false,
+    "nut": false,
+    "chocolate": true,
+    "chunks": false,
+    "colour": "brown",
+    "tropical": false,
+    "italianName": true,
+    "spice": false,
+    "dairy": true,
+    "asian": false
+   }
+  },
+  {
+   "id": "raspberry-ripple",
+   "name": "Raspberry ripple",
+   "aliases": [
+    "ripple"
+   ],
+   "pop": 30,
+   "tags": {
+    "fruit": true,
+    "nut": false,
+    "chocolate": false,
+    "chunks": false,
+    "colour": "pink",
+    "tropical": false,
+    "italianName": false,
+    "spice": false,
+    "dairy": true,
+    "asian": false
+   }
+  },
+  {
+   "id": "pineapple",
+   "name": "Pineapple",
+   "pop": 28,
+   "tags": {
+    "fruit": true,
+    "nut": false,
+    "chocolate": false,
+    "chunks": false,
+    "colour": "yellow",
+    "tropical": true,
+    "italianName": false,
+    "spice": false,
+    "dairy": false,
+    "asian": false
+   }
+  },
+  {
+   "id": "black-sesame",
+   "name": "Black sesame",
+   "aliases": [
+    "sesame"
+   ],
+   "pop": 28,
+   "tags": {
+    "fruit": false,
+    "nut": true,
+    "chocolate": false,
+    "chunks": false,
+    "colour": "other",
+    "tropical": false,
+    "italianName": false,
+    "spice": false,
+    "dairy": true,
+    "asian": true
+   }
+  },
+  {
+   "id": "cinnamon",
+   "name": "Cinnamon",
+   "pop": 28,
+   "tags": {
+    "fruit": false,
+    "nut": false,
+    "chocolate": false,
+    "chunks": false,
+    "colour": "brown",
+    "tropical": false,
+    "italianName": false,
+    "spice": true,
+    "dairy": true,
+    "asian": false
+   }
+  },
+  {
+   "id": "lavender",
+   "name": "Lavender",
+   "pop": 26,
+   "tags": {
+    "fruit": false,
+    "nut": false,
+    "chocolate": false,
+    "chunks": false,
+    "colour": "purple",
+    "tropical": false,
+    "italianName": false,
+    "spice": false,
+    "dairy": true,
+    "asian": false
+   }
+  },
+  {
+   "id": "honey",
+   "name": "Honey",
+   "pop": 26,
+   "tags": {
+    "fruit": false,
+    "nut": false,
+    "chocolate": false,
+    "chunks": false,
+    "colour": "yellow",
+    "tropical": false,
+    "italianName": false,
+    "spice": false,
+    "dairy": true,
+    "asian": false
+   }
+  },
+  {
+   "id": "pumpkin-spice",
+   "name": "Pumpkin spice",
+   "aliases": [
+    "pumpkin"
+   ],
+   "pop": 26,
+   "tags": {
+    "fruit": false,
+    "nut": false,
+    "chocolate": false,
+    "chunks": false,
+    "colour": "orange",
+    "tropical": false,
+    "italianName": false,
+    "spice": true,
+    "dairy": true,
+    "asian": false
+   }
+  },
+  {
+   "id": "ginger",
+   "name": "Ginger",
+   "aliases": [
+    "stem ginger"
+   ],
+   "pop": 24,
+   "tags": {
+    "fruit": false,
+    "nut": false,
+    "chocolate": false,
+    "chunks": false,
+    "colour": "yellow",
+    "tropical": false,
+    "italianName": false,
+    "spice": true,
+    "dairy": true,
+    "asian": false
+   }
+  },
+  {
+   "id": "red-bean",
+   "name": "Red bean",
+   "aliases": [
+    "azuki",
+    "adzuki"
+   ],
+   "pop": 24,
+   "tags": {
+    "fruit": false,
+    "nut": false,
+    "chocolate": false,
+    "chunks": false,
+    "colour": "purple",
+    "tropical": false,
+    "italianName": false,
+    "spice": false,
+    "dairy": true,
+    "asian": true
+   }
+  },
+  {
+   "id": "ube",
+   "name": "Ube",
+   "aliases": [
+    "purple yam"
+   ],
+   "pop": 24,
+   "tags": {
+    "fruit": false,
+    "nut": false,
+    "chocolate": false,
+    "chunks": false,
+    "colour": "purple",
+    "tropical": false,
+    "italianName": false,
+    "spice": false,
+    "dairy": true,
+    "asian": true
+   }
+  },
+  {
+   "id": "orange",
+   "name": "Orange",
+   "aliases": [
+    "orange sorbet"
+   ],
+   "pop": 24,
+   "tags": {
+    "fruit": true,
+    "nut": false,
+    "chocolate": false,
+    "chunks": false,
+    "colour": "orange",
+    "tropical": false,
+    "italianName": false,
+    "spice": false,
+    "dairy": false,
+    "asian": false
+   }
+  },
+  {
+   "id": "fior-di-latte",
+   "name": "Fior di latte",
+   "aliases": [
+    "sweet cream",
+    "milk"
+   ],
+   "pop": 24,
+   "tags": {
+    "fruit": false,
+    "nut": false,
+    "chocolate": false,
+    "chunks": false,
+    "colour": "white",
+    "tropical": false,
+    "italianName": true,
+    "spice": false,
+    "dairy": true,
+    "asian": false
+   }
+  },
+  {
+   "id": "watermelon",
+   "name": "Watermelon",
+   "pop": 22,
+   "tags": {
+    "fruit": true,
+    "nut": false,
+    "chocolate": false,
+    "chunks": false,
+    "colour": "red",
+    "tropical": false,
+    "italianName": false,
+    "spice": false,
+    "dairy": false,
+    "asian": false
+   }
+  },
+  {
+   "id": "almond",
+   "name": "Almond",
+   "aliases": [
+    "mandorla"
+   ],
+   "pop": 22,
+   "tags": {
+    "fruit": false,
+    "nut": true,
+    "chocolate": false,
+    "chunks": false,
+    "colour": "white",
+    "tropical": false,
+    "italianName": false,
+    "spice": false,
+    "dairy": true,
+    "asian": false
+   }
+  },
+  {
+   "id": "maple-walnut",
+   "name": "Maple walnut",
+   "aliases": [
+    "maple"
+   ],
+   "pop": 22,
+   "tags": {
+    "fruit": false,
+    "nut": true,
+    "chocolate": false,
+    "chunks": true,
+    "colour": "yellow",
+    "tropical": false,
+    "italianName": false,
+    "spice": false,
+    "dairy": true,
+    "asian": false
+   }
+  },
+  {
+   "id": "taro",
+   "name": "Taro",
+   "pop": 20,
+   "tags": {
+    "fruit": false,
+    "nut": false,
+    "chocolate": false,
+    "chunks": false,
+    "colour": "purple",
+    "tropical": false,
+    "italianName": false,
+    "spice": false,
+    "dairy": true,
+    "asian": true
+   }
+  },
+  {
+   "id": "lychee",
+   "name": "Lychee",
+   "aliases": [
+    "litchi"
+   ],
+   "pop": 20,
+   "tags": {
+    "fruit": true,
+    "nut": false,
+    "chocolate": false,
+    "chunks": false,
+    "colour": "white",
+    "tropical": true,
+    "italianName": false,
+    "spice": false,
+    "dairy": false,
+    "asian": true
+   }
+  },
+  {
+   "id": "lime",
+   "name": "Lime",
+   "aliases": [
+    "lime sorbet"
+   ],
+   "pop": 20,
+   "tags": {
+    "fruit": true,
+    "nut": false,
+    "chocolate": false,
+    "chunks": false,
+    "colour": "green",
+    "tropical": false,
+    "italianName": false,
+    "spice": false,
+    "dairy": false,
+    "asian": false
+   }
+  },
+  {
+   "id": "gianduja",
+   "name": "Gianduja",
+   "aliases": [
+    "gianduia"
+   ],
+   "pop": 18,
+   "tags": {
+    "fruit": false,
+    "nut": true,
+    "chocolate": true,
+    "chunks": false,
+    "colour": "brown",
+    "tropical": false,
+    "italianName": true,
+    "spice": false,
+    "dairy": true,
+    "asian": false
+   }
+  },
+  {
+   "id": "blackcurrant",
+   "name": "Blackcurrant",
+   "aliases": [
+    "cassis"
+   ],
+   "pop": 18,
+   "tags": {
+    "fruit": true,
+    "nut": false,
+    "chocolate": false,
+    "chunks": false,
+    "colour": "purple",
+    "tropical": false,
+    "italianName": false,
+    "spice": false,
+    "dairy": false,
+    "asian": false
+   }
+  },
+  {
+   "id": "apple-pie",
+   "name": "Apple pie",
+   "pop": 16,
+   "tags": {
+    "fruit": true,
+    "nut": false,
+    "chocolate": false,
+    "chunks": true,
+    "colour": "yellow",
+    "tropical": false,
+    "italianName": false,
+    "spice": true,
+    "dairy": true,
+    "asian": false
+   }
+  },
+  {
+   "id": "spumoni",
+   "name": "Spumoni",
+   "pop": 16,
+   "tags": {
+    "fruit": true,
+    "nut": true,
+    "chocolate": true,
+    "chunks": true,
+    "colour": "other",
+    "tropical": false,
+    "italianName": true,
+    "spice": false,
+    "dairy": true,
+    "asian": false
+   }
+  },
+  {
+   "id": "eggnog",
+   "name": "Eggnog",
+   "pop": 16,
+   "tags": {
+    "fruit": false,
+    "nut": false,
+    "chocolate": false,
+    "chunks": false,
+    "colour": "yellow",
+    "tropical": false,
+    "italianName": false,
+    "spice": true,
+    "dairy": true,
+    "asian": false
+   }
+  },
+  {
+   "id": "cardamom",
+   "name": "Cardamom",
+   "aliases": [
+    "kulfi"
+   ],
+   "pop": 14,
+   "tags": {
+    "fruit": false,
+    "nut": false,
+    "chocolate": false,
+    "chunks": false,
+    "colour": "white",
+    "tropical": false,
+    "italianName": false,
+    "spice": true,
+    "dairy": true,
+    "asian": false
+   }
+  },
+  {
+   "id": "zabaglione",
+   "name": "Zabaglione",
+   "aliases": [
+    "zabaione"
+   ],
+   "pop": 12,
+   "tags": {
+    "fruit": false,
+    "nut": false,
+    "chocolate": false,
+    "chunks": false,
+    "colour": "yellow",
+    "tropical": false,
+    "italianName": true,
+    "spice": false,
+    "dairy": true,
+    "asian": false
+   }
+  },
+  {
+   "id": "malaga",
+   "name": "Malaga",
+   "pop": 12,
+   "tags": {
+    "fruit": true,
+    "nut": false,
+    "chocolate": false,
+    "chunks": true,
+    "colour": "white",
+    "tropical": false,
+    "italianName": false,
+    "spice": false,
+    "dairy": true,
+    "asian": false
+   }
+  },
+  {
+   "id": "durian",
+   "name": "Durian",
+   "pop": 12,
+   "tags": {
+    "fruit": true,
+    "nut": false,
+    "chocolate": false,
+    "chunks": false,
+    "colour": "yellow",
+    "tropical": true,
+    "italianName": false,
+    "spice": false,
+    "dairy": true,
+    "asian": true
+   }
+  },
+  {
+   "id": "bacio",
+   "name": "Bacio",
+   "aliases": [
+    "baci"
+   ],
+   "pop": 12,
+   "tags": {
+    "fruit": false,
+    "nut": true,
+    "chocolate": true,
+    "chunks": true,
+    "colour": "brown",
+    "tropical": false,
+    "italianName": true,
+    "spice": false,
+    "dairy": true,
+    "asian": false
+   }
+  }
+ ]
+}

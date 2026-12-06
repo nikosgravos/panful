@@ -1,0 +1,1125 @@
+{
+ "id": "salad",
+ "title": "Salads",
+ "rules": "A salad, by its everyday name or the name of a dish (Caesar, coleslaw, tabbouleh). Dressings on their own don't count. from = where it comes from: europe, americas, asia (the Middle East counts), africa, worldwide (everyday salads made everywhere: green salad, fruit salad, pasta salad). leaves = based on lettuce or other salad leaves. meat = has meat as usually made (chicken and bacon count; fish doesn't). fish = has fish or seafood as usually made (anchovies count). cheese = has cheese as usually made. egg = has egg as usually made. fruit = has fruit as a main part (tomatoes and avocados don't count). mayo = dressed with mayonnaise. bread = has bread or croutons in it. cooked = its main ingredient is cooked (potatoes, pasta, rice, grains, beans). namedAfter = named after a person or a place (Caesar, Waldorf, Niçoise).",
+ "source": "Hand-made list: scripts/pools/lists/salad.txt (npm run pool:list salad)",
+ "built": "2026-12-06",
+ "answers": [
+  {
+   "id": "caesar-salad",
+   "name": "Caesar salad",
+   "aliases": [
+    "caesar",
+    "chicken caesar"
+   ],
+   "pop": 98,
+   "tags": {
+    "from": "americas",
+    "leaves": true,
+    "meat": false,
+    "fish": true,
+    "cheese": true,
+    "egg": true,
+    "fruit": false,
+    "mayo": false,
+    "bread": true,
+    "cooked": false,
+    "namedAfter": true
+   }
+  },
+  {
+   "id": "greek-salad",
+   "name": "Greek salad",
+   "aliases": [
+    "horiatiki",
+    "village salad"
+   ],
+   "pop": 92,
+   "tags": {
+    "from": "europe",
+    "leaves": false,
+    "meat": false,
+    "fish": false,
+    "cheese": true,
+    "egg": false,
+    "fruit": false,
+    "mayo": false,
+    "bread": false,
+    "cooked": false,
+    "namedAfter": true
+   }
+  },
+  {
+   "id": "garden-salad",
+   "name": "Garden salad",
+   "aliases": [
+    "green salad",
+    "side salad",
+    "mixed salad",
+    "tossed salad",
+    "house salad"
+   ],
+   "pop": 84,
+   "tags": {
+    "from": "worldwide",
+    "leaves": true,
+    "meat": false,
+    "fish": false,
+    "cheese": false,
+    "egg": false,
+    "fruit": false,
+    "mayo": false,
+    "bread": false,
+    "cooked": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "coleslaw",
+   "name": "Coleslaw",
+   "aliases": [
+    "slaw",
+    "cole slaw"
+   ],
+   "pop": 84,
+   "tags": {
+    "from": "americas",
+    "leaves": false,
+    "meat": false,
+    "fish": false,
+    "cheese": false,
+    "egg": false,
+    "fruit": false,
+    "mayo": true,
+    "bread": false,
+    "cooked": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "potato-salad",
+   "name": "Potato salad",
+   "aliases": [
+    "kartoffelsalat"
+   ],
+   "pop": 84,
+   "tags": {
+    "from": "europe",
+    "leaves": false,
+    "meat": false,
+    "fish": false,
+    "cheese": false,
+    "egg": false,
+    "fruit": false,
+    "mayo": true,
+    "bread": false,
+    "cooked": true,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "caprese-salad",
+   "name": "Caprese salad",
+   "aliases": [
+    "caprese",
+    "insalata caprese"
+   ],
+   "pop": 80,
+   "tags": {
+    "from": "europe",
+    "leaves": false,
+    "meat": false,
+    "fish": false,
+    "cheese": true,
+    "egg": false,
+    "fruit": false,
+    "mayo": false,
+    "bread": false,
+    "cooked": false,
+    "namedAfter": true
+   }
+  },
+  {
+   "id": "fruit-salad",
+   "name": "Fruit salad",
+   "aliases": [
+    "fruit cocktail",
+    "macedonia"
+   ],
+   "pop": 80,
+   "tags": {
+    "from": "worldwide",
+    "leaves": false,
+    "meat": false,
+    "fish": false,
+    "cheese": false,
+    "egg": false,
+    "fruit": true,
+    "mayo": false,
+    "bread": false,
+    "cooked": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "cobb-salad",
+   "name": "Cobb salad",
+   "aliases": [
+    "cobb"
+   ],
+   "pop": 72,
+   "tags": {
+    "from": "americas",
+    "leaves": true,
+    "meat": true,
+    "fish": false,
+    "cheese": true,
+    "egg": true,
+    "fruit": false,
+    "mayo": false,
+    "bread": false,
+    "cooked": false,
+    "namedAfter": true
+   }
+  },
+  {
+   "id": "pasta-salad",
+   "name": "Pasta salad",
+   "aliases": [
+    "macaroni salad"
+   ],
+   "pop": 72,
+   "tags": {
+    "from": "worldwide",
+    "leaves": false,
+    "meat": false,
+    "fish": false,
+    "cheese": false,
+    "egg": false,
+    "fruit": false,
+    "mayo": true,
+    "bread": false,
+    "cooked": true,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "waldorf-salad",
+   "name": "Waldorf salad",
+   "aliases": [
+    "waldorf"
+   ],
+   "pop": 70,
+   "tags": {
+    "from": "americas",
+    "leaves": true,
+    "meat": false,
+    "fish": false,
+    "cheese": false,
+    "egg": false,
+    "fruit": true,
+    "mayo": true,
+    "bread": false,
+    "cooked": false,
+    "namedAfter": true
+   }
+  },
+  {
+   "id": "nicoise-salad",
+   "name": "Niçoise salad",
+   "aliases": [
+    "salade niçoise",
+    "nicoise",
+    "nicoise salad"
+   ],
+   "pop": 64,
+   "tags": {
+    "from": "europe",
+    "leaves": true,
+    "meat": false,
+    "fish": true,
+    "cheese": false,
+    "egg": true,
+    "fruit": false,
+    "mayo": false,
+    "bread": false,
+    "cooked": true,
+    "namedAfter": true
+   }
+  },
+  {
+   "id": "tabbouleh",
+   "name": "Tabbouleh",
+   "aliases": [
+    "tabouli",
+    "tabouleh"
+   ],
+   "pop": 64,
+   "tags": {
+    "from": "asia",
+    "leaves": false,
+    "meat": false,
+    "fish": false,
+    "cheese": false,
+    "egg": false,
+    "fruit": false,
+    "mayo": false,
+    "bread": false,
+    "cooked": true,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "chicken-salad",
+   "name": "Chicken salad",
+   "aliases": [
+    "coronation chicken"
+   ],
+   "pop": 60,
+   "tags": {
+    "from": "americas",
+    "leaves": false,
+    "meat": true,
+    "fish": false,
+    "cheese": false,
+    "egg": false,
+    "fruit": false,
+    "mayo": true,
+    "bread": false,
+    "cooked": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "egg-salad",
+   "name": "Egg salad",
+   "aliases": [
+    "egg mayo",
+    "egg mayonnaise"
+   ],
+   "pop": 58,
+   "tags": {
+    "from": "americas",
+    "leaves": false,
+    "meat": false,
+    "fish": false,
+    "cheese": false,
+    "egg": true,
+    "fruit": false,
+    "mayo": true,
+    "bread": false,
+    "cooked": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "tuna-salad",
+   "name": "Tuna salad",
+   "aliases": [
+    "tuna mayo",
+    "tuna mayonnaise"
+   ],
+   "pop": 58,
+   "tags": {
+    "from": "americas",
+    "leaves": false,
+    "meat": false,
+    "fish": true,
+    "cheese": false,
+    "egg": false,
+    "fruit": false,
+    "mayo": true,
+    "bread": false,
+    "cooked": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "fattoush",
+   "name": "Fattoush",
+   "pop": 50,
+   "tags": {
+    "from": "asia",
+    "leaves": true,
+    "meat": false,
+    "fish": false,
+    "cheese": false,
+    "egg": false,
+    "fruit": false,
+    "mayo": false,
+    "bread": true,
+    "cooked": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "taco-salad",
+   "name": "Taco salad",
+   "pop": 50,
+   "tags": {
+    "from": "americas",
+    "leaves": true,
+    "meat": true,
+    "fish": false,
+    "cheese": true,
+    "egg": false,
+    "fruit": false,
+    "mayo": false,
+    "bread": false,
+    "cooked": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "chef-salad",
+   "name": "Chef salad",
+   "aliases": [
+    "chef's salad"
+   ],
+   "pop": 48,
+   "tags": {
+    "from": "americas",
+    "leaves": true,
+    "meat": true,
+    "fish": false,
+    "cheese": true,
+    "egg": true,
+    "fruit": false,
+    "mayo": false,
+    "bread": false,
+    "cooked": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "russian-salad",
+   "name": "Russian salad",
+   "aliases": [
+    "olivier salad",
+    "olivier",
+    "salad olivier"
+   ],
+   "pop": 48,
+   "tags": {
+    "from": "europe",
+    "leaves": false,
+    "meat": true,
+    "fish": false,
+    "cheese": false,
+    "egg": true,
+    "fruit": false,
+    "mayo": true,
+    "bread": false,
+    "cooked": true,
+    "namedAfter": true
+   }
+  },
+  {
+   "id": "spinach-salad",
+   "name": "Spinach salad",
+   "pop": 44,
+   "tags": {
+    "from": "americas",
+    "leaves": true,
+    "meat": true,
+    "fish": false,
+    "cheese": false,
+    "egg": true,
+    "fruit": false,
+    "mayo": false,
+    "bread": false,
+    "cooked": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "wedge-salad",
+   "name": "Wedge salad",
+   "aliases": [
+    "iceberg wedge"
+   ],
+   "pop": 40,
+   "tags": {
+    "from": "americas",
+    "leaves": true,
+    "meat": true,
+    "fish": false,
+    "cheese": true,
+    "egg": false,
+    "fruit": false,
+    "mayo": false,
+    "bread": false,
+    "cooked": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "panzanella",
+   "name": "Panzanella",
+   "aliases": [
+    "bread salad"
+   ],
+   "pop": 40,
+   "tags": {
+    "from": "europe",
+    "leaves": false,
+    "meat": false,
+    "fish": false,
+    "cheese": false,
+    "egg": false,
+    "fruit": false,
+    "mayo": false,
+    "bread": true,
+    "cooked": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "som-tam",
+   "name": "Som tam",
+   "aliases": [
+    "papaya salad",
+    "green papaya salad"
+   ],
+   "pop": 40,
+   "tags": {
+    "from": "asia",
+    "leaves": false,
+    "meat": false,
+    "fish": true,
+    "cheese": false,
+    "egg": false,
+    "fruit": true,
+    "mayo": false,
+    "bread": false,
+    "cooked": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "kale-salad",
+   "name": "Kale salad",
+   "pop": 36,
+   "tags": {
+    "from": "americas",
+    "leaves": true,
+    "meat": false,
+    "fish": false,
+    "cheese": true,
+    "egg": false,
+    "fruit": false,
+    "mayo": false,
+    "bread": false,
+    "cooked": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "quinoa-salad",
+   "name": "Quinoa salad",
+   "pop": 36,
+   "tags": {
+    "from": "worldwide",
+    "leaves": false,
+    "meat": false,
+    "fish": false,
+    "cheese": false,
+    "egg": false,
+    "fruit": false,
+    "mayo": false,
+    "bread": false,
+    "cooked": true,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "seaweed-salad",
+   "name": "Seaweed salad",
+   "aliases": [
+    "wakame salad"
+   ],
+   "pop": 36,
+   "tags": {
+    "from": "asia",
+    "leaves": false,
+    "meat": false,
+    "fish": false,
+    "cheese": false,
+    "egg": false,
+    "fruit": false,
+    "mayo": false,
+    "bread": false,
+    "cooked": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "prawn-cocktail",
+   "name": "Prawn cocktail",
+   "aliases": [
+    "shrimp cocktail"
+   ],
+   "pop": 34,
+   "tags": {
+    "from": "europe",
+    "leaves": true,
+    "meat": false,
+    "fish": true,
+    "cheese": false,
+    "egg": false,
+    "fruit": false,
+    "mayo": true,
+    "bread": false,
+    "cooked": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "cucumber-salad",
+   "name": "Cucumber salad",
+   "pop": 32,
+   "tags": {
+    "from": "worldwide",
+    "leaves": false,
+    "meat": false,
+    "fish": false,
+    "cheese": false,
+    "egg": false,
+    "fruit": false,
+    "mayo": false,
+    "bread": false,
+    "cooked": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "larb",
+   "name": "Larb",
+   "aliases": [
+    "laab",
+    "larb gai"
+   ],
+   "pop": 30,
+   "tags": {
+    "from": "asia",
+    "leaves": false,
+    "meat": true,
+    "fish": false,
+    "cheese": false,
+    "egg": false,
+    "fruit": false,
+    "mayo": false,
+    "bread": false,
+    "cooked": true,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "israeli-salad",
+   "name": "Israeli salad",
+   "pop": 30,
+   "tags": {
+    "from": "asia",
+    "leaves": false,
+    "meat": false,
+    "fish": false,
+    "cheese": false,
+    "egg": false,
+    "fruit": false,
+    "mayo": false,
+    "bread": false,
+    "cooked": false,
+    "namedAfter": true
+   }
+  },
+  {
+   "id": "tomato-salad",
+   "name": "Tomato salad",
+   "pop": 30,
+   "tags": {
+    "from": "worldwide",
+    "leaves": false,
+    "meat": false,
+    "fish": false,
+    "cheese": false,
+    "egg": false,
+    "fruit": false,
+    "mayo": false,
+    "bread": false,
+    "cooked": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "three-bean-salad",
+   "name": "Three-bean salad",
+   "aliases": [
+    "bean salad"
+   ],
+   "pop": 28,
+   "tags": {
+    "from": "americas",
+    "leaves": false,
+    "meat": false,
+    "fish": false,
+    "cheese": false,
+    "egg": false,
+    "fruit": false,
+    "mayo": false,
+    "bread": false,
+    "cooked": true,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "couscous-salad",
+   "name": "Couscous salad",
+   "pop": 26,
+   "tags": {
+    "from": "africa",
+    "leaves": false,
+    "meat": false,
+    "fish": false,
+    "cheese": false,
+    "egg": false,
+    "fruit": false,
+    "mayo": false,
+    "bread": false,
+    "cooked": true,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "rocket-salad",
+   "name": "Rocket salad",
+   "aliases": [
+    "arugula salad"
+   ],
+   "pop": 26,
+   "tags": {
+    "from": "europe",
+    "leaves": true,
+    "meat": false,
+    "fish": false,
+    "cheese": true,
+    "egg": false,
+    "fruit": false,
+    "mayo": false,
+    "bread": false,
+    "cooked": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "shirazi-salad",
+   "name": "Shirazi salad",
+   "pop": 24,
+   "tags": {
+    "from": "asia",
+    "leaves": false,
+    "meat": false,
+    "fish": false,
+    "cheese": false,
+    "egg": false,
+    "fruit": false,
+    "mayo": false,
+    "bread": false,
+    "cooked": false,
+    "namedAfter": true
+   }
+  },
+  {
+   "id": "shopska-salad",
+   "name": "Shopska salad",
+   "aliases": [
+    "shopska"
+   ],
+   "pop": 24,
+   "tags": {
+    "from": "europe",
+    "leaves": false,
+    "meat": false,
+    "fish": false,
+    "cheese": true,
+    "egg": false,
+    "fruit": false,
+    "mayo": false,
+    "bread": false,
+    "cooked": false,
+    "namedAfter": true
+   }
+  },
+  {
+   "id": "watermelon-feta-salad",
+   "name": "Watermelon feta salad",
+   "aliases": [
+    "watermelon salad"
+   ],
+   "pop": 22,
+   "tags": {
+    "from": "asia",
+    "leaves": false,
+    "meat": false,
+    "fish": false,
+    "cheese": true,
+    "egg": false,
+    "fruit": true,
+    "mayo": false,
+    "bread": false,
+    "cooked": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "gado-gado",
+   "name": "Gado-gado",
+   "aliases": [
+    "gado gado"
+   ],
+   "pop": 22,
+   "tags": {
+    "from": "asia",
+    "leaves": false,
+    "meat": false,
+    "fish": false,
+    "cheese": false,
+    "egg": true,
+    "fruit": false,
+    "mayo": false,
+    "bread": false,
+    "cooked": true,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "burrata-salad",
+   "name": "Burrata salad",
+   "pop": 22,
+   "tags": {
+    "from": "europe",
+    "leaves": true,
+    "meat": false,
+    "fish": false,
+    "cheese": true,
+    "egg": false,
+    "fruit": false,
+    "mayo": false,
+    "bread": false,
+    "cooked": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "beetroot-salad",
+   "name": "Beetroot salad",
+   "aliases": [
+    "beet salad"
+   ],
+   "pop": 22,
+   "tags": {
+    "from": "europe",
+    "leaves": false,
+    "meat": false,
+    "fish": false,
+    "cheese": true,
+    "egg": false,
+    "fruit": false,
+    "mayo": false,
+    "bread": false,
+    "cooked": true,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "chopped-salad",
+   "name": "Chopped salad",
+   "pop": 22,
+   "tags": {
+    "from": "americas",
+    "leaves": true,
+    "meat": true,
+    "fish": false,
+    "cheese": true,
+    "egg": false,
+    "fruit": false,
+    "mayo": false,
+    "bread": false,
+    "cooked": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "ambrosia",
+   "name": "Ambrosia",
+   "aliases": [
+    "ambrosia salad"
+   ],
+   "pop": 20,
+   "tags": {
+    "from": "americas",
+    "leaves": false,
+    "meat": false,
+    "fish": false,
+    "cheese": false,
+    "egg": false,
+    "fruit": true,
+    "mayo": false,
+    "bread": false,
+    "cooked": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "kachumber",
+   "name": "Kachumber",
+   "pop": 18,
+   "tags": {
+    "from": "asia",
+    "leaves": false,
+    "meat": false,
+    "fish": false,
+    "cheese": false,
+    "egg": false,
+    "fruit": false,
+    "mayo": false,
+    "bread": false,
+    "cooked": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "lentil-salad",
+   "name": "Lentil salad",
+   "pop": 18,
+   "tags": {
+    "from": "worldwide",
+    "leaves": false,
+    "meat": false,
+    "fish": false,
+    "cheese": false,
+    "egg": false,
+    "fruit": false,
+    "mayo": false,
+    "bread": false,
+    "cooked": true,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "rice-salad",
+   "name": "Rice salad",
+   "pop": 18,
+   "tags": {
+    "from": "worldwide",
+    "leaves": false,
+    "meat": false,
+    "fish": false,
+    "cheese": false,
+    "egg": false,
+    "fruit": false,
+    "mayo": false,
+    "bread": false,
+    "cooked": true,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "broccoli-salad",
+   "name": "Broccoli salad",
+   "pop": 18,
+   "tags": {
+    "from": "americas",
+    "leaves": false,
+    "meat": true,
+    "fish": false,
+    "cheese": false,
+    "egg": false,
+    "fruit": true,
+    "mayo": true,
+    "bread": false,
+    "cooked": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "carrot-salad",
+   "name": "Carrot salad",
+   "pop": 16,
+   "tags": {
+    "from": "worldwide",
+    "leaves": false,
+    "meat": false,
+    "fish": false,
+    "cheese": false,
+    "egg": false,
+    "fruit": true,
+    "mayo": false,
+    "bread": false,
+    "cooked": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "jello-salad",
+   "name": "Jello salad",
+   "aliases": [
+    "jelly salad"
+   ],
+   "pop": 14,
+   "tags": {
+    "from": "americas",
+    "leaves": false,
+    "meat": false,
+    "fish": false,
+    "cheese": false,
+    "egg": false,
+    "fruit": true,
+    "mayo": false,
+    "bread": false,
+    "cooked": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "herring-salad",
+   "name": "Herring salad",
+   "pop": 14,
+   "tags": {
+    "from": "europe",
+    "leaves": false,
+    "meat": false,
+    "fish": true,
+    "cheese": false,
+    "egg": false,
+    "fruit": false,
+    "mayo": true,
+    "bread": false,
+    "cooked": true,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "glass-noodle-salad",
+   "name": "Glass noodle salad",
+   "aliases": [
+    "yum woon sen"
+   ],
+   "pop": 14,
+   "tags": {
+    "from": "asia",
+    "leaves": false,
+    "meat": false,
+    "fish": true,
+    "cheese": false,
+    "egg": false,
+    "fruit": false,
+    "mayo": false,
+    "bread": false,
+    "cooked": true,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "salade-lyonnaise",
+   "name": "Salade lyonnaise",
+   "aliases": [
+    "lyonnaise salad"
+   ],
+   "pop": 14,
+   "tags": {
+    "from": "europe",
+    "leaves": true,
+    "meat": true,
+    "fish": false,
+    "cheese": false,
+    "egg": true,
+    "fruit": false,
+    "mayo": false,
+    "bread": true,
+    "cooked": false,
+    "namedAfter": true
+   }
+  },
+  {
+   "id": "mesclun",
+   "name": "Mesclun",
+   "aliases": [
+    "spring mix"
+   ],
+   "pop": 14,
+   "tags": {
+    "from": "europe",
+    "leaves": true,
+    "meat": false,
+    "fish": false,
+    "cheese": false,
+    "egg": false,
+    "fruit": false,
+    "mayo": false,
+    "bread": false,
+    "cooked": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "crab-louie",
+   "name": "Crab Louie",
+   "aliases": [
+    "crab louis"
+   ],
+   "pop": 12,
+   "tags": {
+    "from": "americas",
+    "leaves": true,
+    "meat": false,
+    "fish": true,
+    "cheese": false,
+    "egg": true,
+    "fruit": false,
+    "mayo": true,
+    "bread": false,
+    "cooked": false,
+    "namedAfter": true
+   }
+  },
+  {
+   "id": "seven-layer-salad",
+   "name": "Seven-layer salad",
+   "aliases": [
+    "layered salad"
+   ],
+   "pop": 12,
+   "tags": {
+    "from": "americas",
+    "leaves": true,
+    "meat": true,
+    "fish": false,
+    "cheese": true,
+    "egg": true,
+    "fruit": false,
+    "mayo": true,
+    "bread": false,
+    "cooked": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "insalata-mista",
+   "name": "Insalata mista",
+   "pop": 10,
+   "tags": {
+    "from": "europe",
+    "leaves": true,
+    "meat": false,
+    "fish": false,
+    "cheese": false,
+    "egg": false,
+    "fruit": false,
+    "mayo": false,
+    "bread": false,
+    "cooked": false,
+    "namedAfter": false
+   }
+  }
+ ]
+}

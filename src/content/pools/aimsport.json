@@ -1,0 +1,798 @@
+{
+ "id": "aimsport",
+ "title": "Aiming sports and games",
+ "rules": "A sport or game of skill where you aim at a target with your hands: throwing, rolling, sliding, shooting or striking something at a target, a goal or other balls. Video games don't count. how = how you send it: throw, roll, slide, shoot (bows and guns), hit (with a cue, club, mallet or stick). olympic = an event at the Paris 2024 or Milan Cortina 2026 Olympics. team = usually played as teams (pairs count). pub = often played in pubs and bars. table = played on a table. ball = you aim a ball. ice = played on ice. weapon = uses a weapon (bow, gun, axe, knife). outdoors = usually played outdoors. jack = the aim is to finish closest to a small target (a jack, button or pin), not to hit a goal.",
+ "source": "Hand-made list: scripts/pools/lists/aimsport.txt (npm run pool:list aimsport)",
+ "built": "2026-12-06",
+ "answers": [
+  {
+   "id": "darts",
+   "name": "Darts",
+   "aliases": [
+    "dart",
+    "dartboard"
+   ],
+   "pop": 98,
+   "tags": {
+    "how": "throw",
+    "olympic": false,
+    "team": false,
+    "pub": true,
+    "table": false,
+    "ball": false,
+    "ice": false,
+    "weapon": false,
+    "outdoors": false,
+    "jack": false
+   }
+  },
+  {
+   "id": "archery",
+   "name": "Archery",
+   "aliases": [
+    "bow and arrow",
+    "target archery"
+   ],
+   "pop": 94,
+   "tags": {
+    "how": "shoot",
+    "olympic": true,
+    "team": false,
+    "pub": false,
+    "table": false,
+    "ball": false,
+    "ice": false,
+    "weapon": true,
+    "outdoors": true,
+    "jack": false
+   }
+  },
+  {
+   "id": "bowling",
+   "name": "Bowling",
+   "aliases": [
+    "ten-pin bowling",
+    "tenpin bowling",
+    "ten pin"
+   ],
+   "pop": 92,
+   "tags": {
+    "how": "roll",
+    "olympic": false,
+    "team": false,
+    "pub": false,
+    "table": false,
+    "ball": true,
+    "ice": false,
+    "weapon": false,
+    "outdoors": false,
+    "jack": false
+   }
+  },
+  {
+   "id": "golf",
+   "name": "Golf",
+   "pop": 88,
+   "tags": {
+    "how": "hit",
+    "olympic": true,
+    "team": false,
+    "pub": false,
+    "table": false,
+    "ball": true,
+    "ice": false,
+    "weapon": false,
+    "outdoors": true,
+    "jack": false
+   }
+  },
+  {
+   "id": "basketball",
+   "name": "Basketball",
+   "pop": 84,
+   "tags": {
+    "how": "throw",
+    "olympic": true,
+    "team": true,
+    "pub": false,
+    "table": false,
+    "ball": true,
+    "ice": false,
+    "weapon": false,
+    "outdoors": false,
+    "jack": false
+   }
+  },
+  {
+   "id": "pool",
+   "name": "Pool",
+   "aliases": [
+    "eight-ball",
+    "8-ball",
+    "nine-ball",
+    "pool table"
+   ],
+   "pop": 84,
+   "tags": {
+    "how": "hit",
+    "olympic": false,
+    "team": false,
+    "pub": true,
+    "table": true,
+    "ball": true,
+    "ice": false,
+    "weapon": false,
+    "outdoors": false,
+    "jack": false
+   }
+  },
+  {
+   "id": "snooker",
+   "name": "Snooker",
+   "pop": 76,
+   "tags": {
+    "how": "hit",
+    "olympic": false,
+    "team": false,
+    "pub": true,
+    "table": true,
+    "ball": true,
+    "ice": false,
+    "weapon": false,
+    "outdoors": false,
+    "jack": false
+   }
+  },
+  {
+   "id": "shooting",
+   "name": "Shooting",
+   "aliases": [
+    "target shooting",
+    "rifle shooting",
+    "pistol shooting"
+   ],
+   "pop": 74,
+   "tags": {
+    "how": "shoot",
+    "olympic": true,
+    "team": false,
+    "pub": false,
+    "table": false,
+    "ball": false,
+    "ice": false,
+    "weapon": true,
+    "outdoors": true,
+    "jack": false
+   }
+  },
+  {
+   "id": "curling",
+   "name": "Curling",
+   "pop": 74,
+   "tags": {
+    "how": "slide",
+    "olympic": true,
+    "team": true,
+    "pub": false,
+    "table": false,
+    "ball": false,
+    "ice": true,
+    "weapon": false,
+    "outdoors": false,
+    "jack": true
+   }
+  },
+  {
+   "id": "mini-golf",
+   "name": "Mini golf",
+   "aliases": [
+    "crazy golf",
+    "miniature golf",
+    "putt-putt",
+    "minigolf"
+   ],
+   "pop": 70,
+   "tags": {
+    "how": "hit",
+    "olympic": false,
+    "team": false,
+    "pub": false,
+    "table": false,
+    "ball": true,
+    "ice": false,
+    "weapon": false,
+    "outdoors": true,
+    "jack": false
+   }
+  },
+  {
+   "id": "billiards",
+   "name": "Billiards",
+   "aliases": [
+    "carom billiards",
+    "carom"
+   ],
+   "pop": 66,
+   "tags": {
+    "how": "hit",
+    "olympic": false,
+    "team": false,
+    "pub": true,
+    "table": true,
+    "ball": true,
+    "ice": false,
+    "weapon": false,
+    "outdoors": false,
+    "jack": false
+   }
+  },
+  {
+   "id": "bocce",
+   "name": "Bocce",
+   "aliases": [
+    "bocce ball"
+   ],
+   "pop": 62,
+   "tags": {
+    "how": "roll",
+    "olympic": false,
+    "team": true,
+    "pub": false,
+    "table": false,
+    "ball": true,
+    "ice": false,
+    "weapon": false,
+    "outdoors": true,
+    "jack": true
+   }
+  },
+  {
+   "id": "petanque",
+   "name": "Pétanque",
+   "aliases": [
+    "petanque",
+    "boules"
+   ],
+   "pop": 60,
+   "tags": {
+    "how": "throw",
+    "olympic": false,
+    "team": true,
+    "pub": false,
+    "table": false,
+    "ball": true,
+    "ice": false,
+    "weapon": false,
+    "outdoors": true,
+    "jack": true
+   }
+  },
+  {
+   "id": "cornhole",
+   "name": "Cornhole",
+   "aliases": [
+    "bean bag toss",
+    "bags"
+   ],
+   "pop": 60,
+   "tags": {
+    "how": "throw",
+    "olympic": false,
+    "team": true,
+    "pub": true,
+    "table": false,
+    "ball": false,
+    "ice": false,
+    "weapon": false,
+    "outdoors": true,
+    "jack": false
+   }
+  },
+  {
+   "id": "beer-pong",
+   "name": "Beer pong",
+   "aliases": [
+    "beirut"
+   ],
+   "pop": 58,
+   "tags": {
+    "how": "throw",
+    "olympic": false,
+    "team": true,
+    "pub": true,
+    "table": true,
+    "ball": true,
+    "ice": false,
+    "weapon": false,
+    "outdoors": false,
+    "jack": false
+   }
+  },
+  {
+   "id": "axe-throwing",
+   "name": "Axe throwing",
+   "aliases": [
+    "axe-throwing",
+    "hatchet throwing"
+   ],
+   "pop": 56,
+   "tags": {
+    "how": "throw",
+    "olympic": false,
+    "team": false,
+    "pub": true,
+    "table": false,
+    "ball": false,
+    "ice": false,
+    "weapon": true,
+    "outdoors": false,
+    "jack": false
+   }
+  },
+  {
+   "id": "lawn-bowls",
+   "name": "Lawn bowls",
+   "aliases": [
+    "bowls",
+    "crown green bowls"
+   ],
+   "pop": 52,
+   "tags": {
+    "how": "roll",
+    "olympic": false,
+    "team": true,
+    "pub": false,
+    "table": false,
+    "ball": true,
+    "ice": false,
+    "weapon": false,
+    "outdoors": true,
+    "jack": true
+   }
+  },
+  {
+   "id": "horseshoes",
+   "name": "Horseshoes",
+   "aliases": [
+    "horseshoe pitching"
+   ],
+   "pop": 50,
+   "tags": {
+    "how": "throw",
+    "olympic": false,
+    "team": false,
+    "pub": false,
+    "table": false,
+    "ball": false,
+    "ice": false,
+    "weapon": false,
+    "outdoors": true,
+    "jack": false
+   }
+  },
+  {
+   "id": "netball",
+   "name": "Netball",
+   "pop": 50,
+   "tags": {
+    "how": "throw",
+    "olympic": false,
+    "team": true,
+    "pub": false,
+    "table": false,
+    "ball": true,
+    "ice": false,
+    "weapon": false,
+    "outdoors": false,
+    "jack": false
+   }
+  },
+  {
+   "id": "croquet",
+   "name": "Croquet",
+   "pop": 48,
+   "tags": {
+    "how": "hit",
+    "olympic": false,
+    "team": false,
+    "pub": false,
+    "table": false,
+    "ball": true,
+    "ice": false,
+    "weapon": false,
+    "outdoors": true,
+    "jack": false
+   }
+  },
+  {
+   "id": "disc-golf",
+   "name": "Disc golf",
+   "aliases": [
+    "frisbee golf",
+    "frolf"
+   ],
+   "pop": 44,
+   "tags": {
+    "how": "throw",
+    "olympic": false,
+    "team": false,
+    "pub": false,
+    "table": false,
+    "ball": false,
+    "ice": false,
+    "weapon": false,
+    "outdoors": true,
+    "jack": false
+   }
+  },
+  {
+   "id": "clay-pigeon-shooting",
+   "name": "Clay pigeon shooting",
+   "aliases": [
+    "trap shooting",
+    "skeet",
+    "skeet shooting",
+    "clay shooting"
+   ],
+   "pop": 44,
+   "tags": {
+    "how": "shoot",
+    "olympic": true,
+    "team": false,
+    "pub": false,
+    "table": false,
+    "ball": false,
+    "ice": false,
+    "weapon": true,
+    "outdoors": true,
+    "jack": false
+   }
+  },
+  {
+   "id": "skee-ball",
+   "name": "Skee-Ball",
+   "aliases": [
+    "skee ball",
+    "skeeball"
+   ],
+   "pop": 40,
+   "tags": {
+    "how": "roll",
+    "olympic": false,
+    "team": false,
+    "pub": true,
+    "table": false,
+    "ball": true,
+    "ice": false,
+    "weapon": false,
+    "outdoors": false,
+    "jack": false
+   }
+  },
+  {
+   "id": "shuffleboard",
+   "name": "Shuffleboard",
+   "aliases": [
+    "deck shuffleboard"
+   ],
+   "pop": 40,
+   "tags": {
+    "how": "slide",
+    "olympic": false,
+    "team": false,
+    "pub": true,
+    "table": false,
+    "ball": false,
+    "ice": false,
+    "weapon": false,
+    "outdoors": false,
+    "jack": false
+   }
+  },
+  {
+   "id": "biathlon",
+   "name": "Biathlon",
+   "pop": 40,
+   "tags": {
+    "how": "shoot",
+    "olympic": true,
+    "team": false,
+    "pub": false,
+    "table": false,
+    "ball": false,
+    "ice": false,
+    "weapon": true,
+    "outdoors": true,
+    "jack": false
+   }
+  },
+  {
+   "id": "marbles",
+   "name": "Marbles",
+   "pop": 40,
+   "tags": {
+    "how": "hit",
+    "olympic": false,
+    "team": false,
+    "pub": false,
+    "table": false,
+    "ball": true,
+    "ice": false,
+    "weapon": false,
+    "outdoors": true,
+    "jack": false
+   }
+  },
+  {
+   "id": "paintball",
+   "name": "Paintball",
+   "pop": 40,
+   "tags": {
+    "how": "shoot",
+    "olympic": false,
+    "team": true,
+    "pub": false,
+    "table": false,
+    "ball": true,
+    "ice": false,
+    "weapon": true,
+    "outdoors": true,
+    "jack": false
+   }
+  },
+  {
+   "id": "skittles",
+   "name": "Skittles",
+   "aliases": [
+    "nine-pin bowling",
+    "ninepins"
+   ],
+   "pop": 38,
+   "tags": {
+    "how": "roll",
+    "olympic": false,
+    "team": true,
+    "pub": true,
+    "table": false,
+    "ball": true,
+    "ice": false,
+    "weapon": false,
+    "outdoors": false,
+    "jack": false
+   }
+  },
+  {
+   "id": "ring-toss",
+   "name": "Ring toss",
+   "aliases": [
+    "hoopla",
+    "quoits"
+   ],
+   "pop": 36,
+   "tags": {
+    "how": "throw",
+    "olympic": false,
+    "team": false,
+    "pub": false,
+    "table": false,
+    "ball": false,
+    "ice": false,
+    "weapon": false,
+    "outdoors": true,
+    "jack": false
+   }
+  },
+  {
+   "id": "carrom",
+   "name": "Carrom",
+   "aliases": [
+    "carrom board",
+    "karom"
+   ],
+   "pop": 34,
+   "tags": {
+    "how": "hit",
+    "olympic": false,
+    "team": false,
+    "pub": false,
+    "table": true,
+    "ball": false,
+    "ice": false,
+    "weapon": false,
+    "outdoors": false,
+    "jack": false
+   }
+  },
+  {
+   "id": "dodgeball",
+   "name": "Dodgeball",
+   "pop": 34,
+   "tags": {
+    "how": "throw",
+    "olympic": false,
+    "team": true,
+    "pub": false,
+    "table": false,
+    "ball": true,
+    "ice": false,
+    "weapon": false,
+    "outdoors": false,
+    "jack": false
+   }
+  },
+  {
+   "id": "knife-throwing",
+   "name": "Knife throwing",
+   "pop": 26,
+   "tags": {
+    "how": "throw",
+    "olympic": false,
+    "team": false,
+    "pub": false,
+    "table": false,
+    "ball": false,
+    "ice": false,
+    "weapon": true,
+    "outdoors": false,
+    "jack": false
+   }
+  },
+  {
+   "id": "table-shuffleboard",
+   "name": "Table shuffleboard",
+   "aliases": [
+    "shove ha'penny"
+   ],
+   "pop": 22,
+   "tags": {
+    "how": "slide",
+    "olympic": false,
+    "team": false,
+    "pub": true,
+    "table": true,
+    "ball": false,
+    "ice": false,
+    "weapon": false,
+    "outdoors": false,
+    "jack": true
+   }
+  },
+  {
+   "id": "kubb",
+   "name": "Kubb",
+   "aliases": [
+    "viking chess"
+   ],
+   "pop": 22,
+   "tags": {
+    "how": "throw",
+    "olympic": false,
+    "team": true,
+    "pub": false,
+    "table": false,
+    "ball": false,
+    "ice": false,
+    "weapon": false,
+    "outdoors": true,
+    "jack": false
+   }
+  },
+  {
+   "id": "tiddlywinks",
+   "name": "Tiddlywinks",
+   "aliases": [
+    "tiddly winks"
+   ],
+   "pop": 22,
+   "tags": {
+    "how": "hit",
+    "olympic": false,
+    "team": false,
+    "pub": false,
+    "table": true,
+    "ball": false,
+    "ice": false,
+    "weapon": false,
+    "outdoors": false,
+    "jack": false
+   }
+  },
+  {
+   "id": "molkky",
+   "name": "Mölkky",
+   "aliases": [
+    "molkky"
+   ],
+   "pop": 18,
+   "tags": {
+    "how": "throw",
+    "olympic": false,
+    "team": true,
+    "pub": false,
+    "table": false,
+    "ball": false,
+    "ice": false,
+    "weapon": false,
+    "outdoors": true,
+    "jack": false
+   }
+  },
+  {
+   "id": "crokinole",
+   "name": "Crokinole",
+   "pop": 16,
+   "tags": {
+    "how": "hit",
+    "olympic": false,
+    "team": false,
+    "pub": false,
+    "table": true,
+    "ball": false,
+    "ice": false,
+    "weapon": false,
+    "outdoors": false,
+    "jack": true
+   }
+  },
+  {
+   "id": "candlepin-bowling",
+   "name": "Candlepin bowling",
+   "aliases": [
+    "candlepin"
+   ],
+   "pop": 14,
+   "tags": {
+    "how": "roll",
+    "olympic": false,
+    "team": false,
+    "pub": false,
+    "table": false,
+    "ball": true,
+    "ice": false,
+    "weapon": false,
+    "outdoors": false,
+    "jack": false
+   }
+  },
+  {
+   "id": "boccia",
+   "name": "Boccia",
+   "aliases": [
+    "paralympic boccia"
+   ],
+   "pop": 14,
+   "tags": {
+    "how": "throw",
+    "olympic": false,
+    "team": false,
+    "pub": false,
+    "table": false,
+    "ball": true,
+    "ice": false,
+    "weapon": false,
+    "outdoors": false,
+    "jack": true
+   }
+  },
+  {
+   "id": "lawn-darts",
+   "name": "Lawn darts",
+   "aliases": [
+    "jarts"
+   ],
+   "pop": 14,
+   "tags": {
+    "how": "throw",
+    "olympic": false,
+    "team": false,
+    "pub": false,
+    "table": false,
+    "ball": false,
+    "ice": false,
+    "weapon": false,
+    "outdoors": true,
+    "jack": false
+   }
+  }
+ ]
+}

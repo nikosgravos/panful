@@ -1,0 +1,1067 @@
+{
+ "id": "bag",
+ "title": "Bags",
+ "rules": "A kind of bag, by its everyday name: for carrying things, or anything else called a bag (sleeping bag, tea bag). Boxes, baskets and trunks don't count. carried = how you usually carry it: hand (by a handle or in your hand), shoulder (on one shoulder or across the body), back, waist, wheels, none (not carried around). wheels = has wheels. throwaway = usually thrown away after one use. fashion = a fashion accessory people match to an outfit. travel = made mainly for travelling. material = what it's usually made of: plastic, paper, leather, fabric (canvas, nylon, cloth), other. zip = usually closes with a zip. food = made mainly for food or drink. notCarrying = not for carrying your things at all (sleeping bag, punching bag, airbag). size = small (fits in a coat pocket or one hand), medium, large (holds clothes for a few days, or bigger).",
+ "source": "Hand-made list: scripts/pools/lists/bag.txt (npm run pool:list bag)",
+ "built": "2026-12-06",
+ "answers": [
+  {
+   "id": "backpack",
+   "name": "Backpack",
+   "aliases": [
+    "rucksack",
+    "knapsack",
+    "school bag",
+    "schoolbag",
+    "book bag"
+   ],
+   "pop": 98,
+   "tags": {
+    "carried": "back",
+    "wheels": false,
+    "throwaway": false,
+    "fashion": false,
+    "travel": false,
+    "material": "fabric",
+    "zip": true,
+    "food": false,
+    "notCarrying": false,
+    "size": "medium"
+   }
+  },
+  {
+   "id": "handbag",
+   "name": "Handbag",
+   "aliases": [
+    "purse",
+    "ladies bag"
+   ],
+   "pop": 92,
+   "tags": {
+    "carried": "hand",
+    "wheels": false,
+    "throwaway": false,
+    "fashion": true,
+    "travel": false,
+    "material": "leather",
+    "zip": true,
+    "food": false,
+    "notCarrying": false,
+    "size": "medium"
+   }
+  },
+  {
+   "id": "suitcase",
+   "name": "Suitcase",
+   "aliases": [
+    "luggage",
+    "case"
+   ],
+   "pop": 92,
+   "tags": {
+    "carried": "wheels",
+    "wheels": true,
+    "throwaway": false,
+    "fashion": false,
+    "travel": true,
+    "material": "plastic",
+    "zip": true,
+    "food": false,
+    "notCarrying": false,
+    "size": "large"
+   }
+  },
+  {
+   "id": "briefcase",
+   "name": "Briefcase",
+   "aliases": [
+    "attaché case",
+    "attache case"
+   ],
+   "pop": 80,
+   "tags": {
+    "carried": "hand",
+    "wheels": false,
+    "throwaway": false,
+    "fashion": false,
+    "travel": false,
+    "material": "leather",
+    "zip": false,
+    "food": false,
+    "notCarrying": false,
+    "size": "medium"
+   }
+  },
+  {
+   "id": "tote-bag",
+   "name": "Tote bag",
+   "aliases": [
+    "tote"
+   ],
+   "pop": 78,
+   "tags": {
+    "carried": "shoulder",
+    "wheels": false,
+    "throwaway": false,
+    "fashion": true,
+    "travel": false,
+    "material": "fabric",
+    "zip": false,
+    "food": false,
+    "notCarrying": false,
+    "size": "medium"
+   }
+  },
+  {
+   "id": "duffel-bag",
+   "name": "Duffel bag",
+   "aliases": [
+    "duffle bag",
+    "duffel",
+    "holdall",
+    "kit bag"
+   ],
+   "pop": 74,
+   "tags": {
+    "carried": "hand",
+    "wheels": false,
+    "throwaway": false,
+    "fashion": false,
+    "travel": true,
+    "material": "fabric",
+    "zip": true,
+    "food": false,
+    "notCarrying": false,
+    "size": "large"
+   }
+  },
+  {
+   "id": "plastic-bag",
+   "name": "Plastic bag",
+   "aliases": [
+    "carrier bag",
+    "shopping bag",
+    "plastic carrier"
+   ],
+   "pop": 74,
+   "tags": {
+    "carried": "hand",
+    "wheels": false,
+    "throwaway": true,
+    "fashion": false,
+    "travel": false,
+    "material": "plastic",
+    "zip": false,
+    "food": false,
+    "notCarrying": false,
+    "size": "medium"
+   }
+  },
+  {
+   "id": "paper-bag",
+   "name": "Paper bag",
+   "aliases": [
+    "brown paper bag"
+   ],
+   "pop": 66,
+   "tags": {
+    "carried": "hand",
+    "wheels": false,
+    "throwaway": true,
+    "fashion": false,
+    "travel": false,
+    "material": "paper",
+    "zip": false,
+    "food": true,
+    "notCarrying": false,
+    "size": "medium"
+   }
+  },
+  {
+   "id": "sleeping-bag",
+   "name": "Sleeping bag",
+   "pop": 66,
+   "tags": {
+    "carried": "none",
+    "wheels": false,
+    "throwaway": false,
+    "fashion": false,
+    "travel": true,
+    "material": "fabric",
+    "zip": true,
+    "food": false,
+    "notCarrying": true,
+    "size": "large"
+   }
+  },
+  {
+   "id": "bum-bag",
+   "name": "Bum bag",
+   "aliases": [
+    "fanny pack",
+    "belt bag",
+    "waist bag"
+   ],
+   "pop": 64,
+   "tags": {
+    "carried": "waist",
+    "wheels": false,
+    "throwaway": false,
+    "fashion": true,
+    "travel": false,
+    "material": "fabric",
+    "zip": true,
+    "food": false,
+    "notCarrying": false,
+    "size": "small"
+   }
+  },
+  {
+   "id": "clutch",
+   "name": "Clutch",
+   "aliases": [
+    "clutch bag"
+   ],
+   "pop": 62,
+   "tags": {
+    "carried": "hand",
+    "wheels": false,
+    "throwaway": false,
+    "fashion": true,
+    "travel": false,
+    "material": "leather",
+    "zip": true,
+    "food": false,
+    "notCarrying": false,
+    "size": "small"
+   }
+  },
+  {
+   "id": "tea-bag",
+   "name": "Tea bag",
+   "aliases": [
+    "teabag"
+   ],
+   "pop": 62,
+   "tags": {
+    "carried": "none",
+    "wheels": false,
+    "throwaway": true,
+    "fashion": false,
+    "travel": false,
+    "material": "paper",
+    "zip": false,
+    "food": true,
+    "notCarrying": true,
+    "size": "small"
+   }
+  },
+  {
+   "id": "messenger-bag",
+   "name": "Messenger bag",
+   "aliases": [
+    "courier bag"
+   ],
+   "pop": 60,
+   "tags": {
+    "carried": "shoulder",
+    "wheels": false,
+    "throwaway": false,
+    "fashion": false,
+    "travel": false,
+    "material": "fabric",
+    "zip": false,
+    "food": false,
+    "notCarrying": false,
+    "size": "medium"
+   }
+  },
+  {
+   "id": "satchel",
+   "name": "Satchel",
+   "pop": 58,
+   "tags": {
+    "carried": "shoulder",
+    "wheels": false,
+    "throwaway": false,
+    "fashion": true,
+    "travel": false,
+    "material": "leather",
+    "zip": false,
+    "food": false,
+    "notCarrying": false,
+    "size": "medium"
+   }
+  },
+  {
+   "id": "bin-bag",
+   "name": "Bin bag",
+   "aliases": [
+    "bin liner",
+    "garbage bag",
+    "trash bag",
+    "rubbish bag"
+   ],
+   "pop": 56,
+   "tags": {
+    "carried": "hand",
+    "wheels": false,
+    "throwaway": true,
+    "fashion": false,
+    "travel": false,
+    "material": "plastic",
+    "zip": false,
+    "food": false,
+    "notCarrying": false,
+    "size": "large"
+   }
+  },
+  {
+   "id": "laptop-bag",
+   "name": "Laptop bag",
+   "aliases": [
+    "laptop case",
+    "computer bag"
+   ],
+   "pop": 52,
+   "tags": {
+    "carried": "shoulder",
+    "wheels": false,
+    "throwaway": false,
+    "fashion": false,
+    "travel": false,
+    "material": "fabric",
+    "zip": true,
+    "food": false,
+    "notCarrying": false,
+    "size": "medium"
+   }
+  },
+  {
+   "id": "gym-bag",
+   "name": "Gym bag",
+   "aliases": [
+    "sports bag"
+   ],
+   "pop": 50,
+   "tags": {
+    "carried": "hand",
+    "wheels": false,
+    "throwaway": false,
+    "fashion": false,
+    "travel": false,
+    "material": "fabric",
+    "zip": true,
+    "food": false,
+    "notCarrying": false,
+    "size": "large"
+   }
+  },
+  {
+   "id": "bean-bag",
+   "name": "Bean bag",
+   "aliases": [
+    "beanbag"
+   ],
+   "pop": 50,
+   "tags": {
+    "carried": "none",
+    "wheels": false,
+    "throwaway": false,
+    "fashion": false,
+    "travel": false,
+    "material": "fabric",
+    "zip": true,
+    "food": false,
+    "notCarrying": true,
+    "size": "large"
+   }
+  },
+  {
+   "id": "shoulder-bag",
+   "name": "Shoulder bag",
+   "aliases": [
+    "crossbody bag",
+    "cross-body bag"
+   ],
+   "pop": 46,
+   "tags": {
+    "carried": "shoulder",
+    "wheels": false,
+    "throwaway": false,
+    "fashion": true,
+    "travel": false,
+    "material": "leather",
+    "zip": true,
+    "food": false,
+    "notCarrying": false,
+    "size": "medium"
+   }
+  },
+  {
+   "id": "punching-bag",
+   "name": "Punching bag",
+   "aliases": [
+    "punch bag",
+    "heavy bag",
+    "boxing bag"
+   ],
+   "pop": 46,
+   "tags": {
+    "carried": "none",
+    "wheels": false,
+    "throwaway": false,
+    "fashion": false,
+    "travel": false,
+    "material": "leather",
+    "zip": false,
+    "food": false,
+    "notCarrying": true,
+    "size": "large"
+   }
+  },
+  {
+   "id": "carry-on",
+   "name": "Carry-on",
+   "aliases": [
+    "carry on",
+    "hand luggage",
+    "cabin bag"
+   ],
+   "pop": 44,
+   "tags": {
+    "carried": "wheels",
+    "wheels": true,
+    "throwaway": false,
+    "fashion": false,
+    "travel": true,
+    "material": "plastic",
+    "zip": true,
+    "food": false,
+    "notCarrying": false,
+    "size": "medium"
+   }
+  },
+  {
+   "id": "lunch-bag",
+   "name": "Lunch bag",
+   "aliases": [
+    "lunchbox",
+    "lunch box",
+    "packed lunch bag"
+   ],
+   "pop": 44,
+   "tags": {
+    "carried": "hand",
+    "wheels": false,
+    "throwaway": false,
+    "fashion": false,
+    "travel": false,
+    "material": "fabric",
+    "zip": true,
+    "food": true,
+    "notCarrying": false,
+    "size": "small"
+   }
+  },
+  {
+   "id": "cool-bag",
+   "name": "Cool bag",
+   "aliases": [
+    "cooler bag",
+    "cooler",
+    "esky",
+    "cool box"
+   ],
+   "pop": 40,
+   "tags": {
+    "carried": "hand",
+    "wheels": false,
+    "throwaway": false,
+    "fashion": false,
+    "travel": false,
+    "material": "fabric",
+    "zip": true,
+    "food": true,
+    "notCarrying": false,
+    "size": "medium"
+   }
+  },
+  {
+   "id": "drawstring-bag",
+   "name": "Drawstring bag",
+   "aliases": [
+    "gym sack",
+    "drawstring"
+   ],
+   "pop": 40,
+   "tags": {
+    "carried": "back",
+    "wheels": false,
+    "throwaway": false,
+    "fashion": false,
+    "travel": false,
+    "material": "fabric",
+    "zip": false,
+    "food": false,
+    "notCarrying": false,
+    "size": "medium"
+   }
+  },
+  {
+   "id": "makeup-bag",
+   "name": "Makeup bag",
+   "aliases": [
+    "cosmetic bag",
+    "make-up bag"
+   ],
+   "pop": 38,
+   "tags": {
+    "carried": "hand",
+    "wheels": false,
+    "throwaway": false,
+    "fashion": false,
+    "travel": false,
+    "material": "fabric",
+    "zip": true,
+    "food": false,
+    "notCarrying": false,
+    "size": "small"
+   }
+  },
+  {
+   "id": "beach-bag",
+   "name": "Beach bag",
+   "pop": 36,
+   "tags": {
+    "carried": "shoulder",
+    "wheels": false,
+    "throwaway": false,
+    "fashion": true,
+    "travel": false,
+    "material": "fabric",
+    "zip": false,
+    "food": false,
+    "notCarrying": false,
+    "size": "large"
+   }
+  },
+  {
+   "id": "diaper-bag",
+   "name": "Diaper bag",
+   "aliases": [
+    "changing bag",
+    "nappy bag"
+   ],
+   "pop": 36,
+   "tags": {
+    "carried": "shoulder",
+    "wheels": false,
+    "throwaway": false,
+    "fashion": false,
+    "travel": false,
+    "material": "fabric",
+    "zip": true,
+    "food": false,
+    "notCarrying": false,
+    "size": "medium"
+   }
+  },
+  {
+   "id": "sandbag",
+   "name": "Sandbag",
+   "aliases": [
+    "sand bag"
+   ],
+   "pop": 36,
+   "tags": {
+    "carried": "none",
+    "wheels": false,
+    "throwaway": false,
+    "fashion": false,
+    "travel": false,
+    "material": "fabric",
+    "zip": false,
+    "food": false,
+    "notCarrying": true,
+    "size": "large"
+   }
+  },
+  {
+   "id": "airbag",
+   "name": "Airbag",
+   "aliases": [
+    "air bag"
+   ],
+   "pop": 36,
+   "tags": {
+    "carried": "none",
+    "wheels": false,
+    "throwaway": false,
+    "fashion": false,
+    "travel": false,
+    "material": "other",
+    "zip": false,
+    "food": false,
+    "notCarrying": true,
+    "size": "large"
+   }
+  },
+  {
+   "id": "wash-bag",
+   "name": "Wash bag",
+   "aliases": [
+    "toiletry bag",
+    "sponge bag",
+    "dopp kit"
+   ],
+   "pop": 34,
+   "tags": {
+    "carried": "hand",
+    "wheels": false,
+    "throwaway": false,
+    "fashion": false,
+    "travel": true,
+    "material": "fabric",
+    "zip": true,
+    "food": false,
+    "notCarrying": false,
+    "size": "small"
+   }
+  },
+  {
+   "id": "golf-bag",
+   "name": "Golf bag",
+   "pop": 34,
+   "tags": {
+    "carried": "shoulder",
+    "wheels": false,
+    "throwaway": false,
+    "fashion": false,
+    "travel": false,
+    "material": "fabric",
+    "zip": true,
+    "food": false,
+    "notCarrying": false,
+    "size": "large"
+   }
+  },
+  {
+   "id": "pouch",
+   "name": "Pouch",
+   "pop": 34,
+   "tags": {
+    "carried": "hand",
+    "wheels": false,
+    "throwaway": false,
+    "fashion": false,
+    "travel": false,
+    "material": "fabric",
+    "zip": true,
+    "food": false,
+    "notCarrying": false,
+    "size": "small"
+   }
+  },
+  {
+   "id": "gift-bag",
+   "name": "Gift bag",
+   "aliases": [
+    "goody bag",
+    "party bag"
+   ],
+   "pop": 34,
+   "tags": {
+    "carried": "hand",
+    "wheels": false,
+    "throwaway": false,
+    "fashion": false,
+    "travel": false,
+    "material": "paper",
+    "zip": false,
+    "food": false,
+    "notCarrying": false,
+    "size": "medium"
+   }
+  },
+  {
+   "id": "freezer-bag",
+   "name": "Freezer bag",
+   "aliases": [
+    "ziplock bag",
+    "ziploc",
+    "sandwich bag",
+    "zip lock bag"
+   ],
+   "pop": 30,
+   "tags": {
+    "carried": "hand",
+    "wheels": false,
+    "throwaway": true,
+    "fashion": false,
+    "travel": false,
+    "material": "plastic",
+    "zip": false,
+    "food": true,
+    "notCarrying": false,
+    "size": "small"
+   }
+  },
+  {
+   "id": "doggy-bag",
+   "name": "Doggy bag",
+   "aliases": [
+    "takeaway bag"
+   ],
+   "pop": 26,
+   "tags": {
+    "carried": "hand",
+    "wheels": false,
+    "throwaway": true,
+    "fashion": false,
+    "travel": false,
+    "material": "paper",
+    "zip": false,
+    "food": true,
+    "notCarrying": false,
+    "size": "small"
+   }
+  },
+  {
+   "id": "body-bag",
+   "name": "Body bag",
+   "pop": 26,
+   "tags": {
+    "carried": "none",
+    "wheels": false,
+    "throwaway": false,
+    "fashion": false,
+    "travel": false,
+    "material": "plastic",
+    "zip": true,
+    "food": false,
+    "notCarrying": true,
+    "size": "large"
+   }
+  },
+  {
+   "id": "garment-bag",
+   "name": "Garment bag",
+   "aliases": [
+    "suit bag",
+    "suit carrier"
+   ],
+   "pop": 24,
+   "tags": {
+    "carried": "hand",
+    "wheels": false,
+    "throwaway": false,
+    "fashion": false,
+    "travel": true,
+    "material": "fabric",
+    "zip": true,
+    "food": false,
+    "notCarrying": false,
+    "size": "large"
+   }
+  },
+  {
+   "id": "saddlebag",
+   "name": "Saddlebag",
+   "aliases": [
+    "saddle bag",
+    "pannier",
+    "panniers"
+   ],
+   "pop": 24,
+   "tags": {
+    "carried": "none",
+    "wheels": false,
+    "throwaway": false,
+    "fashion": false,
+    "travel": true,
+    "material": "leather",
+    "zip": false,
+    "food": false,
+    "notCarrying": false,
+    "size": "medium"
+   }
+  },
+  {
+   "id": "camera-bag",
+   "name": "Camera bag",
+   "pop": 22,
+   "tags": {
+    "carried": "shoulder",
+    "wheels": false,
+    "throwaway": false,
+    "fashion": false,
+    "travel": false,
+    "material": "fabric",
+    "zip": true,
+    "food": false,
+    "notCarrying": false,
+    "size": "medium"
+   }
+  },
+  {
+   "id": "mailbag",
+   "name": "Mailbag",
+   "aliases": [
+    "postbag",
+    "mail bag"
+   ],
+   "pop": 20,
+   "tags": {
+    "carried": "shoulder",
+    "wheels": false,
+    "throwaway": false,
+    "fashion": false,
+    "travel": false,
+    "material": "fabric",
+    "zip": false,
+    "food": false,
+    "notCarrying": false,
+    "size": "large"
+   }
+  },
+  {
+   "id": "tool-bag",
+   "name": "Tool bag",
+   "aliases": [
+    "toolbag"
+   ],
+   "pop": 20,
+   "tags": {
+    "carried": "hand",
+    "wheels": false,
+    "throwaway": false,
+    "fashion": false,
+    "travel": false,
+    "material": "fabric",
+    "zip": true,
+    "food": false,
+    "notCarrying": false,
+    "size": "medium"
+   }
+  },
+  {
+   "id": "hessian-sack",
+   "name": "Hessian sack",
+   "aliases": [
+    "sack",
+    "burlap sack",
+    "potato sack",
+    "gunny sack"
+   ],
+   "pop": 20,
+   "tags": {
+    "carried": "hand",
+    "wheels": false,
+    "throwaway": false,
+    "fashion": false,
+    "travel": false,
+    "material": "fabric",
+    "zip": false,
+    "food": false,
+    "notCarrying": false,
+    "size": "large"
+   }
+  },
+  {
+   "id": "coin-purse",
+   "name": "Coin purse",
+   "aliases": [
+    "change purse"
+   ],
+   "pop": 20,
+   "tags": {
+    "carried": "hand",
+    "wheels": false,
+    "throwaway": false,
+    "fashion": false,
+    "travel": false,
+    "material": "leather",
+    "zip": true,
+    "food": false,
+    "notCarrying": false,
+    "size": "small"
+   }
+  },
+  {
+   "id": "doctor-s-bag",
+   "name": "Doctor's bag",
+   "aliases": [
+    "gladstone bag",
+    "medical bag"
+   ],
+   "pop": 18,
+   "tags": {
+    "carried": "hand",
+    "wheels": false,
+    "throwaway": false,
+    "fashion": false,
+    "travel": false,
+    "material": "leather",
+    "zip": false,
+    "food": false,
+    "notCarrying": false,
+    "size": "medium"
+   }
+  },
+  {
+   "id": "bucket-bag",
+   "name": "Bucket bag",
+   "pop": 18,
+   "tags": {
+    "carried": "shoulder",
+    "wheels": false,
+    "throwaway": false,
+    "fashion": true,
+    "travel": false,
+    "material": "leather",
+    "zip": false,
+    "food": false,
+    "notCarrying": false,
+    "size": "medium"
+   }
+  },
+  {
+   "id": "weekender",
+   "name": "Weekender",
+   "aliases": [
+    "weekend bag"
+   ],
+   "pop": 18,
+   "tags": {
+    "carried": "hand",
+    "wheels": false,
+    "throwaway": false,
+    "fashion": true,
+    "travel": true,
+    "material": "leather",
+    "zip": true,
+    "food": false,
+    "notCarrying": false,
+    "size": "large"
+   }
+  },
+  {
+   "id": "trolley-bag",
+   "name": "Trolley bag",
+   "aliases": [
+    "wheelie bag",
+    "roller bag",
+    "rolling suitcase"
+   ],
+   "pop": 18,
+   "tags": {
+    "carried": "wheels",
+    "wheels": true,
+    "throwaway": false,
+    "fashion": false,
+    "travel": true,
+    "material": "fabric",
+    "zip": true,
+    "food": false,
+    "notCarrying": false,
+    "size": "large"
+   }
+  },
+  {
+   "id": "hobo-bag",
+   "name": "Hobo bag",
+   "aliases": [
+    "hobo"
+   ],
+   "pop": 14,
+   "tags": {
+    "carried": "shoulder",
+    "wheels": false,
+    "throwaway": false,
+    "fashion": true,
+    "travel": false,
+    "material": "leather",
+    "zip": true,
+    "food": false,
+    "notCarrying": false,
+    "size": "medium"
+   }
+  },
+  {
+   "id": "shopping-trolley",
+   "name": "Shopping trolley",
+   "aliases": [
+    "shopping trolley bag",
+    "granny cart"
+   ],
+   "pop": 14,
+   "tags": {
+    "carried": "wheels",
+    "wheels": true,
+    "throwaway": false,
+    "fashion": false,
+    "travel": false,
+    "material": "fabric",
+    "zip": false,
+    "food": false,
+    "notCarrying": false,
+    "size": "large"
+   }
+  },
+  {
+   "id": "hydration-pack",
+   "name": "Hydration pack",
+   "aliases": [
+    "camelbak"
+   ],
+   "pop": 14,
+   "tags": {
+    "carried": "back",
+    "wheels": false,
+    "throwaway": false,
+    "fashion": false,
+    "travel": false,
+    "material": "fabric",
+    "zip": true,
+    "food": true,
+    "notCarrying": false,
+    "size": "medium"
+   }
+  },
+  {
+   "id": "bindle",
+   "name": "Bindle",
+   "pop": 12,
+   "tags": {
+    "carried": "back",
+    "wheels": false,
+    "throwaway": false,
+    "fashion": false,
+    "travel": true,
+    "material": "fabric",
+    "zip": false,
+    "food": false,
+    "notCarrying": false,
+    "size": "medium"
+   }
+  },
+  {
+   "id": "sporran",
+   "name": "Sporran",
+   "pop": 12,
+   "tags": {
+    "carried": "waist",
+    "wheels": false,
+    "throwaway": false,
+    "fashion": true,
+    "travel": false,
+    "material": "leather",
+    "zip": false,
+    "food": false,
+    "notCarrying": false,
+    "size": "small"
+   }
+  }
+ ]
+}

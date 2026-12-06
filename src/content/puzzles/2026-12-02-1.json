@@ -1,0 +1,50 @@
+{
+  "id": "salad-cooked",
+  "area": "food",
+  "prompt": "Name a salad",
+  "poolId": "salad",
+  "difficulty": "easy",
+  "vein": "Cheese-free salads of cooked potato, pasta or grains",
+  "filters": [
+    {
+      "rule": "No cheese",
+      "test": {
+        "tag": "cheese",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Not from the Americas",
+      "test": {
+        "tag": "from",
+        "op": "!=",
+        "value": "americas"
+      }
+    },
+    {
+      "rule": "Not mainly fruit",
+      "test": {
+        "tag": "fruit",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Name is two words or more",
+      "test": {
+        "tag": "words",
+        "op": ">=",
+        "value": 2
+      }
+    },
+    {
+      "rule": "Main part is cooked",
+      "test": {
+        "tag": "cooked",
+        "op": "==",
+        "value": true
+      }
+    }
+  ]
+}

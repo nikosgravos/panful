@@ -1,0 +1,1181 @@
+{
+ "id": "watersport",
+ "title": "Water sports",
+ "rules": "A sport or activity played or raced in or on the water, by its everyday name. Ice sports don't count. olympic = an event at the Paris 2024 Olympics (windsurfing and kitesurfing are Olympic sailing; kayaking is Olympic canoeing). board = you ride a board. boat = you're in a boat, canoe, kayak or raft. team = played or raced as a team (pairs count only for boats with a crew). ball = played with a ball. underwater = done mostly under the surface. motor = powered by an engine, or towed by something with one. wind = powered by the wind (sails, kites). waves = needs waves. paddle = uses paddles or oars. sea = done mainly at sea (not in pools, rivers or lakes). gear = needs more than swimwear (goggles and caps don't count).",
+ "source": "Hand-made list: scripts/pools/lists/watersport.txt (npm run pool:list watersport)",
+ "built": "2026-12-06",
+ "answers": [
+  {
+   "id": "swimming",
+   "name": "Swimming",
+   "aliases": [
+    "swim",
+    "competitive swimming"
+   ],
+   "pop": 98,
+   "tags": {
+    "olympic": true,
+    "board": false,
+    "boat": false,
+    "team": false,
+    "ball": false,
+    "underwater": false,
+    "motor": false,
+    "wind": false,
+    "waves": false,
+    "paddle": false,
+    "sea": false,
+    "gear": false
+   }
+  },
+  {
+   "id": "surfing",
+   "name": "Surfing",
+   "aliases": [
+    "surf"
+   ],
+   "pop": 92,
+   "tags": {
+    "olympic": true,
+    "board": true,
+    "boat": false,
+    "team": false,
+    "ball": false,
+    "underwater": false,
+    "motor": false,
+    "wind": false,
+    "waves": true,
+    "paddle": false,
+    "sea": true,
+    "gear": true
+   }
+  },
+  {
+   "id": "diving",
+   "name": "Diving",
+   "aliases": [
+    "springboard diving",
+    "platform diving"
+   ],
+   "pop": 85,
+   "tags": {
+    "olympic": true,
+    "board": false,
+    "boat": false,
+    "team": false,
+    "ball": false,
+    "underwater": false,
+    "motor": false,
+    "wind": false,
+    "waves": false,
+    "paddle": false,
+    "sea": false,
+    "gear": false
+   }
+  },
+  {
+   "id": "water-polo",
+   "name": "Water polo",
+   "aliases": [
+    "waterpolo"
+   ],
+   "pop": 84,
+   "tags": {
+    "olympic": true,
+    "board": false,
+    "boat": false,
+    "team": true,
+    "ball": true,
+    "underwater": false,
+    "motor": false,
+    "wind": false,
+    "waves": false,
+    "paddle": false,
+    "sea": false,
+    "gear": false
+   }
+  },
+  {
+   "id": "rowing",
+   "name": "Rowing",
+   "aliases": [
+    "crew",
+    "sculling"
+   ],
+   "pop": 80,
+   "tags": {
+    "olympic": true,
+    "board": false,
+    "boat": true,
+    "team": true,
+    "ball": false,
+    "underwater": false,
+    "motor": false,
+    "wind": false,
+    "waves": false,
+    "paddle": true,
+    "sea": false,
+    "gear": true
+   }
+  },
+  {
+   "id": "kayaking",
+   "name": "Kayaking",
+   "aliases": [
+    "kayak",
+    "canoe slalom",
+    "kayak racing"
+   ],
+   "pop": 78,
+   "tags": {
+    "olympic": true,
+    "board": false,
+    "boat": true,
+    "team": false,
+    "ball": false,
+    "underwater": false,
+    "motor": false,
+    "wind": false,
+    "waves": false,
+    "paddle": true,
+    "sea": false,
+    "gear": true
+   }
+  },
+  {
+   "id": "sailing",
+   "name": "Sailing",
+   "aliases": [
+    "yachting",
+    "dinghy sailing"
+   ],
+   "pop": 78,
+   "tags": {
+    "olympic": true,
+    "board": false,
+    "boat": true,
+    "team": true,
+    "ball": false,
+    "underwater": false,
+    "motor": false,
+    "wind": true,
+    "waves": false,
+    "paddle": false,
+    "sea": true,
+    "gear": true
+   }
+  },
+  {
+   "id": "water-skiing",
+   "name": "Water skiing",
+   "aliases": [
+    "waterskiing",
+    "water-skiing"
+   ],
+   "pop": 75,
+   "tags": {
+    "olympic": false,
+    "board": false,
+    "boat": false,
+    "team": false,
+    "ball": false,
+    "underwater": false,
+    "motor": true,
+    "wind": false,
+    "waves": false,
+    "paddle": false,
+    "sea": false,
+    "gear": true
+   }
+  },
+  {
+   "id": "canoeing",
+   "name": "Canoeing",
+   "aliases": [
+    "canoe",
+    "canoe sprint"
+   ],
+   "pop": 72,
+   "tags": {
+    "olympic": true,
+    "board": false,
+    "boat": true,
+    "team": false,
+    "ball": false,
+    "underwater": false,
+    "motor": false,
+    "wind": false,
+    "waves": false,
+    "paddle": true,
+    "sea": false,
+    "gear": true
+   }
+  },
+  {
+   "id": "windsurfing",
+   "name": "Windsurfing",
+   "aliases": [
+    "sailboarding",
+    "boardsailing"
+   ],
+   "pop": 66,
+   "tags": {
+    "olympic": true,
+    "board": true,
+    "boat": false,
+    "team": false,
+    "ball": false,
+    "underwater": false,
+    "motor": false,
+    "wind": true,
+    "waves": false,
+    "paddle": false,
+    "sea": true,
+    "gear": true
+   }
+  },
+  {
+   "id": "scuba-diving",
+   "name": "Scuba diving",
+   "aliases": [
+    "scuba"
+   ],
+   "pop": 66,
+   "tags": {
+    "olympic": false,
+    "board": false,
+    "boat": false,
+    "team": false,
+    "ball": false,
+    "underwater": true,
+    "motor": false,
+    "wind": false,
+    "waves": false,
+    "paddle": false,
+    "sea": true,
+    "gear": true
+   }
+  },
+  {
+   "id": "wakeboarding",
+   "name": "Wakeboarding",
+   "aliases": [
+    "wakeboard"
+   ],
+   "pop": 62,
+   "tags": {
+    "olympic": false,
+    "board": true,
+    "boat": false,
+    "team": false,
+    "ball": false,
+    "underwater": false,
+    "motor": true,
+    "wind": false,
+    "waves": false,
+    "paddle": false,
+    "sea": false,
+    "gear": true
+   }
+  },
+  {
+   "id": "kitesurfing",
+   "name": "Kitesurfing",
+   "aliases": [
+    "kiteboarding",
+    "kite surfing",
+    "kite boarding"
+   ],
+   "pop": 62,
+   "tags": {
+    "olympic": true,
+    "board": true,
+    "boat": false,
+    "team": false,
+    "ball": false,
+    "underwater": false,
+    "motor": false,
+    "wind": true,
+    "waves": false,
+    "paddle": false,
+    "sea": true,
+    "gear": true
+   }
+  },
+  {
+   "id": "paddleboarding",
+   "name": "Paddleboarding",
+   "aliases": [
+    "sup",
+    "stand-up paddleboarding",
+    "paddle boarding",
+    "stand up paddle"
+   ],
+   "pop": 60,
+   "tags": {
+    "olympic": false,
+    "board": true,
+    "boat": false,
+    "team": false,
+    "ball": false,
+    "underwater": false,
+    "motor": false,
+    "wind": false,
+    "waves": false,
+    "paddle": true,
+    "sea": false,
+    "gear": true
+   }
+  },
+  {
+   "id": "artistic-swimming",
+   "name": "Artistic swimming",
+   "aliases": [
+    "synchronised swimming",
+    "synchronized swimming",
+    "synchro"
+   ],
+   "pop": 58,
+   "tags": {
+    "olympic": true,
+    "board": false,
+    "boat": false,
+    "team": true,
+    "ball": false,
+    "underwater": false,
+    "motor": false,
+    "wind": false,
+    "waves": false,
+    "paddle": false,
+    "sea": false,
+    "gear": false
+   }
+  },
+  {
+   "id": "snorkelling",
+   "name": "Snorkelling",
+   "aliases": [
+    "snorkeling",
+    "snorkel"
+   ],
+   "pop": 56,
+   "tags": {
+    "olympic": false,
+    "board": false,
+    "boat": false,
+    "team": false,
+    "ball": false,
+    "underwater": true,
+    "motor": false,
+    "wind": false,
+    "waves": false,
+    "paddle": false,
+    "sea": true,
+    "gear": true
+   }
+  },
+  {
+   "id": "bodyboarding",
+   "name": "Bodyboarding",
+   "aliases": [
+    "boogie boarding",
+    "boogie board"
+   ],
+   "pop": 50,
+   "tags": {
+    "olympic": false,
+    "board": true,
+    "boat": false,
+    "team": false,
+    "ball": false,
+    "underwater": false,
+    "motor": false,
+    "wind": false,
+    "waves": true,
+    "paddle": false,
+    "sea": true,
+    "gear": true
+   }
+  },
+  {
+   "id": "jet-skiing",
+   "name": "Jet skiing",
+   "aliases": [
+    "jet ski",
+    "jetskiing",
+    "personal watercraft"
+   ],
+   "pop": 50,
+   "tags": {
+    "olympic": false,
+    "board": false,
+    "boat": true,
+    "team": false,
+    "ball": false,
+    "underwater": false,
+    "motor": true,
+    "wind": false,
+    "waves": false,
+    "paddle": false,
+    "sea": false,
+    "gear": true
+   }
+  },
+  {
+   "id": "white-water-rafting",
+   "name": "White-water rafting",
+   "aliases": [
+    "rafting",
+    "whitewater rafting"
+   ],
+   "pop": 50,
+   "tags": {
+    "olympic": false,
+    "board": false,
+    "boat": true,
+    "team": true,
+    "ball": false,
+    "underwater": false,
+    "motor": false,
+    "wind": false,
+    "waves": false,
+    "paddle": true,
+    "sea": false,
+    "gear": true
+   }
+  },
+  {
+   "id": "fishing",
+   "name": "Fishing",
+   "aliases": [
+    "sport fishing",
+    "angling",
+    "fly fishing"
+   ],
+   "pop": 48,
+   "tags": {
+    "olympic": false,
+    "board": false,
+    "boat": false,
+    "team": false,
+    "ball": false,
+    "underwater": false,
+    "motor": false,
+    "wind": false,
+    "waves": false,
+    "paddle": false,
+    "sea": false,
+    "gear": true
+   }
+  },
+  {
+   "id": "open-water-swimming",
+   "name": "Open-water swimming",
+   "aliases": [
+    "marathon swimming",
+    "open water swimming",
+    "channel swimming",
+    "wild swimming"
+   ],
+   "pop": 46,
+   "tags": {
+    "olympic": true,
+    "board": false,
+    "boat": false,
+    "team": false,
+    "ball": false,
+    "underwater": false,
+    "motor": false,
+    "wind": false,
+    "waves": false,
+    "paddle": false,
+    "sea": true,
+    "gear": false
+   }
+  },
+  {
+   "id": "freediving",
+   "name": "Freediving",
+   "aliases": [
+    "free diving",
+    "apnea"
+   ],
+   "pop": 44,
+   "tags": {
+    "olympic": false,
+    "board": false,
+    "boat": false,
+    "team": false,
+    "ball": false,
+    "underwater": true,
+    "motor": false,
+    "wind": false,
+    "waves": false,
+    "paddle": false,
+    "sea": true,
+    "gear": false
+   }
+  },
+  {
+   "id": "triathlon",
+   "name": "Triathlon",
+   "pop": 44,
+   "tags": {
+    "olympic": true,
+    "board": false,
+    "boat": false,
+    "team": false,
+    "ball": false,
+    "underwater": false,
+    "motor": false,
+    "wind": false,
+    "waves": false,
+    "paddle": false,
+    "sea": false,
+    "gear": true
+   }
+  },
+  {
+   "id": "cliff-diving",
+   "name": "Cliff diving",
+   "aliases": [
+    "high diving",
+    "cliff jumping"
+   ],
+   "pop": 42,
+   "tags": {
+    "olympic": false,
+    "board": false,
+    "boat": false,
+    "team": false,
+    "ball": false,
+    "underwater": false,
+    "motor": false,
+    "wind": false,
+    "waves": false,
+    "paddle": false,
+    "sea": true,
+    "gear": false
+   }
+  },
+  {
+   "id": "dragon-boat-racing",
+   "name": "Dragon boat racing",
+   "aliases": [
+    "dragon boat",
+    "dragon boating"
+   ],
+   "pop": 40,
+   "tags": {
+    "olympic": false,
+    "board": false,
+    "boat": true,
+    "team": true,
+    "ball": false,
+    "underwater": false,
+    "motor": false,
+    "wind": false,
+    "waves": false,
+    "paddle": true,
+    "sea": false,
+    "gear": true
+   }
+  },
+  {
+   "id": "parasailing",
+   "name": "Parasailing",
+   "aliases": [
+    "parascending"
+   ],
+   "pop": 38,
+   "tags": {
+    "olympic": false,
+    "board": false,
+    "boat": false,
+    "team": false,
+    "ball": false,
+    "underwater": false,
+    "motor": true,
+    "wind": false,
+    "waves": false,
+    "paddle": false,
+    "sea": true,
+    "gear": true
+   }
+  },
+  {
+   "id": "powerboat-racing",
+   "name": "Powerboat racing",
+   "aliases": [
+    "powerboating",
+    "speedboat racing",
+    "offshore racing"
+   ],
+   "pop": 36,
+   "tags": {
+    "olympic": false,
+    "board": false,
+    "boat": true,
+    "team": false,
+    "ball": false,
+    "underwater": false,
+    "motor": true,
+    "wind": false,
+    "waves": false,
+    "paddle": false,
+    "sea": true,
+    "gear": true
+   }
+  },
+  {
+   "id": "underwater-hockey",
+   "name": "Underwater hockey",
+   "aliases": [
+    "octopush"
+   ],
+   "pop": 30,
+   "tags": {
+    "olympic": false,
+    "board": false,
+    "boat": false,
+    "team": true,
+    "ball": false,
+    "underwater": true,
+    "motor": false,
+    "wind": false,
+    "waves": false,
+    "paddle": false,
+    "sea": false,
+    "gear": true
+   }
+  },
+  {
+   "id": "spearfishing",
+   "name": "Spearfishing",
+   "aliases": [
+    "spear fishing"
+   ],
+   "pop": 30,
+   "tags": {
+    "olympic": false,
+    "board": false,
+    "boat": false,
+    "team": false,
+    "ball": false,
+    "underwater": true,
+    "motor": false,
+    "wind": false,
+    "waves": false,
+    "paddle": false,
+    "sea": true,
+    "gear": true
+   }
+  },
+  {
+   "id": "yacht-racing",
+   "name": "Yacht racing",
+   "aliases": [
+    "america's cup",
+    "ocean racing"
+   ],
+   "pop": 30,
+   "tags": {
+    "olympic": false,
+    "board": false,
+    "boat": true,
+    "team": true,
+    "ball": false,
+    "underwater": false,
+    "motor": false,
+    "wind": true,
+    "waves": false,
+    "paddle": false,
+    "sea": true,
+    "gear": true
+   }
+  },
+  {
+   "id": "bodysurfing",
+   "name": "Bodysurfing",
+   "aliases": [
+    "body surfing"
+   ],
+   "pop": 28,
+   "tags": {
+    "olympic": false,
+    "board": false,
+    "boat": false,
+    "team": false,
+    "ball": false,
+    "underwater": false,
+    "motor": false,
+    "wind": false,
+    "waves": true,
+    "paddle": false,
+    "sea": true,
+    "gear": false
+   }
+  },
+  {
+   "id": "water-aerobics",
+   "name": "Water aerobics",
+   "aliases": [
+    "aqua aerobics",
+    "aquafit"
+   ],
+   "pop": 28,
+   "tags": {
+    "olympic": false,
+    "board": false,
+    "boat": false,
+    "team": false,
+    "ball": false,
+    "underwater": false,
+    "motor": false,
+    "wind": false,
+    "waves": false,
+    "paddle": false,
+    "sea": false,
+    "gear": false
+   }
+  },
+  {
+   "id": "canoe-polo",
+   "name": "Canoe polo",
+   "aliases": [
+    "kayak polo"
+   ],
+   "pop": 26,
+   "tags": {
+    "olympic": false,
+    "board": false,
+    "boat": true,
+    "team": true,
+    "ball": true,
+    "underwater": false,
+    "motor": false,
+    "wind": false,
+    "waves": false,
+    "paddle": true,
+    "sea": false,
+    "gear": true
+   }
+  },
+  {
+   "id": "skimboarding",
+   "name": "Skimboarding",
+   "aliases": [
+    "skim boarding",
+    "skimboard"
+   ],
+   "pop": 26,
+   "tags": {
+    "olympic": false,
+    "board": true,
+    "boat": false,
+    "team": false,
+    "ball": false,
+    "underwater": false,
+    "motor": false,
+    "wind": false,
+    "waves": true,
+    "paddle": false,
+    "sea": true,
+    "gear": true
+   }
+  },
+  {
+   "id": "sea-kayaking",
+   "name": "Sea kayaking",
+   "aliases": [
+    "ocean kayaking"
+   ],
+   "pop": 26,
+   "tags": {
+    "olympic": false,
+    "board": false,
+    "boat": true,
+    "team": false,
+    "ball": false,
+    "underwater": false,
+    "motor": false,
+    "wind": false,
+    "waves": false,
+    "paddle": true,
+    "sea": true,
+    "gear": true
+   }
+  },
+  {
+   "id": "big-wave-surfing",
+   "name": "Big wave surfing",
+   "aliases": [
+    "big-wave surfing"
+   ],
+   "pop": 24,
+   "tags": {
+    "olympic": false,
+    "board": true,
+    "boat": false,
+    "team": false,
+    "ball": false,
+    "underwater": false,
+    "motor": false,
+    "wind": false,
+    "waves": true,
+    "paddle": false,
+    "sea": true,
+    "gear": true
+   }
+  },
+  {
+   "id": "synchronised-diving",
+   "name": "Synchronised diving",
+   "aliases": [
+    "synchronized diving"
+   ],
+   "pop": 24,
+   "tags": {
+    "olympic": true,
+    "board": false,
+    "boat": false,
+    "team": true,
+    "ball": false,
+    "underwater": false,
+    "motor": false,
+    "wind": false,
+    "waves": false,
+    "paddle": false,
+    "sea": false,
+    "gear": false
+   }
+  },
+  {
+   "id": "wakesurfing",
+   "name": "Wakesurfing",
+   "aliases": [
+    "wake surfing"
+   ],
+   "pop": 22,
+   "tags": {
+    "olympic": false,
+    "board": true,
+    "boat": false,
+    "team": false,
+    "ball": false,
+    "underwater": false,
+    "motor": true,
+    "wind": false,
+    "waves": false,
+    "paddle": false,
+    "sea": false,
+    "gear": true
+   }
+  },
+  {
+   "id": "flyboarding",
+   "name": "Flyboarding",
+   "aliases": [
+    "flyboard",
+    "hoverboarding"
+   ],
+   "pop": 22,
+   "tags": {
+    "olympic": false,
+    "board": true,
+    "boat": false,
+    "team": false,
+    "ball": false,
+    "underwater": false,
+    "motor": true,
+    "wind": false,
+    "waves": false,
+    "paddle": false,
+    "sea": false,
+    "gear": true
+   }
+  },
+  {
+   "id": "tubing",
+   "name": "Tubing",
+   "aliases": [
+    "river tubing",
+    "towed tubing"
+   ],
+   "pop": 22,
+   "tags": {
+    "olympic": false,
+    "board": false,
+    "boat": false,
+    "team": false,
+    "ball": false,
+    "underwater": false,
+    "motor": true,
+    "wind": false,
+    "waves": false,
+    "paddle": false,
+    "sea": false,
+    "gear": true
+   }
+  },
+  {
+   "id": "kneeboarding",
+   "name": "Kneeboarding",
+   "aliases": [
+    "kneeboard"
+   ],
+   "pop": 18,
+   "tags": {
+    "olympic": false,
+    "board": true,
+    "boat": false,
+    "team": false,
+    "ball": false,
+    "underwater": false,
+    "motor": true,
+    "wind": false,
+    "waves": false,
+    "paddle": false,
+    "sea": false,
+    "gear": true
+   }
+  },
+  {
+   "id": "underwater-rugby",
+   "name": "Underwater rugby",
+   "pop": 18,
+   "tags": {
+    "olympic": false,
+    "board": false,
+    "boat": false,
+    "team": true,
+    "ball": true,
+    "underwater": true,
+    "motor": false,
+    "wind": false,
+    "waves": false,
+    "paddle": false,
+    "sea": false,
+    "gear": true
+   }
+  },
+  {
+   "id": "water-volleyball",
+   "name": "Water volleyball",
+   "aliases": [
+    "pool volleyball"
+   ],
+   "pop": 18,
+   "tags": {
+    "olympic": false,
+    "board": false,
+    "boat": false,
+    "team": true,
+    "ball": true,
+    "underwater": false,
+    "motor": false,
+    "wind": false,
+    "waves": false,
+    "paddle": false,
+    "sea": false,
+    "gear": false
+   }
+  },
+  {
+   "id": "outrigger-canoeing",
+   "name": "Outrigger canoeing",
+   "aliases": [
+    "outrigger",
+    "va'a"
+   ],
+   "pop": 18,
+   "tags": {
+    "olympic": false,
+    "board": false,
+    "boat": true,
+    "team": true,
+    "ball": false,
+    "underwater": false,
+    "motor": false,
+    "wind": false,
+    "waves": false,
+    "paddle": true,
+    "sea": true,
+    "gear": true
+   }
+  },
+  {
+   "id": "lifesaving",
+   "name": "Lifesaving",
+   "aliases": [
+    "surf lifesaving"
+   ],
+   "pop": 18,
+   "tags": {
+    "olympic": false,
+    "board": false,
+    "boat": false,
+    "team": true,
+    "ball": false,
+    "underwater": false,
+    "motor": false,
+    "wind": false,
+    "waves": true,
+    "paddle": false,
+    "sea": true,
+    "gear": true
+   }
+  },
+  {
+   "id": "foil-surfing",
+   "name": "Foil surfing",
+   "aliases": [
+    "foiling",
+    "hydrofoil surfing",
+    "wing foiling",
+    "wingfoil"
+   ],
+   "pop": 16,
+   "tags": {
+    "olympic": false,
+    "board": true,
+    "boat": false,
+    "team": false,
+    "ball": false,
+    "underwater": false,
+    "motor": false,
+    "wind": true,
+    "waves": true,
+    "paddle": false,
+    "sea": true,
+    "gear": true
+   }
+  },
+  {
+   "id": "canyoning",
+   "name": "Canyoning",
+   "aliases": [
+    "canyoneering"
+   ],
+   "pop": 16,
+   "tags": {
+    "olympic": false,
+    "board": false,
+    "boat": false,
+    "team": false,
+    "ball": false,
+    "underwater": false,
+    "motor": false,
+    "wind": false,
+    "waves": false,
+    "paddle": false,
+    "sea": false,
+    "gear": true
+   }
+  },
+  {
+   "id": "water-basketball",
+   "name": "Water basketball",
+   "aliases": [
+    "pool basketball"
+   ],
+   "pop": 14,
+   "tags": {
+    "olympic": false,
+    "board": false,
+    "boat": false,
+    "team": true,
+    "ball": true,
+    "underwater": false,
+    "motor": false,
+    "wind": false,
+    "waves": false,
+    "paddle": false,
+    "sea": false,
+    "gear": false
+   }
+  },
+  {
+   "id": "coasteering",
+   "name": "Coasteering",
+   "pop": 14,
+   "tags": {
+    "olympic": false,
+    "board": false,
+    "boat": false,
+    "team": false,
+    "ball": false,
+    "underwater": false,
+    "motor": false,
+    "wind": false,
+    "waves": true,
+    "paddle": false,
+    "sea": true,
+    "gear": true
+   }
+  },
+  {
+   "id": "ice-swimming",
+   "name": "Ice swimming",
+   "aliases": [
+    "winter swimming"
+   ],
+   "pop": 14,
+   "tags": {
+    "olympic": false,
+    "board": false,
+    "boat": false,
+    "team": false,
+    "ball": false,
+    "underwater": false,
+    "motor": false,
+    "wind": false,
+    "waves": false,
+    "paddle": false,
+    "sea": false,
+    "gear": false
+   }
+  },
+  {
+   "id": "fin-swimming",
+   "name": "Fin swimming",
+   "aliases": [
+    "finswimming"
+   ],
+   "pop": 12,
+   "tags": {
+    "olympic": false,
+    "board": false,
+    "boat": false,
+    "team": false,
+    "ball": false,
+    "underwater": true,
+    "motor": false,
+    "wind": false,
+    "waves": false,
+    "paddle": false,
+    "sea": false,
+    "gear": true
+   }
+  },
+  {
+   "id": "swimrun",
+   "name": "Swimrun",
+   "pop": 10,
+   "tags": {
+    "olympic": false,
+    "board": false,
+    "boat": false,
+    "team": true,
+    "ball": false,
+    "underwater": false,
+    "motor": false,
+    "wind": false,
+    "waves": false,
+    "paddle": false,
+    "sea": true,
+    "gear": true
+   }
+  }
+ ]
+}

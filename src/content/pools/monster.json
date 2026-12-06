@@ -1,0 +1,1262 @@
+{
+ "id": "monster",
+ "title": "Halloween monsters",
+ "rules": "A spooky monster or horror character people dress up as or tell stories about at Halloween: a kind of monster (vampire, ghost) or a named one (Dracula, Freddy Krueger). Real people and animals (bats, black cats) don't count. medium = where it first comes from: folklore (myths, legends, folk tales), book (novels, stories, plays; the walking mummy began in 1800s stories), film. character = one named character rather than a kind of monster. undead = dead but still walking or haunting (vampires, zombies, ghosts, mummies, skeletons). human = looks like an ordinary person (masked killers count; vampires count). mask = known for wearing a mask. weapon = known for carrying a weapon (knife, chainsaw, scythe, sword). flies = can fly or float through the air. transforms = changes its shape or body (werewolves, Jekyll and Hyde, vampires turning into bats). magic = uses magic or spells. eats = feeds on people (blood, flesh, brains, souls).",
+ "source": "Hand-made list: scripts/pools/lists/monster.txt (npm run pool:list monster)",
+ "built": "2026-12-06",
+ "answers": [
+  {
+   "id": "vampire",
+   "name": "Vampire",
+   "aliases": [
+    "vampires",
+    "vamp"
+   ],
+   "pop": 98,
+   "tags": {
+    "medium": "folklore",
+    "character": false,
+    "undead": true,
+    "human": true,
+    "mask": false,
+    "weapon": false,
+    "flies": true,
+    "transforms": true,
+    "magic": false,
+    "eats": true
+   }
+  },
+  {
+   "id": "zombie",
+   "name": "Zombie",
+   "aliases": [
+    "zombies",
+    "the walking dead"
+   ],
+   "pop": 96,
+   "tags": {
+    "medium": "folklore",
+    "character": false,
+    "undead": true,
+    "human": true,
+    "mask": false,
+    "weapon": false,
+    "flies": false,
+    "transforms": false,
+    "magic": false,
+    "eats": true
+   }
+  },
+  {
+   "id": "werewolf",
+   "name": "Werewolf",
+   "aliases": [
+    "werewolves",
+    "wolfman",
+    "the wolf man",
+    "lycan"
+   ],
+   "pop": 94,
+   "tags": {
+    "medium": "folklore",
+    "character": false,
+    "undead": false,
+    "human": false,
+    "mask": false,
+    "weapon": false,
+    "flies": false,
+    "transforms": true,
+    "magic": false,
+    "eats": true
+   }
+  },
+  {
+   "id": "ghost",
+   "name": "Ghost",
+   "aliases": [
+    "ghosts",
+    "spirit",
+    "spectre",
+    "specter"
+   ],
+   "pop": 94,
+   "tags": {
+    "medium": "folklore",
+    "character": false,
+    "undead": true,
+    "human": false,
+    "mask": false,
+    "weapon": false,
+    "flies": true,
+    "transforms": false,
+    "magic": false,
+    "eats": false
+   }
+  },
+  {
+   "id": "witch",
+   "name": "Witch",
+   "aliases": [
+    "witches"
+   ],
+   "pop": 92,
+   "tags": {
+    "medium": "folklore",
+    "character": false,
+    "undead": false,
+    "human": true,
+    "mask": false,
+    "weapon": false,
+    "flies": true,
+    "transforms": false,
+    "magic": true,
+    "eats": false
+   }
+  },
+  {
+   "id": "mummy",
+   "name": "Mummy",
+   "aliases": [
+    "the mummy",
+    "mummies"
+   ],
+   "pop": 86,
+   "tags": {
+    "medium": "book",
+    "character": false,
+    "undead": true,
+    "human": false,
+    "mask": false,
+    "weapon": false,
+    "flies": false,
+    "transforms": false,
+    "magic": false,
+    "eats": false
+   }
+  },
+  {
+   "id": "frankenstein-s-monster",
+   "name": "Frankenstein's monster",
+   "aliases": [
+    "frankenstein",
+    "frankenstein monster",
+    "frankenstein's creature",
+    "the monster"
+   ],
+   "pop": 86,
+   "tags": {
+    "medium": "book",
+    "character": true,
+    "undead": true,
+    "human": false,
+    "mask": false,
+    "weapon": false,
+    "flies": false,
+    "transforms": false,
+    "magic": false,
+    "eats": false
+   }
+  },
+  {
+   "id": "dracula",
+   "name": "Dracula",
+   "aliases": [
+    "count dracula"
+   ],
+   "pop": 82,
+   "tags": {
+    "medium": "book",
+    "character": true,
+    "undead": true,
+    "human": true,
+    "mask": false,
+    "weapon": false,
+    "flies": true,
+    "transforms": true,
+    "magic": false,
+    "eats": true
+   }
+  },
+  {
+   "id": "skeleton",
+   "name": "Skeleton",
+   "aliases": [
+    "skeletons"
+   ],
+   "pop": 80,
+   "tags": {
+    "medium": "folklore",
+    "character": false,
+    "undead": true,
+    "human": false,
+    "mask": false,
+    "weapon": false,
+    "flies": false,
+    "transforms": false,
+    "magic": false,
+    "eats": false
+   }
+  },
+  {
+   "id": "grim-reaper",
+   "name": "Grim Reaper",
+   "aliases": [
+    "death",
+    "the reaper",
+    "reaper"
+   ],
+   "pop": 70,
+   "tags": {
+    "medium": "folklore",
+    "character": true,
+    "undead": false,
+    "human": false,
+    "mask": false,
+    "weapon": true,
+    "flies": true,
+    "transforms": false,
+    "magic": false,
+    "eats": false
+   }
+  },
+  {
+   "id": "demon",
+   "name": "Demon",
+   "aliases": [
+    "demons",
+    "devil",
+    "the devil",
+    "satan"
+   ],
+   "pop": 68,
+   "tags": {
+    "medium": "folklore",
+    "character": false,
+    "undead": false,
+    "human": false,
+    "mask": false,
+    "weapon": false,
+    "flies": true,
+    "transforms": true,
+    "magic": true,
+    "eats": true
+   }
+  },
+  {
+   "id": "michael-myers",
+   "name": "Michael Myers",
+   "pop": 66,
+   "tags": {
+    "medium": "film",
+    "character": true,
+    "undead": false,
+    "human": true,
+    "mask": true,
+    "weapon": true,
+    "flies": false,
+    "transforms": false,
+    "magic": false,
+    "eats": false
+   }
+  },
+  {
+   "id": "freddy-krueger",
+   "name": "Freddy Krueger",
+   "aliases": [
+    "freddy"
+   ],
+   "pop": 66,
+   "tags": {
+    "medium": "film",
+    "character": true,
+    "undead": true,
+    "human": true,
+    "mask": false,
+    "weapon": true,
+    "flies": false,
+    "transforms": true,
+    "magic": false,
+    "eats": false
+   }
+  },
+  {
+   "id": "jason-voorhees",
+   "name": "Jason Voorhees",
+   "aliases": [
+    "jason"
+   ],
+   "pop": 64,
+   "tags": {
+    "medium": "film",
+    "character": true,
+    "undead": true,
+    "human": true,
+    "mask": true,
+    "weapon": true,
+    "flies": false,
+    "transforms": false,
+    "magic": false,
+    "eats": false
+   }
+  },
+  {
+   "id": "pennywise",
+   "name": "Pennywise",
+   "aliases": [
+    "it",
+    "it the clown",
+    "pennywise the clown"
+   ],
+   "pop": 64,
+   "tags": {
+    "medium": "book",
+    "character": true,
+    "undead": false,
+    "human": false,
+    "mask": false,
+    "weapon": false,
+    "flies": true,
+    "transforms": true,
+    "magic": true,
+    "eats": true
+   }
+  },
+  {
+   "id": "chucky",
+   "name": "Chucky",
+   "aliases": [
+    "charles lee ray"
+   ],
+   "pop": 62,
+   "tags": {
+    "medium": "film",
+    "character": true,
+    "undead": false,
+    "human": false,
+    "mask": false,
+    "weapon": true,
+    "flies": false,
+    "transforms": false,
+    "magic": true,
+    "eats": false
+   }
+  },
+  {
+   "id": "goblin",
+   "name": "Goblin",
+   "aliases": [
+    "goblins"
+   ],
+   "pop": 60,
+   "tags": {
+    "medium": "folklore",
+    "character": false,
+    "undead": false,
+    "human": false,
+    "mask": false,
+    "weapon": false,
+    "flies": false,
+    "transforms": false,
+    "magic": false,
+    "eats": false
+   }
+  },
+  {
+   "id": "ghostface",
+   "name": "Ghostface",
+   "aliases": [
+    "scream",
+    "ghost face"
+   ],
+   "pop": 58,
+   "tags": {
+    "medium": "film",
+    "character": true,
+    "undead": false,
+    "human": true,
+    "mask": true,
+    "weapon": true,
+    "flies": false,
+    "transforms": false,
+    "magic": false,
+    "eats": false
+   }
+  },
+  {
+   "id": "headless-horseman",
+   "name": "Headless Horseman",
+   "aliases": [
+    "the headless horseman"
+   ],
+   "pop": 56,
+   "tags": {
+    "medium": "book",
+    "character": true,
+    "undead": true,
+    "human": false,
+    "mask": false,
+    "weapon": true,
+    "flies": false,
+    "transforms": false,
+    "magic": false,
+    "eats": false
+   }
+  },
+  {
+   "id": "bogeyman",
+   "name": "Bogeyman",
+   "aliases": [
+    "boogeyman",
+    "bogeyman"
+   ],
+   "pop": 50,
+   "tags": {
+    "medium": "folklore",
+    "character": false,
+    "undead": false,
+    "human": false,
+    "mask": false,
+    "weapon": false,
+    "flies": false,
+    "transforms": true,
+    "magic": false,
+    "eats": false
+   }
+  },
+  {
+   "id": "jack-o-lantern",
+   "name": "Jack-o'-lantern",
+   "aliases": [
+    "jack o lantern",
+    "pumpkin head",
+    "stingy jack"
+   ],
+   "pop": 50,
+   "tags": {
+    "medium": "folklore",
+    "character": false,
+    "undead": false,
+    "human": false,
+    "mask": false,
+    "weapon": false,
+    "flies": false,
+    "transforms": false,
+    "magic": false,
+    "eats": false
+   }
+  },
+  {
+   "id": "banshee",
+   "name": "Banshee",
+   "aliases": [
+    "banshees"
+   ],
+   "pop": 48,
+   "tags": {
+    "medium": "folklore",
+    "character": false,
+    "undead": true,
+    "human": false,
+    "mask": false,
+    "weapon": false,
+    "flies": true,
+    "transforms": false,
+    "magic": false,
+    "eats": false
+   }
+  },
+  {
+   "id": "ghoul",
+   "name": "Ghoul",
+   "aliases": [
+    "ghouls"
+   ],
+   "pop": 46,
+   "tags": {
+    "medium": "folklore",
+    "character": false,
+    "undead": true,
+    "human": false,
+    "mask": false,
+    "weapon": false,
+    "flies": false,
+    "transforms": false,
+    "magic": false,
+    "eats": true
+   }
+  },
+  {
+   "id": "leatherface",
+   "name": "Leatherface",
+   "aliases": [
+    "texas chainsaw massacre"
+   ],
+   "pop": 46,
+   "tags": {
+    "medium": "film",
+    "character": true,
+    "undead": false,
+    "human": true,
+    "mask": true,
+    "weapon": true,
+    "flies": false,
+    "transforms": false,
+    "magic": false,
+    "eats": false
+   }
+  },
+  {
+   "id": "poltergeist",
+   "name": "Poltergeist",
+   "pop": 44,
+   "tags": {
+    "medium": "folklore",
+    "character": false,
+    "undead": true,
+    "human": false,
+    "mask": false,
+    "weapon": false,
+    "flies": true,
+    "transforms": false,
+    "magic": false,
+    "eats": false
+   }
+  },
+  {
+   "id": "slender-man",
+   "name": "Slender Man",
+   "aliases": [
+    "slenderman"
+   ],
+   "pop": 40,
+   "tags": {
+    "medium": "folklore",
+    "character": true,
+    "undead": false,
+    "human": false,
+    "mask": false,
+    "weapon": false,
+    "flies": false,
+    "transforms": false,
+    "magic": true,
+    "eats": false
+   }
+  },
+  {
+   "id": "jekyll-and-hyde",
+   "name": "Jekyll and Hyde",
+   "aliases": [
+    "mr hyde",
+    "dr jekyll",
+    "jekyll",
+    "hyde"
+   ],
+   "pop": 40,
+   "tags": {
+    "medium": "book",
+    "character": true,
+    "undead": false,
+    "human": true,
+    "mask": false,
+    "weapon": false,
+    "flies": false,
+    "transforms": true,
+    "magic": false,
+    "eats": false
+   }
+  },
+  {
+   "id": "scarecrow",
+   "name": "Scarecrow",
+   "pop": 40,
+   "tags": {
+    "medium": "folklore",
+    "character": false,
+    "undead": false,
+    "human": false,
+    "mask": false,
+    "weapon": false,
+    "flies": false,
+    "transforms": false,
+    "magic": false,
+    "eats": false
+   }
+  },
+  {
+   "id": "creature-from-the-black-lagoon",
+   "name": "Creature from the Black Lagoon",
+   "aliases": [
+    "gill-man",
+    "the creature"
+   ],
+   "pop": 38,
+   "tags": {
+    "medium": "film",
+    "character": true,
+    "undead": false,
+    "human": false,
+    "mask": false,
+    "weapon": false,
+    "flies": false,
+    "transforms": false,
+    "magic": false,
+    "eats": false
+   }
+  },
+  {
+   "id": "phantom-of-the-opera",
+   "name": "Phantom of the Opera",
+   "aliases": [
+    "the phantom",
+    "phantom"
+   ],
+   "pop": 38,
+   "tags": {
+    "medium": "book",
+    "character": true,
+    "undead": false,
+    "human": true,
+    "mask": true,
+    "weapon": false,
+    "flies": false,
+    "transforms": false,
+    "magic": false,
+    "eats": false
+   }
+  },
+  {
+   "id": "troll",
+   "name": "Troll",
+   "aliases": [
+    "trolls"
+   ],
+   "pop": 38,
+   "tags": {
+    "medium": "folklore",
+    "character": false,
+    "undead": false,
+    "human": false,
+    "mask": false,
+    "weapon": false,
+    "flies": false,
+    "transforms": false,
+    "magic": false,
+    "eats": true
+   }
+  },
+  {
+   "id": "annabelle",
+   "name": "Annabelle",
+   "aliases": [
+    "annabelle doll"
+   ],
+   "pop": 36,
+   "tags": {
+    "medium": "film",
+    "character": true,
+    "undead": false,
+    "human": false,
+    "mask": false,
+    "weapon": false,
+    "flies": false,
+    "transforms": false,
+    "magic": true,
+    "eats": false
+   }
+  },
+  {
+   "id": "invisible-man",
+   "name": "Invisible Man",
+   "aliases": [
+    "the invisible man"
+   ],
+   "pop": 36,
+   "tags": {
+    "medium": "book",
+    "character": true,
+    "undead": false,
+    "human": true,
+    "mask": false,
+    "weapon": false,
+    "flies": false,
+    "transforms": true,
+    "magic": false,
+    "eats": false
+   }
+  },
+  {
+   "id": "gargoyle",
+   "name": "Gargoyle",
+   "aliases": [
+    "gargoyles"
+   ],
+   "pop": 36,
+   "tags": {
+    "medium": "folklore",
+    "character": false,
+    "undead": false,
+    "human": false,
+    "mask": false,
+    "weapon": false,
+    "flies": true,
+    "transforms": false,
+    "magic": false,
+    "eats": false
+   }
+  },
+  {
+   "id": "pinhead",
+   "name": "Pinhead",
+   "aliases": [
+    "hellraiser"
+   ],
+   "pop": 34,
+   "tags": {
+    "medium": "book",
+    "character": true,
+    "undead": true,
+    "human": true,
+    "mask": false,
+    "weapon": false,
+    "flies": false,
+    "transforms": false,
+    "magic": true,
+    "eats": false
+   }
+  },
+  {
+   "id": "bride-of-frankenstein",
+   "name": "Bride of Frankenstein",
+   "aliases": [
+    "the bride"
+   ],
+   "pop": 34,
+   "tags": {
+    "medium": "film",
+    "character": true,
+    "undead": true,
+    "human": false,
+    "mask": false,
+    "weapon": false,
+    "flies": false,
+    "transforms": false,
+    "magic": false,
+    "eats": false
+   }
+  },
+  {
+   "id": "nosferatu",
+   "name": "Nosferatu",
+   "aliases": [
+    "count orlok"
+   ],
+   "pop": 34,
+   "tags": {
+    "medium": "film",
+    "character": true,
+    "undead": true,
+    "human": true,
+    "mask": false,
+    "weapon": false,
+    "flies": false,
+    "transforms": false,
+    "magic": false,
+    "eats": true
+   }
+  },
+  {
+   "id": "hannibal-lecter",
+   "name": "Hannibal Lecter",
+   "aliases": [
+    "hannibal"
+   ],
+   "pop": 34,
+   "tags": {
+    "medium": "book",
+    "character": true,
+    "undead": false,
+    "human": true,
+    "mask": true,
+    "weapon": false,
+    "flies": false,
+    "transforms": false,
+    "magic": false,
+    "eats": true
+   }
+  },
+  {
+   "id": "medusa",
+   "name": "Medusa",
+   "aliases": [
+    "gorgon"
+   ],
+   "pop": 32,
+   "tags": {
+    "medium": "folklore",
+    "character": true,
+    "undead": false,
+    "human": false,
+    "mask": false,
+    "weapon": false,
+    "flies": false,
+    "transforms": false,
+    "magic": true,
+    "eats": false
+   }
+  },
+  {
+   "id": "samara",
+   "name": "Samara",
+   "aliases": [
+    "the ring girl",
+    "sadako",
+    "samara morgan"
+   ],
+   "pop": 30,
+   "tags": {
+    "medium": "book",
+    "character": true,
+    "undead": true,
+    "human": true,
+    "mask": false,
+    "weapon": false,
+    "flies": false,
+    "transforms": false,
+    "magic": true,
+    "eats": false
+   }
+  },
+  {
+   "id": "ogre",
+   "name": "Ogre",
+   "aliases": [
+    "ogres"
+   ],
+   "pop": 30,
+   "tags": {
+    "medium": "folklore",
+    "character": false,
+    "undead": false,
+    "human": false,
+    "mask": false,
+    "weapon": false,
+    "flies": false,
+    "transforms": false,
+    "magic": false,
+    "eats": true
+   }
+  },
+  {
+   "id": "wendigo",
+   "name": "Wendigo",
+   "aliases": [
+    "windigo"
+   ],
+   "pop": 30,
+   "tags": {
+    "medium": "folklore",
+    "character": false,
+    "undead": false,
+    "human": false,
+    "mask": false,
+    "weapon": false,
+    "flies": false,
+    "transforms": true,
+    "magic": false,
+    "eats": true
+   }
+  },
+  {
+   "id": "krampus",
+   "name": "Krampus",
+   "pop": 30,
+   "tags": {
+    "medium": "folklore",
+    "character": true,
+    "undead": false,
+    "human": false,
+    "mask": false,
+    "weapon": false,
+    "flies": false,
+    "transforms": false,
+    "magic": false,
+    "eats": false
+   }
+  },
+  {
+   "id": "chupacabra",
+   "name": "Chupacabra",
+   "aliases": [
+    "chupacabras"
+   ],
+   "pop": 28,
+   "tags": {
+    "medium": "folklore",
+    "character": false,
+    "undead": false,
+    "human": false,
+    "mask": false,
+    "weapon": false,
+    "flies": false,
+    "transforms": false,
+    "magic": false,
+    "eats": true
+   }
+  },
+  {
+   "id": "wraith",
+   "name": "Wraith",
+   "aliases": [
+    "wraiths"
+   ],
+   "pop": 26,
+   "tags": {
+    "medium": "folklore",
+    "character": false,
+    "undead": true,
+    "human": false,
+    "mask": false,
+    "weapon": false,
+    "flies": true,
+    "transforms": false,
+    "magic": false,
+    "eats": true
+   }
+  },
+  {
+   "id": "candyman",
+   "name": "Candyman",
+   "pop": 26,
+   "tags": {
+    "medium": "book",
+    "character": true,
+    "undead": true,
+    "human": true,
+    "mask": false,
+    "weapon": true,
+    "flies": false,
+    "transforms": false,
+    "magic": false,
+    "eats": false
+   }
+  },
+  {
+   "id": "norman-bates",
+   "name": "Norman Bates",
+   "aliases": [
+    "psycho"
+   ],
+   "pop": 26,
+   "tags": {
+    "medium": "book",
+    "character": true,
+    "undead": false,
+    "human": true,
+    "mask": false,
+    "weapon": true,
+    "flies": false,
+    "transforms": false,
+    "magic": false,
+    "eats": false
+   }
+  },
+  {
+   "id": "golem",
+   "name": "Golem",
+   "pop": 24,
+   "tags": {
+    "medium": "folklore",
+    "character": false,
+    "undead": false,
+    "human": false,
+    "mask": false,
+    "weapon": false,
+    "flies": false,
+    "transforms": false,
+    "magic": true,
+    "eats": false
+   }
+  },
+  {
+   "id": "la-llorona",
+   "name": "La Llorona",
+   "aliases": [
+    "the weeping woman"
+   ],
+   "pop": 24,
+   "tags": {
+    "medium": "folklore",
+    "character": true,
+    "undead": true,
+    "human": true,
+    "mask": false,
+    "weapon": false,
+    "flies": true,
+    "transforms": false,
+    "magic": false,
+    "eats": false
+   }
+  },
+  {
+   "id": "imp",
+   "name": "Imp",
+   "aliases": [
+    "imps"
+   ],
+   "pop": 22,
+   "tags": {
+    "medium": "folklore",
+    "character": false,
+    "undead": false,
+    "human": false,
+    "mask": false,
+    "weapon": false,
+    "flies": true,
+    "transforms": false,
+    "magic": true,
+    "eats": false
+   }
+  },
+  {
+   "id": "the-babadook",
+   "name": "The Babadook",
+   "aliases": [
+    "babadook"
+   ],
+   "pop": 22,
+   "tags": {
+    "medium": "film",
+    "character": true,
+    "undead": false,
+    "human": false,
+    "mask": false,
+    "weapon": false,
+    "flies": false,
+    "transforms": true,
+    "magic": false,
+    "eats": false
+   }
+  },
+  {
+   "id": "doppelganger",
+   "name": "Doppelgänger",
+   "aliases": [
+    "doppelganger"
+   ],
+   "pop": 20,
+   "tags": {
+    "medium": "folklore",
+    "character": false,
+    "undead": false,
+    "human": true,
+    "mask": false,
+    "weapon": false,
+    "flies": false,
+    "transforms": true,
+    "magic": false,
+    "eats": false
+   }
+  },
+  {
+   "id": "mothman",
+   "name": "Mothman",
+   "pop": 20,
+   "tags": {
+    "medium": "folklore",
+    "character": true,
+    "undead": false,
+    "human": false,
+    "mask": false,
+    "weapon": false,
+    "flies": true,
+    "transforms": false,
+    "magic": false,
+    "eats": false
+   }
+  },
+  {
+   "id": "lich",
+   "name": "Lich",
+   "pop": 18,
+   "tags": {
+    "medium": "folklore",
+    "character": false,
+    "undead": true,
+    "human": false,
+    "mask": false,
+    "weapon": false,
+    "flies": false,
+    "transforms": false,
+    "magic": true,
+    "eats": false
+   }
+  },
+  {
+   "id": "djinn",
+   "name": "Djinn",
+   "aliases": [
+    "genie",
+    "jinn"
+   ],
+   "pop": 18,
+   "tags": {
+    "medium": "folklore",
+    "character": false,
+    "undead": false,
+    "human": false,
+    "mask": false,
+    "weapon": false,
+    "flies": true,
+    "transforms": true,
+    "magic": true,
+    "eats": false
+   }
+  },
+  {
+   "id": "blob",
+   "name": "Blob",
+   "aliases": [
+    "the blob"
+   ],
+   "pop": 18,
+   "tags": {
+    "medium": "film",
+    "character": true,
+    "undead": false,
+    "human": false,
+    "mask": false,
+    "weapon": false,
+    "flies": false,
+    "transforms": true,
+    "magic": false,
+    "eats": true
+   }
+  },
+  {
+   "id": "cyclops",
+   "name": "Cyclops",
+   "pop": 18,
+   "tags": {
+    "medium": "folklore",
+    "character": false,
+    "undead": false,
+    "human": false,
+    "mask": false,
+    "weapon": false,
+    "flies": false,
+    "transforms": false,
+    "magic": false,
+    "eats": true
+   }
+  },
+  {
+   "id": "succubus",
+   "name": "Succubus",
+   "pop": 16,
+   "tags": {
+    "medium": "folklore",
+    "character": false,
+    "undead": false,
+    "human": true,
+    "mask": false,
+    "weapon": false,
+    "flies": true,
+    "transforms": true,
+    "magic": true,
+    "eats": true
+   }
+  },
+  {
+   "id": "jersey-devil",
+   "name": "Jersey Devil",
+   "pop": 16,
+   "tags": {
+    "medium": "folklore",
+    "character": true,
+    "undead": false,
+    "human": false,
+    "mask": false,
+    "weapon": false,
+    "flies": true,
+    "transforms": false,
+    "magic": false,
+    "eats": false
+   }
+  },
+  {
+   "id": "swamp-monster",
+   "name": "Swamp monster",
+   "aliases": [
+    "swamp thing",
+    "bog monster"
+   ],
+   "pop": 16,
+   "tags": {
+    "medium": "folklore",
+    "character": false,
+    "undead": false,
+    "human": false,
+    "mask": false,
+    "weapon": false,
+    "flies": false,
+    "transforms": false,
+    "magic": false,
+    "eats": false
+   }
+  },
+  {
+   "id": "kraken",
+   "name": "Kraken",
+   "pop": 14,
+   "tags": {
+    "medium": "folklore",
+    "character": false,
+    "undead": false,
+    "human": false,
+    "mask": false,
+    "weapon": false,
+    "flies": false,
+    "transforms": false,
+    "magic": false,
+    "eats": true
+   }
+  },
+  {
+   "id": "hag",
+   "name": "Hag",
+   "aliases": [
+    "night hag"
+   ],
+   "pop": 14,
+   "tags": {
+    "medium": "folklore",
+    "character": false,
+    "undead": false,
+    "human": true,
+    "mask": false,
+    "weapon": false,
+    "flies": true,
+    "transforms": false,
+    "magic": true,
+    "eats": false
+   }
+  },
+  {
+   "id": "changeling",
+   "name": "Changeling",
+   "pop": 12,
+   "tags": {
+    "medium": "folklore",
+    "character": false,
+    "undead": false,
+    "human": true,
+    "mask": false,
+    "weapon": false,
+    "flies": false,
+    "transforms": true,
+    "magic": true,
+    "eats": false
+   }
+  }
+ ]
+}

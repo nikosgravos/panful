@@ -1,0 +1,50 @@
+{
+  "id": "nodice-oldfamily",
+  "area": "games",
+  "prompt": "Name a game without dice",
+  "poolId": "nodice",
+  "difficulty": "hard",
+  "vein": "Old card-free games for three or more",
+  "filters": [
+    {
+      "rule": "For more than two players",
+      "test": {
+        "tag": "twoPlayer",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Not a party game",
+      "test": {
+        "tag": "party",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Not made for young kids",
+      "test": {
+        "tag": "kids",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "No cards",
+      "test": {
+        "tag": "cards",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Invented before 1900",
+      "test": {
+        "tag": "year",
+        "op": "<",
+        "value": 1900
+      }
+    }
+  ]
+}

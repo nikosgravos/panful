@@ -1,0 +1,50 @@
+{
+  "id": "gamegirl-weapon",
+  "area": "games",
+  "prompt": "Name a female game character",
+  "poolId": "gamegirl",
+  "difficulty": "medium",
+  "vein": "Armed fighters from before 2000",
+  "filters": [
+    {
+      "rule": "Not from a Nintendo series",
+      "test": {
+        "tag": "nintendo",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Fights with a weapon",
+      "test": {
+        "tag": "weapon",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "First seen before 2000",
+      "test": {
+        "tag": "debut",
+        "op": "<",
+        "value": 2000
+      }
+    },
+    {
+      "rule": "Not from a British game",
+      "test": {
+        "tag": "from",
+        "op": "!=",
+        "value": "uk"
+      }
+    },
+    {
+      "rule": "Not from an adventure game",
+      "test": {
+        "tag": "genre",
+        "op": "!=",
+        "value": "adventure"
+      }
+    }
+  ]
+}

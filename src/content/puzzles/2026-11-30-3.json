@@ -1,0 +1,50 @@
+{
+  "id": "cat-americas",
+  "area": "nature",
+  "prompt": "Name a cat",
+  "poolId": "cat",
+  "difficulty": "medium",
+  "vein": "Plain short-haired cats from the Americas",
+  "filters": [
+    {
+      "rule": "No spots",
+      "test": {
+        "tag": "spots",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Can't roar",
+      "test": {
+        "tag": "roars",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Not long-haired",
+      "test": {
+        "tag": "longHair",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Name is one word",
+      "test": {
+        "tag": "words",
+        "op": "==",
+        "value": 1
+      }
+    },
+    {
+      "rule": "From the Americas",
+      "test": {
+        "tag": "from",
+        "op": "==",
+        "value": "americas"
+      }
+    }
+  ]
+}

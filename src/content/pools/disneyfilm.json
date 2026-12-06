@@ -1,0 +1,1519 @@
+{
+ "id": "disneyfilm",
+ "title": "Disney and Pixar animated films",
+ "rules": "A feature-length animated film from Walt Disney Animation Studios or Pixar, by its title. Live-action remakes and films from other studios (Shrek, Despicable Me) don't count. studio = disney, pixar. year = the year it came out. princess = its heroine is one of Disney's official princesses or Anna and Elsa (Mulan, Moana and Raya count). animalHero = the main hero is an animal (fish, insects and dinosaurs count; toys, cars, robots, monsters and aliens don't). musical = the characters burst into song on screen. sequel = a sequel (Toy Story 2, Frozen II). oscar = won at least one Oscar (honorary awards don't count). setting = where it's mainly set: europe, asia (the Middle East counts), americas, africa, oceania (Hawaii and the Pacific count), other (space, the sea, the mind, made-up worlds). heroName = its title is just the hero's name (Aladdin, Moana, WALL-E, Lilo & Stitch). based = based on a book, fairy tale, legend, comic or real history.",
+ "source": "Hand-made list: scripts/pools/lists/disneyfilm.txt (npm run pool:list disneyfilm)",
+ "built": "2026-12-06",
+ "answers": [
+  {
+   "id": "frozen",
+   "name": "Frozen",
+   "pop": 98,
+   "tags": {
+    "studio": "disney",
+    "year": 2013,
+    "princess": true,
+    "animalHero": false,
+    "musical": true,
+    "sequel": false,
+    "oscar": true,
+    "setting": "europe",
+    "heroName": false,
+    "based": true
+   }
+  },
+  {
+   "id": "the-lion-king",
+   "name": "The Lion King",
+   "aliases": [
+    "lion king"
+   ],
+   "pop": 96,
+   "tags": {
+    "studio": "disney",
+    "year": 1994,
+    "princess": false,
+    "animalHero": true,
+    "musical": true,
+    "sequel": false,
+    "oscar": true,
+    "setting": "africa",
+    "heroName": false,
+    "based": false
+   }
+  },
+  {
+   "id": "toy-story",
+   "name": "Toy Story",
+   "pop": 96,
+   "tags": {
+    "studio": "pixar",
+    "year": 1995,
+    "princess": false,
+    "animalHero": false,
+    "musical": false,
+    "sequel": false,
+    "oscar": false,
+    "setting": "americas",
+    "heroName": false,
+    "based": false
+   }
+  },
+  {
+   "id": "finding-nemo",
+   "name": "Finding Nemo",
+   "aliases": [
+    "nemo"
+   ],
+   "pop": 92,
+   "tags": {
+    "studio": "pixar",
+    "year": 2003,
+    "princess": false,
+    "animalHero": true,
+    "musical": false,
+    "sequel": false,
+    "oscar": true,
+    "setting": "oceania",
+    "heroName": false,
+    "based": false
+   }
+  },
+  {
+   "id": "aladdin",
+   "name": "Aladdin",
+   "pop": 90,
+   "tags": {
+    "studio": "disney",
+    "year": 1992,
+    "princess": true,
+    "animalHero": false,
+    "musical": true,
+    "sequel": false,
+    "oscar": true,
+    "setting": "asia",
+    "heroName": true,
+    "based": true
+   }
+  },
+  {
+   "id": "the-little-mermaid",
+   "name": "The Little Mermaid",
+   "aliases": [
+    "little mermaid"
+   ],
+   "pop": 90,
+   "tags": {
+    "studio": "disney",
+    "year": 1989,
+    "princess": true,
+    "animalHero": false,
+    "musical": true,
+    "sequel": false,
+    "oscar": true,
+    "setting": "other",
+    "heroName": false,
+    "based": true
+   }
+  },
+  {
+   "id": "beauty-and-the-beast",
+   "name": "Beauty and the Beast",
+   "pop": 90,
+   "tags": {
+    "studio": "disney",
+    "year": 1991,
+    "princess": true,
+    "animalHero": false,
+    "musical": true,
+    "sequel": false,
+    "oscar": true,
+    "setting": "europe",
+    "heroName": false,
+    "based": true
+   }
+  },
+  {
+   "id": "moana",
+   "name": "Moana",
+   "aliases": [
+    "vaiana"
+   ],
+   "pop": 88,
+   "tags": {
+    "studio": "disney",
+    "year": 2016,
+    "princess": true,
+    "animalHero": false,
+    "musical": true,
+    "sequel": false,
+    "oscar": false,
+    "setting": "oceania",
+    "heroName": true,
+    "based": false
+   }
+  },
+  {
+   "id": "cinderella",
+   "name": "Cinderella",
+   "pop": 88,
+   "tags": {
+    "studio": "disney",
+    "year": 1950,
+    "princess": true,
+    "animalHero": false,
+    "musical": true,
+    "sequel": false,
+    "oscar": false,
+    "setting": "europe",
+    "heroName": true,
+    "based": true
+   }
+  },
+  {
+   "id": "monsters-inc",
+   "name": "Monsters, Inc.",
+   "aliases": [
+    "monsters inc",
+    "monsters inc."
+   ],
+   "pop": 86,
+   "tags": {
+    "studio": "pixar",
+    "year": 2001,
+    "princess": false,
+    "animalHero": false,
+    "musical": false,
+    "sequel": false,
+    "oscar": true,
+    "setting": "other",
+    "heroName": false,
+    "based": false
+   }
+  },
+  {
+   "id": "up",
+   "name": "Up",
+   "pop": 86,
+   "tags": {
+    "studio": "pixar",
+    "year": 2009,
+    "princess": false,
+    "animalHero": false,
+    "musical": false,
+    "sequel": false,
+    "oscar": true,
+    "setting": "americas",
+    "heroName": false,
+    "based": false
+   }
+  },
+  {
+   "id": "snow-white-and-the-seven-dwarfs",
+   "name": "Snow White and the Seven Dwarfs",
+   "aliases": [
+    "snow white"
+   ],
+   "pop": 86,
+   "tags": {
+    "studio": "disney",
+    "year": 1937,
+    "princess": true,
+    "animalHero": false,
+    "musical": true,
+    "sequel": false,
+    "oscar": false,
+    "setting": "europe",
+    "heroName": false,
+    "based": true
+   }
+  },
+  {
+   "id": "cars",
+   "name": "Cars",
+   "pop": 84,
+   "tags": {
+    "studio": "pixar",
+    "year": 2006,
+    "princess": false,
+    "animalHero": false,
+    "musical": false,
+    "sequel": false,
+    "oscar": false,
+    "setting": "americas",
+    "heroName": false,
+    "based": false
+   }
+  },
+  {
+   "id": "the-incredibles",
+   "name": "The Incredibles",
+   "aliases": [
+    "incredibles"
+   ],
+   "pop": 84,
+   "tags": {
+    "studio": "pixar",
+    "year": 2004,
+    "princess": false,
+    "animalHero": false,
+    "musical": false,
+    "sequel": false,
+    "oscar": true,
+    "setting": "americas",
+    "heroName": false,
+    "based": false
+   }
+  },
+  {
+   "id": "tangled",
+   "name": "Tangled",
+   "aliases": [
+    "rapunzel"
+   ],
+   "pop": 84,
+   "tags": {
+    "studio": "disney",
+    "year": 2010,
+    "princess": true,
+    "animalHero": false,
+    "musical": true,
+    "sequel": false,
+    "oscar": false,
+    "setting": "europe",
+    "heroName": false,
+    "based": true
+   }
+  },
+  {
+   "id": "mulan",
+   "name": "Mulan",
+   "pop": 84,
+   "tags": {
+    "studio": "disney",
+    "year": 1998,
+    "princess": true,
+    "animalHero": false,
+    "musical": true,
+    "sequel": false,
+    "oscar": false,
+    "setting": "asia",
+    "heroName": true,
+    "based": true
+   }
+  },
+  {
+   "id": "inside-out",
+   "name": "Inside Out",
+   "pop": 82,
+   "tags": {
+    "studio": "pixar",
+    "year": 2015,
+    "princess": false,
+    "animalHero": false,
+    "musical": false,
+    "sequel": false,
+    "oscar": true,
+    "setting": "other",
+    "heroName": false,
+    "based": false
+   }
+  },
+  {
+   "id": "coco",
+   "name": "Coco",
+   "pop": 82,
+   "tags": {
+    "studio": "pixar",
+    "year": 2017,
+    "princess": false,
+    "animalHero": false,
+    "musical": true,
+    "sequel": false,
+    "oscar": true,
+    "setting": "americas",
+    "heroName": false,
+    "based": false
+   }
+  },
+  {
+   "id": "zootopia",
+   "name": "Zootopia",
+   "aliases": [
+    "zootropolis"
+   ],
+   "pop": 80,
+   "tags": {
+    "studio": "disney",
+    "year": 2016,
+    "princess": false,
+    "animalHero": true,
+    "musical": false,
+    "sequel": false,
+    "oscar": true,
+    "setting": "other",
+    "heroName": false,
+    "based": false
+   }
+  },
+  {
+   "id": "wall-e",
+   "name": "WALL-E",
+   "aliases": [
+    "wall-e",
+    "walle"
+   ],
+   "pop": 80,
+   "tags": {
+    "studio": "pixar",
+    "year": 2008,
+    "princess": false,
+    "animalHero": false,
+    "musical": false,
+    "sequel": false,
+    "oscar": true,
+    "setting": "other",
+    "heroName": true,
+    "based": false
+   }
+  },
+  {
+   "id": "ratatouille",
+   "name": "Ratatouille",
+   "pop": 80,
+   "tags": {
+    "studio": "pixar",
+    "year": 2007,
+    "princess": false,
+    "animalHero": true,
+    "musical": false,
+    "sequel": false,
+    "oscar": true,
+    "setting": "europe",
+    "heroName": false,
+    "based": false
+   }
+  },
+  {
+   "id": "encanto",
+   "name": "Encanto",
+   "pop": 80,
+   "tags": {
+    "studio": "disney",
+    "year": 2021,
+    "princess": false,
+    "animalHero": false,
+    "musical": true,
+    "sequel": false,
+    "oscar": true,
+    "setting": "americas",
+    "heroName": false,
+    "based": false
+   }
+  },
+  {
+   "id": "sleeping-beauty",
+   "name": "Sleeping Beauty",
+   "pop": 78,
+   "tags": {
+    "studio": "disney",
+    "year": 1959,
+    "princess": true,
+    "animalHero": false,
+    "musical": true,
+    "sequel": false,
+    "oscar": false,
+    "setting": "europe",
+    "heroName": false,
+    "based": true
+   }
+  },
+  {
+   "id": "peter-pan",
+   "name": "Peter Pan",
+   "pop": 78,
+   "tags": {
+    "studio": "disney",
+    "year": 1953,
+    "princess": false,
+    "animalHero": false,
+    "musical": true,
+    "sequel": false,
+    "oscar": false,
+    "setting": "other",
+    "heroName": true,
+    "based": true
+   }
+  },
+  {
+   "id": "the-jungle-book",
+   "name": "The Jungle Book",
+   "aliases": [
+    "jungle book"
+   ],
+   "pop": 78,
+   "tags": {
+    "studio": "disney",
+    "year": 1967,
+    "princess": false,
+    "animalHero": false,
+    "musical": true,
+    "sequel": false,
+    "oscar": false,
+    "setting": "asia",
+    "heroName": false,
+    "based": true
+   }
+  },
+  {
+   "id": "lilo-stitch",
+   "name": "Lilo & Stitch",
+   "aliases": [
+    "lilo and stitch"
+   ],
+   "pop": 78,
+   "tags": {
+    "studio": "disney",
+    "year": 2002,
+    "princess": false,
+    "animalHero": false,
+    "musical": false,
+    "sequel": false,
+    "oscar": false,
+    "setting": "oceania",
+    "heroName": true,
+    "based": false
+   }
+  },
+  {
+   "id": "pinocchio",
+   "name": "Pinocchio",
+   "pop": 76,
+   "tags": {
+    "studio": "disney",
+    "year": 1940,
+    "princess": false,
+    "animalHero": false,
+    "musical": true,
+    "sequel": false,
+    "oscar": true,
+    "setting": "europe",
+    "heroName": true,
+    "based": true
+   }
+  },
+  {
+   "id": "bambi",
+   "name": "Bambi",
+   "pop": 76,
+   "tags": {
+    "studio": "disney",
+    "year": 1942,
+    "princess": false,
+    "animalHero": true,
+    "musical": false,
+    "sequel": false,
+    "oscar": false,
+    "setting": "americas",
+    "heroName": true,
+    "based": true
+   }
+  },
+  {
+   "id": "dumbo",
+   "name": "Dumbo",
+   "pop": 74,
+   "tags": {
+    "studio": "disney",
+    "year": 1941,
+    "princess": false,
+    "animalHero": true,
+    "musical": true,
+    "sequel": false,
+    "oscar": true,
+    "setting": "americas",
+    "heroName": true,
+    "based": true
+   }
+  },
+  {
+   "id": "toy-story-3",
+   "name": "Toy Story 3",
+   "pop": 74,
+   "tags": {
+    "studio": "pixar",
+    "year": 2010,
+    "princess": false,
+    "animalHero": false,
+    "musical": false,
+    "sequel": true,
+    "oscar": true,
+    "setting": "americas",
+    "heroName": false,
+    "based": false
+   }
+  },
+  {
+   "id": "frozen-ii",
+   "name": "Frozen II",
+   "aliases": [
+    "frozen 2"
+   ],
+   "pop": 74,
+   "tags": {
+    "studio": "disney",
+    "year": 2019,
+    "princess": true,
+    "animalHero": false,
+    "musical": true,
+    "sequel": true,
+    "oscar": false,
+    "setting": "europe",
+    "heroName": false,
+    "based": false
+   }
+  },
+  {
+   "id": "big-hero-6",
+   "name": "Big Hero 6",
+   "pop": 74,
+   "tags": {
+    "studio": "disney",
+    "year": 2014,
+    "princess": false,
+    "animalHero": false,
+    "musical": false,
+    "sequel": false,
+    "oscar": true,
+    "setting": "other",
+    "heroName": false,
+    "based": true
+   }
+  },
+  {
+   "id": "toy-story-2",
+   "name": "Toy Story 2",
+   "pop": 72,
+   "tags": {
+    "studio": "pixar",
+    "year": 1999,
+    "princess": false,
+    "animalHero": false,
+    "musical": false,
+    "sequel": true,
+    "oscar": false,
+    "setting": "americas",
+    "heroName": false,
+    "based": false
+   }
+  },
+  {
+   "id": "alice-in-wonderland",
+   "name": "Alice in Wonderland",
+   "pop": 72,
+   "tags": {
+    "studio": "disney",
+    "year": 1951,
+    "princess": false,
+    "animalHero": false,
+    "musical": true,
+    "sequel": false,
+    "oscar": false,
+    "setting": "other",
+    "heroName": false,
+    "based": true
+   }
+  },
+  {
+   "id": "101-dalmatians",
+   "name": "101 Dalmatians",
+   "aliases": [
+    "one hundred and one dalmatians",
+    "101 dalmatians"
+   ],
+   "pop": 72,
+   "tags": {
+    "studio": "disney",
+    "year": 1961,
+    "princess": false,
+    "animalHero": true,
+    "musical": true,
+    "sequel": false,
+    "oscar": false,
+    "setting": "europe",
+    "heroName": false,
+    "based": true
+   }
+  },
+  {
+   "id": "brave",
+   "name": "Brave",
+   "pop": 70,
+   "tags": {
+    "studio": "pixar",
+    "year": 2012,
+    "princess": true,
+    "animalHero": false,
+    "musical": false,
+    "sequel": false,
+    "oscar": true,
+    "setting": "europe",
+    "heroName": false,
+    "based": false
+   }
+  },
+  {
+   "id": "hercules",
+   "name": "Hercules",
+   "pop": 70,
+   "tags": {
+    "studio": "disney",
+    "year": 1997,
+    "princess": false,
+    "animalHero": false,
+    "musical": true,
+    "sequel": false,
+    "oscar": false,
+    "setting": "europe",
+    "heroName": true,
+    "based": true
+   }
+  },
+  {
+   "id": "tarzan",
+   "name": "Tarzan",
+   "pop": 70,
+   "tags": {
+    "studio": "disney",
+    "year": 1999,
+    "princess": false,
+    "animalHero": false,
+    "musical": false,
+    "sequel": false,
+    "oscar": true,
+    "setting": "africa",
+    "heroName": true,
+    "based": true
+   }
+  },
+  {
+   "id": "pocahontas",
+   "name": "Pocahontas",
+   "pop": 68,
+   "tags": {
+    "studio": "disney",
+    "year": 1995,
+    "princess": true,
+    "animalHero": false,
+    "musical": true,
+    "sequel": false,
+    "oscar": true,
+    "setting": "americas",
+    "heroName": true,
+    "based": true
+   }
+  },
+  {
+   "id": "lady-and-the-tramp",
+   "name": "Lady and the Tramp",
+   "pop": 68,
+   "tags": {
+    "studio": "disney",
+    "year": 1955,
+    "princess": false,
+    "animalHero": true,
+    "musical": true,
+    "sequel": false,
+    "oscar": false,
+    "setting": "americas",
+    "heroName": false,
+    "based": true
+   }
+  },
+  {
+   "id": "toy-story-4",
+   "name": "Toy Story 4",
+   "pop": 68,
+   "tags": {
+    "studio": "pixar",
+    "year": 2019,
+    "princess": false,
+    "animalHero": false,
+    "musical": false,
+    "sequel": true,
+    "oscar": true,
+    "setting": "americas",
+    "heroName": false,
+    "based": false
+   }
+  },
+  {
+   "id": "wreck-it-ralph",
+   "name": "Wreck-It Ralph",
+   "aliases": [
+    "wreck it ralph"
+   ],
+   "pop": 66,
+   "tags": {
+    "studio": "disney",
+    "year": 2012,
+    "princess": false,
+    "animalHero": false,
+    "musical": false,
+    "sequel": false,
+    "oscar": false,
+    "setting": "other",
+    "heroName": false,
+    "based": false
+   }
+  },
+  {
+   "id": "the-princess-and-the-frog",
+   "name": "The Princess and the Frog",
+   "aliases": [
+    "princess and the frog"
+   ],
+   "pop": 66,
+   "tags": {
+    "studio": "disney",
+    "year": 2009,
+    "princess": true,
+    "animalHero": false,
+    "musical": true,
+    "sequel": false,
+    "oscar": false,
+    "setting": "americas",
+    "heroName": false,
+    "based": true
+   }
+  },
+  {
+   "id": "inside-out-2",
+   "name": "Inside Out 2",
+   "pop": 66,
+   "tags": {
+    "studio": "pixar",
+    "year": 2024,
+    "princess": false,
+    "animalHero": false,
+    "musical": false,
+    "sequel": true,
+    "oscar": false,
+    "setting": "other",
+    "heroName": false,
+    "based": false
+   }
+  },
+  {
+   "id": "robin-hood",
+   "name": "Robin Hood",
+   "pop": 64,
+   "tags": {
+    "studio": "disney",
+    "year": 1973,
+    "princess": false,
+    "animalHero": true,
+    "musical": true,
+    "sequel": false,
+    "oscar": false,
+    "setting": "europe",
+    "heroName": true,
+    "based": true
+   }
+  },
+  {
+   "id": "monsters-university",
+   "name": "Monsters University",
+   "pop": 62,
+   "tags": {
+    "studio": "pixar",
+    "year": 2013,
+    "princess": false,
+    "animalHero": false,
+    "musical": false,
+    "sequel": true,
+    "oscar": false,
+    "setting": "other",
+    "heroName": false,
+    "based": false
+   }
+  },
+  {
+   "id": "finding-dory",
+   "name": "Finding Dory",
+   "pop": 62,
+   "tags": {
+    "studio": "pixar",
+    "year": 2016,
+    "princess": false,
+    "animalHero": true,
+    "musical": false,
+    "sequel": true,
+    "oscar": false,
+    "setting": "americas",
+    "heroName": false,
+    "based": false
+   }
+  },
+  {
+   "id": "moana-2",
+   "name": "Moana 2",
+   "pop": 62,
+   "tags": {
+    "studio": "disney",
+    "year": 2024,
+    "princess": true,
+    "animalHero": false,
+    "musical": true,
+    "sequel": true,
+    "oscar": false,
+    "setting": "oceania",
+    "heroName": false,
+    "based": false
+   }
+  },
+  {
+   "id": "the-aristocats",
+   "name": "The Aristocats",
+   "aliases": [
+    "aristocats"
+   ],
+   "pop": 60,
+   "tags": {
+    "studio": "disney",
+    "year": 1970,
+    "princess": false,
+    "animalHero": true,
+    "musical": true,
+    "sequel": false,
+    "oscar": false,
+    "setting": "europe",
+    "heroName": false,
+    "based": false
+   }
+  },
+  {
+   "id": "incredibles-2",
+   "name": "Incredibles 2",
+   "aliases": [
+    "the incredibles 2"
+   ],
+   "pop": 60,
+   "tags": {
+    "studio": "pixar",
+    "year": 2018,
+    "princess": false,
+    "animalHero": false,
+    "musical": false,
+    "sequel": true,
+    "oscar": false,
+    "setting": "americas",
+    "heroName": false,
+    "based": false
+   }
+  },
+  {
+   "id": "a-bug-s-life",
+   "name": "A Bug's Life",
+   "aliases": [
+    "a bugs life"
+   ],
+   "pop": 60,
+   "tags": {
+    "studio": "pixar",
+    "year": 1998,
+    "princess": false,
+    "animalHero": true,
+    "musical": false,
+    "sequel": false,
+    "oscar": false,
+    "setting": "other",
+    "heroName": false,
+    "based": false
+   }
+  },
+  {
+   "id": "the-hunchback-of-notre-dame",
+   "name": "The Hunchback of Notre Dame",
+   "aliases": [
+    "hunchback of notre dame"
+   ],
+   "pop": 60,
+   "tags": {
+    "studio": "disney",
+    "year": 1996,
+    "princess": false,
+    "animalHero": false,
+    "musical": true,
+    "sequel": false,
+    "oscar": false,
+    "setting": "europe",
+    "heroName": false,
+    "based": true
+   }
+  },
+  {
+   "id": "soul",
+   "name": "Soul",
+   "pop": 58,
+   "tags": {
+    "studio": "pixar",
+    "year": 2020,
+    "princess": false,
+    "animalHero": false,
+    "musical": false,
+    "sequel": false,
+    "oscar": true,
+    "setting": "americas",
+    "heroName": false,
+    "based": false
+   }
+  },
+  {
+   "id": "cars-2",
+   "name": "Cars 2",
+   "pop": 56,
+   "tags": {
+    "studio": "pixar",
+    "year": 2011,
+    "princess": false,
+    "animalHero": false,
+    "musical": false,
+    "sequel": true,
+    "oscar": false,
+    "setting": "europe",
+    "heroName": false,
+    "based": false
+   }
+  },
+  {
+   "id": "luca",
+   "name": "Luca",
+   "pop": 56,
+   "tags": {
+    "studio": "pixar",
+    "year": 2021,
+    "princess": false,
+    "animalHero": false,
+    "musical": false,
+    "sequel": false,
+    "oscar": false,
+    "setting": "europe",
+    "heroName": true,
+    "based": false
+   }
+  },
+  {
+   "id": "raya-and-the-last-dragon",
+   "name": "Raya and the Last Dragon",
+   "aliases": [
+    "raya"
+   ],
+   "pop": 56,
+   "tags": {
+    "studio": "disney",
+    "year": 2021,
+    "princess": true,
+    "animalHero": false,
+    "musical": false,
+    "sequel": false,
+    "oscar": false,
+    "setting": "asia",
+    "heroName": false,
+    "based": false
+   }
+  },
+  {
+   "id": "fantasia",
+   "name": "Fantasia",
+   "pop": 54,
+   "tags": {
+    "studio": "disney",
+    "year": 1940,
+    "princess": false,
+    "animalHero": false,
+    "musical": false,
+    "sequel": false,
+    "oscar": false,
+    "setting": "other",
+    "heroName": false,
+    "based": false
+   }
+  },
+  {
+   "id": "the-emperor-s-new-groove",
+   "name": "The Emperor's New Groove",
+   "aliases": [
+    "emperors new groove"
+   ],
+   "pop": 54,
+   "tags": {
+    "studio": "disney",
+    "year": 2000,
+    "princess": false,
+    "animalHero": false,
+    "musical": false,
+    "sequel": false,
+    "oscar": false,
+    "setting": "americas",
+    "heroName": false,
+    "based": false
+   }
+  },
+  {
+   "id": "ralph-breaks-the-internet",
+   "name": "Ralph Breaks the Internet",
+   "aliases": [
+    "wreck-it ralph 2"
+   ],
+   "pop": 52,
+   "tags": {
+    "studio": "disney",
+    "year": 2018,
+    "princess": false,
+    "animalHero": false,
+    "musical": false,
+    "sequel": true,
+    "oscar": false,
+    "setting": "other",
+    "heroName": false,
+    "based": false
+   }
+  },
+  {
+   "id": "turning-red",
+   "name": "Turning Red",
+   "pop": 52,
+   "tags": {
+    "studio": "pixar",
+    "year": 2022,
+    "princess": false,
+    "animalHero": false,
+    "musical": false,
+    "sequel": false,
+    "oscar": false,
+    "setting": "americas",
+    "heroName": false,
+    "based": false
+   }
+  },
+  {
+   "id": "cars-3",
+   "name": "Cars 3",
+   "pop": 50,
+   "tags": {
+    "studio": "pixar",
+    "year": 2017,
+    "princess": false,
+    "animalHero": false,
+    "musical": false,
+    "sequel": true,
+    "oscar": false,
+    "setting": "americas",
+    "heroName": false,
+    "based": false
+   }
+  },
+  {
+   "id": "the-good-dinosaur",
+   "name": "The Good Dinosaur",
+   "aliases": [
+    "good dinosaur"
+   ],
+   "pop": 48,
+   "tags": {
+    "studio": "pixar",
+    "year": 2015,
+    "princess": false,
+    "animalHero": true,
+    "musical": false,
+    "sequel": false,
+    "oscar": false,
+    "setting": "other",
+    "heroName": false,
+    "based": false
+   }
+  },
+  {
+   "id": "elemental",
+   "name": "Elemental",
+   "pop": 48,
+   "tags": {
+    "studio": "pixar",
+    "year": 2023,
+    "princess": false,
+    "animalHero": false,
+    "musical": false,
+    "sequel": false,
+    "oscar": false,
+    "setting": "other",
+    "heroName": false,
+    "based": false
+   }
+  },
+  {
+   "id": "wish",
+   "name": "Wish",
+   "pop": 46,
+   "tags": {
+    "studio": "disney",
+    "year": 2023,
+    "princess": false,
+    "animalHero": false,
+    "musical": true,
+    "sequel": false,
+    "oscar": false,
+    "setting": "europe",
+    "heroName": false,
+    "based": false
+   }
+  },
+  {
+   "id": "the-sword-in-the-stone",
+   "name": "The Sword in the Stone",
+   "aliases": [
+    "sword in the stone"
+   ],
+   "pop": 46,
+   "tags": {
+    "studio": "disney",
+    "year": 1963,
+    "princess": false,
+    "animalHero": false,
+    "musical": true,
+    "sequel": false,
+    "oscar": false,
+    "setting": "europe",
+    "heroName": false,
+    "based": true
+   }
+  },
+  {
+   "id": "onward",
+   "name": "Onward",
+   "pop": 44,
+   "tags": {
+    "studio": "pixar",
+    "year": 2020,
+    "princess": false,
+    "animalHero": false,
+    "musical": false,
+    "sequel": false,
+    "oscar": false,
+    "setting": "other",
+    "heroName": false,
+    "based": false
+   }
+  },
+  {
+   "id": "bolt",
+   "name": "Bolt",
+   "pop": 44,
+   "tags": {
+    "studio": "disney",
+    "year": 2008,
+    "princess": false,
+    "animalHero": true,
+    "musical": false,
+    "sequel": false,
+    "oscar": false,
+    "setting": "americas",
+    "heroName": true,
+    "based": false
+   }
+  },
+  {
+   "id": "lightyear",
+   "name": "Lightyear",
+   "pop": 44,
+   "tags": {
+    "studio": "pixar",
+    "year": 2022,
+    "princess": false,
+    "animalHero": false,
+    "musical": false,
+    "sequel": false,
+    "oscar": false,
+    "setting": "other",
+    "heroName": true,
+    "based": false
+   }
+  },
+  {
+   "id": "atlantis-the-lost-empire",
+   "name": "Atlantis: The Lost Empire",
+   "aliases": [
+    "atlantis"
+   ],
+   "pop": 42,
+   "tags": {
+    "studio": "disney",
+    "year": 2001,
+    "princess": false,
+    "animalHero": false,
+    "musical": false,
+    "sequel": false,
+    "oscar": false,
+    "setting": "other",
+    "heroName": false,
+    "based": false
+   }
+  },
+  {
+   "id": "brother-bear",
+   "name": "Brother Bear",
+   "pop": 42,
+   "tags": {
+    "studio": "disney",
+    "year": 2003,
+    "princess": false,
+    "animalHero": true,
+    "musical": false,
+    "sequel": false,
+    "oscar": false,
+    "setting": "americas",
+    "heroName": false,
+    "based": false
+   }
+  },
+  {
+   "id": "the-fox-and-the-hound",
+   "name": "The Fox and the Hound",
+   "aliases": [
+    "fox and the hound"
+   ],
+   "pop": 42,
+   "tags": {
+    "studio": "disney",
+    "year": 1981,
+    "princess": false,
+    "animalHero": true,
+    "musical": false,
+    "sequel": false,
+    "oscar": false,
+    "setting": "americas",
+    "heroName": false,
+    "based": true
+   }
+  },
+  {
+   "id": "the-many-adventures-of-winnie-the-pooh",
+   "name": "The Many Adventures of Winnie the Pooh",
+   "aliases": [
+    "winnie the pooh"
+   ],
+   "pop": 42,
+   "tags": {
+    "studio": "disney",
+    "year": 1977,
+    "princess": false,
+    "animalHero": true,
+    "musical": true,
+    "sequel": false,
+    "oscar": false,
+    "setting": "europe",
+    "heroName": false,
+    "based": true
+   }
+  },
+  {
+   "id": "treasure-planet",
+   "name": "Treasure Planet",
+   "pop": 36,
+   "tags": {
+    "studio": "disney",
+    "year": 2002,
+    "princess": false,
+    "animalHero": false,
+    "musical": false,
+    "sequel": false,
+    "oscar": false,
+    "setting": "other",
+    "heroName": false,
+    "based": true
+   }
+  },
+  {
+   "id": "chicken-little",
+   "name": "Chicken Little",
+   "pop": 36,
+   "tags": {
+    "studio": "disney",
+    "year": 2005,
+    "princess": false,
+    "animalHero": true,
+    "musical": false,
+    "sequel": false,
+    "oscar": false,
+    "setting": "americas",
+    "heroName": true,
+    "based": true
+   }
+  },
+  {
+   "id": "the-rescuers",
+   "name": "The Rescuers",
+   "aliases": [
+    "rescuers"
+   ],
+   "pop": 36,
+   "tags": {
+    "studio": "disney",
+    "year": 1977,
+    "princess": false,
+    "animalHero": true,
+    "musical": false,
+    "sequel": false,
+    "oscar": false,
+    "setting": "americas",
+    "heroName": false,
+    "based": true
+   }
+  },
+  {
+   "id": "elio",
+   "name": "Elio",
+   "pop": 34,
+   "tags": {
+    "studio": "pixar",
+    "year": 2025,
+    "princess": false,
+    "animalHero": false,
+    "musical": false,
+    "sequel": false,
+    "oscar": false,
+    "setting": "other",
+    "heroName": true,
+    "based": false
+   }
+  },
+  {
+   "id": "meet-the-robinsons",
+   "name": "Meet the Robinsons",
+   "pop": 34,
+   "tags": {
+    "studio": "disney",
+    "year": 2007,
+    "princess": false,
+    "animalHero": false,
+    "musical": false,
+    "sequel": false,
+    "oscar": false,
+    "setting": "americas",
+    "heroName": false,
+    "based": true
+   }
+  },
+  {
+   "id": "strange-world",
+   "name": "Strange World",
+   "pop": 30,
+   "tags": {
+    "studio": "disney",
+    "year": 2022,
+    "princess": false,
+    "animalHero": false,
+    "musical": false,
+    "sequel": false,
+    "oscar": false,
+    "setting": "other",
+    "heroName": false,
+    "based": false
+   }
+  },
+  {
+   "id": "dinosaur",
+   "name": "Dinosaur",
+   "pop": 30,
+   "tags": {
+    "studio": "disney",
+    "year": 2000,
+    "princess": false,
+    "animalHero": true,
+    "musical": false,
+    "sequel": false,
+    "oscar": false,
+    "setting": "other",
+    "heroName": false,
+    "based": false
+   }
+  },
+  {
+   "id": "the-great-mouse-detective",
+   "name": "The Great Mouse Detective",
+   "aliases": [
+    "great mouse detective"
+   ],
+   "pop": 30,
+   "tags": {
+    "studio": "disney",
+    "year": 1986,
+    "princess": false,
+    "animalHero": true,
+    "musical": true,
+    "sequel": false,
+    "oscar": false,
+    "setting": "europe",
+    "heroName": false,
+    "based": true
+   }
+  },
+  {
+   "id": "oliver-company",
+   "name": "Oliver & Company",
+   "aliases": [
+    "oliver and company"
+   ],
+   "pop": 28,
+   "tags": {
+    "studio": "disney",
+    "year": 1988,
+    "princess": false,
+    "animalHero": true,
+    "musical": true,
+    "sequel": false,
+    "oscar": false,
+    "setting": "americas",
+    "heroName": false,
+    "based": true
+   }
+  },
+  {
+   "id": "home-on-the-range",
+   "name": "Home on the Range",
+   "pop": 26,
+   "tags": {
+    "studio": "disney",
+    "year": 2004,
+    "princess": false,
+    "animalHero": true,
+    "musical": false,
+    "sequel": false,
+    "oscar": false,
+    "setting": "americas",
+    "heroName": false,
+    "based": false
+   }
+  },
+  {
+   "id": "the-black-cauldron",
+   "name": "The Black Cauldron",
+   "aliases": [
+    "black cauldron"
+   ],
+   "pop": 24,
+   "tags": {
+    "studio": "disney",
+    "year": 1985,
+    "princess": false,
+    "animalHero": false,
+    "musical": false,
+    "sequel": false,
+    "oscar": false,
+    "setting": "europe",
+    "heroName": false,
+    "based": true
+   }
+  }
+ ]
+}

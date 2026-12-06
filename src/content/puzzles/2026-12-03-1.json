@@ -1,0 +1,50 @@
+{
+  "id": "light-coolout",
+  "area": "home",
+  "prompt": "Name a source of light",
+  "poolId": "light",
+  "difficulty": "easy",
+  "vein": "Cool outdoor lights that aren't yellow",
+  "filters": [
+    {
+      "rule": "Not carried in your hand",
+      "test": {
+        "tag": "carried",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Its light isn't yellow",
+      "test": {
+        "tag": "colour",
+        "op": "!=",
+        "value": "yellow"
+      }
+    },
+    {
+      "rule": "Not hot to touch",
+      "test": {
+        "tag": "hot",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Mainly seen outdoors",
+      "test": {
+        "tag": "outdoor",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "Name is one word",
+      "test": {
+        "tag": "words",
+        "op": "==",
+        "value": 1
+      }
+    }
+  ]
+}

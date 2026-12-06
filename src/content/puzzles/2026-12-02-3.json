@@ -1,0 +1,50 @@
+{
+  "id": "seaanimal-smallfish",
+  "area": "nature",
+  "prompt": "Name a sea animal",
+  "poolId": "seaanimal",
+  "difficulty": "medium",
+  "vein": "Small harmless fish nobody eats",
+  "filters": [
+    {
+      "rule": "Name is one word",
+      "test": {
+        "tag": "words",
+        "op": "==",
+        "value": 1
+      }
+    },
+    {
+      "rule": "Smaller than a person",
+      "test": {
+        "tag": "big",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Not commonly eaten",
+      "test": {
+        "tag": "eaten",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Can't sting or poison you",
+      "test": {
+        "tag": "stings",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "A fish",
+      "test": {
+        "tag": "class",
+        "op": "==",
+        "value": "fish"
+      }
+    }
+  ]
+}

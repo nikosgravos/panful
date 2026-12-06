@@ -1,0 +1,50 @@
+{
+  "id": "martialarts-hkcomedy",
+  "area": "screen",
+  "prompt": "Name a martial arts film",
+  "poolId": "martialarts",
+  "difficulty": "hard",
+  "vein": "Old Hong Kong kung fu comedies",
+  "filters": [
+    {
+      "rule": "Never up for an Oscar",
+      "test": {
+        "tag": "oscar",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Made in Hong Kong",
+      "test": {
+        "tag": "from",
+        "op": "==",
+        "value": "hong kong"
+      }
+    },
+    {
+      "rule": "Set before 1950",
+      "test": {
+        "tag": "period",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "Came out before 2000",
+      "test": {
+        "tag": "year",
+        "op": "<",
+        "value": 2000
+      }
+    },
+    {
+      "rule": "A comedy",
+      "test": {
+        "tag": "comedy",
+        "op": "==",
+        "value": true
+      }
+    }
+  ]
+}

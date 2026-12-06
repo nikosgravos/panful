@@ -24,9 +24,10 @@ export interface TitleProps {
 export function Title({ day, isToday, ready, loadError, onStart, onArchive, onToday }: TitleProps) {
   // Read once per visit to the title screen: your best on this pan, and your daily streak.
   const [{ best, streak }] = useState(() => ({ best: loadResults()[day.id], streak: streakOn(day.date) }))
-  // How to play: opened from its link ('read'), or by Pan the first time ('start': it ends by starting).
-  const [tutorial, setTutorial] = useState<'read' | 'start' | null>(null)
-  const closeTutorial = useCallback(() => setTutorial(null), [])
+  // The picture guide opens by itself the first time someone taps Pan, and ends by starting.
+  // (Later it's behind the ? on each round's sign.)
+  const [tutorial, setTutorial] = useState(false)
+  const closeTutorial = useCallback(() => setTutorial(false), [])
 
   return (
     <>
@@ -61,16 +62,24 @@ export function Title({ day, isToday, ready, loadError, onStart, onArchive, onTo
           <span style={{ ...label('#ffd34d', 11), textAlign: 'center', textShadow: '1px 1px 0 #0a2a2f, 0 0 4px #0a2a2f' }}>
             #{day.number} · {isToday ? 'Today' : formatPanDate(dateMs(day.date))}
           </span>
-          <button type="button" className="how-link" onClick={() => setTutorial('read')}>
-            How to play
-          </button>
+          <details className="how-menu">
+            <summary>
+              <span>How to play</span>
+            </summary>
+            <ol className="how">
+              <li>Name anything that fits the prompt.</li>
+              <li>Each ring of the pan hides a rule. Red: it caught you. Gold: you got through.</li>
+              <li>Clear all five to strike gold. Fewer pans, more gold.</li>
+              <li>5 prompts a day, 6 pans each. Tap ? in a round for a picture guide.</li>
+            </ol>
+          </details>
           {best && (
             <span style={{ ...label(TIER_COLOR[best.tier], 11), marginTop: 2, textAlign: 'center', textShadow: '1px 1px 0 #0a2a2f, 0 0 4px #0a2a2f' }}>
               {formatGold(best.gold)} · {TIER_NAME[best.tier]}
             </span>
           )}
         </section>
-        <button type="button" onClick={() => (tutorialSeen() ? onStart() : setTutorial('start'))} disabled={!ready} aria-busy={!ready} style={{ ...goldButton, height: 60, fontSize: 22, letterSpacing: 5, opacity: ready ? 1 : 0.7 }}>
+        <button type="button" onClick={() => (tutorialSeen() ? onStart() : setTutorial(true))} disabled={!ready} aria-busy={!ready} style={{ ...goldButton, height: 60, fontSize: 22, letterSpacing: 5, opacity: ready ? 1 : 0.7 }}>
           {loadError ? "Couldn't load" : ready ? 'Pan' : '…'}
         </button>
         <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
@@ -86,11 +95,11 @@ export function Title({ day, isToday, ready, loadError, onStart, onArchive, onTo
       </div>
       {tutorial && (
         <Tutorial
-          doneLabel={tutorial === 'start' ? 'Start panning' : 'Got it'}
+          doneLabel="Start panning"
           onClose={closeTutorial}
           onDone={() => {
-            setTutorial(null)
-            if (tutorial === 'start') onStart()
+            setTutorial(false)
+            onStart()
           }}
         />
       )}

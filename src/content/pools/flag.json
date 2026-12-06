@@ -1,0 +1,848 @@
+{
+ "id": "flag",
+ "title": "Symbols on flags",
+ "rules": "A symbol, shape or picture found on a country's national flag today or in the past, by its everyday name. Colours on their own don't count. kind = shape (stripes, crosses, triangles), sky (sun, moon, stars), animal, plant, object (made by people), writing. flagCount = roughly how many national flags have it today. where = the continent where flags with it are most common: europe, asia (the Middle East counts), africa, americas, oceania, worldwide (common everywhere). religious = a religious symbol. weapon = a weapon. simple = a simple shape you could draw with a ruler or compass. colour = its usual colour on flags: white, yellow (gold), red, blue, green, many. curved = drawn with curved lines (circles, crescents, leaves). today = on at least one national flag today. pointed = has sharp points or corners.",
+ "source": "Hand-made list: scripts/pools/lists/flag.txt (npm run pool:list flag)",
+ "built": "2026-12-06",
+ "answers": [
+  {
+   "id": "star",
+   "name": "Star",
+   "aliases": [
+    "stars",
+    "five-pointed star"
+   ],
+   "pop": 98,
+   "tags": {
+    "kind": "sky",
+    "flagCount": 60,
+    "where": "worldwide",
+    "religious": false,
+    "weapon": false,
+    "simple": true,
+    "colour": "white",
+    "curved": false,
+    "today": true,
+    "pointed": true
+   }
+  },
+  {
+   "id": "stripes",
+   "name": "Stripes",
+   "aliases": [
+    "stripe",
+    "bands",
+    "horizontal stripes",
+    "vertical stripes"
+   ],
+   "pop": 90,
+   "tags": {
+    "kind": "shape",
+    "flagCount": 120,
+    "where": "worldwide",
+    "religious": false,
+    "weapon": false,
+    "simple": true,
+    "colour": "many",
+    "curved": false,
+    "today": true,
+    "pointed": false
+   }
+  },
+  {
+   "id": "cross",
+   "name": "Cross",
+   "aliases": [
+    "christian cross",
+    "nordic cross",
+    "scandinavian cross"
+   ],
+   "pop": 88,
+   "tags": {
+    "kind": "shape",
+    "flagCount": 20,
+    "where": "europe",
+    "religious": true,
+    "weapon": false,
+    "simple": true,
+    "colour": "white",
+    "curved": false,
+    "today": true,
+    "pointed": false
+   }
+  },
+  {
+   "id": "crescent",
+   "name": "Crescent",
+   "aliases": [
+    "crescent moon",
+    "moon",
+    "half moon"
+   ],
+   "pop": 86,
+   "tags": {
+    "kind": "sky",
+    "flagCount": 13,
+    "where": "asia",
+    "religious": true,
+    "weapon": false,
+    "simple": true,
+    "colour": "white",
+    "curved": true,
+    "today": true,
+    "pointed": true
+   }
+  },
+  {
+   "id": "sun",
+   "name": "Sun",
+   "aliases": [
+    "sun symbol",
+    "rising sun",
+    "sun of may"
+   ],
+   "pop": 84,
+   "tags": {
+    "kind": "sky",
+    "flagCount": 15,
+    "where": "worldwide",
+    "religious": false,
+    "weapon": false,
+    "simple": true,
+    "colour": "yellow",
+    "curved": true,
+    "today": true,
+    "pointed": true
+   }
+  },
+  {
+   "id": "maple-leaf",
+   "name": "Maple leaf",
+   "pop": 82,
+   "tags": {
+    "kind": "plant",
+    "flagCount": 1,
+    "where": "americas",
+    "religious": false,
+    "weapon": false,
+    "simple": false,
+    "colour": "red",
+    "curved": true,
+    "today": true,
+    "pointed": true
+   }
+  },
+  {
+   "id": "eagle",
+   "name": "Eagle",
+   "aliases": [
+    "eagles",
+    "double-headed eagle"
+   ],
+   "pop": 80,
+   "tags": {
+    "kind": "animal",
+    "flagCount": 10,
+    "where": "worldwide",
+    "religious": false,
+    "weapon": false,
+    "simple": false,
+    "colour": "yellow",
+    "curved": true,
+    "today": true,
+    "pointed": false
+   }
+  },
+  {
+   "id": "union-jack",
+   "name": "Union Jack",
+   "aliases": [
+    "union flag",
+    "british flag"
+   ],
+   "pop": 74,
+   "tags": {
+    "kind": "shape",
+    "flagCount": 4,
+    "where": "oceania",
+    "religious": false,
+    "weapon": false,
+    "simple": true,
+    "colour": "many",
+    "curved": false,
+    "today": true,
+    "pointed": false
+   }
+  },
+  {
+   "id": "circle",
+   "name": "Circle",
+   "aliases": [
+    "disc",
+    "red circle",
+    "red dot",
+    "dot"
+   ],
+   "pop": 70,
+   "tags": {
+    "kind": "shape",
+    "flagCount": 6,
+    "where": "asia",
+    "religious": false,
+    "weapon": false,
+    "simple": true,
+    "colour": "red",
+    "curved": true,
+    "today": true,
+    "pointed": false
+   }
+  },
+  {
+   "id": "triangle",
+   "name": "Triangle",
+   "aliases": [
+    "triangles",
+    "chevron"
+   ],
+   "pop": 70,
+   "tags": {
+    "kind": "shape",
+    "flagCount": 25,
+    "where": "worldwide",
+    "religious": false,
+    "weapon": false,
+    "simple": true,
+    "colour": "many",
+    "curved": false,
+    "today": true,
+    "pointed": true
+   }
+  },
+  {
+   "id": "star-of-david",
+   "name": "Star of David",
+   "aliases": [
+    "hexagram",
+    "magen david"
+   ],
+   "pop": 64,
+   "tags": {
+    "kind": "shape",
+    "flagCount": 1,
+    "where": "asia",
+    "religious": true,
+    "weapon": false,
+    "simple": true,
+    "colour": "blue",
+    "curved": false,
+    "today": true,
+    "pointed": true
+   }
+  },
+  {
+   "id": "dragon",
+   "name": "Dragon",
+   "pop": 60,
+   "tags": {
+    "kind": "animal",
+    "flagCount": 1,
+    "where": "asia",
+    "religious": false,
+    "weapon": false,
+    "simple": false,
+    "colour": "white",
+    "curved": true,
+    "today": true,
+    "pointed": false
+   }
+  },
+  {
+   "id": "hammer-and-sickle",
+   "name": "Hammer and sickle",
+   "pop": 60,
+   "tags": {
+    "kind": "object",
+    "flagCount": 0,
+    "where": "europe",
+    "religious": false,
+    "weapon": false,
+    "simple": false,
+    "colour": "yellow",
+    "curved": true,
+    "today": false,
+    "pointed": true
+   }
+  },
+  {
+   "id": "lion",
+   "name": "Lion",
+   "aliases": [
+    "lions"
+   ],
+   "pop": 56,
+   "tags": {
+    "kind": "animal",
+    "flagCount": 2,
+    "where": "asia",
+    "religious": false,
+    "weapon": false,
+    "simple": false,
+    "colour": "yellow",
+    "curved": true,
+    "today": true,
+    "pointed": false
+   }
+  },
+  {
+   "id": "shield",
+   "name": "Shield",
+   "aliases": [
+    "coat of arms",
+    "crest"
+   ],
+   "pop": 50,
+   "tags": {
+    "kind": "object",
+    "flagCount": 30,
+    "where": "worldwide",
+    "religious": false,
+    "weapon": false,
+    "simple": false,
+    "colour": "many",
+    "curved": true,
+    "today": true,
+    "pointed": false
+   }
+  },
+  {
+   "id": "wheel",
+   "name": "Wheel",
+   "aliases": [
+    "ashoka chakra",
+    "chakra",
+    "dharma wheel"
+   ],
+   "pop": 46,
+   "tags": {
+    "kind": "object",
+    "flagCount": 1,
+    "where": "asia",
+    "religious": true,
+    "weapon": false,
+    "simple": true,
+    "colour": "blue",
+    "curved": true,
+    "today": true,
+    "pointed": false
+   }
+  },
+  {
+   "id": "sword",
+   "name": "Sword",
+   "aliases": [
+    "swords",
+    "sabre"
+   ],
+   "pop": 44,
+   "tags": {
+    "kind": "object",
+    "flagCount": 3,
+    "where": "asia",
+    "religious": false,
+    "weapon": true,
+    "simple": false,
+    "colour": "white",
+    "curved": true,
+    "today": true,
+    "pointed": true
+   }
+  },
+  {
+   "id": "tree",
+   "name": "Tree",
+   "aliases": [
+    "cedar",
+    "palm tree",
+    "cedar tree"
+   ],
+   "pop": 42,
+   "tags": {
+    "kind": "plant",
+    "flagCount": 4,
+    "where": "worldwide",
+    "religious": false,
+    "weapon": false,
+    "simple": false,
+    "colour": "green",
+    "curved": true,
+    "today": true,
+    "pointed": false
+   }
+  },
+  {
+   "id": "southern-cross",
+   "name": "Southern Cross",
+   "aliases": [
+    "crux"
+   ],
+   "pop": 40,
+   "tags": {
+    "kind": "sky",
+    "flagCount": 5,
+    "where": "oceania",
+    "religious": false,
+    "weapon": false,
+    "simple": true,
+    "colour": "white",
+    "curved": false,
+    "today": true,
+    "pointed": true
+   }
+  },
+  {
+   "id": "writing",
+   "name": "Writing",
+   "aliases": [
+    "text",
+    "words",
+    "script",
+    "shahada",
+    "takbir",
+    "motto"
+   ],
+   "pop": 40,
+   "tags": {
+    "kind": "writing",
+    "flagCount": 8,
+    "where": "asia",
+    "religious": false,
+    "weapon": false,
+    "simple": false,
+    "colour": "white",
+    "curved": true,
+    "today": true,
+    "pointed": false
+   }
+  },
+  {
+   "id": "bird",
+   "name": "Bird",
+   "aliases": [
+    "parrot",
+    "condor",
+    "bird of paradise",
+    "frigatebird",
+    "crane"
+   ],
+   "pop": 40,
+   "tags": {
+    "kind": "animal",
+    "flagCount": 7,
+    "where": "worldwide",
+    "religious": false,
+    "weapon": false,
+    "simple": false,
+    "colour": "many",
+    "curved": true,
+    "today": true,
+    "pointed": false
+   }
+  },
+  {
+   "id": "yin-and-yang",
+   "name": "Yin and yang",
+   "aliases": [
+    "yin yang",
+    "taegeuk",
+    "taijitu"
+   ],
+   "pop": 40,
+   "tags": {
+    "kind": "shape",
+    "flagCount": 1,
+    "where": "asia",
+    "religious": true,
+    "weapon": false,
+    "simple": true,
+    "colour": "red",
+    "curved": true,
+    "today": true,
+    "pointed": false
+   }
+  },
+  {
+   "id": "olive-branch",
+   "name": "Olive branch",
+   "aliases": [
+    "olive branches",
+    "olive wreath",
+    "wreath"
+   ],
+   "pop": 40,
+   "tags": {
+    "kind": "plant",
+    "flagCount": 2,
+    "where": "europe",
+    "religious": false,
+    "weapon": false,
+    "simple": false,
+    "colour": "green",
+    "curved": true,
+    "today": true,
+    "pointed": false
+   }
+  },
+  {
+   "id": "map",
+   "name": "Map",
+   "aliases": [
+    "country map",
+    "island map"
+   ],
+   "pop": 36,
+   "tags": {
+    "kind": "object",
+    "flagCount": 2,
+    "where": "europe",
+    "religious": false,
+    "weapon": false,
+    "simple": false,
+    "colour": "yellow",
+    "curved": true,
+    "today": true,
+    "pointed": false
+   }
+  },
+  {
+   "id": "gun",
+   "name": "Gun",
+   "aliases": [
+    "rifle",
+    "ak-47",
+    "kalashnikov"
+   ],
+   "pop": 34,
+   "tags": {
+    "kind": "object",
+    "flagCount": 1,
+    "where": "africa",
+    "religious": false,
+    "weapon": true,
+    "simple": false,
+    "colour": "black",
+    "curved": false,
+    "today": true,
+    "pointed": false
+   }
+  },
+  {
+   "id": "crown",
+   "name": "Crown",
+   "aliases": [
+    "crowns"
+   ],
+   "pop": 30,
+   "tags": {
+    "kind": "object",
+    "flagCount": 3,
+    "where": "europe",
+    "religious": false,
+    "weapon": false,
+    "simple": false,
+    "colour": "yellow",
+    "curved": true,
+    "today": true,
+    "pointed": true
+   }
+  },
+  {
+   "id": "saltire",
+   "name": "Saltire",
+   "aliases": [
+    "x cross",
+    "st andrew's cross",
+    "diagonal cross"
+   ],
+   "pop": 30,
+   "tags": {
+    "kind": "shape",
+    "flagCount": 2,
+    "where": "worldwide",
+    "religious": false,
+    "weapon": false,
+    "simple": true,
+    "colour": "white",
+    "curved": false,
+    "today": true,
+    "pointed": false
+   }
+  },
+  {
+   "id": "mountain",
+   "name": "Mountain",
+   "aliases": [
+    "volcano",
+    "mountains",
+    "volcanoes"
+   ],
+   "pop": 30,
+   "tags": {
+    "kind": "object",
+    "flagCount": 3,
+    "where": "americas",
+    "religious": false,
+    "weapon": false,
+    "simple": false,
+    "colour": "many",
+    "curved": false,
+    "today": true,
+    "pointed": true
+   }
+  },
+  {
+   "id": "spear",
+   "name": "Spear",
+   "aliases": [
+    "spears",
+    "shield and spears"
+   ],
+   "pop": 30,
+   "tags": {
+    "kind": "object",
+    "flagCount": 2,
+    "where": "africa",
+    "religious": false,
+    "weapon": true,
+    "simple": false,
+    "colour": "white",
+    "curved": false,
+    "today": true,
+    "pointed": true
+   }
+  },
+  {
+   "id": "castle",
+   "name": "Castle",
+   "aliases": [
+    "tower",
+    "castle tower"
+   ],
+   "pop": 26,
+   "tags": {
+    "kind": "object",
+    "flagCount": 2,
+    "where": "europe",
+    "religious": false,
+    "weapon": false,
+    "simple": false,
+    "colour": "yellow",
+    "curved": false,
+    "today": true,
+    "pointed": false
+   }
+  },
+  {
+   "id": "temple",
+   "name": "Temple",
+   "aliases": [
+    "angkor wat",
+    "building"
+   ],
+   "pop": 26,
+   "tags": {
+    "kind": "object",
+    "flagCount": 1,
+    "where": "asia",
+    "religious": true,
+    "weapon": false,
+    "simple": false,
+    "colour": "white",
+    "curved": false,
+    "today": true,
+    "pointed": true
+   }
+  },
+  {
+   "id": "ship",
+   "name": "Ship",
+   "aliases": [
+    "boat",
+    "canoe",
+    "sailing ship"
+   ],
+   "pop": 26,
+   "tags": {
+    "kind": "object",
+    "flagCount": 2,
+    "where": "oceania",
+    "religious": false,
+    "weapon": false,
+    "simple": false,
+    "colour": "yellow",
+    "curved": true,
+    "today": true,
+    "pointed": false
+   }
+  },
+  {
+   "id": "trident",
+   "name": "Trident",
+   "pop": 22,
+   "tags": {
+    "kind": "object",
+    "flagCount": 1,
+    "where": "americas",
+    "religious": false,
+    "weapon": true,
+    "simple": false,
+    "colour": "black",
+    "curved": false,
+    "today": true,
+    "pointed": true
+   }
+  },
+  {
+   "id": "machete",
+   "name": "Machete",
+   "pop": 20,
+   "tags": {
+    "kind": "object",
+    "flagCount": 1,
+    "where": "africa",
+    "religious": false,
+    "weapon": true,
+    "simple": false,
+    "colour": "yellow",
+    "curved": true,
+    "today": true,
+    "pointed": true
+   }
+  },
+  {
+   "id": "gear",
+   "name": "Gear",
+   "aliases": [
+    "cog",
+    "cogwheel"
+   ],
+   "pop": 20,
+   "tags": {
+    "kind": "object",
+    "flagCount": 1,
+    "where": "africa",
+    "religious": false,
+    "weapon": false,
+    "simple": false,
+    "colour": "yellow",
+    "curved": true,
+    "today": true,
+    "pointed": true
+   }
+  },
+  {
+   "id": "book",
+   "name": "Book",
+   "aliases": [
+    "open book",
+    "bible"
+   ],
+   "pop": 20,
+   "tags": {
+    "kind": "object",
+    "flagCount": 2,
+    "where": "americas",
+    "religious": true,
+    "weapon": false,
+    "simple": false,
+    "colour": "white",
+    "curved": false,
+    "today": true,
+    "pointed": false
+   }
+  },
+  {
+   "id": "globe",
+   "name": "Globe",
+   "aliases": [
+    "world",
+    "earth",
+    "armillary sphere",
+    "celestial globe"
+   ],
+   "pop": 20,
+   "tags": {
+    "kind": "object",
+    "flagCount": 2,
+    "where": "worldwide",
+    "religious": false,
+    "weapon": false,
+    "simple": false,
+    "colour": "blue",
+    "curved": true,
+    "today": true,
+    "pointed": false
+   }
+  },
+  {
+   "id": "rhombus",
+   "name": "Rhombus",
+   "aliases": [
+    "diamond",
+    "lozenge"
+   ],
+   "pop": 18,
+   "tags": {
+    "kind": "shape",
+    "flagCount": 1,
+    "where": "americas",
+    "religious": false,
+    "weapon": false,
+    "simple": true,
+    "colour": "yellow",
+    "curved": false,
+    "today": true,
+    "pointed": true
+   }
+  },
+  {
+   "id": "snake",
+   "name": "Snake",
+   "aliases": [
+    "serpent"
+   ],
+   "pop": 14,
+   "tags": {
+    "kind": "animal",
+    "flagCount": 1,
+    "where": "americas",
+    "religious": false,
+    "weapon": false,
+    "simple": false,
+    "colour": "green",
+    "curved": true,
+    "today": true,
+    "pointed": false
+   }
+  },
+  {
+   "id": "hat",
+   "name": "Hat",
+   "aliases": [
+    "basotho hat"
+   ],
+   "pop": 14,
+   "tags": {
+    "kind": "object",
+    "flagCount": 1,
+    "where": "africa",
+    "religious": false,
+    "weapon": false,
+    "simple": false,
+    "colour": "black",
+    "curved": true,
+    "today": true,
+    "pointed": true
+   }
+  }
+ ]
+}

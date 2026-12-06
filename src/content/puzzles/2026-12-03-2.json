@@ -1,0 +1,50 @@
+{
+  "id": "rice-spicymeat",
+  "area": "food",
+  "prompt": "Name a rice dish",
+  "poolId": "rice",
+  "difficulty": "easy",
+  "vein": "Spicy meaty rice from outside East Asia",
+  "filters": [
+    {
+      "rule": "Not from East Asia",
+      "test": {
+        "tag": "from",
+        "op": "!=",
+        "value": "east asia"
+      }
+    },
+    {
+      "rule": "No cheese",
+      "test": {
+        "tag": "cheese",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Not sweet",
+      "test": {
+        "tag": "sweet",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Has meat in it",
+      "test": {
+        "tag": "meat",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "Spicy hot",
+      "test": {
+        "tag": "spicy",
+        "op": "==",
+        "value": true
+      }
+    }
+  ]
+}
