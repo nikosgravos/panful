@@ -12,6 +12,7 @@
 //            a column, sparkles, the water's edge sloshing, and foam along the waterline outside
 
 import { useEffect, useRef, type RefObject } from 'react'
+import { FINE_POINTER } from '../ui/hooks'
 import { onFrame } from '../ui/ticker'
 
 /** A canvas's area in viewBox units: x, y, width, height. */
@@ -274,7 +275,8 @@ export function usePanWater(pan: RefObject<HTMLElement | null>, ripples: RefObje
         }
       }
     }
-    const stop = onFrame(60, draw)
+    // Phones draw the water at 30 frames a second: it moves slowly, and the pan has to share the phone with the scene behind it.
+    const stop = onFrame(FINE_POINTER ? 60 : 30, draw)
     return () => {
       stop()
       ro.disconnect()

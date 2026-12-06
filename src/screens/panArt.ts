@@ -1,7 +1,7 @@
 // Textures for the gold pan (GoldPan in Play.tsx), painted once on a canvas (on the title screen,
 // while the browser is idle) in the canyon scene's own style (drawScene.ts): the riverbank's warm
 // sand with its speckle of grains, outlined river pebbles, black sand in the middle, a pile of gold
-// and a nugget. Each is a data URL used as an SVG <image>. Without a canvas (old browsers, tests)
+// and a nugget. Each is a blob URL used as an SVG <image>. Without a canvas (old browsers, tests)
 // there's no art and the pan falls back to plain fills.
 
 import { FILTER_COUNT } from '../engine'
@@ -69,6 +69,21 @@ function canvas(w: number, h = w): [HTMLCanvasElement, G] {
   g.lineCap = 'round'
   g.lineJoin = 'round'
   return [c, g]
+}
+
+/**
+ * The canvas as a short blob: URL, not a data: URL. The pan uses the bed in six <image>s and every
+ * round mounts them afresh; a data URL is a few hundred kilobytes of text that the page copies into
+ * each attribute and decodes again, while a blob URL is a short name for one decoded picture.
+ * Made once and never revoked (the art lives as long as the page).
+ */
+function imageURL(c: HTMLCanvasElement, type: string, quality?: number): string {
+  const data = c.toDataURL(type, quality)
+  if (typeof URL.createObjectURL !== 'function') return data
+  const bin = atob(data.slice(data.indexOf(',') + 1))
+  const bytes = new Uint8Array(bin.length)
+  for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i)
+  return URL.createObjectURL(new Blob([bytes], { type }))
 }
 
 /** A small seeded random generator (xorshift), so the art is the same on every visit. */
@@ -272,7 +287,7 @@ function paintBed(): string {
   }
   for (let k = 0; k < 26; k++) fleck(at((PAN_VEIN + 6 + r() * (PAN_FLOOR - PAN_VEIN - 10)) * U, r() * TAU), (0.8 + r() * 0.7) * U)
   for (let k = 0; k < 30; k++) fleck(at(r() ** 0.7 * vein, r() * TAU), (0.8 + r() * 0.9) * U)
-  return c.toDataURL('image/jpeg', 0.9)
+  return imageURL(c, 'image/jpeg', 0.9)
 }
 
 /**
@@ -334,13 +349,13 @@ function paintGold(): string {
     lumps.push({ x: R + Math.cos(a) * d, y: R + Math.sin(a) * d, s: 5 + r() * 5 })
   }
   lumps.sort((p, q) => p.y - q.y).forEach(({ x, y, s }) => nugget(g, x, y, s, r))
-  return c.toDataURL('image/png')
+  return imageURL(c, 'image/png')
 }
 
 function paintNugget(): string {
   const [c, g] = canvas(48)
   nugget(g, 22, 21, 14, rng(5))
-  return c.toDataURL('image/png')
+  return imageURL(c, 'image/png')
 }
 
 const PAINTERS: Record<keyof PanArt, () => string> = { bed: paintBed, gold: paintGold, nugget: paintNugget }

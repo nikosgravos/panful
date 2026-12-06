@@ -806,8 +806,9 @@ export function createSceneRenderer() {
     // Each filter washes it lower and narrower.
     if (v !== 'result' && silt > 0.01) {
       const f = silt / SILT[0]
-      const crest = 2 * u - silt * 16 * k + sh * Math.sin(sw * 2) * 0.7 * u
-      const halfW = (15 + 19 * f) * u
+      // In whole pixels, so the heap is re-traced and repainted only when it visibly moves (not every frame of a shake or settle).
+      const crest = Math.round(2 * u - silt * 16 * k + sh * Math.sin(sw * 2) * 0.7 * u)
+      const halfW = Math.round((15 + 19 * f) * u)
       const edge = 5 * u // where the heap meets the pan floor at its sides
       // Its foot follows the pan floor in front, curving up to the sides so a small heap is still a rounded mound.
       const bowl = (x: number) => -1.2 * u + 15.5 * u * 0.85 * Math.sqrt(Math.max(0, 1 - (x / (40 * u)) ** 2))
@@ -831,7 +832,7 @@ export function createSceneRenderer() {
       }
       const hp = heapPath
       // The sand itself is painted once for each height and reused until it changes.
-      const hx = 41 * u, hy = 20 * u + SILT[0] * 16 * k, key2 = `${Math.round(crest * 4)}:${Math.round(halfW * 4)}:${u}`
+      const hx = 41 * u, hy = 20 * u + SILT[0] * 16 * k, key2 = `${crest}:${halfW}:${u}`
       if (!heapArt || heapKey !== key2) {
         if (!heapArt || heapArt.width !== Math.ceil(hx * 2) || heapArt.height !== Math.ceil(hy + 20 * u)) heapArt = makeCanvas(Math.ceil(hx * 2), Math.ceil(hy + 20 * u))
         const b = heapArt.getContext('2d')!

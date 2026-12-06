@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from 'react'
+import { memo, useCallback, useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from 'react'
 import { SIEVE_MS, sieveAt } from '../audio/cues'
 import { FILTER_COUNT, PAN_COUNT, PAN_TIME_MS, bestPassed, checkPan, formatGold, pickShare, sievesShown, type Day, type GameState, type PuzzleContext } from '../engine'
 import { AnswerBar } from '../ui/AnswerBar'
@@ -55,19 +55,13 @@ export function Play({ day, round, games, ctx, game, nextReady, onPan, onTimeout
   const [settled, setSettled] = useState(n)
   const busy = settled !== n
   const [over, setOver] = useState(game.status === 'done')
-  // Each pan gets a minute, counted while it's yours to pan (not while an answer washes down, nor
-  // while the game is hidden). Once the last pan has washed down, the next one gets a fresh minute.
-  const [left, setLeft] = useState(PAN_TIME_MS)
   const panning = game.status === 'panning'
   useEffect(() => {
     if (!latest) return
     const strike = latest.passed >= FILTER_COUNT
     const washed = reduced || latest.timedOut ? 0 : sieveAt(Math.min(latest.passed, FILTER_COUNT - 1)) + 260
     const timers = [
-      window.setTimeout(() => {
-        setSettled(n)
-        setLeft(PAN_TIME_MS)
-      }, washed),
+      window.setTimeout(() => setSettled(n), washed),
     ]
     if (game.status === 'done') timers.push(window.setTimeout(() => setOver(true), reduced ? 200 : strike ? sieveAt(FILTER_COUNT) + STRIKE_PAUSE_MS : washed + DRY_PAUSE_MS))
     return () => timers.forEach((t) => window.clearTimeout(t))
@@ -90,25 +84,7 @@ export function Play({ day, round, games, ctx, game, nextReady, onPan, onTimeout
       }
     }
   })
-  // The clock runs from a full minute whenever a pan is yours (it was reset as the last one settled).
-  useEffect(() => {
-    if (!panning || busy) return
-    let remaining = PAN_TIME_MS
-    let last = performance.now()
-    const id = window.setInterval(() => {
-      const now = performance.now()
-      const dt = now - last
-      last = now
-      if (document.hidden) return
-      remaining = Math.max(0, remaining - dt)
-      setLeft(remaining)
-      if (remaining === 0) {
-        window.clearInterval(id)
-        expire.current()
-      }
-    }, 200)
-    return () => window.clearInterval(id)
-  }, [panning, busy])
+  const onExpire = useCallback(() => expire.current(), [])
 
   const submit = () => {
     const t = readTyped(ctx, value, game)
@@ -140,7 +116,9 @@ export function Play({ day, round, games, ctx, game, nextReady, onPan, onTimeout
       <div className="layout-col layout-bottom">
         <section className="dock" aria-label="Your answer">
           <Pips used={n} done={game.status === 'done'} />
-          {panning && <PanTimer left={left} paused={busy} />}
+          {/* Between pans the timer's row stays, empty: the dock keeps its height, so the river pan
+              (stood on the dock) doesn't drop and the scene doesn't redraw its whole background. */}
+          {panning ? <PanTimer key={n} running={!busy} onExpire={onExpire} /> : <div className="pan-timer" aria-hidden style={{ visibility: 'hidden' }}><span className="pan-timer-secs">0:00</span></div>}
           {panning ? (
             <AnswerBar
               value={value}
@@ -172,14 +150,44 @@ export function Play({ day, round, games, ctx, game, nextReady, onPan, onTimeout
   )
 }
 
-/** The pan's minute: a fuse burning down, red for the last ten seconds. */
-function PanTimer({ left, paused }: { left: number; paused: boolean }) {
-  const secs = Math.ceil(left / 1000)
-  const low = secs <= 10 && !paused
+const PAN_SECS = PAN_TIME_MS / 1000
+
+/**
+ * The pan's minute: a fuse burning down, red for the last ten seconds. One per pan (keyed by it).
+ * It counts while `running` (not while an answer washes down) and the game is in view. The clock
+ * lives here, not in the round, so its ticks re-render only this: the fuse is moved straight on
+ * the page, and the seconds re-render once a second.
+ */
+function PanTimer({ running, onExpire }: { running: boolean; onExpire: () => void }) {
+  const [secs, setSecs] = useState(PAN_SECS)
+  const fuse = useRef<HTMLElement>(null)
+  // Kept across a pause, so the minute carries on rather than starting again.
+  const left = useRef(PAN_TIME_MS)
+  useEffect(() => {
+    if (!running) return
+    let remaining = left.current
+    let last = performance.now()
+    const id = window.setInterval(() => {
+      const now = performance.now()
+      const dt = now - last
+      last = now
+      if (document.hidden) return
+      remaining = Math.max(0, remaining - dt)
+      left.current = remaining
+      if (fuse.current) fuse.current.style.transform = `scaleX(${remaining / PAN_TIME_MS})`
+      setSecs(Math.ceil(remaining / 1000))
+      if (remaining === 0) {
+        window.clearInterval(id)
+        onExpire()
+      }
+    }, 250)
+    return () => window.clearInterval(id)
+  }, [running, onExpire])
+  const low = secs <= 10 && running
   return (
-    <div className={`pan-timer${low ? ' low' : ''}${paused ? ' paused' : ''}`} role="timer" aria-label={`${secs} seconds left for this pan`}>
+    <div className={`pan-timer${low ? ' low' : ''}${running ? '' : ' paused'}`} role="timer" aria-label={`${secs} seconds left for this pan`}>
       <span className="pan-timer-track" aria-hidden>
-        <i style={{ transform: `scaleX(${left / PAN_TIME_MS})` }} />
+        <i ref={fuse} />
       </span>
       <span className="pan-timer-secs" aria-hidden>
         0:{String(secs).padStart(2, '0')}
@@ -279,8 +287,19 @@ const NUGGETS: readonly [number, number, number][] = [0, 47, 95, 140, 188, 232, 
 /** How far the pan's outer wall shows below its rim (the river pan is seen from a little above, so is this one). */
 const BODY = 6
 
-/** A ring's outline, a little uneven (as sand lies), as a closed path round radius `r`. */
+const wobbleCache = new Map<string, string>()
+
+/** A ring's outline, a little uneven (as sand lies), as a closed path round radius `r` (worked out once). */
 function wobbleRing(r: number, seed: number): string {
+  const key = `${r}:${seed}`
+  const hit = wobbleCache.get(key)
+  if (hit) return hit
+  const path = wobbleRingPath(r, seed)
+  wobbleCache.set(key, path)
+  return path
+}
+
+function wobbleRingPath(r: number, seed: number): string {
   const pts: string[] = []
   for (let i = 0; i < 120; i++) {
     const a = (i / 120) * Math.PI * 2
@@ -348,6 +367,7 @@ function usePanFit(ref: React.RefObject<HTMLElement | null>): number | undefined
     const el = ref.current
     const ui = el?.closest('.layout-ui')
     const stage = el?.closest('.layout')
+    if (wide) sceneAnchor.floor = null
     if (wide || !el || !ui || !stage) return
     let width = -1
     const fit = () => {
@@ -364,20 +384,22 @@ function usePanFit(ref: React.RefObject<HTMLElement | null>): number | undefined
       const room = (hat - (el.getBoundingClientRect().top - top) - 4) * (400 / 408)
       setSize(Math.floor(Math.max(PAN_MIN_PX, Math.min(el.parentElement.clientWidth, room))))
     }
-    // The observer reports once straight away (before the first paint), then on every change.
+    // Now, before the scene draws its next frame (or it would draw the river once without the
+    // floor and again with it); then the observer reports on every change.
+    fit()
     const ro = new ResizeObserver(fit)
     for (const box of [stage, ui, el.parentElement, ui.querySelector('.dock')]) if (box) ro.observe(box)
     window.addEventListener('resize', fit)
     return () => {
       ro.disconnect()
       window.removeEventListener('resize', fit)
-      sceneAnchor.floor = null
     }
   }, [wide, ref])
   return wide ? undefined : size
 }
 
-export function GoldPan({ ctx, game, revealed = false }: { ctx: PuzzleContext; game: GameState; revealed?: boolean }) {
+/** Only re-renders when the round changes (a pan, the reveal), not as you type. */
+export const GoldPan = memo(function GoldPan({ ctx, game, revealed = false }: { ctx: PuzzleContext; game: GameState; revealed?: boolean }) {
   const { filters } = ctx.puzzle
   const art = panArt()
   const reduced = useReducedMotion()
@@ -642,4 +664,4 @@ export function GoldPan({ ctx, game, revealed = false }: { ctx: PuzzleContext; g
       </ol>
     </section>
   )
-}
+})
