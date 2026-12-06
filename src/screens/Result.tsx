@@ -63,7 +63,7 @@ export function Result({ day, ctxs, games, isToday, onBack }: ResultProps) {
   return (
     <>
       <div className="layout-col layout-top">
-        <section ref={sectionRef} tabIndex={-1} aria-label="Your result" style={{ ...walnut(TIER_COLOR[tier]), display: 'flex', flexDirection: 'column', gap: 8, padding: '10px 14px 12px', outline: 'none' }}>
+        <section ref={sectionRef} tabIndex={-1} aria-label="Your result" style={{ ...walnut(TIER_COLOR[tier]), background: 'var(--walnut, #2a1a14)', display: 'flex', flexDirection: 'column', gap: 8, padding: '10px 14px 12px', outline: 'none' }}>
           <span style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}>
             <span style={label('#e8d3a8', 11)}>
               #{day.number} · {isToday ? 'Today' : formatPanDate(dateMs(day.date))}

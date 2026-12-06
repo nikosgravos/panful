@@ -8,6 +8,12 @@ interface Sub {
   draw: Draw
 }
 
+/**
+ * Set by the scene once this device has shown it can't keep up at 60 frames a second: everything
+ * drawn by script then drops to 30, on the same frames.
+ */
+export const pace = { half: false }
+
 const subs = new Set<Sub>()
 /** When each rate last drew, shared by every subscriber at that rate. */
 const lastAt = new Map<number, number>()

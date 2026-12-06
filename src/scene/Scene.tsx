@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 import { sound } from '../audio/sound'
 import { soundstage } from '../audio/soundstage'
-import { FINE_POINTER, useReducedMotion } from '../ui/hooks'
-import { onFrame } from '../ui/ticker'
+import { useReducedMotion } from '../ui/hooks'
+import { onFrame, pace } from '../ui/ticker'
 import { sceneAnchor } from './anchor'
 import type { NugsVariant } from './nugs'
 import { createSceneRenderer, sceneLabel, type SceneOutcome, type SceneRenderer, type SceneVariant } from './drawScene'
@@ -12,16 +12,13 @@ const FPS = 60
 const FPS_REDUCED = 20
 /** Render at the device's pixel density, capped at this many pixels on very large screens. */
 const MAX_PIXELS = 2_600_000
-/** On a device that can't keep up, the picture is drawn at this many pixels instead, then half as often. */
-const LEAN_PIXELS = 1_300_000
 /**
- * Phones draw the scene at full rate only for a while after something happens (a pan, a reveal, a
- * new screen, a tap) and at half rate otherwise: the water and clouds drift slowly enough, and it
- * halves the work while the player reads and types. Half rate shares its frames with the gold
- * pan's water (panWater.ts), so the phone wakes for both at once.
+ * On a device that can't keep up, the picture is drawn at this many pixels instead, then half as
+ * often (and the gold pan's water with it, on the same frames: ticker.ts `pace`).
  */
-const LIVELY_MS = 2500
-const SLOW_WHEN_IDLE = !FINE_POINTER
+const LEAN_PIXELS = 1_300_000
+/** Stepping down: when more than this many of 150 frames (2.5 s) come late. */
+const LATE_LIMIT = 40
 
 /** The bare scene, not a panel or control over it: the canvas, or the empty layout boxes above it. */
 const BACKDROP = /\b(layout|layout-ui|layout-gap|layout-col|layout-scene|nugget)\b/
@@ -46,7 +43,6 @@ export function Scene({ variant = 'title', outcome = 'gold', nugs = 'golden', la
   const reducedMotion = useReducedMotion()
   // 0 full quality, 1 fewer pixels, 2 also 30 frames a second. Only ever steps down.
   const [lean, setLean] = useState(0)
-  const livelyUntil = useRef(0)
 
   // Match the canvas buffer to its on-screen size at the device's pixel density.
   useEffect(() => {
@@ -73,9 +69,7 @@ export function Scene({ variant = 'title', outcome = 'gold', nugs = 'golden', la
     rendererRef.current ??= createSceneRenderer()
     const renderer = rendererRef.current
     const fps = reducedMotion ? FPS_REDUCED : lean > 1 ? FPS / 2 : FPS
-    const slows = SLOW_WHEN_IDLE && fps === FPS
-    // Something changed (that's why this ran): full rate for a while.
-    livelyUntil.current = performance.now() + LIVELY_MS
+    pace.half = lean > 1
     let last = -Infinity
     // How long frames really take, measured over a couple of seconds at a time.
     let frames = 0, late = 0
@@ -85,10 +79,9 @@ export function Scene({ variant = 'title', outcome = 'gold', nugs = 'golden', la
       // (A long gap is a hidden tab or a loading hitch, not a slow picture.)
       if (!reducedMotion && lean < 2 && gap < 120) {
         frames++
-        const interval = slows && now >= livelyUntil.current ? 2000 / FPS : 1000 / fps
-        if (gap > interval * 1.6) late++
+        if (gap > (1000 / fps) * 1.6) late++
         if (frames >= 150) {
-          if (late > 75) setLean(lean + 1)
+          if (late > LATE_LIMIT) setLean(lean + 1)
           frames = late = 0
         }
       }
@@ -101,13 +94,7 @@ export function Scene({ variant = 'title', outcome = 'gold', nugs = 'golden', la
         if (import.meta.env.DEV) console.error(e)
       }
     }
-    if (!slows) return onFrame(fps, frame)
-    const stopFast = onFrame(FPS, (now) => now < livelyUntil.current && frame(now))
-    const stopSlow = onFrame(FPS / 2, (now) => now >= livelyUntil.current && frame(now))
-    return () => {
-      stopFast()
-      stopSlow()
-    }
+    return onFrame(fps, frame)
   }, [variant, outcome, nugs, reducedMotion, layout, stage, shakeKey, lean])
 
   // Tapping the scene: the river splashes, the fire flares, birds scatter. Purely decorative, so it
@@ -122,10 +109,7 @@ export function Scene({ variant = 'title', outcome = 'gold', nugs = 'golden', la
     const down = (e: PointerEvent) => {
       const p = at(e)
       const poked = p && e.button === 0 ? rendererRef.current?.poke(...p) : null
-      if (poked) {
-        sound.cue({ cue: 'poke', ...poked })
-        livelyUntil.current = performance.now() + LIVELY_MS
-      }
+      if (poked) sound.cue({ cue: 'poke', ...poked })
     }
     const move = (e: PointerEvent) => {
       if (e.pointerType !== 'mouse') return

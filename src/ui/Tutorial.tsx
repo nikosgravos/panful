@@ -4,7 +4,7 @@ import { markTutorialSeen } from './tutorialSeen'
 
 // How to play, in four pictures: name an answer, it washes through five hidden rules, use what each
 // pan shows you, strike gold. Each picture plays a short animation once (tap it to play it again).
-// It opens by itself the first time someone taps Pan, and from "Picture guide" on the title.
+// It opens by itself the first time someone taps Pan, and from "Picture guide" in Settings.
 // Swipe, tap the dots, or use the arrow keys to move between pictures.
 
 export interface TutorialProps {

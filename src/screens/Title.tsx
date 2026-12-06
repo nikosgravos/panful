@@ -2,6 +2,7 @@ import { useCallback, useState } from 'react'
 import { TIER_NAME, formatGold, type Day } from '../engine'
 import { dateMs, formatPanDate } from '../ui/format'
 import { FONT, darkButton, drop, goldButton, label, ring, shadow } from '../ui/pixel'
+import { Settings, SettingsButton } from '../ui/Settings'
 import { SoundButton } from '../ui/SoundButton'
 import { TIER_COLOR } from '../ui/tiers'
 import { Tutorial } from '../ui/Tutorial'
@@ -24,15 +25,18 @@ export interface TitleProps {
 export function Title({ day, isToday, ready, loadError, onStart, onArchive, onToday }: TitleProps) {
   // Read once per visit to the title screen: your best on this pan, and your daily streak.
   const [{ best, streak }] = useState(() => ({ best: loadResults()[day.id], streak: streakOn(day.date) }))
-  // The picture guide: opened from its button here, and by itself the first time someone taps Pan
-  // (then it ends by starting).
+  // The picture guide: opened from Settings, and by itself the first time someone taps Pan (then it
+  // ends by starting).
   const [tutorial, setTutorial] = useState<'guide' | 'start' | null>(null)
   const closeTutorial = useCallback(() => setTutorial(null), [])
+  const [settings, setSettings] = useState(false)
+  const closeSettings = useCallback(() => setSettings(false), [])
 
   return (
     <>
       <div className="sound-corner">
         <SoundButton size={36} />
+        <SettingsButton size={36} onClick={() => setSettings(true)} />
       </div>
       <div className="layout-col layout-top title-top">
         <h1
@@ -74,9 +78,6 @@ export function Title({ day, isToday, ready, loadError, onStart, onArchive, onTo
                 <li>5 prompts a day, 6 pans each, 45 seconds per pan. Run out of time and the prompt ends.</li>
               </ol>
             </details>
-            <button type="button" className="guide-link" onClick={() => setTutorial('guide')}>
-              Picture guide
-            </button>
           </div>
           {best && (
             <span style={{ ...label(TIER_COLOR[best.tier], 11), marginTop: 2, textAlign: 'center', textShadow: '1px 1px 0 #0a2a2f, 0 0 4px #0a2a2f' }}>
@@ -98,6 +99,15 @@ export function Title({ day, isToday, ready, loadError, onStart, onArchive, onTo
           </button>
         </div>
       </div>
+      {settings && (
+        <Settings
+          onClose={closeSettings}
+          onGuide={() => {
+            setSettings(false)
+            setTutorial('guide')
+          }}
+        />
+      )}
       {tutorial && (
         <Tutorial
           doneLabel={tutorial === 'start' ? 'Start panning' : 'Got it'}

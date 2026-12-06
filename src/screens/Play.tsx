@@ -8,7 +8,7 @@ import { MiniPan } from '../ui/MiniPan'
 import { SoundButton } from '../ui/SoundButton'
 import { ANCHOR_FOOT, ANCHOR_HAT, sceneAnchor } from '../scene/anchor'
 import { GOLD_SPREAD, PAN_BAND, PAN_C, PAN_FLOOR, PAN_VEIN, RING_BOX, VEIN_BOX, VEIN_SEED, panArt, panRingMid, wobbleRingPath } from './panArt'
-import { RIPPLE_BOX, SURFACE_BOX, boxStyle, usePanWater, type Flecks } from './panWater'
+import { RIPPLE_BOTTOM, RIPPLE_BOX, SURFACE_BOX, boxStyle, usePanWater, type Flecks } from './panWater'
 import { answerNoun, readTyped } from '../ui/typed'
 
 export interface PlayProps {
@@ -374,7 +374,8 @@ function usePanFit(ref: React.RefObject<HTMLElement | null>): number | undefined
       const floor = dock.getBoundingClientRect().top - top
       sceneAnchor.floor = floor
       const hat = floor - (ANCHOR_FOOT - ANCHOR_HAT) * u
-      const room = (hat - (el.getBoundingClientRect().top - top) - 4) * (400 / 408)
+      // Down to the lowest ripple, which stays clear of Nugs' hat (and the river's own ripples below it).
+      const room = (hat - (el.getBoundingClientRect().top - top) - 4) * (400 / RIPPLE_BOTTOM)
       setSize(Math.floor(Math.max(PAN_MIN_PX, Math.min(el.parentElement.clientWidth, room))))
     }
     // Now, before the scene draws its next frame (or it would draw the river once without the

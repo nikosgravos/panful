@@ -627,13 +627,12 @@ export function createSceneRenderer() {
     const cs = Math.cos(tilt), sn = Math.sin(tilt)
     const rp = (dx: number, dy: number): Pt => [pcx + dx * cs - dy * sn, pcy + dx * sn + dy * cs]
 
-    // Ripples spreading from the pan (faster while shaking), fading out.
+    // Ripples spreading from the pan, fading out. Their far edge stops below Nugs' hat (y 147), so
+    // they never meet the gold pan's ripples above it.
     for (let k = 0; k < 3; k++) {
-      const ph = (tw * 0.4 + k / 3) % 1, rx = (50 + ph * 36) * u, a = (1 - ph) * smooth(0, 0.12, ph) * (0.55 + 0.45 * sh)
-      g.setLineDash([3 * u, 2 * u]); g.lineDashOffset = k * 2 * u
+      const ph = (tw * 0.4 + k / 3) % 1, rx = (50 + ph * 20) * u, a = (1 - ph) * smooth(0, 0.12, ph) * (0.55 + 0.45 * sh)
       ellipse(g, cx, cy + 8 * u, rx, rx * 0.36); g.strokeStyle = rgba(ph < 0.5 ? '#9ff0e2' : '#5fd0c4', a); g.lineWidth = 0.45 * u; g.stroke()
     }
-    g.setLineDash([])
     // A soft shadow under the pan.
     g.save(); g.translate(cx, cy + 12 * u); g.scale(1, 0.3)
     g.fillStyle = once('panShadow', () => rad(g, 0, 0, 54 * u, [[0, 'rgba(5,38,46,0.55)'], [0.6, 'rgba(5,38,46,0.35)'], [1, 'rgba(5,38,46,0)']])); g.fillRect(-54 * u, -54 * u, 108 * u, 108 * u)

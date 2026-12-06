@@ -12,16 +12,19 @@
 //            a column, sparkles, the water's edge sloshing, and foam along the waterline outside
 
 import { useEffect, useRef, type RefObject } from 'react'
-import { FINE_POINTER } from '../ui/hooks'
-import { onFrame } from '../ui/ticker'
+import { onFrame, pace } from '../ui/ticker'
 
 /** A canvas's area in viewBox units: x, y, width, height. */
 export type Box = readonly [number, number, number, number]
 const VIEW_W = 400
 const VIEW_H = 408
 
-/** The ripples reach 1.17 × 202 units from a point just under the pan's centre. */
-export const RIPPLE_BOX: Box = [-42, -34, 484, 486]
+/** How far the ripples grow past the pan's rim before they fade: a ring of 202 units scaled up to this. */
+const RIPPLE_SCALE = 1.08
+/** The ripples' reach: 202 × RIPPLE_SCALE units around 200, 208 scaled about 200, 205, plus the line. */
+export const RIPPLE_BOX: Box = [-19, -12, 438, 440]
+/** The lowest the ripples reach (viewBox units): the pan is sized so this stays above Nugs' hat. */
+export const RIPPLE_BOTTOM = 428
 /** Everything on the surface stays inside the pan's own box (the foam's outer edge reaches y 407). */
 export const SURFACE_BOX: Box = [-4, -4, 408, 416]
 
@@ -113,9 +116,9 @@ function drawRipples(g: G, t: number) {
   g.setLineDash([9, 6])
   for (let k = 0; k < 3; k++) {
     const p = phase(t, 6.6, -k * 2.2)
-    const opacity = keyed(p, [[0, 0], [0.12, 0.75], [1, 0]], linear)
+    const opacity = keyed(p, [[0, 0], [0.12, 0.75], [0.8, 0]], linear)
     if (opacity <= 0) continue
-    const scale = 1 + 0.17 * p
+    const scale = 1 + (RIPPLE_SCALE - 1) * p
     const m = Math.min(1, p / 0.55)
     const [r, gg, b] = RIPPLE_FROM.map((c, i) => Math.round(c + (RIPPLE_TO[i] - c) * m))
     g.save()
@@ -275,10 +278,12 @@ export function usePanWater(pan: RefObject<HTMLElement | null>, ripples: RefObje
         }
       }
     }
-    // Phones draw the water at 30 frames a second: it moves slowly, and the pan has to share the phone with the scene behind it.
-    const stop = onFrame(FINE_POINTER ? 60 : 30, draw)
+    // 60 frames a second, or 30 with the scene on a device that can't keep up (on the scene's frames).
+    const stopFull = onFrame(60, (ms) => !pace.half && draw(ms))
+    const stopHalf = onFrame(30, (ms) => pace.half && draw(ms))
     return () => {
-      stop()
+      stopFull()
+      stopHalf()
       ro.disconnect()
     }
   }, [pan, ripples, surface, flecks, reduced])
