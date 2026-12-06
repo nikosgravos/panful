@@ -378,7 +378,7 @@ function paintVein(): string {
 /**
  * The vein struck: a heap of gold dust as it settles in a real pan, uneven and a little off-centre,
  * thinning into scattered grains at its edge, with nuggets in and around it and a few that spilled
- * past the black sand. Transparent round the heap, so the black sand shows between the strays.
+ * further. Transparent round the heap (the black sand under it washes away as it lands: Play.tsx).
  * Painted GOLD_SPREAD times the vein's radius, for the spill.
  */
 function paintGold(): string {
@@ -405,13 +405,6 @@ function paintGold(): string {
     const x = R + (r() - 0.5) * 2 * V, y = R + (r() - 0.5) * 2 * V, s = 0.8 + r() * 1.6
     ellipse(g, x, y, s * 1.3, s, r() * 3)
     g.fillStyle = k % 3 ? 'rgba(255,246,200,0.7)' : 'rgba(160,96,10,0.45)'
-    g.fill()
-  }
-  // A little black sand still mixed in, in streaks.
-  for (let k = 0; k < 40; k++) {
-    const a = r() * TAU, d = V * (0.35 + r() * 0.5)
-    ellipse(g, R + Math.cos(a) * d, R + Math.sin(a) * d, 2 + r() * 4, 1 + r() * 1.5, a + Math.PI / 2)
-    g.fillStyle = 'rgba(42,36,32,0.35)'
     g.fill()
   }
   g.restore()

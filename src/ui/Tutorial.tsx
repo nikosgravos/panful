@@ -1,18 +1,10 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { darkButton, goldButton } from './pixel'
-import { markTutorialSeen } from './tutorialSeen'
 
 // How to play, in four pictures: name an answer, it washes through five hidden rules, use what each
 // pan shows you, strike gold. Each picture plays a short animation once (tap it to play it again).
-// It opens by itself the first time someone taps Pan, and from "Picture guide" in Settings.
-// Swipe, tap the dots, or use the arrow keys to move between pictures.
-
-export interface TutorialProps {
-  /** The label on the last step's button ("Start panning" when it opened from Pan). */
-  doneLabel: string
-  onDone: () => void
-  onClose: () => void
-}
+// It opens from "Picture guide" in Settings. Swipe, tap the dots, or use the arrow keys to move
+// between pictures.
 
 interface Step {
   title: string
@@ -31,7 +23,7 @@ const STEPS: Step[] = [
   { title: 'Strike gold', text: 'Pass all five rules to hit the vein. The fewer pans, the more gold.', art: () => <GoldArt /> },
 ]
 
-export function Tutorial({ doneLabel, onDone, onClose }: TutorialProps) {
+export function Tutorial({ onClose }: { onClose: () => void }) {
   const [step, setStep] = useState(0)
   const [replay, setReplay] = useState(0)
   const panel = useRef<HTMLDivElement>(null)
@@ -41,7 +33,6 @@ export function Tutorial({ doneLabel, onDone, onClose }: TutorialProps) {
   const { title, text, art } = STEPS[step]
 
   useEffect(() => {
-    markTutorialSeen()
     panel.current?.focus()
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onClose()
@@ -96,8 +87,8 @@ export function Tutorial({ doneLabel, onDone, onClose }: TutorialProps) {
               Back
             </button>
           )}
-          <button type="button" onClick={() => (last ? onDone() : setStep(step + 1))} style={{ ...goldButton, height: 44, fontSize: 16, flex: 1 }}>
-            {last ? doneLabel : 'Next'}
+          <button type="button" onClick={() => (last ? onClose() : setStep(step + 1))} style={{ ...goldButton, height: 44, fontSize: 16, flex: 1 }}>
+            {last ? 'Got it' : 'Next'}
           </button>
         </div>
       </div>

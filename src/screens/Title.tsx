@@ -6,7 +6,6 @@ import { Settings, SettingsButton } from '../ui/Settings'
 import { SoundButton } from '../ui/SoundButton'
 import { TIER_COLOR } from '../ui/tiers'
 import { Tutorial } from '../ui/Tutorial'
-import { tutorialSeen } from '../ui/tutorialSeen'
 import { loadResults, streakOn } from '../ui/results'
 
 export interface TitleProps {
@@ -25,10 +24,9 @@ export interface TitleProps {
 export function Title({ day, isToday, ready, loadError, onStart, onArchive, onToday }: TitleProps) {
   // Read once per visit to the title screen: your best on this pan, and your daily streak.
   const [{ best, streak }] = useState(() => ({ best: loadResults()[day.id], streak: streakOn(day.date) }))
-  // The picture guide: opened from Settings, and by itself the first time someone taps Pan (then it
-  // ends by starting).
-  const [tutorial, setTutorial] = useState<'guide' | 'start' | null>(null)
-  const closeTutorial = useCallback(() => setTutorial(null), [])
+  // The picture guide, opened from Settings.
+  const [tutorial, setTutorial] = useState(false)
+  const closeTutorial = useCallback(() => setTutorial(false), [])
   const [settings, setSettings] = useState(false)
   const closeSettings = useCallback(() => setSettings(false), [])
 
@@ -85,7 +83,7 @@ export function Title({ day, isToday, ready, loadError, onStart, onArchive, onTo
             </span>
           )}
         </section>
-        <button type="button" onClick={() => (tutorialSeen() ? onStart() : setTutorial('start'))} disabled={!ready} aria-busy={!ready} style={{ ...goldButton, height: 60, fontSize: 22, letterSpacing: 5, opacity: ready ? 1 : 0.7 }}>
+        <button type="button" onClick={onStart} disabled={!ready} aria-busy={!ready} style={{ ...goldButton, height: 60, fontSize: 22, letterSpacing: 5, opacity: ready ? 1 : 0.7 }}>
           {loadError ? "Couldn't load" : ready ? 'Pan' : '…'}
         </button>
         <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
@@ -104,20 +102,11 @@ export function Title({ day, isToday, ready, loadError, onStart, onArchive, onTo
           onClose={closeSettings}
           onGuide={() => {
             setSettings(false)
-            setTutorial('guide')
+            setTutorial(true)
           }}
         />
       )}
-      {tutorial && (
-        <Tutorial
-          doneLabel={tutorial === 'start' ? 'Start panning' : 'Got it'}
-          onClose={closeTutorial}
-          onDone={() => {
-            setTutorial(null)
-            if (tutorial === 'start') onStart()
-          }}
-        />
-      )}
+      {tutorial && <Tutorial onClose={closeTutorial} />}
     </>
   )
 }

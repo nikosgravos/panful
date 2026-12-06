@@ -226,17 +226,10 @@ input:focus-visible { outline-offset: 0 }
 .how-menu summary:focus-visible { outline: 2px solid #ffd34d; outline-offset: 2px }
 .how { display: flex; flex-direction: column; gap: 3px; margin: 6px 0 2px; padding: 0 0 0 20px; list-style: decimal }
 .how li { font: 13px/1.35 'Special Elite', monospace; color: #fbe8c0; text-shadow: 1px 1px 0 #0a2a2f, 0 0 4px #0a2a2f }
-/* Settings (Settings.tsx), on the guide's board: a row per setting, the name left and the control right. */
-.settings { width: min(340px, 100%); user-select: auto }
-.settings .tut-title { margin: 0 40px 4px 0 }
-.settings-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 40px; font: 500 16px/1.2 'Oswald', sans-serif; color: #fbe8c0; text-shadow: 1px 1px 0 #2a1408; cursor: pointer }
-.settings-row[data-off] { opacity: 0.5 }
-.settings-row input[type='range'] { width: 52%; accent-color: #ffd34d; cursor: pointer }
-.settings-switch { appearance: none; position: relative; flex: none; width: 46px; height: 26px; margin: 0; border-radius: 13px; background: #1a0f0b; box-shadow: inset 0 0 0 2px #7a4c22; cursor: pointer; transition: background 150ms }
-.settings-switch::before { content: ''; position: absolute; top: 4px; left: 4px; width: 18px; height: 18px; border-radius: 50%; background: #a8916c; transition: transform 150ms, background 150ms }
-.settings-switch:checked { background: #6b4a10 }
-.settings-switch:checked::before { transform: translateX(20px); background: #ffd34d }
-.settings-switch:focus-visible, .settings-row input[type='range']:focus-visible { outline: 2px solid #ffd34d; outline-offset: 2px }
+/* Settings (Settings.tsx), on the guide's board. */
+.settings { width: min(340px, 100%) }
+.settings .tut-title { margin: 0 40px 0 0 }
+.settings .tut-text { min-height: 0 }
 .how-row { display: flex; justify-content: center; align-items: flex-start; flex-wrap: wrap; gap: 4px 10px }
 
 /* How to play: four pictures on a wooden board, over the river. */
@@ -291,7 +284,7 @@ input:focus-visible { outline-offset: 0 }
 }
 .tut-stage svg { display: block; overflow: visible; width: 100%; height: auto; max-height: min(42dvh, 240px); margin: 0 auto }
 .tut-title { margin: 2px 0 0; font: 400 clamp(19px, 5.6vw, 23px)/1.1 'Rye', serif; color: #ffd34d; text-shadow: 2px 2px 0 #2a1408 }
-.tut-text { margin: 0; min-height: 2.7em; font: 500 16px/1.35 'Oswald', sans-serif; letter-spacing: 0.2px; color: #fbe8c0; text-shadow: 1px 1px 0 #2a1408 }
+.tut-text { margin: 0; min-height: 2.7em; font: 16px/1.35 'Special Elite', monospace; color: #fbe8c0; text-shadow: 1px 1px 0 #2a1408 }
 .tut-dots { display: flex; justify-content: center; gap: 4px; margin: 0; padding: 0; list-style: none }
 .tut-dots button { display: block; width: 24px; height: 24px; padding: 0; border: none; cursor: pointer; background: radial-gradient(circle, #2a1408 0 4px, transparent 4.5px) }
 .tut-dots button::before { content: ''; display: block; width: 10px; height: 10px; margin: 7px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px #8a6a3a; transition: background 200ms }
@@ -398,12 +391,10 @@ input:focus-visible { outline-offset: 0 }
 .badge.in { animation: badge-in 300ms cubic-bezier(0.2, 0.8, 0.3, 1.4) var(--d) both }
 @keyframes badge-in { from { opacity: 0; transform: scale(0.3) } }
 .badge { transform-box: fill-box; transform-origin: center }
-/* A rule, along the top of its ring: cream with a dark edge, readable over steel, water or red, in
-   the narrow, plain Oswald so it stays big and clear on a small phone. */
+/* A rule, along the top of its ring: the old west's typewriter, cream with a thick dark edge so it
+   stays readable over steel, water or red. */
 .rule {
-  font-family: 'Oswald', 'Arial Narrow', sans-serif;
-  font-weight: 500;
-  letter-spacing: 0.3px;
+  font-family: 'Special Elite', monospace;
   fill: #fff6e0;
   stroke: #14110e;
   stroke-width: 3.6px;
@@ -429,6 +420,8 @@ input:focus-visible { outline-offset: 0 }
   40% { opacity: 1; fill: #ffd34d }
   100% { fill: #e4e0d6 }
 }
+.vein-sand.gone { opacity: 0; animation: sand-gone 600ms ease-in var(--d) both }
+@keyframes sand-gone { from { opacity: 1 } }
 .vein.struck .vein-gold { animation: strike 800ms ease-out var(--d) both; transform-origin: 200px 200px; filter: drop-shadow(0 0 10px #ffd34daa) }
 .vein.shown .vein-gold { opacity: 1; filter: saturate(0.85); animation: appear-soft 500ms ease-out 300ms both }
 .vein-label {
@@ -520,7 +513,7 @@ input:focus-visible { outline-offset: 0 }
 .day-rounds { display: flex; flex-direction: column; gap: 5px; margin: 0; padding: 0; list-style: none }
 .day-round { display: grid; grid-template-columns: 18px minmax(0, 1fr) auto 44px; align-items: center; gap: 8px }
 .day-round-num { font: 400 14px/1 'Rye', serif; color: #c9a46a; text-align: center }
-.day-round-prompt { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 500 15px/1.2 'Oswald', sans-serif; color: #fbe8c0 }
+.day-round-prompt { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 15px/1.2 'Special Elite', monospace; color: #fbe8c0 }
 .day-round-gold { font: 16px/1 'Rye', serif; color: #ffd34d; text-align: right }
 .day-round-gold.dry { color: #c9b48c }
 .day-round-pans { display: flex; gap: 2px }

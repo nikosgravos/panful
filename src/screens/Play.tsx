@@ -246,19 +246,21 @@ const BAND = PAN_BAND
 const ringMid = panRingMid
 /** An SVG element's position over a box of the pan's art. */
 const svgBox = ([x, y, width, height]: readonly number[]) => ({ x, y, width, height })
-/** Rules run along the top of their ring, the answers it caught along the bottom, its badge at 3 o'clock. */
-const RULE_SPAN = 186
+/**
+ * Rules run along the top half of their ring, centred over the top; the answers it caught along the
+ * bottom, centred under it; the badges in a level row just below 3 o'clock, clear of the rules' ends.
+ */
+const RULE_SPAN = 180
 const STONE_SPAN = 128
-const BADGE_AT = 12
+const BADGE_Y = 18
 const RULE_FONT = 18
 const STONE_FONT = 14
-/** The rules' font (Oswald, narrow and clear) is about this wide per letter, in ems. */
-const RULE_EM = 0.47
+/** The rules' typewriter font (Special Elite) is at most about this wide per letter, in ems (measured over every rule). */
+const RULE_EM = 0.57
 
 const at = (r: number, deg: number) => `${(C + r * Math.cos((deg * Math.PI) / 180)).toFixed(2)} ${(C + r * Math.sin((deg * Math.PI) / 180)).toFixed(2)}`
-const xy = (r: number, deg: number) => [C + r * Math.cos((deg * Math.PI) / 180), C + r * Math.sin((deg * Math.PI) / 180)] as const
-/** An arc over the top, ending just above 3 o'clock, left to right (text on it reads upright, its top outwards). */
-const topArc = (r: number) => `M ${at(r, -RULE_SPAN - 4)} A ${r} ${r} 0 1 1 ${at(r, -4)}`
+/** An arc over the top, 9 o'clock to 3 o'clock, left to right (text on it reads upright, its top outwards). */
+const topArc = (r: number) => `M ${at(r, -90 - RULE_SPAN / 2)} A ${r} ${r} 0 0 1 ${at(r, -90 + RULE_SPAN / 2)}`
 /** An arc under the bottom, left to right (text on it reads upright, its top inwards). */
 const bottomArc = (r: number) => `M ${at(r, 90 + STONE_SPAN / 2)} A ${r} ${r} 0 0 0 ${at(r, 90 - STONE_SPAN / 2)}`
 const arcLength = (r: number, span: number) => (Math.PI * r * span) / 180
@@ -530,8 +532,11 @@ export const GoldPan = memo(function GoldPan({ ctx, game, revealed = false }: { 
           <g key={k}>{sand(k)}</g>
         ))}
         {/* The vein: the black sand in the middle of the same bed, and a pile of gold once struck. */}
-        <path d={VEIN_EDGE} fill="none" stroke="#2a2420" strokeOpacity={0.55} strokeWidth={2.4} />
-        {art ? <image href={art.vein} {...svgBox(VEIN_BOX)} /> : <circle cx={C} cy={C} r={VEIN} fill="#3c342e" />}
+        {/* Struck, the black sand washes away under the gold, leaving only the gold in the pan. */}
+        <g className={`vein-sand${struck ? ' gone' : ''}`} style={delay(sieveAt(FILTER_COUNT))}>
+          <path d={VEIN_EDGE} fill="none" stroke="#2a2420" strokeOpacity={0.55} strokeWidth={2.4} />
+          {art ? <image href={art.vein} {...svgBox(VEIN_BOX)} /> : <circle cx={C} cy={C} r={VEIN} fill="#3c342e" />}
+        </g>
         {/* (Its gold flecks are drawn with the water's surface, tinted by the water.) */}
         <g key={`vein-${n}`} className={`vein${struck ? ' struck' : ''}${example ? ' shown' : ''}`} style={delay(sieveAt(FILTER_COUNT))}>
           {(struck || example) &&
@@ -564,7 +569,7 @@ export const GoldPan = memo(function GoldPan({ ctx, game, revealed = false }: { 
           const open = k < shown || revealed
           const flash = !latest || late || latest.timedOut ? null : k < latest.passed ? 'pass' : k === latest.passed ? 'caught' : null
           const caught = game.pans.filter((p) => p.passed === k && !p.timedOut).map((p) => name(p.answerId))
-          const [bx, by] = xy(ringMid(k), BADGE_AT)
+          const bx = C + Math.sqrt(ringMid(k) ** 2 - BADGE_Y ** 2), by = C + BADGE_Y
           return (
             <g key={`${k}-${n}`} className={`ring ${late && revealed ? 'late' : now}${flash === 'caught' ? ' caught' : ''}`} style={delay(sieveAt(k))}>
               {/* Red under the rule that's catching your answers; it fades once one gets through. */}

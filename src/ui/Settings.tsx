@@ -1,20 +1,10 @@
 import { useEffect, useRef } from 'react'
-import { sound } from '../audio/sound'
-import { useSoundSettings } from '../audio/useSound'
-import type { SoundSettings } from '../audio/settings'
 import { buttonReset, darkButton, goldButton, inset } from './pixel'
 
-// Settings, from the gear on the title: the sound, and the picture guide. The same wooden board as
-// the guide itself.
-
-const VOLUMES: readonly [keyof Omit<SoundSettings, 'on'>, string][] = [
-  ['music', 'Music'],
-  ['nature', 'River and birds'],
-  ['sfx', 'Effects'],
-]
+// Settings, from the gear on the title: the picture guide lives here. The same wooden board as the
+// guide itself. (The sound has its own button, the speaker beside the gear.)
 
 export function Settings({ onClose, onGuide }: { onClose: () => void; onGuide: () => void }) {
-  const settings = useSoundSettings()
   const panel = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
@@ -33,17 +23,8 @@ export function Settings({ onClose, onGuide }: { onClose: () => void; onGuide: (
         <h2 id="settings-title" className="tut-title">
           Settings
         </h2>
-        <label className="settings-row">
-          <span>Sound</span>
-          <input type="checkbox" role="switch" className="settings-switch" checked={settings.on} onChange={(e) => sound.set({ on: e.target.checked })} />
-        </label>
-        {VOLUMES.map(([key, name]) => (
-          <label key={key} className="settings-row" data-off={!settings.on || undefined}>
-            <span>{name}</span>
-            <input type="range" min={0} max={1} step={0.05} value={settings[key]} disabled={!settings.on} onChange={(e) => sound.set({ [key]: Number(e.target.value) })} />
-          </label>
-        ))}
-        <button type="button" onClick={onGuide} style={{ ...darkButton, height: 44, fontSize: 14, marginTop: 4 }}>
+        <p className="tut-text">How to play, in four pictures.</p>
+        <button type="button" onClick={onGuide} style={{ ...darkButton, height: 44, fontSize: 14 }}>
           Picture guide
         </button>
         <button type="button" onClick={onClose} style={{ ...goldButton, height: 48, fontSize: 17, letterSpacing: 3 }}>
