@@ -85,7 +85,7 @@ export function Result({ day, ctxs, games, isToday, onBack }: ResultProps) {
             </div>
             <span style={{ marginLeft: 'auto', flex: 'none', fontFamily: FONT.rye, fontSize: 32, lineHeight: 1, color: '#ffd34d' }}>{formatGold(sum.gold)}</span>
           </div>
-          {/* One line a round: its prompt, a square per pan (warmer the deeper it got), its gold. */}
+          {/* One line a round: its prompt, a square per pan (how many rules it passed, or ✓ for the vein), its gold. */}
           <ol className="day-rounds" aria-label="Your rounds">
             {games.map((g, i) => {
               const ctx = ctxs[i]
@@ -100,7 +100,9 @@ export function Result({ day, ctxs, games, isToday, onBack }: ResultProps) {
                   <span className="day-round-prompt">{r.prompt}</span>
                   <span className="day-round-pans" role="img" aria-label={g.pans.map(said).join(', ')}>
                     {g.pans.map((p, j) => (
-                      <i key={j} className={p.timedOut ? 'lost' : `d${Math.min(p.passed, FILTER_COUNT)}`} title={said(p)} />
+                      <i key={j} className={p.timedOut ? 'lost' : p.passed >= FILTER_COUNT ? 'struck' : undefined} title={said(p)}>
+                        {p.timedOut ? '–' : p.passed >= FILTER_COUNT ? <Check /> : p.passed}
+                      </i>
                     ))}
                   </span>
                   <span className={`day-round-gold${g.end === 'struck' ? '' : ' dry'}`}>{formatGold(g.gold)}</span>
@@ -108,6 +110,9 @@ export function Result({ day, ctxs, games, isToday, onBack }: ResultProps) {
               )
             })}
           </ol>
+          <p className="day-key" aria-hidden>
+            <i>3</i> rules passed <i className="struck"><Check /></i> struck gold <i className="lost">–</i> out of time
+          </p>
           <ScoreCurve dist={scores} gold={sum.gold} />
         </section>
       </div>
@@ -150,5 +155,14 @@ export function Result({ day, ctxs, games, isToday, onBack }: ResultProps) {
         })}
       </div>
     </>
+  )
+}
+
+/** The ✓ on a struck pan's square, as on the pan's badges. */
+function Check() {
+  return (
+    <svg viewBox="-5 -5 10 10" width="9" height="9" aria-hidden>
+      <path d="M -3.6 0.2 L -1.1 2.8 L 3.8 -2.7" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
   )
 }

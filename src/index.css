@@ -509,7 +509,7 @@ input:focus-visible { outline-offset: 0 }
   .pips { gap: 4px }
   .pips li { width: 34px }
 }
-/* The result: a line per round: its prompt, a square per pan (the share text's colours), its gold. */
+/* The result: a line per round: its prompt, a square per pan (the rules it passed, ✓ for the vein, – out of time), its gold. */
 .day-rounds { display: flex; flex-direction: column; gap: 5px; margin: 0; padding: 0; list-style: none }
 .day-round { display: grid; grid-template-columns: 18px minmax(0, 1fr) auto 44px; align-items: center; gap: 8px }
 .day-round-num { font: 400 14px/1 'Rye', serif; color: #c9a46a; text-align: center }
@@ -517,14 +517,20 @@ input:focus-visible { outline-offset: 0 }
 .day-round-gold { font: 16px/1 'Rye', serif; color: #ffd34d; text-align: right }
 .day-round-gold.dry { color: #c9b48c }
 .day-round-pans { display: flex; gap: 2px }
-.day-round-pans i { width: 11px; height: 11px; box-shadow: inset 0 0 0 1.5px #1a0f0b66 }
-.day-round-pans .d0 { background: #3a2a22 }
-.day-round-pans .d1 { background: #8a5a32 }
-.day-round-pans .d2 { background: #c0392b }
-.day-round-pans .d3 { background: #e8862a }
-.day-round-pans .d4 { background: #f2c425 }
-.day-round-pans .d5 { background: #5fbf5a; box-shadow: inset 0 0 0 1.5px #1a0f0b66, 0 0 5px #ffd34d }
-.day-round-pans .lost { background: #e8e0d0 }
+.day-round-pans i, .day-key i {
+  display: grid;
+  place-items: center;
+  width: 15px;
+  height: 15px;
+  font: normal 500 11px/1 'Oswald', sans-serif;
+  color: #fbe8c0;
+  background: #1a0f0b;
+  box-shadow: inset 0 0 0 1.5px #7a4c22;
+}
+.day-round-pans .struck, .day-key .struck { color: #3a1a1e; background: #ffd34d; box-shadow: inset 0 0 0 1.5px #b8650a, 0 0 5px #ffd34d88 }
+.day-round-pans .lost, .day-key .lost { color: #8a7a62; background: #1a0f0b80; box-shadow: inset 0 0 0 1.5px #5e4526 }
+.day-key { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 6px; margin: -2px 0 0; font: 500 11px/1 'Oswald', sans-serif; letter-spacing: 0.5px; color: #c9b48c }
+.day-key i:not(:first-child) { margin-left: 8px }
 .vein-list { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none }
 .vein-list li { padding: 3px 8px; font-family: 'Special Elite', monospace; font-size: 14px; color: #3a1a1e; background: #f3dfb4; box-shadow: inset 0 0 0 2px #c9a46a; text-shadow: none }
 .vein-list li.more { background: none; box-shadow: none; color: #c9b48c }

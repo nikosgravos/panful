@@ -7,6 +7,44 @@ common, Abyss the rarest, Past/Future the oldest or newest. Survey-style prompts
 miss on vacation") have no closed list and rarely suit Panful; category prompts ("a feline", "a car
 brand", "an instrument you blow into") usually do.
 
+## 2026-12-07 · Krillion #145
+
+| Prompt |
+|---|
+| Name something that comes in pairs |
+| Name a TV show that has a movie based on it |
+| Name a city in China or Russia (towns count too) |
+| Name a procedure you can get at the dentist |
+| Name a brand of headphones or earbuds |
+| Name an area of law a lawyer can specialize in |
+| Name an app with at least 100,000 ratings on the App Store (in any country) |
+
+## 2026-12-07 · Wonderhop day 64
+
+| Mode | Theme | Prompt |
+|---|---|---|
+| Sky | culture | Name something a child might need to fall asleep. |
+| Sky | culture | Name something firefighters carry that regular people don't. |
+| Sky | culture | Name a place where they always keep you waiting. |
+| Sky | culture | Name an occasion when you'd hear applause. |
+| Sky | bouffe | Name a fruit you have to cut open to eat. |
+| Sky | culture | Name something people break. |
+| Sky | culture | Name a public place where it's OK to scream. |
+| Abyss | sport | Name a winter sport |
+| Abyss | nature | Name a monkey, ape or other primate |
+| Abyss | bouffe | Name a pizza restaurant chain |
+| Abyss | culture | Name an American brand |
+| Abyss | pop | Name a fictional city or country |
+| Abyss | geographie | Name a country with no access to the ocean |
+| Abyss | bouffe | Name a stone fruit |
+| Past/Future | culture | Name an app downloaded more than 100 million times (year it was launched) |
+| Past/Future | culture | Name something you wear on your head (year it was invented) |
+| Past/Future | pop | Name a cartoon or animated series (year it first aired) |
+| Past/Future | culture | Name a type of boat (year it was invented) |
+| Past/Future | sport | Name a sport played with a racket, a bat or a stick (year it was invented) |
+| Past/Future | pop | Name a science fiction movie (year it was released) |
+| Past/Future | histoire | Name a woman who made history (year of birth) |
+
 ## 2026-12-06 · Krillion #144
 
 | Prompt |
