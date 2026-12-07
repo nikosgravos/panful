@@ -126,3 +126,4 @@ Watermelon | 85  | water melon | vine  | no       | green
 ## References
 
 More sieve ideas per theme: [reference/filter-palettes.md](reference/filter-palettes.md).
+Krillion's past prompts (Oct 28 – Nov 29, 2026), for more round ideas: [reference/krillion-archive.md](reference/krillion-archive.md).
