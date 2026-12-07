@@ -25,6 +25,9 @@ const PRESENCE = 0.6
 /** Birdsong's level: far off, under the music. */
 const BIRD = 0.6
 
+/** The wind's level for a gust strength: silent in a breeze, so you hear only the real gusts come and go. */
+export const windLevel = (w: number) => Math.max(0, w - 0.45) * 0.28
+
 export class Nature {
   private readonly m: Mixer
   private beds: Partial<Record<'river' | 'fire' | 'rain' | 'crickets', { gain: GainNode; pan: StereoPannerNode }>> = {}
@@ -87,8 +90,8 @@ export class Nature {
     const { place, rain: wet, tense } = this.around
     const at = this.m.now
     const level = (b: keyof typeof this.beds, v: number) => this.beds[b]?.gain.gain.setTargetAtTime(v, at, secs / 3)
-    level('river', place === 'river' ? 0.12 : 0.07)
-    level('fire', place === 'river' ? (tense ? 0.085 : 0.06) : 0)
+    level('river', place === 'river' ? 0.08 : 0.04)
+    level('fire', place === 'river' ? (tense ? 0.06 : 0.04) : 0)
     level('crickets', wet ? 0 : place === 'river' ? 0.016 : 0.02)
     level('rain', wet ? 0.085 : 0)
   }
@@ -125,9 +128,9 @@ export class Nature {
     const { m } = this, t = m.now
     if (this.wind) {
       const w = Math.min(1, gust(clock) + (this.around.tense ? 0.22 : 0))
-      this.wind.gain.gain.setTargetAtTime(0.02 + w * 0.2, t, 0.35)
+      this.wind.gain.gain.setTargetAtTime(windLevel(w), t, 0.6)
       this.wind.filter.frequency.setTargetAtTime(330 + w * 620, t, 0.4)
-      this.wind.whistle.gain.setTargetAtTime(Math.max(0, w - 0.5) * 0.14, t, 0.5)
+      this.wind.whistle.gain.setTargetAtTime(Math.max(0, w - 0.7) * 0.1, t, 0.6)
       this.wind.tone.frequency.setTargetAtTime(480 + w * 330, t, 0.6)
     }
     if (!this.ready) return
@@ -141,7 +144,7 @@ export class Nature {
     if (!this.present) return
     if (t >= this.nextWave) {
       this.wave(this.around.place === 'river' ? 1 : 0.6)
-      this.nextWave = t + between(m.rnd, 12, 25)
+      this.nextWave = t + between(m.rnd, 18, 35)
     }
     if (t >= this.nextBird) {
       // Birds hush in the rain and on the last pan.
@@ -208,8 +211,8 @@ export class Nature {
   /** A slow wave laps the bank: a low swell of water rising and falling, then the hiss of it drawing back over the sand. */
   private wave(level: number) {
     const { m } = this, r = m.rnd, when = m.now + 0.05, pan = between(r, -0.6, 0.6), size = between(r, 0.7, 1.1) * level
-    m.noise({ bus: 'nature', when, color: 'pink', filter: 'lowpass', hz: 320, to: 620, dur: 2.8, attack: 1.3, q: 0.4, gain: 0.28 * size, pan, echo: 0.25 })
-    m.noise({ bus: 'nature', when: when + 1.2, color: 'pink', hz: 1500, to: 700, dur: 2.2, attack: 0.5, q: 0.5, gain: 0.07 * size, pan: pan * 0.7, echo: 0.3 })
+    m.noise({ bus: 'nature', when, color: 'pink', filter: 'lowpass', hz: 320, to: 620, dur: 2.8, attack: 1.3, q: 0.4, gain: 0.15 * size, pan, echo: 0.25 })
+    m.noise({ bus: 'nature', when: when + 1.2, color: 'pink', hz: 1500, to: 700, dur: 2.2, attack: 0.5, q: 0.5, gain: 0.04 * size, pan: pan * 0.7, echo: 0.3 })
   }
 
   /** A fish turns over in the river. */

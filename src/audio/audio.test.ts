@@ -3,6 +3,7 @@ import type { Pan } from '../engine'
 import { aroundFor, cuesFor, moodFor, type Moment, type Screen } from './cues'
 import { campfire, crickets, midiHz, pluck, rain, river, seamless } from './dsp'
 import { BASS, Player, TUNES, readBar, type Mood } from './music'
+import { windLevel } from './nature'
 import { mulberry } from './rand'
 import { DEFAULT_SOUND, loudness, readSettings } from './settings'
 import { gust } from './weather'
@@ -159,6 +160,12 @@ describe('nature', () => {
     expect(Math.max(...w)).toBeLessThanOrEqual(1)
     expect(Math.max(...w)).toBeGreaterThan(0.6)
     expect(w.reduce((a, b) => a + b) / w.length).toBeLessThan(0.5)
+  })
+  it('the wind is heard only in its gusts, not as a constant hiss', () => {
+    const heard = Array.from({ length: 4000 }, (_, i) => windLevel(gust(i * 0.25)) > 0)
+    const share = heard.filter(Boolean).length / heard.length
+    expect(share).toBeGreaterThan(0.05)
+    expect(share).toBeLessThan(0.4)
   })
 })
 

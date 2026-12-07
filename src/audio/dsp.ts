@@ -157,7 +157,8 @@ export function river(sr: number, seconds: number, rnd: Rnd): Stereo {
       // The chatter over the stones comes and goes in patches.
       if (i % Math.floor(sr * 0.11) === 0) aim = 0.25 + rnd() * rnd() * 1.1
       swell += (aim - swell) * 8 / sr
-      p[i] = (a2 - b) * 0.34 + (c2 - d) * 0.3 * swell
+      // The murmur stays low, so the river is its bubbles and not a hiss.
+      p[i] = (a2 - b) * 0.14 + (c2 - d) * 0.16 * swell
     }
     return seamless(p, over)
   }
