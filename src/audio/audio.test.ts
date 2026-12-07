@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import type { Pan } from '../engine'
 import { aroundFor, cuesFor, moodFor, type Moment, type Screen } from './cues'
-import { campfire, crickets, midiHz, pluck, rain, river, seamless } from './dsp'
+import { campfire, midiHz, pluck, rain, river, seamless } from './dsp'
 import { BASS, Player, TUNES, readBar, type Mood } from './music'
 import { windLevel } from './nature'
 import { mulberry } from './rand'
@@ -134,7 +134,7 @@ describe('instruments', () => {
 
 describe('nature', () => {
   const sr = 12000
-  const beds: [string, Float32Array[]][] = [['river', river(sr, 4, mulberry(1))], ['fire', [campfire(sr, 4, mulberry(2))]], ['rain', rain(sr, 3, mulberry(3))], ['crickets', crickets(sr, 6, mulberry(4))]]
+  const beds: [string, Float32Array[]][] = [['river', river(sr, 4, mulberry(1))], ['fire', [campfire(sr, 4, mulberry(2))]], ['rain', rain(sr, 3, mulberry(3))]]
   it.each(beds)('%s is finite, unclipped and loops without a jump', (_, chs) => {
     for (const c of chs) {
       let peak = 0, step = 0
@@ -147,6 +147,16 @@ describe('nature', () => {
       expect(peak).toBeLessThanOrEqual(0.81)
       expect(Math.abs(c[0] - c[c.length - 1])).toBeLessThanOrEqual(step)
     }
+  })
+  it.each(beds.filter(([name]) => name !== 'rain'))('%s is mostly silence between sounds, never a constant hiss', (_, chs) => {
+    const c = chs[0], win = Math.floor(sr * 0.05)
+    let quiet = 0, all = 0
+    for (let i = 0; i + win <= c.length; i += win, all++) {
+      let s = 0
+      for (let j = i; j < i + win; j++) s += c[j] * c[j]
+      if (Math.sqrt(s / win) < 0.005) quiet++
+    }
+    expect(quiet / all).toBeGreaterThan(0.3)
   })
   it('seamless loops join up', () => {
     const x = Float32Array.from({ length: 1000 }, (_, i) => Math.sin(i / 37))

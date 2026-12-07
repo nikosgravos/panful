@@ -140,47 +140,24 @@ function bubble(l: Float32Array, r: Float32Array, sr: number, at: number, hz: nu
 
 type Stereo = [Float32Array<ArrayBuffer>, Float32Array<ArrayBuffer>]
 
-/** A river nearby: a low wash, plus hundreds of little bubbles. Loops. */
+/**
+ * A river nearby: now and then a little phrase of water over stones, a few bubbles close in pitch
+ * and place, with silence between. No wash of noise under it, so it never hisses. Loops.
+ */
 export function river(sr: number, seconds: number, rnd: Rnd): Stereo {
-  const over = Math.floor(sr * 0.6), n = Math.floor(sr * seconds)
-  const make = () => {
-    const p = pink(n + over, rnd)
-    // One-pole coefficients for a cutoff, whatever the sample rate.
-    const k = (hz: number) => 1 - Math.exp(-2 * Math.PI * hz / sr)
-    const top = k(1100), floor = k(230), bright = k(2600), mid = k(800)
-    let a = 0, a2 = 0, b = 0, c = 0, c2 = 0, d = 0, swell = 0.5, aim = 0.5
-    for (let i = 0; i < p.length; i++) {
-      const x = p[i]
-      // Two poles on top, so it murmurs instead of hissing.
-      a += top * (x - a); a2 += top * (a - a2); b += floor * (a2 - b)
-      c += bright * (x - c); c2 += bright * (c - c2); d += mid * (c2 - d)
-      // The chatter over the stones comes and goes in patches.
-      if (i % Math.floor(sr * 0.11) === 0) aim = 0.25 + rnd() * rnd() * 1.1
-      swell += (aim - swell) * 8 / sr
-      // The murmur stays low, so the river is its bubbles and not a hiss.
-      p[i] = (a2 - b) * 0.14 + (c2 - d) * 0.16 * swell
-    }
-    return seamless(p, over)
-  }
-  const l = make(), r = make()
-  const clusters = Math.floor(seconds * 2.2)
+  const n = Math.floor(sr * seconds), l = new Float32Array(n), r = new Float32Array(n)
+  const clusters = Math.max(2, Math.floor(seconds * 0.9))
   for (let c = 0; c < clusters; c++) {
-    // Water runs over stones in little phrases: a few bubbles close in pitch and place.
-    const at = rnd() * seconds, pan = between(rnd, -0.8, 0.8), base = between(rnd, 380, 1150), count = 3 + Math.floor(rnd() * 9)
+    const at = rnd() * seconds, pan = between(rnd, -0.8, 0.8), base = between(rnd, 380, 1000), count = 3 + Math.floor(rnd() * 6)
     for (let i = 0; i < count; i++) bubble(l, r, sr, Math.floor((at + rnd() * 0.7) * sr) % n, base * between(rnd, 0.75, 1.45), between(rnd, 0.02, 0.14), between(rnd, 0.008, 0.032), 0.2 * rnd() * rnd() + 0.03, pan + between(rnd, -0.2, 0.2))
   }
-  for (let i = 0; i < seconds * 26; i++) bubble(l, r, sr, Math.floor(rnd() * n), between(rnd, 500, 2300), between(rnd, 0, 0.1), between(rnd, 0.003, 0.012), 0.1 * rnd() * rnd(), between(rnd, -1, 1))
   normalise([l, r], 0.8)
   return [l, r]
 }
 
-/** A campfire: a soft low flutter with crackles and the odd pop. Loops. */
+/** A campfire: crackles and the odd pop, with silence between (no rushing noise under them). Loops. */
 export function campfire(sr: number, seconds: number, rnd: Rnd): Float32Array<ArrayBuffer> {
-  const over = Math.floor(sr * 0.5), n = Math.floor(sr * seconds)
-  const p = pink(n + over, rnd)
-  let lp = 0
-  for (let i = 0; i < p.length; i++) { lp += 0.03 * (p[i] - lp); p[i] = lp * 0.5 * (0.7 + 0.3 * Math.sin(i / sr * 7 + Math.sin(i / sr * 2.1) * 2)) }
-  const out = seamless(p, over)
+  const n = Math.floor(sr * seconds), out = new Float32Array(n)
   const crackle = (at: number, tau: number, amp: number, tone: number) => {
     const len = Math.floor(sr * tau * 6)
     let lo = 0, hi = 0
@@ -211,25 +188,6 @@ export function rain(sr: number, seconds: number, rnd: Rnd): Stereo {
   const l = make(), r = make()
   for (let i = 0; i < seconds * 90; i++) bubble(l, r, sr, Math.floor(rnd() * n), between(rnd, 900, 3600), between(rnd, 0, 0.2), between(rnd, 0.002, 0.008), 0.11 * rnd() * rnd(), between(rnd, -1, 1))
   normalise([l, r], 0.7)
-  return [l, r]
-}
-
-/** Two crickets, not quite together. Loops. */
-export function crickets(sr: number, seconds: number, rnd: Rnd): Stereo {
-  const n = Math.floor(sr * seconds), l = new Float32Array(n), r = new Float32Array(n)
-  for (const [hz, every, pan, amp] of [[4150, 1.25, -0.55, 0.5], [4480, 1.6, 0.6, 0.35]] as const) {
-    for (let t = rnd() * every; t < seconds - 0.4; t += every * between(rnd, 0.85, 1.3)) {
-      if (rnd() < 0.15) continue
-      const pulses = 3 + Math.floor(rnd() * 3)
-      for (let p = 0; p < pulses; p++) {
-        const at = Math.floor((t + p * 0.052) * sr), len = Math.floor(sr * 0.034)
-        for (let i = 0; i < len; i++) {
-          const v = Math.sin(2 * Math.PI * hz * i / sr) * Math.sin(Math.PI * i / len) ** 2 * amp
-          l[at + i] += v * Math.cos((pan + 1) * Math.PI / 4); r[at + i] += v * Math.sin((pan + 1) * Math.PI / 4)
-        }
-      }
-    }
-  }
   return [l, r]
 }
 

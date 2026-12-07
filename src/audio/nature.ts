@@ -1,8 +1,8 @@
 // The canyon around the pan: river, slow waves lapping the bank, wind, birds, the campfire, the
-// mine, crickets and rain. Each follows what the scene is drawing (soundstage.ts): the fire crackles
+// mine and rain. Each follows what the scene is drawing (soundstage.ts): the fire crackles
 // from where it burns, birds call from where they fly, and the wind you hear is the one leaning on
 // the smoke.
-import { campfire, crickets, rain, river } from './dsp'
+import { campfire, rain, river } from './dsp'
 import type { Mixer } from './mixer'
 import { between, pick } from './rand'
 import { soundstage, type Event } from './soundstage'
@@ -30,7 +30,7 @@ export const windLevel = (w: number) => Math.max(0, w - 0.45) * 0.28
 
 export class Nature {
   private readonly m: Mixer
-  private beds: Partial<Record<'river' | 'fire' | 'rain' | 'crickets', { gain: GainNode; pan: StereoPannerNode }>> = {}
+  private beds: Partial<Record<'river' | 'fire' | 'rain', { gain: GainNode; pan: StereoPannerNode }>> = {}
   private wind: { gain: GainNode; filter: BiquadFilterNode; whistle: GainNode; tone: BiquadFilterNode } | null = null
   private around: Surroundings = { place: 'mine', rain: false, tense: false }
   private nextBird: number
@@ -66,8 +66,6 @@ export class Nature {
     await pause()
     this.beds.fire = m.loop(m.buffer([campfire(sr, 9, m.rnd)]), 'nature')
     await pause()
-    this.beds.crickets = m.loop(m.buffer(crickets(sr, 13, m.rnd)), 'nature')
-    await pause()
     this.beds.rain = m.loop(m.buffer(rain(sr, 6, m.rnd)), 'nature')
     this.settle(2)
   }
@@ -92,7 +90,6 @@ export class Nature {
     const level = (b: keyof typeof this.beds, v: number) => this.beds[b]?.gain.gain.setTargetAtTime(v, at, secs / 3)
     level('river', place === 'river' ? 0.08 : 0.04)
     level('fire', place === 'river' ? (tense ? 0.06 : 0.04) : 0)
-    level('crickets', wet ? 0 : place === 'river' ? 0.016 : 0.02)
     level('rain', wet ? 0.085 : 0)
   }
 
