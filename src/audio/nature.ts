@@ -20,6 +20,11 @@ export interface Surroundings {
 
 type Bird = 'wren' | 'lark' | 'dove' | 'sparrow' | 'quail' | 'hawk'
 
+/** How often the canyon stays for the next stretch rather than falling silent. */
+const PRESENCE = 0.6
+/** Birdsong's level: far off, under the music. */
+const BIRD = 0.6
+
 export class Nature {
   private readonly m: Mixer
   private beds: Partial<Record<'river' | 'fire' | 'rain' | 'crickets', { gain: GainNode; pan: StereoPannerNode }>> = {}
@@ -29,12 +34,19 @@ export class Nature {
   private nextFish: number
   private nextMine: number
   private nextWave: number
+  /**
+   * Like the layers of an ambient piece, the canyon comes and goes: every 25–45 s it stays for the
+   * next stretch (PRESENCE of the time) or falls away completely, leaving the music on its own.
+   */
+  private present = true
+  private nextSection: number
   private ready = false
 
   constructor(m: Mixer) {
     this.m = m
     this.nextBird = m.now + 2.5
-    this.nextWave = m.now + 1.5
+    this.nextWave = m.now + 3
+    this.nextSection = m.now + between(m.rnd, 25, 45)
     this.nextFish = m.now + between(m.rnd, 9, 16)
     this.nextMine = m.now + 5
     soundstage.happen = (event, pan) => this.event(event, pan)
@@ -59,7 +71,15 @@ export class Nature {
 
   set(around: Surroundings) {
     this.around = around
+    // Rain and the last pan always have their sounds.
+    if ((around.rain || around.tense) && !this.present) this.come(true, 2)
     if (this.ready) this.settle(1.2)
+  }
+
+  /** The canyon comes back (over `secs`) or falls away. */
+  private come(present: boolean, secs: number) {
+    this.present = present
+    this.m.present('nature', present ? 1 : 0, secs)
   }
 
   /** Crossfades the beds to suit the place. */
@@ -67,7 +87,7 @@ export class Nature {
     const { place, rain: wet, tense } = this.around
     const at = this.m.now
     const level = (b: keyof typeof this.beds, v: number) => this.beds[b]?.gain.gain.setTargetAtTime(v, at, secs / 3)
-    level('river', place === 'river' ? 0.17 : 0.085)
+    level('river', place === 'river' ? 0.12 : 0.07)
     level('fire', place === 'river' ? (tense ? 0.085 : 0.06) : 0)
     level('crickets', wet ? 0 : place === 'river' ? 0.016 : 0.02)
     level('rain', wet ? 0.085 : 0)
@@ -112,15 +132,22 @@ export class Nature {
     }
     if (!this.ready) return
     this.beds.fire?.pan.pan.setTargetAtTime(soundstage.fire * 0.8, t, 0.3)
+    if (t >= this.nextSection) {
+      const stay = this.around.rain || this.around.tense || m.rnd() < PRESENCE
+      if (stay !== this.present) this.come(stay, stay ? 5 : 7)
+      this.nextSection = t + between(m.rnd, 25, 45)
+    }
+    // While the canyon is away, nothing in it happens.
+    if (!this.present) return
     if (t >= this.nextWave) {
       this.wave(this.around.place === 'river' ? 1 : 0.6)
-      this.nextWave = t + between(m.rnd, 5, 10)
+      this.nextWave = t + between(m.rnd, 12, 25)
     }
     if (t >= this.nextBird) {
       // Birds hush in the rain and on the last pan.
       const quiet = this.around.rain || this.around.tense
       if (!quiet) this.bird()
-      this.nextBird = t + (quiet ? 4 : between(m.rnd, 5, 12))
+      this.nextBird = t + (quiet ? 4 : between(m.rnd, 8, 18))
     }
     if (t >= this.nextFish) {
       if (!this.around.rain) {
@@ -138,7 +165,7 @@ export class Nature {
   /** Something small happened in the scene. */
   private event(kind: Event, pan: number) {
     const { m } = this, r = m.rnd, when = m.now + 0.05
-    if (!this.ready || m.ctx.state !== 'running') return
+    if (!this.ready || !this.present || m.ctx.state !== 'running') return
     switch (kind) {
       case 'train':
         // A whistle, miles off: three notes breathing together, twice.
@@ -221,8 +248,8 @@ export class Nature {
   private call(kind: Bird, when: number, pan: number) {
     const { m } = this, r = m.rnd
     const whistle = (at: number, hz: number, to: number, dur: number, gain: number, echo = 0.3) => {
-      m.tone({ bus: 'nature', when: when + at, hz, to, dur: dur * 1.35, attack: Math.min(0.03, dur * 0.3), gain: gain * 1.35, pan, echo })
-      m.tone({ bus: 'nature', when: when + at, hz: hz * 2, to: to * 2, dur: dur * 0.7, attack: 0.02, gain: gain * 0.1, pan, echo })
+      m.tone({ bus: 'nature', when: when + at, hz, to, dur: dur * 1.35, attack: Math.min(0.03, dur * 0.3), gain: gain * 1.35 * BIRD, pan, echo })
+      m.tone({ bus: 'nature', when: when + at, hz: hz * 2, to: to * 2, dur: dur * 0.7, attack: 0.02, gain: gain * 0.1 * BIRD, pan, echo })
     }
     switch (kind) {
       case 'wren': {
@@ -244,7 +271,7 @@ export class Nature {
       }
       case 'dove':
         // A mourning dove, low and far away.
-        for (const [at, hz, to, d, g] of [[0, 440, 560, 0.3, 0.035], [0.34, 600, 520, 0.55, 0.06], [1.15, 505, 490, 0.5, 0.05], [1.85, 500, 485, 0.5, 0.045]]) m.tone({ bus: 'nature', when: when + at, hz, to, dur: d * 1.6, attack: 0.09, gain: g * 1.3, pan, echo: 0.45 })
+        for (const [at, hz, to, d, g] of [[0, 440, 560, 0.3, 0.035], [0.34, 600, 520, 0.55, 0.06], [1.15, 505, 490, 0.5, 0.05], [1.85, 500, 485, 0.5, 0.045]]) m.tone({ bus: 'nature', when: when + at, hz, to, dur: d * 1.6, attack: 0.09, gain: g * 1.3 * BIRD, pan, echo: 0.45 })
         break
       case 'sparrow': {
         const n = 2 + Math.floor(r() * 4)
@@ -253,11 +280,11 @@ export class Nature {
       }
       case 'quail':
         // "Chi-CA-go."
-        for (const [at, hz, to, d] of [[0, 900, 1150, 0.13], [0.2, 1250, 1750, 0.22], [0.48, 1400, 820, 0.24]]) m.tone({ bus: 'nature', when: when + at, hz, to, dur: d * 1.3, attack: 0.02, type: 'triangle', gain: 0.045, pan, echo: 0.4 })
+        for (const [at, hz, to, d] of [[0, 900, 1150, 0.13], [0.2, 1250, 1750, 0.22], [0.48, 1400, 820, 0.24]]) m.tone({ bus: 'nature', when: when + at, hz, to, dur: d * 1.3, attack: 0.02, type: 'triangle', gain: 0.045 * BIRD, pan, echo: 0.4 })
         break
       case 'hawk':
-        m.tone({ bus: 'nature', when, hz: 2900, to: 1900, dur: 1.5, attack: 0.12, type: 'triangle', gain: 0.018, pan, echo: 0.9 })
-        m.noise({ bus: 'nature', when, hz: 2800, to: 1900, dur: 1.3, q: 9, attack: 0.1, gain: 0.04, pan, echo: 0.8 })
+        m.tone({ bus: 'nature', when, hz: 2900, to: 1900, dur: 1.5, attack: 0.12, type: 'triangle', gain: 0.018 * BIRD, pan, echo: 0.9 })
+        m.noise({ bus: 'nature', when, hz: 2800, to: 1900, dur: 1.3, q: 9, attack: 0.1, gain: 0.04 * BIRD, pan, echo: 0.8 })
         break
     }
   }

@@ -23,6 +23,8 @@ export class Mixer {
   private readonly bed: GainNode
   readonly buses: Record<Bus, GainNode>
   private readonly echoIn: Record<Bus, GainNode>
+  /** A second fader on each bus (and its echo), for coming and going, apart from the player's volume. */
+  private readonly presence: Record<Bus, GainNode[]>
   private readonly noises: Record<'white' | 'pink', AudioBuffer>
   private readonly strings = new Map<string, AudioBuffer>()
 
@@ -42,21 +44,29 @@ export class Mixer {
     hall.normalize = false
     hall.buffer = this.buffer(canyon(ctx.sampleRate, 2.4, rnd))
     hall.connect(this.master)
-    const bus = (to: AudioNode) => {
-      const g = ctx.createGain()
-      g.connect(to)
-      return g
+    // Each bus: its fader, then its presence fader (and, for nature, a gentle low-pass, so the
+    // canyon never hisses or shrills over the music).
+    const chain = (to: AudioNode, dark: boolean) => {
+      const g = ctx.createGain(), p = ctx.createGain()
+      let last: AudioNode = g.connect(p)
+      if (dark) {
+        const f = ctx.createBiquadFilter()
+        f.type = 'lowpass'
+        f.frequency.value = 4800
+        f.Q.value = 0.5
+        last = p.connect(f)
+      }
+      last.connect(to)
+      return [g, p] as const
     }
     // Music and nature share a bed that ducks under important effects.
     this.bed = ctx.createGain()
     this.bed.connect(this.master)
-    this.buses = { music: bus(this.bed), nature: bus(this.bed), sfx: bus(this.master) }
-    const send = () => {
-      const g = ctx.createGain()
-      g.connect(hall)
-      return g
-    }
-    this.echoIn = { music: send(), nature: send(), sfx: send() }
+    const [music, musicP] = chain(this.bed, false), [nature, natureP] = chain(this.bed, true), [sfx, sfxP] = chain(this.master, false)
+    const [musicE, musicEP] = chain(hall, false), [natureE, natureEP] = chain(hall, true), [sfxE, sfxEP] = chain(hall, false)
+    this.buses = { music, nature, sfx }
+    this.echoIn = { music: musicE, nature: natureE, sfx: sfxE }
+    this.presence = { music: [musicP, musicEP], nature: [natureP, natureEP], sfx: [sfxP, sfxEP] }
     this.noises = { white: this.buffer([white(ctx.sampleRate * 3, rnd)]), pink: this.buffer([seamless(pink(ctx.sampleRate * 4, rnd), ctx.sampleRate * 0.5)]) }
   }
 
@@ -75,6 +85,11 @@ export class Mixer {
   /** Moves a bus's fader (and its echo) over `secs`. */
   fade(bus: Bus, level: number, secs = 0.4) {
     for (const p of this.params(bus)) p.setTargetAtTime(level, this.now, secs / 3)
+  }
+
+  /** Brings a bus in (1) or lets it fall away (0) over `secs`, whatever the player's volume. */
+  present(bus: Bus, level: number, secs: number) {
+    for (const g of this.presence[bus]) g.gain.setTargetAtTime(level, this.now, secs / 3)
   }
 
   /** Lowers music and nature to `depth` for `secs`, so an effect reads clearly. */

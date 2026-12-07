@@ -1,15 +1,24 @@
 // The music: a few short written tunes in G, all at one slow, easy tempo. Nothing is improvised:
 // every melody is composed over its chords, every accompaniment note is a chord note, and the
-// arrangement (which instruments play) is what changes with the game. Chill and soft: a dark felt
-// piano rolling the chords, warm strings, upright bass, and a harmonica, a wooden flute or a bright
-// piano carrying the tune, with a kalimba now and then. A new mood starts on the next bar.
+// arrangement (which instruments play) is what changes with the game. Like ambient music, chance
+// only leaves things out: a rolled note here, a whole tune there, so it breathes and never ticks.
+// Chill and soft: a low drone, warm strings, a dark felt piano rolling the chords, upright bass,
+// and a harmonica, a wooden flute or a bright piano carrying the tune, with a kalimba now and then.
+// A new mood starts on the next bar.
 import { midiHz, type PluckStyle } from './dsp'
 import type { Mixer } from './mixer'
 import { between, type Rnd } from './rand'
 
 /** camp: the title. work: panning. tense: the last pan of a round. gold: a good result. dusk: a pan that ended badly. */
 export type Mood = 'camp' | 'work' | 'tense' | 'gold' | 'dusk'
-export type Instrument = 'keys' | 'piano' | 'bass' | 'strings' | 'flute' | 'harmonica' | 'kalimba' | 'boots'
+export type Instrument = 'keys' | 'piano' | 'bass' | 'strings' | 'flute' | 'harmonica' | 'kalimba' | 'boots' | 'drone'
+
+/** Each rolled-chord note after the first plays this often, so the chords breathe instead of ticking. */
+const ROLL_CHANCE = 0.7
+/** A section's tune instrument plays this often; otherwise it rests, and the chords have the bars to themselves. */
+const LEAD_CHANCE = 0.65
+/** The drone under everything: G and D, two octaves below the tune, as in ambient music. */
+const DRONE = [43, 50] as const
 
 export interface Note {
   /** In eighth notes from the start of the bar (0–8). */
@@ -143,6 +152,8 @@ export class Player {
   private mood: Mood | null = null
   private section = 0
   private bar = 0
+  /** Whether this pass through the section has its tune instrument (decided when the section starts). */
+  private leading = true
   /** The chord of the bar just given (for tests). */
   chord: Chord = G
 
@@ -159,6 +170,8 @@ export class Player {
     }
     const all = ARRANGEMENT[mood], s = all[this.section], tune = TUNES[s.tune], bars = s.bars ?? tune.chords.length
     const b = this.bar, chord = (this.chord = tune.chords[b]), last = b === bars - 1
+    // The last pan's tune always plays: it is the tension.
+    if (b === 0) this.leading = mood === 'tense' || this.rnd() < LEAD_CHANCE
     if (++this.bar >= bars) {
       this.bar = 0
       this.section = (this.section + 1) % all.length
@@ -167,12 +180,13 @@ export class Player {
     const touch = (v: number) => v * between(this.rnd, 0.92, 1.05)
     const notes: Note[] = []
     for (const midi of chord.pad) notes.push({ at: 0, len: 8, midi, vel: s.strings, inst: 'strings' })
+    for (const midi of DRONE) notes.push({ at: 0, len: 8, midi, vel: 1, inst: 'drone' })
     if (s.roll) {
       // The section's last bar lets its chord ring.
       const pattern = last ? '0.2.4...' : s.roll
-      for (let i = 0; i < 8; i++) if (pattern[i] !== '.') notes.push({ at: i, len: 8 - i, midi: chord.arp[Number(pattern[i])], vel: touch(pattern[i] === '0' ? 0.8 : 0.55), inst: 'keys' })
+      for (let i = 0; i < 8; i++) if (pattern[i] !== '.' && (i === 0 || this.rnd() < ROLL_CHANCE)) notes.push({ at: i, len: 8 - i, midi: chord.arp[Number(pattern[i])], vel: touch(pattern[i] === '0' ? 0.8 : 0.55), inst: 'keys' })
     }
-    if (s.lead) for (const [at, len, midi] of readBar(tune.melody[b])) notes.push({ at, len, midi, vel: touch(0.7), inst: s.lead })
+    if (s.lead && this.leading) for (const [at, len, midi] of readBar(tune.melody[b])) notes.push({ at, len, midi, vel: touch(0.7), inst: s.lead })
     const working = mood === 'work'
     if (s.bass || (working && stage >= 2)) notes.push({ at: 0, len: 6, midi: chord.bass, vel: touch(0.7), inst: 'bass' })
     // Kalimba: two high chord notes, off the beat, every other bar.
@@ -229,6 +243,8 @@ export class Band {
         return m.noise({ bus: 'music', when, hz: 220, dur: 0.1, q: 0.8, gain: 0.1 * n.vel, echo: 0.1 })
       case 'strings':
         return this.bow(n.midi, when, secs, 0.014 * n.vel)
+      case 'drone':
+        return this.hum(n.midi, when, secs, 0.02 * n.vel)
       case 'flute':
         return this.blow(n.midi, when, secs, 0.06 * n.vel)
       case 'harmonica':
@@ -276,6 +292,21 @@ export class Band {
       o.stop(end + 0.3)
     }
     this.m.noise({ bus: 'music', when, hz: hz * 3, dur: Math.min(0.35, secs), q: 2, attack: 0.04, gain: gain * 0.35, pan: -0.06, echo: 0.3 })
+  }
+
+  /** The drone: a pure, low hum, one bar long, crossfading into the next so it never stops or pulses. */
+  private hum(midi: number, when: number, secs: number, gain: number) {
+    const { ctx } = this.m, fade = 1.2
+    const g = this.m.out({ bus: 'music', echo: 0.2 })
+    g.gain.setValueAtTime(0, when - fade / 2)
+    g.gain.linearRampToValueAtTime(gain, when + fade / 2)
+    g.gain.setValueAtTime(gain, when + secs - fade / 2)
+    g.gain.linearRampToValueAtTime(0, when + secs + fade / 2)
+    const o = ctx.createOscillator()
+    o.frequency.value = midiHz(midi)
+    o.connect(g)
+    o.start(Math.max(0, when - fade / 2))
+    o.stop(when + secs + fade / 2 + 0.05)
   }
 
   /** Strings: three soft saws a shade apart, swelling in and fading under the next chord. */

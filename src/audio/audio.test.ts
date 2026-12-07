@@ -82,17 +82,23 @@ describe('music', () => {
     }
   })
 
-  it('plays the same notes every time: nothing is improvised', () => {
-    const notes = (seed: number) => {
-      const p = new Player(mulberry(seed))
-      return Array.from({ length: 60 }, () => p.next('camp').map((n) => [n.at, n.midi, n.inst]))
+  it('nothing is improvised: chance only leaves written notes out', () => {
+    const bars = (rnd: () => number) => {
+      const p = new Player(rnd)
+      return Array.from({ length: 60 }, () => p.next('camp').map((n) => `${n.at} ${n.midi} ${n.inst}`))
     }
-    expect(notes(1)).toEqual(notes(99))
+    // With every chance taken, the whole written part plays.
+    const written = bars(() => 0)
+    for (const seed of [1, 99]) {
+      const played = bars(mulberry(seed))
+      played.forEach((bar, i) => expect(written[i]).toEqual(expect.arrayContaining(bar)))
+      expect(played.flat().length).toBeLessThan(written.flat().length)
+    }
   })
 
-  it('rests: some bars have only strings', () => {
+  it('rests: some bars have only the strings and the drone', () => {
     const p = new Player(mulberry(1))
-    expect(Array.from({ length: 44 }, () => p.next('camp')).some((b) => b.every((n) => n.inst === 'strings'))).toBe(true)
+    expect(Array.from({ length: 44 }, () => p.next('camp')).some((b) => b.every((n) => n.inst === 'strings' || n.inst === 'drone'))).toBe(true)
   })
 })
 
