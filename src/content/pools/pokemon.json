@@ -1,0 +1,3075 @@
+{
+ "id": "pokemon",
+ "title": "Pokémon",
+ "rules": "A Pokémon species, by its English name (regional and Mega forms don't count separately). types = its type or types (in its usual form). debutGen = the generation of games it first appeared in (1 = Red and Blue, 1996; 2 = Gold and Silver; 3 = Ruby and Sapphire; 4 = Diamond and Pearl; 5 = Black and White; 6 = X and Y; 7 = Sun and Moon; 8 = Sword and Shield; 9 = Scarlet and Violet). evolves = can evolve into another Pokémon (regional forms don't count). evolvedForm = evolves from another Pokémon (baby Pokémon added later count, like Pichu before Pikachu). legendary = a legendary or mythical Pokémon. starter = one of the starters you choose at the beginning of a main game, or one of its evolutions. colour = its colour in the official Pokédex. wings = has wings. height = tall (1.5 m or more tall or long, per the Pokédex) or short.",
+ "source": "Hand-made list: scripts/pools/lists/pokemon.txt (npm run pool:list pokemon)",
+ "built": "2026-12-07",
+ "answers": [
+  {
+   "id": "pikachu",
+   "name": "Pikachu",
+   "pop": 98,
+   "tags": {
+    "types": [
+     "electric"
+    ],
+    "debutGen": 1,
+    "evolves": true,
+    "evolvedForm": true,
+    "legendary": false,
+    "starter": false,
+    "colour": "yellow",
+    "wings": false,
+    "height": "short"
+   }
+  },
+  {
+   "id": "charizard",
+   "name": "Charizard",
+   "pop": 90,
+   "tags": {
+    "types": [
+     "fire",
+     "flying"
+    ],
+    "debutGen": 1,
+    "evolves": false,
+    "evolvedForm": true,
+    "legendary": false,
+    "starter": true,
+    "colour": "red",
+    "wings": true,
+    "height": "tall"
+   }
+  },
+  {
+   "id": "charmander",
+   "name": "Charmander",
+   "pop": 85,
+   "tags": {
+    "types": [
+     "fire"
+    ],
+    "debutGen": 1,
+    "evolves": true,
+    "evolvedForm": false,
+    "legendary": false,
+    "starter": true,
+    "colour": "red",
+    "wings": false,
+    "height": "short"
+   }
+  },
+  {
+   "id": "squirtle",
+   "name": "Squirtle",
+   "pop": 85,
+   "tags": {
+    "types": [
+     "water"
+    ],
+    "debutGen": 1,
+    "evolves": true,
+    "evolvedForm": false,
+    "legendary": false,
+    "starter": true,
+    "colour": "blue",
+    "wings": false,
+    "height": "short"
+   }
+  },
+  {
+   "id": "bulbasaur",
+   "name": "Bulbasaur",
+   "pop": 80,
+   "tags": {
+    "types": [
+     "grass",
+     "poison"
+    ],
+    "debutGen": 1,
+    "evolves": true,
+    "evolvedForm": false,
+    "legendary": false,
+    "starter": true,
+    "colour": "green",
+    "wings": false,
+    "height": "short"
+   }
+  },
+  {
+   "id": "eevee",
+   "name": "Eevee",
+   "pop": 75,
+   "tags": {
+    "types": [
+     "normal"
+    ],
+    "debutGen": 1,
+    "evolves": true,
+    "evolvedForm": false,
+    "legendary": false,
+    "starter": false,
+    "colour": "brown",
+    "wings": false,
+    "height": "short"
+   }
+  },
+  {
+   "id": "mewtwo",
+   "name": "Mewtwo",
+   "aliases": [
+    "mew two"
+   ],
+   "pop": 65,
+   "tags": {
+    "types": [
+     "psychic"
+    ],
+    "debutGen": 1,
+    "evolves": false,
+    "evolvedForm": false,
+    "legendary": true,
+    "starter": false,
+    "colour": "purple",
+    "wings": false,
+    "height": "tall"
+   }
+  },
+  {
+   "id": "snorlax",
+   "name": "Snorlax",
+   "pop": 65,
+   "tags": {
+    "types": [
+     "normal"
+    ],
+    "debutGen": 1,
+    "evolves": false,
+    "evolvedForm": true,
+    "legendary": false,
+    "starter": false,
+    "colour": "black",
+    "wings": false,
+    "height": "tall"
+   }
+  },
+  {
+   "id": "jigglypuff",
+   "name": "Jigglypuff",
+   "pop": 60,
+   "tags": {
+    "types": [
+     "normal",
+     "fairy"
+    ],
+    "debutGen": 1,
+    "evolves": true,
+    "evolvedForm": true,
+    "legendary": false,
+    "starter": false,
+    "colour": "pink",
+    "wings": false,
+    "height": "short"
+   }
+  },
+  {
+   "id": "gengar",
+   "name": "Gengar",
+   "pop": 60,
+   "tags": {
+    "types": [
+     "ghost",
+     "poison"
+    ],
+    "debutGen": 1,
+    "evolves": false,
+    "evolvedForm": true,
+    "legendary": false,
+    "starter": false,
+    "colour": "purple",
+    "wings": false,
+    "height": "tall"
+   }
+  },
+  {
+   "id": "mew",
+   "name": "Mew",
+   "pop": 60,
+   "tags": {
+    "types": [
+     "psychic"
+    ],
+    "debutGen": 1,
+    "evolves": false,
+    "evolvedForm": false,
+    "legendary": true,
+    "starter": false,
+    "colour": "pink",
+    "wings": false,
+    "height": "short"
+   }
+  },
+  {
+   "id": "magikarp",
+   "name": "Magikarp",
+   "pop": 55,
+   "tags": {
+    "types": [
+     "water"
+    ],
+    "debutGen": 1,
+    "evolves": true,
+    "evolvedForm": false,
+    "legendary": false,
+    "starter": false,
+    "colour": "red",
+    "wings": false,
+    "height": "short"
+   }
+  },
+  {
+   "id": "gyarados",
+   "name": "Gyarados",
+   "pop": 55,
+   "tags": {
+    "types": [
+     "water",
+     "flying"
+    ],
+    "debutGen": 1,
+    "evolves": false,
+    "evolvedForm": true,
+    "legendary": false,
+    "starter": false,
+    "colour": "blue",
+    "wings": false,
+    "height": "tall"
+   }
+  },
+  {
+   "id": "meowth",
+   "name": "Meowth",
+   "pop": 50,
+   "tags": {
+    "types": [
+     "normal"
+    ],
+    "debutGen": 1,
+    "evolves": true,
+    "evolvedForm": false,
+    "legendary": false,
+    "starter": false,
+    "colour": "yellow",
+    "wings": false,
+    "height": "short"
+   }
+  },
+  {
+   "id": "psyduck",
+   "name": "Psyduck",
+   "pop": 50,
+   "tags": {
+    "types": [
+     "water"
+    ],
+    "debutGen": 1,
+    "evolves": true,
+    "evolvedForm": false,
+    "legendary": false,
+    "starter": false,
+    "colour": "yellow",
+    "wings": false,
+    "height": "short"
+   }
+  },
+  {
+   "id": "blastoise",
+   "name": "Blastoise",
+   "pop": 50,
+   "tags": {
+    "types": [
+     "water"
+    ],
+    "debutGen": 1,
+    "evolves": false,
+    "evolvedForm": true,
+    "legendary": false,
+    "starter": true,
+    "colour": "blue",
+    "wings": false,
+    "height": "tall"
+   }
+  },
+  {
+   "id": "ditto",
+   "name": "Ditto",
+   "pop": 50,
+   "tags": {
+    "types": [
+     "normal"
+    ],
+    "debutGen": 1,
+    "evolves": false,
+    "evolvedForm": false,
+    "legendary": false,
+    "starter": false,
+    "colour": "purple",
+    "wings": false,
+    "height": "short"
+   }
+  },
+  {
+   "id": "dragonite",
+   "name": "Dragonite",
+   "pop": 50,
+   "tags": {
+    "types": [
+     "dragon",
+     "flying"
+    ],
+    "debutGen": 1,
+    "evolves": false,
+    "evolvedForm": true,
+    "legendary": false,
+    "starter": false,
+    "colour": "brown",
+    "wings": true,
+    "height": "tall"
+   }
+  },
+  {
+   "id": "lucario",
+   "name": "Lucario",
+   "pop": 50,
+   "tags": {
+    "types": [
+     "fighting",
+     "steel"
+    ],
+    "debutGen": 4,
+    "evolves": false,
+    "evolvedForm": true,
+    "legendary": false,
+    "starter": false,
+    "colour": "blue",
+    "wings": false,
+    "height": "short"
+   }
+  },
+  {
+   "id": "venusaur",
+   "name": "Venusaur",
+   "pop": 45,
+   "tags": {
+    "types": [
+     "grass",
+     "poison"
+    ],
+    "debutGen": 1,
+    "evolves": false,
+    "evolvedForm": true,
+    "legendary": false,
+    "starter": true,
+    "colour": "green",
+    "wings": false,
+    "height": "tall"
+   }
+  },
+  {
+   "id": "onix",
+   "name": "Onix",
+   "pop": 45,
+   "tags": {
+    "types": [
+     "rock",
+     "ground"
+    ],
+    "debutGen": 1,
+    "evolves": true,
+    "evolvedForm": false,
+    "legendary": false,
+    "starter": false,
+    "colour": "grey",
+    "wings": false,
+    "height": "tall"
+   }
+  },
+  {
+   "id": "lapras",
+   "name": "Lapras",
+   "pop": 45,
+   "tags": {
+    "types": [
+     "water",
+     "ice"
+    ],
+    "debutGen": 1,
+    "evolves": false,
+    "evolvedForm": false,
+    "legendary": false,
+    "starter": false,
+    "colour": "blue",
+    "wings": false,
+    "height": "tall"
+   }
+  },
+  {
+   "id": "lugia",
+   "name": "Lugia",
+   "pop": 45,
+   "tags": {
+    "types": [
+     "psychic",
+     "flying"
+    ],
+    "debutGen": 2,
+    "evolves": false,
+    "evolvedForm": false,
+    "legendary": true,
+    "starter": false,
+    "colour": "white",
+    "wings": true,
+    "height": "tall"
+   }
+  },
+  {
+   "id": "rayquaza",
+   "name": "Rayquaza",
+   "pop": 45,
+   "tags": {
+    "types": [
+     "dragon",
+     "flying"
+    ],
+    "debutGen": 3,
+    "evolves": false,
+    "evolvedForm": false,
+    "legendary": true,
+    "starter": false,
+    "colour": "green",
+    "wings": false,
+    "height": "tall"
+   }
+  },
+  {
+   "id": "greninja",
+   "name": "Greninja",
+   "pop": 45,
+   "tags": {
+    "types": [
+     "water",
+     "dark"
+    ],
+    "debutGen": 6,
+    "evolves": false,
+    "evolvedForm": true,
+    "legendary": false,
+    "starter": true,
+    "colour": "blue",
+    "wings": false,
+    "height": "tall"
+   }
+  },
+  {
+   "id": "raichu",
+   "name": "Raichu",
+   "pop": 40,
+   "tags": {
+    "types": [
+     "electric"
+    ],
+    "debutGen": 1,
+    "evolves": false,
+    "evolvedForm": true,
+    "legendary": false,
+    "starter": false,
+    "colour": "yellow",
+    "wings": false,
+    "height": "short"
+   }
+  },
+  {
+   "id": "vulpix",
+   "name": "Vulpix",
+   "pop": 40,
+   "tags": {
+    "types": [
+     "fire"
+    ],
+    "debutGen": 1,
+    "evolves": true,
+    "evolvedForm": false,
+    "legendary": false,
+    "starter": false,
+    "colour": "brown",
+    "wings": false,
+    "height": "short"
+   }
+  },
+  {
+   "id": "geodude",
+   "name": "Geodude",
+   "pop": 40,
+   "tags": {
+    "types": [
+     "rock",
+     "ground"
+    ],
+    "debutGen": 1,
+    "evolves": true,
+    "evolvedForm": false,
+    "legendary": false,
+    "starter": false,
+    "colour": "brown",
+    "wings": false,
+    "height": "short"
+   }
+  },
+  {
+   "id": "slowpoke",
+   "name": "Slowpoke",
+   "pop": 40,
+   "tags": {
+    "types": [
+     "water",
+     "psychic"
+    ],
+    "debutGen": 1,
+    "evolves": true,
+    "evolvedForm": false,
+    "legendary": false,
+    "starter": false,
+    "colour": "pink",
+    "wings": false,
+    "height": "short"
+   }
+  },
+  {
+   "id": "arcanine",
+   "name": "Arcanine",
+   "pop": 40,
+   "tags": {
+    "types": [
+     "fire"
+    ],
+    "debutGen": 1,
+    "evolves": false,
+    "evolvedForm": true,
+    "legendary": false,
+    "starter": false,
+    "colour": "brown",
+    "wings": false,
+    "height": "tall"
+   }
+  },
+  {
+   "id": "machamp",
+   "name": "Machamp",
+   "pop": 40,
+   "tags": {
+    "types": [
+     "fighting"
+    ],
+    "debutGen": 1,
+    "evolves": false,
+    "evolvedForm": true,
+    "legendary": false,
+    "starter": false,
+    "colour": "grey",
+    "wings": false,
+    "height": "tall"
+   }
+  },
+  {
+   "id": "vaporeon",
+   "name": "Vaporeon",
+   "pop": 40,
+   "tags": {
+    "types": [
+     "water"
+    ],
+    "debutGen": 1,
+    "evolves": false,
+    "evolvedForm": true,
+    "legendary": false,
+    "starter": false,
+    "colour": "blue",
+    "wings": false,
+    "height": "short"
+   }
+  },
+  {
+   "id": "articuno",
+   "name": "Articuno",
+   "pop": 40,
+   "tags": {
+    "types": [
+     "ice",
+     "flying"
+    ],
+    "debutGen": 1,
+    "evolves": false,
+    "evolvedForm": false,
+    "legendary": true,
+    "starter": false,
+    "colour": "blue",
+    "wings": true,
+    "height": "tall"
+   }
+  },
+  {
+   "id": "zapdos",
+   "name": "Zapdos",
+   "pop": 40,
+   "tags": {
+    "types": [
+     "electric",
+     "flying"
+    ],
+    "debutGen": 1,
+    "evolves": false,
+    "evolvedForm": false,
+    "legendary": true,
+    "starter": false,
+    "colour": "yellow",
+    "wings": true,
+    "height": "tall"
+   }
+  },
+  {
+   "id": "moltres",
+   "name": "Moltres",
+   "pop": 40,
+   "tags": {
+    "types": [
+     "fire",
+     "flying"
+    ],
+    "debutGen": 1,
+    "evolves": false,
+    "evolvedForm": false,
+    "legendary": true,
+    "starter": false,
+    "colour": "yellow",
+    "wings": true,
+    "height": "tall"
+   }
+  },
+  {
+   "id": "umbreon",
+   "name": "Umbreon",
+   "pop": 40,
+   "tags": {
+    "types": [
+     "dark"
+    ],
+    "debutGen": 2,
+    "evolves": false,
+    "evolvedForm": true,
+    "legendary": false,
+    "starter": false,
+    "colour": "black",
+    "wings": false,
+    "height": "short"
+   }
+  },
+  {
+   "id": "gardevoir",
+   "name": "Gardevoir",
+   "pop": 40,
+   "tags": {
+    "types": [
+     "psychic",
+     "fairy"
+    ],
+    "debutGen": 3,
+    "evolves": false,
+    "evolvedForm": true,
+    "legendary": false,
+    "starter": false,
+    "colour": "white",
+    "wings": false,
+    "height": "tall"
+   }
+  },
+  {
+   "id": "garchomp",
+   "name": "Garchomp",
+   "pop": 40,
+   "tags": {
+    "types": [
+     "dragon",
+     "ground"
+    ],
+    "debutGen": 4,
+    "evolves": false,
+    "evolvedForm": true,
+    "legendary": false,
+    "starter": false,
+    "colour": "blue",
+    "wings": true,
+    "height": "tall"
+   }
+  },
+  {
+   "id": "sylveon",
+   "name": "Sylveon",
+   "pop": 40,
+   "tags": {
+    "types": [
+     "fairy"
+    ],
+    "debutGen": 6,
+    "evolves": false,
+    "evolvedForm": true,
+    "legendary": false,
+    "starter": false,
+    "colour": "pink",
+    "wings": false,
+    "height": "short"
+   }
+  },
+  {
+   "id": "charmeleon",
+   "name": "Charmeleon",
+   "pop": 35,
+   "tags": {
+    "types": [
+     "fire"
+    ],
+    "debutGen": 1,
+    "evolves": true,
+    "evolvedForm": true,
+    "legendary": false,
+    "starter": true,
+    "colour": "red",
+    "wings": false,
+    "height": "short"
+   }
+  },
+  {
+   "id": "clefairy",
+   "name": "Clefairy",
+   "pop": 35,
+   "tags": {
+    "types": [
+     "fairy"
+    ],
+    "debutGen": 1,
+    "evolves": true,
+    "evolvedForm": true,
+    "legendary": false,
+    "starter": false,
+    "colour": "pink",
+    "wings": true,
+    "height": "short"
+   }
+  },
+  {
+   "id": "zubat",
+   "name": "Zubat",
+   "pop": 35,
+   "tags": {
+    "types": [
+     "poison",
+     "flying"
+    ],
+    "debutGen": 1,
+    "evolves": true,
+    "evolvedForm": false,
+    "legendary": false,
+    "starter": false,
+    "colour": "purple",
+    "wings": true,
+    "height": "short"
+   }
+  },
+  {
+   "id": "diglett",
+   "name": "Diglett",
+   "pop": 35,
+   "tags": {
+    "types": [
+     "ground"
+    ],
+    "debutGen": 1,
+    "evolves": true,
+    "evolvedForm": false,
+    "legendary": false,
+    "starter": false,
+    "colour": "brown",
+    "wings": false,
+    "height": "short"
+   }
+  },
+  {
+   "id": "growlithe",
+   "name": "Growlithe",
+   "pop": 35,
+   "tags": {
+    "types": [
+     "fire"
+    ],
+    "debutGen": 1,
+    "evolves": true,
+    "evolvedForm": false,
+    "legendary": false,
+    "starter": false,
+    "colour": "brown",
+    "wings": false,
+    "height": "short"
+   }
+  },
+  {
+   "id": "alakazam",
+   "name": "Alakazam",
+   "pop": 35,
+   "tags": {
+    "types": [
+     "psychic"
+    ],
+    "debutGen": 1,
+    "evolves": false,
+    "evolvedForm": true,
+    "legendary": false,
+    "starter": false,
+    "colour": "brown",
+    "wings": false,
+    "height": "tall"
+   }
+  },
+  {
+   "id": "gastly",
+   "name": "Gastly",
+   "pop": 35,
+   "tags": {
+    "types": [
+     "ghost",
+     "poison"
+    ],
+    "debutGen": 1,
+    "evolves": true,
+    "evolvedForm": false,
+    "legendary": false,
+    "starter": false,
+    "colour": "purple",
+    "wings": false,
+    "height": "short"
+   }
+  },
+  {
+   "id": "cubone",
+   "name": "Cubone",
+   "pop": 35,
+   "tags": {
+    "types": [
+     "ground"
+    ],
+    "debutGen": 1,
+    "evolves": true,
+    "evolvedForm": false,
+    "legendary": false,
+    "starter": false,
+    "colour": "brown",
+    "wings": false,
+    "height": "short"
+   }
+  },
+  {
+   "id": "scyther",
+   "name": "Scyther",
+   "pop": 35,
+   "tags": {
+    "types": [
+     "bug",
+     "flying"
+    ],
+    "debutGen": 1,
+    "evolves": true,
+    "evolvedForm": false,
+    "legendary": false,
+    "starter": false,
+    "colour": "green",
+    "wings": true,
+    "height": "tall"
+   }
+  },
+  {
+   "id": "jolteon",
+   "name": "Jolteon",
+   "pop": 35,
+   "tags": {
+    "types": [
+     "electric"
+    ],
+    "debutGen": 1,
+    "evolves": false,
+    "evolvedForm": true,
+    "legendary": false,
+    "starter": false,
+    "colour": "yellow",
+    "wings": false,
+    "height": "short"
+   }
+  },
+  {
+   "id": "flareon",
+   "name": "Flareon",
+   "pop": 35,
+   "tags": {
+    "types": [
+     "fire"
+    ],
+    "debutGen": 1,
+    "evolves": false,
+    "evolvedForm": true,
+    "legendary": false,
+    "starter": false,
+    "colour": "red",
+    "wings": false,
+    "height": "short"
+   }
+  },
+  {
+   "id": "cyndaquil",
+   "name": "Cyndaquil",
+   "pop": 35,
+   "tags": {
+    "types": [
+     "fire"
+    ],
+    "debutGen": 2,
+    "evolves": true,
+    "evolvedForm": false,
+    "legendary": false,
+    "starter": true,
+    "colour": "yellow",
+    "wings": false,
+    "height": "short"
+   }
+  },
+  {
+   "id": "totodile",
+   "name": "Totodile",
+   "pop": 35,
+   "tags": {
+    "types": [
+     "water"
+    ],
+    "debutGen": 2,
+    "evolves": true,
+    "evolvedForm": false,
+    "legendary": false,
+    "starter": true,
+    "colour": "blue",
+    "wings": false,
+    "height": "short"
+   }
+  },
+  {
+   "id": "togepi",
+   "name": "Togepi",
+   "pop": 35,
+   "tags": {
+    "types": [
+     "fairy"
+    ],
+    "debutGen": 2,
+    "evolves": true,
+    "evolvedForm": false,
+    "legendary": false,
+    "starter": false,
+    "colour": "white",
+    "wings": false,
+    "height": "short"
+   }
+  },
+  {
+   "id": "tyranitar",
+   "name": "Tyranitar",
+   "pop": 35,
+   "tags": {
+    "types": [
+     "rock",
+     "dark"
+    ],
+    "debutGen": 2,
+    "evolves": false,
+    "evolvedForm": true,
+    "legendary": false,
+    "starter": false,
+    "colour": "green",
+    "wings": false,
+    "height": "tall"
+   }
+  },
+  {
+   "id": "ho-oh",
+   "name": "Ho-Oh",
+   "aliases": [
+    "ho oh",
+    "hooh"
+   ],
+   "pop": 35,
+   "tags": {
+    "types": [
+     "fire",
+     "flying"
+    ],
+    "debutGen": 2,
+    "evolves": false,
+    "evolvedForm": false,
+    "legendary": true,
+    "starter": false,
+    "colour": "red",
+    "wings": true,
+    "height": "tall"
+   }
+  },
+  {
+   "id": "mudkip",
+   "name": "Mudkip",
+   "pop": 35,
+   "tags": {
+    "types": [
+     "water"
+    ],
+    "debutGen": 3,
+    "evolves": true,
+    "evolvedForm": false,
+    "legendary": false,
+    "starter": true,
+    "colour": "blue",
+    "wings": false,
+    "height": "short"
+   }
+  },
+  {
+   "id": "blaziken",
+   "name": "Blaziken",
+   "pop": 35,
+   "tags": {
+    "types": [
+     "fire",
+     "fighting"
+    ],
+    "debutGen": 3,
+    "evolves": false,
+    "evolvedForm": true,
+    "legendary": false,
+    "starter": true,
+    "colour": "red",
+    "wings": false,
+    "height": "tall"
+   }
+  },
+  {
+   "id": "kyogre",
+   "name": "Kyogre",
+   "pop": 35,
+   "tags": {
+    "types": [
+     "water"
+    ],
+    "debutGen": 3,
+    "evolves": false,
+    "evolvedForm": false,
+    "legendary": true,
+    "starter": false,
+    "colour": "blue",
+    "wings": false,
+    "height": "tall"
+   }
+  },
+  {
+   "id": "groudon",
+   "name": "Groudon",
+   "pop": 35,
+   "tags": {
+    "types": [
+     "ground"
+    ],
+    "debutGen": 3,
+    "evolves": false,
+    "evolvedForm": false,
+    "legendary": true,
+    "starter": false,
+    "colour": "red",
+    "wings": false,
+    "height": "tall"
+   }
+  },
+  {
+   "id": "piplup",
+   "name": "Piplup",
+   "pop": 35,
+   "tags": {
+    "types": [
+     "water"
+    ],
+    "debutGen": 4,
+    "evolves": true,
+    "evolvedForm": false,
+    "legendary": false,
+    "starter": true,
+    "colour": "blue",
+    "wings": false,
+    "height": "short"
+   }
+  },
+  {
+   "id": "mimikyu",
+   "name": "Mimikyu",
+   "pop": 35,
+   "tags": {
+    "types": [
+     "ghost",
+     "fairy"
+    ],
+    "debutGen": 7,
+    "evolves": false,
+    "evolvedForm": false,
+    "legendary": false,
+    "starter": false,
+    "colour": "yellow",
+    "wings": false,
+    "height": "short"
+   }
+  },
+  {
+   "id": "ivysaur",
+   "name": "Ivysaur",
+   "pop": 30,
+   "tags": {
+    "types": [
+     "grass",
+     "poison"
+    ],
+    "debutGen": 1,
+    "evolves": true,
+    "evolvedForm": true,
+    "legendary": false,
+    "starter": true,
+    "colour": "green",
+    "wings": false,
+    "height": "short"
+   }
+  },
+  {
+   "id": "wartortle",
+   "name": "Wartortle",
+   "pop": 30,
+   "tags": {
+    "types": [
+     "water"
+    ],
+    "debutGen": 1,
+    "evolves": true,
+    "evolvedForm": true,
+    "legendary": false,
+    "starter": true,
+    "colour": "blue",
+    "wings": false,
+    "height": "short"
+   }
+  },
+  {
+   "id": "butterfree",
+   "name": "Butterfree",
+   "pop": 30,
+   "tags": {
+    "types": [
+     "bug",
+     "flying"
+    ],
+    "debutGen": 1,
+    "evolves": false,
+    "evolvedForm": true,
+    "legendary": false,
+    "starter": false,
+    "colour": "white",
+    "wings": true,
+    "height": "short"
+   }
+  },
+  {
+   "id": "pidgey",
+   "name": "Pidgey",
+   "pop": 30,
+   "tags": {
+    "types": [
+     "normal",
+     "flying"
+    ],
+    "debutGen": 1,
+    "evolves": true,
+    "evolvedForm": false,
+    "legendary": false,
+    "starter": false,
+    "colour": "brown",
+    "wings": true,
+    "height": "short"
+   }
+  },
+  {
+   "id": "rattata",
+   "name": "Rattata",
+   "pop": 30,
+   "tags": {
+    "types": [
+     "normal"
+    ],
+    "debutGen": 1,
+    "evolves": true,
+    "evolvedForm": false,
+    "legendary": false,
+    "starter": false,
+    "colour": "purple",
+    "wings": false,
+    "height": "short"
+   }
+  },
+  {
+   "id": "ninetales",
+   "name": "Ninetales",
+   "pop": 30,
+   "tags": {
+    "types": [
+     "fire"
+    ],
+    "debutGen": 1,
+    "evolves": false,
+    "evolvedForm": true,
+    "legendary": false,
+    "starter": false,
+    "colour": "yellow",
+    "wings": false,
+    "height": "short"
+   }
+  },
+  {
+   "id": "abra",
+   "name": "Abra",
+   "pop": 30,
+   "tags": {
+    "types": [
+     "psychic"
+    ],
+    "debutGen": 1,
+    "evolves": true,
+    "evolvedForm": false,
+    "legendary": false,
+    "starter": false,
+    "colour": "brown",
+    "wings": false,
+    "height": "short"
+   }
+  },
+  {
+   "id": "ponyta",
+   "name": "Ponyta",
+   "pop": 30,
+   "tags": {
+    "types": [
+     "fire"
+    ],
+    "debutGen": 1,
+    "evolves": true,
+    "evolvedForm": false,
+    "legendary": false,
+    "starter": false,
+    "colour": "yellow",
+    "wings": false,
+    "height": "short"
+   }
+  },
+  {
+   "id": "magnemite",
+   "name": "Magnemite",
+   "pop": 30,
+   "tags": {
+    "types": [
+     "electric",
+     "steel"
+    ],
+    "debutGen": 1,
+    "evolves": true,
+    "evolvedForm": false,
+    "legendary": false,
+    "starter": false,
+    "colour": "grey",
+    "wings": false,
+    "height": "short"
+   }
+  },
+  {
+   "id": "chansey",
+   "name": "Chansey",
+   "pop": 30,
+   "tags": {
+    "types": [
+     "normal"
+    ],
+    "debutGen": 1,
+    "evolves": true,
+    "evolvedForm": true,
+    "legendary": false,
+    "starter": false,
+    "colour": "pink",
+    "wings": false,
+    "height": "short"
+   }
+  },
+  {
+   "id": "mr-mime",
+   "name": "Mr. Mime",
+   "aliases": [
+    "mr mime"
+   ],
+   "pop": 30,
+   "tags": {
+    "types": [
+     "psychic",
+     "fairy"
+    ],
+    "debutGen": 1,
+    "evolves": false,
+    "evolvedForm": true,
+    "legendary": false,
+    "starter": false,
+    "colour": "pink",
+    "wings": false,
+    "height": "short"
+   }
+  },
+  {
+   "id": "chikorita",
+   "name": "Chikorita",
+   "pop": 30,
+   "tags": {
+    "types": [
+     "grass"
+    ],
+    "debutGen": 2,
+    "evolves": true,
+    "evolvedForm": false,
+    "legendary": false,
+    "starter": true,
+    "colour": "green",
+    "wings": false,
+    "height": "short"
+   }
+  },
+  {
+   "id": "marill",
+   "name": "Marill",
+   "pop": 30,
+   "tags": {
+    "types": [
+     "water",
+     "fairy"
+    ],
+    "debutGen": 2,
+    "evolves": true,
+    "evolvedForm": true,
+    "legendary": false,
+    "starter": false,
+    "colour": "blue",
+    "wings": false,
+    "height": "short"
+   }
+  },
+  {
+   "id": "espeon",
+   "name": "Espeon",
+   "pop": 30,
+   "tags": {
+    "types": [
+     "psychic"
+    ],
+    "debutGen": 2,
+    "evolves": false,
+    "evolvedForm": true,
+    "legendary": false,
+    "starter": false,
+    "colour": "purple",
+    "wings": false,
+    "height": "short"
+   }
+  },
+  {
+   "id": "torchic",
+   "name": "Torchic",
+   "pop": 30,
+   "tags": {
+    "types": [
+     "fire"
+    ],
+    "debutGen": 3,
+    "evolves": true,
+    "evolvedForm": false,
+    "legendary": false,
+    "starter": true,
+    "colour": "red",
+    "wings": true,
+    "height": "short"
+   }
+  },
+  {
+   "id": "dialga",
+   "name": "Dialga",
+   "pop": 30,
+   "tags": {
+    "types": [
+     "steel",
+     "dragon"
+    ],
+    "debutGen": 4,
+    "evolves": false,
+    "evolvedForm": false,
+    "legendary": true,
+    "starter": false,
+    "colour": "white",
+    "wings": false,
+    "height": "tall"
+   }
+  },
+  {
+   "id": "giratina",
+   "name": "Giratina",
+   "pop": 30,
+   "tags": {
+    "types": [
+     "ghost",
+     "dragon"
+    ],
+    "debutGen": 4,
+    "evolves": false,
+    "evolvedForm": false,
+    "legendary": true,
+    "starter": false,
+    "colour": "black",
+    "wings": true,
+    "height": "tall"
+   }
+  },
+  {
+   "id": "arceus",
+   "name": "Arceus",
+   "pop": 30,
+   "tags": {
+    "types": [
+     "normal"
+    ],
+    "debutGen": 4,
+    "evolves": false,
+    "evolvedForm": false,
+    "legendary": true,
+    "starter": false,
+    "colour": "white",
+    "wings": false,
+    "height": "tall"
+   }
+  },
+  {
+   "id": "rowlet",
+   "name": "Rowlet",
+   "pop": 30,
+   "tags": {
+    "types": [
+     "grass",
+     "flying"
+    ],
+    "debutGen": 7,
+    "evolves": true,
+    "evolvedForm": false,
+    "legendary": false,
+    "starter": true,
+    "colour": "brown",
+    "wings": true,
+    "height": "short"
+   }
+  },
+  {
+   "id": "caterpie",
+   "name": "Caterpie",
+   "pop": 25,
+   "tags": {
+    "types": [
+     "bug"
+    ],
+    "debutGen": 1,
+    "evolves": true,
+    "evolvedForm": false,
+    "legendary": false,
+    "starter": false,
+    "colour": "green",
+    "wings": false,
+    "height": "short"
+   }
+  },
+  {
+   "id": "pidgeot",
+   "name": "Pidgeot",
+   "pop": 25,
+   "tags": {
+    "types": [
+     "normal",
+     "flying"
+    ],
+    "debutGen": 1,
+    "evolves": false,
+    "evolvedForm": true,
+    "legendary": false,
+    "starter": false,
+    "colour": "brown",
+    "wings": true,
+    "height": "tall"
+   }
+  },
+  {
+   "id": "ekans",
+   "name": "Ekans",
+   "pop": 25,
+   "tags": {
+    "types": [
+     "poison"
+    ],
+    "debutGen": 1,
+    "evolves": true,
+    "evolvedForm": false,
+    "legendary": false,
+    "starter": false,
+    "colour": "purple",
+    "wings": false,
+    "height": "tall"
+   }
+  },
+  {
+   "id": "oddish",
+   "name": "Oddish",
+   "pop": 25,
+   "tags": {
+    "types": [
+     "grass",
+     "poison"
+    ],
+    "debutGen": 1,
+    "evolves": true,
+    "evolvedForm": false,
+    "legendary": false,
+    "starter": false,
+    "colour": "blue",
+    "wings": false,
+    "height": "short"
+   }
+  },
+  {
+   "id": "poliwag",
+   "name": "Poliwag",
+   "pop": 25,
+   "tags": {
+    "types": [
+     "water"
+    ],
+    "debutGen": 1,
+    "evolves": true,
+    "evolvedForm": false,
+    "legendary": false,
+    "starter": false,
+    "colour": "blue",
+    "wings": false,
+    "height": "short"
+   }
+  },
+  {
+   "id": "kadabra",
+   "name": "Kadabra",
+   "pop": 25,
+   "tags": {
+    "types": [
+     "psychic"
+    ],
+    "debutGen": 1,
+    "evolves": true,
+    "evolvedForm": true,
+    "legendary": false,
+    "starter": false,
+    "colour": "brown",
+    "wings": false,
+    "height": "short"
+   }
+  },
+  {
+   "id": "machop",
+   "name": "Machop",
+   "pop": 25,
+   "tags": {
+    "types": [
+     "fighting"
+    ],
+    "debutGen": 1,
+    "evolves": true,
+    "evolvedForm": false,
+    "legendary": false,
+    "starter": false,
+    "colour": "grey",
+    "wings": false,
+    "height": "short"
+   }
+  },
+  {
+   "id": "rapidash",
+   "name": "Rapidash",
+   "pop": 25,
+   "tags": {
+    "types": [
+     "fire"
+    ],
+    "debutGen": 1,
+    "evolves": false,
+    "evolvedForm": true,
+    "legendary": false,
+    "starter": false,
+    "colour": "yellow",
+    "wings": false,
+    "height": "tall"
+   }
+  },
+  {
+   "id": "farfetch-d",
+   "name": "Farfetch'd",
+   "aliases": [
+    "farfetchd"
+   ],
+   "pop": 25,
+   "tags": {
+    "types": [
+     "normal",
+     "flying"
+    ],
+    "debutGen": 1,
+    "evolves": false,
+    "evolvedForm": false,
+    "legendary": false,
+    "starter": false,
+    "colour": "brown",
+    "wings": true,
+    "height": "short"
+   }
+  },
+  {
+   "id": "grimer",
+   "name": "Grimer",
+   "pop": 25,
+   "tags": {
+    "types": [
+     "poison"
+    ],
+    "debutGen": 1,
+    "evolves": true,
+    "evolvedForm": false,
+    "legendary": false,
+    "starter": false,
+    "colour": "purple",
+    "wings": false,
+    "height": "short"
+   }
+  },
+  {
+   "id": "haunter",
+   "name": "Haunter",
+   "pop": 25,
+   "tags": {
+    "types": [
+     "ghost",
+     "poison"
+    ],
+    "debutGen": 1,
+    "evolves": true,
+    "evolvedForm": true,
+    "legendary": false,
+    "starter": false,
+    "colour": "purple",
+    "wings": false,
+    "height": "tall"
+   }
+  },
+  {
+   "id": "voltorb",
+   "name": "Voltorb",
+   "pop": 25,
+   "tags": {
+    "types": [
+     "electric"
+    ],
+    "debutGen": 1,
+    "evolves": true,
+    "evolvedForm": false,
+    "legendary": false,
+    "starter": false,
+    "colour": "red",
+    "wings": false,
+    "height": "short"
+   }
+  },
+  {
+   "id": "koffing",
+   "name": "Koffing",
+   "pop": 25,
+   "tags": {
+    "types": [
+     "poison"
+    ],
+    "debutGen": 1,
+    "evolves": true,
+    "evolvedForm": false,
+    "legendary": false,
+    "starter": false,
+    "colour": "purple",
+    "wings": false,
+    "height": "short"
+   }
+  },
+  {
+   "id": "kangaskhan",
+   "name": "Kangaskhan",
+   "pop": 25,
+   "tags": {
+    "types": [
+     "normal"
+    ],
+    "debutGen": 1,
+    "evolves": false,
+    "evolvedForm": false,
+    "legendary": false,
+    "starter": false,
+    "colour": "brown",
+    "wings": false,
+    "height": "tall"
+   }
+  },
+  {
+   "id": "starmie",
+   "name": "Starmie",
+   "pop": 25,
+   "tags": {
+    "types": [
+     "water",
+     "psychic"
+    ],
+    "debutGen": 1,
+    "evolves": false,
+    "evolvedForm": true,
+    "legendary": false,
+    "starter": false,
+    "colour": "purple",
+    "wings": false,
+    "height": "short"
+   }
+  },
+  {
+   "id": "electabuzz",
+   "name": "Electabuzz",
+   "pop": 25,
+   "tags": {
+    "types": [
+     "electric"
+    ],
+    "debutGen": 1,
+    "evolves": true,
+    "evolvedForm": true,
+    "legendary": false,
+    "starter": false,
+    "colour": "yellow",
+    "wings": false,
+    "height": "short"
+   }
+  },
+  {
+   "id": "aerodactyl",
+   "name": "Aerodactyl",
+   "pop": 25,
+   "tags": {
+    "types": [
+     "rock",
+     "flying"
+    ],
+    "debutGen": 1,
+    "evolves": false,
+    "evolvedForm": false,
+    "legendary": false,
+    "starter": false,
+    "colour": "purple",
+    "wings": true,
+    "height": "tall"
+   }
+  },
+  {
+   "id": "dratini",
+   "name": "Dratini",
+   "pop": 25,
+   "tags": {
+    "types": [
+     "dragon"
+    ],
+    "debutGen": 1,
+    "evolves": true,
+    "evolvedForm": false,
+    "legendary": false,
+    "starter": false,
+    "colour": "blue",
+    "wings": false,
+    "height": "tall"
+   }
+  },
+  {
+   "id": "pichu",
+   "name": "Pichu",
+   "pop": 25,
+   "tags": {
+    "types": [
+     "electric"
+    ],
+    "debutGen": 2,
+    "evolves": true,
+    "evolvedForm": false,
+    "legendary": false,
+    "starter": false,
+    "colour": "yellow",
+    "wings": false,
+    "height": "short"
+   }
+  },
+  {
+   "id": "typhlosion",
+   "name": "Typhlosion",
+   "pop": 25,
+   "tags": {
+    "types": [
+     "fire"
+    ],
+    "debutGen": 2,
+    "evolves": false,
+    "evolvedForm": true,
+    "legendary": false,
+    "starter": true,
+    "colour": "yellow",
+    "wings": false,
+    "height": "tall"
+   }
+  },
+  {
+   "id": "wobbuffet",
+   "name": "Wobbuffet",
+   "pop": 25,
+   "tags": {
+    "types": [
+     "psychic"
+    ],
+    "debutGen": 2,
+    "evolves": false,
+    "evolvedForm": true,
+    "legendary": false,
+    "starter": false,
+    "colour": "blue",
+    "wings": false,
+    "height": "short"
+   }
+  },
+  {
+   "id": "steelix",
+   "name": "Steelix",
+   "pop": 25,
+   "tags": {
+    "types": [
+     "steel",
+     "ground"
+    ],
+    "debutGen": 2,
+    "evolves": false,
+    "evolvedForm": true,
+    "legendary": false,
+    "starter": false,
+    "colour": "grey",
+    "wings": false,
+    "height": "tall"
+   }
+  },
+  {
+   "id": "scizor",
+   "name": "Scizor",
+   "pop": 25,
+   "tags": {
+    "types": [
+     "bug",
+     "steel"
+    ],
+    "debutGen": 2,
+    "evolves": false,
+    "evolvedForm": true,
+    "legendary": false,
+    "starter": false,
+    "colour": "red",
+    "wings": true,
+    "height": "tall"
+   }
+  },
+  {
+   "id": "celebi",
+   "name": "Celebi",
+   "pop": 25,
+   "tags": {
+    "types": [
+     "psychic",
+     "grass"
+    ],
+    "debutGen": 2,
+    "evolves": false,
+    "evolvedForm": false,
+    "legendary": true,
+    "starter": false,
+    "colour": "green",
+    "wings": true,
+    "height": "short"
+   }
+  },
+  {
+   "id": "suicune",
+   "name": "Suicune",
+   "pop": 25,
+   "tags": {
+    "types": [
+     "water"
+    ],
+    "debutGen": 2,
+    "evolves": false,
+    "evolvedForm": false,
+    "legendary": true,
+    "starter": false,
+    "colour": "blue",
+    "wings": false,
+    "height": "tall"
+   }
+  },
+  {
+   "id": "treecko",
+   "name": "Treecko",
+   "pop": 25,
+   "tags": {
+    "types": [
+     "grass"
+    ],
+    "debutGen": 3,
+    "evolves": true,
+    "evolvedForm": false,
+    "legendary": false,
+    "starter": true,
+    "colour": "green",
+    "wings": false,
+    "height": "short"
+   }
+  },
+  {
+   "id": "sceptile",
+   "name": "Sceptile",
+   "pop": 25,
+   "tags": {
+    "types": [
+     "grass"
+    ],
+    "debutGen": 3,
+    "evolves": false,
+    "evolvedForm": true,
+    "legendary": false,
+    "starter": true,
+    "colour": "green",
+    "wings": false,
+    "height": "tall"
+   }
+  },
+  {
+   "id": "swampert",
+   "name": "Swampert",
+   "pop": 25,
+   "tags": {
+    "types": [
+     "water",
+     "ground"
+    ],
+    "debutGen": 3,
+    "evolves": false,
+    "evolvedForm": true,
+    "legendary": false,
+    "starter": true,
+    "colour": "blue",
+    "wings": false,
+    "height": "tall"
+   }
+  },
+  {
+   "id": "absol",
+   "name": "Absol",
+   "pop": 25,
+   "tags": {
+    "types": [
+     "dark"
+    ],
+    "debutGen": 3,
+    "evolves": false,
+    "evolvedForm": false,
+    "legendary": false,
+    "starter": false,
+    "colour": "white",
+    "wings": false,
+    "height": "short"
+   }
+  },
+  {
+   "id": "salamence",
+   "name": "Salamence",
+   "pop": 25,
+   "tags": {
+    "types": [
+     "dragon",
+     "flying"
+    ],
+    "debutGen": 3,
+    "evolves": false,
+    "evolvedForm": true,
+    "legendary": false,
+    "starter": false,
+    "colour": "blue",
+    "wings": true,
+    "height": "tall"
+   }
+  },
+  {
+   "id": "turtwig",
+   "name": "Turtwig",
+   "pop": 25,
+   "tags": {
+    "types": [
+     "grass"
+    ],
+    "debutGen": 4,
+    "evolves": true,
+    "evolvedForm": false,
+    "legendary": false,
+    "starter": true,
+    "colour": "green",
+    "wings": false,
+    "height": "short"
+   }
+  },
+  {
+   "id": "chimchar",
+   "name": "Chimchar",
+   "pop": 25,
+   "tags": {
+    "types": [
+     "fire"
+    ],
+    "debutGen": 4,
+    "evolves": true,
+    "evolvedForm": false,
+    "legendary": false,
+    "starter": true,
+    "colour": "brown",
+    "wings": false,
+    "height": "short"
+   }
+  },
+  {
+   "id": "infernape",
+   "name": "Infernape",
+   "pop": 25,
+   "tags": {
+    "types": [
+     "fire",
+     "fighting"
+    ],
+    "debutGen": 4,
+    "evolves": false,
+    "evolvedForm": true,
+    "legendary": false,
+    "starter": true,
+    "colour": "brown",
+    "wings": false,
+    "height": "short"
+   }
+  },
+  {
+   "id": "luxray",
+   "name": "Luxray",
+   "pop": 25,
+   "tags": {
+    "types": [
+     "electric"
+    ],
+    "debutGen": 4,
+    "evolves": false,
+    "evolvedForm": true,
+    "legendary": false,
+    "starter": false,
+    "colour": "blue",
+    "wings": false,
+    "height": "short"
+   }
+  },
+  {
+   "id": "palkia",
+   "name": "Palkia",
+   "pop": 25,
+   "tags": {
+    "types": [
+     "water",
+     "dragon"
+    ],
+    "debutGen": 4,
+    "evolves": false,
+    "evolvedForm": false,
+    "legendary": true,
+    "starter": false,
+    "colour": "purple",
+    "wings": false,
+    "height": "tall"
+   }
+  },
+  {
+   "id": "darkrai",
+   "name": "Darkrai",
+   "pop": 25,
+   "tags": {
+    "types": [
+     "dark"
+    ],
+    "debutGen": 4,
+    "evolves": false,
+    "evolvedForm": false,
+    "legendary": true,
+    "starter": false,
+    "colour": "black",
+    "wings": false,
+    "height": "tall"
+   }
+  },
+  {
+   "id": "oshawott",
+   "name": "Oshawott",
+   "pop": 25,
+   "tags": {
+    "types": [
+     "water"
+    ],
+    "debutGen": 5,
+    "evolves": true,
+    "evolvedForm": false,
+    "legendary": false,
+    "starter": true,
+    "colour": "blue",
+    "wings": false,
+    "height": "short"
+   }
+  },
+  {
+   "id": "zoroark",
+   "name": "Zoroark",
+   "pop": 25,
+   "tags": {
+    "types": [
+     "dark"
+    ],
+    "debutGen": 5,
+    "evolves": false,
+    "evolvedForm": true,
+    "legendary": false,
+    "starter": false,
+    "colour": "grey",
+    "wings": false,
+    "height": "tall"
+   }
+  },
+  {
+   "id": "reshiram",
+   "name": "Reshiram",
+   "pop": 25,
+   "tags": {
+    "types": [
+     "dragon",
+     "fire"
+    ],
+    "debutGen": 5,
+    "evolves": false,
+    "evolvedForm": false,
+    "legendary": true,
+    "starter": false,
+    "colour": "white",
+    "wings": true,
+    "height": "tall"
+   }
+  },
+  {
+   "id": "zekrom",
+   "name": "Zekrom",
+   "pop": 25,
+   "tags": {
+    "types": [
+     "dragon",
+     "electric"
+    ],
+    "debutGen": 5,
+    "evolves": false,
+    "evolvedForm": false,
+    "legendary": true,
+    "starter": false,
+    "colour": "black",
+    "wings": true,
+    "height": "tall"
+   }
+  },
+  {
+   "id": "litten",
+   "name": "Litten",
+   "pop": 25,
+   "tags": {
+    "types": [
+     "fire"
+    ],
+    "debutGen": 7,
+    "evolves": true,
+    "evolvedForm": false,
+    "legendary": false,
+    "starter": true,
+    "colour": "red",
+    "wings": false,
+    "height": "short"
+   }
+  },
+  {
+   "id": "popplio",
+   "name": "Popplio",
+   "pop": 25,
+   "tags": {
+    "types": [
+     "water"
+    ],
+    "debutGen": 7,
+    "evolves": true,
+    "evolvedForm": false,
+    "legendary": false,
+    "starter": true,
+    "colour": "blue",
+    "wings": false,
+    "height": "short"
+   }
+  },
+  {
+   "id": "sandshrew",
+   "name": "Sandshrew",
+   "pop": 20,
+   "tags": {
+    "types": [
+     "ground"
+    ],
+    "debutGen": 1,
+    "evolves": true,
+    "evolvedForm": false,
+    "legendary": false,
+    "starter": false,
+    "colour": "yellow",
+    "wings": false,
+    "height": "short"
+   }
+  },
+  {
+   "id": "arbok",
+   "name": "Arbok",
+   "pop": 20,
+   "tags": {
+    "types": [
+     "poison"
+    ],
+    "debutGen": 1,
+    "evolves": false,
+    "evolvedForm": true,
+    "legendary": false,
+    "starter": false,
+    "colour": "purple",
+    "wings": false,
+    "height": "tall"
+   }
+  },
+  {
+   "id": "nidoking",
+   "name": "Nidoking",
+   "pop": 20,
+   "tags": {
+    "types": [
+     "poison",
+     "ground"
+    ],
+    "debutGen": 1,
+    "evolves": false,
+    "evolvedForm": true,
+    "legendary": false,
+    "starter": false,
+    "colour": "purple",
+    "wings": false,
+    "height": "short"
+   }
+  },
+  {
+   "id": "golbat",
+   "name": "Golbat",
+   "pop": 20,
+   "tags": {
+    "types": [
+     "poison",
+     "flying"
+    ],
+    "debutGen": 1,
+    "evolves": true,
+    "evolvedForm": true,
+    "legendary": false,
+    "starter": false,
+    "colour": "purple",
+    "wings": true,
+    "height": "tall"
+   }
+  },
+  {
+   "id": "golduck",
+   "name": "Golduck",
+   "pop": 20,
+   "tags": {
+    "types": [
+     "water"
+    ],
+    "debutGen": 1,
+    "evolves": false,
+    "evolvedForm": true,
+    "legendary": false,
+    "starter": false,
+    "colour": "blue",
+    "wings": false,
+    "height": "tall"
+   }
+  },
+  {
+   "id": "bellsprout",
+   "name": "Bellsprout",
+   "pop": 20,
+   "tags": {
+    "types": [
+     "grass",
+     "poison"
+    ],
+    "debutGen": 1,
+    "evolves": true,
+    "evolvedForm": false,
+    "legendary": false,
+    "starter": false,
+    "colour": "green",
+    "wings": false,
+    "height": "short"
+   }
+  },
+  {
+   "id": "golem",
+   "name": "Golem",
+   "pop": 20,
+   "tags": {
+    "types": [
+     "rock",
+     "ground"
+    ],
+    "debutGen": 1,
+    "evolves": false,
+    "evolvedForm": true,
+    "legendary": false,
+    "starter": false,
+    "colour": "brown",
+    "wings": false,
+    "height": "short"
+   }
+  },
+  {
+   "id": "muk",
+   "name": "Muk",
+   "pop": 20,
+   "tags": {
+    "types": [
+     "poison"
+    ],
+    "debutGen": 1,
+    "evolves": false,
+    "evolvedForm": true,
+    "legendary": false,
+    "starter": false,
+    "colour": "purple",
+    "wings": false,
+    "height": "short"
+   }
+  },
+  {
+   "id": "krabby",
+   "name": "Krabby",
+   "pop": 20,
+   "tags": {
+    "types": [
+     "water"
+    ],
+    "debutGen": 1,
+    "evolves": true,
+    "evolvedForm": false,
+    "legendary": false,
+    "starter": false,
+    "colour": "red",
+    "wings": false,
+    "height": "short"
+   }
+  },
+  {
+   "id": "exeggutor",
+   "name": "Exeggutor",
+   "pop": 20,
+   "tags": {
+    "types": [
+     "grass",
+     "psychic"
+    ],
+    "debutGen": 1,
+    "evolves": false,
+    "evolvedForm": true,
+    "legendary": false,
+    "starter": false,
+    "colour": "yellow",
+    "wings": false,
+    "height": "tall"
+   }
+  },
+  {
+   "id": "marowak",
+   "name": "Marowak",
+   "pop": 20,
+   "tags": {
+    "types": [
+     "ground"
+    ],
+    "debutGen": 1,
+    "evolves": false,
+    "evolvedForm": true,
+    "legendary": false,
+    "starter": false,
+    "colour": "brown",
+    "wings": false,
+    "height": "short"
+   }
+  },
+  {
+   "id": "hitmonlee",
+   "name": "Hitmonlee",
+   "pop": 20,
+   "tags": {
+    "types": [
+     "fighting"
+    ],
+    "debutGen": 1,
+    "evolves": false,
+    "evolvedForm": true,
+    "legendary": false,
+    "starter": false,
+    "colour": "brown",
+    "wings": false,
+    "height": "tall"
+   }
+  },
+  {
+   "id": "lickitung",
+   "name": "Lickitung",
+   "pop": 20,
+   "tags": {
+    "types": [
+     "normal"
+    ],
+    "debutGen": 1,
+    "evolves": true,
+    "evolvedForm": false,
+    "legendary": false,
+    "starter": false,
+    "colour": "pink",
+    "wings": false,
+    "height": "short"
+   }
+  },
+  {
+   "id": "staryu",
+   "name": "Staryu",
+   "pop": 20,
+   "tags": {
+    "types": [
+     "water"
+    ],
+    "debutGen": 1,
+    "evolves": true,
+    "evolvedForm": false,
+    "legendary": false,
+    "starter": false,
+    "colour": "brown",
+    "wings": false,
+    "height": "short"
+   }
+  },
+  {
+   "id": "jynx",
+   "name": "Jynx",
+   "pop": 20,
+   "tags": {
+    "types": [
+     "ice",
+     "psychic"
+    ],
+    "debutGen": 1,
+    "evolves": false,
+    "evolvedForm": true,
+    "legendary": false,
+    "starter": false,
+    "colour": "red",
+    "wings": false,
+    "height": "short"
+   }
+  },
+  {
+   "id": "magmar",
+   "name": "Magmar",
+   "pop": 20,
+   "tags": {
+    "types": [
+     "fire"
+    ],
+    "debutGen": 1,
+    "evolves": true,
+    "evolvedForm": true,
+    "legendary": false,
+    "starter": false,
+    "colour": "red",
+    "wings": false,
+    "height": "short"
+   }
+  },
+  {
+   "id": "tauros",
+   "name": "Tauros",
+   "pop": 20,
+   "tags": {
+    "types": [
+     "normal"
+    ],
+    "debutGen": 1,
+    "evolves": false,
+    "evolvedForm": false,
+    "legendary": false,
+    "starter": false,
+    "colour": "brown",
+    "wings": false,
+    "height": "short"
+   }
+  },
+  {
+   "id": "porygon",
+   "name": "Porygon",
+   "pop": 20,
+   "tags": {
+    "types": [
+     "normal"
+    ],
+    "debutGen": 1,
+    "evolves": true,
+    "evolvedForm": false,
+    "legendary": false,
+    "starter": false,
+    "colour": "pink",
+    "wings": false,
+    "height": "short"
+   }
+  },
+  {
+   "id": "dragonair",
+   "name": "Dragonair",
+   "pop": 20,
+   "tags": {
+    "types": [
+     "dragon"
+    ],
+    "debutGen": 1,
+    "evolves": true,
+    "evolvedForm": true,
+    "legendary": false,
+    "starter": false,
+    "colour": "blue",
+    "wings": false,
+    "height": "tall"
+   }
+  },
+  {
+   "id": "meganium",
+   "name": "Meganium",
+   "pop": 20,
+   "tags": {
+    "types": [
+     "grass"
+    ],
+    "debutGen": 2,
+    "evolves": false,
+    "evolvedForm": true,
+    "legendary": false,
+    "starter": true,
+    "colour": "green",
+    "wings": false,
+    "height": "tall"
+   }
+  },
+  {
+   "id": "feraligatr",
+   "name": "Feraligatr",
+   "pop": 20,
+   "tags": {
+    "types": [
+     "water"
+    ],
+    "debutGen": 2,
+    "evolves": false,
+    "evolvedForm": true,
+    "legendary": false,
+    "starter": true,
+    "colour": "blue",
+    "wings": false,
+    "height": "tall"
+   }
+  },
+  {
+   "id": "sudowoodo",
+   "name": "Sudowoodo",
+   "pop": 20,
+   "tags": {
+    "types": [
+     "rock"
+    ],
+    "debutGen": 2,
+    "evolves": false,
+    "evolvedForm": true,
+    "legendary": false,
+    "starter": false,
+    "colour": "brown",
+    "wings": false,
+    "height": "short"
+   }
+  },
+  {
+   "id": "metagross",
+   "name": "Metagross",
+   "pop": 20,
+   "tags": {
+    "types": [
+     "steel",
+     "psychic"
+    ],
+    "debutGen": 3,
+    "evolves": false,
+    "evolvedForm": true,
+    "legendary": false,
+    "starter": false,
+    "colour": "blue",
+    "wings": false,
+    "height": "tall"
+   }
+  },
+  {
+   "id": "jirachi",
+   "name": "Jirachi",
+   "pop": 20,
+   "tags": {
+    "types": [
+     "steel",
+     "psychic"
+    ],
+    "debutGen": 3,
+    "evolves": false,
+    "evolvedForm": false,
+    "legendary": true,
+    "starter": false,
+    "colour": "yellow",
+    "wings": false,
+    "height": "short"
+   }
+  },
+  {
+   "id": "deoxys",
+   "name": "Deoxys",
+   "pop": 20,
+   "tags": {
+    "types": [
+     "psychic"
+    ],
+    "debutGen": 3,
+    "evolves": false,
+    "evolvedForm": false,
+    "legendary": true,
+    "starter": false,
+    "colour": "red",
+    "wings": false,
+    "height": "tall"
+   }
+  },
+  {
+   "id": "latias",
+   "name": "Latias",
+   "pop": 20,
+   "tags": {
+    "types": [
+     "dragon",
+     "psychic"
+    ],
+    "debutGen": 3,
+    "evolves": false,
+    "evolvedForm": false,
+    "legendary": true,
+    "starter": false,
+    "colour": "red",
+    "wings": true,
+    "height": "short"
+   }
+  },
+  {
+   "id": "togekiss",
+   "name": "Togekiss",
+   "pop": 20,
+   "tags": {
+    "types": [
+     "fairy",
+     "flying"
+    ],
+    "debutGen": 4,
+    "evolves": false,
+    "evolvedForm": true,
+    "legendary": false,
+    "starter": false,
+    "colour": "white",
+    "wings": true,
+    "height": "tall"
+   }
+  },
+  {
+   "id": "snivy",
+   "name": "Snivy",
+   "pop": 20,
+   "tags": {
+    "types": [
+     "grass"
+    ],
+    "debutGen": 5,
+    "evolves": true,
+    "evolvedForm": false,
+    "legendary": false,
+    "starter": true,
+    "colour": "green",
+    "wings": false,
+    "height": "short"
+   }
+  },
+  {
+   "id": "tepig",
+   "name": "Tepig",
+   "pop": 20,
+   "tags": {
+    "types": [
+     "fire"
+    ],
+    "debutGen": 5,
+    "evolves": true,
+    "evolvedForm": false,
+    "legendary": false,
+    "starter": true,
+    "colour": "red",
+    "wings": false,
+    "height": "short"
+   }
+  },
+  {
+   "id": "zorua",
+   "name": "Zorua",
+   "pop": 20,
+   "tags": {
+    "types": [
+     "dark"
+    ],
+    "debutGen": 5,
+    "evolves": true,
+    "evolvedForm": false,
+    "legendary": false,
+    "starter": false,
+    "colour": "grey",
+    "wings": false,
+    "height": "short"
+   }
+  },
+  {
+   "id": "froakie",
+   "name": "Froakie",
+   "pop": 20,
+   "tags": {
+    "types": [
+     "water"
+    ],
+    "debutGen": 6,
+    "evolves": true,
+    "evolvedForm": false,
+    "legendary": false,
+    "starter": true,
+    "colour": "blue",
+    "wings": false,
+    "height": "short"
+   }
+  },
+  {
+   "id": "xerneas",
+   "name": "Xerneas",
+   "pop": 20,
+   "tags": {
+    "types": [
+     "fairy"
+    ],
+    "debutGen": 6,
+    "evolves": false,
+    "evolvedForm": false,
+    "legendary": true,
+    "starter": false,
+    "colour": "blue",
+    "wings": false,
+    "height": "tall"
+   }
+  },
+  {
+   "id": "yveltal",
+   "name": "Yveltal",
+   "pop": 20,
+   "tags": {
+    "types": [
+     "dark",
+     "flying"
+    ],
+    "debutGen": 6,
+    "evolves": false,
+    "evolvedForm": false,
+    "legendary": true,
+    "starter": false,
+    "colour": "red",
+    "wings": true,
+    "height": "tall"
+   }
+  },
+  {
+   "id": "incineroar",
+   "name": "Incineroar",
+   "pop": 20,
+   "tags": {
+    "types": [
+     "fire",
+     "dark"
+    ],
+    "debutGen": 7,
+    "evolves": false,
+    "evolvedForm": true,
+    "legendary": false,
+    "starter": true,
+    "colour": "red",
+    "wings": false,
+    "height": "tall"
+   }
+  },
+  {
+   "id": "grookey",
+   "name": "Grookey",
+   "pop": 20,
+   "tags": {
+    "types": [
+     "grass"
+    ],
+    "debutGen": 8,
+    "evolves": true,
+    "evolvedForm": false,
+    "legendary": false,
+    "starter": true,
+    "colour": "green",
+    "wings": false,
+    "height": "short"
+   }
+  },
+  {
+   "id": "scorbunny",
+   "name": "Scorbunny",
+   "pop": 20,
+   "tags": {
+    "types": [
+     "fire"
+    ],
+    "debutGen": 8,
+    "evolves": true,
+    "evolvedForm": false,
+    "legendary": false,
+    "starter": true,
+    "colour": "white",
+    "wings": false,
+    "height": "short"
+   }
+  },
+  {
+   "id": "sobble",
+   "name": "Sobble",
+   "pop": 20,
+   "tags": {
+    "types": [
+     "water"
+    ],
+    "debutGen": 8,
+    "evolves": true,
+    "evolvedForm": false,
+    "legendary": false,
+    "starter": true,
+    "colour": "blue",
+    "wings": false,
+    "height": "short"
+   }
+  },
+  {
+   "id": "wooloo",
+   "name": "Wooloo",
+   "pop": 20,
+   "tags": {
+    "types": [
+     "normal"
+    ],
+    "debutGen": 8,
+    "evolves": true,
+    "evolvedForm": false,
+    "legendary": false,
+    "starter": false,
+    "colour": "white",
+    "wings": false,
+    "height": "short"
+   }
+  },
+  {
+   "id": "sprigatito",
+   "name": "Sprigatito",
+   "pop": 20,
+   "tags": {
+    "types": [
+     "grass"
+    ],
+    "debutGen": 9,
+    "evolves": true,
+    "evolvedForm": false,
+    "legendary": false,
+    "starter": true,
+    "colour": "green",
+    "wings": false,
+    "height": "short"
+   }
+  },
+  {
+   "id": "fuecoco",
+   "name": "Fuecoco",
+   "pop": 20,
+   "tags": {
+    "types": [
+     "fire"
+    ],
+    "debutGen": 9,
+    "evolves": true,
+    "evolvedForm": false,
+    "legendary": false,
+    "starter": true,
+    "colour": "red",
+    "wings": false,
+    "height": "short"
+   }
+  },
+  {
+   "id": "quaxly",
+   "name": "Quaxly",
+   "pop": 15,
+   "tags": {
+    "types": [
+     "water"
+    ],
+    "debutGen": 9,
+    "evolves": true,
+    "evolvedForm": false,
+    "legendary": false,
+    "starter": true,
+    "colour": "white",
+    "wings": true,
+    "height": "short"
+   }
+  },
+  {
+   "id": "zacian",
+   "name": "Zacian",
+   "pop": 15,
+   "tags": {
+    "types": [
+     "fairy"
+    ],
+    "debutGen": 8,
+    "evolves": false,
+    "evolvedForm": false,
+    "legendary": true,
+    "starter": false,
+    "colour": "blue",
+    "wings": false,
+    "height": "tall"
+   }
+  },
+  {
+   "id": "koraidon",
+   "name": "Koraidon",
+   "pop": 15,
+   "tags": {
+    "types": [
+     "fighting",
+     "dragon"
+    ],
+    "debutGen": 9,
+    "evolves": false,
+    "evolvedForm": false,
+    "legendary": true,
+    "starter": false,
+    "colour": "red",
+    "wings": false,
+    "height": "tall"
+   }
+  },
+  {
+   "id": "miraidon",
+   "name": "Miraidon",
+   "pop": 15,
+   "tags": {
+    "types": [
+     "electric",
+     "dragon"
+    ],
+    "debutGen": 9,
+    "evolves": false,
+    "evolvedForm": false,
+    "legendary": true,
+    "starter": false,
+    "colour": "purple",
+    "wings": false,
+    "height": "tall"
+   }
+  }
+ ]
+}

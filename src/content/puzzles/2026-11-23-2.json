@@ -1,0 +1,50 @@
+{
+  "id": "breakfast-fryup",
+  "area": "food",
+  "prompt": "Name a breakfast food",
+  "poolId": "breakfast",
+  "difficulty": "easy",
+  "vein": "Fried bits of a full English",
+  "filters": [
+    {
+      "rule": "Served hot",
+      "test": {
+        "tag": "hot",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "Part of a full English fry-up",
+      "test": {
+        "tag": "fryup",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "Not eaten with your hands",
+      "test": {
+        "tag": "handheld",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Fried until crisp or golden",
+      "test": {
+        "tag": "fried",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "A name of two or more words",
+      "test": {
+        "tag": "words",
+        "op": ">=",
+        "value": 2
+      }
+    }
+  ]
+}

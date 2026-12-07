@@ -1,0 +1,50 @@
+{
+  "id": "toy-us-brands",
+  "area": "games",
+  "prompt": "Name a toy",
+  "poolId": "toy",
+  "difficulty": "easy",
+  "vein": "American toy brands for indoors",
+  "filters": [
+    {
+      "rule": "Not a doll, figure or animal",
+      "test": {
+        "tag": "figure",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Played with indoors",
+      "test": {
+        "tag": "outdoor",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Doesn't come in lots of pieces",
+      "test": {
+        "tag": "pieces",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "A brand name",
+      "test": {
+        "tag": "brand",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "First sold in the USA",
+      "test": {
+        "tag": "from",
+        "op": "==",
+        "value": "usa"
+      }
+    }
+  ]
+}

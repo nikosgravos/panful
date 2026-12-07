@@ -1,0 +1,50 @@
+{
+  "id": "appliance-hot-handheld",
+  "area": "home",
+  "prompt": "Name a household appliance",
+  "poolId": "appliance",
+  "difficulty": "medium",
+  "vein": "Hot tools you hold in your hand",
+  "filters": [
+    {
+      "rule": "Doesn't cook food",
+      "test": {
+        "tag": "cooks",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Has no door",
+      "test": {
+        "tag": "door",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Easy to lift with one hand",
+      "test": {
+        "tag": "size",
+        "op": "==",
+        "value": "small"
+      }
+    },
+    {
+      "rule": "Its job is to heat something",
+      "test": {
+        "tag": "heats",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "You hold it while it works",
+      "test": {
+        "tag": "handheld",
+        "op": "==",
+        "value": true
+      }
+    }
+  ]
+}

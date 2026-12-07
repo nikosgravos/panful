@@ -1,0 +1,50 @@
+{
+  "id": "capital-landlocked-euro",
+  "area": "world",
+  "prompt": "Name a capital city",
+  "poolId": "capital",
+  "difficulty": "hard",
+  "vein": "Landlocked capitals that use the euro",
+  "filters": [
+    {
+      "rule": "English isn't official there",
+      "test": {
+        "tag": "english",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Never hosted the Olympics",
+      "test": {
+        "tag": "olympic",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "In Europe",
+      "test": {
+        "tag": "continent",
+        "op": "==",
+        "value": "europe"
+      }
+    },
+    {
+      "rule": "Its country has no coast",
+      "test": {
+        "tag": "landlocked",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "Its country uses the euro",
+      "test": {
+        "tag": "euro",
+        "op": "==",
+        "value": true
+      }
+    }
+  ]
+}

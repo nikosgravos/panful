@@ -1,0 +1,1403 @@
+{
+ "id": "spice",
+ "title": "Herbs and spices",
+ "rules": "A herb, spice or seasoning blend used to flavour food, by its everyday name. Salt doesn't count. type = herb (leaves or flowers of a plant), spice (seeds, bark, roots, berries or pods), blend (a ready-made mix), other (garlic, horseradish, wasabi). part = the part of the plant used: leaf, seed, bark, root (roots and underground stems like ginger), fruit (berries, pods and peppers), flower, bulb, mix (a blend). hot = gives a burning or peppery heat (chilli, pepper, ginger, mustard). colour = the colour of the form you usually buy: green, red, yellow, brown, black, white, purple. native = where the plant first grew: mediterranean (Southern Europe and North Africa), europe (northern and central Europe), asia (including the Middle East), americas, africa (south of the Sahara), many (several of these); for a blend, where the blend comes from. sweet = often used in sweet baking or desserts. fresh = often used fresh, not only dried. italian = a classic in Italian cooking. curry = a classic in Indian or Thai curries. mintFamily = in the mint family of plants (basil, mint, oregano, rosemary, sage, thyme, lavender).",
+ "source": "Hand-made list: scripts/pools/lists/spice.txt (npm run pool:list spice)",
+ "built": "2026-12-07",
+ "answers": [
+  {
+   "id": "black-pepper",
+   "name": "Black pepper",
+   "aliases": [
+    "pepper",
+    "peppercorns",
+    "black peppercorns",
+    "peppercorn"
+   ],
+   "pop": 90,
+   "tags": {
+    "type": "spice",
+    "part": "fruit",
+    "hot": true,
+    "colour": "black",
+    "native": "asia",
+    "sweet": false,
+    "fresh": false,
+    "italian": true,
+    "curry": true,
+    "mintFamily": false
+   }
+  },
+  {
+   "id": "cinnamon",
+   "name": "Cinnamon",
+   "aliases": [
+    "cinnamon sticks"
+   ],
+   "pop": 90,
+   "tags": {
+    "type": "spice",
+    "part": "bark",
+    "hot": false,
+    "colour": "brown",
+    "native": "asia",
+    "sweet": true,
+    "fresh": false,
+    "italian": false,
+    "curry": true,
+    "mintFamily": false
+   }
+  },
+  {
+   "id": "basil",
+   "name": "Basil",
+   "aliases": [
+    "sweet basil"
+   ],
+   "pop": 90,
+   "tags": {
+    "type": "herb",
+    "part": "leaf",
+    "hot": false,
+    "colour": "green",
+    "native": "asia",
+    "sweet": false,
+    "fresh": true,
+    "italian": true,
+    "curry": false,
+    "mintFamily": true
+   }
+  },
+  {
+   "id": "garlic",
+   "name": "Garlic",
+   "aliases": [
+    "garlic powder"
+   ],
+   "pop": 80,
+   "tags": {
+    "type": "other",
+    "part": "bulb",
+    "hot": false,
+    "colour": "white",
+    "native": "asia",
+    "sweet": false,
+    "fresh": true,
+    "italian": true,
+    "curry": true,
+    "mintFamily": false
+   }
+  },
+  {
+   "id": "oregano",
+   "name": "Oregano",
+   "pop": 75,
+   "tags": {
+    "type": "herb",
+    "part": "leaf",
+    "hot": false,
+    "colour": "green",
+    "native": "mediterranean",
+    "sweet": false,
+    "fresh": false,
+    "italian": true,
+    "curry": false,
+    "mintFamily": true
+   }
+  },
+  {
+   "id": "rosemary",
+   "name": "Rosemary",
+   "pop": 75,
+   "tags": {
+    "type": "herb",
+    "part": "leaf",
+    "hot": false,
+    "colour": "green",
+    "native": "mediterranean",
+    "sweet": false,
+    "fresh": true,
+    "italian": true,
+    "curry": false,
+    "mintFamily": true
+   }
+  },
+  {
+   "id": "thyme",
+   "name": "Thyme",
+   "pop": 75,
+   "tags": {
+    "type": "herb",
+    "part": "leaf",
+    "hot": false,
+    "colour": "green",
+    "native": "mediterranean",
+    "sweet": false,
+    "fresh": true,
+    "italian": false,
+    "curry": false,
+    "mintFamily": true
+   }
+  },
+  {
+   "id": "parsley",
+   "name": "Parsley",
+   "aliases": [
+    "flat-leaf parsley",
+    "curly parsley"
+   ],
+   "pop": 75,
+   "tags": {
+    "type": "herb",
+    "part": "leaf",
+    "hot": false,
+    "colour": "green",
+    "native": "mediterranean",
+    "sweet": false,
+    "fresh": true,
+    "italian": true,
+    "curry": false,
+    "mintFamily": false
+   }
+  },
+  {
+   "id": "mint",
+   "name": "Mint",
+   "aliases": [
+    "peppermint",
+    "spearmint"
+   ],
+   "pop": 75,
+   "tags": {
+    "type": "herb",
+    "part": "leaf",
+    "hot": false,
+    "colour": "green",
+    "native": "many",
+    "sweet": true,
+    "fresh": true,
+    "italian": false,
+    "curry": false,
+    "mintFamily": true
+   }
+  },
+  {
+   "id": "paprika",
+   "name": "Paprika",
+   "aliases": [
+    "smoked paprika"
+   ],
+   "pop": 75,
+   "tags": {
+    "type": "spice",
+    "part": "fruit",
+    "hot": false,
+    "colour": "red",
+    "native": "americas",
+    "sweet": false,
+    "fresh": false,
+    "italian": false,
+    "curry": false,
+    "mintFamily": false
+   }
+  },
+  {
+   "id": "ginger",
+   "name": "Ginger",
+   "aliases": [
+    "ground ginger",
+    "ginger root"
+   ],
+   "pop": 75,
+   "tags": {
+    "type": "spice",
+    "part": "root",
+    "hot": true,
+    "colour": "brown",
+    "native": "asia",
+    "sweet": true,
+    "fresh": true,
+    "italian": false,
+    "curry": true,
+    "mintFamily": false
+   }
+  },
+  {
+   "id": "chilli-powder",
+   "name": "Chilli powder",
+   "aliases": [
+    "chili powder",
+    "chilli",
+    "chili",
+    "chilli flakes",
+    "chili flakes",
+    "red pepper flakes"
+   ],
+   "pop": 70,
+   "tags": {
+    "type": "spice",
+    "part": "fruit",
+    "hot": true,
+    "colour": "red",
+    "native": "americas",
+    "sweet": false,
+    "fresh": false,
+    "italian": false,
+    "curry": true,
+    "mintFamily": false
+   }
+  },
+  {
+   "id": "cumin",
+   "name": "Cumin",
+   "aliases": [
+    "cumin seeds"
+   ],
+   "pop": 70,
+   "tags": {
+    "type": "spice",
+    "part": "seed",
+    "hot": false,
+    "colour": "brown",
+    "native": "asia",
+    "sweet": false,
+    "fresh": false,
+    "italian": false,
+    "curry": true,
+    "mintFamily": false
+   }
+  },
+  {
+   "id": "turmeric",
+   "name": "Turmeric",
+   "pop": 65,
+   "tags": {
+    "type": "spice",
+    "part": "root",
+    "hot": false,
+    "colour": "yellow",
+    "native": "asia",
+    "sweet": false,
+    "fresh": false,
+    "italian": false,
+    "curry": true,
+    "mintFamily": false
+   }
+  },
+  {
+   "id": "coriander",
+   "name": "Coriander",
+   "aliases": [
+    "cilantro",
+    "coriander leaves"
+   ],
+   "pop": 65,
+   "tags": {
+    "type": "herb",
+    "part": "leaf",
+    "hot": false,
+    "colour": "green",
+    "native": "many",
+    "sweet": false,
+    "fresh": true,
+    "italian": false,
+    "curry": true,
+    "mintFamily": false
+   }
+  },
+  {
+   "id": "vanilla",
+   "name": "Vanilla",
+   "aliases": [
+    "vanilla pod",
+    "vanilla bean",
+    "vanilla extract"
+   ],
+   "pop": 65,
+   "tags": {
+    "type": "spice",
+    "part": "fruit",
+    "hot": false,
+    "colour": "black",
+    "native": "americas",
+    "sweet": true,
+    "fresh": false,
+    "italian": false,
+    "curry": false,
+    "mintFamily": false
+   }
+  },
+  {
+   "id": "nutmeg",
+   "name": "Nutmeg",
+   "pop": 60,
+   "tags": {
+    "type": "spice",
+    "part": "seed",
+    "hot": false,
+    "colour": "brown",
+    "native": "asia",
+    "sweet": true,
+    "fresh": false,
+    "italian": false,
+    "curry": false,
+    "mintFamily": false
+   }
+  },
+  {
+   "id": "saffron",
+   "name": "Saffron",
+   "pop": 60,
+   "tags": {
+    "type": "spice",
+    "part": "flower",
+    "hot": false,
+    "colour": "red",
+    "native": "many",
+    "sweet": true,
+    "fresh": false,
+    "italian": true,
+    "curry": true,
+    "mintFamily": false
+   }
+  },
+  {
+   "id": "sage",
+   "name": "Sage",
+   "pop": 55,
+   "tags": {
+    "type": "herb",
+    "part": "leaf",
+    "hot": false,
+    "colour": "green",
+    "native": "mediterranean",
+    "sweet": false,
+    "fresh": true,
+    "italian": true,
+    "curry": false,
+    "mintFamily": true
+   }
+  },
+  {
+   "id": "cloves",
+   "name": "Cloves",
+   "aliases": [
+    "clove"
+   ],
+   "pop": 55,
+   "tags": {
+    "type": "spice",
+    "part": "flower",
+    "hot": false,
+    "colour": "brown",
+    "native": "asia",
+    "sweet": true,
+    "fresh": false,
+    "italian": false,
+    "curry": true,
+    "mintFamily": false
+   }
+  },
+  {
+   "id": "dill",
+   "name": "Dill",
+   "aliases": [
+    "dill weed"
+   ],
+   "pop": 50,
+   "tags": {
+    "type": "herb",
+    "part": "leaf",
+    "hot": false,
+    "colour": "green",
+    "native": "many",
+    "sweet": false,
+    "fresh": true,
+    "italian": false,
+    "curry": false,
+    "mintFamily": false
+   }
+  },
+  {
+   "id": "bay-leaf",
+   "name": "Bay leaf",
+   "aliases": [
+    "bay leaves",
+    "bay"
+   ],
+   "pop": 50,
+   "tags": {
+    "type": "herb",
+    "part": "leaf",
+    "hot": false,
+    "colour": "green",
+    "native": "mediterranean",
+    "sweet": false,
+    "fresh": false,
+    "italian": true,
+    "curry": true,
+    "mintFamily": false
+   }
+  },
+  {
+   "id": "cayenne-pepper",
+   "name": "Cayenne pepper",
+   "aliases": [
+    "cayenne"
+   ],
+   "pop": 50,
+   "tags": {
+    "type": "spice",
+    "part": "fruit",
+    "hot": true,
+    "colour": "red",
+    "native": "americas",
+    "sweet": false,
+    "fresh": false,
+    "italian": false,
+    "curry": true,
+    "mintFamily": false
+   }
+  },
+  {
+   "id": "curry-powder",
+   "name": "Curry powder",
+   "aliases": [
+    "curry"
+   ],
+   "pop": 50,
+   "tags": {
+    "type": "blend",
+    "part": "mix",
+    "hot": true,
+    "colour": "yellow",
+    "native": "asia",
+    "sweet": false,
+    "fresh": false,
+    "italian": false,
+    "curry": true,
+    "mintFamily": false
+   }
+  },
+  {
+   "id": "chives",
+   "name": "Chives",
+   "pop": 45,
+   "tags": {
+    "type": "herb",
+    "part": "leaf",
+    "hot": false,
+    "colour": "green",
+    "native": "many",
+    "sweet": false,
+    "fresh": true,
+    "italian": false,
+    "curry": false,
+    "mintFamily": false
+   }
+  },
+  {
+   "id": "cardamom",
+   "name": "Cardamom",
+   "aliases": [
+    "cardamon",
+    "cardamom pods"
+   ],
+   "pop": 45,
+   "tags": {
+    "type": "spice",
+    "part": "seed",
+    "hot": false,
+    "colour": "green",
+    "native": "asia",
+    "sweet": true,
+    "fresh": false,
+    "italian": false,
+    "curry": true,
+    "mintFamily": false
+   }
+  },
+  {
+   "id": "lemongrass",
+   "name": "Lemongrass",
+   "aliases": [
+    "lemon grass"
+   ],
+   "pop": 40,
+   "tags": {
+    "type": "herb",
+    "part": "leaf",
+    "hot": false,
+    "colour": "green",
+    "native": "asia",
+    "sweet": false,
+    "fresh": true,
+    "italian": false,
+    "curry": true,
+    "mintFamily": false
+   }
+  },
+  {
+   "id": "garam-masala",
+   "name": "Garam masala",
+   "pop": 40,
+   "tags": {
+    "type": "blend",
+    "part": "mix",
+    "hot": false,
+    "colour": "brown",
+    "native": "asia",
+    "sweet": false,
+    "fresh": false,
+    "italian": false,
+    "curry": true,
+    "mintFamily": false
+   }
+  },
+  {
+   "id": "mustard-seed",
+   "name": "Mustard seed",
+   "aliases": [
+    "mustard",
+    "mustard seeds"
+   ],
+   "pop": 40,
+   "tags": {
+    "type": "spice",
+    "part": "seed",
+    "hot": true,
+    "colour": "yellow",
+    "native": "many",
+    "sweet": false,
+    "fresh": false,
+    "italian": false,
+    "curry": true,
+    "mintFamily": false
+   }
+  },
+  {
+   "id": "star-anise",
+   "name": "Star anise",
+   "pop": 35,
+   "tags": {
+    "type": "spice",
+    "part": "fruit",
+    "hot": false,
+    "colour": "brown",
+    "native": "asia",
+    "sweet": false,
+    "fresh": false,
+    "italian": false,
+    "curry": false,
+    "mintFamily": false
+   }
+  },
+  {
+   "id": "lavender",
+   "name": "Lavender",
+   "pop": 35,
+   "tags": {
+    "type": "herb",
+    "part": "flower",
+    "hot": false,
+    "colour": "purple",
+    "native": "mediterranean",
+    "sweet": true,
+    "fresh": false,
+    "italian": false,
+    "curry": false,
+    "mintFamily": true
+   }
+  },
+  {
+   "id": "tarragon",
+   "name": "Tarragon",
+   "pop": 30,
+   "tags": {
+    "type": "herb",
+    "part": "leaf",
+    "hot": false,
+    "colour": "green",
+    "native": "many",
+    "sweet": false,
+    "fresh": true,
+    "italian": false,
+    "curry": false,
+    "mintFamily": false
+   }
+  },
+  {
+   "id": "fennel-seeds",
+   "name": "Fennel seeds",
+   "aliases": [
+    "fennel",
+    "fennel seed"
+   ],
+   "pop": 30,
+   "tags": {
+    "type": "spice",
+    "part": "seed",
+    "hot": false,
+    "colour": "green",
+    "native": "mediterranean",
+    "sweet": false,
+    "fresh": false,
+    "italian": true,
+    "curry": true,
+    "mintFamily": false
+   }
+  },
+  {
+   "id": "allspice",
+   "name": "Allspice",
+   "pop": 30,
+   "tags": {
+    "type": "spice",
+    "part": "fruit",
+    "hot": false,
+    "colour": "brown",
+    "native": "americas",
+    "sweet": true,
+    "fresh": false,
+    "italian": false,
+    "curry": false,
+    "mintFamily": false
+   }
+  },
+  {
+   "id": "sesame-seeds",
+   "name": "Sesame seeds",
+   "aliases": [
+    "sesame",
+    "sesame seed"
+   ],
+   "pop": 30,
+   "tags": {
+    "type": "spice",
+    "part": "seed",
+    "hot": false,
+    "colour": "white",
+    "native": "many",
+    "sweet": true,
+    "fresh": false,
+    "italian": false,
+    "curry": false,
+    "mintFamily": false
+   }
+  },
+  {
+   "id": "marjoram",
+   "name": "Marjoram",
+   "pop": 25,
+   "tags": {
+    "type": "herb",
+    "part": "leaf",
+    "hot": false,
+    "colour": "green",
+    "native": "mediterranean",
+    "sweet": false,
+    "fresh": false,
+    "italian": true,
+    "curry": false,
+    "mintFamily": true
+   }
+  },
+  {
+   "id": "fenugreek",
+   "name": "Fenugreek",
+   "aliases": [
+    "methi"
+   ],
+   "pop": 25,
+   "tags": {
+    "type": "spice",
+    "part": "seed",
+    "hot": false,
+    "colour": "yellow",
+    "native": "many",
+    "sweet": false,
+    "fresh": false,
+    "italian": false,
+    "curry": true,
+    "mintFamily": false
+   }
+  },
+  {
+   "id": "white-pepper",
+   "name": "White pepper",
+   "pop": 25,
+   "tags": {
+    "type": "spice",
+    "part": "fruit",
+    "hot": true,
+    "colour": "white",
+    "native": "asia",
+    "sweet": false,
+    "fresh": false,
+    "italian": false,
+    "curry": false,
+    "mintFamily": false
+   }
+  },
+  {
+   "id": "horseradish",
+   "name": "Horseradish",
+   "pop": 25,
+   "tags": {
+    "type": "other",
+    "part": "root",
+    "hot": true,
+    "colour": "white",
+    "native": "europe",
+    "sweet": false,
+    "fresh": true,
+    "italian": false,
+    "curry": false,
+    "mintFamily": false
+   }
+  },
+  {
+   "id": "wasabi",
+   "name": "Wasabi",
+   "pop": 25,
+   "tags": {
+    "type": "other",
+    "part": "root",
+    "hot": true,
+    "colour": "green",
+    "native": "asia",
+    "sweet": false,
+    "fresh": true,
+    "italian": false,
+    "curry": false,
+    "mintFamily": false
+   }
+  },
+  {
+   "id": "chinese-five-spice",
+   "name": "Chinese five spice",
+   "aliases": [
+    "five spice",
+    "five-spice"
+   ],
+   "pop": 25,
+   "tags": {
+    "type": "blend",
+    "part": "mix",
+    "hot": false,
+    "colour": "brown",
+    "native": "asia",
+    "sweet": false,
+    "fresh": false,
+    "italian": false,
+    "curry": false,
+    "mintFamily": false
+   }
+  },
+  {
+   "id": "anise",
+   "name": "Anise",
+   "aliases": [
+    "aniseed",
+    "anise seed"
+   ],
+   "pop": 20,
+   "tags": {
+    "type": "spice",
+    "part": "seed",
+    "hot": false,
+    "colour": "brown",
+    "native": "many",
+    "sweet": true,
+    "fresh": false,
+    "italian": false,
+    "curry": false,
+    "mintFamily": false
+   }
+  },
+  {
+   "id": "caraway",
+   "name": "Caraway",
+   "aliases": [
+    "caraway seeds"
+   ],
+   "pop": 20,
+   "tags": {
+    "type": "spice",
+    "part": "seed",
+    "hot": false,
+    "colour": "brown",
+    "native": "many",
+    "sweet": false,
+    "fresh": false,
+    "italian": false,
+    "curry": false,
+    "mintFamily": false
+   }
+  },
+  {
+   "id": "poppy-seeds",
+   "name": "Poppy seeds",
+   "aliases": [
+    "poppy seed"
+   ],
+   "pop": 20,
+   "tags": {
+    "type": "spice",
+    "part": "seed",
+    "hot": false,
+    "colour": "black",
+    "native": "mediterranean",
+    "sweet": true,
+    "fresh": false,
+    "italian": false,
+    "curry": false,
+    "mintFamily": false
+   }
+  },
+  {
+   "id": "sumac",
+   "name": "Sumac",
+   "pop": 20,
+   "tags": {
+    "type": "spice",
+    "part": "fruit",
+    "hot": false,
+    "colour": "red",
+    "native": "asia",
+    "sweet": false,
+    "fresh": false,
+    "italian": false,
+    "curry": false,
+    "mintFamily": false
+   }
+  },
+  {
+   "id": "za-atar",
+   "name": "Za'atar",
+   "aliases": [
+    "zaatar",
+    "zatar"
+   ],
+   "pop": 20,
+   "tags": {
+    "type": "blend",
+    "part": "mix",
+    "hot": false,
+    "colour": "green",
+    "native": "asia",
+    "sweet": false,
+    "fresh": false,
+    "italian": false,
+    "curry": false,
+    "mintFamily": false
+   }
+  },
+  {
+   "id": "herbes-de-provence",
+   "name": "Herbes de Provence",
+   "pop": 20,
+   "tags": {
+    "type": "blend",
+    "part": "mix",
+    "hot": false,
+    "colour": "green",
+    "native": "mediterranean",
+    "sweet": false,
+    "fresh": false,
+    "italian": false,
+    "curry": false,
+    "mintFamily": false
+   }
+  },
+  {
+   "id": "cajun-seasoning",
+   "name": "Cajun seasoning",
+   "aliases": [
+    "cajun spice"
+   ],
+   "pop": 20,
+   "tags": {
+    "type": "blend",
+    "part": "mix",
+    "hot": true,
+    "colour": "red",
+    "native": "americas",
+    "sweet": false,
+    "fresh": false,
+    "italian": false,
+    "curry": false,
+    "mintFamily": false
+   }
+  },
+  {
+   "id": "pumpkin-spice",
+   "name": "Pumpkin spice",
+   "aliases": [
+    "pumpkin pie spice"
+   ],
+   "pop": 20,
+   "tags": {
+    "type": "blend",
+    "part": "mix",
+    "hot": false,
+    "colour": "brown",
+    "native": "americas",
+    "sweet": true,
+    "fresh": false,
+    "italian": false,
+    "curry": false,
+    "mintFamily": false
+   }
+  },
+  {
+   "id": "curry-leaves",
+   "name": "Curry leaves",
+   "aliases": [
+    "curry leaf"
+   ],
+   "pop": 20,
+   "tags": {
+    "type": "herb",
+    "part": "leaf",
+    "hot": false,
+    "colour": "green",
+    "native": "asia",
+    "sweet": false,
+    "fresh": true,
+    "italian": false,
+    "curry": true,
+    "mintFamily": false
+   }
+  },
+  {
+   "id": "thai-basil",
+   "name": "Thai basil",
+   "pop": 20,
+   "tags": {
+    "type": "herb",
+    "part": "leaf",
+    "hot": false,
+    "colour": "green",
+    "native": "asia",
+    "sweet": false,
+    "fresh": true,
+    "italian": false,
+    "curry": true,
+    "mintFamily": true
+   }
+  },
+  {
+   "id": "juniper-berries",
+   "name": "Juniper berries",
+   "aliases": [
+    "juniper"
+   ],
+   "pop": 15,
+   "tags": {
+    "type": "spice",
+    "part": "fruit",
+    "hot": false,
+    "colour": "black",
+    "native": "many",
+    "sweet": false,
+    "fresh": false,
+    "italian": false,
+    "curry": false,
+    "mintFamily": false
+   }
+  },
+  {
+   "id": "kaffir-lime-leaves",
+   "name": "Kaffir lime leaves",
+   "aliases": [
+    "lime leaves",
+    "makrut lime leaves"
+   ],
+   "pop": 15,
+   "tags": {
+    "type": "herb",
+    "part": "leaf",
+    "hot": false,
+    "colour": "green",
+    "native": "asia",
+    "sweet": false,
+    "fresh": true,
+    "italian": false,
+    "curry": true,
+    "mintFamily": false
+   }
+  },
+  {
+   "id": "sichuan-pepper",
+   "name": "Sichuan pepper",
+   "aliases": [
+    "szechuan pepper",
+    "sichuan peppercorns"
+   ],
+   "pop": 15,
+   "tags": {
+    "type": "spice",
+    "part": "fruit",
+    "hot": true,
+    "colour": "red",
+    "native": "asia",
+    "sweet": false,
+    "fresh": false,
+    "italian": false,
+    "curry": false,
+    "mintFamily": false
+   }
+  },
+  {
+   "id": "galangal",
+   "name": "Galangal",
+   "pop": 10,
+   "tags": {
+    "type": "spice",
+    "part": "root",
+    "hot": true,
+    "colour": "brown",
+    "native": "asia",
+    "sweet": false,
+    "fresh": true,
+    "italian": false,
+    "curry": true,
+    "mintFamily": false
+   }
+  },
+  {
+   "id": "asafoetida",
+   "name": "Asafoetida",
+   "aliases": [
+    "hing"
+   ],
+   "pop": 10,
+   "tags": {
+    "type": "spice",
+    "part": "root",
+    "hot": false,
+    "colour": "yellow",
+    "native": "asia",
+    "sweet": false,
+    "fresh": false,
+    "italian": false,
+    "curry": true,
+    "mintFamily": false
+   }
+  },
+  {
+   "id": "nigella-seeds",
+   "name": "Nigella seeds",
+   "aliases": [
+    "kalonji",
+    "black onion seeds",
+    "nigella"
+   ],
+   "pop": 10,
+   "tags": {
+    "type": "spice",
+    "part": "seed",
+    "hot": false,
+    "colour": "black",
+    "native": "asia",
+    "sweet": false,
+    "fresh": false,
+    "italian": false,
+    "curry": true,
+    "mintFamily": false
+   }
+  },
+  {
+   "id": "pink-peppercorns",
+   "name": "Pink peppercorns",
+   "pop": 10,
+   "tags": {
+    "type": "spice",
+    "part": "fruit",
+    "hot": false,
+    "colour": "red",
+    "native": "americas",
+    "sweet": false,
+    "fresh": false,
+    "italian": false,
+    "curry": false,
+    "mintFamily": false
+   }
+  },
+  {
+   "id": "mace",
+   "name": "Mace",
+   "pop": 10,
+   "tags": {
+    "type": "spice",
+    "part": "seed",
+    "hot": false,
+    "colour": "red",
+    "native": "asia",
+    "sweet": true,
+    "fresh": false,
+    "italian": false,
+    "curry": false,
+    "mintFamily": false
+   }
+  },
+  {
+   "id": "ras-el-hanout",
+   "name": "Ras el hanout",
+   "pop": 10,
+   "tags": {
+    "type": "blend",
+    "part": "mix",
+    "hot": false,
+    "colour": "brown",
+    "native": "mediterranean",
+    "sweet": false,
+    "fresh": false,
+    "italian": false,
+    "curry": false,
+    "mintFamily": false
+   }
+  },
+  {
+   "id": "pandan",
+   "name": "Pandan",
+   "aliases": [
+    "pandan leaves"
+   ],
+   "pop": 10,
+   "tags": {
+    "type": "herb",
+    "part": "leaf",
+    "hot": false,
+    "colour": "green",
+    "native": "asia",
+    "sweet": true,
+    "fresh": true,
+    "italian": false,
+    "curry": false,
+    "mintFamily": false
+   }
+  },
+  {
+   "id": "celery-seed",
+   "name": "Celery seed",
+   "aliases": [
+    "celery seeds"
+   ],
+   "pop": 10,
+   "tags": {
+    "type": "spice",
+    "part": "seed",
+    "hot": false,
+    "colour": "brown",
+    "native": "mediterranean",
+    "sweet": false,
+    "fresh": false,
+    "italian": false,
+    "curry": false,
+    "mintFamily": false
+   }
+  },
+  {
+   "id": "sorrel",
+   "name": "Sorrel",
+   "pop": 10,
+   "tags": {
+    "type": "herb",
+    "part": "leaf",
+    "hot": false,
+    "colour": "green",
+    "native": "europe",
+    "sweet": false,
+    "fresh": true,
+    "italian": false,
+    "curry": false,
+    "mintFamily": false
+   }
+  },
+  {
+   "id": "chervil",
+   "name": "Chervil",
+   "pop": 10,
+   "tags": {
+    "type": "herb",
+    "part": "leaf",
+    "hot": false,
+    "colour": "green",
+    "native": "europe",
+    "sweet": false,
+    "fresh": true,
+    "italian": false,
+    "curry": false,
+    "mintFamily": false
+   }
+  },
+  {
+   "id": "savory",
+   "name": "Savory",
+   "aliases": [
+    "summer savory",
+    "winter savory"
+   ],
+   "pop": 10,
+   "tags": {
+    "type": "herb",
+    "part": "leaf",
+    "hot": false,
+    "colour": "green",
+    "native": "mediterranean",
+    "sweet": false,
+    "fresh": true,
+    "italian": false,
+    "curry": false,
+    "mintFamily": true
+   }
+  },
+  {
+   "id": "lemon-balm",
+   "name": "Lemon balm",
+   "pop": 10,
+   "tags": {
+    "type": "herb",
+    "part": "leaf",
+    "hot": false,
+    "colour": "green",
+    "native": "mediterranean",
+    "sweet": true,
+    "fresh": true,
+    "italian": false,
+    "curry": false,
+    "mintFamily": true
+   }
+  },
+  {
+   "id": "shiso",
+   "name": "Shiso",
+   "aliases": [
+    "perilla"
+   ],
+   "pop": 8,
+   "tags": {
+    "type": "herb",
+    "part": "leaf",
+    "hot": false,
+    "colour": "green",
+    "native": "asia",
+    "sweet": false,
+    "fresh": true,
+    "italian": false,
+    "curry": false,
+    "mintFamily": true
+   }
+  },
+  {
+   "id": "lemon-verbena",
+   "name": "Lemon verbena",
+   "pop": 8,
+   "tags": {
+    "type": "herb",
+    "part": "leaf",
+    "hot": false,
+    "colour": "green",
+    "native": "americas",
+    "sweet": true,
+    "fresh": true,
+    "italian": false,
+    "curry": false,
+    "mintFamily": false
+   }
+  },
+  {
+   "id": "ajwain",
+   "name": "Ajwain",
+   "aliases": [
+    "carom seeds"
+   ],
+   "pop": 8,
+   "tags": {
+    "type": "spice",
+    "part": "seed",
+    "hot": false,
+    "colour": "brown",
+    "native": "asia",
+    "sweet": false,
+    "fresh": false,
+    "italian": false,
+    "curry": true,
+    "mintFamily": false
+   }
+  },
+  {
+   "id": "annatto",
+   "name": "Annatto",
+   "aliases": [
+    "achiote"
+   ],
+   "pop": 8,
+   "tags": {
+    "type": "spice",
+    "part": "seed",
+    "hot": false,
+    "colour": "red",
+    "native": "americas",
+    "sweet": false,
+    "fresh": false,
+    "italian": false,
+    "curry": false,
+    "mintFamily": false
+   }
+  },
+  {
+   "id": "berbere",
+   "name": "Berbere",
+   "pop": 8,
+   "tags": {
+    "type": "blend",
+    "part": "mix",
+    "hot": true,
+    "colour": "red",
+    "native": "africa",
+    "sweet": false,
+    "fresh": false,
+    "italian": false,
+    "curry": false,
+    "mintFamily": false
+   }
+  },
+  {
+   "id": "epazote",
+   "name": "Epazote",
+   "pop": 5,
+   "tags": {
+    "type": "herb",
+    "part": "leaf",
+    "hot": false,
+    "colour": "green",
+    "native": "americas",
+    "sweet": false,
+    "fresh": true,
+    "italian": false,
+    "curry": false,
+    "mintFamily": false
+   }
+  },
+  {
+   "id": "grains-of-paradise",
+   "name": "Grains of paradise",
+   "pop": 5,
+   "tags": {
+    "type": "spice",
+    "part": "seed",
+    "hot": true,
+    "colour": "brown",
+    "native": "africa",
+    "sweet": false,
+    "fresh": false,
+    "italian": false,
+    "curry": false,
+    "mintFamily": false
+   }
+  }
+ ]
+}

@@ -1,0 +1,50 @@
+{
+  "id": "sitcom-workplace",
+  "area": "screen",
+  "prompt": "Name a sitcom",
+  "poolId": "sitcom",
+  "difficulty": "medium",
+  "vein": "Workplace comedies outside New York",
+  "filters": [
+    {
+      "rule": "Didn't start in the 2000s",
+      "test": {
+        "tag": "debut",
+        "op": "!=",
+        "value": "2000s"
+      }
+    },
+    {
+      "rule": "No laugh track or audience",
+      "test": {
+        "tag": "laughTrack",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Not about a family",
+      "test": {
+        "tag": "family",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Mostly set at a workplace",
+      "test": {
+        "tag": "workplace",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "Not set in New York",
+      "test": {
+        "tag": "newYork",
+        "op": "==",
+        "value": false
+      }
+    }
+  ]
+}

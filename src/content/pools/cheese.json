@@ -1,0 +1,1581 @@
+{
+ "id": "cheese",
+ "title": "Cheeses",
+ "rules": "A kind of cheese, by its everyday name. Brands and dishes made with cheese don't count. from = the country it comes from. milk = the milk it's usually made from: cow, goat, sheep, buffalo, mixed. texture = soft (spreads or squishes), semi (slices), hard (grates). blue = a blue cheese, with blue or green veins. holes = known for having holes. whiteRind = has a soft white rind you can eat (like brie). colour = the colour inside: white, yellow, orange, brown. fresh = eaten fresh, without ageing. noMelt = can be grilled or fried without melting. namedTown = named after the town, valley or region it comes from. wax = usually sold coated in wax.",
+ "source": "Hand-made list: scripts/pools/lists/cheese.txt (npm run pool:list cheese)",
+ "built": "2026-12-07",
+ "answers": [
+  {
+   "id": "cheddar",
+   "name": "Cheddar",
+   "aliases": [
+    "cheddar cheese",
+    "mature cheddar",
+    "sharp cheddar"
+   ],
+   "pop": 98,
+   "tags": {
+    "from": "uk",
+    "milk": "cow",
+    "texture": "hard",
+    "blue": false,
+    "holes": false,
+    "whiteRind": false,
+    "colour": "yellow",
+    "fresh": false,
+    "noMelt": false,
+    "namedTown": true,
+    "wax": false
+   }
+  },
+  {
+   "id": "mozzarella",
+   "name": "Mozzarella",
+   "aliases": [
+    "mozz",
+    "fior di latte"
+   ],
+   "pop": 95,
+   "tags": {
+    "from": "italy",
+    "milk": "cow",
+    "texture": "soft",
+    "blue": false,
+    "holes": false,
+    "whiteRind": false,
+    "colour": "white",
+    "fresh": true,
+    "noMelt": false,
+    "namedTown": false,
+    "wax": false
+   }
+  },
+  {
+   "id": "parmesan",
+   "name": "Parmesan",
+   "aliases": [
+    "parmigiano",
+    "parmigiano reggiano",
+    "parmigiano-reggiano"
+   ],
+   "pop": 92,
+   "tags": {
+    "from": "italy",
+    "milk": "cow",
+    "texture": "hard",
+    "blue": false,
+    "holes": false,
+    "whiteRind": false,
+    "colour": "yellow",
+    "fresh": false,
+    "noMelt": false,
+    "namedTown": true,
+    "wax": false
+   }
+  },
+  {
+   "id": "brie",
+   "name": "Brie",
+   "aliases": [
+    "brie de meaux"
+   ],
+   "pop": 85,
+   "tags": {
+    "from": "france",
+    "milk": "cow",
+    "texture": "soft",
+    "blue": false,
+    "holes": false,
+    "whiteRind": true,
+    "colour": "white",
+    "fresh": false,
+    "noMelt": false,
+    "namedTown": true,
+    "wax": false
+   }
+  },
+  {
+   "id": "feta",
+   "name": "Feta",
+   "aliases": [
+    "feta cheese"
+   ],
+   "pop": 85,
+   "tags": {
+    "from": "greece",
+    "milk": "sheep",
+    "texture": "soft",
+    "blue": false,
+    "holes": false,
+    "whiteRind": false,
+    "colour": "white",
+    "fresh": true,
+    "noMelt": false,
+    "namedTown": false,
+    "wax": false
+   }
+  },
+  {
+   "id": "gouda",
+   "name": "Gouda",
+   "pop": 80,
+   "tags": {
+    "from": "netherlands",
+    "milk": "cow",
+    "texture": "semi",
+    "blue": false,
+    "holes": false,
+    "whiteRind": false,
+    "colour": "yellow",
+    "fresh": false,
+    "noMelt": false,
+    "namedTown": true,
+    "wax": true
+   }
+  },
+  {
+   "id": "camembert",
+   "name": "Camembert",
+   "pop": 75,
+   "tags": {
+    "from": "france",
+    "milk": "cow",
+    "texture": "soft",
+    "blue": false,
+    "holes": false,
+    "whiteRind": true,
+    "colour": "white",
+    "fresh": false,
+    "noMelt": false,
+    "namedTown": true,
+    "wax": false
+   }
+  },
+  {
+   "id": "swiss-cheese",
+   "name": "Swiss cheese",
+   "aliases": [
+    "swiss"
+   ],
+   "pop": 70,
+   "tags": {
+    "from": "usa",
+    "milk": "cow",
+    "texture": "semi",
+    "blue": false,
+    "holes": true,
+    "whiteRind": false,
+    "colour": "yellow",
+    "fresh": false,
+    "noMelt": false,
+    "namedTown": false,
+    "wax": false
+   }
+  },
+  {
+   "id": "cream-cheese",
+   "name": "Cream cheese",
+   "aliases": [
+    "philadelphia",
+    "philly"
+   ],
+   "pop": 70,
+   "tags": {
+    "from": "usa",
+    "milk": "cow",
+    "texture": "soft",
+    "blue": false,
+    "holes": false,
+    "whiteRind": false,
+    "colour": "white",
+    "fresh": true,
+    "noMelt": false,
+    "namedTown": false,
+    "wax": false
+   }
+  },
+  {
+   "id": "ricotta",
+   "name": "Ricotta",
+   "pop": 65,
+   "tags": {
+    "from": "italy",
+    "milk": "cow",
+    "texture": "soft",
+    "blue": false,
+    "holes": false,
+    "whiteRind": false,
+    "colour": "white",
+    "fresh": true,
+    "noMelt": false,
+    "namedTown": false,
+    "wax": false
+   }
+  },
+  {
+   "id": "halloumi",
+   "name": "Halloumi",
+   "aliases": [
+    "haloumi",
+    "hallomi"
+   ],
+   "pop": 65,
+   "tags": {
+    "from": "cyprus",
+    "milk": "mixed",
+    "texture": "semi",
+    "blue": false,
+    "holes": false,
+    "whiteRind": false,
+    "colour": "white",
+    "fresh": true,
+    "noMelt": true,
+    "namedTown": false,
+    "wax": false
+   }
+  },
+  {
+   "id": "cottage-cheese",
+   "name": "Cottage cheese",
+   "pop": 65,
+   "tags": {
+    "from": "usa",
+    "milk": "cow",
+    "texture": "soft",
+    "blue": false,
+    "holes": false,
+    "whiteRind": false,
+    "colour": "white",
+    "fresh": true,
+    "noMelt": false,
+    "namedTown": false,
+    "wax": false
+   }
+  },
+  {
+   "id": "goat-cheese",
+   "name": "Goat cheese",
+   "aliases": [
+    "goat's cheese",
+    "goats cheese",
+    "chevre",
+    "chèvre"
+   ],
+   "pop": 60,
+   "tags": {
+    "from": "france",
+    "milk": "goat",
+    "texture": "soft",
+    "blue": false,
+    "holes": false,
+    "whiteRind": false,
+    "colour": "white",
+    "fresh": true,
+    "noMelt": false,
+    "namedTown": false,
+    "wax": false
+   }
+  },
+  {
+   "id": "edam",
+   "name": "Edam",
+   "pop": 60,
+   "tags": {
+    "from": "netherlands",
+    "milk": "cow",
+    "texture": "semi",
+    "blue": false,
+    "holes": false,
+    "whiteRind": false,
+    "colour": "yellow",
+    "fresh": false,
+    "noMelt": false,
+    "namedTown": true,
+    "wax": true
+   }
+  },
+  {
+   "id": "gorgonzola",
+   "name": "Gorgonzola",
+   "pop": 55,
+   "tags": {
+    "from": "italy",
+    "milk": "cow",
+    "texture": "soft",
+    "blue": true,
+    "holes": false,
+    "whiteRind": false,
+    "colour": "white",
+    "fresh": false,
+    "noMelt": false,
+    "namedTown": true,
+    "wax": false
+   }
+  },
+  {
+   "id": "emmental",
+   "name": "Emmental",
+   "aliases": [
+    "emmentaler",
+    "emmenthal"
+   ],
+   "pop": 55,
+   "tags": {
+    "from": "switzerland",
+    "milk": "cow",
+    "texture": "semi",
+    "blue": false,
+    "holes": true,
+    "whiteRind": false,
+    "colour": "yellow",
+    "fresh": false,
+    "noMelt": false,
+    "namedTown": true,
+    "wax": false
+   }
+  },
+  {
+   "id": "gruyere",
+   "name": "Gruyère",
+   "aliases": [
+    "gruyere"
+   ],
+   "pop": 55,
+   "tags": {
+    "from": "switzerland",
+    "milk": "cow",
+    "texture": "hard",
+    "blue": false,
+    "holes": false,
+    "whiteRind": false,
+    "colour": "yellow",
+    "fresh": false,
+    "noMelt": false,
+    "namedTown": true,
+    "wax": false
+   }
+  },
+  {
+   "id": "paneer",
+   "name": "Paneer",
+   "aliases": [
+    "panir"
+   ],
+   "pop": 55,
+   "tags": {
+    "from": "india",
+    "milk": "cow",
+    "texture": "semi",
+    "blue": false,
+    "holes": false,
+    "whiteRind": false,
+    "colour": "white",
+    "fresh": true,
+    "noMelt": true,
+    "namedTown": false,
+    "wax": false
+   }
+  },
+  {
+   "id": "stilton",
+   "name": "Stilton",
+   "pop": 50,
+   "tags": {
+    "from": "uk",
+    "milk": "cow",
+    "texture": "semi",
+    "blue": true,
+    "holes": false,
+    "whiteRind": false,
+    "colour": "white",
+    "fresh": false,
+    "noMelt": false,
+    "namedTown": true,
+    "wax": false
+   }
+  },
+  {
+   "id": "mascarpone",
+   "name": "Mascarpone",
+   "pop": 50,
+   "tags": {
+    "from": "italy",
+    "milk": "cow",
+    "texture": "soft",
+    "blue": false,
+    "holes": false,
+    "whiteRind": false,
+    "colour": "white",
+    "fresh": true,
+    "noMelt": false,
+    "namedTown": false,
+    "wax": false
+   }
+  },
+  {
+   "id": "roquefort",
+   "name": "Roquefort",
+   "pop": 50,
+   "tags": {
+    "from": "france",
+    "milk": "sheep",
+    "texture": "semi",
+    "blue": true,
+    "holes": false,
+    "whiteRind": false,
+    "colour": "white",
+    "fresh": false,
+    "noMelt": false,
+    "namedTown": true,
+    "wax": false
+   }
+  },
+  {
+   "id": "manchego",
+   "name": "Manchego",
+   "pop": 50,
+   "tags": {
+    "from": "spain",
+    "milk": "sheep",
+    "texture": "hard",
+    "blue": false,
+    "holes": false,
+    "whiteRind": false,
+    "colour": "yellow",
+    "fresh": false,
+    "noMelt": false,
+    "namedTown": true,
+    "wax": false
+   }
+  },
+  {
+   "id": "american-cheese",
+   "name": "American cheese",
+   "aliases": [
+    "processed cheese",
+    "cheese slices",
+    "kraft singles"
+   ],
+   "pop": 50,
+   "tags": {
+    "from": "usa",
+    "milk": "cow",
+    "texture": "semi",
+    "blue": false,
+    "holes": false,
+    "whiteRind": false,
+    "colour": "orange",
+    "fresh": false,
+    "noMelt": false,
+    "namedTown": false,
+    "wax": false
+   }
+  },
+  {
+   "id": "burrata",
+   "name": "Burrata",
+   "pop": 45,
+   "tags": {
+    "from": "italy",
+    "milk": "cow",
+    "texture": "soft",
+    "blue": false,
+    "holes": false,
+    "whiteRind": false,
+    "colour": "white",
+    "fresh": true,
+    "noMelt": false,
+    "namedTown": false,
+    "wax": false
+   }
+  },
+  {
+   "id": "pecorino",
+   "name": "Pecorino",
+   "aliases": [
+    "pecorino romano",
+    "romano"
+   ],
+   "pop": 45,
+   "tags": {
+    "from": "italy",
+    "milk": "sheep",
+    "texture": "hard",
+    "blue": false,
+    "holes": false,
+    "whiteRind": false,
+    "colour": "white",
+    "fresh": false,
+    "noMelt": false,
+    "namedTown": false,
+    "wax": false
+   }
+  },
+  {
+   "id": "buffalo-mozzarella",
+   "name": "Buffalo mozzarella",
+   "aliases": [
+    "mozzarella di bufala"
+   ],
+   "pop": 40,
+   "tags": {
+    "from": "italy",
+    "milk": "buffalo",
+    "texture": "soft",
+    "blue": false,
+    "holes": false,
+    "whiteRind": false,
+    "colour": "white",
+    "fresh": true,
+    "noMelt": false,
+    "namedTown": false,
+    "wax": false
+   }
+  },
+  {
+   "id": "provolone",
+   "name": "Provolone",
+   "pop": 40,
+   "tags": {
+    "from": "italy",
+    "milk": "cow",
+    "texture": "semi",
+    "blue": false,
+    "holes": false,
+    "whiteRind": false,
+    "colour": "yellow",
+    "fresh": false,
+    "noMelt": false,
+    "namedTown": false,
+    "wax": false
+   }
+  },
+  {
+   "id": "monterey-jack",
+   "name": "Monterey Jack",
+   "aliases": [
+    "jack",
+    "monterey jack cheese"
+   ],
+   "pop": 40,
+   "tags": {
+    "from": "usa",
+    "milk": "cow",
+    "texture": "semi",
+    "blue": false,
+    "holes": false,
+    "whiteRind": false,
+    "colour": "white",
+    "fresh": false,
+    "noMelt": false,
+    "namedTown": true,
+    "wax": false
+   }
+  },
+  {
+   "id": "red-leicester",
+   "name": "Red Leicester",
+   "aliases": [
+    "leicester"
+   ],
+   "pop": 35,
+   "tags": {
+    "from": "uk",
+    "milk": "cow",
+    "texture": "hard",
+    "blue": false,
+    "holes": false,
+    "whiteRind": false,
+    "colour": "orange",
+    "fresh": false,
+    "noMelt": false,
+    "namedTown": true,
+    "wax": false
+   }
+  },
+  {
+   "id": "raclette",
+   "name": "Raclette",
+   "pop": 35,
+   "tags": {
+    "from": "switzerland",
+    "milk": "cow",
+    "texture": "semi",
+    "blue": false,
+    "holes": false,
+    "whiteRind": false,
+    "colour": "yellow",
+    "fresh": false,
+    "noMelt": false,
+    "namedTown": false,
+    "wax": false
+   }
+  },
+  {
+   "id": "string-cheese",
+   "name": "String cheese",
+   "aliases": [
+    "cheese strings",
+    "cheestrings"
+   ],
+   "pop": 35,
+   "tags": {
+    "from": "usa",
+    "milk": "cow",
+    "texture": "semi",
+    "blue": false,
+    "holes": false,
+    "whiteRind": false,
+    "colour": "white",
+    "fresh": false,
+    "noMelt": false,
+    "namedTown": false,
+    "wax": false
+   }
+  },
+  {
+   "id": "wensleydale",
+   "name": "Wensleydale",
+   "pop": 30,
+   "tags": {
+    "from": "uk",
+    "milk": "cow",
+    "texture": "semi",
+    "blue": false,
+    "holes": false,
+    "whiteRind": false,
+    "colour": "white",
+    "fresh": false,
+    "noMelt": false,
+    "namedTown": true,
+    "wax": false
+   }
+  },
+  {
+   "id": "grana-padano",
+   "name": "Grana Padano",
+   "aliases": [
+    "grana"
+   ],
+   "pop": 30,
+   "tags": {
+    "from": "italy",
+    "milk": "cow",
+    "texture": "hard",
+    "blue": false,
+    "holes": false,
+    "whiteRind": false,
+    "colour": "yellow",
+    "fresh": false,
+    "noMelt": false,
+    "namedTown": true,
+    "wax": false
+   }
+  },
+  {
+   "id": "jarlsberg",
+   "name": "Jarlsberg",
+   "pop": 30,
+   "tags": {
+    "from": "norway",
+    "milk": "cow",
+    "texture": "semi",
+    "blue": false,
+    "holes": true,
+    "whiteRind": false,
+    "colour": "yellow",
+    "fresh": false,
+    "noMelt": false,
+    "namedTown": true,
+    "wax": false
+   }
+  },
+  {
+   "id": "queso-fresco",
+   "name": "Queso fresco",
+   "pop": 30,
+   "tags": {
+    "from": "mexico",
+    "milk": "cow",
+    "texture": "soft",
+    "blue": false,
+    "holes": false,
+    "whiteRind": false,
+    "colour": "white",
+    "fresh": true,
+    "noMelt": true,
+    "namedTown": false,
+    "wax": false
+   }
+  },
+  {
+   "id": "double-gloucester",
+   "name": "Double Gloucester",
+   "aliases": [
+    "gloucester"
+   ],
+   "pop": 25,
+   "tags": {
+    "from": "uk",
+    "milk": "cow",
+    "texture": "hard",
+    "blue": false,
+    "holes": false,
+    "whiteRind": false,
+    "colour": "orange",
+    "fresh": false,
+    "noMelt": false,
+    "namedTown": true,
+    "wax": false
+   }
+  },
+  {
+   "id": "asiago",
+   "name": "Asiago",
+   "pop": 25,
+   "tags": {
+    "from": "italy",
+    "milk": "cow",
+    "texture": "hard",
+    "blue": false,
+    "holes": false,
+    "whiteRind": false,
+    "colour": "yellow",
+    "fresh": false,
+    "noMelt": false,
+    "namedTown": true,
+    "wax": false
+   }
+  },
+  {
+   "id": "taleggio",
+   "name": "Taleggio",
+   "pop": 25,
+   "tags": {
+    "from": "italy",
+    "milk": "cow",
+    "texture": "soft",
+    "blue": false,
+    "holes": false,
+    "whiteRind": false,
+    "colour": "white",
+    "fresh": false,
+    "noMelt": false,
+    "namedTown": true,
+    "wax": false
+   }
+  },
+  {
+   "id": "fontina",
+   "name": "Fontina",
+   "pop": 25,
+   "tags": {
+    "from": "italy",
+    "milk": "cow",
+    "texture": "semi",
+    "blue": false,
+    "holes": false,
+    "whiteRind": false,
+    "colour": "yellow",
+    "fresh": false,
+    "noMelt": false,
+    "namedTown": false,
+    "wax": false
+   }
+  },
+  {
+   "id": "comte",
+   "name": "Comté",
+   "aliases": [
+    "comte"
+   ],
+   "pop": 25,
+   "tags": {
+    "from": "france",
+    "milk": "cow",
+    "texture": "hard",
+    "blue": false,
+    "holes": false,
+    "whiteRind": false,
+    "colour": "yellow",
+    "fresh": false,
+    "noMelt": false,
+    "namedTown": true,
+    "wax": false
+   }
+  },
+  {
+   "id": "munster",
+   "name": "Munster",
+   "aliases": [
+    "muenster"
+   ],
+   "pop": 25,
+   "tags": {
+    "from": "france",
+    "milk": "cow",
+    "texture": "soft",
+    "blue": false,
+    "holes": false,
+    "whiteRind": false,
+    "colour": "white",
+    "fresh": false,
+    "noMelt": false,
+    "namedTown": true,
+    "wax": false
+   }
+  },
+  {
+   "id": "havarti",
+   "name": "Havarti",
+   "pop": 25,
+   "tags": {
+    "from": "denmark",
+    "milk": "cow",
+    "texture": "semi",
+    "blue": false,
+    "holes": true,
+    "whiteRind": false,
+    "colour": "white",
+    "fresh": false,
+    "noMelt": false,
+    "namedTown": false,
+    "wax": false
+   }
+  },
+  {
+   "id": "danish-blue",
+   "name": "Danish blue",
+   "aliases": [
+    "danablu"
+   ],
+   "pop": 25,
+   "tags": {
+    "from": "denmark",
+    "milk": "cow",
+    "texture": "semi",
+    "blue": true,
+    "holes": false,
+    "whiteRind": false,
+    "colour": "white",
+    "fresh": false,
+    "noMelt": false,
+    "namedTown": false,
+    "wax": false
+   }
+  },
+  {
+   "id": "limburger",
+   "name": "Limburger",
+   "pop": 25,
+   "tags": {
+    "from": "belgium",
+    "milk": "cow",
+    "texture": "soft",
+    "blue": false,
+    "holes": false,
+    "whiteRind": false,
+    "colour": "white",
+    "fresh": false,
+    "noMelt": false,
+    "namedTown": true,
+    "wax": false
+   }
+  },
+  {
+   "id": "pepper-jack",
+   "name": "Pepper jack",
+   "aliases": [
+    "pepperjack"
+   ],
+   "pop": 25,
+   "tags": {
+    "from": "usa",
+    "milk": "cow",
+    "texture": "semi",
+    "blue": false,
+    "holes": false,
+    "whiteRind": false,
+    "colour": "white",
+    "fresh": false,
+    "noMelt": false,
+    "namedTown": false,
+    "wax": false
+   }
+  },
+  {
+   "id": "colby",
+   "name": "Colby",
+   "pop": 25,
+   "tags": {
+    "from": "usa",
+    "milk": "cow",
+    "texture": "semi",
+    "blue": false,
+    "holes": false,
+    "whiteRind": false,
+    "colour": "orange",
+    "fresh": false,
+    "noMelt": false,
+    "namedTown": true,
+    "wax": false
+   }
+  },
+  {
+   "id": "cheese-curds",
+   "name": "Cheese curds",
+   "aliases": [
+    "curds",
+    "squeaky cheese"
+   ],
+   "pop": 25,
+   "tags": {
+    "from": "usa",
+    "milk": "cow",
+    "texture": "semi",
+    "blue": false,
+    "holes": false,
+    "whiteRind": false,
+    "colour": "white",
+    "fresh": true,
+    "noMelt": false,
+    "namedTown": false,
+    "wax": false
+   }
+  },
+  {
+   "id": "cheshire",
+   "name": "Cheshire",
+   "pop": 20,
+   "tags": {
+    "from": "uk",
+    "milk": "cow",
+    "texture": "semi",
+    "blue": false,
+    "holes": false,
+    "whiteRind": false,
+    "colour": "white",
+    "fresh": false,
+    "noMelt": false,
+    "namedTown": true,
+    "wax": false
+   }
+  },
+  {
+   "id": "quark",
+   "name": "Quark",
+   "pop": 20,
+   "tags": {
+    "from": "germany",
+    "milk": "cow",
+    "texture": "soft",
+    "blue": false,
+    "holes": false,
+    "whiteRind": false,
+    "colour": "white",
+    "fresh": true,
+    "noMelt": false,
+    "namedTown": false,
+    "wax": false
+   }
+  },
+  {
+   "id": "caerphilly",
+   "name": "Caerphilly",
+   "pop": 15,
+   "tags": {
+    "from": "uk",
+    "milk": "cow",
+    "texture": "semi",
+    "blue": false,
+    "holes": false,
+    "whiteRind": false,
+    "colour": "white",
+    "fresh": false,
+    "noMelt": false,
+    "namedTown": true,
+    "wax": false
+   }
+  },
+  {
+   "id": "reblochon",
+   "name": "Reblochon",
+   "pop": 15,
+   "tags": {
+    "from": "france",
+    "milk": "cow",
+    "texture": "soft",
+    "blue": false,
+    "holes": false,
+    "whiteRind": false,
+    "colour": "white",
+    "fresh": false,
+    "noMelt": false,
+    "namedTown": false,
+    "wax": false
+   }
+  },
+  {
+   "id": "mimolette",
+   "name": "Mimolette",
+   "pop": 15,
+   "tags": {
+    "from": "france",
+    "milk": "cow",
+    "texture": "hard",
+    "blue": false,
+    "holes": false,
+    "whiteRind": false,
+    "colour": "orange",
+    "fresh": false,
+    "noMelt": false,
+    "namedTown": false,
+    "wax": false
+   }
+  },
+  {
+   "id": "brunost",
+   "name": "Brunost",
+   "aliases": [
+    "brown cheese",
+    "gjetost",
+    "geitost"
+   ],
+   "pop": 15,
+   "tags": {
+    "from": "norway",
+    "milk": "goat",
+    "texture": "semi",
+    "blue": false,
+    "holes": false,
+    "whiteRind": false,
+    "colour": "brown",
+    "fresh": false,
+    "noMelt": false,
+    "namedTown": false,
+    "wax": false
+   }
+  },
+  {
+   "id": "queso-blanco",
+   "name": "Queso blanco",
+   "pop": 15,
+   "tags": {
+    "from": "mexico",
+    "milk": "cow",
+    "texture": "soft",
+    "blue": false,
+    "holes": false,
+    "whiteRind": false,
+    "colour": "white",
+    "fresh": true,
+    "noMelt": true,
+    "namedTown": false,
+    "wax": false
+   }
+  },
+  {
+   "id": "oaxaca",
+   "name": "Oaxaca",
+   "aliases": [
+    "quesillo",
+    "oaxaca cheese"
+   ],
+   "pop": 15,
+   "tags": {
+    "from": "mexico",
+    "milk": "cow",
+    "texture": "semi",
+    "blue": false,
+    "holes": false,
+    "whiteRind": false,
+    "colour": "white",
+    "fresh": true,
+    "noMelt": false,
+    "namedTown": true,
+    "wax": false
+   }
+  },
+  {
+   "id": "cotija",
+   "name": "Cotija",
+   "pop": 15,
+   "tags": {
+    "from": "mexico",
+    "milk": "cow",
+    "texture": "hard",
+    "blue": false,
+    "holes": false,
+    "whiteRind": false,
+    "colour": "white",
+    "fresh": false,
+    "noMelt": true,
+    "namedTown": true,
+    "wax": false
+   }
+  },
+  {
+   "id": "labneh",
+   "name": "Labneh",
+   "aliases": [
+    "labne"
+   ],
+   "pop": 15,
+   "tags": {
+    "from": "lebanon",
+    "milk": "cow",
+    "texture": "soft",
+    "blue": false,
+    "holes": false,
+    "whiteRind": false,
+    "colour": "white",
+    "fresh": true,
+    "noMelt": false,
+    "namedTown": false,
+    "wax": false
+   }
+  },
+  {
+   "id": "lancashire",
+   "name": "Lancashire",
+   "pop": 15,
+   "tags": {
+    "from": "uk",
+    "milk": "cow",
+    "texture": "semi",
+    "blue": false,
+    "holes": false,
+    "whiteRind": false,
+    "colour": "white",
+    "fresh": false,
+    "noMelt": false,
+    "namedTown": true,
+    "wax": false
+   }
+  },
+  {
+   "id": "shropshire-blue",
+   "name": "Shropshire Blue",
+   "pop": 15,
+   "tags": {
+    "from": "uk",
+    "milk": "cow",
+    "texture": "semi",
+    "blue": true,
+    "holes": false,
+    "whiteRind": false,
+    "colour": "orange",
+    "fresh": false,
+    "noMelt": false,
+    "namedTown": false,
+    "wax": false
+   }
+  },
+  {
+   "id": "scamorza",
+   "name": "Scamorza",
+   "pop": 15,
+   "tags": {
+    "from": "italy",
+    "milk": "cow",
+    "texture": "semi",
+    "blue": false,
+    "holes": false,
+    "whiteRind": false,
+    "colour": "white",
+    "fresh": false,
+    "noMelt": false,
+    "namedTown": false,
+    "wax": false
+   }
+  },
+  {
+   "id": "stracciatella",
+   "name": "Stracciatella",
+   "pop": 15,
+   "tags": {
+    "from": "italy",
+    "milk": "cow",
+    "texture": "soft",
+    "blue": false,
+    "holes": false,
+    "whiteRind": false,
+    "colour": "white",
+    "fresh": true,
+    "noMelt": false,
+    "namedTown": false,
+    "wax": false
+   }
+  },
+  {
+   "id": "bocconcini",
+   "name": "Bocconcini",
+   "pop": 15,
+   "tags": {
+    "from": "italy",
+    "milk": "cow",
+    "texture": "soft",
+    "blue": false,
+    "holes": false,
+    "whiteRind": false,
+    "colour": "white",
+    "fresh": true,
+    "noMelt": false,
+    "namedTown": false,
+    "wax": false
+   }
+  },
+  {
+   "id": "port-salut",
+   "name": "Port Salut",
+   "aliases": [
+    "port-salut"
+   ],
+   "pop": 15,
+   "tags": {
+    "from": "france",
+    "milk": "cow",
+    "texture": "semi",
+    "blue": false,
+    "holes": false,
+    "whiteRind": false,
+    "colour": "yellow",
+    "fresh": false,
+    "noMelt": false,
+    "namedTown": false,
+    "wax": false
+   }
+  },
+  {
+   "id": "appenzeller",
+   "name": "Appenzeller",
+   "pop": 15,
+   "tags": {
+    "from": "switzerland",
+    "milk": "cow",
+    "texture": "semi",
+    "blue": false,
+    "holes": false,
+    "whiteRind": false,
+    "colour": "yellow",
+    "fresh": false,
+    "noMelt": false,
+    "namedTown": true,
+    "wax": false
+   }
+  },
+  {
+   "id": "maasdam",
+   "name": "Maasdam",
+   "aliases": [
+    "maasdammer"
+   ],
+   "pop": 15,
+   "tags": {
+    "from": "netherlands",
+    "milk": "cow",
+    "texture": "semi",
+    "blue": false,
+    "holes": true,
+    "whiteRind": false,
+    "colour": "yellow",
+    "fresh": false,
+    "noMelt": false,
+    "namedTown": true,
+    "wax": false
+   }
+  },
+  {
+   "id": "epoisses",
+   "name": "Époisses",
+   "aliases": [
+    "epoisses"
+   ],
+   "pop": 10,
+   "tags": {
+    "from": "france",
+    "milk": "cow",
+    "texture": "soft",
+    "blue": false,
+    "holes": false,
+    "whiteRind": false,
+    "colour": "white",
+    "fresh": false,
+    "noMelt": false,
+    "namedTown": true,
+    "wax": false
+   }
+  },
+  {
+   "id": "morbier",
+   "name": "Morbier",
+   "pop": 10,
+   "tags": {
+    "from": "france",
+    "milk": "cow",
+    "texture": "semi",
+    "blue": false,
+    "holes": false,
+    "whiteRind": false,
+    "colour": "yellow",
+    "fresh": false,
+    "noMelt": false,
+    "namedTown": true,
+    "wax": false
+   }
+  },
+  {
+   "id": "coulommiers",
+   "name": "Coulommiers",
+   "pop": 10,
+   "tags": {
+    "from": "france",
+    "milk": "cow",
+    "texture": "soft",
+    "blue": false,
+    "holes": false,
+    "whiteRind": true,
+    "colour": "white",
+    "fresh": false,
+    "noMelt": false,
+    "namedTown": true,
+    "wax": false
+   }
+  },
+  {
+   "id": "cantal",
+   "name": "Cantal",
+   "pop": 10,
+   "tags": {
+    "from": "france",
+    "milk": "cow",
+    "texture": "hard",
+    "blue": false,
+    "holes": false,
+    "whiteRind": false,
+    "colour": "yellow",
+    "fresh": false,
+    "noMelt": false,
+    "namedTown": true,
+    "wax": false
+   }
+  },
+  {
+   "id": "beaufort",
+   "name": "Beaufort",
+   "pop": 10,
+   "tags": {
+    "from": "france",
+    "milk": "cow",
+    "texture": "hard",
+    "blue": false,
+    "holes": false,
+    "whiteRind": false,
+    "colour": "yellow",
+    "fresh": false,
+    "noMelt": false,
+    "namedTown": true,
+    "wax": false
+   }
+  },
+  {
+   "id": "kefalotyri",
+   "name": "Kefalotyri",
+   "aliases": [
+    "kefalotiri"
+   ],
+   "pop": 10,
+   "tags": {
+    "from": "greece",
+    "milk": "sheep",
+    "texture": "hard",
+    "blue": false,
+    "holes": false,
+    "whiteRind": false,
+    "colour": "white",
+    "fresh": false,
+    "noMelt": true,
+    "namedTown": false,
+    "wax": false
+   }
+  },
+  {
+   "id": "kasseri",
+   "name": "Kasseri",
+   "pop": 10,
+   "tags": {
+    "from": "greece",
+    "milk": "sheep",
+    "texture": "semi",
+    "blue": false,
+    "holes": false,
+    "whiteRind": false,
+    "colour": "yellow",
+    "fresh": false,
+    "noMelt": false,
+    "namedTown": false,
+    "wax": false
+   }
+  },
+  {
+   "id": "idiazabal",
+   "name": "Idiazabal",
+   "pop": 10,
+   "tags": {
+    "from": "spain",
+    "milk": "sheep",
+    "texture": "hard",
+    "blue": false,
+    "holes": false,
+    "whiteRind": false,
+    "colour": "yellow",
+    "fresh": false,
+    "noMelt": false,
+    "namedTown": true,
+    "wax": false
+   }
+  },
+  {
+   "id": "mahon",
+   "name": "Mahón",
+   "aliases": [
+    "mahon"
+   ],
+   "pop": 10,
+   "tags": {
+    "from": "spain",
+    "milk": "cow",
+    "texture": "semi",
+    "blue": false,
+    "holes": false,
+    "whiteRind": false,
+    "colour": "yellow",
+    "fresh": false,
+    "noMelt": false,
+    "namedTown": true,
+    "wax": false
+   }
+  },
+  {
+   "id": "tilsit",
+   "name": "Tilsit",
+   "aliases": [
+    "tilsiter"
+   ],
+   "pop": 10,
+   "tags": {
+    "from": "germany",
+    "milk": "cow",
+    "texture": "semi",
+    "blue": false,
+    "holes": false,
+    "whiteRind": false,
+    "colour": "yellow",
+    "fresh": false,
+    "noMelt": false,
+    "namedTown": true,
+    "wax": false
+   }
+  },
+  {
+   "id": "saint-nectaire",
+   "name": "Saint-Nectaire",
+   "aliases": [
+    "saint nectaire",
+    "st nectaire"
+   ],
+   "pop": 10,
+   "tags": {
+    "from": "france",
+    "milk": "cow",
+    "texture": "semi",
+    "blue": false,
+    "holes": false,
+    "whiteRind": false,
+    "colour": "yellow",
+    "fresh": false,
+    "noMelt": false,
+    "namedTown": true,
+    "wax": false
+   }
+  },
+  {
+   "id": "tomme-de-savoie",
+   "name": "Tomme de Savoie",
+   "aliases": [
+    "tomme"
+   ],
+   "pop": 10,
+   "tags": {
+    "from": "france",
+    "milk": "cow",
+    "texture": "semi",
+    "blue": false,
+    "holes": false,
+    "whiteRind": false,
+    "colour": "yellow",
+    "fresh": false,
+    "noMelt": false,
+    "namedTown": true,
+    "wax": false
+   }
+  },
+  {
+   "id": "bel-paese",
+   "name": "Bel Paese",
+   "pop": 10,
+   "tags": {
+    "from": "italy",
+    "milk": "cow",
+    "texture": "soft",
+    "blue": false,
+    "holes": false,
+    "whiteRind": false,
+    "colour": "white",
+    "fresh": false,
+    "noMelt": false,
+    "namedTown": false,
+    "wax": false
+   }
+  },
+  {
+   "id": "caciocavallo",
+   "name": "Caciocavallo",
+   "pop": 10,
+   "tags": {
+    "from": "italy",
+    "milk": "cow",
+    "texture": "semi",
+    "blue": false,
+    "holes": false,
+    "whiteRind": false,
+    "colour": "yellow",
+    "fresh": false,
+    "noMelt": false,
+    "namedTown": false,
+    "wax": false
+   }
+  },
+  {
+   "id": "graviera",
+   "name": "Graviera",
+   "aliases": [
+    "gruyère graviera"
+   ],
+   "pop": 10,
+   "tags": {
+    "from": "greece",
+    "milk": "sheep",
+    "texture": "hard",
+    "blue": false,
+    "holes": false,
+    "whiteRind": false,
+    "colour": "yellow",
+    "fresh": false,
+    "noMelt": false,
+    "namedTown": false,
+    "wax": false
+   }
+  }
+ ]
+}

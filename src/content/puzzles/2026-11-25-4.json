@@ -1,0 +1,50 @@
+{
+  "id": "cheese-holes",
+  "area": "food",
+  "prompt": "Name a cheese",
+  "poolId": "cheese",
+  "difficulty": "medium",
+  "vein": "Cheeses with holes",
+  "filters": [
+    {
+      "rule": "Made from cow's milk",
+      "test": {
+        "tag": "milk",
+        "op": "==",
+        "value": "cow"
+      }
+    },
+    {
+      "rule": "Not from Italy",
+      "test": {
+        "tag": "from",
+        "op": "!=",
+        "value": "italy"
+      }
+    },
+    {
+      "rule": "Aged, not eaten fresh",
+      "test": {
+        "tag": "fresh",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Yellow inside",
+      "test": {
+        "tag": "colour",
+        "op": "==",
+        "value": "yellow"
+      }
+    },
+    {
+      "rule": "Has holes",
+      "test": {
+        "tag": "holes",
+        "op": "==",
+        "value": true
+      }
+    }
+  ]
+}

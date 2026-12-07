@@ -1,0 +1,50 @@
+{
+  "id": "cartoon-hanna-barbera-humans",
+  "area": "screen",
+  "prompt": "Name a cartoon character",
+  "poolId": "cartoon",
+  "difficulty": "medium",
+  "vein": "Hanna-Barbera's humans",
+  "filters": [
+    {
+      "rule": "Wears clothes",
+      "test": {
+        "tag": "clothes",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "Not from a grown-up cartoon",
+      "test": {
+        "tag": "forAdults",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Created in the USA",
+      "test": {
+        "tag": "country",
+        "op": "==",
+        "value": "usa"
+      }
+    },
+    {
+      "rule": "A human",
+      "test": {
+        "tag": "species",
+        "op": "==",
+        "value": "human"
+      }
+    },
+    {
+      "rule": "Made by Hanna-Barbera",
+      "test": {
+        "tag": "studio",
+        "op": "==",
+        "value": "hannabarbera"
+      }
+    }
+  ]
+}

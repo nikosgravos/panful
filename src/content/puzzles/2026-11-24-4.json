@@ -1,0 +1,50 @@
+{
+  "id": "spice-asian-curry-spices",
+  "area": "food",
+  "prompt": "Name a herb or spice",
+  "poolId": "spice",
+  "difficulty": "medium",
+  "vein": "Savoury curry spices native to Asia",
+  "filters": [
+    {
+      "rule": "Not big in Italian cooking",
+      "test": {
+        "tag": "italian",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "A classic in curries",
+      "test": {
+        "tag": "curry",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "Not used in sweet baking",
+      "test": {
+        "tag": "sweet",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "A spice, not a herb or blend",
+      "test": {
+        "tag": "type",
+        "op": "==",
+        "value": "spice"
+      }
+    },
+    {
+      "rule": "First grew wild in Asia",
+      "test": {
+        "tag": "native",
+        "op": "==",
+        "value": "asia"
+      }
+    }
+  ]
+}

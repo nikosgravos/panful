@@ -1,0 +1,2171 @@
+{
+ "id": "bug",
+ "title": "Bugs",
+ "rules": "An insect, spider or other creepy-crawly with legs, by its everyday name. Worms, slugs and snails don't count. legs = how many legs it has (a caterpillar's stubby back legs count; centipedes and millipedes have many). flies = the grown-up can fly. stings = known for stinging people. blood = bites people or animals to drink their blood. colony = lives in a big colony with a queen. jumps = known for jumping. sings = chirps or sings (crickets, cicadas, grasshoppers). colours = the colours it commonly comes in. pest = a well-known pest in homes, on people or pets, or on crops. silk = spins silk or webs. endsFly = its name ends in \"fly\". water = lives in or on water as a grown-up. beetle = a kind of beetle (ladybirds and fireflies are beetles).",
+ "source": "Hand-made list: scripts/pools/lists/bug.txt (npm run pool:list bug)",
+ "built": "2026-12-07",
+ "answers": [
+  {
+   "id": "bee",
+   "name": "Bee",
+   "aliases": [
+    "honeybee",
+    "honey bee",
+    "bees"
+   ],
+   "pop": 98,
+   "tags": {
+    "legs": 6,
+    "flies": true,
+    "stings": true,
+    "blood": false,
+    "colony": true,
+    "jumps": false,
+    "sings": false,
+    "colours": [
+     "yellow",
+     "black",
+     "brown"
+    ],
+    "pest": false,
+    "silk": false,
+    "endsFly": false,
+    "water": false,
+    "beetle": false
+   }
+  },
+  {
+   "id": "spider",
+   "name": "Spider",
+   "aliases": [
+    "spiders",
+    "house spider"
+   ],
+   "pop": 98,
+   "tags": {
+    "legs": 8,
+    "flies": false,
+    "stings": false,
+    "blood": false,
+    "colony": false,
+    "jumps": false,
+    "sings": false,
+    "colours": [
+     "black",
+     "brown"
+    ],
+    "pest": false,
+    "silk": true,
+    "endsFly": false,
+    "water": false,
+    "beetle": false
+   }
+  },
+  {
+   "id": "butterfly",
+   "name": "Butterfly",
+   "aliases": [
+    "butterflies"
+   ],
+   "pop": 96,
+   "tags": {
+    "legs": 6,
+    "flies": true,
+    "stings": false,
+    "blood": false,
+    "colony": false,
+    "jumps": false,
+    "sings": false,
+    "colours": [
+     "orange",
+     "white",
+     "blue",
+     "yellow",
+     "black"
+    ],
+    "pest": false,
+    "silk": false,
+    "endsFly": true,
+    "water": false,
+    "beetle": false
+   }
+  },
+  {
+   "id": "ant",
+   "name": "Ant",
+   "aliases": [
+    "ants"
+   ],
+   "pop": 95,
+   "tags": {
+    "legs": 6,
+    "flies": false,
+    "stings": false,
+    "blood": false,
+    "colony": true,
+    "jumps": false,
+    "sings": false,
+    "colours": [
+     "black",
+     "red",
+     "brown"
+    ],
+    "pest": true,
+    "silk": false,
+    "endsFly": false,
+    "water": false,
+    "beetle": false
+   }
+  },
+  {
+   "id": "mosquito",
+   "name": "Mosquito",
+   "aliases": [
+    "mozzie",
+    "mosquitoes",
+    "skeeter"
+   ],
+   "pop": 95,
+   "tags": {
+    "legs": 6,
+    "flies": true,
+    "stings": false,
+    "blood": true,
+    "colony": false,
+    "jumps": false,
+    "sings": false,
+    "colours": [
+     "black",
+     "brown",
+     "grey"
+    ],
+    "pest": true,
+    "silk": false,
+    "endsFly": false,
+    "water": false,
+    "beetle": false
+   }
+  },
+  {
+   "id": "ladybird",
+   "name": "Ladybird",
+   "aliases": [
+    "ladybug",
+    "lady beetle",
+    "ladybirds",
+    "ladybugs"
+   ],
+   "pop": 90,
+   "tags": {
+    "legs": 6,
+    "flies": true,
+    "stings": false,
+    "blood": false,
+    "colony": false,
+    "jumps": false,
+    "sings": false,
+    "colours": [
+     "red",
+     "black",
+     "orange",
+     "yellow"
+    ],
+    "pest": false,
+    "silk": false,
+    "endsFly": false,
+    "water": false,
+    "beetle": true
+   }
+  },
+  {
+   "id": "fly",
+   "name": "Fly",
+   "aliases": [
+    "housefly",
+    "house fly",
+    "flies"
+   ],
+   "pop": 90,
+   "tags": {
+    "legs": 6,
+    "flies": true,
+    "stings": false,
+    "blood": false,
+    "colony": false,
+    "jumps": false,
+    "sings": false,
+    "colours": [
+     "black",
+     "grey"
+    ],
+    "pest": true,
+    "silk": false,
+    "endsFly": true,
+    "water": false,
+    "beetle": false
+   }
+  },
+  {
+   "id": "wasp",
+   "name": "Wasp",
+   "aliases": [
+    "wasps",
+    "yellowjacket",
+    "yellow jacket"
+   ],
+   "pop": 88,
+   "tags": {
+    "legs": 6,
+    "flies": true,
+    "stings": true,
+    "blood": false,
+    "colony": true,
+    "jumps": false,
+    "sings": false,
+    "colours": [
+     "yellow",
+     "black"
+    ],
+    "pest": false,
+    "silk": false,
+    "endsFly": false,
+    "water": false,
+    "beetle": false
+   }
+  },
+  {
+   "id": "cockroach",
+   "name": "Cockroach",
+   "aliases": [
+    "roach",
+    "cockroaches"
+   ],
+   "pop": 88,
+   "tags": {
+    "legs": 6,
+    "flies": true,
+    "stings": false,
+    "blood": false,
+    "colony": false,
+    "jumps": false,
+    "sings": false,
+    "colours": [
+     "brown",
+     "black"
+    ],
+    "pest": true,
+    "silk": false,
+    "endsFly": false,
+    "water": false,
+    "beetle": false
+   }
+  },
+  {
+   "id": "dragonfly",
+   "name": "Dragonfly",
+   "aliases": [
+    "dragon fly",
+    "dragonflies"
+   ],
+   "pop": 85,
+   "tags": {
+    "legs": 6,
+    "flies": true,
+    "stings": false,
+    "blood": false,
+    "colony": false,
+    "jumps": false,
+    "sings": false,
+    "colours": [
+     "blue",
+     "green",
+     "red"
+    ],
+    "pest": false,
+    "silk": false,
+    "endsFly": true,
+    "water": false,
+    "beetle": false
+   }
+  },
+  {
+   "id": "grasshopper",
+   "name": "Grasshopper",
+   "aliases": [
+    "grasshoppers"
+   ],
+   "pop": 85,
+   "tags": {
+    "legs": 6,
+    "flies": true,
+    "stings": false,
+    "blood": false,
+    "colony": false,
+    "jumps": true,
+    "sings": true,
+    "colours": [
+     "green",
+     "brown"
+    ],
+    "pest": true,
+    "silk": false,
+    "endsFly": false,
+    "water": false,
+    "beetle": false
+   }
+  },
+  {
+   "id": "moth",
+   "name": "Moth",
+   "aliases": [
+    "moths",
+    "clothes moth"
+   ],
+   "pop": 82,
+   "tags": {
+    "legs": 6,
+    "flies": true,
+    "stings": false,
+    "blood": false,
+    "colony": false,
+    "jumps": false,
+    "sings": false,
+    "colours": [
+     "brown",
+     "white",
+     "grey"
+    ],
+    "pest": true,
+    "silk": false,
+    "endsFly": false,
+    "water": false,
+    "beetle": false
+   }
+  },
+  {
+   "id": "cricket",
+   "name": "Cricket",
+   "aliases": [
+    "crickets"
+   ],
+   "pop": 82,
+   "tags": {
+    "legs": 6,
+    "flies": true,
+    "stings": false,
+    "blood": false,
+    "colony": false,
+    "jumps": true,
+    "sings": true,
+    "colours": [
+     "brown",
+     "black"
+    ],
+    "pest": false,
+    "silk": false,
+    "endsFly": false,
+    "water": false,
+    "beetle": false
+   }
+  },
+  {
+   "id": "bumblebee",
+   "name": "Bumblebee",
+   "aliases": [
+    "bumble bee",
+    "bumblebees"
+   ],
+   "pop": 80,
+   "tags": {
+    "legs": 6,
+    "flies": true,
+    "stings": true,
+    "blood": false,
+    "colony": true,
+    "jumps": false,
+    "sings": false,
+    "colours": [
+     "yellow",
+     "black"
+    ],
+    "pest": false,
+    "silk": false,
+    "endsFly": false,
+    "water": false,
+    "beetle": false
+   }
+  },
+  {
+   "id": "caterpillar",
+   "name": "Caterpillar",
+   "aliases": [
+    "caterpillars"
+   ],
+   "pop": 80,
+   "tags": {
+    "legs": 16,
+    "flies": false,
+    "stings": false,
+    "blood": false,
+    "colony": false,
+    "jumps": false,
+    "sings": false,
+    "colours": [
+     "green",
+     "black",
+     "yellow",
+     "brown"
+    ],
+    "pest": true,
+    "silk": true,
+    "endsFly": false,
+    "water": false,
+    "beetle": false
+   }
+  },
+  {
+   "id": "beetle",
+   "name": "Beetle",
+   "aliases": [
+    "beetles"
+   ],
+   "pop": 80,
+   "tags": {
+    "legs": 6,
+    "flies": true,
+    "stings": false,
+    "blood": false,
+    "colony": false,
+    "jumps": false,
+    "sings": false,
+    "colours": [
+     "black",
+     "brown",
+     "green"
+    ],
+    "pest": false,
+    "silk": false,
+    "endsFly": false,
+    "water": false,
+    "beetle": true
+   }
+  },
+  {
+   "id": "flea",
+   "name": "Flea",
+   "aliases": [
+    "fleas"
+   ],
+   "pop": 80,
+   "tags": {
+    "legs": 6,
+    "flies": false,
+    "stings": false,
+    "blood": true,
+    "colony": false,
+    "jumps": true,
+    "sings": false,
+    "colours": [
+     "brown",
+     "black"
+    ],
+    "pest": true,
+    "silk": false,
+    "endsFly": false,
+    "water": false,
+    "beetle": false
+   }
+  },
+  {
+   "id": "tarantula",
+   "name": "Tarantula",
+   "aliases": [
+    "tarantulas"
+   ],
+   "pop": 80,
+   "tags": {
+    "legs": 8,
+    "flies": false,
+    "stings": false,
+    "blood": false,
+    "colony": false,
+    "jumps": false,
+    "sings": false,
+    "colours": [
+     "brown",
+     "black"
+    ],
+    "pest": false,
+    "silk": true,
+    "endsFly": false,
+    "water": false,
+    "beetle": false
+   }
+  },
+  {
+   "id": "scorpion",
+   "name": "Scorpion",
+   "aliases": [
+    "scorpions"
+   ],
+   "pop": 80,
+   "tags": {
+    "legs": 8,
+    "flies": false,
+    "stings": true,
+    "blood": false,
+    "colony": false,
+    "jumps": false,
+    "sings": false,
+    "colours": [
+     "brown",
+     "black",
+     "yellow"
+    ],
+    "pest": false,
+    "silk": false,
+    "endsFly": false,
+    "water": false,
+    "beetle": false
+   }
+  },
+  {
+   "id": "praying-mantis",
+   "name": "Praying mantis",
+   "aliases": [
+    "mantis",
+    "praying mantid",
+    "mantid"
+   ],
+   "pop": 75,
+   "tags": {
+    "legs": 6,
+    "flies": true,
+    "stings": false,
+    "blood": false,
+    "colony": false,
+    "jumps": false,
+    "sings": false,
+    "colours": [
+     "green",
+     "brown"
+    ],
+    "pest": false,
+    "silk": false,
+    "endsFly": false,
+    "water": false,
+    "beetle": false
+   }
+  },
+  {
+   "id": "centipede",
+   "name": "Centipede",
+   "aliases": [
+    "centipedes"
+   ],
+   "pop": 75,
+   "tags": {
+    "legs": 40,
+    "flies": false,
+    "stings": false,
+    "blood": false,
+    "colony": false,
+    "jumps": false,
+    "sings": false,
+    "colours": [
+     "brown",
+     "red",
+     "yellow"
+    ],
+    "pest": false,
+    "silk": false,
+    "endsFly": false,
+    "water": false,
+    "beetle": false
+   }
+  },
+  {
+   "id": "firefly",
+   "name": "Firefly",
+   "aliases": [
+    "lightning bug",
+    "fireflies"
+   ],
+   "pop": 72,
+   "tags": {
+    "legs": 6,
+    "flies": true,
+    "stings": false,
+    "blood": false,
+    "colony": false,
+    "jumps": false,
+    "sings": false,
+    "colours": [
+     "black",
+     "brown",
+     "orange"
+    ],
+    "pest": false,
+    "silk": false,
+    "endsFly": true,
+    "water": false,
+    "beetle": true
+   }
+  },
+  {
+   "id": "hornet",
+   "name": "Hornet",
+   "aliases": [
+    "hornets"
+   ],
+   "pop": 70,
+   "tags": {
+    "legs": 6,
+    "flies": true,
+    "stings": true,
+    "blood": false,
+    "colony": true,
+    "jumps": false,
+    "sings": false,
+    "colours": [
+     "yellow",
+     "brown",
+     "black"
+    ],
+    "pest": false,
+    "silk": false,
+    "endsFly": false,
+    "water": false,
+    "beetle": false
+   }
+  },
+  {
+   "id": "black-widow",
+   "name": "Black widow",
+   "aliases": [
+    "black widow spider"
+   ],
+   "pop": 65,
+   "tags": {
+    "legs": 8,
+    "flies": false,
+    "stings": false,
+    "blood": false,
+    "colony": false,
+    "jumps": false,
+    "sings": false,
+    "colours": [
+     "black",
+     "red"
+    ],
+    "pest": false,
+    "silk": true,
+    "endsFly": false,
+    "water": false,
+    "beetle": false
+   }
+  },
+  {
+   "id": "tick",
+   "name": "Tick",
+   "aliases": [
+    "ticks"
+   ],
+   "pop": 65,
+   "tags": {
+    "legs": 8,
+    "flies": false,
+    "stings": false,
+    "blood": true,
+    "colony": false,
+    "jumps": false,
+    "sings": false,
+    "colours": [
+     "brown",
+     "black",
+     "red"
+    ],
+    "pest": true,
+    "silk": false,
+    "endsFly": false,
+    "water": false,
+    "beetle": false
+   }
+  },
+  {
+   "id": "locust",
+   "name": "Locust",
+   "aliases": [
+    "locusts"
+   ],
+   "pop": 60,
+   "tags": {
+    "legs": 6,
+    "flies": true,
+    "stings": false,
+    "blood": false,
+    "colony": false,
+    "jumps": true,
+    "sings": true,
+    "colours": [
+     "brown",
+     "yellow",
+     "green"
+    ],
+    "pest": true,
+    "silk": false,
+    "endsFly": false,
+    "water": false,
+    "beetle": false
+   }
+  },
+  {
+   "id": "stick-insect",
+   "name": "Stick insect",
+   "aliases": [
+    "walking stick",
+    "stick bug"
+   ],
+   "pop": 60,
+   "tags": {
+    "legs": 6,
+    "flies": false,
+    "stings": false,
+    "blood": false,
+    "colony": false,
+    "jumps": false,
+    "sings": false,
+    "colours": [
+     "brown",
+     "green"
+    ],
+    "pest": false,
+    "silk": false,
+    "endsFly": false,
+    "water": false,
+    "beetle": false
+   }
+  },
+  {
+   "id": "termite",
+   "name": "Termite",
+   "aliases": [
+    "termites",
+    "white ant"
+   ],
+   "pop": 60,
+   "tags": {
+    "legs": 6,
+    "flies": false,
+    "stings": false,
+    "blood": false,
+    "colony": true,
+    "jumps": false,
+    "sings": false,
+    "colours": [
+     "white",
+     "brown"
+    ],
+    "pest": true,
+    "silk": false,
+    "endsFly": false,
+    "water": false,
+    "beetle": false
+   }
+  },
+  {
+   "id": "louse",
+   "name": "Louse",
+   "aliases": [
+    "lice",
+    "head lice",
+    "head louse",
+    "nits"
+   ],
+   "pop": 60,
+   "tags": {
+    "legs": 6,
+    "flies": false,
+    "stings": false,
+    "blood": true,
+    "colony": false,
+    "jumps": false,
+    "sings": false,
+    "colours": [
+     "white",
+     "grey",
+     "brown"
+    ],
+    "pest": true,
+    "silk": false,
+    "endsFly": false,
+    "water": false,
+    "beetle": false
+   }
+  },
+  {
+   "id": "bed-bug",
+   "name": "Bed bug",
+   "aliases": [
+    "bedbug",
+    "bed bugs",
+    "bedbugs"
+   ],
+   "pop": 60,
+   "tags": {
+    "legs": 6,
+    "flies": false,
+    "stings": false,
+    "blood": true,
+    "colony": false,
+    "jumps": false,
+    "sings": false,
+    "colours": [
+     "brown",
+     "red"
+    ],
+    "pest": true,
+    "silk": false,
+    "endsFly": false,
+    "water": false,
+    "beetle": false
+   }
+  },
+  {
+   "id": "millipede",
+   "name": "Millipede",
+   "aliases": [
+    "millipedes"
+   ],
+   "pop": 60,
+   "tags": {
+    "legs": 200,
+    "flies": false,
+    "stings": false,
+    "blood": false,
+    "colony": false,
+    "jumps": false,
+    "sings": false,
+    "colours": [
+     "brown",
+     "black"
+    ],
+    "pest": false,
+    "silk": false,
+    "endsFly": false,
+    "water": false,
+    "beetle": false
+   }
+  },
+  {
+   "id": "cicada",
+   "name": "Cicada",
+   "aliases": [
+    "cicadas"
+   ],
+   "pop": 55,
+   "tags": {
+    "legs": 6,
+    "flies": true,
+    "stings": false,
+    "blood": false,
+    "colony": false,
+    "jumps": false,
+    "sings": true,
+    "colours": [
+     "green",
+     "brown",
+     "black"
+    ],
+    "pest": false,
+    "silk": false,
+    "endsFly": false,
+    "water": false,
+    "beetle": false
+   }
+  },
+  {
+   "id": "earwig",
+   "name": "Earwig",
+   "aliases": [
+    "earwigs"
+   ],
+   "pop": 55,
+   "tags": {
+    "legs": 6,
+    "flies": false,
+    "stings": false,
+    "blood": false,
+    "colony": false,
+    "jumps": false,
+    "sings": false,
+    "colours": [
+     "brown",
+     "black"
+    ],
+    "pest": true,
+    "silk": false,
+    "endsFly": false,
+    "water": false,
+    "beetle": false
+   }
+  },
+  {
+   "id": "dung-beetle",
+   "name": "Dung beetle",
+   "aliases": [
+    "dung beetles"
+   ],
+   "pop": 50,
+   "tags": {
+    "legs": 6,
+    "flies": true,
+    "stings": false,
+    "blood": false,
+    "colony": false,
+    "jumps": false,
+    "sings": false,
+    "colours": [
+     "black",
+     "brown"
+    ],
+    "pest": false,
+    "silk": false,
+    "endsFly": false,
+    "water": false,
+    "beetle": true
+   }
+  },
+  {
+   "id": "fruit-fly",
+   "name": "Fruit fly",
+   "aliases": [
+    "fruit flies",
+    "vinegar fly"
+   ],
+   "pop": 50,
+   "tags": {
+    "legs": 6,
+    "flies": true,
+    "stings": false,
+    "blood": false,
+    "colony": false,
+    "jumps": false,
+    "sings": false,
+    "colours": [
+     "brown",
+     "yellow"
+    ],
+    "pest": true,
+    "silk": false,
+    "endsFly": true,
+    "water": false,
+    "beetle": false
+   }
+  },
+  {
+   "id": "gnat",
+   "name": "Gnat",
+   "aliases": [
+    "gnats"
+   ],
+   "pop": 50,
+   "tags": {
+    "legs": 6,
+    "flies": true,
+    "stings": false,
+    "blood": false,
+    "colony": false,
+    "jumps": false,
+    "sings": false,
+    "colours": [
+     "black"
+    ],
+    "pest": true,
+    "silk": false,
+    "endsFly": false,
+    "water": false,
+    "beetle": false
+   }
+  },
+  {
+   "id": "stag-beetle",
+   "name": "Stag beetle",
+   "aliases": [
+    "stag beetles"
+   ],
+   "pop": 45,
+   "tags": {
+    "legs": 6,
+    "flies": true,
+    "stings": false,
+    "blood": false,
+    "colony": false,
+    "jumps": false,
+    "sings": false,
+    "colours": [
+     "brown",
+     "black"
+    ],
+    "pest": false,
+    "silk": false,
+    "endsFly": false,
+    "water": false,
+    "beetle": true
+   }
+  },
+  {
+   "id": "aphid",
+   "name": "Aphid",
+   "aliases": [
+    "aphids",
+    "greenfly",
+    "blackfly",
+    "plant lice"
+   ],
+   "pop": 45,
+   "tags": {
+    "legs": 6,
+    "flies": false,
+    "stings": false,
+    "blood": false,
+    "colony": false,
+    "jumps": false,
+    "sings": false,
+    "colours": [
+     "green",
+     "black"
+    ],
+    "pest": true,
+    "silk": false,
+    "endsFly": false,
+    "water": false,
+    "beetle": false
+   }
+  },
+  {
+   "id": "silverfish",
+   "name": "Silverfish",
+   "pop": 45,
+   "tags": {
+    "legs": 6,
+    "flies": false,
+    "stings": false,
+    "blood": false,
+    "colony": false,
+    "jumps": false,
+    "sings": false,
+    "colours": [
+     "grey",
+     "white"
+    ],
+    "pest": true,
+    "silk": false,
+    "endsFly": false,
+    "water": false,
+    "beetle": false
+   }
+  },
+  {
+   "id": "fire-ant",
+   "name": "Fire ant",
+   "aliases": [
+    "fire ants"
+   ],
+   "pop": 45,
+   "tags": {
+    "legs": 6,
+    "flies": false,
+    "stings": true,
+    "blood": false,
+    "colony": true,
+    "jumps": false,
+    "sings": false,
+    "colours": [
+     "red",
+     "brown"
+    ],
+    "pest": true,
+    "silk": false,
+    "endsFly": false,
+    "water": false,
+    "beetle": false
+   }
+  },
+  {
+   "id": "woodlouse",
+   "name": "Woodlouse",
+   "aliases": [
+    "woodlice",
+    "pill bug",
+    "pillbug",
+    "roly-poly",
+    "roly poly",
+    "slater",
+    "sowbug"
+   ],
+   "pop": 45,
+   "tags": {
+    "legs": 14,
+    "flies": false,
+    "stings": false,
+    "blood": false,
+    "colony": false,
+    "jumps": false,
+    "sings": false,
+    "colours": [
+     "grey"
+    ],
+    "pest": false,
+    "silk": false,
+    "endsFly": false,
+    "water": false,
+    "beetle": false
+   }
+  },
+  {
+   "id": "monarch-butterfly",
+   "name": "Monarch butterfly",
+   "aliases": [
+    "monarch"
+   ],
+   "pop": 40,
+   "tags": {
+    "legs": 6,
+    "flies": true,
+    "stings": false,
+    "blood": false,
+    "colony": false,
+    "jumps": false,
+    "sings": false,
+    "colours": [
+     "orange",
+     "black"
+    ],
+    "pest": false,
+    "silk": false,
+    "endsFly": true,
+    "water": false,
+    "beetle": false
+   }
+  },
+  {
+   "id": "silkworm",
+   "name": "Silkworm",
+   "aliases": [
+    "silk worm",
+    "silkworms"
+   ],
+   "pop": 40,
+   "tags": {
+    "legs": 16,
+    "flies": false,
+    "stings": false,
+    "blood": false,
+    "colony": false,
+    "jumps": false,
+    "sings": false,
+    "colours": [
+     "white"
+    ],
+    "pest": false,
+    "silk": true,
+    "endsFly": false,
+    "water": false,
+    "beetle": false
+   }
+  },
+  {
+   "id": "horsefly",
+   "name": "Horsefly",
+   "aliases": [
+    "horse fly",
+    "cleg"
+   ],
+   "pop": 40,
+   "tags": {
+    "legs": 6,
+    "flies": true,
+    "stings": false,
+    "blood": true,
+    "colony": false,
+    "jumps": false,
+    "sings": false,
+    "colours": [
+     "black",
+     "brown",
+     "grey"
+    ],
+    "pest": false,
+    "silk": false,
+    "endsFly": true,
+    "water": false,
+    "beetle": false
+   }
+  },
+  {
+   "id": "midge",
+   "name": "Midge",
+   "aliases": [
+    "midges",
+    "no-see-um",
+    "biting midge"
+   ],
+   "pop": 40,
+   "tags": {
+    "legs": 6,
+    "flies": true,
+    "stings": false,
+    "blood": true,
+    "colony": false,
+    "jumps": false,
+    "sings": false,
+    "colours": [
+     "black",
+     "grey"
+    ],
+    "pest": false,
+    "silk": false,
+    "endsFly": false,
+    "water": false,
+    "beetle": false
+   }
+  },
+  {
+   "id": "stink-bug",
+   "name": "Stink bug",
+   "aliases": [
+    "shield bug",
+    "stinkbug"
+   ],
+   "pop": 40,
+   "tags": {
+    "legs": 6,
+    "flies": true,
+    "stings": false,
+    "blood": false,
+    "colony": false,
+    "jumps": false,
+    "sings": false,
+    "colours": [
+     "green",
+     "brown"
+    ],
+    "pest": true,
+    "silk": false,
+    "endsFly": false,
+    "water": false,
+    "beetle": false
+   }
+  },
+  {
+   "id": "damselfly",
+   "name": "Damselfly",
+   "aliases": [
+    "damsel fly"
+   ],
+   "pop": 35,
+   "tags": {
+    "legs": 6,
+    "flies": true,
+    "stings": false,
+    "blood": false,
+    "colony": false,
+    "jumps": false,
+    "sings": false,
+    "colours": [
+     "blue",
+     "green"
+    ],
+    "pest": false,
+    "silk": false,
+    "endsFly": true,
+    "water": false,
+    "beetle": false
+   }
+  },
+  {
+   "id": "weevil",
+   "name": "Weevil",
+   "aliases": [
+    "weevils"
+   ],
+   "pop": 35,
+   "tags": {
+    "legs": 6,
+    "flies": true,
+    "stings": false,
+    "blood": false,
+    "colony": false,
+    "jumps": false,
+    "sings": false,
+    "colours": [
+     "brown",
+     "black"
+    ],
+    "pest": true,
+    "silk": false,
+    "endsFly": false,
+    "water": false,
+    "beetle": true
+   }
+  },
+  {
+   "id": "blowfly",
+   "name": "Blowfly",
+   "aliases": [
+    "blow fly",
+    "bluebottle",
+    "greenbottle"
+   ],
+   "pop": 35,
+   "tags": {
+    "legs": 6,
+    "flies": true,
+    "stings": false,
+    "blood": false,
+    "colony": false,
+    "jumps": false,
+    "sings": false,
+    "colours": [
+     "blue",
+     "green"
+    ],
+    "pest": true,
+    "silk": false,
+    "endsFly": true,
+    "water": false,
+    "beetle": false
+   }
+  },
+  {
+   "id": "pond-skater",
+   "name": "Pond skater",
+   "aliases": [
+    "water strider",
+    "pond skimmer",
+    "water skater"
+   ],
+   "pop": 35,
+   "tags": {
+    "legs": 6,
+    "flies": true,
+    "stings": false,
+    "blood": false,
+    "colony": false,
+    "jumps": false,
+    "sings": false,
+    "colours": [
+     "brown",
+     "black"
+    ],
+    "pest": false,
+    "silk": false,
+    "endsFly": false,
+    "water": true,
+    "beetle": false
+   }
+  },
+  {
+   "id": "jumping-spider",
+   "name": "Jumping spider",
+   "pop": 35,
+   "tags": {
+    "legs": 8,
+    "flies": false,
+    "stings": false,
+    "blood": false,
+    "colony": false,
+    "jumps": true,
+    "sings": false,
+    "colours": [
+     "black",
+     "brown"
+    ],
+    "pest": false,
+    "silk": true,
+    "endsFly": false,
+    "water": false,
+    "beetle": false
+   }
+  },
+  {
+   "id": "mite",
+   "name": "Mite",
+   "aliases": [
+    "mites",
+    "dust mite",
+    "dust mites"
+   ],
+   "pop": 35,
+   "tags": {
+    "legs": 8,
+    "flies": false,
+    "stings": false,
+    "blood": false,
+    "colony": false,
+    "jumps": false,
+    "sings": false,
+    "colours": [
+     "white",
+     "red"
+    ],
+    "pest": true,
+    "silk": false,
+    "endsFly": false,
+    "water": false,
+    "beetle": false
+   }
+  },
+  {
+   "id": "scarab",
+   "name": "Scarab",
+   "aliases": [
+    "scarab beetle"
+   ],
+   "pop": 30,
+   "tags": {
+    "legs": 6,
+    "flies": true,
+    "stings": false,
+    "blood": false,
+    "colony": false,
+    "jumps": false,
+    "sings": false,
+    "colours": [
+     "black",
+     "green"
+    ],
+    "pest": false,
+    "silk": false,
+    "endsFly": false,
+    "water": false,
+    "beetle": true
+   }
+  },
+  {
+   "id": "rhinoceros-beetle",
+   "name": "Rhinoceros beetle",
+   "aliases": [
+    "rhino beetle",
+    "hercules beetle"
+   ],
+   "pop": 30,
+   "tags": {
+    "legs": 6,
+    "flies": true,
+    "stings": false,
+    "blood": false,
+    "colony": false,
+    "jumps": false,
+    "sings": false,
+    "colours": [
+     "brown",
+     "black"
+    ],
+    "pest": false,
+    "silk": false,
+    "endsFly": false,
+    "water": false,
+    "beetle": true
+   }
+  },
+  {
+   "id": "glow-worm",
+   "name": "Glow-worm",
+   "aliases": [
+    "glowworm",
+    "glow worm"
+   ],
+   "pop": 30,
+   "tags": {
+    "legs": 6,
+    "flies": false,
+    "stings": false,
+    "blood": false,
+    "colony": false,
+    "jumps": false,
+    "sings": false,
+    "colours": [
+     "brown",
+     "black"
+    ],
+    "pest": false,
+    "silk": false,
+    "endsFly": false,
+    "water": false,
+    "beetle": true
+   }
+  },
+  {
+   "id": "hoverfly",
+   "name": "Hoverfly",
+   "aliases": [
+    "hover fly",
+    "flower fly"
+   ],
+   "pop": 30,
+   "tags": {
+    "legs": 6,
+    "flies": true,
+    "stings": false,
+    "blood": false,
+    "colony": false,
+    "jumps": false,
+    "sings": false,
+    "colours": [
+     "yellow",
+     "black"
+    ],
+    "pest": false,
+    "silk": false,
+    "endsFly": true,
+    "water": false,
+    "beetle": false
+   }
+  },
+  {
+   "id": "mayfly",
+   "name": "Mayfly",
+   "aliases": [
+    "mayflies"
+   ],
+   "pop": 30,
+   "tags": {
+    "legs": 6,
+    "flies": true,
+    "stings": false,
+    "blood": false,
+    "colony": false,
+    "jumps": false,
+    "sings": false,
+    "colours": [
+     "brown",
+     "yellow"
+    ],
+    "pest": false,
+    "silk": false,
+    "endsFly": true,
+    "water": false,
+    "beetle": false
+   }
+  },
+  {
+   "id": "wolf-spider",
+   "name": "Wolf spider",
+   "pop": 30,
+   "tags": {
+    "legs": 8,
+    "flies": false,
+    "stings": false,
+    "blood": false,
+    "colony": false,
+    "jumps": false,
+    "sings": false,
+    "colours": [
+     "brown",
+     "grey"
+    ],
+    "pest": false,
+    "silk": true,
+    "endsFly": false,
+    "water": false,
+    "beetle": false
+   }
+  },
+  {
+   "id": "crane-fly",
+   "name": "Crane fly",
+   "aliases": [
+    "cranefly",
+    "crane flies",
+    "leatherjacket"
+   ],
+   "pop": 30,
+   "tags": {
+    "legs": 6,
+    "flies": true,
+    "stings": false,
+    "blood": false,
+    "colony": false,
+    "jumps": false,
+    "sings": false,
+    "colours": [
+     "brown",
+     "grey"
+    ],
+    "pest": true,
+    "silk": false,
+    "endsFly": true,
+    "water": false,
+    "beetle": false
+   }
+  },
+  {
+   "id": "katydid",
+   "name": "Katydid",
+   "aliases": [
+    "bush cricket"
+   ],
+   "pop": 25,
+   "tags": {
+    "legs": 6,
+    "flies": true,
+    "stings": false,
+    "blood": false,
+    "colony": false,
+    "jumps": true,
+    "sings": true,
+    "colours": [
+     "green"
+    ],
+    "pest": false,
+    "silk": false,
+    "endsFly": false,
+    "water": false,
+    "beetle": false
+   }
+  },
+  {
+   "id": "tsetse-fly",
+   "name": "Tsetse fly",
+   "aliases": [
+    "tsetse"
+   ],
+   "pop": 25,
+   "tags": {
+    "legs": 6,
+    "flies": true,
+    "stings": false,
+    "blood": true,
+    "colony": false,
+    "jumps": false,
+    "sings": false,
+    "colours": [
+     "brown"
+    ],
+    "pest": false,
+    "silk": false,
+    "endsFly": true,
+    "water": false,
+    "beetle": false
+   }
+  },
+  {
+   "id": "water-boatman",
+   "name": "Water boatman",
+   "aliases": [
+    "backswimmer"
+   ],
+   "pop": 25,
+   "tags": {
+    "legs": 6,
+    "flies": true,
+    "stings": false,
+    "blood": false,
+    "colony": false,
+    "jumps": false,
+    "sings": false,
+    "colours": [
+     "brown",
+     "green"
+    ],
+    "pest": false,
+    "silk": false,
+    "endsFly": false,
+    "water": true,
+    "beetle": false
+   }
+  },
+  {
+   "id": "leafcutter-ant",
+   "name": "Leafcutter ant",
+   "aliases": [
+    "leaf-cutter ant",
+    "leafcutter ants"
+   ],
+   "pop": 25,
+   "tags": {
+    "legs": 6,
+    "flies": false,
+    "stings": false,
+    "blood": false,
+    "colony": true,
+    "jumps": false,
+    "sings": false,
+    "colours": [
+     "red",
+     "brown"
+    ],
+    "pest": false,
+    "silk": false,
+    "endsFly": false,
+    "water": false,
+    "beetle": false
+   }
+  },
+  {
+   "id": "mealworm",
+   "name": "Mealworm",
+   "aliases": [
+    "mealworms"
+   ],
+   "pop": 25,
+   "tags": {
+    "legs": 6,
+    "flies": false,
+    "stings": false,
+    "blood": false,
+    "colony": false,
+    "jumps": false,
+    "sings": false,
+    "colours": [
+     "brown",
+     "yellow"
+    ],
+    "pest": true,
+    "silk": false,
+    "endsFly": false,
+    "water": false,
+    "beetle": true
+   }
+  },
+  {
+   "id": "huntsman-spider",
+   "name": "Huntsman spider",
+   "aliases": [
+    "huntsman"
+   ],
+   "pop": 25,
+   "tags": {
+    "legs": 8,
+    "flies": false,
+    "stings": false,
+    "blood": false,
+    "colony": false,
+    "jumps": false,
+    "sings": false,
+    "colours": [
+     "brown",
+     "grey"
+    ],
+    "pest": false,
+    "silk": true,
+    "endsFly": false,
+    "water": false,
+    "beetle": false
+   }
+  },
+  {
+   "id": "brown-recluse",
+   "name": "Brown recluse",
+   "aliases": [
+    "recluse spider"
+   ],
+   "pop": 25,
+   "tags": {
+    "legs": 8,
+    "flies": false,
+    "stings": false,
+    "blood": false,
+    "colony": false,
+    "jumps": false,
+    "sings": false,
+    "colours": [
+     "brown"
+    ],
+    "pest": false,
+    "silk": true,
+    "endsFly": false,
+    "water": false,
+    "beetle": false
+   }
+  },
+  {
+   "id": "diving-beetle",
+   "name": "Diving beetle",
+   "aliases": [
+    "great diving beetle",
+    "water beetle"
+   ],
+   "pop": 20,
+   "tags": {
+    "legs": 6,
+    "flies": true,
+    "stings": false,
+    "blood": false,
+    "colony": false,
+    "jumps": false,
+    "sings": false,
+    "colours": [
+     "black",
+     "brown"
+    ],
+    "pest": false,
+    "silk": false,
+    "endsFly": false,
+    "water": true,
+    "beetle": true
+   }
+  },
+  {
+   "id": "lacewing",
+   "name": "Lacewing",
+   "aliases": [
+    "lacewings"
+   ],
+   "pop": 20,
+   "tags": {
+    "legs": 6,
+    "flies": true,
+    "stings": false,
+    "blood": false,
+    "colony": false,
+    "jumps": false,
+    "sings": false,
+    "colours": [
+     "green"
+    ],
+    "pest": false,
+    "silk": false,
+    "endsFly": false,
+    "water": false,
+    "beetle": false
+   }
+  },
+  {
+   "id": "cabbage-white",
+   "name": "Cabbage white",
+   "aliases": [
+    "cabbage butterfly",
+    "small white",
+    "large white"
+   ],
+   "pop": 20,
+   "tags": {
+    "legs": 6,
+    "flies": true,
+    "stings": false,
+    "blood": false,
+    "colony": false,
+    "jumps": false,
+    "sings": false,
+    "colours": [
+     "white"
+    ],
+    "pest": true,
+    "silk": false,
+    "endsFly": false,
+    "water": false,
+    "beetle": false
+   }
+  },
+  {
+   "id": "atlas-moth",
+   "name": "Atlas moth",
+   "pop": 20,
+   "tags": {
+    "legs": 6,
+    "flies": true,
+    "stings": false,
+    "blood": false,
+    "colony": false,
+    "jumps": false,
+    "sings": false,
+    "colours": [
+     "brown",
+     "red",
+     "orange"
+    ],
+    "pest": false,
+    "silk": false,
+    "endsFly": false,
+    "water": false,
+    "beetle": false
+   }
+  },
+  {
+   "id": "army-ant",
+   "name": "Army ant",
+   "aliases": [
+    "army ants"
+   ],
+   "pop": 20,
+   "tags": {
+    "legs": 6,
+    "flies": false,
+    "stings": false,
+    "blood": false,
+    "colony": true,
+    "jumps": false,
+    "sings": false,
+    "colours": [
+     "black",
+     "brown"
+    ],
+    "pest": false,
+    "silk": false,
+    "endsFly": false,
+    "water": false,
+    "beetle": false
+   }
+  },
+  {
+   "id": "leaf-insect",
+   "name": "Leaf insect",
+   "aliases": [
+    "leaf bug"
+   ],
+   "pop": 20,
+   "tags": {
+    "legs": 6,
+    "flies": false,
+    "stings": false,
+    "blood": false,
+    "colony": false,
+    "jumps": false,
+    "sings": false,
+    "colours": [
+     "green"
+    ],
+    "pest": false,
+    "silk": false,
+    "endsFly": false,
+    "water": false,
+    "beetle": false
+   }
+  },
+  {
+   "id": "funnel-web-spider",
+   "name": "Funnel-web spider",
+   "aliases": [
+    "funnel web",
+    "funnelweb",
+    "funnel-web"
+   ],
+   "pop": 20,
+   "tags": {
+    "legs": 8,
+    "flies": false,
+    "stings": false,
+    "blood": false,
+    "colony": false,
+    "jumps": false,
+    "sings": false,
+    "colours": [
+     "black"
+    ],
+    "pest": false,
+    "silk": true,
+    "endsFly": false,
+    "water": false,
+    "beetle": false
+   }
+  },
+  {
+   "id": "redback",
+   "name": "Redback",
+   "aliases": [
+    "redback spider"
+   ],
+   "pop": 20,
+   "tags": {
+    "legs": 8,
+    "flies": false,
+    "stings": false,
+    "blood": false,
+    "colony": false,
+    "jumps": false,
+    "sings": false,
+    "colours": [
+     "black",
+     "red"
+    ],
+    "pest": false,
+    "silk": true,
+    "endsFly": false,
+    "water": false,
+    "beetle": false
+   }
+  },
+  {
+   "id": "cockchafer",
+   "name": "Cockchafer",
+   "aliases": [
+    "maybug",
+    "may bug",
+    "june bug",
+    "june beetle"
+   ],
+   "pop": 15,
+   "tags": {
+    "legs": 6,
+    "flies": true,
+    "stings": false,
+    "blood": false,
+    "colony": false,
+    "jumps": false,
+    "sings": false,
+    "colours": [
+     "brown"
+    ],
+    "pest": true,
+    "silk": false,
+    "endsFly": false,
+    "water": false,
+    "beetle": true
+   }
+  },
+  {
+   "id": "water-spider",
+   "name": "Water spider",
+   "aliases": [
+    "diving bell spider"
+   ],
+   "pop": 15,
+   "tags": {
+    "legs": 8,
+    "flies": false,
+    "stings": false,
+    "blood": false,
+    "colony": false,
+    "jumps": false,
+    "sings": false,
+    "colours": [
+     "brown",
+     "grey"
+    ],
+    "pest": false,
+    "silk": true,
+    "endsFly": false,
+    "water": true,
+    "beetle": false
+   }
+  },
+  {
+   "id": "luna-moth",
+   "name": "Luna moth",
+   "pop": 15,
+   "tags": {
+    "legs": 6,
+    "flies": true,
+    "stings": false,
+    "blood": false,
+    "colony": false,
+    "jumps": false,
+    "sings": false,
+    "colours": [
+     "green"
+    ],
+    "pest": false,
+    "silk": false,
+    "endsFly": false,
+    "water": false,
+    "beetle": false
+   }
+  },
+  {
+   "id": "whitefly",
+   "name": "Whitefly",
+   "aliases": [
+    "whiteflies"
+   ],
+   "pop": 15,
+   "tags": {
+    "legs": 6,
+    "flies": true,
+    "stings": false,
+    "blood": false,
+    "colony": false,
+    "jumps": false,
+    "sings": false,
+    "colours": [
+     "white"
+    ],
+    "pest": true,
+    "silk": false,
+    "endsFly": true,
+    "water": false,
+    "beetle": false
+   }
+  },
+  {
+   "id": "goliath-beetle",
+   "name": "Goliath beetle",
+   "pop": 15,
+   "tags": {
+    "legs": 6,
+    "flies": true,
+    "stings": false,
+    "blood": false,
+    "colony": false,
+    "jumps": false,
+    "sings": false,
+    "colours": [
+     "black",
+     "white",
+     "brown"
+    ],
+    "pest": false,
+    "silk": false,
+    "endsFly": false,
+    "water": false,
+    "beetle": true
+   }
+  },
+  {
+   "id": "carpenter-bee",
+   "name": "Carpenter bee",
+   "aliases": [
+    "carpenter bees"
+   ],
+   "pop": 15,
+   "tags": {
+    "legs": 6,
+    "flies": true,
+    "stings": true,
+    "blood": false,
+    "colony": false,
+    "jumps": false,
+    "sings": false,
+    "colours": [
+     "black",
+     "yellow"
+    ],
+    "pest": true,
+    "silk": false,
+    "endsFly": false,
+    "water": false,
+    "beetle": false
+   }
+  },
+  {
+   "id": "orb-weaver",
+   "name": "Orb weaver",
+   "aliases": [
+    "garden spider",
+    "orb-weaver"
+   ],
+   "pop": 15,
+   "tags": {
+    "legs": 8,
+    "flies": false,
+    "stings": false,
+    "blood": false,
+    "colony": false,
+    "jumps": false,
+    "sings": false,
+    "colours": [
+     "yellow",
+     "brown",
+     "black"
+    ],
+    "pest": false,
+    "silk": true,
+    "endsFly": false,
+    "water": false,
+    "beetle": false
+   }
+  }
+ ]
+}

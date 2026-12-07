@@ -1,0 +1,50 @@
+{
+  "id": "bird-farm-flightless",
+  "area": "nature",
+  "prompt": "Name a bird",
+  "poolId": "bird",
+  "difficulty": "easy",
+  "vein": "Farm birds that can't fly",
+  "filters": [
+    {
+      "rule": "Too big to fit in your hand",
+      "test": {
+        "tag": "size",
+        "op": "!=",
+        "value": "small"
+      }
+    },
+    {
+      "rule": "Not a bird of prey",
+      "test": {
+        "tag": "prey",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Doesn't swim or dive",
+      "test": {
+        "tag": "swims",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Kept as a pet or on farms",
+      "test": {
+        "tag": "kept",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "Can't fly",
+      "test": {
+        "tag": "flies",
+        "op": "==",
+        "value": false
+      }
+    }
+  ]
+}

@@ -1,0 +1,1915 @@
+{
+ "id": "appliance",
+ "title": "Household appliances",
+ "rules": "A machine used around the home that plugs in or runs on batteries, by its everyday name. Furniture, phones and hand tools don't count. room = where it usually lives: kitchen, bathroom, laundry, living (living room or bedroom), outdoor (garden or garage), anywhere. heats = its job is to heat something. cools = its job is to cool something. water = filled with or connected to water to work. screen = has a screen that shows pictures. handheld = you hold it in your hand while it works. size = small (lifts easily with one hand), medium, large (stands on the floor, too heavy to lift alone). cooks = cooks food. drinks = makes drinks. cleans = its job is cleaning. cordless = usually runs on batteries, without a cord. door = has a door you open. blades = has blades that spin or cut.",
+ "source": "Hand-made list: scripts/pools/lists/appliance.txt (npm run pool:list appliance)",
+ "built": "2026-12-07",
+ "answers": [
+  {
+   "id": "fridge",
+   "name": "Fridge",
+   "aliases": [
+    "refrigerator",
+    "icebox",
+    "fridges"
+   ],
+   "pop": 95,
+   "tags": {
+    "room": "kitchen",
+    "heats": false,
+    "cools": true,
+    "water": false,
+    "screen": false,
+    "handheld": false,
+    "size": "large",
+    "cooks": false,
+    "drinks": false,
+    "cleans": false,
+    "cordless": false,
+    "door": true,
+    "blades": false
+   }
+  },
+  {
+   "id": "microwave",
+   "name": "Microwave",
+   "aliases": [
+    "microwave oven"
+   ],
+   "pop": 95,
+   "tags": {
+    "room": "kitchen",
+    "heats": true,
+    "cools": false,
+    "water": false,
+    "screen": false,
+    "handheld": false,
+    "size": "medium",
+    "cooks": true,
+    "drinks": false,
+    "cleans": false,
+    "cordless": false,
+    "door": true,
+    "blades": false
+   }
+  },
+  {
+   "id": "tv",
+   "name": "TV",
+   "aliases": [
+    "television",
+    "telly",
+    "tv set",
+    "smart tv"
+   ],
+   "pop": 95,
+   "tags": {
+    "room": "living",
+    "heats": false,
+    "cools": false,
+    "water": false,
+    "screen": true,
+    "handheld": false,
+    "size": "large",
+    "cooks": false,
+    "drinks": false,
+    "cleans": false,
+    "cordless": false,
+    "door": false,
+    "blades": false
+   }
+  },
+  {
+   "id": "vacuum-cleaner",
+   "name": "Vacuum cleaner",
+   "aliases": [
+    "vacuum",
+    "hoover",
+    "dyson"
+   ],
+   "pop": 92,
+   "tags": {
+    "room": "anywhere",
+    "heats": false,
+    "cools": false,
+    "water": false,
+    "screen": false,
+    "handheld": true,
+    "size": "medium",
+    "cooks": false,
+    "drinks": false,
+    "cleans": true,
+    "cordless": false,
+    "door": false,
+    "blades": false
+   }
+  },
+  {
+   "id": "toaster",
+   "name": "Toaster",
+   "pop": 90,
+   "tags": {
+    "room": "kitchen",
+    "heats": true,
+    "cools": false,
+    "water": false,
+    "screen": false,
+    "handheld": false,
+    "size": "small",
+    "cooks": true,
+    "drinks": false,
+    "cleans": false,
+    "cordless": false,
+    "door": false,
+    "blades": false
+   }
+  },
+  {
+   "id": "kettle",
+   "name": "Kettle",
+   "aliases": [
+    "electric kettle"
+   ],
+   "pop": 88,
+   "tags": {
+    "room": "kitchen",
+    "heats": true,
+    "cools": false,
+    "water": true,
+    "screen": false,
+    "handheld": false,
+    "size": "small",
+    "cooks": false,
+    "drinks": true,
+    "cleans": false,
+    "cordless": false,
+    "door": false,
+    "blades": false
+   }
+  },
+  {
+   "id": "washing-machine",
+   "name": "Washing machine",
+   "aliases": [
+    "washer",
+    "washing-machine"
+   ],
+   "pop": 88,
+   "tags": {
+    "room": "laundry",
+    "heats": false,
+    "cools": false,
+    "water": true,
+    "screen": false,
+    "handheld": false,
+    "size": "large",
+    "cooks": false,
+    "drinks": false,
+    "cleans": true,
+    "cordless": false,
+    "door": true,
+    "blades": false
+   }
+  },
+  {
+   "id": "oven",
+   "name": "Oven",
+   "aliases": [
+    "cooker",
+    "range cooker"
+   ],
+   "pop": 85,
+   "tags": {
+    "room": "kitchen",
+    "heats": true,
+    "cools": false,
+    "water": false,
+    "screen": false,
+    "handheld": false,
+    "size": "large",
+    "cooks": true,
+    "drinks": false,
+    "cleans": false,
+    "cordless": false,
+    "door": true,
+    "blades": false
+   }
+  },
+  {
+   "id": "dishwasher",
+   "name": "Dishwasher",
+   "aliases": [
+    "dish washer"
+   ],
+   "pop": 85,
+   "tags": {
+    "room": "kitchen",
+    "heats": false,
+    "cools": false,
+    "water": true,
+    "screen": false,
+    "handheld": false,
+    "size": "large",
+    "cooks": false,
+    "drinks": false,
+    "cleans": true,
+    "cordless": false,
+    "door": true,
+    "blades": false
+   }
+  },
+  {
+   "id": "hair-dryer",
+   "name": "Hair dryer",
+   "aliases": [
+    "hairdryer",
+    "blow dryer",
+    "blow-dryer",
+    "hair drier"
+   ],
+   "pop": 85,
+   "tags": {
+    "room": "bathroom",
+    "heats": true,
+    "cools": false,
+    "water": false,
+    "screen": false,
+    "handheld": true,
+    "size": "small",
+    "cooks": false,
+    "drinks": false,
+    "cleans": false,
+    "cordless": false,
+    "door": false,
+    "blades": false
+   }
+  },
+  {
+   "id": "blender",
+   "name": "Blender",
+   "aliases": [
+    "liquidiser",
+    "liquidizer",
+    "smoothie maker"
+   ],
+   "pop": 82,
+   "tags": {
+    "room": "kitchen",
+    "heats": false,
+    "cools": false,
+    "water": false,
+    "screen": false,
+    "handheld": false,
+    "size": "small",
+    "cooks": false,
+    "drinks": true,
+    "cleans": false,
+    "cordless": false,
+    "door": false,
+    "blades": true
+   }
+  },
+  {
+   "id": "coffee-machine",
+   "name": "Coffee machine",
+   "aliases": [
+    "coffee maker",
+    "coffeemaker",
+    "espresso machine",
+    "nespresso"
+   ],
+   "pop": 80,
+   "tags": {
+    "room": "kitchen",
+    "heats": true,
+    "cools": false,
+    "water": true,
+    "screen": false,
+    "handheld": false,
+    "size": "small",
+    "cooks": false,
+    "drinks": true,
+    "cleans": false,
+    "cordless": false,
+    "door": false,
+    "blades": false
+   }
+  },
+  {
+   "id": "fan",
+   "name": "Fan",
+   "aliases": [
+    "electric fan",
+    "desk fan",
+    "ceiling fan",
+    "pedestal fan"
+   ],
+   "pop": 80,
+   "tags": {
+    "room": "anywhere",
+    "heats": false,
+    "cools": true,
+    "water": false,
+    "screen": false,
+    "handheld": false,
+    "size": "small",
+    "cooks": false,
+    "drinks": false,
+    "cleans": false,
+    "cordless": false,
+    "door": false,
+    "blades": true
+   }
+  },
+  {
+   "id": "iron",
+   "name": "Iron",
+   "aliases": [
+    "clothes iron",
+    "steam iron"
+   ],
+   "pop": 75,
+   "tags": {
+    "room": "laundry",
+    "heats": true,
+    "cools": false,
+    "water": true,
+    "screen": false,
+    "handheld": true,
+    "size": "small",
+    "cooks": false,
+    "drinks": false,
+    "cleans": false,
+    "cordless": false,
+    "door": false,
+    "blades": false
+   }
+  },
+  {
+   "id": "air-conditioner",
+   "name": "Air conditioner",
+   "aliases": [
+    "air con",
+    "aircon",
+    "ac",
+    "a/c",
+    "air conditioning"
+   ],
+   "pop": 75,
+   "tags": {
+    "room": "anywhere",
+    "heats": false,
+    "cools": true,
+    "water": false,
+    "screen": false,
+    "handheld": false,
+    "size": "medium",
+    "cooks": false,
+    "drinks": false,
+    "cleans": false,
+    "cordless": false,
+    "door": false,
+    "blades": false
+   }
+  },
+  {
+   "id": "computer",
+   "name": "Computer",
+   "aliases": [
+    "pc",
+    "desktop",
+    "desktop computer"
+   ],
+   "pop": 75,
+   "tags": {
+    "room": "anywhere",
+    "heats": false,
+    "cools": false,
+    "water": false,
+    "screen": true,
+    "handheld": false,
+    "size": "medium",
+    "cooks": false,
+    "drinks": false,
+    "cleans": false,
+    "cordless": false,
+    "door": false,
+    "blades": false
+   }
+  },
+  {
+   "id": "freezer",
+   "name": "Freezer",
+   "aliases": [
+    "deep freeze",
+    "deep freezer",
+    "chest freezer"
+   ],
+   "pop": 70,
+   "tags": {
+    "room": "kitchen",
+    "heats": false,
+    "cools": true,
+    "water": false,
+    "screen": false,
+    "handheld": false,
+    "size": "large",
+    "cooks": false,
+    "drinks": false,
+    "cleans": false,
+    "cordless": false,
+    "door": true,
+    "blades": false
+   }
+  },
+  {
+   "id": "stove",
+   "name": "Stove",
+   "aliases": [
+    "hob",
+    "cooktop",
+    "stovetop",
+    "range",
+    "induction hob"
+   ],
+   "pop": 70,
+   "tags": {
+    "room": "kitchen",
+    "heats": true,
+    "cools": false,
+    "water": false,
+    "screen": false,
+    "handheld": false,
+    "size": "large",
+    "cooks": true,
+    "drinks": false,
+    "cleans": false,
+    "cordless": false,
+    "door": false,
+    "blades": false
+   }
+  },
+  {
+   "id": "air-fryer",
+   "name": "Air fryer",
+   "aliases": [
+    "airfryer"
+   ],
+   "pop": 70,
+   "tags": {
+    "room": "kitchen",
+    "heats": true,
+    "cools": false,
+    "water": false,
+    "screen": false,
+    "handheld": false,
+    "size": "small",
+    "cooks": true,
+    "drinks": false,
+    "cleans": false,
+    "cordless": false,
+    "door": false,
+    "blades": false
+   }
+  },
+  {
+   "id": "tumble-dryer",
+   "name": "Tumble dryer",
+   "aliases": [
+    "dryer",
+    "clothes dryer",
+    "drier"
+   ],
+   "pop": 70,
+   "tags": {
+    "room": "laundry",
+    "heats": true,
+    "cools": false,
+    "water": false,
+    "screen": false,
+    "handheld": false,
+    "size": "large",
+    "cooks": false,
+    "drinks": false,
+    "cleans": false,
+    "cordless": false,
+    "door": true,
+    "blades": false
+   }
+  },
+  {
+   "id": "heater",
+   "name": "Heater",
+   "aliases": [
+    "space heater",
+    "electric heater",
+    "fan heater",
+    "radiator"
+   ],
+   "pop": 70,
+   "tags": {
+    "room": "anywhere",
+    "heats": true,
+    "cools": false,
+    "water": false,
+    "screen": false,
+    "handheld": false,
+    "size": "medium",
+    "cooks": false,
+    "drinks": false,
+    "cleans": false,
+    "cordless": false,
+    "door": false,
+    "blades": false
+   }
+  },
+  {
+   "id": "lamp",
+   "name": "Lamp",
+   "aliases": [
+    "table lamp",
+    "floor lamp",
+    "light"
+   ],
+   "pop": 70,
+   "tags": {
+    "room": "living",
+    "heats": false,
+    "cools": false,
+    "water": false,
+    "screen": false,
+    "handheld": false,
+    "size": "small",
+    "cooks": false,
+    "drinks": false,
+    "cleans": false,
+    "cordless": false,
+    "door": false,
+    "blades": false
+   }
+  },
+  {
+   "id": "laptop",
+   "name": "Laptop",
+   "aliases": [
+    "notebook",
+    "laptop computer"
+   ],
+   "pop": 60,
+   "tags": {
+    "room": "anywhere",
+    "heats": false,
+    "cools": false,
+    "water": false,
+    "screen": true,
+    "handheld": false,
+    "size": "small",
+    "cooks": false,
+    "drinks": false,
+    "cleans": false,
+    "cordless": true,
+    "door": false,
+    "blades": false
+   }
+  },
+  {
+   "id": "radio",
+   "name": "Radio",
+   "pop": 60,
+   "tags": {
+    "room": "living",
+    "heats": false,
+    "cools": false,
+    "water": false,
+    "screen": false,
+    "handheld": false,
+    "size": "small",
+    "cooks": false,
+    "drinks": false,
+    "cleans": false,
+    "cordless": false,
+    "door": false,
+    "blades": false
+   }
+  },
+  {
+   "id": "mixer",
+   "name": "Mixer",
+   "aliases": [
+    "stand mixer",
+    "electric mixer",
+    "hand mixer",
+    "kitchenaid"
+   ],
+   "pop": 55,
+   "tags": {
+    "room": "kitchen",
+    "heats": false,
+    "cools": false,
+    "water": false,
+    "screen": false,
+    "handheld": false,
+    "size": "small",
+    "cooks": false,
+    "drinks": false,
+    "cleans": false,
+    "cordless": false,
+    "door": false,
+    "blades": false
+   }
+  },
+  {
+   "id": "games-console",
+   "name": "Games console",
+   "aliases": [
+    "video game console",
+    "playstation",
+    "xbox",
+    "console"
+   ],
+   "pop": 55,
+   "tags": {
+    "room": "living",
+    "heats": false,
+    "cools": false,
+    "water": false,
+    "screen": false,
+    "handheld": false,
+    "size": "small",
+    "cooks": false,
+    "drinks": false,
+    "cleans": false,
+    "cordless": false,
+    "door": false,
+    "blades": false
+   }
+  },
+  {
+   "id": "electric-toothbrush",
+   "name": "Electric toothbrush",
+   "aliases": [
+    "sonicare",
+    "oral-b"
+   ],
+   "pop": 55,
+   "tags": {
+    "room": "bathroom",
+    "heats": false,
+    "cools": false,
+    "water": false,
+    "screen": false,
+    "handheld": true,
+    "size": "small",
+    "cooks": false,
+    "drinks": false,
+    "cleans": true,
+    "cordless": true,
+    "door": false,
+    "blades": false
+   }
+  },
+  {
+   "id": "slow-cooker",
+   "name": "Slow cooker",
+   "aliases": [
+    "crock pot",
+    "crockpot"
+   ],
+   "pop": 50,
+   "tags": {
+    "room": "kitchen",
+    "heats": true,
+    "cools": false,
+    "water": false,
+    "screen": false,
+    "handheld": false,
+    "size": "small",
+    "cooks": true,
+    "drinks": false,
+    "cleans": false,
+    "cordless": false,
+    "door": false,
+    "blades": false
+   }
+  },
+  {
+   "id": "rice-cooker",
+   "name": "Rice cooker",
+   "pop": 50,
+   "tags": {
+    "room": "kitchen",
+    "heats": true,
+    "cools": false,
+    "water": true,
+    "screen": false,
+    "handheld": false,
+    "size": "small",
+    "cooks": true,
+    "drinks": false,
+    "cleans": false,
+    "cordless": false,
+    "door": false,
+    "blades": false
+   }
+  },
+  {
+   "id": "food-processor",
+   "name": "Food processor",
+   "pop": 50,
+   "tags": {
+    "room": "kitchen",
+    "heats": false,
+    "cools": false,
+    "water": false,
+    "screen": false,
+    "handheld": false,
+    "size": "small",
+    "cooks": false,
+    "drinks": false,
+    "cleans": false,
+    "cordless": false,
+    "door": false,
+    "blades": true
+   }
+  },
+  {
+   "id": "hair-straightener",
+   "name": "Hair straightener",
+   "aliases": [
+    "straighteners",
+    "flat iron",
+    "hair iron"
+   ],
+   "pop": 50,
+   "tags": {
+    "room": "bathroom",
+    "heats": true,
+    "cools": false,
+    "water": false,
+    "screen": false,
+    "handheld": true,
+    "size": "small",
+    "cooks": false,
+    "drinks": false,
+    "cleans": false,
+    "cordless": false,
+    "door": false,
+    "blades": false
+   }
+  },
+  {
+   "id": "lawn-mower",
+   "name": "Lawn mower",
+   "aliases": [
+    "lawnmower",
+    "mower"
+   ],
+   "pop": 50,
+   "tags": {
+    "room": "outdoor",
+    "heats": false,
+    "cools": false,
+    "water": false,
+    "screen": false,
+    "handheld": false,
+    "size": "medium",
+    "cooks": false,
+    "drinks": false,
+    "cleans": false,
+    "cordless": false,
+    "door": false,
+    "blades": true
+   }
+  },
+  {
+   "id": "juicer",
+   "name": "Juicer",
+   "aliases": [
+    "juice extractor"
+   ],
+   "pop": 45,
+   "tags": {
+    "room": "kitchen",
+    "heats": false,
+    "cools": false,
+    "water": false,
+    "screen": false,
+    "handheld": false,
+    "size": "small",
+    "cooks": false,
+    "drinks": true,
+    "cleans": false,
+    "cordless": false,
+    "door": false,
+    "blades": true
+   }
+  },
+  {
+   "id": "robot-vacuum",
+   "name": "Robot vacuum",
+   "aliases": [
+    "roomba",
+    "robot hoover"
+   ],
+   "pop": 45,
+   "tags": {
+    "room": "anywhere",
+    "heats": false,
+    "cools": false,
+    "water": false,
+    "screen": false,
+    "handheld": false,
+    "size": "small",
+    "cooks": false,
+    "drinks": false,
+    "cleans": true,
+    "cordless": true,
+    "door": false,
+    "blades": false
+   }
+  },
+  {
+   "id": "alarm-clock",
+   "name": "Alarm clock",
+   "aliases": [
+    "clock radio"
+   ],
+   "pop": 45,
+   "tags": {
+    "room": "living",
+    "heats": false,
+    "cools": false,
+    "water": false,
+    "screen": false,
+    "handheld": false,
+    "size": "small",
+    "cooks": false,
+    "drinks": false,
+    "cleans": false,
+    "cordless": false,
+    "door": false,
+    "blades": false
+   }
+  },
+  {
+   "id": "electric-shaver",
+   "name": "Electric shaver",
+   "aliases": [
+    "electric razor",
+    "shaver",
+    "beard trimmer",
+    "trimmer"
+   ],
+   "pop": 45,
+   "tags": {
+    "room": "bathroom",
+    "heats": false,
+    "cools": false,
+    "water": false,
+    "screen": false,
+    "handheld": true,
+    "size": "small",
+    "cooks": false,
+    "drinks": false,
+    "cleans": false,
+    "cordless": true,
+    "door": false,
+    "blades": true
+   }
+  },
+  {
+   "id": "pressure-cooker",
+   "name": "Pressure cooker",
+   "aliases": [
+    "instant pot",
+    "instapot"
+   ],
+   "pop": 40,
+   "tags": {
+    "room": "kitchen",
+    "heats": true,
+    "cools": false,
+    "water": true,
+    "screen": false,
+    "handheld": false,
+    "size": "small",
+    "cooks": true,
+    "drinks": false,
+    "cleans": false,
+    "cordless": false,
+    "door": false,
+    "blades": false
+   }
+  },
+  {
+   "id": "printer",
+   "name": "Printer",
+   "pop": 40,
+   "tags": {
+    "room": "anywhere",
+    "heats": false,
+    "cools": false,
+    "water": false,
+    "screen": false,
+    "handheld": false,
+    "size": "small",
+    "cooks": false,
+    "drinks": false,
+    "cleans": false,
+    "cordless": false,
+    "door": false,
+    "blades": false
+   }
+  },
+  {
+   "id": "speaker",
+   "name": "Speaker",
+   "aliases": [
+    "smart speaker",
+    "bluetooth speaker",
+    "alexa"
+   ],
+   "pop": 40,
+   "tags": {
+    "room": "living",
+    "heats": false,
+    "cools": false,
+    "water": false,
+    "screen": false,
+    "handheld": false,
+    "size": "small",
+    "cooks": false,
+    "drinks": false,
+    "cleans": false,
+    "cordless": false,
+    "door": false,
+    "blades": false
+   }
+  },
+  {
+   "id": "sewing-machine",
+   "name": "Sewing machine",
+   "pop": 40,
+   "tags": {
+    "room": "anywhere",
+    "heats": false,
+    "cools": false,
+    "water": false,
+    "screen": false,
+    "handheld": false,
+    "size": "medium",
+    "cooks": false,
+    "drinks": false,
+    "cleans": false,
+    "cordless": false,
+    "door": false,
+    "blades": false
+   }
+  },
+  {
+   "id": "sandwich-maker",
+   "name": "Sandwich maker",
+   "aliases": [
+    "toastie maker",
+    "panini press",
+    "sandwich toaster"
+   ],
+   "pop": 35,
+   "tags": {
+    "room": "kitchen",
+    "heats": true,
+    "cools": false,
+    "water": false,
+    "screen": false,
+    "handheld": false,
+    "size": "small",
+    "cooks": true,
+    "drinks": false,
+    "cleans": false,
+    "cordless": false,
+    "door": false,
+    "blades": false
+   }
+  },
+  {
+   "id": "waffle-maker",
+   "name": "Waffle maker",
+   "aliases": [
+    "waffle iron"
+   ],
+   "pop": 35,
+   "tags": {
+    "room": "kitchen",
+    "heats": true,
+    "cools": false,
+    "water": false,
+    "screen": false,
+    "handheld": false,
+    "size": "small",
+    "cooks": true,
+    "drinks": false,
+    "cleans": false,
+    "cordless": false,
+    "door": false,
+    "blades": false
+   }
+  },
+  {
+   "id": "deep-fryer",
+   "name": "Deep fryer",
+   "aliases": [
+    "deep fat fryer",
+    "chip fryer"
+   ],
+   "pop": 35,
+   "tags": {
+    "room": "kitchen",
+    "heats": true,
+    "cools": false,
+    "water": false,
+    "screen": false,
+    "handheld": false,
+    "size": "small",
+    "cooks": true,
+    "drinks": false,
+    "cleans": false,
+    "cordless": false,
+    "door": false,
+    "blades": false
+   }
+  },
+  {
+   "id": "air-purifier",
+   "name": "Air purifier",
+   "aliases": [
+    "air filter",
+    "air cleaner"
+   ],
+   "pop": 35,
+   "tags": {
+    "room": "anywhere",
+    "heats": false,
+    "cools": false,
+    "water": false,
+    "screen": false,
+    "handheld": false,
+    "size": "medium",
+    "cooks": false,
+    "drinks": false,
+    "cleans": true,
+    "cordless": false,
+    "door": false,
+    "blades": false
+   }
+  },
+  {
+   "id": "humidifier",
+   "name": "Humidifier",
+   "pop": 35,
+   "tags": {
+    "room": "anywhere",
+    "heats": false,
+    "cools": false,
+    "water": true,
+    "screen": false,
+    "handheld": false,
+    "size": "small",
+    "cooks": false,
+    "drinks": false,
+    "cleans": false,
+    "cordless": false,
+    "door": false,
+    "blades": false
+   }
+  },
+  {
+   "id": "dehumidifier",
+   "name": "Dehumidifier",
+   "pop": 35,
+   "tags": {
+    "room": "anywhere",
+    "heats": false,
+    "cools": false,
+    "water": true,
+    "screen": false,
+    "handheld": false,
+    "size": "medium",
+    "cooks": false,
+    "drinks": false,
+    "cleans": false,
+    "cordless": false,
+    "door": false,
+    "blades": false
+   }
+  },
+  {
+   "id": "stereo",
+   "name": "Stereo",
+   "aliases": [
+    "hi-fi",
+    "hifi",
+    "sound system"
+   ],
+   "pop": 35,
+   "tags": {
+    "room": "living",
+    "heats": false,
+    "cools": false,
+    "water": false,
+    "screen": false,
+    "handheld": false,
+    "size": "medium",
+    "cooks": false,
+    "drinks": false,
+    "cleans": false,
+    "cordless": false,
+    "door": false,
+    "blades": false
+   }
+  },
+  {
+   "id": "dvd-player",
+   "name": "DVD player",
+   "aliases": [
+    "blu-ray player",
+    "dvd"
+   ],
+   "pop": 35,
+   "tags": {
+    "room": "living",
+    "heats": false,
+    "cools": false,
+    "water": false,
+    "screen": false,
+    "handheld": false,
+    "size": "small",
+    "cooks": false,
+    "drinks": false,
+    "cleans": false,
+    "cordless": false,
+    "door": false,
+    "blades": false
+   }
+  },
+  {
+   "id": "bread-maker",
+   "name": "Bread maker",
+   "aliases": [
+    "breadmaker",
+    "bread machine"
+   ],
+   "pop": 30,
+   "tags": {
+    "room": "kitchen",
+    "heats": true,
+    "cools": false,
+    "water": false,
+    "screen": false,
+    "handheld": false,
+    "size": "small",
+    "cooks": true,
+    "drinks": false,
+    "cleans": false,
+    "cordless": false,
+    "door": false,
+    "blades": false
+   }
+  },
+  {
+   "id": "water-cooler",
+   "name": "Water cooler",
+   "aliases": [
+    "water dispenser"
+   ],
+   "pop": 30,
+   "tags": {
+    "room": "anywhere",
+    "heats": false,
+    "cools": true,
+    "water": true,
+    "screen": false,
+    "handheld": false,
+    "size": "medium",
+    "cooks": false,
+    "drinks": true,
+    "cleans": false,
+    "cordless": false,
+    "door": false,
+    "blades": false
+   }
+  },
+  {
+   "id": "hand-blender",
+   "name": "Hand blender",
+   "aliases": [
+    "stick blender",
+    "immersion blender"
+   ],
+   "pop": 30,
+   "tags": {
+    "room": "kitchen",
+    "heats": false,
+    "cools": false,
+    "water": false,
+    "screen": false,
+    "handheld": true,
+    "size": "small",
+    "cooks": false,
+    "drinks": false,
+    "cleans": false,
+    "cordless": false,
+    "door": false,
+    "blades": true
+   }
+  },
+  {
+   "id": "garbage-disposal",
+   "name": "Garbage disposal",
+   "aliases": [
+    "waste disposal",
+    "disposal",
+    "garburator"
+   ],
+   "pop": 30,
+   "tags": {
+    "room": "kitchen",
+    "heats": false,
+    "cools": false,
+    "water": true,
+    "screen": false,
+    "handheld": false,
+    "size": "medium",
+    "cooks": false,
+    "drinks": false,
+    "cleans": false,
+    "cordless": false,
+    "door": false,
+    "blades": true
+   }
+  },
+  {
+   "id": "water-heater",
+   "name": "Water heater",
+   "aliases": [
+    "boiler",
+    "hot water heater",
+    "immersion heater"
+   ],
+   "pop": 30,
+   "tags": {
+    "room": "laundry",
+    "heats": true,
+    "cools": false,
+    "water": true,
+    "screen": false,
+    "handheld": false,
+    "size": "large",
+    "cooks": false,
+    "drinks": false,
+    "cleans": false,
+    "cordless": false,
+    "door": false,
+    "blades": false
+   }
+  },
+  {
+   "id": "electric-blanket",
+   "name": "Electric blanket",
+   "aliases": [
+    "heated blanket"
+   ],
+   "pop": 30,
+   "tags": {
+    "room": "living",
+    "heats": true,
+    "cools": false,
+    "water": false,
+    "screen": false,
+    "handheld": false,
+    "size": "medium",
+    "cooks": false,
+    "drinks": false,
+    "cleans": false,
+    "cordless": false,
+    "door": false,
+    "blades": false
+   }
+  },
+  {
+   "id": "treadmill",
+   "name": "Treadmill",
+   "aliases": [
+    "running machine"
+   ],
+   "pop": 30,
+   "tags": {
+    "room": "living",
+    "heats": false,
+    "cools": false,
+    "water": false,
+    "screen": true,
+    "handheld": false,
+    "size": "large",
+    "cooks": false,
+    "drinks": false,
+    "cleans": false,
+    "cordless": false,
+    "door": false,
+    "blades": false
+   }
+  },
+  {
+   "id": "smoke-alarm",
+   "name": "Smoke alarm",
+   "aliases": [
+    "smoke detector",
+    "fire alarm"
+   ],
+   "pop": 30,
+   "tags": {
+    "room": "anywhere",
+    "heats": false,
+    "cools": false,
+    "water": false,
+    "screen": false,
+    "handheld": false,
+    "size": "small",
+    "cooks": false,
+    "drinks": false,
+    "cleans": false,
+    "cordless": true,
+    "door": false,
+    "blades": false
+   }
+  },
+  {
+   "id": "curling-iron",
+   "name": "Curling iron",
+   "aliases": [
+    "curling tongs",
+    "hair curler",
+    "curling wand"
+   ],
+   "pop": 30,
+   "tags": {
+    "room": "bathroom",
+    "heats": true,
+    "cools": false,
+    "water": false,
+    "screen": false,
+    "handheld": true,
+    "size": "small",
+    "cooks": false,
+    "drinks": false,
+    "cleans": false,
+    "cordless": false,
+    "door": false,
+    "blades": false
+   }
+  },
+  {
+   "id": "electric-grill",
+   "name": "Electric grill",
+   "aliases": [
+    "george foreman grill",
+    "health grill"
+   ],
+   "pop": 25,
+   "tags": {
+    "room": "kitchen",
+    "heats": true,
+    "cools": false,
+    "water": false,
+    "screen": false,
+    "handheld": false,
+    "size": "small",
+    "cooks": true,
+    "drinks": false,
+    "cleans": false,
+    "cordless": false,
+    "door": false,
+    "blades": false
+   }
+  },
+  {
+   "id": "popcorn-maker",
+   "name": "Popcorn maker",
+   "aliases": [
+    "popcorn machine"
+   ],
+   "pop": 25,
+   "tags": {
+    "room": "kitchen",
+    "heats": true,
+    "cools": false,
+    "water": false,
+    "screen": false,
+    "handheld": false,
+    "size": "small",
+    "cooks": true,
+    "drinks": false,
+    "cleans": false,
+    "cordless": false,
+    "door": false,
+    "blades": false
+   }
+  },
+  {
+   "id": "soda-maker",
+   "name": "Soda maker",
+   "aliases": [
+    "sodastream",
+    "soda stream"
+   ],
+   "pop": 25,
+   "tags": {
+    "room": "kitchen",
+    "heats": false,
+    "cools": false,
+    "water": true,
+    "screen": false,
+    "handheld": false,
+    "size": "small",
+    "cooks": false,
+    "drinks": true,
+    "cleans": false,
+    "cordless": false,
+    "door": false,
+    "blades": false
+   }
+  },
+  {
+   "id": "ice-maker",
+   "name": "Ice maker",
+   "aliases": [
+    "ice machine"
+   ],
+   "pop": 25,
+   "tags": {
+    "room": "kitchen",
+    "heats": false,
+    "cools": true,
+    "water": true,
+    "screen": false,
+    "handheld": false,
+    "size": "small",
+    "cooks": false,
+    "drinks": false,
+    "cleans": false,
+    "cordless": false,
+    "door": false,
+    "blades": false
+   }
+  },
+  {
+   "id": "coffee-grinder",
+   "name": "Coffee grinder",
+   "pop": 25,
+   "tags": {
+    "room": "kitchen",
+    "heats": false,
+    "cools": false,
+    "water": false,
+    "screen": false,
+    "handheld": false,
+    "size": "small",
+    "cooks": false,
+    "drinks": false,
+    "cleans": false,
+    "cordless": false,
+    "door": false,
+    "blades": true
+   }
+  },
+  {
+   "id": "handheld-vacuum",
+   "name": "Handheld vacuum",
+   "aliases": [
+    "dustbuster",
+    "hand vacuum"
+   ],
+   "pop": 25,
+   "tags": {
+    "room": "anywhere",
+    "heats": false,
+    "cools": false,
+    "water": false,
+    "screen": false,
+    "handheld": true,
+    "size": "small",
+    "cooks": false,
+    "drinks": false,
+    "cleans": true,
+    "cordless": true,
+    "door": false,
+    "blades": false
+   }
+  },
+  {
+   "id": "projector",
+   "name": "Projector",
+   "pop": 25,
+   "tags": {
+    "room": "living",
+    "heats": false,
+    "cools": false,
+    "water": false,
+    "screen": false,
+    "handheld": false,
+    "size": "small",
+    "cooks": false,
+    "drinks": false,
+    "cleans": false,
+    "cordless": false,
+    "door": false,
+    "blades": false
+   }
+  },
+  {
+   "id": "doorbell",
+   "name": "Doorbell",
+   "aliases": [
+    "video doorbell",
+    "ring doorbell"
+   ],
+   "pop": 25,
+   "tags": {
+    "room": "outdoor",
+    "heats": false,
+    "cools": false,
+    "water": false,
+    "screen": false,
+    "handheld": false,
+    "size": "small",
+    "cooks": false,
+    "drinks": false,
+    "cleans": false,
+    "cordless": true,
+    "door": false,
+    "blades": false
+   }
+  },
+  {
+   "id": "leaf-blower",
+   "name": "Leaf blower",
+   "pop": 25,
+   "tags": {
+    "room": "outdoor",
+    "heats": false,
+    "cools": false,
+    "water": false,
+    "screen": false,
+    "handheld": true,
+    "size": "small",
+    "cooks": false,
+    "drinks": false,
+    "cleans": true,
+    "cordless": false,
+    "door": false,
+    "blades": false
+   }
+  },
+  {
+   "id": "pressure-washer",
+   "name": "Pressure washer",
+   "aliases": [
+    "jet washer",
+    "power washer",
+    "jet wash"
+   ],
+   "pop": 25,
+   "tags": {
+    "room": "outdoor",
+    "heats": false,
+    "cools": false,
+    "water": true,
+    "screen": false,
+    "handheld": true,
+    "size": "medium",
+    "cooks": false,
+    "drinks": false,
+    "cleans": true,
+    "cordless": false,
+    "door": false,
+    "blades": false
+   }
+  },
+  {
+   "id": "toaster-oven",
+   "name": "Toaster oven",
+   "aliases": [
+    "mini oven",
+    "countertop oven"
+   ],
+   "pop": 25,
+   "tags": {
+    "room": "kitchen",
+    "heats": true,
+    "cools": false,
+    "water": false,
+    "screen": false,
+    "handheld": false,
+    "size": "small",
+    "cooks": true,
+    "drinks": false,
+    "cleans": false,
+    "cordless": false,
+    "door": true,
+    "blades": false
+   }
+  },
+  {
+   "id": "hair-clippers",
+   "name": "Hair clippers",
+   "aliases": [
+    "clippers"
+   ],
+   "pop": 25,
+   "tags": {
+    "room": "bathroom",
+    "heats": false,
+    "cools": false,
+    "water": false,
+    "screen": false,
+    "handheld": true,
+    "size": "small",
+    "cooks": false,
+    "drinks": false,
+    "cleans": false,
+    "cordless": false,
+    "door": false,
+    "blades": true
+   }
+  },
+  {
+   "id": "wine-fridge",
+   "name": "Wine fridge",
+   "aliases": [
+    "wine cooler"
+   ],
+   "pop": 20,
+   "tags": {
+    "room": "kitchen",
+    "heats": false,
+    "cools": true,
+    "water": false,
+    "screen": false,
+    "handheld": false,
+    "size": "medium",
+    "cooks": false,
+    "drinks": false,
+    "cleans": false,
+    "cordless": false,
+    "door": true,
+    "blades": false
+   }
+  },
+  {
+   "id": "milk-frother",
+   "name": "Milk frother",
+   "pop": 20,
+   "tags": {
+    "room": "kitchen",
+    "heats": false,
+    "cools": false,
+    "water": false,
+    "screen": false,
+    "handheld": true,
+    "size": "small",
+    "cooks": false,
+    "drinks": true,
+    "cleans": false,
+    "cordless": true,
+    "door": false,
+    "blades": false
+   }
+  },
+  {
+   "id": "garment-steamer",
+   "name": "Garment steamer",
+   "aliases": [
+    "clothes steamer"
+   ],
+   "pop": 20,
+   "tags": {
+    "room": "laundry",
+    "heats": true,
+    "cools": false,
+    "water": true,
+    "screen": false,
+    "handheld": true,
+    "size": "small",
+    "cooks": false,
+    "drinks": false,
+    "cleans": false,
+    "cordless": false,
+    "door": false,
+    "blades": false
+   }
+  },
+  {
+   "id": "steam-mop",
+   "name": "Steam mop",
+   "pop": 20,
+   "tags": {
+    "room": "anywhere",
+    "heats": false,
+    "cools": false,
+    "water": true,
+    "screen": false,
+    "handheld": true,
+    "size": "medium",
+    "cooks": false,
+    "drinks": false,
+    "cleans": true,
+    "cordless": false,
+    "door": false,
+    "blades": false
+   }
+  },
+  {
+   "id": "carpet-cleaner",
+   "name": "Carpet cleaner",
+   "aliases": [
+    "carpet shampooer"
+   ],
+   "pop": 20,
+   "tags": {
+    "room": "anywhere",
+    "heats": false,
+    "cools": false,
+    "water": true,
+    "screen": false,
+    "handheld": true,
+    "size": "medium",
+    "cooks": false,
+    "drinks": false,
+    "cleans": true,
+    "cordless": false,
+    "door": false,
+    "blades": false
+   }
+  },
+  {
+   "id": "ice-cream-maker",
+   "name": "Ice cream maker",
+   "aliases": [
+    "ice cream machine"
+   ],
+   "pop": 20,
+   "tags": {
+    "room": "kitchen",
+    "heats": false,
+    "cools": true,
+    "water": false,
+    "screen": false,
+    "handheld": false,
+    "size": "small",
+    "cooks": false,
+    "drinks": false,
+    "cleans": false,
+    "cordless": false,
+    "door": false,
+    "blades": false
+   }
+  },
+  {
+   "id": "can-opener",
+   "name": "Can opener",
+   "aliases": [
+    "electric can opener",
+    "tin opener"
+   ],
+   "pop": 20,
+   "tags": {
+    "room": "kitchen",
+    "heats": false,
+    "cools": false,
+    "water": false,
+    "screen": false,
+    "handheld": false,
+    "size": "small",
+    "cooks": false,
+    "drinks": false,
+    "cleans": false,
+    "cordless": false,
+    "door": false,
+    "blades": true
+   }
+  },
+  {
+   "id": "router",
+   "name": "Router",
+   "aliases": [
+    "wifi router",
+    "modem"
+   ],
+   "pop": 20,
+   "tags": {
+    "room": "anywhere",
+    "heats": false,
+    "cools": false,
+    "water": false,
+    "screen": false,
+    "handheld": false,
+    "size": "small",
+    "cooks": false,
+    "drinks": false,
+    "cleans": false,
+    "cordless": false,
+    "door": false,
+    "blades": false
+   }
+  },
+  {
+   "id": "hot-plate",
+   "name": "Hot plate",
+   "aliases": [
+    "hotplate"
+   ],
+   "pop": 15,
+   "tags": {
+    "room": "kitchen",
+    "heats": true,
+    "cools": false,
+    "water": false,
+    "screen": false,
+    "handheld": false,
+    "size": "small",
+    "cooks": true,
+    "drinks": false,
+    "cleans": false,
+    "cordless": false,
+    "door": false,
+    "blades": false
+   }
+  },
+  {
+   "id": "food-dehydrator",
+   "name": "Food dehydrator",
+   "aliases": [
+    "dehydrator"
+   ],
+   "pop": 15,
+   "tags": {
+    "room": "kitchen",
+    "heats": true,
+    "cools": false,
+    "water": false,
+    "screen": false,
+    "handheld": false,
+    "size": "small",
+    "cooks": false,
+    "drinks": false,
+    "cleans": false,
+    "cordless": false,
+    "door": true,
+    "blades": false
+   }
+  },
+  {
+   "id": "bug-zapper",
+   "name": "Bug zapper",
+   "aliases": [
+    "insect zapper",
+    "fly zapper"
+   ],
+   "pop": 15,
+   "tags": {
+    "room": "outdoor",
+    "heats": false,
+    "cools": false,
+    "water": false,
+    "screen": false,
+    "handheld": false,
+    "size": "small",
+    "cooks": false,
+    "drinks": false,
+    "cleans": false,
+    "cordless": false,
+    "door": false,
+    "blades": false
+   }
+  },
+  {
+   "id": "electric-fireplace",
+   "name": "Electric fireplace",
+   "pop": 15,
+   "tags": {
+    "room": "living",
+    "heats": true,
+    "cools": false,
+    "water": false,
+    "screen": false,
+    "handheld": false,
+    "size": "medium",
+    "cooks": false,
+    "drinks": false,
+    "cleans": false,
+    "cordless": false,
+    "door": false,
+    "blades": false
+   }
+  }
+ ]
+}

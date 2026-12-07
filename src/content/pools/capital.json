@@ -1,0 +1,2267 @@
+{
+ "id": "capital",
+ "title": "Capital cities",
+ "rules": "The capital city of a UN member country, by its everyday name. continent = the continent it's on (Turkey and the Middle East count as Asia; Cyprus counts as Europe). coastal = on the sea or ocean (bays and estuaries count). biggest = the biggest city in its country (by its metro area). olympic = has hosted the Summer or Winter Olympics. startsName = starts with the same letter as its country's everyday English name. euro = its country uses the euro. english = English is an official language of its country. island = its country is made up only of islands. elevation = height above sea level, in metres. southern = in the Southern Hemisphere. landlocked = its country has no coast.",
+ "source": "Hand-made list: scripts/pools/lists/capital.txt (npm run pool:list capital)",
+ "built": "2026-12-07",
+ "answers": [
+  {
+   "id": "london",
+   "name": "London",
+   "pop": 98,
+   "tags": {
+    "continent": "europe",
+    "coastal": false,
+    "biggest": true,
+    "olympic": true,
+    "startsName": false,
+    "euro": false,
+    "english": true,
+    "island": true,
+    "elevation": 11,
+    "southern": false,
+    "landlocked": false
+   }
+  },
+  {
+   "id": "paris",
+   "name": "Paris",
+   "pop": 98,
+   "tags": {
+    "continent": "europe",
+    "coastal": false,
+    "biggest": true,
+    "olympic": true,
+    "startsName": false,
+    "euro": true,
+    "english": false,
+    "island": false,
+    "elevation": 35,
+    "southern": false,
+    "landlocked": false
+   }
+  },
+  {
+   "id": "rome",
+   "name": "Rome",
+   "aliases": [
+    "roma"
+   ],
+   "pop": 92,
+   "tags": {
+    "continent": "europe",
+    "coastal": false,
+    "biggest": true,
+    "olympic": true,
+    "startsName": false,
+    "euro": true,
+    "english": false,
+    "island": false,
+    "elevation": 21,
+    "southern": false,
+    "landlocked": false
+   }
+  },
+  {
+   "id": "tokyo",
+   "name": "Tokyo",
+   "pop": 92,
+   "tags": {
+    "continent": "asia",
+    "coastal": true,
+    "biggest": true,
+    "olympic": true,
+    "startsName": false,
+    "euro": false,
+    "english": false,
+    "island": true,
+    "elevation": 40,
+    "southern": false,
+    "landlocked": false
+   }
+  },
+  {
+   "id": "washington-dc",
+   "name": "Washington DC",
+   "aliases": [
+    "washington",
+    "washington d.c.",
+    "dc",
+    "d.c."
+   ],
+   "pop": 90,
+   "tags": {
+    "continent": "north america",
+    "coastal": false,
+    "biggest": false,
+    "olympic": false,
+    "startsName": false,
+    "euro": false,
+    "english": true,
+    "island": false,
+    "elevation": 20,
+    "southern": false,
+    "landlocked": false
+   }
+  },
+  {
+   "id": "berlin",
+   "name": "Berlin",
+   "pop": 88,
+   "tags": {
+    "continent": "europe",
+    "coastal": false,
+    "biggest": true,
+    "olympic": true,
+    "startsName": false,
+    "euro": true,
+    "english": false,
+    "island": false,
+    "elevation": 34,
+    "southern": false,
+    "landlocked": false
+   }
+  },
+  {
+   "id": "madrid",
+   "name": "Madrid",
+   "pop": 85,
+   "tags": {
+    "continent": "europe",
+    "coastal": false,
+    "biggest": true,
+    "olympic": false,
+    "startsName": false,
+    "euro": true,
+    "english": false,
+    "island": false,
+    "elevation": 657,
+    "southern": false,
+    "landlocked": false
+   }
+  },
+  {
+   "id": "beijing",
+   "name": "Beijing",
+   "aliases": [
+    "peking"
+   ],
+   "pop": 85,
+   "tags": {
+    "continent": "asia",
+    "coastal": false,
+    "biggest": false,
+    "olympic": true,
+    "startsName": false,
+    "euro": false,
+    "english": false,
+    "island": false,
+    "elevation": 44,
+    "southern": false,
+    "landlocked": false
+   }
+  },
+  {
+   "id": "moscow",
+   "name": "Moscow",
+   "aliases": [
+    "moskva"
+   ],
+   "pop": 80,
+   "tags": {
+    "continent": "europe",
+    "coastal": false,
+    "biggest": true,
+    "olympic": true,
+    "startsName": false,
+    "euro": false,
+    "english": false,
+    "island": false,
+    "elevation": 156,
+    "southern": false,
+    "landlocked": false
+   }
+  },
+  {
+   "id": "cairo",
+   "name": "Cairo",
+   "pop": 75,
+   "tags": {
+    "continent": "africa",
+    "coastal": false,
+    "biggest": true,
+    "olympic": false,
+    "startsName": false,
+    "euro": false,
+    "english": false,
+    "island": false,
+    "elevation": 23,
+    "southern": false,
+    "landlocked": false
+   }
+  },
+  {
+   "id": "athens",
+   "name": "Athens",
+   "aliases": [
+    "athina"
+   ],
+   "pop": 70,
+   "tags": {
+    "continent": "europe",
+    "coastal": true,
+    "biggest": true,
+    "olympic": true,
+    "startsName": false,
+    "euro": true,
+    "english": false,
+    "island": false,
+    "elevation": 70,
+    "southern": false,
+    "landlocked": false
+   }
+  },
+  {
+   "id": "amsterdam",
+   "name": "Amsterdam",
+   "pop": 70,
+   "tags": {
+    "continent": "europe",
+    "coastal": false,
+    "biggest": true,
+    "olympic": true,
+    "startsName": false,
+    "euro": true,
+    "english": false,
+    "island": false,
+    "elevation": 0,
+    "southern": false,
+    "landlocked": false
+   }
+  },
+  {
+   "id": "new-delhi",
+   "name": "New Delhi",
+   "aliases": [
+    "delhi"
+   ],
+   "pop": 70,
+   "tags": {
+    "continent": "asia",
+    "coastal": false,
+    "biggest": false,
+    "olympic": false,
+    "startsName": false,
+    "euro": false,
+    "english": true,
+    "island": false,
+    "elevation": 216,
+    "southern": false,
+    "landlocked": false
+   }
+  },
+  {
+   "id": "mexico-city",
+   "name": "Mexico City",
+   "aliases": [
+    "ciudad de mexico",
+    "cdmx"
+   ],
+   "pop": 70,
+   "tags": {
+    "continent": "north america",
+    "coastal": false,
+    "biggest": true,
+    "olympic": true,
+    "startsName": true,
+    "euro": false,
+    "english": false,
+    "island": false,
+    "elevation": 2240,
+    "southern": false,
+    "landlocked": false
+   }
+  },
+  {
+   "id": "dublin",
+   "name": "Dublin",
+   "pop": 65,
+   "tags": {
+    "continent": "europe",
+    "coastal": true,
+    "biggest": true,
+    "olympic": false,
+    "startsName": false,
+    "euro": true,
+    "english": true,
+    "island": true,
+    "elevation": 20,
+    "southern": false,
+    "landlocked": false
+   }
+  },
+  {
+   "id": "seoul",
+   "name": "Seoul",
+   "pop": 65,
+   "tags": {
+    "continent": "asia",
+    "coastal": false,
+    "biggest": true,
+    "olympic": true,
+    "startsName": true,
+    "euro": false,
+    "english": false,
+    "island": false,
+    "elevation": 38,
+    "southern": false,
+    "landlocked": false
+   }
+  },
+  {
+   "id": "bangkok",
+   "name": "Bangkok",
+   "aliases": [
+    "krung thep"
+   ],
+   "pop": 65,
+   "tags": {
+    "continent": "asia",
+    "coastal": false,
+    "biggest": true,
+    "olympic": false,
+    "startsName": false,
+    "euro": false,
+    "english": false,
+    "island": false,
+    "elevation": 2,
+    "southern": false,
+    "landlocked": false
+   }
+  },
+  {
+   "id": "buenos-aires",
+   "name": "Buenos Aires",
+   "pop": 65,
+   "tags": {
+    "continent": "south america",
+    "coastal": true,
+    "biggest": true,
+    "olympic": false,
+    "startsName": false,
+    "euro": false,
+    "english": false,
+    "island": false,
+    "elevation": 25,
+    "southern": true,
+    "landlocked": false
+   }
+  },
+  {
+   "id": "lisbon",
+   "name": "Lisbon",
+   "aliases": [
+    "lisboa"
+   ],
+   "pop": 60,
+   "tags": {
+    "continent": "europe",
+    "coastal": true,
+    "biggest": true,
+    "olympic": false,
+    "startsName": false,
+    "euro": true,
+    "english": false,
+    "island": false,
+    "elevation": 50,
+    "southern": false,
+    "landlocked": false
+   }
+  },
+  {
+   "id": "vienna",
+   "name": "Vienna",
+   "aliases": [
+    "wien"
+   ],
+   "pop": 60,
+   "tags": {
+    "continent": "europe",
+    "coastal": false,
+    "biggest": true,
+    "olympic": false,
+    "startsName": false,
+    "euro": true,
+    "english": false,
+    "island": false,
+    "elevation": 190,
+    "southern": false,
+    "landlocked": true
+   }
+  },
+  {
+   "id": "ottawa",
+   "name": "Ottawa",
+   "pop": 60,
+   "tags": {
+    "continent": "north america",
+    "coastal": false,
+    "biggest": false,
+    "olympic": false,
+    "startsName": false,
+    "euro": false,
+    "english": true,
+    "island": false,
+    "elevation": 70,
+    "southern": false,
+    "landlocked": false
+   }
+  },
+  {
+   "id": "brasilia",
+   "name": "Brasília",
+   "aliases": [
+    "brasilia"
+   ],
+   "pop": 60,
+   "tags": {
+    "continent": "south america",
+    "coastal": false,
+    "biggest": false,
+    "olympic": false,
+    "startsName": true,
+    "euro": false,
+    "english": false,
+    "island": false,
+    "elevation": 1172,
+    "southern": true,
+    "landlocked": false
+   }
+  },
+  {
+   "id": "canberra",
+   "name": "Canberra",
+   "pop": 60,
+   "tags": {
+    "continent": "oceania",
+    "coastal": false,
+    "biggest": false,
+    "olympic": false,
+    "startsName": false,
+    "euro": false,
+    "english": true,
+    "island": false,
+    "elevation": 580,
+    "southern": true,
+    "landlocked": false
+   }
+  },
+  {
+   "id": "brussels",
+   "name": "Brussels",
+   "aliases": [
+    "bruxelles"
+   ],
+   "pop": 55,
+   "tags": {
+    "continent": "europe",
+    "coastal": false,
+    "biggest": true,
+    "olympic": false,
+    "startsName": true,
+    "euro": true,
+    "english": false,
+    "island": false,
+    "elevation": 76,
+    "southern": false,
+    "landlocked": false
+   }
+  },
+  {
+   "id": "prague",
+   "name": "Prague",
+   "aliases": [
+    "praha"
+   ],
+   "pop": 55,
+   "tags": {
+    "continent": "europe",
+    "coastal": false,
+    "biggest": true,
+    "olympic": false,
+    "startsName": false,
+    "euro": false,
+    "english": false,
+    "island": false,
+    "elevation": 200,
+    "southern": false,
+    "landlocked": true
+   }
+  },
+  {
+   "id": "stockholm",
+   "name": "Stockholm",
+   "pop": 55,
+   "tags": {
+    "continent": "europe",
+    "coastal": true,
+    "biggest": true,
+    "olympic": true,
+    "startsName": true,
+    "euro": false,
+    "english": false,
+    "island": false,
+    "elevation": 28,
+    "southern": false,
+    "landlocked": false
+   }
+  },
+  {
+   "id": "oslo",
+   "name": "Oslo",
+   "pop": 55,
+   "tags": {
+    "continent": "europe",
+    "coastal": true,
+    "biggest": true,
+    "olympic": true,
+    "startsName": false,
+    "euro": false,
+    "english": false,
+    "island": false,
+    "elevation": 23,
+    "southern": false,
+    "landlocked": false
+   }
+  },
+  {
+   "id": "jakarta",
+   "name": "Jakarta",
+   "pop": 55,
+   "tags": {
+    "continent": "asia",
+    "coastal": true,
+    "biggest": true,
+    "olympic": false,
+    "startsName": false,
+    "euro": false,
+    "english": false,
+    "island": true,
+    "elevation": 8,
+    "southern": true,
+    "landlocked": false
+   }
+  },
+  {
+   "id": "singapore",
+   "name": "Singapore",
+   "pop": 55,
+   "tags": {
+    "continent": "asia",
+    "coastal": true,
+    "biggest": true,
+    "olympic": false,
+    "startsName": true,
+    "euro": false,
+    "english": true,
+    "island": true,
+    "elevation": 15,
+    "southern": false,
+    "landlocked": false
+   }
+  },
+  {
+   "id": "budapest",
+   "name": "Budapest",
+   "pop": 50,
+   "tags": {
+    "continent": "europe",
+    "coastal": false,
+    "biggest": true,
+    "olympic": false,
+    "startsName": false,
+    "euro": false,
+    "english": false,
+    "island": false,
+    "elevation": 100,
+    "southern": false,
+    "landlocked": true
+   }
+  },
+  {
+   "id": "warsaw",
+   "name": "Warsaw",
+   "aliases": [
+    "warszawa"
+   ],
+   "pop": 50,
+   "tags": {
+    "continent": "europe",
+    "coastal": false,
+    "biggest": true,
+    "olympic": false,
+    "startsName": false,
+    "euro": false,
+    "english": false,
+    "island": false,
+    "elevation": 100,
+    "southern": false,
+    "landlocked": false
+   }
+  },
+  {
+   "id": "copenhagen",
+   "name": "Copenhagen",
+   "aliases": [
+    "københavn"
+   ],
+   "pop": 50,
+   "tags": {
+    "continent": "europe",
+    "coastal": true,
+    "biggest": true,
+    "olympic": false,
+    "startsName": false,
+    "euro": false,
+    "english": false,
+    "island": false,
+    "elevation": 14,
+    "southern": false,
+    "landlocked": false
+   }
+  },
+  {
+   "id": "kyiv",
+   "name": "Kyiv",
+   "aliases": [
+    "kiev"
+   ],
+   "pop": 50,
+   "tags": {
+    "continent": "europe",
+    "coastal": false,
+    "biggest": true,
+    "olympic": false,
+    "startsName": false,
+    "euro": false,
+    "english": false,
+    "island": false,
+    "elevation": 180,
+    "southern": false,
+    "landlocked": false
+   }
+  },
+  {
+   "id": "manila",
+   "name": "Manila",
+   "pop": 50,
+   "tags": {
+    "continent": "asia",
+    "coastal": true,
+    "biggest": true,
+    "olympic": false,
+    "startsName": false,
+    "euro": false,
+    "english": true,
+    "island": true,
+    "elevation": 16,
+    "southern": false,
+    "landlocked": false
+   }
+  },
+  {
+   "id": "nairobi",
+   "name": "Nairobi",
+   "pop": 50,
+   "tags": {
+    "continent": "africa",
+    "coastal": false,
+    "biggest": true,
+    "olympic": false,
+    "startsName": false,
+    "euro": false,
+    "english": true,
+    "island": false,
+    "elevation": 1795,
+    "southern": true,
+    "landlocked": false
+   }
+  },
+  {
+   "id": "havana",
+   "name": "Havana",
+   "aliases": [
+    "la habana"
+   ],
+   "pop": 50,
+   "tags": {
+    "continent": "north america",
+    "coastal": true,
+    "biggest": true,
+    "olympic": false,
+    "startsName": false,
+    "euro": false,
+    "english": false,
+    "island": true,
+    "elevation": 59,
+    "southern": false,
+    "landlocked": false
+   }
+  },
+  {
+   "id": "lima",
+   "name": "Lima",
+   "pop": 50,
+   "tags": {
+    "continent": "south america",
+    "coastal": true,
+    "biggest": true,
+    "olympic": false,
+    "startsName": false,
+    "euro": false,
+    "english": false,
+    "island": false,
+    "elevation": 154,
+    "southern": true,
+    "landlocked": false
+   }
+  },
+  {
+   "id": "wellington",
+   "name": "Wellington",
+   "pop": 50,
+   "tags": {
+    "continent": "oceania",
+    "coastal": true,
+    "biggest": false,
+    "olympic": false,
+    "startsName": false,
+    "euro": false,
+    "english": true,
+    "island": true,
+    "elevation": 20,
+    "southern": true,
+    "landlocked": false
+   }
+  },
+  {
+   "id": "helsinki",
+   "name": "Helsinki",
+   "pop": 45,
+   "tags": {
+    "continent": "europe",
+    "coastal": true,
+    "biggest": true,
+    "olympic": true,
+    "startsName": false,
+    "euro": true,
+    "english": false,
+    "island": false,
+    "elevation": 17,
+    "southern": false,
+    "landlocked": false
+   }
+  },
+  {
+   "id": "reykjavik",
+   "name": "Reykjavik",
+   "aliases": [
+    "reykjavík"
+   ],
+   "pop": 45,
+   "tags": {
+    "continent": "europe",
+    "coastal": true,
+    "biggest": true,
+    "olympic": false,
+    "startsName": false,
+    "euro": false,
+    "english": false,
+    "island": true,
+    "elevation": 15,
+    "southern": false,
+    "landlocked": false
+   }
+  },
+  {
+   "id": "kuala-lumpur",
+   "name": "Kuala Lumpur",
+   "aliases": [
+    "kl"
+   ],
+   "pop": 45,
+   "tags": {
+    "continent": "asia",
+    "coastal": false,
+    "biggest": true,
+    "olympic": false,
+    "startsName": false,
+    "euro": false,
+    "english": false,
+    "island": false,
+    "elevation": 60,
+    "southern": false,
+    "landlocked": false
+   }
+  },
+  {
+   "id": "ankara",
+   "name": "Ankara",
+   "pop": 45,
+   "tags": {
+    "continent": "asia",
+    "coastal": false,
+    "biggest": false,
+    "olympic": false,
+    "startsName": false,
+    "euro": false,
+    "english": false,
+    "island": false,
+    "elevation": 938,
+    "southern": false,
+    "landlocked": false
+   }
+  },
+  {
+   "id": "bogota",
+   "name": "Bogotá",
+   "aliases": [
+    "bogota"
+   ],
+   "pop": 45,
+   "tags": {
+    "continent": "south america",
+    "coastal": false,
+    "biggest": true,
+    "olympic": false,
+    "startsName": false,
+    "euro": false,
+    "english": false,
+    "island": false,
+    "elevation": 2640,
+    "southern": false,
+    "landlocked": false
+   }
+  },
+  {
+   "id": "santiago",
+   "name": "Santiago",
+   "aliases": [
+    "santiago de chile"
+   ],
+   "pop": 45,
+   "tags": {
+    "continent": "south america",
+    "coastal": false,
+    "biggest": true,
+    "olympic": false,
+    "startsName": false,
+    "euro": false,
+    "english": false,
+    "island": false,
+    "elevation": 570,
+    "southern": true,
+    "landlocked": false
+   }
+  },
+  {
+   "id": "bern",
+   "name": "Bern",
+   "aliases": [
+    "berne"
+   ],
+   "pop": 40,
+   "tags": {
+    "continent": "europe",
+    "coastal": false,
+    "biggest": false,
+    "olympic": false,
+    "startsName": false,
+    "euro": false,
+    "english": false,
+    "island": false,
+    "elevation": 540,
+    "southern": false,
+    "landlocked": true
+   }
+  },
+  {
+   "id": "hanoi",
+   "name": "Hanoi",
+   "pop": 40,
+   "tags": {
+    "continent": "asia",
+    "coastal": false,
+    "biggest": false,
+    "olympic": false,
+    "startsName": false,
+    "euro": false,
+    "english": false,
+    "island": false,
+    "elevation": 10,
+    "southern": false,
+    "landlocked": false
+   }
+  },
+  {
+   "id": "tehran",
+   "name": "Tehran",
+   "pop": 40,
+   "tags": {
+    "continent": "asia",
+    "coastal": false,
+    "biggest": true,
+    "olympic": false,
+    "startsName": false,
+    "euro": false,
+    "english": false,
+    "island": false,
+    "elevation": 1190,
+    "southern": false,
+    "landlocked": false
+   }
+  },
+  {
+   "id": "baghdad",
+   "name": "Baghdad",
+   "pop": 40,
+   "tags": {
+    "continent": "asia",
+    "coastal": false,
+    "biggest": true,
+    "olympic": false,
+    "startsName": false,
+    "euro": false,
+    "english": false,
+    "island": false,
+    "elevation": 34,
+    "southern": false,
+    "landlocked": false
+   }
+  },
+  {
+   "id": "riyadh",
+   "name": "Riyadh",
+   "pop": 40,
+   "tags": {
+    "continent": "asia",
+    "coastal": false,
+    "biggest": true,
+    "olympic": false,
+    "startsName": false,
+    "euro": false,
+    "english": false,
+    "island": false,
+    "elevation": 612,
+    "southern": false,
+    "landlocked": false
+   }
+  },
+  {
+   "id": "abu-dhabi",
+   "name": "Abu Dhabi",
+   "pop": 40,
+   "tags": {
+    "continent": "asia",
+    "coastal": true,
+    "biggest": false,
+    "olympic": false,
+    "startsName": false,
+    "euro": false,
+    "english": false,
+    "island": false,
+    "elevation": 5,
+    "southern": false,
+    "landlocked": false
+   }
+  },
+  {
+   "id": "pretoria",
+   "name": "Pretoria",
+   "aliases": [
+    "tshwane"
+   ],
+   "pop": 40,
+   "tags": {
+    "continent": "africa",
+    "coastal": false,
+    "biggest": false,
+    "olympic": false,
+    "startsName": false,
+    "euro": false,
+    "english": true,
+    "island": false,
+    "elevation": 1340,
+    "southern": true,
+    "landlocked": false
+   }
+  },
+  {
+   "id": "dhaka",
+   "name": "Dhaka",
+   "aliases": [
+    "dacca"
+   ],
+   "pop": 35,
+   "tags": {
+    "continent": "asia",
+    "coastal": false,
+    "biggest": true,
+    "olympic": false,
+    "startsName": false,
+    "euro": false,
+    "english": false,
+    "island": false,
+    "elevation": 4,
+    "southern": false,
+    "landlocked": false
+   }
+  },
+  {
+   "id": "kathmandu",
+   "name": "Kathmandu",
+   "pop": 35,
+   "tags": {
+    "continent": "asia",
+    "coastal": false,
+    "biggest": true,
+    "olympic": false,
+    "startsName": false,
+    "euro": false,
+    "english": false,
+    "island": false,
+    "elevation": 1400,
+    "southern": false,
+    "landlocked": true
+   }
+  },
+  {
+   "id": "islamabad",
+   "name": "Islamabad",
+   "pop": 35,
+   "tags": {
+    "continent": "asia",
+    "coastal": false,
+    "biggest": false,
+    "olympic": false,
+    "startsName": false,
+    "euro": false,
+    "english": true,
+    "island": false,
+    "elevation": 540,
+    "southern": false,
+    "landlocked": false
+   }
+  },
+  {
+   "id": "kabul",
+   "name": "Kabul",
+   "pop": 35,
+   "tags": {
+    "continent": "asia",
+    "coastal": false,
+    "biggest": true,
+    "olympic": false,
+    "startsName": false,
+    "euro": false,
+    "english": false,
+    "island": false,
+    "elevation": 1790,
+    "southern": false,
+    "landlocked": true
+   }
+  },
+  {
+   "id": "addis-ababa",
+   "name": "Addis Ababa",
+   "pop": 35,
+   "tags": {
+    "continent": "africa",
+    "coastal": false,
+    "biggest": true,
+    "olympic": false,
+    "startsName": false,
+    "euro": false,
+    "english": false,
+    "island": false,
+    "elevation": 2355,
+    "southern": false,
+    "landlocked": true
+   }
+  },
+  {
+   "id": "caracas",
+   "name": "Caracas",
+   "pop": 35,
+   "tags": {
+    "continent": "south america",
+    "coastal": false,
+    "biggest": true,
+    "olympic": false,
+    "startsName": false,
+    "euro": false,
+    "english": false,
+    "island": false,
+    "elevation": 900,
+    "southern": false,
+    "landlocked": false
+   }
+  },
+  {
+   "id": "quito",
+   "name": "Quito",
+   "pop": 35,
+   "tags": {
+    "continent": "south america",
+    "coastal": false,
+    "biggest": true,
+    "olympic": false,
+    "startsName": false,
+    "euro": false,
+    "english": false,
+    "island": false,
+    "elevation": 2850,
+    "southern": true,
+    "landlocked": false
+   }
+  },
+  {
+   "id": "la-paz",
+   "name": "La Paz",
+   "pop": 35,
+   "tags": {
+    "continent": "south america",
+    "coastal": false,
+    "biggest": false,
+    "olympic": false,
+    "startsName": false,
+    "euro": false,
+    "english": false,
+    "island": false,
+    "elevation": 3640,
+    "southern": true,
+    "landlocked": true
+   }
+  },
+  {
+   "id": "luxembourg",
+   "name": "Luxembourg",
+   "aliases": [
+    "luxembourg city"
+   ],
+   "pop": 30,
+   "tags": {
+    "continent": "europe",
+    "coastal": false,
+    "biggest": true,
+    "olympic": false,
+    "startsName": true,
+    "euro": true,
+    "english": false,
+    "island": false,
+    "elevation": 300,
+    "southern": false,
+    "landlocked": true
+   }
+  },
+  {
+   "id": "bucharest",
+   "name": "Bucharest",
+   "aliases": [
+    "bucuresti"
+   ],
+   "pop": 30,
+   "tags": {
+    "continent": "europe",
+    "coastal": false,
+    "biggest": true,
+    "olympic": false,
+    "startsName": false,
+    "euro": false,
+    "english": false,
+    "island": false,
+    "elevation": 70,
+    "southern": false,
+    "landlocked": false
+   }
+  },
+  {
+   "id": "doha",
+   "name": "Doha",
+   "pop": 30,
+   "tags": {
+    "continent": "asia",
+    "coastal": true,
+    "biggest": true,
+    "olympic": false,
+    "startsName": false,
+    "euro": false,
+    "english": false,
+    "island": false,
+    "elevation": 10,
+    "southern": false,
+    "landlocked": false
+   }
+  },
+  {
+   "id": "beirut",
+   "name": "Beirut",
+   "pop": 30,
+   "tags": {
+    "continent": "asia",
+    "coastal": true,
+    "biggest": true,
+    "olympic": false,
+    "startsName": false,
+    "euro": false,
+    "english": false,
+    "island": false,
+    "elevation": 20,
+    "southern": false,
+    "landlocked": false
+   }
+  },
+  {
+   "id": "damascus",
+   "name": "Damascus",
+   "pop": 30,
+   "tags": {
+    "continent": "asia",
+    "coastal": false,
+    "biggest": true,
+    "olympic": false,
+    "startsName": false,
+    "euro": false,
+    "english": false,
+    "island": false,
+    "elevation": 680,
+    "southern": false,
+    "landlocked": false
+   }
+  },
+  {
+   "id": "abuja",
+   "name": "Abuja",
+   "pop": 30,
+   "tags": {
+    "continent": "africa",
+    "coastal": false,
+    "biggest": false,
+    "olympic": false,
+    "startsName": false,
+    "euro": false,
+    "english": true,
+    "island": false,
+    "elevation": 476,
+    "southern": false,
+    "landlocked": false
+   }
+  },
+  {
+   "id": "accra",
+   "name": "Accra",
+   "pop": 30,
+   "tags": {
+    "continent": "africa",
+    "coastal": true,
+    "biggest": true,
+    "olympic": false,
+    "startsName": false,
+    "euro": false,
+    "english": true,
+    "island": false,
+    "elevation": 60,
+    "southern": false,
+    "landlocked": false
+   }
+  },
+  {
+   "id": "rabat",
+   "name": "Rabat",
+   "pop": 30,
+   "tags": {
+    "continent": "africa",
+    "coastal": true,
+    "biggest": false,
+    "olympic": false,
+    "startsName": false,
+    "euro": false,
+    "english": false,
+    "island": false,
+    "elevation": 75,
+    "southern": false,
+    "landlocked": false
+   }
+  },
+  {
+   "id": "kingston",
+   "name": "Kingston",
+   "pop": 30,
+   "tags": {
+    "continent": "north america",
+    "coastal": true,
+    "biggest": true,
+    "olympic": false,
+    "startsName": false,
+    "euro": false,
+    "english": true,
+    "island": true,
+    "elevation": 9,
+    "southern": false,
+    "landlocked": false
+   }
+  },
+  {
+   "id": "panama-city",
+   "name": "Panama City",
+   "aliases": [
+    "panama"
+   ],
+   "pop": 30,
+   "tags": {
+    "continent": "north america",
+    "coastal": true,
+    "biggest": true,
+    "olympic": false,
+    "startsName": true,
+    "euro": false,
+    "english": false,
+    "island": false,
+    "elevation": 10,
+    "southern": false,
+    "landlocked": false
+   }
+  },
+  {
+   "id": "montevideo",
+   "name": "Montevideo",
+   "pop": 30,
+   "tags": {
+    "continent": "south america",
+    "coastal": true,
+    "biggest": true,
+    "olympic": false,
+    "startsName": false,
+    "euro": false,
+    "english": false,
+    "island": false,
+    "elevation": 43,
+    "southern": true,
+    "landlocked": false
+   }
+  },
+  {
+   "id": "monaco",
+   "name": "Monaco",
+   "aliases": [
+    "monte carlo"
+   ],
+   "pop": 25,
+   "tags": {
+    "continent": "europe",
+    "coastal": true,
+    "biggest": true,
+    "olympic": false,
+    "startsName": true,
+    "euro": true,
+    "english": false,
+    "island": false,
+    "elevation": 50,
+    "southern": false,
+    "landlocked": false
+   }
+  },
+  {
+   "id": "vatican-city",
+   "name": "Vatican City",
+   "aliases": [
+    "vatican"
+   ],
+   "pop": 25,
+   "tags": {
+    "continent": "europe",
+    "coastal": false,
+    "biggest": true,
+    "olympic": false,
+    "startsName": true,
+    "euro": true,
+    "english": false,
+    "island": false,
+    "elevation": 40,
+    "southern": false,
+    "landlocked": true
+   }
+  },
+  {
+   "id": "bratislava",
+   "name": "Bratislava",
+   "pop": 25,
+   "tags": {
+    "continent": "europe",
+    "coastal": false,
+    "biggest": true,
+    "olympic": false,
+    "startsName": false,
+    "euro": true,
+    "english": false,
+    "island": false,
+    "elevation": 140,
+    "southern": false,
+    "landlocked": true
+   }
+  },
+  {
+   "id": "belgrade",
+   "name": "Belgrade",
+   "aliases": [
+    "beograd"
+   ],
+   "pop": 25,
+   "tags": {
+    "continent": "europe",
+    "coastal": false,
+    "biggest": true,
+    "olympic": false,
+    "startsName": false,
+    "euro": false,
+    "english": false,
+    "island": false,
+    "elevation": 117,
+    "southern": false,
+    "landlocked": true
+   }
+  },
+  {
+   "id": "sofia",
+   "name": "Sofia",
+   "pop": 25,
+   "tags": {
+    "continent": "europe",
+    "coastal": false,
+    "biggest": true,
+    "olympic": false,
+    "startsName": false,
+    "euro": true,
+    "english": false,
+    "island": false,
+    "elevation": 550,
+    "southern": false,
+    "landlocked": false
+   }
+  },
+  {
+   "id": "pyongyang",
+   "name": "Pyongyang",
+   "pop": 25,
+   "tags": {
+    "continent": "asia",
+    "coastal": false,
+    "biggest": true,
+    "olympic": false,
+    "startsName": false,
+    "euro": false,
+    "english": false,
+    "island": false,
+    "elevation": 38,
+    "southern": false,
+    "landlocked": false
+   }
+  },
+  {
+   "id": "kuwait-city",
+   "name": "Kuwait City",
+   "aliases": [
+    "kuwait"
+   ],
+   "pop": 25,
+   "tags": {
+    "continent": "asia",
+    "coastal": true,
+    "biggest": true,
+    "olympic": false,
+    "startsName": true,
+    "euro": false,
+    "english": false,
+    "island": false,
+    "elevation": 10,
+    "southern": false,
+    "landlocked": false
+   }
+  },
+  {
+   "id": "amman",
+   "name": "Amman",
+   "pop": 25,
+   "tags": {
+    "continent": "asia",
+    "coastal": false,
+    "biggest": true,
+    "olympic": false,
+    "startsName": false,
+    "euro": false,
+    "english": false,
+    "island": false,
+    "elevation": 780,
+    "southern": false,
+    "landlocked": false
+   }
+  },
+  {
+   "id": "ulaanbaatar",
+   "name": "Ulaanbaatar",
+   "aliases": [
+    "ulan bator"
+   ],
+   "pop": 25,
+   "tags": {
+    "continent": "asia",
+    "coastal": false,
+    "biggest": true,
+    "olympic": false,
+    "startsName": false,
+    "euro": false,
+    "english": false,
+    "island": false,
+    "elevation": 1350,
+    "southern": false,
+    "landlocked": true
+   }
+  },
+  {
+   "id": "dakar",
+   "name": "Dakar",
+   "pop": 25,
+   "tags": {
+    "continent": "africa",
+    "coastal": true,
+    "biggest": true,
+    "olympic": false,
+    "startsName": false,
+    "euro": false,
+    "english": false,
+    "island": false,
+    "elevation": 20,
+    "southern": false,
+    "landlocked": false
+   }
+  },
+  {
+   "id": "algiers",
+   "name": "Algiers",
+   "aliases": [
+    "alger"
+   ],
+   "pop": 25,
+   "tags": {
+    "continent": "africa",
+    "coastal": true,
+    "biggest": true,
+    "olympic": false,
+    "startsName": true,
+    "euro": false,
+    "english": false,
+    "island": false,
+    "elevation": 10,
+    "southern": false,
+    "landlocked": false
+   }
+  },
+  {
+   "id": "tunis",
+   "name": "Tunis",
+   "pop": 25,
+   "tags": {
+    "continent": "africa",
+    "coastal": true,
+    "biggest": true,
+    "olympic": false,
+    "startsName": true,
+    "euro": false,
+    "english": false,
+    "island": false,
+    "elevation": 4,
+    "southern": false,
+    "landlocked": false
+   }
+  },
+  {
+   "id": "khartoum",
+   "name": "Khartoum",
+   "pop": 25,
+   "tags": {
+    "continent": "africa",
+    "coastal": false,
+    "biggest": true,
+    "olympic": false,
+    "startsName": false,
+    "euro": false,
+    "english": true,
+    "island": false,
+    "elevation": 380,
+    "southern": false,
+    "landlocked": false
+   }
+  },
+  {
+   "id": "kampala",
+   "name": "Kampala",
+   "pop": 25,
+   "tags": {
+    "continent": "africa",
+    "coastal": false,
+    "biggest": true,
+    "olympic": false,
+    "startsName": false,
+    "euro": false,
+    "english": true,
+    "island": false,
+    "elevation": 1190,
+    "southern": false,
+    "landlocked": true
+   }
+  },
+  {
+   "id": "kinshasa",
+   "name": "Kinshasa",
+   "pop": 25,
+   "tags": {
+    "continent": "africa",
+    "coastal": false,
+    "biggest": true,
+    "olympic": false,
+    "startsName": false,
+    "euro": false,
+    "english": false,
+    "island": false,
+    "elevation": 240,
+    "southern": true,
+    "landlocked": false
+   }
+  },
+  {
+   "id": "valletta",
+   "name": "Valletta",
+   "pop": 20,
+   "tags": {
+    "continent": "europe",
+    "coastal": true,
+    "biggest": false,
+    "olympic": false,
+    "startsName": false,
+    "euro": true,
+    "english": true,
+    "island": true,
+    "elevation": 56,
+    "southern": false,
+    "landlocked": false
+   }
+  },
+  {
+   "id": "zagreb",
+   "name": "Zagreb",
+   "pop": 20,
+   "tags": {
+    "continent": "europe",
+    "coastal": false,
+    "biggest": true,
+    "olympic": false,
+    "startsName": false,
+    "euro": true,
+    "english": false,
+    "island": false,
+    "elevation": 158,
+    "southern": false,
+    "landlocked": false
+   }
+  },
+  {
+   "id": "riga",
+   "name": "Riga",
+   "pop": 20,
+   "tags": {
+    "continent": "europe",
+    "coastal": true,
+    "biggest": true,
+    "olympic": false,
+    "startsName": false,
+    "euro": true,
+    "english": false,
+    "island": false,
+    "elevation": 6,
+    "southern": false,
+    "landlocked": false
+   }
+  },
+  {
+   "id": "tallinn",
+   "name": "Tallinn",
+   "pop": 20,
+   "tags": {
+    "continent": "europe",
+    "coastal": true,
+    "biggest": true,
+    "olympic": false,
+    "startsName": false,
+    "euro": true,
+    "english": false,
+    "island": false,
+    "elevation": 9,
+    "southern": false,
+    "landlocked": false
+   }
+  },
+  {
+   "id": "phnom-penh",
+   "name": "Phnom Penh",
+   "pop": 20,
+   "tags": {
+    "continent": "asia",
+    "coastal": false,
+    "biggest": true,
+    "olympic": false,
+    "startsName": false,
+    "euro": false,
+    "english": false,
+    "island": false,
+    "elevation": 12,
+    "southern": false,
+    "landlocked": false
+   }
+  },
+  {
+   "id": "tripoli",
+   "name": "Tripoli",
+   "pop": 20,
+   "tags": {
+    "continent": "africa",
+    "coastal": true,
+    "biggest": true,
+    "olympic": false,
+    "startsName": false,
+    "euro": false,
+    "english": false,
+    "island": false,
+    "elevation": 81,
+    "southern": false,
+    "landlocked": false
+   }
+  },
+  {
+   "id": "kigali",
+   "name": "Kigali",
+   "pop": 20,
+   "tags": {
+    "continent": "africa",
+    "coastal": false,
+    "biggest": true,
+    "olympic": false,
+    "startsName": false,
+    "euro": false,
+    "english": true,
+    "island": false,
+    "elevation": 1567,
+    "southern": true,
+    "landlocked": true
+   }
+  },
+  {
+   "id": "harare",
+   "name": "Harare",
+   "pop": 20,
+   "tags": {
+    "continent": "africa",
+    "coastal": false,
+    "biggest": true,
+    "olympic": false,
+    "startsName": false,
+    "euro": false,
+    "english": true,
+    "island": false,
+    "elevation": 1490,
+    "southern": true,
+    "landlocked": true
+   }
+  },
+  {
+   "id": "antananarivo",
+   "name": "Antananarivo",
+   "aliases": [
+    "tana"
+   ],
+   "pop": 20,
+   "tags": {
+    "continent": "africa",
+    "coastal": false,
+    "biggest": true,
+    "olympic": false,
+    "startsName": false,
+    "euro": false,
+    "english": false,
+    "island": true,
+    "elevation": 1280,
+    "southern": true,
+    "landlocked": false
+   }
+  },
+  {
+   "id": "guatemala-city",
+   "name": "Guatemala City",
+   "aliases": [
+    "guatemala"
+   ],
+   "pop": 20,
+   "tags": {
+    "continent": "north america",
+    "coastal": false,
+    "biggest": true,
+    "olympic": false,
+    "startsName": true,
+    "euro": false,
+    "english": false,
+    "island": false,
+    "elevation": 1500,
+    "southern": false,
+    "landlocked": false
+   }
+  },
+  {
+   "id": "san-jose",
+   "name": "San José",
+   "aliases": [
+    "san jose"
+   ],
+   "pop": 20,
+   "tags": {
+    "continent": "north america",
+    "coastal": false,
+    "biggest": true,
+    "olympic": false,
+    "startsName": false,
+    "euro": false,
+    "english": false,
+    "island": false,
+    "elevation": 1170,
+    "southern": false,
+    "landlocked": false
+   }
+  },
+  {
+   "id": "asuncion",
+   "name": "Asunción",
+   "aliases": [
+    "asuncion"
+   ],
+   "pop": 20,
+   "tags": {
+    "continent": "south america",
+    "coastal": false,
+    "biggest": true,
+    "olympic": false,
+    "startsName": false,
+    "euro": false,
+    "english": false,
+    "island": false,
+    "elevation": 43,
+    "southern": true,
+    "landlocked": true
+   }
+  },
+  {
+   "id": "nicosia",
+   "name": "Nicosia",
+   "pop": 15,
+   "tags": {
+    "continent": "europe",
+    "coastal": false,
+    "biggest": true,
+    "olympic": false,
+    "startsName": false,
+    "euro": true,
+    "english": false,
+    "island": true,
+    "elevation": 220,
+    "southern": false,
+    "landlocked": false
+   }
+  },
+  {
+   "id": "ljubljana",
+   "name": "Ljubljana",
+   "pop": 15,
+   "tags": {
+    "continent": "europe",
+    "coastal": false,
+    "biggest": true,
+    "olympic": false,
+    "startsName": false,
+    "euro": true,
+    "english": false,
+    "island": false,
+    "elevation": 295,
+    "southern": false,
+    "landlocked": false
+   }
+  },
+  {
+   "id": "vilnius",
+   "name": "Vilnius",
+   "pop": 15,
+   "tags": {
+    "continent": "europe",
+    "coastal": false,
+    "biggest": true,
+    "olympic": false,
+    "startsName": false,
+    "euro": true,
+    "english": false,
+    "island": false,
+    "elevation": 112,
+    "southern": false,
+    "landlocked": false
+   }
+  },
+  {
+   "id": "minsk",
+   "name": "Minsk",
+   "pop": 15,
+   "tags": {
+    "continent": "europe",
+    "coastal": false,
+    "biggest": true,
+    "olympic": false,
+    "startsName": false,
+    "euro": false,
+    "english": false,
+    "island": false,
+    "elevation": 220,
+    "southern": false,
+    "landlocked": true
+   }
+  },
+  {
+   "id": "tashkent",
+   "name": "Tashkent",
+   "pop": 15,
+   "tags": {
+    "continent": "asia",
+    "coastal": false,
+    "biggest": true,
+    "olympic": false,
+    "startsName": false,
+    "euro": false,
+    "english": false,
+    "island": false,
+    "elevation": 455,
+    "southern": false,
+    "landlocked": true
+   }
+  },
+  {
+   "id": "astana",
+   "name": "Astana",
+   "aliases": [
+    "nur-sultan"
+   ],
+   "pop": 15,
+   "tags": {
+    "continent": "asia",
+    "coastal": false,
+    "biggest": false,
+    "olympic": false,
+    "startsName": false,
+    "euro": false,
+    "english": false,
+    "island": false,
+    "elevation": 347,
+    "southern": false,
+    "landlocked": true
+   }
+  },
+  {
+   "id": "lusaka",
+   "name": "Lusaka",
+   "pop": 15,
+   "tags": {
+    "continent": "africa",
+    "coastal": false,
+    "biggest": true,
+    "olympic": false,
+    "startsName": false,
+    "euro": false,
+    "english": true,
+    "island": false,
+    "elevation": 1279,
+    "southern": true,
+    "landlocked": true
+   }
+  },
+  {
+   "id": "luanda",
+   "name": "Luanda",
+   "pop": 15,
+   "tags": {
+    "continent": "africa",
+    "coastal": true,
+    "biggest": true,
+    "olympic": false,
+    "startsName": false,
+    "euro": false,
+    "english": false,
+    "island": false,
+    "elevation": 74,
+    "southern": true,
+    "landlocked": false
+   }
+  },
+  {
+   "id": "nassau",
+   "name": "Nassau",
+   "pop": 15,
+   "tags": {
+    "continent": "north america",
+    "coastal": true,
+    "biggest": true,
+    "olympic": false,
+    "startsName": false,
+    "euro": false,
+    "english": true,
+    "island": true,
+    "elevation": 5,
+    "southern": false,
+    "landlocked": false
+   }
+  },
+  {
+   "id": "port-au-prince",
+   "name": "Port-au-Prince",
+   "aliases": [
+    "port au prince"
+   ],
+   "pop": 15,
+   "tags": {
+    "continent": "north america",
+    "coastal": true,
+    "biggest": true,
+    "olympic": false,
+    "startsName": false,
+    "euro": false,
+    "english": false,
+    "island": true,
+    "elevation": 98,
+    "southern": false,
+    "landlocked": false
+   }
+  },
+  {
+   "id": "santo-domingo",
+   "name": "Santo Domingo",
+   "pop": 15,
+   "tags": {
+    "continent": "north america",
+    "coastal": true,
+    "biggest": true,
+    "olympic": false,
+    "startsName": false,
+    "euro": false,
+    "english": false,
+    "island": true,
+    "elevation": 14,
+    "southern": false,
+    "landlocked": false
+   }
+  },
+  {
+   "id": "tirana",
+   "name": "Tirana",
+   "aliases": [
+    "tirane"
+   ],
+   "pop": 15,
+   "tags": {
+    "continent": "europe",
+    "coastal": false,
+    "biggest": true,
+    "olympic": false,
+    "startsName": false,
+    "euro": false,
+    "english": false,
+    "island": false,
+    "elevation": 110,
+    "southern": false,
+    "landlocked": false
+   }
+  },
+  {
+   "id": "sarajevo",
+   "name": "Sarajevo",
+   "pop": 15,
+   "tags": {
+    "continent": "europe",
+    "coastal": false,
+    "biggest": true,
+    "olympic": true,
+    "startsName": false,
+    "euro": false,
+    "english": false,
+    "island": false,
+    "elevation": 518,
+    "southern": false,
+    "landlocked": false
+   }
+  },
+  {
+   "id": "suva",
+   "name": "Suva",
+   "pop": 10,
+   "tags": {
+    "continent": "oceania",
+    "coastal": true,
+    "biggest": true,
+    "olympic": false,
+    "startsName": false,
+    "euro": false,
+    "english": true,
+    "island": true,
+    "elevation": 5,
+    "southern": true,
+    "landlocked": false
+   }
+  },
+  {
+   "id": "port-moresby",
+   "name": "Port Moresby",
+   "pop": 10,
+   "tags": {
+    "continent": "oceania",
+    "coastal": true,
+    "biggest": true,
+    "olympic": false,
+    "startsName": true,
+    "euro": false,
+    "english": true,
+    "island": true,
+    "elevation": 35,
+    "southern": true,
+    "landlocked": false
+   }
+  },
+  {
+   "id": "andorra-la-vella",
+   "name": "Andorra la Vella",
+   "aliases": [
+    "andorra"
+   ],
+   "pop": 10,
+   "tags": {
+    "continent": "europe",
+    "coastal": false,
+    "biggest": true,
+    "olympic": false,
+    "startsName": true,
+    "euro": true,
+    "english": false,
+    "island": false,
+    "elevation": 1023,
+    "southern": false,
+    "landlocked": true
+   }
+  },
+  {
+   "id": "san-marino",
+   "name": "San Marino",
+   "aliases": [
+    "city of san marino"
+   ],
+   "pop": 10,
+   "tags": {
+    "continent": "europe",
+    "coastal": false,
+    "biggest": false,
+    "olympic": false,
+    "startsName": true,
+    "euro": true,
+    "english": false,
+    "island": false,
+    "elevation": 650,
+    "southern": false,
+    "landlocked": true
+   }
+  },
+  {
+   "id": "vaduz",
+   "name": "Vaduz",
+   "pop": 10,
+   "tags": {
+    "continent": "europe",
+    "coastal": false,
+    "biggest": false,
+    "olympic": false,
+    "startsName": false,
+    "euro": false,
+    "english": false,
+    "island": false,
+    "elevation": 455,
+    "southern": false,
+    "landlocked": true
+   }
+  },
+  {
+   "id": "skopje",
+   "name": "Skopje",
+   "pop": 10,
+   "tags": {
+    "continent": "europe",
+    "coastal": false,
+    "biggest": true,
+    "olympic": false,
+    "startsName": false,
+    "euro": false,
+    "english": false,
+    "island": false,
+    "elevation": 240,
+    "southern": false,
+    "landlocked": true
+   }
+  },
+  {
+   "id": "chisinau",
+   "name": "Chisinau",
+   "aliases": [
+    "chișinău",
+    "kishinev"
+   ],
+   "pop": 10,
+   "tags": {
+    "continent": "europe",
+    "coastal": false,
+    "biggest": true,
+    "olympic": false,
+    "startsName": false,
+    "euro": false,
+    "english": false,
+    "island": false,
+    "elevation": 85,
+    "southern": false,
+    "landlocked": true
+   }
+  },
+  {
+   "id": "podgorica",
+   "name": "Podgorica",
+   "pop": 10,
+   "tags": {
+    "continent": "europe",
+    "coastal": false,
+    "biggest": true,
+    "olympic": false,
+    "startsName": false,
+    "euro": true,
+    "english": false,
+    "island": false,
+    "elevation": 44,
+    "southern": false,
+    "landlocked": false
+   }
+  }
+ ]
+}

@@ -1,0 +1,2017 @@
+{
+ "id": "vehicle",
+ "title": "Vehicles",
+ "rules": "Something people ride or drive to travel or to carry things, by its everyday name. Animals don't count. travels = where it usually goes: land (roads and fields), rail, water, air, snow, space. wheelCount = how many wheels touch the ground (tracked vehicles such as tanks count as 0; trains count as 100). engine = has an engine or motor. public = public transport: anyone can buy a ticket or pay a fare to ride. big = usually carries more than 10 people. muscle = moved by its rider's own muscles (pedals, paddles, oars, pushing). work = made for a job other than carrying people (farming, building, rescue, police, deliveries). military = made for armies or navies. steer = what the driver steers with: wheel (a round steering wheel), handlebars, other (a stick, rudder, tiller, rails, nothing). open = you ride it out in the open air, with no roof or cabin around you. oneWordName = its everyday name is one word. wings = has wings.",
+ "source": "Hand-made list: scripts/pools/lists/vehicle.txt (npm run pool:list vehicle)",
+ "built": "2026-12-07",
+ "answers": [
+  {
+   "id": "car",
+   "name": "Car",
+   "aliases": [
+    "automobile",
+    "motorcar",
+    "auto",
+    "cars"
+   ],
+   "pop": 99,
+   "tags": {
+    "travels": "land",
+    "wheelCount": 4,
+    "engine": true,
+    "public": false,
+    "big": false,
+    "muscle": false,
+    "work": false,
+    "military": false,
+    "steer": "wheel",
+    "open": false,
+    "oneWordName": true,
+    "wings": false
+   }
+  },
+  {
+   "id": "bicycle",
+   "name": "Bicycle",
+   "aliases": [
+    "bike",
+    "push bike",
+    "pushbike",
+    "cycle",
+    "pedal bike"
+   ],
+   "pop": 95,
+   "tags": {
+    "travels": "land",
+    "wheelCount": 2,
+    "engine": false,
+    "public": false,
+    "big": false,
+    "muscle": true,
+    "work": false,
+    "military": false,
+    "steer": "handlebars",
+    "open": true,
+    "oneWordName": true,
+    "wings": false
+   }
+  },
+  {
+   "id": "train",
+   "name": "Train",
+   "aliases": [
+    "railway train",
+    "locomotive",
+    "choo choo",
+    "trains"
+   ],
+   "pop": 95,
+   "tags": {
+    "travels": "rail",
+    "wheelCount": 100,
+    "engine": true,
+    "public": true,
+    "big": true,
+    "muscle": false,
+    "work": false,
+    "military": false,
+    "steer": "other",
+    "open": false,
+    "oneWordName": true,
+    "wings": false
+   }
+  },
+  {
+   "id": "plane",
+   "name": "Plane",
+   "aliases": [
+    "airplane",
+    "aeroplane",
+    "aircraft",
+    "jet",
+    "jumbo jet",
+    "airliner",
+    "jet plane"
+   ],
+   "pop": 95,
+   "tags": {
+    "travels": "air",
+    "wheelCount": 10,
+    "engine": true,
+    "public": true,
+    "big": true,
+    "muscle": false,
+    "work": false,
+    "military": false,
+    "steer": "other",
+    "open": false,
+    "oneWordName": true,
+    "wings": true
+   }
+  },
+  {
+   "id": "bus",
+   "name": "Bus",
+   "aliases": [
+    "autobus",
+    "buses"
+   ],
+   "pop": 92,
+   "tags": {
+    "travels": "land",
+    "wheelCount": 6,
+    "engine": true,
+    "public": true,
+    "big": true,
+    "muscle": false,
+    "work": false,
+    "military": false,
+    "steer": "wheel",
+    "open": false,
+    "oneWordName": true,
+    "wings": false
+   }
+  },
+  {
+   "id": "motorcycle",
+   "name": "Motorcycle",
+   "aliases": [
+    "motorbike",
+    "motor bike",
+    "motorcycles"
+   ],
+   "pop": 88,
+   "tags": {
+    "travels": "land",
+    "wheelCount": 2,
+    "engine": true,
+    "public": false,
+    "big": false,
+    "muscle": false,
+    "work": false,
+    "military": false,
+    "steer": "handlebars",
+    "open": true,
+    "oneWordName": true,
+    "wings": false
+   }
+  },
+  {
+   "id": "boat",
+   "name": "Boat",
+   "aliases": [
+    "boats",
+    "motorboat",
+    "motor boat"
+   ],
+   "pop": 88,
+   "tags": {
+    "travels": "water",
+    "wheelCount": 0,
+    "engine": true,
+    "public": false,
+    "big": false,
+    "muscle": false,
+    "work": false,
+    "military": false,
+    "steer": "other",
+    "open": true,
+    "oneWordName": true,
+    "wings": false
+   }
+  },
+  {
+   "id": "truck",
+   "name": "Truck",
+   "aliases": [
+    "lorry",
+    "semi",
+    "semi-truck",
+    "big rig",
+    "18-wheeler",
+    "eighteen wheeler"
+   ],
+   "pop": 85,
+   "tags": {
+    "travels": "land",
+    "wheelCount": 18,
+    "engine": true,
+    "public": false,
+    "big": false,
+    "muscle": false,
+    "work": true,
+    "military": false,
+    "steer": "wheel",
+    "open": false,
+    "oneWordName": true,
+    "wings": false
+   }
+  },
+  {
+   "id": "ship",
+   "name": "Ship",
+   "aliases": [
+    "ships",
+    "ocean liner",
+    "liner"
+   ],
+   "pop": 85,
+   "tags": {
+    "travels": "water",
+    "wheelCount": 0,
+    "engine": true,
+    "public": false,
+    "big": true,
+    "muscle": false,
+    "work": false,
+    "military": false,
+    "steer": "other",
+    "open": false,
+    "oneWordName": true,
+    "wings": false
+   }
+  },
+  {
+   "id": "helicopter",
+   "name": "Helicopter",
+   "aliases": [
+    "chopper",
+    "heli"
+   ],
+   "pop": 85,
+   "tags": {
+    "travels": "air",
+    "wheelCount": 0,
+    "engine": true,
+    "public": false,
+    "big": false,
+    "muscle": false,
+    "work": false,
+    "military": false,
+    "steer": "other",
+    "open": false,
+    "oneWordName": true,
+    "wings": false
+   }
+  },
+  {
+   "id": "van",
+   "name": "Van",
+   "aliases": [
+    "minivan"
+   ],
+   "pop": 75,
+   "tags": {
+    "travels": "land",
+    "wheelCount": 4,
+    "engine": true,
+    "public": false,
+    "big": false,
+    "muscle": false,
+    "work": false,
+    "military": false,
+    "steer": "wheel",
+    "open": false,
+    "oneWordName": true,
+    "wings": false
+   }
+  },
+  {
+   "id": "tractor",
+   "name": "Tractor",
+   "pop": 75,
+   "tags": {
+    "travels": "land",
+    "wheelCount": 4,
+    "engine": true,
+    "public": false,
+    "big": false,
+    "muscle": false,
+    "work": true,
+    "military": false,
+    "steer": "wheel",
+    "open": false,
+    "oneWordName": true,
+    "wings": false
+   }
+  },
+  {
+   "id": "scooter",
+   "name": "Scooter",
+   "aliases": [
+    "kick scooter",
+    "push scooter"
+   ],
+   "pop": 70,
+   "tags": {
+    "travels": "land",
+    "wheelCount": 2,
+    "engine": false,
+    "public": false,
+    "big": false,
+    "muscle": true,
+    "work": false,
+    "military": false,
+    "steer": "handlebars",
+    "open": true,
+    "oneWordName": true,
+    "wings": false
+   }
+  },
+  {
+   "id": "taxi",
+   "name": "Taxi",
+   "aliases": [
+    "cab",
+    "taxicab"
+   ],
+   "pop": 70,
+   "tags": {
+    "travels": "land",
+    "wheelCount": 4,
+    "engine": true,
+    "public": true,
+    "big": false,
+    "muscle": false,
+    "work": false,
+    "military": false,
+    "steer": "wheel",
+    "open": false,
+    "oneWordName": true,
+    "wings": false
+   }
+  },
+  {
+   "id": "fire-engine",
+   "name": "Fire engine",
+   "aliases": [
+    "fire truck",
+    "firetruck"
+   ],
+   "pop": 70,
+   "tags": {
+    "travels": "land",
+    "wheelCount": 6,
+    "engine": true,
+    "public": false,
+    "big": false,
+    "muscle": false,
+    "work": true,
+    "military": false,
+    "steer": "wheel",
+    "open": false,
+    "oneWordName": false,
+    "wings": false
+   }
+  },
+  {
+   "id": "tank",
+   "name": "Tank",
+   "aliases": [
+    "army tank"
+   ],
+   "pop": 70,
+   "tags": {
+    "travels": "land",
+    "wheelCount": 0,
+    "engine": true,
+    "public": false,
+    "big": false,
+    "muscle": false,
+    "work": false,
+    "military": true,
+    "steer": "other",
+    "open": false,
+    "oneWordName": true,
+    "wings": false
+   }
+  },
+  {
+   "id": "submarine",
+   "name": "Submarine",
+   "aliases": [
+    "sub"
+   ],
+   "pop": 70,
+   "tags": {
+    "travels": "water",
+    "wheelCount": 0,
+    "engine": true,
+    "public": false,
+    "big": true,
+    "muscle": false,
+    "work": false,
+    "military": true,
+    "steer": "other",
+    "open": false,
+    "oneWordName": true,
+    "wings": false
+   }
+  },
+  {
+   "id": "hot-air-balloon",
+   "name": "Hot air balloon",
+   "aliases": [
+    "balloon",
+    "hot-air balloon"
+   ],
+   "pop": 70,
+   "tags": {
+    "travels": "air",
+    "wheelCount": 0,
+    "engine": false,
+    "public": false,
+    "big": false,
+    "muscle": false,
+    "work": false,
+    "military": false,
+    "steer": "other",
+    "open": true,
+    "oneWordName": false,
+    "wings": false
+   }
+  },
+  {
+   "id": "skateboard",
+   "name": "Skateboard",
+   "aliases": [
+    "skate board"
+   ],
+   "pop": 65,
+   "tags": {
+    "travels": "land",
+    "wheelCount": 4,
+    "engine": false,
+    "public": false,
+    "big": false,
+    "muscle": true,
+    "work": false,
+    "military": false,
+    "steer": "other",
+    "open": true,
+    "oneWordName": true,
+    "wings": false
+   }
+  },
+  {
+   "id": "ambulance",
+   "name": "Ambulance",
+   "pop": 65,
+   "tags": {
+    "travels": "land",
+    "wheelCount": 4,
+    "engine": true,
+    "public": false,
+    "big": false,
+    "muscle": false,
+    "work": true,
+    "military": false,
+    "steer": "wheel",
+    "open": false,
+    "oneWordName": true,
+    "wings": false
+   }
+  },
+  {
+   "id": "subway",
+   "name": "Subway",
+   "aliases": [
+    "metro",
+    "underground",
+    "tube",
+    "subway train"
+   ],
+   "pop": 65,
+   "tags": {
+    "travels": "rail",
+    "wheelCount": 100,
+    "engine": true,
+    "public": true,
+    "big": true,
+    "muscle": false,
+    "work": false,
+    "military": false,
+    "steer": "other",
+    "open": false,
+    "oneWordName": true,
+    "wings": false
+   }
+  },
+  {
+   "id": "police-car",
+   "name": "Police car",
+   "aliases": [
+    "cop car",
+    "squad car",
+    "patrol car"
+   ],
+   "pop": 60,
+   "tags": {
+    "travels": "land",
+    "wheelCount": 4,
+    "engine": true,
+    "public": false,
+    "big": false,
+    "muscle": false,
+    "work": true,
+    "military": false,
+    "steer": "wheel",
+    "open": false,
+    "oneWordName": false,
+    "wings": false
+   }
+  },
+  {
+   "id": "tram",
+   "name": "Tram",
+   "aliases": [
+    "streetcar",
+    "trolley",
+    "trolley car"
+   ],
+   "pop": 60,
+   "tags": {
+    "travels": "rail",
+    "wheelCount": 8,
+    "engine": true,
+    "public": true,
+    "big": true,
+    "muscle": false,
+    "work": false,
+    "military": false,
+    "steer": "other",
+    "open": false,
+    "oneWordName": true,
+    "wings": false
+   }
+  },
+  {
+   "id": "ferry",
+   "name": "Ferry",
+   "aliases": [
+    "ferryboat",
+    "ferry boat"
+   ],
+   "pop": 60,
+   "tags": {
+    "travels": "water",
+    "wheelCount": 0,
+    "engine": true,
+    "public": true,
+    "big": true,
+    "muscle": false,
+    "work": false,
+    "military": false,
+    "steer": "other",
+    "open": false,
+    "oneWordName": true,
+    "wings": false
+   }
+  },
+  {
+   "id": "sailboat",
+   "name": "Sailboat",
+   "aliases": [
+    "sailing boat",
+    "yacht",
+    "sailing ship"
+   ],
+   "pop": 60,
+   "tags": {
+    "travels": "water",
+    "wheelCount": 0,
+    "engine": false,
+    "public": false,
+    "big": false,
+    "muscle": false,
+    "work": false,
+    "military": false,
+    "steer": "other",
+    "open": true,
+    "oneWordName": true,
+    "wings": false
+   }
+  },
+  {
+   "id": "canoe",
+   "name": "Canoe",
+   "aliases": [
+    "canoes"
+   ],
+   "pop": 60,
+   "tags": {
+    "travels": "water",
+    "wheelCount": 0,
+    "engine": false,
+    "public": false,
+    "big": false,
+    "muscle": true,
+    "work": false,
+    "military": false,
+    "steer": "other",
+    "open": true,
+    "oneWordName": true,
+    "wings": false
+   }
+  },
+  {
+   "id": "rocket",
+   "name": "Rocket",
+   "aliases": [
+    "space rocket"
+   ],
+   "pop": 60,
+   "tags": {
+    "travels": "space",
+    "wheelCount": 0,
+    "engine": true,
+    "public": false,
+    "big": false,
+    "muscle": false,
+    "work": false,
+    "military": false,
+    "steer": "other",
+    "open": false,
+    "oneWordName": true,
+    "wings": false
+   }
+  },
+  {
+   "id": "race-car",
+   "name": "Race car",
+   "aliases": [
+    "racing car",
+    "racecar",
+    "formula one car",
+    "f1 car"
+   ],
+   "pop": 55,
+   "tags": {
+    "travels": "land",
+    "wheelCount": 4,
+    "engine": true,
+    "public": false,
+    "big": false,
+    "muscle": false,
+    "work": false,
+    "military": false,
+    "steer": "wheel",
+    "open": false,
+    "oneWordName": false,
+    "wings": false
+   }
+  },
+  {
+   "id": "garbage-truck",
+   "name": "Garbage truck",
+   "aliases": [
+    "bin lorry",
+    "dustcart",
+    "rubbish truck",
+    "refuse truck",
+    "trash truck"
+   ],
+   "pop": 55,
+   "tags": {
+    "travels": "land",
+    "wheelCount": 6,
+    "engine": true,
+    "public": false,
+    "big": false,
+    "muscle": false,
+    "work": true,
+    "military": false,
+    "steer": "wheel",
+    "open": false,
+    "oneWordName": false,
+    "wings": false
+   }
+  },
+  {
+   "id": "digger",
+   "name": "Digger",
+   "aliases": [
+    "excavator",
+    "jcb",
+    "backhoe"
+   ],
+   "pop": 55,
+   "tags": {
+    "travels": "land",
+    "wheelCount": 0,
+    "engine": true,
+    "public": false,
+    "big": false,
+    "muscle": false,
+    "work": true,
+    "military": false,
+    "steer": "other",
+    "open": false,
+    "oneWordName": true,
+    "wings": false
+   }
+  },
+  {
+   "id": "cruise-ship",
+   "name": "Cruise ship",
+   "aliases": [
+    "cruise liner",
+    "cruise boat"
+   ],
+   "pop": 55,
+   "tags": {
+    "travels": "water",
+    "wheelCount": 0,
+    "engine": true,
+    "public": false,
+    "big": true,
+    "muscle": false,
+    "work": false,
+    "military": false,
+    "steer": "other",
+    "open": false,
+    "oneWordName": false,
+    "wings": false
+   }
+  },
+  {
+   "id": "kayak",
+   "name": "Kayak",
+   "aliases": [
+    "kayaks"
+   ],
+   "pop": 55,
+   "tags": {
+    "travels": "water",
+    "wheelCount": 0,
+    "engine": false,
+    "public": false,
+    "big": false,
+    "muscle": true,
+    "work": false,
+    "military": false,
+    "steer": "other",
+    "open": true,
+    "oneWordName": true,
+    "wings": false
+   }
+  },
+  {
+   "id": "go-kart",
+   "name": "Go-kart",
+   "aliases": [
+    "go kart",
+    "kart",
+    "gokart"
+   ],
+   "pop": 50,
+   "tags": {
+    "travels": "land",
+    "wheelCount": 4,
+    "engine": true,
+    "public": false,
+    "big": false,
+    "muscle": false,
+    "work": false,
+    "military": false,
+    "steer": "wheel",
+    "open": true,
+    "oneWordName": false,
+    "wings": false
+   }
+  },
+  {
+   "id": "limousine",
+   "name": "Limousine",
+   "aliases": [
+    "limo",
+    "stretch limo"
+   ],
+   "pop": 50,
+   "tags": {
+    "travels": "land",
+    "wheelCount": 4,
+    "engine": true,
+    "public": false,
+    "big": false,
+    "muscle": false,
+    "work": false,
+    "military": false,
+    "steer": "wheel",
+    "open": false,
+    "oneWordName": true,
+    "wings": false
+   }
+  },
+  {
+   "id": "suv",
+   "name": "SUV",
+   "aliases": [
+    "jeep",
+    "four-by-four",
+    "4x4",
+    "off-roader"
+   ],
+   "pop": 50,
+   "tags": {
+    "travels": "land",
+    "wheelCount": 4,
+    "engine": true,
+    "public": false,
+    "big": false,
+    "muscle": false,
+    "work": false,
+    "military": false,
+    "steer": "wheel",
+    "open": false,
+    "oneWordName": true,
+    "wings": false
+   }
+  },
+  {
+   "id": "bulldozer",
+   "name": "Bulldozer",
+   "aliases": [
+    "dozer"
+   ],
+   "pop": 50,
+   "tags": {
+    "travels": "land",
+    "wheelCount": 0,
+    "engine": true,
+    "public": false,
+    "big": false,
+    "muscle": false,
+    "work": true,
+    "military": false,
+    "steer": "other",
+    "open": false,
+    "oneWordName": true,
+    "wings": false
+   }
+  },
+  {
+   "id": "jet-ski",
+   "name": "Jet ski",
+   "aliases": [
+    "jetski",
+    "personal watercraft",
+    "waverunner"
+   ],
+   "pop": 50,
+   "tags": {
+    "travels": "water",
+    "wheelCount": 0,
+    "engine": true,
+    "public": false,
+    "big": false,
+    "muscle": false,
+    "work": false,
+    "military": false,
+    "steer": "handlebars",
+    "open": true,
+    "oneWordName": false,
+    "wings": false
+   }
+  },
+  {
+   "id": "fighter-jet",
+   "name": "Fighter jet",
+   "aliases": [
+    "fighter plane",
+    "jet fighter",
+    "fighter"
+   ],
+   "pop": 50,
+   "tags": {
+    "travels": "air",
+    "wheelCount": 3,
+    "engine": true,
+    "public": false,
+    "big": false,
+    "muscle": false,
+    "work": false,
+    "military": true,
+    "steer": "other",
+    "open": false,
+    "oneWordName": false,
+    "wings": true
+   }
+  },
+  {
+   "id": "sled",
+   "name": "Sled",
+   "aliases": [
+    "sledge",
+    "toboggan"
+   ],
+   "pop": 50,
+   "tags": {
+    "travels": "snow",
+    "wheelCount": 0,
+    "engine": false,
+    "public": false,
+    "big": false,
+    "muscle": true,
+    "work": false,
+    "military": false,
+    "steer": "other",
+    "open": true,
+    "oneWordName": true,
+    "wings": false
+   }
+  },
+  {
+   "id": "double-decker-bus",
+   "name": "Double-decker bus",
+   "aliases": [
+    "double decker",
+    "double-decker",
+    "double decker bus"
+   ],
+   "pop": 45,
+   "tags": {
+    "travels": "land",
+    "wheelCount": 6,
+    "engine": true,
+    "public": true,
+    "big": true,
+    "muscle": false,
+    "work": false,
+    "military": false,
+    "steer": "wheel",
+    "open": false,
+    "oneWordName": false,
+    "wings": false
+   }
+  },
+  {
+   "id": "school-bus",
+   "name": "School bus",
+   "pop": 45,
+   "tags": {
+    "travels": "land",
+    "wheelCount": 6,
+    "engine": true,
+    "public": false,
+    "big": true,
+    "muscle": false,
+    "work": false,
+    "military": false,
+    "steer": "wheel",
+    "open": false,
+    "oneWordName": false,
+    "wings": false
+   }
+  },
+  {
+   "id": "tricycle",
+   "name": "Tricycle",
+   "aliases": [
+    "trike"
+   ],
+   "pop": 45,
+   "tags": {
+    "travels": "land",
+    "wheelCount": 3,
+    "engine": false,
+    "public": false,
+    "big": false,
+    "muscle": true,
+    "work": false,
+    "military": false,
+    "steer": "handlebars",
+    "open": true,
+    "oneWordName": true,
+    "wings": false
+   }
+  },
+  {
+   "id": "moped",
+   "name": "Moped",
+   "aliases": [
+    "motor scooter",
+    "vespa"
+   ],
+   "pop": 45,
+   "tags": {
+    "travels": "land",
+    "wheelCount": 2,
+    "engine": true,
+    "public": false,
+    "big": false,
+    "muscle": false,
+    "work": false,
+    "military": false,
+    "steer": "handlebars",
+    "open": true,
+    "oneWordName": true,
+    "wings": false
+   }
+  },
+  {
+   "id": "camper-van",
+   "name": "Camper van",
+   "aliases": [
+    "campervan",
+    "motorhome",
+    "rv"
+   ],
+   "pop": 45,
+   "tags": {
+    "travels": "land",
+    "wheelCount": 4,
+    "engine": true,
+    "public": false,
+    "big": false,
+    "muscle": false,
+    "work": false,
+    "military": false,
+    "steer": "wheel",
+    "open": false,
+    "oneWordName": false,
+    "wings": false
+   }
+  },
+  {
+   "id": "pickup-truck",
+   "name": "Pickup truck",
+   "aliases": [
+    "pickup",
+    "ute",
+    "pick-up"
+   ],
+   "pop": 45,
+   "tags": {
+    "travels": "land",
+    "wheelCount": 4,
+    "engine": true,
+    "public": false,
+    "big": false,
+    "muscle": false,
+    "work": false,
+    "military": false,
+    "steer": "wheel",
+    "open": false,
+    "oneWordName": false,
+    "wings": false
+   }
+  },
+  {
+   "id": "forklift",
+   "name": "Forklift",
+   "aliases": [
+    "fork lift",
+    "forklift truck"
+   ],
+   "pop": 45,
+   "tags": {
+    "travels": "land",
+    "wheelCount": 4,
+    "engine": true,
+    "public": false,
+    "big": false,
+    "muscle": false,
+    "work": true,
+    "military": false,
+    "steer": "wheel",
+    "open": true,
+    "oneWordName": true,
+    "wings": false
+   }
+  },
+  {
+   "id": "bullet-train",
+   "name": "Bullet train",
+   "aliases": [
+    "high-speed train",
+    "shinkansen",
+    "high speed train"
+   ],
+   "pop": 45,
+   "tags": {
+    "travels": "rail",
+    "wheelCount": 100,
+    "engine": true,
+    "public": true,
+    "big": true,
+    "muscle": false,
+    "work": false,
+    "military": false,
+    "steer": "other",
+    "open": false,
+    "oneWordName": false,
+    "wings": false
+   }
+  },
+  {
+   "id": "speedboat",
+   "name": "Speedboat",
+   "aliases": [
+    "powerboat",
+    "speed boat"
+   ],
+   "pop": 45,
+   "tags": {
+    "travels": "water",
+    "wheelCount": 0,
+    "engine": true,
+    "public": false,
+    "big": false,
+    "muscle": false,
+    "work": false,
+    "military": false,
+    "steer": "wheel",
+    "open": true,
+    "oneWordName": true,
+    "wings": false
+   }
+  },
+  {
+   "id": "rowing-boat",
+   "name": "Rowing boat",
+   "aliases": [
+    "rowboat",
+    "row boat",
+    "dinghy"
+   ],
+   "pop": 45,
+   "tags": {
+    "travels": "water",
+    "wheelCount": 0,
+    "engine": false,
+    "public": false,
+    "big": false,
+    "muscle": true,
+    "work": false,
+    "military": false,
+    "steer": "other",
+    "open": true,
+    "oneWordName": false,
+    "wings": false
+   }
+  },
+  {
+   "id": "snowmobile",
+   "name": "Snowmobile",
+   "aliases": [
+    "skidoo",
+    "ski-doo",
+    "snow mobile"
+   ],
+   "pop": 45,
+   "tags": {
+    "travels": "snow",
+    "wheelCount": 0,
+    "engine": true,
+    "public": false,
+    "big": false,
+    "muscle": false,
+    "work": false,
+    "military": false,
+    "steer": "handlebars",
+    "open": true,
+    "oneWordName": true,
+    "wings": false
+   }
+  },
+  {
+   "id": "space-shuttle",
+   "name": "Space shuttle",
+   "aliases": [
+    "shuttle"
+   ],
+   "pop": 45,
+   "tags": {
+    "travels": "space",
+    "wheelCount": 3,
+    "engine": true,
+    "public": false,
+    "big": false,
+    "muscle": false,
+    "work": false,
+    "military": false,
+    "steer": "other",
+    "open": false,
+    "oneWordName": false,
+    "wings": true
+   }
+  },
+  {
+   "id": "coach",
+   "name": "Coach",
+   "aliases": [
+    "motorcoach",
+    "coach bus"
+   ],
+   "pop": 40,
+   "tags": {
+    "travels": "land",
+    "wheelCount": 6,
+    "engine": true,
+    "public": true,
+    "big": true,
+    "muscle": false,
+    "work": false,
+    "military": false,
+    "steer": "wheel",
+    "open": false,
+    "oneWordName": true,
+    "wings": false
+   }
+  },
+  {
+   "id": "unicycle",
+   "name": "Unicycle",
+   "pop": 40,
+   "tags": {
+    "travels": "land",
+    "wheelCount": 1,
+    "engine": false,
+    "public": false,
+    "big": false,
+    "muscle": true,
+    "work": false,
+    "military": false,
+    "steer": "other",
+    "open": true,
+    "oneWordName": true,
+    "wings": false
+   }
+  },
+  {
+   "id": "quad-bike",
+   "name": "Quad bike",
+   "aliases": [
+    "quad",
+    "atv",
+    "four-wheeler"
+   ],
+   "pop": 40,
+   "tags": {
+    "travels": "land",
+    "wheelCount": 4,
+    "engine": true,
+    "public": false,
+    "big": false,
+    "muscle": false,
+    "work": false,
+    "military": false,
+    "steer": "handlebars",
+    "open": true,
+    "oneWordName": false,
+    "wings": false
+   }
+  },
+  {
+   "id": "golf-cart",
+   "name": "Golf cart",
+   "aliases": [
+    "golf buggy"
+   ],
+   "pop": 40,
+   "tags": {
+    "travels": "land",
+    "wheelCount": 4,
+    "engine": true,
+    "public": false,
+    "big": false,
+    "muscle": false,
+    "work": false,
+    "military": false,
+    "steer": "wheel",
+    "open": true,
+    "oneWordName": false,
+    "wings": false
+   }
+  },
+  {
+   "id": "caravan",
+   "name": "Caravan",
+   "aliases": [
+    "trailer",
+    "travel trailer"
+   ],
+   "pop": 40,
+   "tags": {
+    "travels": "land",
+    "wheelCount": 2,
+    "engine": false,
+    "public": false,
+    "big": false,
+    "muscle": false,
+    "work": false,
+    "military": false,
+    "steer": "other",
+    "open": false,
+    "oneWordName": true,
+    "wings": false
+   }
+  },
+  {
+   "id": "dump-truck",
+   "name": "Dump truck",
+   "aliases": [
+    "dumper truck",
+    "tipper truck"
+   ],
+   "pop": 40,
+   "tags": {
+    "travels": "land",
+    "wheelCount": 6,
+    "engine": true,
+    "public": false,
+    "big": false,
+    "muscle": false,
+    "work": true,
+    "military": false,
+    "steer": "wheel",
+    "open": false,
+    "oneWordName": false,
+    "wings": false
+   }
+  },
+  {
+   "id": "ice-cream-van",
+   "name": "Ice cream van",
+   "aliases": [
+    "ice cream truck"
+   ],
+   "pop": 40,
+   "tags": {
+    "travels": "land",
+    "wheelCount": 4,
+    "engine": true,
+    "public": false,
+    "big": false,
+    "muscle": false,
+    "work": true,
+    "military": false,
+    "steer": "wheel",
+    "open": false,
+    "oneWordName": false,
+    "wings": false
+   }
+  },
+  {
+   "id": "rickshaw",
+   "name": "Rickshaw",
+   "aliases": [
+    "cycle rickshaw",
+    "pedicab"
+   ],
+   "pop": 40,
+   "tags": {
+    "travels": "land",
+    "wheelCount": 3,
+    "engine": false,
+    "public": true,
+    "big": false,
+    "muscle": true,
+    "work": false,
+    "military": false,
+    "steer": "handlebars",
+    "open": true,
+    "oneWordName": true,
+    "wings": false
+   }
+  },
+  {
+   "id": "tuk-tuk",
+   "name": "Tuk-tuk",
+   "aliases": [
+    "tuk tuk",
+    "tuktuk",
+    "auto rickshaw",
+    "autorickshaw"
+   ],
+   "pop": 40,
+   "tags": {
+    "travels": "land",
+    "wheelCount": 3,
+    "engine": true,
+    "public": true,
+    "big": false,
+    "muscle": false,
+    "work": false,
+    "military": false,
+    "steer": "handlebars",
+    "open": true,
+    "oneWordName": false,
+    "wings": false
+   }
+  },
+  {
+   "id": "steam-train",
+   "name": "Steam train",
+   "aliases": [
+    "steam locomotive",
+    "steam engine"
+   ],
+   "pop": 40,
+   "tags": {
+    "travels": "rail",
+    "wheelCount": 100,
+    "engine": true,
+    "public": true,
+    "big": true,
+    "muscle": false,
+    "work": false,
+    "military": false,
+    "steer": "other",
+    "open": false,
+    "oneWordName": false,
+    "wings": false
+   }
+  },
+  {
+   "id": "cable-car",
+   "name": "Cable car",
+   "aliases": [
+    "aerial tramway",
+    "gondola lift"
+   ],
+   "pop": 40,
+   "tags": {
+    "travels": "rail",
+    "wheelCount": 0,
+    "engine": true,
+    "public": true,
+    "big": false,
+    "muscle": false,
+    "work": false,
+    "military": false,
+    "steer": "other",
+    "open": false,
+    "oneWordName": false,
+    "wings": false
+   }
+  },
+  {
+   "id": "hovercraft",
+   "name": "Hovercraft",
+   "pop": 40,
+   "tags": {
+    "travels": "water",
+    "wheelCount": 0,
+    "engine": true,
+    "public": true,
+    "big": true,
+    "muscle": false,
+    "work": false,
+    "military": false,
+    "steer": "other",
+    "open": false,
+    "oneWordName": true,
+    "wings": false
+   }
+  },
+  {
+   "id": "glider",
+   "name": "Glider",
+   "aliases": [
+    "sailplane"
+   ],
+   "pop": 40,
+   "tags": {
+    "travels": "air",
+    "wheelCount": 1,
+    "engine": false,
+    "public": false,
+    "big": false,
+    "muscle": false,
+    "work": false,
+    "military": false,
+    "steer": "other",
+    "open": false,
+    "oneWordName": true,
+    "wings": true
+   }
+  },
+  {
+   "id": "airship",
+   "name": "Airship",
+   "aliases": [
+    "blimp",
+    "zeppelin",
+    "dirigible"
+   ],
+   "pop": 40,
+   "tags": {
+    "travels": "air",
+    "wheelCount": 0,
+    "engine": true,
+    "public": false,
+    "big": false,
+    "muscle": false,
+    "work": false,
+    "military": false,
+    "steer": "other",
+    "open": false,
+    "oneWordName": true,
+    "wings": false
+   }
+  },
+  {
+   "id": "sleigh",
+   "name": "Sleigh",
+   "pop": 40,
+   "tags": {
+    "travels": "snow",
+    "wheelCount": 0,
+    "engine": false,
+    "public": false,
+    "big": false,
+    "muscle": false,
+    "work": false,
+    "military": false,
+    "steer": "other",
+    "open": true,
+    "oneWordName": true,
+    "wings": false
+   }
+  },
+  {
+   "id": "electric-scooter",
+   "name": "Electric scooter",
+   "aliases": [
+    "e-scooter",
+    "escooter"
+   ],
+   "pop": 35,
+   "tags": {
+    "travels": "land",
+    "wheelCount": 2,
+    "engine": true,
+    "public": false,
+    "big": false,
+    "muscle": false,
+    "work": false,
+    "military": false,
+    "steer": "handlebars",
+    "open": true,
+    "oneWordName": false,
+    "wings": false
+   }
+  },
+  {
+   "id": "combine-harvester",
+   "name": "Combine harvester",
+   "aliases": [
+    "combine"
+   ],
+   "pop": 35,
+   "tags": {
+    "travels": "land",
+    "wheelCount": 4,
+    "engine": true,
+    "public": false,
+    "big": false,
+    "muscle": false,
+    "work": true,
+    "military": false,
+    "steer": "wheel",
+    "open": false,
+    "oneWordName": false,
+    "wings": false
+   }
+  },
+  {
+   "id": "tow-truck",
+   "name": "Tow truck",
+   "aliases": [
+    "breakdown truck",
+    "wrecker"
+   ],
+   "pop": 35,
+   "tags": {
+    "travels": "land",
+    "wheelCount": 6,
+    "engine": true,
+    "public": false,
+    "big": false,
+    "muscle": false,
+    "work": true,
+    "military": false,
+    "steer": "wheel",
+    "open": false,
+    "oneWordName": false,
+    "wings": false
+   }
+  },
+  {
+   "id": "horse-and-carriage",
+   "name": "Horse and carriage",
+   "aliases": [
+    "carriage",
+    "stagecoach",
+    "horse-drawn carriage",
+    "horse and cart"
+   ],
+   "pop": 35,
+   "tags": {
+    "travels": "land",
+    "wheelCount": 4,
+    "engine": false,
+    "public": false,
+    "big": false,
+    "muscle": false,
+    "work": false,
+    "military": false,
+    "steer": "other",
+    "open": false,
+    "oneWordName": false,
+    "wings": false
+   }
+  },
+  {
+   "id": "aircraft-carrier",
+   "name": "Aircraft carrier",
+   "pop": 35,
+   "tags": {
+    "travels": "water",
+    "wheelCount": 0,
+    "engine": true,
+    "public": false,
+    "big": true,
+    "muscle": false,
+    "work": false,
+    "military": true,
+    "steer": "other",
+    "open": false,
+    "oneWordName": false,
+    "wings": false
+   }
+  },
+  {
+   "id": "gondola",
+   "name": "Gondola",
+   "pop": 35,
+   "tags": {
+    "travels": "water",
+    "wheelCount": 0,
+    "engine": false,
+    "public": false,
+    "big": false,
+    "muscle": true,
+    "work": false,
+    "military": false,
+    "steer": "other",
+    "open": true,
+    "oneWordName": true,
+    "wings": false
+   }
+  },
+  {
+   "id": "raft",
+   "name": "Raft",
+   "pop": 35,
+   "tags": {
+    "travels": "water",
+    "wheelCount": 0,
+    "engine": false,
+    "public": false,
+    "big": false,
+    "muscle": true,
+    "work": false,
+    "military": false,
+    "steer": "other",
+    "open": true,
+    "oneWordName": true,
+    "wings": false
+   }
+  },
+  {
+   "id": "tandem",
+   "name": "Tandem",
+   "aliases": [
+    "tandem bicycle",
+    "tandem bike"
+   ],
+   "pop": 30,
+   "tags": {
+    "travels": "land",
+    "wheelCount": 2,
+    "engine": false,
+    "public": false,
+    "big": false,
+    "muscle": true,
+    "work": false,
+    "military": false,
+    "steer": "handlebars",
+    "open": true,
+    "oneWordName": true,
+    "wings": false
+   }
+  },
+  {
+   "id": "segway",
+   "name": "Segway",
+   "pop": 30,
+   "tags": {
+    "travels": "land",
+    "wheelCount": 2,
+    "engine": true,
+    "public": false,
+    "big": false,
+    "muscle": false,
+    "work": false,
+    "military": false,
+    "steer": "handlebars",
+    "open": true,
+    "oneWordName": true,
+    "wings": false
+   }
+  },
+  {
+   "id": "hoverboard",
+   "name": "Hoverboard",
+   "aliases": [
+    "self-balancing scooter"
+   ],
+   "pop": 30,
+   "tags": {
+    "travels": "land",
+    "wheelCount": 2,
+    "engine": true,
+    "public": false,
+    "big": false,
+    "muscle": false,
+    "work": false,
+    "military": false,
+    "steer": "other",
+    "open": true,
+    "oneWordName": true,
+    "wings": false
+   }
+  },
+  {
+   "id": "steamroller",
+   "name": "Steamroller",
+   "aliases": [
+    "road roller",
+    "steam roller"
+   ],
+   "pop": 30,
+   "tags": {
+    "travels": "land",
+    "wheelCount": 3,
+    "engine": true,
+    "public": false,
+    "big": false,
+    "muscle": false,
+    "work": true,
+    "military": false,
+    "steer": "wheel",
+    "open": false,
+    "oneWordName": true,
+    "wings": false
+   }
+  },
+  {
+   "id": "snowplough",
+   "name": "Snowplough",
+   "aliases": [
+    "snow plow",
+    "snowplow",
+    "snow plough",
+    "gritter"
+   ],
+   "pop": 30,
+   "tags": {
+    "travels": "land",
+    "wheelCount": 6,
+    "engine": true,
+    "public": false,
+    "big": false,
+    "muscle": false,
+    "work": true,
+    "military": false,
+    "steer": "wheel",
+    "open": false,
+    "oneWordName": true,
+    "wings": false
+   }
+  },
+  {
+   "id": "chariot",
+   "name": "Chariot",
+   "pop": 30,
+   "tags": {
+    "travels": "land",
+    "wheelCount": 2,
+    "engine": false,
+    "public": false,
+    "big": false,
+    "muscle": false,
+    "work": false,
+    "military": true,
+    "steer": "other",
+    "open": true,
+    "oneWordName": true,
+    "wings": false
+   }
+  },
+  {
+   "id": "pram",
+   "name": "Pram",
+   "aliases": [
+    "stroller",
+    "pushchair",
+    "baby buggy",
+    "buggy"
+   ],
+   "pop": 30,
+   "tags": {
+    "travels": "land",
+    "wheelCount": 4,
+    "engine": false,
+    "public": false,
+    "big": false,
+    "muscle": true,
+    "work": false,
+    "military": false,
+    "steer": "other",
+    "open": true,
+    "oneWordName": true,
+    "wings": false
+   }
+  },
+  {
+   "id": "wheelchair",
+   "name": "Wheelchair",
+   "pop": 30,
+   "tags": {
+    "travels": "land",
+    "wheelCount": 4,
+    "engine": false,
+    "public": false,
+    "big": false,
+    "muscle": true,
+    "work": false,
+    "military": false,
+    "steer": "other",
+    "open": true,
+    "oneWordName": true,
+    "wings": false
+   }
+  },
+  {
+   "id": "monorail",
+   "name": "Monorail",
+   "pop": 30,
+   "tags": {
+    "travels": "rail",
+    "wheelCount": 8,
+    "engine": true,
+    "public": true,
+    "big": true,
+    "muscle": false,
+    "work": false,
+    "military": false,
+    "steer": "other",
+    "open": false,
+    "oneWordName": true,
+    "wings": false
+   }
+  },
+  {
+   "id": "warship",
+   "name": "Warship",
+   "aliases": [
+    "battleship",
+    "destroyer",
+    "frigate"
+   ],
+   "pop": 30,
+   "tags": {
+    "travels": "water",
+    "wheelCount": 0,
+    "engine": true,
+    "public": false,
+    "big": true,
+    "muscle": false,
+    "work": false,
+    "military": true,
+    "steer": "other",
+    "open": false,
+    "oneWordName": true,
+    "wings": false
+   }
+  },
+  {
+   "id": "private-jet",
+   "name": "Private jet",
+   "aliases": [
+    "business jet",
+    "learjet"
+   ],
+   "pop": 30,
+   "tags": {
+    "travels": "air",
+    "wheelCount": 3,
+    "engine": true,
+    "public": false,
+    "big": false,
+    "muscle": false,
+    "work": false,
+    "military": false,
+    "steer": "other",
+    "open": false,
+    "oneWordName": false,
+    "wings": true
+   }
+  },
+  {
+   "id": "pedalo",
+   "name": "Pedalo",
+   "aliases": [
+    "pedal boat",
+    "paddle boat"
+   ],
+   "pop": 25,
+   "tags": {
+    "travels": "water",
+    "wheelCount": 0,
+    "engine": false,
+    "public": false,
+    "big": false,
+    "muscle": true,
+    "work": false,
+    "military": false,
+    "steer": "other",
+    "open": true,
+    "oneWordName": true,
+    "wings": false
+   }
+  },
+  {
+   "id": "seaplane",
+   "name": "Seaplane",
+   "aliases": [
+    "floatplane",
+    "sea plane"
+   ],
+   "pop": 25,
+   "tags": {
+    "travels": "air",
+    "wheelCount": 0,
+    "engine": true,
+    "public": false,
+    "big": false,
+    "muscle": false,
+    "work": false,
+    "military": false,
+    "steer": "other",
+    "open": false,
+    "oneWordName": true,
+    "wings": true
+   }
+  },
+  {
+   "id": "hang-glider",
+   "name": "Hang glider",
+   "aliases": [
+    "hang-glider"
+   ],
+   "pop": 25,
+   "tags": {
+    "travels": "air",
+    "wheelCount": 0,
+    "engine": false,
+    "public": false,
+    "big": false,
+    "muscle": false,
+    "work": false,
+    "military": false,
+    "steer": "other",
+    "open": true,
+    "oneWordName": false,
+    "wings": true
+   }
+  },
+  {
+   "id": "dog-sled",
+   "name": "Dog sled",
+   "aliases": [
+    "dogsled",
+    "husky sled"
+   ],
+   "pop": 25,
+   "tags": {
+    "travels": "snow",
+    "wheelCount": 0,
+    "engine": false,
+    "public": false,
+    "big": false,
+    "muscle": false,
+    "work": false,
+    "military": false,
+    "steer": "other",
+    "open": true,
+    "oneWordName": false,
+    "wings": false
+   }
+  }
+ ]
+}

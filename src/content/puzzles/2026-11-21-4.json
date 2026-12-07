@@ -1,0 +1,50 @@
+{
+  "id": "band-girl-groups",
+  "area": "music",
+  "prompt": "Name a band or group",
+  "poolId": "band",
+  "difficulty": "medium",
+  "vein": "Girl groups from outside the USA",
+  "filters": [
+    {
+      "rule": "Name doesn't start with \"The\"",
+      "test": {
+        "tag": "startsThe",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Not from the USA",
+      "test": {
+        "tag": "country",
+        "op": "!=",
+        "value": "usa"
+      }
+    },
+    {
+      "rule": "Not a rock band",
+      "test": {
+        "tag": "genre",
+        "op": "!=",
+        "value": "rock"
+      }
+    },
+    {
+      "rule": "Singers, not a band",
+      "test": {
+        "tag": "vocalGroup",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "All women",
+      "test": {
+        "tag": "lineup",
+        "op": "==",
+        "value": "female"
+      }
+    }
+  ]
+}

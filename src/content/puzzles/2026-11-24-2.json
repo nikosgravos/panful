@@ -1,0 +1,50 @@
+{
+  "id": "solarsystem-moonless-sights",
+  "area": "nature",
+  "prompt": "Name something in our solar system",
+  "poolId": "solarsystem",
+  "difficulty": "easy",
+  "vein": "Rocky sights in the sky with no moons",
+  "filters": [
+    {
+      "rule": "Seen in the night sky",
+      "test": {
+        "tag": "visible",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "Not bigger than Earth",
+      "test": {
+        "tag": "size",
+        "op": "!=",
+        "value": "huge"
+      }
+    },
+    {
+      "rule": "Not a moon",
+      "test": {
+        "tag": "kind",
+        "op": "!=",
+        "value": "moon"
+      }
+    },
+    {
+      "rule": "Made of rock or ice, not gas",
+      "test": {
+        "tag": "rocky",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "Has no moons of its own",
+      "test": {
+        "tag": "moons",
+        "op": "==",
+        "value": false
+      }
+    }
+  ]
+}

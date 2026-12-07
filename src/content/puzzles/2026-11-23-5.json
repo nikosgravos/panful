@@ -1,0 +1,50 @@
+{
+  "id": "holiday-indian-one-day",
+  "area": "culture",
+  "prompt": "Name a holiday or festival",
+  "poolId": "holiday",
+  "difficulty": "hard",
+  "vein": "One-day festivals of India",
+  "filters": [
+    {
+      "rule": "Lasts just one day",
+      "test": {
+        "tag": "multiDay",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Its date is set by the moon",
+      "test": {
+        "tag": "lunar",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "Not a Christian holiday",
+      "test": {
+        "tag": "religion",
+        "op": "!=",
+        "value": "christian"
+      }
+    },
+    {
+      "rule": "Gifts aren't a tradition",
+      "test": {
+        "tag": "gifts",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Celebrated mainly in India",
+      "test": {
+        "tag": "country",
+        "op": "==",
+        "value": "india"
+      }
+    }
+  ]
+}

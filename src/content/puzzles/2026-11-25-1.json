@@ -1,0 +1,50 @@
+{
+  "id": "bug-flying-pests",
+  "area": "nature",
+  "prompt": "Name a bug",
+  "poolId": "bug",
+  "difficulty": "easy",
+  "vein": "Flying pests that don't bite or sting",
+  "filters": [
+    {
+      "rule": "Doesn't sting",
+      "test": {
+        "tag": "stings",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Name doesn't end in \"fly\"",
+      "test": {
+        "tag": "endsFly",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "A pest in homes or crops",
+      "test": {
+        "tag": "pest",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "Doesn't drink blood",
+      "test": {
+        "tag": "blood",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Can fly",
+      "test": {
+        "tag": "flies",
+        "op": "==",
+        "value": true
+      }
+    }
+  ]
+}

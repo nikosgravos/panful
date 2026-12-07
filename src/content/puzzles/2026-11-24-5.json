@@ -1,0 +1,50 @@
+{
+  "id": "pokemon-tall-flyers",
+  "area": "games",
+  "prompt": "Name a Pokémon",
+  "poolId": "pokemon",
+  "difficulty": "hard",
+  "vein": "Big evolved fliers that aren't starters",
+  "filters": [
+    {
+      "rule": "Evolves from another Pokémon",
+      "test": {
+        "tag": "evolvedForm",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "1.5 m tall or more",
+      "test": {
+        "tag": "height",
+        "op": "==",
+        "value": "tall"
+      }
+    },
+    {
+      "rule": "Part Flying type",
+      "test": {
+        "tag": "types",
+        "op": "includes",
+        "value": "flying"
+      }
+    },
+    {
+      "rule": "Not a starter Pokémon",
+      "test": {
+        "tag": "starter",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Not blue",
+      "test": {
+        "tag": "colour",
+        "op": "!=",
+        "value": "blue"
+      }
+    }
+  ]
+}

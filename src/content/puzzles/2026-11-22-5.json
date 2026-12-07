@@ -1,0 +1,50 @@
+{
+  "id": "island-italian",
+  "area": "world",
+  "prompt": "Name an island",
+  "poolId": "island",
+  "difficulty": "hard",
+  "vein": "Italian islands with no volcano",
+  "filters": [
+    {
+      "rule": "Smaller than 100,000 km²",
+      "test": {
+        "tag": "size",
+        "op": "!=",
+        "value": "big"
+      }
+    },
+    {
+      "rule": "No national capital on it",
+      "test": {
+        "tag": "hasCapital",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "In the Mediterranean",
+      "test": {
+        "tag": "sea",
+        "op": "==",
+        "value": "mediterranean"
+      }
+    },
+    {
+      "rule": "Belongs to Italy",
+      "test": {
+        "tag": "country",
+        "op": "==",
+        "value": "italy"
+      }
+    },
+    {
+      "rule": "No famous volcano",
+      "test": {
+        "tag": "volcanic",
+        "op": "==",
+        "value": false
+      }
+    }
+  ]
+}

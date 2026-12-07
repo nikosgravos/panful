@@ -1,0 +1,2076 @@
+{
+ "id": "island",
+ "title": "Islands",
+ "rules": "A single island, by its name. Groups of islands (the Canaries, the Maldives, Japan) don't count. sea = the water around it: atlantic (with the North Sea, Channel and Irish Sea), pacific (with the South China Sea), indian (with the Persian Gulf), mediterranean, caribbean, arctic or baltic. country = the country it belongs to (several if it's split; British Crown Dependencies and territories count as uk). nation = the island is a country of its own, or most of one. size = big (over 100,000 km²), medium (1,000–100,000 km²) or small (under 1,000 km²). volcanic = famous for a volcano. tropical = lies in the tropics. hasCapital = a country's capital city is on it. english = English is the main language there. shared = split between two or more countries. icy = mostly covered in ice and snow. prison = famous as a prison or a place of exile. namedAfter = named after a person or a saint.",
+ "source": "Hand-made list: scripts/pools/lists/island.txt (npm run pool:list island)",
+ "built": "2026-12-07",
+ "answers": [
+  {
+   "id": "iceland",
+   "name": "Iceland",
+   "pop": 75,
+   "tags": {
+    "sea": "atlantic",
+    "country": "iceland",
+    "nation": true,
+    "size": "big",
+    "volcanic": true,
+    "tropical": false,
+    "hasCapital": true,
+    "english": false,
+    "shared": false,
+    "icy": false,
+    "prison": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "greenland",
+   "name": "Greenland",
+   "pop": 75,
+   "tags": {
+    "sea": "arctic",
+    "country": "denmark",
+    "nation": false,
+    "size": "big",
+    "volcanic": false,
+    "tropical": false,
+    "hasCapital": false,
+    "english": false,
+    "shared": false,
+    "icy": true,
+    "prison": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "great-britain",
+   "name": "Great Britain",
+   "aliases": [
+    "britain",
+    "gb"
+   ],
+   "pop": 70,
+   "tags": {
+    "sea": "atlantic",
+    "country": "uk",
+    "nation": true,
+    "size": "big",
+    "volcanic": false,
+    "tropical": false,
+    "hasCapital": true,
+    "english": true,
+    "shared": false,
+    "icy": false,
+    "prison": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "ireland",
+   "name": "Ireland",
+   "pop": 70,
+   "tags": {
+    "sea": "atlantic",
+    "country": "several",
+    "nation": true,
+    "size": "medium",
+    "volcanic": false,
+    "tropical": false,
+    "hasCapital": true,
+    "english": true,
+    "shared": true,
+    "icy": false,
+    "prison": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "madagascar",
+   "name": "Madagascar",
+   "pop": 70,
+   "tags": {
+    "sea": "indian",
+    "country": "madagascar",
+    "nation": true,
+    "size": "big",
+    "volcanic": false,
+    "tropical": true,
+    "hasCapital": true,
+    "english": false,
+    "shared": false,
+    "icy": false,
+    "prison": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "sicily",
+   "name": "Sicily",
+   "aliases": [
+    "sicilia"
+   ],
+   "pop": 65,
+   "tags": {
+    "sea": "mediterranean",
+    "country": "italy",
+    "nation": false,
+    "size": "medium",
+    "volcanic": true,
+    "tropical": false,
+    "hasCapital": false,
+    "english": false,
+    "shared": false,
+    "icy": false,
+    "prison": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "bali",
+   "name": "Bali",
+   "pop": 65,
+   "tags": {
+    "sea": "indian",
+    "country": "indonesia",
+    "nation": false,
+    "size": "medium",
+    "volcanic": true,
+    "tropical": true,
+    "hasCapital": false,
+    "english": false,
+    "shared": false,
+    "icy": false,
+    "prison": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "hawaii",
+   "name": "Hawaii",
+   "aliases": [
+    "big island",
+    "hawaii island",
+    "hawai'i"
+   ],
+   "pop": 60,
+   "tags": {
+    "sea": "pacific",
+    "country": "usa",
+    "nation": false,
+    "size": "medium",
+    "volcanic": true,
+    "tropical": true,
+    "hasCapital": false,
+    "english": true,
+    "shared": false,
+    "icy": false,
+    "prison": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "jamaica",
+   "name": "Jamaica",
+   "pop": 60,
+   "tags": {
+    "sea": "caribbean",
+    "country": "jamaica",
+    "nation": true,
+    "size": "medium",
+    "volcanic": false,
+    "tropical": true,
+    "hasCapital": true,
+    "english": true,
+    "shared": false,
+    "icy": false,
+    "prison": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "cuba",
+   "name": "Cuba",
+   "pop": 60,
+   "tags": {
+    "sea": "caribbean",
+    "country": "cuba",
+    "nation": true,
+    "size": "big",
+    "volcanic": false,
+    "tropical": true,
+    "hasCapital": true,
+    "english": false,
+    "shared": false,
+    "icy": false,
+    "prison": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "sri-lanka",
+   "name": "Sri Lanka",
+   "aliases": [
+    "ceylon"
+   ],
+   "pop": 55,
+   "tags": {
+    "sea": "indian",
+    "country": "sri lanka",
+    "nation": true,
+    "size": "medium",
+    "volcanic": false,
+    "tropical": true,
+    "hasCapital": true,
+    "english": false,
+    "shared": false,
+    "icy": false,
+    "prison": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "crete",
+   "name": "Crete",
+   "pop": 50,
+   "tags": {
+    "sea": "mediterranean",
+    "country": "greece",
+    "nation": false,
+    "size": "medium",
+    "volcanic": false,
+    "tropical": false,
+    "hasCapital": false,
+    "english": false,
+    "shared": false,
+    "icy": false,
+    "prison": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "cyprus",
+   "name": "Cyprus",
+   "pop": 50,
+   "tags": {
+    "sea": "mediterranean",
+    "country": "cyprus",
+    "nation": true,
+    "size": "medium",
+    "volcanic": false,
+    "tropical": false,
+    "hasCapital": true,
+    "english": false,
+    "shared": true,
+    "icy": false,
+    "prison": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "malta",
+   "name": "Malta",
+   "pop": 50,
+   "tags": {
+    "sea": "mediterranean",
+    "country": "malta",
+    "nation": true,
+    "size": "small",
+    "volcanic": false,
+    "tropical": false,
+    "hasCapital": true,
+    "english": true,
+    "shared": false,
+    "icy": false,
+    "prison": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "mallorca",
+   "name": "Mallorca",
+   "aliases": [
+    "majorca"
+   ],
+   "pop": 50,
+   "tags": {
+    "sea": "mediterranean",
+    "country": "spain",
+    "nation": false,
+    "size": "medium",
+    "volcanic": false,
+    "tropical": false,
+    "hasCapital": false,
+    "english": false,
+    "shared": false,
+    "icy": false,
+    "prison": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "ibiza",
+   "name": "Ibiza",
+   "pop": 50,
+   "tags": {
+    "sea": "mediterranean",
+    "country": "spain",
+    "nation": false,
+    "size": "small",
+    "volcanic": false,
+    "tropical": false,
+    "hasCapital": false,
+    "english": false,
+    "shared": false,
+    "icy": false,
+    "prison": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "tenerife",
+   "name": "Tenerife",
+   "pop": 50,
+   "tags": {
+    "sea": "atlantic",
+    "country": "spain",
+    "nation": false,
+    "size": "medium",
+    "volcanic": true,
+    "tropical": false,
+    "hasCapital": false,
+    "english": false,
+    "shared": false,
+    "icy": false,
+    "prison": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "santorini",
+   "name": "Santorini",
+   "aliases": [
+    "thira",
+    "thera"
+   ],
+   "pop": 50,
+   "tags": {
+    "sea": "mediterranean",
+    "country": "greece",
+    "nation": false,
+    "size": "small",
+    "volcanic": true,
+    "tropical": false,
+    "hasCapital": false,
+    "english": false,
+    "shared": false,
+    "icy": false,
+    "prison": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "taiwan",
+   "name": "Taiwan",
+   "aliases": [
+    "formosa"
+   ],
+   "pop": 50,
+   "tags": {
+    "sea": "pacific",
+    "country": "taiwan",
+    "nation": true,
+    "size": "medium",
+    "volcanic": false,
+    "tropical": true,
+    "hasCapital": true,
+    "english": false,
+    "shared": false,
+    "icy": false,
+    "prison": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "sardinia",
+   "name": "Sardinia",
+   "aliases": [
+    "sardegna"
+   ],
+   "pop": 45,
+   "tags": {
+    "sea": "mediterranean",
+    "country": "italy",
+    "nation": false,
+    "size": "medium",
+    "volcanic": false,
+    "tropical": false,
+    "hasCapital": false,
+    "english": false,
+    "shared": false,
+    "icy": false,
+    "prison": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "alcatraz",
+   "name": "Alcatraz",
+   "aliases": [
+    "the rock",
+    "alcatraz island"
+   ],
+   "pop": 45,
+   "tags": {
+    "sea": "pacific",
+    "country": "usa",
+    "nation": false,
+    "size": "small",
+    "volcanic": false,
+    "tropical": false,
+    "hasCapital": false,
+    "english": true,
+    "shared": false,
+    "icy": false,
+    "prison": true,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "manhattan",
+   "name": "Manhattan",
+   "pop": 45,
+   "tags": {
+    "sea": "atlantic",
+    "country": "usa",
+    "nation": false,
+    "size": "small",
+    "volcanic": false,
+    "tropical": false,
+    "hasCapital": false,
+    "english": true,
+    "shared": false,
+    "icy": false,
+    "prison": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "borneo",
+   "name": "Borneo",
+   "pop": 45,
+   "tags": {
+    "sea": "pacific",
+    "country": "several",
+    "nation": false,
+    "size": "big",
+    "volcanic": false,
+    "tropical": true,
+    "hasCapital": true,
+    "english": false,
+    "shared": true,
+    "icy": false,
+    "prison": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "singapore",
+   "name": "Singapore",
+   "pop": 45,
+   "tags": {
+    "sea": "pacific",
+    "country": "singapore",
+    "nation": true,
+    "size": "small",
+    "volcanic": false,
+    "tropical": true,
+    "hasCapital": true,
+    "english": true,
+    "shared": false,
+    "icy": false,
+    "prison": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "easter-island",
+   "name": "Easter Island",
+   "aliases": [
+    "rapa nui"
+   ],
+   "pop": 45,
+   "tags": {
+    "sea": "pacific",
+    "country": "chile",
+    "nation": false,
+    "size": "small",
+    "volcanic": false,
+    "tropical": false,
+    "hasCapital": false,
+    "english": false,
+    "shared": false,
+    "icy": false,
+    "prison": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "puerto-rico",
+   "name": "Puerto Rico",
+   "pop": 45,
+   "tags": {
+    "sea": "caribbean",
+    "country": "usa",
+    "nation": false,
+    "size": "medium",
+    "volcanic": false,
+    "tropical": true,
+    "hasCapital": false,
+    "english": false,
+    "shared": false,
+    "icy": false,
+    "prison": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "corsica",
+   "name": "Corsica",
+   "aliases": [
+    "corse"
+   ],
+   "pop": 40,
+   "tags": {
+    "sea": "mediterranean",
+    "country": "france",
+    "nation": false,
+    "size": "medium",
+    "volcanic": false,
+    "tropical": false,
+    "hasCapital": false,
+    "english": false,
+    "shared": false,
+    "icy": false,
+    "prison": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "bermuda",
+   "name": "Bermuda",
+   "pop": 40,
+   "tags": {
+    "sea": "atlantic",
+    "country": "uk",
+    "nation": false,
+    "size": "small",
+    "volcanic": false,
+    "tropical": false,
+    "hasCapital": false,
+    "english": true,
+    "shared": false,
+    "icy": false,
+    "prison": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "maui",
+   "name": "Maui",
+   "pop": 40,
+   "tags": {
+    "sea": "pacific",
+    "country": "usa",
+    "nation": false,
+    "size": "medium",
+    "volcanic": true,
+    "tropical": true,
+    "hasCapital": false,
+    "english": true,
+    "shared": false,
+    "icy": false,
+    "prison": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "java",
+   "name": "Java",
+   "aliases": [
+    "jawa"
+   ],
+   "pop": 40,
+   "tags": {
+    "sea": "indian",
+    "country": "indonesia",
+    "nation": false,
+    "size": "big",
+    "volcanic": true,
+    "tropical": true,
+    "hasCapital": true,
+    "english": false,
+    "shared": false,
+    "icy": false,
+    "prison": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "tasmania",
+   "name": "Tasmania",
+   "aliases": [
+    "tassie"
+   ],
+   "pop": 40,
+   "tags": {
+    "sea": "pacific",
+    "country": "australia",
+    "nation": false,
+    "size": "medium",
+    "volcanic": false,
+    "tropical": false,
+    "hasCapital": false,
+    "english": true,
+    "shared": false,
+    "icy": false,
+    "prison": false,
+    "namedAfter": true
+   }
+  },
+  {
+   "id": "tahiti",
+   "name": "Tahiti",
+   "pop": 40,
+   "tags": {
+    "sea": "pacific",
+    "country": "france",
+    "nation": false,
+    "size": "medium",
+    "volcanic": false,
+    "tropical": true,
+    "hasCapital": false,
+    "english": false,
+    "shared": false,
+    "icy": false,
+    "prison": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "barbados",
+   "name": "Barbados",
+   "pop": 40,
+   "tags": {
+    "sea": "caribbean",
+    "country": "barbados",
+    "nation": true,
+    "size": "small",
+    "volcanic": false,
+    "tropical": true,
+    "hasCapital": true,
+    "english": true,
+    "shared": false,
+    "icy": false,
+    "prison": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "mykonos",
+   "name": "Mykonos",
+   "pop": 35,
+   "tags": {
+    "sea": "mediterranean",
+    "country": "greece",
+    "nation": false,
+    "size": "small",
+    "volcanic": false,
+    "tropical": false,
+    "hasCapital": false,
+    "english": false,
+    "shared": false,
+    "icy": false,
+    "prison": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "rhodes",
+   "name": "Rhodes",
+   "aliases": [
+    "rodos"
+   ],
+   "pop": 35,
+   "tags": {
+    "sea": "mediterranean",
+    "country": "greece",
+    "nation": false,
+    "size": "medium",
+    "volcanic": false,
+    "tropical": false,
+    "hasCapital": false,
+    "english": false,
+    "shared": false,
+    "icy": false,
+    "prison": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "corfu",
+   "name": "Corfu",
+   "aliases": [
+    "kerkyra"
+   ],
+   "pop": 35,
+   "tags": {
+    "sea": "mediterranean",
+    "country": "greece",
+    "nation": false,
+    "size": "small",
+    "volcanic": false,
+    "tropical": false,
+    "hasCapital": false,
+    "english": false,
+    "shared": false,
+    "icy": false,
+    "prison": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "oahu",
+   "name": "Oahu",
+   "aliases": [
+    "o'ahu"
+   ],
+   "pop": 35,
+   "tags": {
+    "sea": "pacific",
+    "country": "usa",
+    "nation": false,
+    "size": "medium",
+    "volcanic": false,
+    "tropical": true,
+    "hasCapital": false,
+    "english": true,
+    "shared": false,
+    "icy": false,
+    "prison": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "sumatra",
+   "name": "Sumatra",
+   "pop": 35,
+   "tags": {
+    "sea": "indian",
+    "country": "indonesia",
+    "nation": false,
+    "size": "big",
+    "volcanic": true,
+    "tropical": true,
+    "hasCapital": false,
+    "english": false,
+    "shared": false,
+    "icy": false,
+    "prison": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "new-guinea",
+   "name": "New Guinea",
+   "aliases": [
+    "papua"
+   ],
+   "pop": 35,
+   "tags": {
+    "sea": "pacific",
+    "country": "several",
+    "nation": false,
+    "size": "big",
+    "volcanic": false,
+    "tropical": true,
+    "hasCapital": true,
+    "english": false,
+    "shared": true,
+    "icy": false,
+    "prison": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "phuket",
+   "name": "Phuket",
+   "pop": 35,
+   "tags": {
+    "sea": "indian",
+    "country": "thailand",
+    "nation": false,
+    "size": "small",
+    "volcanic": false,
+    "tropical": true,
+    "hasCapital": false,
+    "english": false,
+    "shared": false,
+    "icy": false,
+    "prison": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "bora-bora",
+   "name": "Bora Bora",
+   "pop": 35,
+   "tags": {
+    "sea": "pacific",
+    "country": "france",
+    "nation": false,
+    "size": "small",
+    "volcanic": false,
+    "tropical": true,
+    "hasCapital": false,
+    "english": false,
+    "shared": false,
+    "icy": false,
+    "prison": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "mauritius",
+   "name": "Mauritius",
+   "pop": 35,
+   "tags": {
+    "sea": "indian",
+    "country": "mauritius",
+    "nation": true,
+    "size": "medium",
+    "volcanic": false,
+    "tropical": true,
+    "hasCapital": true,
+    "english": false,
+    "shared": false,
+    "icy": false,
+    "prison": false,
+    "namedAfter": true
+   }
+  },
+  {
+   "id": "lanzarote",
+   "name": "Lanzarote",
+   "pop": 30,
+   "tags": {
+    "sea": "atlantic",
+    "country": "spain",
+    "nation": false,
+    "size": "small",
+    "volcanic": true,
+    "tropical": false,
+    "hasCapital": false,
+    "english": false,
+    "shared": false,
+    "icy": false,
+    "prison": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "capri",
+   "name": "Capri",
+   "pop": 30,
+   "tags": {
+    "sea": "mediterranean",
+    "country": "italy",
+    "nation": false,
+    "size": "small",
+    "volcanic": false,
+    "tropical": false,
+    "hasCapital": false,
+    "english": false,
+    "shared": false,
+    "icy": false,
+    "prison": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "jersey",
+   "name": "Jersey",
+   "pop": 30,
+   "tags": {
+    "sea": "atlantic",
+    "country": "uk",
+    "nation": false,
+    "size": "small",
+    "volcanic": false,
+    "tropical": false,
+    "hasCapital": false,
+    "english": true,
+    "shared": false,
+    "icy": false,
+    "prison": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "isle-of-wight",
+   "name": "Isle of Wight",
+   "pop": 30,
+   "tags": {
+    "sea": "atlantic",
+    "country": "uk",
+    "nation": false,
+    "size": "small",
+    "volcanic": false,
+    "tropical": false,
+    "hasCapital": false,
+    "english": true,
+    "shared": false,
+    "icy": false,
+    "prison": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "long-island",
+   "name": "Long Island",
+   "pop": 30,
+   "tags": {
+    "sea": "atlantic",
+    "country": "usa",
+    "nation": false,
+    "size": "medium",
+    "volcanic": false,
+    "tropical": false,
+    "hasCapital": false,
+    "english": true,
+    "shared": false,
+    "icy": false,
+    "prison": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "vancouver-island",
+   "name": "Vancouver Island",
+   "pop": 30,
+   "tags": {
+    "sea": "pacific",
+    "country": "canada",
+    "nation": false,
+    "size": "medium",
+    "volcanic": false,
+    "tropical": false,
+    "hasCapital": false,
+    "english": true,
+    "shared": false,
+    "icy": false,
+    "prison": false,
+    "namedAfter": true
+   }
+  },
+  {
+   "id": "newfoundland",
+   "name": "Newfoundland",
+   "pop": 30,
+   "tags": {
+    "sea": "atlantic",
+    "country": "canada",
+    "nation": false,
+    "size": "big",
+    "volcanic": false,
+    "tropical": false,
+    "hasCapital": false,
+    "english": true,
+    "shared": false,
+    "icy": false,
+    "prison": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "zanzibar",
+   "name": "Zanzibar",
+   "aliases": [
+    "unguja"
+   ],
+   "pop": 30,
+   "tags": {
+    "sea": "indian",
+    "country": "tanzania",
+    "nation": false,
+    "size": "medium",
+    "volcanic": false,
+    "tropical": true,
+    "hasCapital": false,
+    "english": false,
+    "shared": false,
+    "icy": false,
+    "prison": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "trinidad",
+   "name": "Trinidad",
+   "aliases": [
+    "trinidad and tobago"
+   ],
+   "pop": 30,
+   "tags": {
+    "sea": "caribbean",
+    "country": "trinidad and tobago",
+    "nation": true,
+    "size": "medium",
+    "volcanic": false,
+    "tropical": true,
+    "hasCapital": true,
+    "english": true,
+    "shared": false,
+    "icy": false,
+    "prison": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "aruba",
+   "name": "Aruba",
+   "pop": 30,
+   "tags": {
+    "sea": "caribbean",
+    "country": "netherlands",
+    "nation": false,
+    "size": "small",
+    "volcanic": false,
+    "tropical": true,
+    "hasCapital": false,
+    "english": false,
+    "shared": false,
+    "icy": false,
+    "prison": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "gran-canaria",
+   "name": "Gran Canaria",
+   "pop": 25,
+   "tags": {
+    "sea": "atlantic",
+    "country": "spain",
+    "nation": false,
+    "size": "medium",
+    "volcanic": false,
+    "tropical": false,
+    "hasCapital": false,
+    "english": false,
+    "shared": false,
+    "icy": false,
+    "prison": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "madeira",
+   "name": "Madeira",
+   "pop": 25,
+   "tags": {
+    "sea": "atlantic",
+    "country": "portugal",
+    "nation": false,
+    "size": "small",
+    "volcanic": false,
+    "tropical": false,
+    "hasCapital": false,
+    "english": false,
+    "shared": false,
+    "icy": false,
+    "prison": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "isle-of-man",
+   "name": "Isle of Man",
+   "pop": 25,
+   "tags": {
+    "sea": "atlantic",
+    "country": "uk",
+    "nation": false,
+    "size": "small",
+    "volcanic": false,
+    "tropical": false,
+    "hasCapital": false,
+    "english": true,
+    "shared": false,
+    "icy": false,
+    "prison": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "skye",
+   "name": "Skye",
+   "aliases": [
+    "isle of skye"
+   ],
+   "pop": 25,
+   "tags": {
+    "sea": "atlantic",
+    "country": "uk",
+    "nation": false,
+    "size": "medium",
+    "volcanic": false,
+    "tropical": false,
+    "hasCapital": false,
+    "english": true,
+    "shared": false,
+    "icy": false,
+    "prison": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "kauai",
+   "name": "Kauai",
+   "aliases": [
+    "kaua'i"
+   ],
+   "pop": 25,
+   "tags": {
+    "sea": "pacific",
+    "country": "usa",
+    "nation": false,
+    "size": "medium",
+    "volcanic": false,
+    "tropical": true,
+    "hasCapital": false,
+    "english": true,
+    "shared": false,
+    "icy": false,
+    "prison": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "guam",
+   "name": "Guam",
+   "pop": 25,
+   "tags": {
+    "sea": "pacific",
+    "country": "usa",
+    "nation": false,
+    "size": "small",
+    "volcanic": false,
+    "tropical": true,
+    "hasCapital": false,
+    "english": true,
+    "shared": false,
+    "icy": false,
+    "prison": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "ellis-island",
+   "name": "Ellis Island",
+   "pop": 25,
+   "tags": {
+    "sea": "atlantic",
+    "country": "usa",
+    "nation": false,
+    "size": "small",
+    "volcanic": false,
+    "tropical": false,
+    "hasCapital": false,
+    "english": true,
+    "shared": false,
+    "icy": false,
+    "prison": false,
+    "namedAfter": true
+   }
+  },
+  {
+   "id": "key-west",
+   "name": "Key West",
+   "pop": 25,
+   "tags": {
+    "sea": "atlantic",
+    "country": "usa",
+    "nation": false,
+    "size": "small",
+    "volcanic": false,
+    "tropical": false,
+    "hasCapital": false,
+    "english": true,
+    "shared": false,
+    "icy": false,
+    "prison": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "prince-edward-island",
+   "name": "Prince Edward Island",
+   "aliases": [
+    "pei"
+   ],
+   "pop": 25,
+   "tags": {
+    "sea": "atlantic",
+    "country": "canada",
+    "nation": false,
+    "size": "medium",
+    "volcanic": false,
+    "tropical": false,
+    "hasCapital": false,
+    "english": true,
+    "shared": false,
+    "icy": false,
+    "prison": false,
+    "namedAfter": true
+   }
+  },
+  {
+   "id": "honshu",
+   "name": "Honshu",
+   "aliases": [
+    "honshū"
+   ],
+   "pop": 25,
+   "tags": {
+    "sea": "pacific",
+    "country": "japan",
+    "nation": false,
+    "size": "big",
+    "volcanic": true,
+    "tropical": false,
+    "hasCapital": true,
+    "english": false,
+    "shared": false,
+    "icy": false,
+    "prison": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "hokkaido",
+   "name": "Hokkaido",
+   "aliases": [
+    "hokkaidō"
+   ],
+   "pop": 25,
+   "tags": {
+    "sea": "pacific",
+    "country": "japan",
+    "nation": false,
+    "size": "medium",
+    "volcanic": false,
+    "tropical": false,
+    "hasCapital": false,
+    "english": false,
+    "shared": false,
+    "icy": false,
+    "prison": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "okinawa",
+   "name": "Okinawa",
+   "pop": 25,
+   "tags": {
+    "sea": "pacific",
+    "country": "japan",
+    "nation": false,
+    "size": "medium",
+    "volcanic": false,
+    "tropical": false,
+    "hasCapital": false,
+    "english": false,
+    "shared": false,
+    "icy": false,
+    "prison": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "hong-kong-island",
+   "name": "Hong Kong Island",
+   "aliases": [
+    "hong kong"
+   ],
+   "pop": 25,
+   "tags": {
+    "sea": "pacific",
+    "country": "china",
+    "nation": false,
+    "size": "small",
+    "volcanic": false,
+    "tropical": true,
+    "hasCapital": false,
+    "english": true,
+    "shared": false,
+    "icy": false,
+    "prison": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "north-island",
+   "name": "North Island",
+   "aliases": [
+    "te ika-a-māui"
+   ],
+   "pop": 25,
+   "tags": {
+    "sea": "pacific",
+    "country": "new zealand",
+    "nation": false,
+    "size": "big",
+    "volcanic": true,
+    "tropical": false,
+    "hasCapital": true,
+    "english": true,
+    "shared": false,
+    "icy": false,
+    "prison": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "south-island",
+   "name": "South Island",
+   "aliases": [
+    "te waipounamu"
+   ],
+   "pop": 25,
+   "tags": {
+    "sea": "pacific",
+    "country": "new zealand",
+    "nation": false,
+    "size": "big",
+    "volcanic": false,
+    "tropical": false,
+    "hasCapital": false,
+    "english": true,
+    "shared": false,
+    "icy": false,
+    "prison": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "robben-island",
+   "name": "Robben Island",
+   "pop": 25,
+   "tags": {
+    "sea": "atlantic",
+    "country": "south africa",
+    "nation": false,
+    "size": "small",
+    "volcanic": false,
+    "tropical": false,
+    "hasCapital": false,
+    "english": true,
+    "shared": false,
+    "icy": false,
+    "prison": true,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "saint-lucia",
+   "name": "Saint Lucia",
+   "aliases": [
+    "st lucia"
+   ],
+   "pop": 25,
+   "tags": {
+    "sea": "caribbean",
+    "country": "saint lucia",
+    "nation": true,
+    "size": "small",
+    "volcanic": false,
+    "tropical": true,
+    "hasCapital": true,
+    "english": true,
+    "shared": false,
+    "icy": false,
+    "prison": false,
+    "namedAfter": true
+   }
+  },
+  {
+   "id": "hispaniola",
+   "name": "Hispaniola",
+   "pop": 25,
+   "tags": {
+    "sea": "caribbean",
+    "country": "several",
+    "nation": false,
+    "size": "medium",
+    "volcanic": false,
+    "tropical": true,
+    "hasCapital": true,
+    "english": false,
+    "shared": true,
+    "icy": false,
+    "prison": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "menorca",
+   "name": "Menorca",
+   "aliases": [
+    "minorca"
+   ],
+   "pop": 20,
+   "tags": {
+    "sea": "mediterranean",
+    "country": "spain",
+    "nation": false,
+    "size": "small",
+    "volcanic": false,
+    "tropical": false,
+    "hasCapital": false,
+    "english": false,
+    "shared": false,
+    "icy": false,
+    "prison": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "lesbos",
+   "name": "Lesbos",
+   "aliases": [
+    "lesvos"
+   ],
+   "pop": 20,
+   "tags": {
+    "sea": "mediterranean",
+    "country": "greece",
+    "nation": false,
+    "size": "medium",
+    "volcanic": false,
+    "tropical": false,
+    "hasCapital": false,
+    "english": false,
+    "shared": false,
+    "icy": false,
+    "prison": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "kos",
+   "name": "Kos",
+   "pop": 20,
+   "tags": {
+    "sea": "mediterranean",
+    "country": "greece",
+    "nation": false,
+    "size": "small",
+    "volcanic": false,
+    "tropical": false,
+    "hasCapital": false,
+    "english": false,
+    "shared": false,
+    "icy": false,
+    "prison": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "zakynthos",
+   "name": "Zakynthos",
+   "aliases": [
+    "zante"
+   ],
+   "pop": 20,
+   "tags": {
+    "sea": "mediterranean",
+    "country": "greece",
+    "nation": false,
+    "size": "small",
+    "volcanic": false,
+    "tropical": false,
+    "hasCapital": false,
+    "english": false,
+    "shared": false,
+    "icy": false,
+    "prison": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "elba",
+   "name": "Elba",
+   "pop": 20,
+   "tags": {
+    "sea": "mediterranean",
+    "country": "italy",
+    "nation": false,
+    "size": "small",
+    "volcanic": false,
+    "tropical": false,
+    "hasCapital": false,
+    "english": false,
+    "shared": false,
+    "icy": false,
+    "prison": true,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "guernsey",
+   "name": "Guernsey",
+   "pop": 20,
+   "tags": {
+    "sea": "atlantic",
+    "country": "uk",
+    "nation": false,
+    "size": "small",
+    "volcanic": false,
+    "tropical": false,
+    "hasCapital": false,
+    "english": true,
+    "shared": false,
+    "icy": false,
+    "prison": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "anglesey",
+   "name": "Anglesey",
+   "aliases": [
+    "ynys môn"
+   ],
+   "pop": 20,
+   "tags": {
+    "sea": "atlantic",
+    "country": "uk",
+    "nation": false,
+    "size": "small",
+    "volcanic": false,
+    "tropical": false,
+    "hasCapital": false,
+    "english": true,
+    "shared": false,
+    "icy": false,
+    "prison": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "saint-helena",
+   "name": "Saint Helena",
+   "aliases": [
+    "st helena"
+   ],
+   "pop": 20,
+   "tags": {
+    "sea": "atlantic",
+    "country": "uk",
+    "nation": false,
+    "size": "small",
+    "volcanic": false,
+    "tropical": true,
+    "hasCapital": false,
+    "english": true,
+    "shared": false,
+    "icy": false,
+    "prison": true,
+    "namedAfter": true
+   }
+  },
+  {
+   "id": "baffin-island",
+   "name": "Baffin Island",
+   "aliases": [
+    "baffin"
+   ],
+   "pop": 20,
+   "tags": {
+    "sea": "arctic",
+    "country": "canada",
+    "nation": false,
+    "size": "big",
+    "volcanic": false,
+    "tropical": false,
+    "hasCapital": false,
+    "english": false,
+    "shared": false,
+    "icy": true,
+    "prison": false,
+    "namedAfter": true
+   }
+  },
+  {
+   "id": "martha-s-vineyard",
+   "name": "Martha's Vineyard",
+   "aliases": [
+    "marthas vineyard"
+   ],
+   "pop": 20,
+   "tags": {
+    "sea": "atlantic",
+    "country": "usa",
+    "nation": false,
+    "size": "small",
+    "volcanic": false,
+    "tropical": false,
+    "hasCapital": false,
+    "english": true,
+    "shared": false,
+    "icy": false,
+    "prison": false,
+    "namedAfter": true
+   }
+  },
+  {
+   "id": "nantucket",
+   "name": "Nantucket",
+   "pop": 20,
+   "tags": {
+    "sea": "atlantic",
+    "country": "usa",
+    "nation": false,
+    "size": "small",
+    "volcanic": false,
+    "tropical": false,
+    "hasCapital": false,
+    "english": true,
+    "shared": false,
+    "icy": false,
+    "prison": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "luzon",
+   "name": "Luzon",
+   "pop": 20,
+   "tags": {
+    "sea": "pacific",
+    "country": "philippines",
+    "nation": false,
+    "size": "big",
+    "volcanic": true,
+    "tropical": true,
+    "hasCapital": true,
+    "english": false,
+    "shared": false,
+    "icy": false,
+    "prison": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "christmas-island",
+   "name": "Christmas Island",
+   "pop": 20,
+   "tags": {
+    "sea": "indian",
+    "country": "australia",
+    "nation": false,
+    "size": "small",
+    "volcanic": false,
+    "tropical": true,
+    "hasCapital": false,
+    "english": true,
+    "shared": false,
+    "icy": false,
+    "prison": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "bahrain",
+   "name": "Bahrain",
+   "pop": 20,
+   "tags": {
+    "sea": "indian",
+    "country": "bahrain",
+    "nation": true,
+    "size": "small",
+    "volcanic": false,
+    "tropical": false,
+    "hasCapital": true,
+    "english": false,
+    "shared": false,
+    "icy": false,
+    "prison": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "curacao",
+   "name": "Curaçao",
+   "aliases": [
+    "curacao"
+   ],
+   "pop": 20,
+   "tags": {
+    "sea": "caribbean",
+    "country": "netherlands",
+    "nation": false,
+    "size": "small",
+    "volcanic": false,
+    "tropical": true,
+    "hasCapital": false,
+    "english": false,
+    "shared": false,
+    "icy": false,
+    "prison": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "grand-cayman",
+   "name": "Grand Cayman",
+   "aliases": [
+    "cayman islands",
+    "cayman"
+   ],
+   "pop": 20,
+   "tags": {
+    "sea": "caribbean",
+    "country": "uk",
+    "nation": false,
+    "size": "small",
+    "volcanic": false,
+    "tropical": true,
+    "hasCapital": false,
+    "english": true,
+    "shared": false,
+    "icy": false,
+    "prison": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "cozumel",
+   "name": "Cozumel",
+   "pop": 20,
+   "tags": {
+    "sea": "caribbean",
+    "country": "mexico",
+    "nation": false,
+    "size": "small",
+    "volcanic": false,
+    "tropical": true,
+    "hasCapital": false,
+    "english": false,
+    "shared": false,
+    "icy": false,
+    "prison": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "stromboli",
+   "name": "Stromboli",
+   "pop": 20,
+   "tags": {
+    "sea": "mediterranean",
+    "country": "italy",
+    "nation": false,
+    "size": "small",
+    "volcanic": true,
+    "tropical": false,
+    "hasCapital": false,
+    "english": false,
+    "shared": false,
+    "icy": false,
+    "prison": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "gozo",
+   "name": "Gozo",
+   "pop": 15,
+   "tags": {
+    "sea": "mediterranean",
+    "country": "malta",
+    "nation": false,
+    "size": "small",
+    "volcanic": false,
+    "tropical": false,
+    "hasCapital": false,
+    "english": true,
+    "shared": false,
+    "icy": false,
+    "prison": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "lampedusa",
+   "name": "Lampedusa",
+   "pop": 15,
+   "tags": {
+    "sea": "mediterranean",
+    "country": "italy",
+    "nation": false,
+    "size": "small",
+    "volcanic": false,
+    "tropical": false,
+    "hasCapital": false,
+    "english": false,
+    "shared": false,
+    "icy": false,
+    "prison": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "gotland",
+   "name": "Gotland",
+   "pop": 15,
+   "tags": {
+    "sea": "baltic",
+    "country": "sweden",
+    "nation": false,
+    "size": "medium",
+    "volcanic": false,
+    "tropical": false,
+    "hasCapital": false,
+    "english": false,
+    "shared": false,
+    "icy": false,
+    "prison": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "zealand",
+   "name": "Zealand",
+   "aliases": [
+    "sjælland"
+   ],
+   "pop": 15,
+   "tags": {
+    "sea": "baltic",
+    "country": "denmark",
+    "nation": false,
+    "size": "medium",
+    "volcanic": false,
+    "tropical": false,
+    "hasCapital": true,
+    "english": false,
+    "shared": false,
+    "icy": false,
+    "prison": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "spitsbergen",
+   "name": "Spitsbergen",
+   "aliases": [
+    "svalbard"
+   ],
+   "pop": 15,
+   "tags": {
+    "sea": "arctic",
+    "country": "norway",
+    "nation": false,
+    "size": "medium",
+    "volcanic": false,
+    "tropical": false,
+    "hasCapital": false,
+    "english": false,
+    "shared": false,
+    "icy": true,
+    "prison": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "kodiak",
+   "name": "Kodiak",
+   "aliases": [
+    "kodiak island"
+   ],
+   "pop": 15,
+   "tags": {
+    "sea": "pacific",
+    "country": "usa",
+    "nation": false,
+    "size": "medium",
+    "volcanic": false,
+    "tropical": false,
+    "hasCapital": false,
+    "english": true,
+    "shared": false,
+    "icy": false,
+    "prison": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "timor",
+   "name": "Timor",
+   "pop": 15,
+   "tags": {
+    "sea": "indian",
+    "country": "several",
+    "nation": false,
+    "size": "medium",
+    "volcanic": false,
+    "tropical": true,
+    "hasCapital": true,
+    "english": false,
+    "shared": true,
+    "icy": false,
+    "prison": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "boracay",
+   "name": "Boracay",
+   "pop": 15,
+   "tags": {
+    "sea": "pacific",
+    "country": "philippines",
+    "nation": false,
+    "size": "small",
+    "volcanic": false,
+    "tropical": true,
+    "hasCapital": false,
+    "english": false,
+    "shared": false,
+    "icy": false,
+    "prison": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "sakhalin",
+   "name": "Sakhalin",
+   "pop": 15,
+   "tags": {
+    "sea": "pacific",
+    "country": "russia",
+    "nation": false,
+    "size": "medium",
+    "volcanic": false,
+    "tropical": false,
+    "hasCapital": false,
+    "english": false,
+    "shared": false,
+    "icy": false,
+    "prison": true,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "viti-levu",
+   "name": "Viti Levu",
+   "pop": 15,
+   "tags": {
+    "sea": "pacific",
+    "country": "fiji",
+    "nation": false,
+    "size": "medium",
+    "volcanic": false,
+    "tropical": true,
+    "hasCapital": true,
+    "english": true,
+    "shared": false,
+    "icy": false,
+    "prison": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "socotra",
+   "name": "Socotra",
+   "pop": 15,
+   "tags": {
+    "sea": "indian",
+    "country": "yemen",
+    "nation": false,
+    "size": "medium",
+    "volcanic": false,
+    "tropical": true,
+    "hasCapital": false,
+    "english": false,
+    "shared": false,
+    "icy": false,
+    "prison": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "devil-s-island",
+   "name": "Devil's Island",
+   "aliases": [
+    "devils island"
+   ],
+   "pop": 15,
+   "tags": {
+    "sea": "atlantic",
+    "country": "france",
+    "nation": false,
+    "size": "small",
+    "volcanic": false,
+    "tropical": true,
+    "hasCapital": false,
+    "english": false,
+    "shared": false,
+    "icy": false,
+    "prison": true,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "ischia",
+   "name": "Ischia",
+   "pop": 15,
+   "tags": {
+    "sea": "mediterranean",
+    "country": "italy",
+    "nation": false,
+    "size": "small",
+    "volcanic": true,
+    "tropical": false,
+    "hasCapital": false,
+    "english": false,
+    "shared": false,
+    "icy": false,
+    "prison": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "murano",
+   "name": "Murano",
+   "pop": 15,
+   "tags": {
+    "sea": "mediterranean",
+    "country": "italy",
+    "nation": false,
+    "size": "small",
+    "volcanic": false,
+    "tropical": false,
+    "hasCapital": false,
+    "english": false,
+    "shared": false,
+    "icy": false,
+    "prison": false,
+    "namedAfter": false
+   }
+  }
+ ]
+}

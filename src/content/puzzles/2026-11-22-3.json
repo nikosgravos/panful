@@ -1,0 +1,50 @@
+{
+  "id": "tree-evergreen-fruit",
+  "area": "nature",
+  "prompt": "Name a tree",
+  "poolId": "tree",
+  "difficulty": "medium",
+  "vein": "Evergreen fruit trees from Asia",
+  "filters": [
+    {
+      "rule": "No famous autumn colours",
+      "test": {
+        "tag": "autumn",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Not a conifer",
+      "test": {
+        "tag": "conifer",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Keeps its leaves all year",
+      "test": {
+        "tag": "evergreen",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "Grows a fruit people eat",
+      "test": {
+        "tag": "fruit",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "First grew wild in Asia",
+      "test": {
+        "tag": "native",
+        "op": "==",
+        "value": "asia"
+      }
+    }
+  ]
+}

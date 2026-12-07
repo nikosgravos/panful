@@ -1,0 +1,50 @@
+{
+  "id": "sandwich-meat-cheese-roll",
+  "area": "food",
+  "prompt": "Name a sandwich",
+  "poolId": "sandwich",
+  "difficulty": "easy",
+  "vein": "Meat and cheese in a roll",
+  "filters": [
+    {
+      "rule": "No bacon",
+      "test": {
+        "tag": "bacon",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Has meat in it",
+      "test": {
+        "tag": "meat",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "Not on sliced bread",
+      "test": {
+        "tag": "bread",
+        "op": "!=",
+        "value": "sliced"
+      }
+    },
+    {
+      "rule": "Has cheese in it",
+      "test": {
+        "tag": "cheese",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "Not named after a person/place",
+      "test": {
+        "tag": "namedAfter",
+        "op": "==",
+        "value": false
+      }
+    }
+  ]
+}

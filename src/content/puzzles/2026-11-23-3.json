@@ -1,0 +1,50 @@
+{
+  "id": "dinosaur-flying",
+  "area": "nature",
+  "prompt": "Name a dinosaur",
+  "poolId": "dinosaur",
+  "difficulty": "medium",
+  "vein": "Flying reptiles",
+  "filters": [
+    {
+      "rule": "Walked on four legs",
+      "test": {
+        "tag": "legs",
+        "op": "==",
+        "value": 4
+      }
+    },
+    {
+      "rule": "No horns",
+      "test": {
+        "tag": "horns",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "No armour, spikes or club",
+      "test": {
+        "tag": "armour",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Under 15 metres long",
+      "test": {
+        "tag": "size",
+        "op": "!=",
+        "value": "giant"
+      }
+    },
+    {
+      "rule": "Could fly",
+      "test": {
+        "tag": "flies",
+        "op": "==",
+        "value": true
+      }
+    }
+  ]
+}

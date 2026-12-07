@@ -1,0 +1,50 @@
+{
+  "id": "athlete-french-football",
+  "area": "sport",
+  "prompt": "Name a famous athlete",
+  "poolId": "athlete",
+  "difficulty": "medium",
+  "vein": "French football stars",
+  "filters": [
+    {
+      "rule": "Never won Olympic gold",
+      "test": {
+        "tag": "olympic",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Plays football (soccer)",
+      "test": {
+        "tag": "sport",
+        "op": "==",
+        "value": "football"
+      }
+    },
+    {
+      "rule": "Not born in the 1980s",
+      "test": {
+        "tag": "born",
+        "op": "!=",
+        "value": "1980s"
+      }
+    },
+    {
+      "rule": "Not known by just one name",
+      "test": {
+        "tag": "oneName",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Played for France",
+      "test": {
+        "tag": "country",
+        "op": "==",
+        "value": "france"
+      }
+    }
+  ]
+}

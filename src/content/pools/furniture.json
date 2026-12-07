@@ -1,0 +1,2481 @@
+{
+ "id": "furniture",
+ "title": "Furniture",
+ "rules": "A piece of furniture for a home, office or garden, by its everyday name. Appliances, rugs and ornaments don't count. room = the room it mainly belongs in: living, bedroom, kitchen, dining, office, bathroom, garden, hall, nursery, or any (found all over the house). seat = made for sitting on. sleep = made for sleeping on. storage = its main job is holding or storing things (cupboards, shelves, racks). drawers = it has drawers (most of them do). doors = it has doors that open. soft = padded or cushioned all over. outdoor = made to stand outdoors. wheels = it usually stands on wheels. folds = it folds, unfolds or changes shape (a recliner leans back, a sofa bed opens out). back = it has a backrest to lean on. kids = made for babies or children. size = small (one hand can lift it), medium (one person can carry it) or big (it takes two people). seatCount = how many people it seats (0 if it isn't made for sitting on). top = you put things down on its flat top (tables, desks, chests). wood = usually made of wood you can see. twoWordName = its name is two or more words.",
+ "source": "Hand-made list: scripts/pools/lists/furniture.txt (npm run pool:list furniture)",
+ "built": "2026-12-07",
+ "answers": [
+  {
+   "id": "chair",
+   "name": "Chair",
+   "aliases": [
+    "chairs"
+   ],
+   "pop": 98,
+   "tags": {
+    "room": "any",
+    "seat": true,
+    "sleep": false,
+    "storage": false,
+    "drawers": false,
+    "doors": false,
+    "soft": false,
+    "outdoor": false,
+    "wheels": false,
+    "folds": false,
+    "back": true,
+    "kids": false,
+    "size": "small",
+    "seatCount": 1,
+    "top": false,
+    "wood": true,
+    "twoWordName": false
+   }
+  },
+  {
+   "id": "table",
+   "name": "Table",
+   "aliases": [
+    "tables"
+   ],
+   "pop": 97,
+   "tags": {
+    "room": "any",
+    "seat": false,
+    "sleep": false,
+    "storage": false,
+    "drawers": false,
+    "doors": false,
+    "soft": false,
+    "outdoor": false,
+    "wheels": false,
+    "folds": false,
+    "back": false,
+    "kids": false,
+    "size": "medium",
+    "seatCount": 0,
+    "top": true,
+    "wood": true,
+    "twoWordName": false
+   }
+  },
+  {
+   "id": "bed",
+   "name": "Bed",
+   "aliases": [
+    "beds",
+    "bed frame"
+   ],
+   "pop": 96,
+   "tags": {
+    "room": "bedroom",
+    "seat": false,
+    "sleep": true,
+    "storage": false,
+    "drawers": false,
+    "doors": false,
+    "soft": true,
+    "outdoor": false,
+    "wheels": false,
+    "folds": false,
+    "back": false,
+    "kids": false,
+    "size": "big",
+    "seatCount": 0,
+    "top": false,
+    "wood": true,
+    "twoWordName": false
+   }
+  },
+  {
+   "id": "sofa",
+   "name": "Sofa",
+   "aliases": [
+    "couch",
+    "settee",
+    "sofas",
+    "couches"
+   ],
+   "pop": 95,
+   "tags": {
+    "room": "living",
+    "seat": true,
+    "sleep": false,
+    "storage": false,
+    "drawers": false,
+    "doors": false,
+    "soft": true,
+    "outdoor": false,
+    "wheels": false,
+    "folds": false,
+    "back": true,
+    "kids": false,
+    "size": "big",
+    "seatCount": 3,
+    "top": false,
+    "wood": false,
+    "twoWordName": false
+   }
+  },
+  {
+   "id": "desk",
+   "name": "Desk",
+   "aliases": [
+    "desks",
+    "writing desk",
+    "computer desk"
+   ],
+   "pop": 88,
+   "tags": {
+    "room": "office",
+    "seat": false,
+    "sleep": false,
+    "storage": false,
+    "drawers": true,
+    "doors": false,
+    "soft": false,
+    "outdoor": false,
+    "wheels": false,
+    "folds": false,
+    "back": false,
+    "kids": false,
+    "size": "medium",
+    "seatCount": 0,
+    "top": true,
+    "wood": true,
+    "twoWordName": false
+   }
+  },
+  {
+   "id": "wardrobe",
+   "name": "Wardrobe",
+   "aliases": [
+    "closet",
+    "armoire",
+    "wardrobes"
+   ],
+   "pop": 85,
+   "tags": {
+    "room": "bedroom",
+    "seat": false,
+    "sleep": false,
+    "storage": true,
+    "drawers": false,
+    "doors": true,
+    "soft": false,
+    "outdoor": false,
+    "wheels": false,
+    "folds": false,
+    "back": false,
+    "kids": false,
+    "size": "big",
+    "seatCount": 0,
+    "top": false,
+    "wood": true,
+    "twoWordName": false
+   }
+  },
+  {
+   "id": "armchair",
+   "name": "Armchair",
+   "aliases": [
+    "arm chair",
+    "armchairs"
+   ],
+   "pop": 85,
+   "tags": {
+    "room": "living",
+    "seat": true,
+    "sleep": false,
+    "storage": false,
+    "drawers": false,
+    "doors": false,
+    "soft": true,
+    "outdoor": false,
+    "wheels": false,
+    "folds": false,
+    "back": true,
+    "kids": false,
+    "size": "medium",
+    "seatCount": 1,
+    "top": false,
+    "wood": false,
+    "twoWordName": false
+   }
+  },
+  {
+   "id": "stool",
+   "name": "Stool",
+   "aliases": [
+    "stools"
+   ],
+   "pop": 82,
+   "tags": {
+    "room": "kitchen",
+    "seat": true,
+    "sleep": false,
+    "storage": false,
+    "drawers": false,
+    "doors": false,
+    "soft": false,
+    "outdoor": false,
+    "wheels": false,
+    "folds": false,
+    "back": false,
+    "kids": false,
+    "size": "small",
+    "seatCount": 1,
+    "top": false,
+    "wood": true,
+    "twoWordName": false
+   }
+  },
+  {
+   "id": "bookcase",
+   "name": "Bookcase",
+   "aliases": [
+    "bookshelf",
+    "bookshelves",
+    "bookcases"
+   ],
+   "pop": 80,
+   "tags": {
+    "room": "living",
+    "seat": false,
+    "sleep": false,
+    "storage": true,
+    "drawers": false,
+    "doors": false,
+    "soft": false,
+    "outdoor": false,
+    "wheels": false,
+    "folds": false,
+    "back": false,
+    "kids": false,
+    "size": "big",
+    "seatCount": 0,
+    "top": false,
+    "wood": true,
+    "twoWordName": false
+   }
+  },
+  {
+   "id": "cupboard",
+   "name": "Cupboard",
+   "aliases": [
+    "cupboards"
+   ],
+   "pop": 80,
+   "tags": {
+    "room": "kitchen",
+    "seat": false,
+    "sleep": false,
+    "storage": true,
+    "drawers": false,
+    "doors": true,
+    "soft": false,
+    "outdoor": false,
+    "wheels": false,
+    "folds": false,
+    "back": false,
+    "kids": false,
+    "size": "medium",
+    "seatCount": 0,
+    "top": false,
+    "wood": true,
+    "twoWordName": false
+   }
+  },
+  {
+   "id": "bench",
+   "name": "Bench",
+   "aliases": [
+    "benches"
+   ],
+   "pop": 78,
+   "tags": {
+    "room": "any",
+    "seat": true,
+    "sleep": false,
+    "storage": false,
+    "drawers": false,
+    "doors": false,
+    "soft": false,
+    "outdoor": false,
+    "wheels": false,
+    "folds": false,
+    "back": false,
+    "kids": false,
+    "size": "medium",
+    "seatCount": 3,
+    "top": false,
+    "wood": true,
+    "twoWordName": false
+   }
+  },
+  {
+   "id": "coffee-table",
+   "name": "Coffee table",
+   "aliases": [
+    "coffee tables"
+   ],
+   "pop": 75,
+   "tags": {
+    "room": "living",
+    "seat": false,
+    "sleep": false,
+    "storage": false,
+    "drawers": false,
+    "doors": false,
+    "soft": false,
+    "outdoor": false,
+    "wheels": false,
+    "folds": false,
+    "back": false,
+    "kids": false,
+    "size": "medium",
+    "seatCount": 0,
+    "top": true,
+    "wood": true,
+    "twoWordName": true
+   }
+  },
+  {
+   "id": "bunk-bed",
+   "name": "Bunk bed",
+   "aliases": [
+    "bunk beds",
+    "bunks",
+    "bunk"
+   ],
+   "pop": 75,
+   "tags": {
+    "room": "bedroom",
+    "seat": false,
+    "sleep": true,
+    "storage": false,
+    "drawers": false,
+    "doors": false,
+    "soft": true,
+    "outdoor": false,
+    "wheels": false,
+    "folds": false,
+    "back": false,
+    "kids": true,
+    "size": "big",
+    "seatCount": 0,
+    "top": false,
+    "wood": true,
+    "twoWordName": true
+   }
+  },
+  {
+   "id": "dining-table",
+   "name": "Dining table",
+   "aliases": [
+    "dinner table",
+    "kitchen table"
+   ],
+   "pop": 72,
+   "tags": {
+    "room": "dining",
+    "seat": false,
+    "sleep": false,
+    "storage": false,
+    "drawers": false,
+    "doors": false,
+    "soft": false,
+    "outdoor": false,
+    "wheels": false,
+    "folds": false,
+    "back": false,
+    "kids": false,
+    "size": "big",
+    "seatCount": 0,
+    "top": true,
+    "wood": true,
+    "twoWordName": true
+   }
+  },
+  {
+   "id": "bean-bag",
+   "name": "Bean bag",
+   "aliases": [
+    "beanbag",
+    "bean bag chair",
+    "beanbags"
+   ],
+   "pop": 72,
+   "tags": {
+    "room": "living",
+    "seat": true,
+    "sleep": false,
+    "storage": false,
+    "drawers": false,
+    "doors": false,
+    "soft": true,
+    "outdoor": false,
+    "wheels": false,
+    "folds": false,
+    "back": false,
+    "kids": false,
+    "size": "medium",
+    "seatCount": 1,
+    "top": false,
+    "wood": false,
+    "twoWordName": true
+   }
+  },
+  {
+   "id": "chest-of-drawers",
+   "name": "Chest of drawers",
+   "aliases": [
+    "dresser",
+    "drawers",
+    "tallboy"
+   ],
+   "pop": 70,
+   "tags": {
+    "room": "bedroom",
+    "seat": false,
+    "sleep": false,
+    "storage": true,
+    "drawers": true,
+    "doors": false,
+    "soft": false,
+    "outdoor": false,
+    "wheels": false,
+    "folds": false,
+    "back": false,
+    "kids": false,
+    "size": "medium",
+    "seatCount": 0,
+    "top": true,
+    "wood": true,
+    "twoWordName": true
+   }
+  },
+  {
+   "id": "cabinet",
+   "name": "Cabinet",
+   "aliases": [
+    "cabinets"
+   ],
+   "pop": 70,
+   "tags": {
+    "room": "any",
+    "seat": false,
+    "sleep": false,
+    "storage": true,
+    "drawers": false,
+    "doors": true,
+    "soft": false,
+    "outdoor": false,
+    "wheels": false,
+    "folds": false,
+    "back": false,
+    "kids": false,
+    "size": "medium",
+    "seatCount": 0,
+    "top": false,
+    "wood": true,
+    "twoWordName": false
+   }
+  },
+  {
+   "id": "rocking-chair",
+   "name": "Rocking chair",
+   "aliases": [
+    "rocker",
+    "rocking chairs"
+   ],
+   "pop": 70,
+   "tags": {
+    "room": "living",
+    "seat": true,
+    "sleep": false,
+    "storage": false,
+    "drawers": false,
+    "doors": false,
+    "soft": false,
+    "outdoor": false,
+    "wheels": false,
+    "folds": false,
+    "back": true,
+    "kids": false,
+    "size": "medium",
+    "seatCount": 1,
+    "top": false,
+    "wood": true,
+    "twoWordName": true
+   }
+  },
+  {
+   "id": "office-chair",
+   "name": "Office chair",
+   "aliases": [
+    "desk chair",
+    "swivel chair",
+    "computer chair"
+   ],
+   "pop": 70,
+   "tags": {
+    "room": "office",
+    "seat": true,
+    "sleep": false,
+    "storage": false,
+    "drawers": false,
+    "doors": false,
+    "soft": true,
+    "outdoor": false,
+    "wheels": true,
+    "folds": false,
+    "back": true,
+    "kids": false,
+    "size": "medium",
+    "seatCount": 1,
+    "top": false,
+    "wood": false,
+    "twoWordName": true
+   }
+  },
+  {
+   "id": "shelf",
+   "name": "Shelf",
+   "aliases": [
+    "shelves",
+    "shelving",
+    "wall shelf"
+   ],
+   "pop": 70,
+   "tags": {
+    "room": "any",
+    "seat": false,
+    "sleep": false,
+    "storage": true,
+    "drawers": false,
+    "doors": false,
+    "soft": false,
+    "outdoor": false,
+    "wheels": false,
+    "folds": false,
+    "back": false,
+    "kids": false,
+    "size": "small",
+    "seatCount": 0,
+    "top": true,
+    "wood": true,
+    "twoWordName": false
+   }
+  },
+  {
+   "id": "recliner",
+   "name": "Recliner",
+   "aliases": [
+    "reclining chair",
+    "lazy boy",
+    "la-z-boy",
+    "recliners"
+   ],
+   "pop": 65,
+   "tags": {
+    "room": "living",
+    "seat": true,
+    "sleep": false,
+    "storage": false,
+    "drawers": false,
+    "doors": false,
+    "soft": true,
+    "outdoor": false,
+    "wheels": false,
+    "folds": true,
+    "back": true,
+    "kids": false,
+    "size": "medium",
+    "seatCount": 1,
+    "top": false,
+    "wood": false,
+    "twoWordName": false
+   }
+  },
+  {
+   "id": "bedside-table",
+   "name": "Bedside table",
+   "aliases": [
+    "nightstand",
+    "night stand",
+    "bedside cabinet",
+    "night table"
+   ],
+   "pop": 65,
+   "tags": {
+    "room": "bedroom",
+    "seat": false,
+    "sleep": false,
+    "storage": false,
+    "drawers": true,
+    "doors": false,
+    "soft": false,
+    "outdoor": false,
+    "wheels": false,
+    "folds": false,
+    "back": false,
+    "kids": false,
+    "size": "small",
+    "seatCount": 0,
+    "top": true,
+    "wood": true,
+    "twoWordName": true
+   }
+  },
+  {
+   "id": "cot",
+   "name": "Cot",
+   "aliases": [
+    "crib",
+    "baby cot",
+    "cots",
+    "cribs"
+   ],
+   "pop": 60,
+   "tags": {
+    "room": "nursery",
+    "seat": false,
+    "sleep": true,
+    "storage": false,
+    "drawers": false,
+    "doors": false,
+    "soft": true,
+    "outdoor": false,
+    "wheels": false,
+    "folds": false,
+    "back": false,
+    "kids": true,
+    "size": "medium",
+    "seatCount": 0,
+    "top": false,
+    "wood": true,
+    "twoWordName": false
+   }
+  },
+  {
+   "id": "hammock",
+   "name": "Hammock",
+   "aliases": [
+    "hammocks"
+   ],
+   "pop": 60,
+   "tags": {
+    "room": "garden",
+    "seat": false,
+    "sleep": true,
+    "storage": false,
+    "drawers": false,
+    "doors": false,
+    "soft": true,
+    "outdoor": true,
+    "wheels": false,
+    "folds": false,
+    "back": false,
+    "kids": false,
+    "size": "medium",
+    "seatCount": 0,
+    "top": false,
+    "wood": false,
+    "twoWordName": false
+   }
+  },
+  {
+   "id": "sofa-bed",
+   "name": "Sofa bed",
+   "aliases": [
+    "sofabed",
+    "pull-out couch",
+    "pull out bed",
+    "couch bed",
+    "pull-out sofa"
+   ],
+   "pop": 60,
+   "tags": {
+    "room": "living",
+    "seat": true,
+    "sleep": true,
+    "storage": false,
+    "drawers": false,
+    "doors": false,
+    "soft": true,
+    "outdoor": false,
+    "wheels": false,
+    "folds": true,
+    "back": true,
+    "kids": false,
+    "size": "big",
+    "seatCount": 3,
+    "top": false,
+    "wood": false,
+    "twoWordName": true
+   }
+  },
+  {
+   "id": "high-chair",
+   "name": "High chair",
+   "aliases": [
+    "highchair",
+    "baby chair"
+   ],
+   "pop": 55,
+   "tags": {
+    "room": "kitchen",
+    "seat": true,
+    "sleep": false,
+    "storage": false,
+    "drawers": false,
+    "doors": false,
+    "soft": false,
+    "outdoor": false,
+    "wheels": false,
+    "folds": true,
+    "back": true,
+    "kids": true,
+    "size": "medium",
+    "seatCount": 1,
+    "top": true,
+    "wood": false,
+    "twoWordName": true
+   }
+  },
+  {
+   "id": "bar-stool",
+   "name": "Bar stool",
+   "aliases": [
+    "barstool",
+    "kitchen stool",
+    "bar stools"
+   ],
+   "pop": 55,
+   "tags": {
+    "room": "kitchen",
+    "seat": true,
+    "sleep": false,
+    "storage": false,
+    "drawers": false,
+    "doors": false,
+    "soft": false,
+    "outdoor": false,
+    "wheels": false,
+    "folds": false,
+    "back": false,
+    "kids": false,
+    "size": "small",
+    "seatCount": 1,
+    "top": false,
+    "wood": false,
+    "twoWordName": true
+   }
+  },
+  {
+   "id": "filing-cabinet",
+   "name": "Filing cabinet",
+   "aliases": [
+    "file cabinet",
+    "filing cabinets"
+   ],
+   "pop": 55,
+   "tags": {
+    "room": "office",
+    "seat": false,
+    "sleep": false,
+    "storage": true,
+    "drawers": true,
+    "doors": false,
+    "soft": false,
+    "outdoor": false,
+    "wheels": false,
+    "folds": false,
+    "back": false,
+    "kids": false,
+    "size": "medium",
+    "seatCount": 0,
+    "top": true,
+    "wood": false,
+    "twoWordName": true
+   }
+  },
+  {
+   "id": "mattress",
+   "name": "Mattress",
+   "aliases": [
+    "mattresses"
+   ],
+   "pop": 55,
+   "tags": {
+    "room": "bedroom",
+    "seat": false,
+    "sleep": true,
+    "storage": false,
+    "drawers": false,
+    "doors": false,
+    "soft": true,
+    "outdoor": false,
+    "wheels": false,
+    "folds": false,
+    "back": false,
+    "kids": false,
+    "size": "big",
+    "seatCount": 0,
+    "top": false,
+    "wood": false,
+    "twoWordName": false
+   }
+  },
+  {
+   "id": "ottoman",
+   "name": "Ottoman",
+   "aliases": [
+    "pouffe",
+    "pouf",
+    "ottomans"
+   ],
+   "pop": 50,
+   "tags": {
+    "room": "living",
+    "seat": true,
+    "sleep": false,
+    "storage": false,
+    "drawers": false,
+    "doors": false,
+    "soft": true,
+    "outdoor": false,
+    "wheels": false,
+    "folds": false,
+    "back": false,
+    "kids": false,
+    "size": "small",
+    "seatCount": 1,
+    "top": false,
+    "wood": false,
+    "twoWordName": false
+   }
+  },
+  {
+   "id": "futon",
+   "name": "Futon",
+   "aliases": [
+    "futons"
+   ],
+   "pop": 50,
+   "tags": {
+    "room": "living",
+    "seat": true,
+    "sleep": true,
+    "storage": false,
+    "drawers": false,
+    "doors": false,
+    "soft": true,
+    "outdoor": false,
+    "wheels": false,
+    "folds": true,
+    "back": true,
+    "kids": false,
+    "size": "big",
+    "seatCount": 2,
+    "top": false,
+    "wood": true,
+    "twoWordName": false
+   }
+  },
+  {
+   "id": "deckchair",
+   "name": "Deckchair",
+   "aliases": [
+    "deck chair",
+    "beach chair",
+    "deckchairs"
+   ],
+   "pop": 50,
+   "tags": {
+    "room": "garden",
+    "seat": true,
+    "sleep": false,
+    "storage": false,
+    "drawers": false,
+    "doors": false,
+    "soft": false,
+    "outdoor": true,
+    "wheels": false,
+    "folds": true,
+    "back": true,
+    "kids": false,
+    "size": "small",
+    "seatCount": 1,
+    "top": false,
+    "wood": true,
+    "twoWordName": false
+   }
+  },
+  {
+   "id": "picnic-table",
+   "name": "Picnic table",
+   "aliases": [
+    "picnic bench",
+    "picnic tables"
+   ],
+   "pop": 50,
+   "tags": {
+    "room": "garden",
+    "seat": true,
+    "sleep": false,
+    "storage": false,
+    "drawers": false,
+    "doors": false,
+    "soft": false,
+    "outdoor": true,
+    "wheels": false,
+    "folds": false,
+    "back": false,
+    "kids": false,
+    "size": "big",
+    "seatCount": 6,
+    "top": true,
+    "wood": true,
+    "twoWordName": true
+   }
+  },
+  {
+   "id": "coat-rack",
+   "name": "Coat rack",
+   "aliases": [
+    "coat stand",
+    "hat stand",
+    "hatstand",
+    "coat hooks"
+   ],
+   "pop": 50,
+   "tags": {
+    "room": "hall",
+    "seat": false,
+    "sleep": false,
+    "storage": true,
+    "drawers": false,
+    "doors": false,
+    "soft": false,
+    "outdoor": false,
+    "wheels": false,
+    "folds": false,
+    "back": false,
+    "kids": false,
+    "size": "medium",
+    "seatCount": 0,
+    "top": false,
+    "wood": true,
+    "twoWordName": true
+   }
+  },
+  {
+   "id": "tv-stand",
+   "name": "TV stand",
+   "aliases": [
+    "tv unit",
+    "tv cabinet",
+    "entertainment center",
+    "media console",
+    "tv table"
+   ],
+   "pop": 50,
+   "tags": {
+    "room": "living",
+    "seat": false,
+    "sleep": false,
+    "storage": true,
+    "drawers": false,
+    "doors": false,
+    "soft": false,
+    "outdoor": false,
+    "wheels": false,
+    "folds": false,
+    "back": false,
+    "kids": false,
+    "size": "medium",
+    "seatCount": 0,
+    "top": true,
+    "wood": true,
+    "twoWordName": true
+   }
+  },
+  {
+   "id": "side-table",
+   "name": "Side table",
+   "aliases": [
+    "end table",
+    "lamp table",
+    "occasional table"
+   ],
+   "pop": 50,
+   "tags": {
+    "room": "living",
+    "seat": false,
+    "sleep": false,
+    "storage": false,
+    "drawers": false,
+    "doors": false,
+    "soft": false,
+    "outdoor": false,
+    "wheels": false,
+    "folds": false,
+    "back": false,
+    "kids": false,
+    "size": "small",
+    "seatCount": 0,
+    "top": true,
+    "wood": true,
+    "twoWordName": true
+   }
+  },
+  {
+   "id": "folding-chair",
+   "name": "Folding chair",
+   "aliases": [
+    "fold-up chair",
+    "camping chair",
+    "camp chair"
+   ],
+   "pop": 50,
+   "tags": {
+    "room": "any",
+    "seat": true,
+    "sleep": false,
+    "storage": false,
+    "drawers": false,
+    "doors": false,
+    "soft": false,
+    "outdoor": false,
+    "wheels": false,
+    "folds": true,
+    "back": true,
+    "kids": false,
+    "size": "small",
+    "seatCount": 1,
+    "top": false,
+    "wood": false,
+    "twoWordName": true
+   }
+  },
+  {
+   "id": "sideboard",
+   "name": "Sideboard",
+   "aliases": [
+    "buffet",
+    "credenza",
+    "sideboards"
+   ],
+   "pop": 45,
+   "tags": {
+    "room": "dining",
+    "seat": false,
+    "sleep": false,
+    "storage": true,
+    "drawers": true,
+    "doors": true,
+    "soft": false,
+    "outdoor": false,
+    "wheels": false,
+    "folds": false,
+    "back": false,
+    "kids": false,
+    "size": "big",
+    "seatCount": 0,
+    "top": true,
+    "wood": true,
+    "twoWordName": false
+   }
+  },
+  {
+   "id": "footstool",
+   "name": "Footstool",
+   "aliases": [
+    "foot stool",
+    "footrest",
+    "foot rest"
+   ],
+   "pop": 45,
+   "tags": {
+    "room": "living",
+    "seat": false,
+    "sleep": false,
+    "storage": false,
+    "drawers": false,
+    "doors": false,
+    "soft": true,
+    "outdoor": false,
+    "wheels": false,
+    "folds": false,
+    "back": false,
+    "kids": false,
+    "size": "small",
+    "seatCount": 0,
+    "top": false,
+    "wood": false,
+    "twoWordName": false
+   }
+  },
+  {
+   "id": "cradle",
+   "name": "Cradle",
+   "aliases": [
+    "cradles",
+    "bassinet",
+    "moses basket"
+   ],
+   "pop": 45,
+   "tags": {
+    "room": "nursery",
+    "seat": false,
+    "sleep": true,
+    "storage": false,
+    "drawers": false,
+    "doors": false,
+    "soft": true,
+    "outdoor": false,
+    "wheels": false,
+    "folds": false,
+    "back": false,
+    "kids": true,
+    "size": "small",
+    "seatCount": 0,
+    "top": false,
+    "wood": true,
+    "twoWordName": false
+   }
+  },
+  {
+   "id": "sun-lounger",
+   "name": "Sun lounger",
+   "aliases": [
+    "lounger",
+    "sunbed",
+    "sun bed",
+    "pool lounger",
+    "lounge chair"
+   ],
+   "pop": 45,
+   "tags": {
+    "room": "garden",
+    "seat": true,
+    "sleep": false,
+    "storage": false,
+    "drawers": false,
+    "doors": false,
+    "soft": false,
+    "outdoor": true,
+    "wheels": false,
+    "folds": true,
+    "back": true,
+    "kids": false,
+    "size": "medium",
+    "seatCount": 1,
+    "top": false,
+    "wood": false,
+    "twoWordName": true
+   }
+  },
+  {
+   "id": "dressing-table",
+   "name": "Dressing table",
+   "aliases": [
+    "vanity",
+    "vanity table",
+    "makeup table"
+   ],
+   "pop": 45,
+   "tags": {
+    "room": "bedroom",
+    "seat": false,
+    "sleep": false,
+    "storage": false,
+    "drawers": true,
+    "doors": false,
+    "soft": false,
+    "outdoor": false,
+    "wheels": false,
+    "folds": false,
+    "back": false,
+    "kids": false,
+    "size": "medium",
+    "seatCount": 0,
+    "top": true,
+    "wood": true,
+    "twoWordName": true
+   }
+  },
+  {
+   "id": "kitchen-island",
+   "name": "Kitchen island",
+   "aliases": [
+    "island",
+    "breakfast bar"
+   ],
+   "pop": 45,
+   "tags": {
+    "room": "kitchen",
+    "seat": false,
+    "sleep": false,
+    "storage": true,
+    "drawers": true,
+    "doors": true,
+    "soft": false,
+    "outdoor": false,
+    "wheels": false,
+    "folds": false,
+    "back": false,
+    "kids": false,
+    "size": "big",
+    "seatCount": 0,
+    "top": true,
+    "wood": true,
+    "twoWordName": true
+   }
+  },
+  {
+   "id": "toy-box",
+   "name": "Toy box",
+   "aliases": [
+    "toy chest",
+    "toybox"
+   ],
+   "pop": 45,
+   "tags": {
+    "room": "nursery",
+    "seat": false,
+    "sleep": false,
+    "storage": true,
+    "drawers": false,
+    "doors": false,
+    "soft": false,
+    "outdoor": false,
+    "wheels": false,
+    "folds": false,
+    "back": false,
+    "kids": true,
+    "size": "medium",
+    "seatCount": 0,
+    "top": false,
+    "wood": true,
+    "twoWordName": true
+   }
+  },
+  {
+   "id": "dining-chair",
+   "name": "Dining chair",
+   "aliases": [
+    "kitchen chair",
+    "dining chairs"
+   ],
+   "pop": 45,
+   "tags": {
+    "room": "dining",
+    "seat": true,
+    "sleep": false,
+    "storage": false,
+    "drawers": false,
+    "doors": false,
+    "soft": false,
+    "outdoor": false,
+    "wheels": false,
+    "folds": false,
+    "back": true,
+    "kids": false,
+    "size": "small",
+    "seatCount": 1,
+    "top": false,
+    "wood": true,
+    "twoWordName": true
+   }
+  },
+  {
+   "id": "chaise-longue",
+   "name": "Chaise longue",
+   "aliases": [
+    "chaise lounge",
+    "chaise",
+    "fainting couch"
+   ],
+   "pop": 40,
+   "tags": {
+    "room": "living",
+    "seat": true,
+    "sleep": false,
+    "storage": false,
+    "drawers": false,
+    "doors": false,
+    "soft": true,
+    "outdoor": false,
+    "wheels": false,
+    "folds": false,
+    "back": true,
+    "kids": false,
+    "size": "big",
+    "seatCount": 1,
+    "top": false,
+    "wood": false,
+    "twoWordName": true
+   }
+  },
+  {
+   "id": "loveseat",
+   "name": "Loveseat",
+   "aliases": [
+    "love seat",
+    "two-seater"
+   ],
+   "pop": 40,
+   "tags": {
+    "room": "living",
+    "seat": true,
+    "sleep": false,
+    "storage": false,
+    "drawers": false,
+    "doors": false,
+    "soft": true,
+    "outdoor": false,
+    "wheels": false,
+    "folds": false,
+    "back": true,
+    "kids": false,
+    "size": "medium",
+    "seatCount": 2,
+    "top": false,
+    "wood": false,
+    "twoWordName": false
+   }
+  },
+  {
+   "id": "garden-bench",
+   "name": "Garden bench",
+   "aliases": [
+    "park bench",
+    "outdoor bench"
+   ],
+   "pop": 40,
+   "tags": {
+    "room": "garden",
+    "seat": true,
+    "sleep": false,
+    "storage": false,
+    "drawers": false,
+    "doors": false,
+    "soft": false,
+    "outdoor": true,
+    "wheels": false,
+    "folds": false,
+    "back": true,
+    "kids": false,
+    "size": "big",
+    "seatCount": 3,
+    "top": false,
+    "wood": true,
+    "twoWordName": true
+   }
+  },
+  {
+   "id": "trunk",
+   "name": "Trunk",
+   "aliases": [
+    "chest",
+    "blanket box",
+    "storage chest",
+    "trunks"
+   ],
+   "pop": 40,
+   "tags": {
+    "room": "bedroom",
+    "seat": false,
+    "sleep": false,
+    "storage": true,
+    "drawers": false,
+    "doors": false,
+    "soft": false,
+    "outdoor": false,
+    "wheels": false,
+    "folds": false,
+    "back": false,
+    "kids": false,
+    "size": "medium",
+    "seatCount": 0,
+    "top": true,
+    "wood": true,
+    "twoWordName": false
+   }
+  },
+  {
+   "id": "shoe-rack",
+   "name": "Shoe rack",
+   "aliases": [
+    "shoe stand",
+    "shoe cabinet",
+    "shoe shelf"
+   ],
+   "pop": 40,
+   "tags": {
+    "room": "hall",
+    "seat": false,
+    "sleep": false,
+    "storage": true,
+    "drawers": false,
+    "doors": false,
+    "soft": false,
+    "outdoor": false,
+    "wheels": false,
+    "folds": false,
+    "back": false,
+    "kids": false,
+    "size": "small",
+    "seatCount": 0,
+    "top": false,
+    "wood": false,
+    "twoWordName": true
+   }
+  },
+  {
+   "id": "grandfather-clock",
+   "name": "Grandfather clock",
+   "aliases": [
+    "longcase clock"
+   ],
+   "pop": 40,
+   "tags": {
+    "room": "hall",
+    "seat": false,
+    "sleep": false,
+    "storage": false,
+    "drawers": false,
+    "doors": true,
+    "soft": false,
+    "outdoor": false,
+    "wheels": false,
+    "folds": false,
+    "back": false,
+    "kids": false,
+    "size": "big",
+    "seatCount": 0,
+    "top": false,
+    "wood": true,
+    "twoWordName": true
+   }
+  },
+  {
+   "id": "four-poster-bed",
+   "name": "Four-poster bed",
+   "aliases": [
+    "four poster",
+    "canopy bed",
+    "four poster bed"
+   ],
+   "pop": 40,
+   "tags": {
+    "room": "bedroom",
+    "seat": false,
+    "sleep": true,
+    "storage": false,
+    "drawers": false,
+    "doors": false,
+    "soft": true,
+    "outdoor": false,
+    "wheels": false,
+    "folds": false,
+    "back": false,
+    "kids": false,
+    "size": "big",
+    "seatCount": 0,
+    "top": false,
+    "wood": true,
+    "twoWordName": true
+   }
+  },
+  {
+   "id": "playpen",
+   "name": "Playpen",
+   "aliases": [
+    "play pen",
+    "playyard",
+    "pack and play"
+   ],
+   "pop": 40,
+   "tags": {
+    "room": "nursery",
+    "seat": false,
+    "sleep": false,
+    "storage": false,
+    "drawers": false,
+    "doors": false,
+    "soft": false,
+    "outdoor": false,
+    "wheels": false,
+    "folds": true,
+    "back": false,
+    "kids": true,
+    "size": "medium",
+    "seatCount": 0,
+    "top": false,
+    "wood": false,
+    "twoWordName": false
+   }
+  },
+  {
+   "id": "throne",
+   "name": "Throne",
+   "aliases": [
+    "thrones"
+   ],
+   "pop": 40,
+   "tags": {
+    "room": "any",
+    "seat": true,
+    "sleep": false,
+    "storage": false,
+    "drawers": false,
+    "doors": false,
+    "soft": true,
+    "outdoor": false,
+    "wheels": false,
+    "folds": false,
+    "back": true,
+    "kids": false,
+    "size": "big",
+    "seatCount": 1,
+    "top": false,
+    "wood": true,
+    "twoWordName": false
+   }
+  },
+  {
+   "id": "folding-table",
+   "name": "Folding table",
+   "aliases": [
+    "card table",
+    "trestle table",
+    "fold-up table"
+   ],
+   "pop": 35,
+   "tags": {
+    "room": "any",
+    "seat": false,
+    "sleep": false,
+    "storage": false,
+    "drawers": false,
+    "doors": false,
+    "soft": false,
+    "outdoor": false,
+    "wheels": false,
+    "folds": true,
+    "back": false,
+    "kids": false,
+    "size": "medium",
+    "seatCount": 0,
+    "top": true,
+    "wood": false,
+    "twoWordName": true
+   }
+  },
+  {
+   "id": "workbench",
+   "name": "Workbench",
+   "aliases": [
+    "work bench"
+   ],
+   "pop": 35,
+   "tags": {
+    "room": "office",
+    "seat": false,
+    "sleep": false,
+    "storage": false,
+    "drawers": false,
+    "doors": false,
+    "soft": false,
+    "outdoor": false,
+    "wheels": false,
+    "folds": false,
+    "back": false,
+    "kids": false,
+    "size": "big",
+    "seatCount": 0,
+    "top": true,
+    "wood": true,
+    "twoWordName": false
+   }
+  },
+  {
+   "id": "wine-rack",
+   "name": "Wine rack",
+   "aliases": [
+    "wine racks"
+   ],
+   "pop": 35,
+   "tags": {
+    "room": "kitchen",
+    "seat": false,
+    "sleep": false,
+    "storage": true,
+    "drawers": false,
+    "doors": false,
+    "soft": false,
+    "outdoor": false,
+    "wheels": false,
+    "folds": false,
+    "back": false,
+    "kids": false,
+    "size": "small",
+    "seatCount": 0,
+    "top": false,
+    "wood": true,
+    "twoWordName": true
+   }
+  },
+  {
+   "id": "changing-table",
+   "name": "Changing table",
+   "aliases": [
+    "baby changing table",
+    "changing unit"
+   ],
+   "pop": 35,
+   "tags": {
+    "room": "nursery",
+    "seat": false,
+    "sleep": false,
+    "storage": false,
+    "drawers": false,
+    "doors": false,
+    "soft": false,
+    "outdoor": false,
+    "wheels": false,
+    "folds": false,
+    "back": false,
+    "kids": true,
+    "size": "medium",
+    "seatCount": 0,
+    "top": true,
+    "wood": true,
+    "twoWordName": true
+   }
+  },
+  {
+   "id": "corner-sofa",
+   "name": "Corner sofa",
+   "aliases": [
+    "sectional",
+    "sectional sofa",
+    "l-shaped sofa",
+    "corner couch"
+   ],
+   "pop": 35,
+   "tags": {
+    "room": "living",
+    "seat": true,
+    "sleep": false,
+    "storage": false,
+    "drawers": false,
+    "doors": false,
+    "soft": true,
+    "outdoor": false,
+    "wheels": false,
+    "folds": false,
+    "back": true,
+    "kids": false,
+    "size": "big",
+    "seatCount": 5,
+    "top": false,
+    "wood": false,
+    "twoWordName": true
+   }
+  },
+  {
+   "id": "floor-lamp",
+   "name": "Floor lamp",
+   "aliases": [
+    "standing lamp",
+    "lamp",
+    "standard lamp"
+   ],
+   "pop": 35,
+   "tags": {
+    "room": "living",
+    "seat": false,
+    "sleep": false,
+    "storage": false,
+    "drawers": false,
+    "doors": false,
+    "soft": false,
+    "outdoor": false,
+    "wheels": false,
+    "folds": false,
+    "back": false,
+    "kids": false,
+    "size": "medium",
+    "seatCount": 0,
+    "top": false,
+    "wood": false,
+    "twoWordName": true
+   }
+  },
+  {
+   "id": "gaming-chair",
+   "name": "Gaming chair",
+   "aliases": [
+    "racing chair"
+   ],
+   "pop": 35,
+   "tags": {
+    "room": "office",
+    "seat": true,
+    "sleep": false,
+    "storage": false,
+    "drawers": false,
+    "doors": false,
+    "soft": true,
+    "outdoor": false,
+    "wheels": true,
+    "folds": false,
+    "back": true,
+    "kids": false,
+    "size": "medium",
+    "seatCount": 1,
+    "top": false,
+    "wood": false,
+    "twoWordName": true
+   }
+  },
+  {
+   "id": "locker",
+   "name": "Locker",
+   "aliases": [
+    "lockers"
+   ],
+   "pop": 35,
+   "tags": {
+    "room": "any",
+    "seat": false,
+    "sleep": false,
+    "storage": true,
+    "drawers": false,
+    "doors": true,
+    "soft": false,
+    "outdoor": false,
+    "wheels": false,
+    "folds": false,
+    "back": false,
+    "kids": false,
+    "size": "big",
+    "seatCount": 0,
+    "top": false,
+    "wood": false,
+    "twoWordName": false
+   }
+  },
+  {
+   "id": "porch-swing",
+   "name": "Porch swing",
+   "aliases": [
+    "swing seat",
+    "garden swing",
+    "swing bench"
+   ],
+   "pop": 30,
+   "tags": {
+    "room": "garden",
+    "seat": true,
+    "sleep": false,
+    "storage": false,
+    "drawers": false,
+    "doors": false,
+    "soft": false,
+    "outdoor": true,
+    "wheels": false,
+    "folds": false,
+    "back": true,
+    "kids": false,
+    "size": "big",
+    "seatCount": 2,
+    "top": false,
+    "wood": true,
+    "twoWordName": true
+   }
+  },
+  {
+   "id": "china-cabinet",
+   "name": "China cabinet",
+   "aliases": [
+    "display cabinet",
+    "curio cabinet",
+    "glass cabinet",
+    "hutch",
+    "welsh dresser"
+   ],
+   "pop": 30,
+   "tags": {
+    "room": "dining",
+    "seat": false,
+    "sleep": false,
+    "storage": true,
+    "drawers": false,
+    "doors": true,
+    "soft": false,
+    "outdoor": false,
+    "wheels": false,
+    "folds": false,
+    "back": false,
+    "kids": false,
+    "size": "big",
+    "seatCount": 0,
+    "top": false,
+    "wood": true,
+    "twoWordName": true
+   }
+  },
+  {
+   "id": "daybed",
+   "name": "Daybed",
+   "aliases": [
+    "day bed"
+   ],
+   "pop": 30,
+   "tags": {
+    "room": "living",
+    "seat": true,
+    "sleep": true,
+    "storage": false,
+    "drawers": false,
+    "doors": false,
+    "soft": true,
+    "outdoor": false,
+    "wheels": false,
+    "folds": false,
+    "back": true,
+    "kids": false,
+    "size": "big",
+    "seatCount": 2,
+    "top": false,
+    "wood": true,
+    "twoWordName": false
+   }
+  },
+  {
+   "id": "water-bed",
+   "name": "Water bed",
+   "aliases": [
+    "waterbed"
+   ],
+   "pop": 30,
+   "tags": {
+    "room": "bedroom",
+    "seat": false,
+    "sleep": true,
+    "storage": false,
+    "drawers": false,
+    "doors": false,
+    "soft": true,
+    "outdoor": false,
+    "wheels": false,
+    "folds": false,
+    "back": false,
+    "kids": false,
+    "size": "big",
+    "seatCount": 0,
+    "top": false,
+    "wood": false,
+    "twoWordName": true
+   }
+  },
+  {
+   "id": "bathroom-cabinet",
+   "name": "Bathroom cabinet",
+   "aliases": [
+    "medicine cabinet",
+    "mirror cabinet"
+   ],
+   "pop": 30,
+   "tags": {
+    "room": "bathroom",
+    "seat": false,
+    "sleep": false,
+    "storage": true,
+    "drawers": false,
+    "doors": true,
+    "soft": false,
+    "outdoor": false,
+    "wheels": false,
+    "folds": false,
+    "back": false,
+    "kids": false,
+    "size": "small",
+    "seatCount": 0,
+    "top": false,
+    "wood": false,
+    "twoWordName": true
+   }
+  },
+  {
+   "id": "standing-desk",
+   "name": "Standing desk",
+   "aliases": [
+    "stand-up desk",
+    "sit-stand desk"
+   ],
+   "pop": 30,
+   "tags": {
+    "room": "office",
+    "seat": false,
+    "sleep": false,
+    "storage": false,
+    "drawers": false,
+    "doors": false,
+    "soft": false,
+    "outdoor": false,
+    "wheels": false,
+    "folds": false,
+    "back": false,
+    "kids": false,
+    "size": "medium",
+    "seatCount": 0,
+    "top": true,
+    "wood": false,
+    "twoWordName": true
+   }
+  },
+  {
+   "id": "egg-chair",
+   "name": "Egg chair",
+   "aliases": [
+    "hanging chair",
+    "hanging egg chair",
+    "swing chair"
+   ],
+   "pop": 30,
+   "tags": {
+    "room": "living",
+    "seat": true,
+    "sleep": false,
+    "storage": false,
+    "drawers": false,
+    "doors": false,
+    "soft": true,
+    "outdoor": false,
+    "wheels": false,
+    "folds": false,
+    "back": true,
+    "kids": false,
+    "size": "medium",
+    "seatCount": 1,
+    "top": false,
+    "wood": false,
+    "twoWordName": true
+   }
+  },
+  {
+   "id": "step-stool",
+   "name": "Step stool",
+   "aliases": [
+    "kitchen step",
+    "step-stool",
+    "footstep"
+   ],
+   "pop": 30,
+   "tags": {
+    "room": "kitchen",
+    "seat": false,
+    "sleep": false,
+    "storage": false,
+    "drawers": false,
+    "doors": false,
+    "soft": false,
+    "outdoor": false,
+    "wheels": false,
+    "folds": false,
+    "back": false,
+    "kids": false,
+    "size": "small",
+    "seatCount": 0,
+    "top": false,
+    "wood": false,
+    "twoWordName": true
+   }
+  },
+  {
+   "id": "trolley",
+   "name": "Trolley",
+   "aliases": [
+    "kitchen trolley",
+    "serving cart",
+    "bar cart",
+    "tea trolley"
+   ],
+   "pop": 30,
+   "tags": {
+    "room": "kitchen",
+    "seat": false,
+    "sleep": false,
+    "storage": false,
+    "drawers": false,
+    "doors": false,
+    "soft": false,
+    "outdoor": false,
+    "wheels": true,
+    "folds": false,
+    "back": false,
+    "kids": false,
+    "size": "small",
+    "seatCount": 0,
+    "top": true,
+    "wood": false,
+    "twoWordName": false
+   }
+  },
+  {
+   "id": "desk-lamp",
+   "name": "Desk lamp",
+   "aliases": [
+    "reading lamp",
+    "table lamp"
+   ],
+   "pop": 30,
+   "tags": {
+    "room": "office",
+    "seat": false,
+    "sleep": false,
+    "storage": false,
+    "drawers": false,
+    "doors": false,
+    "soft": false,
+    "outdoor": false,
+    "wheels": false,
+    "folds": false,
+    "back": false,
+    "kids": false,
+    "size": "small",
+    "seatCount": 0,
+    "top": false,
+    "wood": false,
+    "twoWordName": true
+   }
+  },
+  {
+   "id": "garden-table",
+   "name": "Garden table",
+   "aliases": [
+    "patio table",
+    "outdoor table"
+   ],
+   "pop": 30,
+   "tags": {
+    "room": "garden",
+    "seat": false,
+    "sleep": false,
+    "storage": false,
+    "drawers": false,
+    "doors": false,
+    "soft": false,
+    "outdoor": true,
+    "wheels": false,
+    "folds": false,
+    "back": false,
+    "kids": false,
+    "size": "big",
+    "seatCount": 0,
+    "top": true,
+    "wood": false,
+    "twoWordName": true
+   }
+  },
+  {
+   "id": "garden-chair",
+   "name": "Garden chair",
+   "aliases": [
+    "patio chair",
+    "outdoor chair",
+    "lawn chair"
+   ],
+   "pop": 30,
+   "tags": {
+    "room": "garden",
+    "seat": true,
+    "sleep": false,
+    "storage": false,
+    "drawers": false,
+    "doors": false,
+    "soft": false,
+    "outdoor": true,
+    "wheels": false,
+    "folds": false,
+    "back": true,
+    "kids": false,
+    "size": "small",
+    "seatCount": 1,
+    "top": false,
+    "wood": false,
+    "twoWordName": true
+   }
+  },
+  {
+   "id": "console-table",
+   "name": "Console table",
+   "aliases": [
+    "hall table",
+    "sofa table"
+   ],
+   "pop": 25,
+   "tags": {
+    "room": "hall",
+    "seat": false,
+    "sleep": false,
+    "storage": false,
+    "drawers": false,
+    "doors": false,
+    "soft": false,
+    "outdoor": false,
+    "wheels": false,
+    "folds": false,
+    "back": false,
+    "kids": false,
+    "size": "medium",
+    "seatCount": 0,
+    "top": true,
+    "wood": true,
+    "twoWordName": true
+   }
+  },
+  {
+   "id": "umbrella-stand",
+   "name": "Umbrella stand",
+   "aliases": [
+    "umbrella holder"
+   ],
+   "pop": 25,
+   "tags": {
+    "room": "hall",
+    "seat": false,
+    "sleep": false,
+    "storage": true,
+    "drawers": false,
+    "doors": false,
+    "soft": false,
+    "outdoor": false,
+    "wheels": false,
+    "folds": false,
+    "back": false,
+    "kids": false,
+    "size": "small",
+    "seatCount": 0,
+    "top": false,
+    "wood": false,
+    "twoWordName": true
+   }
+  },
+  {
+   "id": "murphy-bed",
+   "name": "Murphy bed",
+   "aliases": [
+    "wall bed",
+    "fold-down bed"
+   ],
+   "pop": 25,
+   "tags": {
+    "room": "bedroom",
+    "seat": false,
+    "sleep": true,
+    "storage": false,
+    "drawers": false,
+    "doors": false,
+    "soft": true,
+    "outdoor": false,
+    "wheels": false,
+    "folds": true,
+    "back": false,
+    "kids": false,
+    "size": "big",
+    "seatCount": 0,
+    "top": false,
+    "wood": true,
+    "twoWordName": true
+   }
+  },
+  {
+   "id": "magazine-rack",
+   "name": "Magazine rack",
+   "aliases": [
+    "magazine holder"
+   ],
+   "pop": 25,
+   "tags": {
+    "room": "living",
+    "seat": false,
+    "sleep": false,
+    "storage": true,
+    "drawers": false,
+    "doors": false,
+    "soft": false,
+    "outdoor": false,
+    "wheels": false,
+    "folds": false,
+    "back": false,
+    "kids": false,
+    "size": "small",
+    "seatCount": 0,
+    "top": false,
+    "wood": false,
+    "twoWordName": true
+   }
+  },
+  {
+   "id": "towel-rail",
+   "name": "Towel rail",
+   "aliases": [
+    "towel rack",
+    "towel bar",
+    "towel holder"
+   ],
+   "pop": 25,
+   "tags": {
+    "room": "bathroom",
+    "seat": false,
+    "sleep": false,
+    "storage": true,
+    "drawers": false,
+    "doors": false,
+    "soft": false,
+    "outdoor": false,
+    "wheels": false,
+    "folds": false,
+    "back": false,
+    "kids": false,
+    "size": "small",
+    "seatCount": 0,
+    "top": false,
+    "wood": false,
+    "twoWordName": true
+   }
+  },
+  {
+   "id": "bureau",
+   "name": "Bureau",
+   "aliases": [
+    "secretary desk",
+    "writing bureau",
+    "roll-top desk",
+    "rolltop desk"
+   ],
+   "pop": 25,
+   "tags": {
+    "room": "office",
+    "seat": false,
+    "sleep": false,
+    "storage": true,
+    "drawers": true,
+    "doors": false,
+    "soft": false,
+    "outdoor": false,
+    "wheels": false,
+    "folds": false,
+    "back": false,
+    "kids": false,
+    "size": "big",
+    "seatCount": 0,
+    "top": true,
+    "wood": true,
+    "twoWordName": false
+   }
+  },
+  {
+   "id": "chesterfield",
+   "name": "Chesterfield",
+   "aliases": [
+    "chesterfield sofa"
+   ],
+   "pop": 25,
+   "tags": {
+    "room": "living",
+    "seat": true,
+    "sleep": false,
+    "storage": false,
+    "drawers": false,
+    "doors": false,
+    "soft": true,
+    "outdoor": false,
+    "wheels": false,
+    "folds": false,
+    "back": true,
+    "kids": false,
+    "size": "big",
+    "seatCount": 3,
+    "top": false,
+    "wood": false,
+    "twoWordName": false
+   }
+  },
+  {
+   "id": "toddler-bed",
+   "name": "Toddler bed",
+   "aliases": [
+    "kid's bed",
+    "kids bed",
+    "child's bed"
+   ],
+   "pop": 25,
+   "tags": {
+    "room": "nursery",
+    "seat": false,
+    "sleep": true,
+    "storage": false,
+    "drawers": false,
+    "doors": false,
+    "soft": true,
+    "outdoor": false,
+    "wheels": false,
+    "folds": false,
+    "back": false,
+    "kids": true,
+    "size": "medium",
+    "seatCount": 0,
+    "top": false,
+    "wood": true,
+    "twoWordName": true
+   }
+  },
+  {
+   "id": "camp-bed",
+   "name": "Camp bed",
+   "aliases": [
+    "camping bed",
+    "fold-up bed",
+    "folding bed"
+   ],
+   "pop": 25,
+   "tags": {
+    "room": "any",
+    "seat": false,
+    "sleep": true,
+    "storage": false,
+    "drawers": false,
+    "doors": false,
+    "soft": false,
+    "outdoor": false,
+    "wheels": false,
+    "folds": true,
+    "back": false,
+    "kids": false,
+    "size": "small",
+    "seatCount": 0,
+    "top": false,
+    "wood": false,
+    "twoWordName": true
+   }
+  },
+  {
+   "id": "nest-of-tables",
+   "name": "Nest of tables",
+   "aliases": [
+    "nesting tables"
+   ],
+   "pop": 20,
+   "tags": {
+    "room": "living",
+    "seat": false,
+    "sleep": false,
+    "storage": false,
+    "drawers": false,
+    "doors": false,
+    "soft": false,
+    "outdoor": false,
+    "wheels": false,
+    "folds": false,
+    "back": false,
+    "kids": false,
+    "size": "small",
+    "seatCount": 0,
+    "top": true,
+    "wood": true,
+    "twoWordName": true
+   }
+  },
+  {
+   "id": "papasan",
+   "name": "Papasan",
+   "aliases": [
+    "papasan chair",
+    "moon chair"
+   ],
+   "pop": 20,
+   "tags": {
+    "room": "living",
+    "seat": true,
+    "sleep": false,
+    "storage": false,
+    "drawers": false,
+    "doors": false,
+    "soft": true,
+    "outdoor": false,
+    "wheels": false,
+    "folds": false,
+    "back": true,
+    "kids": false,
+    "size": "medium",
+    "seatCount": 1,
+    "top": false,
+    "wood": false,
+    "twoWordName": false
+   }
+  },
+  {
+   "id": "adirondack-chair",
+   "name": "Adirondack chair",
+   "aliases": [
+    "muskoka chair"
+   ],
+   "pop": 20,
+   "tags": {
+    "room": "garden",
+    "seat": true,
+    "sleep": false,
+    "storage": false,
+    "drawers": false,
+    "doors": false,
+    "soft": false,
+    "outdoor": true,
+    "wheels": false,
+    "folds": false,
+    "back": true,
+    "kids": false,
+    "size": "medium",
+    "seatCount": 1,
+    "top": false,
+    "wood": true,
+    "twoWordName": true
+   }
+  },
+  {
+   "id": "plant-stand",
+   "name": "Plant stand",
+   "aliases": [
+    "plant table"
+   ],
+   "pop": 20,
+   "tags": {
+    "room": "any",
+    "seat": false,
+    "sleep": false,
+    "storage": false,
+    "drawers": false,
+    "doors": false,
+    "soft": false,
+    "outdoor": false,
+    "wheels": false,
+    "folds": false,
+    "back": false,
+    "kids": false,
+    "size": "small",
+    "seatCount": 0,
+    "top": true,
+    "wood": true,
+    "twoWordName": true
+   }
+  }
+ ]
+}

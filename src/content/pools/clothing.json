@@ -1,0 +1,2426 @@
+{
+ "id": "clothing",
+ "title": "Clothes",
+ "rules": "Something you wear: clothes, shoes, hats and accessories you put on, by its everyday name. Jewellery, bags and glasses don't count. body = where it's worn: head, neck, upper (top half), waist, lower (legs and bottom), hands, feet or whole (covers the whole body). under = underwear, worn under your other clothes. warm = worn mainly to keep warm. sleeves = it has sleeves. pair = you wear \"a pair\" of them (socks, shoes, jeans). formal = worn for formal occasions. sport = made for sport or exercise. knitted = usually knitted from wool or yarn. leather = usually made of leather. swim = worn for swimming. wornBy = traditionally worn mainly by: men, women, or anyone. national = the traditional dress of one country or people (a kilt, a kimono). namedAfter = named after a person or a place (the cardigan after the Earl of Cardigan, the bikini after Bikini Atoll).",
+ "source": "Hand-made list: scripts/pools/lists/clothing.txt (npm run pool:list clothing)",
+ "built": "2026-12-07",
+ "answers": [
+  {
+   "id": "t-shirt",
+   "name": "T-shirt",
+   "aliases": [
+    "tshirt",
+    "tee",
+    "t shirt",
+    "tee shirt"
+   ],
+   "pop": 95,
+   "tags": {
+    "body": "upper",
+    "under": false,
+    "warm": false,
+    "sleeves": true,
+    "pair": false,
+    "formal": false,
+    "sport": false,
+    "knitted": false,
+    "leather": false,
+    "swim": false,
+    "wornBy": "anyone",
+    "national": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "jeans",
+   "name": "Jeans",
+   "aliases": [
+    "blue jeans",
+    "denims"
+   ],
+   "pop": 92,
+   "tags": {
+    "body": "lower",
+    "under": false,
+    "warm": false,
+    "sleeves": false,
+    "pair": true,
+    "formal": false,
+    "sport": false,
+    "knitted": false,
+    "leather": false,
+    "swim": false,
+    "wornBy": "anyone",
+    "national": false,
+    "namedAfter": true
+   }
+  },
+  {
+   "id": "shirt",
+   "name": "Shirt",
+   "aliases": [
+    "shirts",
+    "dress shirt",
+    "button-up shirt"
+   ],
+   "pop": 90,
+   "tags": {
+    "body": "upper",
+    "under": false,
+    "warm": false,
+    "sleeves": true,
+    "pair": false,
+    "formal": true,
+    "sport": false,
+    "knitted": false,
+    "leather": false,
+    "swim": false,
+    "wornBy": "anyone",
+    "national": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "shoes",
+   "name": "Shoes",
+   "aliases": [
+    "shoe"
+   ],
+   "pop": 90,
+   "tags": {
+    "body": "feet",
+    "under": false,
+    "warm": false,
+    "sleeves": false,
+    "pair": true,
+    "formal": false,
+    "sport": false,
+    "knitted": false,
+    "leather": true,
+    "swim": false,
+    "wornBy": "anyone",
+    "national": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "dress",
+   "name": "Dress",
+   "aliases": [
+    "dresses"
+   ],
+   "pop": 88,
+   "tags": {
+    "body": "whole",
+    "under": false,
+    "warm": false,
+    "sleeves": false,
+    "pair": false,
+    "formal": false,
+    "sport": false,
+    "knitted": false,
+    "leather": false,
+    "swim": false,
+    "wornBy": "women",
+    "national": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "coat",
+   "name": "Coat",
+   "aliases": [
+    "coats",
+    "overcoat"
+   ],
+   "pop": 88,
+   "tags": {
+    "body": "upper",
+    "under": false,
+    "warm": true,
+    "sleeves": true,
+    "pair": false,
+    "formal": false,
+    "sport": false,
+    "knitted": false,
+    "leather": false,
+    "swim": false,
+    "wornBy": "anyone",
+    "national": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "trousers",
+   "name": "Trousers",
+   "aliases": [
+    "pants",
+    "slacks"
+   ],
+   "pop": 85,
+   "tags": {
+    "body": "lower",
+    "under": false,
+    "warm": false,
+    "sleeves": false,
+    "pair": true,
+    "formal": false,
+    "sport": false,
+    "knitted": false,
+    "leather": false,
+    "swim": false,
+    "wornBy": "anyone",
+    "national": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "shorts",
+   "name": "Shorts",
+   "pop": 85,
+   "tags": {
+    "body": "lower",
+    "under": false,
+    "warm": false,
+    "sleeves": false,
+    "pair": true,
+    "formal": false,
+    "sport": false,
+    "knitted": false,
+    "leather": false,
+    "swim": false,
+    "wornBy": "anyone",
+    "national": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "skirt",
+   "name": "Skirt",
+   "aliases": [
+    "skirts"
+   ],
+   "pop": 85,
+   "tags": {
+    "body": "lower",
+    "under": false,
+    "warm": false,
+    "sleeves": false,
+    "pair": false,
+    "formal": false,
+    "sport": false,
+    "knitted": false,
+    "leather": false,
+    "swim": false,
+    "wornBy": "women",
+    "national": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "jacket",
+   "name": "Jacket",
+   "aliases": [
+    "jackets"
+   ],
+   "pop": 85,
+   "tags": {
+    "body": "upper",
+    "under": false,
+    "warm": true,
+    "sleeves": true,
+    "pair": false,
+    "formal": false,
+    "sport": false,
+    "knitted": false,
+    "leather": false,
+    "swim": false,
+    "wornBy": "anyone",
+    "national": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "sweater",
+   "name": "Sweater",
+   "aliases": [
+    "jumper",
+    "pullover",
+    "sweaters",
+    "jumpers"
+   ],
+   "pop": 85,
+   "tags": {
+    "body": "upper",
+    "under": false,
+    "warm": true,
+    "sleeves": true,
+    "pair": false,
+    "formal": false,
+    "sport": false,
+    "knitted": true,
+    "leather": false,
+    "swim": false,
+    "wornBy": "anyone",
+    "national": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "socks",
+   "name": "Socks",
+   "aliases": [
+    "sock"
+   ],
+   "pop": 85,
+   "tags": {
+    "body": "feet",
+    "under": false,
+    "warm": false,
+    "sleeves": false,
+    "pair": true,
+    "formal": false,
+    "sport": false,
+    "knitted": false,
+    "leather": false,
+    "swim": false,
+    "wornBy": "anyone",
+    "national": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "hat",
+   "name": "Hat",
+   "aliases": [
+    "hats"
+   ],
+   "pop": 85,
+   "tags": {
+    "body": "head",
+    "under": false,
+    "warm": false,
+    "sleeves": false,
+    "pair": false,
+    "formal": false,
+    "sport": false,
+    "knitted": false,
+    "leather": false,
+    "swim": false,
+    "wornBy": "anyone",
+    "national": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "sneakers",
+   "name": "Sneakers",
+   "aliases": [
+    "trainers",
+    "running shoes",
+    "tennis shoes",
+    "sneaker",
+    "trainer"
+   ],
+   "pop": 82,
+   "tags": {
+    "body": "feet",
+    "under": false,
+    "warm": false,
+    "sleeves": false,
+    "pair": true,
+    "formal": false,
+    "sport": true,
+    "knitted": false,
+    "leather": false,
+    "swim": false,
+    "wornBy": "anyone",
+    "national": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "hoodie",
+   "name": "Hoodie",
+   "aliases": [
+    "hooded sweatshirt",
+    "hoody",
+    "hoodies"
+   ],
+   "pop": 80,
+   "tags": {
+    "body": "upper",
+    "under": false,
+    "warm": true,
+    "sleeves": true,
+    "pair": false,
+    "formal": false,
+    "sport": false,
+    "knitted": false,
+    "leather": false,
+    "swim": false,
+    "wornBy": "anyone",
+    "national": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "boots",
+   "name": "Boots",
+   "aliases": [
+    "boot"
+   ],
+   "pop": 80,
+   "tags": {
+    "body": "feet",
+    "under": false,
+    "warm": false,
+    "sleeves": false,
+    "pair": true,
+    "formal": false,
+    "sport": false,
+    "knitted": false,
+    "leather": true,
+    "swim": false,
+    "wornBy": "anyone",
+    "national": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "scarf",
+   "name": "Scarf",
+   "aliases": [
+    "scarves"
+   ],
+   "pop": 75,
+   "tags": {
+    "body": "neck",
+    "under": false,
+    "warm": true,
+    "sleeves": false,
+    "pair": false,
+    "formal": false,
+    "sport": false,
+    "knitted": true,
+    "leather": false,
+    "swim": false,
+    "wornBy": "anyone",
+    "national": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "gloves",
+   "name": "Gloves",
+   "aliases": [
+    "glove"
+   ],
+   "pop": 75,
+   "tags": {
+    "body": "hands",
+    "under": false,
+    "warm": true,
+    "sleeves": false,
+    "pair": true,
+    "formal": false,
+    "sport": false,
+    "knitted": false,
+    "leather": false,
+    "swim": false,
+    "wornBy": "anyone",
+    "national": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "suit",
+   "name": "Suit",
+   "aliases": [
+    "suits"
+   ],
+   "pop": 75,
+   "tags": {
+    "body": "whole",
+    "under": false,
+    "warm": false,
+    "sleeves": true,
+    "pair": false,
+    "formal": true,
+    "sport": false,
+    "knitted": false,
+    "leather": false,
+    "swim": false,
+    "wornBy": "anyone",
+    "national": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "pyjamas",
+   "name": "Pyjamas",
+   "aliases": [
+    "pajamas",
+    "pjs",
+    "jammies",
+    "nightwear"
+   ],
+   "pop": 75,
+   "tags": {
+    "body": "whole",
+    "under": false,
+    "warm": false,
+    "sleeves": true,
+    "pair": false,
+    "formal": false,
+    "sport": false,
+    "knitted": false,
+    "leather": false,
+    "swim": false,
+    "wornBy": "anyone",
+    "national": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "sandals",
+   "name": "Sandals",
+   "aliases": [
+    "sandal"
+   ],
+   "pop": 70,
+   "tags": {
+    "body": "feet",
+    "under": false,
+    "warm": false,
+    "sleeves": false,
+    "pair": true,
+    "formal": false,
+    "sport": false,
+    "knitted": false,
+    "leather": false,
+    "swim": false,
+    "wornBy": "anyone",
+    "national": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "baseball-cap",
+   "name": "Baseball cap",
+   "aliases": [
+    "cap",
+    "caps",
+    "snapback"
+   ],
+   "pop": 70,
+   "tags": {
+    "body": "head",
+    "under": false,
+    "warm": false,
+    "sleeves": false,
+    "pair": false,
+    "formal": false,
+    "sport": false,
+    "knitted": false,
+    "leather": false,
+    "swim": false,
+    "wornBy": "anyone",
+    "national": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "tie",
+   "name": "Tie",
+   "aliases": [
+    "necktie",
+    "ties"
+   ],
+   "pop": 70,
+   "tags": {
+    "body": "neck",
+    "under": false,
+    "warm": false,
+    "sleeves": false,
+    "pair": false,
+    "formal": true,
+    "sport": false,
+    "knitted": false,
+    "leather": false,
+    "swim": false,
+    "wornBy": "men",
+    "national": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "flip-flops",
+   "name": "Flip-flops",
+   "aliases": [
+    "flip flops",
+    "thongs",
+    "jandals",
+    "sliders"
+   ],
+   "pop": 65,
+   "tags": {
+    "body": "feet",
+    "under": false,
+    "warm": false,
+    "sleeves": false,
+    "pair": true,
+    "formal": false,
+    "sport": false,
+    "knitted": false,
+    "leather": false,
+    "swim": false,
+    "wornBy": "anyone",
+    "national": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "high-heels",
+   "name": "High heels",
+   "aliases": [
+    "heels",
+    "stilettos",
+    "stiletto"
+   ],
+   "pop": 65,
+   "tags": {
+    "body": "feet",
+    "under": false,
+    "warm": false,
+    "sleeves": false,
+    "pair": true,
+    "formal": true,
+    "sport": false,
+    "knitted": false,
+    "leather": false,
+    "swim": false,
+    "wornBy": "women",
+    "national": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "underwear",
+   "name": "Underwear",
+   "aliases": [
+    "undies",
+    "briefs",
+    "underpants"
+   ],
+   "pop": 65,
+   "tags": {
+    "body": "lower",
+    "under": true,
+    "warm": false,
+    "sleeves": false,
+    "pair": true,
+    "formal": false,
+    "sport": false,
+    "knitted": false,
+    "leather": false,
+    "swim": false,
+    "wornBy": "anyone",
+    "national": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "swimsuit",
+   "name": "Swimsuit",
+   "aliases": [
+    "swimming costume",
+    "bathing suit",
+    "cozzie",
+    "one-piece"
+   ],
+   "pop": 65,
+   "tags": {
+    "body": "whole",
+    "under": false,
+    "warm": false,
+    "sleeves": false,
+    "pair": false,
+    "formal": false,
+    "sport": true,
+    "knitted": false,
+    "leather": false,
+    "swim": true,
+    "wornBy": "women",
+    "national": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "cardigan",
+   "name": "Cardigan",
+   "aliases": [
+    "cardi",
+    "cardigans"
+   ],
+   "pop": 60,
+   "tags": {
+    "body": "upper",
+    "under": false,
+    "warm": true,
+    "sleeves": true,
+    "pair": false,
+    "formal": false,
+    "sport": false,
+    "knitted": true,
+    "leather": false,
+    "swim": false,
+    "wornBy": "anyone",
+    "national": false,
+    "namedAfter": true
+   }
+  },
+  {
+   "id": "slippers",
+   "name": "Slippers",
+   "aliases": [
+    "slipper"
+   ],
+   "pop": 60,
+   "tags": {
+    "body": "feet",
+    "under": false,
+    "warm": true,
+    "sleeves": false,
+    "pair": true,
+    "formal": false,
+    "sport": false,
+    "knitted": false,
+    "leather": false,
+    "swim": false,
+    "wornBy": "anyone",
+    "national": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "beanie",
+   "name": "Beanie",
+   "aliases": [
+    "woolly hat",
+    "bobble hat",
+    "knit cap",
+    "toque"
+   ],
+   "pop": 60,
+   "tags": {
+    "body": "head",
+    "under": false,
+    "warm": true,
+    "sleeves": false,
+    "pair": false,
+    "formal": false,
+    "sport": false,
+    "knitted": true,
+    "leather": false,
+    "swim": false,
+    "wornBy": "anyone",
+    "national": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "bikini",
+   "name": "Bikini",
+   "aliases": [
+    "bikinis"
+   ],
+   "pop": 60,
+   "tags": {
+    "body": "whole",
+    "under": false,
+    "warm": false,
+    "sleeves": false,
+    "pair": false,
+    "formal": false,
+    "sport": false,
+    "knitted": false,
+    "leather": false,
+    "swim": true,
+    "wornBy": "women",
+    "national": false,
+    "namedAfter": true
+   }
+  },
+  {
+   "id": "belt",
+   "name": "Belt",
+   "aliases": [
+    "belts"
+   ],
+   "pop": 55,
+   "tags": {
+    "body": "waist",
+    "under": false,
+    "warm": false,
+    "sleeves": false,
+    "pair": false,
+    "formal": false,
+    "sport": false,
+    "knitted": false,
+    "leather": true,
+    "swim": false,
+    "wornBy": "anyone",
+    "national": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "bra",
+   "name": "Bra",
+   "aliases": [
+    "brassiere",
+    "bras"
+   ],
+   "pop": 55,
+   "tags": {
+    "body": "upper",
+    "under": true,
+    "warm": false,
+    "sleeves": false,
+    "pair": false,
+    "formal": false,
+    "sport": false,
+    "knitted": false,
+    "leather": false,
+    "swim": false,
+    "wornBy": "women",
+    "national": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "tank-top",
+   "name": "Tank top",
+   "aliases": [
+    "vest top",
+    "vest",
+    "singlet",
+    "sleeveless top"
+   ],
+   "pop": 50,
+   "tags": {
+    "body": "upper",
+    "under": false,
+    "warm": false,
+    "sleeves": false,
+    "pair": false,
+    "formal": false,
+    "sport": false,
+    "knitted": false,
+    "leather": false,
+    "swim": false,
+    "wornBy": "anyone",
+    "national": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "blouse",
+   "name": "Blouse",
+   "aliases": [
+    "blouses"
+   ],
+   "pop": 50,
+   "tags": {
+    "body": "upper",
+    "under": false,
+    "warm": false,
+    "sleeves": true,
+    "pair": false,
+    "formal": false,
+    "sport": false,
+    "knitted": false,
+    "leather": false,
+    "swim": false,
+    "wornBy": "women",
+    "national": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "polo-shirt",
+   "name": "Polo shirt",
+   "aliases": [
+    "polo"
+   ],
+   "pop": 50,
+   "tags": {
+    "body": "upper",
+    "under": false,
+    "warm": false,
+    "sleeves": true,
+    "pair": false,
+    "formal": false,
+    "sport": false,
+    "knitted": false,
+    "leather": false,
+    "swim": false,
+    "wornBy": "anyone",
+    "national": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "dressing-gown",
+   "name": "Dressing gown",
+   "aliases": [
+    "bathrobe",
+    "robe",
+    "housecoat"
+   ],
+   "pop": 50,
+   "tags": {
+    "body": "whole",
+    "under": false,
+    "warm": true,
+    "sleeves": true,
+    "pair": false,
+    "formal": false,
+    "sport": false,
+    "knitted": false,
+    "leather": false,
+    "swim": false,
+    "wornBy": "anyone",
+    "national": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "leggings",
+   "name": "Leggings",
+   "pop": 50,
+   "tags": {
+    "body": "lower",
+    "under": false,
+    "warm": false,
+    "sleeves": false,
+    "pair": false,
+    "formal": false,
+    "sport": false,
+    "knitted": false,
+    "leather": false,
+    "swim": false,
+    "wornBy": "women",
+    "national": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "raincoat",
+   "name": "Raincoat",
+   "aliases": [
+    "mackintosh",
+    "mac",
+    "rain jacket",
+    "anorak"
+   ],
+   "pop": 50,
+   "tags": {
+    "body": "upper",
+    "under": false,
+    "warm": false,
+    "sleeves": true,
+    "pair": false,
+    "formal": false,
+    "sport": false,
+    "knitted": false,
+    "leather": false,
+    "swim": false,
+    "wornBy": "anyone",
+    "national": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "tracksuit",
+   "name": "Tracksuit",
+   "aliases": [
+    "track suit",
+    "sweatsuit"
+   ],
+   "pop": 50,
+   "tags": {
+    "body": "whole",
+    "under": false,
+    "warm": false,
+    "sleeves": true,
+    "pair": false,
+    "formal": false,
+    "sport": true,
+    "knitted": false,
+    "leather": false,
+    "swim": false,
+    "wornBy": "anyone",
+    "national": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "sweatpants",
+   "name": "Sweatpants",
+   "aliases": [
+    "joggers",
+    "jogging bottoms",
+    "trackies",
+    "tracksuit bottoms"
+   ],
+   "pop": 50,
+   "tags": {
+    "body": "lower",
+    "under": false,
+    "warm": false,
+    "sleeves": false,
+    "pair": true,
+    "formal": false,
+    "sport": true,
+    "knitted": false,
+    "leather": false,
+    "swim": false,
+    "wornBy": "anyone",
+    "national": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "kilt",
+   "name": "Kilt",
+   "aliases": [
+    "kilts"
+   ],
+   "pop": 50,
+   "tags": {
+    "body": "lower",
+    "under": false,
+    "warm": false,
+    "sleeves": false,
+    "pair": false,
+    "formal": true,
+    "sport": false,
+    "knitted": false,
+    "leather": false,
+    "swim": false,
+    "wornBy": "men",
+    "national": true,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "kimono",
+   "name": "Kimono",
+   "pop": 50,
+   "tags": {
+    "body": "whole",
+    "under": false,
+    "warm": false,
+    "sleeves": true,
+    "pair": false,
+    "formal": true,
+    "sport": false,
+    "knitted": false,
+    "leather": false,
+    "swim": false,
+    "wornBy": "anyone",
+    "national": true,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "cowboy-hat",
+   "name": "Cowboy hat",
+   "aliases": [
+    "stetson",
+    "ten-gallon hat"
+   ],
+   "pop": 50,
+   "tags": {
+    "body": "head",
+    "under": false,
+    "warm": false,
+    "sleeves": false,
+    "pair": false,
+    "formal": false,
+    "sport": false,
+    "knitted": false,
+    "leather": false,
+    "swim": false,
+    "wornBy": "men",
+    "national": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "mittens",
+   "name": "Mittens",
+   "aliases": [
+    "mitts",
+    "mitten"
+   ],
+   "pop": 45,
+   "tags": {
+    "body": "hands",
+    "under": false,
+    "warm": true,
+    "sleeves": false,
+    "pair": true,
+    "formal": false,
+    "sport": false,
+    "knitted": true,
+    "leather": false,
+    "swim": false,
+    "wornBy": "anyone",
+    "national": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "bow-tie",
+   "name": "Bow tie",
+   "aliases": [
+    "bowtie",
+    "dicky bow"
+   ],
+   "pop": 45,
+   "tags": {
+    "body": "neck",
+    "under": false,
+    "warm": false,
+    "sleeves": false,
+    "pair": false,
+    "formal": true,
+    "sport": false,
+    "knitted": false,
+    "leather": false,
+    "swim": false,
+    "wornBy": "men",
+    "national": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "blazer",
+   "name": "Blazer",
+   "aliases": [
+    "sports jacket",
+    "sport coat"
+   ],
+   "pop": 45,
+   "tags": {
+    "body": "upper",
+    "under": false,
+    "warm": false,
+    "sleeves": true,
+    "pair": false,
+    "formal": true,
+    "sport": false,
+    "knitted": false,
+    "leather": false,
+    "swim": false,
+    "wornBy": "anyone",
+    "national": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "boxers",
+   "name": "Boxers",
+   "aliases": [
+    "boxer shorts"
+   ],
+   "pop": 45,
+   "tags": {
+    "body": "lower",
+    "under": true,
+    "warm": false,
+    "sleeves": false,
+    "pair": false,
+    "formal": false,
+    "sport": false,
+    "knitted": false,
+    "leather": false,
+    "swim": false,
+    "wornBy": "men",
+    "national": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "tights",
+   "name": "Tights",
+   "aliases": [
+    "pantyhose",
+    "stockings"
+   ],
+   "pop": 45,
+   "tags": {
+    "body": "lower",
+    "under": false,
+    "warm": false,
+    "sleeves": false,
+    "pair": false,
+    "formal": false,
+    "sport": false,
+    "knitted": false,
+    "leather": false,
+    "swim": false,
+    "wornBy": "women",
+    "national": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "swimming-trunks",
+   "name": "Swimming trunks",
+   "aliases": [
+    "swim shorts",
+    "trunks",
+    "board shorts",
+    "speedos"
+   ],
+   "pop": 45,
+   "tags": {
+    "body": "lower",
+    "under": false,
+    "warm": false,
+    "sleeves": false,
+    "pair": false,
+    "formal": false,
+    "sport": true,
+    "knitted": false,
+    "leather": false,
+    "swim": true,
+    "wornBy": "men",
+    "national": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "puffer-jacket",
+   "name": "Puffer jacket",
+   "aliases": [
+    "puffer",
+    "down jacket",
+    "puffa jacket",
+    "quilted jacket"
+   ],
+   "pop": 45,
+   "tags": {
+    "body": "upper",
+    "under": false,
+    "warm": true,
+    "sleeves": true,
+    "pair": false,
+    "formal": false,
+    "sport": false,
+    "knitted": false,
+    "leather": false,
+    "swim": false,
+    "wornBy": "anyone",
+    "national": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "sweatshirt",
+   "name": "Sweatshirt",
+   "aliases": [
+    "crewneck"
+   ],
+   "pop": 45,
+   "tags": {
+    "body": "upper",
+    "under": false,
+    "warm": true,
+    "sleeves": true,
+    "pair": false,
+    "formal": false,
+    "sport": false,
+    "knitted": false,
+    "leather": false,
+    "swim": false,
+    "wornBy": "anyone",
+    "national": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "leather-jacket",
+   "name": "Leather jacket",
+   "aliases": [
+    "biker jacket"
+   ],
+   "pop": 45,
+   "tags": {
+    "body": "upper",
+    "under": false,
+    "warm": false,
+    "sleeves": true,
+    "pair": false,
+    "formal": false,
+    "sport": false,
+    "knitted": false,
+    "leather": true,
+    "swim": false,
+    "wornBy": "anyone",
+    "national": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "wellington-boots",
+   "name": "Wellington boots",
+   "aliases": [
+    "wellies",
+    "wellingtons",
+    "rain boots",
+    "gumboots",
+    "wellington"
+   ],
+   "pop": 45,
+   "tags": {
+    "body": "feet",
+    "under": false,
+    "warm": false,
+    "sleeves": false,
+    "pair": true,
+    "formal": false,
+    "sport": false,
+    "knitted": false,
+    "leather": false,
+    "swim": false,
+    "wornBy": "anyone",
+    "national": false,
+    "namedAfter": true
+   }
+  },
+  {
+   "id": "tuxedo",
+   "name": "Tuxedo",
+   "aliases": [
+    "tux",
+    "dinner jacket",
+    "dinner suit"
+   ],
+   "pop": 45,
+   "tags": {
+    "body": "whole",
+    "under": false,
+    "warm": false,
+    "sleeves": true,
+    "pair": false,
+    "formal": true,
+    "sport": false,
+    "knitted": false,
+    "leather": false,
+    "swim": false,
+    "wornBy": "men",
+    "national": false,
+    "namedAfter": true
+   }
+  },
+  {
+   "id": "waistcoat",
+   "name": "Waistcoat",
+   "pop": 40,
+   "tags": {
+    "body": "upper",
+    "under": false,
+    "warm": false,
+    "sleeves": false,
+    "pair": false,
+    "formal": true,
+    "sport": false,
+    "knitted": false,
+    "leather": false,
+    "swim": false,
+    "wornBy": "men",
+    "national": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "wetsuit",
+   "name": "Wetsuit",
+   "aliases": [
+    "wet suit"
+   ],
+   "pop": 40,
+   "tags": {
+    "body": "whole",
+    "under": false,
+    "warm": true,
+    "sleeves": true,
+    "pair": false,
+    "formal": false,
+    "sport": true,
+    "knitted": false,
+    "leather": false,
+    "swim": true,
+    "wornBy": "anyone",
+    "national": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "poncho",
+   "name": "Poncho",
+   "aliases": [
+    "ponchos"
+   ],
+   "pop": 40,
+   "tags": {
+    "body": "upper",
+    "under": false,
+    "warm": true,
+    "sleeves": false,
+    "pair": false,
+    "formal": false,
+    "sport": false,
+    "knitted": false,
+    "leather": false,
+    "swim": false,
+    "wornBy": "anyone",
+    "national": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "parka",
+   "name": "Parka",
+   "aliases": [
+    "parkas"
+   ],
+   "pop": 40,
+   "tags": {
+    "body": "upper",
+    "under": false,
+    "warm": true,
+    "sleeves": true,
+    "pair": false,
+    "formal": false,
+    "sport": false,
+    "knitted": false,
+    "leather": false,
+    "swim": false,
+    "wornBy": "anyone",
+    "national": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "overalls",
+   "name": "Overalls",
+   "aliases": [
+    "dungarees",
+    "bib overalls"
+   ],
+   "pop": 40,
+   "tags": {
+    "body": "whole",
+    "under": false,
+    "warm": false,
+    "sleeves": false,
+    "pair": false,
+    "formal": false,
+    "sport": false,
+    "knitted": false,
+    "leather": false,
+    "swim": false,
+    "wornBy": "anyone",
+    "national": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "onesie",
+   "name": "Onesie",
+   "aliases": [
+    "onesies"
+   ],
+   "pop": 40,
+   "tags": {
+    "body": "whole",
+    "under": false,
+    "warm": true,
+    "sleeves": true,
+    "pair": false,
+    "formal": false,
+    "sport": false,
+    "knitted": false,
+    "leather": false,
+    "swim": false,
+    "wornBy": "anyone",
+    "national": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "trench-coat",
+   "name": "Trench coat",
+   "aliases": [
+    "trenchcoat",
+    "trench"
+   ],
+   "pop": 40,
+   "tags": {
+    "body": "upper",
+    "under": false,
+    "warm": true,
+    "sleeves": true,
+    "pair": false,
+    "formal": false,
+    "sport": false,
+    "knitted": false,
+    "leather": false,
+    "swim": false,
+    "wornBy": "anyone",
+    "national": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "sari",
+   "name": "Sari",
+   "aliases": [
+    "saree"
+   ],
+   "pop": 40,
+   "tags": {
+    "body": "whole",
+    "under": false,
+    "warm": false,
+    "sleeves": false,
+    "pair": false,
+    "formal": true,
+    "sport": false,
+    "knitted": false,
+    "leather": false,
+    "swim": false,
+    "wornBy": "women",
+    "national": true,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "sombrero",
+   "name": "Sombrero",
+   "pop": 40,
+   "tags": {
+    "body": "head",
+    "under": false,
+    "warm": false,
+    "sleeves": false,
+    "pair": false,
+    "formal": false,
+    "sport": false,
+    "knitted": false,
+    "leather": false,
+    "swim": false,
+    "wornBy": "men",
+    "national": true,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "top-hat",
+   "name": "Top hat",
+   "pop": 40,
+   "tags": {
+    "body": "head",
+    "under": false,
+    "warm": false,
+    "sleeves": false,
+    "pair": false,
+    "formal": true,
+    "sport": false,
+    "knitted": false,
+    "leather": false,
+    "swim": false,
+    "wornBy": "men",
+    "national": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "wedding-dress",
+   "name": "Wedding dress",
+   "aliases": [
+    "bridal gown",
+    "wedding gown"
+   ],
+   "pop": 40,
+   "tags": {
+    "body": "whole",
+    "under": false,
+    "warm": false,
+    "sleeves": false,
+    "pair": false,
+    "formal": true,
+    "sport": false,
+    "knitted": false,
+    "leather": false,
+    "swim": false,
+    "wornBy": "women",
+    "national": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "nightgown",
+   "name": "Nightgown",
+   "aliases": [
+    "nightie",
+    "nightdress"
+   ],
+   "pop": 35,
+   "tags": {
+    "body": "whole",
+    "under": false,
+    "warm": false,
+    "sleeves": false,
+    "pair": false,
+    "formal": false,
+    "sport": false,
+    "knitted": false,
+    "leather": false,
+    "swim": false,
+    "wornBy": "women",
+    "national": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "knickers",
+   "name": "Knickers",
+   "aliases": [
+    "panties"
+   ],
+   "pop": 35,
+   "tags": {
+    "body": "lower",
+    "under": true,
+    "warm": false,
+    "sleeves": false,
+    "pair": false,
+    "formal": false,
+    "sport": false,
+    "knitted": false,
+    "leather": false,
+    "swim": false,
+    "wornBy": "women",
+    "national": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "jumpsuit",
+   "name": "Jumpsuit",
+   "aliases": [
+    "boiler suit",
+    "romper",
+    "playsuit"
+   ],
+   "pop": 35,
+   "tags": {
+    "body": "whole",
+    "under": false,
+    "warm": false,
+    "sleeves": true,
+    "pair": false,
+    "formal": false,
+    "sport": false,
+    "knitted": false,
+    "leather": false,
+    "swim": false,
+    "wornBy": "anyone",
+    "national": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "fleece",
+   "name": "Fleece",
+   "aliases": [
+    "fleece jacket"
+   ],
+   "pop": 35,
+   "tags": {
+    "body": "upper",
+    "under": false,
+    "warm": true,
+    "sleeves": true,
+    "pair": false,
+    "formal": false,
+    "sport": false,
+    "knitted": false,
+    "leather": false,
+    "swim": false,
+    "wornBy": "anyone",
+    "national": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "denim-jacket",
+   "name": "Denim jacket",
+   "aliases": [
+    "jean jacket"
+   ],
+   "pop": 35,
+   "tags": {
+    "body": "upper",
+    "under": false,
+    "warm": false,
+    "sleeves": true,
+    "pair": false,
+    "formal": false,
+    "sport": false,
+    "knitted": false,
+    "leather": false,
+    "swim": false,
+    "wornBy": "anyone",
+    "national": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "turtleneck",
+   "name": "Turtleneck",
+   "aliases": [
+    "polo neck",
+    "roll neck"
+   ],
+   "pop": 35,
+   "tags": {
+    "body": "upper",
+    "under": false,
+    "warm": true,
+    "sleeves": true,
+    "pair": false,
+    "formal": false,
+    "sport": false,
+    "knitted": true,
+    "leather": false,
+    "swim": false,
+    "wornBy": "anyone",
+    "national": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "crop-top",
+   "name": "Crop top",
+   "pop": 35,
+   "tags": {
+    "body": "upper",
+    "under": false,
+    "warm": false,
+    "sleeves": false,
+    "pair": false,
+    "formal": false,
+    "sport": false,
+    "knitted": false,
+    "leather": false,
+    "swim": false,
+    "wornBy": "women",
+    "national": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "beret",
+   "name": "Beret",
+   "aliases": [
+    "berets"
+   ],
+   "pop": 35,
+   "tags": {
+    "body": "head",
+    "under": false,
+    "warm": false,
+    "sleeves": false,
+    "pair": false,
+    "formal": false,
+    "sport": false,
+    "knitted": false,
+    "leather": false,
+    "swim": false,
+    "wornBy": "anyone",
+    "national": true,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "tutu",
+   "name": "Tutu",
+   "aliases": [
+    "tutus"
+   ],
+   "pop": 35,
+   "tags": {
+    "body": "lower",
+    "under": false,
+    "warm": false,
+    "sleeves": false,
+    "pair": false,
+    "formal": false,
+    "sport": false,
+    "knitted": false,
+    "leather": false,
+    "swim": false,
+    "wornBy": "women",
+    "national": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "apron",
+   "name": "Apron",
+   "aliases": [
+    "pinafore"
+   ],
+   "pop": 35,
+   "tags": {
+    "body": "whole",
+    "under": false,
+    "warm": false,
+    "sleeves": false,
+    "pair": false,
+    "formal": false,
+    "sport": false,
+    "knitted": false,
+    "leather": false,
+    "swim": false,
+    "wornBy": "anyone",
+    "national": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "cape",
+   "name": "Cape",
+   "aliases": [
+    "cloak",
+    "capes"
+   ],
+   "pop": 35,
+   "tags": {
+    "body": "upper",
+    "under": false,
+    "warm": true,
+    "sleeves": false,
+    "pair": false,
+    "formal": false,
+    "sport": false,
+    "knitted": false,
+    "leather": false,
+    "swim": false,
+    "wornBy": "anyone",
+    "national": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "ball-gown",
+   "name": "Ball gown",
+   "aliases": [
+    "evening gown",
+    "gown",
+    "evening dress"
+   ],
+   "pop": 35,
+   "tags": {
+    "body": "whole",
+    "under": false,
+    "warm": false,
+    "sleeves": false,
+    "pair": false,
+    "formal": true,
+    "sport": false,
+    "knitted": false,
+    "leather": false,
+    "swim": false,
+    "wornBy": "women",
+    "national": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "windbreaker",
+   "name": "Windbreaker",
+   "aliases": [
+    "windcheater",
+    "shell jacket"
+   ],
+   "pop": 30,
+   "tags": {
+    "body": "upper",
+    "under": false,
+    "warm": false,
+    "sleeves": true,
+    "pair": false,
+    "formal": false,
+    "sport": false,
+    "knitted": false,
+    "leather": false,
+    "swim": false,
+    "wornBy": "anyone",
+    "national": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "cargo-pants",
+   "name": "Cargo pants",
+   "aliases": [
+    "cargo trousers",
+    "cargos",
+    "combat trousers"
+   ],
+   "pop": 30,
+   "tags": {
+    "body": "lower",
+    "under": false,
+    "warm": false,
+    "sleeves": false,
+    "pair": true,
+    "formal": false,
+    "sport": false,
+    "knitted": false,
+    "leather": false,
+    "swim": false,
+    "wornBy": "anyone",
+    "national": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "chinos",
+   "name": "Chinos",
+   "aliases": [
+    "khakis"
+   ],
+   "pop": 30,
+   "tags": {
+    "body": "lower",
+    "under": false,
+    "warm": false,
+    "sleeves": false,
+    "pair": true,
+    "formal": false,
+    "sport": false,
+    "knitted": false,
+    "leather": false,
+    "swim": false,
+    "wornBy": "anyone",
+    "national": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "miniskirt",
+   "name": "Miniskirt",
+   "aliases": [
+    "mini skirt",
+    "mini"
+   ],
+   "pop": 30,
+   "tags": {
+    "body": "lower",
+    "under": false,
+    "warm": false,
+    "sleeves": false,
+    "pair": false,
+    "formal": false,
+    "sport": false,
+    "knitted": false,
+    "leather": false,
+    "swim": false,
+    "wornBy": "women",
+    "national": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "jersey",
+   "name": "Jersey",
+   "aliases": [
+    "football shirt",
+    "football jersey",
+    "sports jersey"
+   ],
+   "pop": 30,
+   "tags": {
+    "body": "upper",
+    "under": false,
+    "warm": false,
+    "sleeves": true,
+    "pair": false,
+    "formal": false,
+    "sport": true,
+    "knitted": false,
+    "leather": false,
+    "swim": false,
+    "wornBy": "anyone",
+    "national": false,
+    "namedAfter": true
+   }
+  },
+  {
+   "id": "toga",
+   "name": "Toga",
+   "pop": 30,
+   "tags": {
+    "body": "whole",
+    "under": false,
+    "warm": false,
+    "sleeves": false,
+    "pair": false,
+    "formal": true,
+    "sport": false,
+    "knitted": false,
+    "leather": false,
+    "swim": false,
+    "wornBy": "men",
+    "national": true,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "fedora",
+   "name": "Fedora",
+   "aliases": [
+    "trilby"
+   ],
+   "pop": 30,
+   "tags": {
+    "body": "head",
+    "under": false,
+    "warm": false,
+    "sleeves": false,
+    "pair": false,
+    "formal": true,
+    "sport": false,
+    "knitted": false,
+    "leather": false,
+    "swim": false,
+    "wornBy": "men",
+    "national": false,
+    "namedAfter": true
+   }
+  },
+  {
+   "id": "bowler-hat",
+   "name": "Bowler hat",
+   "aliases": [
+    "derby",
+    "bowler"
+   ],
+   "pop": 30,
+   "tags": {
+    "body": "head",
+    "under": false,
+    "warm": false,
+    "sleeves": false,
+    "pair": false,
+    "formal": true,
+    "sport": false,
+    "knitted": false,
+    "leather": false,
+    "swim": false,
+    "wornBy": "men",
+    "national": false,
+    "namedAfter": true
+   }
+  },
+  {
+   "id": "balaclava",
+   "name": "Balaclava",
+   "aliases": [
+    "ski mask"
+   ],
+   "pop": 30,
+   "tags": {
+    "body": "head",
+    "under": false,
+    "warm": true,
+    "sleeves": false,
+    "pair": false,
+    "formal": false,
+    "sport": false,
+    "knitted": true,
+    "leather": false,
+    "swim": false,
+    "wornBy": "anyone",
+    "national": false,
+    "namedAfter": true
+   }
+  },
+  {
+   "id": "earmuffs",
+   "name": "Earmuffs",
+   "aliases": [
+    "ear muffs"
+   ],
+   "pop": 30,
+   "tags": {
+    "body": "head",
+    "under": false,
+    "warm": true,
+    "sleeves": false,
+    "pair": true,
+    "formal": false,
+    "sport": false,
+    "knitted": false,
+    "leather": false,
+    "swim": false,
+    "wornBy": "anyone",
+    "national": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "turban",
+   "name": "Turban",
+   "pop": 30,
+   "tags": {
+    "body": "head",
+    "under": false,
+    "warm": false,
+    "sleeves": false,
+    "pair": false,
+    "formal": false,
+    "sport": false,
+    "knitted": false,
+    "leather": false,
+    "swim": false,
+    "wornBy": "men",
+    "national": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "hijab",
+   "name": "Hijab",
+   "aliases": [
+    "headscarf"
+   ],
+   "pop": 30,
+   "tags": {
+    "body": "head",
+    "under": false,
+    "warm": false,
+    "sleeves": false,
+    "pair": false,
+    "formal": false,
+    "sport": false,
+    "knitted": false,
+    "leather": false,
+    "swim": false,
+    "wornBy": "women",
+    "national": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "headband",
+   "name": "Headband",
+   "aliases": [
+    "hairband",
+    "sweatband"
+   ],
+   "pop": 30,
+   "tags": {
+    "body": "head",
+    "under": false,
+    "warm": false,
+    "sleeves": false,
+    "pair": false,
+    "formal": false,
+    "sport": false,
+    "knitted": false,
+    "leather": false,
+    "swim": false,
+    "wornBy": "anyone",
+    "national": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "bandana",
+   "name": "Bandana",
+   "aliases": [
+    "bandanna",
+    "kerchief"
+   ],
+   "pop": 30,
+   "tags": {
+    "body": "head",
+    "under": false,
+    "warm": false,
+    "sleeves": false,
+    "pair": false,
+    "formal": false,
+    "sport": false,
+    "knitted": false,
+    "leather": false,
+    "swim": false,
+    "wornBy": "anyone",
+    "national": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "loafers",
+   "name": "Loafers",
+   "aliases": [
+    "loafer",
+    "penny loafers"
+   ],
+   "pop": 30,
+   "tags": {
+    "body": "feet",
+    "under": false,
+    "warm": false,
+    "sleeves": false,
+    "pair": true,
+    "formal": false,
+    "sport": false,
+    "knitted": false,
+    "leather": true,
+    "swim": false,
+    "wornBy": "anyone",
+    "national": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "leotard",
+   "name": "Leotard",
+   "aliases": [
+    "leotards"
+   ],
+   "pop": 30,
+   "tags": {
+    "body": "whole",
+    "under": false,
+    "warm": false,
+    "sleeves": false,
+    "pair": false,
+    "formal": false,
+    "sport": true,
+    "knitted": false,
+    "leather": false,
+    "swim": false,
+    "wornBy": "women",
+    "national": false,
+    "namedAfter": true
+   }
+  },
+  {
+   "id": "lederhosen",
+   "name": "Lederhosen",
+   "pop": 25,
+   "tags": {
+    "body": "lower",
+    "under": false,
+    "warm": false,
+    "sleeves": false,
+    "pair": false,
+    "formal": false,
+    "sport": false,
+    "knitted": false,
+    "leather": true,
+    "swim": false,
+    "wornBy": "men",
+    "national": true,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "clogs",
+   "name": "Clogs",
+   "aliases": [
+    "clog",
+    "crocs"
+   ],
+   "pop": 25,
+   "tags": {
+    "body": "feet",
+    "under": false,
+    "warm": false,
+    "sleeves": false,
+    "pair": true,
+    "formal": false,
+    "sport": false,
+    "knitted": false,
+    "leather": false,
+    "swim": false,
+    "wornBy": "anyone",
+    "national": true,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "bucket-hat",
+   "name": "Bucket hat",
+   "aliases": [
+    "fishing hat"
+   ],
+   "pop": 25,
+   "tags": {
+    "body": "head",
+    "under": false,
+    "warm": false,
+    "sleeves": false,
+    "pair": false,
+    "formal": false,
+    "sport": false,
+    "knitted": false,
+    "leather": false,
+    "swim": false,
+    "wornBy": "anyone",
+    "national": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "ballet-flats",
+   "name": "Ballet flats",
+   "aliases": [
+    "flats",
+    "ballet pumps",
+    "pumps"
+   ],
+   "pop": 25,
+   "tags": {
+    "body": "feet",
+    "under": false,
+    "warm": false,
+    "sleeves": false,
+    "pair": true,
+    "formal": false,
+    "sport": false,
+    "knitted": false,
+    "leather": false,
+    "swim": false,
+    "wornBy": "women",
+    "national": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "undershirt",
+   "name": "Undershirt",
+   "pop": 20,
+   "tags": {
+    "body": "upper",
+    "under": true,
+    "warm": false,
+    "sleeves": false,
+    "pair": false,
+    "formal": false,
+    "sport": false,
+    "knitted": false,
+    "leather": false,
+    "swim": false,
+    "wornBy": "men",
+    "national": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "sports-bra",
+   "name": "Sports bra",
+   "pop": 20,
+   "tags": {
+    "body": "upper",
+    "under": true,
+    "warm": false,
+    "sleeves": false,
+    "pair": false,
+    "formal": false,
+    "sport": true,
+    "knitted": false,
+    "leather": false,
+    "swim": false,
+    "wornBy": "women",
+    "national": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "corset",
+   "name": "Corset",
+   "pop": 20,
+   "tags": {
+    "body": "upper",
+    "under": true,
+    "warm": false,
+    "sleeves": false,
+    "pair": false,
+    "formal": false,
+    "sport": false,
+    "knitted": false,
+    "leather": false,
+    "swim": false,
+    "wornBy": "women",
+    "national": false,
+    "namedAfter": false
+   }
+  },
+  {
+   "id": "fez",
+   "name": "Fez",
+   "pop": 20,
+   "tags": {
+    "body": "head",
+    "under": false,
+    "warm": false,
+    "sleeves": false,
+    "pair": false,
+    "formal": false,
+    "sport": false,
+    "knitted": false,
+    "leather": false,
+    "swim": false,
+    "wornBy": "men",
+    "national": true,
+    "namedAfter": true
+   }
+  },
+  {
+   "id": "moccasins",
+   "name": "Moccasins",
+   "aliases": [
+    "moccasin"
+   ],
+   "pop": 20,
+   "tags": {
+    "body": "feet",
+    "under": false,
+    "warm": false,
+    "sleeves": false,
+    "pair": true,
+    "formal": false,
+    "sport": false,
+    "knitted": false,
+    "leather": true,
+    "swim": false,
+    "wornBy": "anyone",
+    "national": false,
+    "namedAfter": false
+   }
+  }
+ ]
+}

@@ -1,0 +1,50 @@
+{
+  "id": "dessert-fried",
+  "area": "food",
+  "prompt": "Name a dessert",
+  "poolId": "dessert",
+  "difficulty": "medium",
+  "vein": "Fried sweet treats",
+  "filters": [
+    {
+      "rule": "Chocolate isn't a main part",
+      "test": {
+        "tag": "chocolate",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Not served as a slice",
+      "test": {
+        "tag": "slice",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "A one-word name",
+      "test": {
+        "tag": "words",
+        "op": "==",
+        "value": 1
+      }
+    },
+    {
+      "rule": "Not baked in an oven",
+      "test": {
+        "tag": "baked",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Deep-fried in oil",
+      "test": {
+        "tag": "fried",
+        "op": "==",
+        "value": true
+      }
+    }
+  ]
+}

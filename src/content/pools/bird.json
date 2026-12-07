@@ -1,0 +1,2741 @@
+{
+ "id": "bird",
+ "title": "Birds",
+ "rules": "A kind of bird, by its everyday name. Bats and flying insects don't count. flies = it can fly properly (a chicken's flutter doesn't count). swims = it swims or dives in water a lot. size = small (fits in your hand), medium (up to a chicken) or big (bigger than a chicken). colours = the colours it's best known for. kept = commonly kept by people as a pet or a farm bird. prey = a bird of prey, with a hooked beak and talons. night = active at night. talks = famous for copying human speech. migrates = famous for flying to another country each year. eats = its main food: meat, fish, seeds, insects, nectar, fruit, plants or mixed. wader = has long legs for wading or running. sings = a songbird known for its song. tropical = lives mainly in the tropics. colourName = its name has a colour in it.",
+ "source": "Hand-made list: scripts/pools/lists/bird.txt (npm run pool:list bird)",
+ "built": "2026-12-07",
+ "answers": [
+  {
+   "id": "eagle",
+   "name": "Eagle",
+   "aliases": [
+    "eagles"
+   ],
+   "pop": 95,
+   "tags": {
+    "flies": true,
+    "swims": false,
+    "size": "big",
+    "colours": [
+     "brown",
+     "white"
+    ],
+    "kept": false,
+    "prey": true,
+    "night": false,
+    "talks": false,
+    "migrates": false,
+    "eats": "meat",
+    "wader": false,
+    "sings": false,
+    "tropical": false,
+    "colourName": false
+   }
+  },
+  {
+   "id": "penguin",
+   "name": "Penguin",
+   "aliases": [
+    "penguins"
+   ],
+   "pop": 95,
+   "tags": {
+    "flies": false,
+    "swims": true,
+    "size": "medium",
+    "colours": [
+     "black",
+     "white"
+    ],
+    "kept": false,
+    "prey": false,
+    "night": false,
+    "talks": false,
+    "migrates": false,
+    "eats": "fish",
+    "wader": false,
+    "sings": false,
+    "tropical": false,
+    "colourName": false
+   }
+  },
+  {
+   "id": "owl",
+   "name": "Owl",
+   "aliases": [
+    "owls"
+   ],
+   "pop": 92,
+   "tags": {
+    "flies": true,
+    "swims": false,
+    "size": "medium",
+    "colours": [
+     "brown",
+     "white"
+    ],
+    "kept": false,
+    "prey": true,
+    "night": true,
+    "talks": false,
+    "migrates": false,
+    "eats": "meat",
+    "wader": false,
+    "sings": false,
+    "tropical": false,
+    "colourName": false
+   }
+  },
+  {
+   "id": "parrot",
+   "name": "Parrot",
+   "aliases": [
+    "parrots"
+   ],
+   "pop": 92,
+   "tags": {
+    "flies": true,
+    "swims": false,
+    "size": "medium",
+    "colours": [
+     "green",
+     "red",
+     "blue",
+     "yellow"
+    ],
+    "kept": true,
+    "prey": false,
+    "night": false,
+    "talks": true,
+    "migrates": false,
+    "eats": "seeds",
+    "wader": false,
+    "sings": false,
+    "tropical": true,
+    "colourName": false
+   }
+  },
+  {
+   "id": "duck",
+   "name": "Duck",
+   "aliases": [
+    "ducks",
+    "mallard",
+    "duckling"
+   ],
+   "pop": 92,
+   "tags": {
+    "flies": true,
+    "swims": true,
+    "size": "medium",
+    "colours": [
+     "brown",
+     "green"
+    ],
+    "kept": true,
+    "prey": false,
+    "night": false,
+    "talks": false,
+    "migrates": false,
+    "eats": "mixed",
+    "wader": false,
+    "sings": false,
+    "tropical": false,
+    "colourName": false
+   }
+  },
+  {
+   "id": "chicken",
+   "name": "Chicken",
+   "aliases": [
+    "hen",
+    "rooster",
+    "cockerel",
+    "chickens",
+    "chick"
+   ],
+   "pop": 90,
+   "tags": {
+    "flies": false,
+    "swims": false,
+    "size": "medium",
+    "colours": [
+     "white",
+     "brown",
+     "red"
+    ],
+    "kept": true,
+    "prey": false,
+    "night": false,
+    "talks": false,
+    "migrates": false,
+    "eats": "seeds",
+    "wader": false,
+    "sings": false,
+    "tropical": false,
+    "colourName": false
+   }
+  },
+  {
+   "id": "ostrich",
+   "name": "Ostrich",
+   "aliases": [
+    "ostriches"
+   ],
+   "pop": 85,
+   "tags": {
+    "flies": false,
+    "swims": false,
+    "size": "big",
+    "colours": [
+     "black",
+     "white"
+    ],
+    "kept": true,
+    "prey": false,
+    "night": false,
+    "talks": false,
+    "migrates": false,
+    "eats": "plants",
+    "wader": true,
+    "sings": false,
+    "tropical": true,
+    "colourName": false
+   }
+  },
+  {
+   "id": "swan",
+   "name": "Swan",
+   "aliases": [
+    "swans",
+    "mute swan",
+    "black swan"
+   ],
+   "pop": 85,
+   "tags": {
+    "flies": true,
+    "swims": true,
+    "size": "big",
+    "colours": [
+     "white",
+     "black"
+    ],
+    "kept": false,
+    "prey": false,
+    "night": false,
+    "talks": false,
+    "migrates": false,
+    "eats": "plants",
+    "wader": false,
+    "sings": false,
+    "tropical": false,
+    "colourName": false
+   }
+  },
+  {
+   "id": "pigeon",
+   "name": "Pigeon",
+   "aliases": [
+    "pigeons",
+    "rock dove"
+   ],
+   "pop": 85,
+   "tags": {
+    "flies": true,
+    "swims": false,
+    "size": "medium",
+    "colours": [
+     "grey"
+    ],
+    "kept": false,
+    "prey": false,
+    "night": false,
+    "talks": false,
+    "migrates": false,
+    "eats": "seeds",
+    "wader": false,
+    "sings": false,
+    "tropical": false,
+    "colourName": false
+   }
+  },
+  {
+   "id": "seagull",
+   "name": "Seagull",
+   "aliases": [
+    "gull",
+    "gulls",
+    "seagulls"
+   ],
+   "pop": 85,
+   "tags": {
+    "flies": true,
+    "swims": true,
+    "size": "medium",
+    "colours": [
+     "white",
+     "grey"
+    ],
+    "kept": false,
+    "prey": false,
+    "night": false,
+    "talks": false,
+    "migrates": false,
+    "eats": "mixed",
+    "wader": false,
+    "sings": false,
+    "tropical": false,
+    "colourName": false
+   }
+  },
+  {
+   "id": "robin",
+   "name": "Robin",
+   "aliases": [
+    "robin redbreast",
+    "robins",
+    "american robin"
+   ],
+   "pop": 85,
+   "tags": {
+    "flies": true,
+    "swims": false,
+    "size": "small",
+    "colours": [
+     "red",
+     "brown"
+    ],
+    "kept": false,
+    "prey": false,
+    "night": false,
+    "talks": false,
+    "migrates": false,
+    "eats": "insects",
+    "wader": false,
+    "sings": true,
+    "tropical": false,
+    "colourName": false
+   }
+  },
+  {
+   "id": "crow",
+   "name": "Crow",
+   "aliases": [
+    "crows"
+   ],
+   "pop": 85,
+   "tags": {
+    "flies": true,
+    "swims": false,
+    "size": "medium",
+    "colours": [
+     "black"
+    ],
+    "kept": false,
+    "prey": false,
+    "night": false,
+    "talks": false,
+    "migrates": false,
+    "eats": "mixed",
+    "wader": false,
+    "sings": false,
+    "tropical": false,
+    "colourName": false
+   }
+  },
+  {
+   "id": "flamingo",
+   "name": "Flamingo",
+   "aliases": [
+    "flamingos",
+    "flamingoes"
+   ],
+   "pop": 82,
+   "tags": {
+    "flies": true,
+    "swims": false,
+    "size": "big",
+    "colours": [
+     "pink"
+    ],
+    "kept": false,
+    "prey": false,
+    "night": false,
+    "talks": false,
+    "migrates": false,
+    "eats": "mixed",
+    "wader": true,
+    "sings": false,
+    "tropical": false,
+    "colourName": false
+   }
+  },
+  {
+   "id": "peacock",
+   "name": "Peacock",
+   "aliases": [
+    "peafowl",
+    "peahen",
+    "peacocks"
+   ],
+   "pop": 82,
+   "tags": {
+    "flies": true,
+    "swims": false,
+    "size": "big",
+    "colours": [
+     "blue",
+     "green"
+    ],
+    "kept": false,
+    "prey": false,
+    "night": false,
+    "talks": false,
+    "migrates": false,
+    "eats": "mixed",
+    "wader": false,
+    "sings": false,
+    "tropical": true,
+    "colourName": false
+   }
+  },
+  {
+   "id": "sparrow",
+   "name": "Sparrow",
+   "aliases": [
+    "sparrows",
+    "house sparrow"
+   ],
+   "pop": 82,
+   "tags": {
+    "flies": true,
+    "swims": false,
+    "size": "small",
+    "colours": [
+     "brown"
+    ],
+    "kept": false,
+    "prey": false,
+    "night": false,
+    "talks": false,
+    "migrates": false,
+    "eats": "seeds",
+    "wader": false,
+    "sings": false,
+    "tropical": false,
+    "colourName": false
+   }
+  },
+  {
+   "id": "hawk",
+   "name": "Hawk",
+   "aliases": [
+    "hawks"
+   ],
+   "pop": 80,
+   "tags": {
+    "flies": true,
+    "swims": false,
+    "size": "medium",
+    "colours": [
+     "brown"
+    ],
+    "kept": false,
+    "prey": true,
+    "night": false,
+    "talks": false,
+    "migrates": false,
+    "eats": "meat",
+    "wader": false,
+    "sings": false,
+    "tropical": false,
+    "colourName": false
+   }
+  },
+  {
+   "id": "goose",
+   "name": "Goose",
+   "aliases": [
+    "geese",
+    "canada goose"
+   ],
+   "pop": 80,
+   "tags": {
+    "flies": true,
+    "swims": true,
+    "size": "big",
+    "colours": [
+     "grey",
+     "white",
+     "brown"
+    ],
+    "kept": true,
+    "prey": false,
+    "night": false,
+    "talks": false,
+    "migrates": true,
+    "eats": "plants",
+    "wader": false,
+    "sings": false,
+    "tropical": false,
+    "colourName": false
+   }
+  },
+  {
+   "id": "vulture",
+   "name": "Vulture",
+   "aliases": [
+    "vultures"
+   ],
+   "pop": 75,
+   "tags": {
+    "flies": true,
+    "swims": false,
+    "size": "big",
+    "colours": [
+     "black",
+     "brown"
+    ],
+    "kept": false,
+    "prey": true,
+    "night": false,
+    "talks": false,
+    "migrates": false,
+    "eats": "meat",
+    "wader": false,
+    "sings": false,
+    "tropical": false,
+    "colourName": false
+   }
+  },
+  {
+   "id": "hummingbird",
+   "name": "Hummingbird",
+   "aliases": [
+    "hummingbirds",
+    "humming bird"
+   ],
+   "pop": 75,
+   "tags": {
+    "flies": true,
+    "swims": false,
+    "size": "small",
+    "colours": [
+     "green",
+     "red"
+    ],
+    "kept": false,
+    "prey": false,
+    "night": false,
+    "talks": false,
+    "migrates": true,
+    "eats": "nectar",
+    "wader": false,
+    "sings": false,
+    "tropical": true,
+    "colourName": false
+   }
+  },
+  {
+   "id": "turkey",
+   "name": "Turkey",
+   "aliases": [
+    "turkeys"
+   ],
+   "pop": 75,
+   "tags": {
+    "flies": false,
+    "swims": false,
+    "size": "big",
+    "colours": [
+     "brown",
+     "black"
+    ],
+    "kept": true,
+    "prey": false,
+    "night": false,
+    "talks": false,
+    "migrates": false,
+    "eats": "seeds",
+    "wader": false,
+    "sings": false,
+    "tropical": false,
+    "colourName": false
+   }
+  },
+  {
+   "id": "pelican",
+   "name": "Pelican",
+   "aliases": [
+    "pelicans"
+   ],
+   "pop": 75,
+   "tags": {
+    "flies": true,
+    "swims": true,
+    "size": "big",
+    "colours": [
+     "white"
+    ],
+    "kept": false,
+    "prey": false,
+    "night": false,
+    "talks": false,
+    "migrates": false,
+    "eats": "fish",
+    "wader": false,
+    "sings": false,
+    "tropical": false,
+    "colourName": false
+   }
+  },
+  {
+   "id": "woodpecker",
+   "name": "Woodpecker",
+   "aliases": [
+    "woodpeckers"
+   ],
+   "pop": 75,
+   "tags": {
+    "flies": true,
+    "swims": false,
+    "size": "small",
+    "colours": [
+     "black",
+     "red",
+     "white"
+    ],
+    "kept": false,
+    "prey": false,
+    "night": false,
+    "talks": false,
+    "migrates": false,
+    "eats": "insects",
+    "wader": false,
+    "sings": false,
+    "tropical": false,
+    "colourName": false
+   }
+  },
+  {
+   "id": "bald-eagle",
+   "name": "Bald eagle",
+   "aliases": [
+    "american eagle"
+   ],
+   "pop": 70,
+   "tags": {
+    "flies": true,
+    "swims": false,
+    "size": "big",
+    "colours": [
+     "brown",
+     "white"
+    ],
+    "kept": false,
+    "prey": true,
+    "night": false,
+    "talks": false,
+    "migrates": false,
+    "eats": "fish",
+    "wader": false,
+    "sings": false,
+    "tropical": false,
+    "colourName": false
+   }
+  },
+  {
+   "id": "falcon",
+   "name": "Falcon",
+   "aliases": [
+    "peregrine falcon",
+    "peregrine",
+    "falcons"
+   ],
+   "pop": 70,
+   "tags": {
+    "flies": true,
+    "swims": false,
+    "size": "medium",
+    "colours": [
+     "grey",
+     "white"
+    ],
+    "kept": false,
+    "prey": true,
+    "night": false,
+    "talks": false,
+    "migrates": false,
+    "eats": "meat",
+    "wader": false,
+    "sings": false,
+    "tropical": false,
+    "colourName": false
+   }
+  },
+  {
+   "id": "toucan",
+   "name": "Toucan",
+   "aliases": [
+    "toucans"
+   ],
+   "pop": 70,
+   "tags": {
+    "flies": true,
+    "swims": false,
+    "size": "medium",
+    "colours": [
+     "black",
+     "orange",
+     "yellow"
+    ],
+    "kept": false,
+    "prey": false,
+    "night": false,
+    "talks": false,
+    "migrates": false,
+    "eats": "fruit",
+    "wader": false,
+    "sings": false,
+    "tropical": true,
+    "colourName": false
+   }
+  },
+  {
+   "id": "dove",
+   "name": "Dove",
+   "aliases": [
+    "doves",
+    "turtle dove"
+   ],
+   "pop": 70,
+   "tags": {
+    "flies": true,
+    "swims": false,
+    "size": "medium",
+    "colours": [
+     "white",
+     "grey"
+    ],
+    "kept": false,
+    "prey": false,
+    "night": false,
+    "talks": false,
+    "migrates": false,
+    "eats": "seeds",
+    "wader": false,
+    "sings": false,
+    "tropical": false,
+    "colourName": false
+   }
+  },
+  {
+   "id": "raven",
+   "name": "Raven",
+   "aliases": [
+    "ravens"
+   ],
+   "pop": 70,
+   "tags": {
+    "flies": true,
+    "swims": false,
+    "size": "big",
+    "colours": [
+     "black"
+    ],
+    "kept": false,
+    "prey": false,
+    "night": false,
+    "talks": false,
+    "migrates": false,
+    "eats": "mixed",
+    "wader": false,
+    "sings": false,
+    "tropical": false,
+    "colourName": false
+   }
+  },
+  {
+   "id": "budgie",
+   "name": "Budgie",
+   "aliases": [
+    "budgerigar",
+    "parakeet",
+    "budgies"
+   ],
+   "pop": 65,
+   "tags": {
+    "flies": true,
+    "swims": false,
+    "size": "small",
+    "colours": [
+     "green",
+     "blue",
+     "yellow"
+    ],
+    "kept": true,
+    "prey": false,
+    "night": false,
+    "talks": true,
+    "migrates": false,
+    "eats": "seeds",
+    "wader": false,
+    "sings": false,
+    "tropical": false,
+    "colourName": false
+   }
+  },
+  {
+   "id": "emu",
+   "name": "Emu",
+   "aliases": [
+    "emus"
+   ],
+   "pop": 65,
+   "tags": {
+    "flies": false,
+    "swims": false,
+    "size": "big",
+    "colours": [
+     "brown"
+    ],
+    "kept": true,
+    "prey": false,
+    "night": false,
+    "talks": false,
+    "migrates": false,
+    "eats": "plants",
+    "wader": true,
+    "sings": false,
+    "tropical": false,
+    "colourName": false
+   }
+  },
+  {
+   "id": "puffin",
+   "name": "Puffin",
+   "aliases": [
+    "puffins"
+   ],
+   "pop": 65,
+   "tags": {
+    "flies": true,
+    "swims": true,
+    "size": "medium",
+    "colours": [
+     "black",
+     "white",
+     "orange"
+    ],
+    "kept": false,
+    "prey": false,
+    "night": false,
+    "talks": false,
+    "migrates": false,
+    "eats": "fish",
+    "wader": false,
+    "sings": false,
+    "tropical": false,
+    "colourName": false
+   }
+  },
+  {
+   "id": "macaw",
+   "name": "Macaw",
+   "aliases": [
+    "macaws"
+   ],
+   "pop": 60,
+   "tags": {
+    "flies": true,
+    "swims": false,
+    "size": "big",
+    "colours": [
+     "red",
+     "blue",
+     "yellow",
+     "green"
+    ],
+    "kept": true,
+    "prey": false,
+    "night": false,
+    "talks": true,
+    "migrates": false,
+    "eats": "seeds",
+    "wader": false,
+    "sings": false,
+    "tropical": true,
+    "colourName": false
+   }
+  },
+  {
+   "id": "kiwi",
+   "name": "Kiwi",
+   "aliases": [
+    "kiwis"
+   ],
+   "pop": 60,
+   "tags": {
+    "flies": false,
+    "swims": false,
+    "size": "medium",
+    "colours": [
+     "brown"
+    ],
+    "kept": false,
+    "prey": false,
+    "night": true,
+    "talks": false,
+    "migrates": false,
+    "eats": "insects",
+    "wader": false,
+    "sings": false,
+    "tropical": false,
+    "colourName": false
+   }
+  },
+  {
+   "id": "dodo",
+   "name": "Dodo",
+   "aliases": [
+    "dodos"
+   ],
+   "pop": 60,
+   "tags": {
+    "flies": false,
+    "swims": false,
+    "size": "big",
+    "colours": [
+     "grey"
+    ],
+    "kept": false,
+    "prey": false,
+    "night": false,
+    "talks": false,
+    "migrates": false,
+    "eats": "fruit",
+    "wader": false,
+    "sings": false,
+    "tropical": true,
+    "colourName": false
+   }
+  },
+  {
+   "id": "blackbird",
+   "name": "Blackbird",
+   "aliases": [
+    "blackbirds"
+   ],
+   "pop": 60,
+   "tags": {
+    "flies": true,
+    "swims": false,
+    "size": "small",
+    "colours": [
+     "black"
+    ],
+    "kept": false,
+    "prey": false,
+    "night": false,
+    "talks": false,
+    "migrates": false,
+    "eats": "insects",
+    "wader": false,
+    "sings": true,
+    "tropical": false,
+    "colourName": true
+   }
+  },
+  {
+   "id": "magpie",
+   "name": "Magpie",
+   "aliases": [
+    "magpies"
+   ],
+   "pop": 60,
+   "tags": {
+    "flies": true,
+    "swims": false,
+    "size": "medium",
+    "colours": [
+     "black",
+     "white"
+    ],
+    "kept": false,
+    "prey": false,
+    "night": false,
+    "talks": false,
+    "migrates": false,
+    "eats": "mixed",
+    "wader": false,
+    "sings": false,
+    "tropical": false,
+    "colourName": false
+   }
+  },
+  {
+   "id": "cockatoo",
+   "name": "Cockatoo",
+   "aliases": [
+    "cockatoos"
+   ],
+   "pop": 55,
+   "tags": {
+    "flies": true,
+    "swims": false,
+    "size": "medium",
+    "colours": [
+     "white",
+     "pink"
+    ],
+    "kept": true,
+    "prey": false,
+    "night": false,
+    "talks": true,
+    "migrates": false,
+    "eats": "seeds",
+    "wader": false,
+    "sings": false,
+    "tropical": false,
+    "colourName": false
+   }
+  },
+  {
+   "id": "canary",
+   "name": "Canary",
+   "aliases": [
+    "canaries"
+   ],
+   "pop": 55,
+   "tags": {
+    "flies": true,
+    "swims": false,
+    "size": "small",
+    "colours": [
+     "yellow"
+    ],
+    "kept": true,
+    "prey": false,
+    "night": false,
+    "talks": false,
+    "migrates": false,
+    "eats": "seeds",
+    "wader": false,
+    "sings": true,
+    "tropical": false,
+    "colourName": false
+   }
+  },
+  {
+   "id": "albatross",
+   "name": "Albatross",
+   "aliases": [
+    "albatrosses"
+   ],
+   "pop": 55,
+   "tags": {
+    "flies": true,
+    "swims": true,
+    "size": "big",
+    "colours": [
+     "white"
+    ],
+    "kept": false,
+    "prey": false,
+    "night": false,
+    "talks": false,
+    "migrates": false,
+    "eats": "fish",
+    "wader": false,
+    "sings": false,
+    "tropical": false,
+    "colourName": false
+   }
+  },
+  {
+   "id": "heron",
+   "name": "Heron",
+   "aliases": [
+    "grey heron",
+    "herons",
+    "great blue heron"
+   ],
+   "pop": 55,
+   "tags": {
+    "flies": true,
+    "swims": false,
+    "size": "big",
+    "colours": [
+     "grey"
+    ],
+    "kept": false,
+    "prey": false,
+    "night": false,
+    "talks": false,
+    "migrates": false,
+    "eats": "fish",
+    "wader": true,
+    "sings": false,
+    "tropical": false,
+    "colourName": false
+   }
+  },
+  {
+   "id": "stork",
+   "name": "Stork",
+   "aliases": [
+    "storks",
+    "white stork"
+   ],
+   "pop": 55,
+   "tags": {
+    "flies": true,
+    "swims": false,
+    "size": "big",
+    "colours": [
+     "white",
+     "black"
+    ],
+    "kept": false,
+    "prey": false,
+    "night": false,
+    "talks": false,
+    "migrates": true,
+    "eats": "mixed",
+    "wader": true,
+    "sings": false,
+    "tropical": false,
+    "colourName": false
+   }
+  },
+  {
+   "id": "kingfisher",
+   "name": "Kingfisher",
+   "aliases": [
+    "kingfishers"
+   ],
+   "pop": 55,
+   "tags": {
+    "flies": true,
+    "swims": false,
+    "size": "small",
+    "colours": [
+     "blue",
+     "orange"
+    ],
+    "kept": false,
+    "prey": false,
+    "night": false,
+    "talks": false,
+    "migrates": false,
+    "eats": "fish",
+    "wader": false,
+    "sings": false,
+    "tropical": false,
+    "colourName": false
+   }
+  },
+  {
+   "id": "cardinal",
+   "name": "Cardinal",
+   "aliases": [
+    "cardinals",
+    "northern cardinal"
+   ],
+   "pop": 55,
+   "tags": {
+    "flies": true,
+    "swims": false,
+    "size": "small",
+    "colours": [
+     "red"
+    ],
+    "kept": false,
+    "prey": false,
+    "night": false,
+    "talks": false,
+    "migrates": false,
+    "eats": "seeds",
+    "wader": false,
+    "sings": true,
+    "tropical": false,
+    "colourName": false
+   }
+  },
+  {
+   "id": "swallow",
+   "name": "Swallow",
+   "aliases": [
+    "swallows",
+    "barn swallow"
+   ],
+   "pop": 55,
+   "tags": {
+    "flies": true,
+    "swims": false,
+    "size": "small",
+    "colours": [
+     "blue",
+     "red",
+     "white"
+    ],
+    "kept": false,
+    "prey": false,
+    "night": false,
+    "talks": false,
+    "migrates": true,
+    "eats": "insects",
+    "wader": false,
+    "sings": false,
+    "tropical": false,
+    "colourName": false
+   }
+  },
+  {
+   "id": "pheasant",
+   "name": "Pheasant",
+   "aliases": [
+    "pheasants"
+   ],
+   "pop": 50,
+   "tags": {
+    "flies": true,
+    "swims": false,
+    "size": "big",
+    "colours": [
+     "brown",
+     "red",
+     "green"
+    ],
+    "kept": false,
+    "prey": false,
+    "night": false,
+    "talks": false,
+    "migrates": false,
+    "eats": "seeds",
+    "wader": false,
+    "sings": false,
+    "tropical": false,
+    "colourName": false
+   }
+  },
+  {
+   "id": "blue-jay",
+   "name": "Blue jay",
+   "aliases": [
+    "jay",
+    "jays"
+   ],
+   "pop": 50,
+   "tags": {
+    "flies": true,
+    "swims": false,
+    "size": "medium",
+    "colours": [
+     "blue",
+     "white"
+    ],
+    "kept": false,
+    "prey": false,
+    "night": false,
+    "talks": false,
+    "migrates": false,
+    "eats": "mixed",
+    "wader": false,
+    "sings": false,
+    "tropical": false,
+    "colourName": true
+   }
+  },
+  {
+   "id": "finch",
+   "name": "Finch",
+   "aliases": [
+    "finches",
+    "zebra finch"
+   ],
+   "pop": 50,
+   "tags": {
+    "flies": true,
+    "swims": false,
+    "size": "small",
+    "colours": [
+     "brown",
+     "yellow"
+    ],
+    "kept": false,
+    "prey": false,
+    "night": false,
+    "talks": false,
+    "migrates": false,
+    "eats": "seeds",
+    "wader": false,
+    "sings": true,
+    "tropical": false,
+    "colourName": false
+   }
+  },
+  {
+   "id": "nightingale",
+   "name": "Nightingale",
+   "aliases": [
+    "nightingales"
+   ],
+   "pop": 50,
+   "tags": {
+    "flies": true,
+    "swims": false,
+    "size": "small",
+    "colours": [
+     "brown"
+    ],
+    "kept": false,
+    "prey": false,
+    "night": false,
+    "talks": false,
+    "migrates": true,
+    "eats": "insects",
+    "wader": false,
+    "sings": true,
+    "tropical": false,
+    "colourName": false
+   }
+  },
+  {
+   "id": "cuckoo",
+   "name": "Cuckoo",
+   "aliases": [
+    "cuckoos"
+   ],
+   "pop": 50,
+   "tags": {
+    "flies": true,
+    "swims": false,
+    "size": "medium",
+    "colours": [
+     "grey"
+    ],
+    "kept": false,
+    "prey": false,
+    "night": false,
+    "talks": false,
+    "migrates": true,
+    "eats": "insects",
+    "wader": false,
+    "sings": false,
+    "tropical": false,
+    "colourName": false
+   }
+  },
+  {
+   "id": "golden-eagle",
+   "name": "Golden eagle",
+   "pop": 45,
+   "tags": {
+    "flies": true,
+    "swims": false,
+    "size": "big",
+    "colours": [
+     "brown"
+    ],
+    "kept": false,
+    "prey": true,
+    "night": false,
+    "talks": false,
+    "migrates": false,
+    "eats": "meat",
+    "wader": false,
+    "sings": false,
+    "tropical": false,
+    "colourName": true
+   }
+  },
+  {
+   "id": "barn-owl",
+   "name": "Barn owl",
+   "aliases": [
+    "barn owls"
+   ],
+   "pop": 45,
+   "tags": {
+    "flies": true,
+    "swims": false,
+    "size": "medium",
+    "colours": [
+     "white",
+     "brown"
+    ],
+    "kept": false,
+    "prey": true,
+    "night": true,
+    "talks": false,
+    "migrates": false,
+    "eats": "meat",
+    "wader": false,
+    "sings": false,
+    "tropical": false,
+    "colourName": false
+   }
+  },
+  {
+   "id": "condor",
+   "name": "Condor",
+   "aliases": [
+    "andean condor",
+    "california condor"
+   ],
+   "pop": 45,
+   "tags": {
+    "flies": true,
+    "swims": false,
+    "size": "big",
+    "colours": [
+     "black"
+    ],
+    "kept": false,
+    "prey": true,
+    "night": false,
+    "talks": false,
+    "migrates": false,
+    "eats": "meat",
+    "wader": false,
+    "sings": false,
+    "tropical": false,
+    "colourName": false
+   }
+  },
+  {
+   "id": "crane",
+   "name": "Crane",
+   "aliases": [
+    "cranes"
+   ],
+   "pop": 45,
+   "tags": {
+    "flies": true,
+    "swims": false,
+    "size": "big",
+    "colours": [
+     "grey",
+     "white"
+    ],
+    "kept": false,
+    "prey": false,
+    "night": false,
+    "talks": false,
+    "migrates": true,
+    "eats": "mixed",
+    "wader": true,
+    "sings": false,
+    "tropical": false,
+    "colourName": false
+   }
+  },
+  {
+   "id": "roadrunner",
+   "name": "Roadrunner",
+   "aliases": [
+    "roadrunners"
+   ],
+   "pop": 45,
+   "tags": {
+    "flies": false,
+    "swims": false,
+    "size": "medium",
+    "colours": [
+     "brown"
+    ],
+    "kept": false,
+    "prey": false,
+    "night": false,
+    "talks": false,
+    "migrates": false,
+    "eats": "meat",
+    "wader": false,
+    "sings": false,
+    "tropical": false,
+    "colourName": false
+   }
+  },
+  {
+   "id": "kookaburra",
+   "name": "Kookaburra",
+   "aliases": [
+    "kookaburras"
+   ],
+   "pop": 45,
+   "tags": {
+    "flies": true,
+    "swims": false,
+    "size": "medium",
+    "colours": [
+     "brown",
+     "white"
+    ],
+    "kept": false,
+    "prey": false,
+    "night": false,
+    "talks": false,
+    "migrates": false,
+    "eats": "meat",
+    "wader": false,
+    "sings": false,
+    "tropical": false,
+    "colourName": false
+   }
+  },
+  {
+   "id": "snowy-owl",
+   "name": "Snowy owl",
+   "aliases": [
+    "snowy owls"
+   ],
+   "pop": 40,
+   "tags": {
+    "flies": true,
+    "swims": false,
+    "size": "big",
+    "colours": [
+     "white"
+    ],
+    "kept": false,
+    "prey": true,
+    "night": false,
+    "talks": false,
+    "migrates": false,
+    "eats": "meat",
+    "wader": false,
+    "sings": false,
+    "tropical": false,
+    "colourName": false
+   }
+  },
+  {
+   "id": "cockatiel",
+   "name": "Cockatiel",
+   "aliases": [
+    "cockatiels"
+   ],
+   "pop": 40,
+   "tags": {
+    "flies": true,
+    "swims": false,
+    "size": "small",
+    "colours": [
+     "grey",
+     "yellow"
+    ],
+    "kept": true,
+    "prey": false,
+    "night": false,
+    "talks": true,
+    "migrates": false,
+    "eats": "seeds",
+    "wader": false,
+    "sings": false,
+    "tropical": false,
+    "colourName": false
+   }
+  },
+  {
+   "id": "emperor-penguin",
+   "name": "Emperor penguin",
+   "pop": 40,
+   "tags": {
+    "flies": false,
+    "swims": true,
+    "size": "big",
+    "colours": [
+     "black",
+     "white",
+     "yellow"
+    ],
+    "kept": false,
+    "prey": false,
+    "night": false,
+    "talks": false,
+    "migrates": false,
+    "eats": "fish",
+    "wader": false,
+    "sings": false,
+    "tropical": false,
+    "colourName": false
+   }
+  },
+  {
+   "id": "cassowary",
+   "name": "Cassowary",
+   "aliases": [
+    "cassowaries"
+   ],
+   "pop": 40,
+   "tags": {
+    "flies": false,
+    "swims": false,
+    "size": "big",
+    "colours": [
+     "black",
+     "blue"
+    ],
+    "kept": false,
+    "prey": false,
+    "night": false,
+    "talks": false,
+    "migrates": false,
+    "eats": "fruit",
+    "wader": true,
+    "sings": false,
+    "tropical": true,
+    "colourName": false
+   }
+  },
+  {
+   "id": "quail",
+   "name": "Quail",
+   "aliases": [
+    "quails"
+   ],
+   "pop": 40,
+   "tags": {
+    "flies": true,
+    "swims": false,
+    "size": "small",
+    "colours": [
+     "brown"
+    ],
+    "kept": true,
+    "prey": false,
+    "night": false,
+    "talks": false,
+    "migrates": false,
+    "eats": "seeds",
+    "wader": false,
+    "sings": false,
+    "tropical": false,
+    "colourName": false
+   }
+  },
+  {
+   "id": "bluebird",
+   "name": "Bluebird",
+   "aliases": [
+    "bluebirds"
+   ],
+   "pop": 40,
+   "tags": {
+    "flies": true,
+    "swims": false,
+    "size": "small",
+    "colours": [
+     "blue",
+     "orange"
+    ],
+    "kept": false,
+    "prey": false,
+    "night": false,
+    "talks": false,
+    "migrates": false,
+    "eats": "insects",
+    "wader": false,
+    "sings": true,
+    "tropical": false,
+    "colourName": true
+   }
+  },
+  {
+   "id": "starling",
+   "name": "Starling",
+   "aliases": [
+    "starlings"
+   ],
+   "pop": 40,
+   "tags": {
+    "flies": true,
+    "swims": false,
+    "size": "small",
+    "colours": [
+     "black"
+    ],
+    "kept": false,
+    "prey": false,
+    "night": false,
+    "talks": false,
+    "migrates": false,
+    "eats": "insects",
+    "wader": false,
+    "sings": false,
+    "tropical": false,
+    "colourName": false
+   }
+  },
+  {
+   "id": "wren",
+   "name": "Wren",
+   "aliases": [
+    "wrens"
+   ],
+   "pop": 40,
+   "tags": {
+    "flies": true,
+    "swims": false,
+    "size": "small",
+    "colours": [
+     "brown"
+    ],
+    "kept": false,
+    "prey": false,
+    "night": false,
+    "talks": false,
+    "migrates": false,
+    "eats": "insects",
+    "wader": false,
+    "sings": true,
+    "tropical": false,
+    "colourName": false
+   }
+  },
+  {
+   "id": "mockingbird",
+   "name": "Mockingbird",
+   "aliases": [
+    "mockingbirds"
+   ],
+   "pop": 40,
+   "tags": {
+    "flies": true,
+    "swims": false,
+    "size": "small",
+    "colours": [
+     "grey"
+    ],
+    "kept": false,
+    "prey": false,
+    "night": false,
+    "talks": false,
+    "migrates": false,
+    "eats": "insects",
+    "wader": false,
+    "sings": true,
+    "tropical": false,
+    "colourName": false
+   }
+  },
+  {
+   "id": "osprey",
+   "name": "Osprey",
+   "aliases": [
+    "ospreys"
+   ],
+   "pop": 35,
+   "tags": {
+    "flies": true,
+    "swims": false,
+    "size": "big",
+    "colours": [
+     "brown",
+     "white"
+    ],
+    "kept": false,
+    "prey": true,
+    "night": false,
+    "talks": false,
+    "migrates": true,
+    "eats": "fish",
+    "wader": false,
+    "sings": false,
+    "tropical": false,
+    "colourName": false
+   }
+  },
+  {
+   "id": "lovebird",
+   "name": "Lovebird",
+   "aliases": [
+    "lovebirds"
+   ],
+   "pop": 35,
+   "tags": {
+    "flies": true,
+    "swims": false,
+    "size": "small",
+    "colours": [
+     "green",
+     "orange"
+    ],
+    "kept": true,
+    "prey": false,
+    "night": false,
+    "talks": false,
+    "migrates": false,
+    "eats": "seeds",
+    "wader": false,
+    "sings": false,
+    "tropical": true,
+    "colourName": false
+   }
+  },
+  {
+   "id": "partridge",
+   "name": "Partridge",
+   "aliases": [
+    "partridges"
+   ],
+   "pop": 35,
+   "tags": {
+    "flies": true,
+    "swims": false,
+    "size": "medium",
+    "colours": [
+     "brown"
+    ],
+    "kept": false,
+    "prey": false,
+    "night": false,
+    "talks": false,
+    "migrates": false,
+    "eats": "seeds",
+    "wader": false,
+    "sings": false,
+    "tropical": false,
+    "colourName": false
+   }
+  },
+  {
+   "id": "goldfinch",
+   "name": "Goldfinch",
+   "aliases": [
+    "goldfinches"
+   ],
+   "pop": 35,
+   "tags": {
+    "flies": true,
+    "swims": false,
+    "size": "small",
+    "colours": [
+     "yellow",
+     "black",
+     "red"
+    ],
+    "kept": false,
+    "prey": false,
+    "night": false,
+    "talks": false,
+    "migrates": false,
+    "eats": "seeds",
+    "wader": false,
+    "sings": true,
+    "tropical": false,
+    "colourName": true
+   }
+  },
+  {
+   "id": "blue-tit",
+   "name": "Blue tit",
+   "aliases": [
+    "tit",
+    "chickadee",
+    "great tit"
+   ],
+   "pop": 35,
+   "tags": {
+    "flies": true,
+    "swims": false,
+    "size": "small",
+    "colours": [
+     "blue",
+     "yellow"
+    ],
+    "kept": false,
+    "prey": false,
+    "night": false,
+    "talks": false,
+    "migrates": false,
+    "eats": "insects",
+    "wader": false,
+    "sings": true,
+    "tropical": false,
+    "colourName": true
+   }
+  },
+  {
+   "id": "kestrel",
+   "name": "Kestrel",
+   "aliases": [
+    "kestrels"
+   ],
+   "pop": 30,
+   "tags": {
+    "flies": true,
+    "swims": false,
+    "size": "medium",
+    "colours": [
+     "brown"
+    ],
+    "kept": false,
+    "prey": true,
+    "night": false,
+    "talks": false,
+    "migrates": false,
+    "eats": "meat",
+    "wader": false,
+    "sings": false,
+    "tropical": false,
+    "colourName": false
+   }
+  },
+  {
+   "id": "buzzard",
+   "name": "Buzzard",
+   "aliases": [
+    "buzzards"
+   ],
+   "pop": 30,
+   "tags": {
+    "flies": true,
+    "swims": false,
+    "size": "big",
+    "colours": [
+     "brown"
+    ],
+    "kept": false,
+    "prey": true,
+    "night": false,
+    "talks": false,
+    "migrates": false,
+    "eats": "meat",
+    "wader": false,
+    "sings": false,
+    "tropical": false,
+    "colourName": false
+   }
+  },
+  {
+   "id": "african-grey",
+   "name": "African grey",
+   "aliases": [
+    "african grey parrot",
+    "grey parrot"
+   ],
+   "pop": 30,
+   "tags": {
+    "flies": true,
+    "swims": false,
+    "size": "medium",
+    "colours": [
+     "grey",
+     "red"
+    ],
+    "kept": true,
+    "prey": false,
+    "night": false,
+    "talks": true,
+    "migrates": false,
+    "eats": "seeds",
+    "wader": false,
+    "sings": false,
+    "tropical": true,
+    "colourName": true
+   }
+  },
+  {
+   "id": "cormorant",
+   "name": "Cormorant",
+   "aliases": [
+    "shag",
+    "cormorants"
+   ],
+   "pop": 30,
+   "tags": {
+    "flies": true,
+    "swims": true,
+    "size": "big",
+    "colours": [
+     "black"
+    ],
+    "kept": false,
+    "prey": false,
+    "night": false,
+    "talks": false,
+    "migrates": false,
+    "eats": "fish",
+    "wader": false,
+    "sings": false,
+    "tropical": false,
+    "colourName": false
+   }
+  },
+  {
+   "id": "swift",
+   "name": "Swift",
+   "aliases": [
+    "swifts"
+   ],
+   "pop": 30,
+   "tags": {
+    "flies": true,
+    "swims": false,
+    "size": "small",
+    "colours": [
+     "brown"
+    ],
+    "kept": false,
+    "prey": false,
+    "night": false,
+    "talks": false,
+    "migrates": true,
+    "eats": "insects",
+    "wader": false,
+    "sings": false,
+    "tropical": false,
+    "colourName": false
+   }
+  },
+  {
+   "id": "thrush",
+   "name": "Thrush",
+   "aliases": [
+    "song thrush",
+    "thrushes"
+   ],
+   "pop": 30,
+   "tags": {
+    "flies": true,
+    "swims": false,
+    "size": "small",
+    "colours": [
+     "brown"
+    ],
+    "kept": false,
+    "prey": false,
+    "night": false,
+    "talks": false,
+    "migrates": false,
+    "eats": "insects",
+    "wader": false,
+    "sings": true,
+    "tropical": false,
+    "colourName": false
+   }
+  },
+  {
+   "id": "skylark",
+   "name": "Skylark",
+   "aliases": [
+    "lark",
+    "larks"
+   ],
+   "pop": 30,
+   "tags": {
+    "flies": true,
+    "swims": false,
+    "size": "small",
+    "colours": [
+     "brown"
+    ],
+    "kept": false,
+    "prey": false,
+    "night": false,
+    "talks": false,
+    "migrates": false,
+    "eats": "seeds",
+    "wader": false,
+    "sings": true,
+    "tropical": false,
+    "colourName": false
+   }
+  },
+  {
+   "id": "bird-of-paradise",
+   "name": "Bird of paradise",
+   "aliases": [
+    "birds of paradise"
+   ],
+   "pop": 30,
+   "tags": {
+    "flies": true,
+    "swims": false,
+    "size": "medium",
+    "colours": [
+     "red",
+     "yellow",
+     "black"
+    ],
+    "kept": false,
+    "prey": false,
+    "night": false,
+    "talks": false,
+    "migrates": false,
+    "eats": "fruit",
+    "wader": false,
+    "sings": false,
+    "tropical": true,
+    "colourName": false
+   }
+  },
+  {
+   "id": "mynah",
+   "name": "Mynah",
+   "aliases": [
+    "myna",
+    "mynah bird"
+   ],
+   "pop": 25,
+   "tags": {
+    "flies": true,
+    "swims": false,
+    "size": "small",
+    "colours": [
+     "black",
+     "yellow"
+    ],
+    "kept": true,
+    "prey": false,
+    "night": false,
+    "talks": true,
+    "migrates": false,
+    "eats": "mixed",
+    "wader": false,
+    "sings": false,
+    "tropical": true,
+    "colourName": false
+   }
+  },
+  {
+   "id": "grouse",
+   "name": "Grouse",
+   "pop": 25,
+   "tags": {
+    "flies": true,
+    "swims": false,
+    "size": "medium",
+    "colours": [
+     "brown"
+    ],
+    "kept": false,
+    "prey": false,
+    "night": false,
+    "talks": false,
+    "migrates": false,
+    "eats": "plants",
+    "wader": false,
+    "sings": false,
+    "tropical": false,
+    "colourName": false
+   }
+  },
+  {
+   "id": "booby",
+   "name": "Booby",
+   "aliases": [
+    "blue-footed booby",
+    "boobies"
+   ],
+   "pop": 25,
+   "tags": {
+    "flies": true,
+    "swims": true,
+    "size": "big",
+    "colours": [
+     "white",
+     "brown"
+    ],
+    "kept": false,
+    "prey": false,
+    "night": false,
+    "talks": false,
+    "migrates": false,
+    "eats": "fish",
+    "wader": false,
+    "sings": false,
+    "tropical": true,
+    "colourName": false
+   }
+  },
+  {
+   "id": "loon",
+   "name": "Loon",
+   "aliases": [
+    "diver",
+    "common loon",
+    "loons"
+   ],
+   "pop": 25,
+   "tags": {
+    "flies": true,
+    "swims": true,
+    "size": "big",
+    "colours": [
+     "black",
+     "white"
+    ],
+    "kept": false,
+    "prey": false,
+    "night": false,
+    "talks": false,
+    "migrates": true,
+    "eats": "fish",
+    "wader": false,
+    "sings": false,
+    "tropical": false,
+    "colourName": false
+   }
+  },
+  {
+   "id": "egret",
+   "name": "Egret",
+   "aliases": [
+    "great egret",
+    "little egret",
+    "egrets"
+   ],
+   "pop": 25,
+   "tags": {
+    "flies": true,
+    "swims": false,
+    "size": "big",
+    "colours": [
+     "white"
+    ],
+    "kept": false,
+    "prey": false,
+    "night": false,
+    "talks": false,
+    "migrates": false,
+    "eats": "fish",
+    "wader": true,
+    "sings": false,
+    "tropical": false,
+    "colourName": false
+   }
+  },
+  {
+   "id": "shoebill",
+   "name": "Shoebill",
+   "aliases": [
+    "shoebill stork"
+   ],
+   "pop": 25,
+   "tags": {
+    "flies": true,
+    "swims": false,
+    "size": "big",
+    "colours": [
+     "grey"
+    ],
+    "kept": false,
+    "prey": false,
+    "night": false,
+    "talks": false,
+    "migrates": false,
+    "eats": "fish",
+    "wader": true,
+    "sings": false,
+    "tropical": true,
+    "colourName": false
+   }
+  },
+  {
+   "id": "ibis",
+   "name": "Ibis",
+   "aliases": [
+    "ibises"
+   ],
+   "pop": 25,
+   "tags": {
+    "flies": true,
+    "swims": false,
+    "size": "big",
+    "colours": [
+     "white",
+     "red"
+    ],
+    "kept": false,
+    "prey": false,
+    "night": false,
+    "talks": false,
+    "migrates": false,
+    "eats": "mixed",
+    "wader": true,
+    "sings": false,
+    "tropical": true,
+    "colourName": false
+   }
+  },
+  {
+   "id": "hornbill",
+   "name": "Hornbill",
+   "aliases": [
+    "hornbills"
+   ],
+   "pop": 25,
+   "tags": {
+    "flies": true,
+    "swims": false,
+    "size": "big",
+    "colours": [
+     "black",
+     "white"
+    ],
+    "kept": false,
+    "prey": false,
+    "night": false,
+    "talks": false,
+    "migrates": false,
+    "eats": "fruit",
+    "wader": false,
+    "sings": false,
+    "tropical": true,
+    "colourName": false
+   }
+  },
+  {
+   "id": "harpy-eagle",
+   "name": "Harpy eagle",
+   "pop": 20,
+   "tags": {
+    "flies": true,
+    "swims": false,
+    "size": "big",
+    "colours": [
+     "grey",
+     "black"
+    ],
+    "kept": false,
+    "prey": true,
+    "night": false,
+    "talks": false,
+    "migrates": false,
+    "eats": "meat",
+    "wader": false,
+    "sings": false,
+    "tropical": true,
+    "colourName": false
+   }
+  },
+  {
+   "id": "red-kite",
+   "name": "Red kite",
+   "aliases": [
+    "kite"
+   ],
+   "pop": 20,
+   "tags": {
+    "flies": true,
+    "swims": false,
+    "size": "big",
+    "colours": [
+     "red",
+     "brown"
+    ],
+    "kept": false,
+    "prey": true,
+    "night": false,
+    "talks": false,
+    "migrates": false,
+    "eats": "meat",
+    "wader": false,
+    "sings": false,
+    "tropical": false,
+    "colourName": true
+   }
+  },
+  {
+   "id": "guinea-fowl",
+   "name": "Guinea fowl",
+   "aliases": [
+    "guineafowl"
+   ],
+   "pop": 20,
+   "tags": {
+    "flies": true,
+    "swims": false,
+    "size": "medium",
+    "colours": [
+     "grey"
+    ],
+    "kept": true,
+    "prey": false,
+    "night": false,
+    "talks": false,
+    "migrates": false,
+    "eats": "seeds",
+    "wader": false,
+    "sings": false,
+    "tropical": true,
+    "colourName": false
+   }
+  },
+  {
+   "id": "tern",
+   "name": "Tern",
+   "aliases": [
+    "terns",
+    "arctic tern"
+   ],
+   "pop": 20,
+   "tags": {
+    "flies": true,
+    "swims": true,
+    "size": "medium",
+    "colours": [
+     "white",
+     "grey"
+    ],
+    "kept": false,
+    "prey": false,
+    "night": false,
+    "talks": false,
+    "migrates": true,
+    "eats": "fish",
+    "wader": false,
+    "sings": false,
+    "tropical": false,
+    "colourName": false
+   }
+  },
+  {
+   "id": "coot",
+   "name": "Coot",
+   "aliases": [
+    "coots"
+   ],
+   "pop": 20,
+   "tags": {
+    "flies": true,
+    "swims": true,
+    "size": "medium",
+    "colours": [
+     "black"
+    ],
+    "kept": false,
+    "prey": false,
+    "night": false,
+    "talks": false,
+    "migrates": false,
+    "eats": "plants",
+    "wader": false,
+    "sings": false,
+    "tropical": false,
+    "colourName": false
+   }
+  },
+  {
+   "id": "spoonbill",
+   "name": "Spoonbill",
+   "aliases": [
+    "roseate spoonbill"
+   ],
+   "pop": 20,
+   "tags": {
+    "flies": true,
+    "swims": false,
+    "size": "big",
+    "colours": [
+     "pink",
+     "white"
+    ],
+    "kept": false,
+    "prey": false,
+    "night": false,
+    "talks": false,
+    "migrates": false,
+    "eats": "fish",
+    "wader": true,
+    "sings": false,
+    "tropical": true,
+    "colourName": false
+   }
+  },
+  {
+   "id": "jackdaw",
+   "name": "Jackdaw",
+   "aliases": [
+    "jackdaws"
+   ],
+   "pop": 20,
+   "tags": {
+    "flies": true,
+    "swims": false,
+    "size": "medium",
+    "colours": [
+     "black",
+     "grey"
+    ],
+    "kept": false,
+    "prey": false,
+    "night": false,
+    "talks": false,
+    "migrates": false,
+    "eats": "mixed",
+    "wader": false,
+    "sings": false,
+    "tropical": false,
+    "colourName": false
+   }
+  },
+  {
+   "id": "oriole",
+   "name": "Oriole",
+   "aliases": [
+    "baltimore oriole"
+   ],
+   "pop": 20,
+   "tags": {
+    "flies": true,
+    "swims": false,
+    "size": "small",
+    "colours": [
+     "orange",
+     "black"
+    ],
+    "kept": false,
+    "prey": false,
+    "night": false,
+    "talks": false,
+    "migrates": true,
+    "eats": "insects",
+    "wader": false,
+    "sings": true,
+    "tropical": false,
+    "colourName": false
+   }
+  },
+  {
+   "id": "lyrebird",
+   "name": "Lyrebird",
+   "aliases": [
+    "lyrebirds"
+   ],
+   "pop": 20,
+   "tags": {
+    "flies": true,
+    "swims": false,
+    "size": "big",
+    "colours": [
+     "brown"
+    ],
+    "kept": false,
+    "prey": false,
+    "night": false,
+    "talks": false,
+    "migrates": false,
+    "eats": "insects",
+    "wader": false,
+    "sings": true,
+    "tropical": false,
+    "colourName": false
+   }
+  },
+  {
+   "id": "secretary-bird",
+   "name": "Secretary bird",
+   "aliases": [
+    "secretarybird"
+   ],
+   "pop": 20,
+   "tags": {
+    "flies": true,
+    "swims": false,
+    "size": "big",
+    "colours": [
+     "grey",
+     "black"
+    ],
+    "kept": false,
+    "prey": true,
+    "night": false,
+    "talks": false,
+    "migrates": false,
+    "eats": "meat",
+    "wader": true,
+    "sings": false,
+    "tropical": true,
+    "colourName": false
+   }
+  },
+  {
+   "id": "rhea",
+   "name": "Rhea",
+   "aliases": [
+    "rheas"
+   ],
+   "pop": 15,
+   "tags": {
+    "flies": false,
+    "swims": false,
+    "size": "big",
+    "colours": [
+     "grey"
+    ],
+    "kept": false,
+    "prey": false,
+    "night": false,
+    "talks": false,
+    "migrates": false,
+    "eats": "plants",
+    "wader": true,
+    "sings": false,
+    "tropical": false,
+    "colourName": false
+   }
+  },
+  {
+   "id": "gannet",
+   "name": "Gannet",
+   "aliases": [
+    "gannets"
+   ],
+   "pop": 15,
+   "tags": {
+    "flies": true,
+    "swims": true,
+    "size": "big",
+    "colours": [
+     "white"
+    ],
+    "kept": false,
+    "prey": false,
+    "night": false,
+    "talks": false,
+    "migrates": false,
+    "eats": "fish",
+    "wader": false,
+    "sings": false,
+    "tropical": false,
+    "colourName": false
+   }
+  },
+  {
+   "id": "moorhen",
+   "name": "Moorhen",
+   "aliases": [
+    "moorhens"
+   ],
+   "pop": 15,
+   "tags": {
+    "flies": true,
+    "swims": true,
+    "size": "medium",
+    "colours": [
+     "black",
+     "red"
+    ],
+    "kept": false,
+    "prey": false,
+    "night": false,
+    "talks": false,
+    "migrates": false,
+    "eats": "plants",
+    "wader": false,
+    "sings": false,
+    "tropical": false,
+    "colourName": false
+   }
+  },
+  {
+   "id": "sandpiper",
+   "name": "Sandpiper",
+   "aliases": [
+    "sandpipers"
+   ],
+   "pop": 15,
+   "tags": {
+    "flies": true,
+    "swims": false,
+    "size": "small",
+    "colours": [
+     "brown"
+    ],
+    "kept": false,
+    "prey": false,
+    "night": false,
+    "talks": false,
+    "migrates": true,
+    "eats": "insects",
+    "wader": false,
+    "sings": false,
+    "tropical": false,
+    "colourName": false
+   }
+  },
+  {
+   "id": "rook",
+   "name": "Rook",
+   "aliases": [
+    "rooks"
+   ],
+   "pop": 15,
+   "tags": {
+    "flies": true,
+    "swims": false,
+    "size": "medium",
+    "colours": [
+     "black"
+    ],
+    "kept": false,
+    "prey": false,
+    "night": false,
+    "talks": false,
+    "migrates": false,
+    "eats": "mixed",
+    "wader": false,
+    "sings": false,
+    "tropical": false,
+    "colourName": false
+   }
+  },
+  {
+   "id": "warbler",
+   "name": "Warbler",
+   "aliases": [
+    "warblers"
+   ],
+   "pop": 15,
+   "tags": {
+    "flies": true,
+    "swims": false,
+    "size": "small",
+    "colours": [
+     "yellow",
+     "green"
+    ],
+    "kept": false,
+    "prey": false,
+    "night": false,
+    "talks": false,
+    "migrates": true,
+    "eats": "insects",
+    "wader": false,
+    "sings": true,
+    "tropical": false,
+    "colourName": false
+   }
+  },
+  {
+   "id": "nightjar",
+   "name": "Nightjar",
+   "aliases": [
+    "nightjars"
+   ],
+   "pop": 10,
+   "tags": {
+    "flies": true,
+    "swims": false,
+    "size": "small",
+    "colours": [
+     "brown"
+    ],
+    "kept": false,
+    "prey": false,
+    "night": true,
+    "talks": false,
+    "migrates": true,
+    "eats": "insects",
+    "wader": false,
+    "sings": false,
+    "tropical": false,
+    "colourName": false
+   }
+  }
+ ]
+}

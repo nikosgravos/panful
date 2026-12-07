@@ -1,0 +1,50 @@
+{
+  "id": "language-semitic",
+  "area": "world",
+  "prompt": "Name a language",
+  "poolId": "language",
+  "difficulty": "hard",
+  "vein": "Smaller cousins of Arabic",
+  "filters": [
+    {
+      "rule": "Not an official UN language",
+      "test": {
+        "tag": "unOfficial",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Not written in A–Z letters",
+      "test": {
+        "tag": "script",
+        "op": "!=",
+        "value": "latin"
+      }
+    },
+    {
+      "rule": "Not named after a country",
+      "test": {
+        "tag": "namedCountry",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Under 100 million speakers",
+      "test": {
+        "tag": "size",
+        "op": "!=",
+        "value": "huge"
+      }
+    },
+    {
+      "rule": "A Semitic language",
+      "test": {
+        "tag": "family",
+        "op": "==",
+        "value": "semitic"
+      }
+    }
+  ]
+}

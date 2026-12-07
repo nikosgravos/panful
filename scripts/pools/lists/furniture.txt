@@ -1,0 +1,107 @@
+# title: Furniture
+# rules: A piece of furniture for a home, office or garden, by its everyday name. Appliances, rugs and ornaments don't count.
+# tag room: the room it mainly belongs in: living, bedroom, kitchen, dining, office, bathroom, garden, hall, nursery, or any (found all over the house)
+# tag seat: made for sitting on
+# tag sleep: made for sleeping on
+# tag storage: its main job is holding or storing things (cupboards, shelves, racks)
+# tag drawers: it has drawers (most of them do)
+# tag doors: it has doors that open
+# tag soft: padded or cushioned all over
+# tag outdoor: made to stand outdoors
+# tag wheels: it usually stands on wheels
+# tag folds: it folds, unfolds or changes shape (a recliner leans back, a sofa bed opens out)
+# tag back: it has a backrest to lean on
+# tag kids: made for babies or children
+# tag size: small (one hand can lift it), medium (one person can carry it) or big (it takes two people)
+# tag seatCount: how many people it seats (0 if it isn't made for sitting on)
+# tag top: you put things down on its flat top (tables, desks, chests)
+# tag wood: usually made of wood you can see
+# tag twoWordName: its name is two or more words
+name | pop | aka | room | seat | sleep | storage | drawers | doors | soft | outdoor | wheels | folds | back | kids | size | seatCount | top | wood | twoWordName
+Chair | 98 | chairs | any | yes | no | no | no | no | no | no | no | no | yes | no | small | 1 | no | yes | no
+Table | 97 | tables | any | no | no | no | no | no | no | no | no | no | no | no | medium | 0 | yes | yes | no
+Sofa | 95 | couch; settee; sofas; couches | living | yes | no | no | no | no | yes | no | no | no | yes | no | big | 3 | no | no | no
+Bed | 96 | beds; bed frame | bedroom | no | yes | no | no | no | yes | no | no | no | no | no | big | 0 | no | yes | no
+Wardrobe | 85 | closet; armoire; wardrobes | bedroom | no | no | yes | no | yes | no | no | no | no | no | no | big | 0 | no | yes | no
+Desk | 88 | desks; writing desk; computer desk | office | no | no | no | yes | no | no | no | no | no | no | no | medium | 0 | yes | yes | no
+Bookcase | 80 | bookshelf; bookshelves; bookcases | living | no | no | yes | no | no | no | no | no | no | no | no | big | 0 | no | yes | no
+Stool | 82 | stools | kitchen | yes | no | no | no | no | no | no | no | no | no | no | small | 1 | no | yes | no
+Bench | 78 | benches | any | yes | no | no | no | no | no | no | no | no | no | no | medium | 3 | no | yes | no
+Armchair | 85 | arm chair; armchairs | living | yes | no | no | no | no | yes | no | no | no | yes | no | medium | 1 | no | no | no
+Recliner | 65 | reclining chair; lazy boy; la-z-boy; recliners | living | yes | no | no | no | no | yes | no | no | yes | yes | no | medium | 1 | no | no | no
+Chest of drawers | 70 | dresser; drawers; tallboy | bedroom | no | no | yes | yes | no | no | no | no | no | no | no | medium | 0 | yes | yes | yes
+Bedside table | 65 | nightstand; night stand; bedside cabinet; night table | bedroom | no | no | no | yes | no | no | no | no | no | no | no | small | 0 | yes | yes | yes
+Coffee table | 75 | coffee tables | living | no | no | no | no | no | no | no | no | no | no | no | medium | 0 | yes | yes | yes
+Dining table | 72 | dinner table; kitchen table | dining | no | no | no | no | no | no | no | no | no | no | no | big | 0 | yes | yes | yes
+Cupboard | 80 | cupboards | kitchen | no | no | yes | no | yes | no | no | no | no | no | no | medium | 0 | no | yes | no
+Cabinet | 70 | cabinets | any | no | no | yes | no | yes | no | no | no | no | no | no | medium | 0 | no | yes | no
+Sideboard | 45 | buffet; credenza; sideboards | dining | no | no | yes | yes | yes | no | no | no | no | no | no | big | 0 | yes | yes | no
+Ottoman | 50 | pouffe; pouf; ottomans | living | yes | no | no | no | no | yes | no | no | no | no | no | small | 1 | no | no | no
+Footstool | 45 | foot stool; footrest; foot rest | living | no | no | no | no | no | yes | no | no | no | no | no | small | 0 | no | no | no
+Bean bag | 72 | beanbag; bean bag chair; beanbags | living | yes | no | no | no | no | yes | no | no | no | no | no | medium | 1 | no | no | yes
+Rocking chair | 70 | rocker; rocking chairs | living | yes | no | no | no | no | no | no | no | no | yes | no | medium | 1 | no | yes | yes
+Bunk bed | 75 | bunk beds; bunks; bunk | bedroom | no | yes | no | no | no | yes | no | no | no | no | yes | big | 0 | no | yes | yes
+Cot | 60 | crib; baby cot; cots; cribs | nursery | no | yes | no | no | no | yes | no | no | no | no | yes | medium | 0 | no | yes | no
+Cradle | 45 | cradles; bassinet; moses basket | nursery | no | yes | no | no | no | yes | no | no | no | no | yes | small | 0 | no | yes | no
+Futon | 50 | futons | living | yes | yes | no | no | no | yes | no | no | yes | yes | no | big | 2 | no | yes | no
+Hammock | 60 | hammocks | garden | no | yes | no | no | no | yes | yes | no | no | no | no | medium | 0 | no | no | no
+Chaise longue | 40 | chaise lounge; chaise; fainting couch | living | yes | no | no | no | no | yes | no | no | no | yes | no | big | 1 | no | no | yes
+Loveseat | 40 | love seat; two-seater | living | yes | no | no | no | no | yes | no | no | no | yes | no | medium | 2 | no | no | no
+Sofa bed | 60 | sofabed; pull-out couch; pull out bed; couch bed; pull-out sofa | living | yes | yes | no | no | no | yes | no | no | yes | yes | no | big | 3 | no | no | yes
+High chair | 55 | highchair; baby chair | kitchen | yes | no | no | no | no | no | no | no | yes | yes | yes | medium | 1 | yes | no | yes
+Bar stool | 55 | barstool; kitchen stool; bar stools | kitchen | yes | no | no | no | no | no | no | no | no | no | no | small | 1 | no | no | yes
+Office chair | 70 | desk chair; swivel chair; computer chair | office | yes | no | no | no | no | yes | no | yes | no | yes | no | medium | 1 | no | no | yes
+Deckchair | 50 | deck chair; beach chair; deckchairs | garden | yes | no | no | no | no | no | yes | no | yes | yes | no | small | 1 | no | yes | no
+Sun lounger | 45 | lounger; sunbed; sun bed; pool lounger; lounge chair | garden | yes | no | no | no | no | no | yes | no | yes | yes | no | medium | 1 | no | no | yes
+Picnic table | 50 | picnic bench; picnic tables | garden | yes | no | no | no | no | no | yes | no | no | no | no | big | 6 | yes | yes | yes
+Garden bench | 40 | park bench; outdoor bench | garden | yes | no | no | no | no | no | yes | no | no | yes | no | big | 3 | no | yes | yes
+Porch swing | 30 | swing seat; garden swing; swing bench | garden | yes | no | no | no | no | no | yes | no | no | yes | no | big | 2 | no | yes | yes
+Shelf | 70 | shelves; shelving; wall shelf | any | no | no | yes | no | no | no | no | no | no | no | no | small | 0 | yes | yes | no
+Coat rack | 50 | coat stand; hat stand; hatstand; coat hooks | hall | no | no | yes | no | no | no | no | no | no | no | no | medium | 0 | no | yes | yes
+Dressing table | 45 | vanity; vanity table; makeup table | bedroom | no | no | no | yes | no | no | no | no | no | no | no | medium | 0 | yes | yes | yes
+Filing cabinet | 55 | file cabinet; filing cabinets | office | no | no | yes | yes | no | no | no | no | no | no | no | medium | 0 | yes | no | yes
+TV stand | 50 | tv unit; tv cabinet; entertainment center; media console; tv table | living | no | no | yes | no | no | no | no | no | no | no | no | medium | 0 | yes | yes | yes
+Side table | 50 | end table; lamp table; occasional table | living | no | no | no | no | no | no | no | no | no | no | no | small | 0 | yes | yes | yes
+Console table | 25 | hall table; sofa table | hall | no | no | no | no | no | no | no | no | no | no | no | medium | 0 | yes | yes | yes
+Kitchen island | 45 | island; breakfast bar | kitchen | no | no | yes | yes | yes | no | no | no | no | no | no | big | 0 | yes | yes | yes
+Trunk | 40 | chest; blanket box; storage chest; trunks | bedroom | no | no | yes | no | no | no | no | no | no | no | no | medium | 0 | yes | yes | no
+Toy box | 45 | toy chest; toybox | nursery | no | no | yes | no | no | no | no | no | no | no | yes | medium | 0 | no | yes | yes
+Shoe rack | 40 | shoe stand; shoe cabinet; shoe shelf | hall | no | no | yes | no | no | no | no | no | no | no | no | small | 0 | no | no | yes
+Umbrella stand | 25 | umbrella holder | hall | no | no | yes | no | no | no | no | no | no | no | no | small | 0 | no | no | yes
+China cabinet | 30 | display cabinet; curio cabinet; glass cabinet; hutch; welsh dresser | dining | no | no | yes | no | yes | no | no | no | no | no | no | big | 0 | no | yes | yes
+Grandfather clock | 40 | longcase clock | hall | no | no | no | no | yes | no | no | no | no | no | no | big | 0 | no | yes | yes
+Four-poster bed | 40 | four poster; canopy bed; four poster bed | bedroom | no | yes | no | no | no | yes | no | no | no | no | no | big | 0 | no | yes | yes
+Daybed | 30 | day bed | living | yes | yes | no | no | no | yes | no | no | no | yes | no | big | 2 | no | yes | no
+Water bed | 30 | waterbed | bedroom | no | yes | no | no | no | yes | no | no | no | no | no | big | 0 | no | no | yes
+Murphy bed | 25 | wall bed; fold-down bed | bedroom | no | yes | no | no | no | yes | no | no | yes | no | no | big | 0 | no | yes | yes
+Mattress | 55 | mattresses | bedroom | no | yes | no | no | no | yes | no | no | no | no | no | big | 0 | no | no | no
+Folding chair | 50 | fold-up chair; camping chair; camp chair | any | yes | no | no | no | no | no | no | no | yes | yes | no | small | 1 | no | no | yes
+Folding table | 35 | card table; trestle table; fold-up table | any | no | no | no | no | no | no | no | no | yes | no | no | medium | 0 | yes | no | yes
+Workbench | 35 | work bench | office | no | no | no | no | no | no | no | no | no | no | no | big | 0 | yes | yes | no
+Wine rack | 35 | wine racks | kitchen | no | no | yes | no | no | no | no | no | no | no | no | small | 0 | no | yes | yes
+Magazine rack | 25 | magazine holder | living | no | no | yes | no | no | no | no | no | no | no | no | small | 0 | no | no | yes
+Towel rail | 25 | towel rack; towel bar; towel holder | bathroom | no | no | yes | no | no | no | no | no | no | no | no | small | 0 | no | no | yes
+Bathroom cabinet | 30 | medicine cabinet; mirror cabinet | bathroom | no | no | yes | no | yes | no | no | no | no | no | no | small | 0 | no | no | yes
+Changing table | 35 | baby changing table; changing unit | nursery | no | no | no | no | no | no | no | no | no | no | yes | medium | 0 | yes | yes | yes
+Playpen | 40 | play pen; playyard; pack and play | nursery | no | no | no | no | no | no | no | no | yes | no | yes | medium | 0 | no | no | no
+Bureau | 25 | secretary desk; writing bureau; roll-top desk; rolltop desk | office | no | no | yes | yes | no | no | no | no | no | no | no | big | 0 | yes | yes | no
+Standing desk | 30 | stand-up desk; sit-stand desk | office | no | no | no | no | no | no | no | no | no | no | no | medium | 0 | yes | no | yes
+Nest of tables | 20 | nesting tables | living | no | no | no | no | no | no | no | no | no | no | no | small | 0 | yes | yes | yes
+Egg chair | 30 | hanging chair; hanging egg chair; swing chair | living | yes | no | no | no | no | yes | no | no | no | yes | no | medium | 1 | no | no | yes
+Papasan | 20 | papasan chair; moon chair | living | yes | no | no | no | no | yes | no | no | no | yes | no | medium | 1 | no | no | no
+Chesterfield | 25 | chesterfield sofa | living | yes | no | no | no | no | yes | no | no | no | yes | no | big | 3 | no | no | no
+Corner sofa | 35 | sectional; sectional sofa; l-shaped sofa; corner couch | living | yes | no | no | no | no | yes | no | no | no | yes | no | big | 5 | no | no | yes
+Floor lamp | 35 | standing lamp; lamp; standard lamp | living | no | no | no | no | no | no | no | no | no | no | no | medium | 0 | no | no | yes
+Toddler bed | 25 | kid's bed; kids bed; child's bed | nursery | no | yes | no | no | no | yes | no | no | no | no | yes | medium | 0 | no | yes | yes
+Camp bed | 25 | camping bed; fold-up bed; folding bed | any | no | yes | no | no | no | no | no | no | yes | no | no | small | 0 | no | no | yes
+Dining chair | 45 | kitchen chair; dining chairs | dining | yes | no | no | no | no | no | no | no | no | yes | no | small | 1 | no | yes | yes
+Step stool | 30 | kitchen step; step-stool; footstep | kitchen | no | no | no | no | no | no | no | no | no | no | no | small | 0 | no | no | yes
+Trolley | 30 | kitchen trolley; serving cart; bar cart; tea trolley | kitchen | no | no | no | no | no | no | no | yes | no | no | no | small | 0 | yes | no | no
+Gaming chair | 35 | racing chair | office | yes | no | no | no | no | yes | no | yes | no | yes | no | medium | 1 | no | no | yes
+Adirondack chair | 20 | muskoka chair | garden | yes | no | no | no | no | no | yes | no | no | yes | no | medium | 1 | no | yes | yes
+Locker | 35 | lockers | any | no | no | yes | no | yes | no | no | no | no | no | no | big | 0 | no | no | no
+Plant stand | 20 | plant table | any | no | no | no | no | no | no | no | no | no | no | no | small | 0 | yes | yes | yes
+Desk lamp | 30 | reading lamp; table lamp | office | no | no | no | no | no | no | no | no | no | no | no | small | 0 | no | no | yes
+Garden table | 30 | patio table; outdoor table | garden | no | no | no | no | no | no | yes | no | no | no | no | big | 0 | yes | no | yes
+Garden chair | 30 | patio chair; outdoor chair; lawn chair | garden | yes | no | no | no | no | no | yes | no | no | yes | no | small | 1 | no | no | yes
+Throne | 40 | thrones | any | yes | no | no | no | no | yes | no | no | no | yes | no | big | 1 | no | yes | no

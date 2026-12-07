@@ -1,0 +1,50 @@
+{
+  "id": "xmassong-crooners",
+  "area": "music",
+  "prompt": "Name a Christmas song",
+  "poolId": "xmassong",
+  "difficulty": "easy",
+  "vein": "Feel-good Christmas songs, not British",
+  "filters": [
+    {
+      "rule": "Not a church carol or hymn",
+      "test": {
+        "tag": "carol",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Santa isn't in it",
+      "test": {
+        "tag": "santa",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "\"Christmas\" is in the title",
+      "test": {
+        "tag": "christmasTitle",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "Not a British song",
+      "test": {
+        "tag": "from",
+        "op": "!=",
+        "value": "uk"
+      }
+    },
+    {
+      "rule": "About festive fun and cheer",
+      "test": {
+        "tag": "about",
+        "op": "==",
+        "value": "party"
+      }
+    }
+  ]
+}

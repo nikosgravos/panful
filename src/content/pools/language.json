@@ -1,0 +1,1771 @@
+{
+ "id": "language",
+ "title": "Languages",
+ "rules": "A human language, spoken, written or signed, living or dead. Programming languages and made-up languages from films don't count. family = its language family: romance, germanic, slavic, celtic, baltic, uralic, greek, italic (Latin), indic, iranian, dravidian, semitic, turkic, sinitic, bantu, austronesian, or other (a family of its own or a smaller one). script = how it's usually written: latin (like English), cyrillic, arabic, hebrew, greek, devanagari, characters (Chinese-style characters, as in Chinese and Japanese) or other (its own script). origin = the continent where it began: europe, asia, africa, americas or oceania. dead = no longer anyone's mother tongue. unOfficial = one of the six official languages of the United Nations. eu = an official language of the European Union. tonal = the pitch of a word changes its meaning. namedCountry = its name is the name of a country or its people (French for France, Thai for Thailand). size = huge (100 million speakers or more, counting people who learned it as a second language), big (10 to 100 million) or small (under 10 million). rtl = written from right to left.",
+ "source": "Hand-made list: scripts/pools/lists/language.txt (npm run pool:list language)",
+ "built": "2026-12-07",
+ "answers": [
+  {
+   "id": "english",
+   "name": "English",
+   "pop": 98,
+   "tags": {
+    "family": "germanic",
+    "script": "latin",
+    "origin": "europe",
+    "dead": false,
+    "unOfficial": true,
+    "eu": true,
+    "tonal": false,
+    "namedCountry": true,
+    "size": "huge",
+    "rtl": false
+   }
+  },
+  {
+   "id": "spanish",
+   "name": "Spanish",
+   "aliases": [
+    "español",
+    "castilian"
+   ],
+   "pop": 95,
+   "tags": {
+    "family": "romance",
+    "script": "latin",
+    "origin": "europe",
+    "dead": false,
+    "unOfficial": true,
+    "eu": true,
+    "tonal": false,
+    "namedCountry": true,
+    "size": "huge",
+    "rtl": false
+   }
+  },
+  {
+   "id": "french",
+   "name": "French",
+   "aliases": [
+    "français"
+   ],
+   "pop": 95,
+   "tags": {
+    "family": "romance",
+    "script": "latin",
+    "origin": "europe",
+    "dead": false,
+    "unOfficial": true,
+    "eu": true,
+    "tonal": false,
+    "namedCountry": true,
+    "size": "huge",
+    "rtl": false
+   }
+  },
+  {
+   "id": "german",
+   "name": "German",
+   "aliases": [
+    "deutsch"
+   ],
+   "pop": 90,
+   "tags": {
+    "family": "germanic",
+    "script": "latin",
+    "origin": "europe",
+    "dead": false,
+    "unOfficial": false,
+    "eu": true,
+    "tonal": false,
+    "namedCountry": true,
+    "size": "huge",
+    "rtl": false
+   }
+  },
+  {
+   "id": "chinese",
+   "name": "Chinese",
+   "aliases": [
+    "mandarin",
+    "mandarin chinese",
+    "putonghua"
+   ],
+   "pop": 90,
+   "tags": {
+    "family": "sinitic",
+    "script": "characters",
+    "origin": "asia",
+    "dead": false,
+    "unOfficial": true,
+    "eu": false,
+    "tonal": true,
+    "namedCountry": true,
+    "size": "huge",
+    "rtl": false
+   }
+  },
+  {
+   "id": "italian",
+   "name": "Italian",
+   "aliases": [
+    "italiano"
+   ],
+   "pop": 88,
+   "tags": {
+    "family": "romance",
+    "script": "latin",
+    "origin": "europe",
+    "dead": false,
+    "unOfficial": false,
+    "eu": true,
+    "tonal": false,
+    "namedCountry": true,
+    "size": "big",
+    "rtl": false
+   }
+  },
+  {
+   "id": "japanese",
+   "name": "Japanese",
+   "aliases": [
+    "nihongo"
+   ],
+   "pop": 88,
+   "tags": {
+    "family": "other",
+    "script": "characters",
+    "origin": "asia",
+    "dead": false,
+    "unOfficial": false,
+    "eu": false,
+    "tonal": false,
+    "namedCountry": true,
+    "size": "huge",
+    "rtl": false
+   }
+  },
+  {
+   "id": "arabic",
+   "name": "Arabic",
+   "pop": 85,
+   "tags": {
+    "family": "semitic",
+    "script": "arabic",
+    "origin": "asia",
+    "dead": false,
+    "unOfficial": true,
+    "eu": false,
+    "tonal": false,
+    "namedCountry": false,
+    "size": "huge",
+    "rtl": true
+   }
+  },
+  {
+   "id": "russian",
+   "name": "Russian",
+   "pop": 85,
+   "tags": {
+    "family": "slavic",
+    "script": "cyrillic",
+    "origin": "europe",
+    "dead": false,
+    "unOfficial": true,
+    "eu": false,
+    "tonal": false,
+    "namedCountry": true,
+    "size": "huge",
+    "rtl": false
+   }
+  },
+  {
+   "id": "portuguese",
+   "name": "Portuguese",
+   "aliases": [
+    "português"
+   ],
+   "pop": 80,
+   "tags": {
+    "family": "romance",
+    "script": "latin",
+    "origin": "europe",
+    "dead": false,
+    "unOfficial": false,
+    "eu": true,
+    "tonal": false,
+    "namedCountry": true,
+    "size": "huge",
+    "rtl": false
+   }
+  },
+  {
+   "id": "hindi",
+   "name": "Hindi",
+   "pop": 80,
+   "tags": {
+    "family": "indic",
+    "script": "devanagari",
+    "origin": "asia",
+    "dead": false,
+    "unOfficial": false,
+    "eu": false,
+    "tonal": false,
+    "namedCountry": false,
+    "size": "huge",
+    "rtl": false
+   }
+  },
+  {
+   "id": "korean",
+   "name": "Korean",
+   "aliases": [
+    "hangul"
+   ],
+   "pop": 75,
+   "tags": {
+    "family": "other",
+    "script": "other",
+    "origin": "asia",
+    "dead": false,
+    "unOfficial": false,
+    "eu": false,
+    "tonal": false,
+    "namedCountry": true,
+    "size": "big",
+    "rtl": false
+   }
+  },
+  {
+   "id": "latin",
+   "name": "Latin",
+   "pop": 75,
+   "tags": {
+    "family": "italic",
+    "script": "latin",
+    "origin": "europe",
+    "dead": true,
+    "unOfficial": false,
+    "eu": false,
+    "tonal": false,
+    "namedCountry": false,
+    "size": "small",
+    "rtl": false
+   }
+  },
+  {
+   "id": "greek",
+   "name": "Greek",
+   "pop": 70,
+   "tags": {
+    "family": "greek",
+    "script": "greek",
+    "origin": "europe",
+    "dead": false,
+    "unOfficial": false,
+    "eu": true,
+    "tonal": false,
+    "namedCountry": true,
+    "size": "big",
+    "rtl": false
+   }
+  },
+  {
+   "id": "hebrew",
+   "name": "Hebrew",
+   "aliases": [
+    "ivrit"
+   ],
+   "pop": 60,
+   "tags": {
+    "family": "semitic",
+    "script": "hebrew",
+    "origin": "asia",
+    "dead": false,
+    "unOfficial": false,
+    "eu": false,
+    "tonal": false,
+    "namedCountry": false,
+    "size": "small",
+    "rtl": true
+   }
+  },
+  {
+   "id": "turkish",
+   "name": "Turkish",
+   "aliases": [
+    "türkçe"
+   ],
+   "pop": 60,
+   "tags": {
+    "family": "turkic",
+    "script": "latin",
+    "origin": "asia",
+    "dead": false,
+    "unOfficial": false,
+    "eu": false,
+    "tonal": false,
+    "namedCountry": true,
+    "size": "big",
+    "rtl": false
+   }
+  },
+  {
+   "id": "dutch",
+   "name": "Dutch",
+   "aliases": [
+    "nederlands",
+    "flemish"
+   ],
+   "pop": 60,
+   "tags": {
+    "family": "germanic",
+    "script": "latin",
+    "origin": "europe",
+    "dead": false,
+    "unOfficial": false,
+    "eu": true,
+    "tonal": false,
+    "namedCountry": false,
+    "size": "big",
+    "rtl": false
+   }
+  },
+  {
+   "id": "swedish",
+   "name": "Swedish",
+   "aliases": [
+    "svenska"
+   ],
+   "pop": 55,
+   "tags": {
+    "family": "germanic",
+    "script": "latin",
+    "origin": "europe",
+    "dead": false,
+    "unOfficial": false,
+    "eu": true,
+    "tonal": false,
+    "namedCountry": true,
+    "size": "big",
+    "rtl": false
+   }
+  },
+  {
+   "id": "polish",
+   "name": "Polish",
+   "aliases": [
+    "polski"
+   ],
+   "pop": 55,
+   "tags": {
+    "family": "slavic",
+    "script": "latin",
+    "origin": "europe",
+    "dead": false,
+    "unOfficial": false,
+    "eu": true,
+    "tonal": false,
+    "namedCountry": true,
+    "size": "big",
+    "rtl": false
+   }
+  },
+  {
+   "id": "norwegian",
+   "name": "Norwegian",
+   "aliases": [
+    "norsk"
+   ],
+   "pop": 50,
+   "tags": {
+    "family": "germanic",
+    "script": "latin",
+    "origin": "europe",
+    "dead": false,
+    "unOfficial": false,
+    "eu": false,
+    "tonal": false,
+    "namedCountry": true,
+    "size": "small",
+    "rtl": false
+   }
+  },
+  {
+   "id": "swahili",
+   "name": "Swahili",
+   "aliases": [
+    "kiswahili"
+   ],
+   "pop": 50,
+   "tags": {
+    "family": "bantu",
+    "script": "latin",
+    "origin": "africa",
+    "dead": false,
+    "unOfficial": false,
+    "eu": false,
+    "tonal": false,
+    "namedCountry": false,
+    "size": "huge",
+    "rtl": false
+   }
+  },
+  {
+   "id": "danish",
+   "name": "Danish",
+   "aliases": [
+    "dansk"
+   ],
+   "pop": 45,
+   "tags": {
+    "family": "germanic",
+    "script": "latin",
+    "origin": "europe",
+    "dead": false,
+    "unOfficial": false,
+    "eu": true,
+    "tonal": false,
+    "namedCountry": true,
+    "size": "small",
+    "rtl": false
+   }
+  },
+  {
+   "id": "finnish",
+   "name": "Finnish",
+   "aliases": [
+    "suomi"
+   ],
+   "pop": 45,
+   "tags": {
+    "family": "uralic",
+    "script": "latin",
+    "origin": "europe",
+    "dead": false,
+    "unOfficial": false,
+    "eu": true,
+    "tonal": false,
+    "namedCountry": true,
+    "size": "small",
+    "rtl": false
+   }
+  },
+  {
+   "id": "irish",
+   "name": "Irish",
+   "aliases": [
+    "irish gaelic",
+    "gaelic"
+   ],
+   "pop": 45,
+   "tags": {
+    "family": "celtic",
+    "script": "latin",
+    "origin": "europe",
+    "dead": false,
+    "unOfficial": false,
+    "eu": true,
+    "tonal": false,
+    "namedCountry": true,
+    "size": "small",
+    "rtl": false
+   }
+  },
+  {
+   "id": "persian",
+   "name": "Persian",
+   "aliases": [
+    "farsi",
+    "dari"
+   ],
+   "pop": 45,
+   "tags": {
+    "family": "iranian",
+    "script": "arabic",
+    "origin": "asia",
+    "dead": false,
+    "unOfficial": false,
+    "eu": false,
+    "tonal": false,
+    "namedCountry": false,
+    "size": "huge",
+    "rtl": true
+   }
+  },
+  {
+   "id": "urdu",
+   "name": "Urdu",
+   "pop": 45,
+   "tags": {
+    "family": "indic",
+    "script": "arabic",
+    "origin": "asia",
+    "dead": false,
+    "unOfficial": false,
+    "eu": false,
+    "tonal": false,
+    "namedCountry": false,
+    "size": "huge",
+    "rtl": true
+   }
+  },
+  {
+   "id": "thai",
+   "name": "Thai",
+   "pop": 45,
+   "tags": {
+    "family": "other",
+    "script": "other",
+    "origin": "asia",
+    "dead": false,
+    "unOfficial": false,
+    "eu": false,
+    "tonal": true,
+    "namedCountry": true,
+    "size": "big",
+    "rtl": false
+   }
+  },
+  {
+   "id": "vietnamese",
+   "name": "Vietnamese",
+   "pop": 45,
+   "tags": {
+    "family": "other",
+    "script": "latin",
+    "origin": "asia",
+    "dead": false,
+    "unOfficial": false,
+    "eu": false,
+    "tonal": true,
+    "namedCountry": true,
+    "size": "big",
+    "rtl": false
+   }
+  },
+  {
+   "id": "cantonese",
+   "name": "Cantonese",
+   "aliases": [
+    "yue"
+   ],
+   "pop": 40,
+   "tags": {
+    "family": "sinitic",
+    "script": "characters",
+    "origin": "asia",
+    "dead": false,
+    "unOfficial": false,
+    "eu": false,
+    "tonal": true,
+    "namedCountry": false,
+    "size": "big",
+    "rtl": false
+   }
+  },
+  {
+   "id": "ukrainian",
+   "name": "Ukrainian",
+   "pop": 40,
+   "tags": {
+    "family": "slavic",
+    "script": "cyrillic",
+    "origin": "europe",
+    "dead": false,
+    "unOfficial": false,
+    "eu": false,
+    "tonal": false,
+    "namedCountry": true,
+    "size": "big",
+    "rtl": false
+   }
+  },
+  {
+   "id": "welsh",
+   "name": "Welsh",
+   "aliases": [
+    "cymraeg"
+   ],
+   "pop": 40,
+   "tags": {
+    "family": "celtic",
+    "script": "latin",
+    "origin": "europe",
+    "dead": false,
+    "unOfficial": false,
+    "eu": false,
+    "tonal": false,
+    "namedCountry": true,
+    "size": "small",
+    "rtl": false
+   }
+  },
+  {
+   "id": "bengali",
+   "name": "Bengali",
+   "aliases": [
+    "bangla"
+   ],
+   "pop": 40,
+   "tags": {
+    "family": "indic",
+    "script": "other",
+    "origin": "asia",
+    "dead": false,
+    "unOfficial": false,
+    "eu": false,
+    "tonal": false,
+    "namedCountry": false,
+    "size": "huge",
+    "rtl": false
+   }
+  },
+  {
+   "id": "indonesian",
+   "name": "Indonesian",
+   "aliases": [
+    "bahasa indonesia",
+    "bahasa"
+   ],
+   "pop": 40,
+   "tags": {
+    "family": "austronesian",
+    "script": "latin",
+    "origin": "asia",
+    "dead": false,
+    "unOfficial": false,
+    "eu": false,
+    "tonal": false,
+    "namedCountry": true,
+    "size": "huge",
+    "rtl": false
+   }
+  },
+  {
+   "id": "czech",
+   "name": "Czech",
+   "aliases": [
+    "čeština"
+   ],
+   "pop": 35,
+   "tags": {
+    "family": "slavic",
+    "script": "latin",
+    "origin": "europe",
+    "dead": false,
+    "unOfficial": false,
+    "eu": true,
+    "tonal": false,
+    "namedCountry": true,
+    "size": "big",
+    "rtl": false
+   }
+  },
+  {
+   "id": "hungarian",
+   "name": "Hungarian",
+   "aliases": [
+    "magyar"
+   ],
+   "pop": 35,
+   "tags": {
+    "family": "uralic",
+    "script": "latin",
+    "origin": "europe",
+    "dead": false,
+    "unOfficial": false,
+    "eu": true,
+    "tonal": false,
+    "namedCountry": true,
+    "size": "big",
+    "rtl": false
+   }
+  },
+  {
+   "id": "romanian",
+   "name": "Romanian",
+   "pop": 35,
+   "tags": {
+    "family": "romance",
+    "script": "latin",
+    "origin": "europe",
+    "dead": false,
+    "unOfficial": false,
+    "eu": true,
+    "tonal": false,
+    "namedCountry": true,
+    "size": "big",
+    "rtl": false
+   }
+  },
+  {
+   "id": "punjabi",
+   "name": "Punjabi",
+   "aliases": [
+    "panjabi"
+   ],
+   "pop": 35,
+   "tags": {
+    "family": "indic",
+    "script": "other",
+    "origin": "asia",
+    "dead": false,
+    "unOfficial": false,
+    "eu": false,
+    "tonal": true,
+    "namedCountry": false,
+    "size": "huge",
+    "rtl": false
+   }
+  },
+  {
+   "id": "tamil",
+   "name": "Tamil",
+   "pop": 35,
+   "tags": {
+    "family": "dravidian",
+    "script": "other",
+    "origin": "asia",
+    "dead": false,
+    "unOfficial": false,
+    "eu": false,
+    "tonal": false,
+    "namedCountry": false,
+    "size": "big",
+    "rtl": false
+   }
+  },
+  {
+   "id": "tagalog",
+   "name": "Tagalog",
+   "aliases": [
+    "filipino"
+   ],
+   "pop": 35,
+   "tags": {
+    "family": "austronesian",
+    "script": "latin",
+    "origin": "asia",
+    "dead": false,
+    "unOfficial": false,
+    "eu": false,
+    "tonal": false,
+    "namedCountry": false,
+    "size": "big",
+    "rtl": false
+   }
+  },
+  {
+   "id": "serbian",
+   "name": "Serbian",
+   "aliases": [
+    "serbo-croatian"
+   ],
+   "pop": 30,
+   "tags": {
+    "family": "slavic",
+    "script": "cyrillic",
+    "origin": "europe",
+    "dead": false,
+    "unOfficial": false,
+    "eu": false,
+    "tonal": false,
+    "namedCountry": true,
+    "size": "big",
+    "rtl": false
+   }
+  },
+  {
+   "id": "croatian",
+   "name": "Croatian",
+   "aliases": [
+    "hrvatski"
+   ],
+   "pop": 30,
+   "tags": {
+    "family": "slavic",
+    "script": "latin",
+    "origin": "europe",
+    "dead": false,
+    "unOfficial": false,
+    "eu": true,
+    "tonal": false,
+    "namedCountry": true,
+    "size": "small",
+    "rtl": false
+   }
+  },
+  {
+   "id": "scottish-gaelic",
+   "name": "Scottish Gaelic",
+   "aliases": [
+    "scots gaelic"
+   ],
+   "pop": 30,
+   "tags": {
+    "family": "celtic",
+    "script": "latin",
+    "origin": "europe",
+    "dead": false,
+    "unOfficial": false,
+    "eu": false,
+    "tonal": false,
+    "namedCountry": true,
+    "size": "small",
+    "rtl": false
+   }
+  },
+  {
+   "id": "icelandic",
+   "name": "Icelandic",
+   "pop": 30,
+   "tags": {
+    "family": "germanic",
+    "script": "latin",
+    "origin": "europe",
+    "dead": false,
+    "unOfficial": false,
+    "eu": false,
+    "tonal": false,
+    "namedCountry": true,
+    "size": "small",
+    "rtl": false
+   }
+  },
+  {
+   "id": "basque",
+   "name": "Basque",
+   "aliases": [
+    "euskara"
+   ],
+   "pop": 30,
+   "tags": {
+    "family": "other",
+    "script": "latin",
+    "origin": "europe",
+    "dead": false,
+    "unOfficial": false,
+    "eu": false,
+    "tonal": false,
+    "namedCountry": false,
+    "size": "small",
+    "rtl": false
+   }
+  },
+  {
+   "id": "catalan",
+   "name": "Catalan",
+   "aliases": [
+    "català"
+   ],
+   "pop": 30,
+   "tags": {
+    "family": "romance",
+    "script": "latin",
+    "origin": "europe",
+    "dead": false,
+    "unOfficial": false,
+    "eu": false,
+    "tonal": false,
+    "namedCountry": false,
+    "size": "small",
+    "rtl": false
+   }
+  },
+  {
+   "id": "esperanto",
+   "name": "Esperanto",
+   "pop": 30,
+   "tags": {
+    "family": "other",
+    "script": "latin",
+    "origin": "europe",
+    "dead": false,
+    "unOfficial": false,
+    "eu": false,
+    "tonal": false,
+    "namedCountry": false,
+    "size": "small",
+    "rtl": false
+   }
+  },
+  {
+   "id": "sanskrit",
+   "name": "Sanskrit",
+   "pop": 30,
+   "tags": {
+    "family": "indic",
+    "script": "devanagari",
+    "origin": "asia",
+    "dead": true,
+    "unOfficial": false,
+    "eu": false,
+    "tonal": false,
+    "namedCountry": false,
+    "size": "small",
+    "rtl": false
+   }
+  },
+  {
+   "id": "zulu",
+   "name": "Zulu",
+   "aliases": [
+    "isizulu"
+   ],
+   "pop": 30,
+   "tags": {
+    "family": "bantu",
+    "script": "latin",
+    "origin": "africa",
+    "dead": false,
+    "unOfficial": false,
+    "eu": false,
+    "tonal": true,
+    "namedCountry": false,
+    "size": "big",
+    "rtl": false
+   }
+  },
+  {
+   "id": "afrikaans",
+   "name": "Afrikaans",
+   "pop": 30,
+   "tags": {
+    "family": "germanic",
+    "script": "latin",
+    "origin": "africa",
+    "dead": false,
+    "unOfficial": false,
+    "eu": false,
+    "tonal": false,
+    "namedCountry": false,
+    "size": "big",
+    "rtl": false
+   }
+  },
+  {
+   "id": "hawaiian",
+   "name": "Hawaiian",
+   "pop": 30,
+   "tags": {
+    "family": "austronesian",
+    "script": "latin",
+    "origin": "oceania",
+    "dead": false,
+    "unOfficial": false,
+    "eu": false,
+    "tonal": false,
+    "namedCountry": false,
+    "size": "small",
+    "rtl": false
+   }
+  },
+  {
+   "id": "american-sign-language",
+   "name": "American Sign Language",
+   "aliases": [
+    "asl",
+    "sign language"
+   ],
+   "pop": 30,
+   "tags": {
+    "family": "other",
+    "script": "other",
+    "origin": "americas",
+    "dead": false,
+    "unOfficial": false,
+    "eu": false,
+    "tonal": false,
+    "namedCountry": false,
+    "size": "small",
+    "rtl": false
+   }
+  },
+  {
+   "id": "bulgarian",
+   "name": "Bulgarian",
+   "pop": 25,
+   "tags": {
+    "family": "slavic",
+    "script": "cyrillic",
+    "origin": "europe",
+    "dead": false,
+    "unOfficial": false,
+    "eu": true,
+    "tonal": false,
+    "namedCountry": true,
+    "size": "small",
+    "rtl": false
+   }
+  },
+  {
+   "id": "yiddish",
+   "name": "Yiddish",
+   "pop": 25,
+   "tags": {
+    "family": "germanic",
+    "script": "hebrew",
+    "origin": "europe",
+    "dead": false,
+    "unOfficial": false,
+    "eu": false,
+    "tonal": false,
+    "namedCountry": false,
+    "size": "small",
+    "rtl": true
+   }
+  },
+  {
+   "id": "malay",
+   "name": "Malay",
+   "aliases": [
+    "bahasa melayu"
+   ],
+   "pop": 25,
+   "tags": {
+    "family": "austronesian",
+    "script": "latin",
+    "origin": "asia",
+    "dead": false,
+    "unOfficial": false,
+    "eu": false,
+    "tonal": false,
+    "namedCountry": true,
+    "size": "big",
+    "rtl": false
+   }
+  },
+  {
+   "id": "ancient-egyptian",
+   "name": "Ancient Egyptian",
+   "aliases": [
+    "egyptian",
+    "hieroglyphics",
+    "hieroglyphs"
+   ],
+   "pop": 25,
+   "tags": {
+    "family": "other",
+    "script": "other",
+    "origin": "africa",
+    "dead": true,
+    "unOfficial": false,
+    "eu": false,
+    "tonal": false,
+    "namedCountry": true,
+    "size": "small",
+    "rtl": false
+   }
+  },
+  {
+   "id": "maori",
+   "name": "Maori",
+   "aliases": [
+    "te reo māori",
+    "māori",
+    "te reo"
+   ],
+   "pop": 25,
+   "tags": {
+    "family": "austronesian",
+    "script": "latin",
+    "origin": "oceania",
+    "dead": false,
+    "unOfficial": false,
+    "eu": false,
+    "tonal": false,
+    "namedCountry": false,
+    "size": "small",
+    "rtl": false
+   }
+  },
+  {
+   "id": "estonian",
+   "name": "Estonian",
+   "pop": 20,
+   "tags": {
+    "family": "uralic",
+    "script": "latin",
+    "origin": "europe",
+    "dead": false,
+    "unOfficial": false,
+    "eu": true,
+    "tonal": false,
+    "namedCountry": true,
+    "size": "small",
+    "rtl": false
+   }
+  },
+  {
+   "id": "albanian",
+   "name": "Albanian",
+   "aliases": [
+    "shqip"
+   ],
+   "pop": 20,
+   "tags": {
+    "family": "other",
+    "script": "latin",
+    "origin": "europe",
+    "dead": false,
+    "unOfficial": false,
+    "eu": false,
+    "tonal": false,
+    "namedCountry": true,
+    "size": "small",
+    "rtl": false
+   }
+  },
+  {
+   "id": "old-english",
+   "name": "Old English",
+   "aliases": [
+    "anglo-saxon"
+   ],
+   "pop": 20,
+   "tags": {
+    "family": "germanic",
+    "script": "latin",
+    "origin": "europe",
+    "dead": true,
+    "unOfficial": false,
+    "eu": false,
+    "tonal": false,
+    "namedCountry": true,
+    "size": "small",
+    "rtl": false
+   }
+  },
+  {
+   "id": "gujarati",
+   "name": "Gujarati",
+   "pop": 20,
+   "tags": {
+    "family": "indic",
+    "script": "other",
+    "origin": "asia",
+    "dead": false,
+    "unOfficial": false,
+    "eu": false,
+    "tonal": false,
+    "namedCountry": false,
+    "size": "big",
+    "rtl": false
+   }
+  },
+  {
+   "id": "nepali",
+   "name": "Nepali",
+   "aliases": [
+    "nepalese"
+   ],
+   "pop": 20,
+   "tags": {
+    "family": "indic",
+    "script": "devanagari",
+    "origin": "asia",
+    "dead": false,
+    "unOfficial": false,
+    "eu": false,
+    "tonal": false,
+    "namedCountry": true,
+    "size": "big",
+    "rtl": false
+   }
+  },
+  {
+   "id": "telugu",
+   "name": "Telugu",
+   "pop": 20,
+   "tags": {
+    "family": "dravidian",
+    "script": "other",
+    "origin": "asia",
+    "dead": false,
+    "unOfficial": false,
+    "eu": false,
+    "tonal": false,
+    "namedCountry": false,
+    "size": "big",
+    "rtl": false
+   }
+  },
+  {
+   "id": "xhosa",
+   "name": "Xhosa",
+   "aliases": [
+    "isixhosa"
+   ],
+   "pop": 20,
+   "tags": {
+    "family": "bantu",
+    "script": "latin",
+    "origin": "africa",
+    "dead": false,
+    "unOfficial": false,
+    "eu": false,
+    "tonal": true,
+    "namedCountry": false,
+    "size": "big",
+    "rtl": false
+   }
+  },
+  {
+   "id": "amharic",
+   "name": "Amharic",
+   "pop": 20,
+   "tags": {
+    "family": "semitic",
+    "script": "other",
+    "origin": "africa",
+    "dead": false,
+    "unOfficial": false,
+    "eu": false,
+    "tonal": false,
+    "namedCountry": false,
+    "size": "big",
+    "rtl": false
+   }
+  },
+  {
+   "id": "yoruba",
+   "name": "Yoruba",
+   "pop": 20,
+   "tags": {
+    "family": "other",
+    "script": "latin",
+    "origin": "africa",
+    "dead": false,
+    "unOfficial": false,
+    "eu": false,
+    "tonal": true,
+    "namedCountry": false,
+    "size": "big",
+    "rtl": false
+   }
+  },
+  {
+   "id": "navajo",
+   "name": "Navajo",
+   "aliases": [
+    "diné"
+   ],
+   "pop": 20,
+   "tags": {
+    "family": "other",
+    "script": "latin",
+    "origin": "americas",
+    "dead": false,
+    "unOfficial": false,
+    "eu": false,
+    "tonal": true,
+    "namedCountry": false,
+    "size": "small",
+    "rtl": false
+   }
+  },
+  {
+   "id": "slovak",
+   "name": "Slovak",
+   "pop": 15,
+   "tags": {
+    "family": "slavic",
+    "script": "latin",
+    "origin": "europe",
+    "dead": false,
+    "unOfficial": false,
+    "eu": true,
+    "tonal": false,
+    "namedCountry": true,
+    "size": "small",
+    "rtl": false
+   }
+  },
+  {
+   "id": "latvian",
+   "name": "Latvian",
+   "pop": 15,
+   "tags": {
+    "family": "baltic",
+    "script": "latin",
+    "origin": "europe",
+    "dead": false,
+    "unOfficial": false,
+    "eu": true,
+    "tonal": false,
+    "namedCountry": true,
+    "size": "small",
+    "rtl": false
+   }
+  },
+  {
+   "id": "lithuanian",
+   "name": "Lithuanian",
+   "pop": 15,
+   "tags": {
+    "family": "baltic",
+    "script": "latin",
+    "origin": "europe",
+    "dead": false,
+    "unOfficial": false,
+    "eu": true,
+    "tonal": false,
+    "namedCountry": true,
+    "size": "small",
+    "rtl": false
+   }
+  },
+  {
+   "id": "maltese",
+   "name": "Maltese",
+   "pop": 15,
+   "tags": {
+    "family": "semitic",
+    "script": "latin",
+    "origin": "europe",
+    "dead": false,
+    "unOfficial": false,
+    "eu": true,
+    "tonal": false,
+    "namedCountry": true,
+    "size": "small",
+    "rtl": false
+   }
+  },
+  {
+   "id": "old-norse",
+   "name": "Old Norse",
+   "aliases": [
+    "norse",
+    "viking"
+   ],
+   "pop": 15,
+   "tags": {
+    "family": "germanic",
+    "script": "other",
+    "origin": "europe",
+    "dead": true,
+    "unOfficial": false,
+    "eu": false,
+    "tonal": false,
+    "namedCountry": false,
+    "size": "small",
+    "rtl": false
+   }
+  },
+  {
+   "id": "pashto",
+   "name": "Pashto",
+   "aliases": [
+    "pashtu"
+   ],
+   "pop": 15,
+   "tags": {
+    "family": "iranian",
+    "script": "arabic",
+    "origin": "asia",
+    "dead": false,
+    "unOfficial": false,
+    "eu": false,
+    "tonal": false,
+    "namedCountry": false,
+    "size": "big",
+    "rtl": true
+   }
+  },
+  {
+   "id": "marathi",
+   "name": "Marathi",
+   "pop": 15,
+   "tags": {
+    "family": "indic",
+    "script": "devanagari",
+    "origin": "asia",
+    "dead": false,
+    "unOfficial": false,
+    "eu": false,
+    "tonal": false,
+    "namedCountry": false,
+    "size": "big",
+    "rtl": false
+   }
+  },
+  {
+   "id": "burmese",
+   "name": "Burmese",
+   "aliases": [
+    "myanmar language"
+   ],
+   "pop": 15,
+   "tags": {
+    "family": "other",
+    "script": "other",
+    "origin": "asia",
+    "dead": false,
+    "unOfficial": false,
+    "eu": false,
+    "tonal": true,
+    "namedCountry": true,
+    "size": "big",
+    "rtl": false
+   }
+  },
+  {
+   "id": "khmer",
+   "name": "Khmer",
+   "aliases": [
+    "cambodian"
+   ],
+   "pop": 15,
+   "tags": {
+    "family": "other",
+    "script": "other",
+    "origin": "asia",
+    "dead": false,
+    "unOfficial": false,
+    "eu": false,
+    "tonal": false,
+    "namedCountry": false,
+    "size": "big",
+    "rtl": false
+   }
+  },
+  {
+   "id": "javanese",
+   "name": "Javanese",
+   "pop": 15,
+   "tags": {
+    "family": "austronesian",
+    "script": "latin",
+    "origin": "asia",
+    "dead": false,
+    "unOfficial": false,
+    "eu": false,
+    "tonal": false,
+    "namedCountry": false,
+    "size": "big",
+    "rtl": false
+   }
+  },
+  {
+   "id": "mongolian",
+   "name": "Mongolian",
+   "pop": 15,
+   "tags": {
+    "family": "other",
+    "script": "cyrillic",
+    "origin": "asia",
+    "dead": false,
+    "unOfficial": false,
+    "eu": false,
+    "tonal": false,
+    "namedCountry": true,
+    "size": "small",
+    "rtl": false
+   }
+  },
+  {
+   "id": "georgian",
+   "name": "Georgian",
+   "pop": 15,
+   "tags": {
+    "family": "other",
+    "script": "other",
+    "origin": "asia",
+    "dead": false,
+    "unOfficial": false,
+    "eu": false,
+    "tonal": false,
+    "namedCountry": true,
+    "size": "small",
+    "rtl": false
+   }
+  },
+  {
+   "id": "armenian",
+   "name": "Armenian",
+   "pop": 15,
+   "tags": {
+    "family": "other",
+    "script": "other",
+    "origin": "asia",
+    "dead": false,
+    "unOfficial": false,
+    "eu": false,
+    "tonal": false,
+    "namedCountry": true,
+    "size": "small",
+    "rtl": false
+   }
+  },
+  {
+   "id": "tibetan",
+   "name": "Tibetan",
+   "pop": 15,
+   "tags": {
+    "family": "other",
+    "script": "other",
+    "origin": "asia",
+    "dead": false,
+    "unOfficial": false,
+    "eu": false,
+    "tonal": true,
+    "namedCountry": false,
+    "size": "small",
+    "rtl": false
+   }
+  },
+  {
+   "id": "aramaic",
+   "name": "Aramaic",
+   "pop": 15,
+   "tags": {
+    "family": "semitic",
+    "script": "other",
+    "origin": "asia",
+    "dead": false,
+    "unOfficial": false,
+    "eu": false,
+    "tonal": false,
+    "namedCountry": false,
+    "size": "small",
+    "rtl": true
+   }
+  },
+  {
+   "id": "hausa",
+   "name": "Hausa",
+   "pop": 15,
+   "tags": {
+    "family": "other",
+    "script": "latin",
+    "origin": "africa",
+    "dead": false,
+    "unOfficial": false,
+    "eu": false,
+    "tonal": true,
+    "namedCountry": false,
+    "size": "big",
+    "rtl": false
+   }
+  },
+  {
+   "id": "somali",
+   "name": "Somali",
+   "pop": 15,
+   "tags": {
+    "family": "other",
+    "script": "latin",
+    "origin": "africa",
+    "dead": false,
+    "unOfficial": false,
+    "eu": false,
+    "tonal": false,
+    "namedCountry": true,
+    "size": "big",
+    "rtl": false
+   }
+  },
+  {
+   "id": "cherokee",
+   "name": "Cherokee",
+   "pop": 15,
+   "tags": {
+    "family": "other",
+    "script": "other",
+    "origin": "americas",
+    "dead": false,
+    "unOfficial": false,
+    "eu": false,
+    "tonal": true,
+    "namedCountry": false,
+    "size": "small",
+    "rtl": false
+   }
+  },
+  {
+   "id": "quechua",
+   "name": "Quechua",
+   "pop": 15,
+   "tags": {
+    "family": "other",
+    "script": "latin",
+    "origin": "americas",
+    "dead": false,
+    "unOfficial": false,
+    "eu": false,
+    "tonal": false,
+    "namedCountry": false,
+    "size": "small",
+    "rtl": false
+   }
+  },
+  {
+   "id": "haitian-creole",
+   "name": "Haitian Creole",
+   "aliases": [
+    "creole",
+    "kreyòl"
+   ],
+   "pop": 15,
+   "tags": {
+    "family": "other",
+    "script": "latin",
+    "origin": "americas",
+    "dead": false,
+    "unOfficial": false,
+    "eu": false,
+    "tonal": false,
+    "namedCountry": true,
+    "size": "big",
+    "rtl": false
+   }
+  },
+  {
+   "id": "slovenian",
+   "name": "Slovenian",
+   "aliases": [
+    "slovene"
+   ],
+   "pop": 10,
+   "tags": {
+    "family": "slavic",
+    "script": "latin",
+    "origin": "europe",
+    "dead": false,
+    "unOfficial": false,
+    "eu": true,
+    "tonal": false,
+    "namedCountry": true,
+    "size": "small",
+    "rtl": false
+   }
+  },
+  {
+   "id": "cornish",
+   "name": "Cornish",
+   "pop": 10,
+   "tags": {
+    "family": "celtic",
+    "script": "latin",
+    "origin": "europe",
+    "dead": false,
+    "unOfficial": false,
+    "eu": false,
+    "tonal": false,
+    "namedCountry": false,
+    "size": "small",
+    "rtl": false
+   }
+  },
+  {
+   "id": "luxembourgish",
+   "name": "Luxembourgish",
+   "pop": 10,
+   "tags": {
+    "family": "germanic",
+    "script": "latin",
+    "origin": "europe",
+    "dead": false,
+    "unOfficial": false,
+    "eu": false,
+    "tonal": false,
+    "namedCountry": true,
+    "size": "small",
+    "rtl": false
+   }
+  },
+  {
+   "id": "lao",
+   "name": "Lao",
+   "aliases": [
+    "laotian"
+   ],
+   "pop": 10,
+   "tags": {
+    "family": "other",
+    "script": "other",
+    "origin": "asia",
+    "dead": false,
+    "unOfficial": false,
+    "eu": false,
+    "tonal": true,
+    "namedCountry": true,
+    "size": "small",
+    "rtl": false
+   }
+  },
+  {
+   "id": "kazakh",
+   "name": "Kazakh",
+   "pop": 10,
+   "tags": {
+    "family": "turkic",
+    "script": "cyrillic",
+    "origin": "asia",
+    "dead": false,
+    "unOfficial": false,
+    "eu": false,
+    "tonal": false,
+    "namedCountry": true,
+    "size": "big",
+    "rtl": false
+   }
+  },
+  {
+   "id": "uzbek",
+   "name": "Uzbek",
+   "pop": 10,
+   "tags": {
+    "family": "turkic",
+    "script": "latin",
+    "origin": "asia",
+    "dead": false,
+    "unOfficial": false,
+    "eu": false,
+    "tonal": false,
+    "namedCountry": true,
+    "size": "big",
+    "rtl": false
+   }
+  },
+  {
+   "id": "malagasy",
+   "name": "Malagasy",
+   "pop": 10,
+   "tags": {
+    "family": "austronesian",
+    "script": "latin",
+    "origin": "africa",
+    "dead": false,
+    "unOfficial": false,
+    "eu": false,
+    "tonal": false,
+    "namedCountry": false,
+    "size": "big",
+    "rtl": false
+   }
+  },
+  {
+   "id": "inuktitut",
+   "name": "Inuktitut",
+   "aliases": [
+    "inuit"
+   ],
+   "pop": 10,
+   "tags": {
+    "family": "other",
+    "script": "other",
+    "origin": "americas",
+    "dead": false,
+    "unOfficial": false,
+    "eu": false,
+    "tonal": false,
+    "namedCountry": false,
+    "size": "small",
+    "rtl": false
+   }
+  }
+ ]
+}

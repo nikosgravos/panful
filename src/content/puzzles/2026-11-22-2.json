@@ -1,0 +1,50 @@
+{
+  "id": "clothing-pairs",
+  "area": "home",
+  "prompt": "Name something you wear",
+  "poolId": "clothing",
+  "difficulty": "easy",
+  "vein": "Pairs you don't wear on your feet",
+  "filters": [
+    {
+      "rule": "Worn by men and women alike",
+      "test": {
+        "tag": "wornBy",
+        "op": "==",
+        "value": "anyone"
+      }
+    },
+    {
+      "rule": "Has no sleeves",
+      "test": {
+        "tag": "sleeves",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Not worn on your feet",
+      "test": {
+        "tag": "body",
+        "op": "!=",
+        "value": "feet"
+      }
+    },
+    {
+      "rule": "You wear \"a pair\" of them",
+      "test": {
+        "tag": "pair",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "Not named after a person/place",
+      "test": {
+        "tag": "namedAfter",
+        "op": "==",
+        "value": false
+      }
+    }
+  ]
+}

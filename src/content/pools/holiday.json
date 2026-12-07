@@ -1,0 +1,1771 @@
+{
+ "id": "holiday",
+ "title": "Holidays and festivals",
+ "rules": "A holiday, festival or special day people celebrate or mark each year, by its everyday name. religion = the religion it belongs to: christian, jewish, muslim, hindu, buddhist, sikh, or none. month = the month it falls in (varies if it follows the moon or moves between months). lunar = its date is set by the moon (a lunar calendar, or the full moon as with Easter and the days tied to it). country = the country it belongs to (worldwide if many countries mark it). gifts = giving presents is a tradition. lights = lights, lanterns or candles are a big part of it. fireworks = famous for fireworks. costumes = people dress up in costumes or masks. fasting = people fast (go without food) for it. namedAfter = named after a person, saint or god. multiDay = lasts more than one day.",
+ "source": "Hand-made list: scripts/pools/lists/holiday.txt (npm run pool:list holiday)",
+ "built": "2026-12-07",
+ "answers": [
+  {
+   "id": "christmas",
+   "name": "Christmas",
+   "aliases": [
+    "christmas day",
+    "xmas"
+   ],
+   "pop": 98,
+   "tags": {
+    "religion": "christian",
+    "month": "dec",
+    "lunar": false,
+    "country": "worldwide",
+    "gifts": true,
+    "lights": true,
+    "fireworks": false,
+    "costumes": false,
+    "fasting": false,
+    "namedAfter": true,
+    "multiDay": false
+   }
+  },
+  {
+   "id": "easter",
+   "name": "Easter",
+   "aliases": [
+    "easter sunday"
+   ],
+   "pop": 92,
+   "tags": {
+    "religion": "christian",
+    "month": "varies",
+    "lunar": true,
+    "country": "worldwide",
+    "gifts": false,
+    "lights": false,
+    "fireworks": false,
+    "costumes": false,
+    "fasting": false,
+    "namedAfter": false,
+    "multiDay": false
+   }
+  },
+  {
+   "id": "halloween",
+   "name": "Halloween",
+   "aliases": [
+    "hallowe'en",
+    "all hallows eve"
+   ],
+   "pop": 92,
+   "tags": {
+    "religion": "none",
+    "month": "oct",
+    "lunar": false,
+    "country": "worldwide",
+    "gifts": false,
+    "lights": false,
+    "fireworks": false,
+    "costumes": true,
+    "fasting": false,
+    "namedAfter": false,
+    "multiDay": false
+   }
+  },
+  {
+   "id": "valentine-s-day",
+   "name": "Valentine's Day",
+   "aliases": [
+    "valentines day",
+    "valentine's",
+    "st valentine's day"
+   ],
+   "pop": 88,
+   "tags": {
+    "religion": "none",
+    "month": "feb",
+    "lunar": false,
+    "country": "worldwide",
+    "gifts": true,
+    "lights": false,
+    "fireworks": false,
+    "costumes": false,
+    "fasting": false,
+    "namedAfter": true,
+    "multiDay": false
+   }
+  },
+  {
+   "id": "thanksgiving",
+   "name": "Thanksgiving",
+   "aliases": [
+    "thanksgiving day"
+   ],
+   "pop": 80,
+   "tags": {
+    "religion": "none",
+    "month": "nov",
+    "lunar": false,
+    "country": "usa",
+    "gifts": false,
+    "lights": false,
+    "fireworks": false,
+    "costumes": false,
+    "fasting": false,
+    "namedAfter": false,
+    "multiDay": false
+   }
+  },
+  {
+   "id": "new-year-s-eve",
+   "name": "New Year's Eve",
+   "aliases": [
+    "nye",
+    "new years eve"
+   ],
+   "pop": 80,
+   "tags": {
+    "religion": "none",
+    "month": "dec",
+    "lunar": false,
+    "country": "worldwide",
+    "gifts": false,
+    "lights": false,
+    "fireworks": true,
+    "costumes": false,
+    "fasting": false,
+    "namedAfter": false,
+    "multiDay": false
+   }
+  },
+  {
+   "id": "new-year-s-day",
+   "name": "New Year's Day",
+   "aliases": [
+    "new year",
+    "new years day"
+   ],
+   "pop": 75,
+   "tags": {
+    "religion": "none",
+    "month": "jan",
+    "lunar": false,
+    "country": "worldwide",
+    "gifts": false,
+    "lights": false,
+    "fireworks": false,
+    "costumes": false,
+    "fasting": false,
+    "namedAfter": false,
+    "multiDay": false
+   }
+  },
+  {
+   "id": "st-patrick-s-day",
+   "name": "St Patrick's Day",
+   "aliases": [
+    "saint patrick's day",
+    "st paddy's day",
+    "paddy's day",
+    "st patricks day"
+   ],
+   "pop": 75,
+   "tags": {
+    "religion": "christian",
+    "month": "mar",
+    "lunar": false,
+    "country": "ireland",
+    "gifts": false,
+    "lights": false,
+    "fireworks": false,
+    "costumes": false,
+    "fasting": false,
+    "namedAfter": true,
+    "multiDay": false
+   }
+  },
+  {
+   "id": "diwali",
+   "name": "Diwali",
+   "aliases": [
+    "deepavali",
+    "divali"
+   ],
+   "pop": 75,
+   "tags": {
+    "religion": "hindu",
+    "month": "varies",
+    "lunar": true,
+    "country": "india",
+    "gifts": true,
+    "lights": true,
+    "fireworks": true,
+    "costumes": false,
+    "fasting": false,
+    "namedAfter": false,
+    "multiDay": true
+   }
+  },
+  {
+   "id": "chinese-new-year",
+   "name": "Chinese New Year",
+   "aliases": [
+    "lunar new year",
+    "spring festival"
+   ],
+   "pop": 75,
+   "tags": {
+    "religion": "none",
+    "month": "varies",
+    "lunar": true,
+    "country": "china",
+    "gifts": true,
+    "lights": true,
+    "fireworks": true,
+    "costumes": false,
+    "fasting": false,
+    "namedAfter": false,
+    "multiDay": true
+   }
+  },
+  {
+   "id": "independence-day",
+   "name": "Independence Day",
+   "aliases": [
+    "fourth of july",
+    "4th of july",
+    "july 4th"
+   ],
+   "pop": 70,
+   "tags": {
+    "religion": "none",
+    "month": "jul",
+    "lunar": false,
+    "country": "usa",
+    "gifts": false,
+    "lights": false,
+    "fireworks": true,
+    "costumes": false,
+    "fasting": false,
+    "namedAfter": false,
+    "multiDay": false
+   }
+  },
+  {
+   "id": "mother-s-day",
+   "name": "Mother's Day",
+   "aliases": [
+    "mothers day",
+    "mothering sunday"
+   ],
+   "pop": 70,
+   "tags": {
+    "religion": "none",
+    "month": "may",
+    "lunar": false,
+    "country": "worldwide",
+    "gifts": true,
+    "lights": false,
+    "fireworks": false,
+    "costumes": false,
+    "fasting": false,
+    "namedAfter": false,
+    "multiDay": false
+   }
+  },
+  {
+   "id": "hanukkah",
+   "name": "Hanukkah",
+   "aliases": [
+    "chanukah",
+    "hanukah"
+   ],
+   "pop": 65,
+   "tags": {
+    "religion": "jewish",
+    "month": "varies",
+    "lunar": true,
+    "country": "worldwide",
+    "gifts": true,
+    "lights": true,
+    "fireworks": false,
+    "costumes": false,
+    "fasting": false,
+    "namedAfter": false,
+    "multiDay": true
+   }
+  },
+  {
+   "id": "father-s-day",
+   "name": "Father's Day",
+   "aliases": [
+    "fathers day"
+   ],
+   "pop": 60,
+   "tags": {
+    "religion": "none",
+    "month": "jun",
+    "lunar": false,
+    "country": "worldwide",
+    "gifts": true,
+    "lights": false,
+    "fireworks": false,
+    "costumes": false,
+    "fasting": false,
+    "namedAfter": false,
+    "multiDay": false
+   }
+  },
+  {
+   "id": "eid-al-fitr",
+   "name": "Eid al-Fitr",
+   "aliases": [
+    "eid",
+    "eid ul-fitr"
+   ],
+   "pop": 55,
+   "tags": {
+    "religion": "muslim",
+    "month": "varies",
+    "lunar": true,
+    "country": "worldwide",
+    "gifts": true,
+    "lights": false,
+    "fireworks": false,
+    "costumes": false,
+    "fasting": false,
+    "namedAfter": false,
+    "multiDay": false
+   }
+  },
+  {
+   "id": "ramadan",
+   "name": "Ramadan",
+   "aliases": [
+    "ramazan"
+   ],
+   "pop": 55,
+   "tags": {
+    "religion": "muslim",
+    "month": "varies",
+    "lunar": true,
+    "country": "worldwide",
+    "gifts": false,
+    "lights": false,
+    "fireworks": false,
+    "costumes": false,
+    "fasting": true,
+    "namedAfter": false,
+    "multiDay": true
+   }
+  },
+  {
+   "id": "holi",
+   "name": "Holi",
+   "aliases": [
+    "festival of colours",
+    "festival of colors"
+   ],
+   "pop": 55,
+   "tags": {
+    "religion": "hindu",
+    "month": "mar",
+    "lunar": true,
+    "country": "india",
+    "gifts": false,
+    "lights": false,
+    "fireworks": false,
+    "costumes": false,
+    "fasting": false,
+    "namedAfter": false,
+    "multiDay": false
+   }
+  },
+  {
+   "id": "bonfire-night",
+   "name": "Bonfire Night",
+   "aliases": [
+    "guy fawkes night",
+    "guy fawkes day",
+    "fireworks night"
+   ],
+   "pop": 55,
+   "tags": {
+    "religion": "none",
+    "month": "nov",
+    "lunar": false,
+    "country": "uk",
+    "gifts": false,
+    "lights": false,
+    "fireworks": true,
+    "costumes": false,
+    "fasting": false,
+    "namedAfter": true,
+    "multiDay": false
+   }
+  },
+  {
+   "id": "day-of-the-dead",
+   "name": "Day of the Dead",
+   "aliases": [
+    "día de los muertos",
+    "dia de los muertos"
+   ],
+   "pop": 55,
+   "tags": {
+    "religion": "none",
+    "month": "nov",
+    "lunar": false,
+    "country": "mexico",
+    "gifts": false,
+    "lights": true,
+    "fireworks": false,
+    "costumes": true,
+    "fasting": false,
+    "namedAfter": false,
+    "multiDay": true
+   }
+  },
+  {
+   "id": "passover",
+   "name": "Passover",
+   "aliases": [
+    "pesach"
+   ],
+   "pop": 50,
+   "tags": {
+    "religion": "jewish",
+    "month": "varies",
+    "lunar": true,
+    "country": "worldwide",
+    "gifts": false,
+    "lights": false,
+    "fireworks": false,
+    "costumes": false,
+    "fasting": false,
+    "namedAfter": false,
+    "multiDay": true
+   }
+  },
+  {
+   "id": "carnival",
+   "name": "Carnival",
+   "aliases": [
+    "carnaval",
+    "rio carnival"
+   ],
+   "pop": 50,
+   "tags": {
+    "religion": "christian",
+    "month": "varies",
+    "lunar": true,
+    "country": "brazil",
+    "gifts": false,
+    "lights": false,
+    "fireworks": false,
+    "costumes": true,
+    "fasting": false,
+    "namedAfter": false,
+    "multiDay": true
+   }
+  },
+  {
+   "id": "oktoberfest",
+   "name": "Oktoberfest",
+   "pop": 50,
+   "tags": {
+    "religion": "none",
+    "month": "sep",
+    "lunar": false,
+    "country": "germany",
+    "gifts": false,
+    "lights": false,
+    "fireworks": false,
+    "costumes": false,
+    "fasting": false,
+    "namedAfter": false,
+    "multiDay": true
+   }
+  },
+  {
+   "id": "boxing-day",
+   "name": "Boxing Day",
+   "pop": 50,
+   "tags": {
+    "religion": "none",
+    "month": "dec",
+    "lunar": false,
+    "country": "uk",
+    "gifts": false,
+    "lights": false,
+    "fireworks": false,
+    "costumes": false,
+    "fasting": false,
+    "namedAfter": false,
+    "multiDay": false
+   }
+  },
+  {
+   "id": "april-fools-day",
+   "name": "April Fools' Day",
+   "aliases": [
+    "april fools day",
+    "april fool's"
+   ],
+   "pop": 50,
+   "tags": {
+    "religion": "none",
+    "month": "apr",
+    "lunar": false,
+    "country": "worldwide",
+    "gifts": false,
+    "lights": false,
+    "fireworks": false,
+    "costumes": false,
+    "fasting": false,
+    "namedAfter": false,
+    "multiDay": false
+   }
+  },
+  {
+   "id": "christmas-eve",
+   "name": "Christmas Eve",
+   "pop": 45,
+   "tags": {
+    "religion": "christian",
+    "month": "dec",
+    "lunar": false,
+    "country": "worldwide",
+    "gifts": true,
+    "lights": true,
+    "fireworks": false,
+    "costumes": false,
+    "fasting": false,
+    "namedAfter": true,
+    "multiDay": false
+   }
+  },
+  {
+   "id": "pancake-day",
+   "name": "Pancake Day",
+   "aliases": [
+    "shrove tuesday"
+   ],
+   "pop": 45,
+   "tags": {
+    "religion": "christian",
+    "month": "varies",
+    "lunar": true,
+    "country": "uk",
+    "gifts": false,
+    "lights": false,
+    "fireworks": false,
+    "costumes": false,
+    "fasting": false,
+    "namedAfter": false,
+    "multiDay": false
+   }
+  },
+  {
+   "id": "mardi-gras",
+   "name": "Mardi Gras",
+   "aliases": [
+    "fat tuesday"
+   ],
+   "pop": 45,
+   "tags": {
+    "religion": "christian",
+    "month": "varies",
+    "lunar": true,
+    "country": "usa",
+    "gifts": false,
+    "lights": false,
+    "fireworks": false,
+    "costumes": true,
+    "fasting": false,
+    "namedAfter": false,
+    "multiDay": false
+   }
+  },
+  {
+   "id": "cinco-de-mayo",
+   "name": "Cinco de Mayo",
+   "pop": 40,
+   "tags": {
+    "religion": "none",
+    "month": "may",
+    "lunar": false,
+    "country": "mexico",
+    "gifts": false,
+    "lights": false,
+    "fireworks": false,
+    "costumes": false,
+    "fasting": false,
+    "namedAfter": false,
+    "multiDay": false
+   }
+  },
+  {
+   "id": "good-friday",
+   "name": "Good Friday",
+   "pop": 40,
+   "tags": {
+    "religion": "christian",
+    "month": "varies",
+    "lunar": true,
+    "country": "worldwide",
+    "gifts": false,
+    "lights": false,
+    "fireworks": false,
+    "costumes": false,
+    "fasting": true,
+    "namedAfter": false,
+    "multiDay": false
+   }
+  },
+  {
+   "id": "labor-day",
+   "name": "Labor Day",
+   "aliases": [
+    "labour day"
+   ],
+   "pop": 40,
+   "tags": {
+    "religion": "none",
+    "month": "sep",
+    "lunar": false,
+    "country": "usa",
+    "gifts": false,
+    "lights": false,
+    "fireworks": false,
+    "costumes": false,
+    "fasting": false,
+    "namedAfter": false,
+    "multiDay": false
+   }
+  },
+  {
+   "id": "eid-al-adha",
+   "name": "Eid al-Adha",
+   "aliases": [
+    "eid ul-adha",
+    "bakrid"
+   ],
+   "pop": 35,
+   "tags": {
+    "religion": "muslim",
+    "month": "varies",
+    "lunar": true,
+    "country": "worldwide",
+    "gifts": false,
+    "lights": false,
+    "fireworks": false,
+    "costumes": false,
+    "fasting": false,
+    "namedAfter": false,
+    "multiDay": false
+   }
+  },
+  {
+   "id": "yom-kippur",
+   "name": "Yom Kippur",
+   "aliases": [
+    "day of atonement"
+   ],
+   "pop": 35,
+   "tags": {
+    "religion": "jewish",
+    "month": "varies",
+    "lunar": true,
+    "country": "worldwide",
+    "gifts": false,
+    "lights": false,
+    "fireworks": false,
+    "costumes": false,
+    "fasting": true,
+    "namedAfter": false,
+    "multiDay": false
+   }
+  },
+  {
+   "id": "lent",
+   "name": "Lent",
+   "pop": 35,
+   "tags": {
+    "religion": "christian",
+    "month": "varies",
+    "lunar": true,
+    "country": "worldwide",
+    "gifts": false,
+    "lights": false,
+    "fireworks": false,
+    "costumes": false,
+    "fasting": true,
+    "namedAfter": false,
+    "multiDay": true
+   }
+  },
+  {
+   "id": "memorial-day",
+   "name": "Memorial Day",
+   "pop": 35,
+   "tags": {
+    "religion": "none",
+    "month": "may",
+    "lunar": false,
+    "country": "usa",
+    "gifts": false,
+    "lights": false,
+    "fireworks": false,
+    "costumes": false,
+    "fasting": false,
+    "namedAfter": false,
+    "multiDay": false
+   }
+  },
+  {
+   "id": "remembrance-day",
+   "name": "Remembrance Day",
+   "aliases": [
+    "armistice day",
+    "poppy day",
+    "remembrance sunday"
+   ],
+   "pop": 35,
+   "tags": {
+    "religion": "none",
+    "month": "nov",
+    "lunar": false,
+    "country": "uk",
+    "gifts": false,
+    "lights": false,
+    "fireworks": false,
+    "costumes": false,
+    "fasting": false,
+    "namedAfter": false,
+    "multiDay": false
+   }
+  },
+  {
+   "id": "black-friday",
+   "name": "Black Friday",
+   "pop": 35,
+   "tags": {
+    "religion": "none",
+    "month": "nov",
+    "lunar": false,
+    "country": "usa",
+    "gifts": false,
+    "lights": false,
+    "fireworks": false,
+    "costumes": false,
+    "fasting": false,
+    "namedAfter": false,
+    "multiDay": false
+   }
+  },
+  {
+   "id": "bastille-day",
+   "name": "Bastille Day",
+   "aliases": [
+    "quatorze juillet",
+    "14 july",
+    "french national day"
+   ],
+   "pop": 35,
+   "tags": {
+    "religion": "none",
+    "month": "jul",
+    "lunar": false,
+    "country": "france",
+    "gifts": false,
+    "lights": false,
+    "fireworks": true,
+    "costumes": false,
+    "fasting": false,
+    "namedAfter": false,
+    "multiDay": false
+   }
+  },
+  {
+   "id": "rosh-hashanah",
+   "name": "Rosh Hashanah",
+   "aliases": [
+    "jewish new year"
+   ],
+   "pop": 30,
+   "tags": {
+    "religion": "jewish",
+    "month": "varies",
+    "lunar": true,
+    "country": "worldwide",
+    "gifts": false,
+    "lights": false,
+    "fireworks": false,
+    "costumes": false,
+    "fasting": false,
+    "namedAfter": false,
+    "multiDay": true
+   }
+  },
+  {
+   "id": "advent",
+   "name": "Advent",
+   "pop": 30,
+   "tags": {
+    "religion": "christian",
+    "month": "dec",
+    "lunar": false,
+    "country": "worldwide",
+    "gifts": false,
+    "lights": true,
+    "fireworks": false,
+    "costumes": false,
+    "fasting": false,
+    "namedAfter": false,
+    "multiDay": true
+   }
+  },
+  {
+   "id": "may-day",
+   "name": "May Day",
+   "aliases": [
+    "international workers' day",
+    "may 1"
+   ],
+   "pop": 30,
+   "tags": {
+    "religion": "none",
+    "month": "may",
+    "lunar": false,
+    "country": "worldwide",
+    "gifts": false,
+    "lights": false,
+    "fireworks": false,
+    "costumes": false,
+    "fasting": false,
+    "namedAfter": false,
+    "multiDay": false
+   }
+  },
+  {
+   "id": "martin-luther-king-jr-day",
+   "name": "Martin Luther King Jr. Day",
+   "aliases": [
+    "mlk day",
+    "martin luther king day"
+   ],
+   "pop": 30,
+   "tags": {
+    "religion": "none",
+    "month": "jan",
+    "lunar": false,
+    "country": "usa",
+    "gifts": false,
+    "lights": false,
+    "fireworks": false,
+    "costumes": false,
+    "fasting": false,
+    "namedAfter": true,
+    "multiDay": false
+   }
+  },
+  {
+   "id": "groundhog-day",
+   "name": "Groundhog Day",
+   "pop": 30,
+   "tags": {
+    "religion": "none",
+    "month": "feb",
+    "lunar": false,
+    "country": "usa",
+    "gifts": false,
+    "lights": false,
+    "fireworks": false,
+    "costumes": false,
+    "fasting": false,
+    "namedAfter": false,
+    "multiDay": false
+   }
+  },
+  {
+   "id": "canada-day",
+   "name": "Canada Day",
+   "pop": 30,
+   "tags": {
+    "religion": "none",
+    "month": "jul",
+    "lunar": false,
+    "country": "canada",
+    "gifts": false,
+    "lights": false,
+    "fireworks": true,
+    "costumes": false,
+    "fasting": false,
+    "namedAfter": false,
+    "multiDay": false
+   }
+  },
+  {
+   "id": "hogmanay",
+   "name": "Hogmanay",
+   "pop": 30,
+   "tags": {
+    "religion": "none",
+    "month": "dec",
+    "lunar": false,
+    "country": "uk",
+    "gifts": false,
+    "lights": false,
+    "fireworks": true,
+    "costumes": false,
+    "fasting": false,
+    "namedAfter": false,
+    "multiDay": false
+   }
+  },
+  {
+   "id": "mid-autumn-festival",
+   "name": "Mid-Autumn Festival",
+   "aliases": [
+    "moon festival",
+    "mooncake festival"
+   ],
+   "pop": 30,
+   "tags": {
+    "religion": "none",
+    "month": "varies",
+    "lunar": true,
+    "country": "china",
+    "gifts": false,
+    "lights": true,
+    "fireworks": false,
+    "costumes": false,
+    "fasting": false,
+    "namedAfter": false,
+    "multiDay": false
+   }
+  },
+  {
+   "id": "epiphany",
+   "name": "Epiphany",
+   "aliases": [
+    "three kings day",
+    "twelfth night",
+    "día de reyes"
+   ],
+   "pop": 25,
+   "tags": {
+    "religion": "christian",
+    "month": "jan",
+    "lunar": false,
+    "country": "worldwide",
+    "gifts": false,
+    "lights": false,
+    "fireworks": false,
+    "costumes": false,
+    "fasting": false,
+    "namedAfter": false,
+    "multiDay": false
+   }
+  },
+  {
+   "id": "veterans-day",
+   "name": "Veterans Day",
+   "pop": 25,
+   "tags": {
+    "religion": "none",
+    "month": "nov",
+    "lunar": false,
+    "country": "usa",
+    "gifts": false,
+    "lights": false,
+    "fireworks": false,
+    "costumes": false,
+    "fasting": false,
+    "namedAfter": false,
+    "multiDay": false
+   }
+  },
+  {
+   "id": "juneteenth",
+   "name": "Juneteenth",
+   "pop": 25,
+   "tags": {
+    "religion": "none",
+    "month": "jun",
+    "lunar": false,
+    "country": "usa",
+    "gifts": false,
+    "lights": false,
+    "fireworks": false,
+    "costumes": false,
+    "fasting": false,
+    "namedAfter": false,
+    "multiDay": false
+   }
+  },
+  {
+   "id": "kwanzaa",
+   "name": "Kwanzaa",
+   "pop": 25,
+   "tags": {
+    "religion": "none",
+    "month": "dec",
+    "lunar": false,
+    "country": "usa",
+    "gifts": true,
+    "lights": true,
+    "fireworks": false,
+    "costumes": false,
+    "fasting": false,
+    "namedAfter": false,
+    "multiDay": true
+   }
+  },
+  {
+   "id": "australia-day",
+   "name": "Australia Day",
+   "pop": 25,
+   "tags": {
+    "religion": "none",
+    "month": "jan",
+    "lunar": false,
+    "country": "australia",
+    "gifts": false,
+    "lights": false,
+    "fireworks": true,
+    "costumes": false,
+    "fasting": false,
+    "namedAfter": false,
+    "multiDay": false
+   }
+  },
+  {
+   "id": "burns-night",
+   "name": "Burns Night",
+   "aliases": [
+    "burns supper"
+   ],
+   "pop": 25,
+   "tags": {
+    "religion": "none",
+    "month": "jan",
+    "lunar": false,
+    "country": "uk",
+    "gifts": false,
+    "lights": false,
+    "fireworks": false,
+    "costumes": false,
+    "fasting": false,
+    "namedAfter": true,
+    "multiDay": false
+   }
+  },
+  {
+   "id": "midsummer",
+   "name": "Midsummer",
+   "aliases": [
+    "midsummer's eve",
+    "midsommar",
+    "st john's eve"
+   ],
+   "pop": 25,
+   "tags": {
+    "religion": "none",
+    "month": "jun",
+    "lunar": false,
+    "country": "sweden",
+    "gifts": false,
+    "lights": false,
+    "fireworks": false,
+    "costumes": false,
+    "fasting": false,
+    "namedAfter": false,
+    "multiDay": false
+   }
+  },
+  {
+   "id": "earth-day",
+   "name": "Earth Day",
+   "pop": 25,
+   "tags": {
+    "religion": "none",
+    "month": "apr",
+    "lunar": false,
+    "country": "worldwide",
+    "gifts": false,
+    "lights": false,
+    "fireworks": false,
+    "costumes": false,
+    "fasting": false,
+    "namedAfter": false,
+    "multiDay": false
+   }
+  },
+  {
+   "id": "international-women-s-day",
+   "name": "International Women's Day",
+   "aliases": [
+    "women's day"
+   ],
+   "pop": 25,
+   "tags": {
+    "religion": "none",
+    "month": "mar",
+    "lunar": false,
+    "country": "worldwide",
+    "gifts": false,
+    "lights": false,
+    "fireworks": false,
+    "costumes": false,
+    "fasting": false,
+    "namedAfter": false,
+    "multiDay": false
+   }
+  },
+  {
+   "id": "songkran",
+   "name": "Songkran",
+   "aliases": [
+    "thai new year"
+   ],
+   "pop": 25,
+   "tags": {
+    "religion": "buddhist",
+    "month": "apr",
+    "lunar": false,
+    "country": "thailand",
+    "gifts": false,
+    "lights": false,
+    "fireworks": false,
+    "costumes": false,
+    "fasting": false,
+    "namedAfter": false,
+    "multiDay": true
+   }
+  },
+  {
+   "id": "purim",
+   "name": "Purim",
+   "pop": 20,
+   "tags": {
+    "religion": "jewish",
+    "month": "varies",
+    "lunar": true,
+    "country": "worldwide",
+    "gifts": true,
+    "lights": false,
+    "fireworks": false,
+    "costumes": true,
+    "fasting": false,
+    "namedAfter": false,
+    "multiDay": false
+   }
+  },
+  {
+   "id": "ash-wednesday",
+   "name": "Ash Wednesday",
+   "pop": 20,
+   "tags": {
+    "religion": "christian",
+    "month": "varies",
+    "lunar": true,
+    "country": "worldwide",
+    "gifts": false,
+    "lights": false,
+    "fireworks": false,
+    "costumes": false,
+    "fasting": true,
+    "namedAfter": false,
+    "multiDay": false
+   }
+  },
+  {
+   "id": "palm-sunday",
+   "name": "Palm Sunday",
+   "pop": 20,
+   "tags": {
+    "religion": "christian",
+    "month": "varies",
+    "lunar": true,
+    "country": "worldwide",
+    "gifts": false,
+    "lights": false,
+    "fireworks": false,
+    "costumes": false,
+    "fasting": false,
+    "namedAfter": false,
+    "multiDay": false
+   }
+  },
+  {
+   "id": "all-saints-day",
+   "name": "All Saints' Day",
+   "aliases": [
+    "all saints day",
+    "all hallows"
+   ],
+   "pop": 20,
+   "tags": {
+    "religion": "christian",
+    "month": "nov",
+    "lunar": false,
+    "country": "worldwide",
+    "gifts": false,
+    "lights": false,
+    "fireworks": false,
+    "costumes": false,
+    "fasting": false,
+    "namedAfter": false,
+    "multiDay": false
+   }
+  },
+  {
+   "id": "st-george-s-day",
+   "name": "St George's Day",
+   "aliases": [
+    "saint george's day"
+   ],
+   "pop": 20,
+   "tags": {
+    "religion": "christian",
+    "month": "apr",
+    "lunar": false,
+    "country": "uk",
+    "gifts": false,
+    "lights": false,
+    "fireworks": false,
+    "costumes": false,
+    "fasting": false,
+    "namedAfter": true,
+    "multiDay": false
+   }
+  },
+  {
+   "id": "presidents-day",
+   "name": "Presidents' Day",
+   "aliases": [
+    "presidents day",
+    "washington's birthday"
+   ],
+   "pop": 20,
+   "tags": {
+    "religion": "none",
+    "month": "feb",
+    "lunar": false,
+    "country": "usa",
+    "gifts": false,
+    "lights": false,
+    "fireworks": false,
+    "costumes": false,
+    "fasting": false,
+    "namedAfter": true,
+    "multiDay": false
+   }
+  },
+  {
+   "id": "anzac-day",
+   "name": "Anzac Day",
+   "pop": 20,
+   "tags": {
+    "religion": "none",
+    "month": "apr",
+    "lunar": false,
+    "country": "australia",
+    "gifts": false,
+    "lights": false,
+    "fireworks": false,
+    "costumes": false,
+    "fasting": false,
+    "namedAfter": false,
+    "multiDay": false
+   }
+  },
+  {
+   "id": "dragon-boat-festival",
+   "name": "Dragon Boat Festival",
+   "aliases": [
+    "duanwu"
+   ],
+   "pop": 20,
+   "tags": {
+    "religion": "none",
+    "month": "varies",
+    "lunar": true,
+    "country": "china",
+    "gifts": false,
+    "lights": false,
+    "fireworks": false,
+    "costumes": false,
+    "fasting": false,
+    "namedAfter": false,
+    "multiDay": false
+   }
+  },
+  {
+   "id": "lantern-festival",
+   "name": "Lantern Festival",
+   "pop": 20,
+   "tags": {
+    "religion": "none",
+    "month": "varies",
+    "lunar": true,
+    "country": "china",
+    "gifts": false,
+    "lights": true,
+    "fireworks": true,
+    "costumes": false,
+    "fasting": false,
+    "namedAfter": false,
+    "multiDay": false
+   }
+  },
+  {
+   "id": "tet",
+   "name": "Tết",
+   "aliases": [
+    "tet",
+    "vietnamese new year"
+   ],
+   "pop": 20,
+   "tags": {
+    "religion": "none",
+    "month": "varies",
+    "lunar": true,
+    "country": "vietnam",
+    "gifts": true,
+    "lights": false,
+    "fireworks": true,
+    "costumes": false,
+    "fasting": false,
+    "namedAfter": false,
+    "multiDay": true
+   }
+  },
+  {
+   "id": "nowruz",
+   "name": "Nowruz",
+   "aliases": [
+    "persian new year",
+    "norooz"
+   ],
+   "pop": 20,
+   "tags": {
+    "religion": "none",
+    "month": "mar",
+    "lunar": false,
+    "country": "iran",
+    "gifts": true,
+    "lights": false,
+    "fireworks": false,
+    "costumes": false,
+    "fasting": false,
+    "namedAfter": false,
+    "multiDay": true
+   }
+  },
+  {
+   "id": "navratri",
+   "name": "Navratri",
+   "pop": 20,
+   "tags": {
+    "religion": "hindu",
+    "month": "varies",
+    "lunar": true,
+    "country": "india",
+    "gifts": false,
+    "lights": false,
+    "fireworks": false,
+    "costumes": false,
+    "fasting": true,
+    "namedAfter": false,
+    "multiDay": true
+   }
+  },
+  {
+   "id": "raksha-bandhan",
+   "name": "Raksha Bandhan",
+   "aliases": [
+    "rakhi"
+   ],
+   "pop": 20,
+   "tags": {
+    "religion": "hindu",
+    "month": "varies",
+    "lunar": true,
+    "country": "india",
+    "gifts": true,
+    "lights": false,
+    "fireworks": false,
+    "costumes": false,
+    "fasting": false,
+    "namedAfter": false,
+    "multiDay": false
+   }
+  },
+  {
+   "id": "sukkot",
+   "name": "Sukkot",
+   "aliases": [
+    "feast of tabernacles"
+   ],
+   "pop": 15,
+   "tags": {
+    "religion": "jewish",
+    "month": "varies",
+    "lunar": true,
+    "country": "worldwide",
+    "gifts": false,
+    "lights": false,
+    "fireworks": false,
+    "costumes": false,
+    "fasting": false,
+    "namedAfter": false,
+    "multiDay": true
+   }
+  },
+  {
+   "id": "pentecost",
+   "name": "Pentecost",
+   "aliases": [
+    "whitsun",
+    "whit sunday"
+   ],
+   "pop": 15,
+   "tags": {
+    "religion": "christian",
+    "month": "varies",
+    "lunar": true,
+    "country": "worldwide",
+    "gifts": false,
+    "lights": false,
+    "fireworks": false,
+    "costumes": false,
+    "fasting": false,
+    "namedAfter": false,
+    "multiDay": false
+   }
+  },
+  {
+   "id": "st-andrew-s-day",
+   "name": "St Andrew's Day",
+   "aliases": [
+    "saint andrew's day"
+   ],
+   "pop": 15,
+   "tags": {
+    "religion": "christian",
+    "month": "nov",
+    "lunar": false,
+    "country": "uk",
+    "gifts": false,
+    "lights": false,
+    "fireworks": false,
+    "costumes": false,
+    "fasting": false,
+    "namedAfter": true,
+    "multiDay": false
+   }
+  },
+  {
+   "id": "st-david-s-day",
+   "name": "St David's Day",
+   "aliases": [
+    "saint david's day"
+   ],
+   "pop": 15,
+   "tags": {
+    "religion": "christian",
+    "month": "mar",
+    "lunar": false,
+    "country": "uk",
+    "gifts": false,
+    "lights": false,
+    "fireworks": false,
+    "costumes": false,
+    "fasting": false,
+    "namedAfter": true,
+    "multiDay": false
+   }
+  },
+  {
+   "id": "king-s-day",
+   "name": "King's Day",
+   "aliases": [
+    "koningsdag"
+   ],
+   "pop": 15,
+   "tags": {
+    "religion": "none",
+    "month": "apr",
+    "lunar": false,
+    "country": "netherlands",
+    "gifts": false,
+    "lights": false,
+    "fireworks": false,
+    "costumes": false,
+    "fasting": false,
+    "namedAfter": true,
+    "multiDay": false
+   }
+  },
+  {
+   "id": "children-s-day",
+   "name": "Children's Day",
+   "pop": 15,
+   "tags": {
+    "religion": "none",
+    "lunar": false,
+    "country": "worldwide",
+    "gifts": true,
+    "lights": false,
+    "fireworks": false,
+    "costumes": false,
+    "fasting": false,
+    "namedAfter": false,
+    "multiDay": false
+   }
+  },
+  {
+   "id": "pi-day",
+   "name": "Pi Day",
+   "pop": 15,
+   "tags": {
+    "religion": "none",
+    "month": "mar",
+    "lunar": false,
+    "country": "worldwide",
+    "gifts": false,
+    "lights": false,
+    "fireworks": false,
+    "costumes": false,
+    "fasting": false,
+    "namedAfter": false,
+    "multiDay": false
+   }
+  },
+  {
+   "id": "chuseok",
+   "name": "Chuseok",
+   "aliases": [
+    "korean thanksgiving"
+   ],
+   "pop": 15,
+   "tags": {
+    "religion": "none",
+    "month": "varies",
+    "lunar": true,
+    "country": "south korea",
+    "gifts": false,
+    "lights": false,
+    "fireworks": false,
+    "costumes": false,
+    "fasting": false,
+    "namedAfter": false,
+    "multiDay": true
+   }
+  },
+  {
+   "id": "loy-krathong",
+   "name": "Loy Krathong",
+   "pop": 15,
+   "tags": {
+    "religion": "buddhist",
+    "month": "varies",
+    "lunar": true,
+    "country": "thailand",
+    "gifts": false,
+    "lights": true,
+    "fireworks": true,
+    "costumes": false,
+    "fasting": false,
+    "namedAfter": false,
+    "multiDay": false
+   }
+  },
+  {
+   "id": "obon",
+   "name": "Obon",
+   "aliases": [
+    "bon festival"
+   ],
+   "pop": 15,
+   "tags": {
+    "religion": "buddhist",
+    "month": "aug",
+    "lunar": false,
+    "country": "japan",
+    "gifts": false,
+    "lights": true,
+    "fireworks": false,
+    "costumes": false,
+    "fasting": false,
+    "namedAfter": false,
+    "multiDay": true
+   }
+  },
+  {
+   "id": "vesak",
+   "name": "Vesak",
+   "aliases": [
+    "buddha day",
+    "buddha's birthday"
+   ],
+   "pop": 15,
+   "tags": {
+    "religion": "buddhist",
+    "month": "varies",
+    "lunar": true,
+    "country": "worldwide",
+    "gifts": false,
+    "lights": true,
+    "fireworks": false,
+    "costumes": false,
+    "fasting": false,
+    "namedAfter": true,
+    "multiDay": false
+   }
+  },
+  {
+   "id": "ganesh-chaturthi",
+   "name": "Ganesh Chaturthi",
+   "pop": 15,
+   "tags": {
+    "religion": "hindu",
+    "month": "varies",
+    "lunar": true,
+    "country": "india",
+    "gifts": false,
+    "lights": false,
+    "fireworks": false,
+    "costumes": false,
+    "fasting": false,
+    "namedAfter": true,
+    "multiDay": true
+   }
+  },
+  {
+   "id": "dussehra",
+   "name": "Dussehra",
+   "aliases": [
+    "vijayadashami"
+   ],
+   "pop": 15,
+   "tags": {
+    "religion": "hindu",
+    "month": "varies",
+    "lunar": true,
+    "country": "india",
+    "gifts": false,
+    "lights": false,
+    "fireworks": true,
+    "costumes": false,
+    "fasting": false,
+    "namedAfter": false,
+    "multiDay": false
+   }
+  },
+  {
+   "id": "vaisakhi",
+   "name": "Vaisakhi",
+   "aliases": [
+    "baisakhi"
+   ],
+   "pop": 15,
+   "tags": {
+    "religion": "sikh",
+    "month": "apr",
+    "lunar": false,
+    "country": "india",
+    "gifts": false,
+    "lights": false,
+    "fireworks": false,
+    "costumes": false,
+    "fasting": false,
+    "namedAfter": false,
+    "multiDay": false
+   }
+  },
+  {
+   "id": "st-lucia-s-day",
+   "name": "St Lucia's Day",
+   "aliases": [
+    "saint lucia's day",
+    "lucia"
+   ],
+   "pop": 10,
+   "tags": {
+    "religion": "christian",
+    "month": "dec",
+    "lunar": false,
+    "country": "sweden",
+    "gifts": false,
+    "lights": true,
+    "fireworks": false,
+    "costumes": false,
+    "fasting": false,
+    "namedAfter": true,
+    "multiDay": false
+   }
+  },
+  {
+   "id": "walpurgis-night",
+   "name": "Walpurgis Night",
+   "aliases": [
+    "walpurgisnacht"
+   ],
+   "pop": 10,
+   "tags": {
+    "religion": "none",
+    "month": "apr",
+    "lunar": false,
+    "country": "germany",
+    "gifts": false,
+    "lights": false,
+    "fireworks": false,
+    "costumes": false,
+    "fasting": false,
+    "namedAfter": true,
+    "multiDay": false
+   }
+  },
+  {
+   "id": "pongal",
+   "name": "Pongal",
+   "pop": 10,
+   "tags": {
+    "religion": "hindu",
+    "month": "jan",
+    "lunar": false,
+    "country": "india",
+    "gifts": false,
+    "lights": false,
+    "fireworks": false,
+    "costumes": false,
+    "fasting": false,
+    "namedAfter": false,
+    "multiDay": true
+   }
+  },
+  {
+   "id": "guru-nanak-jayanti",
+   "name": "Guru Nanak Jayanti",
+   "aliases": [
+    "guru nanak gurpurab"
+   ],
+   "pop": 10,
+   "tags": {
+    "religion": "sikh",
+    "month": "varies",
+    "lunar": true,
+    "country": "india",
+    "gifts": false,
+    "lights": true,
+    "fireworks": false,
+    "costumes": false,
+    "fasting": false,
+    "namedAfter": true,
+    "multiDay": false
+   }
+  }
+ ]
+}
