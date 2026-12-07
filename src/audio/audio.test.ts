@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import type { Pan } from '../engine'
 import { aroundFor, cuesFor, moodFor, type Moment, type Screen } from './cues'
 import { campfire, crickets, midiHz, pluck, rain, river, seamless } from './dsp'
-import { BASS, GUITAR, Player, TUNES, readBar, type Mood } from './music'
+import { BASS, Player, TUNES, readBar, type Mood } from './music'
 import { mulberry } from './rand'
 import { DEFAULT_SOUND, loudness, readSettings } from './settings'
 import { gust } from './weather'
@@ -77,7 +77,7 @@ describe('music', () => {
         expect(n.at + n.len).toBeLessThanOrEqual(9)
         expect(n.vel).toBeGreaterThan(0)
         expect(n.vel).toBeLessThanOrEqual(1)
-        if (['guitar', 'bass', 'strings', 'kalimba'].includes(n.inst)) expect([...p.chord.arp, ...p.chord.pad, p.chord.bass].map(pc), n.inst).toContain(pc(n.midi))
+        if (['keys', 'bass', 'strings', 'kalimba'].includes(n.inst)) expect([...p.chord.arp, ...p.chord.pad, p.chord.bass].map(pc), n.inst).toContain(pc(n.midi))
       }
     }
   })
@@ -110,14 +110,15 @@ describe('instruments', () => {
     const [a, b, c] = [score(best - 1), score(best), score(best + 1)]
     return sr / (best + (a - c) / (2 * (a - 2 * b + c)))
   }
-  it.each([40, 43, 50, 55, 59, 62, 67, 71, 79, 83])('plucked note %i is in tune', (midi) => {
+  // The upright bass, the one plucked string left (its roots, played an octave up).
+  it.each([40, 43, 45, 47, 48, 50])('plucked note %i is in tune', (midi) => {
     const sr = 48000, hz = midiHz(midi)
-    const cents = 1200 * Math.log2(pitch(pluck(sr, hz, midi < 45 ? BASS : GUITAR, mulberry(midi)), sr, hz) / hz)
+    const cents = 1200 * Math.log2(pitch(pluck(sr, hz, BASS, mulberry(midi)), sr, hz) / hz)
     expect(Math.abs(cents)).toBeLessThan(9)
   })
 
   it('plucks start from silence, peak at 1 and die away', () => {
-    const x = pluck(48000, 196, GUITAR, mulberry(1))
+    const x = pluck(48000, 98, BASS, mulberry(1))
     expect(Math.abs(x[0])).toBe(0)
     expect(x.reduce((m, v) => Math.max(m, Math.abs(v)), 0)).toBeCloseTo(1, 1)
     expect(Math.abs(x[x.length - 1])).toBeLessThan(0.01)

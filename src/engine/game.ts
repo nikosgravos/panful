@@ -20,10 +20,10 @@ export const PAN_COUNT = 6
 /**
  * How long a pan may take, in milliseconds: longer for a round's first (you're reading the prompt),
  * then a fresh, shorter clock for each pan after. Running out ends the round. Naming anything starts
- * the next clock, but costs a pan, so a round lasts at most 30 + 5 × 20 seconds.
+ * the next clock, but costs a pan, so a round lasts at most 40 + 5 × 30 seconds.
  */
-export const FIRST_PAN_MS = 30_000
-export const NEXT_PAN_MS = 20_000
+export const FIRST_PAN_MS = 40_000
+export const NEXT_PAN_MS = 30_000
 /** The clock for a round's next pan, after `pansMade` pans. */
 export const panTimeMs = (pansMade: number) => (pansMade ? NEXT_PAN_MS : FIRST_PAN_MS)
 

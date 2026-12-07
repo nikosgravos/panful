@@ -1,6 +1,7 @@
-// The canyon around the pan: river, wind, birds, the campfire, the mine, crickets and rain. Each
-// follows what the scene is drawing (soundstage.ts): the fire crackles from where it burns, birds
-// call from where they fly, and the wind you hear is the one leaning on the smoke.
+// The canyon around the pan: river, slow waves lapping the bank, wind, birds, the campfire, the
+// mine, crickets and rain. Each follows what the scene is drawing (soundstage.ts): the fire crackles
+// from where it burns, birds call from where they fly, and the wind you hear is the one leaning on
+// the smoke.
 import { campfire, crickets, rain, river } from './dsp'
 import type { Mixer } from './mixer'
 import { between, pick } from './rand'
@@ -27,11 +28,13 @@ export class Nature {
   private nextBird: number
   private nextFish: number
   private nextMine: number
+  private nextWave: number
   private ready = false
 
   constructor(m: Mixer) {
     this.m = m
     this.nextBird = m.now + 2.5
+    this.nextWave = m.now + 1.5
     this.nextFish = m.now + between(m.rnd, 9, 16)
     this.nextMine = m.now + 5
     soundstage.happen = (event, pan) => this.event(event, pan)
@@ -109,11 +112,15 @@ export class Nature {
     }
     if (!this.ready) return
     this.beds.fire?.pan.pan.setTargetAtTime(soundstage.fire * 0.8, t, 0.3)
+    if (t >= this.nextWave) {
+      this.wave(this.around.place === 'river' ? 1 : 0.6)
+      this.nextWave = t + between(m.rnd, 5, 10)
+    }
     if (t >= this.nextBird) {
       // Birds hush in the rain and on the last pan.
       const quiet = this.around.rain || this.around.tense
       if (!quiet) this.bird()
-      this.nextBird = t + (quiet ? 4 : between(m.rnd, 3.5, 9))
+      this.nextBird = t + (quiet ? 4 : between(m.rnd, 5, 12))
     }
     if (t >= this.nextFish) {
       if (!this.around.rain) {
@@ -169,6 +176,13 @@ export class Nature {
       case 'butterfly':
         return
     }
+  }
+
+  /** A slow wave laps the bank: a low swell of water rising and falling, then the hiss of it drawing back over the sand. */
+  private wave(level: number) {
+    const { m } = this, r = m.rnd, when = m.now + 0.05, pan = between(r, -0.6, 0.6), size = between(r, 0.7, 1.1) * level
+    m.noise({ bus: 'nature', when, color: 'pink', filter: 'lowpass', hz: 320, to: 620, dur: 2.8, attack: 1.3, q: 0.4, gain: 0.28 * size, pan, echo: 0.25 })
+    m.noise({ bus: 'nature', when: when + 1.2, color: 'pink', hz: 1500, to: 700, dur: 2.2, attack: 0.5, q: 0.5, gain: 0.07 * size, pan: pan * 0.7, echo: 0.3 })
   }
 
   /** A fish turns over in the river. */

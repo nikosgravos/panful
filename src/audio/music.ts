@@ -1,14 +1,15 @@
-// The music: a few short written tunes in G, all at one slow tempo. Nothing is improvised: every
-// melody is composed over its chords, every accompaniment note is a chord note, and the arrangement
-// (which instruments play) is what changes with the game. Soft instruments only: nylon guitar, felt
-// piano, upright bass, strings, a wooden flute and a kalimba. A new mood starts on the next bar.
+// The music: a few short written tunes in G, all at one slow, easy tempo. Nothing is improvised:
+// every melody is composed over its chords, every accompaniment note is a chord note, and the
+// arrangement (which instruments play) is what changes with the game. Chill and soft: a dark felt
+// piano rolling the chords, warm strings, upright bass, and a harmonica, a wooden flute or a bright
+// piano carrying the tune, with a kalimba now and then. A new mood starts on the next bar.
 import { midiHz, type PluckStyle } from './dsp'
 import type { Mixer } from './mixer'
 import { between, type Rnd } from './rand'
 
 /** camp: the title. work: panning. tense: the last pan of a round. gold: a good result. dusk: a pan that ended badly. */
 export type Mood = 'camp' | 'work' | 'tense' | 'gold' | 'dusk'
-export type Instrument = 'guitar' | 'piano' | 'bass' | 'strings' | 'flute' | 'kalimba' | 'boots'
+export type Instrument = 'keys' | 'piano' | 'bass' | 'strings' | 'flute' | 'harmonica' | 'kalimba' | 'boots'
 
 export interface Note {
   /** In eighth notes from the start of the bar (0–8). */
@@ -20,14 +21,14 @@ export interface Note {
   inst: Instrument
 }
 
-/** Seconds per eighth note: 60 beats a minute. */
-export const EIGHTH = 0.5
+/** Seconds per eighth note: 55 beats a minute, an easy walk. */
+export const EIGHTH = 0.545
 export const BAR = EIGHTH * 8
 
 export interface Chord {
   /** The bass player's root. */
   bass: number
-  /** The guitar's notes, low to high. */
+  /** The rolled chord's notes, low to high. */
   arp: readonly [number, number, number, number, number]
   /** The strings' voicing, kept close so one chord melts into the next. */
   pad: readonly [number, number, number]
@@ -74,12 +75,12 @@ export const TUNES = {
   },
 } satisfies Record<string, Tune>
 
-/** Who plays: the guitar's pattern (digits are its notes, low to high), and the rest of the band. */
+/** Who plays: the soft piano's rolled-chord pattern (digits are its notes, low to high), and the rest of the band. */
 interface Section {
   tune: keyof typeof TUNES
-  /** Null: the guitar sits out. */
-  guitar: string | null
-  lead?: 'piano' | 'flute'
+  /** Null: the rolled chords sit out. */
+  roll: string | null
+  lead?: 'piano' | 'flute' | 'harmonica'
   /** How loud the strings are. */
   strings: number
   bass?: boolean
@@ -89,33 +90,34 @@ interface Section {
   bars?: number
 }
 
-const FLOW = '0.2.3.4.', ROLL = '01234321', DRIP = '0...3...'
+// Unhurried: a note every beat at most, the chord left to ring in between.
+const FLOW = '0.2.4.3.', WAVE = '0..2..4.', DRIP = '0...3...'
 
 /** Each mood's sections, played in order, around and around. */
 export const ARRANGEMENT: Record<Mood, readonly Section[]> = {
   camp: [
-    { tune: 'river', guitar: FLOW, strings: 0.5 },
-    { tune: 'river', guitar: FLOW, lead: 'piano', strings: 0.6, bass: true },
-    { tune: 'hills', guitar: ROLL, strings: 0.6, bass: true },
-    { tune: 'hills', guitar: FLOW, lead: 'flute', strings: 0.7, bass: true },
-    { tune: 'river', guitar: FLOW, lead: 'piano', strings: 0.7, bass: true, kalimba: true },
+    { tune: 'river', roll: WAVE, strings: 0.55 },
+    { tune: 'river', roll: WAVE, lead: 'harmonica', strings: 0.6, bass: true },
+    { tune: 'hills', roll: FLOW, strings: 0.6, bass: true },
+    { tune: 'hills', roll: WAVE, lead: 'flute', strings: 0.65, bass: true },
+    { tune: 'river', roll: FLOW, lead: 'piano', strings: 0.65, bass: true, kalimba: true },
     // Only the strings and the river, for a breath.
-    { tune: 'river', guitar: null, strings: 0.6, bars: 4 },
+    { tune: 'river', roll: null, strings: 0.6, bars: 4 },
   ],
   work: [
-    { tune: 'pan', guitar: DRIP, strings: 0.45 },
-    { tune: 'pan', guitar: DRIP, lead: 'piano', strings: 0.5 },
-    { tune: 'river', guitar: FLOW, strings: 0.55 },
-    { tune: 'pan', guitar: null, strings: 0.5, bars: 4 },
+    { tune: 'pan', roll: DRIP, strings: 0.45 },
+    { tune: 'pan', roll: DRIP, lead: 'harmonica', strings: 0.5 },
+    { tune: 'river', roll: WAVE, strings: 0.55 },
+    { tune: 'pan', roll: null, strings: 0.5, bars: 4 },
   ],
-  tense: [{ tune: 'tense', guitar: null, lead: 'piano', strings: 0.9, bass: true, boots: true }],
+  tense: [{ tune: 'tense', roll: null, lead: 'piano', strings: 0.85, bass: true, boots: true }],
   gold: [
-    { tune: 'river', guitar: ROLL, lead: 'flute', strings: 0.8, bass: true, kalimba: true },
-    { tune: 'hills', guitar: ROLL, lead: 'piano', strings: 0.8, bass: true, kalimba: true },
+    { tune: 'river', roll: FLOW, lead: 'harmonica', strings: 0.75, bass: true, kalimba: true },
+    { tune: 'hills', roll: FLOW, lead: 'flute', strings: 0.75, bass: true, kalimba: true },
   ],
   dusk: [
-    { tune: 'dusk', guitar: DRIP, lead: 'piano', strings: 0.7 },
-    { tune: 'dusk', guitar: DRIP, strings: 0.6 },
+    { tune: 'dusk', roll: DRIP, lead: 'harmonica', strings: 0.65 },
+    { tune: 'dusk', roll: DRIP, strings: 0.6 },
   ],
 }
 
@@ -165,10 +167,10 @@ export class Player {
     const touch = (v: number) => v * between(this.rnd, 0.92, 1.05)
     const notes: Note[] = []
     for (const midi of chord.pad) notes.push({ at: 0, len: 8, midi, vel: s.strings, inst: 'strings' })
-    if (s.guitar) {
+    if (s.roll) {
       // The section's last bar lets its chord ring.
-      const pattern = last ? '0.2.4...' : s.guitar
-      for (let i = 0; i < 8; i++) if (pattern[i] !== '.') notes.push({ at: i, len: 8 - i, midi: chord.arp[Number(pattern[i])], vel: touch(pattern[i] === '0' ? 0.8 : 0.55), inst: 'guitar' })
+      const pattern = last ? '0.2.4...' : s.roll
+      for (let i = 0; i < 8; i++) if (pattern[i] !== '.') notes.push({ at: i, len: 8 - i, midi: chord.arp[Number(pattern[i])], vel: touch(pattern[i] === '0' ? 0.8 : 0.55), inst: 'keys' })
     }
     if (s.lead) for (const [at, len, midi] of readBar(tune.melody[b])) notes.push({ at, len, midi, vel: touch(0.7), inst: s.lead })
     const working = mood === 'work'
@@ -180,7 +182,6 @@ export class Player {
   }
 }
 
-export const GUITAR: PluckStyle = { seconds: 4, ring: 4.2, bright: 0.1, at: 0.28 }
 export const BASS: PluckStyle = { seconds: 3, ring: 2.6, bright: 0.05, at: 0.32 }
 
 /** Plays the tunes through the mixer. Call `schedule` often; it plays everything up to a moment ahead. */
@@ -214,8 +215,9 @@ export class Band {
   private note(n: Note, when: number) {
     const { m } = this, secs = n.len * EIGHTH
     switch (n.inst) {
-      case 'guitar':
-        return m.string('guitar', GUITAR, n.midi, { bus: 'music', when, gain: 0.27 * n.vel, pan: -0.2 + (n.midi - 55) * 0.006, echo: 0.12, lowpass: 2000 })
+      case 'keys':
+        // The felt piano again, played softly and darkened, so the chords drift rather than ring out.
+        return m.felt(n.midi, { bus: 'music', when, gain: 0.13 * n.vel, pan: -0.18 + (n.midi - 55) * 0.006, echo: 0.42, lowpass: 1250 })
       case 'bass':
         return m.string('bass', BASS, n.midi + 12, { bus: 'music', when, gain: 0.32 * n.vel, echo: 0.02, lowpass: 380 })
       case 'piano':
@@ -229,7 +231,51 @@ export class Band {
         return this.bow(n.midi, when, secs, 0.014 * n.vel)
       case 'flute':
         return this.blow(n.midi, when, secs, 0.06 * n.vel)
+      case 'harmonica':
+        return this.reed(n.midi, when, secs, 0.034 * n.vel)
     }
+  }
+
+  /**
+   * A harmonica, played gently: a reedy tone (a saw and a square through a warm low-pass and a
+   * nasal bump), each note bending up into pitch from a shade flat, a breath of air at the start,
+   * and the hand's slow wah (a tremolo) arriving on the long notes.
+   */
+  private reed(midi: number, when: number, secs: number, gain: number) {
+    const { ctx } = this.m, hz = midiHz(midi), end = when + secs * 0.95
+    const g = this.m.out({ bus: 'music', pan: -0.06, echo: 0.5 })
+    g.gain.setValueAtTime(0, when)
+    g.gain.linearRampToValueAtTime(gain, when + 0.14)
+    g.gain.setValueAtTime(gain * 0.88, Math.max(when + 0.14, end - 0.35))
+    g.gain.linearRampToValueAtTime(0, end + 0.22)
+    const warm = ctx.createBiquadFilter(), nasal = ctx.createBiquadFilter(), wah = ctx.createGain()
+    warm.type = 'lowpass'
+    warm.frequency.value = 1700
+    warm.Q.value = 0.6
+    nasal.type = 'peaking'
+    nasal.frequency.value = 1150
+    nasal.Q.value = 1.4
+    nasal.gain.value = 6
+    warm.connect(nasal).connect(wah).connect(g)
+    const sway = ctx.createOscillator(), depth = ctx.createGain()
+    sway.frequency.value = 4.8
+    depth.gain.setValueAtTime(0, when)
+    depth.gain.setValueAtTime(0, when + Math.min(0.5, secs * 0.4))
+    depth.gain.linearRampToValueAtTime(0.22, when + Math.min(1.3, secs))
+    sway.connect(depth).connect(wah.gain)
+    sway.start(when)
+    sway.stop(end + 0.3)
+    for (const [type, level] of [['sawtooth', 0.7], ['square', 0.3]] as const) {
+      const o = ctx.createOscillator(), og = ctx.createGain()
+      o.type = type
+      o.frequency.setValueAtTime(hz * 0.985, when)
+      o.frequency.exponentialRampToValueAtTime(hz, when + 0.09)
+      og.gain.value = level
+      o.connect(og).connect(warm)
+      o.start(when)
+      o.stop(end + 0.3)
+    }
+    this.m.noise({ bus: 'music', when, hz: hz * 3, dur: Math.min(0.35, secs), q: 2, attack: 0.04, gain: gain * 0.35, pan: -0.06, echo: 0.3 })
   }
 
   /** Strings: three soft saws a shade apart, swelling in and fading under the next chord. */

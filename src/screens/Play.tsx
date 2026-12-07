@@ -161,7 +161,7 @@ export function Play({ day, round, games, ctx, game, nextReady, onPan, onTimeout
 }
 
 /** The fuse turns red for the last this-many seconds. */
-const LOW_SECS = 5
+const LOW_SECS = 8
 
 /**
  * The pan's time (`ms` long): a fuse burning down, red for the last few seconds. One per pan (keyed by it).

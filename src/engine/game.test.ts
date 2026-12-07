@@ -47,10 +47,10 @@ describe('scoring', () => {
 })
 
 describe('time', () => {
-  it('gives the first pan 30 seconds and each later pan 20, so a round lasts at most 130 seconds', () => {
-    expect(panTimeMs(0)).toBe(30_000)
-    expect([1, 2, 3, 4, 5].map(panTimeMs)).toEqual(Array(5).fill(20_000))
-    expect(FIRST_PAN_MS + (PAN_COUNT - 1) * NEXT_PAN_MS).toBe(130_000)
+  it('gives the first pan 40 seconds and each later pan 30, so a round lasts at most 190 seconds', () => {
+    expect(panTimeMs(0)).toBe(40_000)
+    expect([1, 2, 3, 4, 5].map(panTimeMs)).toEqual(Array(5).fill(30_000))
+    expect(FIRST_PAN_MS + (PAN_COUNT - 1) * NEXT_PAN_MS).toBe(190_000)
   })
 })
 
