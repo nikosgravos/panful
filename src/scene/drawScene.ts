@@ -515,7 +515,7 @@ export function createSceneRenderer() {
     g.lineWidth = 0.35 * u
     streaks.forEach((path, i) => { g.strokeStyle = ['rgba(170,245,232,0.7)', 'rgba(127,227,214,0.55)', 'rgba(63,179,176,0.5)'][i]; g.stroke(path) })
     g.beginPath(); for (let x = 0; x <= W; x += u) g.lineTo(x, sand + 0.3 * u + Math.sin(x / (5 * u) + tw * 2) * 0.35 * u)
-    g.setLineDash([2.6 * u, 1.6 * u]); g.lineDashOffset = -tw * 4 * u; g.strokeStyle = 'rgba(223,255,246,0.85)'; g.lineWidth = 0.45 * u; g.stroke(); g.setLineDash([])
+    g.strokeStyle = 'rgba(223,255,246,0.7)'; g.lineWidth = 0.45 * u; g.stroke()
 
     life.draw(g, 'river', air)
     if (!title) {

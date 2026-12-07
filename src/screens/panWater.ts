@@ -4,10 +4,11 @@
 // keep up with. Here the pan's SVG layers stay still and are rasterised once; only these strokes
 // are redrawn, on the shared frame clock (ticker.ts).
 //
-// Each effect is the CSS animation it replaces, keyframe for keyframe: the same timings, easings,
-// delays, transform origins, dash patterns and colours, in the pan's viewBox units (400 × 408).
+// Each effect keeps the timings, easings, delays, transform origins and colours of the CSS
+// animation it replaced, in the pan's viewBox units (400 × 408). Every line is solid, as on the
+// river pan in the scene.
 //
-//   ripples  behind the pan: three dashed rings spreading from it
+//   ripples  behind the pan: three solid rings spreading from it
 //   surface  over the water: gold flecks in the vein (under the water's tint), the sun glittering in
 //            a column, sparkles, the water's edge sloshing, and foam along the waterline outside
 
@@ -110,10 +111,9 @@ type G = CanvasRenderingContext2D
 const rgb = (hex: string) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16))
 const RIPPLE_FROM = rgb('#9ff0e2'), RIPPLE_TO = rgb('#5fd0c4')
 
-/** Three dashed rings spreading from under the pan (the old .ripple: 6.6 s, linear, 2.2 s apart). */
+/** Three solid rings spreading from under the pan (6.6 s each, linear, 2.2 s apart), as the river pan's. */
 function drawRipples(g: G, t: number) {
   g.lineWidth = 1.6
-  g.setLineDash([9, 6])
   for (let k = 0; k < 3; k++) {
     const p = phase(t, 6.6, -k * 2.2)
     const opacity = keyed(p, [[0, 0], [0.12, 0.75], [0.8, 0]], linear)
@@ -129,7 +129,6 @@ function drawRipples(g: G, t: number) {
     g.beginPath(); g.arc(C, C + 8, 202, 0, Math.PI * 2); g.stroke()
     g.restore()
   }
-  g.setLineDash([])
 }
 
 /** The water's tint over the vein's flecks: the pan's water and the sunset on it (gp-water, gp-sky over the floor's 186-unit circle). */
@@ -156,12 +155,9 @@ export interface Flecks {
  */
 function drawSurface(g: G, t: number, now: number, flecks: Flecks, reduced: boolean, tint: readonly [CanvasGradient, CanvasGradient]) {
   g.lineCap = 'round'
-  // Foam: the old .foam, its dashes flowing 26 units every 5 s.
-  g.save()
-  g.strokeStyle = 'rgba(223,255,246,0.8)'; g.lineWidth = 1.6; g.lineCap = 'butt'
-  g.setLineDash([8, 5]); g.lineDashOffset = -26 * phase(t, 5)
+  // Foam: a solid line on the waterline, shimmering softly every 5 s.
+  g.strokeStyle = `rgba(223,255,246,${(0.65 + 0.15 * Math.sin(phase(t, 5) * Math.PI * 2)).toFixed(3)})`; g.lineWidth = 1.6
   g.beginPath(); g.arc(C, C + BODY + 1, 199.2, 0, Math.PI * 2); g.stroke()
-  g.restore()
 
   // Flecks: the old .vein .flecks twinkle (2.6 s), fading under the struck gold as it comes in.
   if (flecks.since !== null) {
@@ -214,7 +210,7 @@ function drawSurface(g: G, t: number, now: number, flecks: Flecks, reduced: bool
   g.beginPath(); g.arc(C, C, FLOOR - 6, rad(198), rad(342)); g.stroke()
   g.strokeStyle = 'rgba(223,255,246,0.4)'; g.lineWidth = 1.2
   g.beginPath(); g.arc(C, C, FLOOR - 13, rad(214), rad(296)); g.stroke()
-  g.strokeStyle = 'rgba(223,255,246,0.3)'; g.setLineDash([10, 7])
+  g.strokeStyle = 'rgba(223,255,246,0.3)'
   g.beginPath(); g.arc(C, C, FLOOR - 5, rad(30), rad(150)); g.stroke()
   g.restore()
 }
