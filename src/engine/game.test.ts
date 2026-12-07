@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { GameRuleError, MAX_GOLD, PAN_COUNT, SIEVE_GOLD, STRIKE_GOLD, SWEEP_GOLD, bestPassed, checkPan, isOver, panAnswer, sievesShown, startGame, strikeGold, summarize, summarizeDay, tierForGold, timeOutPan } from './game'
+import { FIRST_PAN_MS, GameRuleError, MAX_GOLD, NEXT_PAN_MS, PAN_COUNT, SIEVE_GOLD, STRIKE_GOLD, SWEEP_GOLD, bestPassed, checkPan, isOver, panAnswer, panTimeMs, sievesShown, startGame, strikeGold, summarize, summarizeDay, tierForGold, timeOutPan } from './game'
 import { zooContext } from './testFixture'
 import type { GameState } from './types'
 
@@ -43,6 +43,14 @@ describe('scoring', () => {
     expect(tierForGold(1000)).toBe('bronze')
     expect(tierForGold(400)).toBe('copper')
     expect(tierForGold(300)).toBe('fool')
+  })
+})
+
+describe('time', () => {
+  it('gives the first pan 30 seconds and each later pan 20, so a round lasts at most 130 seconds', () => {
+    expect(panTimeMs(0)).toBe(30_000)
+    expect([1, 2, 3, 4, 5].map(panTimeMs)).toEqual(Array(5).fill(20_000))
+    expect(FIRST_PAN_MS + (PAN_COUNT - 1) * NEXT_PAN_MS).toBe(130_000)
   })
 })
 

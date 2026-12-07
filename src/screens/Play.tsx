@@ -1,6 +1,6 @@
 import { memo, useCallback, useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from 'react'
 import { SIEVE_MS, sieveAt } from '../audio/cues'
-import { FILTER_COUNT, PAN_COUNT, PAN_TIME_MS, bestPassed, checkPan, formatGold, pickShare, sievesShown, type Day, type GameState, type PuzzleContext } from '../engine'
+import { FILTER_COUNT, PAN_COUNT, bestPassed, panTimeMs, checkPan, formatGold, pickShare, sievesShown, type Day, type GameState, type PuzzleContext } from '../engine'
 import { AnswerBar } from '../ui/AnswerBar'
 import { FINE_POINTER, useAutocorrect, useReducedMotion, useWide } from '../ui/hooks'
 import { goldButton } from '../ui/pixel'
@@ -128,7 +128,7 @@ export function Play({ day, round, games, ctx, game, nextReady, onPan, onTimeout
           <Pips used={n} done={game.status === 'done'} />
           {/* Between pans the timer's row stays, empty: the dock keeps its height, so the river pan
               (stood on the dock) doesn't drop and the scene doesn't redraw its whole background. */}
-          {panning ? <PanTimer key={n} running={!busy} onExpire={onExpire} /> : <div className="pan-timer" aria-hidden style={{ visibility: 'hidden' }}><span className="pan-timer-secs">0:00</span></div>}
+          {panning ? <PanTimer key={n} ms={panTimeMs(n)} running={!busy} onExpire={onExpire} /> : <div className="pan-timer" aria-hidden style={{ visibility: 'hidden' }}><span className="pan-timer-secs">0:00</span></div>}
           {panning ? (
             <AnswerBar
               value={value}
@@ -160,19 +160,20 @@ export function Play({ day, round, games, ctx, game, nextReady, onPan, onTimeout
   )
 }
 
-const PAN_SECS = PAN_TIME_MS / 1000
+/** The fuse turns red for the last this-many seconds. */
+const LOW_SECS = 5
 
 /**
- * The pan's time: a fuse burning down, red for the last ten seconds. One per pan (keyed by it).
+ * The pan's time (`ms` long): a fuse burning down, red for the last few seconds. One per pan (keyed by it).
  * It counts while `running` (not while an answer washes down) and the game is in view. The clock
  * lives here, not in the round, so its ticks re-render only this: the fuse is moved straight on
  * the page, and the seconds re-render once a second.
  */
-function PanTimer({ running, onExpire }: { running: boolean; onExpire: () => void }) {
-  const [secs, setSecs] = useState(PAN_SECS)
+function PanTimer({ ms, running, onExpire }: { ms: number; running: boolean; onExpire: () => void }) {
+  const [secs, setSecs] = useState(ms / 1000)
   const fuse = useRef<HTMLElement>(null)
   // Kept across a pause, so the time carries on rather than starting again.
-  const left = useRef(PAN_TIME_MS)
+  const left = useRef(ms)
   useEffect(() => {
     if (!running) return
     let remaining = left.current
@@ -184,7 +185,7 @@ function PanTimer({ running, onExpire }: { running: boolean; onExpire: () => voi
       if (document.hidden) return
       remaining = Math.max(0, remaining - dt)
       left.current = remaining
-      if (fuse.current) fuse.current.style.transform = `scaleX(${remaining / PAN_TIME_MS})`
+      if (fuse.current) fuse.current.style.transform = `scaleX(${remaining / ms})`
       setSecs(Math.ceil(remaining / 1000))
       if (remaining === 0) {
         window.clearInterval(id)
@@ -192,8 +193,8 @@ function PanTimer({ running, onExpire }: { running: boolean; onExpire: () => voi
       }
     }, 250)
     return () => window.clearInterval(id)
-  }, [running, onExpire])
-  const low = secs <= 10 && running
+  }, [ms, running, onExpire])
+  const low = secs <= LOW_SECS && running
   return (
     <div className={`pan-timer${low ? ' low' : ''}${running ? '' : ' paused'}`} role="timer" aria-label={`${secs} seconds left for this pan`}>
       <span className="pan-timer-track" aria-hidden>

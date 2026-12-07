@@ -128,10 +128,10 @@ input:focus-visible { outline-offset: 0 }
     radial-gradient(at 50% 40%, transparent 60%, rgba(2, 4, 10, 0.6) 100%),
     repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.18) 0 1px, transparent 1px 3px);
 }
-/* The result on phones: your score on top, then the pan and Nugs in plain view, then the rest. The
-   panels let the canyon show through a little. */
+/* The result's panels let the canyon show through a little, on every screen. */
+.layout-ui[data-screen='result'] { --walnut: #2a1a14c4; --parchment: #f3dfb4d4; --ink: #1a0f0b80 }
+/* The result on phones: your score on top, then the pan and Nugs in plain view, then the rest. */
 @media not all and (min-width: 1000px) and (min-height: 560px) {
-  .layout-ui[data-screen='result'] { --walnut: #2a1a14c4; --parchment: #f3dfb4d4; --ink: #1a0f0b80 }
   /* The scene is 281u tall, with the pan's foot 84u from the bottom (drawScene.ts): what follows starts below it. */
   .layout-ui[data-screen='result'] .layout-top { min-height: calc(100dvh - 18px - 82 * min(100vw / 130, 100dvh / 281)) }
   .result-gap { flex: 0 0 8px }
