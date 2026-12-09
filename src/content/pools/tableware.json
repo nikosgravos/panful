@@ -1,0 +1,1426 @@
+{
+ "id": "tableware",
+ "title": "Things on a dinner table",
+ "rules": "Something laid on a dining table for a meal: tableware, cutlery, glasses, linen and serving pieces, by its everyday name. Food and drink don't count. kind = cutlery, crockery (plates, bowls, cups, pots), glassware, linen (cloth and paper), serving (serving tools and boards), other. material = what it's usually made of: ceramic, metal, glass, fabric, wood, paper, other. holdsLiquid = can hold a drink, soup or sauce. handle = has a handle. sharp = has a sharp edge or point. personal = each diner gets their own. lid = has a lid or top. words = how many words in its name.",
+ "source": "Hand-made list: scripts/pools/lists/tableware.txt (npm run pool:list tableware)",
+ "built": "2026-12-09",
+ "answers": [
+  {
+   "id": "plate",
+   "name": "Plate",
+   "aliases": [
+    "plates",
+    "dinner plate"
+   ],
+   "pop": 95,
+   "tags": {
+    "kind": "crockery",
+    "material": "ceramic",
+    "holdsLiquid": false,
+    "handle": false,
+    "sharp": false,
+    "personal": true,
+    "lid": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "fork",
+   "name": "Fork",
+   "aliases": [
+    "forks"
+   ],
+   "pop": 92,
+   "tags": {
+    "kind": "cutlery",
+    "material": "metal",
+    "holdsLiquid": false,
+    "handle": true,
+    "sharp": true,
+    "personal": true,
+    "lid": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "knife",
+   "name": "Knife",
+   "aliases": [
+    "knives",
+    "table knife"
+   ],
+   "pop": 92,
+   "tags": {
+    "kind": "cutlery",
+    "material": "metal",
+    "holdsLiquid": false,
+    "handle": true,
+    "sharp": true,
+    "personal": true,
+    "lid": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "spoon",
+   "name": "Spoon",
+   "aliases": [
+    "spoons"
+   ],
+   "pop": 90,
+   "tags": {
+    "kind": "cutlery",
+    "material": "metal",
+    "holdsLiquid": true,
+    "handle": true,
+    "sharp": false,
+    "personal": true,
+    "lid": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "glass",
+   "name": "Glass",
+   "aliases": [
+    "glasses",
+    "drinking glass"
+   ],
+   "pop": 85,
+   "tags": {
+    "kind": "glassware",
+    "material": "glass",
+    "holdsLiquid": true,
+    "handle": false,
+    "sharp": false,
+    "personal": true,
+    "lid": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "cup",
+   "name": "Cup",
+   "aliases": [
+    "cups"
+   ],
+   "pop": 80,
+   "tags": {
+    "kind": "crockery",
+    "material": "ceramic",
+    "holdsLiquid": true,
+    "handle": true,
+    "sharp": false,
+    "personal": true,
+    "lid": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "bowl",
+   "name": "Bowl",
+   "aliases": [
+    "bowls"
+   ],
+   "pop": 80,
+   "tags": {
+    "kind": "crockery",
+    "material": "ceramic",
+    "holdsLiquid": true,
+    "handle": false,
+    "sharp": false,
+    "personal": true,
+    "lid": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "napkin",
+   "name": "Napkin",
+   "aliases": [
+    "napkins",
+    "serviette",
+    "serviettes"
+   ],
+   "pop": 80,
+   "tags": {
+    "kind": "linen",
+    "material": "paper",
+    "holdsLiquid": false,
+    "handle": false,
+    "sharp": false,
+    "personal": true,
+    "lid": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "mug",
+   "name": "Mug",
+   "aliases": [
+    "mugs"
+   ],
+   "pop": 70,
+   "tags": {
+    "kind": "crockery",
+    "material": "ceramic",
+    "holdsLiquid": true,
+    "handle": true,
+    "sharp": false,
+    "personal": true,
+    "lid": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "wine-glass",
+   "name": "Wine Glass",
+   "aliases": [
+    "wine glasses"
+   ],
+   "pop": 70,
+   "tags": {
+    "kind": "glassware",
+    "material": "glass",
+    "holdsLiquid": true,
+    "handle": false,
+    "sharp": false,
+    "personal": true,
+    "lid": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "tablecloth",
+   "name": "Tablecloth",
+   "aliases": [
+    "table cloth"
+   ],
+   "pop": 65,
+   "tags": {
+    "kind": "linen",
+    "material": "fabric",
+    "holdsLiquid": false,
+    "handle": false,
+    "sharp": false,
+    "personal": false,
+    "lid": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "salt-shaker",
+   "name": "Salt Shaker",
+   "aliases": [
+    "salt",
+    "salt cellar",
+    "salt pot",
+    "salt and pepper"
+   ],
+   "pop": 65,
+   "tags": {
+    "kind": "other",
+    "material": "glass",
+    "holdsLiquid": false,
+    "handle": false,
+    "sharp": false,
+    "personal": false,
+    "lid": true,
+    "words": 2
+   }
+  },
+  {
+   "id": "chopsticks",
+   "name": "Chopsticks",
+   "aliases": [
+    "chopstick"
+   ],
+   "pop": 60,
+   "tags": {
+    "kind": "cutlery",
+    "material": "wood",
+    "holdsLiquid": false,
+    "handle": false,
+    "sharp": false,
+    "personal": true,
+    "lid": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "pepper-mill",
+   "name": "Pepper Mill",
+   "aliases": [
+    "pepper grinder",
+    "pepper",
+    "pepper pot",
+    "pepper shaker"
+   ],
+   "pop": 55,
+   "tags": {
+    "kind": "other",
+    "material": "wood",
+    "holdsLiquid": false,
+    "handle": false,
+    "sharp": false,
+    "personal": false,
+    "lid": true,
+    "words": 2
+   }
+  },
+  {
+   "id": "placemat",
+   "name": "Placemat",
+   "aliases": [
+    "place mat",
+    "placemats"
+   ],
+   "pop": 55,
+   "tags": {
+    "kind": "linen",
+    "material": "fabric",
+    "holdsLiquid": false,
+    "handle": false,
+    "sharp": false,
+    "personal": true,
+    "lid": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "jug",
+   "name": "Jug",
+   "aliases": [
+    "water jug",
+    "pitcher"
+   ],
+   "pop": 55,
+   "tags": {
+    "kind": "serving",
+    "material": "glass",
+    "holdsLiquid": true,
+    "handle": true,
+    "sharp": false,
+    "personal": false,
+    "lid": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "teapot",
+   "name": "Teapot",
+   "aliases": [
+    "tea pot"
+   ],
+   "pop": 55,
+   "tags": {
+    "kind": "crockery",
+    "material": "ceramic",
+    "holdsLiquid": true,
+    "handle": true,
+    "sharp": false,
+    "personal": false,
+    "lid": true,
+    "words": 1
+   }
+  },
+  {
+   "id": "saucer",
+   "name": "Saucer",
+   "aliases": [
+    "saucers"
+   ],
+   "pop": 50,
+   "tags": {
+    "kind": "crockery",
+    "material": "ceramic",
+    "holdsLiquid": false,
+    "handle": false,
+    "sharp": false,
+    "personal": true,
+    "lid": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "teaspoon",
+   "name": "Teaspoon",
+   "aliases": [
+    "tea spoon"
+   ],
+   "pop": 50,
+   "tags": {
+    "kind": "cutlery",
+    "material": "metal",
+    "holdsLiquid": true,
+    "handle": true,
+    "sharp": false,
+    "personal": true,
+    "lid": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "candle",
+   "name": "Candle",
+   "aliases": [
+    "candles"
+   ],
+   "pop": 50,
+   "tags": {
+    "kind": "other",
+    "material": "other",
+    "holdsLiquid": false,
+    "handle": false,
+    "sharp": false,
+    "personal": false,
+    "lid": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "coaster",
+   "name": "Coaster",
+   "aliases": [
+    "coasters"
+   ],
+   "pop": 45,
+   "tags": {
+    "kind": "linen",
+    "material": "other",
+    "holdsLiquid": false,
+    "handle": false,
+    "sharp": false,
+    "personal": true,
+    "lid": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "vase",
+   "name": "Vase",
+   "aliases": [
+    "flower vase",
+    "flowers"
+   ],
+   "pop": 40,
+   "tags": {
+    "kind": "other",
+    "material": "glass",
+    "holdsLiquid": true,
+    "handle": false,
+    "sharp": false,
+    "personal": false,
+    "lid": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "tray",
+   "name": "Tray",
+   "aliases": [
+    "serving tray"
+   ],
+   "pop": 40,
+   "tags": {
+    "kind": "serving",
+    "material": "other",
+    "holdsLiquid": false,
+    "handle": true,
+    "sharp": false,
+    "personal": false,
+    "lid": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "gravy-boat",
+   "name": "Gravy Boat",
+   "aliases": [
+    "sauce boat",
+    "gravy jug"
+   ],
+   "pop": 40,
+   "tags": {
+    "kind": "serving",
+    "material": "ceramic",
+    "holdsLiquid": true,
+    "handle": true,
+    "sharp": false,
+    "personal": false,
+    "lid": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "ladle",
+   "name": "Ladle",
+   "aliases": [
+    "soup ladle"
+   ],
+   "pop": 40,
+   "tags": {
+    "kind": "serving",
+    "material": "metal",
+    "holdsLiquid": true,
+    "handle": true,
+    "sharp": false,
+    "personal": false,
+    "lid": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "teacup",
+   "name": "Teacup",
+   "aliases": [
+    "tea cup"
+   ],
+   "pop": 40,
+   "tags": {
+    "kind": "crockery",
+    "material": "ceramic",
+    "holdsLiquid": true,
+    "handle": true,
+    "sharp": false,
+    "personal": true,
+    "lid": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "candlestick",
+   "name": "Candlestick",
+   "aliases": [
+    "candle holder",
+    "candelabra"
+   ],
+   "pop": 35,
+   "tags": {
+    "kind": "other",
+    "material": "metal",
+    "holdsLiquid": false,
+    "handle": false,
+    "sharp": false,
+    "personal": false,
+    "lid": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "serving-spoon",
+   "name": "Serving Spoon",
+   "pop": 35,
+   "tags": {
+    "kind": "serving",
+    "material": "metal",
+    "holdsLiquid": true,
+    "handle": true,
+    "sharp": false,
+    "personal": false,
+    "lid": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "tongs",
+   "name": "Tongs",
+   "aliases": [
+    "serving tongs"
+   ],
+   "pop": 35,
+   "tags": {
+    "kind": "serving",
+    "material": "metal",
+    "holdsLiquid": false,
+    "handle": true,
+    "sharp": false,
+    "personal": false,
+    "lid": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "platter",
+   "name": "Platter",
+   "aliases": [
+    "serving platter",
+    "serving dish"
+   ],
+   "pop": 35,
+   "tags": {
+    "kind": "serving",
+    "material": "ceramic",
+    "holdsLiquid": false,
+    "handle": false,
+    "sharp": false,
+    "personal": false,
+    "lid": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "butter-dish",
+   "name": "Butter Dish",
+   "pop": 35,
+   "tags": {
+    "kind": "serving",
+    "material": "ceramic",
+    "holdsLiquid": false,
+    "handle": false,
+    "sharp": false,
+    "personal": false,
+    "lid": true,
+    "words": 2
+   }
+  },
+  {
+   "id": "sugar-bowl",
+   "name": "Sugar Bowl",
+   "aliases": [
+    "sugar pot"
+   ],
+   "pop": 35,
+   "tags": {
+    "kind": "crockery",
+    "material": "ceramic",
+    "holdsLiquid": false,
+    "handle": true,
+    "sharp": false,
+    "personal": false,
+    "lid": true,
+    "words": 2
+   }
+  },
+  {
+   "id": "milk-jug",
+   "name": "Milk Jug",
+   "aliases": [
+    "creamer",
+    "cream jug"
+   ],
+   "pop": 35,
+   "tags": {
+    "kind": "crockery",
+    "material": "ceramic",
+    "holdsLiquid": true,
+    "handle": true,
+    "sharp": false,
+    "personal": false,
+    "lid": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "coffee-pot",
+   "name": "Coffee Pot",
+   "aliases": [
+    "cafetiere",
+    "french press",
+    "coffee jug"
+   ],
+   "pop": 35,
+   "tags": {
+    "kind": "crockery",
+    "material": "ceramic",
+    "holdsLiquid": true,
+    "handle": true,
+    "sharp": false,
+    "personal": false,
+    "lid": true,
+    "words": 2
+   }
+  },
+  {
+   "id": "champagne-flute",
+   "name": "Champagne Flute",
+   "aliases": [
+    "flute",
+    "champagne glass"
+   ],
+   "pop": 35,
+   "tags": {
+    "kind": "glassware",
+    "material": "glass",
+    "holdsLiquid": true,
+    "handle": false,
+    "sharp": false,
+    "personal": true,
+    "lid": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "egg-cup",
+   "name": "Egg Cup",
+   "aliases": [
+    "eggcup"
+   ],
+   "pop": 35,
+   "tags": {
+    "kind": "crockery",
+    "material": "ceramic",
+    "holdsLiquid": false,
+    "handle": false,
+    "sharp": false,
+    "personal": true,
+    "lid": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "soup-bowl",
+   "name": "Soup Bowl",
+   "pop": 35,
+   "tags": {
+    "kind": "crockery",
+    "material": "ceramic",
+    "holdsLiquid": true,
+    "handle": false,
+    "sharp": false,
+    "personal": true,
+    "lid": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "steak-knife",
+   "name": "Steak Knife",
+   "pop": 35,
+   "tags": {
+    "kind": "cutlery",
+    "material": "metal",
+    "holdsLiquid": false,
+    "handle": true,
+    "sharp": true,
+    "personal": true,
+    "lid": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "straw",
+   "name": "Straw",
+   "aliases": [
+    "straws",
+    "drinking straw"
+   ],
+   "pop": 35,
+   "tags": {
+    "kind": "other",
+    "material": "paper",
+    "holdsLiquid": false,
+    "handle": false,
+    "sharp": false,
+    "personal": true,
+    "lid": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "carafe",
+   "name": "Carafe",
+   "pop": 30,
+   "tags": {
+    "kind": "glassware",
+    "material": "glass",
+    "holdsLiquid": true,
+    "handle": false,
+    "sharp": false,
+    "personal": false,
+    "lid": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "decanter",
+   "name": "Decanter",
+   "pop": 30,
+   "tags": {
+    "kind": "glassware",
+    "material": "glass",
+    "holdsLiquid": true,
+    "handle": false,
+    "sharp": false,
+    "personal": false,
+    "lid": true,
+    "words": 1
+   }
+  },
+  {
+   "id": "tumbler",
+   "name": "Tumbler",
+   "pop": 30,
+   "tags": {
+    "kind": "glassware",
+    "material": "glass",
+    "holdsLiquid": true,
+    "handle": false,
+    "sharp": false,
+    "personal": true,
+    "lid": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "side-plate",
+   "name": "Side Plate",
+   "aliases": [
+    "bread plate"
+   ],
+   "pop": 30,
+   "tags": {
+    "kind": "crockery",
+    "material": "ceramic",
+    "holdsLiquid": false,
+    "handle": false,
+    "sharp": false,
+    "personal": true,
+    "lid": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "butter-knife",
+   "name": "Butter Knife",
+   "pop": 30,
+   "tags": {
+    "kind": "cutlery",
+    "material": "metal",
+    "holdsLiquid": false,
+    "handle": true,
+    "sharp": false,
+    "personal": true,
+    "lid": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "soup-spoon",
+   "name": "Soup Spoon",
+   "pop": 30,
+   "tags": {
+    "kind": "cutlery",
+    "material": "metal",
+    "holdsLiquid": true,
+    "handle": true,
+    "sharp": false,
+    "personal": true,
+    "lid": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "dessert-spoon",
+   "name": "Dessert Spoon",
+   "aliases": [
+    "pudding spoon"
+   ],
+   "pop": 30,
+   "tags": {
+    "kind": "cutlery",
+    "material": "metal",
+    "holdsLiquid": true,
+    "handle": true,
+    "sharp": false,
+    "personal": true,
+    "lid": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "toothpick",
+   "name": "Toothpick",
+   "aliases": [
+    "toothpicks",
+    "cocktail stick"
+   ],
+   "pop": 30,
+   "tags": {
+    "kind": "other",
+    "material": "wood",
+    "holdsLiquid": false,
+    "handle": false,
+    "sharp": true,
+    "personal": true,
+    "lid": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "salad-bowl",
+   "name": "Salad Bowl",
+   "pop": 30,
+   "tags": {
+    "kind": "serving",
+    "material": "wood",
+    "holdsLiquid": false,
+    "handle": false,
+    "sharp": false,
+    "personal": false,
+    "lid": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "bread-basket",
+   "name": "Bread Basket",
+   "pop": 30,
+   "tags": {
+    "kind": "serving",
+    "material": "other",
+    "holdsLiquid": false,
+    "handle": false,
+    "sharp": false,
+    "personal": false,
+    "lid": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "cheese-board",
+   "name": "Cheese Board",
+   "pop": 30,
+   "tags": {
+    "kind": "serving",
+    "material": "wood",
+    "holdsLiquid": false,
+    "handle": false,
+    "sharp": false,
+    "personal": false,
+    "lid": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "pint-glass",
+   "name": "Pint Glass",
+   "aliases": [
+    "pint"
+   ],
+   "pop": 25,
+   "tags": {
+    "kind": "glassware",
+    "material": "glass",
+    "holdsLiquid": true,
+    "handle": false,
+    "sharp": false,
+    "personal": true,
+    "lid": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "cake-stand",
+   "name": "Cake Stand",
+   "pop": 25,
+   "tags": {
+    "kind": "serving",
+    "material": "ceramic",
+    "holdsLiquid": false,
+    "handle": false,
+    "sharp": false,
+    "personal": false,
+    "lid": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "corkscrew",
+   "name": "Corkscrew",
+   "pop": 25,
+   "tags": {
+    "kind": "other",
+    "material": "metal",
+    "holdsLiquid": false,
+    "handle": true,
+    "sharp": true,
+    "personal": false,
+    "lid": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "wine-bottle",
+   "name": "Wine Bottle",
+   "aliases": [
+    "bottle"
+   ],
+   "pop": 25,
+   "tags": {
+    "kind": "glassware",
+    "material": "glass",
+    "holdsLiquid": true,
+    "handle": false,
+    "sharp": false,
+    "personal": false,
+    "lid": true,
+    "words": 2
+   }
+  },
+  {
+   "id": "fruit-bowl",
+   "name": "Fruit Bowl",
+   "pop": 25,
+   "tags": {
+    "kind": "serving",
+    "material": "ceramic",
+    "holdsLiquid": false,
+    "handle": false,
+    "sharp": false,
+    "personal": false,
+    "lid": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "shot-glass",
+   "name": "Shot Glass",
+   "pop": 20,
+   "tags": {
+    "kind": "glassware",
+    "material": "glass",
+    "holdsLiquid": true,
+    "handle": false,
+    "sharp": false,
+    "personal": true,
+    "lid": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "spork",
+   "name": "Spork",
+   "pop": 20,
+   "tags": {
+    "kind": "cutlery",
+    "material": "other",
+    "holdsLiquid": true,
+    "handle": true,
+    "sharp": true,
+    "personal": true,
+    "lid": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "ramekin",
+   "name": "Ramekin",
+   "pop": 20,
+   "tags": {
+    "kind": "crockery",
+    "material": "ceramic",
+    "holdsLiquid": true,
+    "handle": false,
+    "sharp": false,
+    "personal": true,
+    "lid": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "tureen",
+   "name": "Tureen",
+   "aliases": [
+    "soup tureen"
+   ],
+   "pop": 20,
+   "tags": {
+    "kind": "serving",
+    "material": "ceramic",
+    "holdsLiquid": true,
+    "handle": true,
+    "sharp": false,
+    "personal": false,
+    "lid": true,
+    "words": 1
+   }
+  },
+  {
+   "id": "ice-bucket",
+   "name": "Ice Bucket",
+   "aliases": [
+    "wine cooler"
+   ],
+   "pop": 20,
+   "tags": {
+    "kind": "serving",
+    "material": "metal",
+    "holdsLiquid": true,
+    "handle": true,
+    "sharp": false,
+    "personal": false,
+    "lid": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "napkin-ring",
+   "name": "Napkin Ring",
+   "aliases": [
+    "napkin rings"
+   ],
+   "pop": 20,
+   "tags": {
+    "kind": "linen",
+    "material": "metal",
+    "holdsLiquid": false,
+    "handle": false,
+    "sharp": false,
+    "personal": true,
+    "lid": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "bottle-opener",
+   "name": "Bottle Opener",
+   "pop": 20,
+   "tags": {
+    "kind": "other",
+    "material": "metal",
+    "holdsLiquid": false,
+    "handle": true,
+    "sharp": false,
+    "personal": false,
+    "lid": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "fish-knife",
+   "name": "Fish Knife",
+   "pop": 15,
+   "tags": {
+    "kind": "cutlery",
+    "material": "metal",
+    "holdsLiquid": false,
+    "handle": true,
+    "sharp": false,
+    "personal": true,
+    "lid": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "cruet-set",
+   "name": "Cruet Set",
+   "aliases": [
+    "cruet"
+   ],
+   "pop": 15,
+   "tags": {
+    "kind": "other",
+    "material": "glass",
+    "holdsLiquid": true,
+    "handle": false,
+    "sharp": false,
+    "personal": false,
+    "lid": true,
+    "words": 2
+   }
+  },
+  {
+   "id": "mustard-pot",
+   "name": "Mustard Pot",
+   "pop": 15,
+   "tags": {
+    "kind": "crockery",
+    "material": "ceramic",
+    "holdsLiquid": false,
+    "handle": false,
+    "sharp": false,
+    "personal": false,
+    "lid": true,
+    "words": 2
+   }
+  },
+  {
+   "id": "cheese-knife",
+   "name": "Cheese Knife",
+   "pop": 15,
+   "tags": {
+    "kind": "serving",
+    "material": "metal",
+    "holdsLiquid": false,
+    "handle": true,
+    "sharp": true,
+    "personal": false,
+    "lid": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "cake-slice",
+   "name": "Cake Slice",
+   "aliases": [
+    "cake server",
+    "pie server"
+   ],
+   "pop": 15,
+   "tags": {
+    "kind": "serving",
+    "material": "metal",
+    "holdsLiquid": false,
+    "handle": true,
+    "sharp": false,
+    "personal": false,
+    "lid": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "place-card",
+   "name": "Place Card",
+   "aliases": [
+    "name card"
+   ],
+   "pop": 15,
+   "tags": {
+    "kind": "other",
+    "material": "paper",
+    "holdsLiquid": false,
+    "handle": false,
+    "sharp": false,
+    "personal": true,
+    "lid": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "lazy-susan",
+   "name": "Lazy Susan",
+   "pop": 15,
+   "tags": {
+    "kind": "serving",
+    "material": "wood",
+    "holdsLiquid": false,
+    "handle": false,
+    "sharp": false,
+    "personal": false,
+    "lid": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "espresso-cup",
+   "name": "Espresso Cup",
+   "aliases": [
+    "demitasse"
+   ],
+   "pop": 15,
+   "tags": {
+    "kind": "crockery",
+    "material": "ceramic",
+    "holdsLiquid": true,
+    "handle": true,
+    "sharp": false,
+    "personal": true,
+    "lid": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "table-runner",
+   "name": "Table Runner",
+   "pop": 15,
+   "tags": {
+    "kind": "linen",
+    "material": "fabric",
+    "holdsLiquid": false,
+    "handle": false,
+    "sharp": false,
+    "personal": false,
+    "lid": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "trivet",
+   "name": "Trivet",
+   "aliases": [
+    "pot stand",
+    "hot pad"
+   ],
+   "pop": 15,
+   "tags": {
+    "kind": "other",
+    "material": "metal",
+    "holdsLiquid": false,
+    "handle": false,
+    "sharp": false,
+    "personal": false,
+    "lid": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "salad-servers",
+   "name": "Salad Servers",
+   "aliases": [
+    "salad tongs"
+   ],
+   "pop": 15,
+   "tags": {
+    "kind": "serving",
+    "material": "wood",
+    "holdsLiquid": false,
+    "handle": true,
+    "sharp": false,
+    "personal": false,
+    "lid": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "pizza-cutter",
+   "name": "Pizza Cutter",
+   "aliases": [
+    "pizza wheel"
+   ],
+   "pop": 15,
+   "tags": {
+    "kind": "serving",
+    "material": "metal",
+    "holdsLiquid": false,
+    "handle": true,
+    "sharp": true,
+    "personal": false,
+    "lid": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "water-bottle",
+   "name": "Water Bottle",
+   "pop": 15,
+   "tags": {
+    "kind": "other",
+    "material": "other",
+    "holdsLiquid": true,
+    "handle": false,
+    "sharp": false,
+    "personal": true,
+    "lid": true,
+    "words": 2
+   }
+  },
+  {
+   "id": "sauce-bottle",
+   "name": "Sauce Bottle",
+   "aliases": [
+    "ketchup bottle"
+   ],
+   "pop": 15,
+   "tags": {
+    "kind": "other",
+    "material": "other",
+    "holdsLiquid": true,
+    "handle": false,
+    "sharp": false,
+    "personal": false,
+    "lid": true,
+    "words": 2
+   }
+  },
+  {
+   "id": "bib",
+   "name": "Bib",
+   "pop": 15,
+   "tags": {
+    "kind": "linen",
+    "material": "fabric",
+    "holdsLiquid": false,
+    "handle": false,
+    "sharp": false,
+    "personal": true,
+    "lid": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "cake-fork",
+   "name": "Cake Fork",
+   "aliases": [
+    "pastry fork"
+   ],
+   "pop": 10,
+   "tags": {
+    "kind": "cutlery",
+    "material": "metal",
+    "holdsLiquid": false,
+    "handle": true,
+    "sharp": true,
+    "personal": true,
+    "lid": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "charger-plate",
+   "name": "Charger Plate",
+   "aliases": [
+    "charger"
+   ],
+   "pop": 10,
+   "tags": {
+    "kind": "crockery",
+    "material": "metal",
+    "holdsLiquid": false,
+    "handle": false,
+    "sharp": false,
+    "personal": true,
+    "lid": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "finger-bowl",
+   "name": "Finger Bowl",
+   "pop": 10,
+   "tags": {
+    "kind": "crockery",
+    "material": "glass",
+    "holdsLiquid": true,
+    "handle": false,
+    "sharp": false,
+    "personal": true,
+    "lid": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "sundae-glass",
+   "name": "Sundae Glass",
+   "pop": 10,
+   "tags": {
+    "kind": "glassware",
+    "material": "glass",
+    "holdsLiquid": true,
+    "handle": false,
+    "sharp": false,
+    "personal": true,
+    "lid": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "thermos",
+   "name": "Thermos",
+   "aliases": [
+    "flask"
+   ],
+   "pop": 10,
+   "tags": {
+    "kind": "other",
+    "material": "metal",
+    "holdsLiquid": true,
+    "handle": false,
+    "sharp": false,
+    "personal": false,
+    "lid": true,
+    "words": 1
+   }
+  }
+ ]
+}

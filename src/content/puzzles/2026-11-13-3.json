@@ -1,0 +1,50 @@
+{
+  "id": "soup-smooth-european-veg",
+  "area": "food",
+  "prompt": "Name a soup",
+  "poolId": "soup",
+  "difficulty": "medium",
+  "vein": "Smooth European soups named for their veg",
+  "filters": [
+    {
+      "rule": "Not red",
+      "test": {
+        "tag": "colour",
+        "op": "!=",
+        "value": "red"
+      }
+    },
+    {
+      "rule": "Named for its main ingredient",
+      "test": {
+        "tag": "namedIngredient",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "No fish or seafood",
+      "test": {
+        "tag": "seafood",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "From Europe",
+      "test": {
+        "tag": "origin",
+        "op": "==",
+        "value": "europe"
+      }
+    },
+    {
+      "rule": "Blended smooth",
+      "test": {
+        "tag": "smooth",
+        "op": "==",
+        "value": true
+      }
+    }
+  ]
+}

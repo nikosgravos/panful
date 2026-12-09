@@ -1,0 +1,1655 @@
+{
+ "id": "uscity",
+ "title": "American cities",
+ "rules": "A city or town in the United States, by its everyday name. Neighbourhoods and boroughs (Brooklyn, Hollywood) don't count. region = northeast, south, midwest, west (US Census regions). coastal = on the ocean or the Gulf of Mexico (including bays and sounds open to the sea). stateCapital = the capital of its state (Washington, D.C. counts as the nation's capital). population = city population (2020): over1m, 300kto1m, under300k. nba = has an NBA team. namedPerson = named after a person (saints count). spanishName = its name is Spanish. olympic = has hosted the Olympic Games. biggestInState = the biggest city in its state.",
+ "source": "Hand-made list: scripts/pools/lists/uscity.txt (npm run pool:list uscity)",
+ "built": "2026-12-09",
+ "answers": [
+  {
+   "id": "new-york",
+   "name": "New York",
+   "aliases": [
+    "new york city",
+    "nyc",
+    "ny"
+   ],
+   "pop": 98,
+   "tags": {
+    "region": "northeast",
+    "coastal": true,
+    "stateCapital": false,
+    "population": "over1m",
+    "nba": true,
+    "namedPerson": true,
+    "spanishName": false,
+    "olympic": false,
+    "biggestInState": true
+   }
+  },
+  {
+   "id": "los-angeles",
+   "name": "Los Angeles",
+   "aliases": [
+    "la",
+    "l.a."
+   ],
+   "pop": 95,
+   "tags": {
+    "region": "west",
+    "coastal": true,
+    "stateCapital": false,
+    "population": "over1m",
+    "nba": true,
+    "namedPerson": false,
+    "spanishName": true,
+    "olympic": true,
+    "biggestInState": true
+   }
+  },
+  {
+   "id": "chicago",
+   "name": "Chicago",
+   "pop": 90,
+   "tags": {
+    "region": "midwest",
+    "coastal": false,
+    "stateCapital": false,
+    "population": "over1m",
+    "nba": true,
+    "namedPerson": false,
+    "spanishName": false,
+    "olympic": false,
+    "biggestInState": true
+   }
+  },
+  {
+   "id": "miami",
+   "name": "Miami",
+   "pop": 85,
+   "tags": {
+    "region": "south",
+    "coastal": true,
+    "stateCapital": false,
+    "population": "300kto1m",
+    "nba": true,
+    "namedPerson": false,
+    "spanishName": false,
+    "olympic": false,
+    "biggestInState": false
+   }
+  },
+  {
+   "id": "san-francisco",
+   "name": "San Francisco",
+   "aliases": [
+    "sf",
+    "san fran"
+   ],
+   "pop": 85,
+   "tags": {
+    "region": "west",
+    "coastal": true,
+    "stateCapital": false,
+    "population": "300kto1m",
+    "nba": true,
+    "namedPerson": true,
+    "spanishName": true,
+    "olympic": false,
+    "biggestInState": false
+   }
+  },
+  {
+   "id": "las-vegas",
+   "name": "Las Vegas",
+   "aliases": [
+    "vegas"
+   ],
+   "pop": 85,
+   "tags": {
+    "region": "west",
+    "coastal": false,
+    "stateCapital": false,
+    "population": "300kto1m",
+    "nba": false,
+    "namedPerson": false,
+    "spanishName": true,
+    "olympic": false,
+    "biggestInState": true
+   }
+  },
+  {
+   "id": "houston",
+   "name": "Houston",
+   "pop": 80,
+   "tags": {
+    "region": "south",
+    "coastal": false,
+    "stateCapital": false,
+    "population": "over1m",
+    "nba": true,
+    "namedPerson": true,
+    "spanishName": false,
+    "olympic": false,
+    "biggestInState": true
+   }
+  },
+  {
+   "id": "boston",
+   "name": "Boston",
+   "pop": 80,
+   "tags": {
+    "region": "northeast",
+    "coastal": true,
+    "stateCapital": true,
+    "population": "300kto1m",
+    "nba": true,
+    "namedPerson": false,
+    "spanishName": false,
+    "olympic": false,
+    "biggestInState": true
+   }
+  },
+  {
+   "id": "washington-d-c",
+   "name": "Washington, D.C.",
+   "aliases": [
+    "washington",
+    "dc",
+    "washington dc"
+   ],
+   "pop": 80,
+   "tags": {
+    "region": "south",
+    "coastal": false,
+    "stateCapital": true,
+    "population": "300kto1m",
+    "nba": true,
+    "namedPerson": true,
+    "spanishName": false,
+    "olympic": false,
+    "biggestInState": true
+   }
+  },
+  {
+   "id": "seattle",
+   "name": "Seattle",
+   "pop": 75,
+   "tags": {
+    "region": "west",
+    "coastal": true,
+    "stateCapital": false,
+    "population": "300kto1m",
+    "nba": false,
+    "namedPerson": true,
+    "spanishName": false,
+    "olympic": false,
+    "biggestInState": true
+   }
+  },
+  {
+   "id": "dallas",
+   "name": "Dallas",
+   "pop": 75,
+   "tags": {
+    "region": "south",
+    "coastal": false,
+    "stateCapital": false,
+    "population": "over1m",
+    "nba": true,
+    "namedPerson": true,
+    "spanishName": false,
+    "olympic": false,
+    "biggestInState": false
+   }
+  },
+  {
+   "id": "philadelphia",
+   "name": "Philadelphia",
+   "aliases": [
+    "philly"
+   ],
+   "pop": 70,
+   "tags": {
+    "region": "northeast",
+    "coastal": false,
+    "stateCapital": false,
+    "population": "over1m",
+    "nba": true,
+    "namedPerson": false,
+    "spanishName": false,
+    "olympic": false,
+    "biggestInState": true
+   }
+  },
+  {
+   "id": "atlanta",
+   "name": "Atlanta",
+   "pop": 70,
+   "tags": {
+    "region": "south",
+    "coastal": false,
+    "stateCapital": true,
+    "population": "300kto1m",
+    "nba": true,
+    "namedPerson": false,
+    "spanishName": false,
+    "olympic": true,
+    "biggestInState": true
+   }
+  },
+  {
+   "id": "denver",
+   "name": "Denver",
+   "pop": 65,
+   "tags": {
+    "region": "west",
+    "coastal": false,
+    "stateCapital": true,
+    "population": "300kto1m",
+    "nba": true,
+    "namedPerson": true,
+    "spanishName": false,
+    "olympic": false,
+    "biggestInState": true
+   }
+  },
+  {
+   "id": "san-diego",
+   "name": "San Diego",
+   "pop": 65,
+   "tags": {
+    "region": "west",
+    "coastal": true,
+    "stateCapital": false,
+    "population": "over1m",
+    "nba": false,
+    "namedPerson": true,
+    "spanishName": true,
+    "olympic": false,
+    "biggestInState": false
+   }
+  },
+  {
+   "id": "phoenix",
+   "name": "Phoenix",
+   "pop": 65,
+   "tags": {
+    "region": "west",
+    "coastal": false,
+    "stateCapital": true,
+    "population": "over1m",
+    "nba": true,
+    "namedPerson": false,
+    "spanishName": false,
+    "olympic": false,
+    "biggestInState": true
+   }
+  },
+  {
+   "id": "new-orleans",
+   "name": "New Orleans",
+   "aliases": [
+    "nola"
+   ],
+   "pop": 65,
+   "tags": {
+    "region": "south",
+    "coastal": false,
+    "stateCapital": false,
+    "population": "300kto1m",
+    "nba": true,
+    "namedPerson": true,
+    "spanishName": false,
+    "olympic": false,
+    "biggestInState": true
+   }
+  },
+  {
+   "id": "detroit",
+   "name": "Detroit",
+   "pop": 60,
+   "tags": {
+    "region": "midwest",
+    "coastal": false,
+    "stateCapital": false,
+    "population": "300kto1m",
+    "nba": true,
+    "namedPerson": false,
+    "spanishName": false,
+    "olympic": false,
+    "biggestInState": true
+   }
+  },
+  {
+   "id": "austin",
+   "name": "Austin",
+   "pop": 60,
+   "tags": {
+    "region": "south",
+    "coastal": false,
+    "stateCapital": true,
+    "population": "300kto1m",
+    "nba": false,
+    "namedPerson": true,
+    "spanishName": false,
+    "olympic": false,
+    "biggestInState": false
+   }
+  },
+  {
+   "id": "nashville",
+   "name": "Nashville",
+   "pop": 55,
+   "tags": {
+    "region": "south",
+    "coastal": false,
+    "stateCapital": true,
+    "population": "300kto1m",
+    "nba": false,
+    "namedPerson": true,
+    "spanishName": false,
+    "olympic": false,
+    "biggestInState": true
+   }
+  },
+  {
+   "id": "orlando",
+   "name": "Orlando",
+   "pop": 55,
+   "tags": {
+    "region": "south",
+    "coastal": false,
+    "stateCapital": false,
+    "population": "under300k",
+    "nba": true,
+    "namedPerson": true,
+    "spanishName": false,
+    "olympic": false,
+    "biggestInState": false
+   }
+  },
+  {
+   "id": "san-antonio",
+   "name": "San Antonio",
+   "pop": 50,
+   "tags": {
+    "region": "south",
+    "coastal": false,
+    "stateCapital": false,
+    "population": "over1m",
+    "nba": true,
+    "namedPerson": true,
+    "spanishName": true,
+    "olympic": false,
+    "biggestInState": false
+   }
+  },
+  {
+   "id": "portland",
+   "name": "Portland",
+   "aliases": [
+    "portland oregon"
+   ],
+   "pop": 50,
+   "tags": {
+    "region": "west",
+    "coastal": false,
+    "stateCapital": false,
+    "population": "300kto1m",
+    "nba": true,
+    "namedPerson": false,
+    "spanishName": false,
+    "olympic": false,
+    "biggestInState": true
+   }
+  },
+  {
+   "id": "honolulu",
+   "name": "Honolulu",
+   "pop": 50,
+   "tags": {
+    "region": "west",
+    "coastal": true,
+    "stateCapital": true,
+    "population": "300kto1m",
+    "nba": false,
+    "namedPerson": false,
+    "spanishName": false,
+    "olympic": false,
+    "biggestInState": true
+   }
+  },
+  {
+   "id": "baltimore",
+   "name": "Baltimore",
+   "pop": 45,
+   "tags": {
+    "region": "south",
+    "coastal": true,
+    "stateCapital": false,
+    "population": "300kto1m",
+    "nba": false,
+    "namedPerson": true,
+    "spanishName": false,
+    "olympic": false,
+    "biggestInState": true
+   }
+  },
+  {
+   "id": "pittsburgh",
+   "name": "Pittsburgh",
+   "pop": 45,
+   "tags": {
+    "region": "northeast",
+    "coastal": false,
+    "stateCapital": false,
+    "population": "under300k",
+    "nba": false,
+    "namedPerson": true,
+    "spanishName": false,
+    "olympic": false,
+    "biggestInState": false
+   }
+  },
+  {
+   "id": "memphis",
+   "name": "Memphis",
+   "pop": 45,
+   "tags": {
+    "region": "south",
+    "coastal": false,
+    "stateCapital": false,
+    "population": "300kto1m",
+    "nba": true,
+    "namedPerson": false,
+    "spanishName": false,
+    "olympic": false,
+    "biggestInState": false
+   }
+  },
+  {
+   "id": "cleveland",
+   "name": "Cleveland",
+   "pop": 45,
+   "tags": {
+    "region": "midwest",
+    "coastal": false,
+    "stateCapital": false,
+    "population": "300kto1m",
+    "nba": true,
+    "namedPerson": true,
+    "spanishName": false,
+    "olympic": false,
+    "biggestInState": false
+   }
+  },
+  {
+   "id": "minneapolis",
+   "name": "Minneapolis",
+   "pop": 45,
+   "tags": {
+    "region": "midwest",
+    "coastal": false,
+    "stateCapital": false,
+    "population": "300kto1m",
+    "nba": true,
+    "namedPerson": false,
+    "spanishName": false,
+    "olympic": false,
+    "biggestInState": true
+   }
+  },
+  {
+   "id": "st-louis",
+   "name": "St. Louis",
+   "aliases": [
+    "st louis",
+    "saint louis"
+   ],
+   "pop": 45,
+   "tags": {
+    "region": "midwest",
+    "coastal": false,
+    "stateCapital": false,
+    "population": "300kto1m",
+    "nba": false,
+    "namedPerson": true,
+    "spanishName": false,
+    "olympic": true,
+    "biggestInState": false
+   }
+  },
+  {
+   "id": "salt-lake-city",
+   "name": "Salt Lake City",
+   "aliases": [
+    "salt lake"
+   ],
+   "pop": 45,
+   "tags": {
+    "region": "west",
+    "coastal": false,
+    "stateCapital": true,
+    "population": "under300k",
+    "nba": true,
+    "namedPerson": false,
+    "spanishName": false,
+    "olympic": true,
+    "biggestInState": true
+   }
+  },
+  {
+   "id": "sacramento",
+   "name": "Sacramento",
+   "pop": 40,
+   "tags": {
+    "region": "west",
+    "coastal": false,
+    "stateCapital": true,
+    "population": "300kto1m",
+    "nba": true,
+    "namedPerson": false,
+    "spanishName": true,
+    "olympic": false,
+    "biggestInState": false
+   }
+  },
+  {
+   "id": "charlotte",
+   "name": "Charlotte",
+   "pop": 40,
+   "tags": {
+    "region": "south",
+    "coastal": false,
+    "stateCapital": false,
+    "population": "300kto1m",
+    "nba": true,
+    "namedPerson": true,
+    "spanishName": false,
+    "olympic": false,
+    "biggestInState": true
+   }
+  },
+  {
+   "id": "indianapolis",
+   "name": "Indianapolis",
+   "aliases": [
+    "indy"
+   ],
+   "pop": 40,
+   "tags": {
+    "region": "midwest",
+    "coastal": false,
+    "stateCapital": true,
+    "population": "300kto1m",
+    "nba": true,
+    "namedPerson": false,
+    "spanishName": false,
+    "olympic": false,
+    "biggestInState": true
+   }
+  },
+  {
+   "id": "kansas-city",
+   "name": "Kansas City",
+   "pop": 40,
+   "tags": {
+    "region": "midwest",
+    "coastal": false,
+    "stateCapital": false,
+    "population": "300kto1m",
+    "nba": false,
+    "namedPerson": false,
+    "spanishName": false,
+    "olympic": false,
+    "biggestInState": true
+   }
+  },
+  {
+   "id": "milwaukee",
+   "name": "Milwaukee",
+   "pop": 40,
+   "tags": {
+    "region": "midwest",
+    "coastal": false,
+    "stateCapital": false,
+    "population": "300kto1m",
+    "nba": true,
+    "namedPerson": false,
+    "spanishName": false,
+    "olympic": false,
+    "biggestInState": true
+   }
+  },
+  {
+   "id": "tampa",
+   "name": "Tampa",
+   "pop": 40,
+   "tags": {
+    "region": "south",
+    "coastal": true,
+    "stateCapital": false,
+    "population": "300kto1m",
+    "nba": false,
+    "namedPerson": false,
+    "spanishName": false,
+    "olympic": false,
+    "biggestInState": false
+   }
+  },
+  {
+   "id": "san-jose",
+   "name": "San Jose",
+   "pop": 40,
+   "tags": {
+    "region": "west",
+    "coastal": false,
+    "stateCapital": false,
+    "population": "over1m",
+    "nba": false,
+    "namedPerson": true,
+    "spanishName": true,
+    "olympic": false,
+    "biggestInState": false
+   }
+  },
+  {
+   "id": "jacksonville",
+   "name": "Jacksonville",
+   "pop": 35,
+   "tags": {
+    "region": "south",
+    "coastal": true,
+    "stateCapital": false,
+    "population": "300kto1m",
+    "nba": false,
+    "namedPerson": true,
+    "spanishName": false,
+    "olympic": false,
+    "biggestInState": true
+   }
+  },
+  {
+   "id": "columbus",
+   "name": "Columbus",
+   "pop": 35,
+   "tags": {
+    "region": "midwest",
+    "coastal": false,
+    "stateCapital": true,
+    "population": "300kto1m",
+    "nba": false,
+    "namedPerson": true,
+    "spanishName": false,
+    "olympic": false,
+    "biggestInState": true
+   }
+  },
+  {
+   "id": "cincinnati",
+   "name": "Cincinnati",
+   "pop": 35,
+   "tags": {
+    "region": "midwest",
+    "coastal": false,
+    "stateCapital": false,
+    "population": "under300k",
+    "nba": false,
+    "namedPerson": true,
+    "spanishName": false,
+    "olympic": false,
+    "biggestInState": false
+   }
+  },
+  {
+   "id": "oklahoma-city",
+   "name": "Oklahoma City",
+   "aliases": [
+    "okc"
+   ],
+   "pop": 35,
+   "tags": {
+    "region": "south",
+    "coastal": false,
+    "stateCapital": true,
+    "population": "300kto1m",
+    "nba": true,
+    "namedPerson": false,
+    "spanishName": false,
+    "olympic": false,
+    "biggestInState": true
+   }
+  },
+  {
+   "id": "anchorage",
+   "name": "Anchorage",
+   "pop": 35,
+   "tags": {
+    "region": "west",
+    "coastal": true,
+    "stateCapital": false,
+    "population": "under300k",
+    "nba": false,
+    "namedPerson": false,
+    "spanishName": false,
+    "olympic": false,
+    "biggestInState": true
+   }
+  },
+  {
+   "id": "albuquerque",
+   "name": "Albuquerque",
+   "pop": 30,
+   "tags": {
+    "region": "west",
+    "coastal": false,
+    "stateCapital": false,
+    "population": "300kto1m",
+    "nba": false,
+    "namedPerson": true,
+    "spanishName": false,
+    "olympic": false,
+    "biggestInState": true
+   }
+  },
+  {
+   "id": "tucson",
+   "name": "Tucson",
+   "pop": 30,
+   "tags": {
+    "region": "west",
+    "coastal": false,
+    "stateCapital": false,
+    "population": "300kto1m",
+    "nba": false,
+    "namedPerson": false,
+    "spanishName": false,
+    "olympic": false,
+    "biggestInState": false
+   }
+  },
+  {
+   "id": "el-paso",
+   "name": "El Paso",
+   "pop": 30,
+   "tags": {
+    "region": "south",
+    "coastal": false,
+    "stateCapital": false,
+    "population": "300kto1m",
+    "nba": false,
+    "namedPerson": false,
+    "spanishName": true,
+    "olympic": false,
+    "biggestInState": false
+   }
+  },
+  {
+   "id": "fort-worth",
+   "name": "Fort Worth",
+   "pop": 30,
+   "tags": {
+    "region": "south",
+    "coastal": false,
+    "stateCapital": false,
+    "population": "300kto1m",
+    "nba": false,
+    "namedPerson": true,
+    "spanishName": false,
+    "olympic": false,
+    "biggestInState": false
+   }
+  },
+  {
+   "id": "louisville",
+   "name": "Louisville",
+   "pop": 30,
+   "tags": {
+    "region": "south",
+    "coastal": false,
+    "stateCapital": false,
+    "population": "300kto1m",
+    "nba": false,
+    "namedPerson": true,
+    "spanishName": false,
+    "olympic": false,
+    "biggestInState": true
+   }
+  },
+  {
+   "id": "buffalo",
+   "name": "Buffalo",
+   "pop": 30,
+   "tags": {
+    "region": "northeast",
+    "coastal": false,
+    "stateCapital": false,
+    "population": "under300k",
+    "nba": false,
+    "namedPerson": false,
+    "spanishName": false,
+    "olympic": false,
+    "biggestInState": false
+   }
+  },
+  {
+   "id": "oakland",
+   "name": "Oakland",
+   "pop": 30,
+   "tags": {
+    "region": "west",
+    "coastal": true,
+    "stateCapital": false,
+    "population": "300kto1m",
+    "nba": false,
+    "namedPerson": false,
+    "spanishName": false,
+    "olympic": false,
+    "biggestInState": false
+   }
+  },
+  {
+   "id": "long-beach",
+   "name": "Long Beach",
+   "pop": 25,
+   "tags": {
+    "region": "west",
+    "coastal": true,
+    "stateCapital": false,
+    "population": "300kto1m",
+    "nba": false,
+    "namedPerson": false,
+    "spanishName": false,
+    "olympic": false,
+    "biggestInState": false
+   }
+  },
+  {
+   "id": "omaha",
+   "name": "Omaha",
+   "pop": 25,
+   "tags": {
+    "region": "midwest",
+    "coastal": false,
+    "stateCapital": false,
+    "population": "300kto1m",
+    "nba": false,
+    "namedPerson": false,
+    "spanishName": false,
+    "olympic": false,
+    "biggestInState": true
+   }
+  },
+  {
+   "id": "raleigh",
+   "name": "Raleigh",
+   "pop": 25,
+   "tags": {
+    "region": "south",
+    "coastal": false,
+    "stateCapital": true,
+    "population": "300kto1m",
+    "nba": false,
+    "namedPerson": true,
+    "spanishName": false,
+    "olympic": false,
+    "biggestInState": false
+   }
+  },
+  {
+   "id": "virginia-beach",
+   "name": "Virginia Beach",
+   "pop": 25,
+   "tags": {
+    "region": "south",
+    "coastal": true,
+    "stateCapital": false,
+    "population": "300kto1m",
+    "nba": false,
+    "namedPerson": false,
+    "spanishName": false,
+    "olympic": false,
+    "biggestInState": true
+   }
+  },
+  {
+   "id": "tulsa",
+   "name": "Tulsa",
+   "pop": 25,
+   "tags": {
+    "region": "south",
+    "coastal": false,
+    "stateCapital": false,
+    "population": "300kto1m",
+    "nba": false,
+    "namedPerson": false,
+    "spanishName": false,
+    "olympic": false,
+    "biggestInState": false
+   }
+  },
+  {
+   "id": "charleston",
+   "name": "Charleston",
+   "pop": 25,
+   "tags": {
+    "region": "south",
+    "coastal": true,
+    "stateCapital": false,
+    "population": "under300k",
+    "nba": false,
+    "namedPerson": true,
+    "spanishName": false,
+    "olympic": false,
+    "biggestInState": true
+   }
+  },
+  {
+   "id": "fresno",
+   "name": "Fresno",
+   "pop": 20,
+   "tags": {
+    "region": "west",
+    "coastal": false,
+    "stateCapital": false,
+    "population": "300kto1m",
+    "nba": false,
+    "namedPerson": false,
+    "spanishName": true,
+    "olympic": false,
+    "biggestInState": false
+   }
+  },
+  {
+   "id": "mesa",
+   "name": "Mesa",
+   "pop": 20,
+   "tags": {
+    "region": "west",
+    "coastal": false,
+    "stateCapital": false,
+    "population": "300kto1m",
+    "nba": false,
+    "namedPerson": false,
+    "spanishName": true,
+    "olympic": false,
+    "biggestInState": false
+   }
+  },
+  {
+   "id": "colorado-springs",
+   "name": "Colorado Springs",
+   "pop": 20,
+   "tags": {
+    "region": "west",
+    "coastal": false,
+    "stateCapital": false,
+    "population": "300kto1m",
+    "nba": false,
+    "namedPerson": false,
+    "spanishName": false,
+    "olympic": false,
+    "biggestInState": false
+   }
+  },
+  {
+   "id": "wichita",
+   "name": "Wichita",
+   "pop": 20,
+   "tags": {
+    "region": "midwest",
+    "coastal": false,
+    "stateCapital": false,
+    "population": "300kto1m",
+    "nba": false,
+    "namedPerson": false,
+    "spanishName": false,
+    "olympic": false,
+    "biggestInState": true
+   }
+  },
+  {
+   "id": "boise",
+   "name": "Boise",
+   "pop": 20,
+   "tags": {
+    "region": "west",
+    "coastal": false,
+    "stateCapital": true,
+    "population": "under300k",
+    "nba": false,
+    "namedPerson": false,
+    "spanishName": false,
+    "olympic": false,
+    "biggestInState": true
+   }
+  },
+  {
+   "id": "des-moines",
+   "name": "Des Moines",
+   "pop": 20,
+   "tags": {
+    "region": "midwest",
+    "coastal": false,
+    "stateCapital": true,
+    "population": "under300k",
+    "nba": false,
+    "namedPerson": false,
+    "spanishName": false,
+    "olympic": false,
+    "biggestInState": true
+   }
+  },
+  {
+   "id": "richmond",
+   "name": "Richmond",
+   "pop": 20,
+   "tags": {
+    "region": "south",
+    "coastal": false,
+    "stateCapital": true,
+    "population": "under300k",
+    "nba": false,
+    "namedPerson": false,
+    "spanishName": false,
+    "olympic": false,
+    "biggestInState": false
+   }
+  },
+  {
+   "id": "birmingham",
+   "name": "Birmingham",
+   "pop": 20,
+   "tags": {
+    "region": "south",
+    "coastal": false,
+    "stateCapital": false,
+    "population": "under300k",
+    "nba": false,
+    "namedPerson": false,
+    "spanishName": false,
+    "olympic": false,
+    "biggestInState": false
+   }
+  },
+  {
+   "id": "providence",
+   "name": "Providence",
+   "pop": 20,
+   "tags": {
+    "region": "northeast",
+    "coastal": true,
+    "stateCapital": true,
+    "population": "under300k",
+    "nba": false,
+    "namedPerson": false,
+    "spanishName": false,
+    "olympic": false,
+    "biggestInState": true
+   }
+  },
+  {
+   "id": "savannah",
+   "name": "Savannah",
+   "pop": 20,
+   "tags": {
+    "region": "south",
+    "coastal": false,
+    "stateCapital": false,
+    "population": "under300k",
+    "nba": false,
+    "namedPerson": false,
+    "spanishName": false,
+    "olympic": false,
+    "biggestInState": false
+   }
+  },
+  {
+   "id": "santa-fe",
+   "name": "Santa Fe",
+   "pop": 20,
+   "tags": {
+    "region": "west",
+    "coastal": false,
+    "stateCapital": true,
+    "population": "under300k",
+    "nba": false,
+    "namedPerson": false,
+    "spanishName": true,
+    "olympic": false,
+    "biggestInState": false
+   }
+  },
+  {
+   "id": "springfield",
+   "name": "Springfield",
+   "pop": 20,
+   "tags": {
+    "region": "midwest",
+    "coastal": false,
+    "stateCapital": true,
+    "population": "under300k",
+    "nba": false,
+    "namedPerson": false,
+    "spanishName": false,
+    "olympic": false,
+    "biggestInState": false
+   }
+  },
+  {
+   "id": "reno",
+   "name": "Reno",
+   "pop": 20,
+   "tags": {
+    "region": "west",
+    "coastal": false,
+    "stateCapital": false,
+    "population": "under300k",
+    "nba": false,
+    "namedPerson": true,
+    "spanishName": false,
+    "olympic": false,
+    "biggestInState": false
+   }
+  },
+  {
+   "id": "beverly-hills",
+   "name": "Beverly Hills",
+   "pop": 20,
+   "tags": {
+    "region": "west",
+    "coastal": false,
+    "stateCapital": false,
+    "population": "under300k",
+    "nba": false,
+    "namedPerson": false,
+    "spanishName": false,
+    "olympic": false,
+    "biggestInState": false
+   }
+  },
+  {
+   "id": "key-west",
+   "name": "Key West",
+   "pop": 20,
+   "tags": {
+    "region": "south",
+    "coastal": true,
+    "stateCapital": false,
+    "population": "under300k",
+    "nba": false,
+    "namedPerson": false,
+    "spanishName": false,
+    "olympic": false,
+    "biggestInState": false
+   }
+  },
+  {
+   "id": "atlantic-city",
+   "name": "Atlantic City",
+   "pop": 20,
+   "tags": {
+    "region": "northeast",
+    "coastal": true,
+    "stateCapital": false,
+    "population": "under300k",
+    "nba": false,
+    "namedPerson": false,
+    "spanishName": false,
+    "olympic": false,
+    "biggestInState": false
+   }
+  },
+  {
+   "id": "spokane",
+   "name": "Spokane",
+   "pop": 15,
+   "tags": {
+    "region": "west",
+    "coastal": false,
+    "stateCapital": false,
+    "population": "under300k",
+    "nba": false,
+    "namedPerson": false,
+    "spanishName": false,
+    "olympic": false,
+    "biggestInState": false
+   }
+  },
+  {
+   "id": "hartford",
+   "name": "Hartford",
+   "pop": 15,
+   "tags": {
+    "region": "northeast",
+    "coastal": false,
+    "stateCapital": true,
+    "population": "under300k",
+    "nba": false,
+    "namedPerson": false,
+    "spanishName": false,
+    "olympic": false,
+    "biggestInState": false
+   }
+  },
+  {
+   "id": "juneau",
+   "name": "Juneau",
+   "pop": 15,
+   "tags": {
+    "region": "west",
+    "coastal": true,
+    "stateCapital": true,
+    "population": "under300k",
+    "nba": false,
+    "namedPerson": true,
+    "spanishName": false,
+    "olympic": false,
+    "biggestInState": false
+   }
+  },
+  {
+   "id": "tallahassee",
+   "name": "Tallahassee",
+   "pop": 15,
+   "tags": {
+    "region": "south",
+    "coastal": false,
+    "stateCapital": true,
+    "population": "under300k",
+    "nba": false,
+    "namedPerson": false,
+    "spanishName": false,
+    "olympic": false,
+    "biggestInState": false
+   }
+  },
+  {
+   "id": "montgomery",
+   "name": "Montgomery",
+   "pop": 15,
+   "tags": {
+    "region": "south",
+    "coastal": false,
+    "stateCapital": true,
+    "population": "under300k",
+    "nba": false,
+    "namedPerson": true,
+    "spanishName": false,
+    "olympic": false,
+    "biggestInState": false
+   }
+  },
+  {
+   "id": "little-rock",
+   "name": "Little Rock",
+   "pop": 15,
+   "tags": {
+    "region": "south",
+    "coastal": false,
+    "stateCapital": true,
+    "population": "under300k",
+    "nba": false,
+    "namedPerson": false,
+    "spanishName": false,
+    "olympic": false,
+    "biggestInState": true
+   }
+  },
+  {
+   "id": "baton-rouge",
+   "name": "Baton Rouge",
+   "pop": 15,
+   "tags": {
+    "region": "south",
+    "coastal": false,
+    "stateCapital": true,
+    "population": "under300k",
+    "nba": false,
+    "namedPerson": false,
+    "spanishName": false,
+    "olympic": false,
+    "biggestInState": false
+   }
+  },
+  {
+   "id": "annapolis",
+   "name": "Annapolis",
+   "pop": 15,
+   "tags": {
+    "region": "south",
+    "coastal": true,
+    "stateCapital": true,
+    "population": "under300k",
+    "nba": false,
+    "namedPerson": true,
+    "spanishName": false,
+    "olympic": false,
+    "biggestInState": false
+   }
+  },
+  {
+   "id": "albany",
+   "name": "Albany",
+   "pop": 15,
+   "tags": {
+    "region": "northeast",
+    "coastal": false,
+    "stateCapital": true,
+    "population": "under300k",
+    "nba": false,
+    "namedPerson": true,
+    "spanishName": false,
+    "olympic": false,
+    "biggestInState": false
+   }
+  },
+  {
+   "id": "madison",
+   "name": "Madison",
+   "pop": 15,
+   "tags": {
+    "region": "midwest",
+    "coastal": false,
+    "stateCapital": true,
+    "population": "under300k",
+    "nba": false,
+    "namedPerson": true,
+    "spanishName": false,
+    "olympic": false,
+    "biggestInState": false
+   }
+  },
+  {
+   "id": "st-paul",
+   "name": "St. Paul",
+   "aliases": [
+    "saint paul"
+   ],
+   "pop": 15,
+   "tags": {
+    "region": "midwest",
+    "coastal": false,
+    "stateCapital": true,
+    "population": "300kto1m",
+    "nba": false,
+    "namedPerson": true,
+    "spanishName": false,
+    "olympic": false,
+    "biggestInState": false
+   }
+  },
+  {
+   "id": "scottsdale",
+   "name": "Scottsdale",
+   "pop": 15,
+   "tags": {
+    "region": "west",
+    "coastal": false,
+    "stateCapital": false,
+    "population": "under300k",
+    "nba": false,
+    "namedPerson": true,
+    "spanishName": false,
+    "olympic": false,
+    "biggestInState": false
+   }
+  },
+  {
+   "id": "palm-springs",
+   "name": "Palm Springs",
+   "pop": 15,
+   "tags": {
+    "region": "west",
+    "coastal": false,
+    "stateCapital": false,
+    "population": "under300k",
+    "nba": false,
+    "namedPerson": false,
+    "spanishName": false,
+    "olympic": false,
+    "biggestInState": false
+   }
+  },
+  {
+   "id": "malibu",
+   "name": "Malibu",
+   "pop": 15,
+   "tags": {
+    "region": "west",
+    "coastal": true,
+    "stateCapital": false,
+    "population": "under300k",
+    "nba": false,
+    "namedPerson": false,
+    "spanishName": false,
+    "olympic": false,
+    "biggestInState": false
+   }
+  },
+  {
+   "id": "pasadena",
+   "name": "Pasadena",
+   "pop": 15,
+   "tags": {
+    "region": "west",
+    "coastal": false,
+    "stateCapital": false,
+    "population": "under300k",
+    "nba": false,
+    "namedPerson": false,
+    "spanishName": false,
+    "olympic": false,
+    "biggestInState": false
+   }
+  },
+  {
+   "id": "berkeley",
+   "name": "Berkeley",
+   "pop": 15,
+   "tags": {
+    "region": "west",
+    "coastal": true,
+    "stateCapital": false,
+    "population": "under300k",
+    "nba": false,
+    "namedPerson": true,
+    "spanishName": false,
+    "olympic": false,
+    "biggestInState": false
+   }
+  },
+  {
+   "id": "aspen",
+   "name": "Aspen",
+   "pop": 15,
+   "tags": {
+    "region": "west",
+    "coastal": false,
+    "stateCapital": false,
+    "population": "under300k",
+    "nba": false,
+    "namedPerson": false,
+    "spanishName": false,
+    "olympic": false,
+    "biggestInState": false
+   }
+  },
+  {
+   "id": "newark",
+   "name": "Newark",
+   "pop": 15,
+   "tags": {
+    "region": "northeast",
+    "coastal": false,
+    "stateCapital": false,
+    "population": "300kto1m",
+    "nba": false,
+    "namedPerson": false,
+    "spanishName": false,
+    "olympic": false,
+    "biggestInState": true
+   }
+  },
+  {
+   "id": "santa-barbara",
+   "name": "Santa Barbara",
+   "pop": 15,
+   "tags": {
+    "region": "west",
+    "coastal": true,
+    "stateCapital": false,
+    "population": "under300k",
+    "nba": false,
+    "namedPerson": true,
+    "spanishName": true,
+    "olympic": false,
+    "biggestInState": false
+   }
+  },
+  {
+   "id": "lincoln",
+   "name": "Lincoln",
+   "pop": 10,
+   "tags": {
+    "region": "midwest",
+    "coastal": false,
+    "stateCapital": true,
+    "population": "under300k",
+    "nba": false,
+    "namedPerson": true,
+    "spanishName": false,
+    "olympic": false,
+    "biggestInState": false
+   }
+  },
+  {
+   "id": "lansing",
+   "name": "Lansing",
+   "pop": 10,
+   "tags": {
+    "region": "midwest",
+    "coastal": false,
+    "stateCapital": true,
+    "population": "under300k",
+    "nba": false,
+    "namedPerson": true,
+    "spanishName": false,
+    "olympic": false,
+    "biggestInState": false
+   }
+  },
+  {
+   "id": "galveston",
+   "name": "Galveston",
+   "pop": 10,
+   "tags": {
+    "region": "south",
+    "coastal": true,
+    "stateCapital": false,
+    "population": "under300k",
+    "nba": false,
+    "namedPerson": true,
+    "spanishName": false,
+    "olympic": false,
+    "biggestInState": false
+   }
+  },
+  {
+   "id": "lake-placid",
+   "name": "Lake Placid",
+   "pop": 10,
+   "tags": {
+    "region": "northeast",
+    "coastal": false,
+    "stateCapital": false,
+    "population": "under300k",
+    "nba": false,
+    "namedPerson": false,
+    "spanishName": false,
+    "olympic": true,
+    "biggestInState": false
+   }
+  },
+  {
+   "id": "ann-arbor",
+   "name": "Ann Arbor",
+   "pop": 10,
+   "tags": {
+    "region": "midwest",
+    "coastal": false,
+    "stateCapital": false,
+    "population": "under300k",
+    "nba": false,
+    "namedPerson": true,
+    "spanishName": false,
+    "olympic": false,
+    "biggestInState": false
+   }
+  },
+  {
+   "id": "burlington",
+   "name": "Burlington",
+   "pop": 10,
+   "tags": {
+    "region": "northeast",
+    "coastal": false,
+    "stateCapital": false,
+    "population": "under300k",
+    "nba": false,
+    "namedPerson": false,
+    "spanishName": false,
+    "olympic": false,
+    "biggestInState": true
+   }
+  },
+  {
+   "id": "boca-raton",
+   "name": "Boca Raton",
+   "pop": 10,
+   "tags": {
+    "region": "south",
+    "coastal": true,
+    "stateCapital": false,
+    "population": "under300k",
+    "nba": false,
+    "namedPerson": false,
+    "spanishName": true,
+    "olympic": false,
+    "biggestInState": false
+   }
+  },
+  {
+   "id": "toledo",
+   "name": "Toledo",
+   "pop": 10,
+   "tags": {
+    "region": "midwest",
+    "coastal": false,
+    "stateCapital": false,
+    "population": "300kto1m",
+    "nba": false,
+    "namedPerson": false,
+    "spanishName": true,
+    "olympic": false,
+    "biggestInState": false
+   }
+  },
+  {
+   "id": "amarillo",
+   "name": "Amarillo",
+   "pop": 10,
+   "tags": {
+    "region": "south",
+    "coastal": false,
+    "stateCapital": false,
+    "population": "under300k",
+    "nba": false,
+    "namedPerson": false,
+    "spanishName": true,
+    "olympic": false,
+    "biggestInState": false
+   }
+  }
+ ]
+}

@@ -1,0 +1,1759 @@
+{
+ "id": "mountain",
+ "title": "Mountains",
+ "rules": "A single named mountain or volcano, by its everyday name (\"Mount\" optional). Ranges (the Alps, the Andes) don't count. height = height above sea level in metres. continent = asia, europe, africa, northamerica, southamerica, oceania (Australia, New Zealand, New Guinea and Hawaii), antarctica. volcano = is a volcano (dormant and extinct ones count). eruptedRecently = a volcano that has erupted since 1900. range = the range it's in: himalaya (Karakoram counts), alps, andes, rockies, other. onBorder = stands on a border between countries. highestOnContinent = the highest mountain on its continent (one of the Seven Summits, Kosciuszko for Australia). namedPerson = its usual name comes from a real person. sacred = holy in a religion or myth. snowCapped = snow or ice on top all year round.",
+ "source": "Hand-made list: scripts/pools/lists/mountain.txt (npm run pool:list mountain)",
+ "built": "2026-12-09",
+ "answers": [
+  {
+   "id": "mount-everest",
+   "name": "Mount Everest",
+   "aliases": [
+    "everest",
+    "chomolungma",
+    "sagarmatha"
+   ],
+   "pop": 98,
+   "tags": {
+    "height": 8849,
+    "continent": "asia",
+    "volcano": false,
+    "eruptedRecently": false,
+    "range": "himalaya",
+    "onBorder": true,
+    "highestOnContinent": true,
+    "namedPerson": true,
+    "sacred": true,
+    "snowCapped": true
+   }
+  },
+  {
+   "id": "kilimanjaro",
+   "name": "Kilimanjaro",
+   "aliases": [
+    "mount kilimanjaro",
+    "kili"
+   ],
+   "pop": 85,
+   "tags": {
+    "height": 5895,
+    "continent": "africa",
+    "volcano": true,
+    "eruptedRecently": false,
+    "range": "other",
+    "onBorder": false,
+    "highestOnContinent": true,
+    "namedPerson": false,
+    "sacred": false,
+    "snowCapped": true
+   }
+  },
+  {
+   "id": "mount-fuji",
+   "name": "Mount Fuji",
+   "aliases": [
+    "fuji",
+    "fujiyama",
+    "fuji-san"
+   ],
+   "pop": 85,
+   "tags": {
+    "height": 3776,
+    "continent": "asia",
+    "volcano": true,
+    "eruptedRecently": false,
+    "range": "other",
+    "onBorder": false,
+    "highestOnContinent": false,
+    "namedPerson": false,
+    "sacred": true,
+    "snowCapped": false
+   }
+  },
+  {
+   "id": "k2",
+   "name": "K2",
+   "aliases": [
+    "mount godwin-austen",
+    "chhogori"
+   ],
+   "pop": 75,
+   "tags": {
+    "height": 8611,
+    "continent": "asia",
+    "volcano": false,
+    "eruptedRecently": false,
+    "range": "himalaya",
+    "onBorder": true,
+    "highestOnContinent": false,
+    "namedPerson": false,
+    "sacred": false,
+    "snowCapped": true
+   }
+  },
+  {
+   "id": "mont-blanc",
+   "name": "Mont Blanc",
+   "aliases": [
+    "monte bianco"
+   ],
+   "pop": 70,
+   "tags": {
+    "height": 4806,
+    "continent": "europe",
+    "volcano": false,
+    "eruptedRecently": false,
+    "range": "alps",
+    "onBorder": true,
+    "highestOnContinent": false,
+    "namedPerson": false,
+    "sacred": false,
+    "snowCapped": true
+   }
+  },
+  {
+   "id": "vesuvius",
+   "name": "Vesuvius",
+   "aliases": [
+    "mount vesuvius"
+   ],
+   "pop": 70,
+   "tags": {
+    "height": 1281,
+    "continent": "europe",
+    "volcano": true,
+    "eruptedRecently": true,
+    "range": "other",
+    "onBorder": false,
+    "highestOnContinent": false,
+    "namedPerson": false,
+    "sacred": false,
+    "snowCapped": false
+   }
+  },
+  {
+   "id": "matterhorn",
+   "name": "Matterhorn",
+   "aliases": [
+    "monte cervino",
+    "cervin"
+   ],
+   "pop": 65,
+   "tags": {
+    "height": 4478,
+    "continent": "europe",
+    "volcano": false,
+    "eruptedRecently": false,
+    "range": "alps",
+    "onBorder": true,
+    "highestOnContinent": false,
+    "namedPerson": false,
+    "sacred": false,
+    "snowCapped": true
+   }
+  },
+  {
+   "id": "mount-etna",
+   "name": "Mount Etna",
+   "aliases": [
+    "etna"
+   ],
+   "pop": 60,
+   "tags": {
+    "height": 3357,
+    "continent": "europe",
+    "volcano": true,
+    "eruptedRecently": true,
+    "range": "other",
+    "onBorder": false,
+    "highestOnContinent": false,
+    "namedPerson": false,
+    "sacred": false,
+    "snowCapped": false
+   }
+  },
+  {
+   "id": "mount-olympus",
+   "name": "Mount Olympus",
+   "aliases": [
+    "olympus"
+   ],
+   "pop": 60,
+   "tags": {
+    "height": 2917,
+    "continent": "europe",
+    "volcano": false,
+    "eruptedRecently": false,
+    "range": "other",
+    "onBorder": false,
+    "highestOnContinent": false,
+    "namedPerson": false,
+    "sacred": true,
+    "snowCapped": false
+   }
+  },
+  {
+   "id": "ben-nevis",
+   "name": "Ben Nevis",
+   "pop": 55,
+   "tags": {
+    "height": 1345,
+    "continent": "europe",
+    "volcano": false,
+    "eruptedRecently": false,
+    "range": "other",
+    "onBorder": false,
+    "highestOnContinent": false,
+    "namedPerson": false,
+    "sacred": false,
+    "snowCapped": false
+   }
+  },
+  {
+   "id": "mount-rushmore",
+   "name": "Mount Rushmore",
+   "aliases": [
+    "rushmore"
+   ],
+   "pop": 55,
+   "tags": {
+    "height": 1745,
+    "continent": "northamerica",
+    "volcano": false,
+    "eruptedRecently": false,
+    "range": "other",
+    "onBorder": false,
+    "highestOnContinent": false,
+    "namedPerson": true,
+    "sacred": false,
+    "snowCapped": false
+   }
+  },
+  {
+   "id": "mount-st-helens",
+   "name": "Mount St. Helens",
+   "aliases": [
+    "mount saint helens",
+    "st helens"
+   ],
+   "pop": 50,
+   "tags": {
+    "height": 2549,
+    "continent": "northamerica",
+    "volcano": true,
+    "eruptedRecently": true,
+    "range": "other",
+    "onBorder": false,
+    "highestOnContinent": false,
+    "namedPerson": true,
+    "sacred": false,
+    "snowCapped": false
+   }
+  },
+  {
+   "id": "denali",
+   "name": "Denali",
+   "aliases": [
+    "mount mckinley",
+    "mckinley"
+   ],
+   "pop": 50,
+   "tags": {
+    "height": 6190,
+    "continent": "northamerica",
+    "volcano": false,
+    "eruptedRecently": false,
+    "range": "other",
+    "onBorder": false,
+    "highestOnContinent": true,
+    "namedPerson": false,
+    "sacred": false,
+    "snowCapped": true
+   }
+  },
+  {
+   "id": "aconcagua",
+   "name": "Aconcagua",
+   "pop": 45,
+   "tags": {
+    "height": 6961,
+    "continent": "southamerica",
+    "volcano": false,
+    "eruptedRecently": false,
+    "range": "andes",
+    "onBorder": false,
+    "highestOnContinent": true,
+    "namedPerson": false,
+    "sacred": false,
+    "snowCapped": true
+   }
+  },
+  {
+   "id": "elbrus",
+   "name": "Elbrus",
+   "aliases": [
+    "mount elbrus"
+   ],
+   "pop": 45,
+   "tags": {
+    "height": 5642,
+    "continent": "europe",
+    "volcano": true,
+    "eruptedRecently": false,
+    "range": "other",
+    "onBorder": false,
+    "highestOnContinent": true,
+    "namedPerson": false,
+    "sacred": false,
+    "snowCapped": true
+   }
+  },
+  {
+   "id": "snowdon",
+   "name": "Snowdon",
+   "aliases": [
+    "yr wyddfa"
+   ],
+   "pop": 45,
+   "tags": {
+    "height": 1085,
+    "continent": "europe",
+    "volcano": false,
+    "eruptedRecently": false,
+    "range": "other",
+    "onBorder": false,
+    "highestOnContinent": false,
+    "namedPerson": false,
+    "sacred": false,
+    "snowCapped": false
+   }
+  },
+  {
+   "id": "table-mountain",
+   "name": "Table Mountain",
+   "pop": 45,
+   "tags": {
+    "height": 1085,
+    "continent": "africa",
+    "volcano": false,
+    "eruptedRecently": false,
+    "range": "other",
+    "onBorder": false,
+    "highestOnContinent": false,
+    "namedPerson": false,
+    "sacred": false,
+    "snowCapped": false
+   }
+  },
+  {
+   "id": "mount-sinai",
+   "name": "Mount Sinai",
+   "aliases": [
+    "sinai",
+    "jebel musa"
+   ],
+   "pop": 45,
+   "tags": {
+    "height": 2285,
+    "continent": "asia",
+    "volcano": false,
+    "eruptedRecently": false,
+    "range": "other",
+    "onBorder": false,
+    "highestOnContinent": false,
+    "namedPerson": false,
+    "sacred": true,
+    "snowCapped": false
+   }
+  },
+  {
+   "id": "mount-ararat",
+   "name": "Mount Ararat",
+   "aliases": [
+    "ararat"
+   ],
+   "pop": 40,
+   "tags": {
+    "height": 5137,
+    "continent": "asia",
+    "volcano": true,
+    "eruptedRecently": false,
+    "range": "other",
+    "onBorder": false,
+    "highestOnContinent": false,
+    "namedPerson": false,
+    "sacred": true,
+    "snowCapped": true
+   }
+  },
+  {
+   "id": "eiger",
+   "name": "Eiger",
+   "pop": 40,
+   "tags": {
+    "height": 3967,
+    "continent": "europe",
+    "volcano": false,
+    "eruptedRecently": false,
+    "range": "alps",
+    "onBorder": false,
+    "highestOnContinent": false,
+    "namedPerson": false,
+    "sacred": false,
+    "snowCapped": true
+   }
+  },
+  {
+   "id": "krakatoa",
+   "name": "Krakatoa",
+   "aliases": [
+    "krakatau"
+   ],
+   "pop": 40,
+   "tags": {
+    "height": 813,
+    "continent": "asia",
+    "volcano": true,
+    "eruptedRecently": true,
+    "range": "other",
+    "onBorder": false,
+    "highestOnContinent": false,
+    "namedPerson": false,
+    "sacred": false,
+    "snowCapped": false
+   }
+  },
+  {
+   "id": "mount-rainier",
+   "name": "Mount Rainier",
+   "aliases": [
+    "rainier",
+    "tahoma"
+   ],
+   "pop": 35,
+   "tags": {
+    "height": 4392,
+    "continent": "northamerica",
+    "volcano": true,
+    "eruptedRecently": false,
+    "range": "other",
+    "onBorder": false,
+    "highestOnContinent": false,
+    "namedPerson": true,
+    "sacred": false,
+    "snowCapped": true
+   }
+  },
+  {
+   "id": "mount-kilauea",
+   "name": "Mount Kilauea",
+   "aliases": [
+    "kilauea"
+   ],
+   "pop": 30,
+   "tags": {
+    "height": 1247,
+    "continent": "oceania",
+    "volcano": true,
+    "eruptedRecently": true,
+    "range": "other",
+    "onBorder": false,
+    "highestOnContinent": false,
+    "namedPerson": false,
+    "sacred": true,
+    "snowCapped": false
+   }
+  },
+  {
+   "id": "mauna-kea",
+   "name": "Mauna Kea",
+   "pop": 30,
+   "tags": {
+    "height": 4207,
+    "continent": "oceania",
+    "volcano": true,
+    "eruptedRecently": false,
+    "range": "other",
+    "onBorder": false,
+    "highestOnContinent": false,
+    "namedPerson": false,
+    "sacred": true,
+    "snowCapped": false
+   }
+  },
+  {
+   "id": "mauna-loa",
+   "name": "Mauna Loa",
+   "pop": 30,
+   "tags": {
+    "height": 4169,
+    "continent": "oceania",
+    "volcano": true,
+    "eruptedRecently": true,
+    "range": "other",
+    "onBorder": false,
+    "highestOnContinent": false,
+    "namedPerson": false,
+    "sacred": false,
+    "snowCapped": false
+   }
+  },
+  {
+   "id": "mount-kenya",
+   "name": "Mount Kenya",
+   "pop": 30,
+   "tags": {
+    "height": 5199,
+    "continent": "africa",
+    "volcano": true,
+    "eruptedRecently": false,
+    "range": "other",
+    "onBorder": false,
+    "highestOnContinent": false,
+    "namedPerson": false,
+    "sacred": true,
+    "snowCapped": true
+   }
+  },
+  {
+   "id": "kangchenjunga",
+   "name": "Kangchenjunga",
+   "aliases": [
+    "kanchenjunga"
+   ],
+   "pop": 30,
+   "tags": {
+    "height": 8586,
+    "continent": "asia",
+    "volcano": false,
+    "eruptedRecently": false,
+    "range": "himalaya",
+    "onBorder": true,
+    "highestOnContinent": false,
+    "namedPerson": false,
+    "sacred": true,
+    "snowCapped": true
+   }
+  },
+  {
+   "id": "annapurna",
+   "name": "Annapurna",
+   "pop": 30,
+   "tags": {
+    "height": 8091,
+    "continent": "asia",
+    "volcano": false,
+    "eruptedRecently": false,
+    "range": "himalaya",
+    "onBorder": false,
+    "highestOnContinent": false,
+    "namedPerson": false,
+    "sacred": false,
+    "snowCapped": true
+   }
+  },
+  {
+   "id": "sugarloaf-mountain",
+   "name": "Sugarloaf Mountain",
+   "aliases": [
+    "sugarloaf",
+    "pão de açúcar"
+   ],
+   "pop": 30,
+   "tags": {
+    "height": 396,
+    "continent": "southamerica",
+    "volcano": false,
+    "eruptedRecently": false,
+    "range": "other",
+    "onBorder": false,
+    "highestOnContinent": false,
+    "namedPerson": false,
+    "sacred": false,
+    "snowCapped": false
+   }
+  },
+  {
+   "id": "mount-kosciuszko",
+   "name": "Mount Kosciuszko",
+   "aliases": [
+    "kosciuszko",
+    "kosciusko"
+   ],
+   "pop": 25,
+   "tags": {
+    "height": 2228,
+    "continent": "oceania",
+    "volcano": false,
+    "eruptedRecently": false,
+    "range": "other",
+    "onBorder": false,
+    "highestOnContinent": true,
+    "namedPerson": true,
+    "sacred": false,
+    "snowCapped": false
+   }
+  },
+  {
+   "id": "mount-cook",
+   "name": "Mount Cook",
+   "aliases": [
+    "aoraki",
+    "aoraki mount cook"
+   ],
+   "pop": 25,
+   "tags": {
+    "height": 3724,
+    "continent": "oceania",
+    "volcano": false,
+    "eruptedRecently": false,
+    "range": "other",
+    "onBorder": false,
+    "highestOnContinent": false,
+    "namedPerson": true,
+    "sacred": true,
+    "snowCapped": true
+   }
+  },
+  {
+   "id": "mount-whitney",
+   "name": "Mount Whitney",
+   "aliases": [
+    "whitney"
+   ],
+   "pop": 25,
+   "tags": {
+    "height": 4421,
+    "continent": "northamerica",
+    "volcano": false,
+    "eruptedRecently": false,
+    "range": "other",
+    "onBorder": false,
+    "highestOnContinent": false,
+    "namedPerson": true,
+    "sacred": false,
+    "snowCapped": false
+   }
+  },
+  {
+   "id": "lhotse",
+   "name": "Lhotse",
+   "pop": 20,
+   "tags": {
+    "height": 8516,
+    "continent": "asia",
+    "volcano": false,
+    "eruptedRecently": false,
+    "range": "himalaya",
+    "onBorder": true,
+    "highestOnContinent": false,
+    "namedPerson": false,
+    "sacred": false,
+    "snowCapped": true
+   }
+  },
+  {
+   "id": "nanga-parbat",
+   "name": "Nanga Parbat",
+   "pop": 20,
+   "tags": {
+    "height": 8126,
+    "continent": "asia",
+    "volcano": false,
+    "eruptedRecently": false,
+    "range": "himalaya",
+    "onBorder": false,
+    "highestOnContinent": false,
+    "namedPerson": false,
+    "sacred": false,
+    "snowCapped": true
+   }
+  },
+  {
+   "id": "mount-kailash",
+   "name": "Mount Kailash",
+   "aliases": [
+    "kailash"
+   ],
+   "pop": 20,
+   "tags": {
+    "height": 6638,
+    "continent": "asia",
+    "volcano": false,
+    "eruptedRecently": false,
+    "range": "himalaya",
+    "onBorder": false,
+    "highestOnContinent": false,
+    "namedPerson": false,
+    "sacred": true,
+    "snowCapped": true
+   }
+  },
+  {
+   "id": "mount-vinson",
+   "name": "Mount Vinson",
+   "aliases": [
+    "vinson massif",
+    "vinson"
+   ],
+   "pop": 20,
+   "tags": {
+    "height": 4892,
+    "continent": "antarctica",
+    "volcano": false,
+    "eruptedRecently": false,
+    "range": "other",
+    "onBorder": false,
+    "highestOnContinent": true,
+    "namedPerson": true,
+    "sacred": false,
+    "snowCapped": true
+   }
+  },
+  {
+   "id": "mount-washington",
+   "name": "Mount Washington",
+   "pop": 20,
+   "tags": {
+    "height": 1917,
+    "continent": "northamerica",
+    "volcano": false,
+    "eruptedRecently": false,
+    "range": "other",
+    "onBorder": false,
+    "highestOnContinent": false,
+    "namedPerson": true,
+    "sacred": false,
+    "snowCapped": false
+   }
+  },
+  {
+   "id": "pikes-peak",
+   "name": "Pikes Peak",
+   "aliases": [
+    "pike's peak"
+   ],
+   "pop": 20,
+   "tags": {
+    "height": 4302,
+    "continent": "northamerica",
+    "volcano": false,
+    "eruptedRecently": false,
+    "range": "rockies",
+    "onBorder": false,
+    "highestOnContinent": false,
+    "namedPerson": true,
+    "sacred": false,
+    "snowCapped": false
+   }
+  },
+  {
+   "id": "mount-hood",
+   "name": "Mount Hood",
+   "pop": 20,
+   "tags": {
+    "height": 3429,
+    "continent": "northamerica",
+    "volcano": true,
+    "eruptedRecently": false,
+    "range": "other",
+    "onBorder": false,
+    "highestOnContinent": false,
+    "namedPerson": true,
+    "sacred": false,
+    "snowCapped": true
+   }
+  },
+  {
+   "id": "half-dome",
+   "name": "Half Dome",
+   "pop": 20,
+   "tags": {
+    "height": 2694,
+    "continent": "northamerica",
+    "volcano": false,
+    "eruptedRecently": false,
+    "range": "other",
+    "onBorder": false,
+    "highestOnContinent": false,
+    "namedPerson": false,
+    "sacred": false,
+    "snowCapped": false
+   }
+  },
+  {
+   "id": "el-capitan",
+   "name": "El Capitan",
+   "aliases": [
+    "el cap"
+   ],
+   "pop": 20,
+   "tags": {
+    "height": 2307,
+    "continent": "northamerica",
+    "volcano": false,
+    "eruptedRecently": false,
+    "range": "other",
+    "onBorder": false,
+    "highestOnContinent": false,
+    "namedPerson": false,
+    "sacred": false,
+    "snowCapped": false
+   }
+  },
+  {
+   "id": "popocatepetl",
+   "name": "Popocatépetl",
+   "aliases": [
+    "popocatepetl",
+    "popo"
+   ],
+   "pop": 20,
+   "tags": {
+    "height": 5426,
+    "continent": "northamerica",
+    "volcano": true,
+    "eruptedRecently": true,
+    "range": "other",
+    "onBorder": false,
+    "highestOnContinent": false,
+    "namedPerson": false,
+    "sacred": true,
+    "snowCapped": true
+   }
+  },
+  {
+   "id": "scafell-pike",
+   "name": "Scafell Pike",
+   "pop": 20,
+   "tags": {
+    "height": 978,
+    "continent": "europe",
+    "volcano": false,
+    "eruptedRecently": false,
+    "range": "other",
+    "onBorder": false,
+    "highestOnContinent": false,
+    "namedPerson": false,
+    "sacred": false,
+    "snowCapped": false
+   }
+  },
+  {
+   "id": "makalu",
+   "name": "Makalu",
+   "pop": 15,
+   "tags": {
+    "height": 8485,
+    "continent": "asia",
+    "volcano": false,
+    "eruptedRecently": false,
+    "range": "himalaya",
+    "onBorder": true,
+    "highestOnContinent": false,
+    "namedPerson": false,
+    "sacred": false,
+    "snowCapped": true
+   }
+  },
+  {
+   "id": "cho-oyu",
+   "name": "Cho Oyu",
+   "pop": 15,
+   "tags": {
+    "height": 8188,
+    "continent": "asia",
+    "volcano": false,
+    "eruptedRecently": false,
+    "range": "himalaya",
+    "onBorder": true,
+    "highestOnContinent": false,
+    "namedPerson": false,
+    "sacred": false,
+    "snowCapped": true
+   }
+  },
+  {
+   "id": "mount-erebus",
+   "name": "Mount Erebus",
+   "aliases": [
+    "erebus"
+   ],
+   "pop": 15,
+   "tags": {
+    "height": 3794,
+    "continent": "antarctica",
+    "volcano": true,
+    "eruptedRecently": true,
+    "range": "other",
+    "onBorder": false,
+    "highestOnContinent": false,
+    "namedPerson": false,
+    "sacred": false,
+    "snowCapped": true
+   }
+  },
+  {
+   "id": "puncak-jaya",
+   "name": "Puncak Jaya",
+   "aliases": [
+    "carstensz pyramid"
+   ],
+   "pop": 15,
+   "tags": {
+    "height": 4884,
+    "continent": "oceania",
+    "volcano": false,
+    "eruptedRecently": false,
+    "range": "other",
+    "onBorder": false,
+    "highestOnContinent": true,
+    "namedPerson": false,
+    "sacred": false,
+    "snowCapped": true
+   }
+  },
+  {
+   "id": "mount-shasta",
+   "name": "Mount Shasta",
+   "aliases": [
+    "shasta"
+   ],
+   "pop": 15,
+   "tags": {
+    "height": 4322,
+    "continent": "northamerica",
+    "volcano": true,
+    "eruptedRecently": false,
+    "range": "other",
+    "onBorder": false,
+    "highestOnContinent": false,
+    "namedPerson": false,
+    "sacred": true,
+    "snowCapped": true
+   }
+  },
+  {
+   "id": "mount-logan",
+   "name": "Mount Logan",
+   "aliases": [
+    "logan"
+   ],
+   "pop": 15,
+   "tags": {
+    "height": 5959,
+    "continent": "northamerica",
+    "volcano": false,
+    "eruptedRecently": false,
+    "range": "other",
+    "onBorder": false,
+    "highestOnContinent": false,
+    "namedPerson": true,
+    "sacred": false,
+    "snowCapped": true
+   }
+  },
+  {
+   "id": "grand-teton",
+   "name": "Grand Teton",
+   "pop": 15,
+   "tags": {
+    "height": 4199,
+    "continent": "northamerica",
+    "volcano": false,
+    "eruptedRecently": false,
+    "range": "rockies",
+    "onBorder": false,
+    "highestOnContinent": false,
+    "namedPerson": false,
+    "sacred": false,
+    "snowCapped": true
+   }
+  },
+  {
+   "id": "chimborazo",
+   "name": "Chimborazo",
+   "pop": 15,
+   "tags": {
+    "height": 6263,
+    "continent": "southamerica",
+    "volcano": true,
+    "eruptedRecently": false,
+    "range": "andes",
+    "onBorder": false,
+    "highestOnContinent": false,
+    "namedPerson": false,
+    "sacred": false,
+    "snowCapped": true
+   }
+  },
+  {
+   "id": "cotopaxi",
+   "name": "Cotopaxi",
+   "pop": 15,
+   "tags": {
+    "height": 5897,
+    "continent": "southamerica",
+    "volcano": true,
+    "eruptedRecently": true,
+    "range": "andes",
+    "onBorder": false,
+    "highestOnContinent": false,
+    "namedPerson": false,
+    "sacred": false,
+    "snowCapped": true
+   }
+  },
+  {
+   "id": "zugspitze",
+   "name": "Zugspitze",
+   "pop": 15,
+   "tags": {
+    "height": 2962,
+    "continent": "europe",
+    "volcano": false,
+    "eruptedRecently": false,
+    "range": "alps",
+    "onBorder": true,
+    "highestOnContinent": false,
+    "namedPerson": false,
+    "sacred": false,
+    "snowCapped": true
+   }
+  },
+  {
+   "id": "jungfrau",
+   "name": "Jungfrau",
+   "pop": 15,
+   "tags": {
+    "height": 4158,
+    "continent": "europe",
+    "volcano": false,
+    "eruptedRecently": false,
+    "range": "alps",
+    "onBorder": false,
+    "highestOnContinent": false,
+    "namedPerson": false,
+    "sacred": false,
+    "snowCapped": true
+   }
+  },
+  {
+   "id": "stromboli",
+   "name": "Stromboli",
+   "pop": 15,
+   "tags": {
+    "height": 924,
+    "continent": "europe",
+    "volcano": true,
+    "eruptedRecently": true,
+    "range": "other",
+    "onBorder": false,
+    "highestOnContinent": false,
+    "namedPerson": false,
+    "sacred": false,
+    "snowCapped": false
+   }
+  },
+  {
+   "id": "eyjafjallajokull",
+   "name": "Eyjafjallajökull",
+   "aliases": [
+    "eyjafjallajokull"
+   ],
+   "pop": 15,
+   "tags": {
+    "height": 1651,
+    "continent": "europe",
+    "volcano": true,
+    "eruptedRecently": true,
+    "range": "other",
+    "onBorder": false,
+    "highestOnContinent": false,
+    "namedPerson": false,
+    "sacred": false,
+    "snowCapped": true
+   }
+  },
+  {
+   "id": "mount-athos",
+   "name": "Mount Athos",
+   "aliases": [
+    "athos"
+   ],
+   "pop": 15,
+   "tags": {
+    "height": 2033,
+    "continent": "europe",
+    "volcano": false,
+    "eruptedRecently": false,
+    "range": "other",
+    "onBorder": false,
+    "highestOnContinent": false,
+    "namedPerson": false,
+    "sacred": true,
+    "snowCapped": false
+   }
+  },
+  {
+   "id": "mont-ventoux",
+   "name": "Mont Ventoux",
+   "aliases": [
+    "ventoux"
+   ],
+   "pop": 15,
+   "tags": {
+    "height": 1909,
+    "continent": "europe",
+    "volcano": false,
+    "eruptedRecently": false,
+    "range": "other",
+    "onBorder": false,
+    "highestOnContinent": false,
+    "namedPerson": false,
+    "sacred": false,
+    "snowCapped": false
+   }
+  },
+  {
+   "id": "mount-pinatubo",
+   "name": "Mount Pinatubo",
+   "aliases": [
+    "pinatubo"
+   ],
+   "pop": 15,
+   "tags": {
+    "height": 1486,
+    "continent": "asia",
+    "volcano": true,
+    "eruptedRecently": true,
+    "range": "other",
+    "onBorder": false,
+    "highestOnContinent": false,
+    "namedPerson": false,
+    "sacred": false,
+    "snowCapped": false
+   }
+  },
+  {
+   "id": "dhaulagiri",
+   "name": "Dhaulagiri",
+   "pop": 10,
+   "tags": {
+    "height": 8167,
+    "continent": "asia",
+    "volcano": false,
+    "eruptedRecently": false,
+    "range": "himalaya",
+    "onBorder": false,
+    "highestOnContinent": false,
+    "namedPerson": false,
+    "sacred": false,
+    "snowCapped": true
+   }
+  },
+  {
+   "id": "manaslu",
+   "name": "Manaslu",
+   "pop": 10,
+   "tags": {
+    "height": 8163,
+    "continent": "asia",
+    "volcano": false,
+    "eruptedRecently": false,
+    "range": "himalaya",
+    "onBorder": false,
+    "highestOnContinent": false,
+    "namedPerson": false,
+    "sacred": false,
+    "snowCapped": true
+   }
+  },
+  {
+   "id": "ama-dablam",
+   "name": "Ama Dablam",
+   "pop": 10,
+   "tags": {
+    "height": 6812,
+    "continent": "asia",
+    "volcano": false,
+    "eruptedRecently": false,
+    "range": "himalaya",
+    "onBorder": false,
+    "highestOnContinent": false,
+    "namedPerson": false,
+    "sacred": false,
+    "snowCapped": true
+   }
+  },
+  {
+   "id": "nanda-devi",
+   "name": "Nanda Devi",
+   "pop": 10,
+   "tags": {
+    "height": 7816,
+    "continent": "asia",
+    "volcano": false,
+    "eruptedRecently": false,
+    "range": "himalaya",
+    "onBorder": false,
+    "highestOnContinent": false,
+    "namedPerson": false,
+    "sacred": true,
+    "snowCapped": true
+   }
+  },
+  {
+   "id": "mount-doom",
+   "name": "Mount Doom",
+   "aliases": [
+    "ngauruhoe",
+    "mount ngauruhoe"
+   ],
+   "pop": 10,
+   "tags": {
+    "height": 2291,
+    "continent": "oceania",
+    "volcano": true,
+    "eruptedRecently": true,
+    "range": "other",
+    "onBorder": false,
+    "highestOnContinent": false,
+    "namedPerson": false,
+    "sacred": false,
+    "snowCapped": false
+   }
+  },
+  {
+   "id": "mount-ruapehu",
+   "name": "Mount Ruapehu",
+   "aliases": [
+    "ruapehu"
+   ],
+   "pop": 10,
+   "tags": {
+    "height": 2797,
+    "continent": "oceania",
+    "volcano": true,
+    "eruptedRecently": true,
+    "range": "other",
+    "onBorder": false,
+    "highestOnContinent": false,
+    "namedPerson": false,
+    "sacred": true,
+    "snowCapped": true
+   }
+  },
+  {
+   "id": "mount-taranaki",
+   "name": "Mount Taranaki",
+   "aliases": [
+    "mount egmont",
+    "taranaki"
+   ],
+   "pop": 10,
+   "tags": {
+    "height": 2518,
+    "continent": "oceania",
+    "volcano": true,
+    "eruptedRecently": false,
+    "range": "other",
+    "onBorder": false,
+    "highestOnContinent": false,
+    "namedPerson": false,
+    "sacred": true,
+    "snowCapped": false
+   }
+  },
+  {
+   "id": "mount-robson",
+   "name": "Mount Robson",
+   "pop": 10,
+   "tags": {
+    "height": 3954,
+    "continent": "northamerica",
+    "volcano": false,
+    "eruptedRecently": false,
+    "range": "rockies",
+    "onBorder": false,
+    "highestOnContinent": false,
+    "namedPerson": true,
+    "sacred": false,
+    "snowCapped": true
+   }
+  },
+  {
+   "id": "mount-elbert",
+   "name": "Mount Elbert",
+   "pop": 10,
+   "tags": {
+    "height": 4401,
+    "continent": "northamerica",
+    "volcano": false,
+    "eruptedRecently": false,
+    "range": "rockies",
+    "onBorder": false,
+    "highestOnContinent": false,
+    "namedPerson": true,
+    "sacred": false,
+    "snowCapped": false
+   }
+  },
+  {
+   "id": "pico-de-orizaba",
+   "name": "Pico de Orizaba",
+   "aliases": [
+    "citlaltepetl",
+    "orizaba"
+   ],
+   "pop": 10,
+   "tags": {
+    "height": 5636,
+    "continent": "northamerica",
+    "volcano": true,
+    "eruptedRecently": false,
+    "range": "other",
+    "onBorder": false,
+    "highestOnContinent": false,
+    "namedPerson": false,
+    "sacred": false,
+    "snowCapped": true
+   }
+  },
+  {
+   "id": "huascaran",
+   "name": "Huascarán",
+   "aliases": [
+    "huascaran"
+   ],
+   "pop": 10,
+   "tags": {
+    "height": 6768,
+    "continent": "southamerica",
+    "volcano": false,
+    "eruptedRecently": false,
+    "range": "andes",
+    "onBorder": false,
+    "highestOnContinent": false,
+    "namedPerson": false,
+    "sacred": false,
+    "snowCapped": true
+   }
+  },
+  {
+   "id": "ojos-del-salado",
+   "name": "Ojos del Salado",
+   "pop": 10,
+   "tags": {
+    "height": 6893,
+    "continent": "southamerica",
+    "volcano": true,
+    "eruptedRecently": false,
+    "range": "andes",
+    "onBorder": true,
+    "highestOnContinent": false,
+    "namedPerson": false,
+    "sacred": false,
+    "snowCapped": false
+   }
+  },
+  {
+   "id": "fitz-roy",
+   "name": "Fitz Roy",
+   "aliases": [
+    "fitzroy",
+    "cerro chaltén"
+   ],
+   "pop": 10,
+   "tags": {
+    "height": 3405,
+    "continent": "southamerica",
+    "volcano": false,
+    "eruptedRecently": false,
+    "range": "andes",
+    "onBorder": true,
+    "highestOnContinent": false,
+    "namedPerson": true,
+    "sacred": false,
+    "snowCapped": true
+   }
+  },
+  {
+   "id": "mount-roraima",
+   "name": "Mount Roraima",
+   "aliases": [
+    "roraima"
+   ],
+   "pop": 10,
+   "tags": {
+    "height": 2810,
+    "continent": "southamerica",
+    "volcano": false,
+    "eruptedRecently": false,
+    "range": "other",
+    "onBorder": true,
+    "highestOnContinent": false,
+    "namedPerson": false,
+    "sacred": true,
+    "snowCapped": false
+   }
+  },
+  {
+   "id": "mount-toubkal",
+   "name": "Mount Toubkal",
+   "aliases": [
+    "toubkal",
+    "jbel toubkal"
+   ],
+   "pop": 10,
+   "tags": {
+    "height": 4167,
+    "continent": "africa",
+    "volcano": false,
+    "eruptedRecently": false,
+    "range": "other",
+    "onBorder": false,
+    "highestOnContinent": false,
+    "namedPerson": false,
+    "sacred": false,
+    "snowCapped": false
+   }
+  },
+  {
+   "id": "mount-stanley",
+   "name": "Mount Stanley",
+   "pop": 10,
+   "tags": {
+    "height": 5109,
+    "continent": "africa",
+    "volcano": false,
+    "eruptedRecently": false,
+    "range": "other",
+    "onBorder": true,
+    "highestOnContinent": false,
+    "namedPerson": true,
+    "sacred": false,
+    "snowCapped": true
+   }
+  },
+  {
+   "id": "mount-cameroon",
+   "name": "Mount Cameroon",
+   "pop": 10,
+   "tags": {
+    "height": 4040,
+    "continent": "africa",
+    "volcano": true,
+    "eruptedRecently": true,
+    "range": "other",
+    "onBorder": false,
+    "highestOnContinent": false,
+    "namedPerson": false,
+    "sacred": false,
+    "snowCapped": false
+   }
+  },
+  {
+   "id": "mount-nyiragongo",
+   "name": "Mount Nyiragongo",
+   "aliases": [
+    "nyiragongo"
+   ],
+   "pop": 10,
+   "tags": {
+    "height": 3470,
+    "continent": "africa",
+    "volcano": true,
+    "eruptedRecently": true,
+    "range": "other",
+    "onBorder": false,
+    "highestOnContinent": false,
+    "namedPerson": false,
+    "sacred": false,
+    "snowCapped": false
+   }
+  },
+  {
+   "id": "grossglockner",
+   "name": "Grossglockner",
+   "aliases": [
+    "großglockner"
+   ],
+   "pop": 10,
+   "tags": {
+    "height": 3798,
+    "continent": "europe",
+    "volcano": false,
+    "eruptedRecently": false,
+    "range": "alps",
+    "onBorder": false,
+    "highestOnContinent": false,
+    "namedPerson": false,
+    "sacred": false,
+    "snowCapped": true
+   }
+  },
+  {
+   "id": "monte-rosa",
+   "name": "Monte Rosa",
+   "aliases": [
+    "dufourspitze"
+   ],
+   "pop": 10,
+   "tags": {
+    "height": 4634,
+    "continent": "europe",
+    "volcano": false,
+    "eruptedRecently": false,
+    "range": "alps",
+    "onBorder": true,
+    "highestOnContinent": false,
+    "namedPerson": false,
+    "sacred": false,
+    "snowCapped": true
+   }
+  },
+  {
+   "id": "hekla",
+   "name": "Hekla",
+   "aliases": [
+    "mount hekla"
+   ],
+   "pop": 10,
+   "tags": {
+    "height": 1491,
+    "continent": "europe",
+    "volcano": true,
+    "eruptedRecently": true,
+    "range": "other",
+    "onBorder": false,
+    "highestOnContinent": false,
+    "namedPerson": false,
+    "sacred": false,
+    "snowCapped": false
+   }
+  },
+  {
+   "id": "mount-parnassus",
+   "name": "Mount Parnassus",
+   "aliases": [
+    "parnassus"
+   ],
+   "pop": 10,
+   "tags": {
+    "height": 2457,
+    "continent": "europe",
+    "volcano": false,
+    "eruptedRecently": false,
+    "range": "other",
+    "onBorder": false,
+    "highestOnContinent": false,
+    "namedPerson": false,
+    "sacred": true,
+    "snowCapped": false
+   }
+  },
+  {
+   "id": "carrauntoohil",
+   "name": "Carrauntoohil",
+   "aliases": [
+    "carrantuohill"
+   ],
+   "pop": 10,
+   "tags": {
+    "height": 1039,
+    "continent": "europe",
+    "volcano": false,
+    "eruptedRecently": false,
+    "range": "other",
+    "onBorder": false,
+    "highestOnContinent": false,
+    "namedPerson": false,
+    "sacred": false,
+    "snowCapped": false
+   }
+  },
+  {
+   "id": "mount-tai",
+   "name": "Mount Tai",
+   "aliases": [
+    "tai shan",
+    "taishan"
+   ],
+   "pop": 10,
+   "tags": {
+    "height": 1545,
+    "continent": "asia",
+    "volcano": false,
+    "eruptedRecently": false,
+    "range": "other",
+    "onBorder": false,
+    "highestOnContinent": false,
+    "namedPerson": false,
+    "sacred": true,
+    "snowCapped": false
+   }
+  },
+  {
+   "id": "huangshan",
+   "name": "Huangshan",
+   "aliases": [
+    "yellow mountain"
+   ],
+   "pop": 10,
+   "tags": {
+    "height": 1864,
+    "continent": "asia",
+    "volcano": false,
+    "eruptedRecently": false,
+    "range": "other",
+    "onBorder": false,
+    "highestOnContinent": false,
+    "namedPerson": false,
+    "sacred": false,
+    "snowCapped": false
+   }
+  },
+  {
+   "id": "mount-kinabalu",
+   "name": "Mount Kinabalu",
+   "aliases": [
+    "kinabalu"
+   ],
+   "pop": 10,
+   "tags": {
+    "height": 4095,
+    "continent": "asia",
+    "volcano": false,
+    "eruptedRecently": false,
+    "range": "other",
+    "onBorder": false,
+    "highestOnContinent": false,
+    "namedPerson": false,
+    "sacred": true,
+    "snowCapped": false
+   }
+  },
+  {
+   "id": "mayon",
+   "name": "Mayon",
+   "aliases": [
+    "mayon volcano",
+    "mount mayon"
+   ],
+   "pop": 10,
+   "tags": {
+    "height": 2462,
+    "continent": "asia",
+    "volcano": true,
+    "eruptedRecently": true,
+    "range": "other",
+    "onBorder": false,
+    "highestOnContinent": false,
+    "namedPerson": false,
+    "sacred": false,
+    "snowCapped": false
+   }
+  },
+  {
+   "id": "mount-tambora",
+   "name": "Mount Tambora",
+   "aliases": [
+    "tambora"
+   ],
+   "pop": 10,
+   "tags": {
+    "height": 2850,
+    "continent": "asia",
+    "volcano": true,
+    "eruptedRecently": true,
+    "range": "other",
+    "onBorder": false,
+    "highestOnContinent": false,
+    "namedPerson": false,
+    "sacred": false,
+    "snowCapped": false
+   }
+  },
+  {
+   "id": "mount-damavand",
+   "name": "Mount Damavand",
+   "aliases": [
+    "damavand"
+   ],
+   "pop": 10,
+   "tags": {
+    "height": 5610,
+    "continent": "asia",
+    "volcano": true,
+    "eruptedRecently": false,
+    "range": "other",
+    "onBorder": false,
+    "highestOnContinent": false,
+    "namedPerson": false,
+    "sacred": true,
+    "snowCapped": true
+   }
+  },
+  {
+   "id": "mount-hermon",
+   "name": "Mount Hermon",
+   "aliases": [
+    "hermon"
+   ],
+   "pop": 10,
+   "tags": {
+    "height": 2814,
+    "continent": "asia",
+    "volcano": false,
+    "eruptedRecently": false,
+    "range": "other",
+    "onBorder": true,
+    "highestOnContinent": false,
+    "namedPerson": false,
+    "sacred": true,
+    "snowCapped": false
+   }
+  },
+  {
+   "id": "ras-dashen",
+   "name": "Ras Dashen",
+   "aliases": [
+    "ras dejen"
+   ],
+   "pop": 5,
+   "tags": {
+    "height": 4550,
+    "continent": "africa",
+    "volcano": false,
+    "eruptedRecently": false,
+    "range": "other",
+    "onBorder": false,
+    "highestOnContinent": false,
+    "namedPerson": false,
+    "sacred": false,
+    "snowCapped": false
+   }
+  },
+  {
+   "id": "mount-emei",
+   "name": "Mount Emei",
+   "aliases": [
+    "emei shan"
+   ],
+   "pop": 5,
+   "tags": {
+    "height": 3099,
+    "continent": "asia",
+    "volcano": false,
+    "eruptedRecently": false,
+    "range": "other",
+    "onBorder": false,
+    "highestOnContinent": false,
+    "namedPerson": false,
+    "sacred": true,
+    "snowCapped": false
+   }
+  }
+ ]
+}

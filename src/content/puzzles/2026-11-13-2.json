@@ -1,0 +1,50 @@
+{
+  "id": "console-nintendo-cartridge",
+  "area": "games",
+  "prompt": "Name a games console",
+  "poolId": "console",
+  "difficulty": "easy",
+  "vein": "Nintendo's disc-free TV consoles",
+  "filters": [
+    {
+      "rule": "No motion controls",
+      "test": {
+        "tag": "motion",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Not released in the 2000s",
+      "test": {
+        "tag": "released",
+        "op": "!=",
+        "value": "2000s"
+      }
+    },
+    {
+      "rule": "Doesn't play discs",
+      "test": {
+        "tag": "discs",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Not a handheld",
+      "test": {
+        "tag": "handheld",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Made by Nintendo",
+      "test": {
+        "tag": "maker",
+        "op": "==",
+        "value": "nintendo"
+      }
+    }
+  ]
+}

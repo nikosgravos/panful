@@ -1,0 +1,50 @@
+{
+  "id": "primate-gripping-tails",
+  "area": "nature",
+  "prompt": "Name a primate",
+  "poolId": "primate",
+  "difficulty": "medium",
+  "vein": "Tree monkeys that hang by their tails",
+  "filters": [
+    {
+      "rule": "Has a tail",
+      "test": {
+        "tag": "tail",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "Bigger than a cat",
+      "test": {
+        "tag": "size",
+        "op": "!=",
+        "value": "small"
+      }
+    },
+    {
+      "rule": "No brightly coloured face",
+      "test": {
+        "tag": "colourfulFace",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Lives mostly up in trees",
+      "test": {
+        "tag": "trees",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "Can grip with its tail",
+      "test": {
+        "tag": "gripTail",
+        "op": "==",
+        "value": true
+      }
+    }
+  ]
+}

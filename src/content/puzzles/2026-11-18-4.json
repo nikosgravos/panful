@@ -1,0 +1,50 @@
+{
+  "id": "casino-solo-number-luck",
+  "area": "games",
+  "prompt": "Name a casino game",
+  "poolId": "casino",
+  "difficulty": "medium",
+  "vein": "Pure-luck tickets and draws, no dealer",
+  "filters": [
+    {
+      "rule": "No 'poker' in its name",
+      "test": {
+        "tag": "pokerInName",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "All down to luck",
+      "test": {
+        "tag": "skill",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "No dealer or croupier",
+      "test": {
+        "tag": "dealer",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Not played on a machine",
+      "test": {
+        "tag": "kit",
+        "op": "!=",
+        "value": "machine"
+      }
+    },
+    {
+      "rule": "You play against the house",
+      "test": {
+        "tag": "vsHouse",
+        "op": "==",
+        "value": true
+      }
+    }
+  ]
+}

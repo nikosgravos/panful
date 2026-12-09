@@ -1,0 +1,50 @@
+{
+  "id": "playground-running-no-it",
+  "area": "games",
+  "prompt": "Name a playground game",
+  "poolId": "playground",
+  "difficulty": "easy",
+  "vein": "Running games with no ball and no 'it'",
+  "filters": [
+    {
+      "rule": "Not played sitting down",
+      "test": {
+        "tag": "sitting",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Involves running around",
+      "test": {
+        "tag": "running",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "Needs 3 or more players",
+      "test": {
+        "tag": "players",
+        "op": ">=",
+        "value": 3
+      }
+    },
+    {
+      "rule": "Nobody is 'it'",
+      "test": {
+        "tag": "hasIt",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "No ball needed",
+      "test": {
+        "tag": "ball",
+        "op": "==",
+        "value": false
+      }
+    }
+  ]
+}

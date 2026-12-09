@@ -1,0 +1,1529 @@
+{
+ "id": "container",
+ "title": "Containers",
+ "rules": "A type of container for holding or carrying things, by its everyday name. Appliances, furniture and bags with a brand name don't count. material = what it's usually made of: plastic, glass, metal, wood, paper (and cardboard), fabric, clay (pottery and ceramic), other. lid = usually has a lid, cap or cork. liquid = mainly holds liquids. handle = usually has a handle or handles. kitchen = mainly found in the kitchen or used for food and drink. size = small (fits in one hand), medium (you carry it in your arms), large (too big to carry when full). thrownAway = usually thrown away or recycled after one use. wheels = usually has wheels.",
+ "source": "Hand-made list: scripts/pools/lists/container.txt (npm run pool:list container)",
+ "built": "2026-12-09",
+ "answers": [
+  {
+   "id": "box",
+   "name": "Box",
+   "aliases": [
+    "boxes"
+   ],
+   "pop": 95,
+   "tags": {
+    "material": "paper",
+    "lid": true,
+    "liquid": false,
+    "handle": false,
+    "kitchen": false,
+    "size": "medium",
+    "thrownAway": false,
+    "wheels": false
+   }
+  },
+  {
+   "id": "jar",
+   "name": "Jar",
+   "aliases": [
+    "jars"
+   ],
+   "pop": 90,
+   "tags": {
+    "material": "glass",
+    "lid": true,
+    "liquid": false,
+    "handle": false,
+    "kitchen": true,
+    "size": "small",
+    "thrownAway": false,
+    "wheels": false
+   }
+  },
+  {
+   "id": "bottle",
+   "name": "Bottle",
+   "aliases": [
+    "bottles"
+   ],
+   "pop": 90,
+   "tags": {
+    "material": "plastic",
+    "lid": true,
+    "liquid": true,
+    "handle": false,
+    "kitchen": true,
+    "size": "small",
+    "thrownAway": true,
+    "wheels": false
+   }
+  },
+  {
+   "id": "bucket",
+   "name": "Bucket",
+   "aliases": [
+    "pail"
+   ],
+   "pop": 85,
+   "tags": {
+    "material": "plastic",
+    "lid": false,
+    "liquid": true,
+    "handle": true,
+    "kitchen": false,
+    "size": "medium",
+    "thrownAway": false,
+    "wheels": false
+   }
+  },
+  {
+   "id": "bag",
+   "name": "Bag",
+   "aliases": [
+    "bags"
+   ],
+   "pop": 85,
+   "tags": {
+    "material": "plastic",
+    "lid": false,
+    "liquid": false,
+    "handle": true,
+    "kitchen": false,
+    "size": "medium",
+    "thrownAway": true,
+    "wheels": false
+   }
+  },
+  {
+   "id": "basket",
+   "name": "Basket",
+   "aliases": [
+    "baskets"
+   ],
+   "pop": 80,
+   "tags": {
+    "material": "other",
+    "lid": false,
+    "liquid": false,
+    "handle": true,
+    "kitchen": false,
+    "size": "medium",
+    "thrownAway": false,
+    "wheels": false
+   }
+  },
+  {
+   "id": "cup",
+   "name": "Cup",
+   "pop": 75,
+   "tags": {
+    "material": "clay",
+    "lid": false,
+    "liquid": true,
+    "handle": true,
+    "kitchen": true,
+    "size": "small",
+    "thrownAway": false,
+    "wheels": false
+   }
+  },
+  {
+   "id": "bowl",
+   "name": "Bowl",
+   "pop": 75,
+   "tags": {
+    "material": "clay",
+    "lid": false,
+    "liquid": false,
+    "handle": false,
+    "kitchen": true,
+    "size": "small",
+    "thrownAway": false,
+    "wheels": false
+   }
+  },
+  {
+   "id": "can",
+   "name": "Can",
+   "aliases": [
+    "tin can"
+   ],
+   "pop": 75,
+   "tags": {
+    "material": "metal",
+    "lid": true,
+    "liquid": false,
+    "handle": false,
+    "kitchen": true,
+    "size": "small",
+    "thrownAway": true,
+    "wheels": false
+   }
+  },
+  {
+   "id": "barrel",
+   "name": "Barrel",
+   "aliases": [
+    "barrels",
+    "cask"
+   ],
+   "pop": 70,
+   "tags": {
+    "material": "wood",
+    "lid": true,
+    "liquid": true,
+    "handle": false,
+    "kitchen": false,
+    "size": "large",
+    "thrownAway": false,
+    "wheels": false
+   }
+  },
+  {
+   "id": "crate",
+   "name": "Crate",
+   "pop": 70,
+   "tags": {
+    "material": "wood",
+    "lid": false,
+    "liquid": false,
+    "handle": false,
+    "kitchen": false,
+    "size": "large",
+    "thrownAway": false,
+    "wheels": false
+   }
+  },
+  {
+   "id": "bin",
+   "name": "Bin",
+   "aliases": [
+    "trash can",
+    "rubbish bin",
+    "garbage can",
+    "dustbin",
+    "wastebasket"
+   ],
+   "pop": 70,
+   "tags": {
+    "material": "plastic",
+    "lid": true,
+    "liquid": false,
+    "handle": false,
+    "kitchen": false,
+    "size": "medium",
+    "thrownAway": false,
+    "wheels": false
+   }
+  },
+  {
+   "id": "jug",
+   "name": "Jug",
+   "aliases": [
+    "pitcher"
+   ],
+   "pop": 65,
+   "tags": {
+    "material": "glass",
+    "lid": false,
+    "liquid": true,
+    "handle": true,
+    "kitchen": true,
+    "size": "medium",
+    "thrownAway": false,
+    "wheels": false
+   }
+  },
+  {
+   "id": "vase",
+   "name": "Vase",
+   "pop": 65,
+   "tags": {
+    "material": "glass",
+    "lid": false,
+    "liquid": true,
+    "handle": false,
+    "kitchen": false,
+    "size": "medium",
+    "thrownAway": false,
+    "wheels": false
+   }
+  },
+  {
+   "id": "tupperware",
+   "name": "Tupperware",
+   "aliases": [
+    "lunchbox",
+    "lunch box",
+    "food container"
+   ],
+   "pop": 65,
+   "tags": {
+    "material": "plastic",
+    "lid": true,
+    "liquid": false,
+    "handle": false,
+    "kitchen": true,
+    "size": "small",
+    "thrownAway": false,
+    "wheels": false
+   }
+  },
+  {
+   "id": "suitcase",
+   "name": "Suitcase",
+   "aliases": [
+    "luggage"
+   ],
+   "pop": 65,
+   "tags": {
+    "material": "plastic",
+    "lid": false,
+    "liquid": false,
+    "handle": true,
+    "kitchen": false,
+    "size": "medium",
+    "thrownAway": false,
+    "wheels": true
+   }
+  },
+  {
+   "id": "chest",
+   "name": "Chest",
+   "aliases": [
+    "treasure chest"
+   ],
+   "pop": 60,
+   "tags": {
+    "material": "wood",
+    "lid": true,
+    "liquid": false,
+    "handle": true,
+    "kitchen": false,
+    "size": "large",
+    "thrownAway": false,
+    "wheels": false
+   }
+  },
+  {
+   "id": "carton",
+   "name": "Carton",
+   "aliases": [
+    "milk carton",
+    "juice carton"
+   ],
+   "pop": 60,
+   "tags": {
+    "material": "paper",
+    "lid": true,
+    "liquid": true,
+    "handle": false,
+    "kitchen": true,
+    "size": "small",
+    "thrownAway": true,
+    "wheels": false
+   }
+  },
+  {
+   "id": "mug",
+   "name": "Mug",
+   "pop": 60,
+   "tags": {
+    "material": "clay",
+    "lid": false,
+    "liquid": true,
+    "handle": true,
+    "kitchen": true,
+    "size": "small",
+    "thrownAway": false,
+    "wheels": false
+   }
+  },
+  {
+   "id": "pot",
+   "name": "Pot",
+   "aliases": [
+    "cooking pot",
+    "saucepan"
+   ],
+   "pop": 60,
+   "tags": {
+    "material": "metal",
+    "lid": true,
+    "liquid": false,
+    "handle": true,
+    "kitchen": true,
+    "size": "medium",
+    "thrownAway": false,
+    "wheels": false
+   }
+  },
+  {
+   "id": "envelope",
+   "name": "Envelope",
+   "pop": 55,
+   "tags": {
+    "material": "paper",
+    "lid": false,
+    "liquid": false,
+    "handle": false,
+    "kitchen": false,
+    "size": "small",
+    "thrownAway": true,
+    "wheels": false
+   }
+  },
+  {
+   "id": "tank",
+   "name": "Tank",
+   "aliases": [
+    "fish tank",
+    "water tank"
+   ],
+   "pop": 50,
+   "tags": {
+    "material": "glass",
+    "lid": false,
+    "liquid": true,
+    "handle": false,
+    "kitchen": false,
+    "size": "large",
+    "thrownAway": false,
+    "wheels": false
+   }
+  },
+  {
+   "id": "thermos",
+   "name": "Thermos",
+   "aliases": [
+    "vacuum flask"
+   ],
+   "pop": 50,
+   "tags": {
+    "material": "metal",
+    "lid": true,
+    "liquid": true,
+    "handle": false,
+    "kitchen": true,
+    "size": "small",
+    "thrownAway": false,
+    "wheels": false
+   }
+  },
+  {
+   "id": "shipping-container",
+   "name": "Shipping container",
+   "pop": 50,
+   "tags": {
+    "material": "metal",
+    "lid": false,
+    "liquid": false,
+    "handle": false,
+    "kitchen": false,
+    "size": "large",
+    "thrownAway": false,
+    "wheels": false
+   }
+  },
+  {
+   "id": "glass",
+   "name": "Glass",
+   "aliases": [
+    "drinking glass"
+   ],
+   "pop": 50,
+   "tags": {
+    "material": "glass",
+    "lid": false,
+    "liquid": true,
+    "handle": false,
+    "kitchen": true,
+    "size": "small",
+    "thrownAway": false,
+    "wheels": false
+   }
+  },
+  {
+   "id": "water-bottle",
+   "name": "Water bottle",
+   "pop": 50,
+   "tags": {
+    "material": "plastic",
+    "lid": true,
+    "liquid": true,
+    "handle": false,
+    "kitchen": true,
+    "size": "small",
+    "thrownAway": false,
+    "wheels": false
+   }
+  },
+  {
+   "id": "backpack",
+   "name": "Backpack",
+   "aliases": [
+    "rucksack",
+    "schoolbag"
+   ],
+   "pop": 50,
+   "tags": {
+    "material": "fabric",
+    "lid": false,
+    "liquid": false,
+    "handle": true,
+    "kitchen": false,
+    "size": "medium",
+    "thrownAway": false,
+    "wheels": false
+   }
+  },
+  {
+   "id": "tub",
+   "name": "Tub",
+   "pop": 45,
+   "tags": {
+    "material": "plastic",
+    "lid": true,
+    "liquid": false,
+    "handle": false,
+    "kitchen": true,
+    "size": "small",
+    "thrownAway": false,
+    "wheels": false
+   }
+  },
+  {
+   "id": "tin",
+   "name": "Tin",
+   "aliases": [
+    "biscuit tin",
+    "cookie tin"
+   ],
+   "pop": 45,
+   "tags": {
+    "material": "metal",
+    "lid": true,
+    "liquid": false,
+    "handle": false,
+    "kitchen": true,
+    "size": "small",
+    "thrownAway": false,
+    "wheels": false
+   }
+  },
+  {
+   "id": "canister",
+   "name": "Canister",
+   "pop": 40,
+   "tags": {
+    "material": "metal",
+    "lid": true,
+    "liquid": false,
+    "handle": false,
+    "kitchen": true,
+    "size": "small",
+    "thrownAway": false,
+    "wheels": false
+   }
+  },
+  {
+   "id": "wheelie-bin",
+   "name": "Wheelie bin",
+   "pop": 40,
+   "tags": {
+    "material": "plastic",
+    "lid": true,
+    "liquid": false,
+    "handle": true,
+    "kitchen": false,
+    "size": "large",
+    "thrownAway": false,
+    "wheels": true
+   }
+  },
+  {
+   "id": "urn",
+   "name": "Urn",
+   "pop": 40,
+   "tags": {
+    "material": "clay",
+    "lid": true,
+    "liquid": false,
+    "handle": true,
+    "kitchen": false,
+    "size": "medium",
+    "thrownAway": false,
+    "wheels": false
+   }
+  },
+  {
+   "id": "teapot",
+   "name": "Teapot",
+   "pop": 40,
+   "tags": {
+    "material": "clay",
+    "lid": true,
+    "liquid": true,
+    "handle": true,
+    "kitchen": true,
+    "size": "medium",
+    "thrownAway": false,
+    "wheels": false
+   }
+  },
+  {
+   "id": "watering-can",
+   "name": "Watering can",
+   "pop": 40,
+   "tags": {
+    "material": "plastic",
+    "lid": false,
+    "liquid": true,
+    "handle": true,
+    "kitchen": false,
+    "size": "medium",
+    "thrownAway": false,
+    "wheels": false
+   }
+  },
+  {
+   "id": "wheelbarrow",
+   "name": "Wheelbarrow",
+   "pop": 40,
+   "tags": {
+    "material": "metal",
+    "lid": false,
+    "liquid": false,
+    "handle": true,
+    "kitchen": false,
+    "size": "large",
+    "thrownAway": false,
+    "wheels": true
+   }
+  },
+  {
+   "id": "sack",
+   "name": "Sack",
+   "aliases": [
+    "sacks"
+   ],
+   "pop": 40,
+   "tags": {
+    "material": "fabric",
+    "lid": false,
+    "liquid": false,
+    "handle": false,
+    "kitchen": false,
+    "size": "large",
+    "thrownAway": false,
+    "wheels": false
+   }
+  },
+  {
+   "id": "toolbox",
+   "name": "Toolbox",
+   "aliases": [
+    "tool box"
+   ],
+   "pop": 40,
+   "tags": {
+    "material": "metal",
+    "lid": true,
+    "liquid": false,
+    "handle": true,
+    "kitchen": false,
+    "size": "medium",
+    "thrownAway": false,
+    "wheels": false
+   }
+  },
+  {
+   "id": "cardboard-box",
+   "name": "Cardboard box",
+   "pop": 40,
+   "tags": {
+    "material": "paper",
+    "lid": true,
+    "liquid": false,
+    "handle": false,
+    "kitchen": false,
+    "size": "medium",
+    "thrownAway": true,
+    "wheels": false
+   }
+  },
+  {
+   "id": "plastic-bag",
+   "name": "Plastic bag",
+   "aliases": [
+    "carrier bag"
+   ],
+   "pop": 40,
+   "tags": {
+    "material": "plastic",
+    "lid": false,
+    "liquid": false,
+    "handle": true,
+    "kitchen": false,
+    "size": "medium",
+    "thrownAway": true,
+    "wheels": false
+   }
+  },
+  {
+   "id": "kettle",
+   "name": "Kettle",
+   "pop": 35,
+   "tags": {
+    "material": "metal",
+    "lid": true,
+    "liquid": true,
+    "handle": true,
+    "kitchen": true,
+    "size": "medium",
+    "thrownAway": false,
+    "wheels": false
+   }
+  },
+  {
+   "id": "purse",
+   "name": "Purse",
+   "aliases": [
+    "wallet",
+    "handbag"
+   ],
+   "pop": 35,
+   "tags": {
+    "material": "fabric",
+    "lid": false,
+    "liquid": false,
+    "handle": true,
+    "kitchen": false,
+    "size": "small",
+    "thrownAway": false,
+    "wheels": false
+   }
+  },
+  {
+   "id": "tray",
+   "name": "Tray",
+   "pop": 35,
+   "tags": {
+    "material": "metal",
+    "lid": false,
+    "liquid": false,
+    "handle": true,
+    "kitchen": true,
+    "size": "medium",
+    "thrownAway": false,
+    "wheels": false
+   }
+  },
+  {
+   "id": "plate",
+   "name": "Plate",
+   "pop": 35,
+   "tags": {
+    "material": "clay",
+    "lid": false,
+    "liquid": false,
+    "handle": false,
+    "kitchen": true,
+    "size": "small",
+    "thrownAway": false,
+    "wheels": false
+   }
+  },
+  {
+   "id": "pan",
+   "name": "Pan",
+   "aliases": [
+    "frying pan"
+   ],
+   "pop": 35,
+   "tags": {
+    "material": "metal",
+    "lid": false,
+    "liquid": false,
+    "handle": true,
+    "kitchen": true,
+    "size": "medium",
+    "thrownAway": false,
+    "wheels": false
+   }
+  },
+  {
+   "id": "cool-box",
+   "name": "Cool box",
+   "aliases": [
+    "cooler",
+    "esky",
+    "cool bag",
+    "ice chest"
+   ],
+   "pop": 35,
+   "tags": {
+    "material": "plastic",
+    "lid": true,
+    "liquid": false,
+    "handle": true,
+    "kitchen": true,
+    "size": "medium",
+    "thrownAway": false,
+    "wheels": false
+   }
+  },
+  {
+   "id": "pencil-case",
+   "name": "Pencil case",
+   "pop": 35,
+   "tags": {
+    "material": "fabric",
+    "lid": false,
+    "liquid": false,
+    "handle": false,
+    "kitchen": false,
+    "size": "small",
+    "thrownAway": false,
+    "wheels": false
+   }
+  },
+  {
+   "id": "piggy-bank",
+   "name": "Piggy bank",
+   "aliases": [
+    "money box"
+   ],
+   "pop": 35,
+   "tags": {
+    "material": "clay",
+    "lid": false,
+    "liquid": false,
+    "handle": false,
+    "kitchen": false,
+    "size": "small",
+    "thrownAway": false,
+    "wheels": false
+   }
+  },
+  {
+   "id": "flower-pot",
+   "name": "Flower pot",
+   "aliases": [
+    "plant pot",
+    "pot plant"
+   ],
+   "pop": 35,
+   "tags": {
+    "material": "clay",
+    "lid": false,
+    "liquid": false,
+    "handle": false,
+    "kitchen": false,
+    "size": "small",
+    "thrownAway": false,
+    "wheels": false
+   }
+  },
+  {
+   "id": "flask",
+   "name": "Flask",
+   "aliases": [
+    "hip flask"
+   ],
+   "pop": 30,
+   "tags": {
+    "material": "metal",
+    "lid": true,
+    "liquid": true,
+    "handle": false,
+    "kitchen": false,
+    "size": "small",
+    "thrownAway": false,
+    "wheels": false
+   }
+  },
+  {
+   "id": "trunk",
+   "name": "Trunk",
+   "aliases": [
+    "steamer trunk"
+   ],
+   "pop": 30,
+   "tags": {
+    "material": "wood",
+    "lid": true,
+    "liquid": false,
+    "handle": true,
+    "kitchen": false,
+    "size": "large",
+    "thrownAway": false,
+    "wheels": false
+   }
+  },
+  {
+   "id": "cauldron",
+   "name": "Cauldron",
+   "pop": 30,
+   "tags": {
+    "material": "metal",
+    "lid": false,
+    "liquid": true,
+    "handle": true,
+    "kitchen": false,
+    "size": "large",
+    "thrownAway": false,
+    "wheels": false
+   }
+  },
+  {
+   "id": "hamper",
+   "name": "Hamper",
+   "aliases": [
+    "picnic basket",
+    "picnic hamper"
+   ],
+   "pop": 30,
+   "tags": {
+    "material": "other",
+    "lid": true,
+    "liquid": false,
+    "handle": true,
+    "kitchen": true,
+    "size": "medium",
+    "thrownAway": false,
+    "wheels": false
+   }
+  },
+  {
+   "id": "jewellery-box",
+   "name": "Jewellery box",
+   "aliases": [
+    "jewelry box",
+    "trinket box"
+   ],
+   "pop": 30,
+   "tags": {
+    "material": "wood",
+    "lid": true,
+    "liquid": false,
+    "handle": false,
+    "kitchen": false,
+    "size": "small",
+    "thrownAway": false,
+    "wheels": false
+   }
+  },
+  {
+   "id": "shoebox",
+   "name": "Shoebox",
+   "aliases": [
+    "shoe box"
+   ],
+   "pop": 30,
+   "tags": {
+    "material": "paper",
+    "lid": true,
+    "liquid": false,
+    "handle": false,
+    "kitchen": false,
+    "size": "medium",
+    "thrownAway": false,
+    "wheels": false
+   }
+  },
+  {
+   "id": "paper-bag",
+   "name": "Paper bag",
+   "pop": 30,
+   "tags": {
+    "material": "paper",
+    "lid": false,
+    "liquid": false,
+    "handle": true,
+    "kitchen": true,
+    "size": "medium",
+    "thrownAway": true,
+    "wheels": false
+   }
+  },
+  {
+   "id": "coffin",
+   "name": "Coffin",
+   "aliases": [
+    "casket"
+   ],
+   "pop": 30,
+   "tags": {
+    "material": "wood",
+    "lid": true,
+    "liquid": false,
+    "handle": true,
+    "kitchen": false,
+    "size": "large",
+    "thrownAway": false,
+    "wheels": false
+   }
+  },
+  {
+   "id": "safe",
+   "name": "Safe",
+   "pop": 30,
+   "tags": {
+    "material": "metal",
+    "lid": false,
+    "liquid": false,
+    "handle": true,
+    "kitchen": false,
+    "size": "large",
+    "thrownAway": false,
+    "wheels": false
+   }
+  },
+  {
+   "id": "laundry-basket",
+   "name": "Laundry basket",
+   "aliases": [
+    "hamper basket"
+   ],
+   "pop": 30,
+   "tags": {
+    "material": "plastic",
+    "lid": false,
+    "liquid": false,
+    "handle": true,
+    "kitchen": false,
+    "size": "medium",
+    "thrownAway": false,
+    "wheels": false
+   }
+  },
+  {
+   "id": "decanter",
+   "name": "Decanter",
+   "aliases": [
+    "carafe"
+   ],
+   "pop": 25,
+   "tags": {
+    "material": "glass",
+    "lid": true,
+    "liquid": true,
+    "handle": false,
+    "kitchen": true,
+    "size": "medium",
+    "thrownAway": false,
+    "wheels": false
+   }
+  },
+  {
+   "id": "pouch",
+   "name": "Pouch",
+   "pop": 25,
+   "tags": {
+    "material": "fabric",
+    "lid": false,
+    "liquid": false,
+    "handle": false,
+    "kitchen": false,
+    "size": "small",
+    "thrownAway": false,
+    "wheels": false
+   }
+  },
+  {
+   "id": "drum",
+   "name": "Drum",
+   "aliases": [
+    "oil drum"
+   ],
+   "pop": 25,
+   "tags": {
+    "material": "metal",
+    "lid": true,
+    "liquid": true,
+    "handle": false,
+    "kitchen": false,
+    "size": "large",
+    "thrownAway": false,
+    "wheels": false
+   }
+  },
+  {
+   "id": "jerrycan",
+   "name": "Jerrycan",
+   "aliases": [
+    "jerry can",
+    "petrol can",
+    "gas can"
+   ],
+   "pop": 25,
+   "tags": {
+    "material": "metal",
+    "lid": true,
+    "liquid": true,
+    "handle": true,
+    "kitchen": false,
+    "size": "medium",
+    "thrownAway": false,
+    "wheels": false
+   }
+  },
+  {
+   "id": "bin-bag",
+   "name": "Bin bag",
+   "aliases": [
+    "bin liner",
+    "trash bag",
+    "garbage bag"
+   ],
+   "pop": 25,
+   "tags": {
+    "material": "plastic",
+    "lid": false,
+    "liquid": false,
+    "handle": false,
+    "kitchen": false,
+    "size": "large",
+    "thrownAway": true,
+    "wheels": false
+   }
+  },
+  {
+   "id": "test-tube",
+   "name": "Test tube",
+   "pop": 25,
+   "tags": {
+    "material": "glass",
+    "lid": false,
+    "liquid": true,
+    "handle": false,
+    "kitchen": false,
+    "size": "small",
+    "thrownAway": false,
+    "wheels": false
+   }
+  },
+  {
+   "id": "beaker",
+   "name": "Beaker",
+   "pop": 25,
+   "tags": {
+    "material": "glass",
+    "lid": false,
+    "liquid": true,
+    "handle": false,
+    "kitchen": false,
+    "size": "small",
+    "thrownAway": false,
+    "wheels": false
+   }
+  },
+  {
+   "id": "matchbox",
+   "name": "Matchbox",
+   "pop": 25,
+   "tags": {
+    "material": "paper",
+    "lid": false,
+    "liquid": false,
+    "handle": false,
+    "kitchen": false,
+    "size": "small",
+    "thrownAway": false,
+    "wheels": false
+   }
+  },
+  {
+   "id": "egg-carton",
+   "name": "Egg carton",
+   "aliases": [
+    "egg box"
+   ],
+   "pop": 25,
+   "tags": {
+    "material": "paper",
+    "lid": true,
+    "liquid": false,
+    "handle": false,
+    "kitchen": true,
+    "size": "small",
+    "thrownAway": true,
+    "wheels": false
+   }
+  },
+  {
+   "id": "pizza-box",
+   "name": "Pizza box",
+   "pop": 25,
+   "tags": {
+    "material": "paper",
+    "lid": true,
+    "liquid": false,
+    "handle": false,
+    "kitchen": true,
+    "size": "medium",
+    "thrownAway": true,
+    "wheels": false
+   }
+  },
+  {
+   "id": "takeaway-box",
+   "name": "Takeaway box",
+   "aliases": [
+    "takeout box",
+    "clamshell"
+   ],
+   "pop": 25,
+   "tags": {
+    "material": "plastic",
+    "lid": true,
+    "liquid": false,
+    "handle": false,
+    "kitchen": true,
+    "size": "small",
+    "thrownAway": true,
+    "wheels": false
+   }
+  },
+  {
+   "id": "mason-jar",
+   "name": "Mason jar",
+   "aliases": [
+    "kilner jar"
+   ],
+   "pop": 25,
+   "tags": {
+    "material": "glass",
+    "lid": true,
+    "liquid": false,
+    "handle": false,
+    "kitchen": true,
+    "size": "small",
+    "thrownAway": false,
+    "wheels": false
+   }
+  },
+  {
+   "id": "trolley",
+   "name": "Trolley",
+   "aliases": [
+    "shopping trolley",
+    "shopping cart"
+   ],
+   "pop": 25,
+   "tags": {
+    "material": "metal",
+    "lid": false,
+    "liquid": false,
+    "handle": true,
+    "kitchen": false,
+    "size": "large",
+    "thrownAway": false,
+    "wheels": true
+   }
+  },
+  {
+   "id": "recycling-bin",
+   "name": "Recycling bin",
+   "pop": 25,
+   "tags": {
+    "material": "plastic",
+    "lid": true,
+    "liquid": false,
+    "handle": false,
+    "kitchen": false,
+    "size": "medium",
+    "thrownAway": false,
+    "wheels": false
+   }
+  },
+  {
+   "id": "aquarium",
+   "name": "Aquarium",
+   "pop": 25,
+   "tags": {
+    "material": "glass",
+    "lid": false,
+    "liquid": true,
+    "handle": false,
+    "kitchen": false,
+    "size": "large",
+    "thrownAway": false,
+    "wheels": false
+   }
+  },
+  {
+   "id": "briefcase",
+   "name": "Briefcase",
+   "pop": 25,
+   "tags": {
+    "material": "other",
+    "lid": false,
+    "liquid": false,
+    "handle": true,
+    "kitchen": false,
+    "size": "medium",
+    "thrownAway": false,
+    "wheels": false
+   }
+  },
+  {
+   "id": "locker",
+   "name": "Locker",
+   "pop": 25,
+   "tags": {
+    "material": "metal",
+    "lid": false,
+    "liquid": false,
+    "handle": true,
+    "kitchen": false,
+    "size": "large",
+    "thrownAway": false,
+    "wheels": false
+   }
+  },
+  {
+   "id": "vat",
+   "name": "Vat",
+   "pop": 20,
+   "tags": {
+    "material": "metal",
+    "lid": false,
+    "liquid": true,
+    "handle": false,
+    "kitchen": false,
+    "size": "large",
+    "thrownAway": false,
+    "wheels": false
+   }
+  },
+  {
+   "id": "silo",
+   "name": "Silo",
+   "pop": 20,
+   "tags": {
+    "material": "metal",
+    "lid": true,
+    "liquid": false,
+    "handle": false,
+    "kitchen": false,
+    "size": "large",
+    "thrownAway": false,
+    "wheels": false
+   }
+  },
+  {
+   "id": "pill-bottle",
+   "name": "Pill bottle",
+   "aliases": [
+    "pill box",
+    "pillbox"
+   ],
+   "pop": 20,
+   "tags": {
+    "material": "plastic",
+    "lid": true,
+    "liquid": false,
+    "handle": false,
+    "kitchen": false,
+    "size": "small",
+    "thrownAway": false,
+    "wheels": false
+   }
+  },
+  {
+   "id": "goblet",
+   "name": "Goblet",
+   "aliases": [
+    "chalice"
+   ],
+   "pop": 20,
+   "tags": {
+    "material": "metal",
+    "lid": false,
+    "liquid": true,
+    "handle": false,
+    "kitchen": false,
+    "size": "small",
+    "thrownAway": false,
+    "wheels": false
+   }
+  },
+  {
+   "id": "pallet",
+   "name": "Pallet",
+   "pop": 15,
+   "tags": {
+    "material": "wood",
+    "lid": false,
+    "liquid": false,
+    "handle": false,
+    "kitchen": false,
+    "size": "large",
+    "thrownAway": false,
+    "wheels": false
+   }
+  },
+  {
+   "id": "lunch-bag",
+   "name": "Lunch bag",
+   "pop": 15,
+   "tags": {
+    "material": "fabric",
+    "lid": false,
+    "liquid": false,
+    "handle": true,
+    "kitchen": true,
+    "size": "small",
+    "thrownAway": false,
+    "wheels": false
+   }
+  },
+  {
+   "id": "tankard",
+   "name": "Tankard",
+   "pop": 15,
+   "tags": {
+    "material": "metal",
+    "lid": false,
+    "liquid": true,
+    "handle": true,
+    "kitchen": false,
+    "size": "small",
+    "thrownAway": false,
+    "wheels": false
+   }
+  },
+  {
+   "id": "amphora",
+   "name": "Amphora",
+   "pop": 15,
+   "tags": {
+    "material": "clay",
+    "lid": false,
+    "liquid": true,
+    "handle": true,
+    "kitchen": false,
+    "size": "large",
+    "thrownAway": false,
+    "wheels": false
+   }
+  },
+  {
+   "id": "ice-cube-tray",
+   "name": "Ice cube tray",
+   "pop": 15,
+   "tags": {
+    "material": "plastic",
+    "lid": false,
+    "liquid": true,
+    "handle": false,
+    "kitchen": true,
+    "size": "small",
+    "thrownAway": false,
+    "wheels": false
+   }
+  },
+  {
+   "id": "skip",
+   "name": "Skip",
+   "aliases": [
+    "dumpster"
+   ],
+   "pop": 15,
+   "tags": {
+    "material": "metal",
+    "lid": false,
+    "liquid": false,
+    "handle": false,
+    "kitchen": false,
+    "size": "large",
+    "thrownAway": false,
+    "wheels": false
+   }
+  },
+  {
+   "id": "gravy-boat",
+   "name": "Gravy boat",
+   "pop": 10,
+   "tags": {
+    "material": "clay",
+    "lid": false,
+    "liquid": true,
+    "handle": true,
+    "kitchen": true,
+    "size": "small",
+    "thrownAway": false,
+    "wheels": false
+   }
+  },
+  {
+   "id": "tureen",
+   "name": "Tureen",
+   "aliases": [
+    "soup tureen"
+   ],
+   "pop": 10,
+   "tags": {
+    "material": "clay",
+    "lid": true,
+    "liquid": true,
+    "handle": true,
+    "kitchen": true,
+    "size": "medium",
+    "thrownAway": false,
+    "wheels": false
+   }
+  },
+  {
+   "id": "quiver",
+   "name": "Quiver",
+   "pop": 10,
+   "tags": {
+    "material": "other",
+    "lid": false,
+    "liquid": false,
+    "handle": false,
+    "kitchen": false,
+    "size": "medium",
+    "thrownAway": false,
+    "wheels": false
+   }
+  },
+  {
+   "id": "holster",
+   "name": "Holster",
+   "pop": 10,
+   "tags": {
+    "material": "other",
+    "lid": false,
+    "liquid": false,
+    "handle": false,
+    "kitchen": false,
+    "size": "small",
+    "thrownAway": false,
+    "wheels": false
+   }
+  },
+  {
+   "id": "sheath",
+   "name": "Sheath",
+   "aliases": [
+    "scabbard"
+   ],
+   "pop": 10,
+   "tags": {
+    "material": "other",
+    "lid": false,
+    "liquid": false,
+    "handle": false,
+    "kitchen": false,
+    "size": "small",
+    "thrownAway": false,
+    "wheels": false
+   }
+  }
+ ]
+}

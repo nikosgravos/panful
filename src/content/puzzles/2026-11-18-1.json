@@ -1,0 +1,50 @@
+{
+  "id": "job-desk-graduates",
+  "area": "culture",
+  "prompt": "Name a job",
+  "poolId": "job",
+  "difficulty": "easy",
+  "vein": "Graduate jobs with no uniform and no -er",
+  "filters": [
+    {
+      "rule": "Name doesn't end in -er",
+      "test": {
+        "tag": "endsEr",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Not in human healthcare",
+      "test": {
+        "tag": "field",
+        "op": "!=",
+        "value": "health"
+      }
+    },
+    {
+      "rule": "Not mainly driving or flying",
+      "test": {
+        "tag": "vehicle",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "No uniform",
+      "test": {
+        "tag": "uniform",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Usually needs a degree",
+      "test": {
+        "tag": "degree",
+        "op": "==",
+        "value": true
+      }
+    }
+  ]
+}

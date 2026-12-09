@@ -1,0 +1,2191 @@
+{
+ "id": "rapper",
+ "title": "Rappers",
+ "rules": "A famous solo rapper, by their stage name. Groups (Run-DMC, OutKast) don't count, but their members do. gender = female or male. fromRegion = where they come from: east (New York, New Jersey, Philadelphia, Pittsburgh and the Northeast), south (Texas, Atlanta, Florida, Virginia, Maryland, the Carolinas, Kentucky...), midwest, west (California and the West Coast), uk, canada, australia. debutDecade = the decade of their first big hit (in a group or solo). alive = alive today. memberGroup = was a member of a famous group or duo (Wu-Tang Clan, N.W.A, Fugees). actor = has played a leading role in a feature film. oneName = their stage name is a single word (Eminem, Drake, Nelly). producer = also a well-known record producer.",
+ "source": "Hand-made list: scripts/pools/lists/rapper.txt (npm run pool:list rapper)",
+ "built": "2026-12-09",
+ "answers": [
+  {
+   "id": "eminem",
+   "name": "Eminem",
+   "aliases": [
+    "slim shady",
+    "marshall mathers"
+   ],
+   "pop": 98,
+   "tags": {
+    "gender": "male",
+    "fromRegion": "midwest",
+    "debutDecade": 1990,
+    "alive": true,
+    "memberGroup": true,
+    "actor": true,
+    "oneName": true,
+    "producer": true
+   }
+  },
+  {
+   "id": "drake",
+   "name": "Drake",
+   "aliases": [
+    "drizzy"
+   ],
+   "pop": 95,
+   "tags": {
+    "gender": "male",
+    "fromRegion": "canada",
+    "debutDecade": 2000,
+    "alive": true,
+    "memberGroup": false,
+    "actor": false,
+    "oneName": true,
+    "producer": false
+   }
+  },
+  {
+   "id": "jay-z",
+   "name": "Jay-Z",
+   "aliases": [
+    "jay z",
+    "jayz",
+    "hov"
+   ],
+   "pop": 92,
+   "tags": {
+    "gender": "male",
+    "fromRegion": "east",
+    "debutDecade": 1990,
+    "alive": true,
+    "memberGroup": false,
+    "actor": false,
+    "oneName": true,
+    "producer": false
+   }
+  },
+  {
+   "id": "kanye-west",
+   "name": "Kanye West",
+   "aliases": [
+    "kanye",
+    "ye"
+   ],
+   "pop": 90,
+   "tags": {
+    "gender": "male",
+    "fromRegion": "midwest",
+    "debutDecade": 2000,
+    "alive": true,
+    "memberGroup": false,
+    "actor": false,
+    "oneName": false,
+    "producer": true
+   }
+  },
+  {
+   "id": "tupac",
+   "name": "Tupac",
+   "aliases": [
+    "2pac",
+    "tupac shakur",
+    "makaveli"
+   ],
+   "pop": 90,
+   "tags": {
+    "gender": "male",
+    "fromRegion": "west",
+    "debutDecade": 1990,
+    "alive": false,
+    "memberGroup": true,
+    "actor": true,
+    "oneName": true,
+    "producer": false
+   }
+  },
+  {
+   "id": "the-notorious-b-i-g",
+   "name": "The Notorious B.I.G.",
+   "aliases": [
+    "biggie",
+    "biggie smalls",
+    "notorious big",
+    "notorious b.i.g."
+   ],
+   "pop": 88,
+   "tags": {
+    "gender": "male",
+    "fromRegion": "east",
+    "debutDecade": 1990,
+    "alive": false,
+    "memberGroup": false,
+    "actor": false,
+    "oneName": false,
+    "producer": false
+   }
+  },
+  {
+   "id": "kendrick-lamar",
+   "name": "Kendrick Lamar",
+   "aliases": [
+    "kendrick"
+   ],
+   "pop": 88,
+   "tags": {
+    "gender": "male",
+    "fromRegion": "west",
+    "debutDecade": 2010,
+    "alive": true,
+    "memberGroup": false,
+    "actor": false,
+    "oneName": false,
+    "producer": false
+   }
+  },
+  {
+   "id": "snoop-dogg",
+   "name": "Snoop Dogg",
+   "aliases": [
+    "snoop",
+    "snoop doggy dogg"
+   ],
+   "pop": 85,
+   "tags": {
+    "gender": "male",
+    "fromRegion": "west",
+    "debutDecade": 1990,
+    "alive": true,
+    "memberGroup": false,
+    "actor": true,
+    "oneName": false,
+    "producer": false
+   }
+  },
+  {
+   "id": "nicki-minaj",
+   "name": "Nicki Minaj",
+   "aliases": [
+    "nicki"
+   ],
+   "pop": 85,
+   "tags": {
+    "gender": "female",
+    "fromRegion": "east",
+    "debutDecade": 2010,
+    "alive": true,
+    "memberGroup": false,
+    "actor": false,
+    "oneName": false,
+    "producer": false
+   }
+  },
+  {
+   "id": "cardi-b",
+   "name": "Cardi B",
+   "aliases": [
+    "cardi"
+   ],
+   "pop": 80,
+   "tags": {
+    "gender": "female",
+    "fromRegion": "east",
+    "debutDecade": 2010,
+    "alive": true,
+    "memberGroup": false,
+    "actor": false,
+    "oneName": false,
+    "producer": false
+   }
+  },
+  {
+   "id": "lil-wayne",
+   "name": "Lil Wayne",
+   "aliases": [
+    "weezy"
+   ],
+   "pop": 80,
+   "tags": {
+    "gender": "male",
+    "fromRegion": "south",
+    "debutDecade": 1990,
+    "alive": true,
+    "memberGroup": true,
+    "actor": false,
+    "oneName": false,
+    "producer": false
+   }
+  },
+  {
+   "id": "dr-dre",
+   "name": "Dr. Dre",
+   "aliases": [
+    "dr dre",
+    "dre"
+   ],
+   "pop": 80,
+   "tags": {
+    "gender": "male",
+    "fromRegion": "west",
+    "debutDecade": 1980,
+    "alive": true,
+    "memberGroup": true,
+    "actor": false,
+    "oneName": false,
+    "producer": true
+   }
+  },
+  {
+   "id": "50-cent",
+   "name": "50 Cent",
+   "aliases": [
+    "fifty cent"
+   ],
+   "pop": 75,
+   "tags": {
+    "gender": "male",
+    "fromRegion": "east",
+    "debutDecade": 2000,
+    "alive": true,
+    "memberGroup": true,
+    "actor": true,
+    "oneName": false,
+    "producer": false
+   }
+  },
+  {
+   "id": "travis-scott",
+   "name": "Travis Scott",
+   "pop": 75,
+   "tags": {
+    "gender": "male",
+    "fromRegion": "south",
+    "debutDecade": 2010,
+    "alive": true,
+    "memberGroup": false,
+    "actor": false,
+    "oneName": false,
+    "producer": true
+   }
+  },
+  {
+   "id": "ice-cube",
+   "name": "Ice Cube",
+   "pop": 70,
+   "tags": {
+    "gender": "male",
+    "fromRegion": "west",
+    "debutDecade": 1980,
+    "alive": true,
+    "memberGroup": true,
+    "actor": true,
+    "oneName": false,
+    "producer": false
+   }
+  },
+  {
+   "id": "missy-elliott",
+   "name": "Missy Elliott",
+   "aliases": [
+    "missy"
+   ],
+   "pop": 70,
+   "tags": {
+    "gender": "female",
+    "fromRegion": "south",
+    "debutDecade": 1990,
+    "alive": true,
+    "memberGroup": false,
+    "actor": false,
+    "oneName": false,
+    "producer": true
+   }
+  },
+  {
+   "id": "lauryn-hill",
+   "name": "Lauryn Hill",
+   "aliases": [
+    "ms lauryn hill"
+   ],
+   "pop": 65,
+   "tags": {
+    "gender": "female",
+    "fromRegion": "east",
+    "debutDecade": 1990,
+    "alive": true,
+    "memberGroup": true,
+    "actor": false,
+    "oneName": false,
+    "producer": false
+   }
+  },
+  {
+   "id": "j-cole",
+   "name": "J. Cole",
+   "aliases": [
+    "j cole"
+   ],
+   "pop": 65,
+   "tags": {
+    "gender": "male",
+    "fromRegion": "south",
+    "debutDecade": 2010,
+    "alive": true,
+    "memberGroup": false,
+    "actor": false,
+    "oneName": false,
+    "producer": true
+   }
+  },
+  {
+   "id": "queen-latifah",
+   "name": "Queen Latifah",
+   "pop": 60,
+   "tags": {
+    "gender": "female",
+    "fromRegion": "east",
+    "debutDecade": 1980,
+    "alive": true,
+    "memberGroup": false,
+    "actor": true,
+    "oneName": false,
+    "producer": false
+   }
+  },
+  {
+   "id": "will-smith",
+   "name": "Will Smith",
+   "aliases": [
+    "the fresh prince",
+    "fresh prince"
+   ],
+   "pop": 60,
+   "tags": {
+    "gender": "male",
+    "fromRegion": "east",
+    "debutDecade": 1980,
+    "alive": true,
+    "memberGroup": true,
+    "actor": true,
+    "oneName": false,
+    "producer": false
+   }
+  },
+  {
+   "id": "nas",
+   "name": "Nas",
+   "pop": 60,
+   "tags": {
+    "gender": "male",
+    "fromRegion": "east",
+    "debutDecade": 1990,
+    "alive": true,
+    "memberGroup": false,
+    "actor": false,
+    "oneName": true,
+    "producer": false
+   }
+  },
+  {
+   "id": "lil-nas-x",
+   "name": "Lil Nas X",
+   "pop": 60,
+   "tags": {
+    "gender": "male",
+    "fromRegion": "south",
+    "debutDecade": 2010,
+    "alive": true,
+    "memberGroup": false,
+    "actor": false,
+    "oneName": false,
+    "producer": false
+   }
+  },
+  {
+   "id": "megan-thee-stallion",
+   "name": "Megan Thee Stallion",
+   "aliases": [
+    "megan the stallion"
+   ],
+   "pop": 60,
+   "tags": {
+    "gender": "female",
+    "fromRegion": "south",
+    "debutDecade": 2010,
+    "alive": true,
+    "memberGroup": false,
+    "actor": false,
+    "oneName": false,
+    "producer": false
+   }
+  },
+  {
+   "id": "tyler-the-creator",
+   "name": "Tyler, the Creator",
+   "aliases": [
+    "tyler the creator"
+   ],
+   "pop": 60,
+   "tags": {
+    "gender": "male",
+    "fromRegion": "west",
+    "debutDecade": 2010,
+    "alive": true,
+    "memberGroup": true,
+    "actor": false,
+    "oneName": false,
+    "producer": true
+   }
+  },
+  {
+   "id": "diddy",
+   "name": "Diddy",
+   "aliases": [
+    "puff daddy",
+    "p diddy",
+    "sean combs",
+    "puffy"
+   ],
+   "pop": 60,
+   "tags": {
+    "gender": "male",
+    "fromRegion": "east",
+    "debutDecade": 1990,
+    "alive": true,
+    "memberGroup": false,
+    "actor": false,
+    "oneName": true,
+    "producer": true
+   }
+  },
+  {
+   "id": "future",
+   "name": "Future",
+   "pop": 55,
+   "tags": {
+    "gender": "male",
+    "fromRegion": "south",
+    "debutDecade": 2010,
+    "alive": true,
+    "memberGroup": false,
+    "actor": false,
+    "oneName": true,
+    "producer": false
+   }
+  },
+  {
+   "id": "ll-cool-j",
+   "name": "LL Cool J",
+   "pop": 55,
+   "tags": {
+    "gender": "male",
+    "fromRegion": "east",
+    "debutDecade": 1980,
+    "alive": true,
+    "memberGroup": false,
+    "actor": true,
+    "oneName": false,
+    "producer": false
+   }
+  },
+  {
+   "id": "pitbull",
+   "name": "Pitbull",
+   "aliases": [
+    "mr worldwide"
+   ],
+   "pop": 55,
+   "tags": {
+    "gender": "male",
+    "fromRegion": "south",
+    "debutDecade": 2000,
+    "alive": true,
+    "memberGroup": false,
+    "actor": false,
+    "oneName": true,
+    "producer": false
+   }
+  },
+  {
+   "id": "lil-uzi-vert",
+   "name": "Lil Uzi Vert",
+   "aliases": [
+    "uzi"
+   ],
+   "pop": 50,
+   "tags": {
+    "gender": "male",
+    "fromRegion": "east",
+    "debutDecade": 2010,
+    "alive": true,
+    "memberGroup": false,
+    "actor": false,
+    "oneName": false,
+    "producer": false
+   }
+  },
+  {
+   "id": "21-savage",
+   "name": "21 Savage",
+   "pop": 50,
+   "tags": {
+    "gender": "male",
+    "fromRegion": "south",
+    "debutDecade": 2010,
+    "alive": true,
+    "memberGroup": false,
+    "actor": false,
+    "oneName": false,
+    "producer": false
+   }
+  },
+  {
+   "id": "a-ap-rocky",
+   "name": "A$AP Rocky",
+   "aliases": [
+    "asap rocky"
+   ],
+   "pop": 50,
+   "tags": {
+    "gender": "male",
+    "fromRegion": "east",
+    "debutDecade": 2010,
+    "alive": true,
+    "memberGroup": true,
+    "actor": false,
+    "oneName": false,
+    "producer": false
+   }
+  },
+  {
+   "id": "childish-gambino",
+   "name": "Childish Gambino",
+   "aliases": [
+    "donald glover"
+   ],
+   "pop": 50,
+   "tags": {
+    "gender": "male",
+    "fromRegion": "south",
+    "debutDecade": 2010,
+    "alive": true,
+    "memberGroup": false,
+    "actor": true,
+    "oneName": false,
+    "producer": false
+   }
+  },
+  {
+   "id": "dmx",
+   "name": "DMX",
+   "pop": 50,
+   "tags": {
+    "gender": "male",
+    "fromRegion": "east",
+    "debutDecade": 1990,
+    "alive": false,
+    "memberGroup": false,
+    "actor": true,
+    "oneName": true,
+    "producer": false
+   }
+  },
+  {
+   "id": "wiz-khalifa",
+   "name": "Wiz Khalifa",
+   "pop": 50,
+   "tags": {
+    "gender": "male",
+    "fromRegion": "east",
+    "debutDecade": 2000,
+    "alive": true,
+    "memberGroup": false,
+    "actor": false,
+    "oneName": false,
+    "producer": false
+   }
+  },
+  {
+   "id": "nelly",
+   "name": "Nelly",
+   "pop": 50,
+   "tags": {
+    "gender": "male",
+    "fromRegion": "midwest",
+    "debutDecade": 2000,
+    "alive": true,
+    "memberGroup": true,
+    "actor": false,
+    "oneName": true,
+    "producer": false
+   }
+  },
+  {
+   "id": "ludacris",
+   "name": "Ludacris",
+   "aliases": [
+    "luda"
+   ],
+   "pop": 45,
+   "tags": {
+    "gender": "male",
+    "fromRegion": "south",
+    "debutDecade": 2000,
+    "alive": true,
+    "memberGroup": false,
+    "actor": false,
+    "oneName": true,
+    "producer": false
+   }
+  },
+  {
+   "id": "mac-miller",
+   "name": "Mac Miller",
+   "pop": 45,
+   "tags": {
+    "gender": "male",
+    "fromRegion": "east",
+    "debutDecade": 2010,
+    "alive": false,
+    "memberGroup": false,
+    "actor": false,
+    "oneName": false,
+    "producer": true
+   }
+  },
+  {
+   "id": "juice-wrld",
+   "name": "Juice WRLD",
+   "aliases": [
+    "juice world"
+   ],
+   "pop": 45,
+   "tags": {
+    "gender": "male",
+    "fromRegion": "midwest",
+    "debutDecade": 2010,
+    "alive": false,
+    "memberGroup": false,
+    "actor": false,
+    "oneName": false,
+    "producer": false
+   }
+  },
+  {
+   "id": "xxxtentacion",
+   "name": "XXXTentacion",
+   "aliases": [
+    "xxxtentacion",
+    "x"
+   ],
+   "pop": 45,
+   "tags": {
+    "gender": "male",
+    "fromRegion": "south",
+    "debutDecade": 2010,
+    "alive": false,
+    "memberGroup": false,
+    "actor": false,
+    "oneName": true,
+    "producer": false
+   }
+  },
+  {
+   "id": "andre-3000",
+   "name": "André 3000",
+   "aliases": [
+    "andre 3000",
+    "andre"
+   ],
+   "pop": 45,
+   "tags": {
+    "gender": "male",
+    "fromRegion": "south",
+    "debutDecade": 1990,
+    "alive": true,
+    "memberGroup": true,
+    "actor": true,
+    "oneName": false,
+    "producer": false
+   }
+  },
+  {
+   "id": "busta-rhymes",
+   "name": "Busta Rhymes",
+   "aliases": [
+    "busta"
+   ],
+   "pop": 45,
+   "tags": {
+    "gender": "male",
+    "fromRegion": "east",
+    "debutDecade": 1990,
+    "alive": true,
+    "memberGroup": true,
+    "actor": false,
+    "oneName": false,
+    "producer": false
+   }
+  },
+  {
+   "id": "vanilla-ice",
+   "name": "Vanilla Ice",
+   "pop": 45,
+   "tags": {
+    "gender": "male",
+    "fromRegion": "south",
+    "debutDecade": 1990,
+    "alive": true,
+    "memberGroup": false,
+    "actor": true,
+    "oneName": false,
+    "producer": false
+   }
+  },
+  {
+   "id": "mc-hammer",
+   "name": "MC Hammer",
+   "aliases": [
+    "hammer"
+   ],
+   "pop": 45,
+   "tags": {
+    "gender": "male",
+    "fromRegion": "west",
+    "debutDecade": 1980,
+    "alive": true,
+    "memberGroup": false,
+    "actor": false,
+    "oneName": false,
+    "producer": false
+   }
+  },
+  {
+   "id": "macklemore",
+   "name": "Macklemore",
+   "pop": 45,
+   "tags": {
+    "gender": "male",
+    "fromRegion": "west",
+    "debutDecade": 2010,
+    "alive": true,
+    "memberGroup": true,
+    "actor": false,
+    "oneName": true,
+    "producer": false
+   }
+  },
+  {
+   "id": "rick-ross",
+   "name": "Rick Ross",
+   "pop": 45,
+   "tags": {
+    "gender": "male",
+    "fromRegion": "south",
+    "debutDecade": 2000,
+    "alive": true,
+    "memberGroup": false,
+    "actor": false,
+    "oneName": false,
+    "producer": false
+   }
+  },
+  {
+   "id": "machine-gun-kelly",
+   "name": "Machine Gun Kelly",
+   "aliases": [
+    "mgk"
+   ],
+   "pop": 45,
+   "tags": {
+    "gender": "male",
+    "fromRegion": "midwest",
+    "debutDecade": 2010,
+    "alive": true,
+    "memberGroup": false,
+    "actor": false,
+    "oneName": false,
+    "producer": false
+   }
+  },
+  {
+   "id": "lil-baby",
+   "name": "Lil Baby",
+   "pop": 45,
+   "tags": {
+    "gender": "male",
+    "fromRegion": "south",
+    "debutDecade": 2010,
+    "alive": true,
+    "memberGroup": false,
+    "actor": false,
+    "oneName": false,
+    "producer": false
+   }
+  },
+  {
+   "id": "jack-harlow",
+   "name": "Jack Harlow",
+   "pop": 45,
+   "tags": {
+    "gender": "male",
+    "fromRegion": "south",
+    "debutDecade": 2010,
+    "alive": true,
+    "memberGroup": false,
+    "actor": true,
+    "oneName": false,
+    "producer": false
+   }
+  },
+  {
+   "id": "lil-kim",
+   "name": "Lil Kim",
+   "aliases": [
+    "lil' kim"
+   ],
+   "pop": 40,
+   "tags": {
+    "gender": "female",
+    "fromRegion": "east",
+    "debutDecade": 1990,
+    "alive": true,
+    "memberGroup": true,
+    "actor": false,
+    "oneName": false,
+    "producer": false
+   }
+  },
+  {
+   "id": "ice-t",
+   "name": "Ice-T",
+   "aliases": [
+    "ice t"
+   ],
+   "pop": 40,
+   "tags": {
+    "gender": "male",
+    "fromRegion": "west",
+    "debutDecade": 1980,
+    "alive": true,
+    "memberGroup": false,
+    "actor": true,
+    "oneName": false,
+    "producer": false
+   }
+  },
+  {
+   "id": "eazy-e",
+   "name": "Eazy-E",
+   "aliases": [
+    "eazy e"
+   ],
+   "pop": 40,
+   "tags": {
+    "gender": "male",
+    "fromRegion": "west",
+    "debutDecade": 1980,
+    "alive": false,
+    "memberGroup": true,
+    "actor": false,
+    "oneName": false,
+    "producer": false
+   }
+  },
+  {
+   "id": "coolio",
+   "name": "Coolio",
+   "pop": 40,
+   "tags": {
+    "gender": "male",
+    "fromRegion": "west",
+    "debutDecade": 1990,
+    "alive": false,
+    "memberGroup": false,
+    "actor": false,
+    "oneName": true,
+    "producer": false
+   }
+  },
+  {
+   "id": "chance-the-rapper",
+   "name": "Chance the Rapper",
+   "aliases": [
+    "chance"
+   ],
+   "pop": 40,
+   "tags": {
+    "gender": "male",
+    "fromRegion": "midwest",
+    "debutDecade": 2010,
+    "alive": true,
+    "memberGroup": false,
+    "actor": false,
+    "oneName": false,
+    "producer": false
+   }
+  },
+  {
+   "id": "kid-cudi",
+   "name": "Kid Cudi",
+   "aliases": [
+    "cudi"
+   ],
+   "pop": 40,
+   "tags": {
+    "gender": "male",
+    "fromRegion": "midwest",
+    "debutDecade": 2000,
+    "alive": true,
+    "memberGroup": false,
+    "actor": false,
+    "oneName": false,
+    "producer": false
+   }
+  },
+  {
+   "id": "big-sean",
+   "name": "Big Sean",
+   "pop": 40,
+   "tags": {
+    "gender": "male",
+    "fromRegion": "midwest",
+    "debutDecade": 2010,
+    "alive": true,
+    "memberGroup": false,
+    "actor": false,
+    "oneName": false,
+    "producer": false
+   }
+  },
+  {
+   "id": "nipsey-hussle",
+   "name": "Nipsey Hussle",
+   "pop": 40,
+   "tags": {
+    "gender": "male",
+    "fromRegion": "west",
+    "debutDecade": 2010,
+    "alive": false,
+    "memberGroup": false,
+    "actor": false,
+    "oneName": false,
+    "producer": false
+   }
+  },
+  {
+   "id": "t-i",
+   "name": "T.I.",
+   "aliases": [
+    "ti",
+    "tip"
+   ],
+   "pop": 40,
+   "tags": {
+    "gender": "male",
+    "fromRegion": "south",
+    "debutDecade": 2000,
+    "alive": true,
+    "memberGroup": false,
+    "actor": true,
+    "oneName": true,
+    "producer": false
+   }
+  },
+  {
+   "id": "ja-rule",
+   "name": "Ja Rule",
+   "pop": 40,
+   "tags": {
+    "gender": "male",
+    "fromRegion": "east",
+    "debutDecade": 1990,
+    "alive": true,
+    "memberGroup": false,
+    "actor": false,
+    "oneName": false,
+    "producer": false
+   }
+  },
+  {
+   "id": "iggy-azalea",
+   "name": "Iggy Azalea",
+   "pop": 40,
+   "tags": {
+    "gender": "female",
+    "fromRegion": "australia",
+    "debutDecade": 2010,
+    "alive": true,
+    "memberGroup": false,
+    "actor": false,
+    "oneName": false,
+    "producer": false
+   }
+  },
+  {
+   "id": "ice-spice",
+   "name": "Ice Spice",
+   "pop": 40,
+   "tags": {
+    "gender": "female",
+    "fromRegion": "east",
+    "debutDecade": 2020,
+    "alive": true,
+    "memberGroup": false,
+    "actor": false,
+    "oneName": false,
+    "producer": false
+   }
+  },
+  {
+   "id": "stormzy",
+   "name": "Stormzy",
+   "pop": 40,
+   "tags": {
+    "gender": "male",
+    "fromRegion": "uk",
+    "debutDecade": 2010,
+    "alive": true,
+    "memberGroup": false,
+    "actor": false,
+    "oneName": true,
+    "producer": false
+   }
+  },
+  {
+   "id": "flo-rida",
+   "name": "Flo Rida",
+   "aliases": [
+    "flo-rida"
+   ],
+   "pop": 40,
+   "tags": {
+    "gender": "male",
+    "fromRegion": "south",
+    "debutDecade": 2000,
+    "alive": true,
+    "memberGroup": false,
+    "actor": false,
+    "oneName": false,
+    "producer": false
+   }
+  },
+  {
+   "id": "pop-smoke",
+   "name": "Pop Smoke",
+   "pop": 35,
+   "tags": {
+    "gender": "male",
+    "fromRegion": "east",
+    "debutDecade": 2010,
+    "alive": false,
+    "memberGroup": false,
+    "actor": false,
+    "oneName": false,
+    "producer": false
+   }
+  },
+  {
+   "id": "logic",
+   "name": "Logic",
+   "pop": 35,
+   "tags": {
+    "gender": "male",
+    "fromRegion": "south",
+    "debutDecade": 2010,
+    "alive": true,
+    "memberGroup": false,
+    "actor": false,
+    "oneName": true,
+    "producer": false
+   }
+  },
+  {
+   "id": "method-man",
+   "name": "Method Man",
+   "pop": 35,
+   "tags": {
+    "gender": "male",
+    "fromRegion": "east",
+    "debutDecade": 1990,
+    "alive": true,
+    "memberGroup": true,
+    "actor": true,
+    "oneName": false,
+    "producer": false
+   }
+  },
+  {
+   "id": "gucci-mane",
+   "name": "Gucci Mane",
+   "pop": 35,
+   "tags": {
+    "gender": "male",
+    "fromRegion": "south",
+    "debutDecade": 2000,
+    "alive": true,
+    "memberGroup": false,
+    "actor": false,
+    "oneName": false,
+    "producer": false
+   }
+  },
+  {
+   "id": "2-chainz",
+   "name": "2 Chainz",
+   "aliases": [
+    "two chainz"
+   ],
+   "pop": 35,
+   "tags": {
+    "gender": "male",
+    "fromRegion": "south",
+    "debutDecade": 2000,
+    "alive": true,
+    "memberGroup": true,
+    "actor": false,
+    "oneName": false,
+    "producer": false
+   }
+  },
+  {
+   "id": "lil-jon",
+   "name": "Lil Jon",
+   "pop": 35,
+   "tags": {
+    "gender": "male",
+    "fromRegion": "south",
+    "debutDecade": 1990,
+    "alive": true,
+    "memberGroup": true,
+    "actor": false,
+    "oneName": false,
+    "producer": true
+   }
+  },
+  {
+   "id": "soulja-boy",
+   "name": "Soulja Boy",
+   "pop": 35,
+   "tags": {
+    "gender": "male",
+    "fromRegion": "south",
+    "debutDecade": 2000,
+    "alive": true,
+    "memberGroup": false,
+    "actor": false,
+    "oneName": false,
+    "producer": false
+   }
+  },
+  {
+   "id": "young-thug",
+   "name": "Young Thug",
+   "pop": 35,
+   "tags": {
+    "gender": "male",
+    "fromRegion": "south",
+    "debutDecade": 2010,
+    "alive": true,
+    "memberGroup": false,
+    "actor": false,
+    "oneName": false,
+    "producer": false
+   }
+  },
+  {
+   "id": "dababy",
+   "name": "DaBaby",
+   "pop": 35,
+   "tags": {
+    "gender": "male",
+    "fromRegion": "south",
+    "debutDecade": 2010,
+    "alive": true,
+    "memberGroup": false,
+    "actor": false,
+    "oneName": true,
+    "producer": false
+   }
+  },
+  {
+   "id": "lil-yachty",
+   "name": "Lil Yachty",
+   "pop": 35,
+   "tags": {
+    "gender": "male",
+    "fromRegion": "south",
+    "debutDecade": 2010,
+    "alive": true,
+    "memberGroup": false,
+    "actor": false,
+    "oneName": false,
+    "producer": false
+   }
+  },
+  {
+   "id": "nba-youngboy",
+   "name": "NBA YoungBoy",
+   "aliases": [
+    "youngboy never broke again",
+    "youngboy"
+   ],
+   "pop": 35,
+   "tags": {
+    "gender": "male",
+    "fromRegion": "south",
+    "debutDecade": 2010,
+    "alive": true,
+    "memberGroup": false,
+    "actor": false,
+    "oneName": false,
+    "producer": false
+   }
+  },
+  {
+   "id": "the-game",
+   "name": "The Game",
+   "aliases": [
+    "game"
+   ],
+   "pop": 35,
+   "tags": {
+    "gender": "male",
+    "fromRegion": "west",
+    "debutDecade": 2000,
+    "alive": true,
+    "memberGroup": false,
+    "actor": false,
+    "oneName": false,
+    "producer": false
+   }
+  },
+  {
+   "id": "tyga",
+   "name": "Tyga",
+   "pop": 35,
+   "tags": {
+    "gender": "male",
+    "fromRegion": "west",
+    "debutDecade": 2010,
+    "alive": true,
+    "memberGroup": false,
+    "actor": false,
+    "oneName": true,
+    "producer": false
+   }
+  },
+  {
+   "id": "doechii",
+   "name": "Doechii",
+   "pop": 35,
+   "tags": {
+    "gender": "female",
+    "fromRegion": "south",
+    "debutDecade": 2020,
+    "alive": true,
+    "memberGroup": false,
+    "actor": false,
+    "oneName": true,
+    "producer": false
+   }
+  },
+  {
+   "id": "6ix9ine",
+   "name": "6ix9ine",
+   "aliases": [
+    "tekashi 6ix9ine",
+    "tekashi69",
+    "6ix9ine"
+   ],
+   "pop": 35,
+   "tags": {
+    "gender": "male",
+    "fromRegion": "east",
+    "debutDecade": 2010,
+    "alive": true,
+    "memberGroup": false,
+    "actor": false,
+    "oneName": true,
+    "producer": false
+   }
+  },
+  {
+   "id": "dizzee-rascal",
+   "name": "Dizzee Rascal",
+   "pop": 35,
+   "tags": {
+    "gender": "male",
+    "fromRegion": "uk",
+    "debutDecade": 2000,
+    "alive": true,
+    "memberGroup": false,
+    "actor": false,
+    "oneName": false,
+    "producer": false
+   }
+  },
+  {
+   "id": "central-cee",
+   "name": "Central Cee",
+   "pop": 35,
+   "tags": {
+    "gender": "male",
+    "fromRegion": "uk",
+    "debutDecade": 2020,
+    "alive": true,
+    "memberGroup": false,
+    "actor": false,
+    "oneName": false,
+    "producer": false
+   }
+  },
+  {
+   "id": "common",
+   "name": "Common",
+   "pop": 35,
+   "tags": {
+    "gender": "male",
+    "fromRegion": "midwest",
+    "debutDecade": 1990,
+    "alive": true,
+    "memberGroup": false,
+    "actor": false,
+    "oneName": true,
+    "producer": false
+   }
+  },
+  {
+   "id": "fat-joe",
+   "name": "Fat Joe",
+   "pop": 35,
+   "tags": {
+    "gender": "male",
+    "fromRegion": "east",
+    "debutDecade": 1990,
+    "alive": true,
+    "memberGroup": false,
+    "actor": false,
+    "oneName": false,
+    "producer": false
+   }
+  },
+  {
+   "id": "bow-wow",
+   "name": "Bow Wow",
+   "aliases": [
+    "lil bow wow"
+   ],
+   "pop": 30,
+   "tags": {
+    "gender": "male",
+    "fromRegion": "midwest",
+    "debutDecade": 2000,
+    "alive": true,
+    "memberGroup": false,
+    "actor": true,
+    "oneName": false,
+    "producer": false
+   }
+  },
+  {
+   "id": "mos-def",
+   "name": "Mos Def",
+   "aliases": [
+    "yasiin bey"
+   ],
+   "pop": 30,
+   "tags": {
+    "gender": "male",
+    "fromRegion": "east",
+    "debutDecade": 1990,
+    "alive": true,
+    "memberGroup": true,
+    "actor": true,
+    "oneName": false,
+    "producer": false
+   }
+  },
+  {
+   "id": "pusha-t",
+   "name": "Pusha T",
+   "pop": 30,
+   "tags": {
+    "gender": "male",
+    "fromRegion": "south",
+    "debutDecade": 2000,
+    "alive": true,
+    "memberGroup": true,
+    "actor": false,
+    "oneName": false,
+    "producer": false
+   }
+  },
+  {
+   "id": "yg",
+   "name": "YG",
+   "pop": 30,
+   "tags": {
+    "gender": "male",
+    "fromRegion": "west",
+    "debutDecade": 2010,
+    "alive": true,
+    "memberGroup": false,
+    "actor": false,
+    "oneName": true,
+    "producer": false
+   }
+  },
+  {
+   "id": "kodak-black",
+   "name": "Kodak Black",
+   "pop": 30,
+   "tags": {
+    "gender": "male",
+    "fromRegion": "south",
+    "debutDecade": 2010,
+    "alive": true,
+    "memberGroup": false,
+    "actor": false,
+    "oneName": false,
+    "producer": false
+   }
+  },
+  {
+   "id": "lil-durk",
+   "name": "Lil Durk",
+   "pop": 30,
+   "tags": {
+    "gender": "male",
+    "fromRegion": "midwest",
+    "debutDecade": 2010,
+    "alive": true,
+    "memberGroup": false,
+    "actor": false,
+    "oneName": false,
+    "producer": false
+   }
+  },
+  {
+   "id": "chief-keef",
+   "name": "Chief Keef",
+   "pop": 30,
+   "tags": {
+    "gender": "male",
+    "fromRegion": "midwest",
+    "debutDecade": 2010,
+    "alive": true,
+    "memberGroup": false,
+    "actor": false,
+    "oneName": false,
+    "producer": false
+   }
+  },
+  {
+   "id": "roddy-ricch",
+   "name": "Roddy Ricch",
+   "pop": 30,
+   "tags": {
+    "gender": "male",
+    "fromRegion": "west",
+    "debutDecade": 2010,
+    "alive": true,
+    "memberGroup": false,
+    "actor": false,
+    "oneName": false,
+    "producer": false
+   }
+  },
+  {
+   "id": "gunna",
+   "name": "Gunna",
+   "pop": 30,
+   "tags": {
+    "gender": "male",
+    "fromRegion": "south",
+    "debutDecade": 2010,
+    "alive": true,
+    "memberGroup": false,
+    "actor": false,
+    "oneName": true,
+    "producer": false
+   }
+  },
+  {
+   "id": "lupe-fiasco",
+   "name": "Lupe Fiasco",
+   "pop": 30,
+   "tags": {
+    "gender": "male",
+    "fromRegion": "midwest",
+    "debutDecade": 2000,
+    "alive": true,
+    "memberGroup": false,
+    "actor": false,
+    "oneName": false,
+    "producer": false
+   }
+  },
+  {
+   "id": "latto",
+   "name": "Latto",
+   "aliases": [
+    "big latto"
+   ],
+   "pop": 30,
+   "tags": {
+    "gender": "female",
+    "fromRegion": "south",
+    "debutDecade": 2010,
+    "alive": true,
+    "memberGroup": false,
+    "actor": false,
+    "oneName": true,
+    "producer": false
+   }
+  },
+  {
+   "id": "eve",
+   "name": "Eve",
+   "pop": 30,
+   "tags": {
+    "gender": "female",
+    "fromRegion": "east",
+    "debutDecade": 1990,
+    "alive": true,
+    "memberGroup": false,
+    "actor": false,
+    "oneName": true,
+    "producer": false
+   }
+  },
+  {
+   "id": "rakim",
+   "name": "Rakim",
+   "pop": 30,
+   "tags": {
+    "gender": "male",
+    "fromRegion": "east",
+    "debutDecade": 1980,
+    "alive": true,
+    "memberGroup": true,
+    "actor": false,
+    "oneName": true,
+    "producer": false
+   }
+  },
+  {
+   "id": "dave",
+   "name": "Dave",
+   "aliases": [
+    "santan dave"
+   ],
+   "pop": 30,
+   "tags": {
+    "gender": "male",
+    "fromRegion": "uk",
+    "debutDecade": 2010,
+    "alive": true,
+    "memberGroup": false,
+    "actor": false,
+    "oneName": true,
+    "producer": false
+   }
+  },
+  {
+   "id": "skepta",
+   "name": "Skepta",
+   "pop": 30,
+   "tags": {
+    "gender": "male",
+    "fromRegion": "uk",
+    "debutDecade": 2000,
+    "alive": true,
+    "memberGroup": false,
+    "actor": false,
+    "oneName": true,
+    "producer": false
+   }
+  },
+  {
+   "id": "big-boi",
+   "name": "Big Boi",
+   "pop": 25,
+   "tags": {
+    "gender": "male",
+    "fromRegion": "south",
+    "debutDecade": 1990,
+    "alive": true,
+    "memberGroup": true,
+    "actor": false,
+    "oneName": false,
+    "producer": false
+   }
+  },
+  {
+   "id": "q-tip",
+   "name": "Q-Tip",
+   "aliases": [
+    "q tip"
+   ],
+   "pop": 25,
+   "tags": {
+    "gender": "male",
+    "fromRegion": "east",
+    "debutDecade": 1980,
+    "alive": true,
+    "memberGroup": true,
+    "actor": false,
+    "oneName": false,
+    "producer": true
+   }
+  },
+  {
+   "id": "warren-g",
+   "name": "Warren G",
+   "pop": 25,
+   "tags": {
+    "gender": "male",
+    "fromRegion": "west",
+    "debutDecade": 1990,
+    "alive": true,
+    "memberGroup": false,
+    "actor": false,
+    "oneName": false,
+    "producer": true
+   }
+  },
+  {
+   "id": "big-pun",
+   "name": "Big Pun",
+   "aliases": [
+    "big punisher"
+   ],
+   "pop": 25,
+   "tags": {
+    "gender": "male",
+    "fromRegion": "east",
+    "debutDecade": 1990,
+    "alive": false,
+    "memberGroup": false,
+    "actor": false,
+    "oneName": false,
+    "producer": false
+   }
+  },
+  {
+   "id": "cam-ron",
+   "name": "Cam'ron",
+   "aliases": [
+    "camron"
+   ],
+   "pop": 25,
+   "tags": {
+    "gender": "male",
+    "fromRegion": "east",
+    "debutDecade": 1990,
+    "alive": true,
+    "memberGroup": false,
+    "actor": false,
+    "oneName": false,
+    "producer": false
+   }
+  },
+  {
+   "id": "fabolous",
+   "name": "Fabolous",
+   "pop": 25,
+   "tags": {
+    "gender": "male",
+    "fromRegion": "east",
+    "debutDecade": 2000,
+    "alive": true,
+    "memberGroup": false,
+    "actor": false,
+    "oneName": true,
+    "producer": false
+   }
+  },
+  {
+   "id": "ghostface-killah",
+   "name": "Ghostface Killah",
+   "aliases": [
+    "ghostface"
+   ],
+   "pop": 25,
+   "tags": {
+    "gender": "male",
+    "fromRegion": "east",
+    "debutDecade": 1990,
+    "alive": true,
+    "memberGroup": true,
+    "actor": false,
+    "oneName": false,
+    "producer": false
+   }
+  },
+  {
+   "id": "ol-dirty-bastard",
+   "name": "Ol' Dirty Bastard",
+   "aliases": [
+    "odb",
+    "old dirty bastard"
+   ],
+   "pop": 25,
+   "tags": {
+    "gender": "male",
+    "fromRegion": "east",
+    "debutDecade": 1990,
+    "alive": false,
+    "memberGroup": true,
+    "actor": false,
+    "oneName": false,
+    "producer": false
+   }
+  },
+  {
+   "id": "rza",
+   "name": "RZA",
+   "aliases": [
+    "the rza"
+   ],
+   "pop": 25,
+   "tags": {
+    "gender": "male",
+    "fromRegion": "east",
+    "debutDecade": 1990,
+    "alive": true,
+    "memberGroup": true,
+    "actor": false,
+    "oneName": true,
+    "producer": true
+   }
+  },
+  {
+   "id": "grandmaster-flash",
+   "name": "Grandmaster Flash",
+   "pop": 25,
+   "tags": {
+    "gender": "male",
+    "fromRegion": "east",
+    "debutDecade": 1970,
+    "alive": true,
+    "memberGroup": true,
+    "actor": false,
+    "oneName": false,
+    "producer": true
+   }
+  },
+  {
+   "id": "juicy-j",
+   "name": "Juicy J",
+   "pop": 25,
+   "tags": {
+    "gender": "male",
+    "fromRegion": "south",
+    "debutDecade": 1990,
+    "alive": true,
+    "memberGroup": true,
+    "actor": false,
+    "oneName": false,
+    "producer": true
+   }
+  },
+  {
+   "id": "lil-pump",
+   "name": "Lil Pump",
+   "pop": 25,
+   "tags": {
+    "gender": "male",
+    "fromRegion": "south",
+    "debutDecade": 2010,
+    "alive": true,
+    "memberGroup": false,
+    "actor": false,
+    "oneName": false,
+    "producer": false
+   }
+  },
+  {
+   "id": "jeezy",
+   "name": "Jeezy",
+   "aliases": [
+    "young jeezy"
+   ],
+   "pop": 25,
+   "tags": {
+    "gender": "male",
+    "fromRegion": "south",
+    "debutDecade": 2000,
+    "alive": true,
+    "memberGroup": false,
+    "actor": false,
+    "oneName": true,
+    "producer": false
+   }
+  },
+  {
+   "id": "glorilla",
+   "name": "GloRilla",
+   "aliases": [
+    "glorilla"
+   ],
+   "pop": 25,
+   "tags": {
+    "gender": "female",
+    "fromRegion": "south",
+    "debutDecade": 2020,
+    "alive": true,
+    "memberGroup": false,
+    "actor": false,
+    "oneName": true,
+    "producer": false
+   }
+  },
+  {
+   "id": "saweetie",
+   "name": "Saweetie",
+   "pop": 25,
+   "tags": {
+    "gender": "female",
+    "fromRegion": "west",
+    "debutDecade": 2010,
+    "alive": true,
+    "memberGroup": false,
+    "actor": false,
+    "oneName": true,
+    "producer": false
+   }
+  },
+  {
+   "id": "tinie-tempah",
+   "name": "Tinie Tempah",
+   "pop": 25,
+   "tags": {
+    "gender": "male",
+    "fromRegion": "uk",
+    "debutDecade": 2010,
+    "alive": true,
+    "memberGroup": false,
+    "actor": false,
+    "oneName": false,
+    "producer": false
+   }
+  },
+  {
+   "id": "nf",
+   "name": "NF",
+   "pop": 25,
+   "tags": {
+    "gender": "male",
+    "fromRegion": "midwest",
+    "debutDecade": 2010,
+    "alive": true,
+    "memberGroup": false,
+    "actor": false,
+    "oneName": true,
+    "producer": false
+   }
+  },
+  {
+   "id": "polo-g",
+   "name": "Polo G",
+   "pop": 25,
+   "tags": {
+    "gender": "male",
+    "fromRegion": "midwest",
+    "debutDecade": 2010,
+    "alive": true,
+    "memberGroup": false,
+    "actor": false,
+    "oneName": false,
+    "producer": false
+   }
+  },
+  {
+   "id": "too-short",
+   "name": "Too Short",
+   "aliases": [
+    "too $hort"
+   ],
+   "pop": 20,
+   "tags": {
+    "gender": "male",
+    "fromRegion": "west",
+    "debutDecade": 1980,
+    "alive": true,
+    "memberGroup": false,
+    "actor": false,
+    "oneName": false,
+    "producer": false
+   }
+  },
+  {
+   "id": "e-40",
+   "name": "E-40",
+   "aliases": [
+    "e 40"
+   ],
+   "pop": 20,
+   "tags": {
+    "gender": "male",
+    "fromRegion": "west",
+    "debutDecade": 1990,
+    "alive": true,
+    "memberGroup": false,
+    "actor": false,
+    "oneName": false,
+    "producer": false
+   }
+  },
+  {
+   "id": "krs-one",
+   "name": "KRS-One",
+   "aliases": [
+    "krs one"
+   ],
+   "pop": 20,
+   "tags": {
+    "gender": "male",
+    "fromRegion": "east",
+    "debutDecade": 1980,
+    "alive": true,
+    "memberGroup": true,
+    "actor": false,
+    "oneName": true,
+    "producer": false
+   }
+  },
+  {
+   "id": "slick-rick",
+   "name": "Slick Rick",
+   "pop": 20,
+   "tags": {
+    "gender": "male",
+    "fromRegion": "east",
+    "debutDecade": 1980,
+    "alive": true,
+    "memberGroup": false,
+    "actor": false,
+    "oneName": false,
+    "producer": false
+   }
+  },
+  {
+   "id": "jadakiss",
+   "name": "Jadakiss",
+   "pop": 20,
+   "tags": {
+    "gender": "male",
+    "fromRegion": "east",
+    "debutDecade": 1990,
+    "alive": true,
+    "memberGroup": true,
+    "actor": false,
+    "oneName": true,
+    "producer": false
+   }
+  },
+  {
+   "id": "joey-bada",
+   "name": "Joey Bada$$",
+   "aliases": [
+    "joey badass"
+   ],
+   "pop": 20,
+   "tags": {
+    "gender": "male",
+    "fromRegion": "east",
+    "debutDecade": 2010,
+    "alive": true,
+    "memberGroup": true,
+    "actor": false,
+    "oneName": false,
+    "producer": false
+   }
+  },
+  {
+   "id": "denzel-curry",
+   "name": "Denzel Curry",
+   "pop": 20,
+   "tags": {
+    "gender": "male",
+    "fromRegion": "south",
+    "debutDecade": 2010,
+    "alive": true,
+    "memberGroup": false,
+    "actor": false,
+    "oneName": false,
+    "producer": false
+   }
+  },
+  {
+   "id": "twista",
+   "name": "Twista",
+   "pop": 20,
+   "tags": {
+    "gender": "male",
+    "fromRegion": "midwest",
+    "debutDecade": 1990,
+    "alive": true,
+    "memberGroup": false,
+    "actor": false,
+    "oneName": true,
+    "producer": false
+   }
+  },
+  {
+   "id": "tech-n9ne",
+   "name": "Tech N9ne",
+   "aliases": [
+    "tech nine"
+   ],
+   "pop": 20,
+   "tags": {
+    "gender": "male",
+    "fromRegion": "midwest",
+    "debutDecade": 1990,
+    "alive": true,
+    "memberGroup": false,
+    "actor": false,
+    "oneName": false,
+    "producer": false
+   }
+  },
+  {
+   "id": "little-simz",
+   "name": "Little Simz",
+   "pop": 20,
+   "tags": {
+    "gender": "female",
+    "fromRegion": "uk",
+    "debutDecade": 2010,
+    "alive": true,
+    "memberGroup": false,
+    "actor": false,
+    "oneName": false,
+    "producer": false
+   }
+  },
+  {
+   "id": "foxy-brown",
+   "name": "Foxy Brown",
+   "pop": 20,
+   "tags": {
+    "gender": "female",
+    "fromRegion": "east",
+    "debutDecade": 1990,
+    "alive": true,
+    "memberGroup": false,
+    "actor": false,
+    "oneName": false,
+    "producer": false
+   }
+  },
+  {
+   "id": "sexyy-red",
+   "name": "Sexyy Red",
+   "pop": 20,
+   "tags": {
+    "gender": "female",
+    "fromRegion": "midwest",
+    "debutDecade": 2020,
+    "alive": true,
+    "memberGroup": false,
+    "actor": false,
+    "oneName": false,
+    "producer": false
+   }
+  },
+  {
+   "id": "ma-e",
+   "name": "Ma$e",
+   "aliases": [
+    "mase"
+   ],
+   "pop": 20,
+   "tags": {
+    "gender": "male",
+    "fromRegion": "east",
+    "debutDecade": 1990,
+    "alive": true,
+    "memberGroup": false,
+    "actor": false,
+    "oneName": true,
+    "producer": false
+   }
+  },
+  {
+   "id": "kurtis-blow",
+   "name": "Kurtis Blow",
+   "pop": 15,
+   "tags": {
+    "gender": "male",
+    "fromRegion": "east",
+    "debutDecade": 1970,
+    "alive": true,
+    "memberGroup": false,
+    "actor": false,
+    "oneName": false,
+    "producer": false
+   }
+  },
+  {
+   "id": "mc-lyte",
+   "name": "MC Lyte",
+   "pop": 15,
+   "tags": {
+    "gender": "female",
+    "fromRegion": "east",
+    "debutDecade": 1980,
+    "alive": true,
+    "memberGroup": false,
+    "actor": false,
+    "oneName": false,
+    "producer": false
+   }
+  },
+  {
+   "id": "remy-ma",
+   "name": "Remy Ma",
+   "pop": 15,
+   "tags": {
+    "gender": "female",
+    "fromRegion": "east",
+    "debutDecade": 2000,
+    "alive": true,
+    "memberGroup": true,
+    "actor": false,
+    "oneName": false,
+    "producer": false
+   }
+  },
+  {
+   "id": "da-brat",
+   "name": "Da Brat",
+   "pop": 15,
+   "tags": {
+    "gender": "female",
+    "fromRegion": "midwest",
+    "debutDecade": 1990,
+    "alive": true,
+    "memberGroup": false,
+    "actor": false,
+    "oneName": false,
+    "producer": false
+   }
+  },
+  {
+   "id": "trina",
+   "name": "Trina",
+   "pop": 15,
+   "tags": {
+    "gender": "female",
+    "fromRegion": "south",
+    "debutDecade": 1990,
+    "alive": true,
+    "memberGroup": false,
+    "actor": false,
+    "oneName": true,
+    "producer": false
+   }
+  }
+ ]
+}

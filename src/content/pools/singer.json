@@ -1,0 +1,2593 @@
+{
+ "id": "singer",
+ "title": "Solo singers",
+ "rules": "A famous solo singer, by the name they perform under. Rappers and band singers known only for their band (Freddie Mercury, Mick Jagger) don't count. gender = female or male. fromCountry = the country they grew up in. debutDecade = the decade of their first big hit (in a group or solo). genre = their main style: pop, rock, soul (soul, r&b, funk, disco), country, jazz (jazz, swing, crooners), folk, latin, reggae, classical, other. oneName = known by a single name (Adele, Prince, Zayn). memberGroup = first found fame as a member of a group or duo (not just fronting their own backing band). alive = alive today. instrument = plays an instrument on stage as part of their act (guitar, piano, drums, bass, flute...). actor = has played a leading role in a feature film.",
+ "source": "Hand-made list: scripts/pools/lists/singer.txt (npm run pool:list singer)",
+ "built": "2026-12-09",
+ "answers": [
+  {
+   "id": "taylor-swift",
+   "name": "Taylor Swift",
+   "aliases": [
+    "taylor",
+    "t swift"
+   ],
+   "pop": 98,
+   "tags": {
+    "gender": "female",
+    "fromCountry": "usa",
+    "debutDecade": 2000,
+    "genre": "pop",
+    "oneName": false,
+    "memberGroup": false,
+    "alive": true,
+    "instrument": true,
+    "actor": false
+   }
+  },
+  {
+   "id": "michael-jackson",
+   "name": "Michael Jackson",
+   "aliases": [
+    "mj"
+   ],
+   "pop": 95,
+   "tags": {
+    "gender": "male",
+    "fromCountry": "usa",
+    "debutDecade": 1960,
+    "genre": "pop",
+    "oneName": false,
+    "memberGroup": true,
+    "alive": false,
+    "instrument": false,
+    "actor": false
+   }
+  },
+  {
+   "id": "beyonce",
+   "name": "Beyoncé",
+   "aliases": [
+    "beyonce"
+   ],
+   "pop": 95,
+   "tags": {
+    "gender": "female",
+    "fromCountry": "usa",
+    "debutDecade": 1990,
+    "genre": "soul",
+    "oneName": true,
+    "memberGroup": true,
+    "alive": true,
+    "instrument": false,
+    "actor": true
+   }
+  },
+  {
+   "id": "elvis-presley",
+   "name": "Elvis Presley",
+   "aliases": [
+    "elvis"
+   ],
+   "pop": 92,
+   "tags": {
+    "gender": "male",
+    "fromCountry": "usa",
+    "debutDecade": 1950,
+    "genre": "rock",
+    "oneName": false,
+    "memberGroup": false,
+    "alive": false,
+    "instrument": true,
+    "actor": true
+   }
+  },
+  {
+   "id": "adele",
+   "name": "Adele",
+   "pop": 92,
+   "tags": {
+    "gender": "female",
+    "fromCountry": "uk",
+    "debutDecade": 2000,
+    "genre": "pop",
+    "oneName": true,
+    "memberGroup": false,
+    "alive": true,
+    "instrument": false,
+    "actor": false
+   }
+  },
+  {
+   "id": "rihanna",
+   "name": "Rihanna",
+   "pop": 90,
+   "tags": {
+    "gender": "female",
+    "fromCountry": "barbados",
+    "debutDecade": 2000,
+    "genre": "pop",
+    "oneName": true,
+    "memberGroup": false,
+    "alive": true,
+    "instrument": false,
+    "actor": false
+   }
+  },
+  {
+   "id": "madonna",
+   "name": "Madonna",
+   "pop": 90,
+   "tags": {
+    "gender": "female",
+    "fromCountry": "usa",
+    "debutDecade": 1980,
+    "genre": "pop",
+    "oneName": true,
+    "memberGroup": false,
+    "alive": true,
+    "instrument": false,
+    "actor": true
+   }
+  },
+  {
+   "id": "lady-gaga",
+   "name": "Lady Gaga",
+   "aliases": [
+    "gaga"
+   ],
+   "pop": 88,
+   "tags": {
+    "gender": "female",
+    "fromCountry": "usa",
+    "debutDecade": 2000,
+    "genre": "pop",
+    "oneName": false,
+    "memberGroup": false,
+    "alive": true,
+    "instrument": true,
+    "actor": true
+   }
+  },
+  {
+   "id": "ed-sheeran",
+   "name": "Ed Sheeran",
+   "pop": 88,
+   "tags": {
+    "gender": "male",
+    "fromCountry": "uk",
+    "debutDecade": 2010,
+    "genre": "pop",
+    "oneName": false,
+    "memberGroup": false,
+    "alive": true,
+    "instrument": true,
+    "actor": false
+   }
+  },
+  {
+   "id": "whitney-houston",
+   "name": "Whitney Houston",
+   "aliases": [
+    "whitney"
+   ],
+   "pop": 85,
+   "tags": {
+    "gender": "female",
+    "fromCountry": "usa",
+    "debutDecade": 1980,
+    "genre": "pop",
+    "oneName": false,
+    "memberGroup": false,
+    "alive": false,
+    "instrument": false,
+    "actor": true
+   }
+  },
+  {
+   "id": "justin-bieber",
+   "name": "Justin Bieber",
+   "aliases": [
+    "bieber"
+   ],
+   "pop": 85,
+   "tags": {
+    "gender": "male",
+    "fromCountry": "canada",
+    "debutDecade": 2000,
+    "genre": "pop",
+    "oneName": false,
+    "memberGroup": false,
+    "alive": true,
+    "instrument": false,
+    "actor": false
+   }
+  },
+  {
+   "id": "bruno-mars",
+   "name": "Bruno Mars",
+   "pop": 85,
+   "tags": {
+    "gender": "male",
+    "fromCountry": "usa",
+    "debutDecade": 2010,
+    "genre": "pop",
+    "oneName": false,
+    "memberGroup": false,
+    "alive": true,
+    "instrument": true,
+    "actor": false
+   }
+  },
+  {
+   "id": "frank-sinatra",
+   "name": "Frank Sinatra",
+   "aliases": [
+    "sinatra"
+   ],
+   "pop": 85,
+   "tags": {
+    "gender": "male",
+    "fromCountry": "usa",
+    "debutDecade": 1940,
+    "genre": "jazz",
+    "oneName": false,
+    "memberGroup": false,
+    "alive": false,
+    "instrument": false,
+    "actor": true
+   }
+  },
+  {
+   "id": "mariah-carey",
+   "name": "Mariah Carey",
+   "aliases": [
+    "mariah"
+   ],
+   "pop": 82,
+   "tags": {
+    "gender": "female",
+    "fromCountry": "usa",
+    "debutDecade": 1990,
+    "genre": "pop",
+    "oneName": false,
+    "memberGroup": false,
+    "alive": true,
+    "instrument": false,
+    "actor": true
+   }
+  },
+  {
+   "id": "britney-spears",
+   "name": "Britney Spears",
+   "aliases": [
+    "britney"
+   ],
+   "pop": 82,
+   "tags": {
+    "gender": "female",
+    "fromCountry": "usa",
+    "debutDecade": 1990,
+    "genre": "pop",
+    "oneName": false,
+    "memberGroup": false,
+    "alive": true,
+    "instrument": false,
+    "actor": true
+   }
+  },
+  {
+   "id": "ariana-grande",
+   "name": "Ariana Grande",
+   "aliases": [
+    "ariana"
+   ],
+   "pop": 82,
+   "tags": {
+    "gender": "female",
+    "fromCountry": "usa",
+    "debutDecade": 2010,
+    "genre": "pop",
+    "oneName": false,
+    "memberGroup": false,
+    "alive": true,
+    "instrument": false,
+    "actor": true
+   }
+  },
+  {
+   "id": "billie-eilish",
+   "name": "Billie Eilish",
+   "aliases": [
+    "billie"
+   ],
+   "pop": 80,
+   "tags": {
+    "gender": "female",
+    "fromCountry": "usa",
+    "debutDecade": 2010,
+    "genre": "pop",
+    "oneName": false,
+    "memberGroup": false,
+    "alive": true,
+    "instrument": false,
+    "actor": false
+   }
+  },
+  {
+   "id": "elton-john",
+   "name": "Elton John",
+   "pop": 80,
+   "tags": {
+    "gender": "male",
+    "fromCountry": "uk",
+    "debutDecade": 1970,
+    "genre": "pop",
+    "oneName": false,
+    "memberGroup": false,
+    "alive": true,
+    "instrument": true,
+    "actor": false
+   }
+  },
+  {
+   "id": "katy-perry",
+   "name": "Katy Perry",
+   "pop": 78,
+   "tags": {
+    "gender": "female",
+    "fromCountry": "usa",
+    "debutDecade": 2000,
+    "genre": "pop",
+    "oneName": false,
+    "memberGroup": false,
+    "alive": true,
+    "instrument": false,
+    "actor": false
+   }
+  },
+  {
+   "id": "harry-styles",
+   "name": "Harry Styles",
+   "pop": 78,
+   "tags": {
+    "gender": "male",
+    "fromCountry": "uk",
+    "debutDecade": 2010,
+    "genre": "pop",
+    "oneName": false,
+    "memberGroup": true,
+    "alive": true,
+    "instrument": false,
+    "actor": true
+   }
+  },
+  {
+   "id": "celine-dion",
+   "name": "Celine Dion",
+   "aliases": [
+    "céline dion"
+   ],
+   "pop": 75,
+   "tags": {
+    "gender": "female",
+    "fromCountry": "canada",
+    "debutDecade": 1980,
+    "genre": "pop",
+    "oneName": false,
+    "memberGroup": false,
+    "alive": true,
+    "instrument": false,
+    "actor": false
+   }
+  },
+  {
+   "id": "dua-lipa",
+   "name": "Dua Lipa",
+   "pop": 75,
+   "tags": {
+    "gender": "female",
+    "fromCountry": "uk",
+    "debutDecade": 2010,
+    "genre": "pop",
+    "oneName": false,
+    "memberGroup": false,
+    "alive": true,
+    "instrument": false,
+    "actor": false
+   }
+  },
+  {
+   "id": "david-bowie",
+   "name": "David Bowie",
+   "aliases": [
+    "bowie"
+   ],
+   "pop": 75,
+   "tags": {
+    "gender": "male",
+    "fromCountry": "uk",
+    "debutDecade": 1960,
+    "genre": "rock",
+    "oneName": false,
+    "memberGroup": false,
+    "alive": false,
+    "instrument": true,
+    "actor": true
+   }
+  },
+  {
+   "id": "prince",
+   "name": "Prince",
+   "pop": 75,
+   "tags": {
+    "gender": "male",
+    "fromCountry": "usa",
+    "debutDecade": 1970,
+    "genre": "soul",
+    "oneName": true,
+    "memberGroup": false,
+    "alive": false,
+    "instrument": true,
+    "actor": true
+   }
+  },
+  {
+   "id": "the-weeknd",
+   "name": "The Weeknd",
+   "aliases": [
+    "weeknd",
+    "the weekend"
+   ],
+   "pop": 75,
+   "tags": {
+    "gender": "male",
+    "fromCountry": "canada",
+    "debutDecade": 2010,
+    "genre": "soul",
+    "oneName": true,
+    "memberGroup": false,
+    "alive": true,
+    "instrument": false,
+    "actor": false
+   }
+  },
+  {
+   "id": "shakira",
+   "name": "Shakira",
+   "pop": 72,
+   "tags": {
+    "gender": "female",
+    "fromCountry": "colombia",
+    "debutDecade": 1990,
+    "genre": "latin",
+    "oneName": true,
+    "memberGroup": false,
+    "alive": true,
+    "instrument": false,
+    "actor": false
+   }
+  },
+  {
+   "id": "stevie-wonder",
+   "name": "Stevie Wonder",
+   "pop": 72,
+   "tags": {
+    "gender": "male",
+    "fromCountry": "usa",
+    "debutDecade": 1960,
+    "genre": "soul",
+    "oneName": false,
+    "memberGroup": false,
+    "alive": true,
+    "instrument": true,
+    "actor": false
+   }
+  },
+  {
+   "id": "bob-marley",
+   "name": "Bob Marley",
+   "pop": 72,
+   "tags": {
+    "gender": "male",
+    "fromCountry": "jamaica",
+    "debutDecade": 1960,
+    "genre": "reggae",
+    "oneName": false,
+    "memberGroup": true,
+    "alive": false,
+    "instrument": true,
+    "actor": false
+   }
+  },
+  {
+   "id": "dolly-parton",
+   "name": "Dolly Parton",
+   "aliases": [
+    "dolly"
+   ],
+   "pop": 70,
+   "tags": {
+    "gender": "female",
+    "fromCountry": "usa",
+    "debutDecade": 1960,
+    "genre": "country",
+    "oneName": false,
+    "memberGroup": false,
+    "alive": true,
+    "instrument": true,
+    "actor": true
+   }
+  },
+  {
+   "id": "aretha-franklin",
+   "name": "Aretha Franklin",
+   "aliases": [
+    "aretha"
+   ],
+   "pop": 70,
+   "tags": {
+    "gender": "female",
+    "fromCountry": "usa",
+    "debutDecade": 1960,
+    "genre": "soul",
+    "oneName": false,
+    "memberGroup": false,
+    "alive": false,
+    "instrument": true,
+    "actor": false
+   }
+  },
+  {
+   "id": "tina-turner",
+   "name": "Tina Turner",
+   "pop": 70,
+   "tags": {
+    "gender": "female",
+    "fromCountry": "usa",
+    "debutDecade": 1960,
+    "genre": "rock",
+    "oneName": false,
+    "memberGroup": true,
+    "alive": false,
+    "instrument": false,
+    "actor": false
+   }
+  },
+  {
+   "id": "cher",
+   "name": "Cher",
+   "pop": 70,
+   "tags": {
+    "gender": "female",
+    "fromCountry": "usa",
+    "debutDecade": 1960,
+    "genre": "pop",
+    "oneName": true,
+    "memberGroup": true,
+    "alive": true,
+    "instrument": false,
+    "actor": true
+   }
+  },
+  {
+   "id": "bob-dylan",
+   "name": "Bob Dylan",
+   "aliases": [
+    "dylan"
+   ],
+   "pop": 70,
+   "tags": {
+    "gender": "male",
+    "fromCountry": "usa",
+    "debutDecade": 1960,
+    "genre": "folk",
+    "oneName": false,
+    "memberGroup": false,
+    "alive": true,
+    "instrument": true,
+    "actor": false
+   }
+  },
+  {
+   "id": "justin-timberlake",
+   "name": "Justin Timberlake",
+   "pop": 70,
+   "tags": {
+    "gender": "male",
+    "fromCountry": "usa",
+    "debutDecade": 1990,
+    "genre": "pop",
+    "oneName": false,
+    "memberGroup": true,
+    "alive": true,
+    "instrument": false,
+    "actor": true
+   }
+  },
+  {
+   "id": "christina-aguilera",
+   "name": "Christina Aguilera",
+   "pop": 65,
+   "tags": {
+    "gender": "female",
+    "fromCountry": "usa",
+    "debutDecade": 1990,
+    "genre": "pop",
+    "oneName": false,
+    "memberGroup": false,
+    "alive": true,
+    "instrument": false,
+    "actor": true
+   }
+  },
+  {
+   "id": "miley-cyrus",
+   "name": "Miley Cyrus",
+   "pop": 65,
+   "tags": {
+    "gender": "female",
+    "fromCountry": "usa",
+    "debutDecade": 2000,
+    "genre": "pop",
+    "oneName": false,
+    "memberGroup": false,
+    "alive": true,
+    "instrument": false,
+    "actor": true
+   }
+  },
+  {
+   "id": "amy-winehouse",
+   "name": "Amy Winehouse",
+   "pop": 65,
+   "tags": {
+    "gender": "female",
+    "fromCountry": "uk",
+    "debutDecade": 2000,
+    "genre": "soul",
+    "oneName": false,
+    "memberGroup": false,
+    "alive": false,
+    "instrument": false,
+    "actor": false
+   }
+  },
+  {
+   "id": "bruce-springsteen",
+   "name": "Bruce Springsteen",
+   "aliases": [
+    "springsteen",
+    "the boss"
+   ],
+   "pop": 65,
+   "tags": {
+    "gender": "male",
+    "fromCountry": "usa",
+    "debutDecade": 1970,
+    "genre": "rock",
+    "oneName": false,
+    "memberGroup": false,
+    "alive": true,
+    "instrument": true,
+    "actor": false
+   }
+  },
+  {
+   "id": "paul-mccartney",
+   "name": "Paul McCartney",
+   "pop": 65,
+   "tags": {
+    "gender": "male",
+    "fromCountry": "uk",
+    "debutDecade": 1960,
+    "genre": "rock",
+    "oneName": false,
+    "memberGroup": true,
+    "alive": true,
+    "instrument": true,
+    "actor": false
+   }
+  },
+  {
+   "id": "johnny-cash",
+   "name": "Johnny Cash",
+   "pop": 65,
+   "tags": {
+    "gender": "male",
+    "fromCountry": "usa",
+    "debutDecade": 1950,
+    "genre": "country",
+    "oneName": false,
+    "memberGroup": false,
+    "alive": false,
+    "instrument": true,
+    "actor": false
+   }
+  },
+  {
+   "id": "selena-gomez",
+   "name": "Selena Gomez",
+   "pop": 60,
+   "tags": {
+    "gender": "female",
+    "fromCountry": "usa",
+    "debutDecade": 2000,
+    "genre": "pop",
+    "oneName": false,
+    "memberGroup": false,
+    "alive": true,
+    "instrument": false,
+    "actor": true
+   }
+  },
+  {
+   "id": "olivia-rodrigo",
+   "name": "Olivia Rodrigo",
+   "pop": 60,
+   "tags": {
+    "gender": "female",
+    "fromCountry": "usa",
+    "debutDecade": 2020,
+    "genre": "pop",
+    "oneName": false,
+    "memberGroup": false,
+    "alive": true,
+    "instrument": true,
+    "actor": false
+   }
+  },
+  {
+   "id": "sabrina-carpenter",
+   "name": "Sabrina Carpenter",
+   "pop": 60,
+   "tags": {
+    "gender": "female",
+    "fromCountry": "usa",
+    "debutDecade": 2010,
+    "genre": "pop",
+    "oneName": false,
+    "memberGroup": false,
+    "alive": true,
+    "instrument": false,
+    "actor": false
+   }
+  },
+  {
+   "id": "alicia-keys",
+   "name": "Alicia Keys",
+   "pop": 60,
+   "tags": {
+    "gender": "female",
+    "fromCountry": "usa",
+    "debutDecade": 2000,
+    "genre": "soul",
+    "oneName": false,
+    "memberGroup": false,
+    "alive": true,
+    "instrument": true,
+    "actor": false
+   }
+  },
+  {
+   "id": "kylie-minogue",
+   "name": "Kylie Minogue",
+   "aliases": [
+    "kylie"
+   ],
+   "pop": 60,
+   "tags": {
+    "gender": "female",
+    "fromCountry": "australia",
+    "debutDecade": 1980,
+    "genre": "pop",
+    "oneName": false,
+    "memberGroup": false,
+    "alive": true,
+    "instrument": false,
+    "actor": false
+   }
+  },
+  {
+   "id": "george-michael",
+   "name": "George Michael",
+   "pop": 60,
+   "tags": {
+    "gender": "male",
+    "fromCountry": "uk",
+    "debutDecade": 1980,
+    "genre": "pop",
+    "oneName": false,
+    "memberGroup": true,
+    "alive": false,
+    "instrument": false,
+    "actor": false
+   }
+  },
+  {
+   "id": "john-lennon",
+   "name": "John Lennon",
+   "aliases": [
+    "lennon"
+   ],
+   "pop": 60,
+   "tags": {
+    "gender": "male",
+    "fromCountry": "uk",
+    "debutDecade": 1960,
+    "genre": "rock",
+    "oneName": false,
+    "memberGroup": true,
+    "alive": false,
+    "instrument": true,
+    "actor": false
+   }
+  },
+  {
+   "id": "shawn-mendes",
+   "name": "Shawn Mendes",
+   "pop": 55,
+   "tags": {
+    "gender": "male",
+    "fromCountry": "canada",
+    "debutDecade": 2010,
+    "genre": "pop",
+    "oneName": false,
+    "memberGroup": false,
+    "alive": true,
+    "instrument": true,
+    "actor": false
+   }
+  },
+  {
+   "id": "janet-jackson",
+   "name": "Janet Jackson",
+   "pop": 55,
+   "tags": {
+    "gender": "female",
+    "fromCountry": "usa",
+    "debutDecade": 1980,
+    "genre": "pop",
+    "oneName": false,
+    "memberGroup": false,
+    "alive": true,
+    "instrument": false,
+    "actor": true
+   }
+  },
+  {
+   "id": "diana-ross",
+   "name": "Diana Ross",
+   "pop": 55,
+   "tags": {
+    "gender": "female",
+    "fromCountry": "usa",
+    "debutDecade": 1960,
+    "genre": "soul",
+    "oneName": false,
+    "memberGroup": true,
+    "alive": true,
+    "instrument": false,
+    "actor": true
+   }
+  },
+  {
+   "id": "lana-del-rey",
+   "name": "Lana Del Rey",
+   "pop": 55,
+   "tags": {
+    "gender": "female",
+    "fromCountry": "usa",
+    "debutDecade": 2010,
+    "genre": "pop",
+    "oneName": false,
+    "memberGroup": false,
+    "alive": true,
+    "instrument": false,
+    "actor": false
+   }
+  },
+  {
+   "id": "post-malone",
+   "name": "Post Malone",
+   "pop": 55,
+   "tags": {
+    "gender": "male",
+    "fromCountry": "usa",
+    "debutDecade": 2010,
+    "genre": "pop",
+    "oneName": false,
+    "memberGroup": false,
+    "alive": true,
+    "instrument": true,
+    "actor": false
+   }
+  },
+  {
+   "id": "usher",
+   "name": "Usher",
+   "pop": 55,
+   "tags": {
+    "gender": "male",
+    "fromCountry": "usa",
+    "debutDecade": 1990,
+    "genre": "soul",
+    "oneName": true,
+    "memberGroup": false,
+    "alive": true,
+    "instrument": false,
+    "actor": false
+   }
+  },
+  {
+   "id": "ray-charles",
+   "name": "Ray Charles",
+   "pop": 55,
+   "tags": {
+    "gender": "male",
+    "fromCountry": "usa",
+    "debutDecade": 1950,
+    "genre": "soul",
+    "oneName": false,
+    "memberGroup": false,
+    "alive": false,
+    "instrument": true,
+    "actor": false
+   }
+  },
+  {
+   "id": "phil-collins",
+   "name": "Phil Collins",
+   "pop": 55,
+   "tags": {
+    "gender": "male",
+    "fromCountry": "uk",
+    "debutDecade": 1970,
+    "genre": "pop",
+    "oneName": false,
+    "memberGroup": true,
+    "alive": true,
+    "instrument": true,
+    "actor": false
+   }
+  },
+  {
+   "id": "barbra-streisand",
+   "name": "Barbra Streisand",
+   "pop": 50,
+   "tags": {
+    "gender": "female",
+    "fromCountry": "usa",
+    "debutDecade": 1960,
+    "genre": "pop",
+    "oneName": false,
+    "memberGroup": false,
+    "alive": true,
+    "instrument": false,
+    "actor": true
+   }
+  },
+  {
+   "id": "pink",
+   "name": "Pink",
+   "aliases": [
+    "p!nk"
+   ],
+   "pop": 50,
+   "tags": {
+    "gender": "female",
+    "fromCountry": "usa",
+    "debutDecade": 2000,
+    "genre": "pop",
+    "oneName": true,
+    "memberGroup": false,
+    "alive": true,
+    "instrument": false,
+    "actor": false
+   }
+  },
+  {
+   "id": "shania-twain",
+   "name": "Shania Twain",
+   "pop": 50,
+   "tags": {
+    "gender": "female",
+    "fromCountry": "canada",
+    "debutDecade": 1990,
+    "genre": "country",
+    "oneName": false,
+    "memberGroup": false,
+    "alive": true,
+    "instrument": false,
+    "actor": false
+   }
+  },
+  {
+   "id": "lionel-richie",
+   "name": "Lionel Richie",
+   "pop": 50,
+   "tags": {
+    "gender": "male",
+    "fromCountry": "usa",
+    "debutDecade": 1970,
+    "genre": "soul",
+    "oneName": false,
+    "memberGroup": true,
+    "alive": true,
+    "instrument": true,
+    "actor": false
+   }
+  },
+  {
+   "id": "rod-stewart",
+   "name": "Rod Stewart",
+   "pop": 50,
+   "tags": {
+    "gender": "male",
+    "fromCountry": "uk",
+    "debutDecade": 1960,
+    "genre": "rock",
+    "oneName": false,
+    "memberGroup": true,
+    "alive": true,
+    "instrument": false,
+    "actor": false
+   }
+  },
+  {
+   "id": "billy-joel",
+   "name": "Billy Joel",
+   "pop": 50,
+   "tags": {
+    "gender": "male",
+    "fromCountry": "usa",
+    "debutDecade": 1970,
+    "genre": "pop",
+    "oneName": false,
+    "memberGroup": false,
+    "alive": true,
+    "instrument": true,
+    "actor": false
+   }
+  },
+  {
+   "id": "marvin-gaye",
+   "name": "Marvin Gaye",
+   "pop": 50,
+   "tags": {
+    "gender": "male",
+    "fromCountry": "usa",
+    "debutDecade": 1960,
+    "genre": "soul",
+    "oneName": false,
+    "memberGroup": false,
+    "alive": false,
+    "instrument": false,
+    "actor": false
+   }
+  },
+  {
+   "id": "tom-jones",
+   "name": "Tom Jones",
+   "pop": 50,
+   "tags": {
+    "gender": "male",
+    "fromCountry": "uk",
+    "debutDecade": 1960,
+    "genre": "pop",
+    "oneName": false,
+    "memberGroup": false,
+    "alive": true,
+    "instrument": false,
+    "actor": false
+   }
+  },
+  {
+   "id": "robbie-williams",
+   "name": "Robbie Williams",
+   "pop": 50,
+   "tags": {
+    "gender": "male",
+    "fromCountry": "uk",
+    "debutDecade": 1990,
+    "genre": "pop",
+    "oneName": false,
+    "memberGroup": true,
+    "alive": true,
+    "instrument": false,
+    "actor": false
+   }
+  },
+  {
+   "id": "sting",
+   "name": "Sting",
+   "pop": 50,
+   "tags": {
+    "gender": "male",
+    "fromCountry": "uk",
+    "debutDecade": 1970,
+    "genre": "rock",
+    "oneName": true,
+    "memberGroup": true,
+    "alive": true,
+    "instrument": true,
+    "actor": false
+   }
+  },
+  {
+   "id": "sza",
+   "name": "SZA",
+   "pop": 45,
+   "tags": {
+    "gender": "female",
+    "fromCountry": "usa",
+    "debutDecade": 2010,
+    "genre": "soul",
+    "oneName": true,
+    "memberGroup": false,
+    "alive": true,
+    "instrument": false,
+    "actor": false
+   }
+  },
+  {
+   "id": "doja-cat",
+   "name": "Doja Cat",
+   "pop": 45,
+   "tags": {
+    "gender": "female",
+    "fromCountry": "usa",
+    "debutDecade": 2010,
+    "genre": "pop",
+    "oneName": false,
+    "memberGroup": false,
+    "alive": true,
+    "instrument": false,
+    "actor": false
+   }
+  },
+  {
+   "id": "kelly-clarkson",
+   "name": "Kelly Clarkson",
+   "pop": 45,
+   "tags": {
+    "gender": "female",
+    "fromCountry": "usa",
+    "debutDecade": 2000,
+    "genre": "pop",
+    "oneName": false,
+    "memberGroup": false,
+    "alive": true,
+    "instrument": false,
+    "actor": false
+   }
+  },
+  {
+   "id": "sia",
+   "name": "Sia",
+   "pop": 45,
+   "tags": {
+    "gender": "female",
+    "fromCountry": "australia",
+    "debutDecade": 2000,
+    "genre": "pop",
+    "oneName": true,
+    "memberGroup": false,
+    "alive": true,
+    "instrument": false,
+    "actor": false
+   }
+  },
+  {
+   "id": "avril-lavigne",
+   "name": "Avril Lavigne",
+   "aliases": [
+    "avril"
+   ],
+   "pop": 45,
+   "tags": {
+    "gender": "female",
+    "fromCountry": "canada",
+    "debutDecade": 2000,
+    "genre": "rock",
+    "oneName": false,
+    "memberGroup": false,
+    "alive": true,
+    "instrument": true,
+    "actor": false
+   }
+  },
+  {
+   "id": "gwen-stefani",
+   "name": "Gwen Stefani",
+   "pop": 45,
+   "tags": {
+    "gender": "female",
+    "fromCountry": "usa",
+    "debutDecade": 1990,
+    "genre": "pop",
+    "oneName": false,
+    "memberGroup": true,
+    "alive": true,
+    "instrument": false,
+    "actor": false
+   }
+  },
+  {
+   "id": "jennifer-lopez",
+   "name": "Jennifer Lopez",
+   "aliases": [
+    "j.lo",
+    "jlo"
+   ],
+   "pop": 45,
+   "tags": {
+    "gender": "female",
+    "fromCountry": "usa",
+    "debutDecade": 1990,
+    "genre": "pop",
+    "oneName": false,
+    "memberGroup": false,
+    "alive": true,
+    "instrument": false,
+    "actor": true
+   }
+  },
+  {
+   "id": "bad-bunny",
+   "name": "Bad Bunny",
+   "pop": 45,
+   "tags": {
+    "gender": "male",
+    "fromCountry": "puertorico",
+    "debutDecade": 2010,
+    "genre": "latin",
+    "oneName": false,
+    "memberGroup": false,
+    "alive": true,
+    "instrument": false,
+    "actor": false
+   }
+  },
+  {
+   "id": "john-legend",
+   "name": "John Legend",
+   "pop": 45,
+   "tags": {
+    "gender": "male",
+    "fromCountry": "usa",
+    "debutDecade": 2000,
+    "genre": "soul",
+    "oneName": false,
+    "memberGroup": false,
+    "alive": true,
+    "instrument": true,
+    "actor": false
+   }
+  },
+  {
+   "id": "ozzy-osbourne",
+   "name": "Ozzy Osbourne",
+   "aliases": [
+    "ozzy"
+   ],
+   "pop": 45,
+   "tags": {
+    "gender": "male",
+    "fromCountry": "uk",
+    "debutDecade": 1970,
+    "genre": "rock",
+    "oneName": false,
+    "memberGroup": true,
+    "alive": false,
+    "instrument": false,
+    "actor": false
+   }
+  },
+  {
+   "id": "chappell-roan",
+   "name": "Chappell Roan",
+   "pop": 40,
+   "tags": {
+    "gender": "female",
+    "fromCountry": "usa",
+    "debutDecade": 2020,
+    "genre": "pop",
+    "oneName": false,
+    "memberGroup": false,
+    "alive": true,
+    "instrument": false,
+    "actor": false
+   }
+  },
+  {
+   "id": "lorde",
+   "name": "Lorde",
+   "pop": 40,
+   "tags": {
+    "gender": "female",
+    "fromCountry": "newzealand",
+    "debutDecade": 2010,
+    "genre": "pop",
+    "oneName": true,
+    "memberGroup": false,
+    "alive": true,
+    "instrument": false,
+    "actor": false
+   }
+  },
+  {
+   "id": "lizzo",
+   "name": "Lizzo",
+   "pop": 40,
+   "tags": {
+    "gender": "female",
+    "fromCountry": "usa",
+    "debutDecade": 2010,
+    "genre": "pop",
+    "oneName": true,
+    "memberGroup": false,
+    "alive": true,
+    "instrument": true,
+    "actor": false
+   }
+  },
+  {
+   "id": "ella-fitzgerald",
+   "name": "Ella Fitzgerald",
+   "pop": 40,
+   "tags": {
+    "gender": "female",
+    "fromCountry": "usa",
+    "debutDecade": 1930,
+    "genre": "jazz",
+    "oneName": false,
+    "memberGroup": false,
+    "alive": false,
+    "instrument": false,
+    "actor": false
+   }
+  },
+  {
+   "id": "nina-simone",
+   "name": "Nina Simone",
+   "pop": 40,
+   "tags": {
+    "gender": "female",
+    "fromCountry": "usa",
+    "debutDecade": 1950,
+    "genre": "jazz",
+    "oneName": false,
+    "memberGroup": false,
+    "alive": false,
+    "instrument": true,
+    "actor": false
+   }
+  },
+  {
+   "id": "stevie-nicks",
+   "name": "Stevie Nicks",
+   "pop": 40,
+   "tags": {
+    "gender": "female",
+    "fromCountry": "usa",
+    "debutDecade": 1970,
+    "genre": "rock",
+    "oneName": false,
+    "memberGroup": true,
+    "alive": true,
+    "instrument": false,
+    "actor": false
+   }
+  },
+  {
+   "id": "bryan-adams",
+   "name": "Bryan Adams",
+   "pop": 40,
+   "tags": {
+    "gender": "male",
+    "fromCountry": "canada",
+    "debutDecade": 1980,
+    "genre": "rock",
+    "oneName": false,
+    "memberGroup": false,
+    "alive": true,
+    "instrument": true,
+    "actor": false
+   }
+  },
+  {
+   "id": "michael-buble",
+   "name": "Michael Bublé",
+   "aliases": [
+    "michael buble",
+    "buble"
+   ],
+   "pop": 40,
+   "tags": {
+    "gender": "male",
+    "fromCountry": "canada",
+    "debutDecade": 2000,
+    "genre": "jazz",
+    "oneName": false,
+    "memberGroup": false,
+    "alive": true,
+    "instrument": false,
+    "actor": false
+   }
+  },
+  {
+   "id": "lewis-capaldi",
+   "name": "Lewis Capaldi",
+   "pop": 40,
+   "tags": {
+    "gender": "male",
+    "fromCountry": "uk",
+    "debutDecade": 2010,
+    "genre": "pop",
+    "oneName": false,
+    "memberGroup": false,
+    "alive": true,
+    "instrument": true,
+    "actor": false
+   }
+  },
+  {
+   "id": "ricky-martin",
+   "name": "Ricky Martin",
+   "pop": 40,
+   "tags": {
+    "gender": "male",
+    "fromCountry": "puertorico",
+    "debutDecade": 1980,
+    "genre": "latin",
+    "oneName": false,
+    "memberGroup": true,
+    "alive": true,
+    "instrument": false,
+    "actor": false
+   }
+  },
+  {
+   "id": "enrique-iglesias",
+   "name": "Enrique Iglesias",
+   "aliases": [
+    "enrique"
+   ],
+   "pop": 40,
+   "tags": {
+    "gender": "male",
+    "fromCountry": "spain",
+    "debutDecade": 1990,
+    "genre": "latin",
+    "oneName": false,
+    "memberGroup": false,
+    "alive": true,
+    "instrument": false,
+    "actor": false
+   }
+  },
+  {
+   "id": "andrea-bocelli",
+   "name": "Andrea Bocelli",
+   "aliases": [
+    "bocelli"
+   ],
+   "pop": 40,
+   "tags": {
+    "gender": "male",
+    "fromCountry": "italy",
+    "debutDecade": 1990,
+    "genre": "classical",
+    "oneName": false,
+    "memberGroup": false,
+    "alive": true,
+    "instrument": false,
+    "actor": false
+   }
+  },
+  {
+   "id": "luciano-pavarotti",
+   "name": "Luciano Pavarotti",
+   "aliases": [
+    "pavarotti"
+   ],
+   "pop": 40,
+   "tags": {
+    "gender": "male",
+    "fromCountry": "italy",
+    "debutDecade": 1960,
+    "genre": "classical",
+    "oneName": false,
+    "memberGroup": false,
+    "alive": false,
+    "instrument": false,
+    "actor": false
+   }
+  },
+  {
+   "id": "james-brown",
+   "name": "James Brown",
+   "pop": 40,
+   "tags": {
+    "gender": "male",
+    "fromCountry": "usa",
+    "debutDecade": 1950,
+    "genre": "soul",
+    "oneName": false,
+    "memberGroup": false,
+    "alive": false,
+    "instrument": false,
+    "actor": false
+   }
+  },
+  {
+   "id": "billie-holiday",
+   "name": "Billie Holiday",
+   "pop": 35,
+   "tags": {
+    "gender": "female",
+    "fromCountry": "usa",
+    "debutDecade": 1930,
+    "genre": "jazz",
+    "oneName": false,
+    "memberGroup": false,
+    "alive": false,
+    "instrument": false,
+    "actor": false
+   }
+  },
+  {
+   "id": "carrie-underwood",
+   "name": "Carrie Underwood",
+   "pop": 35,
+   "tags": {
+    "gender": "female",
+    "fromCountry": "usa",
+    "debutDecade": 2000,
+    "genre": "country",
+    "oneName": false,
+    "memberGroup": false,
+    "alive": true,
+    "instrument": false,
+    "actor": false
+   }
+  },
+  {
+   "id": "mary-j-blige",
+   "name": "Mary J. Blige",
+   "aliases": [
+    "mary j blige"
+   ],
+   "pop": 35,
+   "tags": {
+    "gender": "female",
+    "fromCountry": "usa",
+    "debutDecade": 1990,
+    "genre": "soul",
+    "oneName": false,
+    "memberGroup": false,
+    "alive": true,
+    "instrument": false,
+    "actor": false
+   }
+  },
+  {
+   "id": "annie-lennox",
+   "name": "Annie Lennox",
+   "pop": 35,
+   "tags": {
+    "gender": "female",
+    "fromCountry": "uk",
+    "debutDecade": 1980,
+    "genre": "pop",
+    "oneName": false,
+    "memberGroup": true,
+    "alive": true,
+    "instrument": false,
+    "actor": false
+   }
+  },
+  {
+   "id": "kate-bush",
+   "name": "Kate Bush",
+   "pop": 35,
+   "tags": {
+    "gender": "female",
+    "fromCountry": "uk",
+    "debutDecade": 1970,
+    "genre": "pop",
+    "oneName": false,
+    "memberGroup": false,
+    "alive": true,
+    "instrument": true,
+    "actor": false
+   }
+  },
+  {
+   "id": "charli-xcx",
+   "name": "Charli XCX",
+   "aliases": [
+    "charli"
+   ],
+   "pop": 35,
+   "tags": {
+    "gender": "female",
+    "fromCountry": "uk",
+    "debutDecade": 2010,
+    "genre": "pop",
+    "oneName": false,
+    "memberGroup": false,
+    "alive": true,
+    "instrument": false,
+    "actor": false
+   }
+  },
+  {
+   "id": "demi-lovato",
+   "name": "Demi Lovato",
+   "pop": 35,
+   "tags": {
+    "gender": "female",
+    "fromCountry": "usa",
+    "debutDecade": 2000,
+    "genre": "pop",
+    "oneName": false,
+    "memberGroup": false,
+    "alive": true,
+    "instrument": false,
+    "actor": true
+   }
+  },
+  {
+   "id": "etta-james",
+   "name": "Etta James",
+   "pop": 35,
+   "tags": {
+    "gender": "female",
+    "fromCountry": "usa",
+    "debutDecade": 1950,
+    "genre": "soul",
+    "oneName": false,
+    "memberGroup": false,
+    "alive": false,
+    "instrument": false,
+    "actor": false
+   }
+  },
+  {
+   "id": "alanis-morissette",
+   "name": "Alanis Morissette",
+   "aliases": [
+    "alanis"
+   ],
+   "pop": 35,
+   "tags": {
+    "gender": "female",
+    "fromCountry": "canada",
+    "debutDecade": 1990,
+    "genre": "rock",
+    "oneName": false,
+    "memberGroup": false,
+    "alive": true,
+    "instrument": true,
+    "actor": false
+   }
+  },
+  {
+   "id": "dean-martin",
+   "name": "Dean Martin",
+   "pop": 35,
+   "tags": {
+    "gender": "male",
+    "fromCountry": "usa",
+    "debutDecade": 1940,
+    "genre": "jazz",
+    "oneName": false,
+    "memberGroup": true,
+    "alive": false,
+    "instrument": false,
+    "actor": true
+   }
+  },
+  {
+   "id": "nat-king-cole",
+   "name": "Nat King Cole",
+   "pop": 35,
+   "tags": {
+    "gender": "male",
+    "fromCountry": "usa",
+    "debutDecade": 1940,
+    "genre": "jazz",
+    "oneName": false,
+    "memberGroup": false,
+    "alive": false,
+    "instrument": true,
+    "actor": false
+   }
+  },
+  {
+   "id": "chuck-berry",
+   "name": "Chuck Berry",
+   "pop": 35,
+   "tags": {
+    "gender": "male",
+    "fromCountry": "usa",
+    "debutDecade": 1950,
+    "genre": "rock",
+    "oneName": false,
+    "memberGroup": false,
+    "alive": false,
+    "instrument": true,
+    "actor": false
+   }
+  },
+  {
+   "id": "little-richard",
+   "name": "Little Richard",
+   "pop": 35,
+   "tags": {
+    "gender": "male",
+    "fromCountry": "usa",
+    "debutDecade": 1950,
+    "genre": "rock",
+    "oneName": false,
+    "memberGroup": false,
+    "alive": false,
+    "instrument": true,
+    "actor": false
+   }
+  },
+  {
+   "id": "jimi-hendrix",
+   "name": "Jimi Hendrix",
+   "aliases": [
+    "hendrix"
+   ],
+   "pop": 35,
+   "tags": {
+    "gender": "male",
+    "fromCountry": "usa",
+    "debutDecade": 1960,
+    "genre": "rock",
+    "oneName": false,
+    "memberGroup": false,
+    "alive": false,
+    "instrument": true,
+    "actor": false
+   }
+  },
+  {
+   "id": "otis-redding",
+   "name": "Otis Redding",
+   "pop": 30,
+   "tags": {
+    "gender": "male",
+    "fromCountry": "usa",
+    "debutDecade": 1960,
+    "genre": "soul",
+    "oneName": false,
+    "memberGroup": false,
+    "alive": false,
+    "instrument": false,
+    "actor": false
+   }
+  },
+  {
+   "id": "sam-cooke",
+   "name": "Sam Cooke",
+   "pop": 30,
+   "tags": {
+    "gender": "male",
+    "fromCountry": "usa",
+    "debutDecade": 1950,
+    "genre": "soul",
+    "oneName": false,
+    "memberGroup": true,
+    "alive": false,
+    "instrument": false,
+    "actor": false
+   }
+  },
+  {
+   "id": "buddy-holly",
+   "name": "Buddy Holly",
+   "pop": 30,
+   "tags": {
+    "gender": "male",
+    "fromCountry": "usa",
+    "debutDecade": 1950,
+    "genre": "rock",
+    "oneName": false,
+    "memberGroup": true,
+    "alive": false,
+    "instrument": true,
+    "actor": false
+   }
+  },
+  {
+   "id": "roy-orbison",
+   "name": "Roy Orbison",
+   "pop": 30,
+   "tags": {
+    "gender": "male",
+    "fromCountry": "usa",
+    "debutDecade": 1960,
+    "genre": "rock",
+    "oneName": false,
+    "memberGroup": false,
+    "alive": false,
+    "instrument": true,
+    "actor": false
+   }
+  },
+  {
+   "id": "bing-crosby",
+   "name": "Bing Crosby",
+   "pop": 30,
+   "tags": {
+    "gender": "male",
+    "fromCountry": "usa",
+    "debutDecade": 1930,
+    "genre": "jazz",
+    "oneName": false,
+    "memberGroup": false,
+    "alive": false,
+    "instrument": false,
+    "actor": true
+   }
+  },
+  {
+   "id": "neil-diamond",
+   "name": "Neil Diamond",
+   "pop": 30,
+   "tags": {
+    "gender": "male",
+    "fromCountry": "usa",
+    "debutDecade": 1960,
+    "genre": "pop",
+    "oneName": false,
+    "memberGroup": false,
+    "alive": true,
+    "instrument": true,
+    "actor": false
+   }
+  },
+  {
+   "id": "cliff-richard",
+   "name": "Cliff Richard",
+   "pop": 30,
+   "tags": {
+    "gender": "male",
+    "fromCountry": "uk",
+    "debutDecade": 1950,
+    "genre": "pop",
+    "oneName": false,
+    "memberGroup": false,
+    "alive": true,
+    "instrument": false,
+    "actor": true
+   }
+  },
+  {
+   "id": "hozier",
+   "name": "Hozier",
+   "pop": 30,
+   "tags": {
+    "gender": "male",
+    "fromCountry": "ireland",
+    "debutDecade": 2010,
+    "genre": "rock",
+    "oneName": true,
+    "memberGroup": false,
+    "alive": true,
+    "instrument": true,
+    "actor": false
+   }
+  },
+  {
+   "id": "niall-horan",
+   "name": "Niall Horan",
+   "pop": 30,
+   "tags": {
+    "gender": "male",
+    "fromCountry": "ireland",
+    "debutDecade": 2010,
+    "genre": "pop",
+    "oneName": false,
+    "memberGroup": true,
+    "alive": true,
+    "instrument": true,
+    "actor": false
+   }
+  },
+  {
+   "id": "zayn",
+   "name": "Zayn",
+   "aliases": [
+    "zayn malik"
+   ],
+   "pop": 30,
+   "tags": {
+    "gender": "male",
+    "fromCountry": "uk",
+    "debutDecade": 2010,
+    "genre": "pop",
+    "oneName": true,
+    "memberGroup": true,
+    "alive": true,
+    "instrument": false,
+    "actor": false
+   }
+  },
+  {
+   "id": "charlie-puth",
+   "name": "Charlie Puth",
+   "pop": 30,
+   "tags": {
+    "gender": "male",
+    "fromCountry": "usa",
+    "debutDecade": 2010,
+    "genre": "pop",
+    "oneName": false,
+    "memberGroup": false,
+    "alive": true,
+    "instrument": true,
+    "actor": false
+   }
+  },
+  {
+   "id": "chris-brown",
+   "name": "Chris Brown",
+   "pop": 30,
+   "tags": {
+    "gender": "male",
+    "fromCountry": "usa",
+    "debutDecade": 2000,
+    "genre": "soul",
+    "oneName": false,
+    "memberGroup": false,
+    "alive": true,
+    "instrument": false,
+    "actor": false
+   }
+  },
+  {
+   "id": "morgan-wallen",
+   "name": "Morgan Wallen",
+   "pop": 30,
+   "tags": {
+    "gender": "male",
+    "fromCountry": "usa",
+    "debutDecade": 2010,
+    "genre": "country",
+    "oneName": false,
+    "memberGroup": false,
+    "alive": true,
+    "instrument": false,
+    "actor": false
+   }
+  },
+  {
+   "id": "garth-brooks",
+   "name": "Garth Brooks",
+   "pop": 30,
+   "tags": {
+    "gender": "male",
+    "fromCountry": "usa",
+    "debutDecade": 1980,
+    "genre": "country",
+    "oneName": false,
+    "memberGroup": false,
+    "alive": true,
+    "instrument": true,
+    "actor": false
+   }
+  },
+  {
+   "id": "willie-nelson",
+   "name": "Willie Nelson",
+   "pop": 30,
+   "tags": {
+    "gender": "male",
+    "fromCountry": "usa",
+    "debutDecade": 1960,
+    "genre": "country",
+    "oneName": false,
+    "memberGroup": false,
+    "alive": true,
+    "instrument": true,
+    "actor": false
+   }
+  },
+  {
+   "id": "lenny-kravitz",
+   "name": "Lenny Kravitz",
+   "pop": 30,
+   "tags": {
+    "gender": "male",
+    "fromCountry": "usa",
+    "debutDecade": 1980,
+    "genre": "rock",
+    "oneName": false,
+    "memberGroup": false,
+    "alive": true,
+    "instrument": true,
+    "actor": false
+   }
+  },
+  {
+   "id": "paul-simon",
+   "name": "Paul Simon",
+   "pop": 30,
+   "tags": {
+    "gender": "male",
+    "fromCountry": "usa",
+    "debutDecade": 1960,
+    "genre": "folk",
+    "oneName": false,
+    "memberGroup": true,
+    "alive": true,
+    "instrument": true,
+    "actor": false
+   }
+  },
+  {
+   "id": "bjork",
+   "name": "Björk",
+   "aliases": [
+    "bjork"
+   ],
+   "pop": 30,
+   "tags": {
+    "gender": "female",
+    "fromCountry": "iceland",
+    "debutDecade": 1980,
+    "genre": "other",
+    "oneName": true,
+    "memberGroup": true,
+    "alive": true,
+    "instrument": false,
+    "actor": true
+   }
+  },
+  {
+   "id": "gloria-estefan",
+   "name": "Gloria Estefan",
+   "pop": 30,
+   "tags": {
+    "gender": "female",
+    "fromCountry": "usa",
+    "debutDecade": 1980,
+    "genre": "latin",
+    "oneName": false,
+    "memberGroup": true,
+    "alive": true,
+    "instrument": false,
+    "actor": false
+   }
+  },
+  {
+   "id": "cyndi-lauper",
+   "name": "Cyndi Lauper",
+   "pop": 30,
+   "tags": {
+    "gender": "female",
+    "fromCountry": "usa",
+    "debutDecade": 1980,
+    "genre": "pop",
+    "oneName": false,
+    "memberGroup": false,
+    "alive": true,
+    "instrument": false,
+    "actor": false
+   }
+  },
+  {
+   "id": "janis-joplin",
+   "name": "Janis Joplin",
+   "pop": 30,
+   "tags": {
+    "gender": "female",
+    "fromCountry": "usa",
+    "debutDecade": 1960,
+    "genre": "rock",
+    "oneName": false,
+    "memberGroup": true,
+    "alive": false,
+    "instrument": false,
+    "actor": false
+   }
+  },
+  {
+   "id": "joni-mitchell",
+   "name": "Joni Mitchell",
+   "pop": 30,
+   "tags": {
+    "gender": "female",
+    "fromCountry": "canada",
+    "debutDecade": 1960,
+    "genre": "folk",
+    "oneName": false,
+    "memberGroup": false,
+    "alive": true,
+    "instrument": true,
+    "actor": false
+   }
+  },
+  {
+   "id": "dionne-warwick",
+   "name": "Dionne Warwick",
+   "pop": 30,
+   "tags": {
+    "gender": "female",
+    "fromCountry": "usa",
+    "debutDecade": 1960,
+    "genre": "pop",
+    "oneName": false,
+    "memberGroup": false,
+    "alive": true,
+    "instrument": false,
+    "actor": false
+   }
+  },
+  {
+   "id": "donna-summer",
+   "name": "Donna Summer",
+   "pop": 30,
+   "tags": {
+    "gender": "female",
+    "fromCountry": "usa",
+    "debutDecade": 1970,
+    "genre": "soul",
+    "oneName": false,
+    "memberGroup": false,
+    "alive": false,
+    "instrument": false,
+    "actor": false
+   }
+  },
+  {
+   "id": "camila-cabello",
+   "name": "Camila Cabello",
+   "aliases": [
+    "camila"
+   ],
+   "pop": 30,
+   "tags": {
+    "gender": "female",
+    "fromCountry": "usa",
+    "debutDecade": 2010,
+    "genre": "pop",
+    "oneName": false,
+    "memberGroup": true,
+    "alive": true,
+    "instrument": false,
+    "actor": false
+   }
+  },
+  {
+   "id": "ellie-goulding",
+   "name": "Ellie Goulding",
+   "pop": 25,
+   "tags": {
+    "gender": "female",
+    "fromCountry": "uk",
+    "debutDecade": 2010,
+    "genre": "pop",
+    "oneName": false,
+    "memberGroup": false,
+    "alive": true,
+    "instrument": false,
+    "actor": false
+   }
+  },
+  {
+   "id": "norah-jones",
+   "name": "Norah Jones",
+   "pop": 25,
+   "tags": {
+    "gender": "female",
+    "fromCountry": "usa",
+    "debutDecade": 2000,
+    "genre": "jazz",
+    "oneName": false,
+    "memberGroup": false,
+    "alive": true,
+    "instrument": true,
+    "actor": false
+   }
+  },
+  {
+   "id": "enya",
+   "name": "Enya",
+   "pop": 25,
+   "tags": {
+    "gender": "female",
+    "fromCountry": "ireland",
+    "debutDecade": 1980,
+    "genre": "other",
+    "oneName": true,
+    "memberGroup": true,
+    "alive": true,
+    "instrument": false,
+    "actor": false
+   }
+  },
+  {
+   "id": "dido",
+   "name": "Dido",
+   "pop": 25,
+   "tags": {
+    "gender": "female",
+    "fromCountry": "uk",
+    "debutDecade": 1990,
+    "genre": "pop",
+    "oneName": true,
+    "memberGroup": false,
+    "alive": true,
+    "instrument": false,
+    "actor": false
+   }
+  },
+  {
+   "id": "leona-lewis",
+   "name": "Leona Lewis",
+   "pop": 25,
+   "tags": {
+    "gender": "female",
+    "fromCountry": "uk",
+    "debutDecade": 2000,
+    "genre": "pop",
+    "oneName": false,
+    "memberGroup": false,
+    "alive": true,
+    "instrument": false,
+    "actor": false
+   }
+  },
+  {
+   "id": "nelly-furtado",
+   "name": "Nelly Furtado",
+   "pop": 25,
+   "tags": {
+    "gender": "female",
+    "fromCountry": "canada",
+    "debutDecade": 2000,
+    "genre": "pop",
+    "oneName": false,
+    "memberGroup": false,
+    "alive": true,
+    "instrument": false,
+    "actor": false
+   }
+  },
+  {
+   "id": "tracy-chapman",
+   "name": "Tracy Chapman",
+   "pop": 25,
+   "tags": {
+    "gender": "female",
+    "fromCountry": "usa",
+    "debutDecade": 1980,
+    "genre": "folk",
+    "oneName": false,
+    "memberGroup": false,
+    "alive": true,
+    "instrument": true,
+    "actor": false
+   }
+  },
+  {
+   "id": "sinead-o-connor",
+   "name": "Sinéad O'Connor",
+   "aliases": [
+    "sinead o'connor",
+    "sinead oconnor"
+   ],
+   "pop": 25,
+   "tags": {
+    "gender": "female",
+    "fromCountry": "ireland",
+    "debutDecade": 1980,
+    "genre": "pop",
+    "oneName": false,
+    "memberGroup": false,
+    "alive": false,
+    "instrument": false,
+    "actor": false
+   }
+  },
+  {
+   "id": "gloria-gaynor",
+   "name": "Gloria Gaynor",
+   "pop": 25,
+   "tags": {
+    "gender": "female",
+    "fromCountry": "usa",
+    "debutDecade": 1970,
+    "genre": "soul",
+    "oneName": false,
+    "memberGroup": false,
+    "alive": true,
+    "instrument": false,
+    "actor": false
+   }
+  },
+  {
+   "id": "reba-mcentire",
+   "name": "Reba McEntire",
+   "aliases": [
+    "reba"
+   ],
+   "pop": 25,
+   "tags": {
+    "gender": "female",
+    "fromCountry": "usa",
+    "debutDecade": 1970,
+    "genre": "country",
+    "oneName": false,
+    "memberGroup": false,
+    "alive": true,
+    "instrument": false,
+    "actor": false
+   }
+  },
+  {
+   "id": "patsy-cline",
+   "name": "Patsy Cline",
+   "pop": 25,
+   "tags": {
+    "gender": "female",
+    "fromCountry": "usa",
+    "debutDecade": 1950,
+    "genre": "country",
+    "oneName": false,
+    "memberGroup": false,
+    "alive": false,
+    "instrument": false,
+    "actor": false
+   }
+  },
+  {
+   "id": "seal",
+   "name": "Seal",
+   "pop": 25,
+   "tags": {
+    "gender": "male",
+    "fromCountry": "uk",
+    "debutDecade": 1990,
+    "genre": "soul",
+    "oneName": true,
+    "memberGroup": false,
+    "alive": true,
+    "instrument": false,
+    "actor": false
+   }
+  },
+  {
+   "id": "rick-astley",
+   "name": "Rick Astley",
+   "pop": 25,
+   "tags": {
+    "gender": "male",
+    "fromCountry": "uk",
+    "debutDecade": 1980,
+    "genre": "pop",
+    "oneName": false,
+    "memberGroup": false,
+    "alive": true,
+    "instrument": false,
+    "actor": false
+   }
+  },
+  {
+   "id": "boy-george",
+   "name": "Boy George",
+   "pop": 25,
+   "tags": {
+    "gender": "male",
+    "fromCountry": "uk",
+    "debutDecade": 1980,
+    "genre": "pop",
+    "oneName": false,
+    "memberGroup": true,
+    "alive": true,
+    "instrument": false,
+    "actor": false
+   }
+  },
+  {
+   "id": "morrissey",
+   "name": "Morrissey",
+   "pop": 25,
+   "tags": {
+    "gender": "male",
+    "fromCountry": "uk",
+    "debutDecade": 1980,
+    "genre": "rock",
+    "oneName": true,
+    "memberGroup": true,
+    "alive": true,
+    "instrument": false,
+    "actor": false
+   }
+  },
+  {
+   "id": "tom-petty",
+   "name": "Tom Petty",
+   "pop": 25,
+   "tags": {
+    "gender": "male",
+    "fromCountry": "usa",
+    "debutDecade": 1970,
+    "genre": "rock",
+    "oneName": false,
+    "memberGroup": false,
+    "alive": false,
+    "instrument": true,
+    "actor": false
+   }
+  },
+  {
+   "id": "loretta-lynn",
+   "name": "Loretta Lynn",
+   "pop": 20,
+   "tags": {
+    "gender": "female",
+    "fromCountry": "usa",
+    "debutDecade": 1960,
+    "genre": "country",
+    "oneName": false,
+    "memberGroup": false,
+    "alive": false,
+    "instrument": true,
+    "actor": false
+   }
+  },
+  {
+   "id": "robyn",
+   "name": "Robyn",
+   "pop": 20,
+   "tags": {
+    "gender": "female",
+    "fromCountry": "sweden",
+    "debutDecade": 1990,
+    "genre": "pop",
+    "oneName": true,
+    "memberGroup": false,
+    "alive": true,
+    "instrument": false,
+    "actor": false
+   }
+  },
+  {
+   "id": "craig-david",
+   "name": "Craig David",
+   "pop": 20,
+   "tags": {
+    "gender": "male",
+    "fromCountry": "uk",
+    "debutDecade": 2000,
+    "genre": "soul",
+    "oneName": false,
+    "memberGroup": false,
+    "alive": true,
+    "instrument": false,
+    "actor": false
+   }
+  },
+  {
+   "id": "peter-gabriel",
+   "name": "Peter Gabriel",
+   "pop": 20,
+   "tags": {
+    "gender": "male",
+    "fromCountry": "uk",
+    "debutDecade": 1970,
+    "genre": "rock",
+    "oneName": false,
+    "memberGroup": true,
+    "alive": true,
+    "instrument": true,
+    "actor": false
+   }
+  },
+  {
+   "id": "barry-manilow",
+   "name": "Barry Manilow",
+   "pop": 20,
+   "tags": {
+    "gender": "male",
+    "fromCountry": "usa",
+    "debutDecade": 1970,
+    "genre": "pop",
+    "oneName": false,
+    "memberGroup": false,
+    "alive": true,
+    "instrument": true,
+    "actor": false
+   }
+  },
+  {
+   "id": "leonard-cohen",
+   "name": "Leonard Cohen",
+   "pop": 20,
+   "tags": {
+    "gender": "male",
+    "fromCountry": "canada",
+    "debutDecade": 1960,
+    "genre": "folk",
+    "oneName": false,
+    "memberGroup": false,
+    "alive": false,
+    "instrument": true,
+    "actor": false
+   }
+  },
+  {
+   "id": "kenny-rogers",
+   "name": "Kenny Rogers",
+   "pop": 20,
+   "tags": {
+    "gender": "male",
+    "fromCountry": "usa",
+    "debutDecade": 1960,
+    "genre": "country",
+    "oneName": false,
+    "memberGroup": true,
+    "alive": false,
+    "instrument": false,
+    "actor": false
+   }
+  },
+  {
+   "id": "luke-combs",
+   "name": "Luke Combs",
+   "pop": 20,
+   "tags": {
+    "gender": "male",
+    "fromCountry": "usa",
+    "debutDecade": 2010,
+    "genre": "country",
+    "oneName": false,
+    "memberGroup": false,
+    "alive": true,
+    "instrument": true,
+    "actor": false
+   }
+  },
+  {
+   "id": "jason-derulo",
+   "name": "Jason Derulo",
+   "pop": 20,
+   "tags": {
+    "gender": "male",
+    "fromCountry": "usa",
+    "debutDecade": 2000,
+    "genre": "pop",
+    "oneName": false,
+    "memberGroup": false,
+    "alive": true,
+    "instrument": false,
+    "actor": false
+   }
+  },
+  {
+   "id": "benson-boone",
+   "name": "Benson Boone",
+   "pop": 20,
+   "tags": {
+    "gender": "male",
+    "fromCountry": "usa",
+    "debutDecade": 2020,
+    "genre": "pop",
+    "oneName": false,
+    "memberGroup": false,
+    "alive": true,
+    "instrument": true,
+    "actor": false
+   }
+  }
+ ]
+}

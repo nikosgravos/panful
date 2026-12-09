@@ -1,0 +1,1311 @@
+{
+ "id": "jewellery",
+ "title": "Jewellery",
+ "rules": "A kind of jewellery or worn ornament, by its everyday name (Ring, Locket, Tiara). Gemstones and metals don't count. body = where it's worn: finger, ear, nose, face (lips, eyebrow, tongue, teeth), neck, wrist, ankle, toe, head, chest (pinned to clothes), waist, other. pierced = you need a piercing to wear it. pair = usually worn as a pair. dangles = hangs down and swings when worn. chain = hangs on or is made of a chain. wedding = traditionally part of an engagement or wedding. royal = a symbol of royalty or rank. forMen = traditionally worn mostly by men. religious = has a religious meaning. words = how many words in its name.",
+ "source": "Hand-made list: scripts/pools/lists/jewellery.txt (npm run pool:list jewellery)",
+ "built": "2026-12-09",
+ "answers": [
+  {
+   "id": "ring",
+   "name": "Ring",
+   "aliases": [
+    "rings"
+   ],
+   "pop": 95,
+   "tags": {
+    "body": "finger",
+    "pierced": false,
+    "pair": false,
+    "dangles": false,
+    "chain": false,
+    "wedding": false,
+    "royal": false,
+    "forMen": false,
+    "religious": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "necklace",
+   "name": "Necklace",
+   "aliases": [
+    "necklaces"
+   ],
+   "pop": 95,
+   "tags": {
+    "body": "neck",
+    "pierced": false,
+    "pair": false,
+    "dangles": true,
+    "chain": true,
+    "wedding": false,
+    "royal": false,
+    "forMen": false,
+    "religious": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "earrings",
+   "name": "Earrings",
+   "aliases": [
+    "earring"
+   ],
+   "pop": 90,
+   "tags": {
+    "body": "ear",
+    "pierced": true,
+    "pair": true,
+    "dangles": true,
+    "chain": false,
+    "wedding": false,
+    "royal": false,
+    "forMen": false,
+    "religious": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "bracelet",
+   "name": "Bracelet",
+   "aliases": [
+    "bracelets"
+   ],
+   "pop": 90,
+   "tags": {
+    "body": "wrist",
+    "pierced": false,
+    "pair": false,
+    "dangles": false,
+    "chain": false,
+    "wedding": false,
+    "royal": false,
+    "forMen": false,
+    "religious": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "watch",
+   "name": "Watch",
+   "aliases": [
+    "wristwatch",
+    "wrist watch"
+   ],
+   "pop": 75,
+   "tags": {
+    "body": "wrist",
+    "pierced": false,
+    "pair": false,
+    "dangles": false,
+    "chain": false,
+    "wedding": false,
+    "royal": false,
+    "forMen": false,
+    "religious": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "brooch",
+   "name": "Brooch",
+   "aliases": [
+    "broach"
+   ],
+   "pop": 60,
+   "tags": {
+    "body": "chest",
+    "pierced": false,
+    "pair": false,
+    "dangles": false,
+    "chain": false,
+    "wedding": false,
+    "royal": false,
+    "forMen": false,
+    "religious": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "pendant",
+   "name": "Pendant",
+   "pop": 60,
+   "tags": {
+    "body": "neck",
+    "pierced": false,
+    "pair": false,
+    "dangles": true,
+    "chain": true,
+    "wedding": false,
+    "royal": false,
+    "forMen": false,
+    "religious": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "anklet",
+   "name": "Anklet",
+   "aliases": [
+    "ankle bracelet",
+    "ankle chain"
+   ],
+   "pop": 55,
+   "tags": {
+    "body": "ankle",
+    "pierced": false,
+    "pair": false,
+    "dangles": false,
+    "chain": true,
+    "wedding": false,
+    "royal": false,
+    "forMen": false,
+    "religious": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "tiara",
+   "name": "Tiara",
+   "pop": 55,
+   "tags": {
+    "body": "head",
+    "pierced": false,
+    "pair": false,
+    "dangles": false,
+    "chain": false,
+    "wedding": true,
+    "royal": true,
+    "forMen": false,
+    "religious": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "engagement-ring",
+   "name": "Engagement Ring",
+   "pop": 55,
+   "tags": {
+    "body": "finger",
+    "pierced": false,
+    "pair": false,
+    "dangles": false,
+    "chain": false,
+    "wedding": true,
+    "royal": false,
+    "forMen": false,
+    "religious": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "wedding-ring",
+   "name": "Wedding Ring",
+   "aliases": [
+    "wedding band"
+   ],
+   "pop": 55,
+   "tags": {
+    "body": "finger",
+    "pierced": false,
+    "pair": false,
+    "dangles": false,
+    "chain": false,
+    "wedding": true,
+    "royal": false,
+    "forMen": false,
+    "religious": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "crown",
+   "name": "Crown",
+   "pop": 50,
+   "tags": {
+    "body": "head",
+    "pierced": false,
+    "pair": false,
+    "dangles": false,
+    "chain": false,
+    "wedding": false,
+    "royal": true,
+    "forMen": false,
+    "religious": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "locket",
+   "name": "Locket",
+   "pop": 50,
+   "tags": {
+    "body": "neck",
+    "pierced": false,
+    "pair": false,
+    "dangles": true,
+    "chain": true,
+    "wedding": false,
+    "royal": false,
+    "forMen": false,
+    "religious": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "cufflinks",
+   "name": "Cufflinks",
+   "aliases": [
+    "cuff links",
+    "cufflink"
+   ],
+   "pop": 50,
+   "tags": {
+    "body": "wrist",
+    "pierced": false,
+    "pair": true,
+    "dangles": false,
+    "chain": false,
+    "wedding": false,
+    "royal": false,
+    "forMen": true,
+    "religious": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "chain",
+   "name": "Chain",
+   "aliases": [
+    "gold chain",
+    "neck chain"
+   ],
+   "pop": 45,
+   "tags": {
+    "body": "neck",
+    "pierced": false,
+    "pair": false,
+    "dangles": false,
+    "chain": true,
+    "wedding": false,
+    "royal": false,
+    "forMen": false,
+    "religious": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "choker",
+   "name": "Choker",
+   "pop": 45,
+   "tags": {
+    "body": "neck",
+    "pierced": false,
+    "pair": false,
+    "dangles": false,
+    "chain": false,
+    "wedding": false,
+    "royal": false,
+    "forMen": false,
+    "religious": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "bangle",
+   "name": "Bangle",
+   "aliases": [
+    "bangles"
+   ],
+   "pop": 45,
+   "tags": {
+    "body": "wrist",
+    "pierced": false,
+    "pair": false,
+    "dangles": false,
+    "chain": false,
+    "wedding": false,
+    "royal": false,
+    "forMen": false,
+    "religious": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "nose-ring",
+   "name": "Nose Ring",
+   "aliases": [
+    "nose stud",
+    "nose piercing"
+   ],
+   "pop": 40,
+   "tags": {
+    "body": "nose",
+    "pierced": true,
+    "pair": false,
+    "dangles": false,
+    "chain": false,
+    "wedding": false,
+    "royal": false,
+    "forMen": false,
+    "religious": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "charm-bracelet",
+   "name": "Charm Bracelet",
+   "pop": 40,
+   "tags": {
+    "body": "wrist",
+    "pierced": false,
+    "pair": false,
+    "dangles": true,
+    "chain": true,
+    "wedding": false,
+    "royal": false,
+    "forMen": false,
+    "religious": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "pearl-necklace",
+   "name": "Pearl Necklace",
+   "aliases": [
+    "pearls",
+    "string of pearls"
+   ],
+   "pop": 40,
+   "tags": {
+    "body": "neck",
+    "pierced": false,
+    "pair": false,
+    "dangles": true,
+    "chain": false,
+    "wedding": false,
+    "royal": false,
+    "forMen": false,
+    "religious": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "hoop-earrings",
+   "name": "Hoop Earrings",
+   "aliases": [
+    "hoops",
+    "hoop earring"
+   ],
+   "pop": 40,
+   "tags": {
+    "body": "ear",
+    "pierced": true,
+    "pair": true,
+    "dangles": true,
+    "chain": false,
+    "wedding": false,
+    "royal": false,
+    "forMen": false,
+    "religious": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "signet-ring",
+   "name": "Signet Ring",
+   "pop": 35,
+   "tags": {
+    "body": "finger",
+    "pierced": false,
+    "pair": false,
+    "dangles": false,
+    "chain": false,
+    "wedding": false,
+    "royal": false,
+    "forMen": true,
+    "religious": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "stud-earrings",
+   "name": "Stud Earrings",
+   "aliases": [
+    "studs",
+    "stud earring"
+   ],
+   "pop": 35,
+   "tags": {
+    "body": "ear",
+    "pierced": true,
+    "pair": true,
+    "dangles": false,
+    "chain": false,
+    "wedding": false,
+    "royal": false,
+    "forMen": false,
+    "religious": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "friendship-bracelet",
+   "name": "Friendship Bracelet",
+   "pop": 35,
+   "tags": {
+    "body": "wrist",
+    "pierced": false,
+    "pair": false,
+    "dangles": false,
+    "chain": false,
+    "wedding": false,
+    "royal": false,
+    "forMen": false,
+    "religious": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "toe-ring",
+   "name": "Toe Ring",
+   "pop": 30,
+   "tags": {
+    "body": "toe",
+    "pierced": false,
+    "pair": false,
+    "dangles": false,
+    "chain": false,
+    "wedding": false,
+    "royal": false,
+    "forMen": false,
+    "religious": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "belly-button-ring",
+   "name": "Belly Button Ring",
+   "aliases": [
+    "belly ring",
+    "navel ring",
+    "belly bar"
+   ],
+   "pop": 30,
+   "tags": {
+    "body": "waist",
+    "pierced": true,
+    "pair": false,
+    "dangles": true,
+    "chain": false,
+    "wedding": false,
+    "royal": false,
+    "forMen": false,
+    "religious": false,
+    "words": 3
+   }
+  },
+  {
+   "id": "tie-clip",
+   "name": "Tie Clip",
+   "aliases": [
+    "tie bar",
+    "tie clasp"
+   ],
+   "pop": 30,
+   "tags": {
+    "body": "chest",
+    "pierced": false,
+    "pair": false,
+    "dangles": false,
+    "chain": false,
+    "wedding": false,
+    "royal": false,
+    "forMen": true,
+    "religious": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "medallion",
+   "name": "Medallion",
+   "pop": 30,
+   "tags": {
+    "body": "neck",
+    "pierced": false,
+    "pair": false,
+    "dangles": true,
+    "chain": true,
+    "wedding": false,
+    "royal": false,
+    "forMen": true,
+    "religious": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "pocket-watch",
+   "name": "Pocket Watch",
+   "aliases": [
+    "fob watch"
+   ],
+   "pop": 30,
+   "tags": {
+    "body": "other",
+    "pierced": false,
+    "pair": false,
+    "dangles": true,
+    "chain": true,
+    "wedding": false,
+    "royal": false,
+    "forMen": true,
+    "religious": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "dog-tags",
+   "name": "Dog Tags",
+   "aliases": [
+    "dog tag"
+   ],
+   "pop": 25,
+   "tags": {
+    "body": "neck",
+    "pierced": false,
+    "pair": true,
+    "dangles": true,
+    "chain": true,
+    "wedding": false,
+    "royal": false,
+    "forMen": true,
+    "religious": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "hair-clip",
+   "name": "Hair Clip",
+   "aliases": [
+    "hair slide",
+    "barrette"
+   ],
+   "pop": 25,
+   "tags": {
+    "body": "head",
+    "pierced": false,
+    "pair": false,
+    "dangles": false,
+    "chain": false,
+    "wedding": false,
+    "royal": false,
+    "forMen": false,
+    "religious": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "smartwatch",
+   "name": "Smartwatch",
+   "aliases": [
+    "smart watch",
+    "apple watch"
+   ],
+   "pop": 25,
+   "tags": {
+    "body": "wrist",
+    "pierced": false,
+    "pair": false,
+    "dangles": false,
+    "chain": false,
+    "wedding": false,
+    "royal": false,
+    "forMen": false,
+    "religious": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "cameo",
+   "name": "Cameo",
+   "pop": 20,
+   "tags": {
+    "body": "chest",
+    "pierced": false,
+    "pair": false,
+    "dangles": false,
+    "chain": false,
+    "wedding": false,
+    "royal": false,
+    "forMen": false,
+    "religious": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "amulet",
+   "name": "Amulet",
+   "aliases": [
+    "talisman",
+    "charm"
+   ],
+   "pop": 20,
+   "tags": {
+    "body": "neck",
+    "pierced": false,
+    "pair": false,
+    "dangles": true,
+    "chain": true,
+    "wedding": false,
+    "royal": false,
+    "forMen": false,
+    "religious": true,
+    "words": 1
+   }
+  },
+  {
+   "id": "mood-ring",
+   "name": "Mood Ring",
+   "pop": 20,
+   "tags": {
+    "body": "finger",
+    "pierced": false,
+    "pair": false,
+    "dangles": false,
+    "chain": false,
+    "wedding": false,
+    "royal": false,
+    "forMen": false,
+    "religious": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "ear-cuff",
+   "name": "Ear Cuff",
+   "pop": 20,
+   "tags": {
+    "body": "ear",
+    "pierced": false,
+    "pair": false,
+    "dangles": false,
+    "chain": false,
+    "wedding": false,
+    "royal": false,
+    "forMen": false,
+    "religious": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "rosary",
+   "name": "Rosary",
+   "aliases": [
+    "rosary beads"
+   ],
+   "pop": 20,
+   "tags": {
+    "body": "neck",
+    "pierced": false,
+    "pair": false,
+    "dangles": true,
+    "chain": false,
+    "wedding": false,
+    "royal": false,
+    "forMen": false,
+    "religious": true,
+    "words": 1
+   }
+  },
+  {
+   "id": "crucifix",
+   "name": "Crucifix",
+   "aliases": [
+    "cross necklace",
+    "cross"
+   ],
+   "pop": 20,
+   "tags": {
+    "body": "neck",
+    "pierced": false,
+    "pair": false,
+    "dangles": true,
+    "chain": true,
+    "wedding": false,
+    "royal": false,
+    "forMen": false,
+    "religious": true,
+    "words": 1
+   }
+  },
+  {
+   "id": "lapel-pin",
+   "name": "Lapel Pin",
+   "aliases": [
+    "pin",
+    "badge",
+    "enamel pin"
+   ],
+   "pop": 20,
+   "tags": {
+    "body": "chest",
+    "pierced": false,
+    "pair": false,
+    "dangles": false,
+    "chain": false,
+    "wedding": false,
+    "royal": false,
+    "forMen": false,
+    "religious": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "tie-pin",
+   "name": "Tie Pin",
+   "aliases": [
+    "tiepin",
+    "tie tack"
+   ],
+   "pop": 20,
+   "tags": {
+    "body": "chest",
+    "pierced": false,
+    "pair": false,
+    "dangles": false,
+    "chain": false,
+    "wedding": false,
+    "royal": false,
+    "forMen": true,
+    "religious": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "class-ring",
+   "name": "Class Ring",
+   "aliases": [
+    "school ring",
+    "graduation ring"
+   ],
+   "pop": 15,
+   "tags": {
+    "body": "finger",
+    "pierced": false,
+    "pair": false,
+    "dangles": false,
+    "chain": false,
+    "wedding": false,
+    "royal": false,
+    "forMen": false,
+    "religious": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "armlet",
+   "name": "Armlet",
+   "aliases": [
+    "armband",
+    "arm band",
+    "arm cuff"
+   ],
+   "pop": 15,
+   "tags": {
+    "body": "other",
+    "pierced": false,
+    "pair": false,
+    "dangles": false,
+    "chain": false,
+    "wedding": false,
+    "royal": false,
+    "forMen": false,
+    "religious": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "cuff-bracelet",
+   "name": "Cuff Bracelet",
+   "aliases": [
+    "cuff"
+   ],
+   "pop": 15,
+   "tags": {
+    "body": "wrist",
+    "pierced": false,
+    "pair": false,
+    "dangles": false,
+    "chain": false,
+    "wedding": false,
+    "royal": false,
+    "forMen": false,
+    "religious": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "tennis-bracelet",
+   "name": "Tennis Bracelet",
+   "pop": 15,
+   "tags": {
+    "body": "wrist",
+    "pierced": false,
+    "pair": false,
+    "dangles": false,
+    "chain": false,
+    "wedding": false,
+    "royal": false,
+    "forMen": false,
+    "religious": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "eyebrow-ring",
+   "name": "Eyebrow Ring",
+   "aliases": [
+    "eyebrow piercing",
+    "eyebrow bar"
+   ],
+   "pop": 15,
+   "tags": {
+    "body": "face",
+    "pierced": true,
+    "pair": false,
+    "dangles": false,
+    "chain": false,
+    "wedding": false,
+    "royal": false,
+    "forMen": false,
+    "religious": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "lip-ring",
+   "name": "Lip Ring",
+   "aliases": [
+    "lip piercing",
+    "lip stud"
+   ],
+   "pop": 15,
+   "tags": {
+    "body": "face",
+    "pierced": true,
+    "pair": false,
+    "dangles": false,
+    "chain": false,
+    "wedding": false,
+    "royal": false,
+    "forMen": false,
+    "religious": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "tongue-ring",
+   "name": "Tongue Ring",
+   "aliases": [
+    "tongue stud",
+    "tongue bar",
+    "tongue piercing"
+   ],
+   "pop": 15,
+   "tags": {
+    "body": "face",
+    "pierced": true,
+    "pair": false,
+    "dangles": false,
+    "chain": false,
+    "wedding": false,
+    "royal": false,
+    "forMen": false,
+    "religious": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "drop-earrings",
+   "name": "Drop Earrings",
+   "aliases": [
+    "dangle earrings",
+    "dangly earrings",
+    "chandelier earrings"
+   ],
+   "pop": 15,
+   "tags": {
+    "body": "ear",
+    "pierced": true,
+    "pair": true,
+    "dangles": true,
+    "chain": false,
+    "wedding": false,
+    "royal": false,
+    "forMen": false,
+    "religious": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "clip-on-earrings",
+   "name": "Clip-on Earrings",
+   "aliases": [
+    "clip-ons",
+    "clip on earrings"
+   ],
+   "pop": 15,
+   "tags": {
+    "body": "ear",
+    "pierced": false,
+    "pair": true,
+    "dangles": true,
+    "chain": false,
+    "wedding": false,
+    "royal": false,
+    "forMen": false,
+    "religious": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "promise-ring",
+   "name": "Promise Ring",
+   "pop": 15,
+   "tags": {
+    "body": "finger",
+    "pierced": false,
+    "pair": false,
+    "dangles": false,
+    "chain": false,
+    "wedding": false,
+    "royal": false,
+    "forMen": false,
+    "religious": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "grillz",
+   "name": "Grillz",
+   "aliases": [
+    "grill",
+    "grills",
+    "gold teeth"
+   ],
+   "pop": 15,
+   "tags": {
+    "body": "face",
+    "pierced": false,
+    "pair": false,
+    "dangles": false,
+    "chain": false,
+    "wedding": false,
+    "royal": false,
+    "forMen": true,
+    "religious": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "septum-ring",
+   "name": "Septum Ring",
+   "aliases": [
+    "septum piercing"
+   ],
+   "pop": 10,
+   "tags": {
+    "body": "nose",
+    "pierced": true,
+    "pair": false,
+    "dangles": false,
+    "chain": false,
+    "wedding": false,
+    "royal": false,
+    "forMen": false,
+    "religious": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "body-chain",
+   "name": "Body Chain",
+   "pop": 10,
+   "tags": {
+    "body": "waist",
+    "pierced": false,
+    "pair": false,
+    "dangles": true,
+    "chain": true,
+    "wedding": false,
+    "royal": false,
+    "forMen": false,
+    "religious": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "belly-chain",
+   "name": "Belly Chain",
+   "aliases": [
+    "waist chain"
+   ],
+   "pop": 10,
+   "tags": {
+    "body": "waist",
+    "pierced": false,
+    "pair": false,
+    "dangles": true,
+    "chain": true,
+    "wedding": false,
+    "royal": false,
+    "forMen": false,
+    "religious": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "diadem",
+   "name": "Diadem",
+   "pop": 10,
+   "tags": {
+    "body": "head",
+    "pierced": false,
+    "pair": false,
+    "dangles": false,
+    "chain": false,
+    "wedding": false,
+    "royal": true,
+    "forMen": false,
+    "religious": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "eternity-ring",
+   "name": "Eternity Ring",
+   "pop": 10,
+   "tags": {
+    "body": "finger",
+    "pierced": false,
+    "pair": false,
+    "dangles": false,
+    "chain": false,
+    "wedding": false,
+    "royal": false,
+    "forMen": false,
+    "religious": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "thumb-ring",
+   "name": "Thumb Ring",
+   "pop": 10,
+   "tags": {
+    "body": "finger",
+    "pierced": false,
+    "pair": false,
+    "dangles": false,
+    "chain": false,
+    "wedding": false,
+    "royal": false,
+    "forMen": false,
+    "religious": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "pinky-ring",
+   "name": "Pinky Ring",
+   "aliases": [
+    "pinkie ring"
+   ],
+   "pop": 10,
+   "tags": {
+    "body": "finger",
+    "pierced": false,
+    "pair": false,
+    "dangles": false,
+    "chain": false,
+    "wedding": false,
+    "royal": false,
+    "forMen": true,
+    "religious": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "bolo-tie",
+   "name": "Bolo Tie",
+   "aliases": [
+    "bolo",
+    "bola tie"
+   ],
+   "pop": 10,
+   "tags": {
+    "body": "neck",
+    "pierced": false,
+    "pair": false,
+    "dangles": true,
+    "chain": false,
+    "wedding": false,
+    "royal": false,
+    "forMen": true,
+    "religious": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "prayer-beads",
+   "name": "Prayer Beads",
+   "aliases": [
+    "mala",
+    "mala beads",
+    "worry beads"
+   ],
+   "pop": 10,
+   "tags": {
+    "body": "wrist",
+    "pierced": false,
+    "pair": false,
+    "dangles": false,
+    "chain": false,
+    "wedding": false,
+    "royal": false,
+    "forMen": false,
+    "religious": true,
+    "words": 2
+   }
+  },
+  {
+   "id": "coronet",
+   "name": "Coronet",
+   "pop": 5,
+   "tags": {
+    "body": "head",
+    "pierced": false,
+    "pair": false,
+    "dangles": false,
+    "chain": false,
+    "wedding": false,
+    "royal": true,
+    "forMen": false,
+    "religious": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "circlet",
+   "name": "Circlet",
+   "pop": 5,
+   "tags": {
+    "body": "head",
+    "pierced": false,
+    "pair": false,
+    "dangles": false,
+    "chain": false,
+    "wedding": false,
+    "royal": true,
+    "forMen": false,
+    "religious": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "torc",
+   "name": "Torc",
+   "aliases": [
+    "torque"
+   ],
+   "pop": 5,
+   "tags": {
+    "body": "neck",
+    "pierced": false,
+    "pair": false,
+    "dangles": false,
+    "chain": false,
+    "wedding": false,
+    "royal": true,
+    "forMen": false,
+    "religious": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "maang-tikka",
+   "name": "Maang Tikka",
+   "aliases": [
+    "tikka",
+    "matha patti"
+   ],
+   "pop": 5,
+   "tags": {
+    "body": "head",
+    "pierced": false,
+    "pair": false,
+    "dangles": true,
+    "chain": true,
+    "wedding": true,
+    "royal": false,
+    "forMen": false,
+    "religious": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "mangalsutra",
+   "name": "Mangalsutra",
+   "pop": 5,
+   "tags": {
+    "body": "neck",
+    "pierced": false,
+    "pair": false,
+    "dangles": true,
+    "chain": true,
+    "wedding": true,
+    "royal": false,
+    "forMen": false,
+    "religious": true,
+    "words": 1
+   }
+  },
+  {
+   "id": "tefillin",
+   "name": "Tefillin",
+   "aliases": [
+    "phylacteries"
+   ],
+   "pop": 5,
+   "tags": {
+    "body": "head",
+    "pierced": false,
+    "pair": true,
+    "dangles": false,
+    "chain": false,
+    "wedding": false,
+    "royal": false,
+    "forMen": true,
+    "religious": true,
+    "words": 1
+   }
+  },
+  {
+   "id": "nose-chain",
+   "name": "Nose Chain",
+   "pop": 5,
+   "tags": {
+    "body": "nose",
+    "pierced": true,
+    "pair": false,
+    "dangles": true,
+    "chain": true,
+    "wedding": true,
+    "royal": false,
+    "forMen": false,
+    "religious": false,
+    "words": 2
+   }
+  }
+ ]
+}

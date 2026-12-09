@@ -1,0 +1,1559 @@
+{
+ "id": "cleaning",
+ "title": "Cleaning things",
+ "rules": "A cleaning product, tool or gadget used around the home, by its everyday name or brand. Washing machines and dishwashers count; people (cleaners) don't. kind = tool (brushes, mops, cloths, gloves), product (liquids, powders, sprays, tablets), appliance (machines that plug in or charge). brandName = a brand name rather than a general name. liquidOrSpray = comes as a liquid or a spray. longHandle = has a long handle. floors = mainly used on floors. kitchen = mainly used in the kitchen. usedUp = gets used up or thrown away after use. natural = a plain household ingredient (vinegar, baking soda, lemon). words = how many words in its name.",
+ "source": "Hand-made list: scripts/pools/lists/cleaning.txt (npm run pool:list cleaning)",
+ "built": "2026-12-09",
+ "answers": [
+  {
+   "id": "mop",
+   "name": "Mop",
+   "aliases": [
+    "mop and bucket",
+    "mops"
+   ],
+   "pop": 95,
+   "tags": {
+    "kind": "tool",
+    "brandName": false,
+    "liquidOrSpray": false,
+    "longHandle": true,
+    "floors": true,
+    "kitchen": false,
+    "usedUp": false,
+    "natural": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "broom",
+   "name": "Broom",
+   "aliases": [
+    "brush",
+    "sweeping brush",
+    "brooms"
+   ],
+   "pop": 92,
+   "tags": {
+    "kind": "tool",
+    "brandName": false,
+    "liquidOrSpray": false,
+    "longHandle": true,
+    "floors": true,
+    "kitchen": false,
+    "usedUp": false,
+    "natural": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "vacuum-cleaner",
+   "name": "Vacuum Cleaner",
+   "aliases": [
+    "vacuum",
+    "hoover vacuum"
+   ],
+   "pop": 92,
+   "tags": {
+    "kind": "appliance",
+    "brandName": false,
+    "liquidOrSpray": false,
+    "longHandle": true,
+    "floors": true,
+    "kitchen": false,
+    "usedUp": false,
+    "natural": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "sponge",
+   "name": "Sponge",
+   "aliases": [
+    "sponges"
+   ],
+   "pop": 85,
+   "tags": {
+    "kind": "tool",
+    "brandName": false,
+    "liquidOrSpray": false,
+    "longHandle": false,
+    "floors": false,
+    "kitchen": true,
+    "usedUp": true,
+    "natural": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "bleach",
+   "name": "Bleach",
+   "pop": 85,
+   "tags": {
+    "kind": "product",
+    "brandName": false,
+    "liquidOrSpray": true,
+    "longHandle": false,
+    "floors": false,
+    "kitchen": false,
+    "usedUp": true,
+    "natural": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "duster",
+   "name": "Duster",
+   "aliases": [
+    "dust cloth",
+    "feather duster"
+   ],
+   "pop": 70,
+   "tags": {
+    "kind": "tool",
+    "brandName": false,
+    "liquidOrSpray": false,
+    "longHandle": false,
+    "floors": false,
+    "kitchen": false,
+    "usedUp": false,
+    "natural": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "dustpan-and-brush",
+   "name": "Dustpan and Brush",
+   "aliases": [
+    "dustpan",
+    "dust pan"
+   ],
+   "pop": 70,
+   "tags": {
+    "kind": "tool",
+    "brandName": false,
+    "liquidOrSpray": false,
+    "longHandle": false,
+    "floors": true,
+    "kitchen": false,
+    "usedUp": false,
+    "natural": false,
+    "words": 3
+   }
+  },
+  {
+   "id": "cloth",
+   "name": "Cloth",
+   "aliases": [
+    "rag",
+    "dishcloth",
+    "cleaning cloth",
+    "dish cloth"
+   ],
+   "pop": 70,
+   "tags": {
+    "kind": "tool",
+    "brandName": false,
+    "liquidOrSpray": false,
+    "longHandle": false,
+    "floors": false,
+    "kitchen": true,
+    "usedUp": false,
+    "natural": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "washing-up-liquid",
+   "name": "Washing-up Liquid",
+   "aliases": [
+    "dish soap",
+    "washing up liquid",
+    "dishwashing liquid"
+   ],
+   "pop": 65,
+   "tags": {
+    "kind": "product",
+    "brandName": false,
+    "liquidOrSpray": true,
+    "longHandle": false,
+    "floors": false,
+    "kitchen": true,
+    "usedUp": true,
+    "natural": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "bucket",
+   "name": "Bucket",
+   "pop": 60,
+   "tags": {
+    "kind": "tool",
+    "brandName": false,
+    "liquidOrSpray": false,
+    "longHandle": false,
+    "floors": true,
+    "kitchen": false,
+    "usedUp": false,
+    "natural": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "rubber-gloves",
+   "name": "Rubber Gloves",
+   "aliases": [
+    "marigolds",
+    "gloves",
+    "washing up gloves"
+   ],
+   "pop": 60,
+   "tags": {
+    "kind": "tool",
+    "brandName": false,
+    "liquidOrSpray": false,
+    "longHandle": false,
+    "floors": false,
+    "kitchen": true,
+    "usedUp": false,
+    "natural": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "laundry-detergent",
+   "name": "Laundry Detergent",
+   "aliases": [
+    "washing powder",
+    "detergent",
+    "laundry powder",
+    "washing liquid"
+   ],
+   "pop": 60,
+   "tags": {
+    "kind": "product",
+    "brandName": false,
+    "liquidOrSpray": true,
+    "longHandle": false,
+    "floors": false,
+    "kitchen": false,
+    "usedUp": true,
+    "natural": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "vinegar",
+   "name": "Vinegar",
+   "aliases": [
+    "white vinegar"
+   ],
+   "pop": 60,
+   "tags": {
+    "kind": "product",
+    "brandName": false,
+    "liquidOrSpray": true,
+    "longHandle": false,
+    "floors": false,
+    "kitchen": true,
+    "usedUp": true,
+    "natural": true,
+    "words": 1
+   }
+  },
+  {
+   "id": "toilet-brush",
+   "name": "Toilet Brush",
+   "aliases": [
+    "loo brush"
+   ],
+   "pop": 55,
+   "tags": {
+    "kind": "tool",
+    "brandName": false,
+    "liquidOrSpray": false,
+    "longHandle": true,
+    "floors": false,
+    "kitchen": false,
+    "usedUp": false,
+    "natural": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "disinfectant",
+   "name": "Disinfectant",
+   "aliases": [
+    "antibacterial spray"
+   ],
+   "pop": 55,
+   "tags": {
+    "kind": "product",
+    "brandName": false,
+    "liquidOrSpray": true,
+    "longHandle": false,
+    "floors": false,
+    "kitchen": false,
+    "usedUp": true,
+    "natural": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "baking-soda",
+   "name": "Baking Soda",
+   "aliases": [
+    "bicarbonate of soda",
+    "bicarb",
+    "sodium bicarbonate"
+   ],
+   "pop": 55,
+   "tags": {
+    "kind": "product",
+    "brandName": false,
+    "liquidOrSpray": false,
+    "longHandle": false,
+    "floors": false,
+    "kitchen": true,
+    "usedUp": true,
+    "natural": true,
+    "words": 2
+   }
+  },
+  {
+   "id": "fairy-liquid",
+   "name": "Fairy Liquid",
+   "aliases": [
+    "fairy"
+   ],
+   "pop": 55,
+   "tags": {
+    "kind": "product",
+    "brandName": true,
+    "liquidOrSpray": true,
+    "longHandle": false,
+    "floors": false,
+    "kitchen": true,
+    "usedUp": true,
+    "natural": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "scrubbing-brush",
+   "name": "Scrubbing Brush",
+   "aliases": [
+    "scrub brush"
+   ],
+   "pop": 50,
+   "tags": {
+    "kind": "tool",
+    "brandName": false,
+    "liquidOrSpray": false,
+    "longHandle": false,
+    "floors": true,
+    "kitchen": false,
+    "usedUp": false,
+    "natural": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "hoover",
+   "name": "Hoover",
+   "pop": 50,
+   "tags": {
+    "kind": "appliance",
+    "brandName": true,
+    "liquidOrSpray": false,
+    "longHandle": true,
+    "floors": true,
+    "kitchen": false,
+    "usedUp": false,
+    "natural": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "window-cleaner",
+   "name": "Window Cleaner",
+   "aliases": [
+    "glass cleaner"
+   ],
+   "pop": 45,
+   "tags": {
+    "kind": "product",
+    "brandName": false,
+    "liquidOrSpray": true,
+    "longHandle": false,
+    "floors": false,
+    "kitchen": false,
+    "usedUp": true,
+    "natural": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "dyson",
+   "name": "Dyson",
+   "pop": 45,
+   "tags": {
+    "kind": "appliance",
+    "brandName": true,
+    "liquidOrSpray": false,
+    "longHandle": true,
+    "floors": true,
+    "kitchen": false,
+    "usedUp": false,
+    "natural": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "furniture-polish",
+   "name": "Furniture Polish",
+   "aliases": [
+    "polish"
+   ],
+   "pop": 40,
+   "tags": {
+    "kind": "product",
+    "brandName": false,
+    "liquidOrSpray": true,
+    "longHandle": false,
+    "floors": false,
+    "kitchen": false,
+    "usedUp": true,
+    "natural": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "fabric-softener",
+   "name": "Fabric Softener",
+   "aliases": [
+    "fabric conditioner",
+    "softener"
+   ],
+   "pop": 40,
+   "tags": {
+    "kind": "product",
+    "brandName": false,
+    "liquidOrSpray": true,
+    "longHandle": false,
+    "floors": false,
+    "kitchen": false,
+    "usedUp": true,
+    "natural": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "squeegee",
+   "name": "Squeegee",
+   "pop": 40,
+   "tags": {
+    "kind": "tool",
+    "brandName": false,
+    "liquidOrSpray": false,
+    "longHandle": false,
+    "floors": false,
+    "kitchen": false,
+    "usedUp": false,
+    "natural": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "wet-wipes",
+   "name": "Wet Wipes",
+   "aliases": [
+    "cleaning wipes",
+    "antibacterial wipes",
+    "wipes"
+   ],
+   "pop": 40,
+   "tags": {
+    "kind": "product",
+    "brandName": false,
+    "liquidOrSpray": false,
+    "longHandle": false,
+    "floors": false,
+    "kitchen": false,
+    "usedUp": true,
+    "natural": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "kitchen-roll",
+   "name": "Kitchen Roll",
+   "aliases": [
+    "paper towels",
+    "paper towel",
+    "kitchen paper"
+   ],
+   "pop": 40,
+   "tags": {
+    "kind": "product",
+    "brandName": false,
+    "liquidOrSpray": false,
+    "longHandle": false,
+    "floors": false,
+    "kitchen": true,
+    "usedUp": true,
+    "natural": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "washing-machine",
+   "name": "Washing Machine",
+   "pop": 40,
+   "tags": {
+    "kind": "appliance",
+    "brandName": false,
+    "liquidOrSpray": false,
+    "longHandle": false,
+    "floors": false,
+    "kitchen": false,
+    "usedUp": false,
+    "natural": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "dishwasher",
+   "name": "Dishwasher",
+   "pop": 40,
+   "tags": {
+    "kind": "appliance",
+    "brandName": false,
+    "liquidOrSpray": false,
+    "longHandle": false,
+    "floors": false,
+    "kitchen": true,
+    "usedUp": false,
+    "natural": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "dettol",
+   "name": "Dettol",
+   "pop": 40,
+   "tags": {
+    "kind": "product",
+    "brandName": true,
+    "liquidOrSpray": true,
+    "longHandle": false,
+    "floors": false,
+    "kitchen": false,
+    "usedUp": true,
+    "natural": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "lysol",
+   "name": "Lysol",
+   "pop": 40,
+   "tags": {
+    "kind": "product",
+    "brandName": true,
+    "liquidOrSpray": true,
+    "longHandle": false,
+    "floors": false,
+    "kitchen": false,
+    "usedUp": true,
+    "natural": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "clorox",
+   "name": "Clorox",
+   "pop": 40,
+   "tags": {
+    "kind": "product",
+    "brandName": true,
+    "liquidOrSpray": true,
+    "longHandle": false,
+    "floors": false,
+    "kitchen": false,
+    "usedUp": true,
+    "natural": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "dishwasher-tablet",
+   "name": "Dishwasher Tablet",
+   "aliases": [
+    "dishwasher tablets",
+    "dishwasher pod",
+    "dishwasher detergent"
+   ],
+   "pop": 35,
+   "tags": {
+    "kind": "product",
+    "brandName": false,
+    "liquidOrSpray": false,
+    "longHandle": false,
+    "floors": false,
+    "kitchen": true,
+    "usedUp": true,
+    "natural": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "steel-wool",
+   "name": "Steel Wool",
+   "aliases": [
+    "wire wool"
+   ],
+   "pop": 35,
+   "tags": {
+    "kind": "tool",
+    "brandName": false,
+    "liquidOrSpray": false,
+    "longHandle": false,
+    "floors": false,
+    "kitchen": true,
+    "usedUp": true,
+    "natural": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "scourer",
+   "name": "Scourer",
+   "aliases": [
+    "scouring pad",
+    "scrubber"
+   ],
+   "pop": 35,
+   "tags": {
+    "kind": "tool",
+    "brandName": false,
+    "liquidOrSpray": false,
+    "longHandle": false,
+    "floors": false,
+    "kitchen": true,
+    "usedUp": true,
+    "natural": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "microfibre-cloth",
+   "name": "Microfibre Cloth",
+   "aliases": [
+    "microfiber cloth"
+   ],
+   "pop": 35,
+   "tags": {
+    "kind": "tool",
+    "brandName": false,
+    "liquidOrSpray": false,
+    "longHandle": false,
+    "floors": false,
+    "kitchen": false,
+    "usedUp": false,
+    "natural": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "oven-cleaner",
+   "name": "Oven Cleaner",
+   "pop": 35,
+   "tags": {
+    "kind": "product",
+    "brandName": false,
+    "liquidOrSpray": true,
+    "longHandle": false,
+    "floors": false,
+    "kitchen": true,
+    "usedUp": true,
+    "natural": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "soap",
+   "name": "Soap",
+   "aliases": [
+    "bar of soap",
+    "soap bar"
+   ],
+   "pop": 35,
+   "tags": {
+    "kind": "product",
+    "brandName": false,
+    "liquidOrSpray": false,
+    "longHandle": false,
+    "floors": false,
+    "kitchen": false,
+    "usedUp": true,
+    "natural": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "lemon-juice",
+   "name": "Lemon Juice",
+   "aliases": [
+    "lemon"
+   ],
+   "pop": 30,
+   "tags": {
+    "kind": "product",
+    "brandName": false,
+    "liquidOrSpray": true,
+    "longHandle": false,
+    "floors": false,
+    "kitchen": true,
+    "usedUp": true,
+    "natural": true,
+    "words": 2
+   }
+  },
+  {
+   "id": "robot-vacuum",
+   "name": "Robot Vacuum",
+   "aliases": [
+    "robot hoover",
+    "robovac"
+   ],
+   "pop": 30,
+   "tags": {
+    "kind": "appliance",
+    "brandName": false,
+    "liquidOrSpray": false,
+    "longHandle": false,
+    "floors": true,
+    "kitchen": false,
+    "usedUp": false,
+    "natural": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "plunger",
+   "name": "Plunger",
+   "pop": 30,
+   "tags": {
+    "kind": "tool",
+    "brandName": false,
+    "liquidOrSpray": false,
+    "longHandle": true,
+    "floors": false,
+    "kitchen": false,
+    "usedUp": false,
+    "natural": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "air-freshener",
+   "name": "Air Freshener",
+   "aliases": [
+    "room spray"
+   ],
+   "pop": 30,
+   "tags": {
+    "kind": "product",
+    "brandName": false,
+    "liquidOrSpray": true,
+    "longHandle": false,
+    "floors": false,
+    "kitchen": false,
+    "usedUp": true,
+    "natural": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "toilet-cleaner",
+   "name": "Toilet Cleaner",
+   "aliases": [
+    "toilet duck"
+   ],
+   "pop": 30,
+   "tags": {
+    "kind": "product",
+    "brandName": false,
+    "liquidOrSpray": true,
+    "longHandle": false,
+    "floors": false,
+    "kitchen": false,
+    "usedUp": true,
+    "natural": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "dawn",
+   "name": "Dawn",
+   "aliases": [
+    "dawn dish soap"
+   ],
+   "pop": 30,
+   "tags": {
+    "kind": "product",
+    "brandName": true,
+    "liquidOrSpray": true,
+    "longHandle": false,
+    "floors": false,
+    "kitchen": true,
+    "usedUp": true,
+    "natural": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "mr-muscle",
+   "name": "Mr Muscle",
+   "aliases": [
+    "mr. muscle"
+   ],
+   "pop": 30,
+   "tags": {
+    "kind": "product",
+    "brandName": true,
+    "liquidOrSpray": true,
+    "longHandle": false,
+    "floors": false,
+    "kitchen": false,
+    "usedUp": true,
+    "natural": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "mr-clean",
+   "name": "Mr Clean",
+   "aliases": [
+    "mr. clean"
+   ],
+   "pop": 30,
+   "tags": {
+    "kind": "product",
+    "brandName": true,
+    "liquidOrSpray": true,
+    "longHandle": false,
+    "floors": false,
+    "kitchen": false,
+    "usedUp": true,
+    "natural": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "windex",
+   "name": "Windex",
+   "pop": 30,
+   "tags": {
+    "kind": "product",
+    "brandName": true,
+    "liquidOrSpray": true,
+    "longHandle": false,
+    "floors": false,
+    "kitchen": false,
+    "usedUp": true,
+    "natural": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "febreze",
+   "name": "Febreze",
+   "pop": 30,
+   "tags": {
+    "kind": "product",
+    "brandName": true,
+    "liquidOrSpray": true,
+    "longHandle": false,
+    "floors": false,
+    "kitchen": false,
+    "usedUp": true,
+    "natural": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "tide",
+   "name": "Tide",
+   "aliases": [
+    "tide pods"
+   ],
+   "pop": 30,
+   "tags": {
+    "kind": "product",
+    "brandName": true,
+    "liquidOrSpray": true,
+    "longHandle": false,
+    "floors": false,
+    "kitchen": false,
+    "usedUp": true,
+    "natural": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "limescale-remover",
+   "name": "Limescale Remover",
+   "aliases": [
+    "descaler"
+   ],
+   "pop": 25,
+   "tags": {
+    "kind": "product",
+    "brandName": false,
+    "liquidOrSpray": true,
+    "longHandle": false,
+    "floors": false,
+    "kitchen": false,
+    "usedUp": true,
+    "natural": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "steam-cleaner",
+   "name": "Steam Cleaner",
+   "aliases": [
+    "steam mop"
+   ],
+   "pop": 25,
+   "tags": {
+    "kind": "appliance",
+    "brandName": false,
+    "liquidOrSpray": false,
+    "longHandle": true,
+    "floors": true,
+    "kitchen": false,
+    "usedUp": false,
+    "natural": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "carpet-cleaner",
+   "name": "Carpet Cleaner",
+   "aliases": [
+    "carpet shampoo",
+    "carpet shampooer"
+   ],
+   "pop": 25,
+   "tags": {
+    "kind": "appliance",
+    "brandName": false,
+    "liquidOrSpray": false,
+    "longHandle": true,
+    "floors": true,
+    "kitchen": false,
+    "usedUp": false,
+    "natural": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "pressure-washer",
+   "name": "Pressure Washer",
+   "aliases": [
+    "jet wash",
+    "power washer"
+   ],
+   "pop": 25,
+   "tags": {
+    "kind": "appliance",
+    "brandName": false,
+    "liquidOrSpray": false,
+    "longHandle": true,
+    "floors": false,
+    "kitchen": false,
+    "usedUp": false,
+    "natural": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "lint-roller",
+   "name": "Lint Roller",
+   "aliases": [
+    "lint brush"
+   ],
+   "pop": 25,
+   "tags": {
+    "kind": "tool",
+    "brandName": false,
+    "liquidOrSpray": false,
+    "longHandle": false,
+    "floors": false,
+    "kitchen": false,
+    "usedUp": true,
+    "natural": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "stain-remover",
+   "name": "Stain Remover",
+   "pop": 25,
+   "tags": {
+    "kind": "product",
+    "brandName": false,
+    "liquidOrSpray": true,
+    "longHandle": false,
+    "floors": false,
+    "kitchen": false,
+    "usedUp": true,
+    "natural": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "bin-bag",
+   "name": "Bin Bag",
+   "aliases": [
+    "bin bags",
+    "rubbish bag",
+    "trash bag"
+   ],
+   "pop": 25,
+   "tags": {
+    "kind": "product",
+    "brandName": false,
+    "liquidOrSpray": false,
+    "longHandle": false,
+    "floors": false,
+    "kitchen": true,
+    "usedUp": true,
+    "natural": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "roomba",
+   "name": "Roomba",
+   "pop": 25,
+   "tags": {
+    "kind": "appliance",
+    "brandName": true,
+    "liquidOrSpray": false,
+    "longHandle": false,
+    "floors": true,
+    "kitchen": false,
+    "usedUp": false,
+    "natural": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "cif",
+   "name": "Cif",
+   "aliases": [
+    "jif"
+   ],
+   "pop": 25,
+   "tags": {
+    "kind": "product",
+    "brandName": true,
+    "liquidOrSpray": true,
+    "longHandle": false,
+    "floors": false,
+    "kitchen": false,
+    "usedUp": true,
+    "natural": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "domestos",
+   "name": "Domestos",
+   "pop": 25,
+   "tags": {
+    "kind": "product",
+    "brandName": true,
+    "liquidOrSpray": true,
+    "longHandle": false,
+    "floors": false,
+    "kitchen": false,
+    "usedUp": true,
+    "natural": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "swiffer",
+   "name": "Swiffer",
+   "aliases": [
+    "swiffer duster",
+    "swiffer mop"
+   ],
+   "pop": 25,
+   "tags": {
+    "kind": "tool",
+    "brandName": true,
+    "liquidOrSpray": false,
+    "longHandle": true,
+    "floors": true,
+    "kitchen": false,
+    "usedUp": true,
+    "natural": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "magic-eraser",
+   "name": "Magic Eraser",
+   "aliases": [
+    "mr clean magic eraser"
+   ],
+   "pop": 25,
+   "tags": {
+    "kind": "tool",
+    "brandName": true,
+    "liquidOrSpray": false,
+    "longHandle": false,
+    "floors": false,
+    "kitchen": false,
+    "usedUp": true,
+    "natural": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "persil",
+   "name": "Persil",
+   "pop": 25,
+   "tags": {
+    "kind": "product",
+    "brandName": true,
+    "liquidOrSpray": true,
+    "longHandle": false,
+    "floors": false,
+    "kitchen": false,
+    "usedUp": true,
+    "natural": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "drain-unblocker",
+   "name": "Drain Unblocker",
+   "aliases": [
+    "drain cleaner"
+   ],
+   "pop": 20,
+   "tags": {
+    "kind": "product",
+    "brandName": false,
+    "liquidOrSpray": true,
+    "longHandle": false,
+    "floors": false,
+    "kitchen": false,
+    "usedUp": true,
+    "natural": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "dish-brush",
+   "name": "Dish Brush",
+   "aliases": [
+    "washing-up brush"
+   ],
+   "pop": 20,
+   "tags": {
+    "kind": "tool",
+    "brandName": false,
+    "liquidOrSpray": false,
+    "longHandle": false,
+    "floors": false,
+    "kitchen": true,
+    "usedUp": false,
+    "natural": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "henry-hoover",
+   "name": "Henry Hoover",
+   "aliases": [
+    "henry"
+   ],
+   "pop": 20,
+   "tags": {
+    "kind": "appliance",
+    "brandName": true,
+    "liquidOrSpray": false,
+    "longHandle": true,
+    "floors": true,
+    "kitchen": false,
+    "usedUp": false,
+    "natural": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "pledge",
+   "name": "Pledge",
+   "pop": 20,
+   "tags": {
+    "kind": "product",
+    "brandName": true,
+    "liquidOrSpray": true,
+    "longHandle": false,
+    "floors": false,
+    "kitchen": false,
+    "usedUp": true,
+    "natural": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "vanish",
+   "name": "Vanish",
+   "pop": 20,
+   "tags": {
+    "kind": "product",
+    "brandName": true,
+    "liquidOrSpray": true,
+    "longHandle": false,
+    "floors": false,
+    "kitchen": false,
+    "usedUp": true,
+    "natural": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "the-pink-stuff",
+   "name": "The Pink Stuff",
+   "aliases": [
+    "pink stuff"
+   ],
+   "pop": 20,
+   "tags": {
+    "kind": "product",
+    "brandName": true,
+    "liquidOrSpray": false,
+    "longHandle": false,
+    "floors": false,
+    "kitchen": false,
+    "usedUp": true,
+    "natural": false,
+    "words": 3
+   }
+  },
+  {
+   "id": "brillo-pad",
+   "name": "Brillo Pad",
+   "aliases": [
+    "brillo"
+   ],
+   "pop": 20,
+   "tags": {
+    "kind": "tool",
+    "brandName": true,
+    "liquidOrSpray": false,
+    "longHandle": false,
+    "floors": false,
+    "kitchen": true,
+    "usedUp": true,
+    "natural": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "shark",
+   "name": "Shark",
+   "aliases": [
+    "shark vacuum"
+   ],
+   "pop": 20,
+   "tags": {
+    "kind": "appliance",
+    "brandName": true,
+    "liquidOrSpray": false,
+    "longHandle": true,
+    "floors": true,
+    "kitchen": false,
+    "usedUp": false,
+    "natural": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "bottle-brush",
+   "name": "Bottle Brush",
+   "pop": 15,
+   "tags": {
+    "kind": "tool",
+    "brandName": false,
+    "liquidOrSpray": false,
+    "longHandle": true,
+    "floors": false,
+    "kitchen": true,
+    "usedUp": false,
+    "natural": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "carpet-sweeper",
+   "name": "Carpet Sweeper",
+   "pop": 15,
+   "tags": {
+    "kind": "tool",
+    "brandName": false,
+    "liquidOrSpray": false,
+    "longHandle": true,
+    "floors": true,
+    "kitchen": false,
+    "usedUp": false,
+    "natural": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "chamois",
+   "name": "Chamois",
+   "aliases": [
+    "chamois leather",
+    "shammy"
+   ],
+   "pop": 15,
+   "tags": {
+    "kind": "tool",
+    "brandName": false,
+    "liquidOrSpray": false,
+    "longHandle": false,
+    "floors": false,
+    "kitchen": false,
+    "usedUp": false,
+    "natural": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "flash",
+   "name": "Flash",
+   "pop": 15,
+   "tags": {
+    "kind": "product",
+    "brandName": true,
+    "liquidOrSpray": true,
+    "longHandle": false,
+    "floors": false,
+    "kitchen": false,
+    "usedUp": true,
+    "natural": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "zoflora",
+   "name": "Zoflora",
+   "pop": 15,
+   "tags": {
+    "kind": "product",
+    "brandName": true,
+    "liquidOrSpray": true,
+    "longHandle": false,
+    "floors": false,
+    "kitchen": false,
+    "usedUp": true,
+    "natural": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "comfort",
+   "name": "Comfort",
+   "pop": 15,
+   "tags": {
+    "kind": "product",
+    "brandName": true,
+    "liquidOrSpray": true,
+    "longHandle": false,
+    "floors": false,
+    "kitchen": false,
+    "usedUp": true,
+    "natural": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "finish",
+   "name": "Finish",
+   "aliases": [
+    "finish tablets"
+   ],
+   "pop": 15,
+   "tags": {
+    "kind": "product",
+    "brandName": true,
+    "liquidOrSpray": false,
+    "longHandle": false,
+    "floors": false,
+    "kitchen": true,
+    "usedUp": true,
+    "natural": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "harpic",
+   "name": "Harpic",
+   "pop": 15,
+   "tags": {
+    "kind": "product",
+    "brandName": true,
+    "liquidOrSpray": true,
+    "longHandle": false,
+    "floors": false,
+    "kitchen": false,
+    "usedUp": true,
+    "natural": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "karcher",
+   "name": "Kärcher",
+   "aliases": [
+    "karcher"
+   ],
+   "pop": 15,
+   "tags": {
+    "kind": "appliance",
+    "brandName": true,
+    "liquidOrSpray": false,
+    "longHandle": true,
+    "floors": false,
+    "kitchen": false,
+    "usedUp": false,
+    "natural": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "vax",
+   "name": "Vax",
+   "pop": 15,
+   "tags": {
+    "kind": "appliance",
+    "brandName": true,
+    "liquidOrSpray": false,
+    "longHandle": true,
+    "floors": true,
+    "kitchen": false,
+    "usedUp": false,
+    "natural": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "grout-brush",
+   "name": "Grout Brush",
+   "pop": 10,
+   "tags": {
+    "kind": "tool",
+    "brandName": false,
+    "liquidOrSpray": false,
+    "longHandle": false,
+    "floors": false,
+    "kitchen": false,
+    "usedUp": false,
+    "natural": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "cobweb-brush",
+   "name": "Cobweb Brush",
+   "pop": 10,
+   "tags": {
+    "kind": "tool",
+    "brandName": false,
+    "liquidOrSpray": false,
+    "longHandle": true,
+    "floors": false,
+    "kitchen": false,
+    "usedUp": false,
+    "natural": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "borax",
+   "name": "Borax",
+   "pop": 10,
+   "tags": {
+    "kind": "product",
+    "brandName": false,
+    "liquidOrSpray": false,
+    "longHandle": false,
+    "floors": false,
+    "kitchen": false,
+    "usedUp": true,
+    "natural": true,
+    "words": 1
+   }
+  },
+  {
+   "id": "sugar-soap",
+   "name": "Sugar Soap",
+   "pop": 10,
+   "tags": {
+    "kind": "product",
+    "brandName": false,
+    "liquidOrSpray": true,
+    "longHandle": false,
+    "floors": false,
+    "kitchen": false,
+    "usedUp": true,
+    "natural": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "duck",
+   "name": "Duck",
+   "pop": 10,
+   "tags": {
+    "kind": "product",
+    "brandName": true,
+    "liquidOrSpray": true,
+    "longHandle": false,
+    "floors": false,
+    "kitchen": false,
+    "usedUp": true,
+    "natural": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "bissell",
+   "name": "Bissell",
+   "pop": 10,
+   "tags": {
+    "kind": "appliance",
+    "brandName": true,
+    "liquidOrSpray": false,
+    "longHandle": true,
+    "floors": true,
+    "kitchen": false,
+    "usedUp": false,
+    "natural": false,
+    "words": 1
+   }
+  }
+ ]
+}

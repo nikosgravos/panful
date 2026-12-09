@@ -1,0 +1,50 @@
+{
+  "id": "painter-italian-long-lives",
+  "area": "culture",
+  "prompt": "Name a painter",
+  "poolId": "painter",
+  "difficulty": "hard",
+  "vein": "Italian old masters who lived past 40",
+  "filters": [
+    {
+      "rule": "Not famous as a sculptor",
+      "test": {
+        "tag": "sculptor",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Known by a one-word name",
+      "test": {
+        "tag": "words",
+        "op": "==",
+        "value": 1
+      }
+    },
+    {
+      "rule": "Not born in the 1800s",
+      "test": {
+        "tag": "born",
+        "op": "!=",
+        "value": "1800s"
+      }
+    },
+    {
+      "rule": "Born in Italy",
+      "test": {
+        "tag": "from",
+        "op": "==",
+        "value": "italy"
+      }
+    },
+    {
+      "rule": "Lived past 40",
+      "test": {
+        "tag": "diedYoung",
+        "op": "==",
+        "value": false
+      }
+    }
+  ]
+}

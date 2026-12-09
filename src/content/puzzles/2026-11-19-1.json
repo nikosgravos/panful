@@ -1,0 +1,50 @@
+{
+  "id": "proteam-northeast-champs",
+  "area": "sport",
+  "prompt": "Name an American sports team",
+  "poolId": "proteam",
+  "difficulty": "easy",
+  "vein": "Recent northeastern champions outside the NFL",
+  "filters": [
+    {
+      "rule": "Nickname isn't an animal",
+      "test": {
+        "tag": "nickname",
+        "op": "!=",
+        "value": "animal"
+      }
+    },
+    {
+      "rule": "Champions in 2000 or later",
+      "test": {
+        "tag": "wonSince2000",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "From the northeastern US",
+      "test": {
+        "tag": "fromRegion",
+        "op": "==",
+        "value": "northeast"
+      }
+    },
+    {
+      "rule": "Not an NFL team",
+      "test": {
+        "tag": "league",
+        "op": "!=",
+        "value": "nfl"
+      }
+    },
+    {
+      "rule": "Nickname ends in S",
+      "test": {
+        "tag": "plural",
+        "op": "==",
+        "value": true
+      }
+    }
+  ]
+}

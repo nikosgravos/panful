@@ -1,0 +1,50 @@
+{
+  "id": "cake-british-named",
+  "area": "food",
+  "prompt": "Name a cake",
+  "poolId": "cake",
+  "difficulty": "medium",
+  "vein": "British cakes named after people or places",
+  "filters": [
+    {
+      "rule": "Not a chocolate cake",
+      "test": {
+        "tag": "chocolate",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Not made in stacked layers",
+      "test": {
+        "tag": "layers",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Comes from the UK",
+      "test": {
+        "tag": "origin",
+        "op": "==",
+        "value": "uk"
+      }
+    },
+    {
+      "rule": "No alcohol in it",
+      "test": {
+        "tag": "alcohol",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Named after a person or place",
+      "test": {
+        "tag": "namedAfter",
+        "op": "==",
+        "value": true
+      }
+    }
+  ]
+}

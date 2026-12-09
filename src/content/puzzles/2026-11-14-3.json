@@ -1,0 +1,50 @@
+{
+  "id": "harrypotter-surviving-villains",
+  "area": "screen",
+  "prompt": "Name a Harry Potter character",
+  "poolId": "harrypotter",
+  "difficulty": "medium",
+  "vein": "Grown-up villains who make it to the end",
+  "filters": [
+    {
+      "rule": "Survives all seven books",
+      "test": {
+        "tag": "dies",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Never plays Quidditch",
+      "test": {
+        "tag": "quidditch",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "An adult when we meet them",
+      "test": {
+        "tag": "adult",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "Not in the first book",
+      "test": {
+        "tag": "debut",
+        "op": ">=",
+        "value": 2
+      }
+    },
+    {
+      "rule": "One of the villains",
+      "test": {
+        "tag": "villain",
+        "op": "==",
+        "value": true
+      }
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "id": "horror-demon-house",
+  "area": "screen",
+  "prompt": "Name a horror film",
+  "poolId": "horror",
+  "difficulty": "easy",
+  "vein": "Demon-in-the-house film series",
+  "filters": [
+    {
+      "rule": "Not based on a book",
+      "test": {
+        "tag": "basedOnBook",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Nobody wears a mask",
+      "test": {
+        "tag": "masked",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Has a sequel or prequel",
+      "test": {
+        "tag": "series",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "Mostly set in one house",
+      "test": {
+        "tag": "oneHouse",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "A demon is the threat",
+      "test": {
+        "tag": "villain",
+        "op": "==",
+        "value": "demon"
+      }
+    }
+  ]
+}

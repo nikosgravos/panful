@@ -1,0 +1,50 @@
+{
+  "id": "cleaning-kitchen-cupboard",
+  "area": "home",
+  "prompt": "Name something used for cleaning",
+  "poolId": "cleaning",
+  "difficulty": "medium",
+  "vein": "Cleaners straight from the kitchen cupboard",
+  "filters": [
+    {
+      "rule": "No long handle",
+      "test": {
+        "tag": "longHandle",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Gets used up",
+      "test": {
+        "tag": "usedUp",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "Not a brand name",
+      "test": {
+        "tag": "brandName",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Used in the kitchen",
+      "test": {
+        "tag": "kitchen",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "A plain cooking ingredient",
+      "test": {
+        "tag": "natural",
+        "op": "==",
+        "value": true
+      }
+    }
+  ]
+}

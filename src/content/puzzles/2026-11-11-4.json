@@ -1,0 +1,50 @@
+{
+  "id": "river-capital-crossers",
+  "area": "world",
+  "prompt": "Name a river",
+  "poolId": "river",
+  "difficulty": "medium",
+  "vein": "Border-crossing rivers through capitals, beyond Europe",
+  "filters": [
+    {
+      "rule": "Flows through 2+ countries",
+      "test": {
+        "tag": "international",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "Under 5,000 km long",
+      "test": {
+        "tag": "length",
+        "op": "!=",
+        "value": "over5000"
+      }
+    },
+    {
+      "rule": "Flows through a capital city",
+      "test": {
+        "tag": "capital",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "Not in Europe",
+      "test": {
+        "tag": "continent",
+        "op": "!=",
+        "value": "europe"
+      }
+    },
+    {
+      "rule": "Not also a country or state",
+      "test": {
+        "tag": "namedPlace",
+        "op": "==",
+        "value": false
+      }
+    }
+  ]
+}

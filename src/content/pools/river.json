@@ -1,0 +1,1621 @@
+{
+ "id": "river",
+ "title": "Rivers",
+ "rules": "A real river, by its everyday name (with or without the word \"River\"). continent = europe, asia, africa, northamerica, southamerica, oceania (for a river crossing two, the one where it ends). length = under500 (km), 500to2000, 2000to5000, over5000 (main stem, as listed on Wikipedia). capital = flows through a national capital city. international = flows through or along more than one country. namedPlace = a country or US state shares its name. freezes = freezes over in a normal winter. tributary = it flows into another river rather than a sea, ocean or lake. uk = in the United Kingdom or Ireland.",
+ "source": "Hand-made list: scripts/pools/lists/river.txt (npm run pool:list river)",
+ "built": "2026-12-09",
+ "answers": [
+  {
+   "id": "nile",
+   "name": "Nile",
+   "aliases": [
+    "river nile",
+    "the nile"
+   ],
+   "pop": 95,
+   "tags": {
+    "continent": "africa",
+    "length": "over5000",
+    "capital": true,
+    "international": true,
+    "namedPlace": false,
+    "freezes": false,
+    "tributary": false,
+    "uk": false
+   }
+  },
+  {
+   "id": "amazon",
+   "name": "Amazon",
+   "aliases": [
+    "amazon river",
+    "the amazon"
+   ],
+   "pop": 95,
+   "tags": {
+    "continent": "southamerica",
+    "length": "over5000",
+    "capital": false,
+    "international": true,
+    "namedPlace": false,
+    "freezes": false,
+    "tributary": false,
+    "uk": false
+   }
+  },
+  {
+   "id": "mississippi",
+   "name": "Mississippi",
+   "aliases": [
+    "mississippi river"
+   ],
+   "pop": 90,
+   "tags": {
+    "continent": "northamerica",
+    "length": "2000to5000",
+    "capital": false,
+    "international": false,
+    "namedPlace": true,
+    "freezes": false,
+    "tributary": false,
+    "uk": false
+   }
+  },
+  {
+   "id": "thames",
+   "name": "Thames",
+   "aliases": [
+    "river thames",
+    "the thames"
+   ],
+   "pop": 85,
+   "tags": {
+    "continent": "europe",
+    "length": "under500",
+    "capital": true,
+    "international": false,
+    "namedPlace": false,
+    "freezes": false,
+    "tributary": false,
+    "uk": true
+   }
+  },
+  {
+   "id": "yangtze",
+   "name": "Yangtze",
+   "aliases": [
+    "yangtze river",
+    "chang jiang"
+   ],
+   "pop": 75,
+   "tags": {
+    "continent": "asia",
+    "length": "over5000",
+    "capital": false,
+    "international": false,
+    "namedPlace": false,
+    "freezes": false,
+    "tributary": false,
+    "uk": false
+   }
+  },
+  {
+   "id": "danube",
+   "name": "Danube",
+   "pop": 75,
+   "tags": {
+    "continent": "europe",
+    "length": "2000to5000",
+    "capital": true,
+    "international": true,
+    "namedPlace": false,
+    "freezes": false,
+    "tributary": false,
+    "uk": false
+   }
+  },
+  {
+   "id": "seine",
+   "name": "Seine",
+   "pop": 70,
+   "tags": {
+    "continent": "europe",
+    "length": "500to2000",
+    "capital": true,
+    "international": false,
+    "namedPlace": false,
+    "freezes": false,
+    "tributary": false,
+    "uk": false
+   }
+  },
+  {
+   "id": "ganges",
+   "name": "Ganges",
+   "aliases": [
+    "ganga"
+   ],
+   "pop": 70,
+   "tags": {
+    "continent": "asia",
+    "length": "2000to5000",
+    "capital": false,
+    "international": true,
+    "namedPlace": false,
+    "freezes": false,
+    "tributary": false,
+    "uk": false
+   }
+  },
+  {
+   "id": "rhine",
+   "name": "Rhine",
+   "pop": 65,
+   "tags": {
+    "continent": "europe",
+    "length": "500to2000",
+    "capital": false,
+    "international": true,
+    "namedPlace": false,
+    "freezes": false,
+    "tributary": false,
+    "uk": false
+   }
+  },
+  {
+   "id": "hudson",
+   "name": "Hudson",
+   "aliases": [
+    "hudson river"
+   ],
+   "pop": 60,
+   "tags": {
+    "continent": "northamerica",
+    "length": "500to2000",
+    "capital": false,
+    "international": false,
+    "namedPlace": false,
+    "freezes": true,
+    "tributary": false,
+    "uk": false
+   }
+  },
+  {
+   "id": "colorado",
+   "name": "Colorado",
+   "aliases": [
+    "colorado river"
+   ],
+   "pop": 60,
+   "tags": {
+    "continent": "northamerica",
+    "length": "2000to5000",
+    "capital": false,
+    "international": true,
+    "namedPlace": true,
+    "freezes": false,
+    "tributary": false,
+    "uk": false
+   }
+  },
+  {
+   "id": "missouri",
+   "name": "Missouri",
+   "aliases": [
+    "missouri river"
+   ],
+   "pop": 55,
+   "tags": {
+    "continent": "northamerica",
+    "length": "2000to5000",
+    "capital": false,
+    "international": false,
+    "namedPlace": true,
+    "freezes": true,
+    "tributary": true,
+    "uk": false
+   }
+  },
+  {
+   "id": "volga",
+   "name": "Volga",
+   "pop": 55,
+   "tags": {
+    "continent": "europe",
+    "length": "2000to5000",
+    "capital": false,
+    "international": false,
+    "namedPlace": false,
+    "freezes": true,
+    "tributary": false,
+    "uk": false
+   }
+  },
+  {
+   "id": "mekong",
+   "name": "Mekong",
+   "pop": 55,
+   "tags": {
+    "continent": "asia",
+    "length": "2000to5000",
+    "capital": true,
+    "international": true,
+    "namedPlace": false,
+    "freezes": false,
+    "tributary": false,
+    "uk": false
+   }
+  },
+  {
+   "id": "congo",
+   "name": "Congo",
+   "aliases": [
+    "congo river",
+    "zaire river"
+   ],
+   "pop": 50,
+   "tags": {
+    "continent": "africa",
+    "length": "2000to5000",
+    "capital": true,
+    "international": true,
+    "namedPlace": true,
+    "freezes": false,
+    "tributary": false,
+    "uk": false
+   }
+  },
+  {
+   "id": "tigris",
+   "name": "Tigris",
+   "pop": 50,
+   "tags": {
+    "continent": "asia",
+    "length": "500to2000",
+    "capital": true,
+    "international": true,
+    "namedPlace": false,
+    "freezes": false,
+    "tributary": false,
+    "uk": false
+   }
+  },
+  {
+   "id": "euphrates",
+   "name": "Euphrates",
+   "pop": 50,
+   "tags": {
+    "continent": "asia",
+    "length": "2000to5000",
+    "capital": false,
+    "international": true,
+    "namedPlace": false,
+    "freezes": false,
+    "tributary": false,
+    "uk": false
+   }
+  },
+  {
+   "id": "jordan",
+   "name": "Jordan",
+   "aliases": [
+    "river jordan",
+    "jordan river"
+   ],
+   "pop": 50,
+   "tags": {
+    "continent": "asia",
+    "length": "under500",
+    "capital": false,
+    "international": true,
+    "namedPlace": true,
+    "freezes": false,
+    "tributary": false,
+    "uk": false
+   }
+  },
+  {
+   "id": "rio-grande",
+   "name": "Rio Grande",
+   "aliases": [
+    "río grande",
+    "rio bravo"
+   ],
+   "pop": 50,
+   "tags": {
+    "continent": "northamerica",
+    "length": "2000to5000",
+    "capital": false,
+    "international": true,
+    "namedPlace": false,
+    "freezes": false,
+    "tributary": false,
+    "uk": false
+   }
+  },
+  {
+   "id": "yellow-river",
+   "name": "Yellow River",
+   "aliases": [
+    "huang he",
+    "huanghe"
+   ],
+   "pop": 50,
+   "tags": {
+    "continent": "asia",
+    "length": "over5000",
+    "capital": false,
+    "international": false,
+    "namedPlace": false,
+    "freezes": true,
+    "tributary": false,
+    "uk": false
+   }
+  },
+  {
+   "id": "tiber",
+   "name": "Tiber",
+   "aliases": [
+    "tevere"
+   ],
+   "pop": 45,
+   "tags": {
+    "continent": "europe",
+    "length": "under500",
+    "capital": true,
+    "international": false,
+    "namedPlace": false,
+    "freezes": false,
+    "tributary": false,
+    "uk": false
+   }
+  },
+  {
+   "id": "niger",
+   "name": "Niger",
+   "aliases": [
+    "niger river"
+   ],
+   "pop": 45,
+   "tags": {
+    "continent": "africa",
+    "length": "2000to5000",
+    "capital": true,
+    "international": true,
+    "namedPlace": true,
+    "freezes": false,
+    "tributary": false,
+    "uk": false
+   }
+  },
+  {
+   "id": "zambezi",
+   "name": "Zambezi",
+   "aliases": [
+    "zambesi"
+   ],
+   "pop": 45,
+   "tags": {
+    "continent": "africa",
+    "length": "2000to5000",
+    "capital": false,
+    "international": true,
+    "namedPlace": false,
+    "freezes": false,
+    "tributary": false,
+    "uk": false
+   }
+  },
+  {
+   "id": "indus",
+   "name": "Indus",
+   "pop": 45,
+   "tags": {
+    "continent": "asia",
+    "length": "2000to5000",
+    "capital": false,
+    "international": true,
+    "namedPlace": false,
+    "freezes": false,
+    "tributary": false,
+    "uk": false
+   }
+  },
+  {
+   "id": "st-lawrence",
+   "name": "St. Lawrence",
+   "aliases": [
+    "st lawrence",
+    "saint lawrence",
+    "st lawrence river"
+   ],
+   "pop": 40,
+   "tags": {
+    "continent": "northamerica",
+    "length": "500to2000",
+    "capital": false,
+    "international": true,
+    "namedPlace": false,
+    "freezes": true,
+    "tributary": false,
+    "uk": false
+   }
+  },
+  {
+   "id": "ohio",
+   "name": "Ohio",
+   "aliases": [
+    "ohio river"
+   ],
+   "pop": 40,
+   "tags": {
+    "continent": "northamerica",
+    "length": "500to2000",
+    "capital": false,
+    "international": false,
+    "namedPlace": true,
+    "freezes": false,
+    "tributary": true,
+    "uk": false
+   }
+  },
+  {
+   "id": "shannon",
+   "name": "Shannon",
+   "aliases": [
+    "river shannon"
+   ],
+   "pop": 40,
+   "tags": {
+    "continent": "europe",
+    "length": "under500",
+    "capital": false,
+    "international": false,
+    "namedPlace": false,
+    "freezes": false,
+    "tributary": false,
+    "uk": true
+   }
+  },
+  {
+   "id": "loire",
+   "name": "Loire",
+   "pop": 40,
+   "tags": {
+    "continent": "europe",
+    "length": "500to2000",
+    "capital": false,
+    "international": false,
+    "namedPlace": false,
+    "freezes": false,
+    "tributary": false,
+    "uk": false
+   }
+  },
+  {
+   "id": "liffey",
+   "name": "Liffey",
+   "aliases": [
+    "river liffey"
+   ],
+   "pop": 35,
+   "tags": {
+    "continent": "europe",
+    "length": "under500",
+    "capital": true,
+    "international": false,
+    "namedPlace": false,
+    "freezes": false,
+    "tributary": false,
+    "uk": true
+   }
+  },
+  {
+   "id": "severn",
+   "name": "Severn",
+   "aliases": [
+    "river severn"
+   ],
+   "pop": 35,
+   "tags": {
+    "continent": "europe",
+    "length": "under500",
+    "capital": false,
+    "international": false,
+    "namedPlace": false,
+    "freezes": false,
+    "tributary": false,
+    "uk": true
+   }
+  },
+  {
+   "id": "rhone",
+   "name": "Rhône",
+   "aliases": [
+    "rhone"
+   ],
+   "pop": 35,
+   "tags": {
+    "continent": "europe",
+    "length": "500to2000",
+    "capital": false,
+    "international": true,
+    "namedPlace": false,
+    "freezes": false,
+    "tributary": false,
+    "uk": false
+   }
+  },
+  {
+   "id": "po",
+   "name": "Po",
+   "pop": 35,
+   "tags": {
+    "continent": "europe",
+    "length": "500to2000",
+    "capital": false,
+    "international": false,
+    "namedPlace": false,
+    "freezes": false,
+    "tributary": false,
+    "uk": false
+   }
+  },
+  {
+   "id": "elbe",
+   "name": "Elbe",
+   "pop": 35,
+   "tags": {
+    "continent": "europe",
+    "length": "500to2000",
+    "capital": false,
+    "international": true,
+    "namedPlace": false,
+    "freezes": false,
+    "tributary": false,
+    "uk": false
+   }
+  },
+  {
+   "id": "potomac",
+   "name": "Potomac",
+   "aliases": [
+    "potomac river"
+   ],
+   "pop": 35,
+   "tags": {
+    "continent": "northamerica",
+    "length": "500to2000",
+    "capital": true,
+    "international": false,
+    "namedPlace": false,
+    "freezes": false,
+    "tributary": false,
+    "uk": false
+   }
+  },
+  {
+   "id": "murray",
+   "name": "Murray",
+   "aliases": [
+    "murray river"
+   ],
+   "pop": 35,
+   "tags": {
+    "continent": "oceania",
+    "length": "2000to5000",
+    "capital": false,
+    "international": false,
+    "namedPlace": false,
+    "freezes": false,
+    "tributary": false,
+    "uk": false
+   }
+  },
+  {
+   "id": "yukon",
+   "name": "Yukon",
+   "aliases": [
+    "yukon river"
+   ],
+   "pop": 35,
+   "tags": {
+    "continent": "northamerica",
+    "length": "2000to5000",
+    "capital": false,
+    "international": true,
+    "namedPlace": false,
+    "freezes": true,
+    "tributary": false,
+    "uk": false
+   }
+  },
+  {
+   "id": "mersey",
+   "name": "Mersey",
+   "aliases": [
+    "river mersey"
+   ],
+   "pop": 35,
+   "tags": {
+    "continent": "europe",
+    "length": "under500",
+    "capital": false,
+    "international": false,
+    "namedPlace": false,
+    "freezes": false,
+    "tributary": false,
+    "uk": true
+   }
+  },
+  {
+   "id": "columbia",
+   "name": "Columbia",
+   "aliases": [
+    "columbia river"
+   ],
+   "pop": 35,
+   "tags": {
+    "continent": "northamerica",
+    "length": "500to2000",
+    "capital": false,
+    "international": true,
+    "namedPlace": false,
+    "freezes": false,
+    "tributary": false,
+    "uk": false
+   }
+  },
+  {
+   "id": "tyne",
+   "name": "Tyne",
+   "aliases": [
+    "river tyne"
+   ],
+   "pop": 30,
+   "tags": {
+    "continent": "europe",
+    "length": "under500",
+    "capital": false,
+    "international": false,
+    "namedPlace": false,
+    "freezes": false,
+    "tributary": false,
+    "uk": true
+   }
+  },
+  {
+   "id": "clyde",
+   "name": "Clyde",
+   "aliases": [
+    "river clyde"
+   ],
+   "pop": 30,
+   "tags": {
+    "continent": "europe",
+    "length": "under500",
+    "capital": false,
+    "international": false,
+    "namedPlace": false,
+    "freezes": false,
+    "tributary": false,
+    "uk": true
+   }
+  },
+  {
+   "id": "avon",
+   "name": "Avon",
+   "aliases": [
+    "river avon"
+   ],
+   "pop": 30,
+   "tags": {
+    "continent": "europe",
+    "length": "under500",
+    "capital": false,
+    "international": false,
+    "namedPlace": false,
+    "freezes": false,
+    "tributary": false,
+    "uk": true
+   }
+  },
+  {
+   "id": "tennessee",
+   "name": "Tennessee",
+   "aliases": [
+    "tennessee river"
+   ],
+   "pop": 30,
+   "tags": {
+    "continent": "northamerica",
+    "length": "500to2000",
+    "capital": false,
+    "international": false,
+    "namedPlace": true,
+    "freezes": false,
+    "tributary": true,
+    "uk": false
+   }
+  },
+  {
+   "id": "niagara",
+   "name": "Niagara",
+   "aliases": [
+    "niagara river"
+   ],
+   "pop": 30,
+   "tags": {
+    "continent": "northamerica",
+    "length": "under500",
+    "capital": false,
+    "international": true,
+    "namedPlace": false,
+    "freezes": false,
+    "tributary": false,
+    "uk": false
+   }
+  },
+  {
+   "id": "parana",
+   "name": "Paraná",
+   "aliases": [
+    "parana"
+   ],
+   "pop": 30,
+   "tags": {
+    "continent": "southamerica",
+    "length": "2000to5000",
+    "capital": true,
+    "international": true,
+    "namedPlace": false,
+    "freezes": false,
+    "tributary": false,
+    "uk": false
+   }
+  },
+  {
+   "id": "orinoco",
+   "name": "Orinoco",
+   "pop": 30,
+   "tags": {
+    "continent": "southamerica",
+    "length": "2000to5000",
+    "capital": false,
+    "international": true,
+    "namedPlace": false,
+    "freezes": false,
+    "tributary": false,
+    "uk": false
+   }
+  },
+  {
+   "id": "trent",
+   "name": "Trent",
+   "aliases": [
+    "river trent"
+   ],
+   "pop": 25,
+   "tags": {
+    "continent": "europe",
+    "length": "under500",
+    "capital": false,
+    "international": false,
+    "namedPlace": false,
+    "freezes": false,
+    "tributary": true,
+    "uk": true
+   }
+  },
+  {
+   "id": "arkansas",
+   "name": "Arkansas",
+   "aliases": [
+    "arkansas river"
+   ],
+   "pop": 25,
+   "tags": {
+    "continent": "northamerica",
+    "length": "2000to5000",
+    "capital": false,
+    "international": false,
+    "namedPlace": true,
+    "freezes": false,
+    "tributary": true,
+    "uk": false
+   }
+  },
+  {
+   "id": "delaware",
+   "name": "Delaware",
+   "aliases": [
+    "delaware river"
+   ],
+   "pop": 25,
+   "tags": {
+    "continent": "northamerica",
+    "length": "under500",
+    "capital": false,
+    "international": false,
+    "namedPlace": true,
+    "freezes": false,
+    "tributary": false,
+    "uk": false
+   }
+  },
+  {
+   "id": "snake",
+   "name": "Snake",
+   "aliases": [
+    "snake river"
+   ],
+   "pop": 25,
+   "tags": {
+    "continent": "northamerica",
+    "length": "500to2000",
+    "capital": false,
+    "international": false,
+    "namedPlace": false,
+    "freezes": false,
+    "tributary": true,
+    "uk": false
+   }
+  },
+  {
+   "id": "mackenzie",
+   "name": "Mackenzie",
+   "aliases": [
+    "mackenzie river"
+   ],
+   "pop": 25,
+   "tags": {
+    "continent": "northamerica",
+    "length": "500to2000",
+    "capital": false,
+    "international": false,
+    "namedPlace": false,
+    "freezes": true,
+    "tributary": false,
+    "uk": false
+   }
+  },
+  {
+   "id": "rio-de-la-plata",
+   "name": "Río de la Plata",
+   "aliases": [
+    "rio de la plata",
+    "river plate"
+   ],
+   "pop": 25,
+   "tags": {
+    "continent": "southamerica",
+    "length": "under500",
+    "capital": true,
+    "international": true,
+    "namedPlace": false,
+    "freezes": false,
+    "tributary": false,
+    "uk": false
+   }
+  },
+  {
+   "id": "dnieper",
+   "name": "Dnieper",
+   "aliases": [
+    "dnipro"
+   ],
+   "pop": 25,
+   "tags": {
+    "continent": "europe",
+    "length": "2000to5000",
+    "capital": true,
+    "international": true,
+    "namedPlace": false,
+    "freezes": true,
+    "tributary": false,
+    "uk": false
+   }
+  },
+  {
+   "id": "don",
+   "name": "Don",
+   "pop": 25,
+   "tags": {
+    "continent": "europe",
+    "length": "500to2000",
+    "capital": false,
+    "international": false,
+    "namedPlace": false,
+    "freezes": true,
+    "tributary": false,
+    "uk": false
+   }
+  },
+  {
+   "id": "vistula",
+   "name": "Vistula",
+   "aliases": [
+    "wisła"
+   ],
+   "pop": 25,
+   "tags": {
+    "continent": "europe",
+    "length": "500to2000",
+    "capital": true,
+    "international": false,
+    "namedPlace": false,
+    "freezes": true,
+    "tributary": false,
+    "uk": false
+   }
+  },
+  {
+   "id": "ebro",
+   "name": "Ebro",
+   "pop": 25,
+   "tags": {
+    "continent": "europe",
+    "length": "500to2000",
+    "capital": false,
+    "international": false,
+    "namedPlace": false,
+    "freezes": false,
+    "tributary": false,
+    "uk": false
+   }
+  },
+  {
+   "id": "tagus",
+   "name": "Tagus",
+   "aliases": [
+    "tejo",
+    "tajo"
+   ],
+   "pop": 25,
+   "tags": {
+    "continent": "europe",
+    "length": "500to2000",
+    "capital": true,
+    "international": true,
+    "namedPlace": false,
+    "freezes": false,
+    "tributary": false,
+    "uk": false
+   }
+  },
+  {
+   "id": "arno",
+   "name": "Arno",
+   "pop": 25,
+   "tags": {
+    "continent": "europe",
+    "length": "under500",
+    "capital": false,
+    "international": false,
+    "namedPlace": false,
+    "freezes": false,
+    "tributary": false,
+    "uk": false
+   }
+  },
+  {
+   "id": "brahmaputra",
+   "name": "Brahmaputra",
+   "pop": 25,
+   "tags": {
+    "continent": "asia",
+    "length": "2000to5000",
+    "capital": false,
+    "international": true,
+    "namedPlace": false,
+    "freezes": false,
+    "tributary": true,
+    "uk": false
+   }
+  },
+  {
+   "id": "tay",
+   "name": "Tay",
+   "aliases": [
+    "river tay"
+   ],
+   "pop": 20,
+   "tags": {
+    "continent": "europe",
+    "length": "under500",
+    "capital": false,
+    "international": false,
+    "namedPlace": false,
+    "freezes": false,
+    "tributary": false,
+    "uk": true
+   }
+  },
+  {
+   "id": "sacramento",
+   "name": "Sacramento",
+   "aliases": [
+    "sacramento river"
+   ],
+   "pop": 20,
+   "tags": {
+    "continent": "northamerica",
+    "length": "500to2000",
+    "capital": false,
+    "international": false,
+    "namedPlace": false,
+    "freezes": false,
+    "tributary": false,
+    "uk": false
+   }
+  },
+  {
+   "id": "charles",
+   "name": "Charles",
+   "aliases": [
+    "charles river"
+   ],
+   "pop": 20,
+   "tags": {
+    "continent": "northamerica",
+    "length": "under500",
+    "capital": false,
+    "international": false,
+    "namedPlace": false,
+    "freezes": false,
+    "tributary": false,
+    "uk": false
+   }
+  },
+  {
+   "id": "iguazu",
+   "name": "Iguazu",
+   "aliases": [
+    "iguaçu",
+    "iguassu"
+   ],
+   "pop": 20,
+   "tags": {
+    "continent": "southamerica",
+    "length": "500to2000",
+    "capital": false,
+    "international": true,
+    "namedPlace": false,
+    "freezes": false,
+    "tributary": true,
+    "uk": false
+   }
+  },
+  {
+   "id": "oder",
+   "name": "Oder",
+   "aliases": [
+    "odra"
+   ],
+   "pop": 20,
+   "tags": {
+    "continent": "europe",
+    "length": "500to2000",
+    "capital": false,
+    "international": true,
+    "namedPlace": false,
+    "freezes": true,
+    "tributary": false,
+    "uk": false
+   }
+  },
+  {
+   "id": "douro",
+   "name": "Douro",
+   "aliases": [
+    "duero"
+   ],
+   "pop": 20,
+   "tags": {
+    "continent": "europe",
+    "length": "500to2000",
+    "capital": false,
+    "international": true,
+    "namedPlace": false,
+    "freezes": false,
+    "tributary": false,
+    "uk": false
+   }
+  },
+  {
+   "id": "moselle",
+   "name": "Moselle",
+   "aliases": [
+    "mosel"
+   ],
+   "pop": 20,
+   "tags": {
+    "continent": "europe",
+    "length": "500to2000",
+    "capital": false,
+    "international": true,
+    "namedPlace": false,
+    "freezes": false,
+    "tributary": true,
+    "uk": false
+   }
+  },
+  {
+   "id": "ob",
+   "name": "Ob",
+   "pop": 20,
+   "tags": {
+    "continent": "asia",
+    "length": "2000to5000",
+    "capital": false,
+    "international": false,
+    "namedPlace": false,
+    "freezes": true,
+    "tributary": false,
+    "uk": false
+   }
+  },
+  {
+   "id": "yenisei",
+   "name": "Yenisei",
+   "aliases": [
+    "yenisey"
+   ],
+   "pop": 20,
+   "tags": {
+    "continent": "asia",
+    "length": "over5000",
+    "capital": false,
+    "international": true,
+    "namedPlace": false,
+    "freezes": true,
+    "tributary": false,
+    "uk": false
+   }
+  },
+  {
+   "id": "lena",
+   "name": "Lena",
+   "pop": 20,
+   "tags": {
+    "continent": "asia",
+    "length": "2000to5000",
+    "capital": false,
+    "international": false,
+    "namedPlace": false,
+    "freezes": true,
+    "tributary": false,
+    "uk": false
+   }
+  },
+  {
+   "id": "amur",
+   "name": "Amur",
+   "aliases": [
+    "heilong jiang"
+   ],
+   "pop": 20,
+   "tags": {
+    "continent": "asia",
+    "length": "2000to5000",
+    "capital": false,
+    "international": true,
+    "namedPlace": false,
+    "freezes": true,
+    "tributary": false,
+    "uk": false
+   }
+  },
+  {
+   "id": "limpopo",
+   "name": "Limpopo",
+   "pop": 20,
+   "tags": {
+    "continent": "africa",
+    "length": "500to2000",
+    "capital": false,
+    "international": true,
+    "namedPlace": false,
+    "freezes": false,
+    "tributary": false,
+    "uk": false
+   }
+  },
+  {
+   "id": "blue-nile",
+   "name": "Blue Nile",
+   "pop": 20,
+   "tags": {
+    "continent": "africa",
+    "length": "500to2000",
+    "capital": true,
+    "international": true,
+    "namedPlace": false,
+    "freezes": false,
+    "tributary": true,
+    "uk": false
+   }
+  },
+  {
+   "id": "fraser",
+   "name": "Fraser",
+   "aliases": [
+    "fraser river"
+   ],
+   "pop": 15,
+   "tags": {
+    "continent": "northamerica",
+    "length": "500to2000",
+    "capital": false,
+    "international": false,
+    "namedPlace": false,
+    "freezes": false,
+    "tributary": false,
+    "uk": false
+   }
+  },
+  {
+   "id": "rio-negro",
+   "name": "Rio Negro",
+   "aliases": [
+    "negro"
+   ],
+   "pop": 15,
+   "tags": {
+    "continent": "southamerica",
+    "length": "2000to5000",
+    "capital": false,
+    "international": true,
+    "namedPlace": false,
+    "freezes": false,
+    "tributary": true,
+    "uk": false
+   }
+  },
+  {
+   "id": "guadalquivir",
+   "name": "Guadalquivir",
+   "pop": 15,
+   "tags": {
+    "continent": "europe",
+    "length": "500to2000",
+    "capital": false,
+    "international": false,
+    "namedPlace": false,
+    "freezes": false,
+    "tributary": false,
+    "uk": false
+   }
+  },
+  {
+   "id": "garonne",
+   "name": "Garonne",
+   "pop": 15,
+   "tags": {
+    "continent": "europe",
+    "length": "500to2000",
+    "capital": false,
+    "international": true,
+    "namedPlace": false,
+    "freezes": false,
+    "tributary": false,
+    "uk": false
+   }
+  },
+  {
+   "id": "meuse",
+   "name": "Meuse",
+   "aliases": [
+    "maas"
+   ],
+   "pop": 15,
+   "tags": {
+    "continent": "europe",
+    "length": "500to2000",
+    "capital": false,
+    "international": true,
+    "namedPlace": false,
+    "freezes": false,
+    "tributary": false,
+    "uk": false
+   }
+  },
+  {
+   "id": "main",
+   "name": "Main",
+   "pop": 15,
+   "tags": {
+    "continent": "europe",
+    "length": "500to2000",
+    "capital": false,
+    "international": false,
+    "namedPlace": false,
+    "freezes": false,
+    "tributary": true,
+    "uk": false
+   }
+  },
+  {
+   "id": "spree",
+   "name": "Spree",
+   "pop": 15,
+   "tags": {
+    "continent": "europe",
+    "length": "under500",
+    "capital": true,
+    "international": true,
+    "namedPlace": false,
+    "freezes": false,
+    "tributary": true,
+    "uk": false
+   }
+  },
+  {
+   "id": "vltava",
+   "name": "Vltava",
+   "aliases": [
+    "moldau"
+   ],
+   "pop": 15,
+   "tags": {
+    "continent": "europe",
+    "length": "under500",
+    "capital": true,
+    "international": false,
+    "namedPlace": false,
+    "freezes": false,
+    "tributary": true,
+    "uk": false
+   }
+  },
+  {
+   "id": "neva",
+   "name": "Neva",
+   "pop": 15,
+   "tags": {
+    "continent": "europe",
+    "length": "under500",
+    "capital": false,
+    "international": false,
+    "namedPlace": false,
+    "freezes": true,
+    "tributary": false,
+    "uk": false
+   }
+  },
+  {
+   "id": "moskva",
+   "name": "Moskva",
+   "aliases": [
+    "moscow river"
+   ],
+   "pop": 15,
+   "tags": {
+    "continent": "europe",
+    "length": "500to2000",
+    "capital": true,
+    "international": false,
+    "namedPlace": false,
+    "freezes": true,
+    "tributary": true,
+    "uk": false
+   }
+  },
+  {
+   "id": "ural",
+   "name": "Ural",
+   "aliases": [
+    "ural river"
+   ],
+   "pop": 15,
+   "tags": {
+    "continent": "asia",
+    "length": "2000to5000",
+    "capital": false,
+    "international": true,
+    "namedPlace": false,
+    "freezes": true,
+    "tributary": false,
+    "uk": false
+   }
+  },
+  {
+   "id": "yamuna",
+   "name": "Yamuna",
+   "aliases": [
+    "jamuna"
+   ],
+   "pop": 15,
+   "tags": {
+    "continent": "asia",
+    "length": "500to2000",
+    "capital": true,
+    "international": false,
+    "namedPlace": false,
+    "freezes": false,
+    "tributary": true,
+    "uk": false
+   }
+  },
+  {
+   "id": "irrawaddy",
+   "name": "Irrawaddy",
+   "aliases": [
+    "ayeyarwady"
+   ],
+   "pop": 15,
+   "tags": {
+    "continent": "asia",
+    "length": "2000to5000",
+    "capital": false,
+    "international": false,
+    "namedPlace": false,
+    "freezes": false,
+    "tributary": false,
+    "uk": false
+   }
+  },
+  {
+   "id": "chao-phraya",
+   "name": "Chao Phraya",
+   "pop": 15,
+   "tags": {
+    "continent": "asia",
+    "length": "under500",
+    "capital": true,
+    "international": false,
+    "namedPlace": false,
+    "freezes": false,
+    "tributary": false,
+    "uk": false
+   }
+  },
+  {
+   "id": "red-river",
+   "name": "Red River",
+   "pop": 15,
+   "tags": {
+    "continent": "asia",
+    "length": "500to2000",
+    "capital": true,
+    "international": true,
+    "namedPlace": false,
+    "freezes": false,
+    "tributary": false,
+    "uk": false
+   }
+  },
+  {
+   "id": "orange",
+   "name": "Orange",
+   "aliases": [
+    "orange river"
+   ],
+   "pop": 15,
+   "tags": {
+    "continent": "africa",
+    "length": "2000to5000",
+    "capital": false,
+    "international": true,
+    "namedPlace": false,
+    "freezes": false,
+    "tributary": false,
+    "uk": false
+   }
+  },
+  {
+   "id": "senegal",
+   "name": "Senegal",
+   "aliases": [
+    "senegal river"
+   ],
+   "pop": 15,
+   "tags": {
+    "continent": "africa",
+    "length": "500to2000",
+    "capital": false,
+    "international": true,
+    "namedPlace": true,
+    "freezes": false,
+    "tributary": false,
+    "uk": false
+   }
+  },
+  {
+   "id": "okavango",
+   "name": "Okavango",
+   "pop": 15,
+   "tags": {
+    "continent": "africa",
+    "length": "500to2000",
+    "capital": false,
+    "international": true,
+    "namedPlace": false,
+    "freezes": false,
+    "tributary": false,
+    "uk": false
+   }
+  },
+  {
+   "id": "white-nile",
+   "name": "White Nile",
+   "pop": 15,
+   "tags": {
+    "continent": "africa",
+    "length": "2000to5000",
+    "capital": true,
+    "international": true,
+    "namedPlace": false,
+    "freezes": false,
+    "tributary": true,
+    "uk": false
+   }
+  },
+  {
+   "id": "darling",
+   "name": "Darling",
+   "aliases": [
+    "darling river"
+   ],
+   "pop": 15,
+   "tags": {
+    "continent": "oceania",
+    "length": "500to2000",
+    "capital": false,
+    "international": false,
+    "namedPlace": false,
+    "freezes": false,
+    "tributary": true,
+    "uk": false
+   }
+  },
+  {
+   "id": "amstel",
+   "name": "Amstel",
+   "pop": 10,
+   "tags": {
+    "continent": "europe",
+    "length": "under500",
+    "capital": true,
+    "international": false,
+    "namedPlace": false,
+    "freezes": false,
+    "tributary": false,
+    "uk": false
+   }
+  },
+  {
+   "id": "han",
+   "name": "Han",
+   "aliases": [
+    "han river"
+   ],
+   "pop": 10,
+   "tags": {
+    "continent": "asia",
+    "length": "under500",
+    "capital": true,
+    "international": false,
+    "namedPlace": false,
+    "freezes": true,
+    "tributary": false,
+    "uk": false
+   }
+  },
+  {
+   "id": "waikato",
+   "name": "Waikato",
+   "pop": 10,
+   "tags": {
+    "continent": "oceania",
+    "length": "under500",
+    "capital": false,
+    "international": false,
+    "namedPlace": false,
+    "freezes": false,
+    "tributary": false,
+    "uk": false
+   }
+  }
+ ]
+}

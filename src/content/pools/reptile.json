@@ -1,0 +1,1752 @@
+{
+ "id": "reptile",
+ "title": "Reptiles",
+ "rules": "A living reptile, by its everyday name: a kind of snake, lizard, turtle, tortoise or crocodile. Dinosaurs and amphibians (frogs, newts, axolotls) don't count. group = snake, lizard, turtle (turtles, tortoises and terrapins), crocodilian, other (the tuatara). venomous = has a venomous bite (the Komodo dragon and Gila monster count). legs = how many legs it has (0 or 4). native = the continent it lives on in the wild: americas, africa, asia, australia, europe, several (more than one continent, or the open sea). size = small (fits in your hand), medium, large (longer than a person is tall). pet = commonly kept as a pet. sea = lives in the sea. desert = lives mainly in deserts. constrictor = kills by squeezing its prey. words = how many words in its name.",
+ "source": "Hand-made list: scripts/pools/lists/reptile.txt (npm run pool:list reptile)",
+ "built": "2026-12-09",
+ "answers": [
+  {
+   "id": "crocodile",
+   "name": "Crocodile",
+   "aliases": [
+    "croc",
+    "crocs",
+    "crocodiles"
+   ],
+   "pop": 92,
+   "tags": {
+    "group": "crocodilian",
+    "venomous": false,
+    "legs": 4,
+    "native": "several",
+    "size": "large",
+    "pet": false,
+    "sea": false,
+    "desert": false,
+    "constrictor": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "snake",
+   "name": "Snake",
+   "aliases": [
+    "snakes"
+   ],
+   "pop": 90,
+   "tags": {
+    "group": "snake",
+    "venomous": false,
+    "legs": 0,
+    "native": "several",
+    "size": "medium",
+    "pet": true,
+    "sea": false,
+    "desert": false,
+    "constrictor": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "turtle",
+   "name": "Turtle",
+   "aliases": [
+    "turtles"
+   ],
+   "pop": 85,
+   "tags": {
+    "group": "turtle",
+    "venomous": false,
+    "legs": 4,
+    "native": "several",
+    "size": "medium",
+    "pet": true,
+    "sea": false,
+    "desert": false,
+    "constrictor": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "lizard",
+   "name": "Lizard",
+   "aliases": [
+    "lizards"
+   ],
+   "pop": 80,
+   "tags": {
+    "group": "lizard",
+    "venomous": false,
+    "legs": 4,
+    "native": "several",
+    "size": "small",
+    "pet": true,
+    "sea": false,
+    "desert": false,
+    "constrictor": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "alligator",
+   "name": "Alligator",
+   "aliases": [
+    "gator",
+    "alligators"
+   ],
+   "pop": 80,
+   "tags": {
+    "group": "crocodilian",
+    "venomous": false,
+    "legs": 4,
+    "native": "americas",
+    "size": "large",
+    "pet": false,
+    "sea": false,
+    "desert": false,
+    "constrictor": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "tortoise",
+   "name": "Tortoise",
+   "aliases": [
+    "tortoises"
+   ],
+   "pop": 75,
+   "tags": {
+    "group": "turtle",
+    "venomous": false,
+    "legs": 4,
+    "native": "several",
+    "size": "medium",
+    "pet": true,
+    "sea": false,
+    "desert": false,
+    "constrictor": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "chameleon",
+   "name": "Chameleon",
+   "aliases": [
+    "chameleons"
+   ],
+   "pop": 75,
+   "tags": {
+    "group": "lizard",
+    "venomous": false,
+    "legs": 4,
+    "native": "africa",
+    "size": "small",
+    "pet": true,
+    "sea": false,
+    "desert": false,
+    "constrictor": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "iguana",
+   "name": "Iguana",
+   "aliases": [
+    "iguanas",
+    "green iguana"
+   ],
+   "pop": 70,
+   "tags": {
+    "group": "lizard",
+    "venomous": false,
+    "legs": 4,
+    "native": "americas",
+    "size": "medium",
+    "pet": true,
+    "sea": false,
+    "desert": false,
+    "constrictor": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "gecko",
+   "name": "Gecko",
+   "aliases": [
+    "geckos"
+   ],
+   "pop": 70,
+   "tags": {
+    "group": "lizard",
+    "venomous": false,
+    "legs": 4,
+    "native": "several",
+    "size": "small",
+    "pet": true,
+    "sea": false,
+    "desert": false,
+    "constrictor": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "komodo-dragon",
+   "name": "Komodo Dragon",
+   "aliases": [
+    "komodo"
+   ],
+   "pop": 70,
+   "tags": {
+    "group": "lizard",
+    "venomous": true,
+    "legs": 4,
+    "native": "asia",
+    "size": "large",
+    "pet": false,
+    "sea": false,
+    "desert": false,
+    "constrictor": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "cobra",
+   "name": "Cobra",
+   "aliases": [
+    "cobras"
+   ],
+   "pop": 70,
+   "tags": {
+    "group": "snake",
+    "venomous": true,
+    "legs": 0,
+    "native": "asia",
+    "size": "large",
+    "pet": false,
+    "sea": false,
+    "desert": false,
+    "constrictor": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "python",
+   "name": "Python",
+   "aliases": [
+    "pythons"
+   ],
+   "pop": 65,
+   "tags": {
+    "group": "snake",
+    "venomous": false,
+    "legs": 0,
+    "native": "asia",
+    "size": "large",
+    "pet": true,
+    "sea": false,
+    "desert": false,
+    "constrictor": true,
+    "words": 1
+   }
+  },
+  {
+   "id": "rattlesnake",
+   "name": "Rattlesnake",
+   "aliases": [
+    "rattler"
+   ],
+   "pop": 65,
+   "tags": {
+    "group": "snake",
+    "venomous": true,
+    "legs": 0,
+    "native": "americas",
+    "size": "medium",
+    "pet": false,
+    "sea": false,
+    "desert": true,
+    "constrictor": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "anaconda",
+   "name": "Anaconda",
+   "aliases": [
+    "green anaconda"
+   ],
+   "pop": 60,
+   "tags": {
+    "group": "snake",
+    "venomous": false,
+    "legs": 0,
+    "native": "americas",
+    "size": "large",
+    "pet": false,
+    "sea": false,
+    "desert": false,
+    "constrictor": true,
+    "words": 1
+   }
+  },
+  {
+   "id": "sea-turtle",
+   "name": "Sea Turtle",
+   "pop": 55,
+   "tags": {
+    "group": "turtle",
+    "venomous": false,
+    "legs": 4,
+    "native": "several",
+    "size": "large",
+    "pet": false,
+    "sea": true,
+    "desert": false,
+    "constrictor": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "boa-constrictor",
+   "name": "Boa Constrictor",
+   "aliases": [
+    "boa"
+   ],
+   "pop": 55,
+   "tags": {
+    "group": "snake",
+    "venomous": false,
+    "legs": 0,
+    "native": "americas",
+    "size": "large",
+    "pet": true,
+    "sea": false,
+    "desert": false,
+    "constrictor": true,
+    "words": 2
+   }
+  },
+  {
+   "id": "king-cobra",
+   "name": "King Cobra",
+   "pop": 50,
+   "tags": {
+    "group": "snake",
+    "venomous": true,
+    "legs": 0,
+    "native": "asia",
+    "size": "large",
+    "pet": false,
+    "sea": false,
+    "desert": false,
+    "constrictor": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "bearded-dragon",
+   "name": "Bearded Dragon",
+   "aliases": [
+    "beardie"
+   ],
+   "pop": 50,
+   "tags": {
+    "group": "lizard",
+    "venomous": false,
+    "legs": 4,
+    "native": "australia",
+    "size": "small",
+    "pet": true,
+    "sea": false,
+    "desert": true,
+    "constrictor": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "black-mamba",
+   "name": "Black Mamba",
+   "aliases": [
+    "mamba"
+   ],
+   "pop": 50,
+   "tags": {
+    "group": "snake",
+    "venomous": true,
+    "legs": 0,
+    "native": "africa",
+    "size": "large",
+    "pet": false,
+    "sea": false,
+    "desert": false,
+    "constrictor": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "viper",
+   "name": "Viper",
+   "aliases": [
+    "vipers"
+   ],
+   "pop": 45,
+   "tags": {
+    "group": "snake",
+    "venomous": true,
+    "legs": 0,
+    "native": "several",
+    "size": "medium",
+    "pet": false,
+    "sea": false,
+    "desert": false,
+    "constrictor": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "leopard-gecko",
+   "name": "Leopard Gecko",
+   "pop": 40,
+   "tags": {
+    "group": "lizard",
+    "venomous": false,
+    "legs": 4,
+    "native": "asia",
+    "size": "small",
+    "pet": true,
+    "sea": false,
+    "desert": true,
+    "constrictor": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "caiman",
+   "name": "Caiman",
+   "pop": 40,
+   "tags": {
+    "group": "crocodilian",
+    "venomous": false,
+    "legs": 4,
+    "native": "americas",
+    "size": "large",
+    "pet": false,
+    "sea": false,
+    "desert": false,
+    "constrictor": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "galapagos-tortoise",
+   "name": "Galápagos Tortoise",
+   "aliases": [
+    "galapagos tortoise",
+    "giant tortoise"
+   ],
+   "pop": 40,
+   "tags": {
+    "group": "turtle",
+    "venomous": false,
+    "legs": 4,
+    "native": "americas",
+    "size": "large",
+    "pet": false,
+    "sea": false,
+    "desert": false,
+    "constrictor": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "gila-monster",
+   "name": "Gila Monster",
+   "pop": 35,
+   "tags": {
+    "group": "lizard",
+    "venomous": true,
+    "legs": 4,
+    "native": "americas",
+    "size": "medium",
+    "pet": false,
+    "sea": false,
+    "desert": true,
+    "constrictor": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "monitor-lizard",
+   "name": "Monitor Lizard",
+   "aliases": [
+    "monitor"
+   ],
+   "pop": 35,
+   "tags": {
+    "group": "lizard",
+    "venomous": false,
+    "legs": 4,
+    "native": "several",
+    "size": "large",
+    "pet": false,
+    "sea": false,
+    "desert": false,
+    "constrictor": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "adder",
+   "name": "Adder",
+   "aliases": [
+    "common adder",
+    "european adder"
+   ],
+   "pop": 35,
+   "tags": {
+    "group": "snake",
+    "venomous": true,
+    "legs": 0,
+    "native": "europe",
+    "size": "small",
+    "pet": false,
+    "sea": false,
+    "desert": false,
+    "constrictor": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "corn-snake",
+   "name": "Corn Snake",
+   "pop": 35,
+   "tags": {
+    "group": "snake",
+    "venomous": false,
+    "legs": 0,
+    "native": "americas",
+    "size": "medium",
+    "pet": true,
+    "sea": false,
+    "desert": false,
+    "constrictor": true,
+    "words": 2
+   }
+  },
+  {
+   "id": "gharial",
+   "name": "Gharial",
+   "aliases": [
+    "gavial"
+   ],
+   "pop": 30,
+   "tags": {
+    "group": "crocodilian",
+    "venomous": false,
+    "legs": 4,
+    "native": "asia",
+    "size": "large",
+    "pet": false,
+    "sea": false,
+    "desert": false,
+    "constrictor": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "garter-snake",
+   "name": "Garter Snake",
+   "aliases": [
+    "garden snake"
+   ],
+   "pop": 30,
+   "tags": {
+    "group": "snake",
+    "venomous": false,
+    "legs": 0,
+    "native": "americas",
+    "size": "small",
+    "pet": true,
+    "sea": false,
+    "desert": false,
+    "constrictor": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "coral-snake",
+   "name": "Coral Snake",
+   "pop": 30,
+   "tags": {
+    "group": "snake",
+    "venomous": true,
+    "legs": 0,
+    "native": "americas",
+    "size": "small",
+    "pet": false,
+    "sea": false,
+    "desert": false,
+    "constrictor": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "copperhead",
+   "name": "Copperhead",
+   "pop": 30,
+   "tags": {
+    "group": "snake",
+    "venomous": true,
+    "legs": 0,
+    "native": "americas",
+    "size": "medium",
+    "pet": false,
+    "sea": false,
+    "desert": false,
+    "constrictor": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "cottonmouth",
+   "name": "Cottonmouth",
+   "aliases": [
+    "water moccasin"
+   ],
+   "pop": 30,
+   "tags": {
+    "group": "snake",
+    "venomous": true,
+    "legs": 0,
+    "native": "americas",
+    "size": "medium",
+    "pet": false,
+    "sea": false,
+    "desert": false,
+    "constrictor": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "snapping-turtle",
+   "name": "Snapping Turtle",
+   "aliases": [
+    "snapper"
+   ],
+   "pop": 30,
+   "tags": {
+    "group": "turtle",
+    "venomous": false,
+    "legs": 4,
+    "native": "americas",
+    "size": "medium",
+    "pet": false,
+    "sea": false,
+    "desert": false,
+    "constrictor": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "ball-python",
+   "name": "Ball Python",
+   "aliases": [
+    "royal python"
+   ],
+   "pop": 30,
+   "tags": {
+    "group": "snake",
+    "venomous": false,
+    "legs": 0,
+    "native": "africa",
+    "size": "medium",
+    "pet": true,
+    "sea": false,
+    "desert": false,
+    "constrictor": true,
+    "words": 2
+   }
+  },
+  {
+   "id": "saltwater-crocodile",
+   "name": "Saltwater Crocodile",
+   "aliases": [
+    "saltie",
+    "saltwater croc"
+   ],
+   "pop": 30,
+   "tags": {
+    "group": "crocodilian",
+    "venomous": false,
+    "legs": 4,
+    "native": "several",
+    "size": "large",
+    "pet": false,
+    "sea": true,
+    "desert": false,
+    "constrictor": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "grass-snake",
+   "name": "Grass Snake",
+   "pop": 25,
+   "tags": {
+    "group": "snake",
+    "venomous": false,
+    "legs": 0,
+    "native": "europe",
+    "size": "medium",
+    "pet": false,
+    "sea": false,
+    "desert": false,
+    "constrictor": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "sidewinder",
+   "name": "Sidewinder",
+   "pop": 25,
+   "tags": {
+    "group": "snake",
+    "venomous": true,
+    "legs": 0,
+    "native": "americas",
+    "size": "small",
+    "pet": false,
+    "sea": false,
+    "desert": true,
+    "constrictor": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "taipan",
+   "name": "Taipan",
+   "aliases": [
+    "inland taipan"
+   ],
+   "pop": 25,
+   "tags": {
+    "group": "snake",
+    "venomous": true,
+    "legs": 0,
+    "native": "australia",
+    "size": "large",
+    "pet": false,
+    "sea": false,
+    "desert": true,
+    "constrictor": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "sea-snake",
+   "name": "Sea Snake",
+   "pop": 25,
+   "tags": {
+    "group": "snake",
+    "venomous": true,
+    "legs": 0,
+    "native": "several",
+    "size": "medium",
+    "pet": false,
+    "sea": true,
+    "desert": false,
+    "constrictor": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "leatherback-turtle",
+   "name": "Leatherback Turtle",
+   "aliases": [
+    "leatherback"
+   ],
+   "pop": 25,
+   "tags": {
+    "group": "turtle",
+    "venomous": false,
+    "legs": 4,
+    "native": "several",
+    "size": "large",
+    "pet": false,
+    "sea": true,
+    "desert": false,
+    "constrictor": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "terrapin",
+   "name": "Terrapin",
+   "aliases": [
+    "terrapins"
+   ],
+   "pop": 25,
+   "tags": {
+    "group": "turtle",
+    "venomous": false,
+    "legs": 4,
+    "native": "americas",
+    "size": "small",
+    "pet": true,
+    "sea": false,
+    "desert": false,
+    "constrictor": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "frilled-lizard",
+   "name": "Frilled Lizard",
+   "aliases": [
+    "frill-necked lizard"
+   ],
+   "pop": 25,
+   "tags": {
+    "group": "lizard",
+    "venomous": false,
+    "legs": 4,
+    "native": "australia",
+    "size": "medium",
+    "pet": false,
+    "sea": false,
+    "desert": false,
+    "constrictor": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "skink",
+   "name": "Skink",
+   "aliases": [
+    "skinks"
+   ],
+   "pop": 25,
+   "tags": {
+    "group": "lizard",
+    "venomous": false,
+    "legs": 4,
+    "native": "several",
+    "size": "small",
+    "pet": true,
+    "sea": false,
+    "desert": false,
+    "constrictor": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "nile-crocodile",
+   "name": "Nile Crocodile",
+   "pop": 25,
+   "tags": {
+    "group": "crocodilian",
+    "venomous": false,
+    "legs": 4,
+    "native": "africa",
+    "size": "large",
+    "pet": false,
+    "sea": false,
+    "desert": false,
+    "constrictor": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "green-sea-turtle",
+   "name": "Green Sea Turtle",
+   "aliases": [
+    "green turtle"
+   ],
+   "pop": 20,
+   "tags": {
+    "group": "turtle",
+    "venomous": false,
+    "legs": 4,
+    "native": "several",
+    "size": "large",
+    "pet": false,
+    "sea": true,
+    "desert": false,
+    "constrictor": false,
+    "words": 3
+   }
+  },
+  {
+   "id": "loggerhead-turtle",
+   "name": "Loggerhead Turtle",
+   "aliases": [
+    "loggerhead"
+   ],
+   "pop": 20,
+   "tags": {
+    "group": "turtle",
+    "venomous": false,
+    "legs": 4,
+    "native": "several",
+    "size": "large",
+    "pet": false,
+    "sea": true,
+    "desert": false,
+    "constrictor": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "box-turtle",
+   "name": "Box Turtle",
+   "pop": 20,
+   "tags": {
+    "group": "turtle",
+    "venomous": false,
+    "legs": 4,
+    "native": "americas",
+    "size": "small",
+    "pet": true,
+    "sea": false,
+    "desert": false,
+    "constrictor": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "red-eared-slider",
+   "name": "Red-eared Slider",
+   "aliases": [
+    "red eared slider",
+    "slider"
+   ],
+   "pop": 20,
+   "tags": {
+    "group": "turtle",
+    "venomous": false,
+    "legs": 4,
+    "native": "americas",
+    "size": "small",
+    "pet": true,
+    "sea": false,
+    "desert": false,
+    "constrictor": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "thorny-devil",
+   "name": "Thorny Devil",
+   "pop": 20,
+   "tags": {
+    "group": "lizard",
+    "venomous": false,
+    "legs": 4,
+    "native": "australia",
+    "size": "small",
+    "pet": false,
+    "sea": false,
+    "desert": true,
+    "constrictor": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "blue-tongued-skink",
+   "name": "Blue-tongued Skink",
+   "aliases": [
+    "blue tongue lizard",
+    "blue-tongued lizard"
+   ],
+   "pop": 20,
+   "tags": {
+    "group": "lizard",
+    "venomous": false,
+    "legs": 4,
+    "native": "australia",
+    "size": "medium",
+    "pet": true,
+    "sea": false,
+    "desert": false,
+    "constrictor": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "basilisk",
+   "name": "Basilisk",
+   "aliases": [
+    "jesus lizard",
+    "basilisk lizard"
+   ],
+   "pop": 20,
+   "tags": {
+    "group": "lizard",
+    "venomous": false,
+    "legs": 4,
+    "native": "americas",
+    "size": "small",
+    "pet": false,
+    "sea": false,
+    "desert": false,
+    "constrictor": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "slow-worm",
+   "name": "Slow Worm",
+   "aliases": [
+    "slowworm"
+   ],
+   "pop": 20,
+   "tags": {
+    "group": "lizard",
+    "venomous": false,
+    "legs": 0,
+    "native": "europe",
+    "size": "small",
+    "pet": false,
+    "sea": false,
+    "desert": false,
+    "constrictor": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "marine-iguana",
+   "name": "Marine Iguana",
+   "pop": 20,
+   "tags": {
+    "group": "lizard",
+    "venomous": false,
+    "legs": 4,
+    "native": "americas",
+    "size": "medium",
+    "pet": false,
+    "sea": true,
+    "desert": false,
+    "constrictor": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "reticulated-python",
+   "name": "Reticulated Python",
+   "aliases": [
+    "retic"
+   ],
+   "pop": 20,
+   "tags": {
+    "group": "snake",
+    "venomous": false,
+    "legs": 0,
+    "native": "asia",
+    "size": "large",
+    "pet": false,
+    "sea": false,
+    "desert": false,
+    "constrictor": true,
+    "words": 2
+   }
+  },
+  {
+   "id": "burmese-python",
+   "name": "Burmese Python",
+   "pop": 20,
+   "tags": {
+    "group": "snake",
+    "venomous": false,
+    "legs": 0,
+    "native": "asia",
+    "size": "large",
+    "pet": true,
+    "sea": false,
+    "desert": false,
+    "constrictor": true,
+    "words": 2
+   }
+  },
+  {
+   "id": "king-snake",
+   "name": "King Snake",
+   "aliases": [
+    "kingsnake"
+   ],
+   "pop": 20,
+   "tags": {
+    "group": "snake",
+    "venomous": false,
+    "legs": 0,
+    "native": "americas",
+    "size": "medium",
+    "pet": true,
+    "sea": false,
+    "desert": false,
+    "constrictor": true,
+    "words": 2
+   }
+  },
+  {
+   "id": "green-mamba",
+   "name": "Green Mamba",
+   "pop": 20,
+   "tags": {
+    "group": "snake",
+    "venomous": true,
+    "legs": 0,
+    "native": "africa",
+    "size": "medium",
+    "pet": false,
+    "sea": false,
+    "desert": false,
+    "constrictor": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "asp",
+   "name": "Asp",
+   "pop": 20,
+   "tags": {
+    "group": "snake",
+    "venomous": true,
+    "legs": 0,
+    "native": "africa",
+    "size": "medium",
+    "pet": false,
+    "sea": false,
+    "desert": false,
+    "constrictor": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "hawksbill-turtle",
+   "name": "Hawksbill Turtle",
+   "aliases": [
+    "hawksbill"
+   ],
+   "pop": 15,
+   "tags": {
+    "group": "turtle",
+    "venomous": false,
+    "legs": 4,
+    "native": "several",
+    "size": "medium",
+    "pet": false,
+    "sea": true,
+    "desert": false,
+    "constrictor": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "horned-lizard",
+   "name": "Horned Lizard",
+   "aliases": [
+    "horny toad",
+    "horned toad"
+   ],
+   "pop": 15,
+   "tags": {
+    "group": "lizard",
+    "venomous": false,
+    "legs": 4,
+    "native": "americas",
+    "size": "small",
+    "pet": false,
+    "sea": false,
+    "desert": true,
+    "constrictor": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "anole",
+   "name": "Anole",
+   "aliases": [
+    "green anole"
+   ],
+   "pop": 15,
+   "tags": {
+    "group": "lizard",
+    "venomous": false,
+    "legs": 4,
+    "native": "americas",
+    "size": "small",
+    "pet": true,
+    "sea": false,
+    "desert": false,
+    "constrictor": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "goanna",
+   "name": "Goanna",
+   "pop": 15,
+   "tags": {
+    "group": "lizard",
+    "venomous": false,
+    "legs": 4,
+    "native": "australia",
+    "size": "large",
+    "pet": false,
+    "sea": false,
+    "desert": false,
+    "constrictor": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "crested-gecko",
+   "name": "Crested Gecko",
+   "pop": 15,
+   "tags": {
+    "group": "lizard",
+    "venomous": false,
+    "legs": 4,
+    "native": "australia",
+    "size": "small",
+    "pet": true,
+    "sea": false,
+    "desert": false,
+    "constrictor": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "green-tree-python",
+   "name": "Green Tree Python",
+   "pop": 15,
+   "tags": {
+    "group": "snake",
+    "venomous": false,
+    "legs": 0,
+    "native": "australia",
+    "size": "medium",
+    "pet": true,
+    "sea": false,
+    "desert": false,
+    "constrictor": true,
+    "words": 3
+   }
+  },
+  {
+   "id": "milk-snake",
+   "name": "Milk Snake",
+   "pop": 15,
+   "tags": {
+    "group": "snake",
+    "venomous": false,
+    "legs": 0,
+    "native": "americas",
+    "size": "medium",
+    "pet": true,
+    "sea": false,
+    "desert": false,
+    "constrictor": true,
+    "words": 2
+   }
+  },
+  {
+   "id": "rat-snake",
+   "name": "Rat Snake",
+   "pop": 15,
+   "tags": {
+    "group": "snake",
+    "venomous": false,
+    "legs": 0,
+    "native": "several",
+    "size": "medium",
+    "pet": true,
+    "sea": false,
+    "desert": false,
+    "constrictor": true,
+    "words": 2
+   }
+  },
+  {
+   "id": "hognose-snake",
+   "name": "Hognose Snake",
+   "aliases": [
+    "hognose"
+   ],
+   "pop": 15,
+   "tags": {
+    "group": "snake",
+    "venomous": false,
+    "legs": 0,
+    "native": "americas",
+    "size": "small",
+    "pet": true,
+    "sea": false,
+    "desert": false,
+    "constrictor": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "boomslang",
+   "name": "Boomslang",
+   "pop": 15,
+   "tags": {
+    "group": "snake",
+    "venomous": true,
+    "legs": 0,
+    "native": "africa",
+    "size": "medium",
+    "pet": false,
+    "sea": false,
+    "desert": false,
+    "constrictor": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "puff-adder",
+   "name": "Puff Adder",
+   "pop": 15,
+   "tags": {
+    "group": "snake",
+    "venomous": true,
+    "legs": 0,
+    "native": "africa",
+    "size": "medium",
+    "pet": false,
+    "sea": false,
+    "desert": false,
+    "constrictor": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "gaboon-viper",
+   "name": "Gaboon Viper",
+   "pop": 15,
+   "tags": {
+    "group": "snake",
+    "venomous": true,
+    "legs": 0,
+    "native": "africa",
+    "size": "medium",
+    "pet": false,
+    "sea": false,
+    "desert": false,
+    "constrictor": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "death-adder",
+   "name": "Death Adder",
+   "pop": 15,
+   "tags": {
+    "group": "snake",
+    "venomous": true,
+    "legs": 0,
+    "native": "australia",
+    "size": "small",
+    "pet": false,
+    "sea": false,
+    "desert": false,
+    "constrictor": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "brown-snake",
+   "name": "Brown Snake",
+   "aliases": [
+    "eastern brown snake"
+   ],
+   "pop": 15,
+   "tags": {
+    "group": "snake",
+    "venomous": true,
+    "legs": 0,
+    "native": "australia",
+    "size": "medium",
+    "pet": false,
+    "sea": false,
+    "desert": false,
+    "constrictor": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "tiger-snake",
+   "name": "Tiger Snake",
+   "pop": 15,
+   "tags": {
+    "group": "snake",
+    "venomous": true,
+    "legs": 0,
+    "native": "australia",
+    "size": "medium",
+    "pet": false,
+    "sea": false,
+    "desert": false,
+    "constrictor": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "krait",
+   "name": "Krait",
+   "pop": 15,
+   "tags": {
+    "group": "snake",
+    "venomous": true,
+    "legs": 0,
+    "native": "asia",
+    "size": "medium",
+    "pet": false,
+    "sea": false,
+    "desert": false,
+    "constrictor": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "alligator-snapping-turtle",
+   "name": "Alligator Snapping Turtle",
+   "pop": 15,
+   "tags": {
+    "group": "turtle",
+    "venomous": false,
+    "legs": 4,
+    "native": "americas",
+    "size": "large",
+    "pet": false,
+    "sea": false,
+    "desert": false,
+    "constrictor": false,
+    "words": 3
+   }
+  },
+  {
+   "id": "tuatara",
+   "name": "Tuatara",
+   "pop": 15,
+   "tags": {
+    "group": "other",
+    "venomous": false,
+    "legs": 4,
+    "native": "australia",
+    "size": "small",
+    "pet": false,
+    "sea": false,
+    "desert": false,
+    "constrictor": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "tegu",
+   "name": "Tegu",
+   "pop": 10,
+   "tags": {
+    "group": "lizard",
+    "venomous": false,
+    "legs": 4,
+    "native": "americas",
+    "size": "medium",
+    "pet": true,
+    "sea": false,
+    "desert": false,
+    "constrictor": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "water-dragon",
+   "name": "Water Dragon",
+   "pop": 10,
+   "tags": {
+    "group": "lizard",
+    "venomous": false,
+    "legs": 4,
+    "native": "asia",
+    "size": "medium",
+    "pet": true,
+    "sea": false,
+    "desert": false,
+    "constrictor": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "tokay-gecko",
+   "name": "Tokay Gecko",
+   "pop": 10,
+   "tags": {
+    "group": "lizard",
+    "venomous": false,
+    "legs": 4,
+    "native": "asia",
+    "size": "small",
+    "pet": false,
+    "sea": false,
+    "desert": false,
+    "constrictor": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "uromastyx",
+   "name": "Uromastyx",
+   "aliases": [
+    "spiny-tailed lizard"
+   ],
+   "pop": 10,
+   "tags": {
+    "group": "lizard",
+    "venomous": false,
+    "legs": 4,
+    "native": "africa",
+    "size": "small",
+    "pet": true,
+    "sea": false,
+    "desert": true,
+    "constrictor": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "flying-dragon",
+   "name": "Flying Dragon",
+   "aliases": [
+    "flying lizard",
+    "draco"
+   ],
+   "pop": 10,
+   "tags": {
+    "group": "lizard",
+    "venomous": false,
+    "legs": 4,
+    "native": "asia",
+    "size": "small",
+    "pet": false,
+    "sea": false,
+    "desert": false,
+    "constrictor": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "beaded-lizard",
+   "name": "Beaded Lizard",
+   "aliases": [
+    "mexican beaded lizard"
+   ],
+   "pop": 10,
+   "tags": {
+    "group": "lizard",
+    "venomous": true,
+    "legs": 4,
+    "native": "americas",
+    "size": "medium",
+    "pet": false,
+    "sea": false,
+    "desert": false,
+    "constrictor": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "rock-python",
+   "name": "Rock Python",
+   "aliases": [
+    "african rock python"
+   ],
+   "pop": 10,
+   "tags": {
+    "group": "snake",
+    "venomous": false,
+    "legs": 0,
+    "native": "africa",
+    "size": "large",
+    "pet": false,
+    "sea": false,
+    "desert": false,
+    "constrictor": true,
+    "words": 2
+   }
+  },
+  {
+   "id": "bushmaster",
+   "name": "Bushmaster",
+   "pop": 10,
+   "tags": {
+    "group": "snake",
+    "venomous": true,
+    "legs": 0,
+    "native": "americas",
+    "size": "large",
+    "pet": false,
+    "sea": false,
+    "desert": false,
+    "constrictor": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "fer-de-lance",
+   "name": "Fer-de-lance",
+   "pop": 10,
+   "tags": {
+    "group": "snake",
+    "venomous": true,
+    "legs": 0,
+    "native": "americas",
+    "size": "large",
+    "pet": false,
+    "sea": false,
+    "desert": false,
+    "constrictor": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "smooth-snake",
+   "name": "Smooth Snake",
+   "pop": 10,
+   "tags": {
+    "group": "snake",
+    "venomous": false,
+    "legs": 0,
+    "native": "europe",
+    "size": "small",
+    "pet": false,
+    "sea": false,
+    "desert": false,
+    "constrictor": true,
+    "words": 2
+   }
+  },
+  {
+   "id": "softshell-turtle",
+   "name": "Softshell Turtle",
+   "pop": 10,
+   "tags": {
+    "group": "turtle",
+    "venomous": false,
+    "legs": 4,
+    "native": "several",
+    "size": "medium",
+    "pet": false,
+    "sea": false,
+    "desert": false,
+    "constrictor": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "aldabra-giant-tortoise",
+   "name": "Aldabra Giant Tortoise",
+   "aliases": [
+    "aldabra tortoise"
+   ],
+   "pop": 10,
+   "tags": {
+    "group": "turtle",
+    "venomous": false,
+    "legs": 4,
+    "native": "africa",
+    "size": "large",
+    "pet": false,
+    "sea": false,
+    "desert": false,
+    "constrictor": false,
+    "words": 3
+   }
+  },
+  {
+   "id": "painted-turtle",
+   "name": "Painted Turtle",
+   "pop": 10,
+   "tags": {
+    "group": "turtle",
+    "venomous": false,
+    "legs": 4,
+    "native": "americas",
+    "size": "small",
+    "pet": true,
+    "sea": false,
+    "desert": false,
+    "constrictor": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "hermann-s-tortoise",
+   "name": "Hermann's Tortoise",
+   "pop": 10,
+   "tags": {
+    "group": "turtle",
+    "venomous": false,
+    "legs": 4,
+    "native": "europe",
+    "size": "small",
+    "pet": true,
+    "sea": false,
+    "desert": false,
+    "constrictor": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "leopard-tortoise",
+   "name": "Leopard Tortoise",
+   "pop": 10,
+   "tags": {
+    "group": "turtle",
+    "venomous": false,
+    "legs": 4,
+    "native": "africa",
+    "size": "medium",
+    "pet": true,
+    "sea": false,
+    "desert": false,
+    "constrictor": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "desert-tortoise",
+   "name": "Desert Tortoise",
+   "pop": 10,
+   "tags": {
+    "group": "turtle",
+    "venomous": false,
+    "legs": 4,
+    "native": "americas",
+    "size": "medium",
+    "pet": false,
+    "sea": false,
+    "desert": true,
+    "constrictor": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "sand-lizard",
+   "name": "Sand Lizard",
+   "pop": 10,
+   "tags": {
+    "group": "lizard",
+    "venomous": false,
+    "legs": 4,
+    "native": "europe",
+    "size": "small",
+    "pet": false,
+    "sea": false,
+    "desert": false,
+    "constrictor": false,
+    "words": 2
+   }
+  }
+ ]
+}

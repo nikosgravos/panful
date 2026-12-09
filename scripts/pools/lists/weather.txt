@@ -1,0 +1,92 @@
+# title: Weather
+# rules: A kind of weather or something the weather does, by its everyday name, including named winds and things you see in the sky like rainbows.
+# tag kind: rain (and other water falling), ice (snow, hail, frost), wind, storm, cloud (cloud, fog, mist, haze), sight (light shows like rainbows), heat, other
+# tag falls: falls from the sky
+# tag frozen: involves ice or snow
+# tag severe: can destroy buildings or kill people
+# tag temp: hot, cold or any (it can happen in any temperature)
+# tag spins: a spinning column or swirl of air
+# tag tropical: forms mainly in the tropics
+# tag duration: how long it usually lasts: minutes, hours, days (or longer)
+# tag water: wet: made of water or water droplets (ice doesn't count)
+name | pop | aka | kind | falls | frozen | severe | temp | spins | tropical | duration | water
+Rain | 98 | raining; rainy; rainfall | rain | yes | no | no | any | no | no | hours | yes
+Snow | 95 | snowing; snowfall; snowy | ice | yes | yes | no | cold | no | no | hours | no
+Sun | 85 | sunshine; sunny; sunlight | heat | no | no | no | hot | no | no | hours | no
+Thunderstorm | 80 | thunder storm; storm; thunder and lightning | storm | yes | no | yes | any | no | no | hours | yes
+Hail | 80 | hailstones | ice | yes | yes | no | any | no | no | minutes | no
+Wind | 80 | windy | wind | no | no | no | any | no | no | hours | no
+Tornado | 80 | twister | storm | no | no | yes | any | yes | no | minutes | no
+Fog | 75 | foggy | cloud | no | no | no | any | no | no | hours | yes
+Hurricane | 80 | | storm | yes | no | yes | hot | yes | yes | days | yes
+Lightning | 75 | | storm | no | no | yes | any | no | no | minutes | no
+Thunder | 70 | | storm | no | no | no | any | no | no | minutes | no
+Cloud | 70 | clouds; cloudy; overcast | cloud | no | no | no | any | no | no | hours | yes
+Sleet | 65 | | ice | yes | yes | no | cold | no | no | hours | no
+Blizzard | 65 | | ice | yes | yes | yes | cold | no | no | days | no
+Drizzle | 60 | | rain | yes | no | no | any | no | no | hours | yes
+Rainbow | 65 | | sight | no | no | no | any | no | no | minutes | no
+Frost | 60 | frosty | ice | no | yes | no | cold | no | no | hours | no
+Mist | 55 | misty | cloud | no | no | no | any | no | no | hours | yes
+Heatwave | 60 | heat wave; heat | heat | no | no | yes | hot | no | no | days | no
+Breeze | 50 | | wind | no | no | no | any | no | no | hours | no
+Drought | 50 | | heat | no | no | yes | hot | no | no | days | no
+Monsoon | 50 | | rain | yes | no | yes | hot | no | yes | days | yes
+Typhoon | 50 | | storm | yes | no | yes | hot | yes | yes | days | yes
+Cyclone | 45 | tropical cyclone | storm | yes | no | yes | hot | yes | yes | days | yes
+Flood | 45 | flooding; flash flood | rain | no | no | yes | any | no | no | days | yes
+Humidity | 40 | humid; muggy | heat | no | no | no | hot | no | no | hours | yes
+Gale | 40 | gale force winds; gales | wind | no | no | yes | any | no | no | hours | no
+Sandstorm | 40 | sand storm; dust storm; haboob | wind | no | no | yes | hot | no | no | hours | no
+Dew | 35 | | rain | no | no | no | any | no | no | hours | yes
+Ice storm | 30 | freezing rain | ice | yes | yes | yes | cold | no | no | hours | no
+Hailstorm | 25 | | ice | yes | yes | yes | any | no | no | minutes | no
+Snowstorm | 35 | snow storm | ice | yes | yes | yes | cold | no | no | hours | no
+Smog | 35 | | cloud | no | no | no | any | no | no | days | no
+Haze | 25 | hazy | cloud | no | no | no | any | no | no | hours | no
+Northern lights | 40 | aurora; aurora borealis; southern lights; aurora australis | sight | no | no | no | cold | no | no | hours | no
+Black ice | 30 | | ice | no | yes | yes | cold | no | no | hours | no
+Whiteout | 20 | white out | ice | yes | yes | yes | cold | no | no | hours | no
+Waterspout | 20 | water spout | storm | no | no | yes | any | yes | yes | minutes | yes
+Dust devil | 20 | | wind | no | no | no | hot | yes | no | minutes | no
+Heat haze | 15 | | sight | no | no | no | hot | no | no | hours | no
+Mirage | 20 | | sight | no | no | no | hot | no | no | minutes | no
+Downpour | 30 | deluge; torrential rain; cloudburst | rain | yes | no | no | any | no | no | minutes | yes
+Shower | 30 | showers; rain shower | rain | yes | no | no | any | no | no | minutes | yes
+Squall | 15 | | wind | yes | no | no | any | no | no | minutes | no
+Flurries | 20 | snow flurries; flurry | ice | yes | yes | no | cold | no | no | minutes | no
+Cold snap | 20 | cold spell; cold wave; freeze | other | no | no | no | cold | no | no | days | no
+Thaw | 15 | | other | no | no | no | any | no | no | days | yes
+Hoarfrost | 15 | hoar frost; rime | ice | no | yes | no | cold | no | no | hours | no
+Freezing fog | 15 | | cloud | no | yes | no | cold | no | no | hours | yes
+Tropical storm | 20 | | storm | yes | no | yes | hot | yes | yes | days | yes
+Derecho | 10 | | storm | no | no | yes | any | no | no | hours | no
+Microburst | 10 | | wind | no | no | yes | any | no | no | minutes | no
+Polar vortex | 20 | | other | no | no | yes | cold | yes | no | days | no
+El Niño | 20 | el nino | other | no | no | no | hot | no | yes | days | no
+Indian summer | 15 | | heat | no | no | no | hot | no | no | days | no
+Graupel | 5 | snow pellets | ice | yes | yes | no | cold | no | no | minutes | no
+Mistral | 10 | | wind | no | no | no | cold | no | no | days | no
+Sirocco | 10 | scirocco | wind | no | no | no | hot | no | no | days | no
+Chinook | 8 | chinook wind | wind | no | no | no | hot | no | no | days | no
+Föhn | 8 | foehn | wind | no | no | no | hot | no | no | days | no
+Trade winds | 15 | trade wind | wind | no | no | no | hot | no | yes | days | no
+Jet stream | 15 | | wind | no | no | no | any | no | no | days | no
+Halo | 10 | sun halo; moon halo | sight | no | no | no | cold | no | no | hours | no
+Sun dog | 5 | sundog; parhelion | sight | no | no | no | cold | no | no | minutes | no
+Ball lightning | 10 | | storm | no | no | no | any | no | no | minutes | no
+Acid rain | 20 | | rain | yes | no | no | any | no | no | hours | yes
+Snowflake | 25 | snowflakes | ice | yes | yes | no | cold | no | no | minutes | no
+Icicle | 15 | icicles | ice | no | yes | no | cold | no | no | days | no
+Frostbite | 5 | | other | no | yes | yes | cold | no | no | hours | no
+Avalanche | 25 | | ice | no | yes | yes | cold | no | no | minutes | no
+Wildfire | 20 | bushfire; forest fire | heat | no | no | yes | hot | no | no | days | no
+Cold front | 15 | | other | no | no | no | cold | no | no | hours | no
+Warm front | 10 | | other | no | no | no | hot | no | no | hours | no
+Sea fog | 10 | haar; fret | cloud | no | no | no | any | no | no | hours | yes
+Blood rain | 5 | red rain | rain | yes | no | no | any | no | no | hours | yes
+Moonbow | 5 | lunar rainbow | sight | no | no | no | any | no | no | minutes | no
+Supercell | 10 | | storm | yes | no | yes | any | yes | no | hours | yes
+Funnel cloud | 10 | | storm | no | no | no | any | yes | no | minutes | yes
+Bomb cyclone | 10 | | storm | yes | no | yes | cold | yes | no | days | yes
+Snow squall | 5 | | ice | yes | yes | yes | cold | no | no | minutes | no

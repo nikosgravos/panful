@@ -1,0 +1,1569 @@
+{
+ "id": "soup",
+ "title": "Soups",
+ "rules": "A soup, by its everyday name. Stews and curries don't count; chowders, bisques and noodle soups do. cold = usually served cold. smooth = blended smooth (not chunky or with pieces). creamy = made with cream, milk or yoghurt. meat = has meat or chicken in it. seafood = has fish or seafood in it. noodles = has noodles, pasta, dumplings or rice in it. origin = where it comes from: europe, asia, americas, africa, many (made everywhere). colour = its main colour: red, orange, yellow, green, white (and cream), brown, clear. spicy = usually hot and spicy. namedIngredient = its name is its main ingredient (tomato soup, lentil soup).",
+ "source": "Hand-made list: scripts/pools/lists/soup.txt (npm run pool:list soup)",
+ "built": "2026-12-09",
+ "answers": [
+  {
+   "id": "tomato-soup",
+   "name": "Tomato soup",
+   "aliases": [
+    "tomato",
+    "cream of tomato"
+   ],
+   "pop": 95,
+   "tags": {
+    "cold": false,
+    "smooth": true,
+    "creamy": true,
+    "meat": false,
+    "seafood": false,
+    "noodles": false,
+    "origin": "many",
+    "colour": "red",
+    "spicy": false,
+    "namedIngredient": true
+   }
+  },
+  {
+   "id": "chicken-noodle-soup",
+   "name": "Chicken noodle soup",
+   "aliases": [
+    "chicken noodle"
+   ],
+   "pop": 90,
+   "tags": {
+    "cold": false,
+    "smooth": false,
+    "creamy": false,
+    "meat": true,
+    "seafood": false,
+    "noodles": true,
+    "origin": "americas",
+    "colour": "yellow",
+    "spicy": false,
+    "namedIngredient": false
+   }
+  },
+  {
+   "id": "chicken-soup",
+   "name": "Chicken soup",
+   "pop": 75,
+   "tags": {
+    "cold": false,
+    "smooth": false,
+    "creamy": false,
+    "meat": true,
+    "seafood": false,
+    "noodles": false,
+    "origin": "many",
+    "colour": "yellow",
+    "spicy": false,
+    "namedIngredient": true
+   }
+  },
+  {
+   "id": "minestrone",
+   "name": "Minestrone",
+   "pop": 75,
+   "tags": {
+    "cold": false,
+    "smooth": false,
+    "creamy": false,
+    "meat": false,
+    "seafood": false,
+    "noodles": true,
+    "origin": "europe",
+    "colour": "red",
+    "spicy": false,
+    "namedIngredient": false
+   }
+  },
+  {
+   "id": "french-onion-soup",
+   "name": "French onion soup",
+   "aliases": [
+    "onion soup",
+    "french onion"
+   ],
+   "pop": 75,
+   "tags": {
+    "cold": false,
+    "smooth": false,
+    "creamy": false,
+    "meat": false,
+    "seafood": false,
+    "noodles": false,
+    "origin": "europe",
+    "colour": "brown",
+    "spicy": false,
+    "namedIngredient": true
+   }
+  },
+  {
+   "id": "ramen",
+   "name": "Ramen",
+   "pop": 75,
+   "tags": {
+    "cold": false,
+    "smooth": false,
+    "creamy": false,
+    "meat": true,
+    "seafood": false,
+    "noodles": true,
+    "origin": "asia",
+    "colour": "brown",
+    "spicy": false,
+    "namedIngredient": false
+   }
+  },
+  {
+   "id": "pho",
+   "name": "Pho",
+   "aliases": [
+    "phở"
+   ],
+   "pop": 70,
+   "tags": {
+    "cold": false,
+    "smooth": false,
+    "creamy": false,
+    "meat": true,
+    "seafood": false,
+    "noodles": true,
+    "origin": "asia",
+    "colour": "clear",
+    "spicy": false,
+    "namedIngredient": false
+   }
+  },
+  {
+   "id": "miso-soup",
+   "name": "Miso soup",
+   "aliases": [
+    "miso"
+   ],
+   "pop": 70,
+   "tags": {
+    "cold": false,
+    "smooth": false,
+    "creamy": false,
+    "meat": false,
+    "seafood": true,
+    "noodles": false,
+    "origin": "asia",
+    "colour": "brown",
+    "spicy": false,
+    "namedIngredient": true
+   }
+  },
+  {
+   "id": "clam-chowder",
+   "name": "Clam chowder",
+   "aliases": [
+    "chowder",
+    "new england clam chowder"
+   ],
+   "pop": 70,
+   "tags": {
+    "cold": false,
+    "smooth": false,
+    "creamy": true,
+    "meat": false,
+    "seafood": true,
+    "noodles": false,
+    "origin": "americas",
+    "colour": "white",
+    "spicy": false,
+    "namedIngredient": true
+   }
+  },
+  {
+   "id": "gazpacho",
+   "name": "Gazpacho",
+   "pop": 65,
+   "tags": {
+    "cold": true,
+    "smooth": true,
+    "creamy": false,
+    "meat": false,
+    "seafood": false,
+    "noodles": false,
+    "origin": "europe",
+    "colour": "red",
+    "spicy": false,
+    "namedIngredient": false
+   }
+  },
+  {
+   "id": "mushroom-soup",
+   "name": "Mushroom soup",
+   "aliases": [
+    "cream of mushroom"
+   ],
+   "pop": 60,
+   "tags": {
+    "cold": false,
+    "smooth": true,
+    "creamy": true,
+    "meat": false,
+    "seafood": false,
+    "noodles": false,
+    "origin": "many",
+    "colour": "brown",
+    "spicy": false,
+    "namedIngredient": true
+   }
+  },
+  {
+   "id": "vegetable-soup",
+   "name": "Vegetable soup",
+   "aliases": [
+    "veg soup"
+   ],
+   "pop": 60,
+   "tags": {
+    "cold": false,
+    "smooth": false,
+    "creamy": false,
+    "meat": false,
+    "seafood": false,
+    "noodles": false,
+    "origin": "many",
+    "colour": "orange",
+    "spicy": false,
+    "namedIngredient": false
+   }
+  },
+  {
+   "id": "lentil-soup",
+   "name": "Lentil soup",
+   "aliases": [
+    "dal soup"
+   ],
+   "pop": 55,
+   "tags": {
+    "cold": false,
+    "smooth": false,
+    "creamy": false,
+    "meat": false,
+    "seafood": false,
+    "noodles": false,
+    "origin": "many",
+    "colour": "orange",
+    "spicy": false,
+    "namedIngredient": true
+   }
+  },
+  {
+   "id": "leek-and-potato-soup",
+   "name": "Leek and potato soup",
+   "aliases": [
+    "potato and leek",
+    "potato leek soup"
+   ],
+   "pop": 55,
+   "tags": {
+    "cold": false,
+    "smooth": true,
+    "creamy": true,
+    "meat": false,
+    "seafood": false,
+    "noodles": false,
+    "origin": "europe",
+    "colour": "white",
+    "spicy": false,
+    "namedIngredient": true
+   }
+  },
+  {
+   "id": "potato-soup",
+   "name": "Potato soup",
+   "pop": 50,
+   "tags": {
+    "cold": false,
+    "smooth": true,
+    "creamy": true,
+    "meat": false,
+    "seafood": false,
+    "noodles": false,
+    "origin": "many",
+    "colour": "white",
+    "spicy": false,
+    "namedIngredient": true
+   }
+  },
+  {
+   "id": "pea-soup",
+   "name": "Pea soup",
+   "aliases": [
+    "split pea soup",
+    "pea and ham"
+   ],
+   "pop": 50,
+   "tags": {
+    "cold": false,
+    "smooth": true,
+    "creamy": false,
+    "meat": true,
+    "seafood": false,
+    "noodles": false,
+    "origin": "europe",
+    "colour": "green",
+    "spicy": false,
+    "namedIngredient": true
+   }
+  },
+  {
+   "id": "borscht",
+   "name": "Borscht",
+   "aliases": [
+    "borsch",
+    "beetroot soup"
+   ],
+   "pop": 50,
+   "tags": {
+    "cold": false,
+    "smooth": false,
+    "creamy": false,
+    "meat": false,
+    "seafood": false,
+    "noodles": false,
+    "origin": "europe",
+    "colour": "red",
+    "spicy": false,
+    "namedIngredient": false
+   }
+  },
+  {
+   "id": "butternut-squash-soup",
+   "name": "Butternut squash soup",
+   "aliases": [
+    "squash soup"
+   ],
+   "pop": 45,
+   "tags": {
+    "cold": false,
+    "smooth": true,
+    "creamy": true,
+    "meat": false,
+    "seafood": false,
+    "noodles": false,
+    "origin": "many",
+    "colour": "orange",
+    "spicy": false,
+    "namedIngredient": true
+   }
+  },
+  {
+   "id": "pumpkin-soup",
+   "name": "Pumpkin soup",
+   "pop": 45,
+   "tags": {
+    "cold": false,
+    "smooth": true,
+    "creamy": true,
+    "meat": false,
+    "seafood": false,
+    "noodles": false,
+    "origin": "many",
+    "colour": "orange",
+    "spicy": false,
+    "namedIngredient": true
+   }
+  },
+  {
+   "id": "tom-yum",
+   "name": "Tom yum",
+   "aliases": [
+    "tom yum goong"
+   ],
+   "pop": 45,
+   "tags": {
+    "cold": false,
+    "smooth": false,
+    "creamy": false,
+    "meat": false,
+    "seafood": true,
+    "noodles": false,
+    "origin": "asia",
+    "colour": "red",
+    "spicy": true,
+    "namedIngredient": false
+   }
+  },
+  {
+   "id": "wonton-soup",
+   "name": "Wonton soup",
+   "aliases": [
+    "wonton"
+   ],
+   "pop": 45,
+   "tags": {
+    "cold": false,
+    "smooth": false,
+    "creamy": false,
+    "meat": true,
+    "seafood": false,
+    "noodles": true,
+    "origin": "asia",
+    "colour": "clear",
+    "spicy": false,
+    "namedIngredient": false
+   }
+  },
+  {
+   "id": "broccoli-cheddar-soup",
+   "name": "Broccoli cheddar soup",
+   "aliases": [
+    "broccoli soup"
+   ],
+   "pop": 40,
+   "tags": {
+    "cold": false,
+    "smooth": true,
+    "creamy": true,
+    "meat": false,
+    "seafood": false,
+    "noodles": false,
+    "origin": "americas",
+    "colour": "green",
+    "spicy": false,
+    "namedIngredient": true
+   }
+  },
+  {
+   "id": "hot-and-sour-soup",
+   "name": "Hot and sour soup",
+   "pop": 40,
+   "tags": {
+    "cold": false,
+    "smooth": false,
+    "creamy": false,
+    "meat": true,
+    "seafood": false,
+    "noodles": false,
+    "origin": "asia",
+    "colour": "brown",
+    "spicy": true,
+    "namedIngredient": false
+   }
+  },
+  {
+   "id": "lobster-bisque",
+   "name": "Lobster bisque",
+   "aliases": [
+    "bisque"
+   ],
+   "pop": 40,
+   "tags": {
+    "cold": false,
+    "smooth": true,
+    "creamy": true,
+    "meat": false,
+    "seafood": true,
+    "noodles": false,
+    "origin": "europe",
+    "colour": "orange",
+    "spicy": false,
+    "namedIngredient": true
+   }
+  },
+  {
+   "id": "egg-drop-soup",
+   "name": "Egg drop soup",
+   "aliases": [
+    "egg flower soup"
+   ],
+   "pop": 35,
+   "tags": {
+    "cold": false,
+    "smooth": false,
+    "creamy": false,
+    "meat": false,
+    "seafood": false,
+    "noodles": false,
+    "origin": "asia",
+    "colour": "yellow",
+    "spicy": false,
+    "namedIngredient": false
+   }
+  },
+  {
+   "id": "bouillabaisse",
+   "name": "Bouillabaisse",
+   "pop": 35,
+   "tags": {
+    "cold": false,
+    "smooth": false,
+    "creamy": false,
+    "meat": false,
+    "seafood": true,
+    "noodles": false,
+    "origin": "europe",
+    "colour": "orange",
+    "spicy": false,
+    "namedIngredient": false
+   }
+  },
+  {
+   "id": "gumbo",
+   "name": "Gumbo",
+   "pop": 35,
+   "tags": {
+    "cold": false,
+    "smooth": false,
+    "creamy": false,
+    "meat": true,
+    "seafood": true,
+    "noodles": true,
+    "origin": "americas",
+    "colour": "brown",
+    "spicy": true,
+    "namedIngredient": false
+   }
+  },
+  {
+   "id": "laksa",
+   "name": "Laksa",
+   "pop": 35,
+   "tags": {
+    "cold": false,
+    "smooth": false,
+    "creamy": true,
+    "meat": false,
+    "seafood": true,
+    "noodles": true,
+    "origin": "asia",
+    "colour": "orange",
+    "spicy": true,
+    "namedIngredient": false
+   }
+  },
+  {
+   "id": "goulash-soup",
+   "name": "Goulash soup",
+   "aliases": [
+    "goulash",
+    "gulyás"
+   ],
+   "pop": 30,
+   "tags": {
+    "cold": false,
+    "smooth": false,
+    "creamy": false,
+    "meat": true,
+    "seafood": false,
+    "noodles": false,
+    "origin": "europe",
+    "colour": "red",
+    "spicy": true,
+    "namedIngredient": false
+   }
+  },
+  {
+   "id": "mulligatawny",
+   "name": "Mulligatawny",
+   "pop": 30,
+   "tags": {
+    "cold": false,
+    "smooth": true,
+    "creamy": true,
+    "meat": true,
+    "seafood": false,
+    "noodles": true,
+    "origin": "asia",
+    "colour": "yellow",
+    "spicy": true,
+    "namedIngredient": false
+   }
+  },
+  {
+   "id": "carrot-and-coriander-soup",
+   "name": "Carrot and coriander soup",
+   "aliases": [
+    "carrot soup"
+   ],
+   "pop": 30,
+   "tags": {
+    "cold": false,
+    "smooth": true,
+    "creamy": false,
+    "meat": false,
+    "seafood": false,
+    "noodles": false,
+    "origin": "europe",
+    "colour": "orange",
+    "spicy": false,
+    "namedIngredient": true
+   }
+  },
+  {
+   "id": "matzo-ball-soup",
+   "name": "Matzo ball soup",
+   "aliases": [
+    "matzah ball soup"
+   ],
+   "pop": 30,
+   "tags": {
+    "cold": false,
+    "smooth": false,
+    "creamy": false,
+    "meat": true,
+    "seafood": false,
+    "noodles": true,
+    "origin": "many",
+    "colour": "yellow",
+    "spicy": false,
+    "namedIngredient": false
+   }
+  },
+  {
+   "id": "tortilla-soup",
+   "name": "Tortilla soup",
+   "aliases": [
+    "sopa de tortilla"
+   ],
+   "pop": 30,
+   "tags": {
+    "cold": false,
+    "smooth": false,
+    "creamy": false,
+    "meat": true,
+    "seafood": false,
+    "noodles": false,
+    "origin": "americas",
+    "colour": "red",
+    "spicy": true,
+    "namedIngredient": false
+   }
+  },
+  {
+   "id": "scotch-broth",
+   "name": "Scotch broth",
+   "pop": 25,
+   "tags": {
+    "cold": false,
+    "smooth": false,
+    "creamy": false,
+    "meat": true,
+    "seafood": false,
+    "noodles": true,
+    "origin": "europe",
+    "colour": "clear",
+    "spicy": false,
+    "namedIngredient": false
+   }
+  },
+  {
+   "id": "vichyssoise",
+   "name": "Vichyssoise",
+   "pop": 25,
+   "tags": {
+    "cold": true,
+    "smooth": true,
+    "creamy": true,
+    "meat": false,
+    "seafood": false,
+    "noodles": false,
+    "origin": "europe",
+    "colour": "white",
+    "spicy": false,
+    "namedIngredient": false
+   }
+  },
+  {
+   "id": "consomme",
+   "name": "Consommé",
+   "aliases": [
+    "consomme"
+   ],
+   "pop": 25,
+   "tags": {
+    "cold": false,
+    "smooth": false,
+    "creamy": false,
+    "meat": true,
+    "seafood": false,
+    "noodles": false,
+    "origin": "europe",
+    "colour": "clear",
+    "spicy": false,
+    "namedIngredient": false
+   }
+  },
+  {
+   "id": "tom-kha-gai",
+   "name": "Tom kha gai",
+   "aliases": [
+    "tom kha"
+   ],
+   "pop": 25,
+   "tags": {
+    "cold": false,
+    "smooth": false,
+    "creamy": true,
+    "meat": true,
+    "seafood": false,
+    "noodles": false,
+    "origin": "asia",
+    "colour": "white",
+    "spicy": true,
+    "namedIngredient": false
+   }
+  },
+  {
+   "id": "corn-chowder",
+   "name": "Corn chowder",
+   "pop": 25,
+   "tags": {
+    "cold": false,
+    "smooth": false,
+    "creamy": true,
+    "meat": false,
+    "seafood": false,
+    "noodles": false,
+    "origin": "americas",
+    "colour": "yellow",
+    "spicy": false,
+    "namedIngredient": true
+   }
+  },
+  {
+   "id": "bean-soup",
+   "name": "Bean soup",
+   "pop": 25,
+   "tags": {
+    "cold": false,
+    "smooth": false,
+    "creamy": false,
+    "meat": false,
+    "seafood": false,
+    "noodles": false,
+    "origin": "many",
+    "colour": "brown",
+    "spicy": false,
+    "namedIngredient": true
+   }
+  },
+  {
+   "id": "cream-of-chicken",
+   "name": "Cream of chicken",
+   "pop": 25,
+   "tags": {
+    "cold": false,
+    "smooth": true,
+    "creamy": true,
+    "meat": true,
+    "seafood": false,
+    "noodles": false,
+    "origin": "many",
+    "colour": "white",
+    "spicy": false,
+    "namedIngredient": false
+   }
+  },
+  {
+   "id": "fish-soup",
+   "name": "Fish soup",
+   "pop": 25,
+   "tags": {
+    "cold": false,
+    "smooth": false,
+    "creamy": false,
+    "meat": false,
+    "seafood": true,
+    "noodles": false,
+    "origin": "many",
+    "colour": "orange",
+    "spicy": false,
+    "namedIngredient": true
+   }
+  },
+  {
+   "id": "udon-soup",
+   "name": "Udon soup",
+   "aliases": [
+    "udon"
+   ],
+   "pop": 25,
+   "tags": {
+    "cold": false,
+    "smooth": false,
+    "creamy": false,
+    "meat": false,
+    "seafood": false,
+    "noodles": true,
+    "origin": "asia",
+    "colour": "brown",
+    "spicy": false,
+    "namedIngredient": false
+   }
+  },
+  {
+   "id": "cock-a-leekie",
+   "name": "Cock-a-leekie",
+   "aliases": [
+    "cock a leekie"
+   ],
+   "pop": 20,
+   "tags": {
+    "cold": false,
+    "smooth": false,
+    "creamy": false,
+    "meat": true,
+    "seafood": false,
+    "noodles": true,
+    "origin": "europe",
+    "colour": "clear",
+    "spicy": false,
+    "namedIngredient": false
+   }
+  },
+  {
+   "id": "cullen-skink",
+   "name": "Cullen skink",
+   "pop": 20,
+   "tags": {
+    "cold": false,
+    "smooth": false,
+    "creamy": true,
+    "meat": false,
+    "seafood": true,
+    "noodles": false,
+    "origin": "europe",
+    "colour": "white",
+    "spicy": false,
+    "namedIngredient": false
+   }
+  },
+  {
+   "id": "pozole",
+   "name": "Pozole",
+   "aliases": [
+    "posole"
+   ],
+   "pop": 20,
+   "tags": {
+    "cold": false,
+    "smooth": false,
+    "creamy": false,
+    "meat": true,
+    "seafood": false,
+    "noodles": false,
+    "origin": "americas",
+    "colour": "red",
+    "spicy": true,
+    "namedIngredient": false
+   }
+  },
+  {
+   "id": "oxtail-soup",
+   "name": "Oxtail soup",
+   "pop": 20,
+   "tags": {
+    "cold": false,
+    "smooth": false,
+    "creamy": false,
+    "meat": true,
+    "seafood": false,
+    "noodles": false,
+    "origin": "europe",
+    "colour": "brown",
+    "spicy": false,
+    "namedIngredient": true
+   }
+  },
+  {
+   "id": "black-bean-soup",
+   "name": "Black bean soup",
+   "pop": 20,
+   "tags": {
+    "cold": false,
+    "smooth": true,
+    "creamy": false,
+    "meat": false,
+    "seafood": false,
+    "noodles": false,
+    "origin": "americas",
+    "colour": "brown",
+    "spicy": false,
+    "namedIngredient": true
+   }
+  },
+  {
+   "id": "cauliflower-soup",
+   "name": "Cauliflower soup",
+   "pop": 20,
+   "tags": {
+    "cold": false,
+    "smooth": true,
+    "creamy": true,
+    "meat": false,
+    "seafood": false,
+    "noodles": false,
+    "origin": "many",
+    "colour": "white",
+    "spicy": false,
+    "namedIngredient": true
+   }
+  },
+  {
+   "id": "seafood-chowder",
+   "name": "Seafood chowder",
+   "pop": 20,
+   "tags": {
+    "cold": false,
+    "smooth": false,
+    "creamy": true,
+    "meat": false,
+    "seafood": true,
+    "noodles": false,
+    "origin": "many",
+    "colour": "white",
+    "spicy": false,
+    "namedIngredient": false
+   }
+  },
+  {
+   "id": "avgolemono",
+   "name": "Avgolemono",
+   "pop": 15,
+   "tags": {
+    "cold": false,
+    "smooth": false,
+    "creamy": false,
+    "meat": true,
+    "seafood": false,
+    "noodles": true,
+    "origin": "europe",
+    "colour": "yellow",
+    "spicy": false,
+    "namedIngredient": false
+   }
+  },
+  {
+   "id": "harira",
+   "name": "Harira",
+   "pop": 15,
+   "tags": {
+    "cold": false,
+    "smooth": false,
+    "creamy": false,
+    "meat": true,
+    "seafood": false,
+    "noodles": false,
+    "origin": "africa",
+    "colour": "red",
+    "spicy": true,
+    "namedIngredient": false
+   }
+  },
+  {
+   "id": "menudo",
+   "name": "Menudo",
+   "pop": 15,
+   "tags": {
+    "cold": false,
+    "smooth": false,
+    "creamy": false,
+    "meat": true,
+    "seafood": false,
+    "noodles": false,
+    "origin": "americas",
+    "colour": "red",
+    "spicy": true,
+    "namedIngredient": false
+   }
+  },
+  {
+   "id": "caldo-verde",
+   "name": "Caldo verde",
+   "pop": 15,
+   "tags": {
+    "cold": false,
+    "smooth": false,
+    "creamy": false,
+    "meat": true,
+    "seafood": false,
+    "noodles": false,
+    "origin": "europe",
+    "colour": "green",
+    "spicy": false,
+    "namedIngredient": false
+   }
+  },
+  {
+   "id": "ribollita",
+   "name": "Ribollita",
+   "pop": 15,
+   "tags": {
+    "cold": false,
+    "smooth": false,
+    "creamy": false,
+    "meat": false,
+    "seafood": false,
+    "noodles": false,
+    "origin": "europe",
+    "colour": "brown",
+    "spicy": false,
+    "namedIngredient": false
+   }
+  },
+  {
+   "id": "beef-barley-soup",
+   "name": "Beef barley soup",
+   "pop": 15,
+   "tags": {
+    "cold": false,
+    "smooth": false,
+    "creamy": false,
+    "meat": true,
+    "seafood": false,
+    "noodles": true,
+    "origin": "americas",
+    "colour": "brown",
+    "spicy": false,
+    "namedIngredient": false
+   }
+  },
+  {
+   "id": "asparagus-soup",
+   "name": "Asparagus soup",
+   "pop": 15,
+   "tags": {
+    "cold": false,
+    "smooth": true,
+    "creamy": true,
+    "meat": false,
+    "seafood": false,
+    "noodles": false,
+    "origin": "europe",
+    "colour": "green",
+    "spicy": false,
+    "namedIngredient": true
+   }
+  },
+  {
+   "id": "bird-s-nest-soup",
+   "name": "Bird's nest soup",
+   "aliases": [
+    "birds nest soup"
+   ],
+   "pop": 15,
+   "tags": {
+    "cold": false,
+    "smooth": false,
+    "creamy": false,
+    "meat": false,
+    "seafood": false,
+    "noodles": false,
+    "origin": "asia",
+    "colour": "clear",
+    "spicy": false,
+    "namedIngredient": false
+   }
+  },
+  {
+   "id": "shark-fin-soup",
+   "name": "Shark fin soup",
+   "pop": 15,
+   "tags": {
+    "cold": false,
+    "smooth": false,
+    "creamy": false,
+    "meat": false,
+    "seafood": true,
+    "noodles": false,
+    "origin": "asia",
+    "colour": "clear",
+    "spicy": false,
+    "namedIngredient": false
+   }
+  },
+  {
+   "id": "stracciatella",
+   "name": "Stracciatella",
+   "pop": 10,
+   "tags": {
+    "cold": false,
+    "smooth": false,
+    "creamy": false,
+    "meat": false,
+    "seafood": false,
+    "noodles": false,
+    "origin": "europe",
+    "colour": "yellow",
+    "spicy": false,
+    "namedIngredient": false
+   }
+  },
+  {
+   "id": "solyanka",
+   "name": "Solyanka",
+   "pop": 10,
+   "tags": {
+    "cold": false,
+    "smooth": false,
+    "creamy": false,
+    "meat": true,
+    "seafood": false,
+    "noodles": false,
+    "origin": "europe",
+    "colour": "red",
+    "spicy": false,
+    "namedIngredient": false
+   }
+  },
+  {
+   "id": "shchi",
+   "name": "Shchi",
+   "aliases": [
+    "cabbage soup"
+   ],
+   "pop": 10,
+   "tags": {
+    "cold": false,
+    "smooth": false,
+    "creamy": false,
+    "meat": true,
+    "seafood": false,
+    "noodles": false,
+    "origin": "europe",
+    "colour": "white",
+    "spicy": false,
+    "namedIngredient": false
+   }
+  },
+  {
+   "id": "okroshka",
+   "name": "Okroshka",
+   "pop": 10,
+   "tags": {
+    "cold": true,
+    "smooth": false,
+    "creamy": true,
+    "meat": true,
+    "seafood": false,
+    "noodles": false,
+    "origin": "europe",
+    "colour": "white",
+    "spicy": false,
+    "namedIngredient": false
+   }
+  },
+  {
+   "id": "ajiaco",
+   "name": "Ajiaco",
+   "pop": 10,
+   "tags": {
+    "cold": false,
+    "smooth": false,
+    "creamy": true,
+    "meat": true,
+    "seafood": false,
+    "noodles": false,
+    "origin": "americas",
+    "colour": "yellow",
+    "spicy": false,
+    "namedIngredient": false
+   }
+  },
+  {
+   "id": "sancocho",
+   "name": "Sancocho",
+   "pop": 10,
+   "tags": {
+    "cold": false,
+    "smooth": false,
+    "creamy": false,
+    "meat": true,
+    "seafood": false,
+    "noodles": false,
+    "origin": "americas",
+    "colour": "yellow",
+    "spicy": false,
+    "namedIngredient": false
+   }
+  },
+  {
+   "id": "watercress-soup",
+   "name": "Watercress soup",
+   "pop": 10,
+   "tags": {
+    "cold": false,
+    "smooth": true,
+    "creamy": true,
+    "meat": false,
+    "seafood": false,
+    "noodles": false,
+    "origin": "europe",
+    "colour": "green",
+    "spicy": false,
+    "namedIngredient": true
+   }
+  },
+  {
+   "id": "spinach-soup",
+   "name": "Spinach soup",
+   "pop": 10,
+   "tags": {
+    "cold": false,
+    "smooth": true,
+    "creamy": true,
+    "meat": false,
+    "seafood": false,
+    "noodles": false,
+    "origin": "many",
+    "colour": "green",
+    "spicy": false,
+    "namedIngredient": true
+   }
+  },
+  {
+   "id": "cucumber-soup",
+   "name": "Cucumber soup",
+   "aliases": [
+    "cold cucumber soup"
+   ],
+   "pop": 10,
+   "tags": {
+    "cold": true,
+    "smooth": true,
+    "creamy": true,
+    "meat": false,
+    "seafood": false,
+    "noodles": false,
+    "origin": "europe",
+    "colour": "green",
+    "spicy": false,
+    "namedIngredient": true
+   }
+  },
+  {
+   "id": "salmorejo",
+   "name": "Salmorejo",
+   "pop": 10,
+   "tags": {
+    "cold": true,
+    "smooth": true,
+    "creamy": false,
+    "meat": true,
+    "seafood": false,
+    "noodles": false,
+    "origin": "europe",
+    "colour": "orange",
+    "spicy": false,
+    "namedIngredient": false
+   }
+  },
+  {
+   "id": "bun-bo-hue",
+   "name": "Bún bò Huế",
+   "aliases": [
+    "bun bo hue"
+   ],
+   "pop": 10,
+   "tags": {
+    "cold": false,
+    "smooth": false,
+    "creamy": false,
+    "meat": true,
+    "seafood": false,
+    "noodles": true,
+    "origin": "asia",
+    "colour": "red",
+    "spicy": true,
+    "namedIngredient": false
+   }
+  },
+  {
+   "id": "khao-soi",
+   "name": "Khao soi",
+   "pop": 10,
+   "tags": {
+    "cold": false,
+    "smooth": false,
+    "creamy": true,
+    "meat": true,
+    "seafood": false,
+    "noodles": true,
+    "origin": "asia",
+    "colour": "yellow",
+    "spicy": true,
+    "namedIngredient": false
+   }
+  },
+  {
+   "id": "sinigang",
+   "name": "Sinigang",
+   "pop": 10,
+   "tags": {
+    "cold": false,
+    "smooth": false,
+    "creamy": false,
+    "meat": true,
+    "seafood": true,
+    "noodles": false,
+    "origin": "asia",
+    "colour": "clear",
+    "spicy": false,
+    "namedIngredient": false
+   }
+  },
+  {
+   "id": "soto-ayam",
+   "name": "Soto ayam",
+   "aliases": [
+    "soto"
+   ],
+   "pop": 10,
+   "tags": {
+    "cold": false,
+    "smooth": false,
+    "creamy": false,
+    "meat": true,
+    "seafood": false,
+    "noodles": true,
+    "origin": "asia",
+    "colour": "yellow",
+    "spicy": false,
+    "namedIngredient": false
+   }
+  },
+  {
+   "id": "egusi-soup",
+   "name": "Egusi soup",
+   "aliases": [
+    "egusi"
+   ],
+   "pop": 10,
+   "tags": {
+    "cold": false,
+    "smooth": false,
+    "creamy": false,
+    "meat": true,
+    "seafood": true,
+    "noodles": false,
+    "origin": "africa",
+    "colour": "yellow",
+    "spicy": true,
+    "namedIngredient": false
+   }
+  },
+  {
+   "id": "pepper-soup",
+   "name": "Pepper soup",
+   "pop": 10,
+   "tags": {
+    "cold": false,
+    "smooth": false,
+    "creamy": false,
+    "meat": true,
+    "seafood": true,
+    "noodles": false,
+    "origin": "africa",
+    "colour": "red",
+    "spicy": true,
+    "namedIngredient": false
+   }
+  },
+  {
+   "id": "groundnut-soup",
+   "name": "Groundnut soup",
+   "aliases": [
+    "peanut soup"
+   ],
+   "pop": 10,
+   "tags": {
+    "cold": false,
+    "smooth": true,
+    "creamy": false,
+    "meat": true,
+    "seafood": false,
+    "noodles": false,
+    "origin": "africa",
+    "colour": "brown",
+    "spicy": true,
+    "namedIngredient": false
+   }
+  },
+  {
+   "id": "kimchi-soup",
+   "name": "Kimchi soup",
+   "aliases": [
+    "kimchi jjigae"
+   ],
+   "pop": 10,
+   "tags": {
+    "cold": false,
+    "smooth": false,
+    "creamy": false,
+    "meat": true,
+    "seafood": false,
+    "noodles": false,
+    "origin": "asia",
+    "colour": "red",
+    "spicy": true,
+    "namedIngredient": false
+   }
+  },
+  {
+   "id": "garlic-soup",
+   "name": "Garlic soup",
+   "aliases": [
+    "sopa de ajo"
+   ],
+   "pop": 10,
+   "tags": {
+    "cold": false,
+    "smooth": false,
+    "creamy": false,
+    "meat": false,
+    "seafood": false,
+    "noodles": false,
+    "origin": "europe",
+    "colour": "yellow",
+    "spicy": false,
+    "namedIngredient": true
+   }
+  },
+  {
+   "id": "chili-soup",
+   "name": "Chili soup",
+   "pop": 10,
+   "tags": {
+    "cold": false,
+    "smooth": false,
+    "creamy": false,
+    "meat": true,
+    "seafood": false,
+    "noodles": false,
+    "origin": "americas",
+    "colour": "red",
+    "spicy": true,
+    "namedIngredient": false
+   }
+  },
+  {
+   "id": "ajo-blanco",
+   "name": "Ajo blanco",
+   "pop": 5,
+   "tags": {
+    "cold": true,
+    "smooth": true,
+    "creamy": false,
+    "meat": false,
+    "seafood": false,
+    "noodles": false,
+    "origin": "europe",
+    "colour": "white",
+    "spicy": false,
+    "namedIngredient": false
+   }
+  },
+  {
+   "id": "tarator",
+   "name": "Tarator",
+   "pop": 5,
+   "tags": {
+    "cold": true,
+    "smooth": false,
+    "creamy": true,
+    "meat": false,
+    "seafood": false,
+    "noodles": false,
+    "origin": "europe",
+    "colour": "white",
+    "spicy": false,
+    "namedIngredient": false
+   }
+  },
+  {
+   "id": "bak-kut-teh",
+   "name": "Bak kut teh",
+   "pop": 5,
+   "tags": {
+    "cold": false,
+    "smooth": false,
+    "creamy": false,
+    "meat": true,
+    "seafood": false,
+    "noodles": false,
+    "origin": "asia",
+    "colour": "brown",
+    "spicy": false,
+    "namedIngredient": false
+   }
+  },
+  {
+   "id": "callaloo",
+   "name": "Callaloo",
+   "pop": 5,
+   "tags": {
+    "cold": false,
+    "smooth": false,
+    "creamy": true,
+    "meat": false,
+    "seafood": true,
+    "noodles": false,
+    "origin": "americas",
+    "colour": "green",
+    "spicy": false,
+    "namedIngredient": false
+   }
+  },
+  {
+   "id": "fasolada",
+   "name": "Fasolada",
+   "pop": 5,
+   "tags": {
+    "cold": false,
+    "smooth": false,
+    "creamy": false,
+    "meat": false,
+    "seafood": false,
+    "noodles": false,
+    "origin": "europe",
+    "colour": "orange",
+    "spicy": false,
+    "namedIngredient": false
+   }
+  },
+  {
+   "id": "mohinga",
+   "name": "Mohinga",
+   "pop": 5,
+   "tags": {
+    "cold": false,
+    "smooth": false,
+    "creamy": false,
+    "meat": false,
+    "seafood": true,
+    "noodles": true,
+    "origin": "asia",
+    "colour": "yellow",
+    "spicy": true,
+    "namedIngredient": false
+   }
+  },
+  {
+   "id": "fruit-soup",
+   "name": "Fruit soup",
+   "pop": 5,
+   "tags": {
+    "cold": true,
+    "smooth": true,
+    "creamy": false,
+    "meat": false,
+    "seafood": false,
+    "noodles": false,
+    "origin": "europe",
+    "colour": "red",
+    "spicy": false,
+    "namedIngredient": false
+   }
+  }
+ ]
+}

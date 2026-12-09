@@ -1,0 +1,1683 @@
+{
+ "id": "sauce",
+ "title": "Sauces",
+ "rules": "A sauce, condiment or dressing, by its everyday name. Dips count when they're used as a sauce (salsa, tzatziki); gravy and custard count. colour = its usual colour: red, brown, white (white or cream), green, yellow, other. spicy = hot or spicy. servedHot = usually served hot. origin = where it comes from: italy, france, uk, usa, asia (east and south-east Asia), mexico, other. tomato = made mainly from tomatoes. dairy = contains milk, cream, cheese or butter. egg = contains egg. sweet = a sweet or dessert sauce. bottled = usually bought ready-made in a bottle or squeezy bottle. words = how many words in its name.",
+ "source": "Hand-made list: scripts/pools/lists/sauce.txt (npm run pool:list sauce)",
+ "built": "2026-12-09",
+ "answers": [
+  {
+   "id": "ketchup",
+   "name": "Ketchup",
+   "aliases": [
+    "tomato ketchup",
+    "catsup"
+   ],
+   "pop": 98,
+   "tags": {
+    "colour": "red",
+    "spicy": false,
+    "servedHot": false,
+    "origin": "usa",
+    "tomato": true,
+    "dairy": false,
+    "egg": false,
+    "sweet": false,
+    "bottled": true,
+    "words": 1
+   }
+  },
+  {
+   "id": "mayonnaise",
+   "name": "Mayonnaise",
+   "aliases": [
+    "mayo"
+   ],
+   "pop": 92,
+   "tags": {
+    "colour": "white",
+    "spicy": false,
+    "servedHot": false,
+    "origin": "france",
+    "tomato": false,
+    "dairy": false,
+    "egg": true,
+    "sweet": false,
+    "bottled": true,
+    "words": 1
+   }
+  },
+  {
+   "id": "mustard",
+   "name": "Mustard",
+   "aliases": [
+    "yellow mustard",
+    "english mustard",
+    "dijon mustard",
+    "dijon"
+   ],
+   "pop": 85,
+   "tags": {
+    "colour": "yellow",
+    "spicy": true,
+    "servedHot": false,
+    "origin": "other",
+    "tomato": false,
+    "dairy": false,
+    "egg": false,
+    "sweet": false,
+    "bottled": true,
+    "words": 1
+   }
+  },
+  {
+   "id": "bbq-sauce",
+   "name": "BBQ Sauce",
+   "aliases": [
+    "barbecue sauce",
+    "barbeque sauce"
+   ],
+   "pop": 85,
+   "tags": {
+    "colour": "brown",
+    "spicy": false,
+    "servedHot": false,
+    "origin": "usa",
+    "tomato": true,
+    "dairy": false,
+    "egg": false,
+    "sweet": false,
+    "bottled": true,
+    "words": 2
+   }
+  },
+  {
+   "id": "soy-sauce",
+   "name": "Soy Sauce",
+   "aliases": [
+    "soy",
+    "soya sauce"
+   ],
+   "pop": 80,
+   "tags": {
+    "colour": "brown",
+    "spicy": false,
+    "servedHot": false,
+    "origin": "asia",
+    "tomato": false,
+    "dairy": false,
+    "egg": false,
+    "sweet": false,
+    "bottled": true,
+    "words": 2
+   }
+  },
+  {
+   "id": "gravy",
+   "name": "Gravy",
+   "pop": 80,
+   "tags": {
+    "colour": "brown",
+    "spicy": false,
+    "servedHot": true,
+    "origin": "uk",
+    "tomato": false,
+    "dairy": false,
+    "egg": false,
+    "sweet": false,
+    "bottled": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "hot-sauce",
+   "name": "Hot Sauce",
+   "aliases": [
+    "chilli sauce",
+    "chili sauce"
+   ],
+   "pop": 75,
+   "tags": {
+    "colour": "red",
+    "spicy": true,
+    "servedHot": false,
+    "origin": "usa",
+    "tomato": false,
+    "dairy": false,
+    "egg": false,
+    "sweet": false,
+    "bottled": true,
+    "words": 2
+   }
+  },
+  {
+   "id": "pesto",
+   "name": "Pesto",
+   "aliases": [
+    "basil pesto"
+   ],
+   "pop": 70,
+   "tags": {
+    "colour": "green",
+    "spicy": false,
+    "servedHot": false,
+    "origin": "italy",
+    "tomato": false,
+    "dairy": true,
+    "egg": false,
+    "sweet": false,
+    "bottled": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "tomato-sauce",
+   "name": "Tomato Sauce",
+   "aliases": [
+    "marinara",
+    "pasta sauce",
+    "red sauce"
+   ],
+   "pop": 70,
+   "tags": {
+    "colour": "red",
+    "spicy": false,
+    "servedHot": true,
+    "origin": "italy",
+    "tomato": true,
+    "dairy": false,
+    "egg": false,
+    "sweet": false,
+    "bottled": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "salsa",
+   "name": "Salsa",
+   "pop": 70,
+   "tags": {
+    "colour": "red",
+    "spicy": true,
+    "servedHot": false,
+    "origin": "mexico",
+    "tomato": true,
+    "dairy": false,
+    "egg": false,
+    "sweet": false,
+    "bottled": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "sriracha",
+   "name": "Sriracha",
+   "pop": 60,
+   "tags": {
+    "colour": "red",
+    "spicy": true,
+    "servedHot": false,
+    "origin": "asia",
+    "tomato": false,
+    "dairy": false,
+    "egg": false,
+    "sweet": false,
+    "bottled": true,
+    "words": 1
+   }
+  },
+  {
+   "id": "hollandaise",
+   "name": "Hollandaise",
+   "aliases": [
+    "hollandaise sauce"
+   ],
+   "pop": 55,
+   "tags": {
+    "colour": "yellow",
+    "spicy": false,
+    "servedHot": true,
+    "origin": "france",
+    "tomato": false,
+    "dairy": true,
+    "egg": true,
+    "sweet": false,
+    "bottled": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "bolognese",
+   "name": "Bolognese",
+   "aliases": [
+    "bolognese sauce",
+    "ragu",
+    "ragù"
+   ],
+   "pop": 55,
+   "tags": {
+    "colour": "red",
+    "spicy": false,
+    "servedHot": true,
+    "origin": "italy",
+    "tomato": true,
+    "dairy": false,
+    "egg": false,
+    "sweet": false,
+    "bottled": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "bechamel",
+   "name": "Béchamel",
+   "aliases": [
+    "bechamel",
+    "white sauce"
+   ],
+   "pop": 50,
+   "tags": {
+    "colour": "white",
+    "spicy": false,
+    "servedHot": true,
+    "origin": "france",
+    "tomato": false,
+    "dairy": true,
+    "egg": false,
+    "sweet": false,
+    "bottled": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "brown-sauce",
+   "name": "Brown Sauce",
+   "aliases": [
+    "hp sauce",
+    "hp",
+    "daddies"
+   ],
+   "pop": 50,
+   "tags": {
+    "colour": "brown",
+    "spicy": false,
+    "servedHot": false,
+    "origin": "uk",
+    "tomato": true,
+    "dairy": false,
+    "egg": false,
+    "sweet": false,
+    "bottled": true,
+    "words": 2
+   }
+  },
+  {
+   "id": "worcestershire-sauce",
+   "name": "Worcestershire Sauce",
+   "aliases": [
+    "worcester sauce",
+    "worcestershire"
+   ],
+   "pop": 50,
+   "tags": {
+    "colour": "brown",
+    "spicy": false,
+    "servedHot": false,
+    "origin": "uk",
+    "tomato": false,
+    "dairy": false,
+    "egg": false,
+    "sweet": false,
+    "bottled": true,
+    "words": 2
+   }
+  },
+  {
+   "id": "tabasco",
+   "name": "Tabasco",
+   "pop": 50,
+   "tags": {
+    "colour": "red",
+    "spicy": true,
+    "servedHot": false,
+    "origin": "usa",
+    "tomato": false,
+    "dairy": false,
+    "egg": false,
+    "sweet": false,
+    "bottled": true,
+    "words": 1
+   }
+  },
+  {
+   "id": "guacamole",
+   "name": "Guacamole",
+   "aliases": [
+    "guac"
+   ],
+   "pop": 50,
+   "tags": {
+    "colour": "green",
+    "spicy": false,
+    "servedHot": false,
+    "origin": "mexico",
+    "tomato": false,
+    "dairy": false,
+    "egg": false,
+    "sweet": false,
+    "bottled": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "alfredo",
+   "name": "Alfredo",
+   "aliases": [
+    "alfredo sauce"
+   ],
+   "pop": 45,
+   "tags": {
+    "colour": "white",
+    "spicy": false,
+    "servedHot": true,
+    "origin": "italy",
+    "tomato": false,
+    "dairy": true,
+    "egg": false,
+    "sweet": false,
+    "bottled": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "carbonara",
+   "name": "Carbonara",
+   "pop": 45,
+   "tags": {
+    "colour": "yellow",
+    "spicy": false,
+    "servedHot": true,
+    "origin": "italy",
+    "tomato": false,
+    "dairy": true,
+    "egg": true,
+    "sweet": false,
+    "bottled": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "ranch",
+   "name": "Ranch",
+   "aliases": [
+    "ranch dressing"
+   ],
+   "pop": 45,
+   "tags": {
+    "colour": "white",
+    "spicy": false,
+    "servedHot": false,
+    "origin": "usa",
+    "tomato": false,
+    "dairy": true,
+    "egg": true,
+    "sweet": false,
+    "bottled": true,
+    "words": 1
+   }
+  },
+  {
+   "id": "custard",
+   "name": "Custard",
+   "pop": 45,
+   "tags": {
+    "colour": "yellow",
+    "spicy": false,
+    "servedHot": true,
+    "origin": "uk",
+    "tomato": false,
+    "dairy": true,
+    "egg": true,
+    "sweet": true,
+    "bottled": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "tzatziki",
+   "name": "Tzatziki",
+   "pop": 40,
+   "tags": {
+    "colour": "white",
+    "spicy": false,
+    "servedHot": false,
+    "origin": "other",
+    "tomato": false,
+    "dairy": true,
+    "egg": false,
+    "sweet": false,
+    "bottled": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "mint-sauce",
+   "name": "Mint Sauce",
+   "pop": 40,
+   "tags": {
+    "colour": "green",
+    "spicy": false,
+    "servedHot": false,
+    "origin": "uk",
+    "tomato": false,
+    "dairy": false,
+    "egg": false,
+    "sweet": false,
+    "bottled": true,
+    "words": 2
+   }
+  },
+  {
+   "id": "apple-sauce",
+   "name": "Apple Sauce",
+   "aliases": [
+    "applesauce"
+   ],
+   "pop": 40,
+   "tags": {
+    "colour": "yellow",
+    "spicy": false,
+    "servedHot": false,
+    "origin": "uk",
+    "tomato": false,
+    "dairy": false,
+    "egg": false,
+    "sweet": true,
+    "bottled": true,
+    "words": 2
+   }
+  },
+  {
+   "id": "cranberry-sauce",
+   "name": "Cranberry Sauce",
+   "pop": 40,
+   "tags": {
+    "colour": "red",
+    "spicy": false,
+    "servedHot": false,
+    "origin": "usa",
+    "tomato": false,
+    "dairy": false,
+    "egg": false,
+    "sweet": true,
+    "bottled": true,
+    "words": 2
+   }
+  },
+  {
+   "id": "tartare-sauce",
+   "name": "Tartare Sauce",
+   "aliases": [
+    "tartar sauce"
+   ],
+   "pop": 40,
+   "tags": {
+    "colour": "white",
+    "spicy": false,
+    "servedHot": false,
+    "origin": "france",
+    "tomato": false,
+    "dairy": false,
+    "egg": true,
+    "sweet": false,
+    "bottled": true,
+    "words": 2
+   }
+  },
+  {
+   "id": "teriyaki",
+   "name": "Teriyaki",
+   "aliases": [
+    "teriyaki sauce"
+   ],
+   "pop": 40,
+   "tags": {
+    "colour": "brown",
+    "spicy": false,
+    "servedHot": false,
+    "origin": "asia",
+    "tomato": false,
+    "dairy": false,
+    "egg": false,
+    "sweet": true,
+    "bottled": true,
+    "words": 1
+   }
+  },
+  {
+   "id": "sweet-and-sour",
+   "name": "Sweet and Sour",
+   "aliases": [
+    "sweet and sour sauce"
+   ],
+   "pop": 40,
+   "tags": {
+    "colour": "red",
+    "spicy": false,
+    "servedHot": true,
+    "origin": "asia",
+    "tomato": false,
+    "dairy": false,
+    "egg": false,
+    "sweet": true,
+    "bottled": true,
+    "words": 3
+   }
+  },
+  {
+   "id": "sweet-chilli",
+   "name": "Sweet Chilli",
+   "aliases": [
+    "sweet chilli sauce",
+    "sweet chili"
+   ],
+   "pop": 40,
+   "tags": {
+    "colour": "red",
+    "spicy": true,
+    "servedHot": false,
+    "origin": "asia",
+    "tomato": false,
+    "dairy": false,
+    "egg": false,
+    "sweet": true,
+    "bottled": true,
+    "words": 2
+   }
+  },
+  {
+   "id": "peri-peri",
+   "name": "Peri-peri",
+   "aliases": [
+    "piri piri",
+    "peri peri sauce",
+    "nando's sauce"
+   ],
+   "pop": 40,
+   "tags": {
+    "colour": "red",
+    "spicy": true,
+    "servedHot": false,
+    "origin": "other",
+    "tomato": false,
+    "dairy": false,
+    "egg": false,
+    "sweet": false,
+    "bottled": true,
+    "words": 1
+   }
+  },
+  {
+   "id": "curry-sauce",
+   "name": "Curry Sauce",
+   "aliases": [
+    "chip shop curry sauce"
+   ],
+   "pop": 40,
+   "tags": {
+    "colour": "brown",
+    "spicy": true,
+    "servedHot": true,
+    "origin": "uk",
+    "tomato": false,
+    "dairy": false,
+    "egg": false,
+    "sweet": false,
+    "bottled": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "chocolate-sauce",
+   "name": "Chocolate Sauce",
+   "aliases": [
+    "chocolate syrup",
+    "hot fudge"
+   ],
+   "pop": 40,
+   "tags": {
+    "colour": "brown",
+    "spicy": false,
+    "servedHot": true,
+    "origin": "usa",
+    "tomato": false,
+    "dairy": true,
+    "egg": false,
+    "sweet": true,
+    "bottled": true,
+    "words": 2
+   }
+  },
+  {
+   "id": "hoisin",
+   "name": "Hoisin",
+   "aliases": [
+    "hoisin sauce"
+   ],
+   "pop": 35,
+   "tags": {
+    "colour": "brown",
+    "spicy": false,
+    "servedHot": false,
+    "origin": "asia",
+    "tomato": false,
+    "dairy": false,
+    "egg": false,
+    "sweet": true,
+    "bottled": true,
+    "words": 1
+   }
+  },
+  {
+   "id": "buffalo-sauce",
+   "name": "Buffalo Sauce",
+   "aliases": [
+    "buffalo",
+    "wing sauce"
+   ],
+   "pop": 35,
+   "tags": {
+    "colour": "red",
+    "spicy": true,
+    "servedHot": false,
+    "origin": "usa",
+    "tomato": false,
+    "dairy": true,
+    "egg": false,
+    "sweet": false,
+    "bottled": true,
+    "words": 2
+   }
+  },
+  {
+   "id": "vinaigrette",
+   "name": "Vinaigrette",
+   "aliases": [
+    "french dressing",
+    "oil and vinegar"
+   ],
+   "pop": 35,
+   "tags": {
+    "colour": "other",
+    "spicy": false,
+    "servedHot": false,
+    "origin": "france",
+    "tomato": false,
+    "dairy": false,
+    "egg": false,
+    "sweet": false,
+    "bottled": true,
+    "words": 1
+   }
+  },
+  {
+   "id": "aioli",
+   "name": "Aioli",
+   "aliases": [
+    "garlic mayo",
+    "garlic mayonnaise",
+    "alioli"
+   ],
+   "pop": 35,
+   "tags": {
+    "colour": "white",
+    "spicy": false,
+    "servedHot": false,
+    "origin": "other",
+    "tomato": false,
+    "dairy": false,
+    "egg": true,
+    "sweet": false,
+    "bottled": true,
+    "words": 1
+   }
+  },
+  {
+   "id": "cheese-sauce",
+   "name": "Cheese Sauce",
+   "pop": 35,
+   "tags": {
+    "colour": "yellow",
+    "spicy": false,
+    "servedHot": true,
+    "origin": "uk",
+    "tomato": false,
+    "dairy": true,
+    "egg": false,
+    "sweet": false,
+    "bottled": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "caramel-sauce",
+   "name": "Caramel Sauce",
+   "aliases": [
+    "caramel",
+    "salted caramel sauce"
+   ],
+   "pop": 35,
+   "tags": {
+    "colour": "brown",
+    "spicy": false,
+    "servedHot": true,
+    "origin": "france",
+    "tomato": false,
+    "dairy": true,
+    "egg": false,
+    "sweet": true,
+    "bottled": true,
+    "words": 2
+   }
+  },
+  {
+   "id": "wasabi",
+   "name": "Wasabi",
+   "pop": 35,
+   "tags": {
+    "colour": "green",
+    "spicy": true,
+    "servedHot": false,
+    "origin": "asia",
+    "tomato": false,
+    "dairy": false,
+    "egg": false,
+    "sweet": false,
+    "bottled": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "oyster-sauce",
+   "name": "Oyster Sauce",
+   "pop": 30,
+   "tags": {
+    "colour": "brown",
+    "spicy": false,
+    "servedHot": false,
+    "origin": "asia",
+    "tomato": false,
+    "dairy": false,
+    "egg": false,
+    "sweet": false,
+    "bottled": true,
+    "words": 2
+   }
+  },
+  {
+   "id": "fish-sauce",
+   "name": "Fish Sauce",
+   "aliases": [
+    "nam pla"
+   ],
+   "pop": 30,
+   "tags": {
+    "colour": "brown",
+    "spicy": false,
+    "servedHot": false,
+    "origin": "asia",
+    "tomato": false,
+    "dairy": false,
+    "egg": false,
+    "sweet": false,
+    "bottled": true,
+    "words": 2
+   }
+  },
+  {
+   "id": "caesar-dressing",
+   "name": "Caesar Dressing",
+   "aliases": [
+    "caesar"
+   ],
+   "pop": 30,
+   "tags": {
+    "colour": "white",
+    "spicy": false,
+    "servedHot": false,
+    "origin": "mexico",
+    "tomato": false,
+    "dairy": true,
+    "egg": true,
+    "sweet": false,
+    "bottled": true,
+    "words": 2
+   }
+  },
+  {
+   "id": "thousand-island",
+   "name": "Thousand Island",
+   "aliases": [
+    "thousand island dressing"
+   ],
+   "pop": 30,
+   "tags": {
+    "colour": "other",
+    "spicy": false,
+    "servedHot": false,
+    "origin": "usa",
+    "tomato": true,
+    "dairy": false,
+    "egg": true,
+    "sweet": false,
+    "bottled": true,
+    "words": 2
+   }
+  },
+  {
+   "id": "chimichurri",
+   "name": "Chimichurri",
+   "pop": 30,
+   "tags": {
+    "colour": "green",
+    "spicy": false,
+    "servedHot": false,
+    "origin": "other",
+    "tomato": false,
+    "dairy": false,
+    "egg": false,
+    "sweet": false,
+    "bottled": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "satay-sauce",
+   "name": "Satay Sauce",
+   "aliases": [
+    "peanut sauce",
+    "satay"
+   ],
+   "pop": 30,
+   "tags": {
+    "colour": "brown",
+    "spicy": false,
+    "servedHot": true,
+    "origin": "asia",
+    "tomato": false,
+    "dairy": false,
+    "egg": false,
+    "sweet": false,
+    "bottled": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "honey-mustard",
+   "name": "Honey Mustard",
+   "pop": 30,
+   "tags": {
+    "colour": "yellow",
+    "spicy": false,
+    "servedHot": false,
+    "origin": "usa",
+    "tomato": false,
+    "dairy": false,
+    "egg": false,
+    "sweet": true,
+    "bottled": true,
+    "words": 2
+   }
+  },
+  {
+   "id": "horseradish",
+   "name": "Horseradish",
+   "aliases": [
+    "horseradish sauce"
+   ],
+   "pop": 30,
+   "tags": {
+    "colour": "white",
+    "spicy": true,
+    "servedHot": false,
+    "origin": "other",
+    "tomato": false,
+    "dairy": true,
+    "egg": false,
+    "sweet": false,
+    "bottled": true,
+    "words": 1
+   }
+  },
+  {
+   "id": "bearnaise",
+   "name": "Béarnaise",
+   "aliases": [
+    "bearnaise"
+   ],
+   "pop": 30,
+   "tags": {
+    "colour": "yellow",
+    "spicy": false,
+    "servedHot": true,
+    "origin": "france",
+    "tomato": false,
+    "dairy": true,
+    "egg": true,
+    "sweet": false,
+    "bottled": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "peppercorn-sauce",
+   "name": "Peppercorn Sauce",
+   "aliases": [
+    "pepper sauce",
+    "steak sauce"
+   ],
+   "pop": 30,
+   "tags": {
+    "colour": "brown",
+    "spicy": true,
+    "servedHot": true,
+    "origin": "france",
+    "tomato": false,
+    "dairy": true,
+    "egg": false,
+    "sweet": false,
+    "bottled": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "arrabbiata",
+   "name": "Arrabbiata",
+   "aliases": [
+    "arrabiata"
+   ],
+   "pop": 30,
+   "tags": {
+    "colour": "red",
+    "spicy": true,
+    "servedHot": true,
+    "origin": "italy",
+    "tomato": true,
+    "dairy": false,
+    "egg": false,
+    "sweet": false,
+    "bottled": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "burger-sauce",
+   "name": "Burger Sauce",
+   "aliases": [
+    "big mac sauce",
+    "special sauce"
+   ],
+   "pop": 30,
+   "tags": {
+    "colour": "other",
+    "spicy": false,
+    "servedHot": false,
+    "origin": "usa",
+    "tomato": true,
+    "dairy": false,
+    "egg": true,
+    "sweet": false,
+    "bottled": true,
+    "words": 2
+   }
+  },
+  {
+   "id": "maple-syrup",
+   "name": "Maple Syrup",
+   "pop": 30,
+   "tags": {
+    "colour": "brown",
+    "spicy": false,
+    "servedHot": false,
+    "origin": "other",
+    "tomato": false,
+    "dairy": false,
+    "egg": false,
+    "sweet": true,
+    "bottled": true,
+    "words": 2
+   }
+  },
+  {
+   "id": "harissa",
+   "name": "Harissa",
+   "pop": 25,
+   "tags": {
+    "colour": "red",
+    "spicy": true,
+    "servedHot": false,
+    "origin": "other",
+    "tomato": false,
+    "dairy": false,
+    "egg": false,
+    "sweet": false,
+    "bottled": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "tahini",
+   "name": "Tahini",
+   "pop": 25,
+   "tags": {
+    "colour": "other",
+    "spicy": false,
+    "servedHot": false,
+    "origin": "other",
+    "tomato": false,
+    "dairy": false,
+    "egg": false,
+    "sweet": false,
+    "bottled": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "raita",
+   "name": "Raita",
+   "pop": 25,
+   "tags": {
+    "colour": "white",
+    "spicy": false,
+    "servedHot": false,
+    "origin": "asia",
+    "tomato": false,
+    "dairy": true,
+    "egg": false,
+    "sweet": false,
+    "bottled": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "pizza-sauce",
+   "name": "Pizza Sauce",
+   "pop": 25,
+   "tags": {
+    "colour": "red",
+    "spicy": false,
+    "servedHot": true,
+    "origin": "italy",
+    "tomato": true,
+    "dairy": false,
+    "egg": false,
+    "sweet": false,
+    "bottled": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "black-bean-sauce",
+   "name": "Black Bean Sauce",
+   "pop": 25,
+   "tags": {
+    "colour": "brown",
+    "spicy": false,
+    "servedHot": true,
+    "origin": "asia",
+    "tomato": false,
+    "dairy": false,
+    "egg": false,
+    "sweet": false,
+    "bottled": true,
+    "words": 3
+   }
+  },
+  {
+   "id": "nacho-cheese",
+   "name": "Nacho Cheese",
+   "aliases": [
+    "nacho cheese sauce",
+    "queso"
+   ],
+   "pop": 25,
+   "tags": {
+    "colour": "yellow",
+    "spicy": false,
+    "servedHot": true,
+    "origin": "usa",
+    "tomato": false,
+    "dairy": true,
+    "egg": false,
+    "sweet": false,
+    "bottled": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "tikka-masala-sauce",
+   "name": "Tikka Masala Sauce",
+   "aliases": [
+    "tikka masala"
+   ],
+   "pop": 25,
+   "tags": {
+    "colour": "other",
+    "spicy": true,
+    "servedHot": true,
+    "origin": "asia",
+    "tomato": true,
+    "dairy": true,
+    "egg": false,
+    "sweet": false,
+    "bottled": false,
+    "words": 3
+   }
+  },
+  {
+   "id": "garlic-butter",
+   "name": "Garlic Butter",
+   "pop": 25,
+   "tags": {
+    "colour": "yellow",
+    "spicy": false,
+    "servedHot": true,
+    "origin": "france",
+    "tomato": false,
+    "dairy": true,
+    "egg": false,
+    "sweet": false,
+    "bottled": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "hummus",
+   "name": "Hummus",
+   "aliases": [
+    "houmous"
+   ],
+   "pop": 25,
+   "tags": {
+    "colour": "other",
+    "spicy": false,
+    "servedHot": false,
+    "origin": "other",
+    "tomato": false,
+    "dairy": false,
+    "egg": false,
+    "sweet": false,
+    "bottled": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "parsley-sauce",
+   "name": "Parsley Sauce",
+   "pop": 20,
+   "tags": {
+    "colour": "white",
+    "spicy": false,
+    "servedHot": true,
+    "origin": "uk",
+    "tomato": false,
+    "dairy": true,
+    "egg": false,
+    "sweet": false,
+    "bottled": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "toffee-sauce",
+   "name": "Toffee Sauce",
+   "pop": 20,
+   "tags": {
+    "colour": "brown",
+    "spicy": false,
+    "servedHot": true,
+    "origin": "uk",
+    "tomato": false,
+    "dairy": true,
+    "egg": false,
+    "sweet": true,
+    "bottled": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "butterscotch",
+   "name": "Butterscotch",
+   "aliases": [
+    "butterscotch sauce"
+   ],
+   "pop": 20,
+   "tags": {
+    "colour": "brown",
+    "spicy": false,
+    "servedHot": true,
+    "origin": "uk",
+    "tomato": false,
+    "dairy": true,
+    "egg": false,
+    "sweet": true,
+    "bottled": true,
+    "words": 1
+   }
+  },
+  {
+   "id": "gochujang",
+   "name": "Gochujang",
+   "pop": 20,
+   "tags": {
+    "colour": "red",
+    "spicy": true,
+    "servedHot": false,
+    "origin": "asia",
+    "tomato": false,
+    "dairy": false,
+    "egg": false,
+    "sweet": true,
+    "bottled": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "puttanesca",
+   "name": "Puttanesca",
+   "pop": 20,
+   "tags": {
+    "colour": "red",
+    "spicy": false,
+    "servedHot": true,
+    "origin": "italy",
+    "tomato": true,
+    "dairy": false,
+    "egg": false,
+    "sweet": false,
+    "bottled": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "vodka-sauce",
+   "name": "Vodka Sauce",
+   "aliases": [
+    "penne alla vodka"
+   ],
+   "pop": 20,
+   "tags": {
+    "colour": "red",
+    "spicy": false,
+    "servedHot": true,
+    "origin": "italy",
+    "tomato": true,
+    "dairy": true,
+    "egg": false,
+    "sweet": false,
+    "bottled": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "marie-rose-sauce",
+   "name": "Marie Rose Sauce",
+   "aliases": [
+    "marie rose",
+    "prawn cocktail sauce"
+   ],
+   "pop": 20,
+   "tags": {
+    "colour": "other",
+    "spicy": false,
+    "servedHot": false,
+    "origin": "uk",
+    "tomato": true,
+    "dairy": false,
+    "egg": true,
+    "sweet": false,
+    "bottled": false,
+    "words": 3
+   }
+  },
+  {
+   "id": "plum-sauce",
+   "name": "Plum Sauce",
+   "aliases": [
+    "duck sauce"
+   ],
+   "pop": 20,
+   "tags": {
+    "colour": "other",
+    "spicy": false,
+    "servedHot": false,
+    "origin": "asia",
+    "tomato": false,
+    "dairy": false,
+    "egg": false,
+    "sweet": true,
+    "bottled": true,
+    "words": 2
+   }
+  },
+  {
+   "id": "jerk-sauce",
+   "name": "Jerk Sauce",
+   "aliases": [
+    "jerk"
+   ],
+   "pop": 20,
+   "tags": {
+    "colour": "brown",
+    "spicy": true,
+    "servedHot": false,
+    "origin": "other",
+    "tomato": false,
+    "dairy": false,
+    "egg": false,
+    "sweet": false,
+    "bottled": true,
+    "words": 2
+   }
+  },
+  {
+   "id": "mole",
+   "name": "Mole",
+   "aliases": [
+    "mole sauce",
+    "mole poblano"
+   ],
+   "pop": 20,
+   "tags": {
+    "colour": "brown",
+    "spicy": true,
+    "servedHot": true,
+    "origin": "mexico",
+    "tomato": false,
+    "dairy": false,
+    "egg": false,
+    "sweet": false,
+    "bottled": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "enchilada-sauce",
+   "name": "Enchilada Sauce",
+   "pop": 20,
+   "tags": {
+    "colour": "red",
+    "spicy": true,
+    "servedHot": true,
+    "origin": "mexico",
+    "tomato": true,
+    "dairy": false,
+    "egg": false,
+    "sweet": false,
+    "bottled": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "salsa-verde",
+   "name": "Salsa Verde",
+   "pop": 20,
+   "tags": {
+    "colour": "green",
+    "spicy": false,
+    "servedHot": false,
+    "origin": "italy",
+    "tomato": false,
+    "dairy": false,
+    "egg": false,
+    "sweet": false,
+    "bottled": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "katsu-sauce",
+   "name": "Katsu Sauce",
+   "aliases": [
+    "katsu curry sauce",
+    "tonkatsu sauce"
+   ],
+   "pop": 20,
+   "tags": {
+    "colour": "brown",
+    "spicy": false,
+    "servedHot": true,
+    "origin": "asia",
+    "tomato": false,
+    "dairy": false,
+    "egg": false,
+    "sweet": true,
+    "bottled": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "raspberry-coulis",
+   "name": "Raspberry Coulis",
+   "aliases": [
+    "coulis",
+    "fruit coulis"
+   ],
+   "pop": 15,
+   "tags": {
+    "colour": "red",
+    "spicy": false,
+    "servedHot": false,
+    "origin": "france",
+    "tomato": false,
+    "dairy": false,
+    "egg": false,
+    "sweet": true,
+    "bottled": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "ponzu",
+   "name": "Ponzu",
+   "pop": 15,
+   "tags": {
+    "colour": "brown",
+    "spicy": false,
+    "servedHot": false,
+    "origin": "asia",
+    "tomato": false,
+    "dairy": false,
+    "egg": false,
+    "sweet": false,
+    "bottled": true,
+    "words": 1
+   }
+  },
+  {
+   "id": "red-wine-jus",
+   "name": "Red Wine Jus",
+   "aliases": [
+    "jus",
+    "red wine sauce"
+   ],
+   "pop": 15,
+   "tags": {
+    "colour": "brown",
+    "spicy": false,
+    "servedHot": true,
+    "origin": "france",
+    "tomato": false,
+    "dairy": false,
+    "egg": false,
+    "sweet": false,
+    "bottled": false,
+    "words": 3
+   }
+  },
+  {
+   "id": "amatriciana",
+   "name": "Amatriciana",
+   "pop": 15,
+   "tags": {
+    "colour": "red",
+    "spicy": false,
+    "servedHot": true,
+    "origin": "italy",
+    "tomato": true,
+    "dairy": true,
+    "egg": false,
+    "sweet": false,
+    "bottled": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "cocktail-sauce",
+   "name": "Cocktail Sauce",
+   "aliases": [
+    "seafood sauce"
+   ],
+   "pop": 15,
+   "tags": {
+    "colour": "red",
+    "spicy": true,
+    "servedHot": false,
+    "origin": "usa",
+    "tomato": true,
+    "dairy": false,
+    "egg": false,
+    "sweet": false,
+    "bottled": true,
+    "words": 2
+   }
+  },
+  {
+   "id": "chipotle-mayo",
+   "name": "Chipotle Mayo",
+   "aliases": [
+    "chipotle sauce"
+   ],
+   "pop": 15,
+   "tags": {
+    "colour": "other",
+    "spicy": true,
+    "servedHot": false,
+    "origin": "usa",
+    "tomato": false,
+    "dairy": false,
+    "egg": true,
+    "sweet": false,
+    "bottled": true,
+    "words": 2
+   }
+  },
+  {
+   "id": "bread-sauce",
+   "name": "Bread Sauce",
+   "pop": 15,
+   "tags": {
+    "colour": "white",
+    "spicy": false,
+    "servedHot": true,
+    "origin": "uk",
+    "tomato": false,
+    "dairy": true,
+    "egg": false,
+    "sweet": false,
+    "bottled": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "veloute",
+   "name": "Velouté",
+   "aliases": [
+    "veloute"
+   ],
+   "pop": 10,
+   "tags": {
+    "colour": "white",
+    "spicy": false,
+    "servedHot": true,
+    "origin": "france",
+    "tomato": false,
+    "dairy": true,
+    "egg": false,
+    "sweet": false,
+    "bottled": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "espagnole",
+   "name": "Espagnole",
+   "pop": 10,
+   "tags": {
+    "colour": "brown",
+    "spicy": false,
+    "servedHot": true,
+    "origin": "france",
+    "tomato": true,
+    "dairy": true,
+    "egg": false,
+    "sweet": false,
+    "bottled": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "diane-sauce",
+   "name": "Diane Sauce",
+   "aliases": [
+    "steak diane sauce"
+   ],
+   "pop": 10,
+   "tags": {
+    "colour": "brown",
+    "spicy": false,
+    "servedHot": true,
+    "origin": "usa",
+    "tomato": false,
+    "dairy": true,
+    "egg": false,
+    "sweet": false,
+    "bottled": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "beurre-blanc",
+   "name": "Beurre Blanc",
+   "pop": 10,
+   "tags": {
+    "colour": "white",
+    "spicy": false,
+    "servedHot": true,
+    "origin": "france",
+    "tomato": false,
+    "dairy": true,
+    "egg": false,
+    "sweet": false,
+    "bottled": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "romesco",
+   "name": "Romesco",
+   "pop": 10,
+   "tags": {
+    "colour": "red",
+    "spicy": false,
+    "servedHot": false,
+    "origin": "other",
+    "tomato": true,
+    "dairy": false,
+    "egg": false,
+    "sweet": false,
+    "bottled": false,
+    "words": 1
+   }
+  }
+ ]
+}

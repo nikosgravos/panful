@@ -1,0 +1,50 @@
+{
+  "id": "fish-dangerous-tropical",
+  "area": "nature",
+  "prompt": "Name a fish",
+  "poolId": "fish",
+  "difficulty": "medium",
+  "vein": "Dangerous fish of warm waters",
+  "filters": [
+    {
+      "rule": "Not kept as a pet",
+      "test": {
+        "tag": "pet",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Not something people eat",
+      "test": {
+        "tag": "eaten",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "A one-word name",
+      "test": {
+        "tag": "words",
+        "op": "==",
+        "value": 1
+      }
+    },
+    {
+      "rule": "Can hurt people",
+      "test": {
+        "tag": "dangerous",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "Lives in tropical waters",
+      "test": {
+        "tag": "tropical",
+        "op": "==",
+        "value": true
+      }
+    }
+  ]
+}

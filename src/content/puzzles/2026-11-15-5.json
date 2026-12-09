@@ -1,0 +1,50 @@
+{
+  "id": "anime-original-japan",
+  "area": "screen",
+  "prompt": "Name an anime",
+  "poolId": "anime",
+  "difficulty": "hard",
+  "vein": "Pre-2005 originals set in Japan",
+  "filters": [
+    {
+      "rule": "Under 100 TV episodes",
+      "test": {
+        "tag": "longRunner",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "First came out before 2005",
+      "test": {
+        "tag": "debut",
+        "op": "<",
+        "value": 2005
+      }
+    },
+    {
+      "rule": "Not by Studio Ghibli",
+      "test": {
+        "tag": "ghibli",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Not based on a manga",
+      "test": {
+        "tag": "basedOnManga",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Set in Japan",
+      "test": {
+        "tag": "japanSetting",
+        "op": "==",
+        "value": true
+      }
+    }
+  ]
+}

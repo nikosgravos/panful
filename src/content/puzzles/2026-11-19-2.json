@@ -1,0 +1,50 @@
+{
+  "id": "scifi-space-robots-aliens",
+  "area": "screen",
+  "prompt": "Name a sci-fi film",
+  "poolId": "scifi",
+  "difficulty": "easy",
+  "vein": "Original space films with robots and aliens",
+  "filters": [
+    {
+      "rule": "Not based on a book",
+      "test": {
+        "tag": "basedOnBook",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Has a robot or AI character",
+      "test": {
+        "tag": "robot",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "Mostly set in space",
+      "test": {
+        "tag": "space",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "Not directed by George Lucas",
+      "test": {
+        "tag": "director",
+        "op": "!=",
+        "value": "lucas"
+      }
+    },
+    {
+      "rule": "Aliens appear on screen",
+      "test": {
+        "tag": "aliens",
+        "op": "==",
+        "value": true
+      }
+    }
+  ]
+}

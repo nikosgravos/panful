@@ -1,0 +1,50 @@
+{
+  "id": "rapper-group-actors",
+  "area": "music",
+  "prompt": "Name a rapper",
+  "poolId": "rapper",
+  "difficulty": "easy",
+  "vein": "Old-school group rappers turned film stars",
+  "filters": [
+    {
+      "rule": "Not from the South",
+      "test": {
+        "tag": "fromRegion",
+        "op": "!=",
+        "value": "south"
+      }
+    },
+    {
+      "rule": "First big hit before 2000",
+      "test": {
+        "tag": "debutDecade",
+        "op": "<",
+        "value": 2000
+      }
+    },
+    {
+      "rule": "Has starred in a film",
+      "test": {
+        "tag": "actor",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "Was in a group or duo",
+      "test": {
+        "tag": "memberGroup",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "Not known as a producer",
+      "test": {
+        "tag": "producer",
+        "op": "==",
+        "value": false
+      }
+    }
+  ]
+}

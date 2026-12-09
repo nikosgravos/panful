@@ -1,0 +1,50 @@
+{
+  "id": "pasta-plain-ribbons",
+  "area": "food",
+  "prompt": "Name a pasta",
+  "poolId": "pasta",
+  "difficulty": "easy",
+  "vein": "Plain long ribbons and strands",
+  "filters": [
+    {
+      "rule": "No meat or fish",
+      "test": {
+        "tag": "meat",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Not a hollow tube",
+      "test": {
+        "tag": "hollow",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Not served in tomato sauce",
+      "test": {
+        "tag": "tomato",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Long strands or ribbons",
+      "test": {
+        "tag": "form",
+        "op": "==",
+        "value": "long"
+      }
+    },
+    {
+      "rule": "A one-word name",
+      "test": {
+        "tag": "words",
+        "op": "==",
+        "value": 1
+      }
+    }
+  ]
+}

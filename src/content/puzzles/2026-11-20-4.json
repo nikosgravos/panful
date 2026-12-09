@@ -1,0 +1,50 @@
+{
+  "id": "houseplant-shady-toxic",
+  "area": "home",
+  "prompt": "Name a houseplant",
+  "poolId": "houseplant",
+  "difficulty": "medium",
+  "vein": "Shade-proof plain greens that pets mustn't eat",
+  "filters": [
+    {
+      "rule": "Poisonous to cats or dogs",
+      "test": {
+        "tag": "toxicPets",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "Under a metre tall indoors",
+      "test": {
+        "tag": "size",
+        "op": "!=",
+        "value": "large"
+      }
+    },
+    {
+      "rule": "Copes with low light",
+      "test": {
+        "tag": "lowLight",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "Plain green leaves",
+      "test": {
+        "tag": "patterned",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Not from the Americas",
+      "test": {
+        "tag": "nativeTo",
+        "op": "!=",
+        "value": "americas"
+      }
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "id": "composer-russian-no-ballet",
+  "area": "music",
+  "prompt": "Name a composer",
+  "poolId": "composer",
+  "difficulty": "hard",
+  "vein": "Russian composers with no famous ballet",
+  "filters": [
+    {
+      "rule": "Lived past 40",
+      "test": {
+        "tag": "diedYoung",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Not from the Baroque era",
+      "test": {
+        "tag": "era",
+        "op": "!=",
+        "value": "baroque"
+      }
+    },
+    {
+      "rule": "Known by one name",
+      "test": {
+        "tag": "words",
+        "op": "==",
+        "value": 1
+      }
+    },
+    {
+      "rule": "Born in Russia",
+      "test": {
+        "tag": "from",
+        "op": "==",
+        "value": "russia"
+      }
+    },
+    {
+      "rule": "No famous ballet",
+      "test": {
+        "tag": "ballet",
+        "op": "==",
+        "value": false
+      }
+    }
+  ]
+}

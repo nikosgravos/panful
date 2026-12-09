@@ -1,0 +1,50 @@
+{
+  "id": "reptile-giant-snakes",
+  "area": "nature",
+  "prompt": "Name a reptile",
+  "poolId": "reptile",
+  "difficulty": "medium",
+  "vein": "Giant two-word snakes of Africa and Asia",
+  "filters": [
+    {
+      "rule": "Not often kept as a pet",
+      "test": {
+        "tag": "pet",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Has no legs",
+      "test": {
+        "tag": "legs",
+        "op": "==",
+        "value": 0
+      }
+    },
+    {
+      "rule": "Not from the Americas",
+      "test": {
+        "tag": "native",
+        "op": "!=",
+        "value": "americas"
+      }
+    },
+    {
+      "rule": "Longer than a person is tall",
+      "test": {
+        "tag": "size",
+        "op": "==",
+        "value": "large"
+      }
+    },
+    {
+      "rule": "A two-word name",
+      "test": {
+        "tag": "words",
+        "op": "==",
+        "value": 2
+      }
+    }
+  ]
+}

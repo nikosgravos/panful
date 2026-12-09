@@ -1,0 +1,50 @@
+{
+  "id": "usstate-landlocked-west",
+  "area": "world",
+  "prompt": "Name a US state",
+  "poolId": "usstate",
+  "difficulty": "hard",
+  "vein": "Landlocked western states with no NBA team",
+  "filters": [
+    {
+      "rule": "Not named after a person",
+      "test": {
+        "tag": "namedPerson",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "In the western US",
+      "test": {
+        "tag": "region",
+        "op": "==",
+        "value": "west"
+      }
+    },
+    {
+      "rule": "No NBA team",
+      "test": {
+        "tag": "nba",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Doesn't border Canada",
+      "test": {
+        "tag": "bordersCanada",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "No coastline",
+      "test": {
+        "tag": "coast",
+        "op": "==",
+        "value": false
+      }
+    }
+  ]
+}

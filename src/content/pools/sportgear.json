@@ -1,0 +1,2026 @@
+{
+ "id": "sportgear",
+ "title": "Sports equipment",
+ "rules": "A piece of sports or exercise equipment, by its everyday name. Whole sports and venues (a pitch, a pool) don't count. kind = ball, hitter (bats, rackets, clubs, sticks), wear (clothing and protection worn by players), ride (boards, boats, skates, bikes you ride on or in), gym (exercise kit), other. hits = used to hit or strike something. teamSport = mainly used in team sports. water = used in or on water. winter = used on snow or ice. size = small (fits in one hand), medium, large (as big as a person or bigger). wheels = has wheels. metal = mainly made of metal. olympic = used in a sport at the Paris 2024 or Milan Cortina 2026 Olympics. sportInName = its name includes the name of a sport (tennis racket, golf ball, hockey stick). thrown = thrown or launched through the air in play.",
+ "source": "Hand-made list: scripts/pools/lists/sportgear.txt (npm run pool:list sportgear)",
+ "built": "2026-12-09",
+ "answers": [
+  {
+   "id": "football",
+   "name": "Football",
+   "aliases": [
+    "soccer ball",
+    "soccerball"
+   ],
+   "pop": 95,
+   "tags": {
+    "kind": "ball",
+    "hits": false,
+    "teamSport": true,
+    "water": false,
+    "winter": false,
+    "size": "medium",
+    "wheels": false,
+    "metal": false,
+    "olympic": true,
+    "sportInName": true,
+    "thrown": false
+   }
+  },
+  {
+   "id": "tennis-racket",
+   "name": "Tennis Racket",
+   "aliases": [
+    "tennis racquet",
+    "racket",
+    "racquet"
+   ],
+   "pop": 90,
+   "tags": {
+    "kind": "hitter",
+    "hits": true,
+    "teamSport": false,
+    "water": false,
+    "winter": false,
+    "size": "medium",
+    "wheels": false,
+    "metal": false,
+    "olympic": true,
+    "sportInName": true,
+    "thrown": false
+   }
+  },
+  {
+   "id": "basketball",
+   "name": "Basketball",
+   "pop": 85,
+   "tags": {
+    "kind": "ball",
+    "hits": false,
+    "teamSport": true,
+    "water": false,
+    "winter": false,
+    "size": "medium",
+    "wheels": false,
+    "metal": false,
+    "olympic": true,
+    "sportInName": true,
+    "thrown": true
+   }
+  },
+  {
+   "id": "golf-club",
+   "name": "Golf Club",
+   "aliases": [
+    "golf clubs",
+    "club",
+    "driver",
+    "putter",
+    "iron"
+   ],
+   "pop": 85,
+   "tags": {
+    "kind": "hitter",
+    "hits": true,
+    "teamSport": false,
+    "water": false,
+    "winter": false,
+    "size": "medium",
+    "wheels": false,
+    "metal": true,
+    "olympic": true,
+    "sportInName": true,
+    "thrown": false
+   }
+  },
+  {
+   "id": "baseball-bat",
+   "name": "Baseball Bat",
+   "aliases": [
+    "bat"
+   ],
+   "pop": 80,
+   "tags": {
+    "kind": "hitter",
+    "hits": true,
+    "teamSport": true,
+    "water": false,
+    "winter": false,
+    "size": "medium",
+    "wheels": false,
+    "metal": false,
+    "olympic": false,
+    "sportInName": true,
+    "thrown": false
+   }
+  },
+  {
+   "id": "hockey-stick",
+   "name": "Hockey Stick",
+   "aliases": [
+    "ice hockey stick",
+    "field hockey stick"
+   ],
+   "pop": 75,
+   "tags": {
+    "kind": "hitter",
+    "hits": true,
+    "teamSport": true,
+    "water": false,
+    "winter": false,
+    "size": "medium",
+    "wheels": false,
+    "metal": false,
+    "olympic": true,
+    "sportInName": true,
+    "thrown": false
+   }
+  },
+  {
+   "id": "helmet",
+   "name": "Helmet",
+   "aliases": [
+    "crash helmet",
+    "cycling helmet",
+    "batting helmet"
+   ],
+   "pop": 75,
+   "tags": {
+    "kind": "wear",
+    "hits": false,
+    "teamSport": false,
+    "water": false,
+    "winter": false,
+    "size": "medium",
+    "wheels": false,
+    "metal": false,
+    "olympic": true,
+    "sportInName": false,
+    "thrown": false
+   }
+  },
+  {
+   "id": "skateboard",
+   "name": "Skateboard",
+   "pop": 70,
+   "tags": {
+    "kind": "ride",
+    "hits": false,
+    "teamSport": false,
+    "water": false,
+    "winter": false,
+    "size": "medium",
+    "wheels": true,
+    "metal": false,
+    "olympic": true,
+    "sportInName": false,
+    "thrown": false
+   }
+  },
+  {
+   "id": "skis",
+   "name": "Skis",
+   "aliases": [
+    "ski"
+   ],
+   "pop": 70,
+   "tags": {
+    "kind": "ride",
+    "hits": false,
+    "teamSport": false,
+    "water": false,
+    "winter": true,
+    "size": "large",
+    "wheels": false,
+    "metal": false,
+    "olympic": true,
+    "sportInName": false,
+    "thrown": false
+   }
+  },
+  {
+   "id": "boxing-gloves",
+   "name": "Boxing Gloves",
+   "aliases": [
+    "boxing glove"
+   ],
+   "pop": 70,
+   "tags": {
+    "kind": "wear",
+    "hits": true,
+    "teamSport": false,
+    "water": false,
+    "winter": false,
+    "size": "medium",
+    "wheels": false,
+    "metal": false,
+    "olympic": true,
+    "sportInName": true,
+    "thrown": false
+   }
+  },
+  {
+   "id": "cricket-bat",
+   "name": "Cricket Bat",
+   "pop": 65,
+   "tags": {
+    "kind": "hitter",
+    "hits": true,
+    "teamSport": true,
+    "water": false,
+    "winter": false,
+    "size": "medium",
+    "wheels": false,
+    "metal": false,
+    "olympic": false,
+    "sportInName": true,
+    "thrown": false
+   }
+  },
+  {
+   "id": "tennis-ball",
+   "name": "Tennis Ball",
+   "pop": 65,
+   "tags": {
+    "kind": "ball",
+    "hits": false,
+    "teamSport": false,
+    "water": false,
+    "winter": false,
+    "size": "small",
+    "wheels": false,
+    "metal": false,
+    "olympic": true,
+    "sportInName": true,
+    "thrown": false
+   }
+  },
+  {
+   "id": "golf-ball",
+   "name": "Golf Ball",
+   "pop": 60,
+   "tags": {
+    "kind": "ball",
+    "hits": false,
+    "teamSport": false,
+    "water": false,
+    "winter": false,
+    "size": "small",
+    "wheels": false,
+    "metal": false,
+    "olympic": true,
+    "sportInName": true,
+    "thrown": false
+   }
+  },
+  {
+   "id": "surfboard",
+   "name": "Surfboard",
+   "pop": 60,
+   "tags": {
+    "kind": "ride",
+    "hits": false,
+    "teamSport": false,
+    "water": true,
+    "winter": false,
+    "size": "large",
+    "wheels": false,
+    "metal": false,
+    "olympic": true,
+    "sportInName": false,
+    "thrown": false
+   }
+  },
+  {
+   "id": "bicycle",
+   "name": "Bicycle",
+   "aliases": [
+    "bike",
+    "racing bike"
+   ],
+   "pop": 60,
+   "tags": {
+    "kind": "ride",
+    "hits": false,
+    "teamSport": false,
+    "water": false,
+    "winter": false,
+    "size": "large",
+    "wheels": true,
+    "metal": true,
+    "olympic": true,
+    "sportInName": false,
+    "thrown": false
+   }
+  },
+  {
+   "id": "dumbbell",
+   "name": "Dumbbell",
+   "aliases": [
+    "dumbbells",
+    "hand weights"
+   ],
+   "pop": 60,
+   "tags": {
+    "kind": "gym",
+    "hits": false,
+    "teamSport": false,
+    "water": false,
+    "winter": false,
+    "size": "small",
+    "wheels": false,
+    "metal": true,
+    "olympic": false,
+    "sportInName": false,
+    "thrown": false
+   }
+  },
+  {
+   "id": "snowboard",
+   "name": "Snowboard",
+   "pop": 55,
+   "tags": {
+    "kind": "ride",
+    "hits": false,
+    "teamSport": false,
+    "water": false,
+    "winter": true,
+    "size": "large",
+    "wheels": false,
+    "metal": false,
+    "olympic": true,
+    "sportInName": false,
+    "thrown": false
+   }
+  },
+  {
+   "id": "shin-pads",
+   "name": "Shin Pads",
+   "aliases": [
+    "shin guards",
+    "shin pad"
+   ],
+   "pop": 55,
+   "tags": {
+    "kind": "wear",
+    "hits": false,
+    "teamSport": true,
+    "water": false,
+    "winter": false,
+    "size": "medium",
+    "wheels": false,
+    "metal": false,
+    "olympic": true,
+    "sportInName": false,
+    "thrown": false
+   }
+  },
+  {
+   "id": "goggles",
+   "name": "Goggles",
+   "aliases": [
+    "swimming goggles",
+    "ski goggles"
+   ],
+   "pop": 55,
+   "tags": {
+    "kind": "wear",
+    "hits": false,
+    "teamSport": false,
+    "water": true,
+    "winter": false,
+    "size": "small",
+    "wheels": false,
+    "metal": false,
+    "olympic": true,
+    "sportInName": false,
+    "thrown": false
+   }
+  },
+  {
+   "id": "ice-skates",
+   "name": "Ice Skates",
+   "aliases": [
+    "skates"
+   ],
+   "pop": 55,
+   "tags": {
+    "kind": "ride",
+    "hits": false,
+    "teamSport": false,
+    "water": false,
+    "winter": true,
+    "size": "medium",
+    "wheels": false,
+    "metal": true,
+    "olympic": true,
+    "sportInName": false,
+    "thrown": false
+   }
+  },
+  {
+   "id": "rugby-ball",
+   "name": "Rugby Ball",
+   "pop": 55,
+   "tags": {
+    "kind": "ball",
+    "hits": false,
+    "teamSport": true,
+    "water": false,
+    "winter": false,
+    "size": "medium",
+    "wheels": false,
+    "metal": false,
+    "olympic": true,
+    "sportInName": true,
+    "thrown": true
+   }
+  },
+  {
+   "id": "baseball",
+   "name": "Baseball",
+   "pop": 55,
+   "tags": {
+    "kind": "ball",
+    "hits": false,
+    "teamSport": true,
+    "water": false,
+    "winter": false,
+    "size": "small",
+    "wheels": false,
+    "metal": false,
+    "olympic": false,
+    "sportInName": true,
+    "thrown": true
+   }
+  },
+  {
+   "id": "volleyball",
+   "name": "Volleyball",
+   "pop": 55,
+   "tags": {
+    "kind": "ball",
+    "hits": false,
+    "teamSport": true,
+    "water": false,
+    "winter": false,
+    "size": "medium",
+    "wheels": false,
+    "metal": false,
+    "olympic": true,
+    "sportInName": true,
+    "thrown": false
+   }
+  },
+  {
+   "id": "barbell",
+   "name": "Barbell",
+   "pop": 50,
+   "tags": {
+    "kind": "gym",
+    "hits": false,
+    "teamSport": false,
+    "water": false,
+    "winter": false,
+    "size": "large",
+    "wheels": false,
+    "metal": true,
+    "olympic": true,
+    "sportInName": false,
+    "thrown": false
+   }
+  },
+  {
+   "id": "shuttlecock",
+   "name": "Shuttlecock",
+   "aliases": [
+    "birdie",
+    "shuttle"
+   ],
+   "pop": 50,
+   "tags": {
+    "kind": "other",
+    "hits": false,
+    "teamSport": false,
+    "water": false,
+    "winter": false,
+    "size": "small",
+    "wheels": false,
+    "metal": false,
+    "olympic": true,
+    "sportInName": false,
+    "thrown": false
+   }
+  },
+  {
+   "id": "javelin",
+   "name": "Javelin",
+   "pop": 50,
+   "tags": {
+    "kind": "other",
+    "hits": false,
+    "teamSport": false,
+    "water": false,
+    "winter": false,
+    "size": "large",
+    "wheels": false,
+    "metal": true,
+    "olympic": true,
+    "sportInName": false,
+    "thrown": true
+   }
+  },
+  {
+   "id": "skipping-rope",
+   "name": "Skipping Rope",
+   "aliases": [
+    "jump rope"
+   ],
+   "pop": 50,
+   "tags": {
+    "kind": "gym",
+    "hits": false,
+    "teamSport": false,
+    "water": false,
+    "winter": false,
+    "size": "medium",
+    "wheels": false,
+    "metal": false,
+    "olympic": false,
+    "sportInName": false,
+    "thrown": false
+   }
+  },
+  {
+   "id": "baseball-glove",
+   "name": "Baseball Glove",
+   "aliases": [
+    "baseball mitt",
+    "mitt",
+    "glove"
+   ],
+   "pop": 50,
+   "tags": {
+    "kind": "wear",
+    "hits": false,
+    "teamSport": true,
+    "water": false,
+    "winter": false,
+    "size": "medium",
+    "wheels": false,
+    "metal": false,
+    "olympic": false,
+    "sportInName": true,
+    "thrown": false
+   }
+  },
+  {
+   "id": "american-football",
+   "name": "American Football",
+   "aliases": [
+    "gridiron ball"
+   ],
+   "pop": 50,
+   "tags": {
+    "kind": "ball",
+    "hits": false,
+    "teamSport": true,
+    "water": false,
+    "winter": false,
+    "size": "medium",
+    "wheels": false,
+    "metal": false,
+    "olympic": false,
+    "sportInName": true,
+    "thrown": true
+   }
+  },
+  {
+   "id": "puck",
+   "name": "Puck",
+   "aliases": [
+    "hockey puck"
+   ],
+   "pop": 45,
+   "tags": {
+    "kind": "other",
+    "hits": false,
+    "teamSport": true,
+    "water": false,
+    "winter": true,
+    "size": "small",
+    "wheels": false,
+    "metal": false,
+    "olympic": true,
+    "sportInName": false,
+    "thrown": false
+   }
+  },
+  {
+   "id": "frisbee",
+   "name": "Frisbee",
+   "aliases": [
+    "flying disc"
+   ],
+   "pop": 45,
+   "tags": {
+    "kind": "other",
+    "hits": false,
+    "teamSport": false,
+    "water": false,
+    "winter": false,
+    "size": "small",
+    "wheels": false,
+    "metal": false,
+    "olympic": false,
+    "sportInName": false,
+    "thrown": true
+   }
+  },
+  {
+   "id": "discus",
+   "name": "Discus",
+   "pop": 45,
+   "tags": {
+    "kind": "other",
+    "hits": false,
+    "teamSport": false,
+    "water": false,
+    "winter": false,
+    "size": "small",
+    "wheels": false,
+    "metal": true,
+    "olympic": true,
+    "sportInName": false,
+    "thrown": true
+   }
+  },
+  {
+   "id": "roller-skates",
+   "name": "Roller Skates",
+   "aliases": [
+    "rollerskates"
+   ],
+   "pop": 45,
+   "tags": {
+    "kind": "ride",
+    "hits": false,
+    "teamSport": false,
+    "water": false,
+    "winter": false,
+    "size": "medium",
+    "wheels": true,
+    "metal": false,
+    "olympic": false,
+    "sportInName": false,
+    "thrown": false
+   }
+  },
+  {
+   "id": "treadmill",
+   "name": "Treadmill",
+   "aliases": [
+    "running machine"
+   ],
+   "pop": 45,
+   "tags": {
+    "kind": "gym",
+    "hits": false,
+    "teamSport": false,
+    "water": false,
+    "winter": false,
+    "size": "large",
+    "wheels": false,
+    "metal": true,
+    "olympic": false,
+    "sportInName": false,
+    "thrown": false
+   }
+  },
+  {
+   "id": "bowling-ball",
+   "name": "Bowling Ball",
+   "pop": 45,
+   "tags": {
+    "kind": "ball",
+    "hits": false,
+    "teamSport": false,
+    "water": false,
+    "winter": false,
+    "size": "medium",
+    "wheels": false,
+    "metal": false,
+    "olympic": false,
+    "sportInName": true,
+    "thrown": false
+   }
+  },
+  {
+   "id": "darts",
+   "name": "Darts",
+   "aliases": [
+    "dart"
+   ],
+   "pop": 45,
+   "tags": {
+    "kind": "other",
+    "hits": false,
+    "teamSport": false,
+    "water": false,
+    "winter": false,
+    "size": "small",
+    "wheels": false,
+    "metal": true,
+    "olympic": false,
+    "sportInName": true,
+    "thrown": true
+   }
+  },
+  {
+   "id": "shot-put",
+   "name": "Shot Put",
+   "aliases": [
+    "shot"
+   ],
+   "pop": 40,
+   "tags": {
+    "kind": "other",
+    "hits": false,
+    "teamSport": false,
+    "water": false,
+    "winter": false,
+    "size": "small",
+    "wheels": false,
+    "metal": true,
+    "olympic": true,
+    "sportInName": false,
+    "thrown": true
+   }
+  },
+  {
+   "id": "rollerblades",
+   "name": "Rollerblades",
+   "aliases": [
+    "inline skates"
+   ],
+   "pop": 40,
+   "tags": {
+    "kind": "ride",
+    "hits": false,
+    "teamSport": false,
+    "water": false,
+    "winter": false,
+    "size": "medium",
+    "wheels": true,
+    "metal": false,
+    "olympic": false,
+    "sportInName": false,
+    "thrown": false
+   }
+  },
+  {
+   "id": "kettlebell",
+   "name": "Kettlebell",
+   "pop": 40,
+   "tags": {
+    "kind": "gym",
+    "hits": false,
+    "teamSport": false,
+    "water": false,
+    "winter": false,
+    "size": "small",
+    "wheels": false,
+    "metal": true,
+    "olympic": false,
+    "sportInName": false,
+    "thrown": false
+   }
+  },
+  {
+   "id": "pool-cue",
+   "name": "Pool Cue",
+   "aliases": [
+    "cue",
+    "snooker cue"
+   ],
+   "pop": 40,
+   "tags": {
+    "kind": "hitter",
+    "hits": true,
+    "teamSport": false,
+    "water": false,
+    "winter": false,
+    "size": "large",
+    "wheels": false,
+    "metal": false,
+    "olympic": false,
+    "sportInName": true,
+    "thrown": false
+   }
+  },
+  {
+   "id": "table-tennis-bat",
+   "name": "Table Tennis Bat",
+   "aliases": [
+    "ping pong paddle",
+    "ping pong bat",
+    "table tennis paddle"
+   ],
+   "pop": 40,
+   "tags": {
+    "kind": "hitter",
+    "hits": true,
+    "teamSport": false,
+    "water": false,
+    "winter": false,
+    "size": "small",
+    "wheels": false,
+    "metal": false,
+    "olympic": true,
+    "sportInName": true,
+    "thrown": false
+   }
+  },
+  {
+   "id": "badminton-racket",
+   "name": "Badminton Racket",
+   "aliases": [
+    "badminton racquet"
+   ],
+   "pop": 40,
+   "tags": {
+    "kind": "hitter",
+    "hits": true,
+    "teamSport": false,
+    "water": false,
+    "winter": false,
+    "size": "medium",
+    "wheels": false,
+    "metal": false,
+    "olympic": true,
+    "sportInName": true,
+    "thrown": false
+   }
+  },
+  {
+   "id": "cricket-ball",
+   "name": "Cricket Ball",
+   "pop": 40,
+   "tags": {
+    "kind": "ball",
+    "hits": false,
+    "teamSport": true,
+    "water": false,
+    "winter": false,
+    "size": "small",
+    "wheels": false,
+    "metal": false,
+    "olympic": false,
+    "sportInName": true,
+    "thrown": true
+   }
+  },
+  {
+   "id": "mouthguard",
+   "name": "Mouthguard",
+   "aliases": [
+    "gum shield",
+    "mouth guard"
+   ],
+   "pop": 40,
+   "tags": {
+    "kind": "wear",
+    "hits": false,
+    "teamSport": false,
+    "water": false,
+    "winter": false,
+    "size": "small",
+    "wheels": false,
+    "metal": false,
+    "olympic": true,
+    "sportInName": false,
+    "thrown": false
+   }
+  },
+  {
+   "id": "bow-and-arrow",
+   "name": "Bow and Arrow",
+   "aliases": [
+    "bow",
+    "arrow",
+    "bow and arrows"
+   ],
+   "pop": 40,
+   "tags": {
+    "kind": "other",
+    "hits": false,
+    "teamSport": false,
+    "water": false,
+    "winter": false,
+    "size": "large",
+    "wheels": false,
+    "metal": false,
+    "olympic": true,
+    "sportInName": false,
+    "thrown": true
+   }
+  },
+  {
+   "id": "football-boots",
+   "name": "Football Boots",
+   "aliases": [
+    "cleats",
+    "football cleats",
+    "boots"
+   ],
+   "pop": 40,
+   "tags": {
+    "kind": "wear",
+    "hits": false,
+    "teamSport": true,
+    "water": false,
+    "winter": false,
+    "size": "medium",
+    "wheels": false,
+    "metal": false,
+    "olympic": true,
+    "sportInName": true,
+    "thrown": false
+   }
+  },
+  {
+   "id": "paddle",
+   "name": "Paddle",
+   "pop": 35,
+   "tags": {
+    "kind": "other",
+    "hits": false,
+    "teamSport": false,
+    "water": true,
+    "winter": false,
+    "size": "large",
+    "wheels": false,
+    "metal": false,
+    "olympic": true,
+    "sportInName": false,
+    "thrown": false
+   }
+  },
+  {
+   "id": "oar",
+   "name": "Oar",
+   "aliases": [
+    "oars"
+   ],
+   "pop": 35,
+   "tags": {
+    "kind": "other",
+    "hits": false,
+    "teamSport": false,
+    "water": true,
+    "winter": false,
+    "size": "large",
+    "wheels": false,
+    "metal": false,
+    "olympic": true,
+    "sportInName": false,
+    "thrown": false
+   }
+  },
+  {
+   "id": "kayak",
+   "name": "Kayak",
+   "pop": 35,
+   "tags": {
+    "kind": "ride",
+    "hits": false,
+    "teamSport": false,
+    "water": true,
+    "winter": false,
+    "size": "large",
+    "wheels": false,
+    "metal": false,
+    "olympic": true,
+    "sportInName": false,
+    "thrown": false
+   }
+  },
+  {
+   "id": "canoe",
+   "name": "Canoe",
+   "pop": 35,
+   "tags": {
+    "kind": "ride",
+    "hits": false,
+    "teamSport": false,
+    "water": true,
+    "winter": false,
+    "size": "large",
+    "wheels": false,
+    "metal": false,
+    "olympic": true,
+    "sportInName": false,
+    "thrown": false
+   }
+  },
+  {
+   "id": "wetsuit",
+   "name": "Wetsuit",
+   "pop": 35,
+   "tags": {
+    "kind": "wear",
+    "hits": false,
+    "teamSport": false,
+    "water": true,
+    "winter": false,
+    "size": "large",
+    "wheels": false,
+    "metal": false,
+    "olympic": false,
+    "sportInName": false,
+    "thrown": false
+   }
+  },
+  {
+   "id": "flippers",
+   "name": "Flippers",
+   "aliases": [
+    "fins",
+    "swim fins"
+   ],
+   "pop": 35,
+   "tags": {
+    "kind": "wear",
+    "hits": false,
+    "teamSport": false,
+    "water": true,
+    "winter": false,
+    "size": "medium",
+    "wheels": false,
+    "metal": false,
+    "olympic": false,
+    "sportInName": false,
+    "thrown": false
+   }
+  },
+  {
+   "id": "sledge",
+   "name": "Sledge",
+   "aliases": [
+    "sled",
+    "toboggan"
+   ],
+   "pop": 35,
+   "tags": {
+    "kind": "ride",
+    "hits": false,
+    "teamSport": false,
+    "water": false,
+    "winter": true,
+    "size": "large",
+    "wheels": false,
+    "metal": false,
+    "olympic": false,
+    "sportInName": false,
+    "thrown": false
+   }
+  },
+  {
+   "id": "whistle",
+   "name": "Whistle",
+   "aliases": [
+    "referee's whistle"
+   ],
+   "pop": 35,
+   "tags": {
+    "kind": "other",
+    "hits": false,
+    "teamSport": true,
+    "water": false,
+    "winter": false,
+    "size": "small",
+    "wheels": false,
+    "metal": true,
+    "olympic": false,
+    "sportInName": false,
+    "thrown": false
+   }
+  },
+  {
+   "id": "net",
+   "name": "Net",
+   "pop": 35,
+   "tags": {
+    "kind": "other",
+    "hits": false,
+    "teamSport": false,
+    "water": false,
+    "winter": false,
+    "size": "large",
+    "wheels": false,
+    "metal": false,
+    "olympic": true,
+    "sportInName": false,
+    "thrown": false
+   }
+  },
+  {
+   "id": "punching-bag",
+   "name": "Punching Bag",
+   "aliases": [
+    "punchbag",
+    "heavy bag",
+    "boxing bag"
+   ],
+   "pop": 35,
+   "tags": {
+    "kind": "gym",
+    "hits": false,
+    "teamSport": false,
+    "water": false,
+    "winter": false,
+    "size": "large",
+    "wheels": false,
+    "metal": false,
+    "olympic": false,
+    "sportInName": true,
+    "thrown": false
+   }
+  },
+  {
+   "id": "yoga-mat",
+   "name": "Yoga Mat",
+   "aliases": [
+    "exercise mat"
+   ],
+   "pop": 35,
+   "tags": {
+    "kind": "gym",
+    "hits": false,
+    "teamSport": false,
+    "water": false,
+    "winter": false,
+    "size": "large",
+    "wheels": false,
+    "metal": false,
+    "olympic": false,
+    "sportInName": true,
+    "thrown": false
+   }
+  },
+  {
+   "id": "trampoline",
+   "name": "Trampoline",
+   "pop": 35,
+   "tags": {
+    "kind": "gym",
+    "hits": false,
+    "teamSport": false,
+    "water": false,
+    "winter": false,
+    "size": "large",
+    "wheels": false,
+    "metal": true,
+    "olympic": true,
+    "sportInName": false,
+    "thrown": false
+   }
+  },
+  {
+   "id": "running-shoes",
+   "name": "Running Shoes",
+   "aliases": [
+    "trainers",
+    "sneakers",
+    "spikes",
+    "running spikes"
+   ],
+   "pop": 35,
+   "tags": {
+    "kind": "wear",
+    "hits": false,
+    "teamSport": false,
+    "water": false,
+    "winter": false,
+    "size": "medium",
+    "wheels": false,
+    "metal": false,
+    "olympic": true,
+    "sportInName": true,
+    "thrown": false
+   }
+  },
+  {
+   "id": "dartboard",
+   "name": "Dartboard",
+   "pop": 30,
+   "tags": {
+    "kind": "other",
+    "hits": false,
+    "teamSport": false,
+    "water": false,
+    "winter": false,
+    "size": "medium",
+    "wheels": false,
+    "metal": false,
+    "olympic": false,
+    "sportInName": true,
+    "thrown": false
+   }
+  },
+  {
+   "id": "snorkel",
+   "name": "Snorkel",
+   "pop": 30,
+   "tags": {
+    "kind": "wear",
+    "hits": false,
+    "teamSport": false,
+    "water": true,
+    "winter": false,
+    "size": "small",
+    "wheels": false,
+    "metal": false,
+    "olympic": false,
+    "sportInName": false,
+    "thrown": false
+   }
+  },
+  {
+   "id": "swimming-cap",
+   "name": "Swimming Cap",
+   "aliases": [
+    "swim cap",
+    "bathing cap"
+   ],
+   "pop": 30,
+   "tags": {
+    "kind": "wear",
+    "hits": false,
+    "teamSport": false,
+    "water": true,
+    "winter": false,
+    "size": "small",
+    "wheels": false,
+    "metal": false,
+    "olympic": true,
+    "sportInName": true,
+    "thrown": false
+   }
+  },
+  {
+   "id": "bobsleigh",
+   "name": "Bobsleigh",
+   "aliases": [
+    "bobsled"
+   ],
+   "pop": 30,
+   "tags": {
+    "kind": "ride",
+    "hits": false,
+    "teamSport": true,
+    "water": false,
+    "winter": true,
+    "size": "large",
+    "wheels": false,
+    "metal": true,
+    "olympic": true,
+    "sportInName": false,
+    "thrown": false
+   }
+  },
+  {
+   "id": "curling-stone",
+   "name": "Curling Stone",
+   "aliases": [
+    "curling rock"
+   ],
+   "pop": 30,
+   "tags": {
+    "kind": "other",
+    "hits": false,
+    "teamSport": true,
+    "water": false,
+    "winter": true,
+    "size": "medium",
+    "wheels": false,
+    "metal": false,
+    "olympic": true,
+    "sportInName": true,
+    "thrown": false
+   }
+  },
+  {
+   "id": "ski-poles",
+   "name": "Ski Poles",
+   "aliases": [
+    "ski pole",
+    "ski sticks"
+   ],
+   "pop": 30,
+   "tags": {
+    "kind": "other",
+    "hits": false,
+    "teamSport": false,
+    "water": false,
+    "winter": true,
+    "size": "large",
+    "wheels": false,
+    "metal": true,
+    "olympic": true,
+    "sportInName": true,
+    "thrown": false
+   }
+  },
+  {
+   "id": "stopwatch",
+   "name": "Stopwatch",
+   "pop": 30,
+   "tags": {
+    "kind": "other",
+    "hits": false,
+    "teamSport": false,
+    "water": false,
+    "winter": false,
+    "size": "small",
+    "wheels": false,
+    "metal": false,
+    "olympic": false,
+    "sportInName": false,
+    "thrown": false
+   }
+  },
+  {
+   "id": "goalposts",
+   "name": "Goalposts",
+   "aliases": [
+    "goal",
+    "goalpost"
+   ],
+   "pop": 30,
+   "tags": {
+    "kind": "other",
+    "hits": false,
+    "teamSport": true,
+    "water": false,
+    "winter": false,
+    "size": "large",
+    "wheels": false,
+    "metal": true,
+    "olympic": true,
+    "sportInName": false,
+    "thrown": false
+   }
+  },
+  {
+   "id": "hurdles",
+   "name": "Hurdles",
+   "aliases": [
+    "hurdle"
+   ],
+   "pop": 30,
+   "tags": {
+    "kind": "other",
+    "hits": false,
+    "teamSport": false,
+    "water": false,
+    "winter": false,
+    "size": "medium",
+    "wheels": false,
+    "metal": true,
+    "olympic": true,
+    "sportInName": false,
+    "thrown": false
+   }
+  },
+  {
+   "id": "exercise-bike",
+   "name": "Exercise Bike",
+   "aliases": [
+    "stationary bike",
+    "spin bike"
+   ],
+   "pop": 30,
+   "tags": {
+    "kind": "gym",
+    "hits": false,
+    "teamSport": false,
+    "water": false,
+    "winter": false,
+    "size": "large",
+    "wheels": true,
+    "metal": true,
+    "olympic": false,
+    "sportInName": false,
+    "thrown": false
+   }
+  },
+  {
+   "id": "rowing-machine",
+   "name": "Rowing Machine",
+   "aliases": [
+    "erg",
+    "ergometer"
+   ],
+   "pop": 30,
+   "tags": {
+    "kind": "gym",
+    "hits": false,
+    "teamSport": false,
+    "water": false,
+    "winter": false,
+    "size": "large",
+    "wheels": false,
+    "metal": true,
+    "olympic": false,
+    "sportInName": true,
+    "thrown": false
+   }
+  },
+  {
+   "id": "squash-racket",
+   "name": "Squash Racket",
+   "aliases": [
+    "squash racquet"
+   ],
+   "pop": 25,
+   "tags": {
+    "kind": "hitter",
+    "hits": true,
+    "teamSport": false,
+    "water": false,
+    "winter": false,
+    "size": "medium",
+    "wheels": false,
+    "metal": false,
+    "olympic": false,
+    "sportInName": true,
+    "thrown": false
+   }
+  },
+  {
+   "id": "stumps",
+   "name": "Stumps",
+   "aliases": [
+    "wickets",
+    "wicket",
+    "bails"
+   ],
+   "pop": 25,
+   "tags": {
+    "kind": "other",
+    "hits": false,
+    "teamSport": true,
+    "water": false,
+    "winter": false,
+    "size": "medium",
+    "wheels": false,
+    "metal": false,
+    "olympic": false,
+    "sportInName": false,
+    "thrown": false
+   }
+  },
+  {
+   "id": "relay-baton",
+   "name": "Relay Baton",
+   "aliases": [
+    "baton"
+   ],
+   "pop": 25,
+   "tags": {
+    "kind": "other",
+    "hits": false,
+    "teamSport": true,
+    "water": false,
+    "winter": false,
+    "size": "small",
+    "wheels": false,
+    "metal": true,
+    "olympic": true,
+    "sportInName": false,
+    "thrown": false
+   }
+  },
+  {
+   "id": "medicine-ball",
+   "name": "Medicine Ball",
+   "pop": 25,
+   "tags": {
+    "kind": "ball",
+    "hits": false,
+    "teamSport": false,
+    "water": false,
+    "winter": false,
+    "size": "medium",
+    "wheels": false,
+    "metal": false,
+    "olympic": false,
+    "sportInName": false,
+    "thrown": true
+   }
+  },
+  {
+   "id": "balance-beam",
+   "name": "Balance Beam",
+   "aliases": [
+    "beam"
+   ],
+   "pop": 25,
+   "tags": {
+    "kind": "gym",
+    "hits": false,
+    "teamSport": false,
+    "water": false,
+    "winter": false,
+    "size": "large",
+    "wheels": false,
+    "metal": false,
+    "olympic": true,
+    "sportInName": false,
+    "thrown": false
+   }
+  },
+  {
+   "id": "saddle",
+   "name": "Saddle",
+   "pop": 25,
+   "tags": {
+    "kind": "other",
+    "hits": false,
+    "teamSport": false,
+    "water": false,
+    "winter": false,
+    "size": "medium",
+    "wheels": false,
+    "metal": false,
+    "olympic": true,
+    "sportInName": false,
+    "thrown": false
+   }
+  },
+  {
+   "id": "bowling-pin",
+   "name": "Bowling Pin",
+   "aliases": [
+    "skittle",
+    "tenpin",
+    "pin"
+   ],
+   "pop": 25,
+   "tags": {
+    "kind": "other",
+    "hits": false,
+    "teamSport": false,
+    "water": false,
+    "winter": false,
+    "size": "medium",
+    "wheels": false,
+    "metal": false,
+    "olympic": false,
+    "sportInName": true,
+    "thrown": false
+   }
+  },
+  {
+   "id": "knee-pads",
+   "name": "Knee Pads",
+   "pop": 25,
+   "tags": {
+    "kind": "wear",
+    "hits": false,
+    "teamSport": false,
+    "water": false,
+    "winter": false,
+    "size": "medium",
+    "wheels": false,
+    "metal": false,
+    "olympic": true,
+    "sportInName": false,
+    "thrown": false
+   }
+  },
+  {
+   "id": "netball",
+   "name": "Netball",
+   "pop": 25,
+   "tags": {
+    "kind": "ball",
+    "hits": false,
+    "teamSport": true,
+    "water": false,
+    "winter": false,
+    "size": "medium",
+    "wheels": false,
+    "metal": false,
+    "olympic": false,
+    "sportInName": true,
+    "thrown": true
+   }
+  },
+  {
+   "id": "curling-broom",
+   "name": "Curling Broom",
+   "aliases": [
+    "curling brush"
+   ],
+   "pop": 20,
+   "tags": {
+    "kind": "other",
+    "hits": false,
+    "teamSport": true,
+    "water": false,
+    "winter": true,
+    "size": "large",
+    "wheels": false,
+    "metal": false,
+    "olympic": true,
+    "sportInName": true,
+    "thrown": false
+   }
+  },
+  {
+   "id": "pole-vault-pole",
+   "name": "Pole Vault Pole",
+   "aliases": [
+    "vaulting pole"
+   ],
+   "pop": 20,
+   "tags": {
+    "kind": "other",
+    "hits": false,
+    "teamSport": false,
+    "water": false,
+    "winter": false,
+    "size": "large",
+    "wheels": false,
+    "metal": false,
+    "olympic": true,
+    "sportInName": true,
+    "thrown": false
+   }
+  },
+  {
+   "id": "hammer",
+   "name": "Hammer",
+   "aliases": [
+    "athletics hammer"
+   ],
+   "pop": 20,
+   "tags": {
+    "kind": "other",
+    "hits": false,
+    "teamSport": false,
+    "water": false,
+    "winter": false,
+    "size": "medium",
+    "wheels": false,
+    "metal": true,
+    "olympic": true,
+    "sportInName": false,
+    "thrown": true
+   }
+  },
+  {
+   "id": "exercise-ball",
+   "name": "Exercise Ball",
+   "aliases": [
+    "swiss ball",
+    "gym ball",
+    "yoga ball"
+   ],
+   "pop": 20,
+   "tags": {
+    "kind": "ball",
+    "hits": false,
+    "teamSport": false,
+    "water": false,
+    "winter": false,
+    "size": "large",
+    "wheels": false,
+    "metal": false,
+    "olympic": false,
+    "sportInName": false,
+    "thrown": false
+   }
+  },
+  {
+   "id": "pommel-horse",
+   "name": "Pommel Horse",
+   "pop": 20,
+   "tags": {
+    "kind": "gym",
+    "hits": false,
+    "teamSport": false,
+    "water": false,
+    "winter": false,
+    "size": "large",
+    "wheels": false,
+    "metal": false,
+    "olympic": true,
+    "sportInName": false,
+    "thrown": false
+   }
+  },
+  {
+   "id": "parallel-bars",
+   "name": "Parallel Bars",
+   "pop": 20,
+   "tags": {
+    "kind": "gym",
+    "hits": false,
+    "teamSport": false,
+    "water": false,
+    "winter": false,
+    "size": "large",
+    "wheels": false,
+    "metal": true,
+    "olympic": true,
+    "sportInName": false,
+    "thrown": false
+   }
+  },
+  {
+   "id": "climbing-harness",
+   "name": "Climbing Harness",
+   "aliases": [
+    "harness"
+   ],
+   "pop": 20,
+   "tags": {
+    "kind": "wear",
+    "hits": false,
+    "teamSport": false,
+    "water": false,
+    "winter": false,
+    "size": "medium",
+    "wheels": false,
+    "metal": false,
+    "olympic": true,
+    "sportInName": true,
+    "thrown": false
+   }
+  },
+  {
+   "id": "fencing-sword",
+   "name": "Fencing Sword",
+   "aliases": [
+    "foil",
+    "épée",
+    "epee",
+    "sabre"
+   ],
+   "pop": 20,
+   "tags": {
+    "kind": "hitter",
+    "hits": true,
+    "teamSport": false,
+    "water": false,
+    "winter": false,
+    "size": "large",
+    "wheels": false,
+    "metal": true,
+    "olympic": true,
+    "sportInName": true,
+    "thrown": false
+   }
+  },
+  {
+   "id": "lacrosse-stick",
+   "name": "Lacrosse Stick",
+   "pop": 20,
+   "tags": {
+    "kind": "hitter",
+    "hits": true,
+    "teamSport": true,
+    "water": false,
+    "winter": false,
+    "size": "large",
+    "wheels": false,
+    "metal": false,
+    "olympic": false,
+    "sportInName": true,
+    "thrown": false
+   }
+  },
+  {
+   "id": "golf-tee",
+   "name": "Golf Tee",
+   "aliases": [
+    "tee"
+   ],
+   "pop": 20,
+   "tags": {
+    "kind": "other",
+    "hits": false,
+    "teamSport": false,
+    "water": false,
+    "winter": false,
+    "size": "small",
+    "wheels": false,
+    "metal": false,
+    "olympic": true,
+    "sportInName": true,
+    "thrown": false
+   }
+  },
+  {
+   "id": "sweatband",
+   "name": "Sweatband",
+   "aliases": [
+    "wristband",
+    "headband"
+   ],
+   "pop": 20,
+   "tags": {
+    "kind": "wear",
+    "hits": false,
+    "teamSport": false,
+    "water": false,
+    "winter": false,
+    "size": "small",
+    "wheels": false,
+    "metal": false,
+    "olympic": false,
+    "sportInName": false,
+    "thrown": false
+   }
+  },
+  {
+   "id": "handball",
+   "name": "Handball",
+   "pop": 20,
+   "tags": {
+    "kind": "ball",
+    "hits": false,
+    "teamSport": true,
+    "water": false,
+    "winter": false,
+    "size": "medium",
+    "wheels": false,
+    "metal": false,
+    "olympic": true,
+    "sportInName": true,
+    "thrown": true
+   }
+  },
+  {
+   "id": "beach-ball",
+   "name": "Beach Ball",
+   "pop": 20,
+   "tags": {
+    "kind": "ball",
+    "hits": false,
+    "teamSport": false,
+    "water": false,
+    "winter": false,
+    "size": "large",
+    "wheels": false,
+    "metal": false,
+    "olympic": false,
+    "sportInName": false,
+    "thrown": true
+   }
+  },
+  {
+   "id": "starting-blocks",
+   "name": "Starting Blocks",
+   "pop": 15,
+   "tags": {
+    "kind": "other",
+    "hits": false,
+    "teamSport": false,
+    "water": false,
+    "winter": false,
+    "size": "medium",
+    "wheels": false,
+    "metal": true,
+    "olympic": true,
+    "sportInName": false,
+    "thrown": false
+   }
+  },
+  {
+   "id": "carabiner",
+   "name": "Carabiner",
+   "aliases": [
+    "karabiner"
+   ],
+   "pop": 15,
+   "tags": {
+    "kind": "other",
+    "hits": false,
+    "teamSport": false,
+    "water": false,
+    "winter": false,
+    "size": "small",
+    "wheels": false,
+    "metal": true,
+    "olympic": true,
+    "sportInName": false,
+    "thrown": false
+   }
+  },
+  {
+   "id": "croquet-mallet",
+   "name": "Croquet Mallet",
+   "aliases": [
+    "mallet"
+   ],
+   "pop": 15,
+   "tags": {
+    "kind": "hitter",
+    "hits": true,
+    "teamSport": false,
+    "water": false,
+    "winter": false,
+    "size": "large",
+    "wheels": false,
+    "metal": false,
+    "olympic": false,
+    "sportInName": true,
+    "thrown": false
+   }
+  },
+  {
+   "id": "headguard",
+   "name": "Headguard",
+   "aliases": [
+    "head guard",
+    "scrum cap"
+   ],
+   "pop": 15,
+   "tags": {
+    "kind": "wear",
+    "hits": false,
+    "teamSport": false,
+    "water": false,
+    "winter": false,
+    "size": "medium",
+    "wheels": false,
+    "metal": false,
+    "olympic": true,
+    "sportInName": false,
+    "thrown": false
+   }
+  },
+  {
+   "id": "hurley",
+   "name": "Hurley",
+   "aliases": [
+    "hurl",
+    "camán"
+   ],
+   "pop": 10,
+   "tags": {
+    "kind": "hitter",
+    "hits": true,
+    "teamSport": true,
+    "water": false,
+    "winter": false,
+    "size": "medium",
+    "wheels": false,
+    "metal": false,
+    "olympic": false,
+    "sportInName": false,
+    "thrown": false
+   }
+  },
+  {
+   "id": "polo-mallet",
+   "name": "Polo Mallet",
+   "pop": 10,
+   "tags": {
+    "kind": "hitter",
+    "hits": true,
+    "teamSport": true,
+    "water": false,
+    "winter": false,
+    "size": "large",
+    "wheels": false,
+    "metal": false,
+    "olympic": false,
+    "sportInName": true,
+    "thrown": false
+   }
+  },
+  {
+   "id": "water-polo-ball",
+   "name": "Water Polo Ball",
+   "pop": 10,
+   "tags": {
+    "kind": "ball",
+    "hits": false,
+    "teamSport": true,
+    "water": true,
+    "winter": false,
+    "size": "medium",
+    "wheels": false,
+    "metal": false,
+    "olympic": true,
+    "sportInName": true,
+    "thrown": true
+   }
+  }
+ ]
+}

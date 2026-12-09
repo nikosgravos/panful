@@ -1,0 +1,1499 @@
+{
+ "id": "landmark",
+ "title": "Famous landmarks",
+ "rules": "A famous landmark or sight anywhere in the world, by its everyday name. Whole cities and countries don't count. kind = tower (towers and skyscrapers), bridge, building (palaces, churches, castles, museums, theatres), monument (statues, arches, signs, memorials, walls, fountains), ruins (ancient ruins and sites), natural. continent = europe, asia, africa, northamerica, southamerica, oceania. built = the year it was finished (or begun, if never finished); negative for BC; blank for natural wonders. religious = a place of worship (a church, mosque or temple). inside = visitors can go inside it. inCapital = in a capital city. words = how many words in its name.",
+ "source": "Hand-made list: scripts/pools/lists/landmark.txt (npm run pool:list landmark)",
+ "built": "2026-12-09",
+ "answers": [
+  {
+   "id": "eiffel-tower",
+   "name": "Eiffel Tower",
+   "aliases": [
+    "eiffel",
+    "tour eiffel",
+    "la tour eiffel"
+   ],
+   "pop": 98,
+   "tags": {
+    "kind": "tower",
+    "continent": "europe",
+    "built": 1889,
+    "religious": false,
+    "inside": true,
+    "inCapital": true,
+    "words": 2
+   }
+  },
+  {
+   "id": "statue-of-liberty",
+   "name": "Statue of Liberty",
+   "aliases": [
+    "lady liberty"
+   ],
+   "pop": 95,
+   "tags": {
+    "kind": "monument",
+    "continent": "northamerica",
+    "built": 1886,
+    "religious": false,
+    "inside": true,
+    "inCapital": false,
+    "words": 3
+   }
+  },
+  {
+   "id": "great-wall-of-china",
+   "name": "Great Wall of China",
+   "aliases": [
+    "great wall",
+    "the great wall"
+   ],
+   "pop": 92,
+   "tags": {
+    "kind": "monument",
+    "continent": "asia",
+    "built": -220,
+    "religious": false,
+    "inside": false,
+    "inCapital": false,
+    "words": 4
+   }
+  },
+  {
+   "id": "pyramids-of-giza",
+   "name": "Pyramids of Giza",
+   "aliases": [
+    "pyramids",
+    "great pyramid",
+    "great pyramid of giza",
+    "the pyramids",
+    "giza pyramids"
+   ],
+   "pop": 90,
+   "tags": {
+    "kind": "ruins",
+    "continent": "africa",
+    "built": -2560,
+    "religious": false,
+    "inside": true,
+    "inCapital": false,
+    "words": 3
+   }
+  },
+  {
+   "id": "big-ben",
+   "name": "Big Ben",
+   "aliases": [
+    "elizabeth tower"
+   ],
+   "pop": 90,
+   "tags": {
+    "kind": "tower",
+    "continent": "europe",
+    "built": 1859,
+    "religious": false,
+    "inside": false,
+    "inCapital": true,
+    "words": 2
+   }
+  },
+  {
+   "id": "taj-mahal",
+   "name": "Taj Mahal",
+   "pop": 85,
+   "tags": {
+    "kind": "building",
+    "continent": "asia",
+    "built": 1653,
+    "religious": false,
+    "inside": true,
+    "inCapital": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "colosseum",
+   "name": "Colosseum",
+   "aliases": [
+    "the colosseum",
+    "coliseum"
+   ],
+   "pop": 85,
+   "tags": {
+    "kind": "ruins",
+    "continent": "europe",
+    "built": 80,
+    "religious": false,
+    "inside": true,
+    "inCapital": true,
+    "words": 1
+   }
+  },
+  {
+   "id": "leaning-tower-of-pisa",
+   "name": "Leaning Tower of Pisa",
+   "aliases": [
+    "tower of pisa",
+    "pisa"
+   ],
+   "pop": 80,
+   "tags": {
+    "kind": "tower",
+    "continent": "europe",
+    "built": 1372,
+    "religious": false,
+    "inside": true,
+    "inCapital": false,
+    "words": 4
+   }
+  },
+  {
+   "id": "sydney-opera-house",
+   "name": "Sydney Opera House",
+   "aliases": [
+    "opera house"
+   ],
+   "pop": 80,
+   "tags": {
+    "kind": "building",
+    "continent": "oceania",
+    "built": 1973,
+    "religious": false,
+    "inside": true,
+    "inCapital": false,
+    "words": 3
+   }
+  },
+  {
+   "id": "golden-gate-bridge",
+   "name": "Golden Gate Bridge",
+   "aliases": [
+    "golden gate"
+   ],
+   "pop": 75,
+   "tags": {
+    "kind": "bridge",
+    "continent": "northamerica",
+    "built": 1937,
+    "religious": false,
+    "inside": false,
+    "inCapital": false,
+    "words": 3
+   }
+  },
+  {
+   "id": "christ-the-redeemer",
+   "name": "Christ the Redeemer",
+   "aliases": [
+    "cristo redentor"
+   ],
+   "pop": 75,
+   "tags": {
+    "kind": "monument",
+    "continent": "southamerica",
+    "built": 1931,
+    "religious": true,
+    "inside": false,
+    "inCapital": false,
+    "words": 3
+   }
+  },
+  {
+   "id": "machu-picchu",
+   "name": "Machu Picchu",
+   "pop": 70,
+   "tags": {
+    "kind": "ruins",
+    "continent": "southamerica",
+    "built": 1450,
+    "religious": false,
+    "inside": false,
+    "inCapital": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "stonehenge",
+   "name": "Stonehenge",
+   "pop": 70,
+   "tags": {
+    "kind": "ruins",
+    "continent": "europe",
+    "built": -2500,
+    "religious": false,
+    "inside": false,
+    "inCapital": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "empire-state-building",
+   "name": "Empire State Building",
+   "aliases": [
+    "empire state"
+   ],
+   "pop": 65,
+   "tags": {
+    "kind": "tower",
+    "continent": "northamerica",
+    "built": 1931,
+    "religious": false,
+    "inside": true,
+    "inCapital": false,
+    "words": 3
+   }
+  },
+  {
+   "id": "burj-khalifa",
+   "name": "Burj Khalifa",
+   "pop": 65,
+   "tags": {
+    "kind": "tower",
+    "continent": "asia",
+    "built": 2010,
+    "religious": false,
+    "inside": true,
+    "inCapital": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "grand-canyon",
+   "name": "Grand Canyon",
+   "pop": 60,
+   "tags": {
+    "kind": "natural",
+    "continent": "northamerica",
+    "religious": false,
+    "inside": false,
+    "inCapital": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "mount-rushmore",
+   "name": "Mount Rushmore",
+   "aliases": [
+    "rushmore"
+   ],
+   "pop": 60,
+   "tags": {
+    "kind": "monument",
+    "continent": "northamerica",
+    "built": 1941,
+    "religious": false,
+    "inside": false,
+    "inCapital": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "tower-bridge",
+   "name": "Tower Bridge",
+   "pop": 55,
+   "tags": {
+    "kind": "bridge",
+    "continent": "europe",
+    "built": 1894,
+    "religious": false,
+    "inside": true,
+    "inCapital": true,
+    "words": 2
+   }
+  },
+  {
+   "id": "buckingham-palace",
+   "name": "Buckingham Palace",
+   "pop": 55,
+   "tags": {
+    "kind": "building",
+    "continent": "europe",
+    "built": 1703,
+    "religious": false,
+    "inside": true,
+    "inCapital": true,
+    "words": 2
+   }
+  },
+  {
+   "id": "acropolis",
+   "name": "Acropolis",
+   "aliases": [
+    "parthenon",
+    "the acropolis",
+    "the parthenon"
+   ],
+   "pop": 55,
+   "tags": {
+    "kind": "ruins",
+    "continent": "europe",
+    "built": -432,
+    "religious": true,
+    "inside": false,
+    "inCapital": true,
+    "words": 1
+   }
+  },
+  {
+   "id": "notre-dame",
+   "name": "Notre-Dame",
+   "aliases": [
+    "notre dame",
+    "notre-dame de paris",
+    "notre dame cathedral"
+   ],
+   "pop": 55,
+   "tags": {
+    "kind": "building",
+    "continent": "europe",
+    "built": 1345,
+    "religious": true,
+    "inside": true,
+    "inCapital": true,
+    "words": 1
+   }
+  },
+  {
+   "id": "arc-de-triomphe",
+   "name": "Arc de Triomphe",
+   "pop": 55,
+   "tags": {
+    "kind": "monument",
+    "continent": "europe",
+    "built": 1836,
+    "religious": false,
+    "inside": true,
+    "inCapital": true,
+    "words": 3
+   }
+  },
+  {
+   "id": "louvre",
+   "name": "Louvre",
+   "aliases": [
+    "the louvre",
+    "louvre museum",
+    "louvre pyramid"
+   ],
+   "pop": 55,
+   "tags": {
+    "kind": "building",
+    "continent": "europe",
+    "built": 1793,
+    "religious": false,
+    "inside": true,
+    "inCapital": true,
+    "words": 1
+   }
+  },
+  {
+   "id": "sphinx",
+   "name": "Sphinx",
+   "aliases": [
+    "great sphinx",
+    "great sphinx of giza",
+    "the sphinx"
+   ],
+   "pop": 55,
+   "tags": {
+    "kind": "monument",
+    "continent": "africa",
+    "built": -2500,
+    "religious": false,
+    "inside": false,
+    "inCapital": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "niagara-falls",
+   "name": "Niagara Falls",
+   "aliases": [
+    "niagara"
+   ],
+   "pop": 55,
+   "tags": {
+    "kind": "natural",
+    "continent": "northamerica",
+    "religious": false,
+    "inside": false,
+    "inCapital": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "sagrada-familia",
+   "name": "Sagrada Família",
+   "aliases": [
+    "sagrada familia"
+   ],
+   "pop": 50,
+   "tags": {
+    "kind": "building",
+    "continent": "europe",
+    "built": 1882,
+    "religious": true,
+    "inside": true,
+    "inCapital": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "hollywood-sign",
+   "name": "Hollywood Sign",
+   "aliases": [
+    "hollywood"
+   ],
+   "pop": 50,
+   "tags": {
+    "kind": "monument",
+    "continent": "northamerica",
+    "built": 1923,
+    "religious": false,
+    "inside": false,
+    "inCapital": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "times-square",
+   "name": "Times Square",
+   "pop": 50,
+   "tags": {
+    "kind": "other",
+    "continent": "northamerica",
+    "built": 1904,
+    "religious": false,
+    "inside": false,
+    "inCapital": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "london-eye",
+   "name": "London Eye",
+   "aliases": [
+    "millennium wheel"
+   ],
+   "pop": 50,
+   "tags": {
+    "kind": "other",
+    "continent": "europe",
+    "built": 2000,
+    "religious": false,
+    "inside": true,
+    "inCapital": true,
+    "words": 2
+   }
+  },
+  {
+   "id": "white-house",
+   "name": "White House",
+   "aliases": [
+    "the white house"
+   ],
+   "pop": 50,
+   "tags": {
+    "kind": "building",
+    "continent": "northamerica",
+    "built": 1800,
+    "religious": false,
+    "inside": true,
+    "inCapital": true,
+    "words": 2
+   }
+  },
+  {
+   "id": "mount-everest",
+   "name": "Mount Everest",
+   "aliases": [
+    "everest"
+   ],
+   "pop": 50,
+   "tags": {
+    "kind": "natural",
+    "continent": "asia",
+    "religious": false,
+    "inside": false,
+    "inCapital": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "petra",
+   "name": "Petra",
+   "aliases": [
+    "the treasury"
+   ],
+   "pop": 45,
+   "tags": {
+    "kind": "ruins",
+    "continent": "asia",
+    "built": 50,
+    "religious": false,
+    "inside": false,
+    "inCapital": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "angkor-wat",
+   "name": "Angkor Wat",
+   "aliases": [
+    "angkor"
+   ],
+   "pop": 45,
+   "tags": {
+    "kind": "building",
+    "continent": "asia",
+    "built": 1150,
+    "religious": true,
+    "inside": true,
+    "inCapital": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "kremlin",
+   "name": "Kremlin",
+   "aliases": [
+    "the kremlin"
+   ],
+   "pop": 45,
+   "tags": {
+    "kind": "building",
+    "continent": "europe",
+    "built": 1495,
+    "religious": false,
+    "inside": true,
+    "inCapital": true,
+    "words": 1
+   }
+  },
+  {
+   "id": "brandenburg-gate",
+   "name": "Brandenburg Gate",
+   "pop": 45,
+   "tags": {
+    "kind": "monument",
+    "continent": "europe",
+    "built": 1791,
+    "religious": false,
+    "inside": false,
+    "inCapital": true,
+    "words": 2
+   }
+  },
+  {
+   "id": "tower-of-london",
+   "name": "Tower of London",
+   "pop": 45,
+   "tags": {
+    "kind": "building",
+    "continent": "europe",
+    "built": 1078,
+    "religious": false,
+    "inside": true,
+    "inCapital": true,
+    "words": 3
+   }
+  },
+  {
+   "id": "trevi-fountain",
+   "name": "Trevi Fountain",
+   "aliases": [
+    "trevi"
+   ],
+   "pop": 45,
+   "tags": {
+    "kind": "monument",
+    "continent": "europe",
+    "built": 1762,
+    "religious": false,
+    "inside": false,
+    "inCapital": true,
+    "words": 2
+   }
+  },
+  {
+   "id": "easter-island-statues",
+   "name": "Easter Island Statues",
+   "aliases": [
+    "moai",
+    "easter island heads",
+    "easter island"
+   ],
+   "pop": 45,
+   "tags": {
+    "kind": "monument",
+    "continent": "oceania",
+    "built": 1250,
+    "religious": false,
+    "inside": false,
+    "inCapital": false,
+    "words": 3
+   }
+  },
+  {
+   "id": "st-basil-s-cathedral",
+   "name": "St Basil's Cathedral",
+   "aliases": [
+    "st basils",
+    "saint basil's cathedral",
+    "st basil's"
+   ],
+   "pop": 40,
+   "tags": {
+    "kind": "building",
+    "continent": "europe",
+    "built": 1561,
+    "religious": true,
+    "inside": true,
+    "inCapital": true,
+    "words": 3
+   }
+  },
+  {
+   "id": "neuschwanstein-castle",
+   "name": "Neuschwanstein Castle",
+   "aliases": [
+    "neuschwanstein"
+   ],
+   "pop": 40,
+   "tags": {
+    "kind": "building",
+    "continent": "europe",
+    "built": 1886,
+    "religious": false,
+    "inside": true,
+    "inCapital": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "uluru",
+   "name": "Uluru",
+   "aliases": [
+    "ayers rock"
+   ],
+   "pop": 40,
+   "tags": {
+    "kind": "natural",
+    "continent": "oceania",
+    "religious": false,
+    "inside": false,
+    "inCapital": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "st-peter-s-basilica",
+   "name": "St Peter's Basilica",
+   "aliases": [
+    "st peters",
+    "saint peter's basilica",
+    "st peter's"
+   ],
+   "pop": 40,
+   "tags": {
+    "kind": "building",
+    "continent": "europe",
+    "built": 1626,
+    "religious": true,
+    "inside": true,
+    "inCapital": true,
+    "words": 3
+   }
+  },
+  {
+   "id": "forbidden-city",
+   "name": "Forbidden City",
+   "aliases": [
+    "the forbidden city"
+   ],
+   "pop": 40,
+   "tags": {
+    "kind": "building",
+    "continent": "asia",
+    "built": 1420,
+    "religious": false,
+    "inside": true,
+    "inCapital": true,
+    "words": 2
+   }
+  },
+  {
+   "id": "terracotta-army",
+   "name": "Terracotta Army",
+   "aliases": [
+    "terracotta warriors"
+   ],
+   "pop": 40,
+   "tags": {
+    "kind": "ruins",
+    "continent": "asia",
+    "built": -210,
+    "religious": false,
+    "inside": true,
+    "inCapital": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "chichen-itza",
+   "name": "Chichen Itza",
+   "aliases": [
+    "chichén itzá",
+    "el castillo"
+   ],
+   "pop": 40,
+   "tags": {
+    "kind": "ruins",
+    "continent": "northamerica",
+    "built": 1000,
+    "religious": true,
+    "inside": false,
+    "inCapital": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "versailles",
+   "name": "Versailles",
+   "aliases": [
+    "palace of versailles"
+   ],
+   "pop": 40,
+   "tags": {
+    "kind": "building",
+    "continent": "europe",
+    "built": 1682,
+    "religious": false,
+    "inside": true,
+    "inCapital": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "great-barrier-reef",
+   "name": "Great Barrier Reef",
+   "pop": 40,
+   "tags": {
+    "kind": "natural",
+    "continent": "oceania",
+    "religious": false,
+    "inside": false,
+    "inCapital": false,
+    "words": 3
+   }
+  },
+  {
+   "id": "sydney-harbour-bridge",
+   "name": "Sydney Harbour Bridge",
+   "aliases": [
+    "harbour bridge"
+   ],
+   "pop": 40,
+   "tags": {
+    "kind": "bridge",
+    "continent": "oceania",
+    "built": 1932,
+    "religious": false,
+    "inside": false,
+    "inCapital": false,
+    "words": 3
+   }
+  },
+  {
+   "id": "berlin-wall",
+   "name": "Berlin Wall",
+   "pop": 40,
+   "tags": {
+    "kind": "monument",
+    "continent": "europe",
+    "built": 1961,
+    "religious": false,
+    "inside": false,
+    "inCapital": true,
+    "words": 2
+   }
+  },
+  {
+   "id": "mount-fuji",
+   "name": "Mount Fuji",
+   "aliases": [
+    "fuji"
+   ],
+   "pop": 40,
+   "tags": {
+    "kind": "natural",
+    "continent": "asia",
+    "religious": false,
+    "inside": false,
+    "inCapital": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "hagia-sophia",
+   "name": "Hagia Sophia",
+   "aliases": [
+    "aya sofya"
+   ],
+   "pop": 35,
+   "tags": {
+    "kind": "building",
+    "continent": "europe",
+    "built": 537,
+    "religious": true,
+    "inside": true,
+    "inCapital": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "westminster-abbey",
+   "name": "Westminster Abbey",
+   "pop": 35,
+   "tags": {
+    "kind": "building",
+    "continent": "europe",
+    "built": 1269,
+    "religious": true,
+    "inside": true,
+    "inCapital": true,
+    "words": 2
+   }
+  },
+  {
+   "id": "sistine-chapel",
+   "name": "Sistine Chapel",
+   "pop": 35,
+   "tags": {
+    "kind": "building",
+    "continent": "europe",
+    "built": 1481,
+    "religious": true,
+    "inside": true,
+    "inCapital": true,
+    "words": 2
+   }
+  },
+  {
+   "id": "petronas-towers",
+   "name": "Petronas Towers",
+   "aliases": [
+    "petronas twin towers"
+   ],
+   "pop": 35,
+   "tags": {
+    "kind": "tower",
+    "continent": "asia",
+    "built": 1998,
+    "religious": false,
+    "inside": true,
+    "inCapital": true,
+    "words": 2
+   }
+  },
+  {
+   "id": "cn-tower",
+   "name": "CN Tower",
+   "pop": 35,
+   "tags": {
+    "kind": "tower",
+    "continent": "northamerica",
+    "built": 1976,
+    "religious": false,
+    "inside": true,
+    "inCapital": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "space-needle",
+   "name": "Space Needle",
+   "pop": 35,
+   "tags": {
+    "kind": "tower",
+    "continent": "northamerica",
+    "built": 1962,
+    "religious": false,
+    "inside": true,
+    "inCapital": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "alcatraz",
+   "name": "Alcatraz",
+   "pop": 35,
+   "tags": {
+    "kind": "building",
+    "continent": "northamerica",
+    "built": 1912,
+    "religious": false,
+    "inside": true,
+    "inCapital": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "brooklyn-bridge",
+   "name": "Brooklyn Bridge",
+   "pop": 35,
+   "tags": {
+    "kind": "bridge",
+    "continent": "northamerica",
+    "built": 1883,
+    "religious": false,
+    "inside": false,
+    "inCapital": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "victoria-falls",
+   "name": "Victoria Falls",
+   "aliases": [
+    "mosi-oa-tunya"
+   ],
+   "pop": 35,
+   "tags": {
+    "kind": "natural",
+    "continent": "africa",
+    "religious": false,
+    "inside": false,
+    "inCapital": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "edinburgh-castle",
+   "name": "Edinburgh Castle",
+   "pop": 30,
+   "tags": {
+    "kind": "building",
+    "continent": "europe",
+    "built": 1103,
+    "religious": false,
+    "inside": true,
+    "inCapital": true,
+    "words": 2
+   }
+  },
+  {
+   "id": "st-paul-s-cathedral",
+   "name": "St Paul's Cathedral",
+   "aliases": [
+    "st pauls",
+    "saint paul's cathedral"
+   ],
+   "pop": 30,
+   "tags": {
+    "kind": "building",
+    "continent": "europe",
+    "built": 1710,
+    "religious": true,
+    "inside": true,
+    "inCapital": true,
+    "words": 3
+   }
+  },
+  {
+   "id": "alhambra",
+   "name": "Alhambra",
+   "aliases": [
+    "the alhambra"
+   ],
+   "pop": 30,
+   "tags": {
+    "kind": "building",
+    "continent": "europe",
+    "built": 1358,
+    "religious": false,
+    "inside": true,
+    "inCapital": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "us-capitol",
+   "name": "US Capitol",
+   "aliases": [
+    "capitol",
+    "capitol building",
+    "united states capitol"
+   ],
+   "pop": 30,
+   "tags": {
+    "kind": "building",
+    "continent": "northamerica",
+    "built": 1800,
+    "religious": false,
+    "inside": true,
+    "inCapital": true,
+    "words": 2
+   }
+  },
+  {
+   "id": "lincoln-memorial",
+   "name": "Lincoln Memorial",
+   "pop": 30,
+   "tags": {
+    "kind": "monument",
+    "continent": "northamerica",
+    "built": 1922,
+    "religious": false,
+    "inside": true,
+    "inCapital": true,
+    "words": 2
+   }
+  },
+  {
+   "id": "washington-monument",
+   "name": "Washington Monument",
+   "pop": 30,
+   "tags": {
+    "kind": "monument",
+    "continent": "northamerica",
+    "built": 1884,
+    "religious": false,
+    "inside": true,
+    "inCapital": true,
+    "words": 2
+   }
+  },
+  {
+   "id": "one-world-trade-center",
+   "name": "One World Trade Center",
+   "aliases": [
+    "freedom tower",
+    "one wtc"
+   ],
+   "pop": 30,
+   "tags": {
+    "kind": "tower",
+    "continent": "northamerica",
+    "built": 2014,
+    "religious": false,
+    "inside": true,
+    "inCapital": false,
+    "words": 4
+   }
+  },
+  {
+   "id": "the-shard",
+   "name": "The Shard",
+   "aliases": [
+    "shard"
+   ],
+   "pop": 30,
+   "tags": {
+    "kind": "tower",
+    "continent": "europe",
+    "built": 2012,
+    "religious": false,
+    "inside": true,
+    "inCapital": true,
+    "words": 2
+   }
+  },
+  {
+   "id": "mont-saint-michel",
+   "name": "Mont Saint-Michel",
+   "aliases": [
+    "mont st michel"
+   ],
+   "pop": 30,
+   "tags": {
+    "kind": "building",
+    "continent": "europe",
+    "built": 1523,
+    "religious": true,
+    "inside": true,
+    "inCapital": false,
+    "words": 3
+   }
+  },
+  {
+   "id": "pantheon",
+   "name": "Pantheon",
+   "aliases": [
+    "the pantheon"
+   ],
+   "pop": 30,
+   "tags": {
+    "kind": "building",
+    "continent": "europe",
+    "built": 125,
+    "religious": true,
+    "inside": true,
+    "inCapital": true,
+    "words": 1
+   }
+  },
+  {
+   "id": "windsor-castle",
+   "name": "Windsor Castle",
+   "pop": 30,
+   "tags": {
+    "kind": "building",
+    "continent": "europe",
+    "built": 1070,
+    "religious": false,
+    "inside": true,
+    "inCapital": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "blue-mosque",
+   "name": "Blue Mosque",
+   "aliases": [
+    "sultan ahmed mosque"
+   ],
+   "pop": 25,
+   "tags": {
+    "kind": "building",
+    "continent": "europe",
+    "built": 1616,
+    "religious": true,
+    "inside": true,
+    "inCapital": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "gateway-arch",
+   "name": "Gateway Arch",
+   "pop": 25,
+   "tags": {
+    "kind": "monument",
+    "continent": "northamerica",
+    "built": 1965,
+    "religious": false,
+    "inside": true,
+    "inCapital": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "chrysler-building",
+   "name": "Chrysler Building",
+   "pop": 25,
+   "tags": {
+    "kind": "tower",
+    "continent": "northamerica",
+    "built": 1930,
+    "religious": false,
+    "inside": true,
+    "inCapital": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "burj-al-arab",
+   "name": "Burj Al Arab",
+   "pop": 25,
+   "tags": {
+    "kind": "building",
+    "continent": "asia",
+    "built": 1999,
+    "religious": false,
+    "inside": true,
+    "inCapital": false,
+    "words": 3
+   }
+  },
+  {
+   "id": "table-mountain",
+   "name": "Table Mountain",
+   "pop": 25,
+   "tags": {
+    "kind": "natural",
+    "continent": "africa",
+    "religious": false,
+    "inside": false,
+    "inCapital": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "hoover-dam",
+   "name": "Hoover Dam",
+   "pop": 25,
+   "tags": {
+    "kind": "other",
+    "continent": "northamerica",
+    "built": 1936,
+    "religious": false,
+    "inside": true,
+    "inCapital": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "panama-canal",
+   "name": "Panama Canal",
+   "pop": 25,
+   "tags": {
+    "kind": "other",
+    "continent": "northamerica",
+    "built": 1914,
+    "religious": false,
+    "inside": false,
+    "inCapital": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "hadrian-s-wall",
+   "name": "Hadrian's Wall",
+   "aliases": [
+    "hadrians wall"
+   ],
+   "pop": 25,
+   "tags": {
+    "kind": "ruins",
+    "continent": "europe",
+    "built": 128,
+    "religious": false,
+    "inside": false,
+    "inCapital": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "matterhorn",
+   "name": "Matterhorn",
+   "pop": 25,
+   "tags": {
+    "kind": "natural",
+    "continent": "europe",
+    "religious": false,
+    "inside": false,
+    "inCapital": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "angel-of-the-north",
+   "name": "Angel of the North",
+   "pop": 20,
+   "tags": {
+    "kind": "monument",
+    "continent": "europe",
+    "built": 1998,
+    "religious": false,
+    "inside": false,
+    "inCapital": false,
+    "words": 4
+   }
+  },
+  {
+   "id": "atomium",
+   "name": "Atomium",
+   "pop": 20,
+   "tags": {
+    "kind": "monument",
+    "continent": "europe",
+    "built": 1958,
+    "religious": false,
+    "inside": true,
+    "inCapital": true,
+    "words": 1
+   }
+  },
+  {
+   "id": "the-little-mermaid",
+   "name": "The Little Mermaid",
+   "aliases": [
+    "little mermaid statue",
+    "little mermaid"
+   ],
+   "pop": 20,
+   "tags": {
+    "kind": "monument",
+    "continent": "europe",
+    "built": 1913,
+    "religious": false,
+    "inside": false,
+    "inCapital": true,
+    "words": 3
+   }
+  },
+  {
+   "id": "manneken-pis",
+   "name": "Manneken Pis",
+   "pop": 20,
+   "tags": {
+    "kind": "monument",
+    "continent": "europe",
+    "built": 1619,
+    "religious": false,
+    "inside": false,
+    "inCapital": true,
+    "words": 2
+   }
+  },
+  {
+   "id": "rialto-bridge",
+   "name": "Rialto Bridge",
+   "aliases": [
+    "rialto"
+   ],
+   "pop": 20,
+   "tags": {
+    "kind": "bridge",
+    "continent": "europe",
+    "built": 1591,
+    "religious": false,
+    "inside": false,
+    "inCapital": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "charles-bridge",
+   "name": "Charles Bridge",
+   "pop": 20,
+   "tags": {
+    "kind": "bridge",
+    "continent": "europe",
+    "built": 1402,
+    "religious": false,
+    "inside": false,
+    "inCapital": true,
+    "words": 2
+   }
+  },
+  {
+   "id": "st-mark-s-basilica",
+   "name": "St Mark's Basilica",
+   "aliases": [
+    "st marks",
+    "san marco"
+   ],
+   "pop": 20,
+   "tags": {
+    "kind": "building",
+    "continent": "europe",
+    "built": 1092,
+    "religious": true,
+    "inside": true,
+    "inCapital": false,
+    "words": 3
+   }
+  },
+  {
+   "id": "marina-bay-sands",
+   "name": "Marina Bay Sands",
+   "pop": 20,
+   "tags": {
+    "kind": "building",
+    "continent": "asia",
+    "built": 2010,
+    "religious": false,
+    "inside": true,
+    "inCapital": true,
+    "words": 3
+   }
+  },
+  {
+   "id": "tokyo-tower",
+   "name": "Tokyo Tower",
+   "pop": 20,
+   "tags": {
+    "kind": "tower",
+    "continent": "asia",
+    "built": 1958,
+    "religious": false,
+    "inside": true,
+    "inCapital": true,
+    "words": 2
+   }
+  },
+  {
+   "id": "sugarloaf-mountain",
+   "name": "Sugarloaf Mountain",
+   "aliases": [
+    "sugarloaf"
+   ],
+   "pop": 20,
+   "tags": {
+    "kind": "natural",
+    "continent": "southamerica",
+    "religious": false,
+    "inside": false,
+    "inCapital": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "iguazu-falls",
+   "name": "Iguazu Falls",
+   "aliases": [
+    "iguaçu falls"
+   ],
+   "pop": 20,
+   "tags": {
+    "kind": "natural",
+    "continent": "southamerica",
+    "religious": false,
+    "inside": false,
+    "inCapital": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "sheikh-zayed-mosque",
+   "name": "Sheikh Zayed Mosque",
+   "aliases": [
+    "sheikh zayed grand mosque"
+   ],
+   "pop": 15,
+   "tags": {
+    "kind": "building",
+    "continent": "asia",
+    "built": 2007,
+    "religious": true,
+    "inside": true,
+    "inCapital": true,
+    "words": 3
+   }
+  },
+  {
+   "id": "golden-pavilion",
+   "name": "Golden Pavilion",
+   "aliases": [
+    "kinkaku-ji",
+    "kinkakuji"
+   ],
+   "pop": 15,
+   "tags": {
+    "kind": "building",
+    "continent": "asia",
+    "built": 1397,
+    "religious": true,
+    "inside": false,
+    "inCapital": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "galata-tower",
+   "name": "Galata Tower",
+   "pop": 10,
+   "tags": {
+    "kind": "tower",
+    "continent": "europe",
+    "built": 1348,
+    "religious": false,
+    "inside": true,
+    "inCapital": false,
+    "words": 2
+   }
+  }
+ ]
+}

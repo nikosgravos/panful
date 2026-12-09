@@ -1,0 +1,2004 @@
+{
+ "id": "harrypotter",
+ "title": "Harry Potter characters",
+ "rules": "A character from the seven Harry Potter books or the eight films, by the name fans use. Fantastic Beasts and Cursed Child newcomers don't count. species = human, creature (animals and beasts, centaurs included), elf (house-elf), ghost, goblin, giant (half-giants count), other (Peeves, portraits). house = their Hogwarts house; blank when the books never say, none for those who never went to Hogwarts. villain = one of the villains (works against Harry on Voldemort's side or for their own evil ends). dies = dies during the seven books (Harry's 'death' in the forest doesn't count). weasley = a member of the Weasley family by birth. staff = works at Hogwarts at some point in the books. deathEater = a Death Eater (Voldemort himself doesn't count). memberOrder = an official member of the Order of the Phoenix (Harry, Ron, Hermione and Ginny never join). quidditch = plays Quidditch for a house, school or national team. debut = the book they first appear in, 1 to 7. adult = an adult when they first appear (creatures count as adults).",
+ "source": "Hand-made list: scripts/pools/lists/harrypotter.txt (npm run pool:list harrypotter)",
+ "built": "2026-12-09",
+ "answers": [
+  {
+   "id": "harry-potter",
+   "name": "Harry Potter",
+   "aliases": [
+    "harry"
+   ],
+   "pop": 98,
+   "tags": {
+    "species": "human",
+    "house": "gryffindor",
+    "villain": false,
+    "dies": false,
+    "weasley": false,
+    "staff": false,
+    "deathEater": false,
+    "memberOrder": false,
+    "quidditch": true,
+    "debut": 1,
+    "adult": false
+   }
+  },
+  {
+   "id": "hermione-granger",
+   "name": "Hermione Granger",
+   "aliases": [
+    "hermione"
+   ],
+   "pop": 95,
+   "tags": {
+    "species": "human",
+    "house": "gryffindor",
+    "villain": false,
+    "dies": false,
+    "weasley": false,
+    "staff": false,
+    "deathEater": false,
+    "memberOrder": false,
+    "quidditch": false,
+    "debut": 1,
+    "adult": false
+   }
+  },
+  {
+   "id": "ron-weasley",
+   "name": "Ron Weasley",
+   "aliases": [
+    "ron",
+    "ronald weasley"
+   ],
+   "pop": 95,
+   "tags": {
+    "species": "human",
+    "house": "gryffindor",
+    "villain": false,
+    "dies": false,
+    "weasley": true,
+    "staff": false,
+    "deathEater": false,
+    "memberOrder": false,
+    "quidditch": true,
+    "debut": 1,
+    "adult": false
+   }
+  },
+  {
+   "id": "albus-dumbledore",
+   "name": "Albus Dumbledore",
+   "aliases": [
+    "dumbledore"
+   ],
+   "pop": 90,
+   "tags": {
+    "species": "human",
+    "house": "gryffindor",
+    "villain": false,
+    "dies": true,
+    "weasley": false,
+    "staff": true,
+    "deathEater": false,
+    "memberOrder": true,
+    "quidditch": false,
+    "debut": 1,
+    "adult": true
+   }
+  },
+  {
+   "id": "severus-snape",
+   "name": "Severus Snape",
+   "aliases": [
+    "snape"
+   ],
+   "pop": 90,
+   "tags": {
+    "species": "human",
+    "house": "slytherin",
+    "villain": false,
+    "dies": true,
+    "weasley": false,
+    "staff": true,
+    "deathEater": true,
+    "memberOrder": true,
+    "quidditch": false,
+    "debut": 1,
+    "adult": true
+   }
+  },
+  {
+   "id": "voldemort",
+   "name": "Voldemort",
+   "aliases": [
+    "lord voldemort",
+    "tom riddle",
+    "you-know-who",
+    "he who must not be named"
+   ],
+   "pop": 90,
+   "tags": {
+    "species": "human",
+    "house": "slytherin",
+    "villain": true,
+    "dies": true,
+    "weasley": false,
+    "staff": false,
+    "deathEater": false,
+    "memberOrder": false,
+    "quidditch": false,
+    "debut": 1,
+    "adult": true
+   }
+  },
+  {
+   "id": "draco-malfoy",
+   "name": "Draco Malfoy",
+   "aliases": [
+    "draco",
+    "malfoy"
+   ],
+   "pop": 85,
+   "tags": {
+    "species": "human",
+    "house": "slytherin",
+    "villain": true,
+    "dies": false,
+    "weasley": false,
+    "staff": false,
+    "deathEater": true,
+    "memberOrder": false,
+    "quidditch": true,
+    "debut": 1,
+    "adult": false
+   }
+  },
+  {
+   "id": "hagrid",
+   "name": "Hagrid",
+   "aliases": [
+    "rubeus hagrid"
+   ],
+   "pop": 85,
+   "tags": {
+    "species": "giant",
+    "house": "gryffindor",
+    "villain": false,
+    "dies": false,
+    "weasley": false,
+    "staff": true,
+    "deathEater": false,
+    "memberOrder": true,
+    "quidditch": false,
+    "debut": 1,
+    "adult": true
+   }
+  },
+  {
+   "id": "sirius-black",
+   "name": "Sirius Black",
+   "aliases": [
+    "sirius",
+    "padfoot"
+   ],
+   "pop": 80,
+   "tags": {
+    "species": "human",
+    "house": "gryffindor",
+    "villain": false,
+    "dies": true,
+    "weasley": false,
+    "staff": false,
+    "deathEater": false,
+    "memberOrder": true,
+    "quidditch": false,
+    "debut": 3,
+    "adult": true
+   }
+  },
+  {
+   "id": "dobby",
+   "name": "Dobby",
+   "pop": 80,
+   "tags": {
+    "species": "elf",
+    "house": "none",
+    "villain": false,
+    "dies": true,
+    "weasley": false,
+    "staff": true,
+    "deathEater": false,
+    "memberOrder": false,
+    "quidditch": false,
+    "debut": 2,
+    "adult": true
+   }
+  },
+  {
+   "id": "neville-longbottom",
+   "name": "Neville Longbottom",
+   "aliases": [
+    "neville"
+   ],
+   "pop": 75,
+   "tags": {
+    "species": "human",
+    "house": "gryffindor",
+    "villain": false,
+    "dies": false,
+    "weasley": false,
+    "staff": false,
+    "deathEater": false,
+    "memberOrder": false,
+    "quidditch": false,
+    "debut": 1,
+    "adult": false
+   }
+  },
+  {
+   "id": "ginny-weasley",
+   "name": "Ginny Weasley",
+   "aliases": [
+    "ginny",
+    "ginevra weasley"
+   ],
+   "pop": 75,
+   "tags": {
+    "species": "human",
+    "house": "gryffindor",
+    "villain": false,
+    "dies": false,
+    "weasley": true,
+    "staff": false,
+    "deathEater": false,
+    "memberOrder": false,
+    "quidditch": true,
+    "debut": 1,
+    "adult": false
+   }
+  },
+  {
+   "id": "luna-lovegood",
+   "name": "Luna Lovegood",
+   "aliases": [
+    "luna"
+   ],
+   "pop": 70,
+   "tags": {
+    "species": "human",
+    "house": "ravenclaw",
+    "villain": false,
+    "dies": false,
+    "weasley": false,
+    "staff": false,
+    "deathEater": false,
+    "memberOrder": false,
+    "quidditch": false,
+    "debut": 5,
+    "adult": false
+   }
+  },
+  {
+   "id": "bellatrix-lestrange",
+   "name": "Bellatrix Lestrange",
+   "aliases": [
+    "bellatrix"
+   ],
+   "pop": 70,
+   "tags": {
+    "species": "human",
+    "house": "slytherin",
+    "villain": true,
+    "dies": true,
+    "weasley": false,
+    "staff": false,
+    "deathEater": true,
+    "memberOrder": false,
+    "quidditch": false,
+    "debut": 5,
+    "adult": true
+   }
+  },
+  {
+   "id": "minerva-mcgonagall",
+   "name": "Minerva McGonagall",
+   "aliases": [
+    "mcgonagall",
+    "professor mcgonagall"
+   ],
+   "pop": 70,
+   "tags": {
+    "species": "human",
+    "house": "gryffindor",
+    "villain": false,
+    "dies": false,
+    "weasley": false,
+    "staff": true,
+    "deathEater": false,
+    "memberOrder": true,
+    "quidditch": false,
+    "debut": 1,
+    "adult": true
+   }
+  },
+  {
+   "id": "remus-lupin",
+   "name": "Remus Lupin",
+   "aliases": [
+    "lupin",
+    "moony"
+   ],
+   "pop": 65,
+   "tags": {
+    "species": "human",
+    "house": "gryffindor",
+    "villain": false,
+    "dies": true,
+    "weasley": false,
+    "staff": true,
+    "deathEater": false,
+    "memberOrder": true,
+    "quidditch": false,
+    "debut": 3,
+    "adult": true
+   }
+  },
+  {
+   "id": "dolores-umbridge",
+   "name": "Dolores Umbridge",
+   "aliases": [
+    "umbridge"
+   ],
+   "pop": 65,
+   "tags": {
+    "species": "human",
+    "house": "slytherin",
+    "villain": true,
+    "dies": false,
+    "weasley": false,
+    "staff": true,
+    "deathEater": false,
+    "memberOrder": false,
+    "quidditch": false,
+    "debut": 5,
+    "adult": true
+   }
+  },
+  {
+   "id": "hedwig",
+   "name": "Hedwig",
+   "pop": 60,
+   "tags": {
+    "species": "creature",
+    "house": "none",
+    "villain": false,
+    "dies": true,
+    "weasley": false,
+    "staff": false,
+    "deathEater": false,
+    "memberOrder": false,
+    "quidditch": false,
+    "debut": 1,
+    "adult": true
+   }
+  },
+  {
+   "id": "lucius-malfoy",
+   "name": "Lucius Malfoy",
+   "aliases": [
+    "lucius"
+   ],
+   "pop": 60,
+   "tags": {
+    "species": "human",
+    "house": "slytherin",
+    "villain": true,
+    "dies": false,
+    "weasley": false,
+    "staff": false,
+    "deathEater": true,
+    "memberOrder": false,
+    "quidditch": false,
+    "debut": 2,
+    "adult": true
+   }
+  },
+  {
+   "id": "fred-weasley",
+   "name": "Fred Weasley",
+   "aliases": [
+    "fred"
+   ],
+   "pop": 60,
+   "tags": {
+    "species": "human",
+    "house": "gryffindor",
+    "villain": false,
+    "dies": true,
+    "weasley": true,
+    "staff": false,
+    "deathEater": false,
+    "memberOrder": true,
+    "quidditch": true,
+    "debut": 1,
+    "adult": false
+   }
+  },
+  {
+   "id": "cedric-diggory",
+   "name": "Cedric Diggory",
+   "aliases": [
+    "cedric"
+   ],
+   "pop": 60,
+   "tags": {
+    "species": "human",
+    "house": "hufflepuff",
+    "villain": false,
+    "dies": true,
+    "weasley": false,
+    "staff": false,
+    "deathEater": false,
+    "memberOrder": false,
+    "quidditch": true,
+    "debut": 3,
+    "adult": false
+   }
+  },
+  {
+   "id": "george-weasley",
+   "name": "George Weasley",
+   "aliases": [
+    "george"
+   ],
+   "pop": 55,
+   "tags": {
+    "species": "human",
+    "house": "gryffindor",
+    "villain": false,
+    "dies": false,
+    "weasley": true,
+    "staff": false,
+    "deathEater": false,
+    "memberOrder": true,
+    "quidditch": true,
+    "debut": 1,
+    "adult": false
+   }
+  },
+  {
+   "id": "peter-pettigrew",
+   "name": "Peter Pettigrew",
+   "aliases": [
+    "wormtail",
+    "scabbers"
+   ],
+   "pop": 55,
+   "tags": {
+    "species": "human",
+    "house": "gryffindor",
+    "villain": true,
+    "dies": true,
+    "weasley": false,
+    "staff": false,
+    "deathEater": true,
+    "memberOrder": true,
+    "quidditch": false,
+    "debut": 1,
+    "adult": true
+   }
+  },
+  {
+   "id": "dudley-dursley",
+   "name": "Dudley Dursley",
+   "aliases": [
+    "dudley"
+   ],
+   "pop": 55,
+   "tags": {
+    "species": "human",
+    "house": "none",
+    "villain": false,
+    "dies": false,
+    "weasley": false,
+    "staff": false,
+    "deathEater": false,
+    "memberOrder": false,
+    "quidditch": false,
+    "debut": 1,
+    "adult": false
+   }
+  },
+  {
+   "id": "molly-weasley",
+   "name": "Molly Weasley",
+   "aliases": [
+    "mrs weasley"
+   ],
+   "pop": 55,
+   "tags": {
+    "species": "human",
+    "house": "gryffindor",
+    "villain": false,
+    "dies": false,
+    "weasley": true,
+    "staff": false,
+    "deathEater": false,
+    "memberOrder": true,
+    "quidditch": false,
+    "debut": 1,
+    "adult": true
+   }
+  },
+  {
+   "id": "lily-potter",
+   "name": "Lily Potter",
+   "aliases": [
+    "lily evans"
+   ],
+   "pop": 55,
+   "tags": {
+    "species": "human",
+    "house": "gryffindor",
+    "villain": false,
+    "dies": true,
+    "weasley": false,
+    "staff": false,
+    "deathEater": false,
+    "memberOrder": true,
+    "quidditch": false,
+    "debut": 1,
+    "adult": true
+   }
+  },
+  {
+   "id": "vernon-dursley",
+   "name": "Vernon Dursley",
+   "aliases": [
+    "uncle vernon"
+   ],
+   "pop": 50,
+   "tags": {
+    "species": "human",
+    "house": "none",
+    "villain": false,
+    "dies": false,
+    "weasley": false,
+    "staff": false,
+    "deathEater": false,
+    "memberOrder": false,
+    "quidditch": false,
+    "debut": 1,
+    "adult": true
+   }
+  },
+  {
+   "id": "arthur-weasley",
+   "name": "Arthur Weasley",
+   "aliases": [
+    "mr weasley"
+   ],
+   "pop": 50,
+   "tags": {
+    "species": "human",
+    "house": "gryffindor",
+    "villain": false,
+    "dies": false,
+    "weasley": true,
+    "staff": false,
+    "deathEater": false,
+    "memberOrder": true,
+    "quidditch": false,
+    "debut": 2,
+    "adult": true
+   }
+  },
+  {
+   "id": "james-potter",
+   "name": "James Potter",
+   "aliases": [
+    "prongs"
+   ],
+   "pop": 50,
+   "tags": {
+    "species": "human",
+    "house": "gryffindor",
+    "villain": false,
+    "dies": true,
+    "weasley": false,
+    "staff": false,
+    "deathEater": false,
+    "memberOrder": true,
+    "quidditch": true,
+    "debut": 1,
+    "adult": true
+   }
+  },
+  {
+   "id": "petunia-dursley",
+   "name": "Petunia Dursley",
+   "aliases": [
+    "aunt petunia"
+   ],
+   "pop": 45,
+   "tags": {
+    "species": "human",
+    "house": "none",
+    "villain": false,
+    "dies": false,
+    "weasley": false,
+    "staff": false,
+    "deathEater": false,
+    "memberOrder": false,
+    "quidditch": false,
+    "debut": 1,
+    "adult": true
+   }
+  },
+  {
+   "id": "nagini",
+   "name": "Nagini",
+   "pop": 45,
+   "tags": {
+    "species": "creature",
+    "house": "none",
+    "villain": true,
+    "dies": true,
+    "weasley": false,
+    "staff": false,
+    "deathEater": false,
+    "memberOrder": false,
+    "quidditch": false,
+    "debut": 4,
+    "adult": true
+   }
+  },
+  {
+   "id": "moaning-myrtle",
+   "name": "Moaning Myrtle",
+   "aliases": [
+    "myrtle"
+   ],
+   "pop": 45,
+   "tags": {
+    "species": "ghost",
+    "house": "ravenclaw",
+    "villain": false,
+    "dies": false,
+    "weasley": false,
+    "staff": false,
+    "deathEater": false,
+    "memberOrder": false,
+    "quidditch": false,
+    "debut": 2,
+    "adult": false
+   }
+  },
+  {
+   "id": "gilderoy-lockhart",
+   "name": "Gilderoy Lockhart",
+   "aliases": [
+    "lockhart"
+   ],
+   "pop": 45,
+   "tags": {
+    "species": "human",
+    "house": "ravenclaw",
+    "villain": false,
+    "dies": false,
+    "weasley": false,
+    "staff": true,
+    "deathEater": false,
+    "memberOrder": false,
+    "quidditch": false,
+    "debut": 2,
+    "adult": true
+   }
+  },
+  {
+   "id": "cho-chang",
+   "name": "Cho Chang",
+   "aliases": [
+    "cho"
+   ],
+   "pop": 45,
+   "tags": {
+    "species": "human",
+    "house": "ravenclaw",
+    "villain": false,
+    "dies": false,
+    "weasley": false,
+    "staff": false,
+    "deathEater": false,
+    "memberOrder": false,
+    "quidditch": true,
+    "debut": 3,
+    "adult": false
+   }
+  },
+  {
+   "id": "mad-eye-moody",
+   "name": "Mad-Eye Moody",
+   "aliases": [
+    "alastor moody",
+    "moody",
+    "mad eye moody"
+   ],
+   "pop": 45,
+   "tags": {
+    "species": "human",
+    "villain": false,
+    "dies": true,
+    "weasley": false,
+    "staff": true,
+    "deathEater": false,
+    "memberOrder": true,
+    "quidditch": false,
+    "debut": 4,
+    "adult": true
+   }
+  },
+  {
+   "id": "nymphadora-tonks",
+   "name": "Nymphadora Tonks",
+   "aliases": [
+    "tonks"
+   ],
+   "pop": 45,
+   "tags": {
+    "species": "human",
+    "house": "hufflepuff",
+    "villain": false,
+    "dies": true,
+    "weasley": false,
+    "staff": false,
+    "deathEater": false,
+    "memberOrder": true,
+    "quidditch": false,
+    "debut": 5,
+    "adult": true
+   }
+  },
+  {
+   "id": "fawkes",
+   "name": "Fawkes",
+   "pop": 40,
+   "tags": {
+    "species": "creature",
+    "house": "none",
+    "villain": false,
+    "dies": false,
+    "weasley": false,
+    "staff": false,
+    "deathEater": false,
+    "memberOrder": false,
+    "quidditch": false,
+    "debut": 2,
+    "adult": true
+   }
+  },
+  {
+   "id": "buckbeak",
+   "name": "Buckbeak",
+   "aliases": [
+    "witherwings"
+   ],
+   "pop": 40,
+   "tags": {
+    "species": "creature",
+    "house": "none",
+    "villain": false,
+    "dies": false,
+    "weasley": false,
+    "staff": false,
+    "deathEater": false,
+    "memberOrder": false,
+    "quidditch": false,
+    "debut": 3,
+    "adult": true
+   }
+  },
+  {
+   "id": "nearly-headless-nick",
+   "name": "Nearly Headless Nick",
+   "aliases": [
+    "sir nicholas"
+   ],
+   "pop": 40,
+   "tags": {
+    "species": "ghost",
+    "house": "gryffindor",
+    "villain": false,
+    "dies": false,
+    "weasley": false,
+    "staff": false,
+    "deathEater": false,
+    "memberOrder": false,
+    "quidditch": false,
+    "debut": 1,
+    "adult": true
+   }
+  },
+  {
+   "id": "quirinus-quirrell",
+   "name": "Quirinus Quirrell",
+   "aliases": [
+    "quirrell",
+    "professor quirrell"
+   ],
+   "pop": 40,
+   "tags": {
+    "species": "human",
+    "house": "ravenclaw",
+    "villain": true,
+    "dies": true,
+    "weasley": false,
+    "staff": true,
+    "deathEater": false,
+    "memberOrder": false,
+    "quidditch": false,
+    "debut": 1,
+    "adult": true
+   }
+  },
+  {
+   "id": "argus-filch",
+   "name": "Argus Filch",
+   "aliases": [
+    "filch"
+   ],
+   "pop": 40,
+   "tags": {
+    "species": "human",
+    "house": "none",
+    "villain": false,
+    "dies": false,
+    "weasley": false,
+    "staff": true,
+    "deathEater": false,
+    "memberOrder": false,
+    "quidditch": false,
+    "debut": 1,
+    "adult": true
+   }
+  },
+  {
+   "id": "sybill-trelawney",
+   "name": "Sybill Trelawney",
+   "aliases": [
+    "trelawney"
+   ],
+   "pop": 40,
+   "tags": {
+    "species": "human",
+    "house": "ravenclaw",
+    "villain": false,
+    "dies": false,
+    "weasley": false,
+    "staff": true,
+    "deathEater": false,
+    "memberOrder": false,
+    "quidditch": false,
+    "debut": 3,
+    "adult": true
+   }
+  },
+  {
+   "id": "percy-weasley",
+   "name": "Percy Weasley",
+   "aliases": [
+    "percy"
+   ],
+   "pop": 40,
+   "tags": {
+    "species": "human",
+    "house": "gryffindor",
+    "villain": false,
+    "dies": false,
+    "weasley": true,
+    "staff": false,
+    "deathEater": false,
+    "memberOrder": false,
+    "quidditch": false,
+    "debut": 1,
+    "adult": false
+   }
+  },
+  {
+   "id": "viktor-krum",
+   "name": "Viktor Krum",
+   "aliases": [
+    "krum"
+   ],
+   "pop": 40,
+   "tags": {
+    "species": "human",
+    "house": "none",
+    "villain": false,
+    "dies": false,
+    "weasley": false,
+    "staff": false,
+    "deathEater": false,
+    "memberOrder": false,
+    "quidditch": true,
+    "debut": 4,
+    "adult": false
+   }
+  },
+  {
+   "id": "fleur-delacour",
+   "name": "Fleur Delacour",
+   "aliases": [
+    "fleur"
+   ],
+   "pop": 40,
+   "tags": {
+    "species": "human",
+    "house": "none",
+    "villain": false,
+    "dies": false,
+    "weasley": false,
+    "staff": false,
+    "deathEater": false,
+    "memberOrder": true,
+    "quidditch": false,
+    "debut": 4,
+    "adult": false
+   }
+  },
+  {
+   "id": "garrick-ollivander",
+   "name": "Garrick Ollivander",
+   "aliases": [
+    "ollivander",
+    "mr ollivander"
+   ],
+   "pop": 40,
+   "tags": {
+    "species": "human",
+    "villain": false,
+    "dies": false,
+    "weasley": false,
+    "staff": false,
+    "deathEater": false,
+    "memberOrder": false,
+    "quidditch": false,
+    "debut": 1,
+    "adult": true
+   }
+  },
+  {
+   "id": "crookshanks",
+   "name": "Crookshanks",
+   "pop": 35,
+   "tags": {
+    "species": "creature",
+    "house": "none",
+    "villain": false,
+    "dies": false,
+    "weasley": false,
+    "staff": false,
+    "deathEater": false,
+    "memberOrder": false,
+    "quidditch": false,
+    "debut": 3,
+    "adult": true
+   }
+  },
+  {
+   "id": "kingsley-shacklebolt",
+   "name": "Kingsley Shacklebolt",
+   "aliases": [
+    "kingsley"
+   ],
+   "pop": 35,
+   "tags": {
+    "species": "human",
+    "villain": false,
+    "dies": false,
+    "weasley": false,
+    "staff": false,
+    "deathEater": false,
+    "memberOrder": true,
+    "quidditch": false,
+    "debut": 5,
+    "adult": true
+   }
+  },
+  {
+   "id": "horace-slughorn",
+   "name": "Horace Slughorn",
+   "aliases": [
+    "slughorn"
+   ],
+   "pop": 35,
+   "tags": {
+    "species": "human",
+    "house": "slytherin",
+    "villain": false,
+    "dies": false,
+    "weasley": false,
+    "staff": true,
+    "deathEater": false,
+    "memberOrder": false,
+    "quidditch": false,
+    "debut": 6,
+    "adult": true
+   }
+  },
+  {
+   "id": "gellert-grindelwald",
+   "name": "Gellert Grindelwald",
+   "aliases": [
+    "grindelwald"
+   ],
+   "pop": 35,
+   "tags": {
+    "species": "human",
+    "house": "none",
+    "villain": true,
+    "dies": true,
+    "weasley": false,
+    "staff": false,
+    "deathEater": false,
+    "memberOrder": false,
+    "quidditch": false,
+    "debut": 7,
+    "adult": true
+   }
+  },
+  {
+   "id": "cornelius-fudge",
+   "name": "Cornelius Fudge",
+   "aliases": [
+    "fudge"
+   ],
+   "pop": 35,
+   "tags": {
+    "species": "human",
+    "villain": false,
+    "dies": false,
+    "weasley": false,
+    "staff": false,
+    "deathEater": false,
+    "memberOrder": false,
+    "quidditch": false,
+    "debut": 2,
+    "adult": true
+   }
+  },
+  {
+   "id": "filius-flitwick",
+   "name": "Filius Flitwick",
+   "aliases": [
+    "flitwick"
+   ],
+   "pop": 35,
+   "tags": {
+    "species": "human",
+    "house": "ravenclaw",
+    "villain": false,
+    "dies": false,
+    "weasley": false,
+    "staff": true,
+    "deathEater": false,
+    "memberOrder": false,
+    "quidditch": false,
+    "debut": 1,
+    "adult": true
+   }
+  },
+  {
+   "id": "narcissa-malfoy",
+   "name": "Narcissa Malfoy",
+   "aliases": [
+    "narcissa"
+   ],
+   "pop": 35,
+   "tags": {
+    "species": "human",
+    "house": "slytherin",
+    "villain": false,
+    "dies": false,
+    "weasley": false,
+    "staff": false,
+    "deathEater": false,
+    "memberOrder": false,
+    "quidditch": false,
+    "debut": 4,
+    "adult": true
+   }
+  },
+  {
+   "id": "peeves",
+   "name": "Peeves",
+   "pop": 30,
+   "tags": {
+    "species": "other",
+    "house": "none",
+    "villain": false,
+    "dies": false,
+    "weasley": false,
+    "staff": false,
+    "deathEater": false,
+    "memberOrder": false,
+    "quidditch": false,
+    "debut": 1,
+    "adult": true
+   }
+  },
+  {
+   "id": "seamus-finnigan",
+   "name": "Seamus Finnigan",
+   "aliases": [
+    "seamus"
+   ],
+   "pop": 30,
+   "tags": {
+    "species": "human",
+    "house": "gryffindor",
+    "villain": false,
+    "dies": false,
+    "weasley": false,
+    "staff": false,
+    "deathEater": false,
+    "memberOrder": false,
+    "quidditch": false,
+    "debut": 1,
+    "adult": false
+   }
+  },
+  {
+   "id": "oliver-wood",
+   "name": "Oliver Wood",
+   "pop": 30,
+   "tags": {
+    "species": "human",
+    "house": "gryffindor",
+    "villain": false,
+    "dies": false,
+    "weasley": false,
+    "staff": false,
+    "deathEater": false,
+    "memberOrder": false,
+    "quidditch": true,
+    "debut": 1,
+    "adult": false
+   }
+  },
+  {
+   "id": "colin-creevey",
+   "name": "Colin Creevey",
+   "aliases": [
+    "colin"
+   ],
+   "pop": 30,
+   "tags": {
+    "species": "human",
+    "house": "gryffindor",
+    "villain": false,
+    "dies": true,
+    "weasley": false,
+    "staff": false,
+    "deathEater": false,
+    "memberOrder": false,
+    "quidditch": false,
+    "debut": 2,
+    "adult": false
+   }
+  },
+  {
+   "id": "pomona-sprout",
+   "name": "Pomona Sprout",
+   "aliases": [
+    "professor sprout"
+   ],
+   "pop": 30,
+   "tags": {
+    "species": "human",
+    "house": "hufflepuff",
+    "villain": false,
+    "dies": false,
+    "weasley": false,
+    "staff": true,
+    "deathEater": false,
+    "memberOrder": false,
+    "quidditch": false,
+    "debut": 2,
+    "adult": true
+   }
+  },
+  {
+   "id": "bill-weasley",
+   "name": "Bill Weasley",
+   "aliases": [
+    "bill"
+   ],
+   "pop": 30,
+   "tags": {
+    "species": "human",
+    "house": "gryffindor",
+    "villain": false,
+    "dies": false,
+    "weasley": true,
+    "staff": false,
+    "deathEater": false,
+    "memberOrder": true,
+    "quidditch": false,
+    "debut": 4,
+    "adult": true
+   }
+  },
+  {
+   "id": "charlie-weasley",
+   "name": "Charlie Weasley",
+   "aliases": [
+    "charlie"
+   ],
+   "pop": 30,
+   "tags": {
+    "species": "human",
+    "house": "gryffindor",
+    "villain": false,
+    "dies": false,
+    "weasley": true,
+    "staff": false,
+    "deathEater": false,
+    "memberOrder": true,
+    "quidditch": false,
+    "debut": 4,
+    "adult": true
+   }
+  },
+  {
+   "id": "barty-crouch-jr",
+   "name": "Barty Crouch Jr.",
+   "aliases": [
+    "barty crouch junior"
+   ],
+   "pop": 30,
+   "tags": {
+    "species": "human",
+    "villain": true,
+    "dies": false,
+    "weasley": false,
+    "staff": true,
+    "deathEater": true,
+    "memberOrder": false,
+    "quidditch": false,
+    "debut": 4,
+    "adult": true
+   }
+  },
+  {
+   "id": "kreacher",
+   "name": "Kreacher",
+   "pop": 30,
+   "tags": {
+    "species": "elf",
+    "house": "none",
+    "villain": false,
+    "dies": false,
+    "weasley": false,
+    "staff": false,
+    "deathEater": false,
+    "memberOrder": false,
+    "quidditch": false,
+    "debut": 5,
+    "adult": true
+   }
+  },
+  {
+   "id": "rita-skeeter",
+   "name": "Rita Skeeter",
+   "aliases": [
+    "rita"
+   ],
+   "pop": 30,
+   "tags": {
+    "species": "human",
+    "villain": false,
+    "dies": false,
+    "weasley": false,
+    "staff": false,
+    "deathEater": false,
+    "memberOrder": false,
+    "quidditch": false,
+    "debut": 4,
+    "adult": true
+   }
+  },
+  {
+   "id": "aragog",
+   "name": "Aragog",
+   "pop": 30,
+   "tags": {
+    "species": "creature",
+    "house": "none",
+    "villain": false,
+    "dies": true,
+    "weasley": false,
+    "staff": false,
+    "deathEater": false,
+    "memberOrder": false,
+    "quidditch": false,
+    "debut": 2,
+    "adult": true
+   }
+  },
+  {
+   "id": "fluffy",
+   "name": "Fluffy",
+   "pop": 30,
+   "tags": {
+    "species": "creature",
+    "house": "none",
+    "villain": false,
+    "dies": false,
+    "weasley": false,
+    "staff": false,
+    "deathEater": false,
+    "memberOrder": false,
+    "quidditch": false,
+    "debut": 1,
+    "adult": true
+   }
+  },
+  {
+   "id": "dean-thomas",
+   "name": "Dean Thomas",
+   "aliases": [
+    "dean"
+   ],
+   "pop": 25,
+   "tags": {
+    "species": "human",
+    "house": "gryffindor",
+    "villain": false,
+    "dies": false,
+    "weasley": false,
+    "staff": false,
+    "deathEater": false,
+    "memberOrder": false,
+    "quidditch": true,
+    "debut": 1,
+    "adult": false
+   }
+  },
+  {
+   "id": "lavender-brown",
+   "name": "Lavender Brown",
+   "aliases": [
+    "lavender"
+   ],
+   "pop": 25,
+   "tags": {
+    "species": "human",
+    "house": "gryffindor",
+    "villain": false,
+    "dies": false,
+    "weasley": false,
+    "staff": false,
+    "deathEater": false,
+    "memberOrder": false,
+    "quidditch": false,
+    "debut": 1,
+    "adult": false
+   }
+  },
+  {
+   "id": "griphook",
+   "name": "Griphook",
+   "pop": 25,
+   "tags": {
+    "species": "goblin",
+    "house": "none",
+    "villain": false,
+    "dies": false,
+    "weasley": false,
+    "staff": false,
+    "deathEater": false,
+    "memberOrder": false,
+    "quidditch": false,
+    "debut": 1,
+    "adult": true
+   }
+  },
+  {
+   "id": "firenze",
+   "name": "Firenze",
+   "pop": 25,
+   "tags": {
+    "species": "creature",
+    "house": "none",
+    "villain": false,
+    "dies": false,
+    "weasley": false,
+    "staff": true,
+    "deathEater": false,
+    "memberOrder": false,
+    "quidditch": false,
+    "debut": 1,
+    "adult": true
+   }
+  },
+  {
+   "id": "norbert",
+   "name": "Norbert",
+   "aliases": [
+    "norberta"
+   ],
+   "pop": 25,
+   "tags": {
+    "species": "creature",
+    "house": "none",
+    "villain": false,
+    "dies": false,
+    "weasley": false,
+    "staff": false,
+    "deathEater": false,
+    "memberOrder": false,
+    "quidditch": false,
+    "debut": 1,
+    "adult": true
+   }
+  },
+  {
+   "id": "vincent-crabbe",
+   "name": "Vincent Crabbe",
+   "aliases": [
+    "crabbe"
+   ],
+   "pop": 25,
+   "tags": {
+    "species": "human",
+    "house": "slytherin",
+    "villain": true,
+    "dies": true,
+    "weasley": false,
+    "staff": false,
+    "deathEater": false,
+    "memberOrder": false,
+    "quidditch": false,
+    "debut": 1,
+    "adult": false
+   }
+  },
+  {
+   "id": "gregory-goyle",
+   "name": "Gregory Goyle",
+   "aliases": [
+    "goyle"
+   ],
+   "pop": 25,
+   "tags": {
+    "species": "human",
+    "house": "slytherin",
+    "villain": true,
+    "dies": false,
+    "weasley": false,
+    "staff": false,
+    "deathEater": false,
+    "memberOrder": false,
+    "quidditch": false,
+    "debut": 1,
+    "adult": false
+   }
+  },
+  {
+   "id": "fenrir-greyback",
+   "name": "Fenrir Greyback",
+   "aliases": [
+    "greyback"
+   ],
+   "pop": 25,
+   "tags": {
+    "species": "human",
+    "villain": true,
+    "dies": false,
+    "weasley": false,
+    "staff": false,
+    "deathEater": false,
+    "memberOrder": false,
+    "quidditch": false,
+    "debut": 6,
+    "adult": true
+   }
+  },
+  {
+   "id": "aberforth-dumbledore",
+   "name": "Aberforth Dumbledore",
+   "aliases": [
+    "aberforth"
+   ],
+   "pop": 25,
+   "tags": {
+    "species": "human",
+    "villain": false,
+    "dies": false,
+    "weasley": false,
+    "staff": false,
+    "deathEater": false,
+    "memberOrder": true,
+    "quidditch": false,
+    "debut": 7,
+    "adult": true
+   }
+  },
+  {
+   "id": "poppy-pomfrey",
+   "name": "Poppy Pomfrey",
+   "aliases": [
+    "madam pomfrey"
+   ],
+   "pop": 25,
+   "tags": {
+    "species": "human",
+    "villain": false,
+    "dies": false,
+    "weasley": false,
+    "staff": true,
+    "deathEater": false,
+    "memberOrder": false,
+    "quidditch": false,
+    "debut": 1,
+    "adult": true
+   }
+  },
+  {
+   "id": "mundungus-fletcher",
+   "name": "Mundungus Fletcher",
+   "aliases": [
+    "mundungus",
+    "dung"
+   ],
+   "pop": 20,
+   "tags": {
+    "species": "human",
+    "villain": false,
+    "dies": false,
+    "weasley": false,
+    "staff": false,
+    "deathEater": false,
+    "memberOrder": true,
+    "quidditch": false,
+    "debut": 5,
+    "adult": true
+   }
+  },
+  {
+   "id": "regulus-black",
+   "name": "Regulus Black",
+   "aliases": [
+    "regulus",
+    "rab"
+   ],
+   "pop": 20,
+   "tags": {
+    "species": "human",
+    "house": "slytherin",
+    "villain": false,
+    "dies": true,
+    "weasley": false,
+    "staff": false,
+    "deathEater": true,
+    "memberOrder": false,
+    "quidditch": true,
+    "debut": 6,
+    "adult": true
+   }
+  },
+  {
+   "id": "pansy-parkinson",
+   "name": "Pansy Parkinson",
+   "aliases": [
+    "pansy"
+   ],
+   "pop": 20,
+   "tags": {
+    "species": "human",
+    "house": "slytherin",
+    "villain": false,
+    "dies": false,
+    "weasley": false,
+    "staff": false,
+    "deathEater": false,
+    "memberOrder": false,
+    "quidditch": false,
+    "debut": 1,
+    "adult": false
+   }
+  },
+  {
+   "id": "madam-hooch",
+   "name": "Madam Hooch",
+   "aliases": [
+    "rolanda hooch"
+   ],
+   "pop": 20,
+   "tags": {
+    "species": "human",
+    "villain": false,
+    "dies": false,
+    "weasley": false,
+    "staff": true,
+    "deathEater": false,
+    "memberOrder": false,
+    "quidditch": false,
+    "debut": 1,
+    "adult": true
+   }
+  },
+  {
+   "id": "fang",
+   "name": "Fang",
+   "pop": 20,
+   "tags": {
+    "species": "creature",
+    "house": "none",
+    "villain": false,
+    "dies": false,
+    "weasley": false,
+    "staff": false,
+    "deathEater": false,
+    "memberOrder": false,
+    "quidditch": false,
+    "debut": 1,
+    "adult": true
+   }
+  },
+  {
+   "id": "mrs-norris",
+   "name": "Mrs Norris",
+   "pop": 20,
+   "tags": {
+    "species": "creature",
+    "house": "none",
+    "villain": false,
+    "dies": false,
+    "weasley": false,
+    "staff": false,
+    "deathEater": false,
+    "memberOrder": false,
+    "quidditch": false,
+    "debut": 1,
+    "adult": true
+   }
+  },
+  {
+   "id": "grawp",
+   "name": "Grawp",
+   "pop": 20,
+   "tags": {
+    "species": "giant",
+    "house": "none",
+    "villain": false,
+    "dies": false,
+    "weasley": false,
+    "staff": false,
+    "deathEater": false,
+    "memberOrder": false,
+    "quidditch": false,
+    "debut": 5,
+    "adult": true
+   }
+  },
+  {
+   "id": "igor-karkaroff",
+   "name": "Igor Karkaroff",
+   "aliases": [
+    "karkaroff"
+   ],
+   "pop": 20,
+   "tags": {
+    "species": "human",
+    "house": "none",
+    "villain": false,
+    "dies": true,
+    "weasley": false,
+    "staff": false,
+    "deathEater": true,
+    "memberOrder": false,
+    "quidditch": false,
+    "debut": 4,
+    "adult": true
+   }
+  },
+  {
+   "id": "olympe-maxime",
+   "name": "Olympe Maxime",
+   "aliases": [
+    "madame maxime"
+   ],
+   "pop": 20,
+   "tags": {
+    "species": "giant",
+    "house": "none",
+    "villain": false,
+    "dies": false,
+    "weasley": false,
+    "staff": false,
+    "deathEater": false,
+    "memberOrder": false,
+    "quidditch": false,
+    "debut": 4,
+    "adult": true
+   }
+  },
+  {
+   "id": "marge-dursley",
+   "name": "Marge Dursley",
+   "aliases": [
+    "aunt marge"
+   ],
+   "pop": 20,
+   "tags": {
+    "species": "human",
+    "house": "none",
+    "villain": false,
+    "dies": false,
+    "weasley": false,
+    "staff": false,
+    "deathEater": false,
+    "memberOrder": false,
+    "quidditch": false,
+    "debut": 3,
+    "adult": true
+   }
+  },
+  {
+   "id": "barty-crouch-sr",
+   "name": "Barty Crouch Sr.",
+   "aliases": [
+    "barty crouch",
+    "mr crouch"
+   ],
+   "pop": 20,
+   "tags": {
+    "species": "human",
+    "villain": false,
+    "dies": true,
+    "weasley": false,
+    "staff": false,
+    "deathEater": false,
+    "memberOrder": false,
+    "quidditch": false,
+    "debut": 4,
+    "adult": true
+   }
+  },
+  {
+   "id": "errol",
+   "name": "Errol",
+   "pop": 15,
+   "tags": {
+    "species": "creature",
+    "house": "none",
+    "villain": false,
+    "dies": false,
+    "weasley": false,
+    "staff": false,
+    "deathEater": false,
+    "memberOrder": false,
+    "quidditch": false,
+    "debut": 2,
+    "adult": true
+   }
+  },
+  {
+   "id": "winky",
+   "name": "Winky",
+   "pop": 15,
+   "tags": {
+    "species": "elf",
+    "house": "none",
+    "villain": false,
+    "dies": false,
+    "weasley": false,
+    "staff": true,
+    "deathEater": false,
+    "memberOrder": false,
+    "quidditch": false,
+    "debut": 4,
+    "adult": true
+   }
+  },
+  {
+   "id": "hannah-abbott",
+   "name": "Hannah Abbott",
+   "pop": 15,
+   "tags": {
+    "species": "human",
+    "house": "hufflepuff",
+    "villain": false,
+    "dies": false,
+    "weasley": false,
+    "staff": false,
+    "deathEater": false,
+    "memberOrder": false,
+    "quidditch": false,
+    "debut": 1,
+    "adult": false
+   }
+  },
+  {
+   "id": "ernie-macmillan",
+   "name": "Ernie Macmillan",
+   "pop": 15,
+   "tags": {
+    "species": "human",
+    "house": "hufflepuff",
+    "villain": false,
+    "dies": false,
+    "weasley": false,
+    "staff": false,
+    "deathEater": false,
+    "memberOrder": false,
+    "quidditch": false,
+    "debut": 2,
+    "adult": false
+   }
+  },
+  {
+   "id": "xenophilius-lovegood",
+   "name": "Xenophilius Lovegood",
+   "aliases": [
+    "xeno lovegood"
+   ],
+   "pop": 15,
+   "tags": {
+    "species": "human",
+    "villain": false,
+    "dies": false,
+    "weasley": false,
+    "staff": false,
+    "deathEater": false,
+    "memberOrder": false,
+    "quidditch": false,
+    "debut": 7,
+    "adult": true
+   }
+  },
+  {
+   "id": "professor-binns",
+   "name": "Professor Binns",
+   "aliases": [
+    "cuthbert binns"
+   ],
+   "pop": 15,
+   "tags": {
+    "species": "ghost",
+    "villain": false,
+    "dies": false,
+    "weasley": false,
+    "staff": true,
+    "deathEater": false,
+    "memberOrder": false,
+    "quidditch": false,
+    "debut": 1,
+    "adult": true
+   }
+  },
+  {
+   "id": "the-bloody-baron",
+   "name": "The Bloody Baron",
+   "aliases": [
+    "bloody baron"
+   ],
+   "pop": 15,
+   "tags": {
+    "species": "ghost",
+    "house": "slytherin",
+    "villain": false,
+    "dies": false,
+    "weasley": false,
+    "staff": false,
+    "deathEater": false,
+    "memberOrder": false,
+    "quidditch": false,
+    "debut": 1,
+    "adult": true
+   }
+  },
+  {
+   "id": "the-fat-lady",
+   "name": "The Fat Lady",
+   "aliases": [
+    "fat lady"
+   ],
+   "pop": 15,
+   "tags": {
+    "species": "other",
+    "house": "none",
+    "villain": false,
+    "dies": false,
+    "weasley": false,
+    "staff": false,
+    "deathEater": false,
+    "memberOrder": false,
+    "quidditch": false,
+    "debut": 1,
+    "adult": true
+   }
+  },
+  {
+   "id": "ludo-bagman",
+   "name": "Ludo Bagman",
+   "aliases": [
+    "bagman"
+   ],
+   "pop": 10,
+   "tags": {
+    "species": "human",
+    "villain": false,
+    "dies": false,
+    "weasley": false,
+    "staff": false,
+    "deathEater": false,
+    "memberOrder": false,
+    "quidditch": true,
+    "debut": 4,
+    "adult": true
+   }
+  },
+  {
+   "id": "ariana-dumbledore",
+   "name": "Ariana Dumbledore",
+   "aliases": [
+    "ariana"
+   ],
+   "pop": 10,
+   "tags": {
+    "species": "human",
+    "house": "none",
+    "villain": false,
+    "dies": true,
+    "weasley": false,
+    "staff": false,
+    "deathEater": false,
+    "memberOrder": false,
+    "quidditch": false,
+    "debut": 7,
+    "adult": false
+   }
+  },
+  {
+   "id": "bathilda-bagshot",
+   "name": "Bathilda Bagshot",
+   "pop": 10,
+   "tags": {
+    "species": "human",
+    "villain": false,
+    "dies": true,
+    "weasley": false,
+    "staff": false,
+    "deathEater": false,
+    "memberOrder": false,
+    "quidditch": false,
+    "debut": 7,
+    "adult": true
+   }
+  },
+  {
+   "id": "amos-diggory",
+   "name": "Amos Diggory",
+   "pop": 10,
+   "tags": {
+    "species": "human",
+    "villain": false,
+    "dies": false,
+    "weasley": false,
+    "staff": false,
+    "deathEater": false,
+    "memberOrder": false,
+    "quidditch": false,
+    "debut": 4,
+    "adult": true
+   }
+  }
+ ]
+}

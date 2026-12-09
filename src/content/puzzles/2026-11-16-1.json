@@ -1,0 +1,50 @@
+{
+  "id": "tableware-personal-soft",
+  "area": "home",
+  "prompt": "Name something on a dinner table",
+  "poolId": "tableware",
+  "difficulty": "easy",
+  "vein": "Personal table bits that hold nothing",
+  "filters": [
+    {
+      "rule": "Not a plate, bowl, cup or pot",
+      "test": {
+        "tag": "kind",
+        "op": "!=",
+        "value": "crockery"
+      }
+    },
+    {
+      "rule": "Can't hold a drink or soup",
+      "test": {
+        "tag": "holdsLiquid",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Nothing sharp about it",
+      "test": {
+        "tag": "sharp",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "A one-word name",
+      "test": {
+        "tag": "words",
+        "op": "==",
+        "value": 1
+      }
+    },
+    {
+      "rule": "Everyone gets their own",
+      "test": {
+        "tag": "personal",
+        "op": "==",
+        "value": true
+      }
+    }
+  ]
+}

@@ -1,0 +1,2389 @@
+{
+ "id": "proteam",
+ "title": "American pro sports teams",
+ "rules": "A current NFL, NBA, MLB or NHL team, by its nickname or full name (Bears, Chicago Bears). league = nfl, nba, mlb, nhl. nickname = what its nickname is: animal (any creature, extinct or not), people (a kind of person), other (an object, weather, colour or idea). fromRegion = where it plays, by US Census region: northeast, midwest, south (Texas to Maryland and DC), west, canada. stateName = its place name is a state or region, not a city (Minnesota Vikings, New England Patriots, Golden State Warriors). plural = its nickname ends in s (Heat, Magic, Red Sox and Wild don't). colour = its main team colour: red, blue, green, yellow (yellow or gold), orange, purple, black, teal. sharedNickname = another team in these four leagues has the same nickname (Giants, Cardinals, Rangers, Kings, Panthers, Jets). words = how many words in its nickname. wonSince2000 = has won its league's championship in 2000 or later (up to the 2026 champions: Seahawks, Knicks, Hurricanes, Brewers).",
+ "source": "Hand-made list: scripts/pools/lists/proteam.txt (npm run pool:list proteam)",
+ "built": "2026-12-09",
+ "answers": [
+  {
+   "id": "dallas-cowboys",
+   "name": "Dallas Cowboys",
+   "aliases": [
+    "cowboys"
+   ],
+   "pop": 95,
+   "tags": {
+    "league": "nfl",
+    "nickname": "people",
+    "fromRegion": "south",
+    "stateName": false,
+    "plural": true,
+    "colour": "blue",
+    "sharedNickname": false,
+    "words": 1,
+    "wonSince2000": false
+   }
+  },
+  {
+   "id": "new-york-yankees",
+   "name": "New York Yankees",
+   "aliases": [
+    "yankees",
+    "ny yankees"
+   ],
+   "pop": 95,
+   "tags": {
+    "league": "mlb",
+    "nickname": "people",
+    "fromRegion": "northeast",
+    "stateName": false,
+    "plural": true,
+    "colour": "blue",
+    "sharedNickname": false,
+    "words": 1,
+    "wonSince2000": true
+   }
+  },
+  {
+   "id": "los-angeles-lakers",
+   "name": "Los Angeles Lakers",
+   "aliases": [
+    "lakers",
+    "la lakers"
+   ],
+   "pop": 92,
+   "tags": {
+    "league": "nba",
+    "nickname": "people",
+    "fromRegion": "west",
+    "stateName": false,
+    "plural": true,
+    "colour": "purple",
+    "sharedNickname": false,
+    "words": 1,
+    "wonSince2000": true
+   }
+  },
+  {
+   "id": "new-england-patriots",
+   "name": "New England Patriots",
+   "aliases": [
+    "patriots",
+    "pats"
+   ],
+   "pop": 88,
+   "tags": {
+    "league": "nfl",
+    "nickname": "people",
+    "fromRegion": "northeast",
+    "stateName": true,
+    "plural": true,
+    "colour": "blue",
+    "sharedNickname": false,
+    "words": 1,
+    "wonSince2000": true
+   }
+  },
+  {
+   "id": "chicago-bulls",
+   "name": "Chicago Bulls",
+   "aliases": [
+    "bulls"
+   ],
+   "pop": 88,
+   "tags": {
+    "league": "nba",
+    "nickname": "animal",
+    "fromRegion": "midwest",
+    "stateName": false,
+    "plural": true,
+    "colour": "red",
+    "sharedNickname": false,
+    "words": 1,
+    "wonSince2000": false
+   }
+  },
+  {
+   "id": "boston-red-sox",
+   "name": "Boston Red Sox",
+   "aliases": [
+    "red sox"
+   ],
+   "pop": 85,
+   "tags": {
+    "league": "mlb",
+    "nickname": "other",
+    "fromRegion": "northeast",
+    "stateName": false,
+    "plural": false,
+    "colour": "red",
+    "sharedNickname": false,
+    "words": 2,
+    "wonSince2000": true
+   }
+  },
+  {
+   "id": "green-bay-packers",
+   "name": "Green Bay Packers",
+   "aliases": [
+    "packers"
+   ],
+   "pop": 85,
+   "tags": {
+    "league": "nfl",
+    "nickname": "people",
+    "fromRegion": "midwest",
+    "stateName": false,
+    "plural": true,
+    "colour": "green",
+    "sharedNickname": false,
+    "words": 1,
+    "wonSince2000": true
+   }
+  },
+  {
+   "id": "boston-celtics",
+   "name": "Boston Celtics",
+   "aliases": [
+    "celtics"
+   ],
+   "pop": 82,
+   "tags": {
+    "league": "nba",
+    "nickname": "people",
+    "fromRegion": "northeast",
+    "stateName": false,
+    "plural": true,
+    "colour": "green",
+    "sharedNickname": false,
+    "words": 1,
+    "wonSince2000": true
+   }
+  },
+  {
+   "id": "golden-state-warriors",
+   "name": "Golden State Warriors",
+   "aliases": [
+    "warriors",
+    "gsw"
+   ],
+   "pop": 80,
+   "tags": {
+    "league": "nba",
+    "nickname": "people",
+    "fromRegion": "west",
+    "stateName": true,
+    "plural": true,
+    "colour": "blue",
+    "sharedNickname": false,
+    "words": 1,
+    "wonSince2000": true
+   }
+  },
+  {
+   "id": "pittsburgh-steelers",
+   "name": "Pittsburgh Steelers",
+   "aliases": [
+    "steelers"
+   ],
+   "pop": 80,
+   "tags": {
+    "league": "nfl",
+    "nickname": "people",
+    "fromRegion": "northeast",
+    "stateName": false,
+    "plural": true,
+    "colour": "yellow",
+    "sharedNickname": false,
+    "words": 1,
+    "wonSince2000": true
+   }
+  },
+  {
+   "id": "kansas-city-chiefs",
+   "name": "Kansas City Chiefs",
+   "aliases": [
+    "chiefs",
+    "kc chiefs"
+   ],
+   "pop": 80,
+   "tags": {
+    "league": "nfl",
+    "nickname": "people",
+    "fromRegion": "midwest",
+    "stateName": false,
+    "plural": true,
+    "colour": "red",
+    "sharedNickname": false,
+    "words": 1,
+    "wonSince2000": true
+   }
+  },
+  {
+   "id": "san-francisco-49ers",
+   "name": "San Francisco 49ers",
+   "aliases": [
+    "49ers",
+    "niners",
+    "sf 49ers"
+   ],
+   "pop": 78,
+   "tags": {
+    "league": "nfl",
+    "nickname": "people",
+    "fromRegion": "west",
+    "stateName": false,
+    "plural": true,
+    "colour": "red",
+    "sharedNickname": false,
+    "words": 1,
+    "wonSince2000": false
+   }
+  },
+  {
+   "id": "los-angeles-dodgers",
+   "name": "Los Angeles Dodgers",
+   "aliases": [
+    "dodgers",
+    "la dodgers"
+   ],
+   "pop": 78,
+   "tags": {
+    "league": "mlb",
+    "nickname": "people",
+    "fromRegion": "west",
+    "stateName": false,
+    "plural": true,
+    "colour": "blue",
+    "sharedNickname": false,
+    "words": 1,
+    "wonSince2000": true
+   }
+  },
+  {
+   "id": "chicago-bears",
+   "name": "Chicago Bears",
+   "aliases": [
+    "bears"
+   ],
+   "pop": 75,
+   "tags": {
+    "league": "nfl",
+    "nickname": "animal",
+    "fromRegion": "midwest",
+    "stateName": false,
+    "plural": true,
+    "colour": "blue",
+    "sharedNickname": false,
+    "words": 1,
+    "wonSince2000": false
+   }
+  },
+  {
+   "id": "new-york-giants",
+   "name": "New York Giants",
+   "aliases": [
+    "ny giants"
+   ],
+   "pop": 70,
+   "tags": {
+    "league": "nfl",
+    "nickname": "people",
+    "fromRegion": "northeast",
+    "stateName": false,
+    "plural": true,
+    "colour": "blue",
+    "sharedNickname": true,
+    "words": 1,
+    "wonSince2000": true
+   }
+  },
+  {
+   "id": "miami-dolphins",
+   "name": "Miami Dolphins",
+   "aliases": [
+    "dolphins"
+   ],
+   "pop": 70,
+   "tags": {
+    "league": "nfl",
+    "nickname": "animal",
+    "fromRegion": "south",
+    "stateName": false,
+    "plural": true,
+    "colour": "teal",
+    "sharedNickname": false,
+    "words": 1,
+    "wonSince2000": false
+   }
+  },
+  {
+   "id": "chicago-cubs",
+   "name": "Chicago Cubs",
+   "aliases": [
+    "cubs"
+   ],
+   "pop": 70,
+   "tags": {
+    "league": "mlb",
+    "nickname": "animal",
+    "fromRegion": "midwest",
+    "stateName": false,
+    "plural": true,
+    "colour": "blue",
+    "sharedNickname": false,
+    "words": 1,
+    "wonSince2000": true
+   }
+  },
+  {
+   "id": "miami-heat",
+   "name": "Miami Heat",
+   "aliases": [
+    "heat"
+   ],
+   "pop": 70,
+   "tags": {
+    "league": "nba",
+    "nickname": "other",
+    "fromRegion": "south",
+    "stateName": false,
+    "plural": false,
+    "colour": "red",
+    "sharedNickname": false,
+    "words": 1,
+    "wonSince2000": true
+   }
+  },
+  {
+   "id": "new-york-knicks",
+   "name": "New York Knicks",
+   "aliases": [
+    "knicks"
+   ],
+   "pop": 70,
+   "tags": {
+    "league": "nba",
+    "nickname": "people",
+    "fromRegion": "northeast",
+    "stateName": false,
+    "plural": true,
+    "colour": "orange",
+    "sharedNickname": false,
+    "words": 1,
+    "wonSince2000": true
+   }
+  },
+  {
+   "id": "philadelphia-eagles",
+   "name": "Philadelphia Eagles",
+   "aliases": [
+    "eagles"
+   ],
+   "pop": 70,
+   "tags": {
+    "league": "nfl",
+    "nickname": "animal",
+    "fromRegion": "northeast",
+    "stateName": false,
+    "plural": true,
+    "colour": "green",
+    "sharedNickname": false,
+    "words": 1,
+    "wonSince2000": true
+   }
+  },
+  {
+   "id": "seattle-seahawks",
+   "name": "Seattle Seahawks",
+   "aliases": [
+    "seahawks"
+   ],
+   "pop": 65,
+   "tags": {
+    "league": "nfl",
+    "nickname": "animal",
+    "fromRegion": "west",
+    "stateName": false,
+    "plural": true,
+    "colour": "blue",
+    "sharedNickname": false,
+    "words": 1,
+    "wonSince2000": true
+   }
+  },
+  {
+   "id": "denver-broncos",
+   "name": "Denver Broncos",
+   "aliases": [
+    "broncos"
+   ],
+   "pop": 65,
+   "tags": {
+    "league": "nfl",
+    "nickname": "animal",
+    "fromRegion": "west",
+    "stateName": false,
+    "plural": true,
+    "colour": "orange",
+    "sharedNickname": false,
+    "words": 1,
+    "wonSince2000": true
+   }
+  },
+  {
+   "id": "las-vegas-raiders",
+   "name": "Las Vegas Raiders",
+   "aliases": [
+    "raiders",
+    "oakland raiders"
+   ],
+   "pop": 65,
+   "tags": {
+    "league": "nfl",
+    "nickname": "people",
+    "fromRegion": "west",
+    "stateName": false,
+    "plural": true,
+    "colour": "black",
+    "sharedNickname": false,
+    "words": 1,
+    "wonSince2000": false
+   }
+  },
+  {
+   "id": "boston-bruins",
+   "name": "Boston Bruins",
+   "aliases": [
+    "bruins"
+   ],
+   "pop": 60,
+   "tags": {
+    "league": "nhl",
+    "nickname": "animal",
+    "fromRegion": "northeast",
+    "stateName": false,
+    "plural": true,
+    "colour": "yellow",
+    "sharedNickname": false,
+    "words": 1,
+    "wonSince2000": true
+   }
+  },
+  {
+   "id": "montreal-canadiens",
+   "name": "Montreal Canadiens",
+   "aliases": [
+    "canadiens",
+    "habs"
+   ],
+   "pop": 55,
+   "tags": {
+    "league": "nhl",
+    "nickname": "people",
+    "fromRegion": "canada",
+    "stateName": false,
+    "plural": true,
+    "colour": "red",
+    "sharedNickname": false,
+    "words": 1,
+    "wonSince2000": false
+   }
+  },
+  {
+   "id": "toronto-maple-leafs",
+   "name": "Toronto Maple Leafs",
+   "aliases": [
+    "maple leafs",
+    "leafs"
+   ],
+   "pop": 55,
+   "tags": {
+    "league": "nhl",
+    "nickname": "other",
+    "fromRegion": "canada",
+    "stateName": false,
+    "plural": true,
+    "colour": "blue",
+    "sharedNickname": false,
+    "words": 2,
+    "wonSince2000": false
+   }
+  },
+  {
+   "id": "san-antonio-spurs",
+   "name": "San Antonio Spurs",
+   "aliases": [
+    "spurs"
+   ],
+   "pop": 55,
+   "tags": {
+    "league": "nba",
+    "nickname": "other",
+    "fromRegion": "south",
+    "stateName": false,
+    "plural": true,
+    "colour": "black",
+    "sharedNickname": false,
+    "words": 1,
+    "wonSince2000": true
+   }
+  },
+  {
+   "id": "detroit-lions",
+   "name": "Detroit Lions",
+   "aliases": [
+    "lions"
+   ],
+   "pop": 55,
+   "tags": {
+    "league": "nfl",
+    "nickname": "animal",
+    "fromRegion": "midwest",
+    "stateName": false,
+    "plural": true,
+    "colour": "blue",
+    "sharedNickname": false,
+    "words": 1,
+    "wonSince2000": false
+   }
+  },
+  {
+   "id": "baltimore-ravens",
+   "name": "Baltimore Ravens",
+   "aliases": [
+    "ravens"
+   ],
+   "pop": 55,
+   "tags": {
+    "league": "nfl",
+    "nickname": "animal",
+    "fromRegion": "south",
+    "stateName": false,
+    "plural": true,
+    "colour": "purple",
+    "sharedNickname": false,
+    "words": 1,
+    "wonSince2000": true
+   }
+  },
+  {
+   "id": "buffalo-bills",
+   "name": "Buffalo Bills",
+   "aliases": [
+    "bills"
+   ],
+   "pop": 55,
+   "tags": {
+    "league": "nfl",
+    "nickname": "people",
+    "fromRegion": "northeast",
+    "stateName": false,
+    "plural": true,
+    "colour": "blue",
+    "sharedNickname": false,
+    "words": 1,
+    "wonSince2000": false
+   }
+  },
+  {
+   "id": "minnesota-vikings",
+   "name": "Minnesota Vikings",
+   "aliases": [
+    "vikings"
+   ],
+   "pop": 55,
+   "tags": {
+    "league": "nfl",
+    "nickname": "people",
+    "fromRegion": "midwest",
+    "stateName": true,
+    "plural": true,
+    "colour": "purple",
+    "sharedNickname": false,
+    "words": 1,
+    "wonSince2000": false
+   }
+  },
+  {
+   "id": "st-louis-cardinals",
+   "name": "St. Louis Cardinals",
+   "aliases": [
+    "st louis cardinals"
+   ],
+   "pop": 55,
+   "tags": {
+    "league": "mlb",
+    "nickname": "animal",
+    "fromRegion": "midwest",
+    "stateName": false,
+    "plural": true,
+    "colour": "red",
+    "sharedNickname": true,
+    "words": 1,
+    "wonSince2000": true
+   }
+  },
+  {
+   "id": "atlanta-braves",
+   "name": "Atlanta Braves",
+   "aliases": [
+    "braves"
+   ],
+   "pop": 55,
+   "tags": {
+    "league": "mlb",
+    "nickname": "people",
+    "fromRegion": "south",
+    "stateName": false,
+    "plural": true,
+    "colour": "blue",
+    "sharedNickname": false,
+    "words": 1,
+    "wonSince2000": true
+   }
+  },
+  {
+   "id": "toronto-raptors",
+   "name": "Toronto Raptors",
+   "aliases": [
+    "raptors"
+   ],
+   "pop": 55,
+   "tags": {
+    "league": "nba",
+    "nickname": "animal",
+    "fromRegion": "canada",
+    "stateName": false,
+    "plural": true,
+    "colour": "red",
+    "sharedNickname": false,
+    "words": 1,
+    "wonSince2000": true
+   }
+  },
+  {
+   "id": "new-york-mets",
+   "name": "New York Mets",
+   "aliases": [
+    "mets"
+   ],
+   "pop": 55,
+   "tags": {
+    "league": "mlb",
+    "nickname": "other",
+    "fromRegion": "northeast",
+    "stateName": false,
+    "plural": true,
+    "colour": "blue",
+    "sharedNickname": false,
+    "words": 1,
+    "wonSince2000": false
+   }
+  },
+  {
+   "id": "detroit-red-wings",
+   "name": "Detroit Red Wings",
+   "aliases": [
+    "red wings"
+   ],
+   "pop": 50,
+   "tags": {
+    "league": "nhl",
+    "nickname": "other",
+    "fromRegion": "midwest",
+    "stateName": false,
+    "plural": true,
+    "colour": "red",
+    "sharedNickname": false,
+    "words": 2,
+    "wonSince2000": true
+   }
+  },
+  {
+   "id": "chicago-blackhawks",
+   "name": "Chicago Blackhawks",
+   "aliases": [
+    "blackhawks"
+   ],
+   "pop": 50,
+   "tags": {
+    "league": "nhl",
+    "nickname": "people",
+    "fromRegion": "midwest",
+    "stateName": false,
+    "plural": true,
+    "colour": "red",
+    "sharedNickname": false,
+    "words": 1,
+    "wonSince2000": true
+   }
+  },
+  {
+   "id": "new-orleans-saints",
+   "name": "New Orleans Saints",
+   "aliases": [
+    "saints"
+   ],
+   "pop": 50,
+   "tags": {
+    "league": "nfl",
+    "nickname": "people",
+    "fromRegion": "south",
+    "stateName": false,
+    "plural": true,
+    "colour": "black",
+    "sharedNickname": false,
+    "words": 1,
+    "wonSince2000": true
+   }
+  },
+  {
+   "id": "houston-rockets",
+   "name": "Houston Rockets",
+   "aliases": [
+    "rockets"
+   ],
+   "pop": 50,
+   "tags": {
+    "league": "nba",
+    "nickname": "other",
+    "fromRegion": "south",
+    "stateName": false,
+    "plural": true,
+    "colour": "red",
+    "sharedNickname": false,
+    "words": 1,
+    "wonSince2000": false
+   }
+  },
+  {
+   "id": "brooklyn-nets",
+   "name": "Brooklyn Nets",
+   "aliases": [
+    "nets"
+   ],
+   "pop": 50,
+   "tags": {
+    "league": "nba",
+    "nickname": "other",
+    "fromRegion": "northeast",
+    "stateName": false,
+    "plural": true,
+    "colour": "black",
+    "sharedNickname": false,
+    "words": 1,
+    "wonSince2000": false
+   }
+  },
+  {
+   "id": "cleveland-cavaliers",
+   "name": "Cleveland Cavaliers",
+   "aliases": [
+    "cavaliers",
+    "cavs"
+   ],
+   "pop": 50,
+   "tags": {
+    "league": "nba",
+    "nickname": "people",
+    "fromRegion": "midwest",
+    "stateName": false,
+    "plural": true,
+    "colour": "red",
+    "sharedNickname": false,
+    "words": 1,
+    "wonSince2000": true
+   }
+  },
+  {
+   "id": "philadelphia-76ers",
+   "name": "Philadelphia 76ers",
+   "aliases": [
+    "76ers",
+    "sixers"
+   ],
+   "pop": 50,
+   "tags": {
+    "league": "nba",
+    "nickname": "people",
+    "fromRegion": "northeast",
+    "stateName": false,
+    "plural": true,
+    "colour": "blue",
+    "sharedNickname": false,
+    "words": 1,
+    "wonSince2000": false
+   }
+  },
+  {
+   "id": "houston-astros",
+   "name": "Houston Astros",
+   "aliases": [
+    "astros"
+   ],
+   "pop": 50,
+   "tags": {
+    "league": "mlb",
+    "nickname": "people",
+    "fromRegion": "south",
+    "stateName": false,
+    "plural": true,
+    "colour": "orange",
+    "sharedNickname": false,
+    "words": 1,
+    "wonSince2000": true
+   }
+  },
+  {
+   "id": "san-francisco-giants",
+   "name": "San Francisco Giants",
+   "aliases": [
+    "sf giants"
+   ],
+   "pop": 50,
+   "tags": {
+    "league": "mlb",
+    "nickname": "people",
+    "fromRegion": "west",
+    "stateName": false,
+    "plural": true,
+    "colour": "orange",
+    "sharedNickname": true,
+    "words": 1,
+    "wonSince2000": true
+   }
+  },
+  {
+   "id": "chicago-white-sox",
+   "name": "Chicago White Sox",
+   "aliases": [
+    "white sox"
+   ],
+   "pop": 45,
+   "tags": {
+    "league": "mlb",
+    "nickname": "other",
+    "fromRegion": "midwest",
+    "stateName": false,
+    "plural": false,
+    "colour": "black",
+    "sharedNickname": false,
+    "words": 2,
+    "wonSince2000": true
+   }
+  },
+  {
+   "id": "new-york-jets",
+   "name": "New York Jets",
+   "aliases": [
+    "ny jets"
+   ],
+   "pop": 45,
+   "tags": {
+    "league": "nfl",
+    "nickname": "other",
+    "fromRegion": "northeast",
+    "stateName": false,
+    "plural": true,
+    "colour": "green",
+    "sharedNickname": true,
+    "words": 1,
+    "wonSince2000": false
+   }
+  },
+  {
+   "id": "pittsburgh-penguins",
+   "name": "Pittsburgh Penguins",
+   "aliases": [
+    "penguins",
+    "pens"
+   ],
+   "pop": 45,
+   "tags": {
+    "league": "nhl",
+    "nickname": "animal",
+    "fromRegion": "northeast",
+    "stateName": false,
+    "plural": true,
+    "colour": "black",
+    "sharedNickname": false,
+    "words": 1,
+    "wonSince2000": true
+   }
+  },
+  {
+   "id": "new-york-rangers",
+   "name": "New York Rangers",
+   "aliases": [
+    "ny rangers"
+   ],
+   "pop": 45,
+   "tags": {
+    "league": "nhl",
+    "nickname": "people",
+    "fromRegion": "northeast",
+    "stateName": false,
+    "plural": true,
+    "colour": "blue",
+    "sharedNickname": true,
+    "words": 1,
+    "wonSince2000": false
+   }
+  },
+  {
+   "id": "dallas-mavericks",
+   "name": "Dallas Mavericks",
+   "aliases": [
+    "mavericks",
+    "mavs"
+   ],
+   "pop": 45,
+   "tags": {
+    "league": "nba",
+    "nickname": "people",
+    "fromRegion": "south",
+    "stateName": false,
+    "plural": true,
+    "colour": "blue",
+    "sharedNickname": false,
+    "words": 1,
+    "wonSince2000": true
+   }
+  },
+  {
+   "id": "oklahoma-city-thunder",
+   "name": "Oklahoma City Thunder",
+   "aliases": [
+    "thunder",
+    "okc thunder"
+   ],
+   "pop": 45,
+   "tags": {
+    "league": "nba",
+    "nickname": "other",
+    "fromRegion": "south",
+    "stateName": false,
+    "plural": false,
+    "colour": "blue",
+    "sharedNickname": false,
+    "words": 1,
+    "wonSince2000": true
+   }
+  },
+  {
+   "id": "philadelphia-phillies",
+   "name": "Philadelphia Phillies",
+   "aliases": [
+    "phillies"
+   ],
+   "pop": 45,
+   "tags": {
+    "league": "mlb",
+    "nickname": "people",
+    "fromRegion": "northeast",
+    "stateName": false,
+    "plural": true,
+    "colour": "red",
+    "sharedNickname": false,
+    "words": 1,
+    "wonSince2000": true
+   }
+  },
+  {
+   "id": "seattle-mariners",
+   "name": "Seattle Mariners",
+   "aliases": [
+    "mariners"
+   ],
+   "pop": 40,
+   "tags": {
+    "league": "mlb",
+    "nickname": "people",
+    "fromRegion": "west",
+    "stateName": false,
+    "plural": true,
+    "colour": "blue",
+    "sharedNickname": false,
+    "words": 1,
+    "wonSince2000": false
+   }
+  },
+  {
+   "id": "detroit-pistons",
+   "name": "Detroit Pistons",
+   "aliases": [
+    "pistons"
+   ],
+   "pop": 40,
+   "tags": {
+    "league": "nba",
+    "nickname": "other",
+    "fromRegion": "midwest",
+    "stateName": false,
+    "plural": true,
+    "colour": "blue",
+    "sharedNickname": false,
+    "words": 1,
+    "wonSince2000": true
+   }
+  },
+  {
+   "id": "milwaukee-bucks",
+   "name": "Milwaukee Bucks",
+   "aliases": [
+    "bucks"
+   ],
+   "pop": 40,
+   "tags": {
+    "league": "nba",
+    "nickname": "animal",
+    "fromRegion": "midwest",
+    "stateName": false,
+    "plural": true,
+    "colour": "green",
+    "sharedNickname": false,
+    "words": 1,
+    "wonSince2000": true
+   }
+  },
+  {
+   "id": "phoenix-suns",
+   "name": "Phoenix Suns",
+   "aliases": [
+    "suns"
+   ],
+   "pop": 40,
+   "tags": {
+    "league": "nba",
+    "nickname": "other",
+    "fromRegion": "west",
+    "stateName": false,
+    "plural": true,
+    "colour": "purple",
+    "sharedNickname": false,
+    "words": 1,
+    "wonSince2000": false
+   }
+  },
+  {
+   "id": "los-angeles-clippers",
+   "name": "Los Angeles Clippers",
+   "aliases": [
+    "clippers",
+    "la clippers"
+   ],
+   "pop": 40,
+   "tags": {
+    "league": "nba",
+    "nickname": "other",
+    "fromRegion": "west",
+    "stateName": false,
+    "plural": true,
+    "colour": "red",
+    "sharedNickname": false,
+    "words": 1,
+    "wonSince2000": false
+   }
+  },
+  {
+   "id": "atlanta-hawks",
+   "name": "Atlanta Hawks",
+   "aliases": [
+    "hawks"
+   ],
+   "pop": 40,
+   "tags": {
+    "league": "nba",
+    "nickname": "animal",
+    "fromRegion": "south",
+    "stateName": false,
+    "plural": true,
+    "colour": "red",
+    "sharedNickname": false,
+    "words": 1,
+    "wonSince2000": false
+   }
+  },
+  {
+   "id": "atlanta-falcons",
+   "name": "Atlanta Falcons",
+   "aliases": [
+    "falcons"
+   ],
+   "pop": 40,
+   "tags": {
+    "league": "nfl",
+    "nickname": "animal",
+    "fromRegion": "south",
+    "stateName": false,
+    "plural": true,
+    "colour": "red",
+    "sharedNickname": false,
+    "words": 1,
+    "wonSince2000": false
+   }
+  },
+  {
+   "id": "carolina-panthers",
+   "name": "Carolina Panthers",
+   "pop": 40,
+   "tags": {
+    "league": "nfl",
+    "nickname": "animal",
+    "fromRegion": "south",
+    "stateName": true,
+    "plural": true,
+    "colour": "blue",
+    "sharedNickname": true,
+    "words": 1,
+    "wonSince2000": false
+   }
+  },
+  {
+   "id": "cincinnati-bengals",
+   "name": "Cincinnati Bengals",
+   "aliases": [
+    "bengals"
+   ],
+   "pop": 40,
+   "tags": {
+    "league": "nfl",
+    "nickname": "animal",
+    "fromRegion": "midwest",
+    "stateName": false,
+    "plural": true,
+    "colour": "orange",
+    "sharedNickname": false,
+    "words": 1,
+    "wonSince2000": false
+   }
+  },
+  {
+   "id": "cleveland-browns",
+   "name": "Cleveland Browns",
+   "aliases": [
+    "browns"
+   ],
+   "pop": 40,
+   "tags": {
+    "league": "nfl",
+    "nickname": "people",
+    "fromRegion": "midwest",
+    "stateName": false,
+    "plural": true,
+    "colour": "orange",
+    "sharedNickname": false,
+    "words": 1,
+    "wonSince2000": false
+   }
+  },
+  {
+   "id": "indianapolis-colts",
+   "name": "Indianapolis Colts",
+   "aliases": [
+    "colts"
+   ],
+   "pop": 40,
+   "tags": {
+    "league": "nfl",
+    "nickname": "animal",
+    "fromRegion": "midwest",
+    "stateName": false,
+    "plural": true,
+    "colour": "blue",
+    "sharedNickname": false,
+    "words": 1,
+    "wonSince2000": true
+   }
+  },
+  {
+   "id": "los-angeles-rams",
+   "name": "Los Angeles Rams",
+   "aliases": [
+    "rams",
+    "la rams"
+   ],
+   "pop": 40,
+   "tags": {
+    "league": "nfl",
+    "nickname": "animal",
+    "fromRegion": "west",
+    "stateName": false,
+    "plural": true,
+    "colour": "blue",
+    "sharedNickname": false,
+    "words": 1,
+    "wonSince2000": true
+   }
+  },
+  {
+   "id": "tampa-bay-buccaneers",
+   "name": "Tampa Bay Buccaneers",
+   "aliases": [
+    "buccaneers",
+    "bucs"
+   ],
+   "pop": 40,
+   "tags": {
+    "league": "nfl",
+    "nickname": "people",
+    "fromRegion": "south",
+    "stateName": false,
+    "plural": true,
+    "colour": "red",
+    "sharedNickname": false,
+    "words": 1,
+    "wonSince2000": true
+   }
+  },
+  {
+   "id": "washington-commanders",
+   "name": "Washington Commanders",
+   "aliases": [
+    "commanders",
+    "washington redskins"
+   ],
+   "pop": 35,
+   "tags": {
+    "league": "nfl",
+    "nickname": "people",
+    "fromRegion": "south",
+    "stateName": false,
+    "plural": true,
+    "colour": "red",
+    "sharedNickname": false,
+    "words": 1,
+    "wonSince2000": false
+   }
+  },
+  {
+   "id": "houston-texans",
+   "name": "Houston Texans",
+   "aliases": [
+    "texans"
+   ],
+   "pop": 35,
+   "tags": {
+    "league": "nfl",
+    "nickname": "people",
+    "fromRegion": "south",
+    "stateName": false,
+    "plural": true,
+    "colour": "blue",
+    "sharedNickname": false,
+    "words": 1,
+    "wonSince2000": false
+   }
+  },
+  {
+   "id": "jacksonville-jaguars",
+   "name": "Jacksonville Jaguars",
+   "aliases": [
+    "jaguars",
+    "jags"
+   ],
+   "pop": 35,
+   "tags": {
+    "league": "nfl",
+    "nickname": "animal",
+    "fromRegion": "south",
+    "stateName": false,
+    "plural": true,
+    "colour": "teal",
+    "sharedNickname": false,
+    "words": 1,
+    "wonSince2000": false
+   }
+  },
+  {
+   "id": "tennessee-titans",
+   "name": "Tennessee Titans",
+   "aliases": [
+    "titans"
+   ],
+   "pop": 35,
+   "tags": {
+    "league": "nfl",
+    "nickname": "people",
+    "fromRegion": "south",
+    "stateName": true,
+    "plural": true,
+    "colour": "blue",
+    "sharedNickname": false,
+    "words": 1,
+    "wonSince2000": false
+   }
+  },
+  {
+   "id": "los-angeles-chargers",
+   "name": "Los Angeles Chargers",
+   "aliases": [
+    "chargers"
+   ],
+   "pop": 35,
+   "tags": {
+    "league": "nfl",
+    "nickname": "other",
+    "fromRegion": "west",
+    "stateName": false,
+    "plural": true,
+    "colour": "blue",
+    "sharedNickname": false,
+    "words": 1,
+    "wonSince2000": false
+   }
+  },
+  {
+   "id": "arizona-cardinals",
+   "name": "Arizona Cardinals",
+   "pop": 35,
+   "tags": {
+    "league": "nfl",
+    "nickname": "animal",
+    "fromRegion": "west",
+    "stateName": true,
+    "plural": true,
+    "colour": "red",
+    "sharedNickname": true,
+    "words": 1,
+    "wonSince2000": false
+   }
+  },
+  {
+   "id": "edmonton-oilers",
+   "name": "Edmonton Oilers",
+   "aliases": [
+    "oilers"
+   ],
+   "pop": 35,
+   "tags": {
+    "league": "nhl",
+    "nickname": "people",
+    "fromRegion": "canada",
+    "stateName": false,
+    "plural": true,
+    "colour": "orange",
+    "sharedNickname": false,
+    "words": 1,
+    "wonSince2000": false
+   }
+  },
+  {
+   "id": "baltimore-orioles",
+   "name": "Baltimore Orioles",
+   "aliases": [
+    "orioles"
+   ],
+   "pop": 35,
+   "tags": {
+    "league": "mlb",
+    "nickname": "animal",
+    "fromRegion": "south",
+    "stateName": false,
+    "plural": true,
+    "colour": "orange",
+    "sharedNickname": false,
+    "words": 1,
+    "wonSince2000": false
+   }
+  },
+  {
+   "id": "toronto-blue-jays",
+   "name": "Toronto Blue Jays",
+   "aliases": [
+    "blue jays",
+    "jays"
+   ],
+   "pop": 35,
+   "tags": {
+    "league": "mlb",
+    "nickname": "animal",
+    "fromRegion": "canada",
+    "stateName": false,
+    "plural": true,
+    "colour": "blue",
+    "sharedNickname": false,
+    "words": 2,
+    "wonSince2000": false
+   }
+  },
+  {
+   "id": "texas-rangers",
+   "name": "Texas Rangers",
+   "pop": 35,
+   "tags": {
+    "league": "mlb",
+    "nickname": "people",
+    "fromRegion": "south",
+    "stateName": true,
+    "plural": true,
+    "colour": "blue",
+    "sharedNickname": true,
+    "words": 1,
+    "wonSince2000": true
+   }
+  },
+  {
+   "id": "detroit-tigers",
+   "name": "Detroit Tigers",
+   "aliases": [
+    "tigers"
+   ],
+   "pop": 35,
+   "tags": {
+    "league": "mlb",
+    "nickname": "animal",
+    "fromRegion": "midwest",
+    "stateName": false,
+    "plural": true,
+    "colour": "blue",
+    "sharedNickname": false,
+    "words": 1,
+    "wonSince2000": false
+   }
+  },
+  {
+   "id": "san-diego-padres",
+   "name": "San Diego Padres",
+   "aliases": [
+    "padres"
+   ],
+   "pop": 35,
+   "tags": {
+    "league": "mlb",
+    "nickname": "people",
+    "fromRegion": "west",
+    "stateName": false,
+    "plural": true,
+    "colour": "yellow",
+    "sharedNickname": false,
+    "words": 1,
+    "wonSince2000": false
+   }
+  },
+  {
+   "id": "pittsburgh-pirates",
+   "name": "Pittsburgh Pirates",
+   "aliases": [
+    "pirates"
+   ],
+   "pop": 35,
+   "tags": {
+    "league": "mlb",
+    "nickname": "people",
+    "fromRegion": "northeast",
+    "stateName": false,
+    "plural": true,
+    "colour": "black",
+    "sharedNickname": false,
+    "words": 1,
+    "wonSince2000": false
+   }
+  },
+  {
+   "id": "denver-nuggets",
+   "name": "Denver Nuggets",
+   "aliases": [
+    "nuggets"
+   ],
+   "pop": 35,
+   "tags": {
+    "league": "nba",
+    "nickname": "other",
+    "fromRegion": "west",
+    "stateName": false,
+    "plural": true,
+    "colour": "blue",
+    "sharedNickname": false,
+    "words": 1,
+    "wonSince2000": true
+   }
+  },
+  {
+   "id": "orlando-magic",
+   "name": "Orlando Magic",
+   "aliases": [
+    "magic"
+   ],
+   "pop": 35,
+   "tags": {
+    "league": "nba",
+    "nickname": "other",
+    "fromRegion": "south",
+    "stateName": false,
+    "plural": false,
+    "colour": "blue",
+    "sharedNickname": false,
+    "words": 1,
+    "wonSince2000": false
+   }
+  },
+  {
+   "id": "utah-jazz",
+   "name": "Utah Jazz",
+   "aliases": [
+    "jazz"
+   ],
+   "pop": 35,
+   "tags": {
+    "league": "nba",
+    "nickname": "other",
+    "fromRegion": "west",
+    "stateName": true,
+    "plural": false,
+    "colour": "purple",
+    "sharedNickname": false,
+    "words": 1,
+    "wonSince2000": false
+   }
+  },
+  {
+   "id": "memphis-grizzlies",
+   "name": "Memphis Grizzlies",
+   "aliases": [
+    "grizzlies",
+    "grizz"
+   ],
+   "pop": 30,
+   "tags": {
+    "league": "nba",
+    "nickname": "animal",
+    "fromRegion": "south",
+    "stateName": false,
+    "plural": true,
+    "colour": "blue",
+    "sharedNickname": false,
+    "words": 1,
+    "wonSince2000": false
+   }
+  },
+  {
+   "id": "charlotte-hornets",
+   "name": "Charlotte Hornets",
+   "aliases": [
+    "hornets"
+   ],
+   "pop": 30,
+   "tags": {
+    "league": "nba",
+    "nickname": "animal",
+    "fromRegion": "south",
+    "stateName": false,
+    "plural": true,
+    "colour": "teal",
+    "sharedNickname": false,
+    "words": 1,
+    "wonSince2000": false
+   }
+  },
+  {
+   "id": "new-orleans-pelicans",
+   "name": "New Orleans Pelicans",
+   "aliases": [
+    "pelicans"
+   ],
+   "pop": 30,
+   "tags": {
+    "league": "nba",
+    "nickname": "animal",
+    "fromRegion": "south",
+    "stateName": false,
+    "plural": true,
+    "colour": "blue",
+    "sharedNickname": false,
+    "words": 1,
+    "wonSince2000": false
+   }
+  },
+  {
+   "id": "minnesota-timberwolves",
+   "name": "Minnesota Timberwolves",
+   "aliases": [
+    "timberwolves",
+    "wolves",
+    "t-wolves"
+   ],
+   "pop": 30,
+   "tags": {
+    "league": "nba",
+    "nickname": "animal",
+    "fromRegion": "midwest",
+    "stateName": true,
+    "plural": true,
+    "colour": "blue",
+    "sharedNickname": false,
+    "words": 1,
+    "wonSince2000": false
+   }
+  },
+  {
+   "id": "sacramento-kings",
+   "name": "Sacramento Kings",
+   "pop": 30,
+   "tags": {
+    "league": "nba",
+    "nickname": "people",
+    "fromRegion": "west",
+    "stateName": false,
+    "plural": true,
+    "colour": "purple",
+    "sharedNickname": true,
+    "words": 1,
+    "wonSince2000": false
+   }
+  },
+  {
+   "id": "portland-trail-blazers",
+   "name": "Portland Trail Blazers",
+   "aliases": [
+    "trail blazers",
+    "blazers"
+   ],
+   "pop": 30,
+   "tags": {
+    "league": "nba",
+    "nickname": "people",
+    "fromRegion": "west",
+    "stateName": false,
+    "plural": true,
+    "colour": "red",
+    "sharedNickname": false,
+    "words": 2,
+    "wonSince2000": false
+   }
+  },
+  {
+   "id": "indiana-pacers",
+   "name": "Indiana Pacers",
+   "aliases": [
+    "pacers"
+   ],
+   "pop": 30,
+   "tags": {
+    "league": "nba",
+    "nickname": "other",
+    "fromRegion": "midwest",
+    "stateName": true,
+    "plural": true,
+    "colour": "blue",
+    "sharedNickname": false,
+    "words": 1,
+    "wonSince2000": false
+   }
+  },
+  {
+   "id": "washington-wizards",
+   "name": "Washington Wizards",
+   "aliases": [
+    "wizards"
+   ],
+   "pop": 30,
+   "tags": {
+    "league": "nba",
+    "nickname": "people",
+    "fromRegion": "south",
+    "stateName": false,
+    "plural": true,
+    "colour": "red",
+    "sharedNickname": false,
+    "words": 1,
+    "wonSince2000": false
+   }
+  },
+  {
+   "id": "cincinnati-reds",
+   "name": "Cincinnati Reds",
+   "aliases": [
+    "reds"
+   ],
+   "pop": 30,
+   "tags": {
+    "league": "mlb",
+    "nickname": "other",
+    "fromRegion": "midwest",
+    "stateName": false,
+    "plural": true,
+    "colour": "red",
+    "sharedNickname": false,
+    "words": 1,
+    "wonSince2000": false
+   }
+  },
+  {
+   "id": "cleveland-guardians",
+   "name": "Cleveland Guardians",
+   "aliases": [
+    "guardians",
+    "cleveland indians"
+   ],
+   "pop": 30,
+   "tags": {
+    "league": "mlb",
+    "nickname": "people",
+    "fromRegion": "midwest",
+    "stateName": false,
+    "plural": true,
+    "colour": "blue",
+    "sharedNickname": false,
+    "words": 1,
+    "wonSince2000": false
+   }
+  },
+  {
+   "id": "milwaukee-brewers",
+   "name": "Milwaukee Brewers",
+   "aliases": [
+    "brewers"
+   ],
+   "pop": 30,
+   "tags": {
+    "league": "mlb",
+    "nickname": "people",
+    "fromRegion": "midwest",
+    "stateName": false,
+    "plural": true,
+    "colour": "blue",
+    "sharedNickname": false,
+    "words": 1,
+    "wonSince2000": true
+   }
+  },
+  {
+   "id": "minnesota-twins",
+   "name": "Minnesota Twins",
+   "aliases": [
+    "twins"
+   ],
+   "pop": 30,
+   "tags": {
+    "league": "mlb",
+    "nickname": "people",
+    "fromRegion": "midwest",
+    "stateName": true,
+    "plural": true,
+    "colour": "blue",
+    "sharedNickname": false,
+    "words": 1,
+    "wonSince2000": false
+   }
+  },
+  {
+   "id": "colorado-rockies",
+   "name": "Colorado Rockies",
+   "aliases": [
+    "rockies"
+   ],
+   "pop": 30,
+   "tags": {
+    "league": "mlb",
+    "nickname": "other",
+    "fromRegion": "west",
+    "stateName": true,
+    "plural": true,
+    "colour": "purple",
+    "sharedNickname": false,
+    "words": 1,
+    "wonSince2000": false
+   }
+  },
+  {
+   "id": "arizona-diamondbacks",
+   "name": "Arizona Diamondbacks",
+   "aliases": [
+    "diamondbacks",
+    "d-backs"
+   ],
+   "pop": 30,
+   "tags": {
+    "league": "mlb",
+    "nickname": "animal",
+    "fromRegion": "west",
+    "stateName": true,
+    "plural": true,
+    "colour": "red",
+    "sharedNickname": false,
+    "words": 1,
+    "wonSince2000": true
+   }
+  },
+  {
+   "id": "kansas-city-royals",
+   "name": "Kansas City Royals",
+   "aliases": [
+    "royals"
+   ],
+   "pop": 30,
+   "tags": {
+    "league": "mlb",
+    "nickname": "people",
+    "fromRegion": "midwest",
+    "stateName": false,
+    "plural": true,
+    "colour": "blue",
+    "sharedNickname": false,
+    "words": 1,
+    "wonSince2000": true
+   }
+  },
+  {
+   "id": "los-angeles-angels",
+   "name": "Los Angeles Angels",
+   "aliases": [
+    "angels",
+    "anaheim angels"
+   ],
+   "pop": 30,
+   "tags": {
+    "league": "mlb",
+    "nickname": "people",
+    "fromRegion": "west",
+    "stateName": false,
+    "plural": true,
+    "colour": "red",
+    "sharedNickname": false,
+    "words": 1,
+    "wonSince2000": true
+   }
+  },
+  {
+   "id": "philadelphia-flyers",
+   "name": "Philadelphia Flyers",
+   "aliases": [
+    "flyers"
+   ],
+   "pop": 30,
+   "tags": {
+    "league": "nhl",
+    "nickname": "people",
+    "fromRegion": "northeast",
+    "stateName": false,
+    "plural": true,
+    "colour": "orange",
+    "sharedNickname": false,
+    "words": 1,
+    "wonSince2000": false
+   }
+  },
+  {
+   "id": "vegas-golden-knights",
+   "name": "Vegas Golden Knights",
+   "aliases": [
+    "golden knights"
+   ],
+   "pop": 30,
+   "tags": {
+    "league": "nhl",
+    "nickname": "people",
+    "fromRegion": "west",
+    "stateName": false,
+    "plural": true,
+    "colour": "yellow",
+    "sharedNickname": false,
+    "words": 2,
+    "wonSince2000": true
+   }
+  },
+  {
+   "id": "tampa-bay-rays",
+   "name": "Tampa Bay Rays",
+   "aliases": [
+    "rays",
+    "devil rays"
+   ],
+   "pop": 25,
+   "tags": {
+    "league": "mlb",
+    "nickname": "other",
+    "fromRegion": "south",
+    "stateName": false,
+    "plural": true,
+    "colour": "blue",
+    "sharedNickname": false,
+    "words": 1,
+    "wonSince2000": false
+   }
+  },
+  {
+   "id": "miami-marlins",
+   "name": "Miami Marlins",
+   "aliases": [
+    "marlins",
+    "florida marlins"
+   ],
+   "pop": 25,
+   "tags": {
+    "league": "mlb",
+    "nickname": "animal",
+    "fromRegion": "south",
+    "stateName": false,
+    "plural": true,
+    "colour": "black",
+    "sharedNickname": false,
+    "words": 1,
+    "wonSince2000": true
+   }
+  },
+  {
+   "id": "washington-nationals",
+   "name": "Washington Nationals",
+   "aliases": [
+    "nationals",
+    "nats"
+   ],
+   "pop": 25,
+   "tags": {
+    "league": "mlb",
+    "nickname": "people",
+    "fromRegion": "south",
+    "stateName": false,
+    "plural": true,
+    "colour": "red",
+    "sharedNickname": false,
+    "words": 1,
+    "wonSince2000": true
+   }
+  },
+  {
+   "id": "athletics",
+   "name": "Athletics",
+   "aliases": [
+    "a's",
+    "oakland athletics",
+    "oakland a's"
+   ],
+   "pop": 25,
+   "tags": {
+    "league": "mlb",
+    "nickname": "people",
+    "fromRegion": "west",
+    "stateName": false,
+    "plural": true,
+    "colour": "green",
+    "sharedNickname": false,
+    "words": 1,
+    "wonSince2000": false
+   }
+  },
+  {
+   "id": "vancouver-canucks",
+   "name": "Vancouver Canucks",
+   "aliases": [
+    "canucks"
+   ],
+   "pop": 25,
+   "tags": {
+    "league": "nhl",
+    "nickname": "people",
+    "fromRegion": "canada",
+    "stateName": false,
+    "plural": true,
+    "colour": "blue",
+    "sharedNickname": false,
+    "words": 1,
+    "wonSince2000": false
+   }
+  },
+  {
+   "id": "calgary-flames",
+   "name": "Calgary Flames",
+   "aliases": [
+    "flames"
+   ],
+   "pop": 25,
+   "tags": {
+    "league": "nhl",
+    "nickname": "other",
+    "fromRegion": "canada",
+    "stateName": false,
+    "plural": true,
+    "colour": "red",
+    "sharedNickname": false,
+    "words": 1,
+    "wonSince2000": false
+   }
+  },
+  {
+   "id": "los-angeles-kings",
+   "name": "Los Angeles Kings",
+   "aliases": [
+    "la kings"
+   ],
+   "pop": 25,
+   "tags": {
+    "league": "nhl",
+    "nickname": "people",
+    "fromRegion": "west",
+    "stateName": false,
+    "plural": true,
+    "colour": "black",
+    "sharedNickname": true,
+    "words": 1,
+    "wonSince2000": true
+   }
+  },
+  {
+   "id": "anaheim-ducks",
+   "name": "Anaheim Ducks",
+   "aliases": [
+    "ducks",
+    "mighty ducks"
+   ],
+   "pop": 25,
+   "tags": {
+    "league": "nhl",
+    "nickname": "animal",
+    "fromRegion": "west",
+    "stateName": false,
+    "plural": true,
+    "colour": "orange",
+    "sharedNickname": false,
+    "words": 1,
+    "wonSince2000": true
+   }
+  },
+  {
+   "id": "san-jose-sharks",
+   "name": "San Jose Sharks",
+   "aliases": [
+    "sharks"
+   ],
+   "pop": 25,
+   "tags": {
+    "league": "nhl",
+    "nickname": "animal",
+    "fromRegion": "west",
+    "stateName": false,
+    "plural": true,
+    "colour": "teal",
+    "sharedNickname": false,
+    "words": 1,
+    "wonSince2000": false
+   }
+  },
+  {
+   "id": "colorado-avalanche",
+   "name": "Colorado Avalanche",
+   "aliases": [
+    "avalanche",
+    "avs"
+   ],
+   "pop": 25,
+   "tags": {
+    "league": "nhl",
+    "nickname": "other",
+    "fromRegion": "west",
+    "stateName": true,
+    "plural": false,
+    "colour": "red",
+    "sharedNickname": false,
+    "words": 1,
+    "wonSince2000": true
+   }
+  },
+  {
+   "id": "tampa-bay-lightning",
+   "name": "Tampa Bay Lightning",
+   "aliases": [
+    "lightning",
+    "bolts"
+   ],
+   "pop": 25,
+   "tags": {
+    "league": "nhl",
+    "nickname": "other",
+    "fromRegion": "south",
+    "stateName": false,
+    "plural": false,
+    "colour": "blue",
+    "sharedNickname": false,
+    "words": 1,
+    "wonSince2000": true
+   }
+  },
+  {
+   "id": "ottawa-senators",
+   "name": "Ottawa Senators",
+   "aliases": [
+    "senators",
+    "sens"
+   ],
+   "pop": 20,
+   "tags": {
+    "league": "nhl",
+    "nickname": "people",
+    "fromRegion": "canada",
+    "stateName": false,
+    "plural": true,
+    "colour": "red",
+    "sharedNickname": false,
+    "words": 1,
+    "wonSince2000": false
+   }
+  },
+  {
+   "id": "winnipeg-jets",
+   "name": "Winnipeg Jets",
+   "pop": 20,
+   "tags": {
+    "league": "nhl",
+    "nickname": "other",
+    "fromRegion": "canada",
+    "stateName": false,
+    "plural": true,
+    "colour": "blue",
+    "sharedNickname": true,
+    "words": 1,
+    "wonSince2000": false
+   }
+  },
+  {
+   "id": "dallas-stars",
+   "name": "Dallas Stars",
+   "aliases": [
+    "stars"
+   ],
+   "pop": 20,
+   "tags": {
+    "league": "nhl",
+    "nickname": "other",
+    "fromRegion": "south",
+    "stateName": false,
+    "plural": true,
+    "colour": "green",
+    "sharedNickname": false,
+    "words": 1,
+    "wonSince2000": false
+   }
+  },
+  {
+   "id": "st-louis-blues",
+   "name": "St. Louis Blues",
+   "aliases": [
+    "blues"
+   ],
+   "pop": 20,
+   "tags": {
+    "league": "nhl",
+    "nickname": "other",
+    "fromRegion": "midwest",
+    "stateName": false,
+    "plural": true,
+    "colour": "blue",
+    "sharedNickname": false,
+    "words": 1,
+    "wonSince2000": true
+   }
+  },
+  {
+   "id": "minnesota-wild",
+   "name": "Minnesota Wild",
+   "aliases": [
+    "wild"
+   ],
+   "pop": 20,
+   "tags": {
+    "league": "nhl",
+    "nickname": "other",
+    "fromRegion": "midwest",
+    "stateName": true,
+    "plural": false,
+    "colour": "green",
+    "sharedNickname": false,
+    "words": 1,
+    "wonSince2000": false
+   }
+  },
+  {
+   "id": "nashville-predators",
+   "name": "Nashville Predators",
+   "aliases": [
+    "predators",
+    "preds"
+   ],
+   "pop": 20,
+   "tags": {
+    "league": "nhl",
+    "nickname": "animal",
+    "fromRegion": "south",
+    "stateName": false,
+    "plural": true,
+    "colour": "yellow",
+    "sharedNickname": false,
+    "words": 1,
+    "wonSince2000": false
+   }
+  },
+  {
+   "id": "florida-panthers",
+   "name": "Florida Panthers",
+   "pop": 20,
+   "tags": {
+    "league": "nhl",
+    "nickname": "animal",
+    "fromRegion": "south",
+    "stateName": true,
+    "plural": true,
+    "colour": "red",
+    "sharedNickname": true,
+    "words": 1,
+    "wonSince2000": true
+   }
+  },
+  {
+   "id": "carolina-hurricanes",
+   "name": "Carolina Hurricanes",
+   "aliases": [
+    "hurricanes",
+    "canes"
+   ],
+   "pop": 20,
+   "tags": {
+    "league": "nhl",
+    "nickname": "other",
+    "fromRegion": "south",
+    "stateName": true,
+    "plural": true,
+    "colour": "red",
+    "sharedNickname": false,
+    "words": 1,
+    "wonSince2000": true
+   }
+  },
+  {
+   "id": "washington-capitals",
+   "name": "Washington Capitals",
+   "aliases": [
+    "capitals",
+    "caps"
+   ],
+   "pop": 20,
+   "tags": {
+    "league": "nhl",
+    "nickname": "other",
+    "fromRegion": "south",
+    "stateName": false,
+    "plural": true,
+    "colour": "red",
+    "sharedNickname": false,
+    "words": 1,
+    "wonSince2000": true
+   }
+  },
+  {
+   "id": "new-york-islanders",
+   "name": "New York Islanders",
+   "aliases": [
+    "islanders"
+   ],
+   "pop": 20,
+   "tags": {
+    "league": "nhl",
+    "nickname": "people",
+    "fromRegion": "northeast",
+    "stateName": false,
+    "plural": true,
+    "colour": "blue",
+    "sharedNickname": false,
+    "words": 1,
+    "wonSince2000": false
+   }
+  },
+  {
+   "id": "new-jersey-devils",
+   "name": "New Jersey Devils",
+   "aliases": [
+    "devils"
+   ],
+   "pop": 20,
+   "tags": {
+    "league": "nhl",
+    "nickname": "other",
+    "fromRegion": "northeast",
+    "stateName": true,
+    "plural": true,
+    "colour": "red",
+    "sharedNickname": false,
+    "words": 1,
+    "wonSince2000": true
+   }
+  },
+  {
+   "id": "buffalo-sabres",
+   "name": "Buffalo Sabres",
+   "aliases": [
+    "sabres"
+   ],
+   "pop": 20,
+   "tags": {
+    "league": "nhl",
+    "nickname": "other",
+    "fromRegion": "northeast",
+    "stateName": false,
+    "plural": true,
+    "colour": "blue",
+    "sharedNickname": false,
+    "words": 1,
+    "wonSince2000": false
+   }
+  },
+  {
+   "id": "seattle-kraken",
+   "name": "Seattle Kraken",
+   "aliases": [
+    "kraken"
+   ],
+   "pop": 20,
+   "tags": {
+    "league": "nhl",
+    "nickname": "other",
+    "fromRegion": "west",
+    "stateName": false,
+    "plural": false,
+    "colour": "blue",
+    "sharedNickname": false,
+    "words": 1,
+    "wonSince2000": false
+   }
+  },
+  {
+   "id": "columbus-blue-jackets",
+   "name": "Columbus Blue Jackets",
+   "aliases": [
+    "blue jackets"
+   ],
+   "pop": 15,
+   "tags": {
+    "league": "nhl",
+    "nickname": "people",
+    "fromRegion": "midwest",
+    "stateName": false,
+    "plural": true,
+    "colour": "blue",
+    "sharedNickname": false,
+    "words": 2,
+    "wonSince2000": false
+   }
+  },
+  {
+   "id": "utah-mammoth",
+   "name": "Utah Mammoth",
+   "aliases": [
+    "mammoth",
+    "utah hockey club"
+   ],
+   "pop": 15,
+   "tags": {
+    "league": "nhl",
+    "nickname": "animal",
+    "fromRegion": "west",
+    "stateName": true,
+    "plural": false,
+    "colour": "black",
+    "sharedNickname": false,
+    "words": 1,
+    "wonSince2000": false
+   }
+  }
+ ]
+}

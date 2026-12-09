@@ -1,0 +1,50 @@
+{
+  "id": "cocktail-fizzy-citrus-abroad",
+  "area": "food",
+  "prompt": "Name a cocktail",
+  "poolId": "cocktail",
+  "difficulty": "hard",
+  "vein": "Fizzy citrus drinks from outside the US",
+  "filters": [
+    {
+      "rule": "Not first made in the US",
+      "test": {
+        "tag": "fromCountry",
+        "op": "!=",
+        "value": "usa"
+      }
+    },
+    {
+      "rule": "Has citrus juice in it",
+      "test": {
+        "tag": "citrus",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "Topped with something fizzy",
+      "test": {
+        "tag": "fizzy",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "No mint in it",
+      "test": {
+        "tag": "mint",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "A one-word name",
+      "test": {
+        "tag": "words",
+        "op": "==",
+        "value": 1
+      }
+    }
+  ]
+}

@@ -1,0 +1,2132 @@
+{
+ "id": "water",
+ "title": "Seas, lakes and oceans",
+ "rules": "A named ocean, sea, gulf, bay or lake. Rivers, straits and channels don't count. type = what it's called: ocean, sea, gulf (a gulf or bay), lake (a lake or loch). continent = where it is: europe, asia, africa, northAmerica, southAmerica, oceania, antarctica, multi (between continents, or an ocean). salty = salt water (brackish counts). openSea = joined to the ocean by water. size = its area: huge (over a million km²), large (100,000 to a million km²), medium (10,000 to 100,000 km²), small (under 10,000 km²). freezes = much of it ices over most winters. tropical = mainly in the tropics. colourName = a colour is in its name. namedPerson = named after a person (real or a saint). words = how many words in its name, as written here.",
+ "source": "Hand-made list: scripts/pools/lists/water.txt (npm run pool:list water)",
+ "built": "2026-12-09",
+ "answers": [
+  {
+   "id": "pacific-ocean",
+   "name": "Pacific Ocean",
+   "aliases": [
+    "pacific",
+    "the pacific"
+   ],
+   "pop": 95,
+   "tags": {
+    "type": "ocean",
+    "continent": "multi",
+    "salty": true,
+    "openSea": true,
+    "size": "huge",
+    "freezes": false,
+    "tropical": false,
+    "colourName": false,
+    "namedPerson": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "atlantic-ocean",
+   "name": "Atlantic Ocean",
+   "aliases": [
+    "atlantic",
+    "the atlantic"
+   ],
+   "pop": 92,
+   "tags": {
+    "type": "ocean",
+    "continent": "multi",
+    "salty": true,
+    "openSea": true,
+    "size": "huge",
+    "freezes": false,
+    "tropical": false,
+    "colourName": false,
+    "namedPerson": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "mediterranean-sea",
+   "name": "Mediterranean Sea",
+   "aliases": [
+    "mediterranean",
+    "the med"
+   ],
+   "pop": 85,
+   "tags": {
+    "type": "sea",
+    "continent": "multi",
+    "salty": true,
+    "openSea": true,
+    "size": "huge",
+    "freezes": false,
+    "tropical": false,
+    "colourName": false,
+    "namedPerson": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "indian-ocean",
+   "name": "Indian Ocean",
+   "aliases": [
+    "indian"
+   ],
+   "pop": 75,
+   "tags": {
+    "type": "ocean",
+    "continent": "multi",
+    "salty": true,
+    "openSea": true,
+    "size": "huge",
+    "freezes": false,
+    "tropical": true,
+    "colourName": false,
+    "namedPerson": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "arctic-ocean",
+   "name": "Arctic Ocean",
+   "aliases": [
+    "arctic"
+   ],
+   "pop": 75,
+   "tags": {
+    "type": "ocean",
+    "continent": "multi",
+    "salty": true,
+    "openSea": true,
+    "size": "huge",
+    "freezes": true,
+    "tropical": false,
+    "colourName": false,
+    "namedPerson": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "caribbean-sea",
+   "name": "Caribbean Sea",
+   "aliases": [
+    "caribbean",
+    "the caribbean"
+   ],
+   "pop": 75,
+   "tags": {
+    "type": "sea",
+    "continent": "northamerica",
+    "salty": true,
+    "openSea": true,
+    "size": "huge",
+    "freezes": false,
+    "tropical": true,
+    "colourName": false,
+    "namedPerson": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "dead-sea",
+   "name": "Dead Sea",
+   "pop": 70,
+   "tags": {
+    "type": "sea",
+    "continent": "asia",
+    "salty": true,
+    "openSea": false,
+    "size": "small",
+    "freezes": false,
+    "tropical": false,
+    "colourName": false,
+    "namedPerson": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "red-sea",
+   "name": "Red Sea",
+   "pop": 65,
+   "tags": {
+    "type": "sea",
+    "continent": "multi",
+    "salty": true,
+    "openSea": true,
+    "size": "large",
+    "freezes": false,
+    "tropical": true,
+    "colourName": true,
+    "namedPerson": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "gulf-of-mexico",
+   "name": "Gulf of Mexico",
+   "aliases": [
+    "gulf of america"
+   ],
+   "pop": 65,
+   "tags": {
+    "type": "gulf",
+    "continent": "northamerica",
+    "salty": true,
+    "openSea": true,
+    "size": "huge",
+    "freezes": false,
+    "tropical": false,
+    "colourName": false,
+    "namedPerson": false,
+    "words": 3
+   }
+  },
+  {
+   "id": "lake-superior",
+   "name": "Lake Superior",
+   "aliases": [
+    "superior"
+   ],
+   "pop": 65,
+   "tags": {
+    "type": "lake",
+    "continent": "northamerica",
+    "salty": false,
+    "openSea": false,
+    "size": "medium",
+    "freezes": true,
+    "tropical": false,
+    "colourName": false,
+    "namedPerson": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "lake-michigan",
+   "name": "Lake Michigan",
+   "pop": 65,
+   "tags": {
+    "type": "lake",
+    "continent": "northamerica",
+    "salty": false,
+    "openSea": false,
+    "size": "medium",
+    "freezes": true,
+    "tropical": false,
+    "colourName": false,
+    "namedPerson": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "loch-ness",
+   "name": "Loch Ness",
+   "pop": 65,
+   "tags": {
+    "type": "lake",
+    "continent": "europe",
+    "salty": false,
+    "openSea": false,
+    "size": "small",
+    "freezes": false,
+    "tropical": false,
+    "colourName": false,
+    "namedPerson": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "black-sea",
+   "name": "Black Sea",
+   "pop": 60,
+   "tags": {
+    "type": "sea",
+    "continent": "europe",
+    "salty": true,
+    "openSea": true,
+    "size": "large",
+    "freezes": false,
+    "tropical": false,
+    "colourName": true,
+    "namedPerson": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "lake-victoria",
+   "name": "Lake Victoria",
+   "pop": 60,
+   "tags": {
+    "type": "lake",
+    "continent": "africa",
+    "salty": false,
+    "openSea": false,
+    "size": "medium",
+    "freezes": false,
+    "tropical": true,
+    "colourName": false,
+    "namedPerson": true,
+    "words": 2
+   }
+  },
+  {
+   "id": "north-sea",
+   "name": "North Sea",
+   "pop": 55,
+   "tags": {
+    "type": "sea",
+    "continent": "europe",
+    "salty": true,
+    "openSea": true,
+    "size": "large",
+    "freezes": false,
+    "tropical": false,
+    "colourName": false,
+    "namedPerson": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "caspian-sea",
+   "name": "Caspian Sea",
+   "aliases": [
+    "caspian"
+   ],
+   "pop": 50,
+   "tags": {
+    "type": "sea",
+    "continent": "multi",
+    "salty": true,
+    "openSea": false,
+    "size": "large",
+    "freezes": true,
+    "tropical": false,
+    "colourName": false,
+    "namedPerson": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "baltic-sea",
+   "name": "Baltic Sea",
+   "aliases": [
+    "baltic"
+   ],
+   "pop": 50,
+   "tags": {
+    "type": "sea",
+    "continent": "europe",
+    "salty": true,
+    "openSea": true,
+    "size": "large",
+    "freezes": true,
+    "tropical": false,
+    "colourName": false,
+    "namedPerson": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "lake-huron",
+   "name": "Lake Huron",
+   "pop": 50,
+   "tags": {
+    "type": "lake",
+    "continent": "northamerica",
+    "salty": false,
+    "openSea": false,
+    "size": "medium",
+    "freezes": true,
+    "tropical": false,
+    "colourName": false,
+    "namedPerson": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "lake-erie",
+   "name": "Lake Erie",
+   "pop": 50,
+   "tags": {
+    "type": "lake",
+    "continent": "northamerica",
+    "salty": false,
+    "openSea": false,
+    "size": "medium",
+    "freezes": true,
+    "tropical": false,
+    "colourName": false,
+    "namedPerson": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "lake-ontario",
+   "name": "Lake Ontario",
+   "pop": 50,
+   "tags": {
+    "type": "lake",
+    "continent": "northamerica",
+    "salty": false,
+    "openSea": false,
+    "size": "medium",
+    "freezes": true,
+    "tropical": false,
+    "colourName": false,
+    "namedPerson": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "south-china-sea",
+   "name": "South China Sea",
+   "pop": 45,
+   "tags": {
+    "type": "sea",
+    "continent": "asia",
+    "salty": true,
+    "openSea": true,
+    "size": "huge",
+    "freezes": false,
+    "tropical": true,
+    "colourName": false,
+    "namedPerson": false,
+    "words": 3
+   }
+  },
+  {
+   "id": "persian-gulf",
+   "name": "Persian Gulf",
+   "aliases": [
+    "arabian gulf",
+    "the gulf"
+   ],
+   "pop": 45,
+   "tags": {
+    "type": "gulf",
+    "continent": "asia",
+    "salty": true,
+    "openSea": true,
+    "size": "large",
+    "freezes": false,
+    "tropical": false,
+    "colourName": false,
+    "namedPerson": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "southern-ocean",
+   "name": "Southern Ocean",
+   "aliases": [
+    "antarctic ocean"
+   ],
+   "pop": 40,
+   "tags": {
+    "type": "ocean",
+    "continent": "antarctica",
+    "salty": true,
+    "openSea": true,
+    "size": "huge",
+    "freezes": true,
+    "tropical": false,
+    "colourName": false,
+    "namedPerson": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "arabian-sea",
+   "name": "Arabian Sea",
+   "pop": 40,
+   "tags": {
+    "type": "sea",
+    "continent": "asia",
+    "salty": true,
+    "openSea": true,
+    "size": "huge",
+    "freezes": false,
+    "tropical": true,
+    "colourName": false,
+    "namedPerson": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "bay-of-bengal",
+   "name": "Bay of Bengal",
+   "pop": 40,
+   "tags": {
+    "type": "gulf",
+    "continent": "asia",
+    "salty": true,
+    "openSea": true,
+    "size": "huge",
+    "freezes": false,
+    "tropical": true,
+    "colourName": false,
+    "namedPerson": false,
+    "words": 3
+   }
+  },
+  {
+   "id": "hudson-bay",
+   "name": "Hudson Bay",
+   "pop": 40,
+   "tags": {
+    "type": "gulf",
+    "continent": "northamerica",
+    "salty": true,
+    "openSea": true,
+    "size": "huge",
+    "freezes": true,
+    "tropical": false,
+    "colourName": false,
+    "namedPerson": true,
+    "words": 2
+   }
+  },
+  {
+   "id": "lake-baikal",
+   "name": "Lake Baikal",
+   "aliases": [
+    "baikal"
+   ],
+   "pop": 40,
+   "tags": {
+    "type": "lake",
+    "continent": "asia",
+    "salty": false,
+    "openSea": false,
+    "size": "medium",
+    "freezes": true,
+    "tropical": false,
+    "colourName": false,
+    "namedPerson": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "lake-titicaca",
+   "name": "Lake Titicaca",
+   "aliases": [
+    "titicaca"
+   ],
+   "pop": 40,
+   "tags": {
+    "type": "lake",
+    "continent": "southamerica",
+    "salty": false,
+    "openSea": false,
+    "size": "small",
+    "freezes": false,
+    "tropical": true,
+    "colourName": false,
+    "namedPerson": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "lake-geneva",
+   "name": "Lake Geneva",
+   "aliases": [
+    "lac léman",
+    "lake leman"
+   ],
+   "pop": 40,
+   "tags": {
+    "type": "lake",
+    "continent": "europe",
+    "salty": false,
+    "openSea": false,
+    "size": "small",
+    "freezes": false,
+    "tropical": false,
+    "colourName": false,
+    "namedPerson": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "lake-como",
+   "name": "Lake Como",
+   "pop": 40,
+   "tags": {
+    "type": "lake",
+    "continent": "europe",
+    "salty": false,
+    "openSea": false,
+    "size": "small",
+    "freezes": false,
+    "tropical": false,
+    "colourName": false,
+    "namedPerson": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "lake-tahoe",
+   "name": "Lake Tahoe",
+   "pop": 40,
+   "tags": {
+    "type": "lake",
+    "continent": "northamerica",
+    "salty": false,
+    "openSea": false,
+    "size": "small",
+    "freezes": false,
+    "tropical": false,
+    "colourName": false,
+    "namedPerson": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "bering-sea",
+   "name": "Bering Sea",
+   "pop": 35,
+   "tags": {
+    "type": "sea",
+    "continent": "multi",
+    "salty": true,
+    "openSea": true,
+    "size": "huge",
+    "freezes": true,
+    "tropical": false,
+    "colourName": false,
+    "namedPerson": true,
+    "words": 2
+   }
+  },
+  {
+   "id": "aegean-sea",
+   "name": "Aegean Sea",
+   "aliases": [
+    "aegean"
+   ],
+   "pop": 35,
+   "tags": {
+    "type": "sea",
+    "continent": "europe",
+    "salty": true,
+    "openSea": true,
+    "size": "large",
+    "freezes": false,
+    "tropical": false,
+    "colourName": false,
+    "namedPerson": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "adriatic-sea",
+   "name": "Adriatic Sea",
+   "aliases": [
+    "adriatic"
+   ],
+   "pop": 35,
+   "tags": {
+    "type": "sea",
+    "continent": "europe",
+    "salty": true,
+    "openSea": true,
+    "size": "large",
+    "freezes": false,
+    "tropical": false,
+    "colourName": false,
+    "namedPerson": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "great-salt-lake",
+   "name": "Great Salt Lake",
+   "pop": 35,
+   "tags": {
+    "type": "lake",
+    "continent": "northamerica",
+    "salty": true,
+    "openSea": false,
+    "size": "small",
+    "freezes": false,
+    "tropical": false,
+    "colourName": false,
+    "namedPerson": false,
+    "words": 3
+   }
+  },
+  {
+   "id": "yellow-sea",
+   "name": "Yellow Sea",
+   "pop": 30,
+   "tags": {
+    "type": "sea",
+    "continent": "asia",
+    "salty": true,
+    "openSea": true,
+    "size": "large",
+    "freezes": false,
+    "tropical": false,
+    "colourName": true,
+    "namedPerson": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "sea-of-japan",
+   "name": "Sea of Japan",
+   "aliases": [
+    "east sea",
+    "japan sea"
+   ],
+   "pop": 30,
+   "tags": {
+    "type": "sea",
+    "continent": "asia",
+    "salty": true,
+    "openSea": true,
+    "size": "large",
+    "freezes": false,
+    "tropical": false,
+    "colourName": false,
+    "namedPerson": false,
+    "words": 3
+   }
+  },
+  {
+   "id": "coral-sea",
+   "name": "Coral Sea",
+   "pop": 30,
+   "tags": {
+    "type": "sea",
+    "continent": "oceania",
+    "salty": true,
+    "openSea": true,
+    "size": "huge",
+    "freezes": false,
+    "tropical": true,
+    "colourName": false,
+    "namedPerson": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "irish-sea",
+   "name": "Irish Sea",
+   "pop": 30,
+   "tags": {
+    "type": "sea",
+    "continent": "europe",
+    "salty": true,
+    "openSea": true,
+    "size": "medium",
+    "freezes": false,
+    "tropical": false,
+    "colourName": false,
+    "namedPerson": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "sea-of-galilee",
+   "name": "Sea of Galilee",
+   "aliases": [
+    "lake tiberias",
+    "lake kinneret",
+    "galilee"
+   ],
+   "pop": 30,
+   "tags": {
+    "type": "lake",
+    "continent": "asia",
+    "salty": false,
+    "openSea": false,
+    "size": "small",
+    "freezes": false,
+    "tropical": false,
+    "colourName": false,
+    "namedPerson": false,
+    "words": 3
+   }
+  },
+  {
+   "id": "bay-of-biscay",
+   "name": "Bay of Biscay",
+   "aliases": [
+    "biscay"
+   ],
+   "pop": 30,
+   "tags": {
+    "type": "gulf",
+    "continent": "europe",
+    "salty": true,
+    "openSea": true,
+    "size": "large",
+    "freezes": false,
+    "tropical": false,
+    "colourName": false,
+    "namedPerson": false,
+    "words": 3
+   }
+  },
+  {
+   "id": "lake-tanganyika",
+   "name": "Lake Tanganyika",
+   "aliases": [
+    "tanganyika"
+   ],
+   "pop": 30,
+   "tags": {
+    "type": "lake",
+    "continent": "africa",
+    "salty": false,
+    "openSea": false,
+    "size": "medium",
+    "freezes": false,
+    "tropical": true,
+    "colourName": false,
+    "namedPerson": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "loch-lomond",
+   "name": "Loch Lomond",
+   "pop": 30,
+   "tags": {
+    "type": "lake",
+    "continent": "europe",
+    "salty": false,
+    "openSea": false,
+    "size": "small",
+    "freezes": false,
+    "tropical": false,
+    "colourName": false,
+    "namedPerson": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "tasman-sea",
+   "name": "Tasman Sea",
+   "pop": 25,
+   "tags": {
+    "type": "sea",
+    "continent": "oceania",
+    "salty": true,
+    "openSea": true,
+    "size": "huge",
+    "freezes": false,
+    "tropical": false,
+    "colourName": false,
+    "namedPerson": true,
+    "words": 2
+   }
+  },
+  {
+   "id": "aral-sea",
+   "name": "Aral Sea",
+   "pop": 25,
+   "tags": {
+    "type": "sea",
+    "continent": "asia",
+    "salty": true,
+    "openSea": false,
+    "size": "small",
+    "freezes": true,
+    "tropical": false,
+    "colourName": false,
+    "namedPerson": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "chesapeake-bay",
+   "name": "Chesapeake Bay",
+   "pop": 25,
+   "tags": {
+    "type": "gulf",
+    "continent": "northamerica",
+    "salty": true,
+    "openSea": true,
+    "size": "medium",
+    "freezes": false,
+    "tropical": false,
+    "colourName": false,
+    "namedPerson": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "lake-malawi",
+   "name": "Lake Malawi",
+   "aliases": [
+    "lake nyasa"
+   ],
+   "pop": 25,
+   "tags": {
+    "type": "lake",
+    "continent": "africa",
+    "salty": false,
+    "openSea": false,
+    "size": "medium",
+    "freezes": false,
+    "tropical": true,
+    "colourName": false,
+    "namedPerson": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "lake-garda",
+   "name": "Lake Garda",
+   "pop": 25,
+   "tags": {
+    "type": "lake",
+    "continent": "europe",
+    "salty": false,
+    "openSea": false,
+    "size": "small",
+    "freezes": false,
+    "tropical": false,
+    "colourName": false,
+    "namedPerson": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "windermere",
+   "name": "Windermere",
+   "aliases": [
+    "lake windermere"
+   ],
+   "pop": 25,
+   "tags": {
+    "type": "lake",
+    "continent": "europe",
+    "salty": false,
+    "openSea": false,
+    "size": "small",
+    "freezes": false,
+    "tropical": false,
+    "colourName": false,
+    "namedPerson": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "ionian-sea",
+   "name": "Ionian Sea",
+   "pop": 20,
+   "tags": {
+    "type": "sea",
+    "continent": "europe",
+    "salty": true,
+    "openSea": true,
+    "size": "large",
+    "freezes": false,
+    "tropical": false,
+    "colourName": false,
+    "namedPerson": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "barents-sea",
+   "name": "Barents Sea",
+   "pop": 20,
+   "tags": {
+    "type": "sea",
+    "continent": "europe",
+    "salty": true,
+    "openSea": true,
+    "size": "huge",
+    "freezes": true,
+    "tropical": false,
+    "colourName": false,
+    "namedPerson": true,
+    "words": 2
+   }
+  },
+  {
+   "id": "east-china-sea",
+   "name": "East China Sea",
+   "pop": 20,
+   "tags": {
+    "type": "sea",
+    "continent": "asia",
+    "salty": true,
+    "openSea": true,
+    "size": "huge",
+    "freezes": false,
+    "tropical": false,
+    "colourName": false,
+    "namedPerson": false,
+    "words": 3
+   }
+  },
+  {
+   "id": "sargasso-sea",
+   "name": "Sargasso Sea",
+   "pop": 20,
+   "tags": {
+    "type": "sea",
+    "continent": "multi",
+    "salty": true,
+    "openSea": true,
+    "size": "huge",
+    "freezes": false,
+    "tropical": false,
+    "colourName": false,
+    "namedPerson": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "gulf-of-aden",
+   "name": "Gulf of Aden",
+   "pop": 20,
+   "tags": {
+    "type": "gulf",
+    "continent": "multi",
+    "salty": true,
+    "openSea": true,
+    "size": "large",
+    "freezes": false,
+    "tropical": true,
+    "colourName": false,
+    "namedPerson": false,
+    "words": 3
+   }
+  },
+  {
+   "id": "gulf-of-thailand",
+   "name": "Gulf of Thailand",
+   "aliases": [
+    "gulf of siam"
+   ],
+   "pop": 20,
+   "tags": {
+    "type": "gulf",
+    "continent": "asia",
+    "salty": true,
+    "openSea": true,
+    "size": "large",
+    "freezes": false,
+    "tropical": true,
+    "colourName": false,
+    "namedPerson": false,
+    "words": 3
+   }
+  },
+  {
+   "id": "gulf-of-alaska",
+   "name": "Gulf of Alaska",
+   "pop": 20,
+   "tags": {
+    "type": "gulf",
+    "continent": "northamerica",
+    "salty": true,
+    "openSea": true,
+    "size": "huge",
+    "freezes": false,
+    "tropical": false,
+    "colourName": false,
+    "namedPerson": false,
+    "words": 3
+   }
+  },
+  {
+   "id": "lake-constance",
+   "name": "Lake Constance",
+   "aliases": [
+    "bodensee"
+   ],
+   "pop": 20,
+   "tags": {
+    "type": "lake",
+    "continent": "europe",
+    "salty": false,
+    "openSea": false,
+    "size": "small",
+    "freezes": false,
+    "tropical": false,
+    "colourName": false,
+    "namedPerson": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "lake-louise",
+   "name": "Lake Louise",
+   "pop": 20,
+   "tags": {
+    "type": "lake",
+    "continent": "northamerica",
+    "salty": false,
+    "openSea": false,
+    "size": "small",
+    "freezes": true,
+    "tropical": false,
+    "colourName": false,
+    "namedPerson": true,
+    "words": 2
+   }
+  },
+  {
+   "id": "crater-lake",
+   "name": "Crater Lake",
+   "pop": 20,
+   "tags": {
+    "type": "lake",
+    "continent": "northamerica",
+    "salty": false,
+    "openSea": false,
+    "size": "small",
+    "freezes": false,
+    "tropical": false,
+    "colourName": false,
+    "namedPerson": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "lake-mead",
+   "name": "Lake Mead",
+   "pop": 20,
+   "tags": {
+    "type": "lake",
+    "continent": "northamerica",
+    "salty": false,
+    "openSea": false,
+    "size": "small",
+    "freezes": false,
+    "tropical": false,
+    "colourName": false,
+    "namedPerson": true,
+    "words": 2
+   }
+  },
+  {
+   "id": "tyrrhenian-sea",
+   "name": "Tyrrhenian Sea",
+   "pop": 15,
+   "tags": {
+    "type": "sea",
+    "continent": "europe",
+    "salty": true,
+    "openSea": true,
+    "size": "large",
+    "freezes": false,
+    "tropical": false,
+    "colourName": false,
+    "namedPerson": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "celtic-sea",
+   "name": "Celtic Sea",
+   "pop": 15,
+   "tags": {
+    "type": "sea",
+    "continent": "europe",
+    "salty": true,
+    "openSea": true,
+    "size": "large",
+    "freezes": false,
+    "tropical": false,
+    "colourName": false,
+    "namedPerson": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "norwegian-sea",
+   "name": "Norwegian Sea",
+   "pop": 15,
+   "tags": {
+    "type": "sea",
+    "continent": "europe",
+    "salty": true,
+    "openSea": true,
+    "size": "huge",
+    "freezes": false,
+    "tropical": false,
+    "colourName": false,
+    "namedPerson": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "philippine-sea",
+   "name": "Philippine Sea",
+   "pop": 15,
+   "tags": {
+    "type": "sea",
+    "continent": "asia",
+    "salty": true,
+    "openSea": true,
+    "size": "huge",
+    "freezes": false,
+    "tropical": true,
+    "colourName": false,
+    "namedPerson": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "java-sea",
+   "name": "Java Sea",
+   "pop": 15,
+   "tags": {
+    "type": "sea",
+    "continent": "asia",
+    "salty": true,
+    "openSea": true,
+    "size": "large",
+    "freezes": false,
+    "tropical": true,
+    "colourName": false,
+    "namedPerson": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "andaman-sea",
+   "name": "Andaman Sea",
+   "pop": 15,
+   "tags": {
+    "type": "sea",
+    "continent": "asia",
+    "salty": true,
+    "openSea": true,
+    "size": "large",
+    "freezes": false,
+    "tropical": true,
+    "colourName": false,
+    "namedPerson": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "labrador-sea",
+   "name": "Labrador Sea",
+   "pop": 15,
+   "tags": {
+    "type": "sea",
+    "continent": "northamerica",
+    "salty": true,
+    "openSea": true,
+    "size": "large",
+    "freezes": true,
+    "tropical": false,
+    "colourName": false,
+    "namedPerson": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "gulf-of-california",
+   "name": "Gulf of California",
+   "aliases": [
+    "sea of cortez"
+   ],
+   "pop": 15,
+   "tags": {
+    "type": "gulf",
+    "continent": "northamerica",
+    "salty": true,
+    "openSea": true,
+    "size": "large",
+    "freezes": false,
+    "tropical": false,
+    "colourName": false,
+    "namedPerson": false,
+    "words": 3
+   }
+  },
+  {
+   "id": "gulf-of-finland",
+   "name": "Gulf of Finland",
+   "pop": 15,
+   "tags": {
+    "type": "gulf",
+    "continent": "europe",
+    "salty": true,
+    "openSea": true,
+    "size": "medium",
+    "freezes": true,
+    "tropical": false,
+    "colourName": false,
+    "namedPerson": false,
+    "words": 3
+   }
+  },
+  {
+   "id": "gulf-of-guinea",
+   "name": "Gulf of Guinea",
+   "pop": 15,
+   "tags": {
+    "type": "gulf",
+    "continent": "africa",
+    "salty": true,
+    "openSea": true,
+    "size": "huge",
+    "freezes": false,
+    "tropical": true,
+    "colourName": false,
+    "namedPerson": false,
+    "words": 3
+   }
+  },
+  {
+   "id": "bay-of-fundy",
+   "name": "Bay of Fundy",
+   "pop": 15,
+   "tags": {
+    "type": "gulf",
+    "continent": "northamerica",
+    "salty": true,
+    "openSea": true,
+    "size": "small",
+    "freezes": false,
+    "tropical": false,
+    "colourName": false,
+    "namedPerson": false,
+    "words": 3
+   }
+  },
+  {
+   "id": "lake-winnipeg",
+   "name": "Lake Winnipeg",
+   "pop": 15,
+   "tags": {
+    "type": "lake",
+    "continent": "northamerica",
+    "salty": false,
+    "openSea": false,
+    "size": "medium",
+    "freezes": true,
+    "tropical": false,
+    "colourName": false,
+    "namedPerson": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "lake-chad",
+   "name": "Lake Chad",
+   "pop": 15,
+   "tags": {
+    "type": "lake",
+    "continent": "africa",
+    "salty": false,
+    "openSea": false,
+    "size": "small",
+    "freezes": false,
+    "tropical": true,
+    "colourName": false,
+    "namedPerson": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "lake-balaton",
+   "name": "Lake Balaton",
+   "aliases": [
+    "balaton"
+   ],
+   "pop": 15,
+   "tags": {
+    "type": "lake",
+    "continent": "europe",
+    "salty": false,
+    "openSea": false,
+    "size": "small",
+    "freezes": true,
+    "tropical": false,
+    "colourName": false,
+    "namedPerson": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "lake-placid",
+   "name": "Lake Placid",
+   "pop": 15,
+   "tags": {
+    "type": "lake",
+    "continent": "northamerica",
+    "salty": false,
+    "openSea": false,
+    "size": "small",
+    "freezes": true,
+    "tropical": false,
+    "colourName": false,
+    "namedPerson": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "lake-okeechobee",
+   "name": "Lake Okeechobee",
+   "aliases": [
+    "okeechobee"
+   ],
+   "pop": 15,
+   "tags": {
+    "type": "lake",
+    "continent": "northamerica",
+    "salty": false,
+    "openSea": false,
+    "size": "small",
+    "freezes": false,
+    "tropical": false,
+    "colourName": false,
+    "namedPerson": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "lake-champlain",
+   "name": "Lake Champlain",
+   "pop": 15,
+   "tags": {
+    "type": "lake",
+    "continent": "northamerica",
+    "salty": false,
+    "openSea": false,
+    "size": "small",
+    "freezes": true,
+    "tropical": false,
+    "colourName": false,
+    "namedPerson": true,
+    "words": 2
+   }
+  },
+  {
+   "id": "lake-lucerne",
+   "name": "Lake Lucerne",
+   "pop": 15,
+   "tags": {
+    "type": "lake",
+    "continent": "europe",
+    "salty": false,
+    "openSea": false,
+    "size": "small",
+    "freezes": false,
+    "tropical": false,
+    "colourName": false,
+    "namedPerson": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "lake-bled",
+   "name": "Lake Bled",
+   "aliases": [
+    "bled"
+   ],
+   "pop": 15,
+   "tags": {
+    "type": "lake",
+    "continent": "europe",
+    "salty": false,
+    "openSea": false,
+    "size": "small",
+    "freezes": false,
+    "tropical": false,
+    "colourName": false,
+    "namedPerson": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "ligurian-sea",
+   "name": "Ligurian Sea",
+   "pop": 10,
+   "tags": {
+    "type": "sea",
+    "continent": "europe",
+    "salty": true,
+    "openSea": true,
+    "size": "medium",
+    "freezes": false,
+    "tropical": false,
+    "colourName": false,
+    "namedPerson": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "weddell-sea",
+   "name": "Weddell Sea",
+   "pop": 10,
+   "tags": {
+    "type": "sea",
+    "continent": "antarctica",
+    "salty": true,
+    "openSea": true,
+    "size": "huge",
+    "freezes": true,
+    "tropical": false,
+    "colourName": false,
+    "namedPerson": true,
+    "words": 2
+   }
+  },
+  {
+   "id": "ross-sea",
+   "name": "Ross Sea",
+   "pop": 10,
+   "tags": {
+    "type": "sea",
+    "continent": "antarctica",
+    "salty": true,
+    "openSea": true,
+    "size": "large",
+    "freezes": true,
+    "tropical": false,
+    "colourName": false,
+    "namedPerson": true,
+    "words": 2
+   }
+  },
+  {
+   "id": "greenland-sea",
+   "name": "Greenland Sea",
+   "pop": 10,
+   "tags": {
+    "type": "sea",
+    "continent": "multi",
+    "salty": true,
+    "openSea": true,
+    "size": "huge",
+    "freezes": true,
+    "tropical": false,
+    "colourName": false,
+    "namedPerson": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "white-sea",
+   "name": "White Sea",
+   "pop": 10,
+   "tags": {
+    "type": "sea",
+    "continent": "europe",
+    "salty": true,
+    "openSea": true,
+    "size": "medium",
+    "freezes": true,
+    "tropical": false,
+    "colourName": true,
+    "namedPerson": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "sea-of-marmara",
+   "name": "Sea of Marmara",
+   "aliases": [
+    "marmara"
+   ],
+   "pop": 10,
+   "tags": {
+    "type": "sea",
+    "continent": "europe",
+    "salty": true,
+    "openSea": true,
+    "size": "medium",
+    "freezes": false,
+    "tropical": false,
+    "colourName": false,
+    "namedPerson": false,
+    "words": 3
+   }
+  },
+  {
+   "id": "sea-of-azov",
+   "name": "Sea of Azov",
+   "aliases": [
+    "azov"
+   ],
+   "pop": 10,
+   "tags": {
+    "type": "sea",
+    "continent": "europe",
+    "salty": true,
+    "openSea": true,
+    "size": "medium",
+    "freezes": true,
+    "tropical": false,
+    "colourName": false,
+    "namedPerson": false,
+    "words": 3
+   }
+  },
+  {
+   "id": "salton-sea",
+   "name": "Salton Sea",
+   "pop": 10,
+   "tags": {
+    "type": "lake",
+    "continent": "northamerica",
+    "salty": true,
+    "openSea": false,
+    "size": "small",
+    "freezes": false,
+    "tropical": false,
+    "colourName": false,
+    "namedPerson": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "sea-of-okhotsk",
+   "name": "Sea of Okhotsk",
+   "aliases": [
+    "okhotsk"
+   ],
+   "pop": 10,
+   "tags": {
+    "type": "sea",
+    "continent": "asia",
+    "salty": true,
+    "openSea": true,
+    "size": "huge",
+    "freezes": true,
+    "tropical": false,
+    "colourName": false,
+    "namedPerson": false,
+    "words": 3
+   }
+  },
+  {
+   "id": "beaufort-sea",
+   "name": "Beaufort Sea",
+   "pop": 10,
+   "tags": {
+    "type": "sea",
+    "continent": "northamerica",
+    "salty": true,
+    "openSea": true,
+    "size": "large",
+    "freezes": true,
+    "tropical": false,
+    "colourName": false,
+    "namedPerson": true,
+    "words": 2
+   }
+  },
+  {
+   "id": "timor-sea",
+   "name": "Timor Sea",
+   "pop": 10,
+   "tags": {
+    "type": "sea",
+    "continent": "oceania",
+    "salty": true,
+    "openSea": true,
+    "size": "large",
+    "freezes": false,
+    "tropical": true,
+    "colourName": false,
+    "namedPerson": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "gulf-of-bothnia",
+   "name": "Gulf of Bothnia",
+   "pop": 10,
+   "tags": {
+    "type": "gulf",
+    "continent": "europe",
+    "salty": true,
+    "openSea": true,
+    "size": "large",
+    "freezes": true,
+    "tropical": false,
+    "colourName": false,
+    "namedPerson": false,
+    "words": 3
+   }
+  },
+  {
+   "id": "gulf-of-st-lawrence",
+   "name": "Gulf of St. Lawrence",
+   "aliases": [
+    "gulf of saint lawrence",
+    "gulf of st lawrence"
+   ],
+   "pop": 10,
+   "tags": {
+    "type": "gulf",
+    "continent": "northamerica",
+    "salty": true,
+    "openSea": true,
+    "size": "large",
+    "freezes": true,
+    "tropical": false,
+    "colourName": false,
+    "namedPerson": true,
+    "words": 4
+   }
+  },
+  {
+   "id": "great-bear-lake",
+   "name": "Great Bear Lake",
+   "pop": 10,
+   "tags": {
+    "type": "lake",
+    "continent": "northamerica",
+    "salty": false,
+    "openSea": false,
+    "size": "medium",
+    "freezes": true,
+    "tropical": false,
+    "colourName": false,
+    "namedPerson": false,
+    "words": 3
+   }
+  },
+  {
+   "id": "great-slave-lake",
+   "name": "Great Slave Lake",
+   "pop": 10,
+   "tags": {
+    "type": "lake",
+    "continent": "northamerica",
+    "salty": false,
+    "openSea": false,
+    "size": "medium",
+    "freezes": true,
+    "tropical": false,
+    "colourName": false,
+    "namedPerson": false,
+    "words": 3
+   }
+  },
+  {
+   "id": "lake-ladoga",
+   "name": "Lake Ladoga",
+   "aliases": [
+    "ladoga"
+   ],
+   "pop": 10,
+   "tags": {
+    "type": "lake",
+    "continent": "europe",
+    "salty": false,
+    "openSea": false,
+    "size": "medium",
+    "freezes": true,
+    "tropical": false,
+    "colourName": false,
+    "namedPerson": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "lake-maracaibo",
+   "name": "Lake Maracaibo",
+   "aliases": [
+    "maracaibo"
+   ],
+   "pop": 10,
+   "tags": {
+    "type": "lake",
+    "continent": "southamerica",
+    "salty": true,
+    "openSea": true,
+    "size": "medium",
+    "freezes": false,
+    "tropical": true,
+    "colourName": false,
+    "namedPerson": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "lake-nicaragua",
+   "name": "Lake Nicaragua",
+   "pop": 10,
+   "tags": {
+    "type": "lake",
+    "continent": "northamerica",
+    "salty": false,
+    "openSea": false,
+    "size": "small",
+    "freezes": false,
+    "tropical": true,
+    "colourName": false,
+    "namedPerson": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "lake-eyre",
+   "name": "Lake Eyre",
+   "aliases": [
+    "kati thanda"
+   ],
+   "pop": 10,
+   "tags": {
+    "type": "lake",
+    "continent": "oceania",
+    "salty": true,
+    "openSea": false,
+    "size": "small",
+    "freezes": false,
+    "tropical": false,
+    "colourName": false,
+    "namedPerson": true,
+    "words": 2
+   }
+  },
+  {
+   "id": "lake-taupo",
+   "name": "Lake Taupo",
+   "aliases": [
+    "taupo"
+   ],
+   "pop": 10,
+   "tags": {
+    "type": "lake",
+    "continent": "oceania",
+    "salty": false,
+    "openSea": false,
+    "size": "small",
+    "freezes": false,
+    "tropical": false,
+    "colourName": false,
+    "namedPerson": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "lake-volta",
+   "name": "Lake Volta",
+   "pop": 10,
+   "tags": {
+    "type": "lake",
+    "continent": "africa",
+    "salty": false,
+    "openSea": false,
+    "size": "small",
+    "freezes": false,
+    "tropical": true,
+    "colourName": false,
+    "namedPerson": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "lake-nasser",
+   "name": "Lake Nasser",
+   "pop": 10,
+   "tags": {
+    "type": "lake",
+    "continent": "africa",
+    "salty": false,
+    "openSea": false,
+    "size": "small",
+    "freezes": false,
+    "tropical": true,
+    "colourName": false,
+    "namedPerson": true,
+    "words": 2
+   }
+  },
+  {
+   "id": "kara-sea",
+   "name": "Kara Sea",
+   "pop": 5,
+   "tags": {
+    "type": "sea",
+    "continent": "asia",
+    "salty": true,
+    "openSea": true,
+    "size": "large",
+    "freezes": true,
+    "tropical": false,
+    "colourName": false,
+    "namedPerson": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "laptev-sea",
+   "name": "Laptev Sea",
+   "pop": 5,
+   "tags": {
+    "type": "sea",
+    "continent": "asia",
+    "salty": true,
+    "openSea": true,
+    "size": "large",
+    "freezes": true,
+    "tropical": false,
+    "colourName": false,
+    "namedPerson": true,
+    "words": 2
+   }
+  },
+  {
+   "id": "arafura-sea",
+   "name": "Arafura Sea",
+   "pop": 5,
+   "tags": {
+    "type": "sea",
+    "continent": "oceania",
+    "salty": true,
+    "openSea": true,
+    "size": "large",
+    "freezes": false,
+    "tropical": true,
+    "colourName": false,
+    "namedPerson": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "celebes-sea",
+   "name": "Celebes Sea",
+   "aliases": [
+    "sulawesi sea"
+   ],
+   "pop": 5,
+   "tags": {
+    "type": "sea",
+    "continent": "asia",
+    "salty": true,
+    "openSea": true,
+    "size": "large",
+    "freezes": false,
+    "tropical": true,
+    "colourName": false,
+    "namedPerson": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "banda-sea",
+   "name": "Banda Sea",
+   "pop": 5,
+   "tags": {
+    "type": "sea",
+    "continent": "asia",
+    "salty": true,
+    "openSea": true,
+    "size": "large",
+    "freezes": false,
+    "tropical": true,
+    "colourName": false,
+    "namedPerson": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "bismarck-sea",
+   "name": "Bismarck Sea",
+   "pop": 5,
+   "tags": {
+    "type": "sea",
+    "continent": "oceania",
+    "salty": true,
+    "openSea": true,
+    "size": "medium",
+    "freezes": false,
+    "tropical": true,
+    "colourName": false,
+    "namedPerson": true,
+    "words": 2
+   }
+  },
+  {
+   "id": "solomon-sea",
+   "name": "Solomon Sea",
+   "pop": 5,
+   "tags": {
+    "type": "sea",
+    "continent": "oceania",
+    "salty": true,
+    "openSea": true,
+    "size": "large",
+    "freezes": false,
+    "tropical": true,
+    "colourName": false,
+    "namedPerson": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "scotia-sea",
+   "name": "Scotia Sea",
+   "pop": 5,
+   "tags": {
+    "type": "sea",
+    "continent": "antarctica",
+    "salty": true,
+    "openSea": true,
+    "size": "large",
+    "freezes": true,
+    "tropical": false,
+    "colourName": false,
+    "namedPerson": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "alboran-sea",
+   "name": "Alboran Sea",
+   "pop": 5,
+   "tags": {
+    "type": "sea",
+    "continent": "europe",
+    "salty": true,
+    "openSea": true,
+    "size": "medium",
+    "freezes": false,
+    "tropical": false,
+    "colourName": false,
+    "namedPerson": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "lake-kivu",
+   "name": "Lake Kivu",
+   "aliases": [
+    "kivu"
+   ],
+   "pop": 5,
+   "tags": {
+    "type": "lake",
+    "continent": "africa",
+    "salty": false,
+    "openSea": false,
+    "size": "small",
+    "freezes": false,
+    "tropical": true,
+    "colourName": false,
+    "namedPerson": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "lake-turkana",
+   "name": "Lake Turkana",
+   "aliases": [
+    "lake rudolf"
+   ],
+   "pop": 5,
+   "tags": {
+    "type": "lake",
+    "continent": "africa",
+    "salty": true,
+    "openSea": false,
+    "size": "small",
+    "freezes": false,
+    "tropical": true,
+    "colourName": false,
+    "namedPerson": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "issyk-kul",
+   "name": "Issyk-Kul",
+   "aliases": [
+    "issyk kul",
+    "lake issyk-kul"
+   ],
+   "pop": 5,
+   "tags": {
+    "type": "lake",
+    "continent": "asia",
+    "salty": true,
+    "openSea": false,
+    "size": "small",
+    "freezes": false,
+    "tropical": false,
+    "colourName": false,
+    "namedPerson": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "lake-ohrid",
+   "name": "Lake Ohrid",
+   "pop": 5,
+   "tags": {
+    "type": "lake",
+    "continent": "europe",
+    "salty": false,
+    "openSea": false,
+    "size": "small",
+    "freezes": false,
+    "tropical": false,
+    "colourName": false,
+    "namedPerson": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "dal-lake",
+   "name": "Dal Lake",
+   "pop": 5,
+   "tags": {
+    "type": "lake",
+    "continent": "asia",
+    "salty": false,
+    "openSea": false,
+    "size": "small",
+    "freezes": false,
+    "tropical": false,
+    "colourName": false,
+    "namedPerson": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "lake-toba",
+   "name": "Lake Toba",
+   "pop": 5,
+   "tags": {
+    "type": "lake",
+    "continent": "asia",
+    "salty": false,
+    "openSea": false,
+    "size": "small",
+    "freezes": false,
+    "tropical": true,
+    "colourName": false,
+    "namedPerson": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "inle-lake",
+   "name": "Inle Lake",
+   "pop": 5,
+   "tags": {
+    "type": "lake",
+    "continent": "asia",
+    "salty": false,
+    "openSea": false,
+    "size": "small",
+    "freezes": false,
+    "tropical": true,
+    "colourName": false,
+    "namedPerson": false,
+    "words": 2
+   }
+  }
+ ]
+}

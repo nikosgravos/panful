@@ -1,0 +1,50 @@
+{
+  "id": "water-warm-gulfs",
+  "area": "world",
+  "prompt": "Name a sea, lake or ocean",
+  "poolId": "water",
+  "difficulty": "hard",
+  "vein": "Ice-free gulfs and bays outside Europe",
+  "filters": [
+    {
+      "rule": "Under a million km²",
+      "test": {
+        "tag": "size",
+        "op": "!=",
+        "value": "huge"
+      }
+    },
+    {
+      "rule": "Doesn't freeze over in winter",
+      "test": {
+        "tag": "freezes",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Joined to the ocean",
+      "test": {
+        "tag": "openSea",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "Not in Europe",
+      "test": {
+        "tag": "continent",
+        "op": "!=",
+        "value": "europe"
+      }
+    },
+    {
+      "rule": "A gulf or bay",
+      "test": {
+        "tag": "type",
+        "op": "==",
+        "value": "gulf"
+      }
+    }
+  ]
+}

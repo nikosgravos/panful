@@ -1,0 +1,50 @@
+{
+  "id": "room-storage-updown",
+  "area": "home",
+  "prompt": "Name a room in a house",
+  "poolId": "room",
+  "difficulty": "easy",
+  "vein": "Storage spaces up top or down below",
+  "filters": [
+    {
+      "rule": "No sink, toilet or tap",
+      "test": {
+        "tag": "water",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "A one-word name",
+      "test": {
+        "tag": "words",
+        "op": "==",
+        "value": 1
+      }
+    },
+    {
+      "rule": "Not on the ground floor",
+      "test": {
+        "tag": "floor",
+        "op": "!=",
+        "value": "ground"
+      }
+    },
+    {
+      "rule": "Nobody sleeps there",
+      "test": {
+        "tag": "bed",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Mainly for storing things",
+      "test": {
+        "tag": "storage",
+        "op": "==",
+        "value": true
+      }
+    }
+  ]
+}

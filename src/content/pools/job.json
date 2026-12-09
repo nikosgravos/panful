@@ -1,0 +1,1570 @@
+{
+ "id": "job",
+ "title": "Jobs",
+ "rules": "A job or profession, by its everyday name. Hobbies and family roles don't count. field = health, emergency (police, fire, rescue), education, trades (building and repair), food, transport, office (business and admin), arts (arts, media and entertainment), law, science, sport, animals, other. uniform = usually wears a uniform at work. outdoors = mainly works outdoors. degree = usually needs a university degree. vehicle = driving, flying or sailing is the main part of the job. endsEr = its name ends in -er (teacher, baker). words = how many words in its name.",
+ "source": "Hand-made list: scripts/pools/lists/job.txt (npm run pool:list job)",
+ "built": "2026-12-09",
+ "answers": [
+  {
+   "id": "doctor",
+   "name": "Doctor",
+   "aliases": [
+    "physician",
+    "gp",
+    "medic"
+   ],
+   "pop": 98,
+   "tags": {
+    "field": "health",
+    "uniform": false,
+    "outdoors": false,
+    "degree": true,
+    "vehicle": false,
+    "endsEr": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "teacher",
+   "name": "Teacher",
+   "aliases": [
+    "schoolteacher"
+   ],
+   "pop": 95,
+   "tags": {
+    "field": "education",
+    "uniform": false,
+    "outdoors": false,
+    "degree": true,
+    "vehicle": false,
+    "endsEr": true,
+    "words": 1
+   }
+  },
+  {
+   "id": "nurse",
+   "name": "Nurse",
+   "pop": 90,
+   "tags": {
+    "field": "health",
+    "uniform": true,
+    "outdoors": false,
+    "degree": true,
+    "vehicle": false,
+    "endsEr": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "firefighter",
+   "name": "Firefighter",
+   "aliases": [
+    "fireman",
+    "firefighters",
+    "fire fighter"
+   ],
+   "pop": 85,
+   "tags": {
+    "field": "emergency",
+    "uniform": true,
+    "outdoors": false,
+    "degree": false,
+    "vehicle": false,
+    "endsEr": true,
+    "words": 1
+   }
+  },
+  {
+   "id": "police-officer",
+   "name": "Police Officer",
+   "aliases": [
+    "policeman",
+    "police",
+    "cop",
+    "policewoman"
+   ],
+   "pop": 85,
+   "tags": {
+    "field": "emergency",
+    "uniform": true,
+    "outdoors": false,
+    "degree": false,
+    "vehicle": false,
+    "endsEr": true,
+    "words": 2
+   }
+  },
+  {
+   "id": "lawyer",
+   "name": "Lawyer",
+   "aliases": [
+    "solicitor",
+    "barrister",
+    "attorney"
+   ],
+   "pop": 80,
+   "tags": {
+    "field": "law",
+    "uniform": false,
+    "outdoors": false,
+    "degree": true,
+    "vehicle": false,
+    "endsEr": true,
+    "words": 1
+   }
+  },
+  {
+   "id": "chef",
+   "name": "Chef",
+   "aliases": [
+    "cook"
+   ],
+   "pop": 80,
+   "tags": {
+    "field": "food",
+    "uniform": true,
+    "outdoors": false,
+    "degree": false,
+    "vehicle": false,
+    "endsEr": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "pilot",
+   "name": "Pilot",
+   "aliases": [
+    "airline pilot"
+   ],
+   "pop": 75,
+   "tags": {
+    "field": "transport",
+    "uniform": true,
+    "outdoors": false,
+    "degree": false,
+    "vehicle": true,
+    "endsEr": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "dentist",
+   "name": "Dentist",
+   "pop": 70,
+   "tags": {
+    "field": "health",
+    "uniform": false,
+    "outdoors": false,
+    "degree": true,
+    "vehicle": false,
+    "endsEr": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "engineer",
+   "name": "Engineer",
+   "pop": 70,
+   "tags": {
+    "field": "science",
+    "uniform": false,
+    "outdoors": false,
+    "degree": true,
+    "vehicle": false,
+    "endsEr": true,
+    "words": 1
+   }
+  },
+  {
+   "id": "farmer",
+   "name": "Farmer",
+   "pop": 70,
+   "tags": {
+    "field": "animals",
+    "uniform": false,
+    "outdoors": true,
+    "degree": false,
+    "vehicle": false,
+    "endsEr": true,
+    "words": 1
+   }
+  },
+  {
+   "id": "vet",
+   "name": "Vet",
+   "aliases": [
+    "veterinarian",
+    "veterinary surgeon"
+   ],
+   "pop": 65,
+   "tags": {
+    "field": "animals",
+    "uniform": false,
+    "outdoors": false,
+    "degree": true,
+    "vehicle": false,
+    "endsEr": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "plumber",
+   "name": "Plumber",
+   "pop": 65,
+   "tags": {
+    "field": "trades",
+    "uniform": false,
+    "outdoors": false,
+    "degree": false,
+    "vehicle": false,
+    "endsEr": true,
+    "words": 1
+   }
+  },
+  {
+   "id": "electrician",
+   "name": "Electrician",
+   "aliases": [
+    "sparky"
+   ],
+   "pop": 60,
+   "tags": {
+    "field": "trades",
+    "uniform": false,
+    "outdoors": false,
+    "degree": false,
+    "vehicle": false,
+    "endsEr": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "builder",
+   "name": "Builder",
+   "aliases": [
+    "construction worker"
+   ],
+   "pop": 60,
+   "tags": {
+    "field": "trades",
+    "uniform": false,
+    "outdoors": true,
+    "degree": false,
+    "vehicle": false,
+    "endsEr": true,
+    "words": 1
+   }
+  },
+  {
+   "id": "accountant",
+   "name": "Accountant",
+   "pop": 60,
+   "tags": {
+    "field": "office",
+    "uniform": false,
+    "outdoors": false,
+    "degree": true,
+    "vehicle": false,
+    "endsEr": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "astronaut",
+   "name": "Astronaut",
+   "pop": 60,
+   "tags": {
+    "field": "science",
+    "uniform": true,
+    "outdoors": false,
+    "degree": true,
+    "vehicle": true,
+    "endsEr": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "scientist",
+   "name": "Scientist",
+   "pop": 60,
+   "tags": {
+    "field": "science",
+    "uniform": false,
+    "outdoors": false,
+    "degree": true,
+    "vehicle": false,
+    "endsEr": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "baker",
+   "name": "Baker",
+   "pop": 55,
+   "tags": {
+    "field": "food",
+    "uniform": false,
+    "outdoors": false,
+    "degree": false,
+    "vehicle": false,
+    "endsEr": true,
+    "words": 1
+   }
+  },
+  {
+   "id": "postman",
+   "name": "Postman",
+   "aliases": [
+    "postal worker",
+    "mail carrier",
+    "mailman",
+    "postie"
+   ],
+   "pop": 55,
+   "tags": {
+    "field": "transport",
+    "uniform": true,
+    "outdoors": true,
+    "degree": false,
+    "vehicle": false,
+    "endsEr": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "bus-driver",
+   "name": "Bus Driver",
+   "pop": 55,
+   "tags": {
+    "field": "transport",
+    "uniform": true,
+    "outdoors": false,
+    "degree": false,
+    "vehicle": true,
+    "endsEr": true,
+    "words": 2
+   }
+  },
+  {
+   "id": "carpenter",
+   "name": "Carpenter",
+   "aliases": [
+    "joiner"
+   ],
+   "pop": 55,
+   "tags": {
+    "field": "trades",
+    "uniform": false,
+    "outdoors": false,
+    "degree": false,
+    "vehicle": false,
+    "endsEr": true,
+    "words": 1
+   }
+  },
+  {
+   "id": "waiter",
+   "name": "Waiter",
+   "aliases": [
+    "waitress",
+    "server"
+   ],
+   "pop": 55,
+   "tags": {
+    "field": "food",
+    "uniform": true,
+    "outdoors": false,
+    "degree": false,
+    "vehicle": false,
+    "endsEr": true,
+    "words": 1
+   }
+  },
+  {
+   "id": "actor",
+   "name": "Actor",
+   "aliases": [
+    "actress"
+   ],
+   "pop": 55,
+   "tags": {
+    "field": "arts",
+    "uniform": false,
+    "outdoors": false,
+    "degree": false,
+    "vehicle": false,
+    "endsEr": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "taxi-driver",
+   "name": "Taxi Driver",
+   "aliases": [
+    "cabbie",
+    "cab driver"
+   ],
+   "pop": 50,
+   "tags": {
+    "field": "transport",
+    "uniform": false,
+    "outdoors": false,
+    "degree": false,
+    "vehicle": true,
+    "endsEr": true,
+    "words": 2
+   }
+  },
+  {
+   "id": "hairdresser",
+   "name": "Hairdresser",
+   "aliases": [
+    "barber",
+    "hair stylist"
+   ],
+   "pop": 50,
+   "tags": {
+    "field": "other",
+    "uniform": false,
+    "outdoors": false,
+    "degree": false,
+    "vehicle": false,
+    "endsEr": true,
+    "words": 1
+   }
+  },
+  {
+   "id": "artist",
+   "name": "Artist",
+   "aliases": [
+    "painter"
+   ],
+   "pop": 50,
+   "tags": {
+    "field": "arts",
+    "uniform": false,
+    "outdoors": false,
+    "degree": false,
+    "vehicle": false,
+    "endsEr": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "mechanic",
+   "name": "Mechanic",
+   "aliases": [
+    "car mechanic"
+   ],
+   "pop": 50,
+   "tags": {
+    "field": "trades",
+    "uniform": true,
+    "outdoors": false,
+    "degree": false,
+    "vehicle": false,
+    "endsEr": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "soldier",
+   "name": "Soldier",
+   "pop": 50,
+   "tags": {
+    "field": "emergency",
+    "uniform": true,
+    "outdoors": true,
+    "degree": false,
+    "vehicle": false,
+    "endsEr": true,
+    "words": 1
+   }
+  },
+  {
+   "id": "singer",
+   "name": "Singer",
+   "aliases": [
+    "musician"
+   ],
+   "pop": 45,
+   "tags": {
+    "field": "arts",
+    "uniform": false,
+    "outdoors": false,
+    "degree": false,
+    "vehicle": false,
+    "endsEr": true,
+    "words": 1
+   }
+  },
+  {
+   "id": "architect",
+   "name": "Architect",
+   "pop": 45,
+   "tags": {
+    "field": "trades",
+    "uniform": false,
+    "outdoors": false,
+    "degree": true,
+    "vehicle": false,
+    "endsEr": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "paramedic",
+   "name": "Paramedic",
+   "aliases": [
+    "ambulance driver"
+   ],
+   "pop": 45,
+   "tags": {
+    "field": "emergency",
+    "uniform": true,
+    "outdoors": false,
+    "degree": true,
+    "vehicle": true,
+    "endsEr": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "surgeon",
+   "name": "Surgeon",
+   "pop": 45,
+   "tags": {
+    "field": "health",
+    "uniform": true,
+    "outdoors": false,
+    "degree": true,
+    "vehicle": false,
+    "endsEr": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "programmer",
+   "name": "Programmer",
+   "aliases": [
+    "software developer",
+    "software engineer",
+    "coder",
+    "developer"
+   ],
+   "pop": 45,
+   "tags": {
+    "field": "office",
+    "uniform": false,
+    "outdoors": false,
+    "degree": true,
+    "vehicle": false,
+    "endsEr": true,
+    "words": 1
+   }
+  },
+  {
+   "id": "journalist",
+   "name": "Journalist",
+   "aliases": [
+    "reporter"
+   ],
+   "pop": 40,
+   "tags": {
+    "field": "arts",
+    "uniform": false,
+    "outdoors": false,
+    "degree": true,
+    "vehicle": false,
+    "endsEr": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "pharmacist",
+   "name": "Pharmacist",
+   "aliases": [
+    "chemist"
+   ],
+   "pop": 40,
+   "tags": {
+    "field": "health",
+    "uniform": false,
+    "outdoors": false,
+    "degree": true,
+    "vehicle": false,
+    "endsEr": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "gardener",
+   "name": "Gardener",
+   "aliases": [
+    "landscaper"
+   ],
+   "pop": 40,
+   "tags": {
+    "field": "other",
+    "uniform": false,
+    "outdoors": true,
+    "degree": false,
+    "vehicle": false,
+    "endsEr": true,
+    "words": 1
+   }
+  },
+  {
+   "id": "cleaner",
+   "name": "Cleaner",
+   "aliases": [
+    "janitor",
+    "caretaker"
+   ],
+   "pop": 40,
+   "tags": {
+    "field": "other",
+    "uniform": false,
+    "outdoors": false,
+    "degree": false,
+    "vehicle": false,
+    "endsEr": true,
+    "words": 1
+   }
+  },
+  {
+   "id": "cashier",
+   "name": "Cashier",
+   "aliases": [
+    "checkout operator"
+   ],
+   "pop": 40,
+   "tags": {
+    "field": "other",
+    "uniform": true,
+    "outdoors": false,
+    "degree": false,
+    "vehicle": false,
+    "endsEr": true,
+    "words": 1
+   }
+  },
+  {
+   "id": "banker",
+   "name": "Banker",
+   "pop": 40,
+   "tags": {
+    "field": "office",
+    "uniform": false,
+    "outdoors": false,
+    "degree": true,
+    "vehicle": false,
+    "endsEr": true,
+    "words": 1
+   }
+  },
+  {
+   "id": "judge",
+   "name": "Judge",
+   "pop": 40,
+   "tags": {
+    "field": "law",
+    "uniform": true,
+    "outdoors": false,
+    "degree": true,
+    "vehicle": false,
+    "endsEr": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "professor",
+   "name": "Professor",
+   "aliases": [
+    "lecturer"
+   ],
+   "pop": 40,
+   "tags": {
+    "field": "education",
+    "uniform": false,
+    "outdoors": false,
+    "degree": true,
+    "vehicle": false,
+    "endsEr": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "lifeguard",
+   "name": "Lifeguard",
+   "pop": 40,
+   "tags": {
+    "field": "emergency",
+    "uniform": true,
+    "outdoors": true,
+    "degree": false,
+    "vehicle": false,
+    "endsEr": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "flight-attendant",
+   "name": "Flight Attendant",
+   "aliases": [
+    "air hostess",
+    "stewardess",
+    "cabin crew"
+   ],
+   "pop": 40,
+   "tags": {
+    "field": "transport",
+    "uniform": true,
+    "outdoors": false,
+    "degree": false,
+    "vehicle": false,
+    "endsEr": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "footballer",
+   "name": "Footballer",
+   "aliases": [
+    "football player",
+    "soccer player"
+   ],
+   "pop": 40,
+   "tags": {
+    "field": "sport",
+    "uniform": true,
+    "outdoors": true,
+    "degree": false,
+    "vehicle": false,
+    "endsEr": true,
+    "words": 1
+   }
+  },
+  {
+   "id": "librarian",
+   "name": "Librarian",
+   "pop": 35,
+   "tags": {
+    "field": "education",
+    "uniform": false,
+    "outdoors": false,
+    "degree": true,
+    "vehicle": false,
+    "endsEr": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "shop-assistant",
+   "name": "Shop Assistant",
+   "aliases": [
+    "sales assistant",
+    "retail worker"
+   ],
+   "pop": 35,
+   "tags": {
+    "field": "other",
+    "uniform": true,
+    "outdoors": false,
+    "degree": false,
+    "vehicle": false,
+    "endsEr": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "secretary",
+   "name": "Secretary",
+   "aliases": [
+    "receptionist",
+    "pa",
+    "personal assistant"
+   ],
+   "pop": 35,
+   "tags": {
+    "field": "office",
+    "uniform": false,
+    "outdoors": false,
+    "degree": false,
+    "vehicle": false,
+    "endsEr": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "fisherman",
+   "name": "Fisherman",
+   "aliases": [
+    "fisher"
+   ],
+   "pop": 35,
+   "tags": {
+    "field": "food",
+    "uniform": false,
+    "outdoors": true,
+    "degree": false,
+    "vehicle": true,
+    "endsEr": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "lorry-driver",
+   "name": "Lorry Driver",
+   "aliases": [
+    "truck driver",
+    "trucker",
+    "hgv driver"
+   ],
+   "pop": 35,
+   "tags": {
+    "field": "transport",
+    "uniform": false,
+    "outdoors": false,
+    "degree": false,
+    "vehicle": true,
+    "endsEr": true,
+    "words": 2
+   }
+  },
+  {
+   "id": "butcher",
+   "name": "Butcher",
+   "pop": 35,
+   "tags": {
+    "field": "food",
+    "uniform": true,
+    "outdoors": false,
+    "degree": false,
+    "vehicle": false,
+    "endsEr": true,
+    "words": 1
+   }
+  },
+  {
+   "id": "zookeeper",
+   "name": "Zookeeper",
+   "aliases": [
+    "zoo keeper"
+   ],
+   "pop": 35,
+   "tags": {
+    "field": "animals",
+    "uniform": true,
+    "outdoors": true,
+    "degree": false,
+    "vehicle": false,
+    "endsEr": true,
+    "words": 1
+   }
+  },
+  {
+   "id": "detective",
+   "name": "Detective",
+   "aliases": [
+    "private investigator"
+   ],
+   "pop": 35,
+   "tags": {
+    "field": "emergency",
+    "uniform": false,
+    "outdoors": false,
+    "degree": false,
+    "vehicle": false,
+    "endsEr": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "photographer",
+   "name": "Photographer",
+   "pop": 35,
+   "tags": {
+    "field": "arts",
+    "uniform": false,
+    "outdoors": false,
+    "degree": false,
+    "vehicle": false,
+    "endsEr": true,
+    "words": 1
+   }
+  },
+  {
+   "id": "writer",
+   "name": "Writer",
+   "aliases": [
+    "author",
+    "novelist"
+   ],
+   "pop": 35,
+   "tags": {
+    "field": "arts",
+    "uniform": false,
+    "outdoors": false,
+    "degree": false,
+    "vehicle": false,
+    "endsEr": true,
+    "words": 1
+   }
+  },
+  {
+   "id": "train-driver",
+   "name": "Train Driver",
+   "pop": 30,
+   "tags": {
+    "field": "transport",
+    "uniform": true,
+    "outdoors": false,
+    "degree": false,
+    "vehicle": true,
+    "endsEr": true,
+    "words": 2
+   }
+  },
+  {
+   "id": "athlete",
+   "name": "Athlete",
+   "pop": 30,
+   "tags": {
+    "field": "sport",
+    "uniform": true,
+    "outdoors": true,
+    "degree": false,
+    "vehicle": false,
+    "endsEr": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "coach",
+   "name": "Coach",
+   "aliases": [
+    "sports coach"
+   ],
+   "pop": 30,
+   "tags": {
+    "field": "sport",
+    "uniform": false,
+    "outdoors": true,
+    "degree": false,
+    "vehicle": false,
+    "endsEr": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "referee",
+   "name": "Referee",
+   "aliases": [
+    "umpire"
+   ],
+   "pop": 30,
+   "tags": {
+    "field": "sport",
+    "uniform": true,
+    "outdoors": true,
+    "degree": false,
+    "vehicle": false,
+    "endsEr": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "psychologist",
+   "name": "Psychologist",
+   "aliases": [
+    "therapist",
+    "counsellor"
+   ],
+   "pop": 30,
+   "tags": {
+    "field": "health",
+    "uniform": false,
+    "outdoors": false,
+    "degree": true,
+    "vehicle": false,
+    "endsEr": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "midwife",
+   "name": "Midwife",
+   "pop": 30,
+   "tags": {
+    "field": "health",
+    "uniform": true,
+    "outdoors": false,
+    "degree": true,
+    "vehicle": false,
+    "endsEr": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "security-guard",
+   "name": "Security Guard",
+   "aliases": [
+    "bouncer"
+   ],
+   "pop": 30,
+   "tags": {
+    "field": "other",
+    "uniform": true,
+    "outdoors": false,
+    "degree": false,
+    "vehicle": false,
+    "endsEr": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "dancer",
+   "name": "Dancer",
+   "aliases": [
+    "ballerina"
+   ],
+   "pop": 30,
+   "tags": {
+    "field": "arts",
+    "uniform": false,
+    "outdoors": false,
+    "degree": false,
+    "vehicle": false,
+    "endsEr": true,
+    "words": 1
+   }
+  },
+  {
+   "id": "designer",
+   "name": "Designer",
+   "aliases": [
+    "graphic designer"
+   ],
+   "pop": 30,
+   "tags": {
+    "field": "arts",
+    "uniform": false,
+    "outdoors": false,
+    "degree": true,
+    "vehicle": false,
+    "endsEr": true,
+    "words": 1
+   }
+  },
+  {
+   "id": "politician",
+   "name": "Politician",
+   "aliases": [
+    "mp",
+    "senator"
+   ],
+   "pop": 30,
+   "tags": {
+    "field": "law",
+    "uniform": false,
+    "outdoors": false,
+    "degree": true,
+    "vehicle": false,
+    "endsEr": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "manager",
+   "name": "Manager",
+   "pop": 30,
+   "tags": {
+    "field": "office",
+    "uniform": false,
+    "outdoors": false,
+    "degree": false,
+    "vehicle": false,
+    "endsEr": true,
+    "words": 1
+   }
+  },
+  {
+   "id": "bartender",
+   "name": "Bartender",
+   "aliases": [
+    "barman",
+    "barmaid",
+    "bar staff"
+   ],
+   "pop": 30,
+   "tags": {
+    "field": "food",
+    "uniform": false,
+    "outdoors": false,
+    "degree": false,
+    "vehicle": false,
+    "endsEr": true,
+    "words": 1
+   }
+  },
+  {
+   "id": "barista",
+   "name": "Barista",
+   "pop": 30,
+   "tags": {
+    "field": "food",
+    "uniform": true,
+    "outdoors": false,
+    "degree": false,
+    "vehicle": false,
+    "endsEr": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "optician",
+   "name": "Optician",
+   "aliases": [
+    "optometrist"
+   ],
+   "pop": 25,
+   "tags": {
+    "field": "health",
+    "uniform": false,
+    "outdoors": false,
+    "degree": true,
+    "vehicle": false,
+    "endsEr": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "physiotherapist",
+   "name": "Physiotherapist",
+   "aliases": [
+    "physio"
+   ],
+   "pop": 25,
+   "tags": {
+    "field": "health",
+    "uniform": false,
+    "outdoors": false,
+    "degree": true,
+    "vehicle": false,
+    "endsEr": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "bricklayer",
+   "name": "Bricklayer",
+   "pop": 25,
+   "tags": {
+    "field": "trades",
+    "uniform": false,
+    "outdoors": true,
+    "degree": false,
+    "vehicle": false,
+    "endsEr": true,
+    "words": 1
+   }
+  },
+  {
+   "id": "tailor",
+   "name": "Tailor",
+   "aliases": [
+    "dressmaker",
+    "seamstress"
+   ],
+   "pop": 25,
+   "tags": {
+    "field": "other",
+    "uniform": false,
+    "outdoors": false,
+    "degree": false,
+    "vehicle": false,
+    "endsEr": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "model",
+   "name": "Model",
+   "pop": 25,
+   "tags": {
+    "field": "arts",
+    "uniform": false,
+    "outdoors": false,
+    "degree": false,
+    "vehicle": false,
+    "endsEr": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "comedian",
+   "name": "Comedian",
+   "pop": 25,
+   "tags": {
+    "field": "arts",
+    "uniform": false,
+    "outdoors": false,
+    "degree": false,
+    "vehicle": false,
+    "endsEr": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "estate-agent",
+   "name": "Estate Agent",
+   "aliases": [
+    "realtor",
+    "real estate agent"
+   ],
+   "pop": 25,
+   "tags": {
+    "field": "office",
+    "uniform": false,
+    "outdoors": false,
+    "degree": false,
+    "vehicle": false,
+    "endsEr": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "delivery-driver",
+   "name": "Delivery Driver",
+   "aliases": [
+    "courier"
+   ],
+   "pop": 25,
+   "tags": {
+    "field": "transport",
+    "uniform": true,
+    "outdoors": false,
+    "degree": false,
+    "vehicle": true,
+    "endsEr": true,
+    "words": 2
+   }
+  },
+  {
+   "id": "sailor",
+   "name": "Sailor",
+   "pop": 25,
+   "tags": {
+    "field": "transport",
+    "uniform": true,
+    "outdoors": true,
+    "degree": false,
+    "vehicle": true,
+    "endsEr": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "priest",
+   "name": "Priest",
+   "aliases": [
+    "vicar",
+    "minister",
+    "rabbi",
+    "imam"
+   ],
+   "pop": 25,
+   "tags": {
+    "field": "other",
+    "uniform": true,
+    "outdoors": false,
+    "degree": true,
+    "vehicle": false,
+    "endsEr": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "dog-walker",
+   "name": "Dog Walker",
+   "pop": 20,
+   "tags": {
+    "field": "animals",
+    "uniform": false,
+    "outdoors": true,
+    "degree": false,
+    "vehicle": false,
+    "endsEr": true,
+    "words": 2
+   }
+  },
+  {
+   "id": "painter-and-decorator",
+   "name": "Painter and Decorator",
+   "aliases": [
+    "decorator"
+   ],
+   "pop": 20,
+   "tags": {
+    "field": "trades",
+    "uniform": false,
+    "outdoors": false,
+    "degree": false,
+    "vehicle": false,
+    "endsEr": true,
+    "words": 3
+   }
+  },
+  {
+   "id": "roofer",
+   "name": "Roofer",
+   "pop": 20,
+   "tags": {
+    "field": "trades",
+    "uniform": false,
+    "outdoors": true,
+    "degree": false,
+    "vehicle": false,
+    "endsEr": true,
+    "words": 1
+   }
+  },
+  {
+   "id": "welder",
+   "name": "Welder",
+   "pop": 20,
+   "tags": {
+    "field": "trades",
+    "uniform": false,
+    "outdoors": false,
+    "degree": false,
+    "vehicle": false,
+    "endsEr": true,
+    "words": 1
+   }
+  },
+  {
+   "id": "magician",
+   "name": "Magician",
+   "pop": 20,
+   "tags": {
+    "field": "arts",
+    "uniform": false,
+    "outdoors": false,
+    "degree": false,
+    "vehicle": false,
+    "endsEr": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "miner",
+   "name": "Miner",
+   "aliases": [
+    "coal miner"
+   ],
+   "pop": 20,
+   "tags": {
+    "field": "other",
+    "uniform": true,
+    "outdoors": false,
+    "degree": false,
+    "vehicle": false,
+    "endsEr": true,
+    "words": 1
+   }
+  },
+  {
+   "id": "lumberjack",
+   "name": "Lumberjack",
+   "aliases": [
+    "logger",
+    "tree surgeon"
+   ],
+   "pop": 20,
+   "tags": {
+    "field": "other",
+    "uniform": false,
+    "outdoors": true,
+    "degree": false,
+    "vehicle": false,
+    "endsEr": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "translator",
+   "name": "Translator",
+   "aliases": [
+    "interpreter"
+   ],
+   "pop": 20,
+   "tags": {
+    "field": "office",
+    "uniform": false,
+    "outdoors": false,
+    "degree": true,
+    "vehicle": false,
+    "endsEr": true,
+    "words": 1
+   }
+  },
+  {
+   "id": "teaching-assistant",
+   "name": "Teaching Assistant",
+   "aliases": [
+    "classroom assistant"
+   ],
+   "pop": 20,
+   "tags": {
+    "field": "education",
+    "uniform": false,
+    "outdoors": false,
+    "degree": false,
+    "vehicle": false,
+    "endsEr": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "nanny",
+   "name": "Nanny",
+   "aliases": [
+    "childminder",
+    "babysitter",
+    "au pair"
+   ],
+   "pop": 20,
+   "tags": {
+    "field": "education",
+    "uniform": false,
+    "outdoors": false,
+    "degree": false,
+    "vehicle": false,
+    "endsEr": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "social-worker",
+   "name": "Social Worker",
+   "pop": 20,
+   "tags": {
+    "field": "health",
+    "uniform": false,
+    "outdoors": false,
+    "degree": true,
+    "vehicle": false,
+    "endsEr": true,
+    "words": 2
+   }
+  },
+  {
+   "id": "air-traffic-controller",
+   "name": "Air Traffic Controller",
+   "pop": 20,
+   "tags": {
+    "field": "transport",
+    "uniform": false,
+    "outdoors": false,
+    "degree": false,
+    "vehicle": false,
+    "endsEr": true,
+    "words": 3
+   }
+  },
+  {
+   "id": "window-cleaner",
+   "name": "Window Cleaner",
+   "pop": 20,
+   "tags": {
+    "field": "trades",
+    "uniform": false,
+    "outdoors": true,
+    "degree": false,
+    "vehicle": false,
+    "endsEr": true,
+    "words": 2
+   }
+  },
+  {
+   "id": "binman",
+   "name": "Binman",
+   "aliases": [
+    "refuse collector",
+    "garbage collector",
+    "garbage man"
+   ],
+   "pop": 20,
+   "tags": {
+    "field": "other",
+    "uniform": true,
+    "outdoors": true,
+    "degree": false,
+    "vehicle": false,
+    "endsEr": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "locksmith",
+   "name": "Locksmith",
+   "pop": 15,
+   "tags": {
+    "field": "trades",
+    "uniform": false,
+    "outdoors": false,
+    "degree": false,
+    "vehicle": false,
+    "endsEr": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "traffic-warden",
+   "name": "Traffic Warden",
+   "aliases": [
+    "parking attendant"
+   ],
+   "pop": 15,
+   "tags": {
+    "field": "emergency",
+    "uniform": true,
+    "outdoors": true,
+    "degree": false,
+    "vehicle": false,
+    "endsEr": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "jockey",
+   "name": "Jockey",
+   "pop": 15,
+   "tags": {
+    "field": "sport",
+    "uniform": true,
+    "outdoors": true,
+    "degree": false,
+    "vehicle": false,
+    "endsEr": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "florist",
+   "name": "Florist",
+   "pop": 15,
+   "tags": {
+    "field": "other",
+    "uniform": false,
+    "outdoors": false,
+    "degree": false,
+    "vehicle": false,
+    "endsEr": false,
+    "words": 1
+   }
+  }
+ ]
+}

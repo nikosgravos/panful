@@ -1,0 +1,1982 @@
+{
+ "id": "bookseries",
+ "title": "Book series",
+ "rules": "A famous series of books, by its series name or its hero's name (Harry Potter, Narnia, Sherlock Holmes). Comic strips don't count; comic-book albums like Tintin do. audience = who it's written for: children, teen, adult. genre = fantasy, scifi, mystery (crime and detectives), thriller (spies and action), horror, romance, comedy, adventure, other. fromCountry = the author's country: usa, uk, ireland, canada, sweden, finland, belgium, france, italy, poland. firstYear = the year the first book came out. bookCount = roughly how many books in the main series. films = made into a cinema film (live action or animated). tvShow = made into a TV series (live action or animated). womanAuthor = written by a woman (or co-written by one). animalHero = the main hero is an animal. magic = has magic, wizards, witches or gods.",
+ "source": "Hand-made list: scripts/pools/lists/bookseries.txt (npm run pool:list bookseries)",
+ "built": "2026-12-09",
+ "answers": [
+  {
+   "id": "harry-potter",
+   "name": "Harry Potter",
+   "pop": 98,
+   "tags": {
+    "audience": "children",
+    "genre": "fantasy",
+    "fromCountry": "uk",
+    "firstYear": 1997,
+    "bookCount": 7,
+    "films": true,
+    "tvShow": false,
+    "womanAuthor": true,
+    "animalHero": false,
+    "magic": true
+   }
+  },
+  {
+   "id": "the-lord-of-the-rings",
+   "name": "The Lord of the Rings",
+   "aliases": [
+    "lord of the rings",
+    "lotr"
+   ],
+   "pop": 90,
+   "tags": {
+    "audience": "adult",
+    "genre": "fantasy",
+    "fromCountry": "uk",
+    "firstYear": 1954,
+    "bookCount": 3,
+    "films": true,
+    "tvShow": true,
+    "womanAuthor": false,
+    "animalHero": false,
+    "magic": true
+   }
+  },
+  {
+   "id": "the-hunger-games",
+   "name": "The Hunger Games",
+   "aliases": [
+    "hunger games"
+   ],
+   "pop": 85,
+   "tags": {
+    "audience": "teen",
+    "genre": "scifi",
+    "fromCountry": "usa",
+    "firstYear": 2008,
+    "bookCount": 5,
+    "films": true,
+    "tvShow": false,
+    "womanAuthor": true,
+    "animalHero": false,
+    "magic": false
+   }
+  },
+  {
+   "id": "twilight",
+   "name": "Twilight",
+   "aliases": [
+    "the twilight saga"
+   ],
+   "pop": 80,
+   "tags": {
+    "audience": "teen",
+    "genre": "romance",
+    "fromCountry": "usa",
+    "firstYear": 2005,
+    "bookCount": 5,
+    "films": true,
+    "tvShow": false,
+    "womanAuthor": true,
+    "animalHero": false,
+    "magic": false
+   }
+  },
+  {
+   "id": "the-chronicles-of-narnia",
+   "name": "The Chronicles of Narnia",
+   "aliases": [
+    "narnia",
+    "chronicles of narnia"
+   ],
+   "pop": 80,
+   "tags": {
+    "audience": "children",
+    "genre": "fantasy",
+    "fromCountry": "uk",
+    "firstYear": 1950,
+    "bookCount": 7,
+    "films": true,
+    "tvShow": true,
+    "womanAuthor": false,
+    "animalHero": false,
+    "magic": true
+   }
+  },
+  {
+   "id": "sherlock-holmes",
+   "name": "Sherlock Holmes",
+   "aliases": [
+    "sherlock"
+   ],
+   "pop": 80,
+   "tags": {
+    "audience": "adult",
+    "genre": "mystery",
+    "fromCountry": "uk",
+    "firstYear": 1887,
+    "bookCount": 9,
+    "films": true,
+    "tvShow": true,
+    "womanAuthor": false,
+    "animalHero": false,
+    "magic": false
+   }
+  },
+  {
+   "id": "percy-jackson",
+   "name": "Percy Jackson",
+   "aliases": [
+    "percy jackson and the olympians"
+   ],
+   "pop": 75,
+   "tags": {
+    "audience": "children",
+    "genre": "fantasy",
+    "fromCountry": "usa",
+    "firstYear": 2005,
+    "bookCount": 5,
+    "films": true,
+    "tvShow": true,
+    "womanAuthor": false,
+    "animalHero": false,
+    "magic": true
+   }
+  },
+  {
+   "id": "diary-of-a-wimpy-kid",
+   "name": "Diary of a Wimpy Kid",
+   "aliases": [
+    "wimpy kid"
+   ],
+   "pop": 75,
+   "tags": {
+    "audience": "children",
+    "genre": "comedy",
+    "fromCountry": "usa",
+    "firstYear": 2007,
+    "bookCount": 20,
+    "films": true,
+    "tvShow": false,
+    "womanAuthor": false,
+    "animalHero": false,
+    "magic": false
+   }
+  },
+  {
+   "id": "a-song-of-ice-and-fire",
+   "name": "A Song of Ice and Fire",
+   "aliases": [
+    "game of thrones",
+    "asoiaf"
+   ],
+   "pop": 70,
+   "tags": {
+    "audience": "adult",
+    "genre": "fantasy",
+    "fromCountry": "usa",
+    "firstYear": 1996,
+    "bookCount": 5,
+    "films": false,
+    "tvShow": true,
+    "womanAuthor": false,
+    "animalHero": false,
+    "magic": true
+   }
+  },
+  {
+   "id": "goosebumps",
+   "name": "Goosebumps",
+   "pop": 70,
+   "tags": {
+    "audience": "children",
+    "genre": "horror",
+    "fromCountry": "usa",
+    "firstYear": 1992,
+    "bookCount": 62,
+    "films": true,
+    "tvShow": true,
+    "womanAuthor": false,
+    "animalHero": false,
+    "magic": false
+   }
+  },
+  {
+   "id": "james-bond",
+   "name": "James Bond",
+   "aliases": [
+    "007",
+    "bond"
+   ],
+   "pop": 65,
+   "tags": {
+    "audience": "adult",
+    "genre": "thriller",
+    "fromCountry": "uk",
+    "firstYear": 1953,
+    "bookCount": 14,
+    "films": true,
+    "tvShow": false,
+    "womanAuthor": false,
+    "animalHero": false,
+    "magic": false
+   }
+  },
+  {
+   "id": "divergent",
+   "name": "Divergent",
+   "pop": 60,
+   "tags": {
+    "audience": "teen",
+    "genre": "scifi",
+    "fromCountry": "usa",
+    "firstYear": 2011,
+    "bookCount": 3,
+    "films": true,
+    "tvShow": false,
+    "womanAuthor": true,
+    "animalHero": false,
+    "magic": false
+   }
+  },
+  {
+   "id": "the-maze-runner",
+   "name": "The Maze Runner",
+   "aliases": [
+    "maze runner"
+   ],
+   "pop": 55,
+   "tags": {
+    "audience": "teen",
+    "genre": "scifi",
+    "fromCountry": "usa",
+    "firstYear": 2009,
+    "bookCount": 5,
+    "films": true,
+    "tvShow": false,
+    "womanAuthor": false,
+    "animalHero": false,
+    "magic": false
+   }
+  },
+  {
+   "id": "dune",
+   "name": "Dune",
+   "pop": 55,
+   "tags": {
+    "audience": "adult",
+    "genre": "scifi",
+    "fromCountry": "usa",
+    "firstYear": 1965,
+    "bookCount": 6,
+    "films": true,
+    "tvShow": true,
+    "womanAuthor": false,
+    "animalHero": false,
+    "magic": false
+   }
+  },
+  {
+   "id": "nancy-drew",
+   "name": "Nancy Drew",
+   "pop": 50,
+   "tags": {
+    "audience": "children",
+    "genre": "mystery",
+    "fromCountry": "usa",
+    "firstYear": 1930,
+    "bookCount": 175,
+    "films": true,
+    "tvShow": true,
+    "womanAuthor": true,
+    "animalHero": false,
+    "magic": false
+   }
+  },
+  {
+   "id": "hercule-poirot",
+   "name": "Hercule Poirot",
+   "aliases": [
+    "poirot"
+   ],
+   "pop": 50,
+   "tags": {
+    "audience": "adult",
+    "genre": "mystery",
+    "fromCountry": "uk",
+    "firstYear": 1920,
+    "bookCount": 39,
+    "films": true,
+    "tvShow": true,
+    "womanAuthor": true,
+    "animalHero": false,
+    "magic": false
+   }
+  },
+  {
+   "id": "jack-reacher",
+   "name": "Jack Reacher",
+   "aliases": [
+    "reacher"
+   ],
+   "pop": 50,
+   "tags": {
+    "audience": "adult",
+    "genre": "thriller",
+    "fromCountry": "uk",
+    "firstYear": 1997,
+    "bookCount": 29,
+    "films": true,
+    "tvShow": true,
+    "womanAuthor": false,
+    "animalHero": false,
+    "magic": false
+   }
+  },
+  {
+   "id": "winnie-the-pooh",
+   "name": "Winnie-the-Pooh",
+   "aliases": [
+    "winnie the pooh",
+    "pooh"
+   ],
+   "pop": 50,
+   "tags": {
+    "audience": "children",
+    "genre": "other",
+    "fromCountry": "uk",
+    "firstYear": 1926,
+    "bookCount": 4,
+    "films": true,
+    "tvShow": true,
+    "womanAuthor": false,
+    "animalHero": true,
+    "magic": false
+   }
+  },
+  {
+   "id": "paddington",
+   "name": "Paddington",
+   "aliases": [
+    "paddington bear"
+   ],
+   "pop": 50,
+   "tags": {
+    "audience": "children",
+    "genre": "comedy",
+    "fromCountry": "uk",
+    "firstYear": 1958,
+    "bookCount": 15,
+    "films": true,
+    "tvShow": true,
+    "womanAuthor": false,
+    "animalHero": true,
+    "magic": false
+   }
+  },
+  {
+   "id": "fifty-shades",
+   "name": "Fifty Shades",
+   "aliases": [
+    "fifty shades of grey"
+   ],
+   "pop": 50,
+   "tags": {
+    "audience": "adult",
+    "genre": "romance",
+    "fromCountry": "uk",
+    "firstYear": 2011,
+    "bookCount": 6,
+    "films": true,
+    "tvShow": false,
+    "womanAuthor": true,
+    "animalHero": false,
+    "magic": false
+   }
+  },
+  {
+   "id": "a-series-of-unfortunate-events",
+   "name": "A Series of Unfortunate Events",
+   "aliases": [
+    "lemony snicket",
+    "unfortunate events"
+   ],
+   "pop": 50,
+   "tags": {
+    "audience": "children",
+    "genre": "comedy",
+    "fromCountry": "usa",
+    "firstYear": 1999,
+    "bookCount": 13,
+    "films": true,
+    "tvShow": true,
+    "womanAuthor": false,
+    "animalHero": false,
+    "magic": false
+   }
+  },
+  {
+   "id": "tintin",
+   "name": "Tintin",
+   "aliases": [
+    "the adventures of tintin"
+   ],
+   "pop": 50,
+   "tags": {
+    "audience": "children",
+    "genre": "adventure",
+    "fromCountry": "belgium",
+    "firstYear": 1929,
+    "bookCount": 24,
+    "films": true,
+    "tvShow": true,
+    "womanAuthor": false,
+    "animalHero": false,
+    "magic": false
+   }
+  },
+  {
+   "id": "peter-rabbit",
+   "name": "Peter Rabbit",
+   "aliases": [
+    "beatrix potter",
+    "the tale of peter rabbit"
+   ],
+   "pop": 45,
+   "tags": {
+    "audience": "children",
+    "genre": "other",
+    "fromCountry": "uk",
+    "firstYear": 1902,
+    "bookCount": 23,
+    "films": true,
+    "tvShow": true,
+    "womanAuthor": true,
+    "animalHero": true,
+    "magic": false
+   }
+  },
+  {
+   "id": "discworld",
+   "name": "Discworld",
+   "pop": 45,
+   "tags": {
+    "audience": "adult",
+    "genre": "fantasy",
+    "fromCountry": "uk",
+    "firstYear": 1983,
+    "bookCount": 41,
+    "films": false,
+    "tvShow": true,
+    "womanAuthor": false,
+    "animalHero": false,
+    "magic": true
+   }
+  },
+  {
+   "id": "the-witcher",
+   "name": "The Witcher",
+   "aliases": [
+    "witcher"
+   ],
+   "pop": 45,
+   "tags": {
+    "audience": "adult",
+    "genre": "fantasy",
+    "fromCountry": "poland",
+    "firstYear": 1993,
+    "bookCount": 8,
+    "films": false,
+    "tvShow": true,
+    "womanAuthor": false,
+    "animalHero": false,
+    "magic": true
+   }
+  },
+  {
+   "id": "bridgerton",
+   "name": "Bridgerton",
+   "pop": 45,
+   "tags": {
+    "audience": "adult",
+    "genre": "romance",
+    "fromCountry": "usa",
+    "firstYear": 2000,
+    "bookCount": 9,
+    "films": false,
+    "tvShow": true,
+    "womanAuthor": true,
+    "animalHero": false,
+    "magic": false
+   }
+  },
+  {
+   "id": "his-dark-materials",
+   "name": "His Dark Materials",
+   "aliases": [
+    "the golden compass"
+   ],
+   "pop": 45,
+   "tags": {
+    "audience": "teen",
+    "genre": "fantasy",
+    "fromCountry": "uk",
+    "firstYear": 1995,
+    "bookCount": 3,
+    "films": true,
+    "tvShow": true,
+    "womanAuthor": false,
+    "animalHero": false,
+    "magic": true
+   }
+  },
+  {
+   "id": "mr-men",
+   "name": "Mr. Men",
+   "aliases": [
+    "mr men",
+    "mr men and little miss"
+   ],
+   "pop": 45,
+   "tags": {
+    "audience": "children",
+    "genre": "comedy",
+    "fromCountry": "uk",
+    "firstYear": 1971,
+    "bookCount": 90,
+    "films": false,
+    "tvShow": true,
+    "womanAuthor": false,
+    "animalHero": false,
+    "magic": false
+   }
+  },
+  {
+   "id": "asterix",
+   "name": "Asterix",
+   "aliases": [
+    "asterix the gaul"
+   ],
+   "pop": 45,
+   "tags": {
+    "audience": "children",
+    "genre": "comedy",
+    "fromCountry": "france",
+    "firstYear": 1959,
+    "bookCount": 41,
+    "films": true,
+    "tvShow": false,
+    "womanAuthor": false,
+    "animalHero": false,
+    "magic": true
+   }
+  },
+  {
+   "id": "the-wheel-of-time",
+   "name": "The Wheel of Time",
+   "aliases": [
+    "wheel of time"
+   ],
+   "pop": 40,
+   "tags": {
+    "audience": "adult",
+    "genre": "fantasy",
+    "fromCountry": "usa",
+    "firstYear": 1990,
+    "bookCount": 14,
+    "films": false,
+    "tvShow": true,
+    "womanAuthor": false,
+    "animalHero": false,
+    "magic": true
+   }
+  },
+  {
+   "id": "outlander",
+   "name": "Outlander",
+   "pop": 40,
+   "tags": {
+    "audience": "adult",
+    "genre": "romance",
+    "fromCountry": "usa",
+    "firstYear": 1991,
+    "bookCount": 9,
+    "films": false,
+    "tvShow": true,
+    "womanAuthor": true,
+    "animalHero": false,
+    "magic": false
+   }
+  },
+  {
+   "id": "eragon",
+   "name": "Eragon",
+   "aliases": [
+    "the inheritance cycle",
+    "inheritance"
+   ],
+   "pop": 40,
+   "tags": {
+    "audience": "teen",
+    "genre": "fantasy",
+    "fromCountry": "usa",
+    "firstYear": 2002,
+    "bookCount": 4,
+    "films": true,
+    "tvShow": false,
+    "womanAuthor": false,
+    "animalHero": false,
+    "magic": true
+   }
+  },
+  {
+   "id": "the-hitchhiker-s-guide-to-the-galaxy",
+   "name": "The Hitchhiker's Guide to the Galaxy",
+   "aliases": [
+    "hitchhiker's guide",
+    "hitchhikers guide to the galaxy"
+   ],
+   "pop": 40,
+   "tags": {
+    "audience": "adult",
+    "genre": "scifi",
+    "fromCountry": "uk",
+    "firstYear": 1979,
+    "bookCount": 6,
+    "films": true,
+    "tvShow": true,
+    "womanAuthor": false,
+    "animalHero": false,
+    "magic": false
+   }
+  },
+  {
+   "id": "robert-langdon",
+   "name": "Robert Langdon",
+   "aliases": [
+    "langdon",
+    "the da vinci code"
+   ],
+   "pop": 40,
+   "tags": {
+    "audience": "adult",
+    "genre": "thriller",
+    "fromCountry": "usa",
+    "firstYear": 2000,
+    "bookCount": 6,
+    "films": true,
+    "tvShow": true,
+    "womanAuthor": false,
+    "animalHero": false,
+    "magic": false
+   }
+  },
+  {
+   "id": "a-court-of-thorns-and-roses",
+   "name": "A Court of Thorns and Roses",
+   "aliases": [
+    "acotar"
+   ],
+   "pop": 40,
+   "tags": {
+    "audience": "adult",
+    "genre": "fantasy",
+    "fromCountry": "usa",
+    "firstYear": 2015,
+    "bookCount": 5,
+    "films": false,
+    "tvShow": false,
+    "womanAuthor": true,
+    "animalHero": false,
+    "magic": true
+   }
+  },
+  {
+   "id": "thomas-the-tank-engine",
+   "name": "Thomas the Tank Engine",
+   "aliases": [
+    "the railway series",
+    "thomas"
+   ],
+   "pop": 40,
+   "tags": {
+    "audience": "children",
+    "genre": "other",
+    "fromCountry": "uk",
+    "firstYear": 1945,
+    "bookCount": 42,
+    "films": true,
+    "tvShow": true,
+    "womanAuthor": false,
+    "animalHero": false,
+    "magic": false
+   }
+  },
+  {
+   "id": "where-s-wally",
+   "name": "Where's Wally?",
+   "aliases": [
+    "where's wally",
+    "wheres wally",
+    "where's waldo"
+   ],
+   "pop": 40,
+   "tags": {
+    "audience": "children",
+    "genre": "other",
+    "fromCountry": "uk",
+    "firstYear": 1987,
+    "bookCount": 7,
+    "films": false,
+    "tvShow": true,
+    "womanAuthor": false,
+    "animalHero": false,
+    "magic": false
+   }
+  },
+  {
+   "id": "captain-underpants",
+   "name": "Captain Underpants",
+   "pop": 40,
+   "tags": {
+    "audience": "children",
+    "genre": "comedy",
+    "fromCountry": "usa",
+    "firstYear": 1997,
+    "bookCount": 12,
+    "films": true,
+    "tvShow": true,
+    "womanAuthor": false,
+    "animalHero": false,
+    "magic": false
+   }
+  },
+  {
+   "id": "the-famous-five",
+   "name": "The Famous Five",
+   "aliases": [
+    "famous five"
+   ],
+   "pop": 40,
+   "tags": {
+    "audience": "children",
+    "genre": "mystery",
+    "fromCountry": "uk",
+    "firstYear": 1942,
+    "bookCount": 21,
+    "films": true,
+    "tvShow": true,
+    "womanAuthor": true,
+    "animalHero": false,
+    "magic": false
+   }
+  },
+  {
+   "id": "the-hardy-boys",
+   "name": "The Hardy Boys",
+   "aliases": [
+    "hardy boys"
+   ],
+   "pop": 40,
+   "tags": {
+    "audience": "children",
+    "genre": "mystery",
+    "fromCountry": "usa",
+    "firstYear": 1927,
+    "bookCount": 190,
+    "films": false,
+    "tvShow": true,
+    "womanAuthor": false,
+    "animalHero": false,
+    "magic": false
+   }
+  },
+  {
+   "id": "the-wizard-of-oz",
+   "name": "The Wizard of Oz",
+   "aliases": [
+    "oz",
+    "the oz books"
+   ],
+   "pop": 40,
+   "tags": {
+    "audience": "children",
+    "genre": "fantasy",
+    "fromCountry": "usa",
+    "firstYear": 1900,
+    "bookCount": 14,
+    "films": true,
+    "tvShow": false,
+    "womanAuthor": false,
+    "animalHero": false,
+    "magic": true
+   }
+  },
+  {
+   "id": "artemis-fowl",
+   "name": "Artemis Fowl",
+   "pop": 35,
+   "tags": {
+    "audience": "children",
+    "genre": "fantasy",
+    "fromCountry": "ireland",
+    "firstYear": 2001,
+    "bookCount": 8,
+    "films": true,
+    "tvShow": false,
+    "womanAuthor": false,
+    "animalHero": false,
+    "magic": true
+   }
+  },
+  {
+   "id": "warriors",
+   "name": "Warriors",
+   "aliases": [
+    "warrior cats"
+   ],
+   "pop": 35,
+   "tags": {
+    "audience": "children",
+    "genre": "fantasy",
+    "fromCountry": "usa",
+    "firstYear": 2003,
+    "bookCount": 90,
+    "films": false,
+    "tvShow": false,
+    "womanAuthor": true,
+    "animalHero": true,
+    "magic": false
+   }
+  },
+  {
+   "id": "dog-man",
+   "name": "Dog Man",
+   "pop": 35,
+   "tags": {
+    "audience": "children",
+    "genre": "comedy",
+    "fromCountry": "usa",
+    "firstYear": 2016,
+    "bookCount": 13,
+    "films": true,
+    "tvShow": false,
+    "womanAuthor": false,
+    "animalHero": true,
+    "magic": false
+   }
+  },
+  {
+   "id": "alex-rider",
+   "name": "Alex Rider",
+   "pop": 35,
+   "tags": {
+    "audience": "teen",
+    "genre": "thriller",
+    "fromCountry": "uk",
+    "firstYear": 2000,
+    "bookCount": 14,
+    "films": true,
+    "tvShow": true,
+    "womanAuthor": false,
+    "animalHero": false,
+    "magic": false
+   }
+  },
+  {
+   "id": "little-house-on-the-prairie",
+   "name": "Little House on the Prairie",
+   "aliases": [
+    "little house"
+   ],
+   "pop": 35,
+   "tags": {
+    "audience": "children",
+    "genre": "other",
+    "fromCountry": "usa",
+    "firstYear": 1932,
+    "bookCount": 9,
+    "films": false,
+    "tvShow": true,
+    "womanAuthor": true,
+    "animalHero": false,
+    "magic": false
+   }
+  },
+  {
+   "id": "anne-of-green-gables",
+   "name": "Anne of Green Gables",
+   "aliases": [
+    "anne of green gables"
+   ],
+   "pop": 35,
+   "tags": {
+    "audience": "children",
+    "genre": "other",
+    "fromCountry": "canada",
+    "firstYear": 1908,
+    "bookCount": 8,
+    "films": true,
+    "tvShow": true,
+    "womanAuthor": true,
+    "animalHero": false,
+    "magic": false
+   }
+  },
+  {
+   "id": "mary-poppins",
+   "name": "Mary Poppins",
+   "pop": 35,
+   "tags": {
+    "audience": "children",
+    "genre": "fantasy",
+    "fromCountry": "uk",
+    "firstYear": 1934,
+    "bookCount": 8,
+    "films": true,
+    "tvShow": false,
+    "womanAuthor": true,
+    "animalHero": false,
+    "magic": true
+   }
+  },
+  {
+   "id": "the-moomins",
+   "name": "The Moomins",
+   "aliases": [
+    "moomin",
+    "moomins"
+   ],
+   "pop": 35,
+   "tags": {
+    "audience": "children",
+    "genre": "fantasy",
+    "fromCountry": "finland",
+    "firstYear": 1945,
+    "bookCount": 9,
+    "films": true,
+    "tvShow": true,
+    "womanAuthor": true,
+    "animalHero": false,
+    "magic": false
+   }
+  },
+  {
+   "id": "curious-george",
+   "name": "Curious George",
+   "pop": 35,
+   "tags": {
+    "audience": "children",
+    "genre": "other",
+    "fromCountry": "usa",
+    "firstYear": 1941,
+    "bookCount": 7,
+    "films": true,
+    "tvShow": true,
+    "womanAuthor": true,
+    "animalHero": true,
+    "magic": false
+   }
+  },
+  {
+   "id": "fourth-wing",
+   "name": "Fourth Wing",
+   "aliases": [
+    "the empyrean"
+   ],
+   "pop": 35,
+   "tags": {
+    "audience": "adult",
+    "genre": "fantasy",
+    "fromCountry": "usa",
+    "firstYear": 2023,
+    "bookCount": 3,
+    "films": false,
+    "tvShow": false,
+    "womanAuthor": true,
+    "animalHero": false,
+    "magic": true
+   }
+  },
+  {
+   "id": "bridget-jones",
+   "name": "Bridget Jones",
+   "aliases": [
+    "bridget jones's diary"
+   ],
+   "pop": 35,
+   "tags": {
+    "audience": "adult",
+    "genre": "comedy",
+    "fromCountry": "uk",
+    "firstYear": 1996,
+    "bookCount": 4,
+    "films": true,
+    "tvShow": false,
+    "womanAuthor": true,
+    "animalHero": false,
+    "magic": false
+   }
+  },
+  {
+   "id": "ender-s-game",
+   "name": "Ender's Game",
+   "aliases": [
+    "ender saga",
+    "enders game"
+   ],
+   "pop": 30,
+   "tags": {
+    "audience": "adult",
+    "genre": "scifi",
+    "fromCountry": "usa",
+    "firstYear": 1985,
+    "bookCount": 5,
+    "films": true,
+    "tvShow": false,
+    "womanAuthor": false,
+    "animalHero": false,
+    "magic": false
+   }
+  },
+  {
+   "id": "foundation",
+   "name": "Foundation",
+   "pop": 30,
+   "tags": {
+    "audience": "adult",
+    "genre": "scifi",
+    "fromCountry": "usa",
+    "firstYear": 1951,
+    "bookCount": 7,
+    "films": false,
+    "tvShow": true,
+    "womanAuthor": false,
+    "animalHero": false,
+    "magic": false
+   }
+  },
+  {
+   "id": "magic-tree-house",
+   "name": "Magic Tree House",
+   "pop": 30,
+   "tags": {
+    "audience": "children",
+    "genre": "fantasy",
+    "fromCountry": "usa",
+    "firstYear": 1992,
+    "bookCount": 38,
+    "films": true,
+    "tvShow": false,
+    "womanAuthor": true,
+    "animalHero": false,
+    "magic": true
+   }
+  },
+  {
+   "id": "geronimo-stilton",
+   "name": "Geronimo Stilton",
+   "pop": 30,
+   "tags": {
+    "audience": "children",
+    "genre": "adventure",
+    "fromCountry": "italy",
+    "firstYear": 2000,
+    "bookCount": 80,
+    "films": false,
+    "tvShow": true,
+    "womanAuthor": true,
+    "animalHero": true,
+    "magic": false
+   }
+  },
+  {
+   "id": "horrible-histories",
+   "name": "Horrible Histories",
+   "pop": 30,
+   "tags": {
+    "audience": "children",
+    "genre": "other",
+    "fromCountry": "uk",
+    "firstYear": 1993,
+    "bookCount": 60,
+    "films": true,
+    "tvShow": true,
+    "womanAuthor": false,
+    "animalHero": false,
+    "magic": false
+   }
+  },
+  {
+   "id": "heartstopper",
+   "name": "Heartstopper",
+   "pop": 30,
+   "tags": {
+    "audience": "teen",
+    "genre": "romance",
+    "fromCountry": "uk",
+    "firstYear": 2016,
+    "bookCount": 5,
+    "films": false,
+    "tvShow": true,
+    "womanAuthor": true,
+    "animalHero": false,
+    "magic": false
+   }
+  },
+  {
+   "id": "shadow-and-bone",
+   "name": "Shadow and Bone",
+   "aliases": [
+    "grishaverse",
+    "the grisha trilogy"
+   ],
+   "pop": 30,
+   "tags": {
+    "audience": "teen",
+    "genre": "fantasy",
+    "fromCountry": "usa",
+    "firstYear": 2012,
+    "bookCount": 3,
+    "films": false,
+    "tvShow": true,
+    "womanAuthor": true,
+    "animalHero": false,
+    "magic": true
+   }
+  },
+  {
+   "id": "the-vampire-diaries",
+   "name": "The Vampire Diaries",
+   "aliases": [
+    "vampire diaries"
+   ],
+   "pop": 30,
+   "tags": {
+    "audience": "teen",
+    "genre": "fantasy",
+    "fromCountry": "usa",
+    "firstYear": 1991,
+    "bookCount": 13,
+    "films": false,
+    "tvShow": true,
+    "womanAuthor": true,
+    "animalHero": false,
+    "magic": true
+   }
+  },
+  {
+   "id": "gossip-girl",
+   "name": "Gossip Girl",
+   "pop": 30,
+   "tags": {
+    "audience": "teen",
+    "genre": "other",
+    "fromCountry": "usa",
+    "firstYear": 2002,
+    "bookCount": 13,
+    "films": false,
+    "tvShow": true,
+    "womanAuthor": true,
+    "animalHero": false,
+    "magic": false
+   }
+  },
+  {
+   "id": "the-princess-diaries",
+   "name": "The Princess Diaries",
+   "aliases": [
+    "princess diaries"
+   ],
+   "pop": 30,
+   "tags": {
+    "audience": "teen",
+    "genre": "comedy",
+    "fromCountry": "usa",
+    "firstYear": 2000,
+    "bookCount": 11,
+    "films": true,
+    "tvShow": false,
+    "womanAuthor": true,
+    "animalHero": false,
+    "magic": false
+   }
+  },
+  {
+   "id": "the-mortal-instruments",
+   "name": "The Mortal Instruments",
+   "aliases": [
+    "mortal instruments",
+    "shadowhunters"
+   ],
+   "pop": 30,
+   "tags": {
+    "audience": "teen",
+    "genre": "fantasy",
+    "fromCountry": "usa",
+    "firstYear": 2007,
+    "bookCount": 6,
+    "films": true,
+    "tvShow": true,
+    "womanAuthor": true,
+    "animalHero": false,
+    "magic": true
+   }
+  },
+  {
+   "id": "jack-ryan",
+   "name": "Jack Ryan",
+   "pop": 30,
+   "tags": {
+    "audience": "adult",
+    "genre": "thriller",
+    "fromCountry": "usa",
+    "firstYear": 1984,
+    "bookCount": 25,
+    "films": true,
+    "tvShow": true,
+    "womanAuthor": false,
+    "animalHero": false,
+    "magic": false
+   }
+  },
+  {
+   "id": "jason-bourne",
+   "name": "Jason Bourne",
+   "aliases": [
+    "bourne"
+   ],
+   "pop": 30,
+   "tags": {
+    "audience": "adult",
+    "genre": "thriller",
+    "fromCountry": "usa",
+    "firstYear": 1980,
+    "bookCount": 15,
+    "films": true,
+    "tvShow": false,
+    "womanAuthor": false,
+    "animalHero": false,
+    "magic": false
+   }
+  },
+  {
+   "id": "millennium",
+   "name": "Millennium",
+   "aliases": [
+    "the girl with the dragon tattoo",
+    "millennium series",
+    "lisbeth salander"
+   ],
+   "pop": 30,
+   "tags": {
+    "audience": "adult",
+    "genre": "mystery",
+    "fromCountry": "sweden",
+    "firstYear": 2005,
+    "bookCount": 7,
+    "films": true,
+    "tvShow": false,
+    "womanAuthor": false,
+    "animalHero": false,
+    "magic": false
+   }
+  },
+  {
+   "id": "miss-marple",
+   "name": "Miss Marple",
+   "aliases": [
+    "marple"
+   ],
+   "pop": 30,
+   "tags": {
+    "audience": "adult",
+    "genre": "mystery",
+    "fromCountry": "uk",
+    "firstYear": 1930,
+    "bookCount": 12,
+    "films": true,
+    "tvShow": true,
+    "womanAuthor": true,
+    "animalHero": false,
+    "magic": false
+   }
+  },
+  {
+   "id": "the-thursday-murder-club",
+   "name": "The Thursday Murder Club",
+   "aliases": [
+    "thursday murder club"
+   ],
+   "pop": 30,
+   "tags": {
+    "audience": "adult",
+    "genre": "mystery",
+    "fromCountry": "uk",
+    "firstYear": 2020,
+    "bookCount": 5,
+    "films": true,
+    "tvShow": false,
+    "womanAuthor": false,
+    "animalHero": false,
+    "magic": false
+   }
+  },
+  {
+   "id": "clifford-the-big-red-dog",
+   "name": "Clifford the Big Red Dog",
+   "aliases": [
+    "clifford"
+   ],
+   "pop": 30,
+   "tags": {
+    "audience": "children",
+    "genre": "other",
+    "fromCountry": "usa",
+    "firstYear": 1963,
+    "bookCount": 80,
+    "films": true,
+    "tvShow": true,
+    "womanAuthor": false,
+    "animalHero": true,
+    "magic": false
+   }
+  },
+  {
+   "id": "berenstain-bears",
+   "name": "Berenstain Bears",
+   "aliases": [
+    "the berenstain bears"
+   ],
+   "pop": 30,
+   "tags": {
+    "audience": "children",
+    "genre": "other",
+    "fromCountry": "usa",
+    "firstYear": 1962,
+    "bookCount": 300,
+    "films": false,
+    "tvShow": true,
+    "womanAuthor": true,
+    "animalHero": true,
+    "magic": false
+   }
+  },
+  {
+   "id": "pippi-longstocking",
+   "name": "Pippi Longstocking",
+   "aliases": [
+    "pippi"
+   ],
+   "pop": 30,
+   "tags": {
+    "audience": "children",
+    "genre": "other",
+    "fromCountry": "sweden",
+    "firstYear": 1945,
+    "bookCount": 3,
+    "films": true,
+    "tvShow": true,
+    "womanAuthor": true,
+    "animalHero": false,
+    "magic": false
+   }
+  },
+  {
+   "id": "horrid-henry",
+   "name": "Horrid Henry",
+   "pop": 30,
+   "tags": {
+    "audience": "children",
+    "genre": "comedy",
+    "fromCountry": "uk",
+    "firstYear": 1994,
+    "bookCount": 25,
+    "films": true,
+    "tvShow": true,
+    "womanAuthor": true,
+    "animalHero": false,
+    "magic": false
+   }
+  },
+  {
+   "id": "the-summer-i-turned-pretty",
+   "name": "The Summer I Turned Pretty",
+   "pop": 30,
+   "tags": {
+    "audience": "teen",
+    "genre": "romance",
+    "fromCountry": "usa",
+    "firstYear": 2009,
+    "bookCount": 3,
+    "films": false,
+    "tvShow": true,
+    "womanAuthor": true,
+    "animalHero": false,
+    "magic": false
+   }
+  },
+  {
+   "id": "animorphs",
+   "name": "Animorphs",
+   "pop": 25,
+   "tags": {
+    "audience": "children",
+    "genre": "scifi",
+    "fromCountry": "usa",
+    "firstYear": 1996,
+    "bookCount": 54,
+    "films": false,
+    "tvShow": true,
+    "womanAuthor": true,
+    "animalHero": false,
+    "magic": false
+   }
+  },
+  {
+   "id": "wings-of-fire",
+   "name": "Wings of Fire",
+   "pop": 25,
+   "tags": {
+    "audience": "children",
+    "genre": "fantasy",
+    "fromCountry": "usa",
+    "firstYear": 2012,
+    "bookCount": 15,
+    "films": false,
+    "tvShow": false,
+    "womanAuthor": true,
+    "animalHero": true,
+    "magic": true
+   }
+  },
+  {
+   "id": "redwall",
+   "name": "Redwall",
+   "pop": 25,
+   "tags": {
+    "audience": "children",
+    "genre": "fantasy",
+    "fromCountry": "uk",
+    "firstYear": 1986,
+    "bookCount": 22,
+    "films": false,
+    "tvShow": true,
+    "womanAuthor": false,
+    "animalHero": true,
+    "magic": false
+   }
+  },
+  {
+   "id": "throne-of-glass",
+   "name": "Throne of Glass",
+   "pop": 25,
+   "tags": {
+    "audience": "teen",
+    "genre": "fantasy",
+    "fromCountry": "usa",
+    "firstYear": 2012,
+    "bookCount": 8,
+    "films": false,
+    "tvShow": false,
+    "womanAuthor": true,
+    "animalHero": false,
+    "magic": true
+   }
+  },
+  {
+   "id": "pretty-little-liars",
+   "name": "Pretty Little Liars",
+   "pop": 25,
+   "tags": {
+    "audience": "teen",
+    "genre": "mystery",
+    "fromCountry": "usa",
+    "firstYear": 2006,
+    "bookCount": 16,
+    "films": false,
+    "tvShow": true,
+    "womanAuthor": true,
+    "animalHero": false,
+    "magic": false
+   }
+  },
+  {
+   "id": "miss-peregrine-s-peculiar-children",
+   "name": "Miss Peregrine's Peculiar Children",
+   "aliases": [
+    "miss peregrine",
+    "miss peregrine's home for peculiar children"
+   ],
+   "pop": 25,
+   "tags": {
+    "audience": "teen",
+    "genre": "fantasy",
+    "fromCountry": "usa",
+    "firstYear": 2011,
+    "bookCount": 6,
+    "films": true,
+    "tvShow": false,
+    "womanAuthor": false,
+    "animalHero": false,
+    "magic": true
+   }
+  },
+  {
+   "id": "the-giver",
+   "name": "The Giver",
+   "aliases": [
+    "the giver quartet"
+   ],
+   "pop": 25,
+   "tags": {
+    "audience": "teen",
+    "genre": "scifi",
+    "fromCountry": "usa",
+    "firstYear": 1993,
+    "bookCount": 4,
+    "films": true,
+    "tvShow": false,
+    "womanAuthor": true,
+    "animalHero": false,
+    "magic": false
+   }
+  },
+  {
+   "id": "the-expanse",
+   "name": "The Expanse",
+   "pop": 25,
+   "tags": {
+    "audience": "adult",
+    "genre": "scifi",
+    "fromCountry": "usa",
+    "firstYear": 2011,
+    "bookCount": 9,
+    "films": false,
+    "tvShow": true,
+    "womanAuthor": false,
+    "animalHero": false,
+    "magic": false
+   }
+  },
+  {
+   "id": "alex-cross",
+   "name": "Alex Cross",
+   "pop": 25,
+   "tags": {
+    "audience": "adult",
+    "genre": "thriller",
+    "fromCountry": "usa",
+    "firstYear": 1993,
+    "bookCount": 30,
+    "films": true,
+    "tvShow": true,
+    "womanAuthor": false,
+    "animalHero": false,
+    "magic": false
+   }
+  },
+  {
+   "id": "arthur",
+   "name": "Arthur",
+   "pop": 25,
+   "tags": {
+    "audience": "children",
+    "genre": "other",
+    "fromCountry": "usa",
+    "firstYear": 1976,
+    "bookCount": 30,
+    "films": false,
+    "tvShow": true,
+    "womanAuthor": false,
+    "animalHero": true,
+    "magic": false
+   }
+  },
+  {
+   "id": "noddy",
+   "name": "Noddy",
+   "pop": 25,
+   "tags": {
+    "audience": "children",
+    "genre": "other",
+    "fromCountry": "uk",
+    "firstYear": 1949,
+    "bookCount": 24,
+    "films": false,
+    "tvShow": true,
+    "womanAuthor": true,
+    "animalHero": false,
+    "magic": false
+   }
+  },
+  {
+   "id": "the-dark-tower",
+   "name": "The Dark Tower",
+   "aliases": [
+    "dark tower"
+   ],
+   "pop": 25,
+   "tags": {
+    "audience": "adult",
+    "genre": "fantasy",
+    "fromCountry": "usa",
+    "firstYear": 1982,
+    "bookCount": 8,
+    "films": true,
+    "tvShow": false,
+    "womanAuthor": false,
+    "animalHero": false,
+    "magic": true
+   }
+  },
+  {
+   "id": "mistborn",
+   "name": "Mistborn",
+   "pop": 25,
+   "tags": {
+    "audience": "adult",
+    "genre": "fantasy",
+    "fromCountry": "usa",
+    "firstYear": 2006,
+    "bookCount": 7,
+    "films": false,
+    "tvShow": false,
+    "womanAuthor": false,
+    "animalHero": false,
+    "magic": true
+   }
+  },
+  {
+   "id": "fear-street",
+   "name": "Fear Street",
+   "pop": 25,
+   "tags": {
+    "audience": "teen",
+    "genre": "horror",
+    "fromCountry": "usa",
+    "firstYear": 1989,
+    "bookCount": 100,
+    "films": true,
+    "tvShow": false,
+    "womanAuthor": false,
+    "animalHero": false,
+    "magic": false
+   }
+  },
+  {
+   "id": "sweet-valley-high",
+   "name": "Sweet Valley High",
+   "aliases": [
+    "sweet valley"
+   ],
+   "pop": 25,
+   "tags": {
+    "audience": "teen",
+    "genre": "other",
+    "fromCountry": "usa",
+    "firstYear": 1983,
+    "bookCount": 181,
+    "films": false,
+    "tvShow": true,
+    "womanAuthor": true,
+    "animalHero": false,
+    "magic": false
+   }
+  },
+  {
+   "id": "to-all-the-boys-i-ve-loved-before",
+   "name": "To All the Boys I've Loved Before",
+   "aliases": [
+    "to all the boys"
+   ],
+   "pop": 25,
+   "tags": {
+    "audience": "teen",
+    "genre": "romance",
+    "fromCountry": "usa",
+    "firstYear": 2014,
+    "bookCount": 3,
+    "films": true,
+    "tvShow": false,
+    "womanAuthor": true,
+    "animalHero": false,
+    "magic": false
+   }
+  },
+  {
+   "id": "after",
+   "name": "After",
+   "pop": 25,
+   "tags": {
+    "audience": "teen",
+    "genre": "romance",
+    "fromCountry": "usa",
+    "firstYear": 2014,
+    "bookCount": 5,
+    "films": true,
+    "tvShow": false,
+    "womanAuthor": true,
+    "animalHero": false,
+    "magic": false
+   }
+  },
+  {
+   "id": "the-boxcar-children",
+   "name": "The Boxcar Children",
+   "aliases": [
+    "boxcar children"
+   ],
+   "pop": 20,
+   "tags": {
+    "audience": "children",
+    "genre": "mystery",
+    "fromCountry": "usa",
+    "firstYear": 1924,
+    "bookCount": 160,
+    "films": true,
+    "tvShow": false,
+    "womanAuthor": true,
+    "animalHero": false,
+    "magic": false
+   }
+  },
+  {
+   "id": "the-secret-seven",
+   "name": "The Secret Seven",
+   "aliases": [
+    "secret seven"
+   ],
+   "pop": 20,
+   "tags": {
+    "audience": "children",
+    "genre": "mystery",
+    "fromCountry": "uk",
+    "firstYear": 1949,
+    "bookCount": 15,
+    "films": false,
+    "tvShow": false,
+    "womanAuthor": true,
+    "animalHero": false,
+    "magic": false
+   }
+  },
+  {
+   "id": "malory-towers",
+   "name": "Malory Towers",
+   "pop": 20,
+   "tags": {
+    "audience": "children",
+    "genre": "other",
+    "fromCountry": "uk",
+    "firstYear": 1946,
+    "bookCount": 6,
+    "films": false,
+    "tvShow": true,
+    "womanAuthor": true,
+    "animalHero": false,
+    "magic": false
+   }
+  },
+  {
+   "id": "frog-and-toad",
+   "name": "Frog and Toad",
+   "pop": 20,
+   "tags": {
+    "audience": "children",
+    "genre": "other",
+    "fromCountry": "usa",
+    "firstYear": 1970,
+    "bookCount": 4,
+    "films": false,
+    "tvShow": true,
+    "womanAuthor": false,
+    "animalHero": true,
+    "magic": false
+   }
+  },
+  {
+   "id": "junie-b-jones",
+   "name": "Junie B. Jones",
+   "aliases": [
+    "junie b jones"
+   ],
+   "pop": 20,
+   "tags": {
+    "audience": "children",
+    "genre": "comedy",
+    "fromCountry": "usa",
+    "firstYear": 1992,
+    "bookCount": 30,
+    "films": false,
+    "tvShow": false,
+    "womanAuthor": true,
+    "animalHero": false,
+    "magic": false
+   }
+  },
+  {
+   "id": "ramona",
+   "name": "Ramona",
+   "aliases": [
+    "ramona quimby"
+   ],
+   "pop": 20,
+   "tags": {
+    "audience": "children",
+    "genre": "other",
+    "fromCountry": "usa",
+    "firstYear": 1955,
+    "bookCount": 8,
+    "films": true,
+    "tvShow": true,
+    "womanAuthor": true,
+    "animalHero": false,
+    "magic": false
+   }
+  },
+  {
+   "id": "earthsea",
+   "name": "Earthsea",
+   "pop": 20,
+   "tags": {
+    "audience": "teen",
+    "genre": "fantasy",
+    "fromCountry": "usa",
+    "firstYear": 1968,
+    "bookCount": 6,
+    "films": false,
+    "tvShow": true,
+    "womanAuthor": true,
+    "animalHero": false,
+    "magic": true
+   }
+  },
+  {
+   "id": "the-stormlight-archive",
+   "name": "The Stormlight Archive",
+   "aliases": [
+    "stormlight"
+   ],
+   "pop": 20,
+   "tags": {
+    "audience": "adult",
+    "genre": "fantasy",
+    "fromCountry": "usa",
+    "firstYear": 2010,
+    "bookCount": 5,
+    "films": false,
+    "tvShow": false,
+    "womanAuthor": false,
+    "animalHero": false,
+    "magic": true
+   }
+  },
+  {
+   "id": "skulduggery-pleasant",
+   "name": "Skulduggery Pleasant",
+   "pop": 20,
+   "tags": {
+    "audience": "children",
+    "genre": "fantasy",
+    "fromCountry": "ireland",
+    "firstYear": 2007,
+    "bookCount": 15,
+    "films": false,
+    "tvShow": false,
+    "womanAuthor": false,
+    "animalHero": false,
+    "magic": true
+   }
+  },
+  {
+   "id": "cormoran-strike",
+   "name": "Cormoran Strike",
+   "aliases": [
+    "strike"
+   ],
+   "pop": 20,
+   "tags": {
+    "audience": "adult",
+    "genre": "mystery",
+    "fromCountry": "uk",
+    "firstYear": 2013,
+    "bookCount": 8,
+    "films": false,
+    "tvShow": true,
+    "womanAuthor": true,
+    "animalHero": false,
+    "magic": false
+   }
+  },
+  {
+   "id": "shopaholic",
+   "name": "Shopaholic",
+   "pop": 20,
+   "tags": {
+    "audience": "adult",
+    "genre": "comedy",
+    "fromCountry": "uk",
+    "firstYear": 2000,
+    "bookCount": 10,
+    "films": true,
+    "tvShow": false,
+    "womanAuthor": true,
+    "animalHero": false,
+    "magic": false
+   }
+  },
+  {
+   "id": "the-sisterhood-of-the-traveling-pants",
+   "name": "The Sisterhood of the Traveling Pants",
+   "pop": 20,
+   "tags": {
+    "audience": "teen",
+    "genre": "other",
+    "fromCountry": "usa",
+    "firstYear": 2001,
+    "bookCount": 5,
+    "films": true,
+    "tvShow": false,
+    "womanAuthor": true,
+    "animalHero": false,
+    "magic": false
+   }
+  },
+  {
+   "id": "tom-gates",
+   "name": "Tom Gates",
+   "pop": 15,
+   "tags": {
+    "audience": "children",
+    "genre": "comedy",
+    "fromCountry": "uk",
+    "firstYear": 2011,
+    "bookCount": 20,
+    "films": false,
+    "tvShow": true,
+    "womanAuthor": true,
+    "animalHero": false,
+    "magic": false
+   }
+  },
+  {
+   "id": "cherub",
+   "name": "Cherub",
+   "pop": 15,
+   "tags": {
+    "audience": "teen",
+    "genre": "thriller",
+    "fromCountry": "uk",
+    "firstYear": 2004,
+    "bookCount": 17,
+    "films": false,
+    "tvShow": false,
+    "womanAuthor": false,
+    "animalHero": false,
+    "magic": false
+   }
+  }
+ ]
+}

@@ -1,0 +1,1875 @@
+{
+ "id": "cocktail",
+ "title": "Cocktails",
+ "rules": "A mixed alcoholic drink, by its everyday name. Plain spirits, beers and wines don't count. spirit = its main alcohol: gin, vodka, rum, tequila, whisky (whiskey, bourbon, rye), brandy (brandy, cognac, pisco), wine (wine, champagne, prosecco), other (liqueurs, beer, cachaça, Aperol...). fromCountry = the country it was first made in (the usual story): usa, uk, cuba, mexico, france, italy, spain, brazil, peru, ireland, canada, belgium, singapore, germany, jamaica, other. fizzy = topped with something fizzy (soda, tonic, cola, ginger beer, lemonade, sparkling wine, energy drink). creamy = made with cream, milk, egg, coconut cream or a cream liqueur. citrus = has lemon, lime, orange or grapefruit juice in it (a garnish doesn't count). mint = has mint in it. hot = served hot. blended = usually blended with ice. namedPerson = named after a real or fictional person. coffee = has coffee or a coffee liqueur in it. words = how many words in its name.",
+ "source": "Hand-made list: scripts/pools/lists/cocktail.txt (npm run pool:list cocktail)",
+ "built": "2026-12-09",
+ "answers": [
+  {
+   "id": "mojito",
+   "name": "Mojito",
+   "aliases": [
+    "mojitos"
+   ],
+   "pop": 95,
+   "tags": {
+    "spirit": "rum",
+    "fromCountry": "cuba",
+    "fizzy": true,
+    "creamy": false,
+    "citrus": true,
+    "mint": true,
+    "hot": false,
+    "blended": false,
+    "namedPerson": false,
+    "coffee": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "margarita",
+   "name": "Margarita",
+   "aliases": [
+    "margaritas"
+   ],
+   "pop": 95,
+   "tags": {
+    "spirit": "tequila",
+    "fromCountry": "mexico",
+    "fizzy": false,
+    "creamy": false,
+    "citrus": true,
+    "mint": false,
+    "hot": false,
+    "blended": false,
+    "namedPerson": false,
+    "coffee": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "pina-colada",
+   "name": "Piña Colada",
+   "aliases": [
+    "pina colada"
+   ],
+   "pop": 90,
+   "tags": {
+    "spirit": "rum",
+    "fromCountry": "other",
+    "fizzy": false,
+    "creamy": true,
+    "citrus": false,
+    "mint": false,
+    "hot": false,
+    "blended": true,
+    "namedPerson": false,
+    "coffee": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "martini",
+   "name": "Martini",
+   "aliases": [
+    "dry martini"
+   ],
+   "pop": 90,
+   "tags": {
+    "spirit": "gin",
+    "fromCountry": "usa",
+    "fizzy": false,
+    "creamy": false,
+    "citrus": false,
+    "mint": false,
+    "hot": false,
+    "blended": false,
+    "namedPerson": false,
+    "coffee": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "cosmopolitan",
+   "name": "Cosmopolitan",
+   "aliases": [
+    "cosmo"
+   ],
+   "pop": 80,
+   "tags": {
+    "spirit": "vodka",
+    "fromCountry": "usa",
+    "fizzy": false,
+    "creamy": false,
+    "citrus": true,
+    "mint": false,
+    "hot": false,
+    "blended": false,
+    "namedPerson": false,
+    "coffee": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "old-fashioned",
+   "name": "Old Fashioned",
+   "pop": 75,
+   "tags": {
+    "spirit": "whisky",
+    "fromCountry": "usa",
+    "fizzy": false,
+    "creamy": false,
+    "citrus": false,
+    "mint": false,
+    "hot": false,
+    "blended": false,
+    "namedPerson": false,
+    "coffee": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "bloody-mary",
+   "name": "Bloody Mary",
+   "pop": 75,
+   "tags": {
+    "spirit": "vodka",
+    "fromCountry": "france",
+    "fizzy": false,
+    "creamy": false,
+    "citrus": true,
+    "mint": false,
+    "hot": false,
+    "blended": false,
+    "namedPerson": true,
+    "coffee": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "long-island-iced-tea",
+   "name": "Long Island Iced Tea",
+   "aliases": [
+    "long island"
+   ],
+   "pop": 70,
+   "tags": {
+    "spirit": "other",
+    "fromCountry": "usa",
+    "fizzy": true,
+    "creamy": false,
+    "citrus": true,
+    "mint": false,
+    "hot": false,
+    "blended": false,
+    "namedPerson": false,
+    "coffee": false,
+    "words": 4
+   }
+  },
+  {
+   "id": "daiquiri",
+   "name": "Daiquiri",
+   "pop": 70,
+   "tags": {
+    "spirit": "rum",
+    "fromCountry": "cuba",
+    "fizzy": false,
+    "creamy": false,
+    "citrus": true,
+    "mint": false,
+    "hot": false,
+    "blended": false,
+    "namedPerson": false,
+    "coffee": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "espresso-martini",
+   "name": "Espresso Martini",
+   "pop": 70,
+   "tags": {
+    "spirit": "vodka",
+    "fromCountry": "uk",
+    "fizzy": false,
+    "creamy": false,
+    "citrus": false,
+    "mint": false,
+    "hot": false,
+    "blended": false,
+    "namedPerson": false,
+    "coffee": true,
+    "words": 2
+   }
+  },
+  {
+   "id": "sex-on-the-beach",
+   "name": "Sex on the Beach",
+   "pop": 70,
+   "tags": {
+    "spirit": "vodka",
+    "fromCountry": "usa",
+    "fizzy": false,
+    "creamy": false,
+    "citrus": true,
+    "mint": false,
+    "hot": false,
+    "blended": false,
+    "namedPerson": false,
+    "coffee": false,
+    "words": 4
+   }
+  },
+  {
+   "id": "manhattan",
+   "name": "Manhattan",
+   "pop": 65,
+   "tags": {
+    "spirit": "whisky",
+    "fromCountry": "usa",
+    "fizzy": false,
+    "creamy": false,
+    "citrus": false,
+    "mint": false,
+    "hot": false,
+    "blended": false,
+    "namedPerson": false,
+    "coffee": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "aperol-spritz",
+   "name": "Aperol Spritz",
+   "aliases": [
+    "spritz",
+    "aperol"
+   ],
+   "pop": 65,
+   "tags": {
+    "spirit": "other",
+    "fromCountry": "italy",
+    "fizzy": true,
+    "creamy": false,
+    "citrus": false,
+    "mint": false,
+    "hot": false,
+    "blended": false,
+    "namedPerson": false,
+    "coffee": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "negroni",
+   "name": "Negroni",
+   "pop": 60,
+   "tags": {
+    "spirit": "gin",
+    "fromCountry": "italy",
+    "fizzy": false,
+    "creamy": false,
+    "citrus": false,
+    "mint": false,
+    "hot": false,
+    "blended": false,
+    "namedPerson": true,
+    "coffee": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "gin-and-tonic",
+   "name": "Gin and Tonic",
+   "aliases": [
+    "g&t",
+    "gin & tonic",
+    "g and t"
+   ],
+   "pop": 60,
+   "tags": {
+    "spirit": "gin",
+    "fromCountry": "uk",
+    "fizzy": true,
+    "creamy": false,
+    "citrus": false,
+    "mint": false,
+    "hot": false,
+    "blended": false,
+    "namedPerson": false,
+    "coffee": false,
+    "words": 3
+   }
+  },
+  {
+   "id": "moscow-mule",
+   "name": "Moscow Mule",
+   "pop": 60,
+   "tags": {
+    "spirit": "vodka",
+    "fromCountry": "usa",
+    "fizzy": true,
+    "creamy": false,
+    "citrus": true,
+    "mint": false,
+    "hot": false,
+    "blended": false,
+    "namedPerson": false,
+    "coffee": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "mai-tai",
+   "name": "Mai Tai",
+   "pop": 60,
+   "tags": {
+    "spirit": "rum",
+    "fromCountry": "usa",
+    "fizzy": false,
+    "creamy": false,
+    "citrus": true,
+    "mint": false,
+    "hot": false,
+    "blended": false,
+    "namedPerson": false,
+    "coffee": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "tequila-sunrise",
+   "name": "Tequila Sunrise",
+   "pop": 60,
+   "tags": {
+    "spirit": "tequila",
+    "fromCountry": "usa",
+    "fizzy": false,
+    "creamy": false,
+    "citrus": true,
+    "mint": false,
+    "hot": false,
+    "blended": false,
+    "namedPerson": false,
+    "coffee": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "white-russian",
+   "name": "White Russian",
+   "pop": 55,
+   "tags": {
+    "spirit": "vodka",
+    "fromCountry": "belgium",
+    "fizzy": false,
+    "creamy": true,
+    "citrus": false,
+    "mint": false,
+    "hot": false,
+    "blended": false,
+    "namedPerson": false,
+    "coffee": true,
+    "words": 2
+   }
+  },
+  {
+   "id": "mimosa",
+   "name": "Mimosa",
+   "pop": 55,
+   "tags": {
+    "spirit": "wine",
+    "fromCountry": "france",
+    "fizzy": true,
+    "creamy": false,
+    "citrus": true,
+    "mint": false,
+    "hot": false,
+    "blended": false,
+    "namedPerson": false,
+    "coffee": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "sangria",
+   "name": "Sangria",
+   "pop": 55,
+   "tags": {
+    "spirit": "wine",
+    "fromCountry": "spain",
+    "fizzy": false,
+    "creamy": false,
+    "citrus": true,
+    "mint": false,
+    "hot": false,
+    "blended": false,
+    "namedPerson": false,
+    "coffee": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "caipirinha",
+   "name": "Caipirinha",
+   "pop": 50,
+   "tags": {
+    "spirit": "other",
+    "fromCountry": "brazil",
+    "fizzy": false,
+    "creamy": false,
+    "citrus": true,
+    "mint": false,
+    "hot": false,
+    "blended": false,
+    "namedPerson": false,
+    "coffee": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "whiskey-sour",
+   "name": "Whiskey Sour",
+   "aliases": [
+    "whisky sour"
+   ],
+   "pop": 50,
+   "tags": {
+    "spirit": "whisky",
+    "fromCountry": "usa",
+    "fizzy": false,
+    "creamy": false,
+    "citrus": true,
+    "mint": false,
+    "hot": false,
+    "blended": false,
+    "namedPerson": false,
+    "coffee": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "irish-coffee",
+   "name": "Irish Coffee",
+   "pop": 50,
+   "tags": {
+    "spirit": "whisky",
+    "fromCountry": "ireland",
+    "fizzy": false,
+    "creamy": true,
+    "citrus": false,
+    "mint": false,
+    "hot": true,
+    "blended": false,
+    "namedPerson": false,
+    "coffee": true,
+    "words": 2
+   }
+  },
+  {
+   "id": "mint-julep",
+   "name": "Mint Julep",
+   "aliases": [
+    "julep"
+   ],
+   "pop": 45,
+   "tags": {
+    "spirit": "whisky",
+    "fromCountry": "usa",
+    "fizzy": false,
+    "creamy": false,
+    "citrus": false,
+    "mint": true,
+    "hot": false,
+    "blended": false,
+    "namedPerson": false,
+    "coffee": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "mulled-wine",
+   "name": "Mulled Wine",
+   "aliases": [
+    "glühwein",
+    "gluhwein"
+   ],
+   "pop": 45,
+   "tags": {
+    "spirit": "wine",
+    "fromCountry": "germany",
+    "fizzy": false,
+    "creamy": false,
+    "citrus": true,
+    "mint": false,
+    "hot": true,
+    "blended": false,
+    "namedPerson": false,
+    "coffee": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "bellini",
+   "name": "Bellini",
+   "pop": 45,
+   "tags": {
+    "spirit": "wine",
+    "fromCountry": "italy",
+    "fizzy": true,
+    "creamy": false,
+    "citrus": false,
+    "mint": false,
+    "hot": false,
+    "blended": false,
+    "namedPerson": true,
+    "coffee": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "cuba-libre",
+   "name": "Cuba Libre",
+   "aliases": [
+    "rum and coke",
+    "rum & coke"
+   ],
+   "pop": 45,
+   "tags": {
+    "spirit": "rum",
+    "fromCountry": "cuba",
+    "fizzy": true,
+    "creamy": false,
+    "citrus": true,
+    "mint": false,
+    "hot": false,
+    "blended": false,
+    "namedPerson": false,
+    "coffee": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "hot-toddy",
+   "name": "Hot Toddy",
+   "aliases": [
+    "toddy"
+   ],
+   "pop": 40,
+   "tags": {
+    "spirit": "whisky",
+    "fromCountry": "uk",
+    "fizzy": false,
+    "creamy": false,
+    "citrus": true,
+    "mint": false,
+    "hot": true,
+    "blended": false,
+    "namedPerson": false,
+    "coffee": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "eggnog",
+   "name": "Eggnog",
+   "aliases": [
+    "egg nog"
+   ],
+   "pop": 40,
+   "tags": {
+    "spirit": "brandy",
+    "fromCountry": "usa",
+    "fizzy": false,
+    "creamy": true,
+    "citrus": false,
+    "mint": false,
+    "hot": false,
+    "blended": false,
+    "namedPerson": false,
+    "coffee": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "tom-collins",
+   "name": "Tom Collins",
+   "aliases": [
+    "collins"
+   ],
+   "pop": 40,
+   "tags": {
+    "spirit": "gin",
+    "fromCountry": "uk",
+    "fizzy": true,
+    "creamy": false,
+    "citrus": true,
+    "mint": false,
+    "hot": false,
+    "blended": false,
+    "namedPerson": true,
+    "coffee": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "screwdriver",
+   "name": "Screwdriver",
+   "pop": 40,
+   "tags": {
+    "spirit": "vodka",
+    "fromCountry": "usa",
+    "fizzy": false,
+    "creamy": false,
+    "citrus": true,
+    "mint": false,
+    "hot": false,
+    "blended": false,
+    "namedPerson": false,
+    "coffee": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "pornstar-martini",
+   "name": "Pornstar Martini",
+   "aliases": [
+    "passion fruit martini"
+   ],
+   "pop": 40,
+   "tags": {
+    "spirit": "vodka",
+    "fromCountry": "uk",
+    "fizzy": false,
+    "creamy": false,
+    "citrus": true,
+    "mint": false,
+    "hot": false,
+    "blended": false,
+    "namedPerson": false,
+    "coffee": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "pimm-s-cup",
+   "name": "Pimm's Cup",
+   "aliases": [
+    "pimm's",
+    "pimms",
+    "pimms cup"
+   ],
+   "pop": 35,
+   "tags": {
+    "spirit": "other",
+    "fromCountry": "uk",
+    "fizzy": true,
+    "creamy": false,
+    "citrus": false,
+    "mint": true,
+    "hot": false,
+    "blended": false,
+    "namedPerson": true,
+    "coffee": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "sidecar",
+   "name": "Sidecar",
+   "pop": 35,
+   "tags": {
+    "spirit": "brandy",
+    "fromCountry": "france",
+    "fizzy": false,
+    "creamy": false,
+    "citrus": true,
+    "mint": false,
+    "hot": false,
+    "blended": false,
+    "namedPerson": false,
+    "coffee": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "paloma",
+   "name": "Paloma",
+   "pop": 35,
+   "tags": {
+    "spirit": "tequila",
+    "fromCountry": "mexico",
+    "fizzy": true,
+    "creamy": false,
+    "citrus": true,
+    "mint": false,
+    "hot": false,
+    "blended": false,
+    "namedPerson": false,
+    "coffee": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "dark-n-stormy",
+   "name": "Dark 'n' Stormy",
+   "aliases": [
+    "dark and stormy",
+    "dark n stormy"
+   ],
+   "pop": 35,
+   "tags": {
+    "spirit": "rum",
+    "fromCountry": "other",
+    "fizzy": true,
+    "creamy": false,
+    "citrus": true,
+    "mint": false,
+    "hot": false,
+    "blended": false,
+    "namedPerson": false,
+    "coffee": false,
+    "words": 3
+   }
+  },
+  {
+   "id": "singapore-sling",
+   "name": "Singapore Sling",
+   "pop": 35,
+   "tags": {
+    "spirit": "gin",
+    "fromCountry": "singapore",
+    "fizzy": true,
+    "creamy": false,
+    "citrus": true,
+    "mint": false,
+    "hot": false,
+    "blended": false,
+    "namedPerson": false,
+    "coffee": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "black-russian",
+   "name": "Black Russian",
+   "pop": 30,
+   "tags": {
+    "spirit": "vodka",
+    "fromCountry": "belgium",
+    "fizzy": false,
+    "creamy": false,
+    "citrus": false,
+    "mint": false,
+    "hot": false,
+    "blended": false,
+    "namedPerson": false,
+    "coffee": true,
+    "words": 2
+   }
+  },
+  {
+   "id": "french-75",
+   "name": "French 75",
+   "pop": 30,
+   "tags": {
+    "spirit": "gin",
+    "fromCountry": "france",
+    "fizzy": true,
+    "creamy": false,
+    "citrus": true,
+    "mint": false,
+    "hot": false,
+    "blended": false,
+    "namedPerson": false,
+    "coffee": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "mudslide",
+   "name": "Mudslide",
+   "pop": 30,
+   "tags": {
+    "spirit": "vodka",
+    "fromCountry": "other",
+    "fizzy": false,
+    "creamy": true,
+    "citrus": false,
+    "mint": false,
+    "hot": false,
+    "blended": true,
+    "namedPerson": false,
+    "coffee": true,
+    "words": 1
+   }
+  },
+  {
+   "id": "blue-lagoon",
+   "name": "Blue Lagoon",
+   "pop": 30,
+   "tags": {
+    "spirit": "vodka",
+    "fromCountry": "france",
+    "fizzy": true,
+    "creamy": false,
+    "citrus": true,
+    "mint": false,
+    "hot": false,
+    "blended": false,
+    "namedPerson": false,
+    "coffee": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "pisco-sour",
+   "name": "Pisco Sour",
+   "pop": 30,
+   "tags": {
+    "spirit": "brandy",
+    "fromCountry": "peru",
+    "fizzy": false,
+    "creamy": true,
+    "citrus": true,
+    "mint": false,
+    "hot": false,
+    "blended": false,
+    "namedPerson": false,
+    "coffee": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "amaretto-sour",
+   "name": "Amaretto Sour",
+   "pop": 30,
+   "tags": {
+    "spirit": "other",
+    "fromCountry": "usa",
+    "fizzy": false,
+    "creamy": false,
+    "citrus": true,
+    "mint": false,
+    "hot": false,
+    "blended": false,
+    "namedPerson": false,
+    "coffee": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "jagerbomb",
+   "name": "Jägerbomb",
+   "aliases": [
+    "jager bomb",
+    "jagerbomb"
+   ],
+   "pop": 30,
+   "tags": {
+    "spirit": "other",
+    "fromCountry": "usa",
+    "fizzy": true,
+    "creamy": false,
+    "citrus": false,
+    "mint": false,
+    "hot": false,
+    "blended": false,
+    "namedPerson": false,
+    "coffee": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "grasshopper",
+   "name": "Grasshopper",
+   "pop": 25,
+   "tags": {
+    "spirit": "other",
+    "fromCountry": "usa",
+    "fizzy": false,
+    "creamy": true,
+    "citrus": false,
+    "mint": true,
+    "hot": false,
+    "blended": false,
+    "namedPerson": false,
+    "coffee": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "brandy-alexander",
+   "name": "Brandy Alexander",
+   "pop": 25,
+   "tags": {
+    "spirit": "brandy",
+    "fromCountry": "usa",
+    "fizzy": false,
+    "creamy": true,
+    "citrus": false,
+    "mint": false,
+    "hot": false,
+    "blended": false,
+    "namedPerson": false,
+    "coffee": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "blue-hawaiian",
+   "name": "Blue Hawaiian",
+   "pop": 25,
+   "tags": {
+    "spirit": "rum",
+    "fromCountry": "usa",
+    "fizzy": false,
+    "creamy": true,
+    "citrus": false,
+    "mint": false,
+    "hot": false,
+    "blended": false,
+    "namedPerson": false,
+    "coffee": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "zombie",
+   "name": "Zombie",
+   "pop": 25,
+   "tags": {
+    "spirit": "rum",
+    "fromCountry": "usa",
+    "fizzy": false,
+    "creamy": false,
+    "citrus": true,
+    "mint": false,
+    "hot": false,
+    "blended": false,
+    "namedPerson": false,
+    "coffee": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "hurricane",
+   "name": "Hurricane",
+   "pop": 25,
+   "tags": {
+    "spirit": "rum",
+    "fromCountry": "usa",
+    "fizzy": false,
+    "creamy": false,
+    "citrus": true,
+    "mint": false,
+    "hot": false,
+    "blended": false,
+    "namedPerson": false,
+    "coffee": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "gimlet",
+   "name": "Gimlet",
+   "pop": 25,
+   "tags": {
+    "spirit": "gin",
+    "fromCountry": "uk",
+    "fizzy": false,
+    "creamy": false,
+    "citrus": true,
+    "mint": false,
+    "hot": false,
+    "blended": false,
+    "namedPerson": false,
+    "coffee": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "sazerac",
+   "name": "Sazerac",
+   "pop": 25,
+   "tags": {
+    "spirit": "whisky",
+    "fromCountry": "usa",
+    "fizzy": false,
+    "creamy": false,
+    "citrus": false,
+    "mint": false,
+    "hot": false,
+    "blended": false,
+    "namedPerson": false,
+    "coffee": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "kir-royale",
+   "name": "Kir Royale",
+   "aliases": [
+    "kir"
+   ],
+   "pop": 25,
+   "tags": {
+    "spirit": "wine",
+    "fromCountry": "france",
+    "fizzy": true,
+    "creamy": false,
+    "citrus": false,
+    "mint": false,
+    "hot": false,
+    "blended": false,
+    "namedPerson": true,
+    "coffee": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "buck-s-fizz",
+   "name": "Buck's Fizz",
+   "aliases": [
+    "bucks fizz"
+   ],
+   "pop": 25,
+   "tags": {
+    "spirit": "wine",
+    "fromCountry": "uk",
+    "fizzy": true,
+    "creamy": false,
+    "citrus": true,
+    "mint": false,
+    "hot": false,
+    "blended": false,
+    "namedPerson": false,
+    "coffee": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "rum-punch",
+   "name": "Rum Punch",
+   "pop": 25,
+   "tags": {
+    "spirit": "rum",
+    "fromCountry": "jamaica",
+    "fizzy": false,
+    "creamy": false,
+    "citrus": true,
+    "mint": false,
+    "hot": false,
+    "blended": false,
+    "namedPerson": false,
+    "coffee": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "lemon-drop",
+   "name": "Lemon Drop",
+   "pop": 25,
+   "tags": {
+    "spirit": "vodka",
+    "fromCountry": "usa",
+    "fizzy": false,
+    "creamy": false,
+    "citrus": true,
+    "mint": false,
+    "hot": false,
+    "blended": false,
+    "namedPerson": false,
+    "coffee": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "dirty-martini",
+   "name": "Dirty Martini",
+   "pop": 25,
+   "tags": {
+    "spirit": "gin",
+    "fromCountry": "usa",
+    "fizzy": false,
+    "creamy": false,
+    "citrus": false,
+    "mint": false,
+    "hot": false,
+    "blended": false,
+    "namedPerson": false,
+    "coffee": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "appletini",
+   "name": "Appletini",
+   "aliases": [
+    "apple martini"
+   ],
+   "pop": 25,
+   "tags": {
+    "spirit": "vodka",
+    "fromCountry": "usa",
+    "fizzy": false,
+    "creamy": false,
+    "citrus": false,
+    "mint": false,
+    "hot": false,
+    "blended": false,
+    "namedPerson": false,
+    "coffee": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "b-52",
+   "name": "B-52",
+   "aliases": [
+    "b52"
+   ],
+   "pop": 25,
+   "tags": {
+    "spirit": "other",
+    "fromCountry": "canada",
+    "fizzy": false,
+    "creamy": true,
+    "citrus": false,
+    "mint": false,
+    "hot": false,
+    "blended": false,
+    "namedPerson": false,
+    "coffee": true,
+    "words": 1
+   }
+  },
+  {
+   "id": "snowball",
+   "name": "Snowball",
+   "pop": 25,
+   "tags": {
+    "spirit": "other",
+    "fromCountry": "uk",
+    "fizzy": true,
+    "creamy": true,
+    "citrus": true,
+    "mint": false,
+    "hot": false,
+    "blended": false,
+    "namedPerson": false,
+    "coffee": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "rob-roy",
+   "name": "Rob Roy",
+   "pop": 20,
+   "tags": {
+    "spirit": "whisky",
+    "fromCountry": "usa",
+    "fizzy": false,
+    "creamy": false,
+    "citrus": false,
+    "mint": false,
+    "hot": false,
+    "blended": false,
+    "namedPerson": true,
+    "coffee": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "americano",
+   "name": "Americano",
+   "pop": 20,
+   "tags": {
+    "spirit": "other",
+    "fromCountry": "italy",
+    "fizzy": true,
+    "creamy": false,
+    "citrus": false,
+    "mint": false,
+    "hot": false,
+    "blended": false,
+    "namedPerson": false,
+    "coffee": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "shandy",
+   "name": "Shandy",
+   "pop": 20,
+   "tags": {
+    "spirit": "other",
+    "fromCountry": "uk",
+    "fizzy": true,
+    "creamy": false,
+    "citrus": false,
+    "mint": false,
+    "hot": false,
+    "blended": false,
+    "namedPerson": false,
+    "coffee": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "harvey-wallbanger",
+   "name": "Harvey Wallbanger",
+   "pop": 20,
+   "tags": {
+    "spirit": "vodka",
+    "fromCountry": "usa",
+    "fizzy": false,
+    "creamy": false,
+    "citrus": true,
+    "mint": false,
+    "hot": false,
+    "blended": false,
+    "namedPerson": true,
+    "coffee": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "fuzzy-navel",
+   "name": "Fuzzy Navel",
+   "pop": 20,
+   "tags": {
+    "spirit": "other",
+    "fromCountry": "usa",
+    "fizzy": false,
+    "creamy": false,
+    "citrus": true,
+    "mint": false,
+    "hot": false,
+    "blended": false,
+    "namedPerson": false,
+    "coffee": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "vesper",
+   "name": "Vesper",
+   "aliases": [
+    "vesper martini"
+   ],
+   "pop": 20,
+   "tags": {
+    "spirit": "gin",
+    "fromCountry": "uk",
+    "fizzy": false,
+    "creamy": false,
+    "citrus": false,
+    "mint": false,
+    "hot": false,
+    "blended": false,
+    "namedPerson": true,
+    "coffee": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "gin-fizz",
+   "name": "Gin Fizz",
+   "pop": 20,
+   "tags": {
+    "spirit": "gin",
+    "fromCountry": "usa",
+    "fizzy": true,
+    "creamy": false,
+    "citrus": true,
+    "mint": false,
+    "hot": false,
+    "blended": false,
+    "namedPerson": false,
+    "coffee": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "kamikaze",
+   "name": "Kamikaze",
+   "pop": 20,
+   "tags": {
+    "spirit": "vodka",
+    "fromCountry": "other",
+    "fizzy": false,
+    "creamy": false,
+    "citrus": true,
+    "mint": false,
+    "hot": false,
+    "blended": false,
+    "namedPerson": false,
+    "coffee": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "hugo",
+   "name": "Hugo",
+   "aliases": [
+    "hugo spritz"
+   ],
+   "pop": 15,
+   "tags": {
+    "spirit": "wine",
+    "fromCountry": "italy",
+    "fizzy": true,
+    "creamy": false,
+    "citrus": true,
+    "mint": true,
+    "hot": false,
+    "blended": false,
+    "namedPerson": true,
+    "coffee": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "bloody-caesar",
+   "name": "Bloody Caesar",
+   "aliases": [
+    "caesar"
+   ],
+   "pop": 15,
+   "tags": {
+    "spirit": "vodka",
+    "fromCountry": "canada",
+    "fizzy": false,
+    "creamy": false,
+    "citrus": true,
+    "mint": false,
+    "hot": false,
+    "blended": false,
+    "namedPerson": false,
+    "coffee": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "michelada",
+   "name": "Michelada",
+   "pop": 15,
+   "tags": {
+    "spirit": "other",
+    "fromCountry": "mexico",
+    "fizzy": true,
+    "creamy": false,
+    "citrus": true,
+    "mint": false,
+    "hot": false,
+    "blended": false,
+    "namedPerson": false,
+    "coffee": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "painkiller",
+   "name": "Painkiller",
+   "pop": 15,
+   "tags": {
+    "spirit": "rum",
+    "fromCountry": "other",
+    "fizzy": false,
+    "creamy": true,
+    "citrus": true,
+    "mint": false,
+    "hot": false,
+    "blended": false,
+    "namedPerson": false,
+    "coffee": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "planter-s-punch",
+   "name": "Planter's Punch",
+   "aliases": [
+    "planters punch"
+   ],
+   "pop": 15,
+   "tags": {
+    "spirit": "rum",
+    "fromCountry": "jamaica",
+    "fizzy": false,
+    "creamy": false,
+    "citrus": true,
+    "mint": false,
+    "hot": false,
+    "blended": false,
+    "namedPerson": false,
+    "coffee": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "aviation",
+   "name": "Aviation",
+   "pop": 15,
+   "tags": {
+    "spirit": "gin",
+    "fromCountry": "usa",
+    "fizzy": false,
+    "creamy": false,
+    "citrus": true,
+    "mint": false,
+    "hot": false,
+    "blended": false,
+    "namedPerson": false,
+    "coffee": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "bramble",
+   "name": "Bramble",
+   "pop": 15,
+   "tags": {
+    "spirit": "gin",
+    "fromCountry": "uk",
+    "fizzy": false,
+    "creamy": false,
+    "citrus": true,
+    "mint": false,
+    "hot": false,
+    "blended": false,
+    "namedPerson": false,
+    "coffee": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "boulevardier",
+   "name": "Boulevardier",
+   "pop": 15,
+   "tags": {
+    "spirit": "whisky",
+    "fromCountry": "france",
+    "fizzy": false,
+    "creamy": false,
+    "citrus": false,
+    "mint": false,
+    "hot": false,
+    "blended": false,
+    "namedPerson": false,
+    "coffee": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "rusty-nail",
+   "name": "Rusty Nail",
+   "pop": 15,
+   "tags": {
+    "spirit": "whisky",
+    "fromCountry": "uk",
+    "fizzy": false,
+    "creamy": false,
+    "citrus": false,
+    "mint": false,
+    "hot": false,
+    "blended": false,
+    "namedPerson": false,
+    "coffee": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "penicillin",
+   "name": "Penicillin",
+   "pop": 15,
+   "tags": {
+    "spirit": "whisky",
+    "fromCountry": "usa",
+    "fizzy": false,
+    "creamy": false,
+    "citrus": true,
+    "mint": false,
+    "hot": false,
+    "blended": false,
+    "namedPerson": false,
+    "coffee": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "grog",
+   "name": "Grog",
+   "pop": 15,
+   "tags": {
+    "spirit": "rum",
+    "fromCountry": "uk",
+    "fizzy": false,
+    "creamy": false,
+    "citrus": true,
+    "mint": false,
+    "hot": false,
+    "blended": false,
+    "namedPerson": true,
+    "coffee": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "hot-buttered-rum",
+   "name": "Hot Buttered Rum",
+   "pop": 15,
+   "tags": {
+    "spirit": "rum",
+    "fromCountry": "usa",
+    "fizzy": false,
+    "creamy": true,
+    "citrus": false,
+    "mint": false,
+    "hot": true,
+    "blended": false,
+    "namedPerson": false,
+    "coffee": false,
+    "words": 3
+   }
+  },
+  {
+   "id": "sea-breeze",
+   "name": "Sea Breeze",
+   "pop": 15,
+   "tags": {
+    "spirit": "vodka",
+    "fromCountry": "usa",
+    "fizzy": false,
+    "creamy": false,
+    "citrus": true,
+    "mint": false,
+    "hot": false,
+    "blended": false,
+    "namedPerson": false,
+    "coffee": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "salty-dog",
+   "name": "Salty Dog",
+   "pop": 15,
+   "tags": {
+    "spirit": "vodka",
+    "fromCountry": "usa",
+    "fizzy": false,
+    "creamy": false,
+    "citrus": true,
+    "mint": false,
+    "hot": false,
+    "blended": false,
+    "namedPerson": false,
+    "coffee": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "french-martini",
+   "name": "French Martini",
+   "pop": 15,
+   "tags": {
+    "spirit": "vodka",
+    "fromCountry": "usa",
+    "fizzy": false,
+    "creamy": false,
+    "citrus": false,
+    "mint": false,
+    "hot": false,
+    "blended": false,
+    "namedPerson": false,
+    "coffee": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "bahama-mama",
+   "name": "Bahama Mama",
+   "pop": 15,
+   "tags": {
+    "spirit": "rum",
+    "fromCountry": "usa",
+    "fizzy": false,
+    "creamy": false,
+    "citrus": true,
+    "mint": false,
+    "hot": false,
+    "blended": false,
+    "namedPerson": false,
+    "coffee": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "slippery-nipple",
+   "name": "Slippery Nipple",
+   "pop": 15,
+   "tags": {
+    "spirit": "other",
+    "fromCountry": "usa",
+    "fizzy": false,
+    "creamy": true,
+    "citrus": false,
+    "mint": false,
+    "hot": false,
+    "blended": false,
+    "namedPerson": false,
+    "coffee": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "clover-club",
+   "name": "Clover Club",
+   "pop": 10,
+   "tags": {
+    "spirit": "gin",
+    "fromCountry": "usa",
+    "fizzy": false,
+    "creamy": true,
+    "citrus": true,
+    "mint": false,
+    "hot": false,
+    "blended": false,
+    "namedPerson": false,
+    "coffee": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "ramos-gin-fizz",
+   "name": "Ramos Gin Fizz",
+   "aliases": [
+    "ramos fizz"
+   ],
+   "pop": 10,
+   "tags": {
+    "spirit": "gin",
+    "fromCountry": "usa",
+    "fizzy": true,
+    "creamy": true,
+    "citrus": true,
+    "mint": false,
+    "hot": false,
+    "blended": false,
+    "namedPerson": true,
+    "coffee": false,
+    "words": 3
+   }
+  },
+  {
+   "id": "southside",
+   "name": "Southside",
+   "aliases": [
+    "south side"
+   ],
+   "pop": 10,
+   "tags": {
+    "spirit": "gin",
+    "fromCountry": "usa",
+    "fizzy": false,
+    "creamy": false,
+    "citrus": true,
+    "mint": true,
+    "hot": false,
+    "blended": false,
+    "namedPerson": false,
+    "coffee": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "tom-and-jerry",
+   "name": "Tom and Jerry",
+   "pop": 10,
+   "tags": {
+    "spirit": "rum",
+    "fromCountry": "uk",
+    "fizzy": false,
+    "creamy": true,
+    "citrus": false,
+    "mint": false,
+    "hot": true,
+    "blended": false,
+    "namedPerson": true,
+    "coffee": false,
+    "words": 3
+   }
+  },
+  {
+   "id": "caipiroska",
+   "name": "Caipiroska",
+   "pop": 10,
+   "tags": {
+    "spirit": "vodka",
+    "fromCountry": "brazil",
+    "fizzy": false,
+    "creamy": false,
+    "citrus": true,
+    "mint": false,
+    "hot": false,
+    "blended": false,
+    "namedPerson": false,
+    "coffee": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "paper-plane",
+   "name": "Paper Plane",
+   "pop": 10,
+   "tags": {
+    "spirit": "whisky",
+    "fromCountry": "usa",
+    "fizzy": false,
+    "creamy": false,
+    "citrus": true,
+    "mint": false,
+    "hot": false,
+    "blended": false,
+    "namedPerson": false,
+    "coffee": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "last-word",
+   "name": "Last Word",
+   "aliases": [
+    "the last word"
+   ],
+   "pop": 10,
+   "tags": {
+    "spirit": "gin",
+    "fromCountry": "usa",
+    "fizzy": false,
+    "creamy": false,
+    "citrus": true,
+    "mint": false,
+    "hot": false,
+    "blended": false,
+    "namedPerson": false,
+    "coffee": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "corpse-reviver",
+   "name": "Corpse Reviver",
+   "aliases": [
+    "corpse reviver no. 2"
+   ],
+   "pop": 10,
+   "tags": {
+    "spirit": "gin",
+    "fromCountry": "uk",
+    "fizzy": false,
+    "creamy": false,
+    "citrus": true,
+    "mint": false,
+    "hot": false,
+    "blended": false,
+    "namedPerson": false,
+    "coffee": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "hemingway-daiquiri",
+   "name": "Hemingway Daiquiri",
+   "pop": 10,
+   "tags": {
+    "spirit": "rum",
+    "fromCountry": "cuba",
+    "fizzy": false,
+    "creamy": false,
+    "citrus": true,
+    "mint": false,
+    "hot": false,
+    "blended": false,
+    "namedPerson": true,
+    "coffee": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "miami-vice",
+   "name": "Miami Vice",
+   "pop": 10,
+   "tags": {
+    "spirit": "rum",
+    "fromCountry": "usa",
+    "fizzy": false,
+    "creamy": true,
+    "citrus": true,
+    "mint": false,
+    "hot": false,
+    "blended": true,
+    "namedPerson": false,
+    "coffee": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "greyhound",
+   "name": "Greyhound",
+   "pop": 10,
+   "tags": {
+    "spirit": "vodka",
+    "fromCountry": "usa",
+    "fizzy": false,
+    "creamy": false,
+    "citrus": true,
+    "mint": false,
+    "hot": false,
+    "blended": false,
+    "namedPerson": false,
+    "coffee": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "mary-pickford",
+   "name": "Mary Pickford",
+   "pop": 5,
+   "tags": {
+    "spirit": "rum",
+    "fromCountry": "cuba",
+    "fizzy": false,
+    "creamy": false,
+    "citrus": false,
+    "mint": false,
+    "hot": false,
+    "blended": false,
+    "namedPerson": true,
+    "coffee": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "el-presidente",
+   "name": "El Presidente",
+   "pop": 5,
+   "tags": {
+    "spirit": "rum",
+    "fromCountry": "cuba",
+    "fizzy": false,
+    "creamy": false,
+    "citrus": false,
+    "mint": false,
+    "hot": false,
+    "blended": false,
+    "namedPerson": false,
+    "coffee": false,
+    "words": 2
+   }
+  }
+ ]
+}

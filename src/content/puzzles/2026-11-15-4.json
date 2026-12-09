@@ -1,0 +1,50 @@
+{
+  "id": "invention-home-appliances",
+  "area": "culture",
+  "prompt": "Name an invention",
+  "poolId": "invention",
+  "difficulty": "medium",
+  "vein": "Household appliances with no famous inventor",
+  "filters": [
+    {
+      "rule": "Runs on electricity",
+      "test": {
+        "tag": "electric",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "No famous inventor",
+      "test": {
+        "tag": "famousInventor",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Invented before 1960",
+      "test": {
+        "tag": "invented",
+        "op": "<",
+        "value": 1960
+      }
+    },
+    {
+      "rule": "A one-word name",
+      "test": {
+        "tag": "words",
+        "op": "==",
+        "value": 1
+      }
+    },
+    {
+      "rule": "A household appliance",
+      "test": {
+        "tag": "field",
+        "op": "==",
+        "value": "home"
+      }
+    }
+  ]
+}

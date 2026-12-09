@@ -1,0 +1,50 @@
+{
+  "id": "disneysong-sidekick-princess",
+  "area": "music",
+  "prompt": "Name a Disney song",
+  "poolId": "disneysong",
+  "difficulty": "easy",
+  "vein": "Sidekick songs from older princess films",
+  "filters": [
+    {
+      "rule": "From a Disney Princess film",
+      "test": {
+        "tag": "princess",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "Film came out before 2010",
+      "test": {
+        "tag": "released",
+        "op": "<",
+        "value": 2010
+      }
+    },
+    {
+      "rule": "Sung by a sidekick",
+      "test": {
+        "tag": "singer",
+        "op": "==",
+        "value": "sidekick"
+      }
+    },
+    {
+      "rule": "Not sung by an animal",
+      "test": {
+        "tag": "animalSinger",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Title of two or more words",
+      "test": {
+        "tag": "words",
+        "op": ">=",
+        "value": 2
+      }
+    }
+  ]
+}

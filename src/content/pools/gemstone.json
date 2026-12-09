@@ -1,0 +1,1209 @@
+{
+ "id": "gemstone",
+ "title": "Gemstones",
+ "rules": "A gemstone or jewellery stone, by its everyday name. Metals (gold, silver) don't count; pearl, amber and other organic gems do. colour = its usual colour: red, pink, yellow (yellow, orange and gold), green, blue, purple, brown, black, white, clear, multi (many colours or a colour change). family = corundum (ruby, sapphire), beryl (emerald, aquamarine), quartz (amethyst, agate, onyx...), garnet, organic (made by living things), other. birthstone = a modern birthstone (the US jewellers' list, alternates included). transparent = usually see-through. bigFour = one of the four precious stones (diamond, ruby, sapphire, emerald). endsIte = its name ends in -ite. words = how many words in its name.",
+ "source": "Hand-made list: scripts/pools/lists/gemstone.txt (npm run pool:list gemstone)",
+ "built": "2026-12-09",
+ "answers": [
+  {
+   "id": "diamond",
+   "name": "Diamond",
+   "aliases": [
+    "diamonds"
+   ],
+   "pop": 98,
+   "tags": {
+    "colour": "clear",
+    "family": "other",
+    "birthstone": true,
+    "transparent": true,
+    "bigFour": true,
+    "endsIte": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "ruby",
+   "name": "Ruby",
+   "aliases": [
+    "rubies"
+   ],
+   "pop": 92,
+   "tags": {
+    "colour": "red",
+    "family": "corundum",
+    "birthstone": true,
+    "transparent": true,
+    "bigFour": true,
+    "endsIte": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "emerald",
+   "name": "Emerald",
+   "aliases": [
+    "emeralds"
+   ],
+   "pop": 90,
+   "tags": {
+    "colour": "green",
+    "family": "beryl",
+    "birthstone": true,
+    "transparent": true,
+    "bigFour": true,
+    "endsIte": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "sapphire",
+   "name": "Sapphire",
+   "aliases": [
+    "sapphires",
+    "blue sapphire"
+   ],
+   "pop": 90,
+   "tags": {
+    "colour": "blue",
+    "family": "corundum",
+    "birthstone": true,
+    "transparent": true,
+    "bigFour": true,
+    "endsIte": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "pearl",
+   "name": "Pearl",
+   "aliases": [
+    "pearls"
+   ],
+   "pop": 75,
+   "tags": {
+    "colour": "white",
+    "family": "organic",
+    "birthstone": true,
+    "transparent": false,
+    "bigFour": false,
+    "endsIte": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "amethyst",
+   "name": "Amethyst",
+   "pop": 75,
+   "tags": {
+    "colour": "purple",
+    "family": "quartz",
+    "birthstone": true,
+    "transparent": true,
+    "bigFour": false,
+    "endsIte": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "opal",
+   "name": "Opal",
+   "aliases": [
+    "opals"
+   ],
+   "pop": 65,
+   "tags": {
+    "colour": "multi",
+    "family": "other",
+    "birthstone": true,
+    "transparent": false,
+    "bigFour": false,
+    "endsIte": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "topaz",
+   "name": "Topaz",
+   "pop": 60,
+   "tags": {
+    "colour": "yellow",
+    "family": "other",
+    "birthstone": true,
+    "transparent": true,
+    "bigFour": false,
+    "endsIte": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "jade",
+   "name": "Jade",
+   "aliases": [
+    "jadeite",
+    "nephrite"
+   ],
+   "pop": 60,
+   "tags": {
+    "colour": "green",
+    "family": "other",
+    "birthstone": false,
+    "transparent": false,
+    "bigFour": false,
+    "endsIte": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "turquoise",
+   "name": "Turquoise",
+   "pop": 55,
+   "tags": {
+    "colour": "blue",
+    "family": "other",
+    "birthstone": true,
+    "transparent": false,
+    "bigFour": false,
+    "endsIte": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "garnet",
+   "name": "Garnet",
+   "pop": 55,
+   "tags": {
+    "colour": "red",
+    "family": "garnet",
+    "birthstone": true,
+    "transparent": true,
+    "bigFour": false,
+    "endsIte": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "aquamarine",
+   "name": "Aquamarine",
+   "pop": 50,
+   "tags": {
+    "colour": "blue",
+    "family": "beryl",
+    "birthstone": true,
+    "transparent": true,
+    "bigFour": false,
+    "endsIte": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "onyx",
+   "name": "Onyx",
+   "aliases": [
+    "black onyx"
+   ],
+   "pop": 45,
+   "tags": {
+    "colour": "black",
+    "family": "quartz",
+    "birthstone": false,
+    "transparent": false,
+    "bigFour": false,
+    "endsIte": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "clear-quartz",
+   "name": "Clear Quartz",
+   "aliases": [
+    "quartz",
+    "rock crystal",
+    "crystal"
+   ],
+   "pop": 45,
+   "tags": {
+    "colour": "clear",
+    "family": "quartz",
+    "birthstone": false,
+    "transparent": true,
+    "bigFour": false,
+    "endsIte": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "rose-quartz",
+   "name": "Rose Quartz",
+   "pop": 40,
+   "tags": {
+    "colour": "pink",
+    "family": "quartz",
+    "birthstone": false,
+    "transparent": false,
+    "bigFour": false,
+    "endsIte": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "citrine",
+   "name": "Citrine",
+   "pop": 40,
+   "tags": {
+    "colour": "yellow",
+    "family": "quartz",
+    "birthstone": true,
+    "transparent": true,
+    "bigFour": false,
+    "endsIte": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "peridot",
+   "name": "Peridot",
+   "pop": 40,
+   "tags": {
+    "colour": "green",
+    "family": "other",
+    "birthstone": true,
+    "transparent": true,
+    "bigFour": false,
+    "endsIte": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "amber",
+   "name": "Amber",
+   "pop": 40,
+   "tags": {
+    "colour": "yellow",
+    "family": "organic",
+    "birthstone": false,
+    "transparent": true,
+    "bigFour": false,
+    "endsIte": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "tanzanite",
+   "name": "Tanzanite",
+   "pop": 35,
+   "tags": {
+    "colour": "blue",
+    "family": "other",
+    "birthstone": true,
+    "transparent": true,
+    "bigFour": false,
+    "endsIte": true,
+    "words": 1
+   }
+  },
+  {
+   "id": "lapis-lazuli",
+   "name": "Lapis Lazuli",
+   "aliases": [
+    "lapis"
+   ],
+   "pop": 35,
+   "tags": {
+    "colour": "blue",
+    "family": "other",
+    "birthstone": false,
+    "transparent": false,
+    "bigFour": false,
+    "endsIte": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "moonstone",
+   "name": "Moonstone",
+   "pop": 35,
+   "tags": {
+    "colour": "white",
+    "family": "other",
+    "birthstone": true,
+    "transparent": false,
+    "bigFour": false,
+    "endsIte": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "coral",
+   "name": "Coral",
+   "aliases": [
+    "red coral"
+   ],
+   "pop": 30,
+   "tags": {
+    "colour": "pink",
+    "family": "organic",
+    "birthstone": false,
+    "transparent": false,
+    "bigFour": false,
+    "endsIte": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "tourmaline",
+   "name": "Tourmaline",
+   "aliases": [
+    "watermelon tourmaline"
+   ],
+   "pop": 30,
+   "tags": {
+    "colour": "multi",
+    "family": "other",
+    "birthstone": true,
+    "transparent": true,
+    "bigFour": false,
+    "endsIte": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "agate",
+   "name": "Agate",
+   "pop": 30,
+   "tags": {
+    "colour": "multi",
+    "family": "quartz",
+    "birthstone": false,
+    "transparent": false,
+    "bigFour": false,
+    "endsIte": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "obsidian",
+   "name": "Obsidian",
+   "pop": 30,
+   "tags": {
+    "colour": "black",
+    "family": "other",
+    "birthstone": false,
+    "transparent": false,
+    "bigFour": false,
+    "endsIte": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "tiger-s-eye",
+   "name": "Tiger's Eye",
+   "aliases": [
+    "tigers eye",
+    "tiger eye"
+   ],
+   "pop": 30,
+   "tags": {
+    "colour": "brown",
+    "family": "quartz",
+    "birthstone": false,
+    "transparent": false,
+    "bigFour": false,
+    "endsIte": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "jasper",
+   "name": "Jasper",
+   "pop": 25,
+   "tags": {
+    "colour": "red",
+    "family": "quartz",
+    "birthstone": false,
+    "transparent": false,
+    "bigFour": false,
+    "endsIte": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "malachite",
+   "name": "Malachite",
+   "pop": 25,
+   "tags": {
+    "colour": "green",
+    "family": "other",
+    "birthstone": false,
+    "transparent": false,
+    "bigFour": false,
+    "endsIte": true,
+    "words": 1
+   }
+  },
+  {
+   "id": "alexandrite",
+   "name": "Alexandrite",
+   "pop": 25,
+   "tags": {
+    "colour": "multi",
+    "family": "other",
+    "birthstone": true,
+    "transparent": true,
+    "bigFour": false,
+    "endsIte": true,
+    "words": 1
+   }
+  },
+  {
+   "id": "cubic-zirconia",
+   "name": "Cubic Zirconia",
+   "aliases": [
+    "cz"
+   ],
+   "pop": 25,
+   "tags": {
+    "colour": "clear",
+    "family": "other",
+    "birthstone": false,
+    "transparent": true,
+    "bigFour": false,
+    "endsIte": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "spinel",
+   "name": "Spinel",
+   "pop": 20,
+   "tags": {
+    "colour": "red",
+    "family": "other",
+    "birthstone": true,
+    "transparent": true,
+    "bigFour": false,
+    "endsIte": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "zircon",
+   "name": "Zircon",
+   "pop": 20,
+   "tags": {
+    "colour": "blue",
+    "family": "other",
+    "birthstone": true,
+    "transparent": true,
+    "bigFour": false,
+    "endsIte": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "morganite",
+   "name": "Morganite",
+   "pop": 20,
+   "tags": {
+    "colour": "pink",
+    "family": "beryl",
+    "birthstone": false,
+    "transparent": true,
+    "bigFour": false,
+    "endsIte": true,
+    "words": 1
+   }
+  },
+  {
+   "id": "bloodstone",
+   "name": "Bloodstone",
+   "aliases": [
+    "heliotrope"
+   ],
+   "pop": 15,
+   "tags": {
+    "colour": "green",
+    "family": "quartz",
+    "birthstone": true,
+    "transparent": false,
+    "bigFour": false,
+    "endsIte": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "carnelian",
+   "name": "Carnelian",
+   "aliases": [
+    "cornelian"
+   ],
+   "pop": 15,
+   "tags": {
+    "colour": "red",
+    "family": "quartz",
+    "birthstone": false,
+    "transparent": false,
+    "bigFour": false,
+    "endsIte": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "labradorite",
+   "name": "Labradorite",
+   "pop": 15,
+   "tags": {
+    "colour": "multi",
+    "family": "other",
+    "birthstone": false,
+    "transparent": false,
+    "bigFour": false,
+    "endsIte": true,
+    "words": 1
+   }
+  },
+  {
+   "id": "hematite",
+   "name": "Hematite",
+   "aliases": [
+    "haematite"
+   ],
+   "pop": 15,
+   "tags": {
+    "colour": "black",
+    "family": "other",
+    "birthstone": false,
+    "transparent": false,
+    "bigFour": false,
+    "endsIte": true,
+    "words": 1
+   }
+  },
+  {
+   "id": "jet",
+   "name": "Jet",
+   "aliases": [
+    "whitby jet"
+   ],
+   "pop": 15,
+   "tags": {
+    "colour": "black",
+    "family": "organic",
+    "birthstone": false,
+    "transparent": false,
+    "bigFour": false,
+    "endsIte": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "fluorite",
+   "name": "Fluorite",
+   "aliases": [
+    "fluorspar"
+   ],
+   "pop": 15,
+   "tags": {
+    "colour": "purple",
+    "family": "other",
+    "birthstone": false,
+    "transparent": true,
+    "bigFour": false,
+    "endsIte": true,
+    "words": 1
+   }
+  },
+  {
+   "id": "smoky-quartz",
+   "name": "Smoky Quartz",
+   "pop": 15,
+   "tags": {
+    "colour": "brown",
+    "family": "quartz",
+    "birthstone": false,
+    "transparent": true,
+    "bigFour": false,
+    "endsIte": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "moissanite",
+   "name": "Moissanite",
+   "pop": 15,
+   "tags": {
+    "colour": "clear",
+    "family": "other",
+    "birthstone": false,
+    "transparent": true,
+    "bigFour": false,
+    "endsIte": true,
+    "words": 1
+   }
+  },
+  {
+   "id": "pyrite",
+   "name": "Pyrite",
+   "aliases": [
+    "fool's gold"
+   ],
+   "pop": 15,
+   "tags": {
+    "colour": "yellow",
+    "family": "other",
+    "birthstone": false,
+    "transparent": false,
+    "bigFour": false,
+    "endsIte": true,
+    "words": 1
+   }
+  },
+  {
+   "id": "kunzite",
+   "name": "Kunzite",
+   "pop": 10,
+   "tags": {
+    "colour": "pink",
+    "family": "other",
+    "birthstone": false,
+    "transparent": true,
+    "bigFour": false,
+    "endsIte": true,
+    "words": 1
+   }
+  },
+  {
+   "id": "rhodochrosite",
+   "name": "Rhodochrosite",
+   "pop": 10,
+   "tags": {
+    "colour": "pink",
+    "family": "other",
+    "birthstone": false,
+    "transparent": false,
+    "bigFour": false,
+    "endsIte": true,
+    "words": 1
+   }
+  },
+  {
+   "id": "sunstone",
+   "name": "Sunstone",
+   "pop": 10,
+   "tags": {
+    "colour": "yellow",
+    "family": "other",
+    "birthstone": false,
+    "transparent": false,
+    "bigFour": false,
+    "endsIte": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "iolite",
+   "name": "Iolite",
+   "aliases": [
+    "cordierite"
+   ],
+   "pop": 10,
+   "tags": {
+    "colour": "blue",
+    "family": "other",
+    "birthstone": false,
+    "transparent": true,
+    "bigFour": false,
+    "endsIte": true,
+    "words": 1
+   }
+  },
+  {
+   "id": "tsavorite",
+   "name": "Tsavorite",
+   "pop": 10,
+   "tags": {
+    "colour": "green",
+    "family": "garnet",
+    "birthstone": false,
+    "transparent": true,
+    "bigFour": false,
+    "endsIte": true,
+    "words": 1
+   }
+  },
+  {
+   "id": "sodalite",
+   "name": "Sodalite",
+   "pop": 10,
+   "tags": {
+    "colour": "blue",
+    "family": "other",
+    "birthstone": false,
+    "transparent": false,
+    "bigFour": false,
+    "endsIte": true,
+    "words": 1
+   }
+  },
+  {
+   "id": "chalcedony",
+   "name": "Chalcedony",
+   "pop": 10,
+   "tags": {
+    "colour": "blue",
+    "family": "quartz",
+    "birthstone": false,
+    "transparent": false,
+    "bigFour": false,
+    "endsIte": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "azurite",
+   "name": "Azurite",
+   "pop": 10,
+   "tags": {
+    "colour": "blue",
+    "family": "other",
+    "birthstone": false,
+    "transparent": false,
+    "bigFour": false,
+    "endsIte": true,
+    "words": 1
+   }
+  },
+  {
+   "id": "chrysoprase",
+   "name": "Chrysoprase",
+   "pop": 10,
+   "tags": {
+    "colour": "green",
+    "family": "quartz",
+    "birthstone": false,
+    "transparent": false,
+    "bigFour": false,
+    "endsIte": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "selenite",
+   "name": "Selenite",
+   "pop": 10,
+   "tags": {
+    "colour": "white",
+    "family": "other",
+    "birthstone": false,
+    "transparent": true,
+    "bigFour": false,
+    "endsIte": true,
+    "words": 1
+   }
+  },
+  {
+   "id": "black-opal",
+   "name": "Black Opal",
+   "pop": 10,
+   "tags": {
+    "colour": "black",
+    "family": "other",
+    "birthstone": false,
+    "transparent": false,
+    "bigFour": false,
+    "endsIte": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "fire-opal",
+   "name": "Fire Opal",
+   "pop": 10,
+   "tags": {
+    "colour": "yellow",
+    "family": "other",
+    "birthstone": false,
+    "transparent": false,
+    "bigFour": false,
+    "endsIte": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "painite",
+   "name": "Painite",
+   "pop": 10,
+   "tags": {
+    "colour": "red",
+    "family": "other",
+    "birthstone": false,
+    "transparent": true,
+    "bigFour": false,
+    "endsIte": true,
+    "words": 1
+   }
+  },
+  {
+   "id": "star-sapphire",
+   "name": "Star Sapphire",
+   "pop": 10,
+   "tags": {
+    "colour": "blue",
+    "family": "corundum",
+    "birthstone": false,
+    "transparent": false,
+    "bigFour": false,
+    "endsIte": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "ivory",
+   "name": "Ivory",
+   "pop": 10,
+   "tags": {
+    "colour": "white",
+    "family": "organic",
+    "birthstone": false,
+    "transparent": false,
+    "bigFour": false,
+    "endsIte": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "mother-of-pearl",
+   "name": "Mother of Pearl",
+   "aliases": [
+    "nacre"
+   ],
+   "pop": 10,
+   "tags": {
+    "colour": "white",
+    "family": "organic",
+    "birthstone": false,
+    "transparent": false,
+    "bigFour": false,
+    "endsIte": false,
+    "words": 3
+   }
+  },
+  {
+   "id": "larimar",
+   "name": "Larimar",
+   "pop": 5,
+   "tags": {
+    "colour": "blue",
+    "family": "other",
+    "birthstone": false,
+    "transparent": false,
+    "bigFour": false,
+    "endsIte": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "ammolite",
+   "name": "Ammolite",
+   "pop": 5,
+   "tags": {
+    "colour": "multi",
+    "family": "organic",
+    "birthstone": false,
+    "transparent": false,
+    "bigFour": false,
+    "endsIte": true,
+    "words": 1
+   }
+  },
+  {
+   "id": "howlite",
+   "name": "Howlite",
+   "pop": 5,
+   "tags": {
+    "colour": "white",
+    "family": "other",
+    "birthstone": false,
+    "transparent": false,
+    "bigFour": false,
+    "endsIte": true,
+    "words": 1
+   }
+  },
+  {
+   "id": "apatite",
+   "name": "Apatite",
+   "pop": 5,
+   "tags": {
+    "colour": "blue",
+    "family": "other",
+    "birthstone": false,
+    "transparent": true,
+    "bigFour": false,
+    "endsIte": true,
+    "words": 1
+   }
+  },
+  {
+   "id": "kyanite",
+   "name": "Kyanite",
+   "pop": 5,
+   "tags": {
+    "colour": "blue",
+    "family": "other",
+    "birthstone": false,
+    "transparent": false,
+    "bigFour": false,
+    "endsIte": true,
+    "words": 1
+   }
+  },
+  {
+   "id": "prehnite",
+   "name": "Prehnite",
+   "pop": 5,
+   "tags": {
+    "colour": "green",
+    "family": "other",
+    "birthstone": false,
+    "transparent": false,
+    "bigFour": false,
+    "endsIte": true,
+    "words": 1
+   }
+  },
+  {
+   "id": "rhodonite",
+   "name": "Rhodonite",
+   "pop": 5,
+   "tags": {
+    "colour": "pink",
+    "family": "other",
+    "birthstone": false,
+    "transparent": false,
+    "bigFour": false,
+    "endsIte": true,
+    "words": 1
+   }
+  },
+  {
+   "id": "heliodor",
+   "name": "Heliodor",
+   "aliases": [
+    "golden beryl"
+   ],
+   "pop": 5,
+   "tags": {
+    "colour": "yellow",
+    "family": "beryl",
+    "birthstone": false,
+    "transparent": true,
+    "bigFour": false,
+    "endsIte": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "goshenite",
+   "name": "Goshenite",
+   "pop": 5,
+   "tags": {
+    "colour": "clear",
+    "family": "beryl",
+    "birthstone": false,
+    "transparent": true,
+    "bigFour": false,
+    "endsIte": true,
+    "words": 1
+   }
+  },
+  {
+   "id": "red-beryl",
+   "name": "Red Beryl",
+   "aliases": [
+    "bixbite"
+   ],
+   "pop": 5,
+   "tags": {
+    "colour": "red",
+    "family": "beryl",
+    "birthstone": false,
+    "transparent": true,
+    "bigFour": false,
+    "endsIte": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "benitoite",
+   "name": "Benitoite",
+   "pop": 5,
+   "tags": {
+    "colour": "blue",
+    "family": "other",
+    "birthstone": false,
+    "transparent": true,
+    "bigFour": false,
+    "endsIte": true,
+    "words": 1
+   }
+  },
+  {
+   "id": "taaffeite",
+   "name": "Taaffeite",
+   "pop": 5,
+   "tags": {
+    "colour": "purple",
+    "family": "other",
+    "birthstone": false,
+    "transparent": true,
+    "bigFour": false,
+    "endsIte": true,
+    "words": 1
+   }
+  },
+  {
+   "id": "grandidierite",
+   "name": "Grandidierite",
+   "pop": 5,
+   "tags": {
+    "colour": "green",
+    "family": "other",
+    "birthstone": false,
+    "transparent": true,
+    "bigFour": false,
+    "endsIte": true,
+    "words": 1
+   }
+  },
+  {
+   "id": "demantoid",
+   "name": "Demantoid",
+   "pop": 5,
+   "tags": {
+    "colour": "green",
+    "family": "garnet",
+    "birthstone": false,
+    "transparent": true,
+    "bigFour": false,
+    "endsIte": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "andalusite",
+   "name": "Andalusite",
+   "pop": 5,
+   "tags": {
+    "colour": "green",
+    "family": "other",
+    "birthstone": false,
+    "transparent": true,
+    "bigFour": false,
+    "endsIte": true,
+    "words": 1
+   }
+  },
+  {
+   "id": "charoite",
+   "name": "Charoite",
+   "pop": 5,
+   "tags": {
+    "colour": "purple",
+    "family": "other",
+    "birthstone": false,
+    "transparent": false,
+    "bigFour": false,
+    "endsIte": true,
+    "words": 1
+   }
+  },
+  {
+   "id": "sardonyx",
+   "name": "Sardonyx",
+   "pop": 5,
+   "tags": {
+    "colour": "red",
+    "family": "quartz",
+    "birthstone": true,
+    "transparent": false,
+    "bigFour": false,
+    "endsIte": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "chrysocolla",
+   "name": "Chrysocolla",
+   "pop": 5,
+   "tags": {
+    "colour": "blue",
+    "family": "other",
+    "birthstone": false,
+    "transparent": false,
+    "bigFour": false,
+    "endsIte": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "rubellite",
+   "name": "Rubellite",
+   "pop": 5,
+   "tags": {
+    "colour": "pink",
+    "family": "other",
+    "birthstone": false,
+    "transparent": true,
+    "bigFour": false,
+    "endsIte": true,
+    "words": 1
+   }
+  },
+  {
+   "id": "chrysoberyl",
+   "name": "Chrysoberyl",
+   "aliases": [
+    "cat's eye"
+   ],
+   "pop": 5,
+   "tags": {
+    "colour": "yellow",
+    "family": "other",
+    "birthstone": false,
+    "transparent": true,
+    "bigFour": false,
+    "endsIte": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "unakite",
+   "name": "Unakite",
+   "pop": 5,
+   "tags": {
+    "colour": "green",
+    "family": "other",
+    "birthstone": false,
+    "transparent": false,
+    "bigFour": false,
+    "endsIte": true,
+    "words": 1
+   }
+  },
+  {
+   "id": "variscite",
+   "name": "Variscite",
+   "pop": 5,
+   "tags": {
+    "colour": "green",
+    "family": "other",
+    "birthstone": false,
+    "transparent": false,
+    "bigFour": false,
+    "endsIte": true,
+    "words": 1
+   }
+  }
+ ]
+}

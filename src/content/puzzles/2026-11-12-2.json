@@ -1,0 +1,50 @@
+{
+  "id": "starwars-good-survivors",
+  "area": "screen",
+  "prompt": "Name a Star Wars character",
+  "poolId": "starwars",
+  "difficulty": "easy",
+  "vein": "Good guys who live, talk and aren't aliens",
+  "filters": [
+    {
+      "rule": "One of the good guys",
+      "test": {
+        "tag": "side",
+        "op": "==",
+        "value": "good"
+      }
+    },
+    {
+      "rule": "Doesn't die on screen",
+      "test": {
+        "tag": "dies",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Not an alien",
+      "test": {
+        "tag": "species",
+        "op": "!=",
+        "value": "alien"
+      }
+    },
+    {
+      "rule": "Speaks English",
+      "test": {
+        "tag": "english",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "Not from the sequel films",
+      "test": {
+        "tag": "debut",
+        "op": "!=",
+        "value": "sequel"
+      }
+    }
+  ]
+}

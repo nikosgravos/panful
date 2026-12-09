@@ -1,0 +1,50 @@
+{
+  "id": "sportgear-ride-no-wheels",
+  "area": "sport",
+  "prompt": "Name a piece of sports equipment",
+  "poolId": "sportgear",
+  "difficulty": "easy",
+  "vein": "Olympic things you ride without wheels",
+  "filters": [
+    {
+      "rule": "Used at the Olympics",
+      "test": {
+        "tag": "olympic",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "Not mainly for team sports",
+      "test": {
+        "tag": "teamSport",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Not used to hit anything",
+      "test": {
+        "tag": "hits",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "You ride on it or in it",
+      "test": {
+        "tag": "kind",
+        "op": "==",
+        "value": "ride"
+      }
+    },
+    {
+      "rule": "Has no wheels",
+      "test": {
+        "tag": "wheels",
+        "op": "==",
+        "value": false
+      }
+    }
+  ]
+}

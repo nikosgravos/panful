@@ -1,0 +1,50 @@
+{
+  "id": "sauce-hot-homemade",
+  "area": "food",
+  "prompt": "Name a sauce",
+  "poolId": "sauce",
+  "difficulty": "easy",
+  "vein": "Hot homemade sauces with one-word names",
+  "filters": [
+    {
+      "rule": "A one-word name",
+      "test": {
+        "tag": "words",
+        "op": "==",
+        "value": 1
+      }
+    },
+    {
+      "rule": "Not spicy",
+      "test": {
+        "tag": "spicy",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Not usually from a bottle",
+      "test": {
+        "tag": "bottled",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Served hot",
+      "test": {
+        "tag": "servedHot",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "Not brown",
+      "test": {
+        "tag": "colour",
+        "op": "!=",
+        "value": "brown"
+      }
+    }
+  ]
+}

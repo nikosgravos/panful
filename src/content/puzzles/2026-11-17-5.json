@@ -1,0 +1,50 @@
+{
+  "id": "minecraft-uncraftable-loot",
+  "area": "games",
+  "prompt": "Name a Minecraft item or block",
+  "poolId": "minecraft",
+  "difficulty": "hard",
+  "vein": "Uncraftable loot that barely stacks",
+  "filters": [
+    {
+      "rule": "Doesn't burn",
+      "test": {
+        "tag": "flammable",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Not a full block",
+      "test": {
+        "tag": "kind",
+        "op": "!=",
+        "value": "block"
+      }
+    },
+    {
+      "rule": "Doesn't stack to 64",
+      "test": {
+        "tag": "stack64",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "A one-word name",
+      "test": {
+        "tag": "words",
+        "op": "==",
+        "value": 1
+      }
+    },
+    {
+      "rule": "You can't craft it",
+      "test": {
+        "tag": "source",
+        "op": "!=",
+        "value": "crafted"
+      }
+    }
+  ]
+}

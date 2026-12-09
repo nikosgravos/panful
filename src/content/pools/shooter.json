@@ -1,0 +1,1533 @@
+{
+ "id": "shooter",
+ "title": "Shooter games",
+ "rules": "A video game (or game series) where shooting is the main thing you do, by its usual name (Halo, Call of Duty, Space Invaders). perspective = how you see it: first (first-person, light-gun games too), third (third-person), flat (2D side-on or fixed screen), top (top-down). year = the year the first game came out. setting = war (real wars or modern military), scifi, fantasy, western, cartoon (a bright cartoon world), other. enemies = who you mostly shoot: humans, aliens, zombies, demons, monsters, robots, animals, players (other players online), other. freeToPlay = free to play. battleRoyale = a battle royale (last player or team standing). campaign = has a story campaign. heroes = you pick characters with special abilities. firstPlatform = where the first game came out: pc, xbox, playstation, nintendo, arcade, mobile, multi (several at once). words = how many words in its name.",
+ "source": "Hand-made list: scripts/pools/lists/shooter.txt (npm run pool:list shooter)",
+ "built": "2026-12-09",
+ "answers": [
+  {
+   "id": "call-of-duty",
+   "name": "Call of Duty",
+   "aliases": [
+    "cod",
+    "black ops",
+    "modern warfare"
+   ],
+   "pop": 95,
+   "tags": {
+    "perspective": "first",
+    "year": 2003,
+    "setting": "war",
+    "enemies": "humans",
+    "freeToPlay": false,
+    "battleRoyale": false,
+    "campaign": true,
+    "heroes": false,
+    "firstPlatform": "pc",
+    "words": 3
+   }
+  },
+  {
+   "id": "fortnite",
+   "name": "Fortnite",
+   "pop": 95,
+   "tags": {
+    "perspective": "third",
+    "year": 2017,
+    "setting": "cartoon",
+    "enemies": "players",
+    "freeToPlay": true,
+    "battleRoyale": true,
+    "campaign": false,
+    "heroes": false,
+    "firstPlatform": "multi",
+    "words": 1
+   }
+  },
+  {
+   "id": "halo",
+   "name": "Halo",
+   "pop": 90,
+   "tags": {
+    "perspective": "first",
+    "year": 2001,
+    "setting": "scifi",
+    "enemies": "aliens",
+    "freeToPlay": false,
+    "battleRoyale": false,
+    "campaign": true,
+    "heroes": false,
+    "firstPlatform": "xbox",
+    "words": 1
+   }
+  },
+  {
+   "id": "counter-strike",
+   "name": "Counter-Strike",
+   "aliases": [
+    "counter strike",
+    "cs",
+    "csgo",
+    "cs:go",
+    "cs2"
+   ],
+   "pop": 85,
+   "tags": {
+    "perspective": "first",
+    "year": 2000,
+    "setting": "war",
+    "enemies": "players",
+    "freeToPlay": true,
+    "battleRoyale": false,
+    "campaign": false,
+    "heroes": false,
+    "firstPlatform": "pc",
+    "words": 1
+   }
+  },
+  {
+   "id": "overwatch",
+   "name": "Overwatch",
+   "aliases": [
+    "overwatch 2"
+   ],
+   "pop": 80,
+   "tags": {
+    "perspective": "first",
+    "year": 2016,
+    "setting": "scifi",
+    "enemies": "players",
+    "freeToPlay": true,
+    "battleRoyale": false,
+    "campaign": false,
+    "heroes": true,
+    "firstPlatform": "multi",
+    "words": 1
+   }
+  },
+  {
+   "id": "doom",
+   "name": "Doom",
+   "pop": 80,
+   "tags": {
+    "perspective": "first",
+    "year": 1993,
+    "setting": "scifi",
+    "enemies": "demons",
+    "freeToPlay": false,
+    "battleRoyale": false,
+    "campaign": true,
+    "heroes": false,
+    "firstPlatform": "pc",
+    "words": 1
+   }
+  },
+  {
+   "id": "apex-legends",
+   "name": "Apex Legends",
+   "aliases": [
+    "apex"
+   ],
+   "pop": 75,
+   "tags": {
+    "perspective": "first",
+    "year": 2019,
+    "setting": "scifi",
+    "enemies": "players",
+    "freeToPlay": true,
+    "battleRoyale": true,
+    "campaign": false,
+    "heroes": true,
+    "firstPlatform": "multi",
+    "words": 2
+   }
+  },
+  {
+   "id": "valorant",
+   "name": "Valorant",
+   "pop": 70,
+   "tags": {
+    "perspective": "first",
+    "year": 2020,
+    "setting": "scifi",
+    "enemies": "players",
+    "freeToPlay": true,
+    "battleRoyale": false,
+    "campaign": false,
+    "heroes": true,
+    "firstPlatform": "pc",
+    "words": 1
+   }
+  },
+  {
+   "id": "pubg",
+   "name": "PUBG",
+   "aliases": [
+    "playerunknown's battlegrounds",
+    "pubg battlegrounds"
+   ],
+   "pop": 70,
+   "tags": {
+    "perspective": "third",
+    "year": 2017,
+    "setting": "war",
+    "enemies": "players",
+    "freeToPlay": true,
+    "battleRoyale": true,
+    "campaign": false,
+    "heroes": false,
+    "firstPlatform": "pc",
+    "words": 1
+   }
+  },
+  {
+   "id": "battlefield",
+   "name": "Battlefield",
+   "pop": 70,
+   "tags": {
+    "perspective": "first",
+    "year": 2002,
+    "setting": "war",
+    "enemies": "players",
+    "freeToPlay": false,
+    "battleRoyale": false,
+    "campaign": true,
+    "heroes": false,
+    "firstPlatform": "pc",
+    "words": 1
+   }
+  },
+  {
+   "id": "gears-of-war",
+   "name": "Gears of War",
+   "aliases": [
+    "gears"
+   ],
+   "pop": 65,
+   "tags": {
+    "perspective": "third",
+    "year": 2006,
+    "setting": "scifi",
+    "enemies": "monsters",
+    "freeToPlay": false,
+    "battleRoyale": false,
+    "campaign": true,
+    "heroes": false,
+    "firstPlatform": "xbox",
+    "words": 3
+   }
+  },
+  {
+   "id": "half-life",
+   "name": "Half-Life",
+   "aliases": [
+    "half life"
+   ],
+   "pop": 65,
+   "tags": {
+    "perspective": "first",
+    "year": 1998,
+    "setting": "scifi",
+    "enemies": "aliens",
+    "freeToPlay": false,
+    "battleRoyale": false,
+    "campaign": true,
+    "heroes": false,
+    "firstPlatform": "pc",
+    "words": 1
+   }
+  },
+  {
+   "id": "destiny",
+   "name": "Destiny",
+   "aliases": [
+    "destiny 2"
+   ],
+   "pop": 60,
+   "tags": {
+    "perspective": "first",
+    "year": 2014,
+    "setting": "scifi",
+    "enemies": "aliens",
+    "freeToPlay": false,
+    "battleRoyale": false,
+    "campaign": true,
+    "heroes": true,
+    "firstPlatform": "multi",
+    "words": 1
+   }
+  },
+  {
+   "id": "borderlands",
+   "name": "Borderlands",
+   "pop": 60,
+   "tags": {
+    "perspective": "first",
+    "year": 2009,
+    "setting": "scifi",
+    "enemies": "humans",
+    "freeToPlay": false,
+    "battleRoyale": false,
+    "campaign": true,
+    "heroes": true,
+    "firstPlatform": "multi",
+    "words": 1
+   }
+  },
+  {
+   "id": "far-cry",
+   "name": "Far Cry",
+   "aliases": [
+    "farcry"
+   ],
+   "pop": 55,
+   "tags": {
+    "perspective": "first",
+    "year": 2004,
+    "setting": "war",
+    "enemies": "humans",
+    "freeToPlay": false,
+    "battleRoyale": false,
+    "campaign": true,
+    "heroes": false,
+    "firstPlatform": "pc",
+    "words": 2
+   }
+  },
+  {
+   "id": "bioshock",
+   "name": "BioShock",
+   "aliases": [
+    "bioshock"
+   ],
+   "pop": 55,
+   "tags": {
+    "perspective": "first",
+    "year": 2007,
+    "setting": "scifi",
+    "enemies": "humans",
+    "freeToPlay": false,
+    "battleRoyale": false,
+    "campaign": true,
+    "heroes": false,
+    "firstPlatform": "multi",
+    "words": 1
+   }
+  },
+  {
+   "id": "warzone",
+   "name": "Warzone",
+   "aliases": [
+    "call of duty warzone"
+   ],
+   "pop": 55,
+   "tags": {
+    "perspective": "first",
+    "year": 2020,
+    "setting": "war",
+    "enemies": "players",
+    "freeToPlay": true,
+    "battleRoyale": true,
+    "campaign": false,
+    "heroes": false,
+    "firstPlatform": "multi",
+    "words": 1
+   }
+  },
+  {
+   "id": "space-invaders",
+   "name": "Space Invaders",
+   "pop": 50,
+   "tags": {
+    "perspective": "flat",
+    "year": 1978,
+    "setting": "scifi",
+    "enemies": "aliens",
+    "freeToPlay": false,
+    "battleRoyale": false,
+    "campaign": false,
+    "heroes": false,
+    "firstPlatform": "arcade",
+    "words": 2
+   }
+  },
+  {
+   "id": "splatoon",
+   "name": "Splatoon",
+   "pop": 50,
+   "tags": {
+    "perspective": "third",
+    "year": 2015,
+    "setting": "cartoon",
+    "enemies": "players",
+    "freeToPlay": false,
+    "battleRoyale": false,
+    "campaign": true,
+    "heroes": false,
+    "firstPlatform": "nintendo",
+    "words": 1
+   }
+  },
+  {
+   "id": "goldeneye-007",
+   "name": "GoldenEye 007",
+   "aliases": [
+    "goldeneye"
+   ],
+   "pop": 50,
+   "tags": {
+    "perspective": "first",
+    "year": 1997,
+    "setting": "war",
+    "enemies": "humans",
+    "freeToPlay": false,
+    "battleRoyale": false,
+    "campaign": true,
+    "heroes": false,
+    "firstPlatform": "nintendo",
+    "words": 2
+   }
+  },
+  {
+   "id": "rainbow-six-siege",
+   "name": "Rainbow Six Siege",
+   "aliases": [
+    "rainbow six",
+    "r6",
+    "r6 siege"
+   ],
+   "pop": 50,
+   "tags": {
+    "perspective": "first",
+    "year": 2015,
+    "setting": "war",
+    "enemies": "players",
+    "freeToPlay": false,
+    "battleRoyale": false,
+    "campaign": false,
+    "heroes": true,
+    "firstPlatform": "multi",
+    "words": 3
+   }
+  },
+  {
+   "id": "star-wars-battlefront",
+   "name": "Star Wars Battlefront",
+   "aliases": [
+    "battlefront"
+   ],
+   "pop": 50,
+   "tags": {
+    "perspective": "third",
+    "year": 2004,
+    "setting": "scifi",
+    "enemies": "players",
+    "freeToPlay": false,
+    "battleRoyale": false,
+    "campaign": true,
+    "heroes": false,
+    "firstPlatform": "multi",
+    "words": 3
+   }
+  },
+  {
+   "id": "uncharted",
+   "name": "Uncharted",
+   "pop": 50,
+   "tags": {
+    "perspective": "third",
+    "year": 2007,
+    "setting": "other",
+    "enemies": "humans",
+    "freeToPlay": false,
+    "battleRoyale": false,
+    "campaign": true,
+    "heroes": false,
+    "firstPlatform": "playstation",
+    "words": 1
+   }
+  },
+  {
+   "id": "team-fortress-2",
+   "name": "Team Fortress 2",
+   "aliases": [
+    "tf2",
+    "team fortress"
+   ],
+   "pop": 45,
+   "tags": {
+    "perspective": "first",
+    "year": 2007,
+    "setting": "cartoon",
+    "enemies": "players",
+    "freeToPlay": true,
+    "battleRoyale": false,
+    "campaign": false,
+    "heroes": true,
+    "firstPlatform": "pc",
+    "words": 3
+   }
+  },
+  {
+   "id": "left-4-dead",
+   "name": "Left 4 Dead",
+   "aliases": [
+    "l4d",
+    "left 4 dead 2"
+   ],
+   "pop": 45,
+   "tags": {
+    "perspective": "first",
+    "year": 2008,
+    "setting": "other",
+    "enemies": "zombies",
+    "freeToPlay": false,
+    "battleRoyale": false,
+    "campaign": true,
+    "heroes": false,
+    "firstPlatform": "multi",
+    "words": 3
+   }
+  },
+  {
+   "id": "wolfenstein",
+   "name": "Wolfenstein",
+   "aliases": [
+    "wolfenstein 3d"
+   ],
+   "pop": 45,
+   "tags": {
+    "perspective": "first",
+    "year": 1992,
+    "setting": "war",
+    "enemies": "humans",
+    "freeToPlay": false,
+    "battleRoyale": false,
+    "campaign": true,
+    "heroes": false,
+    "firstPlatform": "pc",
+    "words": 1
+   }
+  },
+  {
+   "id": "marvel-rivals",
+   "name": "Marvel Rivals",
+   "pop": 45,
+   "tags": {
+    "perspective": "third",
+    "year": 2024,
+    "setting": "cartoon",
+    "enemies": "players",
+    "freeToPlay": true,
+    "battleRoyale": false,
+    "campaign": false,
+    "heroes": true,
+    "firstPlatform": "multi",
+    "words": 2
+   }
+  },
+  {
+   "id": "helldivers-2",
+   "name": "Helldivers 2",
+   "aliases": [
+    "helldivers"
+   ],
+   "pop": 45,
+   "tags": {
+    "perspective": "third",
+    "year": 2024,
+    "setting": "scifi",
+    "enemies": "aliens",
+    "freeToPlay": false,
+    "battleRoyale": false,
+    "campaign": false,
+    "heroes": false,
+    "firstPlatform": "multi",
+    "words": 2
+   }
+  },
+  {
+   "id": "quake",
+   "name": "Quake",
+   "pop": 40,
+   "tags": {
+    "perspective": "first",
+    "year": 1996,
+    "setting": "scifi",
+    "enemies": "monsters",
+    "freeToPlay": false,
+    "battleRoyale": false,
+    "campaign": true,
+    "heroes": false,
+    "firstPlatform": "pc",
+    "words": 1
+   }
+  },
+  {
+   "id": "cuphead",
+   "name": "Cuphead",
+   "pop": 40,
+   "tags": {
+    "perspective": "flat",
+    "year": 2017,
+    "setting": "cartoon",
+    "enemies": "monsters",
+    "freeToPlay": false,
+    "battleRoyale": false,
+    "campaign": true,
+    "heroes": false,
+    "firstPlatform": "xbox",
+    "words": 1
+   }
+  },
+  {
+   "id": "dead-space",
+   "name": "Dead Space",
+   "pop": 40,
+   "tags": {
+    "perspective": "third",
+    "year": 2008,
+    "setting": "scifi",
+    "enemies": "monsters",
+    "freeToPlay": false,
+    "battleRoyale": false,
+    "campaign": true,
+    "heroes": false,
+    "firstPlatform": "multi",
+    "words": 2
+   }
+  },
+  {
+   "id": "titanfall",
+   "name": "Titanfall",
+   "aliases": [
+    "titanfall 2"
+   ],
+   "pop": 35,
+   "tags": {
+    "perspective": "first",
+    "year": 2014,
+    "setting": "scifi",
+    "enemies": "players",
+    "freeToPlay": false,
+    "battleRoyale": false,
+    "campaign": true,
+    "heroes": false,
+    "firstPlatform": "xbox",
+    "words": 1
+   }
+  },
+  {
+   "id": "max-payne",
+   "name": "Max Payne",
+   "pop": 35,
+   "tags": {
+    "perspective": "third",
+    "year": 2001,
+    "setting": "war",
+    "enemies": "humans",
+    "freeToPlay": false,
+    "battleRoyale": false,
+    "campaign": true,
+    "heroes": false,
+    "firstPlatform": "pc",
+    "words": 2
+   }
+  },
+  {
+   "id": "escape-from-tarkov",
+   "name": "Escape from Tarkov",
+   "aliases": [
+    "tarkov"
+   ],
+   "pop": 35,
+   "tags": {
+    "perspective": "first",
+    "year": 2017,
+    "setting": "war",
+    "enemies": "players",
+    "freeToPlay": false,
+    "battleRoyale": false,
+    "campaign": false,
+    "heroes": false,
+    "firstPlatform": "pc",
+    "words": 3
+   }
+  },
+  {
+   "id": "duke-nukem-3d",
+   "name": "Duke Nukem 3D",
+   "aliases": [
+    "duke nukem"
+   ],
+   "pop": 35,
+   "tags": {
+    "perspective": "first",
+    "year": 1996,
+    "setting": "scifi",
+    "enemies": "aliens",
+    "freeToPlay": false,
+    "battleRoyale": false,
+    "campaign": true,
+    "heroes": false,
+    "firstPlatform": "pc",
+    "words": 3
+   }
+  },
+  {
+   "id": "medal-of-honor",
+   "name": "Medal of Honor",
+   "pop": 35,
+   "tags": {
+    "perspective": "first",
+    "year": 1999,
+    "setting": "war",
+    "enemies": "humans",
+    "freeToPlay": false,
+    "battleRoyale": false,
+    "campaign": true,
+    "heroes": false,
+    "firstPlatform": "playstation",
+    "words": 3
+   }
+  },
+  {
+   "id": "metroid-prime",
+   "name": "Metroid Prime",
+   "pop": 35,
+   "tags": {
+    "perspective": "first",
+    "year": 2002,
+    "setting": "scifi",
+    "enemies": "aliens",
+    "freeToPlay": false,
+    "battleRoyale": false,
+    "campaign": true,
+    "heroes": false,
+    "firstPlatform": "nintendo",
+    "words": 2
+   }
+  },
+  {
+   "id": "mass-effect",
+   "name": "Mass Effect",
+   "pop": 35,
+   "tags": {
+    "perspective": "third",
+    "year": 2007,
+    "setting": "scifi",
+    "enemies": "aliens",
+    "freeToPlay": false,
+    "battleRoyale": false,
+    "campaign": true,
+    "heroes": true,
+    "firstPlatform": "xbox",
+    "words": 2
+   }
+  },
+  {
+   "id": "duck-hunt",
+   "name": "Duck Hunt",
+   "pop": 35,
+   "tags": {
+    "perspective": "first",
+    "year": 1984,
+    "setting": "other",
+    "enemies": "animals",
+    "freeToPlay": false,
+    "battleRoyale": false,
+    "campaign": false,
+    "heroes": false,
+    "firstPlatform": "nintendo",
+    "words": 2
+   }
+  },
+  {
+   "id": "metro",
+   "name": "Metro",
+   "aliases": [
+    "metro 2033",
+    "metro exodus"
+   ],
+   "pop": 30,
+   "tags": {
+    "perspective": "first",
+    "year": 2010,
+    "setting": "scifi",
+    "enemies": "monsters",
+    "freeToPlay": false,
+    "battleRoyale": false,
+    "campaign": true,
+    "heroes": false,
+    "firstPlatform": "multi",
+    "words": 1
+   }
+  },
+  {
+   "id": "killzone",
+   "name": "Killzone",
+   "pop": 30,
+   "tags": {
+    "perspective": "first",
+    "year": 2004,
+    "setting": "scifi",
+    "enemies": "humans",
+    "freeToPlay": false,
+    "battleRoyale": false,
+    "campaign": true,
+    "heroes": false,
+    "firstPlatform": "playstation",
+    "words": 1
+   }
+  },
+  {
+   "id": "crysis",
+   "name": "Crysis",
+   "pop": 30,
+   "tags": {
+    "perspective": "first",
+    "year": 2007,
+    "setting": "scifi",
+    "enemies": "aliens",
+    "freeToPlay": false,
+    "battleRoyale": false,
+    "campaign": true,
+    "heroes": false,
+    "firstPlatform": "pc",
+    "words": 1
+   }
+  },
+  {
+   "id": "unreal-tournament",
+   "name": "Unreal Tournament",
+   "aliases": [
+    "unreal"
+   ],
+   "pop": 30,
+   "tags": {
+    "perspective": "first",
+    "year": 1999,
+    "setting": "scifi",
+    "enemies": "players",
+    "freeToPlay": false,
+    "battleRoyale": false,
+    "campaign": false,
+    "heroes": false,
+    "firstPlatform": "pc",
+    "words": 2
+   }
+  },
+  {
+   "id": "payday",
+   "name": "Payday",
+   "aliases": [
+    "payday 2"
+   ],
+   "pop": 30,
+   "tags": {
+    "perspective": "first",
+    "year": 2011,
+    "setting": "war",
+    "enemies": "humans",
+    "freeToPlay": false,
+    "battleRoyale": false,
+    "campaign": false,
+    "heroes": false,
+    "firstPlatform": "pc",
+    "words": 1
+   }
+  },
+  {
+   "id": "sniper-elite",
+   "name": "Sniper Elite",
+   "pop": 30,
+   "tags": {
+    "perspective": "third",
+    "year": 2005,
+    "setting": "war",
+    "enemies": "humans",
+    "freeToPlay": false,
+    "battleRoyale": false,
+    "campaign": true,
+    "heroes": false,
+    "firstPlatform": "multi",
+    "words": 2
+   }
+  },
+  {
+   "id": "the-division",
+   "name": "The Division",
+   "aliases": [
+    "division",
+    "tom clancy's the division"
+   ],
+   "pop": 30,
+   "tags": {
+    "perspective": "third",
+    "year": 2016,
+    "setting": "war",
+    "enemies": "humans",
+    "freeToPlay": false,
+    "battleRoyale": false,
+    "campaign": true,
+    "heroes": false,
+    "firstPlatform": "multi",
+    "words": 2
+   }
+  },
+  {
+   "id": "galaga",
+   "name": "Galaga",
+   "pop": 30,
+   "tags": {
+    "perspective": "flat",
+    "year": 1981,
+    "setting": "scifi",
+    "enemies": "aliens",
+    "freeToPlay": false,
+    "battleRoyale": false,
+    "campaign": false,
+    "heroes": false,
+    "firstPlatform": "arcade",
+    "words": 1
+   }
+  },
+  {
+   "id": "asteroids",
+   "name": "Asteroids",
+   "pop": 30,
+   "tags": {
+    "perspective": "flat",
+    "year": 1979,
+    "setting": "scifi",
+    "enemies": "other",
+    "freeToPlay": false,
+    "battleRoyale": false,
+    "campaign": false,
+    "heroes": false,
+    "firstPlatform": "arcade",
+    "words": 1
+   }
+  },
+  {
+   "id": "contra",
+   "name": "Contra",
+   "pop": 30,
+   "tags": {
+    "perspective": "flat",
+    "year": 1987,
+    "setting": "scifi",
+    "enemies": "aliens",
+    "freeToPlay": false,
+    "battleRoyale": false,
+    "campaign": true,
+    "heroes": false,
+    "firstPlatform": "arcade",
+    "words": 1
+   }
+  },
+  {
+   "id": "free-fire",
+   "name": "Free Fire",
+   "aliases": [
+    "garena free fire"
+   ],
+   "pop": 30,
+   "tags": {
+    "perspective": "third",
+    "year": 2017,
+    "setting": "war",
+    "enemies": "players",
+    "freeToPlay": true,
+    "battleRoyale": true,
+    "campaign": false,
+    "heroes": true,
+    "firstPlatform": "mobile",
+    "words": 2
+   }
+  },
+  {
+   "id": "ratchet-clank",
+   "name": "Ratchet & Clank",
+   "aliases": [
+    "ratchet and clank"
+   ],
+   "pop": 30,
+   "tags": {
+    "perspective": "third",
+    "year": 2002,
+    "setting": "scifi",
+    "enemies": "robots",
+    "freeToPlay": false,
+    "battleRoyale": false,
+    "campaign": true,
+    "heroes": false,
+    "firstPlatform": "playstation",
+    "words": 3
+   }
+  },
+  {
+   "id": "deep-rock-galactic",
+   "name": "Deep Rock Galactic",
+   "aliases": [
+    "drg"
+   ],
+   "pop": 25,
+   "tags": {
+    "perspective": "first",
+    "year": 2020,
+    "setting": "scifi",
+    "enemies": "aliens",
+    "freeToPlay": false,
+    "battleRoyale": false,
+    "campaign": false,
+    "heroes": false,
+    "firstPlatform": "pc",
+    "words": 3
+   }
+  },
+  {
+   "id": "ghost-recon",
+   "name": "Ghost Recon",
+   "pop": 25,
+   "tags": {
+    "perspective": "third",
+    "year": 2001,
+    "setting": "war",
+    "enemies": "humans",
+    "freeToPlay": false,
+    "battleRoyale": false,
+    "campaign": true,
+    "heroes": false,
+    "firstPlatform": "pc",
+    "words": 2
+   }
+  },
+  {
+   "id": "metal-slug",
+   "name": "Metal Slug",
+   "pop": 25,
+   "tags": {
+    "perspective": "flat",
+    "year": 1996,
+    "setting": "war",
+    "enemies": "humans",
+    "freeToPlay": false,
+    "battleRoyale": false,
+    "campaign": true,
+    "heroes": false,
+    "firstPlatform": "arcade",
+    "words": 2
+   }
+  },
+  {
+   "id": "the-house-of-the-dead",
+   "name": "The House of the Dead",
+   "aliases": [
+    "house of the dead"
+   ],
+   "pop": 25,
+   "tags": {
+    "perspective": "first",
+    "year": 1996,
+    "setting": "other",
+    "enemies": "zombies",
+    "freeToPlay": false,
+    "battleRoyale": false,
+    "campaign": true,
+    "heroes": false,
+    "firstPlatform": "arcade",
+    "words": 5
+   }
+  },
+  {
+   "id": "plants-vs-zombies-garden-warfare",
+   "name": "Plants vs. Zombies: Garden Warfare",
+   "aliases": [
+    "garden warfare"
+   ],
+   "pop": 25,
+   "tags": {
+    "perspective": "third",
+    "year": 2014,
+    "setting": "cartoon",
+    "enemies": "zombies",
+    "freeToPlay": false,
+    "battleRoyale": false,
+    "campaign": false,
+    "heroes": true,
+    "firstPlatform": "multi",
+    "words": 5
+   }
+  },
+  {
+   "id": "f-e-a-r",
+   "name": "F.E.A.R.",
+   "aliases": [
+    "fear"
+   ],
+   "pop": 25,
+   "tags": {
+    "perspective": "first",
+    "year": 2005,
+    "setting": "scifi",
+    "enemies": "humans",
+    "freeToPlay": false,
+    "battleRoyale": false,
+    "campaign": true,
+    "heroes": false,
+    "firstPlatform": "pc",
+    "words": 1
+   }
+  },
+  {
+   "id": "arc-raiders",
+   "name": "ARC Raiders",
+   "aliases": [
+    "arc raiders"
+   ],
+   "pop": 25,
+   "tags": {
+    "perspective": "third",
+    "year": 2025,
+    "setting": "scifi",
+    "enemies": "robots",
+    "freeToPlay": false,
+    "battleRoyale": false,
+    "campaign": false,
+    "heroes": false,
+    "firstPlatform": "multi",
+    "words": 2
+   }
+  },
+  {
+   "id": "star-fox",
+   "name": "Star Fox",
+   "aliases": [
+    "starfox"
+   ],
+   "pop": 25,
+   "tags": {
+    "perspective": "third",
+    "year": 1993,
+    "setting": "scifi",
+    "enemies": "aliens",
+    "freeToPlay": false,
+    "battleRoyale": false,
+    "campaign": true,
+    "heroes": false,
+    "firstPlatform": "nintendo",
+    "words": 2
+   }
+  },
+  {
+   "id": "time-crisis",
+   "name": "Time Crisis",
+   "pop": 20,
+   "tags": {
+    "perspective": "first",
+    "year": 1995,
+    "setting": "war",
+    "enemies": "humans",
+    "freeToPlay": false,
+    "battleRoyale": false,
+    "campaign": true,
+    "heroes": false,
+    "firstPlatform": "arcade",
+    "words": 2
+   }
+  },
+  {
+   "id": "enter-the-gungeon",
+   "name": "Enter the Gungeon",
+   "pop": 20,
+   "tags": {
+    "perspective": "top",
+    "year": 2016,
+    "setting": "fantasy",
+    "enemies": "monsters",
+    "freeToPlay": false,
+    "battleRoyale": false,
+    "campaign": false,
+    "heroes": false,
+    "firstPlatform": "pc",
+    "words": 3
+   }
+  },
+  {
+   "id": "hotline-miami",
+   "name": "Hotline Miami",
+   "pop": 20,
+   "tags": {
+    "perspective": "top",
+    "year": 2012,
+    "setting": "other",
+    "enemies": "humans",
+    "freeToPlay": false,
+    "battleRoyale": false,
+    "campaign": true,
+    "heroes": false,
+    "firstPlatform": "pc",
+    "words": 2
+   }
+  },
+  {
+   "id": "serious-sam",
+   "name": "Serious Sam",
+   "pop": 20,
+   "tags": {
+    "perspective": "first",
+    "year": 2001,
+    "setting": "scifi",
+    "enemies": "aliens",
+    "freeToPlay": false,
+    "battleRoyale": false,
+    "campaign": true,
+    "heroes": false,
+    "firstPlatform": "pc",
+    "words": 2
+   }
+  },
+  {
+   "id": "perfect-dark",
+   "name": "Perfect Dark",
+   "pop": 20,
+   "tags": {
+    "perspective": "first",
+    "year": 2000,
+    "setting": "scifi",
+    "enemies": "humans",
+    "freeToPlay": false,
+    "battleRoyale": false,
+    "campaign": true,
+    "heroes": false,
+    "firstPlatform": "nintendo",
+    "words": 2
+   }
+  },
+  {
+   "id": "resistance",
+   "name": "Resistance",
+   "aliases": [
+    "resistance fall of man"
+   ],
+   "pop": 20,
+   "tags": {
+    "perspective": "first",
+    "year": 2006,
+    "setting": "scifi",
+    "enemies": "aliens",
+    "freeToPlay": false,
+    "battleRoyale": false,
+    "campaign": true,
+    "heroes": false,
+    "firstPlatform": "playstation",
+    "words": 1
+   }
+  },
+  {
+   "id": "timesplitters",
+   "name": "TimeSplitters",
+   "aliases": [
+    "time splitters"
+   ],
+   "pop": 20,
+   "tags": {
+    "perspective": "first",
+    "year": 2000,
+    "setting": "scifi",
+    "enemies": "humans",
+    "freeToPlay": false,
+    "battleRoyale": false,
+    "campaign": true,
+    "heroes": false,
+    "firstPlatform": "playstation",
+    "words": 1
+   }
+  },
+  {
+   "id": "turok",
+   "name": "Turok",
+   "pop": 20,
+   "tags": {
+    "perspective": "first",
+    "year": 1997,
+    "setting": "other",
+    "enemies": "animals",
+    "freeToPlay": false,
+    "battleRoyale": false,
+    "campaign": true,
+    "heroes": false,
+    "firstPlatform": "nintendo",
+    "words": 1
+   }
+  },
+  {
+   "id": "arma",
+   "name": "Arma",
+   "pop": 20,
+   "tags": {
+    "perspective": "first",
+    "year": 2006,
+    "setting": "war",
+    "enemies": "players",
+    "freeToPlay": false,
+    "battleRoyale": false,
+    "campaign": true,
+    "heroes": false,
+    "firstPlatform": "pc",
+    "words": 1
+   }
+  },
+  {
+   "id": "the-finals",
+   "name": "The Finals",
+   "pop": 20,
+   "tags": {
+    "perspective": "first",
+    "year": 2023,
+    "setting": "other",
+    "enemies": "players",
+    "freeToPlay": true,
+    "battleRoyale": false,
+    "campaign": false,
+    "heroes": false,
+    "firstPlatform": "multi",
+    "words": 2
+   }
+  },
+  {
+   "id": "hunt-showdown",
+   "name": "Hunt: Showdown",
+   "aliases": [
+    "hunt showdown"
+   ],
+   "pop": 15,
+   "tags": {
+    "perspective": "first",
+    "year": 2019,
+    "setting": "western",
+    "enemies": "players",
+    "freeToPlay": false,
+    "battleRoyale": false,
+    "campaign": false,
+    "heroes": false,
+    "firstPlatform": "pc",
+    "words": 2
+   }
+  },
+  {
+   "id": "splitgate",
+   "name": "Splitgate",
+   "pop": 15,
+   "tags": {
+    "perspective": "first",
+    "year": 2019,
+    "setting": "scifi",
+    "enemies": "players",
+    "freeToPlay": true,
+    "battleRoyale": false,
+    "campaign": false,
+    "heroes": false,
+    "firstPlatform": "pc",
+    "words": 1
+   }
+  },
+  {
+   "id": "paladins",
+   "name": "Paladins",
+   "pop": 15,
+   "tags": {
+    "perspective": "first",
+    "year": 2018,
+    "setting": "fantasy",
+    "enemies": "players",
+    "freeToPlay": true,
+    "battleRoyale": false,
+    "campaign": false,
+    "heroes": true,
+    "firstPlatform": "multi",
+    "words": 1
+   }
+  },
+  {
+   "id": "returnal",
+   "name": "Returnal",
+   "pop": 15,
+   "tags": {
+    "perspective": "third",
+    "year": 2021,
+    "setting": "scifi",
+    "enemies": "aliens",
+    "freeToPlay": false,
+    "battleRoyale": false,
+    "campaign": true,
+    "heroes": false,
+    "firstPlatform": "playstation",
+    "words": 1
+   }
+  },
+  {
+   "id": "socom",
+   "name": "SOCOM",
+   "aliases": [
+    "socom us navy seals"
+   ],
+   "pop": 15,
+   "tags": {
+    "perspective": "third",
+    "year": 2002,
+    "setting": "war",
+    "enemies": "humans",
+    "freeToPlay": false,
+    "battleRoyale": false,
+    "campaign": true,
+    "heroes": false,
+    "firstPlatform": "playstation",
+    "words": 1
+   }
+  },
+  {
+   "id": "bulletstorm",
+   "name": "Bulletstorm",
+   "pop": 15,
+   "tags": {
+    "perspective": "first",
+    "year": 2011,
+    "setting": "scifi",
+    "enemies": "humans",
+    "freeToPlay": false,
+    "battleRoyale": false,
+    "campaign": true,
+    "heroes": false,
+    "firstPlatform": "multi",
+    "words": 1
+   }
+  },
+  {
+   "id": "geometry-wars",
+   "name": "Geometry Wars",
+   "pop": 15,
+   "tags": {
+    "perspective": "top",
+    "year": 2005,
+    "setting": "other",
+    "enemies": "other",
+    "freeToPlay": false,
+    "battleRoyale": false,
+    "campaign": false,
+    "heroes": false,
+    "firstPlatform": "xbox",
+    "words": 2
+   }
+  },
+  {
+   "id": "r-type",
+   "name": "R-Type",
+   "aliases": [
+    "r type"
+   ],
+   "pop": 15,
+   "tags": {
+    "perspective": "flat",
+    "year": 1987,
+    "setting": "scifi",
+    "enemies": "aliens",
+    "freeToPlay": false,
+    "battleRoyale": false,
+    "campaign": false,
+    "heroes": false,
+    "firstPlatform": "arcade",
+    "words": 1
+   }
+  },
+  {
+   "id": "gradius",
+   "name": "Gradius",
+   "pop": 15,
+   "tags": {
+    "perspective": "flat",
+    "year": 1985,
+    "setting": "scifi",
+    "enemies": "aliens",
+    "freeToPlay": false,
+    "battleRoyale": false,
+    "campaign": false,
+    "heroes": false,
+    "firstPlatform": "arcade",
+    "words": 1
+   }
+  },
+  {
+   "id": "centipede",
+   "name": "Centipede",
+   "pop": 15,
+   "tags": {
+    "perspective": "flat",
+    "year": 1981,
+    "setting": "other",
+    "enemies": "animals",
+    "freeToPlay": false,
+    "battleRoyale": false,
+    "campaign": false,
+    "heroes": false,
+    "firstPlatform": "arcade",
+    "words": 1
+   }
+  },
+  {
+   "id": "defender",
+   "name": "Defender",
+   "pop": 15,
+   "tags": {
+    "perspective": "flat",
+    "year": 1981,
+    "setting": "scifi",
+    "enemies": "aliens",
+    "freeToPlay": false,
+    "battleRoyale": false,
+    "campaign": false,
+    "heroes": false,
+    "firstPlatform": "arcade",
+    "words": 1
+   }
+  },
+  {
+   "id": "robotron-2084",
+   "name": "Robotron: 2084",
+   "aliases": [
+    "robotron"
+   ],
+   "pop": 10,
+   "tags": {
+    "perspective": "top",
+    "year": 1982,
+    "setting": "scifi",
+    "enemies": "robots",
+    "freeToPlay": false,
+    "battleRoyale": false,
+    "campaign": false,
+    "heroes": false,
+    "firstPlatform": "arcade",
+    "words": 2
+   }
+  },
+  {
+   "id": "smash-tv",
+   "name": "Smash TV",
+   "pop": 10,
+   "tags": {
+    "perspective": "top",
+    "year": 1990,
+    "setting": "other",
+    "enemies": "humans",
+    "freeToPlay": false,
+    "battleRoyale": false,
+    "campaign": false,
+    "heroes": false,
+    "firstPlatform": "arcade",
+    "words": 2
+   }
+  }
+ ]
+}

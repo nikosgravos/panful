@@ -1,0 +1,1032 @@
+{
+ "id": "usstate",
+ "title": "US states",
+ "rules": "One of the 50 US states, by name. Washington, D.C. and territories (Puerto Rico, Guam) don't count. region = northeast, south, midwest, west (US Census regions; Delaware and Maryland are south). coast = has an ocean or Gulf of Mexico coastline (bays and sounds count). greatLake = borders one of the Great Lakes. bordersCanada = shares a land or lake border with Canada. bordersMexico = shares a border with Mexico. capitalBiggest = its capital is also its biggest city. original13 = one of the original 13 colonies. joined = the year it became a state. namedPerson = named after a real person. indigenousName = its name comes from a Native American or Hawaiian word. words = how many words in its name. population = people in millions (2020 census). nba = has an NBA team.",
+ "source": "Hand-made list: scripts/pools/lists/usstate.txt (npm run pool:list usstate)",
+ "built": "2026-12-09",
+ "answers": [
+  {
+   "id": "california",
+   "name": "California",
+   "aliases": [
+    "cali",
+    "ca"
+   ],
+   "pop": 95,
+   "tags": {
+    "region": "west",
+    "coast": true,
+    "greatLake": false,
+    "bordersCanada": false,
+    "bordersMexico": true,
+    "capitalBiggest": false,
+    "original13": false,
+    "joined": 1850,
+    "namedPerson": false,
+    "indigenousName": false,
+    "words": 1,
+    "population": 39.5,
+    "nba": true
+   }
+  },
+  {
+   "id": "texas",
+   "name": "Texas",
+   "aliases": [
+    "tx"
+   ],
+   "pop": 95,
+   "tags": {
+    "region": "south",
+    "coast": true,
+    "greatLake": false,
+    "bordersCanada": false,
+    "bordersMexico": true,
+    "capitalBiggest": false,
+    "original13": false,
+    "joined": 1845,
+    "namedPerson": false,
+    "indigenousName": true,
+    "words": 1,
+    "population": 29.1,
+    "nba": true
+   }
+  },
+  {
+   "id": "new-york",
+   "name": "New York",
+   "aliases": [
+    "ny",
+    "new york state"
+   ],
+   "pop": 92,
+   "tags": {
+    "region": "northeast",
+    "coast": true,
+    "greatLake": true,
+    "bordersCanada": true,
+    "bordersMexico": false,
+    "capitalBiggest": false,
+    "original13": true,
+    "joined": 1788,
+    "namedPerson": true,
+    "indigenousName": false,
+    "words": 2,
+    "population": 20.2,
+    "nba": true
+   }
+  },
+  {
+   "id": "florida",
+   "name": "Florida",
+   "aliases": [
+    "fl"
+   ],
+   "pop": 90,
+   "tags": {
+    "region": "south",
+    "coast": true,
+    "greatLake": false,
+    "bordersCanada": false,
+    "bordersMexico": false,
+    "capitalBiggest": false,
+    "original13": false,
+    "joined": 1845,
+    "namedPerson": false,
+    "indigenousName": false,
+    "words": 1,
+    "population": 21.5,
+    "nba": true
+   }
+  },
+  {
+   "id": "hawaii",
+   "name": "Hawaii",
+   "aliases": [
+    "hawai'i"
+   ],
+   "pop": 80,
+   "tags": {
+    "region": "west",
+    "coast": true,
+    "greatLake": false,
+    "bordersCanada": false,
+    "bordersMexico": false,
+    "capitalBiggest": true,
+    "original13": false,
+    "joined": 1959,
+    "namedPerson": false,
+    "indigenousName": true,
+    "words": 1,
+    "population": 1.5,
+    "nba": false
+   }
+  },
+  {
+   "id": "alaska",
+   "name": "Alaska",
+   "pop": 75,
+   "tags": {
+    "region": "west",
+    "coast": true,
+    "greatLake": false,
+    "bordersCanada": true,
+    "bordersMexico": false,
+    "capitalBiggest": false,
+    "original13": false,
+    "joined": 1959,
+    "namedPerson": false,
+    "indigenousName": true,
+    "words": 1,
+    "population": 0.7,
+    "nba": false
+   }
+  },
+  {
+   "id": "ohio",
+   "name": "Ohio",
+   "pop": 60,
+   "tags": {
+    "region": "midwest",
+    "coast": false,
+    "greatLake": true,
+    "bordersCanada": false,
+    "bordersMexico": false,
+    "capitalBiggest": true,
+    "original13": false,
+    "joined": 1803,
+    "namedPerson": false,
+    "indigenousName": true,
+    "words": 1,
+    "population": 11.8,
+    "nba": true
+   }
+  },
+  {
+   "id": "washington",
+   "name": "Washington",
+   "aliases": [
+    "washington state"
+   ],
+   "pop": 60,
+   "tags": {
+    "region": "west",
+    "coast": true,
+    "greatLake": false,
+    "bordersCanada": true,
+    "bordersMexico": false,
+    "capitalBiggest": false,
+    "original13": false,
+    "joined": 1889,
+    "namedPerson": true,
+    "indigenousName": false,
+    "words": 1,
+    "population": 7.7,
+    "nba": false
+   }
+  },
+  {
+   "id": "nevada",
+   "name": "Nevada",
+   "pop": 55,
+   "tags": {
+    "region": "west",
+    "coast": false,
+    "greatLake": false,
+    "bordersCanada": false,
+    "bordersMexico": false,
+    "capitalBiggest": false,
+    "original13": false,
+    "joined": 1864,
+    "namedPerson": false,
+    "indigenousName": false,
+    "words": 1,
+    "population": 3.1,
+    "nba": false
+   }
+  },
+  {
+   "id": "arizona",
+   "name": "Arizona",
+   "pop": 55,
+   "tags": {
+    "region": "west",
+    "coast": false,
+    "greatLake": false,
+    "bordersCanada": false,
+    "bordersMexico": true,
+    "capitalBiggest": true,
+    "original13": false,
+    "joined": 1912,
+    "namedPerson": false,
+    "indigenousName": true,
+    "words": 1,
+    "population": 7.2,
+    "nba": true
+   }
+  },
+  {
+   "id": "colorado",
+   "name": "Colorado",
+   "pop": 55,
+   "tags": {
+    "region": "west",
+    "coast": false,
+    "greatLake": false,
+    "bordersCanada": false,
+    "bordersMexico": false,
+    "capitalBiggest": true,
+    "original13": false,
+    "joined": 1876,
+    "namedPerson": false,
+    "indigenousName": false,
+    "words": 1,
+    "population": 5.8,
+    "nba": true
+   }
+  },
+  {
+   "id": "georgia",
+   "name": "Georgia",
+   "pop": 55,
+   "tags": {
+    "region": "south",
+    "coast": true,
+    "greatLake": false,
+    "bordersCanada": false,
+    "bordersMexico": false,
+    "capitalBiggest": true,
+    "original13": true,
+    "joined": 1788,
+    "namedPerson": true,
+    "indigenousName": false,
+    "words": 1,
+    "population": 10.7,
+    "nba": true
+   }
+  },
+  {
+   "id": "illinois",
+   "name": "Illinois",
+   "pop": 55,
+   "tags": {
+    "region": "midwest",
+    "coast": false,
+    "greatLake": true,
+    "bordersCanada": false,
+    "bordersMexico": false,
+    "capitalBiggest": false,
+    "original13": false,
+    "joined": 1818,
+    "namedPerson": false,
+    "indigenousName": true,
+    "words": 1,
+    "population": 12.8,
+    "nba": true
+   }
+  },
+  {
+   "id": "michigan",
+   "name": "Michigan",
+   "pop": 55,
+   "tags": {
+    "region": "midwest",
+    "coast": false,
+    "greatLake": true,
+    "bordersCanada": true,
+    "bordersMexico": false,
+    "capitalBiggest": false,
+    "original13": false,
+    "joined": 1837,
+    "namedPerson": false,
+    "indigenousName": true,
+    "words": 1,
+    "population": 10.1,
+    "nba": true
+   }
+  },
+  {
+   "id": "massachusetts",
+   "name": "Massachusetts",
+   "pop": 55,
+   "tags": {
+    "region": "northeast",
+    "coast": true,
+    "greatLake": false,
+    "bordersCanada": false,
+    "bordersMexico": false,
+    "capitalBiggest": true,
+    "original13": true,
+    "joined": 1788,
+    "namedPerson": false,
+    "indigenousName": true,
+    "words": 1,
+    "population": 7,
+    "nba": true
+   }
+  },
+  {
+   "id": "new-jersey",
+   "name": "New Jersey",
+   "aliases": [
+    "nj"
+   ],
+   "pop": 55,
+   "tags": {
+    "region": "northeast",
+    "coast": true,
+    "greatLake": false,
+    "bordersCanada": false,
+    "bordersMexico": false,
+    "capitalBiggest": false,
+    "original13": true,
+    "joined": 1787,
+    "namedPerson": false,
+    "indigenousName": false,
+    "words": 2,
+    "population": 9.3,
+    "nba": false
+   }
+  },
+  {
+   "id": "pennsylvania",
+   "name": "Pennsylvania",
+   "pop": 55,
+   "tags": {
+    "region": "northeast",
+    "coast": false,
+    "greatLake": true,
+    "bordersCanada": false,
+    "bordersMexico": false,
+    "capitalBiggest": false,
+    "original13": true,
+    "joined": 1787,
+    "namedPerson": true,
+    "indigenousName": false,
+    "words": 1,
+    "population": 13,
+    "nba": true
+   }
+  },
+  {
+   "id": "oregon",
+   "name": "Oregon",
+   "pop": 50,
+   "tags": {
+    "region": "west",
+    "coast": true,
+    "greatLake": false,
+    "bordersCanada": false,
+    "bordersMexico": false,
+    "capitalBiggest": false,
+    "original13": false,
+    "joined": 1859,
+    "namedPerson": false,
+    "indigenousName": false,
+    "words": 1,
+    "population": 4.2,
+    "nba": true
+   }
+  },
+  {
+   "id": "utah",
+   "name": "Utah",
+   "pop": 50,
+   "tags": {
+    "region": "west",
+    "coast": false,
+    "greatLake": false,
+    "bordersCanada": false,
+    "bordersMexico": false,
+    "capitalBiggest": true,
+    "original13": false,
+    "joined": 1896,
+    "namedPerson": false,
+    "indigenousName": true,
+    "words": 1,
+    "population": 3.3,
+    "nba": true
+   }
+  },
+  {
+   "id": "virginia",
+   "name": "Virginia",
+   "pop": 50,
+   "tags": {
+    "region": "south",
+    "coast": true,
+    "greatLake": false,
+    "bordersCanada": false,
+    "bordersMexico": false,
+    "capitalBiggest": false,
+    "original13": true,
+    "joined": 1788,
+    "namedPerson": true,
+    "indigenousName": false,
+    "words": 1,
+    "population": 8.6,
+    "nba": false
+   }
+  },
+  {
+   "id": "louisiana",
+   "name": "Louisiana",
+   "pop": 50,
+   "tags": {
+    "region": "south",
+    "coast": true,
+    "greatLake": false,
+    "bordersCanada": false,
+    "bordersMexico": false,
+    "capitalBiggest": false,
+    "original13": false,
+    "joined": 1812,
+    "namedPerson": true,
+    "indigenousName": false,
+    "words": 1,
+    "population": 4.7,
+    "nba": true
+   }
+  },
+  {
+   "id": "tennessee",
+   "name": "Tennessee",
+   "pop": 50,
+   "tags": {
+    "region": "south",
+    "coast": false,
+    "greatLake": false,
+    "bordersCanada": false,
+    "bordersMexico": false,
+    "capitalBiggest": true,
+    "original13": false,
+    "joined": 1796,
+    "namedPerson": false,
+    "indigenousName": true,
+    "words": 1,
+    "population": 6.9,
+    "nba": true
+   }
+  },
+  {
+   "id": "kansas",
+   "name": "Kansas",
+   "pop": 45,
+   "tags": {
+    "region": "midwest",
+    "coast": false,
+    "greatLake": false,
+    "bordersCanada": false,
+    "bordersMexico": false,
+    "capitalBiggest": false,
+    "original13": false,
+    "joined": 1861,
+    "namedPerson": false,
+    "indigenousName": true,
+    "words": 1,
+    "population": 2.9,
+    "nba": false
+   }
+  },
+  {
+   "id": "kentucky",
+   "name": "Kentucky",
+   "pop": 45,
+   "tags": {
+    "region": "south",
+    "coast": false,
+    "greatLake": false,
+    "bordersCanada": false,
+    "bordersMexico": false,
+    "capitalBiggest": false,
+    "original13": false,
+    "joined": 1792,
+    "namedPerson": false,
+    "indigenousName": true,
+    "words": 1,
+    "population": 4.5,
+    "nba": false
+   }
+  },
+  {
+   "id": "montana",
+   "name": "Montana",
+   "pop": 45,
+   "tags": {
+    "region": "west",
+    "coast": false,
+    "greatLake": false,
+    "bordersCanada": true,
+    "bordersMexico": false,
+    "capitalBiggest": false,
+    "original13": false,
+    "joined": 1889,
+    "namedPerson": false,
+    "indigenousName": false,
+    "words": 1,
+    "population": 1.1,
+    "nba": false
+   }
+  },
+  {
+   "id": "maine",
+   "name": "Maine",
+   "pop": 45,
+   "tags": {
+    "region": "northeast",
+    "coast": true,
+    "greatLake": false,
+    "bordersCanada": true,
+    "bordersMexico": false,
+    "capitalBiggest": false,
+    "original13": false,
+    "joined": 1820,
+    "namedPerson": false,
+    "indigenousName": false,
+    "words": 1,
+    "population": 1.4,
+    "nba": false
+   }
+  },
+  {
+   "id": "minnesota",
+   "name": "Minnesota",
+   "pop": 45,
+   "tags": {
+    "region": "midwest",
+    "coast": false,
+    "greatLake": true,
+    "bordersCanada": true,
+    "bordersMexico": false,
+    "capitalBiggest": false,
+    "original13": false,
+    "joined": 1858,
+    "namedPerson": false,
+    "indigenousName": true,
+    "words": 1,
+    "population": 5.7,
+    "nba": true
+   }
+  },
+  {
+   "id": "north-carolina",
+   "name": "North Carolina",
+   "pop": 45,
+   "tags": {
+    "region": "south",
+    "coast": true,
+    "greatLake": false,
+    "bordersCanada": false,
+    "bordersMexico": false,
+    "capitalBiggest": false,
+    "original13": true,
+    "joined": 1789,
+    "namedPerson": true,
+    "indigenousName": false,
+    "words": 2,
+    "population": 10.4,
+    "nba": true
+   }
+  },
+  {
+   "id": "alabama",
+   "name": "Alabama",
+   "pop": 45,
+   "tags": {
+    "region": "south",
+    "coast": true,
+    "greatLake": false,
+    "bordersCanada": false,
+    "bordersMexico": false,
+    "capitalBiggest": false,
+    "original13": false,
+    "joined": 1819,
+    "namedPerson": false,
+    "indigenousName": true,
+    "words": 1,
+    "population": 5,
+    "nba": false
+   }
+  },
+  {
+   "id": "mississippi",
+   "name": "Mississippi",
+   "pop": 45,
+   "tags": {
+    "region": "south",
+    "coast": true,
+    "greatLake": false,
+    "bordersCanada": false,
+    "bordersMexico": false,
+    "capitalBiggest": true,
+    "original13": false,
+    "joined": 1817,
+    "namedPerson": false,
+    "indigenousName": true,
+    "words": 1,
+    "population": 3,
+    "nba": false
+   }
+  },
+  {
+   "id": "idaho",
+   "name": "Idaho",
+   "pop": 40,
+   "tags": {
+    "region": "west",
+    "coast": false,
+    "greatLake": false,
+    "bordersCanada": true,
+    "bordersMexico": false,
+    "capitalBiggest": true,
+    "original13": false,
+    "joined": 1890,
+    "namedPerson": false,
+    "indigenousName": true,
+    "words": 1,
+    "population": 1.8,
+    "nba": false
+   }
+  },
+  {
+   "id": "iowa",
+   "name": "Iowa",
+   "pop": 40,
+   "tags": {
+    "region": "midwest",
+    "coast": false,
+    "greatLake": false,
+    "bordersCanada": false,
+    "bordersMexico": false,
+    "capitalBiggest": true,
+    "original13": false,
+    "joined": 1846,
+    "namedPerson": false,
+    "indigenousName": true,
+    "words": 1,
+    "population": 3.2,
+    "nba": false
+   }
+  },
+  {
+   "id": "missouri",
+   "name": "Missouri",
+   "pop": 40,
+   "tags": {
+    "region": "midwest",
+    "coast": false,
+    "greatLake": false,
+    "bordersCanada": false,
+    "bordersMexico": false,
+    "capitalBiggest": false,
+    "original13": false,
+    "joined": 1821,
+    "namedPerson": false,
+    "indigenousName": true,
+    "words": 1,
+    "population": 6.2,
+    "nba": false
+   }
+  },
+  {
+   "id": "wisconsin",
+   "name": "Wisconsin",
+   "pop": 40,
+   "tags": {
+    "region": "midwest",
+    "coast": false,
+    "greatLake": true,
+    "bordersCanada": false,
+    "bordersMexico": false,
+    "capitalBiggest": false,
+    "original13": false,
+    "joined": 1848,
+    "namedPerson": false,
+    "indigenousName": true,
+    "words": 1,
+    "population": 5.9,
+    "nba": true
+   }
+  },
+  {
+   "id": "south-carolina",
+   "name": "South Carolina",
+   "pop": 40,
+   "tags": {
+    "region": "south",
+    "coast": true,
+    "greatLake": false,
+    "bordersCanada": false,
+    "bordersMexico": false,
+    "capitalBiggest": false,
+    "original13": true,
+    "joined": 1788,
+    "namedPerson": true,
+    "indigenousName": false,
+    "words": 2,
+    "population": 5.1,
+    "nba": false
+   }
+  },
+  {
+   "id": "oklahoma",
+   "name": "Oklahoma",
+   "pop": 40,
+   "tags": {
+    "region": "south",
+    "coast": false,
+    "greatLake": false,
+    "bordersCanada": false,
+    "bordersMexico": false,
+    "capitalBiggest": true,
+    "original13": false,
+    "joined": 1907,
+    "namedPerson": false,
+    "indigenousName": true,
+    "words": 1,
+    "population": 4,
+    "nba": true
+   }
+  },
+  {
+   "id": "indiana",
+   "name": "Indiana",
+   "pop": 40,
+   "tags": {
+    "region": "midwest",
+    "coast": false,
+    "greatLake": true,
+    "bordersCanada": false,
+    "bordersMexico": false,
+    "capitalBiggest": true,
+    "original13": false,
+    "joined": 1816,
+    "namedPerson": false,
+    "indigenousName": false,
+    "words": 1,
+    "population": 6.8,
+    "nba": true
+   }
+  },
+  {
+   "id": "new-mexico",
+   "name": "New Mexico",
+   "pop": 40,
+   "tags": {
+    "region": "west",
+    "coast": false,
+    "greatLake": false,
+    "bordersCanada": false,
+    "bordersMexico": true,
+    "capitalBiggest": false,
+    "original13": false,
+    "joined": 1912,
+    "namedPerson": false,
+    "indigenousName": false,
+    "words": 2,
+    "population": 2.1,
+    "nba": false
+   }
+  },
+  {
+   "id": "connecticut",
+   "name": "Connecticut",
+   "pop": 40,
+   "tags": {
+    "region": "northeast",
+    "coast": true,
+    "greatLake": false,
+    "bordersCanada": false,
+    "bordersMexico": false,
+    "capitalBiggest": false,
+    "original13": true,
+    "joined": 1788,
+    "namedPerson": false,
+    "indigenousName": true,
+    "words": 1,
+    "population": 3.6,
+    "nba": false
+   }
+  },
+  {
+   "id": "maryland",
+   "name": "Maryland",
+   "pop": 40,
+   "tags": {
+    "region": "south",
+    "coast": true,
+    "greatLake": false,
+    "bordersCanada": false,
+    "bordersMexico": false,
+    "capitalBiggest": false,
+    "original13": true,
+    "joined": 1788,
+    "namedPerson": true,
+    "indigenousName": false,
+    "words": 1,
+    "population": 6.2,
+    "nba": false
+   }
+  },
+  {
+   "id": "arkansas",
+   "name": "Arkansas",
+   "pop": 35,
+   "tags": {
+    "region": "south",
+    "coast": false,
+    "greatLake": false,
+    "bordersCanada": false,
+    "bordersMexico": false,
+    "capitalBiggest": true,
+    "original13": false,
+    "joined": 1836,
+    "namedPerson": false,
+    "indigenousName": true,
+    "words": 1,
+    "population": 3,
+    "nba": false
+   }
+  },
+  {
+   "id": "nebraska",
+   "name": "Nebraska",
+   "pop": 35,
+   "tags": {
+    "region": "midwest",
+    "coast": false,
+    "greatLake": false,
+    "bordersCanada": false,
+    "bordersMexico": false,
+    "capitalBiggest": false,
+    "original13": false,
+    "joined": 1867,
+    "namedPerson": false,
+    "indigenousName": true,
+    "words": 1,
+    "population": 2,
+    "nba": false
+   }
+  },
+  {
+   "id": "wyoming",
+   "name": "Wyoming",
+   "pop": 35,
+   "tags": {
+    "region": "west",
+    "coast": false,
+    "greatLake": false,
+    "bordersCanada": false,
+    "bordersMexico": false,
+    "capitalBiggest": true,
+    "original13": false,
+    "joined": 1890,
+    "namedPerson": false,
+    "indigenousName": true,
+    "words": 1,
+    "population": 0.6,
+    "nba": false
+   }
+  },
+  {
+   "id": "vermont",
+   "name": "Vermont",
+   "pop": 35,
+   "tags": {
+    "region": "northeast",
+    "coast": false,
+    "greatLake": false,
+    "bordersCanada": true,
+    "bordersMexico": false,
+    "capitalBiggest": false,
+    "original13": false,
+    "joined": 1791,
+    "namedPerson": false,
+    "indigenousName": false,
+    "words": 1,
+    "population": 0.6,
+    "nba": false
+   }
+  },
+  {
+   "id": "rhode-island",
+   "name": "Rhode Island",
+   "pop": 35,
+   "tags": {
+    "region": "northeast",
+    "coast": true,
+    "greatLake": false,
+    "bordersCanada": false,
+    "bordersMexico": false,
+    "capitalBiggest": true,
+    "original13": true,
+    "joined": 1790,
+    "namedPerson": false,
+    "indigenousName": false,
+    "words": 2,
+    "population": 1.1,
+    "nba": false
+   }
+  },
+  {
+   "id": "west-virginia",
+   "name": "West Virginia",
+   "pop": 35,
+   "tags": {
+    "region": "south",
+    "coast": false,
+    "greatLake": false,
+    "bordersCanada": false,
+    "bordersMexico": false,
+    "capitalBiggest": true,
+    "original13": false,
+    "joined": 1863,
+    "namedPerson": true,
+    "indigenousName": false,
+    "words": 2,
+    "population": 1.8,
+    "nba": false
+   }
+  },
+  {
+   "id": "delaware",
+   "name": "Delaware",
+   "pop": 30,
+   "tags": {
+    "region": "south",
+    "coast": true,
+    "greatLake": false,
+    "bordersCanada": false,
+    "bordersMexico": false,
+    "capitalBiggest": false,
+    "original13": true,
+    "joined": 1787,
+    "namedPerson": true,
+    "indigenousName": false,
+    "words": 1,
+    "population": 1,
+    "nba": false
+   }
+  },
+  {
+   "id": "new-hampshire",
+   "name": "New Hampshire",
+   "pop": 30,
+   "tags": {
+    "region": "northeast",
+    "coast": true,
+    "greatLake": false,
+    "bordersCanada": true,
+    "bordersMexico": false,
+    "capitalBiggest": false,
+    "original13": true,
+    "joined": 1788,
+    "namedPerson": false,
+    "indigenousName": false,
+    "words": 2,
+    "population": 1.4,
+    "nba": false
+   }
+  },
+  {
+   "id": "north-dakota",
+   "name": "North Dakota",
+   "pop": 30,
+   "tags": {
+    "region": "midwest",
+    "coast": false,
+    "greatLake": false,
+    "bordersCanada": true,
+    "bordersMexico": false,
+    "capitalBiggest": false,
+    "original13": false,
+    "joined": 1889,
+    "namedPerson": false,
+    "indigenousName": true,
+    "words": 2,
+    "population": 0.8,
+    "nba": false
+   }
+  },
+  {
+   "id": "south-dakota",
+   "name": "South Dakota",
+   "pop": 30,
+   "tags": {
+    "region": "midwest",
+    "coast": false,
+    "greatLake": false,
+    "bordersCanada": false,
+    "bordersMexico": false,
+    "capitalBiggest": false,
+    "original13": false,
+    "joined": 1889,
+    "namedPerson": false,
+    "indigenousName": true,
+    "words": 2,
+    "population": 0.9,
+    "nba": false
+   }
+  }
+ ]
+}

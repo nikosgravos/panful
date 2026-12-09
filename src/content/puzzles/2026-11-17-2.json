@@ -1,0 +1,50 @@
+{
+  "id": "landmark-outdoor-america",
+  "area": "world",
+  "prompt": "Name a famous landmark",
+  "poolId": "landmark",
+  "difficulty": "easy",
+  "vein": "Outdoor North American sights outside capitals",
+  "filters": [
+    {
+      "rule": "Not a tower or skyscraper",
+      "test": {
+        "tag": "kind",
+        "op": "!=",
+        "value": "tower"
+      }
+    },
+    {
+      "rule": "A name of two or more words",
+      "test": {
+        "tag": "words",
+        "op": ">=",
+        "value": 2
+      }
+    },
+    {
+      "rule": "Not in a capital city",
+      "test": {
+        "tag": "inCapital",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "You can't go inside it",
+      "test": {
+        "tag": "inside",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "In North America",
+      "test": {
+        "tag": "continent",
+        "op": "==",
+        "value": "northamerica"
+      }
+    }
+  ]
+}

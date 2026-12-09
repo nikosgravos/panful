@@ -1,0 +1,50 @@
+{
+  "id": "exercise-kit-cardio",
+  "area": "sport",
+  "prompt": "Name an exercise",
+  "poolId": "exercise",
+  "difficulty": "medium",
+  "vein": "One-word cardio that needs some kit",
+  "filters": [
+    {
+      "rule": "Not named after anything",
+      "test": {
+        "tag": "namedAfter",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Not done on the floor",
+      "test": {
+        "tag": "floor",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Needs some equipment",
+      "test": {
+        "tag": "equipment",
+        "op": "!=",
+        "value": "none"
+      }
+    },
+    {
+      "rule": "A one-word name",
+      "test": {
+        "tag": "words",
+        "op": "==",
+        "value": 1
+      }
+    },
+    {
+      "rule": "Gets your heart pumping",
+      "test": {
+        "tag": "cardio",
+        "op": "==",
+        "value": true
+      }
+    }
+  ]
+}

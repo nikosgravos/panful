@@ -1,0 +1,930 @@
+{
+ "id": "casino",
+ "title": "Casino games",
+ "rules": "A game people gamble on in a casino, bookmaker's or bingo hall, by its everyday name. Sports betting and horse racing don't count. kit = what the game is played with: cards, dice, wheel, tiles, balls (numbered balls drawn), machine (a machine does it all), other (coins, tickets, a pegboard...). skill = a player's choices change their odds (not pure luck). vsHouse = players bet against the casino, not against each other. origin = the country it comes from: usa, france, italy, spain, uk, china, japan, australia, other. pokerInName = the word 'poker' is in its usual name. dealer = a person (dealer or croupier) runs it at a table. numbers = players pick or mark numbers. words = how many words in its name.",
+ "source": "Hand-made list: scripts/pools/lists/casino.txt (npm run pool:list casino)",
+ "built": "2026-12-09",
+ "answers": [
+  {
+   "id": "blackjack",
+   "name": "Blackjack",
+   "aliases": [
+    "21",
+    "twenty-one",
+    "black jack"
+   ],
+   "pop": 95,
+   "tags": {
+    "kit": "cards",
+    "skill": true,
+    "vsHouse": true,
+    "origin": "france",
+    "pokerInName": false,
+    "dealer": true,
+    "numbers": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "poker",
+   "name": "Poker",
+   "pop": 95,
+   "tags": {
+    "kit": "cards",
+    "skill": true,
+    "vsHouse": false,
+    "origin": "usa",
+    "pokerInName": true,
+    "dealer": true,
+    "numbers": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "roulette",
+   "name": "Roulette",
+   "pop": 92,
+   "tags": {
+    "kit": "wheel",
+    "skill": false,
+    "vsHouse": true,
+    "origin": "france",
+    "pokerInName": false,
+    "dealer": true,
+    "numbers": true,
+    "words": 1
+   }
+  },
+  {
+   "id": "slot-machine",
+   "name": "Slot Machine",
+   "aliases": [
+    "slots",
+    "fruit machine",
+    "pokies",
+    "one-armed bandit",
+    "slot"
+   ],
+   "pop": 90,
+   "tags": {
+    "kit": "machine",
+    "skill": false,
+    "vsHouse": true,
+    "origin": "usa",
+    "pokerInName": false,
+    "dealer": false,
+    "numbers": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "craps",
+   "name": "Craps",
+   "pop": 70,
+   "tags": {
+    "kit": "dice",
+    "skill": false,
+    "vsHouse": true,
+    "origin": "usa",
+    "pokerInName": false,
+    "dealer": true,
+    "numbers": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "baccarat",
+   "name": "Baccarat",
+   "aliases": [
+    "punto banco",
+    "chemin de fer"
+   ],
+   "pop": 70,
+   "tags": {
+    "kit": "cards",
+    "skill": false,
+    "vsHouse": true,
+    "origin": "italy",
+    "pokerInName": false,
+    "dealer": true,
+    "numbers": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "bingo",
+   "name": "Bingo",
+   "pop": 70,
+   "tags": {
+    "kit": "balls",
+    "skill": false,
+    "vsHouse": false,
+    "origin": "italy",
+    "pokerInName": false,
+    "dealer": false,
+    "numbers": true,
+    "words": 1
+   }
+  },
+  {
+   "id": "texas-hold-em",
+   "name": "Texas Hold'em",
+   "aliases": [
+    "texas holdem",
+    "hold'em",
+    "holdem"
+   ],
+   "pop": 65,
+   "tags": {
+    "kit": "cards",
+    "skill": true,
+    "vsHouse": false,
+    "origin": "usa",
+    "pokerInName": false,
+    "dealer": true,
+    "numbers": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "keno",
+   "name": "Keno",
+   "pop": 45,
+   "tags": {
+    "kit": "balls",
+    "skill": false,
+    "vsHouse": true,
+    "origin": "china",
+    "pokerInName": false,
+    "dealer": false,
+    "numbers": true,
+    "words": 1
+   }
+  },
+  {
+   "id": "video-poker",
+   "name": "Video Poker",
+   "pop": 40,
+   "tags": {
+    "kit": "machine",
+    "skill": true,
+    "vsHouse": true,
+    "origin": "usa",
+    "pokerInName": true,
+    "dealer": false,
+    "numbers": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "lottery",
+   "name": "Lottery",
+   "aliases": [
+    "lotto",
+    "the lottery"
+   ],
+   "pop": 40,
+   "tags": {
+    "kit": "balls",
+    "skill": false,
+    "vsHouse": true,
+    "origin": "italy",
+    "pokerInName": false,
+    "dealer": false,
+    "numbers": true,
+    "words": 1
+   }
+  },
+  {
+   "id": "scratch-card",
+   "name": "Scratch Card",
+   "aliases": [
+    "scratchcard",
+    "scratch-off",
+    "scratchies"
+   ],
+   "pop": 35,
+   "tags": {
+    "kit": "other",
+    "skill": false,
+    "vsHouse": true,
+    "origin": "usa",
+    "pokerInName": false,
+    "dealer": false,
+    "numbers": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "pachinko",
+   "name": "Pachinko",
+   "pop": 35,
+   "tags": {
+    "kit": "machine",
+    "skill": false,
+    "vsHouse": true,
+    "origin": "japan",
+    "pokerInName": false,
+    "dealer": false,
+    "numbers": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "omaha",
+   "name": "Omaha",
+   "aliases": [
+    "omaha hold'em",
+    "pot limit omaha"
+   ],
+   "pop": 30,
+   "tags": {
+    "kit": "cards",
+    "skill": true,
+    "vsHouse": false,
+    "origin": "usa",
+    "pokerInName": false,
+    "dealer": true,
+    "numbers": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "seven-card-stud",
+   "name": "Seven Card Stud",
+   "aliases": [
+    "7 card stud",
+    "stud poker",
+    "stud"
+   ],
+   "pop": 25,
+   "tags": {
+    "kit": "cards",
+    "skill": true,
+    "vsHouse": false,
+    "origin": "usa",
+    "pokerInName": false,
+    "dealer": true,
+    "numbers": false,
+    "words": 3
+   }
+  },
+  {
+   "id": "wheel-of-fortune",
+   "name": "Wheel of Fortune",
+   "aliases": [
+    "big six",
+    "big six wheel",
+    "money wheel",
+    "prize wheel"
+   ],
+   "pop": 25,
+   "tags": {
+    "kit": "wheel",
+    "skill": false,
+    "vsHouse": true,
+    "origin": "usa",
+    "pokerInName": false,
+    "dealer": true,
+    "numbers": false,
+    "words": 3
+   }
+  },
+  {
+   "id": "mahjong",
+   "name": "Mahjong",
+   "aliases": [
+    "mah jong",
+    "mah-jongg"
+   ],
+   "pop": 25,
+   "tags": {
+    "kit": "tiles",
+    "skill": true,
+    "vsHouse": false,
+    "origin": "china",
+    "pokerInName": false,
+    "dealer": false,
+    "numbers": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "sic-bo",
+   "name": "Sic Bo",
+   "aliases": [
+    "dai siu",
+    "big and small"
+   ],
+   "pop": 20,
+   "tags": {
+    "kit": "dice",
+    "skill": false,
+    "vsHouse": true,
+    "origin": "china",
+    "pokerInName": false,
+    "dealer": true,
+    "numbers": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "three-card-poker",
+   "name": "Three Card Poker",
+   "aliases": [
+    "3 card poker"
+   ],
+   "pop": 20,
+   "tags": {
+    "kit": "cards",
+    "skill": true,
+    "vsHouse": true,
+    "origin": "uk",
+    "pokerInName": true,
+    "dealer": true,
+    "numbers": false,
+    "words": 3
+   }
+  },
+  {
+   "id": "pai-gow-poker",
+   "name": "Pai Gow Poker",
+   "pop": 20,
+   "tags": {
+    "kit": "cards",
+    "skill": true,
+    "vsHouse": true,
+    "origin": "usa",
+    "pokerInName": true,
+    "dealer": true,
+    "numbers": false,
+    "words": 3
+   }
+  },
+  {
+   "id": "pontoon",
+   "name": "Pontoon",
+   "pop": 20,
+   "tags": {
+    "kit": "cards",
+    "skill": true,
+    "vsHouse": true,
+    "origin": "uk",
+    "pokerInName": false,
+    "dealer": true,
+    "numbers": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "caribbean-stud",
+   "name": "Caribbean Stud",
+   "aliases": [
+    "caribbean stud poker"
+   ],
+   "pop": 15,
+   "tags": {
+    "kit": "cards",
+    "skill": true,
+    "vsHouse": true,
+    "origin": "other",
+    "pokerInName": false,
+    "dealer": true,
+    "numbers": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "casino-war",
+   "name": "Casino War",
+   "aliases": [
+    "war"
+   ],
+   "pop": 15,
+   "tags": {
+    "kit": "cards",
+    "skill": false,
+    "vsHouse": true,
+    "origin": "usa",
+    "pokerInName": false,
+    "dealer": true,
+    "numbers": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "let-it-ride",
+   "name": "Let It Ride",
+   "pop": 15,
+   "tags": {
+    "kit": "cards",
+    "skill": true,
+    "vsHouse": true,
+    "origin": "usa",
+    "pokerInName": false,
+    "dealer": true,
+    "numbers": false,
+    "words": 3
+   }
+  },
+  {
+   "id": "five-card-draw",
+   "name": "Five Card Draw",
+   "aliases": [
+    "draw poker"
+   ],
+   "pop": 15,
+   "tags": {
+    "kit": "cards",
+    "skill": true,
+    "vsHouse": false,
+    "origin": "usa",
+    "pokerInName": false,
+    "dealer": true,
+    "numbers": false,
+    "words": 3
+   }
+  },
+  {
+   "id": "spanish-21",
+   "name": "Spanish 21",
+   "pop": 10,
+   "tags": {
+    "kit": "cards",
+    "skill": true,
+    "vsHouse": true,
+    "origin": "spain",
+    "pokerInName": false,
+    "dealer": true,
+    "numbers": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "chuck-a-luck",
+   "name": "Chuck-a-luck",
+   "aliases": [
+    "chuck a luck",
+    "birdcage"
+   ],
+   "pop": 10,
+   "tags": {
+    "kit": "dice",
+    "skill": false,
+    "vsHouse": true,
+    "origin": "uk",
+    "pokerInName": false,
+    "dealer": true,
+    "numbers": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "crown-and-anchor",
+   "name": "Crown and Anchor",
+   "pop": 10,
+   "tags": {
+    "kit": "dice",
+    "skill": false,
+    "vsHouse": true,
+    "origin": "uk",
+    "pokerInName": false,
+    "dealer": true,
+    "numbers": false,
+    "words": 3
+   }
+  },
+  {
+   "id": "two-up",
+   "name": "Two-up",
+   "aliases": [
+    "two up"
+   ],
+   "pop": 10,
+   "tags": {
+    "kit": "other",
+    "skill": false,
+    "vsHouse": false,
+    "origin": "australia",
+    "pokerInName": false,
+    "dealer": true,
+    "numbers": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "faro",
+   "name": "Faro",
+   "aliases": [
+    "pharaoh"
+   ],
+   "pop": 10,
+   "tags": {
+    "kit": "cards",
+    "skill": false,
+    "vsHouse": true,
+    "origin": "france",
+    "pokerInName": false,
+    "dealer": true,
+    "numbers": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "mini-baccarat",
+   "name": "Mini Baccarat",
+   "aliases": [
+    "mini-baccarat"
+   ],
+   "pop": 10,
+   "tags": {
+    "kit": "cards",
+    "skill": false,
+    "vsHouse": true,
+    "origin": "usa",
+    "pokerInName": false,
+    "dealer": true,
+    "numbers": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "ultimate-texas-hold-em",
+   "name": "Ultimate Texas Hold'em",
+   "pop": 10,
+   "tags": {
+    "kit": "cards",
+    "skill": true,
+    "vsHouse": true,
+    "origin": "usa",
+    "pokerInName": false,
+    "dealer": true,
+    "numbers": false,
+    "words": 3
+   }
+  },
+  {
+   "id": "hi-lo",
+   "name": "Hi-Lo",
+   "aliases": [
+    "higher or lower",
+    "high-low"
+   ],
+   "pop": 10,
+   "tags": {
+    "kit": "cards",
+    "skill": true,
+    "vsHouse": true,
+    "origin": "other",
+    "pokerInName": false,
+    "dealer": true,
+    "numbers": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "pai-gow-tiles",
+   "name": "Pai Gow Tiles",
+   "pop": 5,
+   "tags": {
+    "kit": "tiles",
+    "skill": true,
+    "vsHouse": true,
+    "origin": "china",
+    "pokerInName": false,
+    "dealer": true,
+    "numbers": false,
+    "words": 3
+   }
+  },
+  {
+   "id": "fan-tan",
+   "name": "Fan-Tan",
+   "aliases": [
+    "fan tan"
+   ],
+   "pop": 5,
+   "tags": {
+    "kit": "other",
+    "skill": false,
+    "vsHouse": true,
+    "origin": "china",
+    "pokerInName": false,
+    "dealer": true,
+    "numbers": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "red-dog",
+   "name": "Red Dog",
+   "aliases": [
+    "acey deucey",
+    "in-between"
+   ],
+   "pop": 5,
+   "tags": {
+    "kit": "cards",
+    "skill": true,
+    "vsHouse": true,
+    "origin": "usa",
+    "pokerInName": false,
+    "dealer": true,
+    "numbers": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "hazard",
+   "name": "Hazard",
+   "pop": 5,
+   "tags": {
+    "kit": "dice",
+    "skill": false,
+    "vsHouse": true,
+    "origin": "uk",
+    "pokerInName": false,
+    "dealer": true,
+    "numbers": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "trente-et-quarante",
+   "name": "Trente et Quarante",
+   "aliases": [
+    "rouge et noir"
+   ],
+   "pop": 5,
+   "tags": {
+    "kit": "cards",
+    "skill": false,
+    "vsHouse": true,
+    "origin": "france",
+    "pokerInName": false,
+    "dealer": true,
+    "numbers": false,
+    "words": 3
+   }
+  },
+  {
+   "id": "boule",
+   "name": "Boule",
+   "aliases": [
+    "la boule"
+   ],
+   "pop": 5,
+   "tags": {
+    "kit": "wheel",
+    "skill": false,
+    "vsHouse": true,
+    "origin": "france",
+    "pokerInName": false,
+    "dealer": true,
+    "numbers": true,
+    "words": 1
+   }
+  },
+  {
+   "id": "pachislot",
+   "name": "Pachislot",
+   "aliases": [
+    "pachislo",
+    "pachi-slot"
+   ],
+   "pop": 5,
+   "tags": {
+    "kit": "machine",
+    "skill": true,
+    "vsHouse": true,
+    "origin": "japan",
+    "pokerInName": false,
+    "dealer": false,
+    "numbers": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "electronic-roulette",
+   "name": "Electronic Roulette",
+   "pop": 5,
+   "tags": {
+    "kit": "machine",
+    "skill": false,
+    "vsHouse": true,
+    "origin": "other",
+    "pokerInName": false,
+    "dealer": false,
+    "numbers": true,
+    "words": 2
+   }
+  },
+  {
+   "id": "razz",
+   "name": "Razz",
+   "pop": 5,
+   "tags": {
+    "kit": "cards",
+    "skill": true,
+    "vsHouse": false,
+    "origin": "usa",
+    "pokerInName": false,
+    "dealer": true,
+    "numbers": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "chinese-poker",
+   "name": "Chinese Poker",
+   "pop": 5,
+   "tags": {
+    "kit": "cards",
+    "skill": true,
+    "vsHouse": false,
+    "origin": "china",
+    "pokerInName": true,
+    "dealer": false,
+    "numbers": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "mississippi-stud",
+   "name": "Mississippi Stud",
+   "pop": 5,
+   "tags": {
+    "kit": "cards",
+    "skill": true,
+    "vsHouse": true,
+    "origin": "usa",
+    "pokerInName": false,
+    "dealer": true,
+    "numbers": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "dragon-tiger",
+   "name": "Dragon Tiger",
+   "pop": 5,
+   "tags": {
+    "kit": "cards",
+    "skill": false,
+    "vsHouse": true,
+    "origin": "other",
+    "pokerInName": false,
+    "dealer": true,
+    "numbers": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "teen-patti",
+   "name": "Teen Patti",
+   "pop": 5,
+   "tags": {
+    "kit": "cards",
+    "skill": true,
+    "vsHouse": false,
+    "origin": "other",
+    "pokerInName": false,
+    "dealer": false,
+    "numbers": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "andar-bahar",
+   "name": "Andar Bahar",
+   "pop": 5,
+   "tags": {
+    "kit": "cards",
+    "skill": false,
+    "vsHouse": true,
+    "origin": "other",
+    "pokerInName": false,
+    "dealer": true,
+    "numbers": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "crazy-time",
+   "name": "Crazy Time",
+   "pop": 5,
+   "tags": {
+    "kit": "wheel",
+    "skill": false,
+    "vsHouse": true,
+    "origin": "other",
+    "pokerInName": false,
+    "dealer": true,
+    "numbers": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "plinko",
+   "name": "Plinko",
+   "pop": 5,
+   "tags": {
+    "kit": "other",
+    "skill": false,
+    "vsHouse": true,
+    "origin": "usa",
+    "pokerInName": false,
+    "dealer": false,
+    "numbers": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "bank-craps",
+   "name": "Bank Craps",
+   "pop": 5,
+   "tags": {
+    "kit": "dice",
+    "skill": false,
+    "vsHouse": true,
+    "origin": "usa",
+    "pokerInName": false,
+    "dealer": true,
+    "numbers": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "klondike",
+   "name": "Klondike",
+   "pop": 5,
+   "tags": {
+    "kit": "dice",
+    "skill": false,
+    "vsHouse": true,
+    "origin": "uk",
+    "pokerInName": false,
+    "dealer": true,
+    "numbers": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "sports-pools",
+   "name": "Sports Pools",
+   "aliases": [
+    "football pools",
+    "the pools"
+   ],
+   "pop": 5,
+   "tags": {
+    "kit": "other",
+    "skill": true,
+    "vsHouse": false,
+    "origin": "uk",
+    "pokerInName": false,
+    "dealer": false,
+    "numbers": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "pull-tabs",
+   "name": "Pull Tabs",
+   "aliases": [
+    "pull-tab",
+    "break-open",
+    "nevada tickets"
+   ],
+   "pop": 5,
+   "tags": {
+    "kit": "other",
+    "skill": false,
+    "vsHouse": true,
+    "origin": "usa",
+    "pokerInName": false,
+    "dealer": false,
+    "numbers": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "crash",
+   "name": "Crash",
+   "aliases": [
+    "crash game"
+   ],
+   "pop": 5,
+   "tags": {
+    "kit": "machine",
+    "skill": true,
+    "vsHouse": true,
+    "origin": "other",
+    "pokerInName": false,
+    "dealer": false,
+    "numbers": false,
+    "words": 1
+   }
+  }
+ ]
+}

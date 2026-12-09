@@ -1,0 +1,1445 @@
+{
+ "id": "weather",
+ "title": "Weather",
+ "rules": "A kind of weather or something the weather does, by its everyday name, including named winds and things you see in the sky like rainbows. kind = rain (and other water falling), ice (snow, hail, frost), wind, storm, cloud (cloud, fog, mist, haze), sight (light shows like rainbows), heat, other. falls = falls from the sky. frozen = involves ice or snow. severe = can destroy buildings or kill people. temp = hot, cold or any (it can happen in any temperature). spins = a spinning column or swirl of air. tropical = forms mainly in the tropics. duration = how long it usually lasts: minutes, hours, days (or longer). water = wet: made of water or water droplets (ice doesn't count).",
+ "source": "Hand-made list: scripts/pools/lists/weather.txt (npm run pool:list weather)",
+ "built": "2026-12-09",
+ "answers": [
+  {
+   "id": "rain",
+   "name": "Rain",
+   "aliases": [
+    "raining",
+    "rainy",
+    "rainfall"
+   ],
+   "pop": 98,
+   "tags": {
+    "kind": "rain",
+    "falls": true,
+    "frozen": false,
+    "severe": false,
+    "temp": "any",
+    "spins": false,
+    "tropical": false,
+    "duration": "hours",
+    "water": true
+   }
+  },
+  {
+   "id": "snow",
+   "name": "Snow",
+   "aliases": [
+    "snowing",
+    "snowfall",
+    "snowy"
+   ],
+   "pop": 95,
+   "tags": {
+    "kind": "ice",
+    "falls": true,
+    "frozen": true,
+    "severe": false,
+    "temp": "cold",
+    "spins": false,
+    "tropical": false,
+    "duration": "hours",
+    "water": false
+   }
+  },
+  {
+   "id": "sun",
+   "name": "Sun",
+   "aliases": [
+    "sunshine",
+    "sunny",
+    "sunlight"
+   ],
+   "pop": 85,
+   "tags": {
+    "kind": "heat",
+    "falls": false,
+    "frozen": false,
+    "severe": false,
+    "temp": "hot",
+    "spins": false,
+    "tropical": false,
+    "duration": "hours",
+    "water": false
+   }
+  },
+  {
+   "id": "thunderstorm",
+   "name": "Thunderstorm",
+   "aliases": [
+    "thunder storm",
+    "storm",
+    "thunder and lightning"
+   ],
+   "pop": 80,
+   "tags": {
+    "kind": "storm",
+    "falls": true,
+    "frozen": false,
+    "severe": true,
+    "temp": "any",
+    "spins": false,
+    "tropical": false,
+    "duration": "hours",
+    "water": true
+   }
+  },
+  {
+   "id": "hail",
+   "name": "Hail",
+   "aliases": [
+    "hailstones"
+   ],
+   "pop": 80,
+   "tags": {
+    "kind": "ice",
+    "falls": true,
+    "frozen": true,
+    "severe": false,
+    "temp": "any",
+    "spins": false,
+    "tropical": false,
+    "duration": "minutes",
+    "water": false
+   }
+  },
+  {
+   "id": "wind",
+   "name": "Wind",
+   "aliases": [
+    "windy"
+   ],
+   "pop": 80,
+   "tags": {
+    "kind": "wind",
+    "falls": false,
+    "frozen": false,
+    "severe": false,
+    "temp": "any",
+    "spins": false,
+    "tropical": false,
+    "duration": "hours",
+    "water": false
+   }
+  },
+  {
+   "id": "tornado",
+   "name": "Tornado",
+   "aliases": [
+    "twister"
+   ],
+   "pop": 80,
+   "tags": {
+    "kind": "storm",
+    "falls": false,
+    "frozen": false,
+    "severe": true,
+    "temp": "any",
+    "spins": true,
+    "tropical": false,
+    "duration": "minutes",
+    "water": false
+   }
+  },
+  {
+   "id": "hurricane",
+   "name": "Hurricane",
+   "pop": 80,
+   "tags": {
+    "kind": "storm",
+    "falls": true,
+    "frozen": false,
+    "severe": true,
+    "temp": "hot",
+    "spins": true,
+    "tropical": true,
+    "duration": "days",
+    "water": true
+   }
+  },
+  {
+   "id": "fog",
+   "name": "Fog",
+   "aliases": [
+    "foggy"
+   ],
+   "pop": 75,
+   "tags": {
+    "kind": "cloud",
+    "falls": false,
+    "frozen": false,
+    "severe": false,
+    "temp": "any",
+    "spins": false,
+    "tropical": false,
+    "duration": "hours",
+    "water": true
+   }
+  },
+  {
+   "id": "lightning",
+   "name": "Lightning",
+   "pop": 75,
+   "tags": {
+    "kind": "storm",
+    "falls": false,
+    "frozen": false,
+    "severe": true,
+    "temp": "any",
+    "spins": false,
+    "tropical": false,
+    "duration": "minutes",
+    "water": false
+   }
+  },
+  {
+   "id": "thunder",
+   "name": "Thunder",
+   "pop": 70,
+   "tags": {
+    "kind": "storm",
+    "falls": false,
+    "frozen": false,
+    "severe": false,
+    "temp": "any",
+    "spins": false,
+    "tropical": false,
+    "duration": "minutes",
+    "water": false
+   }
+  },
+  {
+   "id": "cloud",
+   "name": "Cloud",
+   "aliases": [
+    "clouds",
+    "cloudy",
+    "overcast"
+   ],
+   "pop": 70,
+   "tags": {
+    "kind": "cloud",
+    "falls": false,
+    "frozen": false,
+    "severe": false,
+    "temp": "any",
+    "spins": false,
+    "tropical": false,
+    "duration": "hours",
+    "water": true
+   }
+  },
+  {
+   "id": "sleet",
+   "name": "Sleet",
+   "pop": 65,
+   "tags": {
+    "kind": "ice",
+    "falls": true,
+    "frozen": true,
+    "severe": false,
+    "temp": "cold",
+    "spins": false,
+    "tropical": false,
+    "duration": "hours",
+    "water": false
+   }
+  },
+  {
+   "id": "blizzard",
+   "name": "Blizzard",
+   "pop": 65,
+   "tags": {
+    "kind": "ice",
+    "falls": true,
+    "frozen": true,
+    "severe": true,
+    "temp": "cold",
+    "spins": false,
+    "tropical": false,
+    "duration": "days",
+    "water": false
+   }
+  },
+  {
+   "id": "rainbow",
+   "name": "Rainbow",
+   "pop": 65,
+   "tags": {
+    "kind": "sight",
+    "falls": false,
+    "frozen": false,
+    "severe": false,
+    "temp": "any",
+    "spins": false,
+    "tropical": false,
+    "duration": "minutes",
+    "water": false
+   }
+  },
+  {
+   "id": "drizzle",
+   "name": "Drizzle",
+   "pop": 60,
+   "tags": {
+    "kind": "rain",
+    "falls": true,
+    "frozen": false,
+    "severe": false,
+    "temp": "any",
+    "spins": false,
+    "tropical": false,
+    "duration": "hours",
+    "water": true
+   }
+  },
+  {
+   "id": "frost",
+   "name": "Frost",
+   "aliases": [
+    "frosty"
+   ],
+   "pop": 60,
+   "tags": {
+    "kind": "ice",
+    "falls": false,
+    "frozen": true,
+    "severe": false,
+    "temp": "cold",
+    "spins": false,
+    "tropical": false,
+    "duration": "hours",
+    "water": false
+   }
+  },
+  {
+   "id": "heatwave",
+   "name": "Heatwave",
+   "aliases": [
+    "heat wave",
+    "heat"
+   ],
+   "pop": 60,
+   "tags": {
+    "kind": "heat",
+    "falls": false,
+    "frozen": false,
+    "severe": true,
+    "temp": "hot",
+    "spins": false,
+    "tropical": false,
+    "duration": "days",
+    "water": false
+   }
+  },
+  {
+   "id": "mist",
+   "name": "Mist",
+   "aliases": [
+    "misty"
+   ],
+   "pop": 55,
+   "tags": {
+    "kind": "cloud",
+    "falls": false,
+    "frozen": false,
+    "severe": false,
+    "temp": "any",
+    "spins": false,
+    "tropical": false,
+    "duration": "hours",
+    "water": true
+   }
+  },
+  {
+   "id": "breeze",
+   "name": "Breeze",
+   "pop": 50,
+   "tags": {
+    "kind": "wind",
+    "falls": false,
+    "frozen": false,
+    "severe": false,
+    "temp": "any",
+    "spins": false,
+    "tropical": false,
+    "duration": "hours",
+    "water": false
+   }
+  },
+  {
+   "id": "drought",
+   "name": "Drought",
+   "pop": 50,
+   "tags": {
+    "kind": "heat",
+    "falls": false,
+    "frozen": false,
+    "severe": true,
+    "temp": "hot",
+    "spins": false,
+    "tropical": false,
+    "duration": "days",
+    "water": false
+   }
+  },
+  {
+   "id": "monsoon",
+   "name": "Monsoon",
+   "pop": 50,
+   "tags": {
+    "kind": "rain",
+    "falls": true,
+    "frozen": false,
+    "severe": true,
+    "temp": "hot",
+    "spins": false,
+    "tropical": true,
+    "duration": "days",
+    "water": true
+   }
+  },
+  {
+   "id": "typhoon",
+   "name": "Typhoon",
+   "pop": 50,
+   "tags": {
+    "kind": "storm",
+    "falls": true,
+    "frozen": false,
+    "severe": true,
+    "temp": "hot",
+    "spins": true,
+    "tropical": true,
+    "duration": "days",
+    "water": true
+   }
+  },
+  {
+   "id": "cyclone",
+   "name": "Cyclone",
+   "aliases": [
+    "tropical cyclone"
+   ],
+   "pop": 45,
+   "tags": {
+    "kind": "storm",
+    "falls": true,
+    "frozen": false,
+    "severe": true,
+    "temp": "hot",
+    "spins": true,
+    "tropical": true,
+    "duration": "days",
+    "water": true
+   }
+  },
+  {
+   "id": "flood",
+   "name": "Flood",
+   "aliases": [
+    "flooding",
+    "flash flood"
+   ],
+   "pop": 45,
+   "tags": {
+    "kind": "rain",
+    "falls": false,
+    "frozen": false,
+    "severe": true,
+    "temp": "any",
+    "spins": false,
+    "tropical": false,
+    "duration": "days",
+    "water": true
+   }
+  },
+  {
+   "id": "humidity",
+   "name": "Humidity",
+   "aliases": [
+    "humid",
+    "muggy"
+   ],
+   "pop": 40,
+   "tags": {
+    "kind": "heat",
+    "falls": false,
+    "frozen": false,
+    "severe": false,
+    "temp": "hot",
+    "spins": false,
+    "tropical": false,
+    "duration": "hours",
+    "water": true
+   }
+  },
+  {
+   "id": "gale",
+   "name": "Gale",
+   "aliases": [
+    "gale force winds",
+    "gales"
+   ],
+   "pop": 40,
+   "tags": {
+    "kind": "wind",
+    "falls": false,
+    "frozen": false,
+    "severe": true,
+    "temp": "any",
+    "spins": false,
+    "tropical": false,
+    "duration": "hours",
+    "water": false
+   }
+  },
+  {
+   "id": "sandstorm",
+   "name": "Sandstorm",
+   "aliases": [
+    "sand storm",
+    "dust storm",
+    "haboob"
+   ],
+   "pop": 40,
+   "tags": {
+    "kind": "wind",
+    "falls": false,
+    "frozen": false,
+    "severe": true,
+    "temp": "hot",
+    "spins": false,
+    "tropical": false,
+    "duration": "hours",
+    "water": false
+   }
+  },
+  {
+   "id": "northern-lights",
+   "name": "Northern lights",
+   "aliases": [
+    "aurora",
+    "aurora borealis",
+    "southern lights",
+    "aurora australis"
+   ],
+   "pop": 40,
+   "tags": {
+    "kind": "sight",
+    "falls": false,
+    "frozen": false,
+    "severe": false,
+    "temp": "cold",
+    "spins": false,
+    "tropical": false,
+    "duration": "hours",
+    "water": false
+   }
+  },
+  {
+   "id": "dew",
+   "name": "Dew",
+   "pop": 35,
+   "tags": {
+    "kind": "rain",
+    "falls": false,
+    "frozen": false,
+    "severe": false,
+    "temp": "any",
+    "spins": false,
+    "tropical": false,
+    "duration": "hours",
+    "water": true
+   }
+  },
+  {
+   "id": "snowstorm",
+   "name": "Snowstorm",
+   "aliases": [
+    "snow storm"
+   ],
+   "pop": 35,
+   "tags": {
+    "kind": "ice",
+    "falls": true,
+    "frozen": true,
+    "severe": true,
+    "temp": "cold",
+    "spins": false,
+    "tropical": false,
+    "duration": "hours",
+    "water": false
+   }
+  },
+  {
+   "id": "smog",
+   "name": "Smog",
+   "pop": 35,
+   "tags": {
+    "kind": "cloud",
+    "falls": false,
+    "frozen": false,
+    "severe": false,
+    "temp": "any",
+    "spins": false,
+    "tropical": false,
+    "duration": "days",
+    "water": false
+   }
+  },
+  {
+   "id": "ice-storm",
+   "name": "Ice storm",
+   "aliases": [
+    "freezing rain"
+   ],
+   "pop": 30,
+   "tags": {
+    "kind": "ice",
+    "falls": true,
+    "frozen": true,
+    "severe": true,
+    "temp": "cold",
+    "spins": false,
+    "tropical": false,
+    "duration": "hours",
+    "water": false
+   }
+  },
+  {
+   "id": "black-ice",
+   "name": "Black ice",
+   "pop": 30,
+   "tags": {
+    "kind": "ice",
+    "falls": false,
+    "frozen": true,
+    "severe": true,
+    "temp": "cold",
+    "spins": false,
+    "tropical": false,
+    "duration": "hours",
+    "water": false
+   }
+  },
+  {
+   "id": "downpour",
+   "name": "Downpour",
+   "aliases": [
+    "deluge",
+    "torrential rain",
+    "cloudburst"
+   ],
+   "pop": 30,
+   "tags": {
+    "kind": "rain",
+    "falls": true,
+    "frozen": false,
+    "severe": false,
+    "temp": "any",
+    "spins": false,
+    "tropical": false,
+    "duration": "minutes",
+    "water": true
+   }
+  },
+  {
+   "id": "shower",
+   "name": "Shower",
+   "aliases": [
+    "showers",
+    "rain shower"
+   ],
+   "pop": 30,
+   "tags": {
+    "kind": "rain",
+    "falls": true,
+    "frozen": false,
+    "severe": false,
+    "temp": "any",
+    "spins": false,
+    "tropical": false,
+    "duration": "minutes",
+    "water": true
+   }
+  },
+  {
+   "id": "hailstorm",
+   "name": "Hailstorm",
+   "pop": 25,
+   "tags": {
+    "kind": "ice",
+    "falls": true,
+    "frozen": true,
+    "severe": true,
+    "temp": "any",
+    "spins": false,
+    "tropical": false,
+    "duration": "minutes",
+    "water": false
+   }
+  },
+  {
+   "id": "haze",
+   "name": "Haze",
+   "aliases": [
+    "hazy"
+   ],
+   "pop": 25,
+   "tags": {
+    "kind": "cloud",
+    "falls": false,
+    "frozen": false,
+    "severe": false,
+    "temp": "any",
+    "spins": false,
+    "tropical": false,
+    "duration": "hours",
+    "water": false
+   }
+  },
+  {
+   "id": "snowflake",
+   "name": "Snowflake",
+   "aliases": [
+    "snowflakes"
+   ],
+   "pop": 25,
+   "tags": {
+    "kind": "ice",
+    "falls": true,
+    "frozen": true,
+    "severe": false,
+    "temp": "cold",
+    "spins": false,
+    "tropical": false,
+    "duration": "minutes",
+    "water": false
+   }
+  },
+  {
+   "id": "avalanche",
+   "name": "Avalanche",
+   "pop": 25,
+   "tags": {
+    "kind": "ice",
+    "falls": false,
+    "frozen": true,
+    "severe": true,
+    "temp": "cold",
+    "spins": false,
+    "tropical": false,
+    "duration": "minutes",
+    "water": false
+   }
+  },
+  {
+   "id": "whiteout",
+   "name": "Whiteout",
+   "aliases": [
+    "white out"
+   ],
+   "pop": 20,
+   "tags": {
+    "kind": "ice",
+    "falls": true,
+    "frozen": true,
+    "severe": true,
+    "temp": "cold",
+    "spins": false,
+    "tropical": false,
+    "duration": "hours",
+    "water": false
+   }
+  },
+  {
+   "id": "waterspout",
+   "name": "Waterspout",
+   "aliases": [
+    "water spout"
+   ],
+   "pop": 20,
+   "tags": {
+    "kind": "storm",
+    "falls": false,
+    "frozen": false,
+    "severe": true,
+    "temp": "any",
+    "spins": true,
+    "tropical": true,
+    "duration": "minutes",
+    "water": true
+   }
+  },
+  {
+   "id": "dust-devil",
+   "name": "Dust devil",
+   "pop": 20,
+   "tags": {
+    "kind": "wind",
+    "falls": false,
+    "frozen": false,
+    "severe": false,
+    "temp": "hot",
+    "spins": true,
+    "tropical": false,
+    "duration": "minutes",
+    "water": false
+   }
+  },
+  {
+   "id": "mirage",
+   "name": "Mirage",
+   "pop": 20,
+   "tags": {
+    "kind": "sight",
+    "falls": false,
+    "frozen": false,
+    "severe": false,
+    "temp": "hot",
+    "spins": false,
+    "tropical": false,
+    "duration": "minutes",
+    "water": false
+   }
+  },
+  {
+   "id": "flurries",
+   "name": "Flurries",
+   "aliases": [
+    "snow flurries",
+    "flurry"
+   ],
+   "pop": 20,
+   "tags": {
+    "kind": "ice",
+    "falls": true,
+    "frozen": true,
+    "severe": false,
+    "temp": "cold",
+    "spins": false,
+    "tropical": false,
+    "duration": "minutes",
+    "water": false
+   }
+  },
+  {
+   "id": "cold-snap",
+   "name": "Cold snap",
+   "aliases": [
+    "cold spell",
+    "cold wave",
+    "freeze"
+   ],
+   "pop": 20,
+   "tags": {
+    "kind": "other",
+    "falls": false,
+    "frozen": false,
+    "severe": false,
+    "temp": "cold",
+    "spins": false,
+    "tropical": false,
+    "duration": "days",
+    "water": false
+   }
+  },
+  {
+   "id": "tropical-storm",
+   "name": "Tropical storm",
+   "pop": 20,
+   "tags": {
+    "kind": "storm",
+    "falls": true,
+    "frozen": false,
+    "severe": true,
+    "temp": "hot",
+    "spins": true,
+    "tropical": true,
+    "duration": "days",
+    "water": true
+   }
+  },
+  {
+   "id": "polar-vortex",
+   "name": "Polar vortex",
+   "pop": 20,
+   "tags": {
+    "kind": "other",
+    "falls": false,
+    "frozen": false,
+    "severe": true,
+    "temp": "cold",
+    "spins": true,
+    "tropical": false,
+    "duration": "days",
+    "water": false
+   }
+  },
+  {
+   "id": "el-nino",
+   "name": "El Niño",
+   "aliases": [
+    "el nino"
+   ],
+   "pop": 20,
+   "tags": {
+    "kind": "other",
+    "falls": false,
+    "frozen": false,
+    "severe": false,
+    "temp": "hot",
+    "spins": false,
+    "tropical": true,
+    "duration": "days",
+    "water": false
+   }
+  },
+  {
+   "id": "acid-rain",
+   "name": "Acid rain",
+   "pop": 20,
+   "tags": {
+    "kind": "rain",
+    "falls": true,
+    "frozen": false,
+    "severe": false,
+    "temp": "any",
+    "spins": false,
+    "tropical": false,
+    "duration": "hours",
+    "water": true
+   }
+  },
+  {
+   "id": "wildfire",
+   "name": "Wildfire",
+   "aliases": [
+    "bushfire",
+    "forest fire"
+   ],
+   "pop": 20,
+   "tags": {
+    "kind": "heat",
+    "falls": false,
+    "frozen": false,
+    "severe": true,
+    "temp": "hot",
+    "spins": false,
+    "tropical": false,
+    "duration": "days",
+    "water": false
+   }
+  },
+  {
+   "id": "heat-haze",
+   "name": "Heat haze",
+   "pop": 15,
+   "tags": {
+    "kind": "sight",
+    "falls": false,
+    "frozen": false,
+    "severe": false,
+    "temp": "hot",
+    "spins": false,
+    "tropical": false,
+    "duration": "hours",
+    "water": false
+   }
+  },
+  {
+   "id": "squall",
+   "name": "Squall",
+   "pop": 15,
+   "tags": {
+    "kind": "wind",
+    "falls": true,
+    "frozen": false,
+    "severe": false,
+    "temp": "any",
+    "spins": false,
+    "tropical": false,
+    "duration": "minutes",
+    "water": false
+   }
+  },
+  {
+   "id": "thaw",
+   "name": "Thaw",
+   "pop": 15,
+   "tags": {
+    "kind": "other",
+    "falls": false,
+    "frozen": false,
+    "severe": false,
+    "temp": "any",
+    "spins": false,
+    "tropical": false,
+    "duration": "days",
+    "water": true
+   }
+  },
+  {
+   "id": "hoarfrost",
+   "name": "Hoarfrost",
+   "aliases": [
+    "hoar frost",
+    "rime"
+   ],
+   "pop": 15,
+   "tags": {
+    "kind": "ice",
+    "falls": false,
+    "frozen": true,
+    "severe": false,
+    "temp": "cold",
+    "spins": false,
+    "tropical": false,
+    "duration": "hours",
+    "water": false
+   }
+  },
+  {
+   "id": "freezing-fog",
+   "name": "Freezing fog",
+   "pop": 15,
+   "tags": {
+    "kind": "cloud",
+    "falls": false,
+    "frozen": true,
+    "severe": false,
+    "temp": "cold",
+    "spins": false,
+    "tropical": false,
+    "duration": "hours",
+    "water": true
+   }
+  },
+  {
+   "id": "indian-summer",
+   "name": "Indian summer",
+   "pop": 15,
+   "tags": {
+    "kind": "heat",
+    "falls": false,
+    "frozen": false,
+    "severe": false,
+    "temp": "hot",
+    "spins": false,
+    "tropical": false,
+    "duration": "days",
+    "water": false
+   }
+  },
+  {
+   "id": "trade-winds",
+   "name": "Trade winds",
+   "aliases": [
+    "trade wind"
+   ],
+   "pop": 15,
+   "tags": {
+    "kind": "wind",
+    "falls": false,
+    "frozen": false,
+    "severe": false,
+    "temp": "hot",
+    "spins": false,
+    "tropical": true,
+    "duration": "days",
+    "water": false
+   }
+  },
+  {
+   "id": "jet-stream",
+   "name": "Jet stream",
+   "pop": 15,
+   "tags": {
+    "kind": "wind",
+    "falls": false,
+    "frozen": false,
+    "severe": false,
+    "temp": "any",
+    "spins": false,
+    "tropical": false,
+    "duration": "days",
+    "water": false
+   }
+  },
+  {
+   "id": "icicle",
+   "name": "Icicle",
+   "aliases": [
+    "icicles"
+   ],
+   "pop": 15,
+   "tags": {
+    "kind": "ice",
+    "falls": false,
+    "frozen": true,
+    "severe": false,
+    "temp": "cold",
+    "spins": false,
+    "tropical": false,
+    "duration": "days",
+    "water": false
+   }
+  },
+  {
+   "id": "cold-front",
+   "name": "Cold front",
+   "pop": 15,
+   "tags": {
+    "kind": "other",
+    "falls": false,
+    "frozen": false,
+    "severe": false,
+    "temp": "cold",
+    "spins": false,
+    "tropical": false,
+    "duration": "hours",
+    "water": false
+   }
+  },
+  {
+   "id": "derecho",
+   "name": "Derecho",
+   "pop": 10,
+   "tags": {
+    "kind": "storm",
+    "falls": false,
+    "frozen": false,
+    "severe": true,
+    "temp": "any",
+    "spins": false,
+    "tropical": false,
+    "duration": "hours",
+    "water": false
+   }
+  },
+  {
+   "id": "microburst",
+   "name": "Microburst",
+   "pop": 10,
+   "tags": {
+    "kind": "wind",
+    "falls": false,
+    "frozen": false,
+    "severe": true,
+    "temp": "any",
+    "spins": false,
+    "tropical": false,
+    "duration": "minutes",
+    "water": false
+   }
+  },
+  {
+   "id": "mistral",
+   "name": "Mistral",
+   "pop": 10,
+   "tags": {
+    "kind": "wind",
+    "falls": false,
+    "frozen": false,
+    "severe": false,
+    "temp": "cold",
+    "spins": false,
+    "tropical": false,
+    "duration": "days",
+    "water": false
+   }
+  },
+  {
+   "id": "sirocco",
+   "name": "Sirocco",
+   "aliases": [
+    "scirocco"
+   ],
+   "pop": 10,
+   "tags": {
+    "kind": "wind",
+    "falls": false,
+    "frozen": false,
+    "severe": false,
+    "temp": "hot",
+    "spins": false,
+    "tropical": false,
+    "duration": "days",
+    "water": false
+   }
+  },
+  {
+   "id": "halo",
+   "name": "Halo",
+   "aliases": [
+    "sun halo",
+    "moon halo"
+   ],
+   "pop": 10,
+   "tags": {
+    "kind": "sight",
+    "falls": false,
+    "frozen": false,
+    "severe": false,
+    "temp": "cold",
+    "spins": false,
+    "tropical": false,
+    "duration": "hours",
+    "water": false
+   }
+  },
+  {
+   "id": "ball-lightning",
+   "name": "Ball lightning",
+   "pop": 10,
+   "tags": {
+    "kind": "storm",
+    "falls": false,
+    "frozen": false,
+    "severe": false,
+    "temp": "any",
+    "spins": false,
+    "tropical": false,
+    "duration": "minutes",
+    "water": false
+   }
+  },
+  {
+   "id": "warm-front",
+   "name": "Warm front",
+   "pop": 10,
+   "tags": {
+    "kind": "other",
+    "falls": false,
+    "frozen": false,
+    "severe": false,
+    "temp": "hot",
+    "spins": false,
+    "tropical": false,
+    "duration": "hours",
+    "water": false
+   }
+  },
+  {
+   "id": "sea-fog",
+   "name": "Sea fog",
+   "aliases": [
+    "haar",
+    "fret"
+   ],
+   "pop": 10,
+   "tags": {
+    "kind": "cloud",
+    "falls": false,
+    "frozen": false,
+    "severe": false,
+    "temp": "any",
+    "spins": false,
+    "tropical": false,
+    "duration": "hours",
+    "water": true
+   }
+  },
+  {
+   "id": "supercell",
+   "name": "Supercell",
+   "pop": 10,
+   "tags": {
+    "kind": "storm",
+    "falls": true,
+    "frozen": false,
+    "severe": true,
+    "temp": "any",
+    "spins": true,
+    "tropical": false,
+    "duration": "hours",
+    "water": true
+   }
+  },
+  {
+   "id": "funnel-cloud",
+   "name": "Funnel cloud",
+   "pop": 10,
+   "tags": {
+    "kind": "storm",
+    "falls": false,
+    "frozen": false,
+    "severe": false,
+    "temp": "any",
+    "spins": true,
+    "tropical": false,
+    "duration": "minutes",
+    "water": true
+   }
+  },
+  {
+   "id": "bomb-cyclone",
+   "name": "Bomb cyclone",
+   "pop": 10,
+   "tags": {
+    "kind": "storm",
+    "falls": true,
+    "frozen": false,
+    "severe": true,
+    "temp": "cold",
+    "spins": true,
+    "tropical": false,
+    "duration": "days",
+    "water": true
+   }
+  },
+  {
+   "id": "chinook",
+   "name": "Chinook",
+   "aliases": [
+    "chinook wind"
+   ],
+   "pop": 8,
+   "tags": {
+    "kind": "wind",
+    "falls": false,
+    "frozen": false,
+    "severe": false,
+    "temp": "hot",
+    "spins": false,
+    "tropical": false,
+    "duration": "days",
+    "water": false
+   }
+  },
+  {
+   "id": "fohn",
+   "name": "Föhn",
+   "aliases": [
+    "foehn"
+   ],
+   "pop": 8,
+   "tags": {
+    "kind": "wind",
+    "falls": false,
+    "frozen": false,
+    "severe": false,
+    "temp": "hot",
+    "spins": false,
+    "tropical": false,
+    "duration": "days",
+    "water": false
+   }
+  },
+  {
+   "id": "graupel",
+   "name": "Graupel",
+   "aliases": [
+    "snow pellets"
+   ],
+   "pop": 5,
+   "tags": {
+    "kind": "ice",
+    "falls": true,
+    "frozen": true,
+    "severe": false,
+    "temp": "cold",
+    "spins": false,
+    "tropical": false,
+    "duration": "minutes",
+    "water": false
+   }
+  },
+  {
+   "id": "sun-dog",
+   "name": "Sun dog",
+   "aliases": [
+    "sundog",
+    "parhelion"
+   ],
+   "pop": 5,
+   "tags": {
+    "kind": "sight",
+    "falls": false,
+    "frozen": false,
+    "severe": false,
+    "temp": "cold",
+    "spins": false,
+    "tropical": false,
+    "duration": "minutes",
+    "water": false
+   }
+  },
+  {
+   "id": "frostbite",
+   "name": "Frostbite",
+   "pop": 5,
+   "tags": {
+    "kind": "other",
+    "falls": false,
+    "frozen": true,
+    "severe": true,
+    "temp": "cold",
+    "spins": false,
+    "tropical": false,
+    "duration": "hours",
+    "water": false
+   }
+  },
+  {
+   "id": "blood-rain",
+   "name": "Blood rain",
+   "aliases": [
+    "red rain"
+   ],
+   "pop": 5,
+   "tags": {
+    "kind": "rain",
+    "falls": true,
+    "frozen": false,
+    "severe": false,
+    "temp": "any",
+    "spins": false,
+    "tropical": false,
+    "duration": "hours",
+    "water": true
+   }
+  },
+  {
+   "id": "moonbow",
+   "name": "Moonbow",
+   "aliases": [
+    "lunar rainbow"
+   ],
+   "pop": 5,
+   "tags": {
+    "kind": "sight",
+    "falls": false,
+    "frozen": false,
+    "severe": false,
+    "temp": "any",
+    "spins": false,
+    "tropical": false,
+    "duration": "minutes",
+    "water": false
+   }
+  },
+  {
+   "id": "snow-squall",
+   "name": "Snow squall",
+   "pop": 5,
+   "tags": {
+    "kind": "ice",
+    "falls": true,
+    "frozen": true,
+    "severe": true,
+    "temp": "cold",
+    "spins": false,
+    "tropical": false,
+    "duration": "minutes",
+    "water": false
+   }
+  }
+ ]
+}

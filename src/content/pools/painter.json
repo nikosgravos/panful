@@ -1,0 +1,1527 @@
+{
+ "id": "painter",
+ "title": "Painters",
+ "rules": "A famous painter or artist known for paintings, by the name people know them by. movement = renaissance (before 1600), baroque (1600s), romantic (1700s and 1800s before Impressionism), impressionist (Impressionists and Post-Impressionists), modern (about 1900 to 1950), postwar (after 1950). from = the country they were born in (today's name). born = the century they were born in: 1200s, 1300s, 1400s, 1500s, 1600s, 1700s, 1800s, 1900s. female = the artist is a woman. sculptor = also famous as a sculptor. diedYoung = died before the age of 40. selfPortrait = famous for self-portraits. alive = still alive.",
+ "source": "Hand-made list: scripts/pools/lists/painter.txt (npm run pool:list painter)",
+ "built": "2026-12-09",
+ "answers": [
+  {
+   "id": "leonardo-da-vinci",
+   "name": "Leonardo da Vinci",
+   "aliases": [
+    "da vinci",
+    "leonardo"
+   ],
+   "pop": 98,
+   "tags": {
+    "movement": "renaissance",
+    "from": "italy",
+    "born": "1400s",
+    "female": false,
+    "sculptor": true,
+    "diedYoung": false,
+    "selfPortrait": false,
+    "alive": false
+   }
+  },
+  {
+   "id": "picasso",
+   "name": "Picasso",
+   "aliases": [
+    "pablo picasso"
+   ],
+   "pop": 95,
+   "tags": {
+    "movement": "modern",
+    "from": "spain",
+    "born": "1800s",
+    "female": false,
+    "sculptor": true,
+    "diedYoung": false,
+    "selfPortrait": false,
+    "alive": false
+   }
+  },
+  {
+   "id": "van-gogh",
+   "name": "Van Gogh",
+   "aliases": [
+    "vincent van gogh"
+   ],
+   "pop": 95,
+   "tags": {
+    "movement": "impressionist",
+    "from": "netherlands",
+    "born": "1800s",
+    "female": false,
+    "sculptor": false,
+    "diedYoung": true,
+    "selfPortrait": true,
+    "alive": false
+   }
+  },
+  {
+   "id": "michelangelo",
+   "name": "Michelangelo",
+   "pop": 90,
+   "tags": {
+    "movement": "renaissance",
+    "from": "italy",
+    "born": "1400s",
+    "female": false,
+    "sculptor": true,
+    "diedYoung": false,
+    "selfPortrait": false,
+    "alive": false
+   }
+  },
+  {
+   "id": "monet",
+   "name": "Monet",
+   "aliases": [
+    "claude monet"
+   ],
+   "pop": 85,
+   "tags": {
+    "movement": "impressionist",
+    "from": "france",
+    "born": "1800s",
+    "female": false,
+    "sculptor": false,
+    "diedYoung": false,
+    "selfPortrait": false,
+    "alive": false
+   }
+  },
+  {
+   "id": "rembrandt",
+   "name": "Rembrandt",
+   "aliases": [
+    "rembrandt van rijn"
+   ],
+   "pop": 75,
+   "tags": {
+    "movement": "baroque",
+    "from": "netherlands",
+    "born": "1600s",
+    "female": false,
+    "sculptor": false,
+    "diedYoung": false,
+    "selfPortrait": true,
+    "alive": false
+   }
+  },
+  {
+   "id": "salvador-dali",
+   "name": "Salvador Dalí",
+   "aliases": [
+    "dali",
+    "dalí"
+   ],
+   "pop": 75,
+   "tags": {
+    "movement": "modern",
+    "from": "spain",
+    "born": "1900s",
+    "female": false,
+    "sculptor": true,
+    "diedYoung": false,
+    "selfPortrait": false,
+    "alive": false
+   }
+  },
+  {
+   "id": "andy-warhol",
+   "name": "Andy Warhol",
+   "aliases": [
+    "warhol"
+   ],
+   "pop": 70,
+   "tags": {
+    "movement": "postwar",
+    "from": "usa",
+    "born": "1900s",
+    "female": false,
+    "sculptor": false,
+    "diedYoung": false,
+    "selfPortrait": false,
+    "alive": false
+   }
+  },
+  {
+   "id": "frida-kahlo",
+   "name": "Frida Kahlo",
+   "aliases": [
+    "frida",
+    "kahlo"
+   ],
+   "pop": 70,
+   "tags": {
+    "movement": "modern",
+    "from": "mexico",
+    "born": "1900s",
+    "female": true,
+    "sculptor": false,
+    "diedYoung": false,
+    "selfPortrait": true,
+    "alive": false
+   }
+  },
+  {
+   "id": "raphael",
+   "name": "Raphael",
+   "aliases": [
+    "raffaello"
+   ],
+   "pop": 60,
+   "tags": {
+    "movement": "renaissance",
+    "from": "italy",
+    "born": "1400s",
+    "female": false,
+    "sculptor": false,
+    "diedYoung": true,
+    "selfPortrait": false,
+    "alive": false
+   }
+  },
+  {
+   "id": "bob-ross",
+   "name": "Bob Ross",
+   "pop": 60,
+   "tags": {
+    "movement": "postwar",
+    "from": "usa",
+    "born": "1900s",
+    "female": false,
+    "sculptor": false,
+    "diedYoung": false,
+    "selfPortrait": false,
+    "alive": false
+   }
+  },
+  {
+   "id": "banksy",
+   "name": "Banksy",
+   "pop": 55,
+   "tags": {
+    "movement": "postwar",
+    "from": "uk",
+    "born": "1900s",
+    "female": false,
+    "sculptor": false,
+    "diedYoung": false,
+    "selfPortrait": false,
+    "alive": true
+   }
+  },
+  {
+   "id": "jackson-pollock",
+   "name": "Jackson Pollock",
+   "aliases": [
+    "pollock"
+   ],
+   "pop": 50,
+   "tags": {
+    "movement": "postwar",
+    "from": "usa",
+    "born": "1900s",
+    "female": false,
+    "sculptor": false,
+    "diedYoung": false,
+    "selfPortrait": false,
+    "alive": false
+   }
+  },
+  {
+   "id": "renoir",
+   "name": "Renoir",
+   "aliases": [
+    "pierre-auguste renoir"
+   ],
+   "pop": 50,
+   "tags": {
+    "movement": "impressionist",
+    "from": "france",
+    "born": "1800s",
+    "female": false,
+    "sculptor": false,
+    "diedYoung": false,
+    "selfPortrait": false,
+    "alive": false
+   }
+  },
+  {
+   "id": "matisse",
+   "name": "Matisse",
+   "aliases": [
+    "henri matisse"
+   ],
+   "pop": 50,
+   "tags": {
+    "movement": "modern",
+    "from": "france",
+    "born": "1800s",
+    "female": false,
+    "sculptor": true,
+    "diedYoung": false,
+    "selfPortrait": false,
+    "alive": false
+   }
+  },
+  {
+   "id": "botticelli",
+   "name": "Botticelli",
+   "aliases": [
+    "sandro botticelli"
+   ],
+   "pop": 45,
+   "tags": {
+    "movement": "renaissance",
+    "from": "italy",
+    "born": "1400s",
+    "female": false,
+    "sculptor": false,
+    "diedYoung": false,
+    "selfPortrait": false,
+    "alive": false
+   }
+  },
+  {
+   "id": "caravaggio",
+   "name": "Caravaggio",
+   "pop": 45,
+   "tags": {
+    "movement": "baroque",
+    "from": "italy",
+    "born": "1500s",
+    "female": false,
+    "sculptor": false,
+    "diedYoung": true,
+    "selfPortrait": false,
+    "alive": false
+   }
+  },
+  {
+   "id": "vermeer",
+   "name": "Vermeer",
+   "aliases": [
+    "johannes vermeer"
+   ],
+   "pop": 45,
+   "tags": {
+    "movement": "baroque",
+    "from": "netherlands",
+    "born": "1600s",
+    "female": false,
+    "sculptor": false,
+    "diedYoung": false,
+    "selfPortrait": false,
+    "alive": false
+   }
+  },
+  {
+   "id": "degas",
+   "name": "Degas",
+   "aliases": [
+    "edgar degas"
+   ],
+   "pop": 45,
+   "tags": {
+    "movement": "impressionist",
+    "from": "france",
+    "born": "1800s",
+    "female": false,
+    "sculptor": true,
+    "diedYoung": false,
+    "selfPortrait": false,
+    "alive": false
+   }
+  },
+  {
+   "id": "cezanne",
+   "name": "Cézanne",
+   "aliases": [
+    "cezanne",
+    "paul cézanne"
+   ],
+   "pop": 40,
+   "tags": {
+    "movement": "impressionist",
+    "from": "france",
+    "born": "1800s",
+    "female": false,
+    "sculptor": false,
+    "diedYoung": false,
+    "selfPortrait": false,
+    "alive": false
+   }
+  },
+  {
+   "id": "gauguin",
+   "name": "Gauguin",
+   "aliases": [
+    "paul gauguin"
+   ],
+   "pop": 40,
+   "tags": {
+    "movement": "impressionist",
+    "from": "france",
+    "born": "1800s",
+    "female": false,
+    "sculptor": true,
+    "diedYoung": false,
+    "selfPortrait": false,
+    "alive": false
+   }
+  },
+  {
+   "id": "manet",
+   "name": "Manet",
+   "aliases": [
+    "édouard manet"
+   ],
+   "pop": 40,
+   "tags": {
+    "movement": "impressionist",
+    "from": "france",
+    "born": "1800s",
+    "female": false,
+    "sculptor": false,
+    "diedYoung": false,
+    "selfPortrait": false,
+    "alive": false
+   }
+  },
+  {
+   "id": "klimt",
+   "name": "Klimt",
+   "aliases": [
+    "gustav klimt"
+   ],
+   "pop": 40,
+   "tags": {
+    "movement": "modern",
+    "from": "austria",
+    "born": "1800s",
+    "female": false,
+    "sculptor": false,
+    "diedYoung": false,
+    "selfPortrait": false,
+    "alive": false
+   }
+  },
+  {
+   "id": "munch",
+   "name": "Munch",
+   "aliases": [
+    "edvard munch"
+   ],
+   "pop": 40,
+   "tags": {
+    "movement": "modern",
+    "from": "norway",
+    "born": "1800s",
+    "female": false,
+    "sculptor": false,
+    "diedYoung": false,
+    "selfPortrait": true,
+    "alive": false
+   }
+  },
+  {
+   "id": "turner",
+   "name": "Turner",
+   "aliases": [
+    "jmw turner",
+    "j.m.w. turner"
+   ],
+   "pop": 40,
+   "tags": {
+    "movement": "romantic",
+    "from": "uk",
+    "born": "1700s",
+    "female": false,
+    "sculptor": false,
+    "diedYoung": false,
+    "selfPortrait": false,
+    "alive": false
+   }
+  },
+  {
+   "id": "goya",
+   "name": "Goya",
+   "aliases": [
+    "francisco goya"
+   ],
+   "pop": 35,
+   "tags": {
+    "movement": "romantic",
+    "from": "spain",
+    "born": "1700s",
+    "female": false,
+    "sculptor": false,
+    "diedYoung": false,
+    "selfPortrait": false,
+    "alive": false
+   }
+  },
+  {
+   "id": "magritte",
+   "name": "Magritte",
+   "aliases": [
+    "rené magritte"
+   ],
+   "pop": 35,
+   "tags": {
+    "movement": "modern",
+    "from": "belgium",
+    "born": "1800s",
+    "female": false,
+    "sculptor": false,
+    "diedYoung": false,
+    "selfPortrait": false,
+    "alive": false
+   }
+  },
+  {
+   "id": "kandinsky",
+   "name": "Kandinsky",
+   "aliases": [
+    "wassily kandinsky"
+   ],
+   "pop": 35,
+   "tags": {
+    "movement": "modern",
+    "from": "russia",
+    "born": "1800s",
+    "female": false,
+    "sculptor": false,
+    "diedYoung": false,
+    "selfPortrait": false,
+    "alive": false
+   }
+  },
+  {
+   "id": "velazquez",
+   "name": "Velázquez",
+   "aliases": [
+    "velazquez",
+    "diego velázquez"
+   ],
+   "pop": 30,
+   "tags": {
+    "movement": "baroque",
+    "from": "spain",
+    "born": "1500s",
+    "female": false,
+    "sculptor": false,
+    "diedYoung": false,
+    "selfPortrait": false,
+    "alive": false
+   }
+  },
+  {
+   "id": "rubens",
+   "name": "Rubens",
+   "aliases": [
+    "peter paul rubens"
+   ],
+   "pop": 30,
+   "tags": {
+    "movement": "baroque",
+    "from": "belgium",
+    "born": "1500s",
+    "female": false,
+    "sculptor": false,
+    "diedYoung": false,
+    "selfPortrait": false,
+    "alive": false
+   }
+  },
+  {
+   "id": "el-greco",
+   "name": "El Greco",
+   "pop": 30,
+   "tags": {
+    "movement": "renaissance",
+    "from": "greece",
+    "born": "1500s",
+    "female": false,
+    "sculptor": true,
+    "diedYoung": false,
+    "selfPortrait": false,
+    "alive": false
+   }
+  },
+  {
+   "id": "mondrian",
+   "name": "Mondrian",
+   "aliases": [
+    "piet mondrian"
+   ],
+   "pop": 30,
+   "tags": {
+    "movement": "modern",
+    "from": "netherlands",
+    "born": "1800s",
+    "female": false,
+    "sculptor": false,
+    "diedYoung": false,
+    "selfPortrait": false,
+    "alive": false
+   }
+  },
+  {
+   "id": "edward-hopper",
+   "name": "Edward Hopper",
+   "aliases": [
+    "hopper"
+   ],
+   "pop": 30,
+   "tags": {
+    "movement": "modern",
+    "from": "usa",
+    "born": "1800s",
+    "female": false,
+    "sculptor": false,
+    "diedYoung": false,
+    "selfPortrait": false,
+    "alive": false
+   }
+  },
+  {
+   "id": "georgia-o-keeffe",
+   "name": "Georgia O'Keeffe",
+   "aliases": [
+    "o'keeffe",
+    "okeeffe"
+   ],
+   "pop": 30,
+   "tags": {
+    "movement": "modern",
+    "from": "usa",
+    "born": "1800s",
+    "female": true,
+    "sculptor": false,
+    "diedYoung": false,
+    "selfPortrait": false,
+    "alive": false
+   }
+  },
+  {
+   "id": "jean-michel-basquiat",
+   "name": "Jean-Michel Basquiat",
+   "aliases": [
+    "basquiat"
+   ],
+   "pop": 30,
+   "tags": {
+    "movement": "postwar",
+    "from": "usa",
+    "born": "1900s",
+    "female": false,
+    "sculptor": false,
+    "diedYoung": true,
+    "selfPortrait": false,
+    "alive": false
+   }
+  },
+  {
+   "id": "david-hockney",
+   "name": "David Hockney",
+   "aliases": [
+    "hockney"
+   ],
+   "pop": 30,
+   "tags": {
+    "movement": "postwar",
+    "from": "uk",
+    "born": "1900s",
+    "female": false,
+    "sculptor": false,
+    "diedYoung": false,
+    "selfPortrait": false,
+    "alive": true
+   }
+  },
+  {
+   "id": "hokusai",
+   "name": "Hokusai",
+   "aliases": [
+    "katsushika hokusai"
+   ],
+   "pop": 30,
+   "tags": {
+    "movement": "romantic",
+    "from": "japan",
+    "born": "1700s",
+    "female": false,
+    "sculptor": false,
+    "diedYoung": false,
+    "selfPortrait": false,
+    "alive": false
+   }
+  },
+  {
+   "id": "miro",
+   "name": "Miró",
+   "aliases": [
+    "joan miró",
+    "miro"
+   ],
+   "pop": 25,
+   "tags": {
+    "movement": "modern",
+    "from": "spain",
+    "born": "1800s",
+    "female": false,
+    "sculptor": true,
+    "diedYoung": false,
+    "selfPortrait": false,
+    "alive": false
+   }
+  },
+  {
+   "id": "chagall",
+   "name": "Chagall",
+   "aliases": [
+    "marc chagall"
+   ],
+   "pop": 25,
+   "tags": {
+    "movement": "modern",
+    "from": "belarus",
+    "born": "1800s",
+    "female": false,
+    "sculptor": false,
+    "diedYoung": false,
+    "selfPortrait": false,
+    "alive": false
+   }
+  },
+  {
+   "id": "modigliani",
+   "name": "Modigliani",
+   "aliases": [
+    "amedeo modigliani"
+   ],
+   "pop": 25,
+   "tags": {
+    "movement": "modern",
+    "from": "italy",
+    "born": "1800s",
+    "female": false,
+    "sculptor": true,
+    "diedYoung": true,
+    "selfPortrait": false,
+    "alive": false
+   }
+  },
+  {
+   "id": "diego-rivera",
+   "name": "Diego Rivera",
+   "aliases": [
+    "rivera"
+   ],
+   "pop": 25,
+   "tags": {
+    "movement": "modern",
+    "from": "mexico",
+    "born": "1800s",
+    "female": false,
+    "sculptor": false,
+    "diedYoung": false,
+    "selfPortrait": false,
+    "alive": false
+   }
+  },
+  {
+   "id": "roy-lichtenstein",
+   "name": "Roy Lichtenstein",
+   "aliases": [
+    "lichtenstein"
+   ],
+   "pop": 25,
+   "tags": {
+    "movement": "postwar",
+    "from": "usa",
+    "born": "1900s",
+    "female": false,
+    "sculptor": true,
+    "diedYoung": false,
+    "selfPortrait": false,
+    "alive": false
+   }
+  },
+  {
+   "id": "mark-rothko",
+   "name": "Mark Rothko",
+   "aliases": [
+    "rothko"
+   ],
+   "pop": 25,
+   "tags": {
+    "movement": "postwar",
+    "from": "latvia",
+    "born": "1900s",
+    "female": false,
+    "sculptor": false,
+    "diedYoung": false,
+    "selfPortrait": false,
+    "alive": false
+   }
+  },
+  {
+   "id": "keith-haring",
+   "name": "Keith Haring",
+   "aliases": [
+    "haring"
+   ],
+   "pop": 25,
+   "tags": {
+    "movement": "postwar",
+    "from": "usa",
+    "born": "1900s",
+    "female": false,
+    "sculptor": true,
+    "diedYoung": true,
+    "selfPortrait": false,
+    "alive": false
+   }
+  },
+  {
+   "id": "norman-rockwell",
+   "name": "Norman Rockwell",
+   "aliases": [
+    "rockwell"
+   ],
+   "pop": 25,
+   "tags": {
+    "movement": "modern",
+    "from": "usa",
+    "born": "1800s",
+    "female": false,
+    "sculptor": false,
+    "diedYoung": false,
+    "selfPortrait": false,
+    "alive": false
+   }
+  },
+  {
+   "id": "constable",
+   "name": "Constable",
+   "aliases": [
+    "john constable"
+   ],
+   "pop": 25,
+   "tags": {
+    "movement": "romantic",
+    "from": "uk",
+    "born": "1700s",
+    "female": false,
+    "sculptor": false,
+    "diedYoung": false,
+    "selfPortrait": false,
+    "alive": false
+   }
+  },
+  {
+   "id": "titian",
+   "name": "Titian",
+   "aliases": [
+    "tiziano"
+   ],
+   "pop": 25,
+   "tags": {
+    "movement": "renaissance",
+    "from": "italy",
+    "born": "1400s",
+    "female": false,
+    "sculptor": false,
+    "diedYoung": false,
+    "selfPortrait": false,
+    "alive": false
+   }
+  },
+  {
+   "id": "hieronymus-bosch",
+   "name": "Hieronymus Bosch",
+   "aliases": [
+    "bosch"
+   ],
+   "pop": 25,
+   "tags": {
+    "movement": "renaissance",
+    "from": "netherlands",
+    "born": "1400s",
+    "female": false,
+    "sculptor": false,
+    "diedYoung": false,
+    "selfPortrait": false,
+    "alive": false
+   }
+  },
+  {
+   "id": "albrecht-durer",
+   "name": "Albrecht Dürer",
+   "aliases": [
+    "durer",
+    "dürer"
+   ],
+   "pop": 25,
+   "tags": {
+    "movement": "renaissance",
+    "from": "germany",
+    "born": "1400s",
+    "female": false,
+    "sculptor": false,
+    "diedYoung": false,
+    "selfPortrait": true,
+    "alive": false
+   }
+  },
+  {
+   "id": "seurat",
+   "name": "Seurat",
+   "aliases": [
+    "georges seurat"
+   ],
+   "pop": 25,
+   "tags": {
+    "movement": "impressionist",
+    "from": "france",
+    "born": "1800s",
+    "female": false,
+    "sculptor": false,
+    "diedYoung": true,
+    "selfPortrait": false,
+    "alive": false
+   }
+  },
+  {
+   "id": "paul-klee",
+   "name": "Paul Klee",
+   "aliases": [
+    "klee"
+   ],
+   "pop": 20,
+   "tags": {
+    "movement": "modern",
+    "from": "switzerland",
+    "born": "1800s",
+    "female": false,
+    "sculptor": false,
+    "diedYoung": false,
+    "selfPortrait": false,
+    "alive": false
+   }
+  },
+  {
+   "id": "francis-bacon",
+   "name": "Francis Bacon",
+   "pop": 20,
+   "tags": {
+    "movement": "postwar",
+    "from": "ireland",
+    "born": "1900s",
+    "female": false,
+    "sculptor": false,
+    "diedYoung": false,
+    "selfPortrait": true,
+    "alive": false
+   }
+  },
+  {
+   "id": "damien-hirst",
+   "name": "Damien Hirst",
+   "aliases": [
+    "hirst"
+   ],
+   "pop": 20,
+   "tags": {
+    "movement": "postwar",
+    "from": "uk",
+    "born": "1900s",
+    "female": false,
+    "sculptor": true,
+    "diedYoung": false,
+    "selfPortrait": false,
+    "alive": true
+   }
+  },
+  {
+   "id": "yayoi-kusama",
+   "name": "Yayoi Kusama",
+   "aliases": [
+    "kusama"
+   ],
+   "pop": 20,
+   "tags": {
+    "movement": "postwar",
+    "from": "japan",
+    "born": "1900s",
+    "female": true,
+    "sculptor": true,
+    "diedYoung": false,
+    "selfPortrait": false,
+    "alive": true
+   }
+  },
+  {
+   "id": "delacroix",
+   "name": "Delacroix",
+   "aliases": [
+    "eugène delacroix"
+   ],
+   "pop": 20,
+   "tags": {
+    "movement": "romantic",
+    "from": "france",
+    "born": "1700s",
+    "female": false,
+    "sculptor": false,
+    "diedYoung": false,
+    "selfPortrait": false,
+    "alive": false
+   }
+  },
+  {
+   "id": "gainsborough",
+   "name": "Gainsborough",
+   "aliases": [
+    "thomas gainsborough"
+   ],
+   "pop": 20,
+   "tags": {
+    "movement": "romantic",
+    "from": "uk",
+    "born": "1700s",
+    "female": false,
+    "sculptor": false,
+    "diedYoung": false,
+    "selfPortrait": false,
+    "alive": false
+   }
+  },
+  {
+   "id": "william-blake",
+   "name": "William Blake",
+   "aliases": [
+    "blake"
+   ],
+   "pop": 20,
+   "tags": {
+    "movement": "romantic",
+    "from": "uk",
+    "born": "1700s",
+    "female": false,
+    "sculptor": false,
+    "diedYoung": false,
+    "selfPortrait": false,
+    "alive": false
+   }
+  },
+  {
+   "id": "jan-van-eyck",
+   "name": "Jan van Eyck",
+   "aliases": [
+    "van eyck"
+   ],
+   "pop": 20,
+   "tags": {
+    "movement": "renaissance",
+    "from": "belgium",
+    "born": "1300s",
+    "female": false,
+    "sculptor": false,
+    "diedYoung": false,
+    "selfPortrait": false,
+    "alive": false
+   }
+  },
+  {
+   "id": "bruegel",
+   "name": "Bruegel",
+   "aliases": [
+    "pieter bruegel",
+    "brueghel"
+   ],
+   "pop": 20,
+   "tags": {
+    "movement": "renaissance",
+    "from": "belgium",
+    "born": "1500s",
+    "female": false,
+    "sculptor": false,
+    "diedYoung": false,
+    "selfPortrait": false,
+    "alive": false
+   }
+  },
+  {
+   "id": "toulouse-lautrec",
+   "name": "Toulouse-Lautrec",
+   "aliases": [
+    "toulouse lautrec"
+   ],
+   "pop": 20,
+   "tags": {
+    "movement": "impressionist",
+    "from": "france",
+    "born": "1800s",
+    "female": false,
+    "sculptor": false,
+    "diedYoung": true,
+    "selfPortrait": false,
+    "alive": false
+   }
+  },
+  {
+   "id": "lucian-freud",
+   "name": "Lucian Freud",
+   "pop": 15,
+   "tags": {
+    "movement": "postwar",
+    "from": "germany",
+    "born": "1900s",
+    "female": false,
+    "sculptor": false,
+    "diedYoung": false,
+    "selfPortrait": true,
+    "alive": false
+   }
+  },
+  {
+   "id": "whistler",
+   "name": "Whistler",
+   "aliases": [
+    "james mcneill whistler"
+   ],
+   "pop": 15,
+   "tags": {
+    "movement": "romantic",
+    "from": "usa",
+    "born": "1800s",
+    "female": false,
+    "sculptor": false,
+    "diedYoung": false,
+    "selfPortrait": false,
+    "alive": false
+   }
+  },
+  {
+   "id": "john-singer-sargent",
+   "name": "John Singer Sargent",
+   "aliases": [
+    "sargent"
+   ],
+   "pop": 15,
+   "tags": {
+    "movement": "impressionist",
+    "from": "italy",
+    "born": "1800s",
+    "female": false,
+    "sculptor": false,
+    "diedYoung": false,
+    "selfPortrait": false,
+    "alive": false
+   }
+  },
+  {
+   "id": "grant-wood",
+   "name": "Grant Wood",
+   "pop": 15,
+   "tags": {
+    "movement": "modern",
+    "from": "usa",
+    "born": "1800s",
+    "female": false,
+    "sculptor": false,
+    "diedYoung": false,
+    "selfPortrait": false,
+    "alive": false
+   }
+  },
+  {
+   "id": "henri-rousseau",
+   "name": "Henri Rousseau",
+   "aliases": [
+    "rousseau"
+   ],
+   "pop": 15,
+   "tags": {
+    "movement": "impressionist",
+    "from": "france",
+    "born": "1800s",
+    "female": false,
+    "sculptor": false,
+    "diedYoung": false,
+    "selfPortrait": false,
+    "alive": false
+   }
+  },
+  {
+   "id": "jacques-louis-david",
+   "name": "Jacques-Louis David",
+   "aliases": [
+    "jacques louis david"
+   ],
+   "pop": 15,
+   "tags": {
+    "movement": "romantic",
+    "from": "france",
+    "born": "1700s",
+    "female": false,
+    "sculptor": false,
+    "diedYoung": false,
+    "selfPortrait": false,
+    "alive": false
+   }
+  },
+  {
+   "id": "caspar-david-friedrich",
+   "name": "Caspar David Friedrich",
+   "aliases": [
+    "friedrich"
+   ],
+   "pop": 15,
+   "tags": {
+    "movement": "romantic",
+    "from": "germany",
+    "born": "1700s",
+    "female": false,
+    "sculptor": false,
+    "diedYoung": false,
+    "selfPortrait": false,
+    "alive": false
+   }
+  },
+  {
+   "id": "hogarth",
+   "name": "Hogarth",
+   "aliases": [
+    "william hogarth"
+   ],
+   "pop": 15,
+   "tags": {
+    "movement": "romantic",
+    "from": "uk",
+    "born": "1600s",
+    "female": false,
+    "sculptor": false,
+    "diedYoung": false,
+    "selfPortrait": false,
+    "alive": false
+   }
+  },
+  {
+   "id": "giotto",
+   "name": "Giotto",
+   "pop": 15,
+   "tags": {
+    "movement": "renaissance",
+    "from": "italy",
+    "born": "1200s",
+    "female": false,
+    "sculptor": false,
+    "diedYoung": false,
+    "selfPortrait": false,
+    "alive": false
+   }
+  },
+  {
+   "id": "holbein",
+   "name": "Holbein",
+   "aliases": [
+    "hans holbein"
+   ],
+   "pop": 15,
+   "tags": {
+    "movement": "renaissance",
+    "from": "germany",
+    "born": "1400s",
+    "female": false,
+    "sculptor": false,
+    "diedYoung": false,
+    "selfPortrait": false,
+    "alive": false
+   }
+  },
+  {
+   "id": "artemisia-gentileschi",
+   "name": "Artemisia Gentileschi",
+   "aliases": [
+    "gentileschi",
+    "artemisia"
+   ],
+   "pop": 15,
+   "tags": {
+    "movement": "baroque",
+    "from": "italy",
+    "born": "1500s",
+    "female": true,
+    "sculptor": false,
+    "diedYoung": false,
+    "selfPortrait": true,
+    "alive": false
+   }
+  },
+  {
+   "id": "canaletto",
+   "name": "Canaletto",
+   "pop": 15,
+   "tags": {
+    "movement": "romantic",
+    "from": "italy",
+    "born": "1600s",
+    "female": false,
+    "sculptor": false,
+    "diedYoung": false,
+    "selfPortrait": false,
+    "alive": false
+   }
+  },
+  {
+   "id": "pissarro",
+   "name": "Pissarro",
+   "aliases": [
+    "camille pissarro"
+   ],
+   "pop": 15,
+   "tags": {
+    "movement": "impressionist",
+    "from": "denmark",
+    "born": "1800s",
+    "female": false,
+    "sculptor": false,
+    "diedYoung": false,
+    "selfPortrait": false,
+    "alive": false
+   }
+  },
+  {
+   "id": "mary-cassatt",
+   "name": "Mary Cassatt",
+   "aliases": [
+    "cassatt"
+   ],
+   "pop": 15,
+   "tags": {
+    "movement": "impressionist",
+    "from": "usa",
+    "born": "1800s",
+    "female": true,
+    "sculptor": false,
+    "diedYoung": false,
+    "selfPortrait": false,
+    "alive": false
+   }
+  },
+  {
+   "id": "egon-schiele",
+   "name": "Egon Schiele",
+   "aliases": [
+    "schiele"
+   ],
+   "pop": 15,
+   "tags": {
+    "movement": "modern",
+    "from": "austria",
+    "born": "1800s",
+    "female": false,
+    "sculptor": false,
+    "diedYoung": true,
+    "selfPortrait": true,
+    "alive": false
+   }
+  },
+  {
+   "id": "l-s-lowry",
+   "name": "L. S. Lowry",
+   "aliases": [
+    "lowry",
+    "ls lowry"
+   ],
+   "pop": 15,
+   "tags": {
+    "movement": "modern",
+    "from": "uk",
+    "born": "1800s",
+    "female": false,
+    "sculptor": false,
+    "diedYoung": false,
+    "selfPortrait": false,
+    "alive": false
+   }
+  },
+  {
+   "id": "gerhard-richter",
+   "name": "Gerhard Richter",
+   "aliases": [
+    "richter"
+   ],
+   "pop": 10,
+   "tags": {
+    "movement": "postwar",
+    "from": "germany",
+    "born": "1900s",
+    "female": false,
+    "sculptor": false,
+    "diedYoung": false,
+    "selfPortrait": false,
+    "alive": true
+   }
+  },
+  {
+   "id": "courbet",
+   "name": "Courbet",
+   "aliases": [
+    "gustave courbet"
+   ],
+   "pop": 10,
+   "tags": {
+    "movement": "romantic",
+    "from": "france",
+    "born": "1800s",
+    "female": false,
+    "sculptor": false,
+    "diedYoung": false,
+    "selfPortrait": true,
+    "alive": false
+   }
+  },
+  {
+   "id": "ingres",
+   "name": "Ingres",
+   "pop": 10,
+   "tags": {
+    "movement": "romantic",
+    "from": "france",
+    "born": "1700s",
+    "female": false,
+    "sculptor": false,
+    "diedYoung": false,
+    "selfPortrait": false,
+    "alive": false
+   }
+  },
+  {
+   "id": "fragonard",
+   "name": "Fragonard",
+   "pop": 10,
+   "tags": {
+    "movement": "romantic",
+    "from": "france",
+    "born": "1700s",
+    "female": false,
+    "sculptor": false,
+    "diedYoung": false,
+    "selfPortrait": false,
+    "alive": false
+   }
+  },
+  {
+   "id": "tintoretto",
+   "name": "Tintoretto",
+   "pop": 10,
+   "tags": {
+    "movement": "renaissance",
+    "from": "italy",
+    "born": "1500s",
+    "female": false,
+    "sculptor": false,
+    "diedYoung": false,
+    "selfPortrait": false,
+    "alive": false
+   }
+  },
+  {
+   "id": "arcimboldo",
+   "name": "Arcimboldo",
+   "aliases": [
+    "giuseppe arcimboldo"
+   ],
+   "pop": 10,
+   "tags": {
+    "movement": "renaissance",
+    "from": "italy",
+    "born": "1500s",
+    "female": false,
+    "sculptor": false,
+    "diedYoung": false,
+    "selfPortrait": false,
+    "alive": false
+   }
+  },
+  {
+   "id": "frans-hals",
+   "name": "Frans Hals",
+   "aliases": [
+    "hals"
+   ],
+   "pop": 10,
+   "tags": {
+    "movement": "baroque",
+    "from": "belgium",
+    "born": "1500s",
+    "female": false,
+    "sculptor": false,
+    "diedYoung": false,
+    "selfPortrait": false,
+    "alive": false
+   }
+  },
+  {
+   "id": "berthe-morisot",
+   "name": "Berthe Morisot",
+   "aliases": [
+    "morisot"
+   ],
+   "pop": 10,
+   "tags": {
+    "movement": "impressionist",
+    "from": "france",
+    "born": "1800s",
+    "female": true,
+    "sculptor": false,
+    "diedYoung": false,
+    "selfPortrait": false,
+    "alive": false
+   }
+  },
+  {
+   "id": "hilma-af-klint",
+   "name": "Hilma af Klint",
+   "pop": 10,
+   "tags": {
+    "movement": "modern",
+    "from": "sweden",
+    "born": "1800s",
+    "female": true,
+    "sculptor": false,
+    "diedYoung": false,
+    "selfPortrait": false,
+    "alive": false
+   }
+  },
+  {
+   "id": "tamara-de-lempicka",
+   "name": "Tamara de Lempicka",
+   "aliases": [
+    "lempicka"
+   ],
+   "pop": 10,
+   "tags": {
+    "movement": "modern",
+    "from": "poland",
+    "born": "1800s",
+    "female": true,
+    "sculptor": false,
+    "diedYoung": false,
+    "selfPortrait": false,
+    "alive": false
+   }
+  }
+ ]
+}

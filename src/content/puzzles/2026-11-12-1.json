@@ -1,0 +1,50 @@
+{
+  "id": "candy-us-rainbow",
+  "area": "food",
+  "prompt": "Name a sweet or candy",
+  "poolId": "candy",
+  "difficulty": "easy",
+  "vein": "Colourful American candy, loose in the pack",
+  "filters": [
+    {
+      "rule": "Pieces aren't wrapped",
+      "test": {
+        "tag": "wrapped",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Lots of colours in one pack",
+      "test": {
+        "tag": "rainbow",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "A brand name",
+      "test": {
+        "tag": "brand",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "No gelatine",
+      "test": {
+        "tag": "gelatine",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "First made in the USA",
+      "test": {
+        "tag": "from",
+        "op": "==",
+        "value": "usa"
+      }
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "id": "mountain-holy-snowless",
+  "area": "world",
+  "prompt": "Name a mountain",
+  "poolId": "mountain",
+  "difficulty": "hard",
+  "vein": "Holy mountains outside Europe without snow",
+  "filters": [
+    {
+      "rule": "Not a volcano",
+      "test": {
+        "tag": "volcano",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Not in the Himalayas",
+      "test": {
+        "tag": "range",
+        "op": "!=",
+        "value": "himalaya"
+      }
+    },
+    {
+      "rule": "Not in Europe",
+      "test": {
+        "tag": "continent",
+        "op": "!=",
+        "value": "europe"
+      }
+    },
+    {
+      "rule": "Holy in a religion or myth",
+      "test": {
+        "tag": "sacred",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "No snow on top all year",
+      "test": {
+        "tag": "snowCapped",
+        "op": "==",
+        "value": false
+      }
+    }
+  ]
+}

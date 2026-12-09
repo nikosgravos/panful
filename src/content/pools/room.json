@@ -1,0 +1,1354 @@
+{
+ "id": "room",
+ "title": "Rooms in a house",
+ "rules": "A room or space in a house, by its everyday name, including porches, balconies and patios attached to it. Sheds and gardens don't count. floor = where it usually is: ground (ground floor), upper (an upstairs floor), top (right under the roof), below (underground), any (any floor). water = has plumbing (a sink, toilet, bath, shower or washing machine). bed = people sleep in it. outdoor = open to the outside air. grand = mostly found in big, grand or old-fashioned houses. storage = mainly used for storing things. food = food or drink is cooked, eaten or stored there. british = the name is mainly British.",
+ "source": "Hand-made list: scripts/pools/lists/room.txt (npm run pool:list room)",
+ "built": "2026-12-09",
+ "answers": [
+  {
+   "id": "kitchen",
+   "name": "Kitchen",
+   "pop": 98,
+   "tags": {
+    "floor": "ground",
+    "water": true,
+    "bed": false,
+    "outdoor": false,
+    "grand": false,
+    "storage": false,
+    "food": true,
+    "british": false
+   }
+  },
+  {
+   "id": "bedroom",
+   "name": "Bedroom",
+   "aliases": [
+    "kids room",
+    "children's room"
+   ],
+   "pop": 95,
+   "tags": {
+    "floor": "upper",
+    "water": false,
+    "bed": true,
+    "outdoor": false,
+    "grand": false,
+    "storage": false,
+    "food": false,
+    "british": false
+   }
+  },
+  {
+   "id": "bathroom",
+   "name": "Bathroom",
+   "aliases": [
+    "bath room"
+   ],
+   "pop": 95,
+   "tags": {
+    "floor": "upper",
+    "water": true,
+    "bed": false,
+    "outdoor": false,
+    "grand": false,
+    "storage": false,
+    "food": false,
+    "british": false
+   }
+  },
+  {
+   "id": "living-room",
+   "name": "Living room",
+   "aliases": [
+    "front room",
+    "tv room"
+   ],
+   "pop": 92,
+   "tags": {
+    "floor": "ground",
+    "water": false,
+    "bed": false,
+    "outdoor": false,
+    "grand": false,
+    "storage": false,
+    "food": false,
+    "british": false
+   }
+  },
+  {
+   "id": "dining-room",
+   "name": "Dining room",
+   "pop": 80,
+   "tags": {
+    "floor": "ground",
+    "water": false,
+    "bed": false,
+    "outdoor": false,
+    "grand": false,
+    "storage": false,
+    "food": true,
+    "british": false
+   }
+  },
+  {
+   "id": "garage",
+   "name": "Garage",
+   "pop": 80,
+   "tags": {
+    "floor": "ground",
+    "water": false,
+    "bed": false,
+    "outdoor": false,
+    "grand": false,
+    "storage": true,
+    "food": false,
+    "british": false
+   }
+  },
+  {
+   "id": "attic",
+   "name": "Attic",
+   "pop": 75,
+   "tags": {
+    "floor": "top",
+    "water": false,
+    "bed": false,
+    "outdoor": false,
+    "grand": false,
+    "storage": true,
+    "food": false,
+    "british": false
+   }
+  },
+  {
+   "id": "basement",
+   "name": "Basement",
+   "pop": 75,
+   "tags": {
+    "floor": "below",
+    "water": false,
+    "bed": false,
+    "outdoor": false,
+    "grand": false,
+    "storage": true,
+    "food": false,
+    "british": false
+   }
+  },
+  {
+   "id": "hallway",
+   "name": "Hallway",
+   "aliases": [
+    "hall",
+    "corridor"
+   ],
+   "pop": 60,
+   "tags": {
+    "floor": "any",
+    "water": false,
+    "bed": false,
+    "outdoor": false,
+    "grand": false,
+    "storage": false,
+    "food": false,
+    "british": false
+   }
+  },
+  {
+   "id": "toilet",
+   "name": "Toilet",
+   "aliases": [
+    "wc",
+    "loo",
+    "restroom",
+    "water closet",
+    "downstairs toilet"
+   ],
+   "pop": 60,
+   "tags": {
+    "floor": "any",
+    "water": true,
+    "bed": false,
+    "outdoor": false,
+    "grand": false,
+    "storage": false,
+    "food": false,
+    "british": false
+   }
+  },
+  {
+   "id": "laundry-room",
+   "name": "Laundry room",
+   "aliases": [
+    "laundry"
+   ],
+   "pop": 60,
+   "tags": {
+    "floor": "ground",
+    "water": true,
+    "bed": false,
+    "outdoor": false,
+    "grand": false,
+    "storage": false,
+    "food": false,
+    "british": false
+   }
+  },
+  {
+   "id": "balcony",
+   "name": "Balcony",
+   "pop": 55,
+   "tags": {
+    "floor": "upper",
+    "water": false,
+    "bed": false,
+    "outdoor": true,
+    "grand": false,
+    "storage": false,
+    "food": false,
+    "british": false
+   }
+  },
+  {
+   "id": "closet",
+   "name": "Closet",
+   "pop": 55,
+   "tags": {
+    "floor": "any",
+    "water": false,
+    "bed": false,
+    "outdoor": false,
+    "grand": false,
+    "storage": true,
+    "food": false,
+    "british": false
+   }
+  },
+  {
+   "id": "office",
+   "name": "Office",
+   "aliases": [
+    "home office"
+   ],
+   "pop": 55,
+   "tags": {
+    "floor": "any",
+    "water": false,
+    "bed": false,
+    "outdoor": false,
+    "grand": false,
+    "storage": false,
+    "food": false,
+    "british": false
+   }
+  },
+  {
+   "id": "porch",
+   "name": "Porch",
+   "aliases": [
+    "front porch"
+   ],
+   "pop": 50,
+   "tags": {
+    "floor": "ground",
+    "water": false,
+    "bed": false,
+    "outdoor": true,
+    "grand": false,
+    "storage": false,
+    "food": false,
+    "british": false
+   }
+  },
+  {
+   "id": "pantry",
+   "name": "Pantry",
+   "pop": 50,
+   "tags": {
+    "floor": "ground",
+    "water": false,
+    "bed": false,
+    "outdoor": false,
+    "grand": false,
+    "storage": true,
+    "food": true,
+    "british": false
+   }
+  },
+  {
+   "id": "patio",
+   "name": "Patio",
+   "pop": 45,
+   "tags": {
+    "floor": "ground",
+    "water": false,
+    "bed": false,
+    "outdoor": true,
+    "grand": false,
+    "storage": false,
+    "food": true,
+    "british": false
+   }
+  },
+  {
+   "id": "study",
+   "name": "Study",
+   "pop": 45,
+   "tags": {
+    "floor": "any",
+    "water": false,
+    "bed": false,
+    "outdoor": false,
+    "grand": false,
+    "storage": false,
+    "food": false,
+    "british": false
+   }
+  },
+  {
+   "id": "guest-room",
+   "name": "Guest room",
+   "aliases": [
+    "spare room",
+    "guest bedroom",
+    "spare bedroom"
+   ],
+   "pop": 45,
+   "tags": {
+    "floor": "upper",
+    "water": false,
+    "bed": true,
+    "outdoor": false,
+    "grand": false,
+    "storage": false,
+    "food": false,
+    "british": false
+   }
+  },
+  {
+   "id": "master-bedroom",
+   "name": "Master bedroom",
+   "aliases": [
+    "main bedroom"
+   ],
+   "pop": 40,
+   "tags": {
+    "floor": "upper",
+    "water": false,
+    "bed": true,
+    "outdoor": false,
+    "grand": false,
+    "storage": false,
+    "food": false,
+    "british": false
+   }
+  },
+  {
+   "id": "lounge",
+   "name": "Lounge",
+   "pop": 40,
+   "tags": {
+    "floor": "ground",
+    "water": false,
+    "bed": false,
+    "outdoor": false,
+    "grand": false,
+    "storage": false,
+    "food": false,
+    "british": true
+   }
+  },
+  {
+   "id": "loft",
+   "name": "Loft",
+   "pop": 40,
+   "tags": {
+    "floor": "top",
+    "water": false,
+    "bed": false,
+    "outdoor": false,
+    "grand": false,
+    "storage": true,
+    "food": false,
+    "british": true
+   }
+  },
+  {
+   "id": "nursery",
+   "name": "Nursery",
+   "aliases": [
+    "baby's room",
+    "babys room"
+   ],
+   "pop": 40,
+   "tags": {
+    "floor": "upper",
+    "water": false,
+    "bed": true,
+    "outdoor": false,
+    "grand": false,
+    "storage": false,
+    "food": false,
+    "british": false
+   }
+  },
+  {
+   "id": "playroom",
+   "name": "Playroom",
+   "aliases": [
+    "play room"
+   ],
+   "pop": 35,
+   "tags": {
+    "floor": "ground",
+    "water": false,
+    "bed": false,
+    "outdoor": false,
+    "grand": false,
+    "storage": false,
+    "food": false,
+    "british": false
+   }
+  },
+  {
+   "id": "conservatory",
+   "name": "Conservatory",
+   "pop": 35,
+   "tags": {
+    "floor": "ground",
+    "water": false,
+    "bed": false,
+    "outdoor": false,
+    "grand": false,
+    "storage": false,
+    "food": false,
+    "british": true
+   }
+  },
+  {
+   "id": "cellar",
+   "name": "Cellar",
+   "pop": 35,
+   "tags": {
+    "floor": "below",
+    "water": false,
+    "bed": false,
+    "outdoor": false,
+    "grand": false,
+    "storage": true,
+    "food": false,
+    "british": false
+   }
+  },
+  {
+   "id": "walk-in-closet",
+   "name": "Walk-in closet",
+   "aliases": [
+    "walk in closet",
+    "walk-in wardrobe"
+   ],
+   "pop": 35,
+   "tags": {
+    "floor": "upper",
+    "water": false,
+    "bed": false,
+    "outdoor": false,
+    "grand": false,
+    "storage": true,
+    "food": false,
+    "british": false
+   }
+  },
+  {
+   "id": "sunroom",
+   "name": "Sunroom",
+   "aliases": [
+    "sun room",
+    "sun porch"
+   ],
+   "pop": 30,
+   "tags": {
+    "floor": "ground",
+    "water": false,
+    "bed": false,
+    "outdoor": false,
+    "grand": false,
+    "storage": false,
+    "food": false,
+    "british": false
+   }
+  },
+  {
+   "id": "utility-room",
+   "name": "Utility room",
+   "pop": 30,
+   "tags": {
+    "floor": "ground",
+    "water": true,
+    "bed": false,
+    "outdoor": false,
+    "grand": false,
+    "storage": false,
+    "food": false,
+    "british": true
+   }
+  },
+  {
+   "id": "en-suite",
+   "name": "En suite",
+   "aliases": [
+    "ensuite",
+    "en-suite"
+   ],
+   "pop": 30,
+   "tags": {
+    "floor": "upper",
+    "water": true,
+    "bed": false,
+    "outdoor": false,
+    "grand": false,
+    "storage": false,
+    "food": false,
+    "british": true
+   }
+  },
+  {
+   "id": "den",
+   "name": "Den",
+   "pop": 30,
+   "tags": {
+    "floor": "ground",
+    "water": false,
+    "bed": false,
+    "outdoor": false,
+    "grand": false,
+    "storage": false,
+    "food": false,
+    "british": false
+   }
+  },
+  {
+   "id": "family-room",
+   "name": "Family room",
+   "pop": 30,
+   "tags": {
+    "floor": "ground",
+    "water": false,
+    "bed": false,
+    "outdoor": false,
+    "grand": false,
+    "storage": false,
+    "food": false,
+    "british": false
+   }
+  },
+  {
+   "id": "library",
+   "name": "Library",
+   "pop": 30,
+   "tags": {
+    "floor": "ground",
+    "water": false,
+    "bed": false,
+    "outdoor": false,
+    "grand": true,
+    "storage": false,
+    "food": false,
+    "british": false
+   }
+  },
+  {
+   "id": "wine-cellar",
+   "name": "Wine cellar",
+   "pop": 25,
+   "tags": {
+    "floor": "below",
+    "water": false,
+    "bed": false,
+    "outdoor": false,
+    "grand": true,
+    "storage": true,
+    "food": true,
+    "british": false
+   }
+  },
+  {
+   "id": "sitting-room",
+   "name": "Sitting room",
+   "pop": 25,
+   "tags": {
+    "floor": "ground",
+    "water": false,
+    "bed": false,
+    "outdoor": false,
+    "grand": false,
+    "storage": false,
+    "food": false,
+    "british": true
+   }
+  },
+  {
+   "id": "games-room",
+   "name": "Games room",
+   "aliases": [
+    "game room",
+    "rec room",
+    "rumpus room",
+    "recreation room"
+   ],
+   "pop": 25,
+   "tags": {
+    "floor": "ground",
+    "water": false,
+    "bed": false,
+    "outdoor": false,
+    "grand": false,
+    "storage": false,
+    "food": false,
+    "british": false
+   }
+  },
+  {
+   "id": "home-gym",
+   "name": "Home gym",
+   "aliases": [
+    "gym"
+   ],
+   "pop": 25,
+   "tags": {
+    "floor": "any",
+    "water": false,
+    "bed": false,
+    "outdoor": false,
+    "grand": false,
+    "storage": false,
+    "food": false,
+    "british": false
+   }
+  },
+  {
+   "id": "home-cinema",
+   "name": "Home cinema",
+   "aliases": [
+    "home theater",
+    "home theatre",
+    "media room",
+    "cinema room"
+   ],
+   "pop": 25,
+   "tags": {
+    "floor": "any",
+    "water": false,
+    "bed": false,
+    "outdoor": false,
+    "grand": true,
+    "storage": false,
+    "food": false,
+    "british": false
+   }
+  },
+  {
+   "id": "foyer",
+   "name": "Foyer",
+   "aliases": [
+    "entrance hall",
+    "entryway",
+    "vestibule",
+    "entrance"
+   ],
+   "pop": 25,
+   "tags": {
+    "floor": "ground",
+    "water": false,
+    "bed": false,
+    "outdoor": false,
+    "grand": false,
+    "storage": false,
+    "food": false,
+    "british": false
+   }
+  },
+  {
+   "id": "workshop",
+   "name": "Workshop",
+   "pop": 25,
+   "tags": {
+    "floor": "ground",
+    "water": false,
+    "bed": false,
+    "outdoor": false,
+    "grand": false,
+    "storage": false,
+    "food": false,
+    "british": false
+   }
+  },
+  {
+   "id": "drawing-room",
+   "name": "Drawing room",
+   "pop": 20,
+   "tags": {
+    "floor": "ground",
+    "water": false,
+    "bed": false,
+    "outdoor": false,
+    "grand": true,
+    "storage": false,
+    "food": false,
+    "british": true
+   }
+  },
+  {
+   "id": "ballroom",
+   "name": "Ballroom",
+   "pop": 20,
+   "tags": {
+    "floor": "ground",
+    "water": false,
+    "bed": false,
+    "outdoor": false,
+    "grand": true,
+    "storage": false,
+    "food": false,
+    "british": false
+   }
+  },
+  {
+   "id": "mudroom",
+   "name": "Mudroom",
+   "aliases": [
+    "mud room"
+   ],
+   "pop": 20,
+   "tags": {
+    "floor": "ground",
+    "water": false,
+    "bed": false,
+    "outdoor": false,
+    "grand": false,
+    "storage": true,
+    "food": false,
+    "british": false
+   }
+  },
+  {
+   "id": "landing",
+   "name": "Landing",
+   "pop": 20,
+   "tags": {
+    "floor": "upper",
+    "water": false,
+    "bed": false,
+    "outdoor": false,
+    "grand": false,
+    "storage": false,
+    "food": false,
+    "british": false
+   }
+  },
+  {
+   "id": "deck",
+   "name": "Deck",
+   "pop": 20,
+   "tags": {
+    "floor": "ground",
+    "water": false,
+    "bed": false,
+    "outdoor": true,
+    "grand": false,
+    "storage": false,
+    "food": true,
+    "british": false
+   }
+  },
+  {
+   "id": "man-cave",
+   "name": "Man cave",
+   "pop": 20,
+   "tags": {
+    "floor": "below",
+    "water": false,
+    "bed": false,
+    "outdoor": false,
+    "grand": false,
+    "storage": false,
+    "food": false,
+    "british": false
+   }
+  },
+  {
+   "id": "parlour",
+   "name": "Parlour",
+   "aliases": [
+    "parlor"
+   ],
+   "pop": 15,
+   "tags": {
+    "floor": "ground",
+    "water": false,
+    "bed": false,
+    "outdoor": false,
+    "grand": true,
+    "storage": false,
+    "food": false,
+    "british": false
+   }
+  },
+  {
+   "id": "powder-room",
+   "name": "Powder room",
+   "pop": 15,
+   "tags": {
+    "floor": "any",
+    "water": true,
+    "bed": false,
+    "outdoor": false,
+    "grand": false,
+    "storage": false,
+    "food": false,
+    "british": false
+   }
+  },
+  {
+   "id": "shower-room",
+   "name": "Shower room",
+   "pop": 15,
+   "tags": {
+    "floor": "upper",
+    "water": true,
+    "bed": false,
+    "outdoor": false,
+    "grand": false,
+    "storage": false,
+    "food": false,
+    "british": true
+   }
+  },
+  {
+   "id": "cloakroom",
+   "name": "Cloakroom",
+   "pop": 15,
+   "tags": {
+    "floor": "ground",
+    "water": true,
+    "bed": false,
+    "outdoor": false,
+    "grand": false,
+    "storage": true,
+    "food": false,
+    "british": true
+   }
+  },
+  {
+   "id": "box-room",
+   "name": "Box room",
+   "aliases": [
+    "boxroom"
+   ],
+   "pop": 15,
+   "tags": {
+    "floor": "upper",
+    "water": false,
+    "bed": false,
+    "outdoor": false,
+    "grand": false,
+    "storage": true,
+    "food": false,
+    "british": true
+   }
+  },
+  {
+   "id": "kitchenette",
+   "name": "Kitchenette",
+   "pop": 15,
+   "tags": {
+    "floor": "any",
+    "water": true,
+    "bed": false,
+    "outdoor": false,
+    "grand": false,
+    "storage": false,
+    "food": true,
+    "british": false
+   }
+  },
+  {
+   "id": "music-room",
+   "name": "Music room",
+   "pop": 15,
+   "tags": {
+    "floor": "any",
+    "water": false,
+    "bed": false,
+    "outdoor": false,
+    "grand": true,
+    "storage": false,
+    "food": false,
+    "british": false
+   }
+  },
+  {
+   "id": "sauna",
+   "name": "Sauna",
+   "pop": 15,
+   "tags": {
+    "floor": "any",
+    "water": false,
+    "bed": false,
+    "outdoor": false,
+    "grand": true,
+    "storage": false,
+    "food": false,
+    "british": false
+   }
+  },
+  {
+   "id": "panic-room",
+   "name": "Panic room",
+   "aliases": [
+    "safe room"
+   ],
+   "pop": 15,
+   "tags": {
+    "floor": "any",
+    "water": false,
+    "bed": false,
+    "outdoor": false,
+    "grand": true,
+    "storage": false,
+    "food": false,
+    "british": false
+   }
+  },
+  {
+   "id": "dressing-room",
+   "name": "Dressing room",
+   "pop": 15,
+   "tags": {
+    "floor": "upper",
+    "water": false,
+    "bed": false,
+    "outdoor": false,
+    "grand": true,
+    "storage": true,
+    "food": false,
+    "british": false
+   }
+  },
+  {
+   "id": "storage-room",
+   "name": "Storage room",
+   "aliases": [
+    "storeroom",
+    "store room"
+   ],
+   "pop": 15,
+   "tags": {
+    "floor": "any",
+    "water": false,
+    "bed": false,
+    "outdoor": false,
+    "grand": false,
+    "storage": true,
+    "food": false,
+    "british": false
+   }
+  },
+  {
+   "id": "studio",
+   "name": "Studio",
+   "aliases": [
+    "art studio"
+   ],
+   "pop": 15,
+   "tags": {
+    "floor": "any",
+    "water": false,
+    "bed": false,
+    "outdoor": false,
+    "grand": false,
+    "storage": false,
+    "food": false,
+    "british": false
+   }
+  },
+  {
+   "id": "veranda",
+   "name": "Veranda",
+   "aliases": [
+    "verandah"
+   ],
+   "pop": 15,
+   "tags": {
+    "floor": "ground",
+    "water": false,
+    "bed": false,
+    "outdoor": true,
+    "grand": false,
+    "storage": false,
+    "food": false,
+    "british": false
+   }
+  },
+  {
+   "id": "terrace",
+   "name": "Terrace",
+   "aliases": [
+    "roof terrace"
+   ],
+   "pop": 15,
+   "tags": {
+    "floor": "any",
+    "water": false,
+    "bed": false,
+    "outdoor": true,
+    "grand": false,
+    "storage": false,
+    "food": true,
+    "british": false
+   }
+  },
+  {
+   "id": "larder",
+   "name": "Larder",
+   "pop": 15,
+   "tags": {
+    "floor": "ground",
+    "water": false,
+    "bed": false,
+    "outdoor": false,
+    "grand": false,
+    "storage": true,
+    "food": true,
+    "british": true
+   }
+  },
+  {
+   "id": "wet-room",
+   "name": "Wet room",
+   "aliases": [
+    "wetroom"
+   ],
+   "pop": 10,
+   "tags": {
+    "floor": "upper",
+    "water": true,
+    "bed": false,
+    "outdoor": false,
+    "grand": false,
+    "storage": false,
+    "food": false,
+    "british": true
+   }
+  },
+  {
+   "id": "boot-room",
+   "name": "Boot room",
+   "pop": 10,
+   "tags": {
+    "floor": "ground",
+    "water": false,
+    "bed": false,
+    "outdoor": false,
+    "grand": true,
+    "storage": true,
+    "food": false,
+    "british": true
+   }
+  },
+  {
+   "id": "snug",
+   "name": "Snug",
+   "pop": 10,
+   "tags": {
+    "floor": "ground",
+    "water": false,
+    "bed": false,
+    "outdoor": false,
+    "grand": false,
+    "storage": false,
+    "food": false,
+    "british": true
+   }
+  },
+  {
+   "id": "scullery",
+   "name": "Scullery",
+   "pop": 10,
+   "tags": {
+    "floor": "ground",
+    "water": true,
+    "bed": false,
+    "outdoor": false,
+    "grand": true,
+    "storage": false,
+    "food": true,
+    "british": true
+   }
+  },
+  {
+   "id": "breakfast-room",
+   "name": "Breakfast room",
+   "aliases": [
+    "breakfast nook"
+   ],
+   "pop": 10,
+   "tags": {
+    "floor": "ground",
+    "water": false,
+    "bed": false,
+    "outdoor": false,
+    "grand": true,
+    "storage": false,
+    "food": true,
+    "british": false
+   }
+  },
+  {
+   "id": "billiard-room",
+   "name": "Billiard room",
+   "aliases": [
+    "pool room"
+   ],
+   "pop": 10,
+   "tags": {
+    "floor": "ground",
+    "water": false,
+    "bed": false,
+    "outdoor": false,
+    "grand": true,
+    "storage": false,
+    "food": false,
+    "british": false
+   }
+  },
+  {
+   "id": "courtyard",
+   "name": "Courtyard",
+   "pop": 10,
+   "tags": {
+    "floor": "ground",
+    "water": false,
+    "bed": false,
+    "outdoor": true,
+    "grand": true,
+    "storage": false,
+    "food": false,
+    "british": false
+   }
+  },
+  {
+   "id": "crawl-space",
+   "name": "Crawl space",
+   "aliases": [
+    "crawlspace"
+   ],
+   "pop": 10,
+   "tags": {
+    "floor": "below",
+    "water": false,
+    "bed": false,
+    "outdoor": false,
+    "grand": false,
+    "storage": true,
+    "food": false,
+    "british": false
+   }
+  },
+  {
+   "id": "craft-room",
+   "name": "Craft room",
+   "pop": 10,
+   "tags": {
+    "floor": "any",
+    "water": false,
+    "bed": false,
+    "outdoor": false,
+    "grand": false,
+    "storage": false,
+    "food": false,
+    "british": false
+   }
+  },
+  {
+   "id": "sewing-room",
+   "name": "Sewing room",
+   "pop": 10,
+   "tags": {
+    "floor": "any",
+    "water": false,
+    "bed": false,
+    "outdoor": false,
+    "grand": false,
+    "storage": false,
+    "food": false,
+    "british": false
+   }
+  },
+  {
+   "id": "great-room",
+   "name": "Great room",
+   "pop": 10,
+   "tags": {
+    "floor": "ground",
+    "water": false,
+    "bed": false,
+    "outdoor": false,
+    "grand": false,
+    "storage": false,
+    "food": false,
+    "british": false
+   }
+  },
+  {
+   "id": "carport",
+   "name": "Carport",
+   "pop": 10,
+   "tags": {
+    "floor": "ground",
+    "water": false,
+    "bed": false,
+    "outdoor": true,
+    "grand": false,
+    "storage": true,
+    "food": false,
+    "british": false
+   }
+  },
+  {
+   "id": "servants-quarters",
+   "name": "Servants' quarters",
+   "aliases": [
+    "servants quarters"
+   ],
+   "pop": 8,
+   "tags": {
+    "floor": "top",
+    "water": true,
+    "bed": true,
+    "outdoor": false,
+    "grand": true,
+    "storage": false,
+    "food": false,
+    "british": false
+   }
+  },
+  {
+   "id": "guest-house",
+   "name": "Guest house",
+   "aliases": [
+    "pool house"
+   ],
+   "pop": 8,
+   "tags": {
+    "floor": "ground",
+    "water": true,
+    "bed": true,
+    "outdoor": false,
+    "grand": true,
+    "storage": false,
+    "food": false,
+    "british": false
+   }
+  },
+  {
+   "id": "granny-flat",
+   "name": "Granny flat",
+   "aliases": [
+    "annex",
+    "annexe",
+    "in-law suite"
+   ],
+   "pop": 8,
+   "tags": {
+    "floor": "ground",
+    "water": true,
+    "bed": true,
+    "outdoor": false,
+    "grand": false,
+    "storage": false,
+    "food": true,
+    "british": true
+   }
+  },
+  {
+   "id": "bunk-room",
+   "name": "Bunk room",
+   "pop": 8,
+   "tags": {
+    "floor": "upper",
+    "water": false,
+    "bed": true,
+    "outdoor": false,
+    "grand": false,
+    "storage": false,
+    "food": false,
+    "british": false
+   }
+  },
+  {
+   "id": "mezzanine",
+   "name": "Mezzanine",
+   "pop": 8,
+   "tags": {
+    "floor": "upper",
+    "water": false,
+    "bed": false,
+    "outdoor": false,
+    "grand": false,
+    "storage": false,
+    "food": false,
+    "british": false
+   }
+  },
+  {
+   "id": "gallery",
+   "name": "Gallery",
+   "aliases": [
+    "long gallery"
+   ],
+   "pop": 8,
+   "tags": {
+    "floor": "upper",
+    "water": false,
+    "bed": false,
+    "outdoor": false,
+    "grand": true,
+    "storage": false,
+    "food": false,
+    "british": false
+   }
+  },
+  {
+   "id": "chapel",
+   "name": "Chapel",
+   "pop": 5,
+   "tags": {
+    "floor": "ground",
+    "water": false,
+    "bed": false,
+    "outdoor": false,
+    "grand": true,
+    "storage": false,
+    "food": false,
+    "british": false
+   }
+  },
+  {
+   "id": "morning-room",
+   "name": "Morning room",
+   "pop": 5,
+   "tags": {
+    "floor": "ground",
+    "water": false,
+    "bed": false,
+    "outdoor": false,
+    "grand": true,
+    "storage": false,
+    "food": false,
+    "british": true
+   }
+  }
+ ]
+}

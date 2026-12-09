@@ -1,0 +1,50 @@
+{
+  "id": "fastfood-red-one-word",
+  "area": "food",
+  "prompt": "Name a fast food chain",
+  "poolId": "fastfood",
+  "difficulty": "easy",
+  "vein": "Red one-word chains that aren't burger joints",
+  "filters": [
+    {
+      "rule": "Not mainly burgers",
+      "test": {
+        "tag": "food",
+        "op": "!=",
+        "value": "burgers"
+      }
+    },
+    {
+      "rule": "Its logo is mainly red",
+      "test": {
+        "tag": "redLogo",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "No mascot in its ads",
+      "test": {
+        "tag": "mascot",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Not named after a person",
+      "test": {
+        "tag": "namedPerson",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "A one-word name",
+      "test": {
+        "tag": "words",
+        "op": "==",
+        "value": 1
+      }
+    }
+  ]
+}

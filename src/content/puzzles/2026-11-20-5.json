@@ -1,0 +1,50 @@
+{
+  "id": "shooter-alien-campaigns",
+  "area": "games",
+  "prompt": "Name a shooter game",
+  "poolId": "shooter",
+  "difficulty": "hard",
+  "vein": "Newer alien-shooting campaigns away from Xbox",
+  "filters": [
+    {
+      "rule": "Has a story campaign",
+      "test": {
+        "tag": "campaign",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "A sci-fi setting",
+      "test": {
+        "tag": "setting",
+        "op": "==",
+        "value": "scifi"
+      }
+    },
+    {
+      "rule": "You mostly shoot aliens",
+      "test": {
+        "tag": "enemies",
+        "op": "==",
+        "value": "aliens"
+      }
+    },
+    {
+      "rule": "Didn't debut on Xbox",
+      "test": {
+        "tag": "firstPlatform",
+        "op": "!=",
+        "value": "xbox"
+      }
+    },
+    {
+      "rule": "First game in 2005 or later",
+      "test": {
+        "tag": "year",
+        "op": ">=",
+        "value": 2005
+      }
+    }
+  ]
+}

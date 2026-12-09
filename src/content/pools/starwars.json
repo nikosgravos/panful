@@ -1,0 +1,1868 @@
+{
+ "id": "starwars",
+ "title": "Star Wars characters",
+ "rules": "A named character (or kind of creature) from the Star Wars films or live-action shows, by the name fans use. side = good (heroes, rebels, Jedi, the Resistance), bad (Sith, Empire, First Order, villains), neutral (bounty hunters, smugglers, creatures, both sides). species = human, droid, alien (talking aliens and Wookiees), creature (beasts). force = uses the Force (Jedi, Sith or other Force users). lightsaber = fights with a lightsaber on screen. debut = where it first appeared: original (1977–1983 films), prequel (1999–2005 films), sequel (2015–2019 films), spinoff (Rogue One, Solo), tv (live-action series). female = the character is female. dies = dies on screen. helmet = usually seen in a mask or helmet. familyMember = a member of the Skywalker family (by blood or marriage). english = speaks English (Basic) on screen.",
+ "source": "Hand-made list: scripts/pools/lists/starwars.txt (npm run pool:list starwars)",
+ "built": "2026-12-09",
+ "answers": [
+  {
+   "id": "darth-vader",
+   "name": "Darth Vader",
+   "aliases": [
+    "vader",
+    "anakin skywalker",
+    "anakin"
+   ],
+   "pop": 98,
+   "tags": {
+    "side": "bad",
+    "species": "human",
+    "force": true,
+    "lightsaber": true,
+    "debut": "original",
+    "female": false,
+    "dies": true,
+    "helmet": true,
+    "familyMember": true,
+    "english": true
+   }
+  },
+  {
+   "id": "luke-skywalker",
+   "name": "Luke Skywalker",
+   "aliases": [
+    "luke"
+   ],
+   "pop": 95,
+   "tags": {
+    "side": "good",
+    "species": "human",
+    "force": true,
+    "lightsaber": true,
+    "debut": "original",
+    "female": false,
+    "dies": true,
+    "helmet": false,
+    "familyMember": true,
+    "english": true
+   }
+  },
+  {
+   "id": "yoda",
+   "name": "Yoda",
+   "aliases": [
+    "master yoda"
+   ],
+   "pop": 95,
+   "tags": {
+    "side": "good",
+    "species": "alien",
+    "force": true,
+    "lightsaber": true,
+    "debut": "original",
+    "female": false,
+    "dies": true,
+    "helmet": false,
+    "familyMember": false,
+    "english": true
+   }
+  },
+  {
+   "id": "han-solo",
+   "name": "Han Solo",
+   "aliases": [
+    "han"
+   ],
+   "pop": 90,
+   "tags": {
+    "side": "good",
+    "species": "human",
+    "force": false,
+    "lightsaber": false,
+    "debut": "original",
+    "female": false,
+    "dies": true,
+    "helmet": false,
+    "familyMember": true,
+    "english": true
+   }
+  },
+  {
+   "id": "princess-leia",
+   "name": "Princess Leia",
+   "aliases": [
+    "leia",
+    "leia organa",
+    "general leia"
+   ],
+   "pop": 90,
+   "tags": {
+    "side": "good",
+    "species": "human",
+    "force": true,
+    "lightsaber": false,
+    "debut": "original",
+    "female": true,
+    "dies": true,
+    "helmet": false,
+    "familyMember": true,
+    "english": true
+   }
+  },
+  {
+   "id": "chewbacca",
+   "name": "Chewbacca",
+   "aliases": [
+    "chewie"
+   ],
+   "pop": 85,
+   "tags": {
+    "side": "good",
+    "species": "alien",
+    "force": false,
+    "lightsaber": false,
+    "debut": "original",
+    "female": false,
+    "dies": false,
+    "helmet": false,
+    "familyMember": false,
+    "english": false
+   }
+  },
+  {
+   "id": "r2-d2",
+   "name": "R2-D2",
+   "aliases": [
+    "r2d2",
+    "r2"
+   ],
+   "pop": 85,
+   "tags": {
+    "side": "good",
+    "species": "droid",
+    "force": false,
+    "lightsaber": false,
+    "debut": "original",
+    "female": false,
+    "dies": false,
+    "helmet": false,
+    "familyMember": false,
+    "english": false
+   }
+  },
+  {
+   "id": "obi-wan-kenobi",
+   "name": "Obi-Wan Kenobi",
+   "aliases": [
+    "obi-wan",
+    "obi wan",
+    "ben kenobi",
+    "kenobi"
+   ],
+   "pop": 85,
+   "tags": {
+    "side": "good",
+    "species": "human",
+    "force": true,
+    "lightsaber": true,
+    "debut": "original",
+    "female": false,
+    "dies": true,
+    "helmet": false,
+    "familyMember": false,
+    "english": true
+   }
+  },
+  {
+   "id": "c-3po",
+   "name": "C-3PO",
+   "aliases": [
+    "c3po",
+    "3po",
+    "threepio"
+   ],
+   "pop": 80,
+   "tags": {
+    "side": "good",
+    "species": "droid",
+    "force": false,
+    "lightsaber": false,
+    "debut": "original",
+    "female": false,
+    "dies": false,
+    "helmet": false,
+    "familyMember": false,
+    "english": true
+   }
+  },
+  {
+   "id": "emperor-palpatine",
+   "name": "Emperor Palpatine",
+   "aliases": [
+    "palpatine",
+    "the emperor",
+    "darth sidious",
+    "sidious"
+   ],
+   "pop": 75,
+   "tags": {
+    "side": "bad",
+    "species": "human",
+    "force": true,
+    "lightsaber": true,
+    "debut": "original",
+    "female": false,
+    "dies": true,
+    "helmet": false,
+    "familyMember": false,
+    "english": true
+   }
+  },
+  {
+   "id": "boba-fett",
+   "name": "Boba Fett",
+   "aliases": [
+    "boba"
+   ],
+   "pop": 75,
+   "tags": {
+    "side": "neutral",
+    "species": "human",
+    "force": false,
+    "lightsaber": false,
+    "debut": "original",
+    "female": false,
+    "dies": false,
+    "helmet": true,
+    "familyMember": false,
+    "english": true
+   }
+  },
+  {
+   "id": "jabba-the-hutt",
+   "name": "Jabba the Hutt",
+   "aliases": [
+    "jabba"
+   ],
+   "pop": 70,
+   "tags": {
+    "side": "bad",
+    "species": "alien",
+    "force": false,
+    "lightsaber": false,
+    "debut": "original",
+    "female": false,
+    "dies": true,
+    "helmet": false,
+    "familyMember": false,
+    "english": false
+   }
+  },
+  {
+   "id": "darth-maul",
+   "name": "Darth Maul",
+   "aliases": [
+    "maul"
+   ],
+   "pop": 65,
+   "tags": {
+    "side": "bad",
+    "species": "alien",
+    "force": true,
+    "lightsaber": true,
+    "debut": "prequel",
+    "female": false,
+    "dies": false,
+    "helmet": false,
+    "familyMember": false,
+    "english": true
+   }
+  },
+  {
+   "id": "grogu",
+   "name": "Grogu",
+   "aliases": [
+    "baby yoda",
+    "the child"
+   ],
+   "pop": 65,
+   "tags": {
+    "side": "good",
+    "species": "alien",
+    "force": true,
+    "lightsaber": false,
+    "debut": "tv",
+    "female": false,
+    "dies": false,
+    "helmet": false,
+    "familyMember": false,
+    "english": false
+   }
+  },
+  {
+   "id": "kylo-ren",
+   "name": "Kylo Ren",
+   "aliases": [
+    "ben solo",
+    "kylo"
+   ],
+   "pop": 65,
+   "tags": {
+    "side": "bad",
+    "species": "human",
+    "force": true,
+    "lightsaber": true,
+    "debut": "sequel",
+    "female": false,
+    "dies": true,
+    "helmet": true,
+    "familyMember": true,
+    "english": true
+   }
+  },
+  {
+   "id": "jar-jar-binks",
+   "name": "Jar Jar Binks",
+   "aliases": [
+    "jar jar"
+   ],
+   "pop": 60,
+   "tags": {
+    "side": "good",
+    "species": "alien",
+    "force": false,
+    "lightsaber": false,
+    "debut": "prequel",
+    "female": false,
+    "dies": false,
+    "helmet": false,
+    "familyMember": false,
+    "english": true
+   }
+  },
+  {
+   "id": "rey",
+   "name": "Rey",
+   "aliases": [
+    "rey skywalker",
+    "rey palpatine"
+   ],
+   "pop": 60,
+   "tags": {
+    "side": "good",
+    "species": "human",
+    "force": true,
+    "lightsaber": true,
+    "debut": "sequel",
+    "female": true,
+    "dies": false,
+    "helmet": false,
+    "familyMember": false,
+    "english": true
+   }
+  },
+  {
+   "id": "the-mandalorian",
+   "name": "The Mandalorian",
+   "aliases": [
+    "mando",
+    "din djarin",
+    "mandalorian"
+   ],
+   "pop": 60,
+   "tags": {
+    "side": "good",
+    "species": "human",
+    "force": false,
+    "lightsaber": false,
+    "debut": "tv",
+    "female": false,
+    "dies": false,
+    "helmet": true,
+    "familyMember": false,
+    "english": true
+   }
+  },
+  {
+   "id": "lando-calrissian",
+   "name": "Lando Calrissian",
+   "aliases": [
+    "lando"
+   ],
+   "pop": 55,
+   "tags": {
+    "side": "good",
+    "species": "human",
+    "force": false,
+    "lightsaber": false,
+    "debut": "original",
+    "female": false,
+    "dies": false,
+    "helmet": false,
+    "familyMember": false,
+    "english": true
+   }
+  },
+  {
+   "id": "padme-amidala",
+   "name": "Padmé Amidala",
+   "aliases": [
+    "padme",
+    "padmé",
+    "queen amidala",
+    "amidala"
+   ],
+   "pop": 55,
+   "tags": {
+    "side": "good",
+    "species": "human",
+    "force": false,
+    "lightsaber": false,
+    "debut": "prequel",
+    "female": true,
+    "dies": true,
+    "helmet": false,
+    "familyMember": true,
+    "english": true
+   }
+  },
+  {
+   "id": "stormtrooper",
+   "name": "Stormtrooper",
+   "aliases": [
+    "stormtroopers"
+   ],
+   "pop": 55,
+   "tags": {
+    "side": "bad",
+    "species": "human",
+    "force": false,
+    "lightsaber": false,
+    "debut": "original",
+    "female": false,
+    "dies": true,
+    "helmet": true,
+    "familyMember": false,
+    "english": true
+   }
+  },
+  {
+   "id": "qui-gon-jinn",
+   "name": "Qui-Gon Jinn",
+   "aliases": [
+    "qui-gon",
+    "qui gon"
+   ],
+   "pop": 50,
+   "tags": {
+    "side": "good",
+    "species": "human",
+    "force": true,
+    "lightsaber": true,
+    "debut": "prequel",
+    "female": false,
+    "dies": true,
+    "helmet": false,
+    "familyMember": false,
+    "english": true
+   }
+  },
+  {
+   "id": "mace-windu",
+   "name": "Mace Windu",
+   "aliases": [
+    "windu"
+   ],
+   "pop": 50,
+   "tags": {
+    "side": "good",
+    "species": "human",
+    "force": true,
+    "lightsaber": true,
+    "debut": "prequel",
+    "female": false,
+    "dies": true,
+    "helmet": false,
+    "familyMember": false,
+    "english": true
+   }
+  },
+  {
+   "id": "bb-8",
+   "name": "BB-8",
+   "aliases": [
+    "bb8"
+   ],
+   "pop": 50,
+   "tags": {
+    "side": "good",
+    "species": "droid",
+    "force": false,
+    "lightsaber": false,
+    "debut": "sequel",
+    "female": false,
+    "dies": false,
+    "helmet": false,
+    "familyMember": false,
+    "english": false
+   }
+  },
+  {
+   "id": "count-dooku",
+   "name": "Count Dooku",
+   "aliases": [
+    "dooku",
+    "darth tyranus"
+   ],
+   "pop": 45,
+   "tags": {
+    "side": "bad",
+    "species": "human",
+    "force": true,
+    "lightsaber": true,
+    "debut": "prequel",
+    "female": false,
+    "dies": true,
+    "helmet": false,
+    "familyMember": false,
+    "english": true
+   }
+  },
+  {
+   "id": "general-grievous",
+   "name": "General Grievous",
+   "aliases": [
+    "grievous"
+   ],
+   "pop": 45,
+   "tags": {
+    "side": "bad",
+    "species": "droid",
+    "force": false,
+    "lightsaber": true,
+    "debut": "prequel",
+    "female": false,
+    "dies": true,
+    "helmet": false,
+    "familyMember": false,
+    "english": true
+   }
+  },
+  {
+   "id": "ewok",
+   "name": "Ewok",
+   "aliases": [
+    "ewoks",
+    "wicket"
+   ],
+   "pop": 45,
+   "tags": {
+    "side": "good",
+    "species": "alien",
+    "force": false,
+    "lightsaber": false,
+    "debut": "original",
+    "female": false,
+    "dies": false,
+    "helmet": false,
+    "familyMember": false,
+    "english": false
+   }
+  },
+  {
+   "id": "finn",
+   "name": "Finn",
+   "aliases": [
+    "fn-2187"
+   ],
+   "pop": 45,
+   "tags": {
+    "side": "good",
+    "species": "human",
+    "force": false,
+    "lightsaber": true,
+    "debut": "sequel",
+    "female": false,
+    "dies": false,
+    "helmet": false,
+    "familyMember": false,
+    "english": true
+   }
+  },
+  {
+   "id": "ahsoka-tano",
+   "name": "Ahsoka Tano",
+   "aliases": [
+    "ahsoka"
+   ],
+   "pop": 45,
+   "tags": {
+    "side": "good",
+    "species": "alien",
+    "force": true,
+    "lightsaber": true,
+    "debut": "tv",
+    "female": true,
+    "dies": false,
+    "helmet": false,
+    "familyMember": false,
+    "english": true
+   }
+  },
+  {
+   "id": "poe-dameron",
+   "name": "Poe Dameron",
+   "aliases": [
+    "poe"
+   ],
+   "pop": 40,
+   "tags": {
+    "side": "good",
+    "species": "human",
+    "force": false,
+    "lightsaber": false,
+    "debut": "sequel",
+    "female": false,
+    "dies": false,
+    "helmet": false,
+    "familyMember": false,
+    "english": true
+   }
+  },
+  {
+   "id": "jango-fett",
+   "name": "Jango Fett",
+   "aliases": [
+    "jango"
+   ],
+   "pop": 35,
+   "tags": {
+    "side": "neutral",
+    "species": "human",
+    "force": false,
+    "lightsaber": false,
+    "debut": "prequel",
+    "female": false,
+    "dies": true,
+    "helmet": true,
+    "familyMember": false,
+    "english": true
+   }
+  },
+  {
+   "id": "grand-moff-tarkin",
+   "name": "Grand Moff Tarkin",
+   "aliases": [
+    "tarkin"
+   ],
+   "pop": 35,
+   "tags": {
+    "side": "bad",
+    "species": "human",
+    "force": false,
+    "lightsaber": false,
+    "debut": "original",
+    "female": false,
+    "dies": true,
+    "helmet": false,
+    "familyMember": false,
+    "english": true
+   }
+  },
+  {
+   "id": "supreme-leader-snoke",
+   "name": "Supreme Leader Snoke",
+   "aliases": [
+    "snoke"
+   ],
+   "pop": 35,
+   "tags": {
+    "side": "bad",
+    "species": "alien",
+    "force": true,
+    "lightsaber": false,
+    "debut": "sequel",
+    "female": false,
+    "dies": true,
+    "helmet": false,
+    "familyMember": false,
+    "english": true
+   }
+  },
+  {
+   "id": "greedo",
+   "name": "Greedo",
+   "pop": 30,
+   "tags": {
+    "side": "neutral",
+    "species": "alien",
+    "force": false,
+    "lightsaber": false,
+    "debut": "original",
+    "female": false,
+    "dies": true,
+    "helmet": false,
+    "familyMember": false,
+    "english": false
+   }
+  },
+  {
+   "id": "admiral-ackbar",
+   "name": "Admiral Ackbar",
+   "aliases": [
+    "ackbar"
+   ],
+   "pop": 30,
+   "tags": {
+    "side": "good",
+    "species": "alien",
+    "force": false,
+    "lightsaber": false,
+    "debut": "original",
+    "female": false,
+    "dies": true,
+    "helmet": false,
+    "familyMember": false,
+    "english": true
+   }
+  },
+  {
+   "id": "jyn-erso",
+   "name": "Jyn Erso",
+   "aliases": [
+    "jyn"
+   ],
+   "pop": 30,
+   "tags": {
+    "side": "good",
+    "species": "human",
+    "force": false,
+    "lightsaber": false,
+    "debut": "spinoff",
+    "female": true,
+    "dies": true,
+    "helmet": false,
+    "familyMember": false,
+    "english": true
+   }
+  },
+  {
+   "id": "cassian-andor",
+   "name": "Cassian Andor",
+   "aliases": [
+    "andor",
+    "cassian"
+   ],
+   "pop": 30,
+   "tags": {
+    "side": "good",
+    "species": "human",
+    "force": false,
+    "lightsaber": false,
+    "debut": "spinoff",
+    "female": false,
+    "dies": true,
+    "helmet": false,
+    "familyMember": false,
+    "english": true
+   }
+  },
+  {
+   "id": "clone-trooper",
+   "name": "Clone trooper",
+   "aliases": [
+    "clone troopers",
+    "clones"
+   ],
+   "pop": 30,
+   "tags": {
+    "side": "good",
+    "species": "human",
+    "force": false,
+    "lightsaber": false,
+    "debut": "prequel",
+    "female": false,
+    "dies": true,
+    "helmet": true,
+    "familyMember": false,
+    "english": true
+   }
+  },
+  {
+   "id": "general-hux",
+   "name": "General Hux",
+   "aliases": [
+    "hux"
+   ],
+   "pop": 25,
+   "tags": {
+    "side": "bad",
+    "species": "human",
+    "force": false,
+    "lightsaber": false,
+    "debut": "sequel",
+    "female": false,
+    "dies": true,
+    "helmet": false,
+    "familyMember": false,
+    "english": true
+   }
+  },
+  {
+   "id": "captain-phasma",
+   "name": "Captain Phasma",
+   "aliases": [
+    "phasma"
+   ],
+   "pop": 25,
+   "tags": {
+    "side": "bad",
+    "species": "human",
+    "force": false,
+    "lightsaber": false,
+    "debut": "sequel",
+    "female": true,
+    "dies": false,
+    "helmet": true,
+    "familyMember": false,
+    "english": true
+   }
+  },
+  {
+   "id": "k-2so",
+   "name": "K-2SO",
+   "aliases": [
+    "k2so",
+    "k2"
+   ],
+   "pop": 25,
+   "tags": {
+    "side": "good",
+    "species": "droid",
+    "force": false,
+    "lightsaber": false,
+    "debut": "spinoff",
+    "female": false,
+    "dies": true,
+    "helmet": false,
+    "familyMember": false,
+    "english": true
+   }
+  },
+  {
+   "id": "battle-droid",
+   "name": "Battle droid",
+   "aliases": [
+    "battle droids",
+    "b1"
+   ],
+   "pop": 25,
+   "tags": {
+    "side": "bad",
+    "species": "droid",
+    "force": false,
+    "lightsaber": false,
+    "debut": "prequel",
+    "female": false,
+    "dies": true,
+    "helmet": false,
+    "familyMember": false,
+    "english": true
+   }
+  },
+  {
+   "id": "jawa",
+   "name": "Jawa",
+   "aliases": [
+    "jawas"
+   ],
+   "pop": 25,
+   "tags": {
+    "side": "neutral",
+    "species": "alien",
+    "force": false,
+    "lightsaber": false,
+    "debut": "original",
+    "female": false,
+    "dies": false,
+    "helmet": false,
+    "familyMember": false,
+    "english": false
+   }
+  },
+  {
+   "id": "tusken-raider",
+   "name": "Tusken Raider",
+   "aliases": [
+    "tusken raiders",
+    "sand people"
+   ],
+   "pop": 25,
+   "tags": {
+    "side": "bad",
+    "species": "alien",
+    "force": false,
+    "lightsaber": false,
+    "debut": "original",
+    "female": false,
+    "dies": false,
+    "helmet": true,
+    "familyMember": false,
+    "english": false
+   }
+  },
+  {
+   "id": "wedge-antilles",
+   "name": "Wedge Antilles",
+   "aliases": [
+    "wedge"
+   ],
+   "pop": 20,
+   "tags": {
+    "side": "good",
+    "species": "human",
+    "force": false,
+    "lightsaber": false,
+    "debut": "original",
+    "female": false,
+    "dies": false,
+    "helmet": false,
+    "familyMember": false,
+    "english": true
+   }
+  },
+  {
+   "id": "rose-tico",
+   "name": "Rose Tico",
+   "aliases": [
+    "rose"
+   ],
+   "pop": 20,
+   "tags": {
+    "side": "good",
+    "species": "human",
+    "force": false,
+    "lightsaber": false,
+    "debut": "sequel",
+    "female": true,
+    "dies": false,
+    "helmet": false,
+    "familyMember": false,
+    "english": true
+   }
+  },
+  {
+   "id": "maz-kanata",
+   "name": "Maz Kanata",
+   "aliases": [
+    "maz"
+   ],
+   "pop": 20,
+   "tags": {
+    "side": "good",
+    "species": "alien",
+    "force": true,
+    "lightsaber": false,
+    "debut": "sequel",
+    "female": true,
+    "dies": false,
+    "helmet": false,
+    "familyMember": false,
+    "english": true
+   }
+  },
+  {
+   "id": "owen-lars",
+   "name": "Owen Lars",
+   "aliases": [
+    "uncle owen"
+   ],
+   "pop": 20,
+   "tags": {
+    "side": "good",
+    "species": "human",
+    "force": false,
+    "lightsaber": false,
+    "debut": "original",
+    "female": false,
+    "dies": true,
+    "helmet": false,
+    "familyMember": true,
+    "english": true
+   }
+  },
+  {
+   "id": "shmi-skywalker",
+   "name": "Shmi Skywalker",
+   "aliases": [
+    "shmi"
+   ],
+   "pop": 20,
+   "tags": {
+    "side": "good",
+    "species": "human",
+    "force": false,
+    "lightsaber": false,
+    "debut": "prequel",
+    "female": true,
+    "dies": true,
+    "helmet": false,
+    "familyMember": true,
+    "english": true
+   }
+  },
+  {
+   "id": "watto",
+   "name": "Watto",
+   "pop": 20,
+   "tags": {
+    "side": "neutral",
+    "species": "alien",
+    "force": false,
+    "lightsaber": false,
+    "debut": "prequel",
+    "female": false,
+    "dies": false,
+    "helmet": false,
+    "familyMember": false,
+    "english": true
+   }
+  },
+  {
+   "id": "captain-rex",
+   "name": "Captain Rex",
+   "aliases": [
+    "rex"
+   ],
+   "pop": 20,
+   "tags": {
+    "side": "good",
+    "species": "human",
+    "force": false,
+    "lightsaber": false,
+    "debut": "tv",
+    "female": false,
+    "dies": false,
+    "helmet": true,
+    "familyMember": false,
+    "english": true
+   }
+  },
+  {
+   "id": "moff-gideon",
+   "name": "Moff Gideon",
+   "aliases": [
+    "gideon"
+   ],
+   "pop": 20,
+   "tags": {
+    "side": "bad",
+    "species": "human",
+    "force": false,
+    "lightsaber": true,
+    "debut": "tv",
+    "female": false,
+    "dies": false,
+    "helmet": false,
+    "familyMember": false,
+    "english": true
+   }
+  },
+  {
+   "id": "rancor",
+   "name": "Rancor",
+   "pop": 20,
+   "tags": {
+    "side": "bad",
+    "species": "creature",
+    "force": false,
+    "lightsaber": false,
+    "debut": "original",
+    "female": false,
+    "dies": true,
+    "helmet": false,
+    "familyMember": false,
+    "english": false
+   }
+  },
+  {
+   "id": "porg",
+   "name": "Porg",
+   "aliases": [
+    "porgs"
+   ],
+   "pop": 20,
+   "tags": {
+    "side": "neutral",
+    "species": "creature",
+    "force": false,
+    "lightsaber": false,
+    "debut": "sequel",
+    "female": false,
+    "dies": false,
+    "helmet": false,
+    "familyMember": false,
+    "english": false
+   }
+  },
+  {
+   "id": "orson-krennic",
+   "name": "Orson Krennic",
+   "aliases": [
+    "krennic"
+   ],
+   "pop": 15,
+   "tags": {
+    "side": "bad",
+    "species": "human",
+    "force": false,
+    "lightsaber": false,
+    "debut": "spinoff",
+    "female": false,
+    "dies": true,
+    "helmet": false,
+    "familyMember": false,
+    "english": true
+   }
+  },
+  {
+   "id": "chirrut-imwe",
+   "name": "Chirrut Îmwe",
+   "aliases": [
+    "chirrut"
+   ],
+   "pop": 15,
+   "tags": {
+    "side": "good",
+    "species": "human",
+    "force": false,
+    "lightsaber": false,
+    "debut": "spinoff",
+    "female": false,
+    "dies": true,
+    "helmet": false,
+    "familyMember": false,
+    "english": true
+   }
+  },
+  {
+   "id": "saw-gerrera",
+   "name": "Saw Gerrera",
+   "aliases": [
+    "saw"
+   ],
+   "pop": 15,
+   "tags": {
+    "side": "good",
+    "species": "human",
+    "force": false,
+    "lightsaber": false,
+    "debut": "spinoff",
+    "female": false,
+    "dies": true,
+    "helmet": false,
+    "familyMember": false,
+    "english": true
+   }
+  },
+  {
+   "id": "qi-ra",
+   "name": "Qi'ra",
+   "aliases": [
+    "qira"
+   ],
+   "pop": 15,
+   "tags": {
+    "side": "neutral",
+    "species": "human",
+    "force": false,
+    "lightsaber": false,
+    "debut": "spinoff",
+    "female": true,
+    "dies": false,
+    "helmet": false,
+    "familyMember": false,
+    "english": true
+   }
+  },
+  {
+   "id": "beru-lars",
+   "name": "Beru Lars",
+   "aliases": [
+    "aunt beru"
+   ],
+   "pop": 15,
+   "tags": {
+    "side": "good",
+    "species": "human",
+    "force": false,
+    "lightsaber": false,
+    "debut": "original",
+    "female": true,
+    "dies": true,
+    "helmet": false,
+    "familyMember": true,
+    "english": true
+   }
+  },
+  {
+   "id": "bail-organa",
+   "name": "Bail Organa",
+   "pop": 15,
+   "tags": {
+    "side": "good",
+    "species": "human",
+    "force": false,
+    "lightsaber": false,
+    "debut": "prequel",
+    "female": false,
+    "dies": true,
+    "helmet": false,
+    "familyMember": true,
+    "english": true
+   }
+  },
+  {
+   "id": "mon-mothma",
+   "name": "Mon Mothma",
+   "pop": 15,
+   "tags": {
+    "side": "good",
+    "species": "human",
+    "force": false,
+    "lightsaber": false,
+    "debut": "original",
+    "female": true,
+    "dies": false,
+    "helmet": false,
+    "familyMember": false,
+    "english": true
+   }
+  },
+  {
+   "id": "sebulba",
+   "name": "Sebulba",
+   "pop": 15,
+   "tags": {
+    "side": "neutral",
+    "species": "alien",
+    "force": false,
+    "lightsaber": false,
+    "debut": "prequel",
+    "female": false,
+    "dies": false,
+    "helmet": false,
+    "familyMember": false,
+    "english": false
+   }
+  },
+  {
+   "id": "nute-gunray",
+   "name": "Nute Gunray",
+   "pop": 15,
+   "tags": {
+    "side": "bad",
+    "species": "alien",
+    "force": false,
+    "lightsaber": false,
+    "debut": "prequel",
+    "female": false,
+    "dies": true,
+    "helmet": false,
+    "familyMember": false,
+    "english": true
+   }
+  },
+  {
+   "id": "kit-fisto",
+   "name": "Kit Fisto",
+   "pop": 15,
+   "tags": {
+    "side": "good",
+    "species": "alien",
+    "force": true,
+    "lightsaber": true,
+    "debut": "prequel",
+    "female": false,
+    "dies": true,
+    "helmet": false,
+    "familyMember": false,
+    "english": false
+   }
+  },
+  {
+   "id": "plo-koon",
+   "name": "Plo Koon",
+   "pop": 15,
+   "tags": {
+    "side": "good",
+    "species": "alien",
+    "force": true,
+    "lightsaber": true,
+    "debut": "prequel",
+    "female": false,
+    "dies": true,
+    "helmet": true,
+    "familyMember": false,
+    "english": true
+   }
+  },
+  {
+   "id": "ki-adi-mundi",
+   "name": "Ki-Adi-Mundi",
+   "pop": 15,
+   "tags": {
+    "side": "good",
+    "species": "alien",
+    "force": true,
+    "lightsaber": true,
+    "debut": "prequel",
+    "female": false,
+    "dies": true,
+    "helmet": false,
+    "familyMember": false,
+    "english": true
+   }
+  },
+  {
+   "id": "bo-katan",
+   "name": "Bo-Katan",
+   "aliases": [
+    "bo-katan kryze"
+   ],
+   "pop": 15,
+   "tags": {
+    "side": "good",
+    "species": "human",
+    "force": false,
+    "lightsaber": true,
+    "debut": "tv",
+    "female": true,
+    "dies": false,
+    "helmet": true,
+    "familyMember": false,
+    "english": true
+   }
+  },
+  {
+   "id": "thrawn",
+   "name": "Thrawn",
+   "aliases": [
+    "grand admiral thrawn"
+   ],
+   "pop": 15,
+   "tags": {
+    "side": "bad",
+    "species": "alien",
+    "force": false,
+    "lightsaber": false,
+    "debut": "tv",
+    "female": false,
+    "dies": false,
+    "helmet": false,
+    "familyMember": false,
+    "english": true
+   }
+  },
+  {
+   "id": "wampa",
+   "name": "Wampa",
+   "pop": 15,
+   "tags": {
+    "side": "bad",
+    "species": "creature",
+    "force": false,
+    "lightsaber": false,
+    "debut": "original",
+    "female": false,
+    "dies": true,
+    "helmet": false,
+    "familyMember": false,
+    "english": false
+   }
+  },
+  {
+   "id": "tauntaun",
+   "name": "Tauntaun",
+   "pop": 15,
+   "tags": {
+    "side": "neutral",
+    "species": "creature",
+    "force": false,
+    "lightsaber": false,
+    "debut": "original",
+    "female": false,
+    "dies": true,
+    "helmet": false,
+    "familyMember": false,
+    "english": false
+   }
+  },
+  {
+   "id": "sarlacc",
+   "name": "Sarlacc",
+   "pop": 15,
+   "tags": {
+    "side": "bad",
+    "species": "creature",
+    "force": false,
+    "lightsaber": false,
+    "debut": "original",
+    "female": false,
+    "dies": false,
+    "helmet": false,
+    "familyMember": false,
+    "english": false
+   }
+  },
+  {
+   "id": "tobias-beckett",
+   "name": "Tobias Beckett",
+   "aliases": [
+    "beckett"
+   ],
+   "pop": 10,
+   "tags": {
+    "side": "neutral",
+    "species": "human",
+    "force": false,
+    "lightsaber": false,
+    "debut": "spinoff",
+    "female": false,
+    "dies": true,
+    "helmet": false,
+    "familyMember": false,
+    "english": true
+   }
+  },
+  {
+   "id": "l3-37",
+   "name": "L3-37",
+   "pop": 10,
+   "tags": {
+    "side": "good",
+    "species": "droid",
+    "force": false,
+    "lightsaber": false,
+    "debut": "spinoff",
+    "female": true,
+    "dies": true,
+    "helmet": false,
+    "familyMember": false,
+    "english": true
+   }
+  },
+  {
+   "id": "cara-dune",
+   "name": "Cara Dune",
+   "pop": 10,
+   "tags": {
+    "side": "good",
+    "species": "human",
+    "force": false,
+    "lightsaber": false,
+    "debut": "tv",
+    "female": true,
+    "dies": false,
+    "helmet": false,
+    "familyMember": false,
+    "english": true
+   }
+  },
+  {
+   "id": "greef-karga",
+   "name": "Greef Karga",
+   "pop": 10,
+   "tags": {
+    "side": "neutral",
+    "species": "human",
+    "force": false,
+    "lightsaber": false,
+    "debut": "tv",
+    "female": false,
+    "dies": false,
+    "helmet": false,
+    "familyMember": false,
+    "english": true
+   }
+  },
+  {
+   "id": "ig-11",
+   "name": "IG-11",
+   "pop": 10,
+   "tags": {
+    "side": "good",
+    "species": "droid",
+    "force": false,
+    "lightsaber": false,
+    "debut": "tv",
+    "female": false,
+    "dies": true,
+    "helmet": false,
+    "familyMember": false,
+    "english": true
+   }
+  },
+  {
+   "id": "fennec-shand",
+   "name": "Fennec Shand",
+   "pop": 10,
+   "tags": {
+    "side": "neutral",
+    "species": "human",
+    "force": false,
+    "lightsaber": false,
+    "debut": "tv",
+    "female": true,
+    "dies": false,
+    "helmet": true,
+    "familyMember": false,
+    "english": true
+   }
+  },
+  {
+   "id": "cad-bane",
+   "name": "Cad Bane",
+   "pop": 10,
+   "tags": {
+    "side": "neutral",
+    "species": "alien",
+    "force": false,
+    "lightsaber": false,
+    "debut": "tv",
+    "female": false,
+    "dies": true,
+    "helmet": false,
+    "familyMember": false,
+    "english": true
+   }
+  },
+  {
+   "id": "bossk",
+   "name": "Bossk",
+   "pop": 10,
+   "tags": {
+    "side": "neutral",
+    "species": "alien",
+    "force": false,
+    "lightsaber": false,
+    "debut": "original",
+    "female": false,
+    "dies": false,
+    "helmet": false,
+    "familyMember": false,
+    "english": false
+   }
+  },
+  {
+   "id": "ig-88",
+   "name": "IG-88",
+   "pop": 10,
+   "tags": {
+    "side": "neutral",
+    "species": "droid",
+    "force": false,
+    "lightsaber": false,
+    "debut": "original",
+    "female": false,
+    "dies": false,
+    "helmet": false,
+    "familyMember": false,
+    "english": false
+   }
+  },
+  {
+   "id": "nien-nunb",
+   "name": "Nien Nunb",
+   "pop": 10,
+   "tags": {
+    "side": "good",
+    "species": "alien",
+    "force": false,
+    "lightsaber": false,
+    "debut": "original",
+    "female": false,
+    "dies": false,
+    "helmet": false,
+    "familyMember": false,
+    "english": false
+   }
+  },
+  {
+   "id": "bib-fortuna",
+   "name": "Bib Fortuna",
+   "pop": 10,
+   "tags": {
+    "side": "bad",
+    "species": "alien",
+    "force": false,
+    "lightsaber": false,
+    "debut": "original",
+    "female": false,
+    "dies": false,
+    "helmet": false,
+    "familyMember": false,
+    "english": false
+   }
+  },
+  {
+   "id": "salacious-crumb",
+   "name": "Salacious Crumb",
+   "pop": 10,
+   "tags": {
+    "side": "bad",
+    "species": "creature",
+    "force": false,
+    "lightsaber": false,
+    "debut": "original",
+    "female": false,
+    "dies": false,
+    "helmet": false,
+    "familyMember": false,
+    "english": false
+   }
+  },
+  {
+   "id": "gonk-droid",
+   "name": "Gonk droid",
+   "aliases": [
+    "gonk"
+   ],
+   "pop": 10,
+   "tags": {
+    "side": "neutral",
+    "species": "droid",
+    "force": false,
+    "lightsaber": false,
+    "debut": "original",
+    "female": false,
+    "dies": false,
+    "helmet": false,
+    "familyMember": false,
+    "english": false
+   }
+  },
+  {
+   "id": "babu-frik",
+   "name": "Babu Frik",
+   "pop": 10,
+   "tags": {
+    "side": "good",
+    "species": "alien",
+    "force": false,
+    "lightsaber": false,
+    "debut": "sequel",
+    "female": false,
+    "dies": false,
+    "helmet": false,
+    "familyMember": false,
+    "english": true
+   }
+  },
+  {
+   "id": "asajj-ventress",
+   "name": "Asajj Ventress",
+   "aliases": [
+    "ventress"
+   ],
+   "pop": 10,
+   "tags": {
+    "side": "bad",
+    "species": "human",
+    "force": true,
+    "lightsaber": true,
+    "debut": "tv",
+    "female": true,
+    "dies": false,
+    "helmet": false,
+    "familyMember": false,
+    "english": true
+   }
+  },
+  {
+   "id": "ezra-bridger",
+   "name": "Ezra Bridger",
+   "pop": 10,
+   "tags": {
+    "side": "good",
+    "species": "human",
+    "force": true,
+    "lightsaber": true,
+    "debut": "tv",
+    "female": false,
+    "dies": false,
+    "helmet": false,
+    "familyMember": false,
+    "english": true
+   }
+  },
+  {
+   "id": "hera-syndulla",
+   "name": "Hera Syndulla",
+   "aliases": [
+    "hera"
+   ],
+   "pop": 10,
+   "tags": {
+    "side": "good",
+    "species": "alien",
+    "force": false,
+    "lightsaber": false,
+    "debut": "tv",
+    "female": true,
+    "dies": false,
+    "helmet": false,
+    "familyMember": false,
+    "english": true
+   }
+  },
+  {
+   "id": "sabine-wren",
+   "name": "Sabine Wren",
+   "aliases": [
+    "sabine"
+   ],
+   "pop": 10,
+   "tags": {
+    "side": "good",
+    "species": "human",
+    "force": false,
+    "lightsaber": true,
+    "debut": "tv",
+    "female": true,
+    "dies": false,
+    "helmet": true,
+    "familyMember": false,
+    "english": true
+   }
+  },
+  {
+   "id": "darth-plagueis",
+   "name": "Darth Plagueis",
+   "aliases": [
+    "plagueis"
+   ],
+   "pop": 10,
+   "tags": {
+    "side": "bad",
+    "species": "alien",
+    "force": true,
+    "lightsaber": false,
+    "debut": "prequel",
+    "female": false,
+    "dies": true,
+    "helmet": false,
+    "familyMember": false,
+    "english": true
+   }
+  },
+  {
+   "id": "admiral-piett",
+   "name": "Admiral Piett",
+   "aliases": [
+    "piett"
+   ],
+   "pop": 5,
+   "tags": {
+    "side": "bad",
+    "species": "human",
+    "force": false,
+    "lightsaber": false,
+    "debut": "original",
+    "female": false,
+    "dies": true,
+    "helmet": false,
+    "familyMember": false,
+    "english": true
+   }
+  },
+  {
+   "id": "biggs-darklighter",
+   "name": "Biggs Darklighter",
+   "aliases": [
+    "biggs"
+   ],
+   "pop": 5,
+   "tags": {
+    "side": "good",
+    "species": "human",
+    "force": false,
+    "lightsaber": false,
+    "debut": "original",
+    "female": false,
+    "dies": true,
+    "helmet": false,
+    "familyMember": false,
+    "english": true
+   }
+  },
+  {
+   "id": "lobot",
+   "name": "Lobot",
+   "pop": 5,
+   "tags": {
+    "side": "good",
+    "species": "human",
+    "force": false,
+    "lightsaber": false,
+    "debut": "original",
+    "female": false,
+    "dies": false,
+    "helmet": false,
+    "familyMember": false,
+    "english": false
+   }
+  },
+  {
+   "id": "zorii-bliss",
+   "name": "Zorii Bliss",
+   "pop": 5,
+   "tags": {
+    "side": "neutral",
+    "species": "human",
+    "force": false,
+    "lightsaber": false,
+    "debut": "sequel",
+    "female": true,
+    "dies": false,
+    "helmet": true,
+    "familyMember": false,
+    "english": true
+   }
+  },
+  {
+   "id": "dexter-jettster",
+   "name": "Dexter Jettster",
+   "pop": 5,
+   "tags": {
+    "side": "neutral",
+    "species": "alien",
+    "force": false,
+    "lightsaber": false,
+    "debut": "prequel",
+    "female": false,
+    "dies": false,
+    "helmet": false,
+    "familyMember": false,
+    "english": true
+   }
+  },
+  {
+   "id": "zam-wesell",
+   "name": "Zam Wesell",
+   "pop": 5,
+   "tags": {
+    "side": "neutral",
+    "species": "alien",
+    "force": false,
+    "lightsaber": false,
+    "debut": "prequel",
+    "female": true,
+    "dies": true,
+    "helmet": true,
+    "familyMember": false,
+    "english": true
+   }
+  }
+ ]
+}

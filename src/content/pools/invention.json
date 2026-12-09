@@ -1,0 +1,1869 @@
+{
+ "id": "invention",
+ "title": "Inventions",
+ "rules": "A famous invention, by its everyday name. Discoveries (fire, penicillin, gravity) and brands don't count. field = transport, communication, home (household appliances), medicine, weapon, science (scientific instruments, energy and computing), entertainment, everyday (small everyday objects, tools and clothing). invented = the year it was invented (negative for BC), as usually credited. from = the country where it was invented: usa, uk, china, germany, france, italy, other. electric = needs electricity to work. inMostHomes = found in most homes today. handheld = small enough to hold in one hand. famousInventor = credited to one famous inventor most people could name (Edison, Bell, the Wright brothers count). words = how many words in its name.",
+ "source": "Hand-made list: scripts/pools/lists/invention.txt (npm run pool:list invention)",
+ "built": "2026-12-09",
+ "answers": [
+  {
+   "id": "wheel",
+   "name": "Wheel",
+   "aliases": [
+    "the wheel"
+   ],
+   "pop": 95,
+   "tags": {
+    "field": "transport",
+    "invented": -3500,
+    "from": "other",
+    "electric": false,
+    "inMostHomes": false,
+    "handheld": false,
+    "famousInventor": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "light-bulb",
+   "name": "Light Bulb",
+   "aliases": [
+    "lightbulb",
+    "electric light",
+    "incandescent light bulb"
+   ],
+   "pop": 90,
+   "tags": {
+    "field": "home",
+    "invented": 1879,
+    "from": "usa",
+    "electric": true,
+    "inMostHomes": true,
+    "handheld": true,
+    "famousInventor": true,
+    "words": 2
+   }
+  },
+  {
+   "id": "telephone",
+   "name": "Telephone",
+   "aliases": [
+    "phone"
+   ],
+   "pop": 90,
+   "tags": {
+    "field": "communication",
+    "invented": 1876,
+    "from": "usa",
+    "electric": true,
+    "inMostHomes": true,
+    "handheld": true,
+    "famousInventor": true,
+    "words": 1
+   }
+  },
+  {
+   "id": "printing-press",
+   "name": "Printing Press",
+   "aliases": [
+    "printing",
+    "the printing press"
+   ],
+   "pop": 80,
+   "tags": {
+    "field": "communication",
+    "invented": 1440,
+    "from": "germany",
+    "electric": false,
+    "inMostHomes": false,
+    "handheld": false,
+    "famousInventor": true,
+    "words": 2
+   }
+  },
+  {
+   "id": "internet",
+   "name": "Internet",
+   "aliases": [
+    "the internet"
+   ],
+   "pop": 80,
+   "tags": {
+    "field": "communication",
+    "invented": 1969,
+    "from": "usa",
+    "electric": true,
+    "inMostHomes": true,
+    "handheld": false,
+    "famousInventor": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "computer",
+   "name": "Computer",
+   "aliases": [
+    "computers"
+   ],
+   "pop": 80,
+   "tags": {
+    "field": "science",
+    "invented": 1945,
+    "from": "usa",
+    "electric": true,
+    "inMostHomes": true,
+    "handheld": false,
+    "famousInventor": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "aeroplane",
+   "name": "Aeroplane",
+   "aliases": [
+    "airplane",
+    "plane",
+    "aircraft"
+   ],
+   "pop": 80,
+   "tags": {
+    "field": "transport",
+    "invented": 1903,
+    "from": "usa",
+    "electric": false,
+    "inMostHomes": false,
+    "handheld": false,
+    "famousInventor": true,
+    "words": 1
+   }
+  },
+  {
+   "id": "car",
+   "name": "Car",
+   "aliases": [
+    "automobile",
+    "motor car"
+   ],
+   "pop": 75,
+   "tags": {
+    "field": "transport",
+    "invented": 1886,
+    "from": "germany",
+    "electric": false,
+    "inMostHomes": false,
+    "handheld": false,
+    "famousInventor": true,
+    "words": 1
+   }
+  },
+  {
+   "id": "steam-engine",
+   "name": "Steam Engine",
+   "pop": 70,
+   "tags": {
+    "field": "transport",
+    "invented": 1712,
+    "from": "uk",
+    "electric": false,
+    "inMostHomes": false,
+    "handheld": false,
+    "famousInventor": true,
+    "words": 2
+   }
+  },
+  {
+   "id": "television",
+   "name": "Television",
+   "aliases": [
+    "tv",
+    "telly"
+   ],
+   "pop": 70,
+   "tags": {
+    "field": "entertainment",
+    "invented": 1926,
+    "from": "uk",
+    "electric": true,
+    "inMostHomes": true,
+    "handheld": false,
+    "famousInventor": true,
+    "words": 1
+   }
+  },
+  {
+   "id": "radio",
+   "name": "Radio",
+   "aliases": [
+    "wireless"
+   ],
+   "pop": 65,
+   "tags": {
+    "field": "communication",
+    "invented": 1895,
+    "from": "italy",
+    "electric": true,
+    "inMostHomes": true,
+    "handheld": false,
+    "famousInventor": true,
+    "words": 1
+   }
+  },
+  {
+   "id": "camera",
+   "name": "Camera",
+   "aliases": [
+    "photography"
+   ],
+   "pop": 60,
+   "tags": {
+    "field": "entertainment",
+    "invented": 1826,
+    "from": "france",
+    "electric": false,
+    "inMostHomes": true,
+    "handheld": true,
+    "famousInventor": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "compass",
+   "name": "Compass",
+   "pop": 60,
+   "tags": {
+    "field": "science",
+    "invented": -200,
+    "from": "china",
+    "electric": false,
+    "inMostHomes": false,
+    "handheld": true,
+    "famousInventor": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "gunpowder",
+   "name": "Gunpowder",
+   "pop": 60,
+   "tags": {
+    "field": "weapon",
+    "invented": 850,
+    "from": "china",
+    "electric": false,
+    "inMostHomes": false,
+    "handheld": false,
+    "famousInventor": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "paper",
+   "name": "Paper",
+   "pop": 60,
+   "tags": {
+    "field": "everyday",
+    "invented": 105,
+    "from": "china",
+    "electric": false,
+    "inMostHomes": true,
+    "handheld": true,
+    "famousInventor": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "telescope",
+   "name": "Telescope",
+   "pop": 55,
+   "tags": {
+    "field": "science",
+    "invented": 1608,
+    "from": "other",
+    "electric": false,
+    "inMostHomes": false,
+    "handheld": false,
+    "famousInventor": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "smartphone",
+   "name": "Smartphone",
+   "aliases": [
+    "iphone"
+   ],
+   "pop": 55,
+   "tags": {
+    "field": "communication",
+    "invented": 1994,
+    "from": "usa",
+    "electric": true,
+    "inMostHomes": true,
+    "handheld": true,
+    "famousInventor": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "clock",
+   "name": "Clock",
+   "aliases": [
+    "mechanical clock"
+   ],
+   "pop": 50,
+   "tags": {
+    "field": "home",
+    "invented": 1300,
+    "from": "other",
+    "electric": false,
+    "inMostHomes": true,
+    "handheld": false,
+    "famousInventor": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "microscope",
+   "name": "Microscope",
+   "pop": 50,
+   "tags": {
+    "field": "science",
+    "invented": 1590,
+    "from": "other",
+    "electric": false,
+    "inMostHomes": false,
+    "handheld": false,
+    "famousInventor": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "refrigerator",
+   "name": "Refrigerator",
+   "aliases": [
+    "fridge"
+   ],
+   "pop": 50,
+   "tags": {
+    "field": "home",
+    "invented": 1913,
+    "from": "usa",
+    "electric": true,
+    "inMostHomes": true,
+    "handheld": false,
+    "famousInventor": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "washing-machine",
+   "name": "Washing Machine",
+   "pop": 50,
+   "tags": {
+    "field": "home",
+    "invented": 1908,
+    "from": "usa",
+    "electric": true,
+    "inMostHomes": true,
+    "handheld": false,
+    "famousInventor": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "microwave",
+   "name": "Microwave",
+   "aliases": [
+    "microwave oven"
+   ],
+   "pop": 50,
+   "tags": {
+    "field": "home",
+    "invented": 1945,
+    "from": "usa",
+    "electric": true,
+    "inMostHomes": true,
+    "handheld": false,
+    "famousInventor": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "bicycle",
+   "name": "Bicycle",
+   "aliases": [
+    "bike"
+   ],
+   "pop": 50,
+   "tags": {
+    "field": "transport",
+    "invented": 1817,
+    "from": "germany",
+    "electric": false,
+    "inMostHomes": true,
+    "handheld": false,
+    "famousInventor": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "steam-train",
+   "name": "Steam Train",
+   "aliases": [
+    "train",
+    "locomotive",
+    "railway",
+    "steam locomotive"
+   ],
+   "pop": 50,
+   "tags": {
+    "field": "transport",
+    "invented": 1804,
+    "from": "uk",
+    "electric": false,
+    "inMostHomes": false,
+    "handheld": false,
+    "famousInventor": true,
+    "words": 2
+   }
+  },
+  {
+   "id": "world-wide-web",
+   "name": "World Wide Web",
+   "aliases": [
+    "the web",
+    "www"
+   ],
+   "pop": 50,
+   "tags": {
+    "field": "communication",
+    "invented": 1989,
+    "from": "other",
+    "electric": true,
+    "inMostHomes": true,
+    "handheld": false,
+    "famousInventor": true,
+    "words": 3
+   }
+  },
+  {
+   "id": "vaccine",
+   "name": "Vaccine",
+   "aliases": [
+    "vaccination",
+    "vaccines"
+   ],
+   "pop": 45,
+   "tags": {
+    "field": "medicine",
+    "invented": 1796,
+    "from": "uk",
+    "electric": false,
+    "inMostHomes": false,
+    "handheld": true,
+    "famousInventor": true,
+    "words": 1
+   }
+  },
+  {
+   "id": "mobile-phone",
+   "name": "Mobile Phone",
+   "aliases": [
+    "cell phone",
+    "cellphone",
+    "mobile"
+   ],
+   "pop": 45,
+   "tags": {
+    "field": "communication",
+    "invented": 1973,
+    "from": "usa",
+    "electric": true,
+    "inMostHomes": true,
+    "handheld": true,
+    "famousInventor": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "vacuum-cleaner",
+   "name": "Vacuum Cleaner",
+   "aliases": [
+    "hoover",
+    "vacuum"
+   ],
+   "pop": 40,
+   "tags": {
+    "field": "home",
+    "invented": 1901,
+    "from": "uk",
+    "electric": true,
+    "inMostHomes": true,
+    "handheld": false,
+    "famousInventor": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "battery",
+   "name": "Battery",
+   "pop": 40,
+   "tags": {
+    "field": "science",
+    "invented": 1800,
+    "from": "italy",
+    "electric": false,
+    "inMostHomes": true,
+    "handheld": true,
+    "famousInventor": true,
+    "words": 1
+   }
+  },
+  {
+   "id": "dynamite",
+   "name": "Dynamite",
+   "pop": 40,
+   "tags": {
+    "field": "weapon",
+    "invented": 1867,
+    "from": "other",
+    "electric": false,
+    "inMostHomes": false,
+    "handheld": true,
+    "famousInventor": true,
+    "words": 1
+   }
+  },
+  {
+   "id": "glasses",
+   "name": "Glasses",
+   "aliases": [
+    "spectacles",
+    "eyeglasses"
+   ],
+   "pop": 40,
+   "tags": {
+    "field": "everyday",
+    "invented": 1286,
+    "from": "italy",
+    "electric": false,
+    "inMostHomes": true,
+    "handheld": true,
+    "famousInventor": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "flush-toilet",
+   "name": "Flush Toilet",
+   "aliases": [
+    "toilet",
+    "flushing toilet"
+   ],
+   "pop": 40,
+   "tags": {
+    "field": "home",
+    "invented": 1596,
+    "from": "uk",
+    "electric": false,
+    "inMostHomes": true,
+    "handheld": false,
+    "famousInventor": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "atomic-bomb",
+   "name": "Atomic Bomb",
+   "aliases": [
+    "nuclear bomb",
+    "atom bomb",
+    "nuke"
+   ],
+   "pop": 40,
+   "tags": {
+    "field": "weapon",
+    "invented": 1945,
+    "from": "usa",
+    "electric": false,
+    "inMostHomes": false,
+    "handheld": false,
+    "famousInventor": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "typewriter",
+   "name": "Typewriter",
+   "pop": 35,
+   "tags": {
+    "field": "communication",
+    "invented": 1868,
+    "from": "usa",
+    "electric": false,
+    "inMostHomes": false,
+    "handheld": false,
+    "famousInventor": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "x-ray-machine",
+   "name": "X-ray Machine",
+   "aliases": [
+    "x-ray",
+    "x-rays"
+   ],
+   "pop": 35,
+   "tags": {
+    "field": "medicine",
+    "invented": 1895,
+    "from": "germany",
+    "electric": true,
+    "inMostHomes": false,
+    "handheld": false,
+    "famousInventor": true,
+    "words": 2
+   }
+  },
+  {
+   "id": "toothbrush",
+   "name": "Toothbrush",
+   "pop": 35,
+   "tags": {
+    "field": "everyday",
+    "invented": 1498,
+    "from": "china",
+    "electric": false,
+    "inMostHomes": true,
+    "handheld": true,
+    "famousInventor": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "air-conditioning",
+   "name": "Air Conditioning",
+   "aliases": [
+    "air conditioner",
+    "ac"
+   ],
+   "pop": 35,
+   "tags": {
+    "field": "home",
+    "invented": 1902,
+    "from": "usa",
+    "electric": true,
+    "inMostHomes": false,
+    "handheld": false,
+    "famousInventor": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "rocket",
+   "name": "Rocket",
+   "aliases": [
+    "space rocket"
+   ],
+   "pop": 35,
+   "tags": {
+    "field": "transport",
+    "invented": 1926,
+    "from": "usa",
+    "electric": false,
+    "inMostHomes": false,
+    "handheld": false,
+    "famousInventor": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "helicopter",
+   "name": "Helicopter",
+   "pop": 35,
+   "tags": {
+    "field": "transport",
+    "invented": 1939,
+    "from": "usa",
+    "electric": false,
+    "inMostHomes": false,
+    "handheld": false,
+    "famousInventor": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "hot-air-balloon",
+   "name": "Hot Air Balloon",
+   "aliases": [
+    "balloon"
+   ],
+   "pop": 35,
+   "tags": {
+    "field": "transport",
+    "invented": 1783,
+    "from": "france",
+    "electric": false,
+    "inMostHomes": false,
+    "handheld": false,
+    "famousInventor": true,
+    "words": 3
+   }
+  },
+  {
+   "id": "sewing-machine",
+   "name": "Sewing Machine",
+   "pop": 30,
+   "tags": {
+    "field": "home",
+    "invented": 1846,
+    "from": "usa",
+    "electric": false,
+    "inMostHomes": false,
+    "handheld": false,
+    "famousInventor": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "zip",
+   "name": "Zip",
+   "aliases": [
+    "zipper"
+   ],
+   "pop": 30,
+   "tags": {
+    "field": "everyday",
+    "invented": 1913,
+    "from": "usa",
+    "electric": false,
+    "inMostHomes": true,
+    "handheld": true,
+    "famousInventor": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "velcro",
+   "name": "Velcro",
+   "aliases": [
+    "hook and loop"
+   ],
+   "pop": 30,
+   "tags": {
+    "field": "everyday",
+    "invented": 1955,
+    "from": "other",
+    "electric": false,
+    "inMostHomes": true,
+    "handheld": true,
+    "famousInventor": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "dishwasher",
+   "name": "Dishwasher",
+   "pop": 30,
+   "tags": {
+    "field": "home",
+    "invented": 1886,
+    "from": "usa",
+    "electric": true,
+    "inMostHomes": true,
+    "handheld": false,
+    "famousInventor": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "toaster",
+   "name": "Toaster",
+   "pop": 30,
+   "tags": {
+    "field": "home",
+    "invented": 1893,
+    "from": "uk",
+    "electric": true,
+    "inMostHomes": true,
+    "handheld": false,
+    "famousInventor": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "phonograph",
+   "name": "Phonograph",
+   "aliases": [
+    "gramophone",
+    "record player"
+   ],
+   "pop": 30,
+   "tags": {
+    "field": "entertainment",
+    "invented": 1877,
+    "from": "usa",
+    "electric": false,
+    "inMostHomes": false,
+    "handheld": false,
+    "famousInventor": true,
+    "words": 1
+   }
+  },
+  {
+   "id": "gps",
+   "name": "GPS",
+   "aliases": [
+    "satnav",
+    "sat nav"
+   ],
+   "pop": 30,
+   "tags": {
+    "field": "transport",
+    "invented": 1978,
+    "from": "usa",
+    "electric": true,
+    "inMostHomes": true,
+    "handheld": true,
+    "famousInventor": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "satellite",
+   "name": "Satellite",
+   "aliases": [
+    "sputnik"
+   ],
+   "pop": 30,
+   "tags": {
+    "field": "communication",
+    "invented": 1957,
+    "from": "other",
+    "electric": true,
+    "inMostHomes": false,
+    "handheld": false,
+    "famousInventor": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "jet-engine",
+   "name": "Jet Engine",
+   "aliases": [
+    "jet"
+   ],
+   "pop": 30,
+   "tags": {
+    "field": "transport",
+    "invented": 1930,
+    "from": "uk",
+    "electric": false,
+    "inMostHomes": false,
+    "handheld": false,
+    "famousInventor": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "parachute",
+   "name": "Parachute",
+   "pop": 30,
+   "tags": {
+    "field": "transport",
+    "invented": 1783,
+    "from": "france",
+    "electric": false,
+    "inMostHomes": false,
+    "handheld": false,
+    "famousInventor": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "submarine",
+   "name": "Submarine",
+   "pop": 30,
+   "tags": {
+    "field": "transport",
+    "invented": 1620,
+    "from": "uk",
+    "electric": false,
+    "inMostHomes": false,
+    "handheld": false,
+    "famousInventor": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "solar-panel",
+   "name": "Solar Panel",
+   "aliases": [
+    "solar panels",
+    "solar cell"
+   ],
+   "pop": 30,
+   "tags": {
+    "field": "science",
+    "invented": 1954,
+    "from": "usa",
+    "electric": true,
+    "inMostHomes": false,
+    "handheld": false,
+    "famousInventor": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "elevator",
+   "name": "Elevator",
+   "aliases": [
+    "lift"
+   ],
+   "pop": 30,
+   "tags": {
+    "field": "transport",
+    "invented": 1852,
+    "from": "usa",
+    "electric": true,
+    "inMostHomes": false,
+    "handheld": false,
+    "famousInventor": true,
+    "words": 1
+   }
+  },
+  {
+   "id": "video-game",
+   "name": "Video Game",
+   "aliases": [
+    "video games"
+   ],
+   "pop": 30,
+   "tags": {
+    "field": "entertainment",
+    "invented": 1958,
+    "from": "usa",
+    "electric": true,
+    "inMostHomes": true,
+    "handheld": false,
+    "famousInventor": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "rubik-s-cube",
+   "name": "Rubik's Cube",
+   "aliases": [
+    "rubiks cube"
+   ],
+   "pop": 30,
+   "tags": {
+    "field": "entertainment",
+    "invented": 1974,
+    "from": "other",
+    "electric": false,
+    "inMostHomes": true,
+    "handheld": true,
+    "famousInventor": true,
+    "words": 2
+   }
+  },
+  {
+   "id": "lego",
+   "name": "Lego",
+   "pop": 30,
+   "tags": {
+    "field": "entertainment",
+    "invented": 1958,
+    "from": "other",
+    "electric": false,
+    "inMostHomes": true,
+    "handheld": true,
+    "famousInventor": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "jeans",
+   "name": "Jeans",
+   "aliases": [
+    "denim jeans",
+    "blue jeans"
+   ],
+   "pop": 30,
+   "tags": {
+    "field": "everyday",
+    "invented": 1873,
+    "from": "usa",
+    "electric": false,
+    "inMostHomes": true,
+    "handheld": false,
+    "famousInventor": true,
+    "words": 1
+   }
+  },
+  {
+   "id": "pencil",
+   "name": "Pencil",
+   "pop": 30,
+   "tags": {
+    "field": "everyday",
+    "invented": 1564,
+    "from": "uk",
+    "electric": false,
+    "inMostHomes": true,
+    "handheld": true,
+    "famousInventor": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "ballpoint-pen",
+   "name": "Ballpoint Pen",
+   "aliases": [
+    "biro",
+    "pen",
+    "ballpoint"
+   ],
+   "pop": 30,
+   "tags": {
+    "field": "everyday",
+    "invented": 1938,
+    "from": "other",
+    "electric": false,
+    "inMostHomes": true,
+    "handheld": true,
+    "famousInventor": true,
+    "words": 2
+   }
+  },
+  {
+   "id": "telegraph",
+   "name": "Telegraph",
+   "aliases": [
+    "morse code",
+    "telegram"
+   ],
+   "pop": 30,
+   "tags": {
+    "field": "communication",
+    "invented": 1837,
+    "from": "usa",
+    "electric": true,
+    "inMostHomes": false,
+    "handheld": false,
+    "famousInventor": true,
+    "words": 1
+   }
+  },
+  {
+   "id": "email",
+   "name": "Email",
+   "aliases": [
+    "e-mail"
+   ],
+   "pop": 30,
+   "tags": {
+    "field": "communication",
+    "invented": 1971,
+    "from": "usa",
+    "electric": true,
+    "inMostHomes": true,
+    "handheld": false,
+    "famousInventor": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "safety-pin",
+   "name": "Safety Pin",
+   "pop": 25,
+   "tags": {
+    "field": "everyday",
+    "invented": 1849,
+    "from": "usa",
+    "electric": false,
+    "inMostHomes": true,
+    "handheld": true,
+    "famousInventor": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "post-it-note",
+   "name": "Post-it Note",
+   "aliases": [
+    "post-it",
+    "sticky note"
+   ],
+   "pop": 25,
+   "tags": {
+    "field": "everyday",
+    "invented": 1980,
+    "from": "usa",
+    "electric": false,
+    "inMostHomes": true,
+    "handheld": true,
+    "famousInventor": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "lightning-rod",
+   "name": "Lightning Rod",
+   "aliases": [
+    "lightning conductor"
+   ],
+   "pop": 25,
+   "tags": {
+    "field": "science",
+    "invented": 1752,
+    "from": "usa",
+    "electric": false,
+    "inMostHomes": false,
+    "handheld": false,
+    "famousInventor": true,
+    "words": 2
+   }
+  },
+  {
+   "id": "hairdryer",
+   "name": "Hairdryer",
+   "aliases": [
+    "hair dryer"
+   ],
+   "pop": 25,
+   "tags": {
+    "field": "home",
+    "invented": 1890,
+    "from": "france",
+    "electric": true,
+    "inMostHomes": true,
+    "handheld": true,
+    "famousInventor": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "laser",
+   "name": "Laser",
+   "pop": 25,
+   "tags": {
+    "field": "science",
+    "invented": 1960,
+    "from": "usa",
+    "electric": true,
+    "inMostHomes": false,
+    "handheld": true,
+    "famousInventor": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "tank",
+   "name": "Tank",
+   "pop": 25,
+   "tags": {
+    "field": "weapon",
+    "invented": 1916,
+    "from": "uk",
+    "electric": false,
+    "inMostHomes": false,
+    "handheld": false,
+    "famousInventor": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "machine-gun",
+   "name": "Machine Gun",
+   "aliases": [
+    "maxim gun"
+   ],
+   "pop": 25,
+   "tags": {
+    "field": "weapon",
+    "invented": 1884,
+    "from": "uk",
+    "electric": false,
+    "inMostHomes": false,
+    "handheld": false,
+    "famousInventor": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "traffic-light",
+   "name": "Traffic Light",
+   "aliases": [
+    "traffic lights"
+   ],
+   "pop": 25,
+   "tags": {
+    "field": "transport",
+    "invented": 1868,
+    "from": "uk",
+    "electric": true,
+    "inMostHomes": false,
+    "handheld": false,
+    "famousInventor": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "barcode",
+   "name": "Barcode",
+   "aliases": [
+    "bar code"
+   ],
+   "pop": 25,
+   "tags": {
+    "field": "everyday",
+    "invented": 1952,
+    "from": "usa",
+    "electric": false,
+    "inMostHomes": true,
+    "handheld": false,
+    "famousInventor": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "cash-machine",
+   "name": "Cash Machine",
+   "aliases": [
+    "atm",
+    "cashpoint"
+   ],
+   "pop": 25,
+   "tags": {
+    "field": "everyday",
+    "invented": 1967,
+    "from": "uk",
+    "electric": true,
+    "inMostHomes": false,
+    "handheld": false,
+    "famousInventor": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "credit-card",
+   "name": "Credit Card",
+   "pop": 25,
+   "tags": {
+    "field": "everyday",
+    "invented": 1950,
+    "from": "usa",
+    "electric": false,
+    "inMostHomes": true,
+    "handheld": true,
+    "famousInventor": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "scissors",
+   "name": "Scissors",
+   "pop": 25,
+   "tags": {
+    "field": "everyday",
+    "invented": -1500,
+    "from": "other",
+    "electric": false,
+    "inMostHomes": true,
+    "handheld": true,
+    "famousInventor": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "abacus",
+   "name": "Abacus",
+   "pop": 25,
+   "tags": {
+    "field": "science",
+    "invented": -2700,
+    "from": "other",
+    "electric": false,
+    "inMostHomes": false,
+    "handheld": true,
+    "famousInventor": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "umbrella",
+   "name": "Umbrella",
+   "pop": 25,
+   "tags": {
+    "field": "everyday",
+    "invented": -1000,
+    "from": "china",
+    "electric": false,
+    "inMostHomes": true,
+    "handheld": true,
+    "famousInventor": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "matches",
+   "name": "Matches",
+   "aliases": [
+    "match"
+   ],
+   "pop": 25,
+   "tags": {
+    "field": "everyday",
+    "invented": 1826,
+    "from": "uk",
+    "electric": false,
+    "inMostHomes": true,
+    "handheld": true,
+    "famousInventor": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "seatbelt",
+   "name": "Seatbelt",
+   "aliases": [
+    "seat belt"
+   ],
+   "pop": 25,
+   "tags": {
+    "field": "transport",
+    "invented": 1959,
+    "from": "other",
+    "electric": false,
+    "inMostHomes": false,
+    "handheld": false,
+    "famousInventor": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "piano",
+   "name": "Piano",
+   "aliases": [
+    "pianoforte"
+   ],
+   "pop": 25,
+   "tags": {
+    "field": "entertainment",
+    "invented": 1700,
+    "from": "italy",
+    "electric": false,
+    "inMostHomes": false,
+    "handheld": false,
+    "famousInventor": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "motorbike",
+   "name": "Motorbike",
+   "aliases": [
+    "motorcycle"
+   ],
+   "pop": 25,
+   "tags": {
+    "field": "transport",
+    "invented": 1885,
+    "from": "germany",
+    "electric": false,
+    "inMostHomes": false,
+    "handheld": false,
+    "famousInventor": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "remote-control",
+   "name": "Remote Control",
+   "aliases": [
+    "remote",
+    "tv remote"
+   ],
+   "pop": 25,
+   "tags": {
+    "field": "home",
+    "invented": 1950,
+    "from": "usa",
+    "electric": true,
+    "inMostHomes": true,
+    "handheld": true,
+    "famousInventor": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "contact-lenses",
+   "name": "Contact Lenses",
+   "aliases": [
+    "contacts",
+    "contact lens"
+   ],
+   "pop": 20,
+   "tags": {
+    "field": "medicine",
+    "invented": 1888,
+    "from": "germany",
+    "electric": false,
+    "inMostHomes": false,
+    "handheld": true,
+    "famousInventor": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "transistor",
+   "name": "Transistor",
+   "pop": 20,
+   "tags": {
+    "field": "science",
+    "invented": 1947,
+    "from": "usa",
+    "electric": true,
+    "inMostHomes": true,
+    "handheld": true,
+    "famousInventor": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "wind-turbine",
+   "name": "Wind Turbine",
+   "pop": 20,
+   "tags": {
+    "field": "science",
+    "invented": 1887,
+    "from": "uk",
+    "electric": true,
+    "inMostHomes": false,
+    "handheld": false,
+    "famousInventor": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "escalator",
+   "name": "Escalator",
+   "pop": 20,
+   "tags": {
+    "field": "transport",
+    "invented": 1892,
+    "from": "usa",
+    "electric": true,
+    "inMostHomes": false,
+    "handheld": false,
+    "famousInventor": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "stethoscope",
+   "name": "Stethoscope",
+   "pop": 20,
+   "tags": {
+    "field": "medicine",
+    "invented": 1816,
+    "from": "france",
+    "electric": false,
+    "inMostHomes": false,
+    "handheld": true,
+    "famousInventor": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "pacemaker",
+   "name": "Pacemaker",
+   "pop": 20,
+   "tags": {
+    "field": "medicine",
+    "invented": 1958,
+    "from": "other",
+    "electric": true,
+    "inMostHomes": false,
+    "handheld": true,
+    "famousInventor": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "hovercraft",
+   "name": "Hovercraft",
+   "pop": 20,
+   "tags": {
+    "field": "transport",
+    "invented": 1955,
+    "from": "uk",
+    "electric": false,
+    "inMostHomes": false,
+    "handheld": false,
+    "famousInventor": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "electric-guitar",
+   "name": "Electric Guitar",
+   "pop": 20,
+   "tags": {
+    "field": "entertainment",
+    "invented": 1931,
+    "from": "usa",
+    "electric": true,
+    "inMostHomes": false,
+    "handheld": false,
+    "famousInventor": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "windmill",
+   "name": "Windmill",
+   "pop": 20,
+   "tags": {
+    "field": "science",
+    "invented": 644,
+    "from": "other",
+    "electric": false,
+    "inMostHomes": false,
+    "handheld": false,
+    "famousInventor": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "plough",
+   "name": "Plough",
+   "aliases": [
+    "plow"
+   ],
+   "pop": 20,
+   "tags": {
+    "field": "everyday",
+    "invented": -4000,
+    "from": "other",
+    "electric": false,
+    "inMostHomes": false,
+    "handheld": false,
+    "famousInventor": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "walkman",
+   "name": "Walkman",
+   "aliases": [
+    "personal stereo"
+   ],
+   "pop": 20,
+   "tags": {
+    "field": "entertainment",
+    "invented": 1979,
+    "from": "other",
+    "electric": true,
+    "inMostHomes": false,
+    "handheld": true,
+    "famousInventor": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "3d-printer",
+   "name": "3D Printer",
+   "aliases": [
+    "3d printing"
+   ],
+   "pop": 20,
+   "tags": {
+    "field": "science",
+    "invented": 1984,
+    "from": "usa",
+    "electric": true,
+    "inMostHomes": false,
+    "handheld": false,
+    "famousInventor": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "microchip",
+   "name": "Microchip",
+   "aliases": [
+    "integrated circuit",
+    "computer chip",
+    "chip"
+   ],
+   "pop": 20,
+   "tags": {
+    "field": "science",
+    "invented": 1958,
+    "from": "usa",
+    "electric": true,
+    "inMostHomes": true,
+    "handheld": true,
+    "famousInventor": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "toilet-paper",
+   "name": "Toilet Paper",
+   "aliases": [
+    "toilet roll",
+    "loo roll"
+   ],
+   "pop": 20,
+   "tags": {
+    "field": "everyday",
+    "invented": 1857,
+    "from": "usa",
+    "electric": false,
+    "inMostHomes": true,
+    "handheld": true,
+    "famousInventor": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "tin-can",
+   "name": "Tin Can",
+   "aliases": [
+    "can",
+    "tin"
+   ],
+   "pop": 20,
+   "tags": {
+    "field": "everyday",
+    "invented": 1810,
+    "from": "uk",
+    "electric": false,
+    "inMostHomes": true,
+    "handheld": true,
+    "famousInventor": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "eraser",
+   "name": "Eraser",
+   "aliases": [
+    "rubber"
+   ],
+   "pop": 15,
+   "tags": {
+    "field": "everyday",
+    "invented": 1770,
+    "from": "uk",
+    "electric": false,
+    "inMostHomes": true,
+    "handheld": true,
+    "famousInventor": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "stapler",
+   "name": "Stapler",
+   "pop": 15,
+   "tags": {
+    "field": "everyday",
+    "invented": 1866,
+    "from": "usa",
+    "electric": false,
+    "inMostHomes": true,
+    "handheld": true,
+    "famousInventor": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "mri-scanner",
+   "name": "MRI Scanner",
+   "aliases": [
+    "mri"
+   ],
+   "pop": 15,
+   "tags": {
+    "field": "medicine",
+    "invented": 1977,
+    "from": "usa",
+    "electric": true,
+    "inMostHomes": false,
+    "handheld": false,
+    "famousInventor": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "airbag",
+   "name": "Airbag",
+   "pop": 15,
+   "tags": {
+    "field": "transport",
+    "invented": 1953,
+    "from": "usa",
+    "electric": false,
+    "inMostHomes": false,
+    "handheld": false,
+    "famousInventor": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "cat-s-eyes",
+   "name": "Cat's Eyes",
+   "pop": 15,
+   "tags": {
+    "field": "transport",
+    "invented": 1934,
+    "from": "uk",
+    "electric": false,
+    "inMostHomes": false,
+    "handheld": false,
+    "famousInventor": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "saxophone",
+   "name": "Saxophone",
+   "aliases": [
+    "sax"
+   ],
+   "pop": 15,
+   "tags": {
+    "field": "entertainment",
+    "invented": 1840,
+    "from": "other",
+    "electric": false,
+    "inMostHomes": false,
+    "handheld": true,
+    "famousInventor": true,
+    "words": 1
+   }
+  },
+  {
+   "id": "spinning-jenny",
+   "name": "Spinning Jenny",
+   "pop": 15,
+   "tags": {
+    "field": "home",
+    "invented": 1764,
+    "from": "uk",
+    "electric": false,
+    "inMostHomes": false,
+    "handheld": false,
+    "famousInventor": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "cotton-gin",
+   "name": "Cotton Gin",
+   "pop": 15,
+   "tags": {
+    "field": "home",
+    "invented": 1793,
+    "from": "usa",
+    "electric": false,
+    "inMostHomes": false,
+    "handheld": false,
+    "famousInventor": true,
+    "words": 2
+   }
+  },
+  {
+   "id": "photocopier",
+   "name": "Photocopier",
+   "aliases": [
+    "xerox"
+   ],
+   "pop": 15,
+   "tags": {
+    "field": "science",
+    "invented": 1938,
+    "from": "usa",
+    "electric": true,
+    "inMostHomes": false,
+    "handheld": false,
+    "famousInventor": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "tea-bag",
+   "name": "Tea Bag",
+   "aliases": [
+    "teabag"
+   ],
+   "pop": 15,
+   "tags": {
+    "field": "everyday",
+    "invented": 1908,
+    "from": "usa",
+    "electric": false,
+    "inMostHomes": true,
+    "handheld": true,
+    "famousInventor": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "can-opener",
+   "name": "Can Opener",
+   "aliases": [
+    "tin opener"
+   ],
+   "pop": 15,
+   "tags": {
+    "field": "everyday",
+    "invented": 1858,
+    "from": "usa",
+    "electric": false,
+    "inMostHomes": true,
+    "handheld": true,
+    "famousInventor": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "lawnmower",
+   "name": "Lawnmower",
+   "aliases": [
+    "lawn mower"
+   ],
+   "pop": 15,
+   "tags": {
+    "field": "home",
+    "invented": 1830,
+    "from": "uk",
+    "electric": false,
+    "inMostHomes": false,
+    "handheld": false,
+    "famousInventor": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "trampoline",
+   "name": "Trampoline",
+   "pop": 15,
+   "tags": {
+    "field": "entertainment",
+    "invented": 1936,
+    "from": "usa",
+    "electric": false,
+    "inMostHomes": false,
+    "handheld": false,
+    "famousInventor": false,
+    "words": 1
+   }
+  }
+ ]
+}

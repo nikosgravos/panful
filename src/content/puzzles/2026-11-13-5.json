@@ -1,0 +1,50 @@
+{
+  "id": "element-jewellery-metals",
+  "area": "nature",
+  "prompt": "Name a chemical element",
+  "poolId": "element",
+  "difficulty": "hard",
+  "vein": "Silvery metals made into jewellery",
+  "filters": [
+    {
+      "rule": "Silvery or grey in colour",
+      "test": {
+        "tag": "colour",
+        "op": "==",
+        "value": "silvery"
+      }
+    },
+    {
+      "rule": "Symbol comes from its name",
+      "test": {
+        "tag": "symbolMatches",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "Not radioactive",
+      "test": {
+        "tag": "radioactive",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "A transition metal",
+      "test": {
+        "tag": "family",
+        "op": "==",
+        "value": "transition"
+      }
+    },
+    {
+      "rule": "Made into jewellery",
+      "test": {
+        "tag": "jewellery",
+        "op": "==",
+        "value": true
+      }
+    }
+  ]
+}

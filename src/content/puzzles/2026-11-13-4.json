@@ -1,0 +1,50 @@
+{
+  "id": "uscity-named-capitals",
+  "area": "world",
+  "prompt": "Name an American city",
+  "poolId": "uscity",
+  "difficulty": "medium",
+  "vein": "Mid-size capitals named after people",
+  "filters": [
+    {
+      "rule": "Not in the western US",
+      "test": {
+        "tag": "region",
+        "op": "!=",
+        "value": "west"
+      }
+    },
+    {
+      "rule": "Population 300k to 1 million",
+      "test": {
+        "tag": "population",
+        "op": "==",
+        "value": "300kto1m"
+      }
+    },
+    {
+      "rule": "Its state's capital",
+      "test": {
+        "tag": "stateCapital",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "Named after a person",
+      "test": {
+        "tag": "namedPerson",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "No NBA team",
+      "test": {
+        "tag": "nba",
+        "op": "==",
+        "value": false
+      }
+    }
+  ]
+}

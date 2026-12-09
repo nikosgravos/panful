@@ -1,0 +1,50 @@
+{
+  "id": "nurseryrhyme-falling-down",
+  "area": "music",
+  "prompt": "Name a nursery rhyme",
+  "poolId": "nurseryrhyme",
+  "difficulty": "easy",
+  "vein": "British rhymes where it all falls down",
+  "filters": [
+    {
+      "rule": "No character with a name",
+      "test": {
+        "tag": "namedCharacter",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Title doesn't repeat a word",
+      "test": {
+        "tag": "repeatInName",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "No animals in it",
+      "test": {
+        "tag": "animal",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Comes from Britain",
+      "test": {
+        "tag": "origin",
+        "op": "==",
+        "value": "britain"
+      }
+    },
+    {
+      "rule": "Something falls or breaks",
+      "test": {
+        "tag": "falls",
+        "op": "==",
+        "value": true
+      }
+    }
+  ]
+}

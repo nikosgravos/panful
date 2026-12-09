@@ -1,0 +1,50 @@
+{
+  "id": "gemstone-cloudy-quartz",
+  "area": "nature",
+  "prompt": "Name a gemstone",
+  "poolId": "gemstone",
+  "difficulty": "medium",
+  "vein": "Cloudy quartz stones that aren't birthstones",
+  "filters": [
+    {
+      "rule": "Not blue",
+      "test": {
+        "tag": "colour",
+        "op": "!=",
+        "value": "blue"
+      }
+    },
+    {
+      "rule": "Not a precious stone",
+      "test": {
+        "tag": "bigFour",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Not see-through",
+      "test": {
+        "tag": "transparent",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Not a birthstone",
+      "test": {
+        "tag": "birthstone",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "A type of quartz",
+      "test": {
+        "tag": "family",
+        "op": "==",
+        "value": "quartz"
+      }
+    }
+  ]
+}

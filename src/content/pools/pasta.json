@@ -1,0 +1,1501 @@
+{
+ "id": "pasta",
+ "title": "Pasta",
+ "rules": "A pasta shape or pasta dish, by its everyday name. Noodles from Asian cooking don't count. kind = shape (a pasta you buy dry or fresh) or dish (a named recipe). form = long (strands or ribbons), tube, short (small shapes), stuffed, sheet, other (dishes with no single shape, gnocchi). hollow = the pasta is a hollow tube or has a hole through it. stuffed = the pasta is filled with something. baked = usually baked in the oven. tomato = usually served with a tomato sauce. meat = usually made with meat or fish. cheese = cheese is a main part of the sauce or filling. italianName = its name is Italian. region = where in Italy it comes from: north, centre, south, sicily, sardinia, abroad (outside Italy), many (all over).",
+ "source": "Hand-made list: scripts/pools/lists/pasta.txt (npm run pool:list pasta)",
+ "built": "2026-12-09",
+ "answers": [
+  {
+   "id": "spaghetti",
+   "name": "Spaghetti",
+   "pop": 98,
+   "tags": {
+    "kind": "shape",
+    "form": "long",
+    "hollow": false,
+    "stuffed": false,
+    "baked": false,
+    "tomato": true,
+    "meat": false,
+    "cheese": false,
+    "italianName": true,
+    "region": "many"
+   }
+  },
+  {
+   "id": "lasagne",
+   "name": "Lasagne",
+   "aliases": [
+    "lasagna"
+   ],
+   "pop": 90,
+   "tags": {
+    "kind": "dish",
+    "form": "sheet",
+    "hollow": false,
+    "stuffed": false,
+    "baked": true,
+    "tomato": true,
+    "meat": true,
+    "cheese": true,
+    "italianName": true,
+    "region": "north"
+   }
+  },
+  {
+   "id": "macaroni",
+   "name": "Macaroni",
+   "aliases": [
+    "macaroni pasta"
+   ],
+   "pop": 85,
+   "tags": {
+    "kind": "shape",
+    "form": "tube",
+    "hollow": true,
+    "stuffed": false,
+    "baked": false,
+    "tomato": false,
+    "meat": false,
+    "cheese": false,
+    "italianName": true,
+    "region": "south"
+   }
+  },
+  {
+   "id": "penne",
+   "name": "Penne",
+   "pop": 85,
+   "tags": {
+    "kind": "shape",
+    "form": "tube",
+    "hollow": true,
+    "stuffed": false,
+    "baked": false,
+    "tomato": true,
+    "meat": false,
+    "cheese": false,
+    "italianName": true,
+    "region": "south"
+   }
+  },
+  {
+   "id": "ravioli",
+   "name": "Ravioli",
+   "pop": 85,
+   "tags": {
+    "kind": "shape",
+    "form": "stuffed",
+    "hollow": false,
+    "stuffed": true,
+    "baked": false,
+    "tomato": true,
+    "meat": false,
+    "cheese": true,
+    "italianName": true,
+    "region": "north"
+   }
+  },
+  {
+   "id": "spaghetti-bolognese",
+   "name": "Spaghetti bolognese",
+   "aliases": [
+    "spag bol",
+    "bolognese",
+    "spaghetti bolognaise"
+   ],
+   "pop": 80,
+   "tags": {
+    "kind": "dish",
+    "form": "long",
+    "hollow": false,
+    "stuffed": false,
+    "baked": false,
+    "tomato": true,
+    "meat": true,
+    "cheese": false,
+    "italianName": true,
+    "region": "north"
+   }
+  },
+  {
+   "id": "mac-and-cheese",
+   "name": "Mac and cheese",
+   "aliases": [
+    "macaroni and cheese",
+    "macaroni cheese",
+    "mac n cheese"
+   ],
+   "pop": 80,
+   "tags": {
+    "kind": "dish",
+    "form": "tube",
+    "hollow": true,
+    "stuffed": false,
+    "baked": true,
+    "tomato": false,
+    "meat": false,
+    "cheese": true,
+    "italianName": false,
+    "region": "abroad"
+   }
+  },
+  {
+   "id": "fettuccine",
+   "name": "Fettuccine",
+   "aliases": [
+    "fettucine"
+   ],
+   "pop": 75,
+   "tags": {
+    "kind": "shape",
+    "form": "long",
+    "hollow": false,
+    "stuffed": false,
+    "baked": false,
+    "tomato": false,
+    "meat": false,
+    "cheese": true,
+    "italianName": true,
+    "region": "centre"
+   }
+  },
+  {
+   "id": "tortellini",
+   "name": "Tortellini",
+   "pop": 75,
+   "tags": {
+    "kind": "shape",
+    "form": "stuffed",
+    "hollow": false,
+    "stuffed": true,
+    "baked": false,
+    "tomato": false,
+    "meat": false,
+    "cheese": true,
+    "italianName": true,
+    "region": "north"
+   }
+  },
+  {
+   "id": "carbonara",
+   "name": "Carbonara",
+   "aliases": [
+    "spaghetti carbonara"
+   ],
+   "pop": 75,
+   "tags": {
+    "kind": "dish",
+    "form": "long",
+    "hollow": false,
+    "stuffed": false,
+    "baked": false,
+    "tomato": false,
+    "meat": true,
+    "cheese": true,
+    "italianName": true,
+    "region": "centre"
+   }
+  },
+  {
+   "id": "linguine",
+   "name": "Linguine",
+   "aliases": [
+    "linguini"
+   ],
+   "pop": 70,
+   "tags": {
+    "kind": "shape",
+    "form": "long",
+    "hollow": false,
+    "stuffed": false,
+    "baked": false,
+    "tomato": false,
+    "meat": false,
+    "cheese": false,
+    "italianName": true,
+    "region": "south"
+   }
+  },
+  {
+   "id": "fusilli",
+   "name": "Fusilli",
+   "pop": 70,
+   "tags": {
+    "kind": "shape",
+    "form": "short",
+    "hollow": false,
+    "stuffed": false,
+    "baked": false,
+    "tomato": true,
+    "meat": false,
+    "cheese": false,
+    "italianName": true,
+    "region": "south"
+   }
+  },
+  {
+   "id": "rigatoni",
+   "name": "Rigatoni",
+   "pop": 70,
+   "tags": {
+    "kind": "shape",
+    "form": "tube",
+    "hollow": true,
+    "stuffed": false,
+    "baked": false,
+    "tomato": true,
+    "meat": false,
+    "cheese": false,
+    "italianName": true,
+    "region": "centre"
+   }
+  },
+  {
+   "id": "fettuccine-alfredo",
+   "name": "Fettuccine Alfredo",
+   "aliases": [
+    "alfredo",
+    "pasta alfredo",
+    "chicken alfredo"
+   ],
+   "pop": 70,
+   "tags": {
+    "kind": "dish",
+    "form": "long",
+    "hollow": false,
+    "stuffed": false,
+    "baked": false,
+    "tomato": false,
+    "meat": false,
+    "cheese": true,
+    "italianName": true,
+    "region": "centre"
+   }
+  },
+  {
+   "id": "spaghetti-and-meatballs",
+   "name": "Spaghetti and meatballs",
+   "aliases": [
+    "spaghetti meatballs",
+    "meatballs and spaghetti"
+   ],
+   "pop": 70,
+   "tags": {
+    "kind": "dish",
+    "form": "long",
+    "hollow": false,
+    "stuffed": false,
+    "baked": false,
+    "tomato": true,
+    "meat": true,
+    "cheese": false,
+    "italianName": false,
+    "region": "abroad"
+   }
+  },
+  {
+   "id": "tagliatelle",
+   "name": "Tagliatelle",
+   "pop": 68,
+   "tags": {
+    "kind": "shape",
+    "form": "long",
+    "hollow": false,
+    "stuffed": false,
+    "baked": false,
+    "tomato": false,
+    "meat": false,
+    "cheese": false,
+    "italianName": true,
+    "region": "north"
+   }
+  },
+  {
+   "id": "farfalle",
+   "name": "Farfalle",
+   "aliases": [
+    "bow ties",
+    "bowtie pasta",
+    "bow tie pasta"
+   ],
+   "pop": 65,
+   "tags": {
+    "kind": "shape",
+    "form": "short",
+    "hollow": false,
+    "stuffed": false,
+    "baked": false,
+    "tomato": false,
+    "meat": false,
+    "cheese": false,
+    "italianName": true,
+    "region": "north"
+   }
+  },
+  {
+   "id": "gnocchi",
+   "name": "Gnocchi",
+   "pop": 65,
+   "tags": {
+    "kind": "shape",
+    "form": "other",
+    "hollow": false,
+    "stuffed": false,
+    "baked": false,
+    "tomato": true,
+    "meat": false,
+    "cheese": false,
+    "italianName": true,
+    "region": "north"
+   }
+  },
+  {
+   "id": "cannelloni",
+   "name": "Cannelloni",
+   "pop": 55,
+   "tags": {
+    "kind": "dish",
+    "form": "stuffed",
+    "hollow": true,
+    "stuffed": true,
+    "baked": true,
+    "tomato": true,
+    "meat": true,
+    "cheese": true,
+    "italianName": true,
+    "region": "south"
+   }
+  },
+  {
+   "id": "orzo",
+   "name": "Orzo",
+   "aliases": [
+    "risoni"
+   ],
+   "pop": 50,
+   "tags": {
+    "kind": "shape",
+    "form": "short",
+    "hollow": false,
+    "stuffed": false,
+    "baked": false,
+    "tomato": false,
+    "meat": false,
+    "cheese": false,
+    "italianName": true,
+    "region": "many"
+   }
+  },
+  {
+   "id": "angel-hair",
+   "name": "Angel hair",
+   "aliases": [
+    "capellini",
+    "angel hair pasta"
+   ],
+   "pop": 50,
+   "tags": {
+    "kind": "shape",
+    "form": "long",
+    "hollow": false,
+    "stuffed": false,
+    "baked": false,
+    "tomato": true,
+    "meat": false,
+    "cheese": false,
+    "italianName": false,
+    "region": "many"
+   }
+  },
+  {
+   "id": "pesto-pasta",
+   "name": "Pesto pasta",
+   "aliases": [
+    "pasta al pesto",
+    "trofie al pesto"
+   ],
+   "pop": 50,
+   "tags": {
+    "kind": "dish",
+    "form": "other",
+    "hollow": false,
+    "stuffed": false,
+    "baked": false,
+    "tomato": false,
+    "meat": false,
+    "cheese": true,
+    "italianName": false,
+    "region": "north"
+   }
+  },
+  {
+   "id": "pappardelle",
+   "name": "Pappardelle",
+   "pop": 45,
+   "tags": {
+    "kind": "shape",
+    "form": "long",
+    "hollow": false,
+    "stuffed": false,
+    "baked": false,
+    "tomato": false,
+    "meat": false,
+    "cheese": false,
+    "italianName": true,
+    "region": "centre"
+   }
+  },
+  {
+   "id": "ziti",
+   "name": "Ziti",
+   "aliases": [
+    "baked ziti"
+   ],
+   "pop": 45,
+   "tags": {
+    "kind": "shape",
+    "form": "tube",
+    "hollow": true,
+    "stuffed": false,
+    "baked": true,
+    "tomato": true,
+    "meat": false,
+    "cheese": true,
+    "italianName": true,
+    "region": "south"
+   }
+  },
+  {
+   "id": "rotini",
+   "name": "Rotini",
+   "pop": 45,
+   "tags": {
+    "kind": "shape",
+    "form": "short",
+    "hollow": false,
+    "stuffed": false,
+    "baked": false,
+    "tomato": true,
+    "meat": false,
+    "cheese": false,
+    "italianName": true,
+    "region": "abroad"
+   }
+  },
+  {
+   "id": "cacio-e-pepe",
+   "name": "Cacio e pepe",
+   "pop": 45,
+   "tags": {
+    "kind": "dish",
+    "form": "long",
+    "hollow": false,
+    "stuffed": false,
+    "baked": false,
+    "tomato": false,
+    "meat": false,
+    "cheese": true,
+    "italianName": true,
+    "region": "centre"
+   }
+  },
+  {
+   "id": "pasta-bake",
+   "name": "Pasta bake",
+   "aliases": [
+    "tuna pasta bake"
+   ],
+   "pop": 45,
+   "tags": {
+    "kind": "dish",
+    "form": "tube",
+    "hollow": true,
+    "stuffed": false,
+    "baked": true,
+    "tomato": true,
+    "meat": false,
+    "cheese": true,
+    "italianName": false,
+    "region": "abroad"
+   }
+  },
+  {
+   "id": "orecchiette",
+   "name": "Orecchiette",
+   "pop": 40,
+   "tags": {
+    "kind": "shape",
+    "form": "short",
+    "hollow": false,
+    "stuffed": false,
+    "baked": false,
+    "tomato": false,
+    "meat": false,
+    "cheese": false,
+    "italianName": true,
+    "region": "south"
+   }
+  },
+  {
+   "id": "conchiglie",
+   "name": "Conchiglie",
+   "aliases": [
+    "shells",
+    "pasta shells",
+    "shell pasta"
+   ],
+   "pop": 40,
+   "tags": {
+    "kind": "shape",
+    "form": "short",
+    "hollow": false,
+    "stuffed": false,
+    "baked": false,
+    "tomato": true,
+    "meat": false,
+    "cheese": false,
+    "italianName": true,
+    "region": "south"
+   }
+  },
+  {
+   "id": "vermicelli",
+   "name": "Vermicelli",
+   "pop": 40,
+   "tags": {
+    "kind": "shape",
+    "form": "long",
+    "hollow": false,
+    "stuffed": false,
+    "baked": false,
+    "tomato": true,
+    "meat": false,
+    "cheese": false,
+    "italianName": true,
+    "region": "south"
+   }
+  },
+  {
+   "id": "arrabbiata",
+   "name": "Arrabbiata",
+   "aliases": [
+    "penne arrabbiata",
+    "penne all'arrabbiata"
+   ],
+   "pop": 40,
+   "tags": {
+    "kind": "dish",
+    "form": "tube",
+    "hollow": true,
+    "stuffed": false,
+    "baked": false,
+    "tomato": true,
+    "meat": false,
+    "cheese": false,
+    "italianName": true,
+    "region": "centre"
+   }
+  },
+  {
+   "id": "pasta-salad",
+   "name": "Pasta salad",
+   "pop": 40,
+   "tags": {
+    "kind": "dish",
+    "form": "other",
+    "hollow": false,
+    "stuffed": false,
+    "baked": false,
+    "tomato": false,
+    "meat": false,
+    "cheese": false,
+    "italianName": false,
+    "region": "abroad"
+   }
+  },
+  {
+   "id": "manicotti",
+   "name": "Manicotti",
+   "pop": 35,
+   "tags": {
+    "kind": "dish",
+    "form": "stuffed",
+    "hollow": true,
+    "stuffed": true,
+    "baked": true,
+    "tomato": true,
+    "meat": false,
+    "cheese": true,
+    "italianName": true,
+    "region": "abroad"
+   }
+  },
+  {
+   "id": "bucatini",
+   "name": "Bucatini",
+   "pop": 35,
+   "tags": {
+    "kind": "shape",
+    "form": "long",
+    "hollow": true,
+    "stuffed": false,
+    "baked": false,
+    "tomato": true,
+    "meat": true,
+    "cheese": false,
+    "italianName": true,
+    "region": "centre"
+   }
+  },
+  {
+   "id": "amatriciana",
+   "name": "Amatriciana",
+   "aliases": [
+    "pasta all'amatriciana",
+    "bucatini all'amatriciana"
+   ],
+   "pop": 35,
+   "tags": {
+    "kind": "dish",
+    "form": "long",
+    "hollow": false,
+    "stuffed": false,
+    "baked": false,
+    "tomato": true,
+    "meat": true,
+    "cheese": true,
+    "italianName": true,
+    "region": "centre"
+   }
+  },
+  {
+   "id": "puttanesca",
+   "name": "Puttanesca",
+   "aliases": [
+    "pasta puttanesca",
+    "spaghetti puttanesca"
+   ],
+   "pop": 35,
+   "tags": {
+    "kind": "dish",
+    "form": "long",
+    "hollow": false,
+    "stuffed": false,
+    "baked": false,
+    "tomato": true,
+    "meat": true,
+    "cheese": false,
+    "italianName": true,
+    "region": "south"
+   }
+  },
+  {
+   "id": "spaghetti-alle-vongole",
+   "name": "Spaghetti alle vongole",
+   "aliases": [
+    "vongole",
+    "clam pasta",
+    "linguine alle vongole"
+   ],
+   "pop": 35,
+   "tags": {
+    "kind": "dish",
+    "form": "long",
+    "hollow": false,
+    "stuffed": false,
+    "baked": false,
+    "tomato": false,
+    "meat": true,
+    "cheese": false,
+    "italianName": true,
+    "region": "south"
+   }
+  },
+  {
+   "id": "aglio-e-olio",
+   "name": "Aglio e olio",
+   "aliases": [
+    "spaghetti aglio e olio"
+   ],
+   "pop": 35,
+   "tags": {
+    "kind": "dish",
+    "form": "long",
+    "hollow": false,
+    "stuffed": false,
+    "baked": false,
+    "tomato": false,
+    "meat": false,
+    "cheese": false,
+    "italianName": true,
+    "region": "south"
+   }
+  },
+  {
+   "id": "seafood-linguine",
+   "name": "Seafood linguine",
+   "aliases": [
+    "linguine ai frutti di mare",
+    "frutti di mare"
+   ],
+   "pop": 30,
+   "tags": {
+    "kind": "dish",
+    "form": "long",
+    "hollow": false,
+    "stuffed": false,
+    "baked": false,
+    "tomato": true,
+    "meat": true,
+    "cheese": false,
+    "italianName": false,
+    "region": "south"
+   }
+  },
+  {
+   "id": "spaghetti-al-pomodoro",
+   "name": "Spaghetti al pomodoro",
+   "aliases": [
+    "pasta al pomodoro",
+    "pomodoro",
+    "tomato pasta"
+   ],
+   "pop": 30,
+   "tags": {
+    "kind": "dish",
+    "form": "long",
+    "hollow": false,
+    "stuffed": false,
+    "baked": false,
+    "tomato": true,
+    "meat": false,
+    "cheese": false,
+    "italianName": true,
+    "region": "many"
+   }
+  },
+  {
+   "id": "pasta-alla-vodka",
+   "name": "Pasta alla vodka",
+   "aliases": [
+    "penne alla vodka",
+    "vodka pasta"
+   ],
+   "pop": 30,
+   "tags": {
+    "kind": "dish",
+    "form": "tube",
+    "hollow": true,
+    "stuffed": false,
+    "baked": false,
+    "tomato": true,
+    "meat": false,
+    "cheese": true,
+    "italianName": true,
+    "region": "abroad"
+   }
+  },
+  {
+   "id": "pasta-e-fagioli",
+   "name": "Pasta e fagioli",
+   "aliases": [
+    "pasta fazool"
+   ],
+   "pop": 25,
+   "tags": {
+    "kind": "dish",
+    "form": "other",
+    "hollow": false,
+    "stuffed": false,
+    "baked": false,
+    "tomato": true,
+    "meat": false,
+    "cheese": false,
+    "italianName": true,
+    "region": "many"
+   }
+  },
+  {
+   "id": "pasta-primavera",
+   "name": "Pasta primavera",
+   "aliases": [
+    "primavera"
+   ],
+   "pop": 25,
+   "tags": {
+    "kind": "dish",
+    "form": "other",
+    "hollow": false,
+    "stuffed": false,
+    "baked": false,
+    "tomato": false,
+    "meat": false,
+    "cheese": true,
+    "italianName": true,
+    "region": "abroad"
+   }
+  },
+  {
+   "id": "tortelloni",
+   "name": "Tortelloni",
+   "pop": 25,
+   "tags": {
+    "kind": "shape",
+    "form": "stuffed",
+    "hollow": false,
+    "stuffed": true,
+    "baked": false,
+    "tomato": false,
+    "meat": false,
+    "cheese": true,
+    "italianName": true,
+    "region": "north"
+   }
+  },
+  {
+   "id": "paccheri",
+   "name": "Paccheri",
+   "pop": 25,
+   "tags": {
+    "kind": "shape",
+    "form": "tube",
+    "hollow": true,
+    "stuffed": false,
+    "baked": false,
+    "tomato": true,
+    "meat": false,
+    "cheese": false,
+    "italianName": true,
+    "region": "south"
+   }
+  },
+  {
+   "id": "cavatappi",
+   "name": "Cavatappi",
+   "pop": 25,
+   "tags": {
+    "kind": "shape",
+    "form": "short",
+    "hollow": true,
+    "stuffed": false,
+    "baked": false,
+    "tomato": false,
+    "meat": false,
+    "cheese": true,
+    "italianName": true,
+    "region": "south"
+   }
+  },
+  {
+   "id": "spaghetti-hoops",
+   "name": "Spaghetti hoops",
+   "aliases": [
+    "hoops"
+   ],
+   "pop": 25,
+   "tags": {
+    "kind": "shape",
+    "form": "short",
+    "hollow": true,
+    "stuffed": false,
+    "baked": false,
+    "tomato": true,
+    "meat": false,
+    "cheese": false,
+    "italianName": false,
+    "region": "abroad"
+   }
+  },
+  {
+   "id": "chicken-pasta",
+   "name": "Chicken pasta",
+   "pop": 25,
+   "tags": {
+    "kind": "dish",
+    "form": "other",
+    "hollow": false,
+    "stuffed": false,
+    "baked": false,
+    "tomato": false,
+    "meat": true,
+    "cheese": false,
+    "italianName": false,
+    "region": "abroad"
+   }
+  },
+  {
+   "id": "tuna-pasta",
+   "name": "Tuna pasta",
+   "pop": 25,
+   "tags": {
+    "kind": "dish",
+    "form": "other",
+    "hollow": false,
+    "stuffed": false,
+    "baked": false,
+    "tomato": false,
+    "meat": true,
+    "cheese": false,
+    "italianName": false,
+    "region": "abroad"
+   }
+  },
+  {
+   "id": "pasta-alla-norma",
+   "name": "Pasta alla Norma",
+   "aliases": [
+    "norma"
+   ],
+   "pop": 20,
+   "tags": {
+    "kind": "dish",
+    "form": "tube",
+    "hollow": true,
+    "stuffed": false,
+    "baked": false,
+    "tomato": true,
+    "meat": false,
+    "cheese": true,
+    "italianName": true,
+    "region": "sicily"
+   }
+  },
+  {
+   "id": "pastitsio",
+   "name": "Pastitsio",
+   "pop": 20,
+   "tags": {
+    "kind": "dish",
+    "form": "tube",
+    "hollow": true,
+    "stuffed": false,
+    "baked": true,
+    "tomato": true,
+    "meat": true,
+    "cheese": true,
+    "italianName": false,
+    "region": "abroad"
+   }
+  },
+  {
+   "id": "agnolotti",
+   "name": "Agnolotti",
+   "pop": 20,
+   "tags": {
+    "kind": "shape",
+    "form": "stuffed",
+    "hollow": false,
+    "stuffed": true,
+    "baked": false,
+    "tomato": false,
+    "meat": true,
+    "cheese": true,
+    "italianName": true,
+    "region": "north"
+   }
+  },
+  {
+   "id": "ditalini",
+   "name": "Ditalini",
+   "pop": 20,
+   "tags": {
+    "kind": "shape",
+    "form": "tube",
+    "hollow": true,
+    "stuffed": false,
+    "baked": false,
+    "tomato": true,
+    "meat": false,
+    "cheese": false,
+    "italianName": true,
+    "region": "south"
+   }
+  },
+  {
+   "id": "gemelli",
+   "name": "Gemelli",
+   "pop": 20,
+   "tags": {
+    "kind": "shape",
+    "form": "short",
+    "hollow": false,
+    "stuffed": false,
+    "baked": false,
+    "tomato": false,
+    "meat": false,
+    "cheese": false,
+    "italianName": true,
+    "region": "south"
+   }
+  },
+  {
+   "id": "cavatelli",
+   "name": "Cavatelli",
+   "pop": 20,
+   "tags": {
+    "kind": "shape",
+    "form": "short",
+    "hollow": false,
+    "stuffed": false,
+    "baked": false,
+    "tomato": false,
+    "meat": false,
+    "cheese": false,
+    "italianName": true,
+    "region": "south"
+   }
+  },
+  {
+   "id": "alphabet-pasta",
+   "name": "Alphabet pasta",
+   "aliases": [
+    "alphabetti",
+    "alphabet spaghetti"
+   ],
+   "pop": 20,
+   "tags": {
+    "kind": "shape",
+    "form": "short",
+    "hollow": false,
+    "stuffed": false,
+    "baked": false,
+    "tomato": true,
+    "meat": false,
+    "cheese": false,
+    "italianName": false,
+    "region": "abroad"
+   }
+  },
+  {
+   "id": "pasta-al-forno",
+   "name": "Pasta al forno",
+   "pop": 20,
+   "tags": {
+    "kind": "dish",
+    "form": "tube",
+    "hollow": true,
+    "stuffed": false,
+    "baked": true,
+    "tomato": true,
+    "meat": true,
+    "cheese": true,
+    "italianName": true,
+    "region": "south"
+   }
+  },
+  {
+   "id": "cappelletti",
+   "name": "Cappelletti",
+   "pop": 15,
+   "tags": {
+    "kind": "shape",
+    "form": "stuffed",
+    "hollow": false,
+    "stuffed": true,
+    "baked": false,
+    "tomato": false,
+    "meat": true,
+    "cheese": true,
+    "italianName": true,
+    "region": "north"
+   }
+  },
+  {
+   "id": "radiatori",
+   "name": "Radiatori",
+   "pop": 15,
+   "tags": {
+    "kind": "shape",
+    "form": "short",
+    "hollow": false,
+    "stuffed": false,
+    "baked": false,
+    "tomato": false,
+    "meat": false,
+    "cheese": false,
+    "italianName": true,
+    "region": "north"
+   }
+  },
+  {
+   "id": "campanelle",
+   "name": "Campanelle",
+   "pop": 15,
+   "tags": {
+    "kind": "shape",
+    "form": "short",
+    "hollow": false,
+    "stuffed": false,
+    "baked": false,
+    "tomato": false,
+    "meat": false,
+    "cheese": false,
+    "italianName": true,
+    "region": "centre"
+   }
+  },
+  {
+   "id": "trofie",
+   "name": "Trofie",
+   "pop": 15,
+   "tags": {
+    "kind": "shape",
+    "form": "short",
+    "hollow": false,
+    "stuffed": false,
+    "baked": false,
+    "tomato": false,
+    "meat": false,
+    "cheese": false,
+    "italianName": true,
+    "region": "north"
+   }
+  },
+  {
+   "id": "strozzapreti",
+   "name": "Strozzapreti",
+   "pop": 15,
+   "tags": {
+    "kind": "shape",
+    "form": "short",
+    "hollow": false,
+    "stuffed": false,
+    "baked": false,
+    "tomato": false,
+    "meat": false,
+    "cheese": false,
+    "italianName": true,
+    "region": "centre"
+   }
+  },
+  {
+   "id": "anelli",
+   "name": "Anelli",
+   "aliases": [
+    "anelletti"
+   ],
+   "pop": 15,
+   "tags": {
+    "kind": "shape",
+    "form": "short",
+    "hollow": true,
+    "stuffed": false,
+    "baked": true,
+    "tomato": true,
+    "meat": true,
+    "cheese": true,
+    "italianName": true,
+    "region": "sicily"
+   }
+  },
+  {
+   "id": "pici",
+   "name": "Pici",
+   "pop": 15,
+   "tags": {
+    "kind": "shape",
+    "form": "long",
+    "hollow": false,
+    "stuffed": false,
+    "baked": false,
+    "tomato": false,
+    "meat": false,
+    "cheese": false,
+    "italianName": true,
+    "region": "centre"
+   }
+  },
+  {
+   "id": "spaghettini",
+   "name": "Spaghettini",
+   "pop": 15,
+   "tags": {
+    "kind": "shape",
+    "form": "long",
+    "hollow": false,
+    "stuffed": false,
+    "baked": false,
+    "tomato": true,
+    "meat": false,
+    "cheese": false,
+    "italianName": true,
+    "region": "many"
+   }
+  },
+  {
+   "id": "stelline",
+   "name": "Stelline",
+   "aliases": [
+    "stars",
+    "star pasta"
+   ],
+   "pop": 15,
+   "tags": {
+    "kind": "shape",
+    "form": "short",
+    "hollow": false,
+    "stuffed": false,
+    "baked": false,
+    "tomato": false,
+    "meat": false,
+    "cheese": false,
+    "italianName": true,
+    "region": "many"
+   }
+  },
+  {
+   "id": "mafaldine",
+   "name": "Mafaldine",
+   "aliases": [
+    "mafalda"
+   ],
+   "pop": 15,
+   "tags": {
+    "kind": "shape",
+    "form": "long",
+    "hollow": false,
+    "stuffed": false,
+    "baked": false,
+    "tomato": false,
+    "meat": false,
+    "cheese": false,
+    "italianName": true,
+    "region": "south"
+   }
+  },
+  {
+   "id": "tagliolini",
+   "name": "Tagliolini",
+   "aliases": [
+    "taglierini"
+   ],
+   "pop": 15,
+   "tags": {
+    "kind": "shape",
+    "form": "long",
+    "hollow": false,
+    "stuffed": false,
+    "baked": false,
+    "tomato": false,
+    "meat": false,
+    "cheese": false,
+    "italianName": true,
+    "region": "north"
+   }
+  },
+  {
+   "id": "pastina",
+   "name": "Pastina",
+   "pop": 15,
+   "tags": {
+    "kind": "shape",
+    "form": "short",
+    "hollow": false,
+    "stuffed": false,
+    "baked": false,
+    "tomato": false,
+    "meat": false,
+    "cheese": false,
+    "italianName": true,
+    "region": "many"
+   }
+  },
+  {
+   "id": "spatzle",
+   "name": "Spätzle",
+   "aliases": [
+    "spaetzle"
+   ],
+   "pop": 15,
+   "tags": {
+    "kind": "shape",
+    "form": "other",
+    "hollow": false,
+    "stuffed": false,
+    "baked": false,
+    "tomato": false,
+    "meat": false,
+    "cheese": true,
+    "italianName": false,
+    "region": "abroad"
+   }
+  },
+  {
+   "id": "mezzelune",
+   "name": "Mezzelune",
+   "pop": 10,
+   "tags": {
+    "kind": "shape",
+    "form": "stuffed",
+    "hollow": false,
+    "stuffed": true,
+    "baked": false,
+    "tomato": false,
+    "meat": false,
+    "cheese": true,
+    "italianName": true,
+    "region": "north"
+   }
+  },
+  {
+   "id": "malloreddus",
+   "name": "Malloreddus",
+   "pop": 10,
+   "tags": {
+    "kind": "shape",
+    "form": "short",
+    "hollow": false,
+    "stuffed": false,
+    "baked": false,
+    "tomato": false,
+    "meat": false,
+    "cheese": false,
+    "italianName": true,
+    "region": "sardinia"
+   }
+  },
+  {
+   "id": "busiate",
+   "name": "Busiate",
+   "pop": 10,
+   "tags": {
+    "kind": "shape",
+    "form": "short",
+    "hollow": false,
+    "stuffed": false,
+    "baked": false,
+    "tomato": false,
+    "meat": false,
+    "cheese": false,
+    "italianName": true,
+    "region": "sicily"
+   }
+  },
+  {
+   "id": "bigoli",
+   "name": "Bigoli",
+   "pop": 10,
+   "tags": {
+    "kind": "shape",
+    "form": "long",
+    "hollow": false,
+    "stuffed": false,
+    "baked": false,
+    "tomato": false,
+    "meat": false,
+    "cheese": false,
+    "italianName": true,
+    "region": "north"
+   }
+  },
+  {
+   "id": "lumaconi",
+   "name": "Lumaconi",
+   "pop": 10,
+   "tags": {
+    "kind": "shape",
+    "form": "stuffed",
+    "hollow": true,
+    "stuffed": true,
+    "baked": true,
+    "tomato": true,
+    "meat": false,
+    "cheese": true,
+    "italianName": true,
+    "region": "south"
+   }
+  },
+  {
+   "id": "fregola",
+   "name": "Fregola",
+   "aliases": [
+    "fregula"
+   ],
+   "pop": 10,
+   "tags": {
+    "kind": "shape",
+    "form": "short",
+    "hollow": false,
+    "stuffed": false,
+    "baked": false,
+    "tomato": false,
+    "meat": false,
+    "cheese": false,
+    "italianName": true,
+    "region": "sardinia"
+   }
+  },
+  {
+   "id": "lasagne-verdi",
+   "name": "Lasagne verdi",
+   "pop": 10,
+   "tags": {
+    "kind": "dish",
+    "form": "sheet",
+    "hollow": false,
+    "stuffed": false,
+    "baked": true,
+    "tomato": true,
+    "meat": true,
+    "cheese": true,
+    "italianName": true,
+    "region": "north"
+   }
+  },
+  {
+   "id": "mostaccioli",
+   "name": "Mostaccioli",
+   "pop": 10,
+   "tags": {
+    "kind": "shape",
+    "form": "tube",
+    "hollow": true,
+    "stuffed": false,
+    "baked": false,
+    "tomato": true,
+    "meat": false,
+    "cheese": false,
+    "italianName": true,
+    "region": "south"
+   }
+  },
+  {
+   "id": "gnudi",
+   "name": "Gnudi",
+   "pop": 10,
+   "tags": {
+    "kind": "shape",
+    "form": "other",
+    "hollow": false,
+    "stuffed": false,
+    "baked": false,
+    "tomato": false,
+    "meat": false,
+    "cheese": true,
+    "italianName": true,
+    "region": "centre"
+   }
+  },
+  {
+   "id": "pierogi-style-culurgiones",
+   "name": "Pierogi-style culurgiones",
+   "aliases": [
+    "culurgiones"
+   ],
+   "pop": 5,
+   "tags": {
+    "kind": "shape",
+    "form": "stuffed",
+    "hollow": false,
+    "stuffed": true,
+    "baked": false,
+    "tomato": false,
+    "meat": false,
+    "cheese": true,
+    "italianName": true,
+    "region": "sardinia"
+   }
+  }
+ ]
+}

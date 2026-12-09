@@ -1,0 +1,1633 @@
+{
+ "id": "fish",
+ "title": "Fish",
+ "rules": "A kind of fish (sharks, rays, eels and seahorses count; whales, jellyfish, starfish and shellfish don't), by its everyday name. water = where it lives: salt (the sea), fresh (rivers and lakes), both. eaten = commonly eaten by people. pet = often kept in home aquariums or ponds. cartilage = a shark, ray or other fish with a skeleton of cartilage, not bone. size = adult length: small (under 30 cm), medium (30 cm to 1 m), big (1 to 3 m), huge (over 3 m). colourful = brightly coloured or boldly patterned. dangerous = can seriously hurt people (bite, sting, venom or shock). reef = lives mainly on coral reefs. tropical = lives mainly in tropical waters.",
+ "source": "Hand-made list: scripts/pools/lists/fish.txt (npm run pool:list fish)",
+ "built": "2026-12-09",
+ "answers": [
+  {
+   "id": "salmon",
+   "name": "Salmon",
+   "pop": 95,
+   "tags": {
+    "water": "both",
+    "eaten": true,
+    "pet": false,
+    "cartilage": false,
+    "size": "medium",
+    "colourful": false,
+    "dangerous": false,
+    "reef": false,
+    "tropical": false
+   }
+  },
+  {
+   "id": "tuna",
+   "name": "Tuna",
+   "aliases": [
+    "bluefin tuna"
+   ],
+   "pop": 90,
+   "tags": {
+    "water": "salt",
+    "eaten": true,
+    "pet": false,
+    "cartilage": false,
+    "size": "big",
+    "colourful": false,
+    "dangerous": false,
+    "reef": false,
+    "tropical": false
+   }
+  },
+  {
+   "id": "goldfish",
+   "name": "Goldfish",
+   "pop": 90,
+   "tags": {
+    "water": "fresh",
+    "eaten": false,
+    "pet": true,
+    "cartilage": false,
+    "size": "small",
+    "colourful": true,
+    "dangerous": false,
+    "reef": false,
+    "tropical": false
+   }
+  },
+  {
+   "id": "shark",
+   "name": "Shark",
+   "aliases": [
+    "sharks"
+   ],
+   "pop": 85,
+   "tags": {
+    "water": "salt",
+    "eaten": false,
+    "pet": false,
+    "cartilage": true,
+    "size": "big",
+    "colourful": false,
+    "dangerous": true,
+    "reef": false,
+    "tropical": false
+   }
+  },
+  {
+   "id": "cod",
+   "name": "Cod",
+   "pop": 80,
+   "tags": {
+    "water": "salt",
+    "eaten": true,
+    "pet": false,
+    "cartilage": false,
+    "size": "medium",
+    "colourful": false,
+    "dangerous": false,
+    "reef": false,
+    "tropical": false
+   }
+  },
+  {
+   "id": "clownfish",
+   "name": "Clownfish",
+   "aliases": [
+    "clown fish",
+    "nemo"
+   ],
+   "pop": 80,
+   "tags": {
+    "water": "salt",
+    "eaten": false,
+    "pet": true,
+    "cartilage": false,
+    "size": "small",
+    "colourful": true,
+    "dangerous": false,
+    "reef": true,
+    "tropical": true
+   }
+  },
+  {
+   "id": "trout",
+   "name": "Trout",
+   "aliases": [
+    "rainbow trout"
+   ],
+   "pop": 75,
+   "tags": {
+    "water": "fresh",
+    "eaten": true,
+    "pet": false,
+    "cartilage": false,
+    "size": "medium",
+    "colourful": false,
+    "dangerous": false,
+    "reef": false,
+    "tropical": false
+   }
+  },
+  {
+   "id": "catfish",
+   "name": "Catfish",
+   "aliases": [
+    "cat fish"
+   ],
+   "pop": 70,
+   "tags": {
+    "water": "fresh",
+    "eaten": true,
+    "pet": false,
+    "cartilage": false,
+    "size": "medium",
+    "colourful": false,
+    "dangerous": false,
+    "reef": false,
+    "tropical": false
+   }
+  },
+  {
+   "id": "piranha",
+   "name": "Piranha",
+   "aliases": [
+    "piranhas"
+   ],
+   "pop": 70,
+   "tags": {
+    "water": "fresh",
+    "eaten": false,
+    "pet": false,
+    "cartilage": false,
+    "size": "small",
+    "colourful": false,
+    "dangerous": true,
+    "reef": false,
+    "tropical": true
+   }
+  },
+  {
+   "id": "great-white-shark",
+   "name": "Great white shark",
+   "aliases": [
+    "great white"
+   ],
+   "pop": 70,
+   "tags": {
+    "water": "salt",
+    "eaten": false,
+    "pet": false,
+    "cartilage": true,
+    "size": "huge",
+    "colourful": false,
+    "dangerous": true,
+    "reef": false,
+    "tropical": false
+   }
+  },
+  {
+   "id": "swordfish",
+   "name": "Swordfish",
+   "pop": 65,
+   "tags": {
+    "water": "salt",
+    "eaten": true,
+    "pet": false,
+    "cartilage": false,
+    "size": "big",
+    "colourful": false,
+    "dangerous": false,
+    "reef": false,
+    "tropical": false
+   }
+  },
+  {
+   "id": "eel",
+   "name": "Eel",
+   "aliases": [
+    "eels"
+   ],
+   "pop": 65,
+   "tags": {
+    "water": "both",
+    "eaten": true,
+    "pet": false,
+    "cartilage": false,
+    "size": "medium",
+    "colourful": false,
+    "dangerous": false,
+    "reef": false,
+    "tropical": false
+   }
+  },
+  {
+   "id": "pufferfish",
+   "name": "Pufferfish",
+   "aliases": [
+    "puffer fish",
+    "blowfish",
+    "fugu"
+   ],
+   "pop": 65,
+   "tags": {
+    "water": "salt",
+    "eaten": true,
+    "pet": false,
+    "cartilage": false,
+    "size": "small",
+    "colourful": false,
+    "dangerous": true,
+    "reef": true,
+    "tropical": true
+   }
+  },
+  {
+   "id": "carp",
+   "name": "Carp",
+   "pop": 60,
+   "tags": {
+    "water": "fresh",
+    "eaten": true,
+    "pet": false,
+    "cartilage": false,
+    "size": "medium",
+    "colourful": false,
+    "dangerous": false,
+    "reef": false,
+    "tropical": false
+   }
+  },
+  {
+   "id": "bass",
+   "name": "Bass",
+   "aliases": [
+    "largemouth bass",
+    "sea bass"
+   ],
+   "pop": 60,
+   "tags": {
+    "water": "both",
+    "eaten": true,
+    "pet": false,
+    "cartilage": false,
+    "size": "medium",
+    "colourful": false,
+    "dangerous": false,
+    "reef": false,
+    "tropical": false
+   }
+  },
+  {
+   "id": "stingray",
+   "name": "Stingray",
+   "aliases": [
+    "sting ray",
+    "ray"
+   ],
+   "pop": 60,
+   "tags": {
+    "water": "salt",
+    "eaten": false,
+    "pet": false,
+    "cartilage": true,
+    "size": "big",
+    "colourful": false,
+    "dangerous": true,
+    "reef": false,
+    "tropical": true
+   }
+  },
+  {
+   "id": "koi",
+   "name": "Koi",
+   "aliases": [
+    "koi carp"
+   ],
+   "pop": 55,
+   "tags": {
+    "water": "fresh",
+    "eaten": false,
+    "pet": true,
+    "cartilage": false,
+    "size": "medium",
+    "colourful": true,
+    "dangerous": false,
+    "reef": false,
+    "tropical": false
+   }
+  },
+  {
+   "id": "angelfish",
+   "name": "Angelfish",
+   "aliases": [
+    "angel fish"
+   ],
+   "pop": 55,
+   "tags": {
+    "water": "both",
+    "eaten": false,
+    "pet": true,
+    "cartilage": false,
+    "size": "small",
+    "colourful": true,
+    "dangerous": false,
+    "reef": true,
+    "tropical": true
+   }
+  },
+  {
+   "id": "guppy",
+   "name": "Guppy",
+   "aliases": [
+    "guppies"
+   ],
+   "pop": 55,
+   "tags": {
+    "water": "fresh",
+    "eaten": false,
+    "pet": true,
+    "cartilage": false,
+    "size": "small",
+    "colourful": true,
+    "dangerous": false,
+    "reef": false,
+    "tropical": true
+   }
+  },
+  {
+   "id": "betta",
+   "name": "Betta",
+   "aliases": [
+    "betta fish",
+    "siamese fighting fish",
+    "fighting fish"
+   ],
+   "pop": 55,
+   "tags": {
+    "water": "fresh",
+    "eaten": false,
+    "pet": true,
+    "cartilage": false,
+    "size": "small",
+    "colourful": true,
+    "dangerous": false,
+    "reef": false,
+    "tropical": true
+   }
+  },
+  {
+   "id": "seahorse",
+   "name": "Seahorse",
+   "aliases": [
+    "sea horse"
+   ],
+   "pop": 55,
+   "tags": {
+    "water": "salt",
+    "eaten": false,
+    "pet": false,
+    "cartilage": false,
+    "size": "small",
+    "colourful": false,
+    "dangerous": false,
+    "reef": true,
+    "tropical": true
+   }
+  },
+  {
+   "id": "sardine",
+   "name": "Sardine",
+   "aliases": [
+    "sardines",
+    "pilchard"
+   ],
+   "pop": 55,
+   "tags": {
+    "water": "salt",
+    "eaten": true,
+    "pet": false,
+    "cartilage": false,
+    "size": "small",
+    "colourful": false,
+    "dangerous": false,
+    "reef": false,
+    "tropical": false
+   }
+  },
+  {
+   "id": "mackerel",
+   "name": "Mackerel",
+   "pop": 50,
+   "tags": {
+    "water": "salt",
+    "eaten": true,
+    "pet": false,
+    "cartilage": false,
+    "size": "medium",
+    "colourful": false,
+    "dangerous": false,
+    "reef": false,
+    "tropical": false
+   }
+  },
+  {
+   "id": "hammerhead-shark",
+   "name": "Hammerhead shark",
+   "aliases": [
+    "hammerhead"
+   ],
+   "pop": 50,
+   "tags": {
+    "water": "salt",
+    "eaten": false,
+    "pet": false,
+    "cartilage": true,
+    "size": "huge",
+    "colourful": false,
+    "dangerous": true,
+    "reef": false,
+    "tropical": true
+   }
+  },
+  {
+   "id": "whale-shark",
+   "name": "Whale shark",
+   "pop": 50,
+   "tags": {
+    "water": "salt",
+    "eaten": false,
+    "pet": false,
+    "cartilage": true,
+    "size": "huge",
+    "colourful": false,
+    "dangerous": false,
+    "reef": false,
+    "tropical": true
+   }
+  },
+  {
+   "id": "anchovy",
+   "name": "Anchovy",
+   "aliases": [
+    "anchovies"
+   ],
+   "pop": 45,
+   "tags": {
+    "water": "salt",
+    "eaten": true,
+    "pet": false,
+    "cartilage": false,
+    "size": "small",
+    "colourful": false,
+    "dangerous": false,
+    "reef": false,
+    "tropical": false
+   }
+  },
+  {
+   "id": "herring",
+   "name": "Herring",
+   "aliases": [
+    "kipper"
+   ],
+   "pop": 45,
+   "tags": {
+    "water": "salt",
+    "eaten": true,
+    "pet": false,
+    "cartilage": false,
+    "size": "small",
+    "colourful": false,
+    "dangerous": false,
+    "reef": false,
+    "tropical": false
+   }
+  },
+  {
+   "id": "haddock",
+   "name": "Haddock",
+   "pop": 45,
+   "tags": {
+    "water": "salt",
+    "eaten": true,
+    "pet": false,
+    "cartilage": false,
+    "size": "medium",
+    "colourful": false,
+    "dangerous": false,
+    "reef": false,
+    "tropical": false
+   }
+  },
+  {
+   "id": "tilapia",
+   "name": "Tilapia",
+   "pop": 45,
+   "tags": {
+    "water": "fresh",
+    "eaten": true,
+    "pet": false,
+    "cartilage": false,
+    "size": "medium",
+    "colourful": false,
+    "dangerous": false,
+    "reef": false,
+    "tropical": true
+   }
+  },
+  {
+   "id": "marlin",
+   "name": "Marlin",
+   "aliases": [
+    "blue marlin"
+   ],
+   "pop": 45,
+   "tags": {
+    "water": "salt",
+    "eaten": true,
+    "pet": false,
+    "cartilage": false,
+    "size": "huge",
+    "colourful": false,
+    "dangerous": false,
+    "reef": false,
+    "tropical": true
+   }
+  },
+  {
+   "id": "barracuda",
+   "name": "Barracuda",
+   "pop": 45,
+   "tags": {
+    "water": "salt",
+    "eaten": true,
+    "pet": false,
+    "cartilage": false,
+    "size": "big",
+    "colourful": false,
+    "dangerous": true,
+    "reef": true,
+    "tropical": true
+   }
+  },
+  {
+   "id": "halibut",
+   "name": "Halibut",
+   "pop": 40,
+   "tags": {
+    "water": "salt",
+    "eaten": true,
+    "pet": false,
+    "cartilage": false,
+    "size": "big",
+    "colourful": false,
+    "dangerous": false,
+    "reef": false,
+    "tropical": false
+   }
+  },
+  {
+   "id": "pike",
+   "name": "Pike",
+   "aliases": [
+    "northern pike"
+   ],
+   "pop": 40,
+   "tags": {
+    "water": "fresh",
+    "eaten": true,
+    "pet": false,
+    "cartilage": false,
+    "size": "medium",
+    "colourful": false,
+    "dangerous": false,
+    "reef": false,
+    "tropical": false
+   }
+  },
+  {
+   "id": "manta-ray",
+   "name": "Manta ray",
+   "aliases": [
+    "manta"
+   ],
+   "pop": 40,
+   "tags": {
+    "water": "salt",
+    "eaten": false,
+    "pet": false,
+    "cartilage": true,
+    "size": "huge",
+    "colourful": false,
+    "dangerous": false,
+    "reef": true,
+    "tropical": true
+   }
+  },
+  {
+   "id": "lionfish",
+   "name": "Lionfish",
+   "aliases": [
+    "lion fish"
+   ],
+   "pop": 40,
+   "tags": {
+    "water": "salt",
+    "eaten": false,
+    "pet": true,
+    "cartilage": false,
+    "size": "small",
+    "colourful": true,
+    "dangerous": true,
+    "reef": true,
+    "tropical": true
+   }
+  },
+  {
+   "id": "blue-tang",
+   "name": "Blue tang",
+   "aliases": [
+    "dory",
+    "regal tang",
+    "tang"
+   ],
+   "pop": 40,
+   "tags": {
+    "water": "salt",
+    "eaten": false,
+    "pet": true,
+    "cartilage": false,
+    "size": "small",
+    "colourful": true,
+    "dangerous": false,
+    "reef": true,
+    "tropical": true
+   }
+  },
+  {
+   "id": "anglerfish",
+   "name": "Anglerfish",
+   "aliases": [
+    "angler fish"
+   ],
+   "pop": 40,
+   "tags": {
+    "water": "salt",
+    "eaten": false,
+    "pet": false,
+    "cartilage": false,
+    "size": "small",
+    "colourful": false,
+    "dangerous": false,
+    "reef": false,
+    "tropical": false
+   }
+  },
+  {
+   "id": "electric-eel",
+   "name": "Electric eel",
+   "pop": 40,
+   "tags": {
+    "water": "fresh",
+    "eaten": false,
+    "pet": false,
+    "cartilage": false,
+    "size": "big",
+    "colourful": false,
+    "dangerous": true,
+    "reef": false,
+    "tropical": true
+   }
+  },
+  {
+   "id": "perch",
+   "name": "Perch",
+   "pop": 35,
+   "tags": {
+    "water": "fresh",
+    "eaten": true,
+    "pet": false,
+    "cartilage": false,
+    "size": "small",
+    "colourful": false,
+    "dangerous": false,
+    "reef": false,
+    "tropical": false
+   }
+  },
+  {
+   "id": "tiger-shark",
+   "name": "Tiger shark",
+   "pop": 35,
+   "tags": {
+    "water": "salt",
+    "eaten": false,
+    "pet": false,
+    "cartilage": true,
+    "size": "huge",
+    "colourful": true,
+    "dangerous": true,
+    "reef": false,
+    "tropical": true
+   }
+  },
+  {
+   "id": "grouper",
+   "name": "Grouper",
+   "pop": 35,
+   "tags": {
+    "water": "salt",
+    "eaten": true,
+    "pet": false,
+    "cartilage": false,
+    "size": "big",
+    "colourful": false,
+    "dangerous": false,
+    "reef": true,
+    "tropical": true
+   }
+  },
+  {
+   "id": "snapper",
+   "name": "Snapper",
+   "aliases": [
+    "red snapper"
+   ],
+   "pop": 35,
+   "tags": {
+    "water": "salt",
+    "eaten": true,
+    "pet": false,
+    "cartilage": false,
+    "size": "medium",
+    "colourful": true,
+    "dangerous": false,
+    "reef": true,
+    "tropical": true
+   }
+  },
+  {
+   "id": "mahi-mahi",
+   "name": "Mahi-mahi",
+   "aliases": [
+    "mahi mahi",
+    "dorado",
+    "dolphinfish"
+   ],
+   "pop": 35,
+   "tags": {
+    "water": "salt",
+    "eaten": true,
+    "pet": false,
+    "cartilage": false,
+    "size": "big",
+    "colourful": true,
+    "dangerous": false,
+    "reef": false,
+    "tropical": true
+   }
+  },
+  {
+   "id": "sturgeon",
+   "name": "Sturgeon",
+   "pop": 35,
+   "tags": {
+    "water": "both",
+    "eaten": true,
+    "pet": false,
+    "cartilage": false,
+    "size": "huge",
+    "colourful": false,
+    "dangerous": false,
+    "reef": false,
+    "tropical": false
+   }
+  },
+  {
+   "id": "minnow",
+   "name": "Minnow",
+   "aliases": [
+    "minnows"
+   ],
+   "pop": 35,
+   "tags": {
+    "water": "fresh",
+    "eaten": false,
+    "pet": false,
+    "cartilage": false,
+    "size": "small",
+    "colourful": false,
+    "dangerous": false,
+    "reef": false,
+    "tropical": false
+   }
+  },
+  {
+   "id": "parrotfish",
+   "name": "Parrotfish",
+   "aliases": [
+    "parrot fish"
+   ],
+   "pop": 30,
+   "tags": {
+    "water": "salt",
+    "eaten": false,
+    "pet": false,
+    "cartilage": false,
+    "size": "medium",
+    "colourful": true,
+    "dangerous": false,
+    "reef": true,
+    "tropical": true
+   }
+  },
+  {
+   "id": "monkfish",
+   "name": "Monkfish",
+   "pop": 30,
+   "tags": {
+    "water": "salt",
+    "eaten": true,
+    "pet": false,
+    "cartilage": false,
+    "size": "medium",
+    "colourful": false,
+    "dangerous": false,
+    "reef": false,
+    "tropical": false
+   }
+  },
+  {
+   "id": "neon-tetra",
+   "name": "Neon tetra",
+   "aliases": [
+    "tetra",
+    "tetras"
+   ],
+   "pop": 30,
+   "tags": {
+    "water": "fresh",
+    "eaten": false,
+    "pet": true,
+    "cartilage": false,
+    "size": "small",
+    "colourful": true,
+    "dangerous": false,
+    "reef": false,
+    "tropical": true
+   }
+  },
+  {
+   "id": "flying-fish",
+   "name": "Flying fish",
+   "pop": 30,
+   "tags": {
+    "water": "salt",
+    "eaten": false,
+    "pet": false,
+    "cartilage": false,
+    "size": "small",
+    "colourful": false,
+    "dangerous": false,
+    "reef": false,
+    "tropical": true
+   }
+  },
+  {
+   "id": "blobfish",
+   "name": "Blobfish",
+   "pop": 30,
+   "tags": {
+    "water": "salt",
+    "eaten": false,
+    "pet": false,
+    "cartilage": false,
+    "size": "small",
+    "colourful": false,
+    "dangerous": false,
+    "reef": false,
+    "tropical": false
+   }
+  },
+  {
+   "id": "sole",
+   "name": "Sole",
+   "aliases": [
+    "dover sole"
+   ],
+   "pop": 30,
+   "tags": {
+    "water": "salt",
+    "eaten": true,
+    "pet": false,
+    "cartilage": false,
+    "size": "small",
+    "colourful": false,
+    "dangerous": false,
+    "reef": false,
+    "tropical": false
+   }
+  },
+  {
+   "id": "flounder",
+   "name": "Flounder",
+   "pop": 30,
+   "tags": {
+    "water": "salt",
+    "eaten": true,
+    "pet": false,
+    "cartilage": false,
+    "size": "medium",
+    "colourful": false,
+    "dangerous": false,
+    "reef": false,
+    "tropical": false
+   }
+  },
+  {
+   "id": "bull-shark",
+   "name": "Bull shark",
+   "pop": 25,
+   "tags": {
+    "water": "both",
+    "eaten": false,
+    "pet": false,
+    "cartilage": true,
+    "size": "big",
+    "colourful": false,
+    "dangerous": true,
+    "reef": false,
+    "tropical": true
+   }
+  },
+  {
+   "id": "sunfish",
+   "name": "Sunfish",
+   "aliases": [
+    "ocean sunfish",
+    "mola mola",
+    "mola"
+   ],
+   "pop": 25,
+   "tags": {
+    "water": "salt",
+    "eaten": false,
+    "pet": false,
+    "cartilage": false,
+    "size": "big",
+    "colourful": false,
+    "dangerous": false,
+    "reef": false,
+    "tropical": false
+   }
+  },
+  {
+   "id": "plaice",
+   "name": "Plaice",
+   "pop": 25,
+   "tags": {
+    "water": "salt",
+    "eaten": true,
+    "pet": false,
+    "cartilage": false,
+    "size": "medium",
+    "colourful": false,
+    "dangerous": false,
+    "reef": false,
+    "tropical": false
+   }
+  },
+  {
+   "id": "stonefish",
+   "name": "Stonefish",
+   "pop": 25,
+   "tags": {
+    "water": "salt",
+    "eaten": false,
+    "pet": false,
+    "cartilage": false,
+    "size": "small",
+    "colourful": false,
+    "dangerous": true,
+    "reef": true,
+    "tropical": true
+   }
+  },
+  {
+   "id": "moray-eel",
+   "name": "Moray eel",
+   "aliases": [
+    "moray"
+   ],
+   "pop": 25,
+   "tags": {
+    "water": "salt",
+    "eaten": false,
+    "pet": false,
+    "cartilage": false,
+    "size": "big",
+    "colourful": true,
+    "dangerous": true,
+    "reef": true,
+    "tropical": true
+   }
+  },
+  {
+   "id": "mako-shark",
+   "name": "Mako shark",
+   "aliases": [
+    "mako"
+   ],
+   "pop": 20,
+   "tags": {
+    "water": "salt",
+    "eaten": false,
+    "pet": false,
+    "cartilage": true,
+    "size": "big",
+    "colourful": false,
+    "dangerous": true,
+    "reef": false,
+    "tropical": false
+   }
+  },
+  {
+   "id": "butterflyfish",
+   "name": "Butterflyfish",
+   "aliases": [
+    "butterfly fish"
+   ],
+   "pop": 20,
+   "tags": {
+    "water": "salt",
+    "eaten": false,
+    "pet": true,
+    "cartilage": false,
+    "size": "small",
+    "colourful": true,
+    "dangerous": false,
+    "reef": true,
+    "tropical": true
+   }
+  },
+  {
+   "id": "triggerfish",
+   "name": "Triggerfish",
+   "aliases": [
+    "trigger fish"
+   ],
+   "pop": 20,
+   "tags": {
+    "water": "salt",
+    "eaten": false,
+    "pet": false,
+    "cartilage": false,
+    "size": "small",
+    "colourful": true,
+    "dangerous": false,
+    "reef": true,
+    "tropical": true
+   }
+  },
+  {
+   "id": "pollock",
+   "name": "Pollock",
+   "aliases": [
+    "pollack",
+    "alaska pollock"
+   ],
+   "pop": 20,
+   "tags": {
+    "water": "salt",
+    "eaten": true,
+    "pet": false,
+    "cartilage": false,
+    "size": "medium",
+    "colourful": false,
+    "dangerous": false,
+    "reef": false,
+    "tropical": false
+   }
+  },
+  {
+   "id": "molly",
+   "name": "Molly",
+   "aliases": [
+    "mollies"
+   ],
+   "pop": 15,
+   "tags": {
+    "water": "fresh",
+    "eaten": false,
+    "pet": true,
+    "cartilage": false,
+    "size": "small",
+    "colourful": false,
+    "dangerous": false,
+    "reef": false,
+    "tropical": true
+   }
+  },
+  {
+   "id": "discus",
+   "name": "Discus",
+   "pop": 15,
+   "tags": {
+    "water": "fresh",
+    "eaten": false,
+    "pet": true,
+    "cartilage": false,
+    "size": "small",
+    "colourful": true,
+    "dangerous": false,
+    "reef": false,
+    "tropical": true
+   }
+  },
+  {
+   "id": "oscar",
+   "name": "Oscar",
+   "pop": 15,
+   "tags": {
+    "water": "fresh",
+    "eaten": false,
+    "pet": true,
+    "cartilage": false,
+    "size": "medium",
+    "colourful": true,
+    "dangerous": false,
+    "reef": false,
+    "tropical": true
+   }
+  },
+  {
+   "id": "zebrafish",
+   "name": "Zebrafish",
+   "aliases": [
+    "zebra danio"
+   ],
+   "pop": 15,
+   "tags": {
+    "water": "fresh",
+    "eaten": false,
+    "pet": true,
+    "cartilage": false,
+    "size": "small",
+    "colourful": true,
+    "dangerous": false,
+    "reef": false,
+    "tropical": true
+   }
+  },
+  {
+   "id": "lamprey",
+   "name": "Lamprey",
+   "pop": 15,
+   "tags": {
+    "water": "both",
+    "eaten": false,
+    "pet": false,
+    "cartilage": true,
+    "size": "medium",
+    "colourful": false,
+    "dangerous": false,
+    "reef": false,
+    "tropical": false
+   }
+  },
+  {
+   "id": "mudskipper",
+   "name": "Mudskipper",
+   "pop": 15,
+   "tags": {
+    "water": "salt",
+    "eaten": false,
+    "pet": false,
+    "cartilage": false,
+    "size": "small",
+    "colourful": false,
+    "dangerous": false,
+    "reef": false,
+    "tropical": true
+   }
+  },
+  {
+   "id": "coelacanth",
+   "name": "Coelacanth",
+   "pop": 15,
+   "tags": {
+    "water": "salt",
+    "eaten": false,
+    "pet": false,
+    "cartilage": false,
+    "size": "big",
+    "colourful": false,
+    "dangerous": false,
+    "reef": false,
+    "tropical": true
+   }
+  },
+  {
+   "id": "walleye",
+   "name": "Walleye",
+   "pop": 15,
+   "tags": {
+    "water": "fresh",
+    "eaten": true,
+    "pet": false,
+    "cartilage": false,
+    "size": "medium",
+    "colourful": false,
+    "dangerous": false,
+    "reef": false,
+    "tropical": false
+   }
+  },
+  {
+   "id": "bluegill",
+   "name": "Bluegill",
+   "pop": 15,
+   "tags": {
+    "water": "fresh",
+    "eaten": true,
+    "pet": false,
+    "cartilage": false,
+    "size": "small",
+    "colourful": true,
+    "dangerous": false,
+    "reef": false,
+    "tropical": false
+   }
+  },
+  {
+   "id": "hake",
+   "name": "Hake",
+   "pop": 15,
+   "tags": {
+    "water": "salt",
+    "eaten": true,
+    "pet": false,
+    "cartilage": false,
+    "size": "medium",
+    "colourful": false,
+    "dangerous": false,
+    "reef": false,
+    "tropical": false
+   }
+  },
+  {
+   "id": "whiting",
+   "name": "Whiting",
+   "pop": 15,
+   "tags": {
+    "water": "salt",
+    "eaten": true,
+    "pet": false,
+    "cartilage": false,
+    "size": "small",
+    "colourful": false,
+    "dangerous": false,
+    "reef": false,
+    "tropical": false
+   }
+  },
+  {
+   "id": "skate",
+   "name": "Skate",
+   "pop": 15,
+   "tags": {
+    "water": "salt",
+    "eaten": true,
+    "pet": false,
+    "cartilage": true,
+    "size": "big",
+    "colourful": false,
+    "dangerous": false,
+    "reef": false,
+    "tropical": false
+   }
+  },
+  {
+   "id": "basking-shark",
+   "name": "Basking shark",
+   "pop": 15,
+   "tags": {
+    "water": "salt",
+    "eaten": false,
+    "pet": false,
+    "cartilage": true,
+    "size": "huge",
+    "colourful": false,
+    "dangerous": false,
+    "reef": false,
+    "tropical": false
+   }
+  },
+  {
+   "id": "nurse-shark",
+   "name": "Nurse shark",
+   "pop": 15,
+   "tags": {
+    "water": "salt",
+    "eaten": false,
+    "pet": false,
+    "cartilage": true,
+    "size": "big",
+    "colourful": false,
+    "dangerous": false,
+    "reef": true,
+    "tropical": true
+   }
+  },
+  {
+   "id": "sawfish",
+   "name": "Sawfish",
+   "pop": 15,
+   "tags": {
+    "water": "both",
+    "eaten": false,
+    "pet": false,
+    "cartilage": true,
+    "size": "huge",
+    "colourful": false,
+    "dangerous": false,
+    "reef": false,
+    "tropical": true
+   }
+  },
+  {
+   "id": "cichlid",
+   "name": "Cichlid",
+   "aliases": [
+    "cichlids"
+   ],
+   "pop": 15,
+   "tags": {
+    "water": "fresh",
+    "eaten": false,
+    "pet": true,
+    "cartilage": false,
+    "size": "small",
+    "colourful": true,
+    "dangerous": false,
+    "reef": false,
+    "tropical": true
+   }
+  },
+  {
+   "id": "barramundi",
+   "name": "Barramundi",
+   "pop": 15,
+   "tags": {
+    "water": "both",
+    "eaten": true,
+    "pet": false,
+    "cartilage": false,
+    "size": "big",
+    "colourful": false,
+    "dangerous": false,
+    "reef": false,
+    "tropical": true
+   }
+  },
+  {
+   "id": "yellowtail",
+   "name": "Yellowtail",
+   "pop": 15,
+   "tags": {
+    "water": "salt",
+    "eaten": true,
+    "pet": false,
+    "cartilage": false,
+    "size": "medium",
+    "colourful": true,
+    "dangerous": false,
+    "reef": false,
+    "tropical": false
+   }
+  },
+  {
+   "id": "swordtail",
+   "name": "Swordtail",
+   "pop": 10,
+   "tags": {
+    "water": "fresh",
+    "eaten": false,
+    "pet": true,
+    "cartilage": false,
+    "size": "small",
+    "colourful": true,
+    "dangerous": false,
+    "reef": false,
+    "tropical": true
+   }
+  },
+  {
+   "id": "hagfish",
+   "name": "Hagfish",
+   "pop": 10,
+   "tags": {
+    "water": "salt",
+    "eaten": false,
+    "pet": false,
+    "cartilage": true,
+    "size": "medium",
+    "colourful": false,
+    "dangerous": false,
+    "reef": false,
+    "tropical": false
+   }
+  },
+  {
+   "id": "lungfish",
+   "name": "Lungfish",
+   "pop": 10,
+   "tags": {
+    "water": "fresh",
+    "eaten": false,
+    "pet": false,
+    "cartilage": false,
+    "size": "big",
+    "colourful": false,
+    "dangerous": false,
+    "reef": false,
+    "tropical": true
+   }
+  },
+  {
+   "id": "gar",
+   "name": "Gar",
+   "aliases": [
+    "alligator gar"
+   ],
+   "pop": 10,
+   "tags": {
+    "water": "fresh",
+    "eaten": false,
+    "pet": false,
+    "cartilage": false,
+    "size": "big",
+    "colourful": false,
+    "dangerous": false,
+    "reef": false,
+    "tropical": false
+   }
+  },
+  {
+   "id": "arctic-char",
+   "name": "Arctic char",
+   "aliases": [
+    "char"
+   ],
+   "pop": 10,
+   "tags": {
+    "water": "both",
+    "eaten": true,
+    "pet": false,
+    "cartilage": false,
+    "size": "medium",
+    "colourful": false,
+    "dangerous": false,
+    "reef": false,
+    "tropical": false
+   }
+  },
+  {
+   "id": "dogfish",
+   "name": "Dogfish",
+   "pop": 10,
+   "tags": {
+    "water": "salt",
+    "eaten": false,
+    "pet": false,
+    "cartilage": true,
+    "size": "medium",
+    "colourful": false,
+    "dangerous": false,
+    "reef": false,
+    "tropical": false
+   }
+  },
+  {
+   "id": "arowana",
+   "name": "Arowana",
+   "pop": 10,
+   "tags": {
+    "water": "fresh",
+    "eaten": false,
+    "pet": true,
+    "cartilage": false,
+    "size": "medium",
+    "colourful": true,
+    "dangerous": false,
+    "reef": false,
+    "tropical": true
+   }
+  },
+  {
+   "id": "plecostomus",
+   "name": "Plecostomus",
+   "aliases": [
+    "pleco",
+    "suckerfish"
+   ],
+   "pop": 10,
+   "tags": {
+    "water": "fresh",
+    "eaten": false,
+    "pet": true,
+    "cartilage": false,
+    "size": "medium",
+    "colourful": false,
+    "dangerous": false,
+    "reef": false,
+    "tropical": true
+   }
+  },
+  {
+   "id": "snakehead",
+   "name": "Snakehead",
+   "pop": 10,
+   "tags": {
+    "water": "fresh",
+    "eaten": true,
+    "pet": false,
+    "cartilage": false,
+    "size": "medium",
+    "colourful": false,
+    "dangerous": false,
+    "reef": false,
+    "tropical": true
+   }
+  },
+  {
+   "id": "goby",
+   "name": "Goby",
+   "aliases": [
+    "gobies"
+   ],
+   "pop": 10,
+   "tags": {
+    "water": "salt",
+    "eaten": false,
+    "pet": true,
+    "cartilage": false,
+    "size": "small",
+    "colourful": false,
+    "dangerous": false,
+    "reef": true,
+    "tropical": true
+   }
+  },
+  {
+   "id": "wrasse",
+   "name": "Wrasse",
+   "pop": 10,
+   "tags": {
+    "water": "salt",
+    "eaten": false,
+    "pet": false,
+    "cartilage": false,
+    "size": "small",
+    "colourful": true,
+    "dangerous": false,
+    "reef": true,
+    "tropical": true
+   }
+  },
+  {
+   "id": "zebra-shark",
+   "name": "Zebra shark",
+   "pop": 5,
+   "tags": {
+    "water": "salt",
+    "eaten": false,
+    "pet": false,
+    "cartilage": true,
+    "size": "big",
+    "colourful": true,
+    "dangerous": false,
+    "reef": true,
+    "tropical": true
+   }
+  },
+  {
+   "id": "wahoo",
+   "name": "Wahoo",
+   "pop": 5,
+   "tags": {
+    "water": "salt",
+    "eaten": true,
+    "pet": false,
+    "cartilage": false,
+    "size": "big",
+    "colourful": false,
+    "dangerous": false,
+    "reef": false,
+    "tropical": true
+   }
+  }
+ ]
+}

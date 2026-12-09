@@ -1,0 +1,50 @@
+{
+  "id": "singer-soul-players",
+  "area": "music",
+  "prompt": "Name a solo singer",
+  "poolId": "singer",
+  "difficulty": "medium",
+  "vein": "American soul legends who play on stage",
+  "filters": [
+    {
+      "rule": "First big hit before 2000",
+      "test": {
+        "tag": "debutDecade",
+        "op": "<",
+        "value": 2000
+      }
+    },
+    {
+      "rule": "Never starred in a film",
+      "test": {
+        "tag": "actor",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "From the USA",
+      "test": {
+        "tag": "fromCountry",
+        "op": "==",
+        "value": "usa"
+      }
+    },
+    {
+      "rule": "Plays an instrument on stage",
+      "test": {
+        "tag": "instrument",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "A soul or R&B singer",
+      "test": {
+        "tag": "genre",
+        "op": "==",
+        "value": "soul"
+      }
+    }
+  ]
+}

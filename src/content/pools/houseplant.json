@@ -1,0 +1,1352 @@
+{
+ "id": "houseplant",
+ "title": "Houseplants",
+ "rules": "A plant people commonly grow indoors, by its everyday name (Snake Plant, Monstera, Orchid). flowers = grown mainly for its flowers (not its leaves). succulent = a succulent or cactus (stores water in thick leaves or stems). trailing = trails down or climbs. toxicPets = poisonous to cats or dogs. lowLight = copes with low light. nativeTo = where it grows wild: americas, africa (Madagascar counts), asia, europe, oceania (Pacific islands count). size = how big it usually grows indoors: small (tabletop), medium (on the floor, under a metre), large (taller than a metre). patterned = its leaves are usually striped, spotted or more than one colour. words = how many words in its name.",
+ "source": "Hand-made list: scripts/pools/lists/houseplant.txt (npm run pool:list houseplant)",
+ "built": "2026-12-09",
+ "answers": [
+  {
+   "id": "snake-plant",
+   "name": "Snake Plant",
+   "aliases": [
+    "sansevieria",
+    "mother-in-law's tongue",
+    "mother in law's tongue"
+   ],
+   "pop": 70,
+   "tags": {
+    "flowers": false,
+    "succulent": true,
+    "trailing": false,
+    "toxicPets": true,
+    "lowLight": true,
+    "nativeTo": "africa",
+    "size": "medium",
+    "patterned": true,
+    "words": 2
+   }
+  },
+  {
+   "id": "spider-plant",
+   "name": "Spider Plant",
+   "pop": 70,
+   "tags": {
+    "flowers": false,
+    "succulent": false,
+    "trailing": true,
+    "toxicPets": false,
+    "lowLight": true,
+    "nativeTo": "africa",
+    "size": "small",
+    "patterned": true,
+    "words": 2
+   }
+  },
+  {
+   "id": "aloe-vera",
+   "name": "Aloe Vera",
+   "aliases": [
+    "aloe"
+   ],
+   "pop": 70,
+   "tags": {
+    "flowers": false,
+    "succulent": true,
+    "trailing": false,
+    "toxicPets": true,
+    "lowLight": false,
+    "nativeTo": "asia",
+    "size": "medium",
+    "patterned": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "orchid",
+   "name": "Orchid",
+   "aliases": [
+    "moth orchid",
+    "phalaenopsis",
+    "orchids"
+   ],
+   "pop": 70,
+   "tags": {
+    "flowers": true,
+    "succulent": false,
+    "trailing": false,
+    "toxicPets": false,
+    "lowLight": false,
+    "nativeTo": "asia",
+    "size": "small",
+    "patterned": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "peace-lily",
+   "name": "Peace Lily",
+   "aliases": [
+    "spathiphyllum"
+   ],
+   "pop": 65,
+   "tags": {
+    "flowers": true,
+    "succulent": false,
+    "trailing": false,
+    "toxicPets": true,
+    "lowLight": true,
+    "nativeTo": "americas",
+    "size": "medium",
+    "patterned": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "monstera",
+   "name": "Monstera",
+   "aliases": [
+    "swiss cheese plant",
+    "cheese plant",
+    "monstera deliciosa"
+   ],
+   "pop": 65,
+   "tags": {
+    "flowers": false,
+    "succulent": false,
+    "trailing": true,
+    "toxicPets": true,
+    "lowLight": false,
+    "nativeTo": "americas",
+    "size": "large",
+    "patterned": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "cactus",
+   "name": "Cactus",
+   "aliases": [
+    "cacti"
+   ],
+   "pop": 60,
+   "tags": {
+    "flowers": false,
+    "succulent": true,
+    "trailing": false,
+    "toxicPets": false,
+    "lowLight": false,
+    "nativeTo": "americas",
+    "size": "small",
+    "patterned": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "pothos",
+   "name": "Pothos",
+   "aliases": [
+    "devil's ivy",
+    "devils ivy",
+    "golden pothos",
+    "money plant"
+   ],
+   "pop": 60,
+   "tags": {
+    "flowers": false,
+    "succulent": false,
+    "trailing": true,
+    "toxicPets": true,
+    "lowLight": true,
+    "nativeTo": "oceania",
+    "size": "small",
+    "patterned": true,
+    "words": 1
+   }
+  },
+  {
+   "id": "fiddle-leaf-fig",
+   "name": "Fiddle Leaf Fig",
+   "aliases": [
+    "fiddle-leaf fig"
+   ],
+   "pop": 55,
+   "tags": {
+    "flowers": false,
+    "succulent": false,
+    "trailing": false,
+    "toxicPets": true,
+    "lowLight": false,
+    "nativeTo": "africa",
+    "size": "large",
+    "patterned": false,
+    "words": 3
+   }
+  },
+  {
+   "id": "rubber-plant",
+   "name": "Rubber Plant",
+   "aliases": [
+    "rubber tree",
+    "ficus elastica"
+   ],
+   "pop": 50,
+   "tags": {
+    "flowers": false,
+    "succulent": false,
+    "trailing": false,
+    "toxicPets": true,
+    "lowLight": false,
+    "nativeTo": "asia",
+    "size": "large",
+    "patterned": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "zz-plant",
+   "name": "ZZ Plant",
+   "aliases": [
+    "zamioculcas",
+    "zz"
+   ],
+   "pop": 50,
+   "tags": {
+    "flowers": false,
+    "succulent": false,
+    "trailing": false,
+    "toxicPets": true,
+    "lowLight": true,
+    "nativeTo": "africa",
+    "size": "medium",
+    "patterned": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "boston-fern",
+   "name": "Boston Fern",
+   "aliases": [
+    "fern",
+    "ferns"
+   ],
+   "pop": 50,
+   "tags": {
+    "flowers": false,
+    "succulent": false,
+    "trailing": false,
+    "toxicPets": false,
+    "lowLight": true,
+    "nativeTo": "americas",
+    "size": "medium",
+    "patterned": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "jade-plant",
+   "name": "Jade Plant",
+   "aliases": [
+    "crassula",
+    "jade"
+   ],
+   "pop": 45,
+   "tags": {
+    "flowers": false,
+    "succulent": true,
+    "trailing": false,
+    "toxicPets": true,
+    "lowLight": false,
+    "nativeTo": "africa",
+    "size": "small",
+    "patterned": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "african-violet",
+   "name": "African Violet",
+   "pop": 45,
+   "tags": {
+    "flowers": true,
+    "succulent": false,
+    "trailing": false,
+    "toxicPets": false,
+    "lowLight": false,
+    "nativeTo": "africa",
+    "size": "small",
+    "patterned": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "ivy",
+   "name": "Ivy",
+   "aliases": [
+    "english ivy"
+   ],
+   "pop": 45,
+   "tags": {
+    "flowers": false,
+    "succulent": false,
+    "trailing": true,
+    "toxicPets": true,
+    "lowLight": true,
+    "nativeTo": "europe",
+    "size": "small",
+    "patterned": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "philodendron",
+   "name": "Philodendron",
+   "aliases": [
+    "heartleaf philodendron"
+   ],
+   "pop": 45,
+   "tags": {
+    "flowers": false,
+    "succulent": false,
+    "trailing": true,
+    "toxicPets": true,
+    "lowLight": true,
+    "nativeTo": "americas",
+    "size": "medium",
+    "patterned": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "poinsettia",
+   "name": "Poinsettia",
+   "pop": 45,
+   "tags": {
+    "flowers": true,
+    "succulent": false,
+    "trailing": false,
+    "toxicPets": true,
+    "lowLight": false,
+    "nativeTo": "americas",
+    "size": "small",
+    "patterned": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "venus-flytrap",
+   "name": "Venus Flytrap",
+   "aliases": [
+    "venus fly trap"
+   ],
+   "pop": 45,
+   "tags": {
+    "flowers": false,
+    "succulent": false,
+    "trailing": false,
+    "toxicPets": false,
+    "lowLight": false,
+    "nativeTo": "americas",
+    "size": "small",
+    "patterned": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "christmas-cactus",
+   "name": "Christmas Cactus",
+   "pop": 40,
+   "tags": {
+    "flowers": true,
+    "succulent": true,
+    "trailing": true,
+    "toxicPets": false,
+    "lowLight": false,
+    "nativeTo": "americas",
+    "size": "small",
+    "patterned": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "calathea",
+   "name": "Calathea",
+   "pop": 40,
+   "tags": {
+    "flowers": false,
+    "succulent": false,
+    "trailing": false,
+    "toxicPets": false,
+    "lowLight": true,
+    "nativeTo": "americas",
+    "size": "small",
+    "patterned": true,
+    "words": 1
+   }
+  },
+  {
+   "id": "string-of-pearls",
+   "name": "String of Pearls",
+   "pop": 40,
+   "tags": {
+    "flowers": false,
+    "succulent": true,
+    "trailing": true,
+    "toxicPets": true,
+    "lowLight": false,
+    "nativeTo": "africa",
+    "size": "small",
+    "patterned": false,
+    "words": 3
+   }
+  },
+  {
+   "id": "bird-of-paradise",
+   "name": "Bird of Paradise",
+   "aliases": [
+    "strelitzia"
+   ],
+   "pop": 40,
+   "tags": {
+    "flowers": false,
+    "succulent": false,
+    "trailing": false,
+    "toxicPets": true,
+    "lowLight": false,
+    "nativeTo": "africa",
+    "size": "large",
+    "patterned": false,
+    "words": 3
+   }
+  },
+  {
+   "id": "prayer-plant",
+   "name": "Prayer Plant",
+   "aliases": [
+    "maranta"
+   ],
+   "pop": 35,
+   "tags": {
+    "flowers": false,
+    "succulent": false,
+    "trailing": false,
+    "toxicPets": false,
+    "lowLight": true,
+    "nativeTo": "americas",
+    "size": "small",
+    "patterned": true,
+    "words": 2
+   }
+  },
+  {
+   "id": "chinese-money-plant",
+   "name": "Chinese Money Plant",
+   "aliases": [
+    "pilea",
+    "pancake plant"
+   ],
+   "pop": 35,
+   "tags": {
+    "flowers": false,
+    "succulent": false,
+    "trailing": false,
+    "toxicPets": false,
+    "lowLight": false,
+    "nativeTo": "asia",
+    "size": "small",
+    "patterned": false,
+    "words": 3
+   }
+  },
+  {
+   "id": "yucca",
+   "name": "Yucca",
+   "pop": 35,
+   "tags": {
+    "flowers": false,
+    "succulent": false,
+    "trailing": false,
+    "toxicPets": true,
+    "lowLight": false,
+    "nativeTo": "americas",
+    "size": "large",
+    "patterned": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "dracaena",
+   "name": "Dracaena",
+   "aliases": [
+    "dragon tree"
+   ],
+   "pop": 35,
+   "tags": {
+    "flowers": false,
+    "succulent": false,
+    "trailing": false,
+    "toxicPets": true,
+    "lowLight": true,
+    "nativeTo": "africa",
+    "size": "large",
+    "patterned": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "air-plant",
+   "name": "Air Plant",
+   "aliases": [
+    "tillandsia"
+   ],
+   "pop": 35,
+   "tags": {
+    "flowers": false,
+    "succulent": false,
+    "trailing": false,
+    "toxicPets": false,
+    "lowLight": false,
+    "nativeTo": "americas",
+    "size": "small",
+    "patterned": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "lucky-bamboo",
+   "name": "Lucky Bamboo",
+   "pop": 35,
+   "tags": {
+    "flowers": false,
+    "succulent": false,
+    "trailing": false,
+    "toxicPets": true,
+    "lowLight": true,
+    "nativeTo": "africa",
+    "size": "small",
+    "patterned": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "croton",
+   "name": "Croton",
+   "pop": 30,
+   "tags": {
+    "flowers": false,
+    "succulent": false,
+    "trailing": false,
+    "toxicPets": true,
+    "lowLight": false,
+    "nativeTo": "asia",
+    "size": "medium",
+    "patterned": true,
+    "words": 1
+   }
+  },
+  {
+   "id": "anthurium",
+   "name": "Anthurium",
+   "aliases": [
+    "flamingo flower"
+   ],
+   "pop": 30,
+   "tags": {
+    "flowers": true,
+    "succulent": false,
+    "trailing": false,
+    "toxicPets": true,
+    "lowLight": false,
+    "nativeTo": "americas",
+    "size": "small",
+    "patterned": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "begonia",
+   "name": "Begonia",
+   "pop": 30,
+   "tags": {
+    "flowers": true,
+    "succulent": false,
+    "trailing": false,
+    "toxicPets": true,
+    "lowLight": false,
+    "nativeTo": "americas",
+    "size": "small",
+    "patterned": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "parlour-palm",
+   "name": "Parlour Palm",
+   "aliases": [
+    "parlor palm"
+   ],
+   "pop": 30,
+   "tags": {
+    "flowers": false,
+    "succulent": false,
+    "trailing": false,
+    "toxicPets": false,
+    "lowLight": true,
+    "nativeTo": "americas",
+    "size": "medium",
+    "patterned": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "money-tree",
+   "name": "Money Tree",
+   "aliases": [
+    "pachira"
+   ],
+   "pop": 30,
+   "tags": {
+    "flowers": false,
+    "succulent": false,
+    "trailing": false,
+    "toxicPets": false,
+    "lowLight": false,
+    "nativeTo": "americas",
+    "size": "large",
+    "patterned": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "weeping-fig",
+   "name": "Weeping Fig",
+   "aliases": [
+    "ficus",
+    "ficus benjamina"
+   ],
+   "pop": 30,
+   "tags": {
+    "flowers": false,
+    "succulent": false,
+    "trailing": false,
+    "toxicPets": true,
+    "lowLight": false,
+    "nativeTo": "asia",
+    "size": "large",
+    "patterned": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "cyclamen",
+   "name": "Cyclamen",
+   "pop": 25,
+   "tags": {
+    "flowers": true,
+    "succulent": false,
+    "trailing": false,
+    "toxicPets": true,
+    "lowLight": false,
+    "nativeTo": "europe",
+    "size": "small",
+    "patterned": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "hoya",
+   "name": "Hoya",
+   "aliases": [
+    "wax plant"
+   ],
+   "pop": 25,
+   "tags": {
+    "flowers": true,
+    "succulent": false,
+    "trailing": true,
+    "toxicPets": false,
+    "lowLight": false,
+    "nativeTo": "asia",
+    "size": "small",
+    "patterned": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "bromeliad",
+   "name": "Bromeliad",
+   "pop": 25,
+   "tags": {
+    "flowers": true,
+    "succulent": false,
+    "trailing": false,
+    "toxicPets": false,
+    "lowLight": false,
+    "nativeTo": "americas",
+    "size": "small",
+    "patterned": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "areca-palm",
+   "name": "Areca Palm",
+   "pop": 25,
+   "tags": {
+    "flowers": false,
+    "succulent": false,
+    "trailing": false,
+    "toxicPets": false,
+    "lowLight": false,
+    "nativeTo": "africa",
+    "size": "large",
+    "patterned": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "umbrella-plant",
+   "name": "Umbrella Plant",
+   "aliases": [
+    "schefflera"
+   ],
+   "pop": 25,
+   "tags": {
+    "flowers": false,
+    "succulent": false,
+    "trailing": false,
+    "toxicPets": true,
+    "lowLight": false,
+    "nativeTo": "asia",
+    "size": "large",
+    "patterned": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "cast-iron-plant",
+   "name": "Cast Iron Plant",
+   "aliases": [
+    "aspidistra"
+   ],
+   "pop": 25,
+   "tags": {
+    "flowers": false,
+    "succulent": false,
+    "trailing": false,
+    "toxicPets": false,
+    "lowLight": true,
+    "nativeTo": "asia",
+    "size": "medium",
+    "patterned": false,
+    "words": 3
+   }
+  },
+  {
+   "id": "chinese-evergreen",
+   "name": "Chinese Evergreen",
+   "aliases": [
+    "aglaonema"
+   ],
+   "pop": 25,
+   "tags": {
+    "flowers": false,
+    "succulent": false,
+    "trailing": false,
+    "toxicPets": true,
+    "lowLight": true,
+    "nativeTo": "asia",
+    "size": "medium",
+    "patterned": true,
+    "words": 2
+   }
+  },
+  {
+   "id": "echeveria",
+   "name": "Echeveria",
+   "pop": 25,
+   "tags": {
+    "flowers": false,
+    "succulent": true,
+    "trailing": false,
+    "toxicPets": false,
+    "lowLight": false,
+    "nativeTo": "americas",
+    "size": "small",
+    "patterned": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "amaryllis",
+   "name": "Amaryllis",
+   "aliases": [
+    "hippeastrum"
+   ],
+   "pop": 25,
+   "tags": {
+    "flowers": true,
+    "succulent": false,
+    "trailing": false,
+    "toxicPets": true,
+    "lowLight": false,
+    "nativeTo": "americas",
+    "size": "medium",
+    "patterned": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "geranium",
+   "name": "Geranium",
+   "aliases": [
+    "pelargonium"
+   ],
+   "pop": 25,
+   "tags": {
+    "flowers": true,
+    "succulent": false,
+    "trailing": false,
+    "toxicPets": true,
+    "lowLight": false,
+    "nativeTo": "africa",
+    "size": "small",
+    "patterned": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "alocasia",
+   "name": "Alocasia",
+   "aliases": [
+    "elephant ear"
+   ],
+   "pop": 25,
+   "tags": {
+    "flowers": false,
+    "succulent": false,
+    "trailing": false,
+    "toxicPets": true,
+    "lowLight": false,
+    "nativeTo": "asia",
+    "size": "large",
+    "patterned": true,
+    "words": 1
+   }
+  },
+  {
+   "id": "pitcher-plant",
+   "name": "Pitcher Plant",
+   "aliases": [
+    "nepenthes"
+   ],
+   "pop": 20,
+   "tags": {
+    "flowers": false,
+    "succulent": false,
+    "trailing": false,
+    "toxicPets": false,
+    "lowLight": false,
+    "nativeTo": "asia",
+    "size": "small",
+    "patterned": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "kentia-palm",
+   "name": "Kentia Palm",
+   "pop": 20,
+   "tags": {
+    "flowers": false,
+    "succulent": false,
+    "trailing": false,
+    "toxicPets": false,
+    "lowLight": true,
+    "nativeTo": "oceania",
+    "size": "large",
+    "patterned": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "dumb-cane",
+   "name": "Dumb Cane",
+   "aliases": [
+    "dieffenbachia"
+   ],
+   "pop": 20,
+   "tags": {
+    "flowers": false,
+    "succulent": false,
+    "trailing": false,
+    "toxicPets": true,
+    "lowLight": false,
+    "nativeTo": "americas",
+    "size": "medium",
+    "patterned": true,
+    "words": 2
+   }
+  },
+  {
+   "id": "ponytail-palm",
+   "name": "Ponytail Palm",
+   "pop": 20,
+   "tags": {
+    "flowers": false,
+    "succulent": true,
+    "trailing": false,
+    "toxicPets": false,
+    "lowLight": false,
+    "nativeTo": "americas",
+    "size": "medium",
+    "patterned": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "string-of-hearts",
+   "name": "String of Hearts",
+   "pop": 20,
+   "tags": {
+    "flowers": false,
+    "succulent": true,
+    "trailing": true,
+    "toxicPets": false,
+    "lowLight": false,
+    "nativeTo": "africa",
+    "size": "small",
+    "patterned": true,
+    "words": 3
+   }
+  },
+  {
+   "id": "tradescantia",
+   "name": "Tradescantia",
+   "aliases": [
+    "wandering jew",
+    "inch plant",
+    "wandering dude"
+   ],
+   "pop": 20,
+   "tags": {
+    "flowers": false,
+    "succulent": false,
+    "trailing": true,
+    "toxicPets": true,
+    "lowLight": false,
+    "nativeTo": "americas",
+    "size": "small",
+    "patterned": true,
+    "words": 1
+   }
+  },
+  {
+   "id": "peperomia",
+   "name": "Peperomia",
+   "pop": 20,
+   "tags": {
+    "flowers": false,
+    "succulent": false,
+    "trailing": false,
+    "toxicPets": false,
+    "lowLight": true,
+    "nativeTo": "americas",
+    "size": "small",
+    "patterned": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "kalanchoe",
+   "name": "Kalanchoe",
+   "pop": 20,
+   "tags": {
+    "flowers": true,
+    "succulent": true,
+    "trailing": false,
+    "toxicPets": true,
+    "lowLight": false,
+    "nativeTo": "africa",
+    "size": "small",
+    "patterned": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "jasmine",
+   "name": "Jasmine",
+   "pop": 20,
+   "tags": {
+    "flowers": true,
+    "succulent": false,
+    "trailing": true,
+    "toxicPets": false,
+    "lowLight": false,
+    "nativeTo": "asia",
+    "size": "medium",
+    "patterned": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "hibiscus",
+   "name": "Hibiscus",
+   "pop": 20,
+   "tags": {
+    "flowers": true,
+    "succulent": false,
+    "trailing": false,
+    "toxicPets": false,
+    "lowLight": false,
+    "nativeTo": "asia",
+    "size": "large",
+    "patterned": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "haworthia",
+   "name": "Haworthia",
+   "aliases": [
+    "zebra cactus"
+   ],
+   "pop": 15,
+   "tags": {
+    "flowers": false,
+    "succulent": true,
+    "trailing": false,
+    "toxicPets": false,
+    "lowLight": false,
+    "nativeTo": "africa",
+    "size": "small",
+    "patterned": true,
+    "words": 1
+   }
+  },
+  {
+   "id": "asparagus-fern",
+   "name": "Asparagus Fern",
+   "pop": 15,
+   "tags": {
+    "flowers": false,
+    "succulent": false,
+    "trailing": false,
+    "toxicPets": true,
+    "lowLight": false,
+    "nativeTo": "africa",
+    "size": "small",
+    "patterned": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "maidenhair-fern",
+   "name": "Maidenhair Fern",
+   "pop": 15,
+   "tags": {
+    "flowers": false,
+    "succulent": false,
+    "trailing": false,
+    "toxicPets": false,
+    "lowLight": false,
+    "nativeTo": "americas",
+    "size": "small",
+    "patterned": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "bird-s-nest-fern",
+   "name": "Bird's Nest Fern",
+   "aliases": [
+    "birds nest fern"
+   ],
+   "pop": 15,
+   "tags": {
+    "flowers": false,
+    "succulent": false,
+    "trailing": false,
+    "toxicPets": false,
+    "lowLight": true,
+    "nativeTo": "asia",
+    "size": "small",
+    "patterned": false,
+    "words": 3
+   }
+  },
+  {
+   "id": "staghorn-fern",
+   "name": "Staghorn Fern",
+   "pop": 15,
+   "tags": {
+    "flowers": false,
+    "succulent": false,
+    "trailing": false,
+    "toxicPets": false,
+    "lowLight": false,
+    "nativeTo": "oceania",
+    "size": "medium",
+    "patterned": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "polka-dot-plant",
+   "name": "Polka Dot Plant",
+   "pop": 15,
+   "tags": {
+    "flowers": false,
+    "succulent": false,
+    "trailing": false,
+    "toxicPets": false,
+    "lowLight": false,
+    "nativeTo": "africa",
+    "size": "small",
+    "patterned": true,
+    "words": 3
+   }
+  },
+  {
+   "id": "nerve-plant",
+   "name": "Nerve Plant",
+   "aliases": [
+    "fittonia"
+   ],
+   "pop": 15,
+   "tags": {
+    "flowers": false,
+    "succulent": false,
+    "trailing": false,
+    "toxicPets": false,
+    "lowLight": true,
+    "nativeTo": "americas",
+    "size": "small",
+    "patterned": true,
+    "words": 2
+   }
+  },
+  {
+   "id": "hyacinth",
+   "name": "Hyacinth",
+   "pop": 15,
+   "tags": {
+    "flowers": true,
+    "succulent": false,
+    "trailing": false,
+    "toxicPets": true,
+    "lowLight": false,
+    "nativeTo": "asia",
+    "size": "small",
+    "patterned": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "gardenia",
+   "name": "Gardenia",
+   "pop": 15,
+   "tags": {
+    "flowers": true,
+    "succulent": false,
+    "trailing": false,
+    "toxicPets": true,
+    "lowLight": false,
+    "nativeTo": "asia",
+    "size": "medium",
+    "patterned": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "arrowhead-plant",
+   "name": "Arrowhead Plant",
+   "aliases": [
+    "syngonium"
+   ],
+   "pop": 15,
+   "tags": {
+    "flowers": false,
+    "succulent": false,
+    "trailing": true,
+    "toxicPets": true,
+    "lowLight": true,
+    "nativeTo": "americas",
+    "size": "small",
+    "patterned": true,
+    "words": 2
+   }
+  },
+  {
+   "id": "norfolk-island-pine",
+   "name": "Norfolk Island Pine",
+   "pop": 15,
+   "tags": {
+    "flowers": false,
+    "succulent": false,
+    "trailing": false,
+    "toxicPets": true,
+    "lowLight": false,
+    "nativeTo": "oceania",
+    "size": "large",
+    "patterned": false,
+    "words": 3
+   }
+  },
+  {
+   "id": "lithops",
+   "name": "Lithops",
+   "aliases": [
+    "living stones"
+   ],
+   "pop": 10,
+   "tags": {
+    "flowers": false,
+    "succulent": true,
+    "trailing": false,
+    "toxicPets": false,
+    "lowLight": false,
+    "nativeTo": "africa",
+    "size": "small",
+    "patterned": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "gloxinia",
+   "name": "Gloxinia",
+   "pop": 10,
+   "tags": {
+    "flowers": true,
+    "succulent": false,
+    "trailing": false,
+    "toxicPets": false,
+    "lowLight": false,
+    "nativeTo": "americas",
+    "size": "small",
+    "patterned": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "caladium",
+   "name": "Caladium",
+   "aliases": [
+    "angel wings"
+   ],
+   "pop": 10,
+   "tags": {
+    "flowers": false,
+    "succulent": false,
+    "trailing": false,
+    "toxicPets": true,
+    "lowLight": false,
+    "nativeTo": "americas",
+    "size": "medium",
+    "patterned": true,
+    "words": 1
+   }
+  },
+  {
+   "id": "satin-pothos",
+   "name": "Satin Pothos",
+   "aliases": [
+    "scindapsus"
+   ],
+   "pop": 10,
+   "tags": {
+    "flowers": false,
+    "succulent": false,
+    "trailing": true,
+    "toxicPets": true,
+    "lowLight": true,
+    "nativeTo": "asia",
+    "size": "small",
+    "patterned": true,
+    "words": 2
+   }
+  },
+  {
+   "id": "bunny-ears-cactus",
+   "name": "Bunny Ears Cactus",
+   "pop": 10,
+   "tags": {
+    "flowers": false,
+    "succulent": true,
+    "trailing": false,
+    "toxicPets": false,
+    "lowLight": false,
+    "nativeTo": "americas",
+    "size": "small",
+    "patterned": false,
+    "words": 3
+   }
+  },
+  {
+   "id": "fishbone-cactus",
+   "name": "Fishbone Cactus",
+   "pop": 10,
+   "tags": {
+    "flowers": false,
+    "succulent": true,
+    "trailing": true,
+    "toxicPets": false,
+    "lowLight": false,
+    "nativeTo": "americas",
+    "size": "small",
+    "patterned": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "mother-of-thousands",
+   "name": "Mother of Thousands",
+   "pop": 10,
+   "tags": {
+    "flowers": false,
+    "succulent": true,
+    "trailing": false,
+    "toxicPets": true,
+    "lowLight": false,
+    "nativeTo": "africa",
+    "size": "small",
+    "patterned": false,
+    "words": 3
+   }
+  },
+  {
+   "id": "olive-tree",
+   "name": "Olive Tree",
+   "pop": 10,
+   "tags": {
+    "flowers": false,
+    "succulent": false,
+    "trailing": false,
+    "toxicPets": false,
+    "lowLight": false,
+    "nativeTo": "europe",
+    "size": "large",
+    "patterned": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "streptocarpus",
+   "name": "Streptocarpus",
+   "aliases": [
+    "cape primrose"
+   ],
+   "pop": 5,
+   "tags": {
+    "flowers": true,
+    "succulent": false,
+    "trailing": false,
+    "toxicPets": false,
+    "lowLight": false,
+    "nativeTo": "africa",
+    "size": "small",
+    "patterned": false,
+    "words": 1
+   }
+  }
+ ]
+}

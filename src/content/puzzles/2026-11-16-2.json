@@ -1,0 +1,50 @@
+{
+  "id": "gameshow-physical-solo",
+  "area": "screen",
+  "prompt": "Name a TV game show",
+  "poolId": "gameshow",
+  "difficulty": "easy",
+  "vein": "Solo obstacle shows from outside Britain",
+  "filters": [
+    {
+      "rule": "Not down to luck",
+      "test": {
+        "tag": "luck",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Played solo, not in teams",
+      "test": {
+        "tag": "teams",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Its title isn't a question",
+      "test": {
+        "tag": "questionInName",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Didn't start in the UK",
+      "test": {
+        "tag": "origin",
+        "op": "!=",
+        "value": "uk"
+      }
+    },
+    {
+      "rule": "Has physical challenges",
+      "test": {
+        "tag": "physical",
+        "op": "==",
+        "value": true
+      }
+    }
+  ]
+}

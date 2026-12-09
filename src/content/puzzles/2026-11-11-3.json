@@ -1,0 +1,50 @@
+{
+  "id": "weather-brief-harmless",
+  "area": "nature",
+  "prompt": "Name a kind of weather",
+  "poolId": "weather",
+  "difficulty": "medium",
+  "vein": "Brief, harmless and dry",
+  "filters": [
+    {
+      "rule": "Doesn't fall from the sky",
+      "test": {
+        "tag": "falls",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Can't destroy or kill",
+      "test": {
+        "tag": "severe",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Not wet",
+      "test": {
+        "tag": "water",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Happens hot or cold",
+      "test": {
+        "tag": "temp",
+        "op": "==",
+        "value": "any"
+      }
+    },
+    {
+      "rule": "Over in minutes",
+      "test": {
+        "tag": "duration",
+        "op": "==",
+        "value": "minutes"
+      }
+    }
+  ]
+}

@@ -1,0 +1,2268 @@
+{
+ "id": "minecraft",
+ "title": "Minecraft items and blocks",
+ "rules": "An item or block from Minecraft (Java or Bedrock), by its in-game name. Mobs (Creeper, Steve) don't count; wood types and colours count as one answer. kind = block (you can place it as a full block), tool (tools, weapons and armour), food, material (ingots, gems and mob drops used in crafting), other (everything else). source = how you usually first get it: mined (mining or chopping a block), crafted (crafting or smelting), mob (dropped by or taken from a mob), found (looted, grown, fished or found in structures). nether = comes from the Nether. stack64 = stacks up to 64 in one slot. flammable = catches fire and burns away. gravity = falls when there's nothing under it. glows = gives off light. redstone = a redstone component (it sends, carries or reacts to a redstone signal). words = how many words in its name.",
+ "source": "Hand-made list: scripts/pools/lists/minecraft.txt (npm run pool:list minecraft)",
+ "built": "2026-12-09",
+ "answers": [
+  {
+   "id": "diamond",
+   "name": "Diamond",
+   "aliases": [
+    "diamonds"
+   ],
+   "pop": 95,
+   "tags": {
+    "kind": "material",
+    "source": "mined",
+    "nether": false,
+    "stack64": true,
+    "flammable": false,
+    "gravity": false,
+    "glows": false,
+    "redstone": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "tnt",
+   "name": "TNT",
+   "aliases": [
+    "dynamite"
+   ],
+   "pop": 85,
+   "tags": {
+    "kind": "block",
+    "source": "crafted",
+    "nether": false,
+    "stack64": true,
+    "flammable": true,
+    "gravity": false,
+    "glows": false,
+    "redstone": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "diamond-sword",
+   "name": "Diamond Sword",
+   "aliases": [
+    "sword"
+   ],
+   "pop": 80,
+   "tags": {
+    "kind": "tool",
+    "source": "crafted",
+    "nether": false,
+    "stack64": false,
+    "flammable": false,
+    "gravity": false,
+    "glows": false,
+    "redstone": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "dirt",
+   "name": "Dirt",
+   "aliases": [
+    "dirt block",
+    "grass block",
+    "grass"
+   ],
+   "pop": 80,
+   "tags": {
+    "kind": "block",
+    "source": "mined",
+    "nether": false,
+    "stack64": true,
+    "flammable": false,
+    "gravity": false,
+    "glows": false,
+    "redstone": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "crafting-table",
+   "name": "Crafting Table",
+   "aliases": [
+    "workbench",
+    "crafting bench"
+   ],
+   "pop": 80,
+   "tags": {
+    "kind": "block",
+    "source": "crafted",
+    "nether": false,
+    "stack64": true,
+    "flammable": true,
+    "gravity": false,
+    "glows": false,
+    "redstone": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "torch",
+   "name": "Torch",
+   "aliases": [
+    "torches"
+   ],
+   "pop": 75,
+   "tags": {
+    "kind": "other",
+    "source": "crafted",
+    "nether": false,
+    "stack64": true,
+    "flammable": false,
+    "gravity": false,
+    "glows": true,
+    "redstone": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "diamond-pickaxe",
+   "name": "Diamond Pickaxe",
+   "aliases": [
+    "pickaxe",
+    "pick"
+   ],
+   "pop": 75,
+   "tags": {
+    "kind": "tool",
+    "source": "crafted",
+    "nether": false,
+    "stack64": false,
+    "flammable": false,
+    "gravity": false,
+    "glows": false,
+    "redstone": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "cobblestone",
+   "name": "Cobblestone",
+   "aliases": [
+    "cobble"
+   ],
+   "pop": 70,
+   "tags": {
+    "kind": "block",
+    "source": "mined",
+    "nether": false,
+    "stack64": true,
+    "flammable": false,
+    "gravity": false,
+    "glows": false,
+    "redstone": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "chest",
+   "name": "Chest",
+   "pop": 70,
+   "tags": {
+    "kind": "block",
+    "source": "crafted",
+    "nether": false,
+    "stack64": true,
+    "flammable": true,
+    "gravity": false,
+    "glows": false,
+    "redstone": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "redstone",
+   "name": "Redstone",
+   "aliases": [
+    "redstone dust"
+   ],
+   "pop": 70,
+   "tags": {
+    "kind": "material",
+    "source": "mined",
+    "nether": false,
+    "stack64": true,
+    "flammable": false,
+    "gravity": false,
+    "glows": false,
+    "redstone": true,
+    "words": 1
+   }
+  },
+  {
+   "id": "stone",
+   "name": "Stone",
+   "pop": 65,
+   "tags": {
+    "kind": "block",
+    "source": "mined",
+    "nether": false,
+    "stack64": true,
+    "flammable": false,
+    "gravity": false,
+    "glows": false,
+    "redstone": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "furnace",
+   "name": "Furnace",
+   "pop": 65,
+   "tags": {
+    "kind": "block",
+    "source": "crafted",
+    "nether": false,
+    "stack64": true,
+    "flammable": false,
+    "gravity": false,
+    "glows": false,
+    "redstone": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "emerald",
+   "name": "Emerald",
+   "aliases": [
+    "emeralds"
+   ],
+   "pop": 65,
+   "tags": {
+    "kind": "material",
+    "source": "mined",
+    "nether": false,
+    "stack64": true,
+    "flammable": false,
+    "gravity": false,
+    "glows": false,
+    "redstone": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "netherite",
+   "name": "Netherite",
+   "aliases": [
+    "netherite ingot"
+   ],
+   "pop": 65,
+   "tags": {
+    "kind": "material",
+    "source": "crafted",
+    "nether": true,
+    "stack64": true,
+    "flammable": false,
+    "gravity": false,
+    "glows": false,
+    "redstone": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "obsidian",
+   "name": "Obsidian",
+   "pop": 65,
+   "tags": {
+    "kind": "block",
+    "source": "mined",
+    "nether": false,
+    "stack64": true,
+    "flammable": false,
+    "gravity": false,
+    "glows": false,
+    "redstone": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "bedrock",
+   "name": "Bedrock",
+   "pop": 65,
+   "tags": {
+    "kind": "block",
+    "source": "found",
+    "nether": false,
+    "stack64": true,
+    "flammable": false,
+    "gravity": false,
+    "glows": false,
+    "redstone": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "oak-log",
+   "name": "Oak Log",
+   "aliases": [
+    "log",
+    "wood",
+    "tree",
+    "logs"
+   ],
+   "pop": 60,
+   "tags": {
+    "kind": "block",
+    "source": "mined",
+    "nether": false,
+    "stack64": true,
+    "flammable": true,
+    "gravity": false,
+    "glows": false,
+    "redstone": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "iron-ingot",
+   "name": "Iron Ingot",
+   "aliases": [
+    "iron"
+   ],
+   "pop": 60,
+   "tags": {
+    "kind": "material",
+    "source": "crafted",
+    "nether": false,
+    "stack64": true,
+    "flammable": false,
+    "gravity": false,
+    "glows": false,
+    "redstone": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "elytra",
+   "name": "Elytra",
+   "aliases": [
+    "wings"
+   ],
+   "pop": 60,
+   "tags": {
+    "kind": "tool",
+    "source": "found",
+    "nether": false,
+    "stack64": false,
+    "flammable": false,
+    "gravity": false,
+    "glows": false,
+    "redstone": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "ender-pearl",
+   "name": "Ender Pearl",
+   "aliases": [
+    "ender pearls",
+    "pearl"
+   ],
+   "pop": 60,
+   "tags": {
+    "kind": "material",
+    "source": "mob",
+    "nether": false,
+    "stack64": false,
+    "flammable": false,
+    "gravity": false,
+    "glows": false,
+    "redstone": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "golden-apple",
+   "name": "Golden Apple",
+   "aliases": [
+    "gapple",
+    "notch apple",
+    "enchanted golden apple"
+   ],
+   "pop": 60,
+   "tags": {
+    "kind": "food",
+    "source": "crafted",
+    "nether": false,
+    "stack64": true,
+    "flammable": false,
+    "gravity": false,
+    "glows": false,
+    "redstone": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "planks",
+   "name": "Planks",
+   "aliases": [
+    "wooden planks",
+    "oak planks",
+    "wood planks"
+   ],
+   "pop": 55,
+   "tags": {
+    "kind": "block",
+    "source": "crafted",
+    "nether": false,
+    "stack64": true,
+    "flammable": true,
+    "gravity": false,
+    "glows": false,
+    "redstone": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "gold-ingot",
+   "name": "Gold Ingot",
+   "aliases": [
+    "gold"
+   ],
+   "pop": 55,
+   "tags": {
+    "kind": "material",
+    "source": "crafted",
+    "nether": false,
+    "stack64": true,
+    "flammable": false,
+    "gravity": false,
+    "glows": false,
+    "redstone": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "coal",
+   "name": "Coal",
+   "pop": 55,
+   "tags": {
+    "kind": "material",
+    "source": "mined",
+    "nether": false,
+    "stack64": true,
+    "flammable": false,
+    "gravity": false,
+    "glows": false,
+    "redstone": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "bed",
+   "name": "Bed",
+   "pop": 55,
+   "tags": {
+    "kind": "other",
+    "source": "crafted",
+    "nether": false,
+    "stack64": false,
+    "flammable": true,
+    "gravity": false,
+    "glows": false,
+    "redstone": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "bow",
+   "name": "Bow",
+   "pop": 55,
+   "tags": {
+    "kind": "tool",
+    "source": "crafted",
+    "nether": false,
+    "stack64": false,
+    "flammable": false,
+    "gravity": false,
+    "glows": false,
+    "redstone": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "enchanting-table",
+   "name": "Enchanting Table",
+   "aliases": [
+    "enchantment table"
+   ],
+   "pop": 55,
+   "tags": {
+    "kind": "block",
+    "source": "crafted",
+    "nether": false,
+    "stack64": true,
+    "flammable": false,
+    "gravity": false,
+    "glows": false,
+    "redstone": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "sand",
+   "name": "Sand",
+   "pop": 50,
+   "tags": {
+    "kind": "block",
+    "source": "mined",
+    "nether": false,
+    "stack64": true,
+    "flammable": false,
+    "gravity": true,
+    "glows": false,
+    "redstone": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "eye-of-ender",
+   "name": "Eye of Ender",
+   "aliases": [
+    "ender eye"
+   ],
+   "pop": 50,
+   "tags": {
+    "kind": "other",
+    "source": "crafted",
+    "nether": false,
+    "stack64": true,
+    "flammable": false,
+    "gravity": false,
+    "glows": false,
+    "redstone": false,
+    "words": 3
+   }
+  },
+  {
+   "id": "totem-of-undying",
+   "name": "Totem of Undying",
+   "aliases": [
+    "totem"
+   ],
+   "pop": 50,
+   "tags": {
+    "kind": "other",
+    "source": "mob",
+    "nether": false,
+    "stack64": false,
+    "flammable": false,
+    "gravity": false,
+    "glows": false,
+    "redstone": false,
+    "words": 3
+   }
+  },
+  {
+   "id": "cake",
+   "name": "Cake",
+   "pop": 50,
+   "tags": {
+    "kind": "food",
+    "source": "crafted",
+    "nether": false,
+    "stack64": false,
+    "flammable": false,
+    "gravity": false,
+    "glows": false,
+    "redstone": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "glass",
+   "name": "Glass",
+   "pop": 45,
+   "tags": {
+    "kind": "block",
+    "source": "crafted",
+    "nether": false,
+    "stack64": true,
+    "flammable": false,
+    "gravity": false,
+    "glows": false,
+    "redstone": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "wool",
+   "name": "Wool",
+   "pop": 45,
+   "tags": {
+    "kind": "block",
+    "source": "mob",
+    "nether": false,
+    "stack64": true,
+    "flammable": true,
+    "gravity": false,
+    "glows": false,
+    "redstone": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "arrow",
+   "name": "Arrow",
+   "aliases": [
+    "arrows"
+   ],
+   "pop": 45,
+   "tags": {
+    "kind": "tool",
+    "source": "crafted",
+    "nether": false,
+    "stack64": true,
+    "flammable": false,
+    "gravity": false,
+    "glows": false,
+    "redstone": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "shield",
+   "name": "Shield",
+   "pop": 45,
+   "tags": {
+    "kind": "tool",
+    "source": "crafted",
+    "nether": false,
+    "stack64": false,
+    "flammable": false,
+    "gravity": false,
+    "glows": false,
+    "redstone": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "blaze-rod",
+   "name": "Blaze Rod",
+   "pop": 45,
+   "tags": {
+    "kind": "material",
+    "source": "mob",
+    "nether": true,
+    "stack64": true,
+    "flammable": false,
+    "gravity": false,
+    "glows": false,
+    "redstone": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "bucket",
+   "name": "Bucket",
+   "aliases": [
+    "water bucket",
+    "lava bucket"
+   ],
+   "pop": 45,
+   "tags": {
+    "kind": "tool",
+    "source": "crafted",
+    "nether": false,
+    "stack64": false,
+    "flammable": false,
+    "gravity": false,
+    "glows": false,
+    "redstone": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "flint-and-steel",
+   "name": "Flint and Steel",
+   "aliases": [
+    "lighter"
+   ],
+   "pop": 45,
+   "tags": {
+    "kind": "tool",
+    "source": "crafted",
+    "nether": false,
+    "stack64": false,
+    "flammable": false,
+    "gravity": false,
+    "glows": false,
+    "redstone": false,
+    "words": 3
+   }
+  },
+  {
+   "id": "anvil",
+   "name": "Anvil",
+   "pop": 45,
+   "tags": {
+    "kind": "block",
+    "source": "crafted",
+    "nether": false,
+    "stack64": true,
+    "flammable": false,
+    "gravity": true,
+    "glows": false,
+    "redstone": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "bread",
+   "name": "Bread",
+   "pop": 45,
+   "tags": {
+    "kind": "food",
+    "source": "crafted",
+    "nether": false,
+    "stack64": true,
+    "flammable": false,
+    "gravity": false,
+    "glows": false,
+    "redstone": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "apple",
+   "name": "Apple",
+   "pop": 45,
+   "tags": {
+    "kind": "food",
+    "source": "found",
+    "nether": false,
+    "stack64": true,
+    "flammable": false,
+    "gravity": false,
+    "glows": false,
+    "redstone": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "steak",
+   "name": "Steak",
+   "aliases": [
+    "cooked beef",
+    "beef"
+   ],
+   "pop": 45,
+   "tags": {
+    "kind": "food",
+    "source": "mob",
+    "nether": false,
+    "stack64": true,
+    "flammable": false,
+    "gravity": false,
+    "glows": false,
+    "redstone": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "beacon",
+   "name": "Beacon",
+   "pop": 45,
+   "tags": {
+    "kind": "block",
+    "source": "crafted",
+    "nether": false,
+    "stack64": true,
+    "flammable": false,
+    "gravity": false,
+    "glows": true,
+    "redstone": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "trident",
+   "name": "Trident",
+   "pop": 45,
+   "tags": {
+    "kind": "tool",
+    "source": "mob",
+    "nether": false,
+    "stack64": false,
+    "flammable": false,
+    "gravity": false,
+    "glows": false,
+    "redstone": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "dragon-egg",
+   "name": "Dragon Egg",
+   "aliases": [
+    "ender dragon egg"
+   ],
+   "pop": 45,
+   "tags": {
+    "kind": "block",
+    "source": "found",
+    "nether": false,
+    "stack64": true,
+    "flammable": false,
+    "gravity": true,
+    "glows": false,
+    "redstone": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "gravel",
+   "name": "Gravel",
+   "pop": 40,
+   "tags": {
+    "kind": "block",
+    "source": "mined",
+    "nether": false,
+    "stack64": true,
+    "flammable": false,
+    "gravity": true,
+    "glows": false,
+    "redstone": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "door",
+   "name": "Door",
+   "aliases": [
+    "oak door",
+    "wooden door",
+    "iron door"
+   ],
+   "pop": 40,
+   "tags": {
+    "kind": "other",
+    "source": "crafted",
+    "nether": false,
+    "stack64": true,
+    "flammable": true,
+    "gravity": false,
+    "glows": false,
+    "redstone": true,
+    "words": 1
+   }
+  },
+  {
+   "id": "ladder",
+   "name": "Ladder",
+   "pop": 40,
+   "tags": {
+    "kind": "other",
+    "source": "crafted",
+    "nether": false,
+    "stack64": true,
+    "flammable": true,
+    "gravity": false,
+    "glows": false,
+    "redstone": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "nether-star",
+   "name": "Nether Star",
+   "pop": 40,
+   "tags": {
+    "kind": "material",
+    "source": "mob",
+    "nether": false,
+    "stack64": true,
+    "flammable": false,
+    "gravity": false,
+    "glows": false,
+    "redstone": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "saddle",
+   "name": "Saddle",
+   "pop": 40,
+   "tags": {
+    "kind": "other",
+    "source": "crafted",
+    "nether": false,
+    "stack64": false,
+    "flammable": false,
+    "gravity": false,
+    "glows": false,
+    "redstone": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "fishing-rod",
+   "name": "Fishing Rod",
+   "pop": 40,
+   "tags": {
+    "kind": "tool",
+    "source": "crafted",
+    "nether": false,
+    "stack64": false,
+    "flammable": false,
+    "gravity": false,
+    "glows": false,
+    "redstone": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "brewing-stand",
+   "name": "Brewing Stand",
+   "pop": 40,
+   "tags": {
+    "kind": "block",
+    "source": "crafted",
+    "nether": false,
+    "stack64": true,
+    "flammable": false,
+    "gravity": false,
+    "glows": false,
+    "redstone": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "pumpkin",
+   "name": "Pumpkin",
+   "pop": 40,
+   "tags": {
+    "kind": "block",
+    "source": "found",
+    "nether": false,
+    "stack64": true,
+    "flammable": false,
+    "gravity": false,
+    "glows": false,
+    "redstone": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "piston",
+   "name": "Piston",
+   "pop": 40,
+   "tags": {
+    "kind": "block",
+    "source": "crafted",
+    "nether": false,
+    "stack64": true,
+    "flammable": false,
+    "gravity": false,
+    "glows": false,
+    "redstone": true,
+    "words": 1
+   }
+  },
+  {
+   "id": "minecart",
+   "name": "Minecart",
+   "pop": 40,
+   "tags": {
+    "kind": "other",
+    "source": "crafted",
+    "nether": false,
+    "stack64": false,
+    "flammable": false,
+    "gravity": false,
+    "glows": false,
+    "redstone": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "glowstone",
+   "name": "Glowstone",
+   "pop": 40,
+   "tags": {
+    "kind": "block",
+    "source": "mined",
+    "nether": true,
+    "stack64": true,
+    "flammable": false,
+    "gravity": false,
+    "glows": true,
+    "redstone": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "netherrack",
+   "name": "Netherrack",
+   "pop": 40,
+   "tags": {
+    "kind": "block",
+    "source": "mined",
+    "nether": true,
+    "stack64": true,
+    "flammable": false,
+    "gravity": false,
+    "glows": false,
+    "redstone": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "lapis-lazuli",
+   "name": "Lapis Lazuli",
+   "aliases": [
+    "lapis"
+   ],
+   "pop": 40,
+   "tags": {
+    "kind": "material",
+    "source": "mined",
+    "nether": false,
+    "stack64": true,
+    "flammable": false,
+    "gravity": false,
+    "glows": false,
+    "redstone": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "diamond-chestplate",
+   "name": "Diamond Chestplate",
+   "aliases": [
+    "diamond armour",
+    "diamond armor",
+    "armour",
+    "armor"
+   ],
+   "pop": 40,
+   "tags": {
+    "kind": "tool",
+    "source": "crafted",
+    "nether": false,
+    "stack64": false,
+    "flammable": false,
+    "gravity": false,
+    "glows": false,
+    "redstone": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "shears",
+   "name": "Shears",
+   "pop": 35,
+   "tags": {
+    "kind": "tool",
+    "source": "crafted",
+    "nether": false,
+    "stack64": false,
+    "flammable": false,
+    "gravity": false,
+    "glows": false,
+    "redstone": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "compass",
+   "name": "Compass",
+   "pop": 35,
+   "tags": {
+    "kind": "other",
+    "source": "crafted",
+    "nether": false,
+    "stack64": true,
+    "flammable": false,
+    "gravity": false,
+    "glows": false,
+    "redstone": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "book",
+   "name": "Book",
+   "pop": 35,
+   "tags": {
+    "kind": "other",
+    "source": "crafted",
+    "nether": false,
+    "stack64": true,
+    "flammable": false,
+    "gravity": false,
+    "glows": false,
+    "redstone": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "carrot",
+   "name": "Carrot",
+   "pop": 35,
+   "tags": {
+    "kind": "food",
+    "source": "found",
+    "nether": false,
+    "stack64": true,
+    "flammable": false,
+    "gravity": false,
+    "glows": false,
+    "redstone": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "porkchop",
+   "name": "Porkchop",
+   "aliases": [
+    "pork chop",
+    "cooked porkchop"
+   ],
+   "pop": 35,
+   "tags": {
+    "kind": "food",
+    "source": "mob",
+    "nether": false,
+    "stack64": true,
+    "flammable": false,
+    "gravity": false,
+    "glows": false,
+    "redstone": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "wheat",
+   "name": "Wheat",
+   "pop": 35,
+   "tags": {
+    "kind": "material",
+    "source": "found",
+    "nether": false,
+    "stack64": true,
+    "flammable": false,
+    "gravity": false,
+    "glows": false,
+    "redstone": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "gunpowder",
+   "name": "Gunpowder",
+   "pop": 35,
+   "tags": {
+    "kind": "material",
+    "source": "mob",
+    "nether": false,
+    "stack64": true,
+    "flammable": false,
+    "gravity": false,
+    "glows": false,
+    "redstone": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "ender-chest",
+   "name": "Ender Chest",
+   "pop": 35,
+   "tags": {
+    "kind": "block",
+    "source": "crafted",
+    "nether": false,
+    "stack64": true,
+    "flammable": false,
+    "gravity": false,
+    "glows": true,
+    "redstone": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "shulker-box",
+   "name": "Shulker Box",
+   "pop": 35,
+   "tags": {
+    "kind": "block",
+    "source": "crafted",
+    "nether": false,
+    "stack64": false,
+    "flammable": false,
+    "gravity": false,
+    "glows": false,
+    "redstone": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "hopper",
+   "name": "Hopper",
+   "pop": 35,
+   "tags": {
+    "kind": "block",
+    "source": "crafted",
+    "nether": false,
+    "stack64": true,
+    "flammable": false,
+    "gravity": false,
+    "glows": false,
+    "redstone": true,
+    "words": 1
+   }
+  },
+  {
+   "id": "boat",
+   "name": "Boat",
+   "pop": 35,
+   "tags": {
+    "kind": "other",
+    "source": "crafted",
+    "nether": false,
+    "stack64": false,
+    "flammable": false,
+    "gravity": false,
+    "glows": false,
+    "redstone": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "crossbow",
+   "name": "Crossbow",
+   "pop": 35,
+   "tags": {
+    "kind": "tool",
+    "source": "crafted",
+    "nether": false,
+    "stack64": false,
+    "flammable": false,
+    "gravity": false,
+    "glows": false,
+    "redstone": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "ancient-debris",
+   "name": "Ancient Debris",
+   "pop": 35,
+   "tags": {
+    "kind": "block",
+    "source": "mined",
+    "nether": true,
+    "stack64": true,
+    "flammable": false,
+    "gravity": false,
+    "glows": false,
+    "redstone": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "potato",
+   "name": "Potato",
+   "pop": 30,
+   "tags": {
+    "kind": "food",
+    "source": "found",
+    "nether": false,
+    "stack64": true,
+    "flammable": false,
+    "gravity": false,
+    "glows": false,
+    "redstone": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "map",
+   "name": "Map",
+   "pop": 30,
+   "tags": {
+    "kind": "other",
+    "source": "crafted",
+    "nether": false,
+    "stack64": true,
+    "flammable": false,
+    "gravity": false,
+    "glows": false,
+    "redstone": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "cookie",
+   "name": "Cookie",
+   "pop": 30,
+   "tags": {
+    "kind": "food",
+    "source": "crafted",
+    "nether": false,
+    "stack64": true,
+    "flammable": false,
+    "gravity": false,
+    "glows": false,
+    "redstone": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "melon",
+   "name": "Melon",
+   "aliases": [
+    "melon slice"
+   ],
+   "pop": 30,
+   "tags": {
+    "kind": "food",
+    "source": "found",
+    "nether": false,
+    "stack64": true,
+    "flammable": false,
+    "gravity": false,
+    "glows": false,
+    "redstone": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "sugar-cane",
+   "name": "Sugar Cane",
+   "pop": 30,
+   "tags": {
+    "kind": "other",
+    "source": "found",
+    "nether": false,
+    "stack64": true,
+    "flammable": false,
+    "gravity": false,
+    "glows": false,
+    "redstone": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "bone",
+   "name": "Bone",
+   "pop": 30,
+   "tags": {
+    "kind": "material",
+    "source": "mob",
+    "nether": false,
+    "stack64": true,
+    "flammable": false,
+    "gravity": false,
+    "glows": false,
+    "redstone": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "bone-meal",
+   "name": "Bone Meal",
+   "pop": 30,
+   "tags": {
+    "kind": "material",
+    "source": "crafted",
+    "nether": false,
+    "stack64": true,
+    "flammable": false,
+    "gravity": false,
+    "glows": false,
+    "redstone": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "lever",
+   "name": "Lever",
+   "pop": 30,
+   "tags": {
+    "kind": "other",
+    "source": "crafted",
+    "nether": false,
+    "stack64": true,
+    "flammable": false,
+    "gravity": false,
+    "glows": false,
+    "redstone": true,
+    "words": 1
+   }
+  },
+  {
+   "id": "rail",
+   "name": "Rail",
+   "aliases": [
+    "rails",
+    "minecart track"
+   ],
+   "pop": 30,
+   "tags": {
+    "kind": "other",
+    "source": "crafted",
+    "nether": false,
+    "stack64": true,
+    "flammable": false,
+    "gravity": false,
+    "glows": false,
+    "redstone": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "soul-sand",
+   "name": "Soul Sand",
+   "pop": 30,
+   "tags": {
+    "kind": "block",
+    "source": "mined",
+    "nether": true,
+    "stack64": true,
+    "flammable": false,
+    "gravity": false,
+    "glows": false,
+    "redstone": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "end-stone",
+   "name": "End Stone",
+   "pop": 30,
+   "tags": {
+    "kind": "block",
+    "source": "mined",
+    "nether": false,
+    "stack64": true,
+    "flammable": false,
+    "gravity": false,
+    "glows": false,
+    "redstone": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "quartz",
+   "name": "Quartz",
+   "aliases": [
+    "nether quartz"
+   ],
+   "pop": 30,
+   "tags": {
+    "kind": "material",
+    "source": "mined",
+    "nether": true,
+    "stack64": true,
+    "flammable": false,
+    "gravity": false,
+    "glows": false,
+    "redstone": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "slime-block",
+   "name": "Slime Block",
+   "pop": 30,
+   "tags": {
+    "kind": "block",
+    "source": "crafted",
+    "nether": false,
+    "stack64": true,
+    "flammable": false,
+    "gravity": false,
+    "glows": false,
+    "redstone": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "name-tag",
+   "name": "Name Tag",
+   "pop": 30,
+   "tags": {
+    "kind": "other",
+    "source": "found",
+    "nether": false,
+    "stack64": true,
+    "flammable": false,
+    "gravity": false,
+    "glows": false,
+    "redstone": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "clock",
+   "name": "Clock",
+   "pop": 25,
+   "tags": {
+    "kind": "other",
+    "source": "crafted",
+    "nether": false,
+    "stack64": true,
+    "flammable": false,
+    "gravity": false,
+    "glows": false,
+    "redstone": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "seeds",
+   "name": "Seeds",
+   "aliases": [
+    "wheat seeds"
+   ],
+   "pop": 25,
+   "tags": {
+    "kind": "other",
+    "source": "found",
+    "nether": false,
+    "stack64": true,
+    "flammable": false,
+    "gravity": false,
+    "glows": false,
+    "redstone": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "string",
+   "name": "String",
+   "pop": 25,
+   "tags": {
+    "kind": "material",
+    "source": "mob",
+    "nether": false,
+    "stack64": true,
+    "flammable": false,
+    "gravity": false,
+    "glows": false,
+    "redstone": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "slimeball",
+   "name": "Slimeball",
+   "aliases": [
+    "slime ball"
+   ],
+   "pop": 25,
+   "tags": {
+    "kind": "material",
+    "source": "mob",
+    "nether": false,
+    "stack64": true,
+    "flammable": false,
+    "gravity": false,
+    "glows": false,
+    "redstone": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "sticky-piston",
+   "name": "Sticky Piston",
+   "pop": 25,
+   "tags": {
+    "kind": "block",
+    "source": "crafted",
+    "nether": false,
+    "stack64": true,
+    "flammable": false,
+    "gravity": false,
+    "glows": false,
+    "redstone": true,
+    "words": 2
+   }
+  },
+  {
+   "id": "button",
+   "name": "Button",
+   "aliases": [
+    "stone button",
+    "wooden button"
+   ],
+   "pop": 25,
+   "tags": {
+    "kind": "other",
+    "source": "crafted",
+    "nether": false,
+    "stack64": true,
+    "flammable": false,
+    "gravity": false,
+    "glows": false,
+    "redstone": true,
+    "words": 1
+   }
+  },
+  {
+   "id": "jack-o-lantern",
+   "name": "Jack o'Lantern",
+   "aliases": [
+    "jack o lantern"
+   ],
+   "pop": 25,
+   "tags": {
+    "kind": "block",
+    "source": "crafted",
+    "nether": false,
+    "stack64": true,
+    "flammable": false,
+    "gravity": false,
+    "glows": true,
+    "redstone": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "prismarine",
+   "name": "Prismarine",
+   "pop": 25,
+   "tags": {
+    "kind": "block",
+    "source": "mined",
+    "nether": false,
+    "stack64": true,
+    "flammable": false,
+    "gravity": false,
+    "glows": false,
+    "redstone": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "sea-lantern",
+   "name": "Sea Lantern",
+   "pop": 25,
+   "tags": {
+    "kind": "block",
+    "source": "mined",
+    "nether": false,
+    "stack64": true,
+    "flammable": false,
+    "gravity": false,
+    "glows": true,
+    "redstone": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "ice",
+   "name": "Ice",
+   "aliases": [
+    "packed ice"
+   ],
+   "pop": 25,
+   "tags": {
+    "kind": "block",
+    "source": "mined",
+    "nether": false,
+    "stack64": true,
+    "flammable": false,
+    "gravity": false,
+    "glows": false,
+    "redstone": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "brick",
+   "name": "Brick",
+   "aliases": [
+    "bricks"
+   ],
+   "pop": 25,
+   "tags": {
+    "kind": "material",
+    "source": "crafted",
+    "nether": false,
+    "stack64": true,
+    "flammable": false,
+    "gravity": false,
+    "glows": false,
+    "redstone": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "concrete",
+   "name": "Concrete",
+   "aliases": [
+    "concrete powder"
+   ],
+   "pop": 25,
+   "tags": {
+    "kind": "block",
+    "source": "crafted",
+    "nether": false,
+    "stack64": true,
+    "flammable": false,
+    "gravity": false,
+    "glows": false,
+    "redstone": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "amethyst-shard",
+   "name": "Amethyst Shard",
+   "aliases": [
+    "amethyst"
+   ],
+   "pop": 25,
+   "tags": {
+    "kind": "material",
+    "source": "mined",
+    "nether": false,
+    "stack64": true,
+    "flammable": false,
+    "gravity": false,
+    "glows": false,
+    "redstone": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "copper-ingot",
+   "name": "Copper Ingot",
+   "aliases": [
+    "copper"
+   ],
+   "pop": 25,
+   "tags": {
+    "kind": "material",
+    "source": "crafted",
+    "nether": false,
+    "stack64": true,
+    "flammable": false,
+    "gravity": false,
+    "glows": false,
+    "redstone": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "item-frame",
+   "name": "Item Frame",
+   "pop": 25,
+   "tags": {
+    "kind": "other",
+    "source": "crafted",
+    "nether": false,
+    "stack64": true,
+    "flammable": false,
+    "gravity": false,
+    "glows": false,
+    "redstone": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "sign",
+   "name": "Sign",
+   "pop": 25,
+   "tags": {
+    "kind": "other",
+    "source": "crafted",
+    "nether": false,
+    "stack64": false,
+    "flammable": false,
+    "gravity": false,
+    "glows": false,
+    "redstone": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "note-block",
+   "name": "Note Block",
+   "pop": 25,
+   "tags": {
+    "kind": "block",
+    "source": "crafted",
+    "nether": false,
+    "stack64": true,
+    "flammable": true,
+    "gravity": false,
+    "glows": false,
+    "redstone": true,
+    "words": 2
+   }
+  },
+  {
+   "id": "jukebox",
+   "name": "Jukebox",
+   "pop": 25,
+   "tags": {
+    "kind": "block",
+    "source": "crafted",
+    "nether": false,
+    "stack64": true,
+    "flammable": false,
+    "gravity": false,
+    "glows": false,
+    "redstone": true,
+    "words": 1
+   }
+  },
+  {
+   "id": "sponge",
+   "name": "Sponge",
+   "pop": 25,
+   "tags": {
+    "kind": "block",
+    "source": "found",
+    "nether": false,
+    "stack64": true,
+    "flammable": false,
+    "gravity": false,
+    "glows": false,
+    "redstone": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "cobweb",
+   "name": "Cobweb",
+   "aliases": [
+    "web"
+   ],
+   "pop": 25,
+   "tags": {
+    "kind": "other",
+    "source": "found",
+    "nether": false,
+    "stack64": true,
+    "flammable": false,
+    "gravity": false,
+    "glows": false,
+    "redstone": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "creeper-head",
+   "name": "Creeper Head",
+   "aliases": [
+    "mob head",
+    "skull"
+   ],
+   "pop": 25,
+   "tags": {
+    "kind": "other",
+    "source": "mob",
+    "nether": false,
+    "stack64": true,
+    "flammable": false,
+    "gravity": false,
+    "glows": false,
+    "redstone": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "leather",
+   "name": "Leather",
+   "pop": 25,
+   "tags": {
+    "kind": "material",
+    "source": "mob",
+    "nether": false,
+    "stack64": true,
+    "flammable": false,
+    "gravity": false,
+    "glows": false,
+    "redstone": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "milk-bucket",
+   "name": "Milk Bucket",
+   "aliases": [
+    "milk"
+   ],
+   "pop": 25,
+   "tags": {
+    "kind": "food",
+    "source": "mob",
+    "nether": false,
+    "stack64": false,
+    "flammable": false,
+    "gravity": false,
+    "glows": false,
+    "redstone": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "redstone-torch",
+   "name": "Redstone Torch",
+   "pop": 25,
+   "tags": {
+    "kind": "other",
+    "source": "crafted",
+    "nether": false,
+    "stack64": true,
+    "flammable": false,
+    "gravity": false,
+    "glows": true,
+    "redstone": true,
+    "words": 2
+   }
+  },
+  {
+   "id": "campfire",
+   "name": "Campfire",
+   "pop": 25,
+   "tags": {
+    "kind": "other",
+    "source": "crafted",
+    "nether": false,
+    "stack64": true,
+    "flammable": false,
+    "gravity": false,
+    "glows": true,
+    "redstone": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "clay",
+   "name": "Clay",
+   "aliases": [
+    "clay ball"
+   ],
+   "pop": 20,
+   "tags": {
+    "kind": "material",
+    "source": "mined",
+    "nether": false,
+    "stack64": true,
+    "flammable": false,
+    "gravity": false,
+    "glows": false,
+    "redstone": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "terracotta",
+   "name": "Terracotta",
+   "aliases": [
+    "hardened clay"
+   ],
+   "pop": 20,
+   "tags": {
+    "kind": "block",
+    "source": "crafted",
+    "nether": false,
+    "stack64": true,
+    "flammable": false,
+    "gravity": false,
+    "glows": false,
+    "redstone": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "honey-block",
+   "name": "Honey Block",
+   "pop": 20,
+   "tags": {
+    "kind": "block",
+    "source": "crafted",
+    "nether": false,
+    "stack64": true,
+    "flammable": false,
+    "gravity": false,
+    "glows": false,
+    "redstone": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "spyglass",
+   "name": "Spyglass",
+   "pop": 20,
+   "tags": {
+    "kind": "tool",
+    "source": "crafted",
+    "nether": false,
+    "stack64": false,
+    "flammable": false,
+    "gravity": false,
+    "glows": false,
+    "redstone": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "lead",
+   "name": "Lead",
+   "aliases": [
+    "leash"
+   ],
+   "pop": 20,
+   "tags": {
+    "kind": "other",
+    "source": "crafted",
+    "nether": false,
+    "stack64": true,
+    "flammable": false,
+    "gravity": false,
+    "glows": false,
+    "redstone": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "painting",
+   "name": "Painting",
+   "pop": 20,
+   "tags": {
+    "kind": "other",
+    "source": "crafted",
+    "nether": false,
+    "stack64": true,
+    "flammable": false,
+    "gravity": false,
+    "glows": false,
+    "redstone": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "pressure-plate",
+   "name": "Pressure Plate",
+   "pop": 20,
+   "tags": {
+    "kind": "other",
+    "source": "crafted",
+    "nether": false,
+    "stack64": true,
+    "flammable": false,
+    "gravity": false,
+    "glows": false,
+    "redstone": true,
+    "words": 2
+   }
+  },
+  {
+   "id": "spider-eye",
+   "name": "Spider Eye",
+   "pop": 20,
+   "tags": {
+    "kind": "food",
+    "source": "mob",
+    "nether": false,
+    "stack64": true,
+    "flammable": false,
+    "gravity": false,
+    "glows": false,
+    "redstone": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "music-disc",
+   "name": "Music Disc",
+   "aliases": [
+    "record"
+   ],
+   "pop": 20,
+   "tags": {
+    "kind": "other",
+    "source": "found",
+    "nether": false,
+    "stack64": false,
+    "flammable": false,
+    "gravity": false,
+    "glows": false,
+    "redstone": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "armor-stand",
+   "name": "Armor Stand",
+   "aliases": [
+    "armour stand"
+   ],
+   "pop": 20,
+   "tags": {
+    "kind": "other",
+    "source": "crafted",
+    "nether": false,
+    "stack64": false,
+    "flammable": false,
+    "gravity": false,
+    "glows": false,
+    "redstone": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "feather",
+   "name": "Feather",
+   "pop": 20,
+   "tags": {
+    "kind": "material",
+    "source": "mob",
+    "nether": false,
+    "stack64": true,
+    "flammable": false,
+    "gravity": false,
+    "glows": false,
+    "redstone": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "egg",
+   "name": "Egg",
+   "pop": 20,
+   "tags": {
+    "kind": "material",
+    "source": "mob",
+    "nether": false,
+    "stack64": false,
+    "flammable": false,
+    "gravity": false,
+    "glows": false,
+    "redstone": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "sculk",
+   "name": "Sculk",
+   "aliases": [
+    "sculk sensor"
+   ],
+   "pop": 20,
+   "tags": {
+    "kind": "block",
+    "source": "mined",
+    "nether": false,
+    "stack64": true,
+    "flammable": false,
+    "gravity": false,
+    "glows": false,
+    "redstone": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "lantern",
+   "name": "Lantern",
+   "pop": 20,
+   "tags": {
+    "kind": "other",
+    "source": "crafted",
+    "nether": false,
+    "stack64": true,
+    "flammable": false,
+    "gravity": false,
+    "glows": true,
+    "redstone": false,
+    "words": 1
+   }
+  },
+  {
+   "id": "magma-block",
+   "name": "Magma Block",
+   "aliases": [
+    "magma"
+   ],
+   "pop": 20,
+   "tags": {
+    "kind": "block",
+    "source": "mined",
+    "nether": true,
+    "stack64": true,
+    "flammable": false,
+    "gravity": false,
+    "glows": true,
+    "redstone": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "mushroom-stew",
+   "name": "Mushroom Stew",
+   "pop": 15,
+   "tags": {
+    "kind": "food",
+    "source": "crafted",
+    "nether": false,
+    "stack64": false,
+    "flammable": false,
+    "gravity": false,
+    "glows": false,
+    "redstone": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "crying-obsidian",
+   "name": "Crying Obsidian",
+   "pop": 15,
+   "tags": {
+    "kind": "block",
+    "source": "found",
+    "nether": false,
+    "stack64": true,
+    "flammable": false,
+    "gravity": false,
+    "glows": true,
+    "redstone": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "respawn-anchor",
+   "name": "Respawn Anchor",
+   "pop": 15,
+   "tags": {
+    "kind": "block",
+    "source": "crafted",
+    "nether": false,
+    "stack64": true,
+    "flammable": false,
+    "gravity": false,
+    "glows": true,
+    "redstone": false,
+    "words": 2
+   }
+  },
+  {
+   "id": "shroomlight",
+   "name": "Shroomlight",
+   "pop": 10,
+   "tags": {
+    "kind": "block",
+    "source": "mined",
+    "nether": true,
+    "stack64": true,
+    "flammable": false,
+    "gravity": false,
+    "glows": true,
+    "redstone": false,
+    "words": 1
+   }
+  }
+ ]
+}
