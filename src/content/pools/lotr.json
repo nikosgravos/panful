@@ -1,0 +1,1632 @@
+{
+ "id": "lotr",
+ "title": "Lord of the Rings characters",
+ "rules": "A named character from Peter Jackson's Lord of the Rings or Hobbit films, by the name fans use. Groups (orcs, Ents, Nazgûl) don't count. race = hobbit, man, elf, dwarf, wizard, orc (goblins and Uruk-hai count), other (dragons, Ents, beasts, horses, Sauron); Gollum counts as a hobbit. villain = works against the heroes, for Sauron, Saruman or their own evil ends (Gollum counts). fellowshipMember = one of the nine walkers of the Fellowship of the Ring. ringBearer = carried the One Ring at some point (Sam counts, Gandalf doesn't). dies = dies in the films, flashbacks and extended cuts included (Gandalf the Grey's fall counts). female = a female character. debut = the year of the first film they appear in: 2001 Fellowship, 2002 Two Towers, 2003 Return of the King, 2012 Unexpected Journey, 2013 Desolation of Smaug, 2014 Five Armies. inHobbit = appears in The Hobbit films (2012-2014). king = is or becomes a king (Éomer and Dáin count; stewards and lords don't). region = where they're from: shire, gondor (Aragorn counts), rohan, elves (Rivendell, Lórien, Mirkwood), dwarves (Erebor, Iron Hills), mordor, isengard, other. sailsWest = sails from the Grey Havens at the end of the films.",
+ "source": "Hand-made list: scripts/pools/lists/lotr.txt (npm run pool:list lotr)",
+ "built": "2026-12-10",
+ "answers": [
+  {
+   "id": "frodo-baggins",
+   "name": "Frodo Baggins",
+   "aliases": [
+    "frodo"
+   ],
+   "pop": 100,
+   "tags": {
+    "race": "hobbit",
+    "villain": false,
+    "fellowshipMember": true,
+    "ringBearer": true,
+    "dies": false,
+    "female": false,
+    "debut": 2001,
+    "inHobbit": true,
+    "king": false,
+    "region": "shire",
+    "sailsWest": true
+   }
+  },
+  {
+   "id": "gandalf",
+   "name": "Gandalf",
+   "aliases": [
+    "gandalf the grey",
+    "gandalf the white",
+    "mithrandir"
+   ],
+   "pop": 98,
+   "tags": {
+    "race": "wizard",
+    "villain": false,
+    "fellowshipMember": true,
+    "ringBearer": false,
+    "dies": true,
+    "female": false,
+    "debut": 2001,
+    "inHobbit": true,
+    "king": false,
+    "region": "other",
+    "sailsWest": true
+   }
+  },
+  {
+   "id": "gollum",
+   "name": "Gollum",
+   "aliases": [
+    "smeagol",
+    "sméagol"
+   ],
+   "pop": 95,
+   "tags": {
+    "race": "hobbit",
+    "villain": true,
+    "fellowshipMember": false,
+    "ringBearer": true,
+    "dies": true,
+    "female": false,
+    "debut": 2001,
+    "inHobbit": true,
+    "king": false,
+    "region": "other",
+    "sailsWest": false
+   }
+  },
+  {
+   "id": "aragorn",
+   "name": "Aragorn",
+   "aliases": [
+    "strider",
+    "elessar"
+   ],
+   "pop": 92,
+   "tags": {
+    "race": "man",
+    "villain": false,
+    "fellowshipMember": true,
+    "ringBearer": false,
+    "dies": false,
+    "female": false,
+    "debut": 2001,
+    "inHobbit": false,
+    "king": true,
+    "region": "gondor",
+    "sailsWest": false
+   }
+  },
+  {
+   "id": "legolas",
+   "name": "Legolas",
+   "aliases": [
+    "legolas greenleaf"
+   ],
+   "pop": 90,
+   "tags": {
+    "race": "elf",
+    "villain": false,
+    "fellowshipMember": true,
+    "ringBearer": false,
+    "dies": false,
+    "female": false,
+    "debut": 2001,
+    "inHobbit": true,
+    "king": false,
+    "region": "elves",
+    "sailsWest": false
+   }
+  },
+  {
+   "id": "samwise-gamgee",
+   "name": "Samwise Gamgee",
+   "aliases": [
+    "sam",
+    "samwise",
+    "sam gamgee"
+   ],
+   "pop": 90,
+   "tags": {
+    "race": "hobbit",
+    "villain": false,
+    "fellowshipMember": true,
+    "ringBearer": true,
+    "dies": false,
+    "female": false,
+    "debut": 2001,
+    "inHobbit": false,
+    "king": false,
+    "region": "shire",
+    "sailsWest": false
+   }
+  },
+  {
+   "id": "gimli",
+   "name": "Gimli",
+   "aliases": [
+    "gimli son of gloin"
+   ],
+   "pop": 88,
+   "tags": {
+    "race": "dwarf",
+    "villain": false,
+    "fellowshipMember": true,
+    "ringBearer": false,
+    "dies": false,
+    "female": false,
+    "debut": 2001,
+    "inHobbit": false,
+    "king": false,
+    "region": "dwarves",
+    "sailsWest": false
+   }
+  },
+  {
+   "id": "bilbo-baggins",
+   "name": "Bilbo Baggins",
+   "aliases": [
+    "bilbo"
+   ],
+   "pop": 88,
+   "tags": {
+    "race": "hobbit",
+    "villain": false,
+    "fellowshipMember": false,
+    "ringBearer": true,
+    "dies": false,
+    "female": false,
+    "debut": 2001,
+    "inHobbit": true,
+    "king": false,
+    "region": "shire",
+    "sailsWest": true
+   }
+  },
+  {
+   "id": "sauron",
+   "name": "Sauron",
+   "aliases": [
+    "the dark lord",
+    "eye of sauron",
+    "the necromancer",
+    "necromancer"
+   ],
+   "pop": 85,
+   "tags": {
+    "race": "other",
+    "villain": true,
+    "fellowshipMember": false,
+    "ringBearer": true,
+    "dies": true,
+    "female": false,
+    "debut": 2001,
+    "inHobbit": true,
+    "king": false,
+    "region": "mordor",
+    "sailsWest": false
+   }
+  },
+  {
+   "id": "saruman",
+   "name": "Saruman",
+   "aliases": [
+    "saruman the white"
+   ],
+   "pop": 80,
+   "tags": {
+    "race": "wizard",
+    "villain": true,
+    "fellowshipMember": false,
+    "ringBearer": false,
+    "dies": true,
+    "female": false,
+    "debut": 2001,
+    "inHobbit": true,
+    "king": false,
+    "region": "isengard",
+    "sailsWest": false
+   }
+  },
+  {
+   "id": "boromir",
+   "name": "Boromir",
+   "pop": 75,
+   "tags": {
+    "race": "man",
+    "villain": false,
+    "fellowshipMember": true,
+    "ringBearer": false,
+    "dies": true,
+    "female": false,
+    "debut": 2001,
+    "inHobbit": false,
+    "king": false,
+    "region": "gondor",
+    "sailsWest": false
+   }
+  },
+  {
+   "id": "merry",
+   "name": "Merry",
+   "aliases": [
+    "meriadoc brandybuck",
+    "merry brandybuck",
+    "meriadoc"
+   ],
+   "pop": 72,
+   "tags": {
+    "race": "hobbit",
+    "villain": false,
+    "fellowshipMember": true,
+    "ringBearer": false,
+    "dies": false,
+    "female": false,
+    "debut": 2001,
+    "inHobbit": false,
+    "king": false,
+    "region": "shire",
+    "sailsWest": false
+   }
+  },
+  {
+   "id": "pippin",
+   "name": "Pippin",
+   "aliases": [
+    "peregrin took",
+    "pippin took",
+    "peregrin"
+   ],
+   "pop": 72,
+   "tags": {
+    "race": "hobbit",
+    "villain": false,
+    "fellowshipMember": true,
+    "ringBearer": false,
+    "dies": false,
+    "female": false,
+    "debut": 2001,
+    "inHobbit": false,
+    "king": false,
+    "region": "shire",
+    "sailsWest": false
+   }
+  },
+  {
+   "id": "galadriel",
+   "name": "Galadriel",
+   "aliases": [
+    "lady galadriel"
+   ],
+   "pop": 72,
+   "tags": {
+    "race": "elf",
+    "villain": false,
+    "fellowshipMember": false,
+    "ringBearer": false,
+    "dies": false,
+    "female": true,
+    "debut": 2001,
+    "inHobbit": true,
+    "king": false,
+    "region": "elves",
+    "sailsWest": true
+   }
+  },
+  {
+   "id": "arwen",
+   "name": "Arwen",
+   "aliases": [
+    "arwen undomiel",
+    "arwen evenstar"
+   ],
+   "pop": 70,
+   "tags": {
+    "race": "elf",
+    "villain": false,
+    "fellowshipMember": false,
+    "ringBearer": false,
+    "dies": false,
+    "female": true,
+    "debut": 2001,
+    "inHobbit": false,
+    "king": false,
+    "region": "elves",
+    "sailsWest": false
+   }
+  },
+  {
+   "id": "smaug",
+   "name": "Smaug",
+   "aliases": [
+    "smaug the dragon",
+    "the dragon"
+   ],
+   "pop": 70,
+   "tags": {
+    "race": "other",
+    "villain": true,
+    "fellowshipMember": false,
+    "ringBearer": false,
+    "dies": true,
+    "female": false,
+    "debut": 2012,
+    "inHobbit": true,
+    "king": false,
+    "region": "other",
+    "sailsWest": false
+   }
+  },
+  {
+   "id": "elrond",
+   "name": "Elrond",
+   "aliases": [
+    "lord elrond"
+   ],
+   "pop": 68,
+   "tags": {
+    "race": "elf",
+    "villain": false,
+    "fellowshipMember": false,
+    "ringBearer": false,
+    "dies": false,
+    "female": false,
+    "debut": 2001,
+    "inHobbit": true,
+    "king": false,
+    "region": "elves",
+    "sailsWest": true
+   }
+  },
+  {
+   "id": "eowyn",
+   "name": "Éowyn",
+   "aliases": [
+    "eowyn"
+   ],
+   "pop": 62,
+   "tags": {
+    "race": "man",
+    "villain": false,
+    "fellowshipMember": false,
+    "ringBearer": false,
+    "dies": false,
+    "female": true,
+    "debut": 2002,
+    "inHobbit": false,
+    "king": false,
+    "region": "rohan",
+    "sailsWest": false
+   }
+  },
+  {
+   "id": "thorin-oakenshield",
+   "name": "Thorin Oakenshield",
+   "aliases": [
+    "thorin"
+   ],
+   "pop": 60,
+   "tags": {
+    "race": "dwarf",
+    "villain": false,
+    "fellowshipMember": false,
+    "ringBearer": false,
+    "dies": true,
+    "female": false,
+    "debut": 2012,
+    "inHobbit": true,
+    "king": true,
+    "region": "dwarves",
+    "sailsWest": false
+   }
+  },
+  {
+   "id": "theoden",
+   "name": "Théoden",
+   "aliases": [
+    "theoden",
+    "king theoden"
+   ],
+   "pop": 58,
+   "tags": {
+    "race": "man",
+    "villain": false,
+    "fellowshipMember": false,
+    "ringBearer": false,
+    "dies": true,
+    "female": false,
+    "debut": 2002,
+    "inHobbit": false,
+    "king": true,
+    "region": "rohan",
+    "sailsWest": false
+   }
+  },
+  {
+   "id": "faramir",
+   "name": "Faramir",
+   "pop": 55,
+   "tags": {
+    "race": "man",
+    "villain": false,
+    "fellowshipMember": false,
+    "ringBearer": false,
+    "dies": false,
+    "female": false,
+    "debut": 2002,
+    "inHobbit": false,
+    "king": false,
+    "region": "gondor",
+    "sailsWest": false
+   }
+  },
+  {
+   "id": "treebeard",
+   "name": "Treebeard",
+   "aliases": [
+    "fangorn"
+   ],
+   "pop": 55,
+   "tags": {
+    "race": "other",
+    "villain": false,
+    "fellowshipMember": false,
+    "ringBearer": false,
+    "dies": false,
+    "female": false,
+    "debut": 2002,
+    "inHobbit": false,
+    "king": false,
+    "region": "other",
+    "sailsWest": false
+   }
+  },
+  {
+   "id": "balrog",
+   "name": "Balrog",
+   "aliases": [
+    "durin's bane",
+    "the balrog"
+   ],
+   "pop": 55,
+   "tags": {
+    "race": "other",
+    "villain": true,
+    "fellowshipMember": false,
+    "ringBearer": false,
+    "dies": true,
+    "female": false,
+    "debut": 2001,
+    "inHobbit": false,
+    "king": false,
+    "region": "other",
+    "sailsWest": false
+   }
+  },
+  {
+   "id": "witch-king-of-angmar",
+   "name": "Witch-king of Angmar",
+   "aliases": [
+    "witch king",
+    "witch-king",
+    "witch king of angmar",
+    "lord of the nazgul"
+   ],
+   "pop": 52,
+   "tags": {
+    "race": "man",
+    "villain": true,
+    "fellowshipMember": false,
+    "ringBearer": false,
+    "dies": true,
+    "female": false,
+    "debut": 2001,
+    "inHobbit": true,
+    "king": true,
+    "region": "mordor",
+    "sailsWest": false
+   }
+  },
+  {
+   "id": "eomer",
+   "name": "Éomer",
+   "aliases": [
+    "eomer"
+   ],
+   "pop": 50,
+   "tags": {
+    "race": "man",
+    "villain": false,
+    "fellowshipMember": false,
+    "ringBearer": false,
+    "dies": false,
+    "female": false,
+    "debut": 2002,
+    "inHobbit": false,
+    "king": true,
+    "region": "rohan",
+    "sailsWest": false
+   }
+  },
+  {
+   "id": "shelob",
+   "name": "Shelob",
+   "pop": 50,
+   "tags": {
+    "race": "other",
+    "villain": true,
+    "fellowshipMember": false,
+    "ringBearer": false,
+    "dies": false,
+    "female": true,
+    "debut": 2003,
+    "inHobbit": false,
+    "king": false,
+    "region": "mordor",
+    "sailsWest": false
+   }
+  },
+  {
+   "id": "isildur",
+   "name": "Isildur",
+   "pop": 50,
+   "tags": {
+    "race": "man",
+    "villain": false,
+    "fellowshipMember": false,
+    "ringBearer": true,
+    "dies": true,
+    "female": false,
+    "debut": 2001,
+    "inHobbit": false,
+    "king": true,
+    "region": "gondor",
+    "sailsWest": false
+   }
+  },
+  {
+   "id": "denethor",
+   "name": "Denethor",
+   "pop": 45,
+   "tags": {
+    "race": "man",
+    "villain": false,
+    "fellowshipMember": false,
+    "ringBearer": false,
+    "dies": true,
+    "female": false,
+    "debut": 2003,
+    "inHobbit": false,
+    "king": false,
+    "region": "gondor",
+    "sailsWest": false
+   }
+  },
+  {
+   "id": "grima-wormtongue",
+   "name": "Gríma Wormtongue",
+   "aliases": [
+    "wormtongue",
+    "grima",
+    "grima wormtongue"
+   ],
+   "pop": 45,
+   "tags": {
+    "race": "man",
+    "villain": true,
+    "fellowshipMember": false,
+    "ringBearer": false,
+    "dies": true,
+    "female": false,
+    "debut": 2002,
+    "inHobbit": false,
+    "king": false,
+    "region": "rohan",
+    "sailsWest": false
+   }
+  },
+  {
+   "id": "shadowfax",
+   "name": "Shadowfax",
+   "pop": 45,
+   "tags": {
+    "race": "other",
+    "villain": false,
+    "fellowshipMember": false,
+    "ringBearer": false,
+    "dies": false,
+    "female": false,
+    "debut": 2001,
+    "inHobbit": false,
+    "king": false,
+    "region": "rohan",
+    "sailsWest": false
+   }
+  },
+  {
+   "id": "thranduil",
+   "name": "Thranduil",
+   "aliases": [
+    "king thranduil",
+    "elvenking"
+   ],
+   "pop": 45,
+   "tags": {
+    "race": "elf",
+    "villain": false,
+    "fellowshipMember": false,
+    "ringBearer": false,
+    "dies": false,
+    "female": false,
+    "debut": 2012,
+    "inHobbit": true,
+    "king": true,
+    "region": "elves",
+    "sailsWest": false
+   }
+  },
+  {
+   "id": "kili",
+   "name": "Kíli",
+   "aliases": [
+    "kili"
+   ],
+   "pop": 40,
+   "tags": {
+    "race": "dwarf",
+    "villain": false,
+    "fellowshipMember": false,
+    "ringBearer": false,
+    "dies": true,
+    "female": false,
+    "debut": 2012,
+    "inHobbit": true,
+    "king": false,
+    "region": "dwarves",
+    "sailsWest": false
+   }
+  },
+  {
+   "id": "radagast",
+   "name": "Radagast",
+   "aliases": [
+    "radagast the brown"
+   ],
+   "pop": 40,
+   "tags": {
+    "race": "wizard",
+    "villain": false,
+    "fellowshipMember": false,
+    "ringBearer": false,
+    "dies": false,
+    "female": false,
+    "debut": 2012,
+    "inHobbit": true,
+    "king": false,
+    "region": "other",
+    "sailsWest": false
+   }
+  },
+  {
+   "id": "tauriel",
+   "name": "Tauriel",
+   "pop": 40,
+   "tags": {
+    "race": "elf",
+    "villain": false,
+    "fellowshipMember": false,
+    "ringBearer": false,
+    "dies": false,
+    "female": true,
+    "debut": 2013,
+    "inHobbit": true,
+    "king": false,
+    "region": "elves",
+    "sailsWest": false
+   }
+  },
+  {
+   "id": "bard",
+   "name": "Bard",
+   "aliases": [
+    "bard the bowman"
+   ],
+   "pop": 40,
+   "tags": {
+    "race": "man",
+    "villain": false,
+    "fellowshipMember": false,
+    "ringBearer": false,
+    "dies": false,
+    "female": false,
+    "debut": 2013,
+    "inHobbit": true,
+    "king": false,
+    "region": "other",
+    "sailsWest": false
+   }
+  },
+  {
+   "id": "azog",
+   "name": "Azog",
+   "aliases": [
+    "azog the defiler",
+    "the pale orc",
+    "pale orc"
+   ],
+   "pop": 40,
+   "tags": {
+    "race": "orc",
+    "villain": true,
+    "fellowshipMember": false,
+    "ringBearer": false,
+    "dies": true,
+    "female": false,
+    "debut": 2012,
+    "inHobbit": true,
+    "king": false,
+    "region": "other",
+    "sailsWest": false
+   }
+  },
+  {
+   "id": "haldir",
+   "name": "Haldir",
+   "pop": 35,
+   "tags": {
+    "race": "elf",
+    "villain": false,
+    "fellowshipMember": false,
+    "ringBearer": false,
+    "dies": true,
+    "female": false,
+    "debut": 2001,
+    "inHobbit": false,
+    "king": false,
+    "region": "elves",
+    "sailsWest": false
+   }
+  },
+  {
+   "id": "balin",
+   "name": "Balin",
+   "pop": 35,
+   "tags": {
+    "race": "dwarf",
+    "villain": false,
+    "fellowshipMember": false,
+    "ringBearer": false,
+    "dies": true,
+    "female": false,
+    "debut": 2012,
+    "inHobbit": true,
+    "king": false,
+    "region": "dwarves",
+    "sailsWest": false
+   }
+  },
+  {
+   "id": "rosie-cotton",
+   "name": "Rosie Cotton",
+   "aliases": [
+    "rosie"
+   ],
+   "pop": 35,
+   "tags": {
+    "race": "hobbit",
+    "villain": false,
+    "fellowshipMember": false,
+    "ringBearer": false,
+    "dies": false,
+    "female": true,
+    "debut": 2001,
+    "inHobbit": false,
+    "king": false,
+    "region": "shire",
+    "sailsWest": false
+   }
+  },
+  {
+   "id": "celeborn",
+   "name": "Celeborn",
+   "pop": 30,
+   "tags": {
+    "race": "elf",
+    "villain": false,
+    "fellowshipMember": false,
+    "ringBearer": false,
+    "dies": false,
+    "female": false,
+    "debut": 2001,
+    "inHobbit": false,
+    "king": false,
+    "region": "elves",
+    "sailsWest": true
+   }
+  },
+  {
+   "id": "lurtz",
+   "name": "Lurtz",
+   "pop": 30,
+   "tags": {
+    "race": "orc",
+    "villain": true,
+    "fellowshipMember": false,
+    "ringBearer": false,
+    "dies": true,
+    "female": false,
+    "debut": 2001,
+    "inHobbit": false,
+    "king": false,
+    "region": "isengard",
+    "sailsWest": false
+   }
+  },
+  {
+   "id": "gothmog",
+   "name": "Gothmog",
+   "pop": 30,
+   "tags": {
+    "race": "orc",
+    "villain": true,
+    "fellowshipMember": false,
+    "ringBearer": false,
+    "dies": true,
+    "female": false,
+    "debut": 2003,
+    "inHobbit": false,
+    "king": false,
+    "region": "mordor",
+    "sailsWest": false
+   }
+  },
+  {
+   "id": "bill-the-pony",
+   "name": "Bill the Pony",
+   "aliases": [
+    "bill"
+   ],
+   "pop": 30,
+   "tags": {
+    "race": "other",
+    "villain": false,
+    "fellowshipMember": false,
+    "ringBearer": false,
+    "dies": false,
+    "female": false,
+    "debut": 2001,
+    "inHobbit": false,
+    "king": false,
+    "region": "other",
+    "sailsWest": false
+   }
+  },
+  {
+   "id": "fili",
+   "name": "Fíli",
+   "aliases": [
+    "fili"
+   ],
+   "pop": 30,
+   "tags": {
+    "race": "dwarf",
+    "villain": false,
+    "fellowshipMember": false,
+    "ringBearer": false,
+    "dies": true,
+    "female": false,
+    "debut": 2012,
+    "inHobbit": true,
+    "king": false,
+    "region": "dwarves",
+    "sailsWest": false
+   }
+  },
+  {
+   "id": "beorn",
+   "name": "Beorn",
+   "pop": 30,
+   "tags": {
+    "race": "other",
+    "villain": false,
+    "fellowshipMember": false,
+    "ringBearer": false,
+    "dies": false,
+    "female": false,
+    "debut": 2013,
+    "inHobbit": true,
+    "king": false,
+    "region": "other",
+    "sailsWest": false
+   }
+  },
+  {
+   "id": "dwalin",
+   "name": "Dwalin",
+   "pop": 25,
+   "tags": {
+    "race": "dwarf",
+    "villain": false,
+    "fellowshipMember": false,
+    "ringBearer": false,
+    "dies": false,
+    "female": false,
+    "debut": 2012,
+    "inHobbit": true,
+    "king": false,
+    "region": "dwarves",
+    "sailsWest": false
+   }
+  },
+  {
+   "id": "bofur",
+   "name": "Bofur",
+   "pop": 25,
+   "tags": {
+    "race": "dwarf",
+    "villain": false,
+    "fellowshipMember": false,
+    "ringBearer": false,
+    "dies": false,
+    "female": false,
+    "debut": 2012,
+    "inHobbit": true,
+    "king": false,
+    "region": "dwarves",
+    "sailsWest": false
+   }
+  },
+  {
+   "id": "bombur",
+   "name": "Bombur",
+   "pop": 25,
+   "tags": {
+    "race": "dwarf",
+    "villain": false,
+    "fellowshipMember": false,
+    "ringBearer": false,
+    "dies": false,
+    "female": false,
+    "debut": 2012,
+    "inHobbit": true,
+    "king": false,
+    "region": "dwarves",
+    "sailsWest": false
+   }
+  },
+  {
+   "id": "elendil",
+   "name": "Elendil",
+   "pop": 25,
+   "tags": {
+    "race": "man",
+    "villain": false,
+    "fellowshipMember": false,
+    "ringBearer": false,
+    "dies": true,
+    "female": false,
+    "debut": 2001,
+    "inHobbit": false,
+    "king": true,
+    "region": "gondor",
+    "sailsWest": false
+   }
+  },
+  {
+   "id": "mouth-of-sauron",
+   "name": "Mouth of Sauron",
+   "aliases": [
+    "the mouth of sauron"
+   ],
+   "pop": 25,
+   "tags": {
+    "race": "man",
+    "villain": true,
+    "fellowshipMember": false,
+    "ringBearer": false,
+    "dies": true,
+    "female": false,
+    "debut": 2003,
+    "inHobbit": false,
+    "king": false,
+    "region": "mordor",
+    "sailsWest": false
+   }
+  },
+  {
+   "id": "king-of-the-dead",
+   "name": "King of the Dead",
+   "aliases": [
+    "the king of the dead"
+   ],
+   "pop": 25,
+   "tags": {
+    "race": "man",
+    "villain": false,
+    "fellowshipMember": false,
+    "ringBearer": false,
+    "dies": false,
+    "female": false,
+    "debut": 2003,
+    "inHobbit": false,
+    "king": true,
+    "region": "other",
+    "sailsWest": false
+   }
+  },
+  {
+   "id": "deagol",
+   "name": "Déagol",
+   "aliases": [
+    "deagol"
+   ],
+   "pop": 20,
+   "tags": {
+    "race": "hobbit",
+    "villain": false,
+    "fellowshipMember": false,
+    "ringBearer": true,
+    "dies": true,
+    "female": false,
+    "debut": 2003,
+    "inHobbit": false,
+    "king": false,
+    "region": "other",
+    "sailsWest": false
+   }
+  },
+  {
+   "id": "gloin",
+   "name": "Glóin",
+   "aliases": [
+    "gloin"
+   ],
+   "pop": 20,
+   "tags": {
+    "race": "dwarf",
+    "villain": false,
+    "fellowshipMember": false,
+    "ringBearer": false,
+    "dies": false,
+    "female": false,
+    "debut": 2012,
+    "inHobbit": true,
+    "king": false,
+    "region": "dwarves",
+    "sailsWest": false
+   }
+  },
+  {
+   "id": "bolg",
+   "name": "Bolg",
+   "pop": 20,
+   "tags": {
+    "race": "orc",
+    "villain": true,
+    "fellowshipMember": false,
+    "ringBearer": false,
+    "dies": true,
+    "female": false,
+    "debut": 2013,
+    "inHobbit": true,
+    "king": false,
+    "region": "other",
+    "sailsWest": false
+   }
+  },
+  {
+   "id": "great-goblin",
+   "name": "Great Goblin",
+   "aliases": [
+    "goblin king",
+    "the great goblin"
+   ],
+   "pop": 20,
+   "tags": {
+    "race": "orc",
+    "villain": true,
+    "fellowshipMember": false,
+    "ringBearer": false,
+    "dies": true,
+    "female": false,
+    "debut": 2012,
+    "inHobbit": true,
+    "king": true,
+    "region": "other",
+    "sailsWest": false
+   }
+  },
+  {
+   "id": "barliman-butterbur",
+   "name": "Barliman Butterbur",
+   "aliases": [
+    "butterbur",
+    "barliman"
+   ],
+   "pop": 20,
+   "tags": {
+    "race": "man",
+    "villain": false,
+    "fellowshipMember": false,
+    "ringBearer": false,
+    "dies": false,
+    "female": false,
+    "debut": 2001,
+    "inHobbit": false,
+    "king": false,
+    "region": "other",
+    "sailsWest": false
+   }
+  },
+  {
+   "id": "watcher-in-the-water",
+   "name": "Watcher in the Water",
+   "aliases": [
+    "the watcher",
+    "watcher",
+    "the watcher in the water"
+   ],
+   "pop": 20,
+   "tags": {
+    "race": "other",
+    "villain": true,
+    "fellowshipMember": false,
+    "ringBearer": false,
+    "dies": false,
+    "female": false,
+    "debut": 2001,
+    "inHobbit": false,
+    "king": false,
+    "region": "other",
+    "sailsWest": false
+   }
+  },
+  {
+   "id": "cave-troll",
+   "name": "Cave troll",
+   "aliases": [
+    "the cave troll",
+    "moria troll"
+   ],
+   "pop": 20,
+   "tags": {
+    "race": "other",
+    "villain": true,
+    "fellowshipMember": false,
+    "ringBearer": false,
+    "dies": true,
+    "female": false,
+    "debut": 2001,
+    "inHobbit": false,
+    "king": false,
+    "region": "other",
+    "sailsWest": false
+   }
+  },
+  {
+   "id": "ori",
+   "name": "Ori",
+   "pop": 18,
+   "tags": {
+    "race": "dwarf",
+    "villain": false,
+    "fellowshipMember": false,
+    "ringBearer": false,
+    "dies": false,
+    "female": false,
+    "debut": 2012,
+    "inHobbit": true,
+    "king": false,
+    "region": "dwarves",
+    "sailsWest": false
+   }
+  },
+  {
+   "id": "gil-galad",
+   "name": "Gil-galad",
+   "aliases": [
+    "gil galad"
+   ],
+   "pop": 18,
+   "tags": {
+    "race": "elf",
+    "villain": false,
+    "fellowshipMember": false,
+    "ringBearer": false,
+    "dies": true,
+    "female": false,
+    "debut": 2001,
+    "inHobbit": false,
+    "king": true,
+    "region": "elves",
+    "sailsWest": false
+   }
+  },
+  {
+   "id": "lobelia-sackville-baggins",
+   "name": "Lobelia Sackville-Baggins",
+   "aliases": [
+    "lobelia"
+   ],
+   "pop": 18,
+   "tags": {
+    "race": "hobbit",
+    "villain": false,
+    "fellowshipMember": false,
+    "ringBearer": false,
+    "dies": false,
+    "female": true,
+    "debut": 2001,
+    "inHobbit": true,
+    "king": false,
+    "region": "shire",
+    "sailsWest": false
+   }
+  },
+  {
+   "id": "dori",
+   "name": "Dori",
+   "pop": 15,
+   "tags": {
+    "race": "dwarf",
+    "villain": false,
+    "fellowshipMember": false,
+    "ringBearer": false,
+    "dies": false,
+    "female": false,
+    "debut": 2012,
+    "inHobbit": true,
+    "king": false,
+    "region": "dwarves",
+    "sailsWest": false
+   }
+  },
+  {
+   "id": "nori",
+   "name": "Nori",
+   "pop": 15,
+   "tags": {
+    "race": "dwarf",
+    "villain": false,
+    "fellowshipMember": false,
+    "ringBearer": false,
+    "dies": false,
+    "female": false,
+    "debut": 2012,
+    "inHobbit": true,
+    "king": false,
+    "region": "dwarves",
+    "sailsWest": false
+   }
+  },
+  {
+   "id": "oin",
+   "name": "Óin",
+   "aliases": [
+    "oin"
+   ],
+   "pop": 15,
+   "tags": {
+    "race": "dwarf",
+    "villain": false,
+    "fellowshipMember": false,
+    "ringBearer": false,
+    "dies": false,
+    "female": false,
+    "debut": 2012,
+    "inHobbit": true,
+    "king": false,
+    "region": "dwarves",
+    "sailsWest": false
+   }
+  },
+  {
+   "id": "thror",
+   "name": "Thrór",
+   "aliases": [
+    "thror"
+   ],
+   "pop": 15,
+   "tags": {
+    "race": "dwarf",
+    "villain": false,
+    "fellowshipMember": false,
+    "ringBearer": false,
+    "dies": true,
+    "female": false,
+    "debut": 2012,
+    "inHobbit": true,
+    "king": true,
+    "region": "dwarves",
+    "sailsWest": false
+   }
+  },
+  {
+   "id": "dain-ironfoot",
+   "name": "Dáin Ironfoot",
+   "aliases": [
+    "dain",
+    "dáin",
+    "dain ironfoot"
+   ],
+   "pop": 15,
+   "tags": {
+    "race": "dwarf",
+    "villain": false,
+    "fellowshipMember": false,
+    "ringBearer": false,
+    "dies": false,
+    "female": false,
+    "debut": 2014,
+    "inHobbit": true,
+    "king": true,
+    "region": "dwarves",
+    "sailsWest": false
+   }
+  },
+  {
+   "id": "theodred",
+   "name": "Théodred",
+   "aliases": [
+    "theodred"
+   ],
+   "pop": 15,
+   "tags": {
+    "race": "man",
+    "villain": false,
+    "fellowshipMember": false,
+    "ringBearer": false,
+    "dies": true,
+    "female": false,
+    "debut": 2002,
+    "inHobbit": false,
+    "king": false,
+    "region": "rohan",
+    "sailsWest": false
+   }
+  },
+  {
+   "id": "master-of-lake-town",
+   "name": "Master of Lake-town",
+   "aliases": [
+    "the master",
+    "master of laketown"
+   ],
+   "pop": 15,
+   "tags": {
+    "race": "man",
+    "villain": false,
+    "fellowshipMember": false,
+    "ringBearer": false,
+    "dies": true,
+    "female": false,
+    "debut": 2013,
+    "inHobbit": true,
+    "king": false,
+    "region": "other",
+    "sailsWest": false
+   }
+  },
+  {
+   "id": "brego",
+   "name": "Brego",
+   "pop": 15,
+   "tags": {
+    "race": "other",
+    "villain": false,
+    "fellowshipMember": false,
+    "ringBearer": false,
+    "dies": false,
+    "female": false,
+    "debut": 2002,
+    "inHobbit": false,
+    "king": false,
+    "region": "rohan",
+    "sailsWest": false
+   }
+  },
+  {
+   "id": "bifur",
+   "name": "Bifur",
+   "pop": 12,
+   "tags": {
+    "race": "dwarf",
+    "villain": false,
+    "fellowshipMember": false,
+    "ringBearer": false,
+    "dies": false,
+    "female": false,
+    "debut": 2012,
+    "inHobbit": true,
+    "king": false,
+    "region": "dwarves",
+    "sailsWest": false
+   }
+  },
+  {
+   "id": "gamling",
+   "name": "Gamling",
+   "pop": 12,
+   "tags": {
+    "race": "man",
+    "villain": false,
+    "fellowshipMember": false,
+    "ringBearer": false,
+    "dies": false,
+    "female": false,
+    "debut": 2002,
+    "inHobbit": false,
+    "king": false,
+    "region": "rohan",
+    "sailsWest": false
+   }
+  },
+  {
+   "id": "hama",
+   "name": "Háma",
+   "aliases": [
+    "hama"
+   ],
+   "pop": 12,
+   "tags": {
+    "race": "man",
+    "villain": false,
+    "fellowshipMember": false,
+    "ringBearer": false,
+    "dies": true,
+    "female": false,
+    "debut": 2002,
+    "inHobbit": false,
+    "king": false,
+    "region": "rohan",
+    "sailsWest": false
+   }
+  },
+  {
+   "id": "ugluk",
+   "name": "Uglúk",
+   "aliases": [
+    "ugluk"
+   ],
+   "pop": 12,
+   "tags": {
+    "race": "orc",
+    "villain": true,
+    "fellowshipMember": false,
+    "ringBearer": false,
+    "dies": true,
+    "female": false,
+    "debut": 2002,
+    "inHobbit": false,
+    "king": false,
+    "region": "isengard",
+    "sailsWest": false
+   }
+  },
+  {
+   "id": "grishnakh",
+   "name": "Grishnákh",
+   "aliases": [
+    "grishnakh"
+   ],
+   "pop": 12,
+   "tags": {
+    "race": "orc",
+    "villain": true,
+    "fellowshipMember": false,
+    "ringBearer": false,
+    "dies": true,
+    "female": false,
+    "debut": 2002,
+    "inHobbit": false,
+    "king": false,
+    "region": "mordor",
+    "sailsWest": false
+   }
+  },
+  {
+   "id": "bain",
+   "name": "Bain",
+   "pop": 12,
+   "tags": {
+    "race": "man",
+    "villain": false,
+    "fellowshipMember": false,
+    "ringBearer": false,
+    "dies": false,
+    "female": false,
+    "debut": 2013,
+    "inHobbit": true,
+    "king": false,
+    "region": "other",
+    "sailsWest": false
+   }
+  },
+  {
+   "id": "alfrid",
+   "name": "Alfrid",
+   "pop": 10,
+   "tags": {
+    "race": "man",
+    "villain": false,
+    "fellowshipMember": false,
+    "ringBearer": false,
+    "dies": true,
+    "female": false,
+    "debut": 2013,
+    "inHobbit": true,
+    "king": false,
+    "region": "other",
+    "sailsWest": false
+   }
+  },
+  {
+   "id": "lindir",
+   "name": "Lindir",
+   "pop": 8,
+   "tags": {
+    "race": "elf",
+    "villain": false,
+    "fellowshipMember": false,
+    "ringBearer": false,
+    "dies": false,
+    "female": false,
+    "debut": 2012,
+    "inHobbit": true,
+    "king": false,
+    "region": "elves",
+    "sailsWest": false
+   }
+  },
+  {
+   "id": "madril",
+   "name": "Madril",
+   "pop": 8,
+   "tags": {
+    "race": "man",
+    "villain": false,
+    "fellowshipMember": false,
+    "ringBearer": false,
+    "dies": true,
+    "female": false,
+    "debut": 2002,
+    "inHobbit": false,
+    "king": false,
+    "region": "gondor",
+    "sailsWest": false
+   }
+  },
+  {
+   "id": "sigrid",
+   "name": "Sigrid",
+   "pop": 8,
+   "tags": {
+    "race": "man",
+    "villain": false,
+    "fellowshipMember": false,
+    "ringBearer": false,
+    "dies": false,
+    "female": true,
+    "debut": 2013,
+    "inHobbit": true,
+    "king": false,
+    "region": "other",
+    "sailsWest": false
+   }
+  },
+  {
+   "id": "tilda",
+   "name": "Tilda",
+   "pop": 8,
+   "tags": {
+    "race": "man",
+    "villain": false,
+    "fellowshipMember": false,
+    "ringBearer": false,
+    "dies": false,
+    "female": true,
+    "debut": 2013,
+    "inHobbit": true,
+    "king": false,
+    "region": "other",
+    "sailsWest": false
+   }
+  }
+ ]
+}

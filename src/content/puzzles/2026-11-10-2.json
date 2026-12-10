@@ -1,0 +1,50 @@
+{
+  "id": "gameseries-old-filmed",
+  "area": "games",
+  "prompt": "Name a video game series",
+  "poolId": "gameseries",
+  "difficulty": "easy",
+  "vein": "Old series turned into films",
+  "filters": [
+    {
+      "rule": "First game before 2000",
+      "test": {
+        "tag": "debut",
+        "op": "<",
+        "value": 2000
+      }
+    },
+    {
+      "rule": "Not named after its hero",
+      "test": {
+        "tag": "namedAfterHero",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Made into a film",
+      "test": {
+        "tag": "film",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "Not a role-playing game",
+      "test": {
+        "tag": "genre",
+        "op": "!=",
+        "value": "rpg"
+      }
+    },
+    {
+      "rule": "Name has two or more words",
+      "test": {
+        "tag": "words",
+        "op": ">=",
+        "value": 2
+      }
+    }
+  ]
+}

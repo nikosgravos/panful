@@ -1,0 +1,50 @@
+{
+  "id": "taylorsong-1989-misses",
+  "area": "music",
+  "prompt": "Name a Taylor Swift song",
+  "poolId": "taylorsong",
+  "difficulty": "medium",
+  "vein": "1989 singles that missed No. 1",
+  "filters": [
+    {
+      "rule": "Has an official music video",
+      "test": {
+        "tag": "video",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "Never reached US No. 1",
+      "test": {
+        "tag": "number1",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Not a country song",
+      "test": {
+        "tag": "country",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Came out before 2015",
+      "test": {
+        "tag": "year",
+        "op": "<",
+        "value": 2015
+      }
+    },
+    {
+      "rule": "Not on the album Red",
+      "test": {
+        "tag": "album",
+        "op": "!=",
+        "value": "red"
+      }
+    }
+  ]
+}

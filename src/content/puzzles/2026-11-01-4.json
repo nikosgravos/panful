@@ -1,0 +1,50 @@
+{
+  "id": "wintersport-flat-snow",
+  "area": "sport",
+  "prompt": "Name a winter sport",
+  "poolId": "wintersport",
+  "difficulty": "medium",
+  "vein": "Flat Olympic snow races",
+  "filters": [
+    {
+      "rule": "Doesn't go down a slope",
+      "test": {
+        "tag": "downhill",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Done on your own",
+      "test": {
+        "tag": "team",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "No big jumps",
+      "test": {
+        "tag": "jumps",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "At the Winter Olympics",
+      "test": {
+        "tag": "olympic",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "Done on snow",
+      "test": {
+        "tag": "surface",
+        "op": "==",
+        "value": "snow"
+      }
+    }
+  ]
+}

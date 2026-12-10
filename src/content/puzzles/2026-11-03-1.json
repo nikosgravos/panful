@@ -1,0 +1,50 @@
+{
+  "id": "bodydoes-on-purpose",
+  "area": "nature",
+  "prompt": "Name something your body does",
+  "poolId": "bodydoes",
+  "difficulty": "easy",
+  "vein": "Things you can choose to do",
+  "filters": [
+    {
+      "rule": "Not in your head or throat",
+      "test": {
+        "tag": "region",
+        "op": "!=",
+        "value": "head"
+      }
+    },
+    {
+      "rule": "Doesn't go on nonstop",
+      "test": {
+        "tag": "nonstop",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Can't happen in your sleep",
+      "test": {
+        "tag": "asleep",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "You can do it on purpose",
+      "test": {
+        "tag": "onPurpose",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "Not mainly when you're ill",
+      "test": {
+        "tag": "ill",
+        "op": "==",
+        "value": false
+      }
+    }
+  ]
+}

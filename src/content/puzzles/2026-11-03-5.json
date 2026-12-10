@@ -1,0 +1,50 @@
+{
+  "id": "asiacity-inland-renamed",
+  "area": "world",
+  "prompt": "Name a city in Asia",
+  "poolId": "asiacity",
+  "difficulty": "hard",
+  "vein": "Big inland cities that were renamed",
+  "filters": [
+    {
+      "rule": "Cars drive on the right",
+      "test": {
+        "tag": "drivesLeft",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "8 million people or more",
+      "test": {
+        "tag": "population",
+        "op": ">=",
+        "value": 8
+      }
+    },
+    {
+      "rule": "Never hosted the Olympics",
+      "test": {
+        "tag": "olympicHost",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Not on the coast",
+      "test": {
+        "tag": "coast",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Had another English name",
+      "test": {
+        "tag": "oldName",
+        "op": "==",
+        "value": true
+      }
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "id": "scientist-nobel-europe",
+  "area": "culture",
+  "prompt": "Name a scientist",
+  "poolId": "scientist",
+  "difficulty": "hard",
+  "vein": "Modern European Nobel winners, not physicists",
+  "filters": [
+    {
+      "rule": "Not a physicist",
+      "test": {
+        "tag": "field",
+        "op": "!=",
+        "value": "physics"
+      }
+    },
+    {
+      "rule": "Born in 1830 or later",
+      "test": {
+        "tag": "year",
+        "op": ">=",
+        "value": 1830
+      }
+    },
+    {
+      "rule": "No unit named after them",
+      "test": {
+        "tag": "namedUnit",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Born in Europe",
+      "test": {
+        "tag": "continent",
+        "op": "==",
+        "value": "europe"
+      }
+    },
+    {
+      "rule": "Won a Nobel Prize",
+      "test": {
+        "tag": "nobel",
+        "op": "==",
+        "value": true
+      }
+    }
+  ]
+}

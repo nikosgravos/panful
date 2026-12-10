@@ -1,0 +1,50 @@
+{
+  "id": "simpsons-shopkeepers",
+  "area": "screen",
+  "prompt": "Name a Simpsons character",
+  "poolId": "simpsons",
+  "difficulty": "medium",
+  "vein": "Springfield shopkeepers",
+  "filters": [
+    {
+      "rule": "Male",
+      "test": {
+        "tag": "female",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Not a Moe's Tavern regular",
+      "test": {
+        "tag": "moes",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Doesn't wear glasses",
+      "test": {
+        "tag": "glasses",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "A grown-up",
+      "test": {
+        "tag": "child",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Works in a shop, bar or diner",
+      "test": {
+        "tag": "work",
+        "op": "==",
+        "value": "shop"
+      }
+    }
+  ]
+}

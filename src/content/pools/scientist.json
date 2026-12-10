@@ -1,0 +1,1534 @@
+{
+ "id": "scientist",
+ "title": "Scientists",
+ "rules": "A real scientist, mathematician, inventor or medical pioneer famous for discoveries, by their usual name (Einstein, Marie Curie, Darwin). Philosophers count only when famous mainly for science. field = what they're best known for: physics, chemistry, biology, astronomy, maths, medicine, computing, invention. continent = where they were born: europe, americas, asia, africa, oceania. woman = a woman. nobel = won a Nobel Prize. namedUnit = a unit of measurement is named after them (newton, volt, watt, curie). year = the year they were born (negative for BC). hasLaw = a law, principle or theorem is named after them.",
+ "source": "Hand-made list: scripts/pools/lists/scientist.txt (npm run pool:list scientist)",
+ "built": "2026-12-10",
+ "answers": [
+  {
+   "id": "albert-einstein",
+   "name": "Albert Einstein",
+   "aliases": [
+    "einstein"
+   ],
+   "pop": 100,
+   "tags": {
+    "field": "physics",
+    "continent": "europe",
+    "woman": false,
+    "nobel": true,
+    "namedUnit": false,
+    "year": 1879,
+    "hasLaw": false
+   }
+  },
+  {
+   "id": "isaac-newton",
+   "name": "Isaac Newton",
+   "aliases": [
+    "newton",
+    "sir isaac newton"
+   ],
+   "pop": 95,
+   "tags": {
+    "field": "physics",
+    "continent": "europe",
+    "woman": false,
+    "nobel": false,
+    "namedUnit": true,
+    "year": 1643,
+    "hasLaw": true
+   }
+  },
+  {
+   "id": "charles-darwin",
+   "name": "Charles Darwin",
+   "aliases": [
+    "darwin"
+   ],
+   "pop": 85,
+   "tags": {
+    "field": "biology",
+    "continent": "europe",
+    "woman": false,
+    "nobel": false,
+    "namedUnit": false,
+    "year": 1809,
+    "hasLaw": false
+   }
+  },
+  {
+   "id": "marie-curie",
+   "name": "Marie Curie",
+   "aliases": [
+    "curie",
+    "madame curie",
+    "marie skłodowska-curie",
+    "marie sklodowska curie"
+   ],
+   "pop": 85,
+   "tags": {
+    "field": "chemistry",
+    "continent": "europe",
+    "woman": true,
+    "nobel": true,
+    "namedUnit": true,
+    "year": 1867,
+    "hasLaw": false
+   }
+  },
+  {
+   "id": "nikola-tesla",
+   "name": "Nikola Tesla",
+   "aliases": [
+    "tesla"
+   ],
+   "pop": 85,
+   "tags": {
+    "field": "invention",
+    "continent": "europe",
+    "woman": false,
+    "nobel": false,
+    "namedUnit": true,
+    "year": 1856,
+    "hasLaw": false
+   }
+  },
+  {
+   "id": "thomas-edison",
+   "name": "Thomas Edison",
+   "aliases": [
+    "edison",
+    "thomas alva edison"
+   ],
+   "pop": 80,
+   "tags": {
+    "field": "invention",
+    "continent": "americas",
+    "woman": false,
+    "nobel": false,
+    "namedUnit": false,
+    "year": 1847,
+    "hasLaw": false
+   }
+  },
+  {
+   "id": "galileo-galilei",
+   "name": "Galileo Galilei",
+   "aliases": [
+    "galileo"
+   ],
+   "pop": 80,
+   "tags": {
+    "field": "astronomy",
+    "continent": "europe",
+    "woman": false,
+    "nobel": false,
+    "namedUnit": true,
+    "year": 1564,
+    "hasLaw": false
+   }
+  },
+  {
+   "id": "stephen-hawking",
+   "name": "Stephen Hawking",
+   "aliases": [
+    "hawking"
+   ],
+   "pop": 80,
+   "tags": {
+    "field": "physics",
+    "continent": "europe",
+    "woman": false,
+    "nobel": false,
+    "namedUnit": false,
+    "year": 1942,
+    "hasLaw": false
+   }
+  },
+  {
+   "id": "louis-pasteur",
+   "name": "Louis Pasteur",
+   "aliases": [
+    "pasteur"
+   ],
+   "pop": 60,
+   "tags": {
+    "field": "biology",
+    "continent": "europe",
+    "woman": false,
+    "nobel": false,
+    "namedUnit": false,
+    "year": 1822,
+    "hasLaw": false
+   }
+  },
+  {
+   "id": "michael-faraday",
+   "name": "Michael Faraday",
+   "aliases": [
+    "faraday"
+   ],
+   "pop": 55,
+   "tags": {
+    "field": "physics",
+    "continent": "europe",
+    "woman": false,
+    "nobel": false,
+    "namedUnit": true,
+    "year": 1791,
+    "hasLaw": true
+   }
+  },
+  {
+   "id": "nicolaus-copernicus",
+   "name": "Nicolaus Copernicus",
+   "aliases": [
+    "copernicus"
+   ],
+   "pop": 55,
+   "tags": {
+    "field": "astronomy",
+    "continent": "europe",
+    "woman": false,
+    "nobel": false,
+    "namedUnit": false,
+    "year": 1473,
+    "hasLaw": false
+   }
+  },
+  {
+   "id": "archimedes",
+   "name": "Archimedes",
+   "pop": 55,
+   "tags": {
+    "field": "maths",
+    "continent": "europe",
+    "woman": false,
+    "nobel": false,
+    "namedUnit": false,
+    "year": -287,
+    "hasLaw": true
+   }
+  },
+  {
+   "id": "alan-turing",
+   "name": "Alan Turing",
+   "aliases": [
+    "turing"
+   ],
+   "pop": 55,
+   "tags": {
+    "field": "computing",
+    "continent": "europe",
+    "woman": false,
+    "nobel": false,
+    "namedUnit": false,
+    "year": 1912,
+    "hasLaw": false
+   }
+  },
+  {
+   "id": "gregor-mendel",
+   "name": "Gregor Mendel",
+   "aliases": [
+    "mendel"
+   ],
+   "pop": 50,
+   "tags": {
+    "field": "biology",
+    "continent": "europe",
+    "woman": false,
+    "nobel": false,
+    "namedUnit": false,
+    "year": 1822,
+    "hasLaw": true
+   }
+  },
+  {
+   "id": "pythagoras",
+   "name": "Pythagoras",
+   "pop": 50,
+   "tags": {
+    "field": "maths",
+    "continent": "europe",
+    "woman": false,
+    "nobel": false,
+    "namedUnit": false,
+    "year": -570,
+    "hasLaw": true
+   }
+  },
+  {
+   "id": "j-robert-oppenheimer",
+   "name": "J. Robert Oppenheimer",
+   "aliases": [
+    "oppenheimer",
+    "robert oppenheimer"
+   ],
+   "pop": 50,
+   "tags": {
+    "field": "physics",
+    "continent": "americas",
+    "woman": false,
+    "nobel": false,
+    "namedUnit": false,
+    "year": 1904,
+    "hasLaw": false
+   }
+  },
+  {
+   "id": "alexander-fleming",
+   "name": "Alexander Fleming",
+   "aliases": [
+    "fleming"
+   ],
+   "pop": 50,
+   "tags": {
+    "field": "medicine",
+    "continent": "europe",
+    "woman": false,
+    "nobel": true,
+    "namedUnit": false,
+    "year": 1881,
+    "hasLaw": false
+   }
+  },
+  {
+   "id": "niels-bohr",
+   "name": "Niels Bohr",
+   "aliases": [
+    "bohr"
+   ],
+   "pop": 45,
+   "tags": {
+    "field": "physics",
+    "continent": "europe",
+    "woman": false,
+    "nobel": true,
+    "namedUnit": false,
+    "year": 1885,
+    "hasLaw": false
+   }
+  },
+  {
+   "id": "richard-feynman",
+   "name": "Richard Feynman",
+   "aliases": [
+    "feynman"
+   ],
+   "pop": 45,
+   "tags": {
+    "field": "physics",
+    "continent": "americas",
+    "woman": false,
+    "nobel": true,
+    "namedUnit": false,
+    "year": 1918,
+    "hasLaw": false
+   }
+  },
+  {
+   "id": "johannes-kepler",
+   "name": "Johannes Kepler",
+   "aliases": [
+    "kepler"
+   ],
+   "pop": 45,
+   "tags": {
+    "field": "astronomy",
+    "continent": "europe",
+    "woman": false,
+    "nobel": false,
+    "namedUnit": false,
+    "year": 1571,
+    "hasLaw": true
+   }
+  },
+  {
+   "id": "ada-lovelace",
+   "name": "Ada Lovelace",
+   "aliases": [
+    "lovelace"
+   ],
+   "pop": 45,
+   "tags": {
+    "field": "computing",
+    "continent": "europe",
+    "woman": true,
+    "nobel": false,
+    "namedUnit": false,
+    "year": 1815,
+    "hasLaw": false
+   }
+  },
+  {
+   "id": "alexander-graham-bell",
+   "name": "Alexander Graham Bell",
+   "aliases": [
+    "graham bell"
+   ],
+   "pop": 45,
+   "tags": {
+    "field": "invention",
+    "continent": "europe",
+    "woman": false,
+    "nobel": false,
+    "namedUnit": true,
+    "year": 1847,
+    "hasLaw": false
+   }
+  },
+  {
+   "id": "jane-goodall",
+   "name": "Jane Goodall",
+   "aliases": [
+    "goodall"
+   ],
+   "pop": 40,
+   "tags": {
+    "field": "biology",
+    "continent": "europe",
+    "woman": true,
+    "nobel": false,
+    "namedUnit": false,
+    "year": 1934,
+    "hasLaw": false
+   }
+  },
+  {
+   "id": "leonardo-da-vinci",
+   "name": "Leonardo da Vinci",
+   "aliases": [
+    "da vinci",
+    "leonardo"
+   ],
+   "pop": 40,
+   "tags": {
+    "field": "invention",
+    "continent": "europe",
+    "woman": false,
+    "nobel": false,
+    "namedUnit": false,
+    "year": 1452,
+    "hasLaw": false
+   }
+  },
+  {
+   "id": "ernest-rutherford",
+   "name": "Ernest Rutherford",
+   "aliases": [
+    "rutherford"
+   ],
+   "pop": 35,
+   "tags": {
+    "field": "physics",
+    "continent": "oceania",
+    "woman": false,
+    "nobel": true,
+    "namedUnit": true,
+    "year": 1871,
+    "hasLaw": false
+   }
+  },
+  {
+   "id": "max-planck",
+   "name": "Max Planck",
+   "aliases": [
+    "planck"
+   ],
+   "pop": 35,
+   "tags": {
+    "field": "physics",
+    "continent": "europe",
+    "woman": false,
+    "nobel": true,
+    "namedUnit": false,
+    "year": 1858,
+    "hasLaw": true
+   }
+  },
+  {
+   "id": "werner-heisenberg",
+   "name": "Werner Heisenberg",
+   "aliases": [
+    "heisenberg"
+   ],
+   "pop": 35,
+   "tags": {
+    "field": "physics",
+    "continent": "europe",
+    "woman": false,
+    "nobel": true,
+    "namedUnit": false,
+    "year": 1901,
+    "hasLaw": true
+   }
+  },
+  {
+   "id": "erwin-schrodinger",
+   "name": "Erwin Schrödinger",
+   "aliases": [
+    "schrodinger",
+    "schroedinger",
+    "schrödinger"
+   ],
+   "pop": 35,
+   "tags": {
+    "field": "physics",
+    "continent": "europe",
+    "woman": false,
+    "nobel": true,
+    "namedUnit": false,
+    "year": 1887,
+    "hasLaw": false
+   }
+  },
+  {
+   "id": "edwin-hubble",
+   "name": "Edwin Hubble",
+   "aliases": [
+    "hubble"
+   ],
+   "pop": 35,
+   "tags": {
+    "field": "astronomy",
+    "continent": "americas",
+    "woman": false,
+    "nobel": false,
+    "namedUnit": false,
+    "year": 1889,
+    "hasLaw": true
+   }
+  },
+  {
+   "id": "carl-sagan",
+   "name": "Carl Sagan",
+   "aliases": [
+    "sagan"
+   ],
+   "pop": 35,
+   "tags": {
+    "field": "astronomy",
+    "continent": "americas",
+    "woman": false,
+    "nobel": false,
+    "namedUnit": false,
+    "year": 1934,
+    "hasLaw": false
+   }
+  },
+  {
+   "id": "neil-degrasse-tyson",
+   "name": "Neil deGrasse Tyson",
+   "aliases": [
+    "neil degrasse tyson",
+    "neil tyson"
+   ],
+   "pop": 35,
+   "tags": {
+    "field": "astronomy",
+    "continent": "americas",
+    "woman": false,
+    "nobel": false,
+    "namedUnit": false,
+    "year": 1958,
+    "hasLaw": false
+   }
+  },
+  {
+   "id": "rosalind-franklin",
+   "name": "Rosalind Franklin",
+   "aliases": [
+    "rosalind"
+   ],
+   "pop": 35,
+   "tags": {
+    "field": "chemistry",
+    "continent": "europe",
+    "woman": true,
+    "nobel": false,
+    "namedUnit": false,
+    "year": 1920,
+    "hasLaw": false
+   }
+  },
+  {
+   "id": "edward-jenner",
+   "name": "Edward Jenner",
+   "aliases": [
+    "jenner"
+   ],
+   "pop": 35,
+   "tags": {
+    "field": "medicine",
+    "continent": "europe",
+    "woman": false,
+    "nobel": false,
+    "namedUnit": false,
+    "year": 1749,
+    "hasLaw": false
+   }
+  },
+  {
+   "id": "florence-nightingale",
+   "name": "Florence Nightingale",
+   "aliases": [
+    "nightingale"
+   ],
+   "pop": 35,
+   "tags": {
+    "field": "medicine",
+    "continent": "europe",
+    "woman": true,
+    "nobel": false,
+    "namedUnit": false,
+    "year": 1820,
+    "hasLaw": false
+   }
+  },
+  {
+   "id": "alfred-nobel",
+   "name": "Alfred Nobel",
+   "pop": 35,
+   "tags": {
+    "field": "chemistry",
+    "continent": "europe",
+    "woman": false,
+    "nobel": false,
+    "namedUnit": false,
+    "year": 1833,
+    "hasLaw": false
+   }
+  },
+  {
+   "id": "benjamin-franklin",
+   "name": "Benjamin Franklin",
+   "aliases": [
+    "ben franklin"
+   ],
+   "pop": 35,
+   "tags": {
+    "field": "invention",
+    "continent": "americas",
+    "woman": false,
+    "nobel": false,
+    "namedUnit": true,
+    "year": 1706,
+    "hasLaw": false
+   }
+  },
+  {
+   "id": "sigmund-freud",
+   "name": "Sigmund Freud",
+   "aliases": [
+    "freud"
+   ],
+   "pop": 35,
+   "tags": {
+    "field": "medicine",
+    "continent": "europe",
+    "woman": false,
+    "nobel": false,
+    "namedUnit": false,
+    "year": 1856,
+    "hasLaw": false
+   }
+  },
+  {
+   "id": "euclid",
+   "name": "Euclid",
+   "pop": 30,
+   "tags": {
+    "field": "maths",
+    "continent": "africa",
+    "woman": false,
+    "nobel": false,
+    "namedUnit": false,
+    "year": -325,
+    "hasLaw": false
+   }
+  },
+  {
+   "id": "james-clerk-maxwell",
+   "name": "James Clerk Maxwell",
+   "aliases": [
+    "maxwell",
+    "james maxwell"
+   ],
+   "pop": 30,
+   "tags": {
+    "field": "physics",
+    "continent": "europe",
+    "woman": false,
+    "nobel": false,
+    "namedUnit": true,
+    "year": 1831,
+    "hasLaw": false
+   }
+  },
+  {
+   "id": "lord-kelvin",
+   "name": "Lord Kelvin",
+   "aliases": [
+    "kelvin",
+    "william thomson"
+   ],
+   "pop": 30,
+   "tags": {
+    "field": "physics",
+    "continent": "europe",
+    "woman": false,
+    "nobel": false,
+    "namedUnit": true,
+    "year": 1824,
+    "hasLaw": false
+   }
+  },
+  {
+   "id": "hippocrates",
+   "name": "Hippocrates",
+   "pop": 30,
+   "tags": {
+    "field": "medicine",
+    "continent": "europe",
+    "woman": false,
+    "nobel": false,
+    "namedUnit": false,
+    "year": -460,
+    "hasLaw": false
+   }
+  },
+  {
+   "id": "charles-babbage",
+   "name": "Charles Babbage",
+   "aliases": [
+    "babbage"
+   ],
+   "pop": 30,
+   "tags": {
+    "field": "computing",
+    "continent": "europe",
+    "woman": false,
+    "nobel": false,
+    "namedUnit": false,
+    "year": 1791,
+    "hasLaw": false
+   }
+  },
+  {
+   "id": "tim-berners-lee",
+   "name": "Tim Berners-Lee",
+   "aliases": [
+    "berners-lee",
+    "tim berners lee"
+   ],
+   "pop": 30,
+   "tags": {
+    "field": "computing",
+    "continent": "europe",
+    "woman": false,
+    "nobel": false,
+    "namedUnit": false,
+    "year": 1955,
+    "hasLaw": false
+   }
+  },
+  {
+   "id": "james-watt",
+   "name": "James Watt",
+   "aliases": [
+    "watt"
+   ],
+   "pop": 30,
+   "tags": {
+    "field": "invention",
+    "continent": "europe",
+    "woman": false,
+    "nobel": false,
+    "namedUnit": true,
+    "year": 1736,
+    "hasLaw": false
+   }
+  },
+  {
+   "id": "dmitri-mendeleev",
+   "name": "Dmitri Mendeleev",
+   "aliases": [
+    "mendeleev",
+    "mendeleyev"
+   ],
+   "pop": 30,
+   "tags": {
+    "field": "chemistry",
+    "continent": "europe",
+    "woman": false,
+    "nobel": false,
+    "namedUnit": false,
+    "year": 1834,
+    "hasLaw": false
+   }
+  },
+  {
+   "id": "david-attenborough",
+   "name": "David Attenborough",
+   "aliases": [
+    "attenborough",
+    "sir david attenborough"
+   ],
+   "pop": 30,
+   "tags": {
+    "field": "biology",
+    "continent": "europe",
+    "woman": false,
+    "nobel": false,
+    "namedUnit": false,
+    "year": 1926,
+    "hasLaw": false
+   }
+  },
+  {
+   "id": "antoine-lavoisier",
+   "name": "Antoine Lavoisier",
+   "aliases": [
+    "lavoisier"
+   ],
+   "pop": 25,
+   "tags": {
+    "field": "chemistry",
+    "continent": "europe",
+    "woman": false,
+    "nobel": false,
+    "namedUnit": false,
+    "year": 1743,
+    "hasLaw": true
+   }
+  },
+  {
+   "id": "enrico-fermi",
+   "name": "Enrico Fermi",
+   "aliases": [
+    "fermi"
+   ],
+   "pop": 25,
+   "tags": {
+    "field": "physics",
+    "continent": "europe",
+    "woman": false,
+    "nobel": true,
+    "namedUnit": true,
+    "year": 1901,
+    "hasLaw": false
+   }
+  },
+  {
+   "id": "robert-boyle",
+   "name": "Robert Boyle",
+   "aliases": [
+    "boyle"
+   ],
+   "pop": 25,
+   "tags": {
+    "field": "chemistry",
+    "continent": "europe",
+    "woman": false,
+    "nobel": false,
+    "namedUnit": false,
+    "year": 1627,
+    "hasLaw": true
+   }
+  },
+  {
+   "id": "robert-hooke",
+   "name": "Robert Hooke",
+   "aliases": [
+    "hooke"
+   ],
+   "pop": 25,
+   "tags": {
+    "field": "physics",
+    "continent": "europe",
+    "woman": false,
+    "nobel": false,
+    "namedUnit": false,
+    "year": 1635,
+    "hasLaw": true
+   }
+  },
+  {
+   "id": "edmond-halley",
+   "name": "Edmond Halley",
+   "aliases": [
+    "halley",
+    "edmund halley"
+   ],
+   "pop": 25,
+   "tags": {
+    "field": "astronomy",
+    "continent": "europe",
+    "woman": false,
+    "nobel": false,
+    "namedUnit": false,
+    "year": 1656,
+    "hasLaw": false
+   }
+  },
+  {
+   "id": "james-watson",
+   "name": "James Watson",
+   "aliases": [
+    "watson"
+   ],
+   "pop": 25,
+   "tags": {
+    "field": "biology",
+    "continent": "americas",
+    "woman": false,
+    "nobel": true,
+    "namedUnit": false,
+    "year": 1928,
+    "hasLaw": false
+   }
+  },
+  {
+   "id": "francis-crick",
+   "name": "Francis Crick",
+   "aliases": [
+    "crick"
+   ],
+   "pop": 25,
+   "tags": {
+    "field": "biology",
+    "continent": "europe",
+    "woman": false,
+    "nobel": true,
+    "namedUnit": false,
+    "year": 1916,
+    "hasLaw": false
+   }
+  },
+  {
+   "id": "jonas-salk",
+   "name": "Jonas Salk",
+   "aliases": [
+    "salk"
+   ],
+   "pop": 25,
+   "tags": {
+    "field": "medicine",
+    "continent": "americas",
+    "woman": false,
+    "nobel": false,
+    "namedUnit": false,
+    "year": 1914,
+    "hasLaw": false
+   }
+  },
+  {
+   "id": "alessandro-volta",
+   "name": "Alessandro Volta",
+   "aliases": [
+    "volta"
+   ],
+   "pop": 25,
+   "tags": {
+    "field": "physics",
+    "continent": "europe",
+    "woman": false,
+    "nobel": false,
+    "namedUnit": true,
+    "year": 1745,
+    "hasLaw": false
+   }
+  },
+  {
+   "id": "anders-celsius",
+   "name": "Anders Celsius",
+   "aliases": [
+    "celsius"
+   ],
+   "pop": 25,
+   "tags": {
+    "field": "astronomy",
+    "continent": "europe",
+    "woman": false,
+    "nobel": false,
+    "namedUnit": true,
+    "year": 1701,
+    "hasLaw": false
+   }
+  },
+  {
+   "id": "blaise-pascal",
+   "name": "Blaise Pascal",
+   "aliases": [
+    "pascal"
+   ],
+   "pop": 25,
+   "tags": {
+    "field": "maths",
+    "continent": "europe",
+    "woman": false,
+    "nobel": false,
+    "namedUnit": true,
+    "year": 1623,
+    "hasLaw": true
+   }
+  },
+  {
+   "id": "katherine-johnson",
+   "name": "Katherine Johnson",
+   "pop": 25,
+   "tags": {
+    "field": "maths",
+    "continent": "americas",
+    "woman": true,
+    "nobel": false,
+    "namedUnit": false,
+    "year": 1918,
+    "hasLaw": false
+   }
+  },
+  {
+   "id": "ivan-pavlov",
+   "name": "Ivan Pavlov",
+   "aliases": [
+    "pavlov"
+   ],
+   "pop": 25,
+   "tags": {
+    "field": "medicine",
+    "continent": "europe",
+    "woman": false,
+    "nobel": true,
+    "namedUnit": false,
+    "year": 1849,
+    "hasLaw": false
+   }
+  },
+  {
+   "id": "carl-linnaeus",
+   "name": "Carl Linnaeus",
+   "aliases": [
+    "linnaeus"
+   ],
+   "pop": 20,
+   "tags": {
+    "field": "biology",
+    "continent": "europe",
+    "woman": false,
+    "nobel": false,
+    "namedUnit": false,
+    "year": 1707,
+    "hasLaw": false
+   }
+  },
+  {
+   "id": "daniel-fahrenheit",
+   "name": "Daniel Fahrenheit",
+   "aliases": [
+    "fahrenheit"
+   ],
+   "pop": 20,
+   "tags": {
+    "field": "physics",
+    "continent": "europe",
+    "woman": false,
+    "nobel": false,
+    "namedUnit": true,
+    "year": 1686,
+    "hasLaw": false
+   }
+  },
+  {
+   "id": "wilhelm-rontgen",
+   "name": "Wilhelm Röntgen",
+   "aliases": [
+    "rontgen",
+    "roentgen",
+    "röntgen"
+   ],
+   "pop": 20,
+   "tags": {
+    "field": "physics",
+    "continent": "europe",
+    "woman": false,
+    "nobel": true,
+    "namedUnit": true,
+    "year": 1845,
+    "hasLaw": false
+   }
+  },
+  {
+   "id": "lise-meitner",
+   "name": "Lise Meitner",
+   "aliases": [
+    "meitner"
+   ],
+   "pop": 20,
+   "tags": {
+    "field": "physics",
+    "continent": "europe",
+    "woman": true,
+    "nobel": false,
+    "namedUnit": false,
+    "year": 1878,
+    "hasLaw": false
+   }
+  },
+  {
+   "id": "peter-higgs",
+   "name": "Peter Higgs",
+   "aliases": [
+    "higgs"
+   ],
+   "pop": 20,
+   "tags": {
+    "field": "physics",
+    "continent": "europe",
+    "woman": false,
+    "nobel": true,
+    "namedUnit": false,
+    "year": 1929,
+    "hasLaw": false
+   }
+  },
+  {
+   "id": "carl-friedrich-gauss",
+   "name": "Carl Friedrich Gauss",
+   "aliases": [
+    "gauss"
+   ],
+   "pop": 20,
+   "tags": {
+    "field": "maths",
+    "continent": "europe",
+    "woman": false,
+    "nobel": false,
+    "namedUnit": true,
+    "year": 1777,
+    "hasLaw": true
+   }
+  },
+  {
+   "id": "leonhard-euler",
+   "name": "Leonhard Euler",
+   "aliases": [
+    "euler"
+   ],
+   "pop": 20,
+   "tags": {
+    "field": "maths",
+    "continent": "europe",
+    "woman": false,
+    "nobel": false,
+    "namedUnit": false,
+    "year": 1707,
+    "hasLaw": true
+   }
+  },
+  {
+   "id": "john-dalton",
+   "name": "John Dalton",
+   "aliases": [
+    "dalton"
+   ],
+   "pop": 20,
+   "tags": {
+    "field": "chemistry",
+    "continent": "europe",
+    "woman": false,
+    "nobel": false,
+    "namedUnit": true,
+    "year": 1766,
+    "hasLaw": true
+   }
+  },
+  {
+   "id": "guglielmo-marconi",
+   "name": "Guglielmo Marconi",
+   "aliases": [
+    "marconi"
+   ],
+   "pop": 20,
+   "tags": {
+    "field": "invention",
+    "continent": "europe",
+    "woman": false,
+    "nobel": true,
+    "namedUnit": false,
+    "year": 1874,
+    "hasLaw": false
+   }
+  },
+  {
+   "id": "brian-cox",
+   "name": "Brian Cox",
+   "aliases": [
+    "professor brian cox"
+   ],
+   "pop": 20,
+   "tags": {
+    "field": "physics",
+    "continent": "europe",
+    "woman": false,
+    "nobel": false,
+    "namedUnit": false,
+    "year": 1968,
+    "hasLaw": false
+   }
+  },
+  {
+   "id": "william-herschel",
+   "name": "William Herschel",
+   "aliases": [
+    "herschel"
+   ],
+   "pop": 15,
+   "tags": {
+    "field": "astronomy",
+    "continent": "europe",
+    "woman": false,
+    "nobel": false,
+    "namedUnit": false,
+    "year": 1738,
+    "hasLaw": false
+   }
+  },
+  {
+   "id": "joseph-lister",
+   "name": "Joseph Lister",
+   "aliases": [
+    "lister"
+   ],
+   "pop": 15,
+   "tags": {
+    "field": "medicine",
+    "continent": "europe",
+    "woman": false,
+    "nobel": false,
+    "namedUnit": false,
+    "year": 1827,
+    "hasLaw": false
+   }
+  },
+  {
+   "id": "andre-marie-ampere",
+   "name": "André-Marie Ampère",
+   "aliases": [
+    "ampere",
+    "ampère",
+    "andre ampere"
+   ],
+   "pop": 15,
+   "tags": {
+    "field": "physics",
+    "continent": "europe",
+    "woman": false,
+    "nobel": false,
+    "namedUnit": true,
+    "year": 1775,
+    "hasLaw": true
+   }
+  },
+  {
+   "id": "georg-ohm",
+   "name": "Georg Ohm",
+   "aliases": [
+    "ohm"
+   ],
+   "pop": 15,
+   "tags": {
+    "field": "physics",
+    "continent": "europe",
+    "woman": false,
+    "nobel": false,
+    "namedUnit": true,
+    "year": 1789,
+    "hasLaw": true
+   }
+  },
+  {
+   "id": "heinrich-hertz",
+   "name": "Heinrich Hertz",
+   "aliases": [
+    "hertz"
+   ],
+   "pop": 15,
+   "tags": {
+    "field": "physics",
+    "continent": "europe",
+    "woman": false,
+    "nobel": false,
+    "namedUnit": true,
+    "year": 1857,
+    "hasLaw": false
+   }
+  },
+  {
+   "id": "james-joule",
+   "name": "James Joule",
+   "aliases": [
+    "joule"
+   ],
+   "pop": 15,
+   "tags": {
+    "field": "physics",
+    "continent": "europe",
+    "woman": false,
+    "nobel": false,
+    "namedUnit": true,
+    "year": 1818,
+    "hasLaw": true
+   }
+  },
+  {
+   "id": "emmy-noether",
+   "name": "Emmy Noether",
+   "aliases": [
+    "noether"
+   ],
+   "pop": 15,
+   "tags": {
+    "field": "maths",
+    "continent": "europe",
+    "woman": true,
+    "nobel": false,
+    "namedUnit": false,
+    "year": 1882,
+    "hasLaw": true
+   }
+  },
+  {
+   "id": "linus-pauling",
+   "name": "Linus Pauling",
+   "aliases": [
+    "pauling"
+   ],
+   "pop": 15,
+   "tags": {
+    "field": "chemistry",
+    "continent": "americas",
+    "woman": false,
+    "nobel": true,
+    "namedUnit": false,
+    "year": 1901,
+    "hasLaw": false
+   }
+  },
+  {
+   "id": "rachel-carson",
+   "name": "Rachel Carson",
+   "pop": 15,
+   "tags": {
+    "field": "biology",
+    "continent": "americas",
+    "woman": true,
+    "nobel": false,
+    "namedUnit": false,
+    "year": 1907,
+    "hasLaw": false
+   }
+  },
+  {
+   "id": "hypatia",
+   "name": "Hypatia",
+   "pop": 15,
+   "tags": {
+    "field": "maths",
+    "continent": "africa",
+    "woman": true,
+    "nobel": false,
+    "namedUnit": false,
+    "year": 370,
+    "hasLaw": false
+   }
+  },
+  {
+   "id": "srinivasa-ramanujan",
+   "name": "Srinivasa Ramanujan",
+   "aliases": [
+    "ramanujan"
+   ],
+   "pop": 15,
+   "tags": {
+    "field": "maths",
+    "continent": "asia",
+    "woman": false,
+    "nobel": false,
+    "namedUnit": false,
+    "year": 1887,
+    "hasLaw": false
+   }
+  },
+  {
+   "id": "tycho-brahe",
+   "name": "Tycho Brahe",
+   "aliases": [
+    "tycho",
+    "brahe"
+   ],
+   "pop": 15,
+   "tags": {
+    "field": "astronomy",
+    "continent": "europe",
+    "woman": false,
+    "nobel": false,
+    "namedUnit": false,
+    "year": 1546,
+    "hasLaw": false
+   }
+  },
+  {
+   "id": "amedeo-avogadro",
+   "name": "Amedeo Avogadro",
+   "aliases": [
+    "avogadro"
+   ],
+   "pop": 15,
+   "tags": {
+    "field": "chemistry",
+    "continent": "europe",
+    "woman": false,
+    "nobel": false,
+    "namedUnit": false,
+    "year": 1776,
+    "hasLaw": true
+   }
+  },
+  {
+   "id": "samuel-morse",
+   "name": "Samuel Morse",
+   "aliases": [
+    "morse"
+   ],
+   "pop": 15,
+   "tags": {
+    "field": "invention",
+    "continent": "americas",
+    "woman": false,
+    "nobel": false,
+    "namedUnit": false,
+    "year": 1791,
+    "hasLaw": false
+   }
+  },
+  {
+   "id": "john-logie-baird",
+   "name": "John Logie Baird",
+   "aliases": [
+    "logie baird"
+   ],
+   "pop": 15,
+   "tags": {
+    "field": "invention",
+    "continent": "europe",
+    "woman": false,
+    "nobel": false,
+    "namedUnit": false,
+    "year": 1888,
+    "hasLaw": false
+   }
+  },
+  {
+   "id": "grace-hopper",
+   "name": "Grace Hopper",
+   "pop": 15,
+   "tags": {
+    "field": "computing",
+    "continent": "americas",
+    "woman": true,
+    "nobel": false,
+    "namedUnit": false,
+    "year": 1906,
+    "hasLaw": false
+   }
+  },
+  {
+   "id": "henri-becquerel",
+   "name": "Henri Becquerel",
+   "aliases": [
+    "becquerel"
+   ],
+   "pop": 10,
+   "tags": {
+    "field": "physics",
+    "continent": "europe",
+    "woman": false,
+    "nobel": true,
+    "namedUnit": true,
+    "year": 1852,
+    "hasLaw": false
+   }
+  },
+  {
+   "id": "avicenna",
+   "name": "Avicenna",
+   "aliases": [
+    "ibn sina"
+   ],
+   "pop": 10,
+   "tags": {
+    "field": "medicine",
+    "continent": "asia",
+    "woman": false,
+    "nobel": false,
+    "namedUnit": false,
+    "year": 980,
+    "hasLaw": false
+   }
+  },
+  {
+   "id": "al-khwarizmi",
+   "name": "Al-Khwarizmi",
+   "aliases": [
+    "al khwarizmi",
+    "alkhwarizmi"
+   ],
+   "pop": 10,
+   "tags": {
+    "field": "maths",
+    "continent": "asia",
+    "woman": false,
+    "nobel": false,
+    "namedUnit": false,
+    "year": 780,
+    "hasLaw": false
+   }
+  },
+  {
+   "id": "jennifer-doudna",
+   "name": "Jennifer Doudna",
+   "aliases": [
+    "doudna"
+   ],
+   "pop": 10,
+   "tags": {
+    "field": "biology",
+    "continent": "americas",
+    "woman": true,
+    "nobel": true,
+    "namedUnit": false,
+    "year": 1964,
+    "hasLaw": false
+   }
+  },
+  {
+   "id": "dorothy-hodgkin",
+   "name": "Dorothy Hodgkin",
+   "aliases": [
+    "hodgkin"
+   ],
+   "pop": 10,
+   "tags": {
+    "field": "chemistry",
+    "continent": "europe",
+    "woman": true,
+    "nobel": true,
+    "namedUnit": false,
+    "year": 1910,
+    "hasLaw": false
+   }
+  }
+ ]
+}

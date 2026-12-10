@@ -1,0 +1,947 @@
+{
+ "id": "animallogo",
+ "title": "Brands with an animal logo",
+ "rules": "A brand or company whose logo shows an animal (Ferrari, Puma, Lacoste), by its usual name. Mascots that aren't in the logo don't count. animal = the animal: horse, cat (lions, tigers, jaguars and other cats), bird, bull (bulls, cows, rams, stags and other horned animals), reptile, sea (fish, whales, dolphins, shells), dog, mythical (griffins, dragons, unicorns, mermaids), other. industry = car (cars and trucks), clothing (clothes, shoes, sport), drink (drinks and alcohol), food, tech (software, apps, websites), media (books, films, TV), money (banks and finance), other. from = where the brand comes from: usa, uk, italy, germany, france, japan, other. founded = the year the company was founded. nameIsAnimal = the brand's name is or includes the animal's name (Puma, Red Bull, Firefox). wild = the animal is a wild one (not a farm animal, pet or mythical creature). colourLogo = the logo is usually in colour (not just black, white or one flat colour).",
+ "source": "Hand-made list: scripts/pools/lists/animallogo.txt (npm run pool:list animallogo)",
+ "built": "2026-12-10",
+ "answers": [
+  {
+   "id": "ferrari",
+   "name": "Ferrari",
+   "pop": 100,
+   "tags": {
+    "animal": "horse",
+    "industry": "car",
+    "from": "italy",
+    "founded": 1939,
+    "nameIsAnimal": false,
+    "wild": false,
+    "colourLogo": true
+   }
+  },
+  {
+   "id": "lamborghini",
+   "name": "Lamborghini",
+   "aliases": [
+    "lambo"
+   ],
+   "pop": 90,
+   "tags": {
+    "animal": "bull",
+    "industry": "car",
+    "from": "italy",
+    "founded": 1963,
+    "nameIsAnimal": false,
+    "wild": false,
+    "colourLogo": true
+   }
+  },
+  {
+   "id": "puma",
+   "name": "Puma",
+   "pop": 90,
+   "tags": {
+    "animal": "cat",
+    "industry": "clothing",
+    "from": "germany",
+    "founded": 1948,
+    "nameIsAnimal": true,
+    "wild": true,
+    "colourLogo": false
+   }
+  },
+  {
+   "id": "jaguar",
+   "name": "Jaguar",
+   "aliases": [
+    "jag"
+   ],
+   "pop": 80,
+   "tags": {
+    "animal": "cat",
+    "industry": "car",
+    "from": "uk",
+    "founded": 1922,
+    "nameIsAnimal": true,
+    "wild": true,
+    "colourLogo": false
+   }
+  },
+  {
+   "id": "lacoste",
+   "name": "Lacoste",
+   "pop": 80,
+   "tags": {
+    "animal": "reptile",
+    "industry": "clothing",
+    "from": "france",
+    "founded": 1933,
+    "nameIsAnimal": false,
+    "wild": true,
+    "colourLogo": true
+   }
+  },
+  {
+   "id": "twitter",
+   "name": "Twitter",
+   "pop": 80,
+   "tags": {
+    "animal": "bird",
+    "industry": "tech",
+    "from": "usa",
+    "founded": 2006,
+    "nameIsAnimal": false,
+    "wild": true,
+    "colourLogo": false
+   }
+  },
+  {
+   "id": "red-bull",
+   "name": "Red Bull",
+   "pop": 70,
+   "tags": {
+    "animal": "bull",
+    "industry": "drink",
+    "from": "other",
+    "founded": 1987,
+    "nameIsAnimal": true,
+    "wild": false,
+    "colourLogo": true
+   }
+  },
+  {
+   "id": "peugeot",
+   "name": "Peugeot",
+   "pop": 65,
+   "tags": {
+    "animal": "cat",
+    "industry": "car",
+    "from": "france",
+    "founded": 1810,
+    "nameIsAnimal": false,
+    "wild": true,
+    "colourLogo": false
+   }
+  },
+  {
+   "id": "porsche",
+   "name": "Porsche",
+   "pop": 65,
+   "tags": {
+    "animal": "horse",
+    "industry": "car",
+    "from": "germany",
+    "founded": 1931,
+    "nameIsAnimal": false,
+    "wild": false,
+    "colourLogo": true
+   }
+  },
+  {
+   "id": "penguin-books",
+   "name": "Penguin Books",
+   "aliases": [
+    "penguin",
+    "penguin random house"
+   ],
+   "pop": 55,
+   "tags": {
+    "animal": "bird",
+    "industry": "media",
+    "from": "uk",
+    "founded": 1935,
+    "nameIsAnimal": true,
+    "wild": true,
+    "colourLogo": true
+   }
+  },
+  {
+   "id": "firefox",
+   "name": "Firefox",
+   "aliases": [
+    "mozilla firefox"
+   ],
+   "pop": 55,
+   "tags": {
+    "animal": "other",
+    "industry": "tech",
+    "from": "usa",
+    "founded": 2004,
+    "nameIsAnimal": true,
+    "wild": true,
+    "colourLogo": true
+   }
+  },
+  {
+   "id": "wwf",
+   "name": "WWF",
+   "aliases": [
+    "world wildlife fund"
+   ],
+   "pop": 55,
+   "tags": {
+    "animal": "other",
+    "industry": "other",
+    "from": "other",
+    "founded": 1961,
+    "nameIsAnimal": false,
+    "wild": true,
+    "colourLogo": false
+   }
+  },
+  {
+   "id": "ford-mustang",
+   "name": "Ford Mustang",
+   "aliases": [
+    "mustang"
+   ],
+   "pop": 50,
+   "tags": {
+    "animal": "horse",
+    "industry": "car",
+    "from": "usa",
+    "founded": 1964,
+    "nameIsAnimal": true,
+    "wild": true,
+    "colourLogo": false
+   }
+  },
+  {
+   "id": "duolingo",
+   "name": "Duolingo",
+   "pop": 50,
+   "tags": {
+    "animal": "bird",
+    "industry": "tech",
+    "from": "usa",
+    "founded": 2011,
+    "nameIsAnimal": false,
+    "wild": true,
+    "colourLogo": true
+   }
+  },
+  {
+   "id": "starbucks",
+   "name": "Starbucks",
+   "pop": 45,
+   "tags": {
+    "animal": "mythical",
+    "industry": "drink",
+    "from": "usa",
+    "founded": 1971,
+    "nameIsAnimal": false,
+    "wild": false,
+    "colourLogo": true
+   }
+  },
+  {
+   "id": "playboy",
+   "name": "Playboy",
+   "pop": 40,
+   "tags": {
+    "animal": "other",
+    "industry": "media",
+    "from": "usa",
+    "founded": 1953,
+    "nameIsAnimal": false,
+    "wild": false,
+    "colourLogo": false
+   }
+  },
+  {
+   "id": "mgm",
+   "name": "MGM",
+   "aliases": [
+    "metro-goldwyn-mayer"
+   ],
+   "pop": 40,
+   "tags": {
+    "animal": "cat",
+    "industry": "media",
+    "from": "usa",
+    "founded": 1924,
+    "nameIsAnimal": false,
+    "wild": true,
+    "colourLogo": false
+   }
+  },
+  {
+   "id": "dodge",
+   "name": "Dodge",
+   "aliases": [
+    "ram",
+    "dodge ram",
+    "ram trucks"
+   ],
+   "pop": 35,
+   "tags": {
+    "animal": "bull",
+    "industry": "car",
+    "from": "usa",
+    "founded": 1900,
+    "nameIsAnimal": true,
+    "wild": false,
+    "colourLogo": false
+   }
+  },
+  {
+   "id": "alfa-romeo",
+   "name": "Alfa Romeo",
+   "pop": 35,
+   "tags": {
+    "animal": "reptile",
+    "industry": "car",
+    "from": "italy",
+    "founded": 1910,
+    "nameIsAnimal": false,
+    "wild": true,
+    "colourLogo": true
+   }
+  },
+  {
+   "id": "bacardi",
+   "name": "Bacardi",
+   "pop": 35,
+   "tags": {
+    "animal": "other",
+    "industry": "drink",
+    "from": "other",
+    "founded": 1862,
+    "nameIsAnimal": false,
+    "wild": true,
+    "colourLogo": false
+   }
+  },
+  {
+   "id": "jagermeister",
+   "name": "Jägermeister",
+   "aliases": [
+    "jagermeister"
+   ],
+   "pop": 35,
+   "tags": {
+    "animal": "bull",
+    "industry": "drink",
+    "from": "germany",
+    "founded": 1934,
+    "nameIsAnimal": false,
+    "wild": true,
+    "colourLogo": true
+   }
+  },
+  {
+   "id": "linux",
+   "name": "Linux",
+   "aliases": [
+    "tux"
+   ],
+   "pop": 30,
+   "tags": {
+    "animal": "bird",
+    "industry": "tech",
+    "from": "other",
+    "founded": 1991,
+    "nameIsAnimal": false,
+    "wild": true,
+    "colourLogo": true
+   }
+  },
+  {
+   "id": "ralph-lauren",
+   "name": "Ralph Lauren",
+   "aliases": [
+    "polo ralph lauren",
+    "polo"
+   ],
+   "pop": 30,
+   "tags": {
+    "animal": "horse",
+    "industry": "clothing",
+    "from": "usa",
+    "founded": 1967,
+    "nameIsAnimal": false,
+    "wild": false,
+    "colourLogo": false
+   }
+  },
+  {
+   "id": "dove",
+   "name": "Dove",
+   "pop": 30,
+   "tags": {
+    "animal": "bird",
+    "industry": "other",
+    "from": "uk",
+    "founded": 1957,
+    "nameIsAnimal": true,
+    "wild": true,
+    "colourLogo": false
+   }
+  },
+  {
+   "id": "greyhound",
+   "name": "Greyhound",
+   "aliases": [
+    "greyhound lines"
+   ],
+   "pop": 25,
+   "tags": {
+    "animal": "dog",
+    "industry": "other",
+    "from": "usa",
+    "founded": 1914,
+    "nameIsAnimal": true,
+    "wild": false,
+    "colourLogo": false
+   }
+  },
+  {
+   "id": "john-deere",
+   "name": "John Deere",
+   "pop": 25,
+   "tags": {
+    "animal": "bull",
+    "industry": "other",
+    "from": "usa",
+    "founded": 1837,
+    "nameIsAnimal": false,
+    "wild": true,
+    "colourLogo": true
+   }
+  },
+  {
+   "id": "chick-fil-a",
+   "name": "Chick-fil-A",
+   "aliases": [
+    "chick fil a"
+   ],
+   "pop": 25,
+   "tags": {
+    "animal": "bird",
+    "industry": "food",
+    "from": "usa",
+    "founded": 1946,
+    "nameIsAnimal": true,
+    "wild": false,
+    "colourLogo": false
+   }
+  },
+  {
+   "id": "abercrombie-fitch",
+   "name": "Abercrombie & Fitch",
+   "aliases": [
+    "abercrombie"
+   ],
+   "pop": 25,
+   "tags": {
+    "animal": "bull",
+    "industry": "clothing",
+    "from": "usa",
+    "founded": 1892,
+    "nameIsAnimal": false,
+    "wild": true,
+    "colourLogo": false
+   }
+  },
+  {
+   "id": "hollister",
+   "name": "Hollister",
+   "pop": 25,
+   "tags": {
+    "animal": "bird",
+    "industry": "clothing",
+    "from": "usa",
+    "founded": 2000,
+    "nameIsAnimal": false,
+    "wild": true,
+    "colourLogo": false
+   }
+  },
+  {
+   "id": "lloyds-bank",
+   "name": "Lloyds Bank",
+   "aliases": [
+    "lloyds",
+    "black horse"
+   ],
+   "pop": 25,
+   "tags": {
+    "animal": "horse",
+    "industry": "money",
+    "from": "uk",
+    "founded": 1765,
+    "nameIsAnimal": false,
+    "wild": false,
+    "colourLogo": false
+   }
+  },
+  {
+   "id": "grey-goose",
+   "name": "Grey Goose",
+   "pop": 20,
+   "tags": {
+    "animal": "bird",
+    "industry": "drink",
+    "from": "france",
+    "founded": 1997,
+    "nameIsAnimal": true,
+    "wild": true,
+    "colourLogo": false
+   }
+  },
+  {
+   "id": "mailchimp",
+   "name": "Mailchimp",
+   "pop": 20,
+   "tags": {
+    "animal": "other",
+    "industry": "tech",
+    "from": "usa",
+    "founded": 2001,
+    "nameIsAnimal": true,
+    "wild": true,
+    "colourLogo": false
+   }
+  },
+  {
+   "id": "vauxhall",
+   "name": "Vauxhall",
+   "pop": 20,
+   "tags": {
+    "animal": "mythical",
+    "industry": "car",
+    "from": "uk",
+    "founded": 1857,
+    "nameIsAnimal": false,
+    "wild": false,
+    "colourLogo": false
+   }
+  },
+  {
+   "id": "barclays",
+   "name": "Barclays",
+   "pop": 20,
+   "tags": {
+    "animal": "bird",
+    "industry": "money",
+    "from": "uk",
+    "founded": 1690,
+    "nameIsAnimal": false,
+    "wild": true,
+    "colourLogo": false
+   }
+  },
+  {
+   "id": "abarth",
+   "name": "Abarth",
+   "pop": 15,
+   "tags": {
+    "animal": "other",
+    "industry": "car",
+    "from": "italy",
+    "founded": 1949,
+    "nameIsAnimal": false,
+    "wild": true,
+    "colourLogo": true
+   }
+  },
+  {
+   "id": "holden",
+   "name": "Holden",
+   "pop": 15,
+   "tags": {
+    "animal": "cat",
+    "industry": "car",
+    "from": "other",
+    "founded": 1856,
+    "nameIsAnimal": false,
+    "wild": true,
+    "colourLogo": false
+   }
+  },
+  {
+   "id": "mack",
+   "name": "Mack",
+   "aliases": [
+    "mack trucks"
+   ],
+   "pop": 15,
+   "tags": {
+    "animal": "dog",
+    "industry": "car",
+    "from": "usa",
+    "founded": 1900,
+    "nameIsAnimal": false,
+    "wild": false,
+    "colourLogo": false
+   }
+  },
+  {
+   "id": "red-lobster",
+   "name": "Red Lobster",
+   "pop": 15,
+   "tags": {
+    "animal": "sea",
+    "industry": "food",
+    "from": "usa",
+    "founded": 1968,
+    "nameIsAnimal": true,
+    "wild": true,
+    "colourLogo": true
+   }
+  },
+  {
+   "id": "le-coq-sportif",
+   "name": "Le Coq Sportif",
+   "pop": 15,
+   "tags": {
+    "animal": "bird",
+    "industry": "clothing",
+    "from": "france",
+    "founded": 1882,
+    "nameIsAnimal": true,
+    "wild": false,
+    "colourLogo": true
+   }
+  },
+  {
+   "id": "onitsuka-tiger",
+   "name": "Onitsuka Tiger",
+   "pop": 15,
+   "tags": {
+    "animal": "cat",
+    "industry": "clothing",
+    "from": "japan",
+    "founded": 1949,
+    "nameIsAnimal": true,
+    "wild": true,
+    "colourLogo": false
+   }
+  },
+  {
+   "id": "camel",
+   "name": "Camel",
+   "aliases": [
+    "camel cigarettes"
+   ],
+   "pop": 15,
+   "tags": {
+    "animal": "other",
+    "industry": "other",
+    "from": "usa",
+    "founded": 1913,
+    "nameIsAnimal": true,
+    "wild": true,
+    "colourLogo": true
+   }
+  },
+  {
+   "id": "the-famous-grouse",
+   "name": "The Famous Grouse",
+   "aliases": [
+    "famous grouse"
+   ],
+   "pop": 15,
+   "tags": {
+    "animal": "bird",
+    "industry": "drink",
+    "from": "uk",
+    "founded": 1896,
+    "nameIsAnimal": true,
+    "wild": true,
+    "colourLogo": true
+   }
+  },
+  {
+   "id": "penguin-biscuits",
+   "name": "Penguin biscuits",
+   "aliases": [
+    "penguin bar"
+   ],
+   "pop": 15,
+   "tags": {
+    "animal": "bird",
+    "industry": "food",
+    "from": "uk",
+    "founded": 1932,
+    "nameIsAnimal": true,
+    "wild": true,
+    "colourLogo": true
+   }
+  },
+  {
+   "id": "lyle-s-golden-syrup",
+   "name": "Lyle's Golden Syrup",
+   "aliases": [
+    "golden syrup",
+    "lyles"
+   ],
+   "pop": 15,
+   "tags": {
+    "animal": "cat",
+    "industry": "food",
+    "from": "uk",
+    "founded": 1883,
+    "nameIsAnimal": false,
+    "wild": true,
+    "colourLogo": true
+   }
+  },
+  {
+   "id": "github",
+   "name": "GitHub",
+   "aliases": [
+    "octocat"
+   ],
+   "pop": 15,
+   "tags": {
+    "animal": "other",
+    "industry": "tech",
+    "from": "usa",
+    "founded": 2008,
+    "nameIsAnimal": false,
+    "wild": false,
+    "colourLogo": false
+   }
+  },
+  {
+   "id": "python",
+   "name": "Python",
+   "pop": 15,
+   "tags": {
+    "animal": "reptile",
+    "industry": "tech",
+    "from": "other",
+    "founded": 1991,
+    "nameIsAnimal": true,
+    "wild": true,
+    "colourLogo": true
+   }
+  },
+  {
+   "id": "nestle",
+   "name": "Nestlé",
+   "aliases": [
+    "nestle"
+   ],
+   "pop": 15,
+   "tags": {
+    "animal": "bird",
+    "industry": "food",
+    "from": "other",
+    "founded": 1866,
+    "nameIsAnimal": false,
+    "wild": true,
+    "colourLogo": false
+   }
+  },
+  {
+   "id": "merrill-lynch",
+   "name": "Merrill Lynch",
+   "pop": 10,
+   "tags": {
+    "animal": "bull",
+    "industry": "money",
+    "from": "usa",
+    "founded": 1914,
+    "nameIsAnimal": false,
+    "wild": false,
+    "colourLogo": false
+   }
+  },
+  {
+   "id": "tiger-balm",
+   "name": "Tiger Balm",
+   "pop": 10,
+   "tags": {
+    "animal": "cat",
+    "industry": "other",
+    "from": "other",
+    "founded": 1870,
+    "nameIsAnimal": true,
+    "wild": true,
+    "colourLogo": true
+   }
+  },
+  {
+   "id": "wild-turkey",
+   "name": "Wild Turkey",
+   "pop": 10,
+   "tags": {
+    "animal": "bird",
+    "industry": "drink",
+    "from": "usa",
+    "founded": 1940,
+    "nameIsAnimal": true,
+    "wild": true,
+    "colourLogo": false
+   }
+  },
+  {
+   "id": "kingfisher",
+   "name": "Kingfisher",
+   "aliases": [
+    "kingfisher beer"
+   ],
+   "pop": 10,
+   "tags": {
+    "animal": "bird",
+    "industry": "drink",
+    "from": "other",
+    "founded": 1857,
+    "nameIsAnimal": true,
+    "wild": true,
+    "colourLogo": true
+   }
+  },
+  {
+   "id": "docker",
+   "name": "Docker",
+   "pop": 10,
+   "tags": {
+    "animal": "sea",
+    "industry": "tech",
+    "from": "usa",
+    "founded": 2013,
+    "nameIsAnimal": false,
+    "wild": true,
+    "colourLogo": true
+   }
+  },
+  {
+   "id": "saab",
+   "name": "Saab",
+   "pop": 10,
+   "tags": {
+    "animal": "mythical",
+    "industry": "car",
+    "from": "other",
+    "founded": 1945,
+    "nameIsAnimal": false,
+    "wild": false,
+    "colourLogo": true
+   }
+  },
+  {
+   "id": "lion-bar",
+   "name": "Lion bar",
+   "aliases": [
+    "lion"
+   ],
+   "pop": 10,
+   "tags": {
+    "animal": "cat",
+    "industry": "food",
+    "from": "uk",
+    "founded": 1976,
+    "nameIsAnimal": true,
+    "wild": true,
+    "colourLogo": true
+   }
+  },
+  {
+   "id": "mozilla",
+   "name": "Mozilla",
+   "pop": 10,
+   "tags": {
+    "animal": "mythical",
+    "industry": "tech",
+    "from": "usa",
+    "founded": 1998,
+    "nameIsAnimal": false,
+    "wild": false,
+    "colourLogo": false
+   }
+  },
+  {
+   "id": "tusker",
+   "name": "Tusker",
+   "pop": 5,
+   "tags": {
+    "animal": "other",
+    "industry": "drink",
+    "from": "other",
+    "founded": 1922,
+    "nameIsAnimal": false,
+    "wild": true,
+    "colourLogo": false
+   }
+  },
+  {
+   "id": "hootsuite",
+   "name": "Hootsuite",
+   "pop": 5,
+   "tags": {
+    "animal": "bird",
+    "industry": "tech",
+    "from": "other",
+    "founded": 2008,
+    "nameIsAnimal": false,
+    "wild": true,
+    "colourLogo": false
+   }
+  },
+  {
+   "id": "mysql",
+   "name": "MySQL",
+   "pop": 5,
+   "tags": {
+    "animal": "sea",
+    "industry": "tech",
+    "from": "other",
+    "founded": 1995,
+    "nameIsAnimal": false,
+    "wild": true,
+    "colourLogo": true
+   }
+  },
+  {
+   "id": "scania",
+   "name": "Scania",
+   "pop": 5,
+   "tags": {
+    "animal": "mythical",
+    "industry": "car",
+    "from": "other",
+    "founded": 1891,
+    "nameIsAnimal": false,
+    "wild": false,
+    "colourLogo": true
+   }
+  },
+  {
+   "id": "bulldog-gin",
+   "name": "Bulldog Gin",
+   "aliases": [
+    "bulldog"
+   ],
+   "pop": 5,
+   "tags": {
+    "animal": "dog",
+    "industry": "drink",
+    "from": "uk",
+    "founded": 2007,
+    "nameIsAnimal": true,
+    "wild": false,
+    "colourLogo": false
+   }
+  },
+  {
+   "id": "pelican",
+   "name": "Pelican",
+   "aliases": [
+    "pelican cases"
+   ],
+   "pop": 5,
+   "tags": {
+    "animal": "bird",
+    "industry": "other",
+    "from": "usa",
+    "founded": 1976,
+    "nameIsAnimal": true,
+    "wild": true,
+    "colourLogo": false
+   }
+  }
+ ]
+}

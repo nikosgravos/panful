@@ -1,0 +1,50 @@
+{
+  "id": "hat-tall-party",
+  "area": "home",
+  "prompt": "Name a type of hat",
+  "poolId": "hat",
+  "difficulty": "medium",
+  "vein": "Tall party and costume hats",
+  "filters": [
+    {
+      "rule": "Not from America",
+      "test": {
+        "tag": "origin",
+        "op": "!=",
+        "value": "usa"
+      }
+    },
+    {
+      "rule": "Not worn to keep warm",
+      "test": {
+        "tag": "warm",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Not made of cloth",
+      "test": {
+        "tag": "material",
+        "op": "!=",
+        "value": "fabric"
+      }
+    },
+    {
+      "rule": "Taller than it is wide",
+      "test": {
+        "tag": "tall",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "For fancy dress or parties",
+      "test": {
+        "tag": "costume",
+        "op": "==",
+        "value": true
+      }
+    }
+  ]
+}

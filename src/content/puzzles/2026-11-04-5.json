@@ -1,0 +1,50 @@
+{
+  "id": "rock-modern-metals",
+  "area": "nature",
+  "prompt": "Name something mined from the ground",
+  "poolId": "rock",
+  "difficulty": "hard",
+  "vein": "Metals discovered in modern times",
+  "filters": [
+    {
+      "rule": "Not used in jewellery",
+      "test": {
+        "tag": "jewellery",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Not used for building",
+      "test": {
+        "tag": "building",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "A metal",
+      "test": {
+        "tag": "kind",
+        "op": "==",
+        "value": "metal"
+      }
+    },
+    {
+      "rule": "Discovered after 1700",
+      "test": {
+        "tag": "discovered",
+        "op": ">",
+        "value": 1700
+      }
+    },
+    {
+      "rule": "Doesn't stick to a magnet",
+      "test": {
+        "tag": "magnetic",
+        "op": "==",
+        "value": false
+      }
+    }
+  ]
+}

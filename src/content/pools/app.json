@@ -1,0 +1,1389 @@
+{
+ "id": "app",
+ "title": "Phone apps",
+ "rules": "An app people use on their phone, by its usual name (Instagram, WhatsApp, Google Maps). Games don't count. parent = the company that owns it: meta, google, apple, microsoft, amazon, bytedance, other. kind = social, messaging, video (watching), music, shopping, food (delivery and restaurants), travel (maps, rides, trips), money, work (email, office, calls), tool (camera, clock, calculator and the like), dating, learning, health, ai. builtIn = comes built into iPhones or Android phones. year = the year it came out. iconColour = the main colour of its icon: red, blue, green, yellow, black, white, purple, pink, orange, multi (several colours). from = where the company is based: usa, china, uk, sweden, other.",
+ "source": "Hand-made list: scripts/pools/lists/app.txt (npm run pool:list app)",
+ "built": "2026-12-10",
+ "answers": [
+  {
+   "id": "instagram",
+   "name": "Instagram",
+   "aliases": [
+    "insta",
+    "ig"
+   ],
+   "pop": 100,
+   "tags": {
+    "parent": "meta",
+    "kind": "social",
+    "builtIn": false,
+    "year": 2010,
+    "iconColour": "multi",
+    "from": "usa"
+   }
+  },
+  {
+   "id": "tiktok",
+   "name": "TikTok",
+   "aliases": [
+    "tik tok"
+   ],
+   "pop": 100,
+   "tags": {
+    "parent": "bytedance",
+    "kind": "social",
+    "builtIn": false,
+    "year": 2016,
+    "iconColour": "black",
+    "from": "china"
+   }
+  },
+  {
+   "id": "whatsapp",
+   "name": "WhatsApp",
+   "aliases": [
+    "whats app"
+   ],
+   "pop": 95,
+   "tags": {
+    "parent": "meta",
+    "kind": "messaging",
+    "builtIn": false,
+    "year": 2009,
+    "iconColour": "green",
+    "from": "usa"
+   }
+  },
+  {
+   "id": "facebook",
+   "name": "Facebook",
+   "aliases": [
+    "fb"
+   ],
+   "pop": 90,
+   "tags": {
+    "parent": "meta",
+    "kind": "social",
+    "builtIn": false,
+    "year": 2004,
+    "iconColour": "blue",
+    "from": "usa"
+   }
+  },
+  {
+   "id": "youtube",
+   "name": "YouTube",
+   "aliases": [
+    "you tube"
+   ],
+   "pop": 90,
+   "tags": {
+    "parent": "google",
+    "kind": "video",
+    "builtIn": false,
+    "year": 2005,
+    "iconColour": "red",
+    "from": "usa"
+   }
+  },
+  {
+   "id": "snapchat",
+   "name": "Snapchat",
+   "aliases": [
+    "snap"
+   ],
+   "pop": 85,
+   "tags": {
+    "parent": "other",
+    "kind": "social",
+    "builtIn": false,
+    "year": 2011,
+    "iconColour": "yellow",
+    "from": "usa"
+   }
+  },
+  {
+   "id": "spotify",
+   "name": "Spotify",
+   "pop": 85,
+   "tags": {
+    "parent": "other",
+    "kind": "music",
+    "builtIn": false,
+    "year": 2008,
+    "iconColour": "green",
+    "from": "sweden"
+   }
+  },
+  {
+   "id": "netflix",
+   "name": "Netflix",
+   "pop": 85,
+   "tags": {
+    "parent": "other",
+    "kind": "video",
+    "builtIn": false,
+    "year": 2007,
+    "iconColour": "red",
+    "from": "usa"
+   }
+  },
+  {
+   "id": "uber",
+   "name": "Uber",
+   "pop": 75,
+   "tags": {
+    "parent": "other",
+    "kind": "travel",
+    "builtIn": false,
+    "year": 2009,
+    "iconColour": "black",
+    "from": "usa"
+   }
+  },
+  {
+   "id": "amazon",
+   "name": "Amazon",
+   "aliases": [
+    "amazon shopping"
+   ],
+   "pop": 75,
+   "tags": {
+    "parent": "amazon",
+    "kind": "shopping",
+    "builtIn": false,
+    "year": 1995,
+    "iconColour": "blue",
+    "from": "usa"
+   }
+  },
+  {
+   "id": "x",
+   "name": "X",
+   "aliases": [
+    "twitter"
+   ],
+   "pop": 70,
+   "tags": {
+    "parent": "other",
+    "kind": "social",
+    "builtIn": false,
+    "year": 2006,
+    "iconColour": "black",
+    "from": "usa"
+   }
+  },
+  {
+   "id": "google-maps",
+   "name": "Google Maps",
+   "aliases": [
+    "maps"
+   ],
+   "pop": 70,
+   "tags": {
+    "parent": "google",
+    "kind": "travel",
+    "builtIn": true,
+    "year": 2005,
+    "iconColour": "multi",
+    "from": "usa"
+   }
+  },
+  {
+   "id": "duolingo",
+   "name": "Duolingo",
+   "pop": 60,
+   "tags": {
+    "parent": "other",
+    "kind": "learning",
+    "builtIn": false,
+    "year": 2012,
+    "iconColour": "green",
+    "from": "usa"
+   }
+  },
+  {
+   "id": "gmail",
+   "name": "Gmail",
+   "pop": 55,
+   "tags": {
+    "parent": "google",
+    "kind": "work",
+    "builtIn": true,
+    "year": 2004,
+    "iconColour": "multi",
+    "from": "usa"
+   }
+  },
+  {
+   "id": "camera",
+   "name": "Camera",
+   "pop": 55,
+   "tags": {
+    "parent": "apple",
+    "kind": "tool",
+    "builtIn": true,
+    "year": 2007,
+    "iconColour": "black",
+    "from": "usa"
+   }
+  },
+  {
+   "id": "chatgpt",
+   "name": "ChatGPT",
+   "aliases": [
+    "chat gpt",
+    "openai"
+   ],
+   "pop": 55,
+   "tags": {
+    "parent": "other",
+    "kind": "ai",
+    "builtIn": false,
+    "year": 2022,
+    "iconColour": "black",
+    "from": "usa"
+   }
+  },
+  {
+   "id": "messenger",
+   "name": "Messenger",
+   "aliases": [
+    "facebook messenger"
+   ],
+   "pop": 50,
+   "tags": {
+    "parent": "meta",
+    "kind": "messaging",
+    "builtIn": false,
+    "year": 2011,
+    "iconColour": "purple",
+    "from": "usa"
+   }
+  },
+  {
+   "id": "zoom",
+   "name": "Zoom",
+   "pop": 50,
+   "tags": {
+    "parent": "other",
+    "kind": "work",
+    "builtIn": false,
+    "year": 2011,
+    "iconColour": "blue",
+    "from": "usa"
+   }
+  },
+  {
+   "id": "pinterest",
+   "name": "Pinterest",
+   "pop": 50,
+   "tags": {
+    "parent": "other",
+    "kind": "social",
+    "builtIn": false,
+    "year": 2010,
+    "iconColour": "red",
+    "from": "usa"
+   }
+  },
+  {
+   "id": "reddit",
+   "name": "Reddit",
+   "pop": 50,
+   "tags": {
+    "parent": "other",
+    "kind": "social",
+    "builtIn": false,
+    "year": 2005,
+    "iconColour": "orange",
+    "from": "usa"
+   }
+  },
+  {
+   "id": "discord",
+   "name": "Discord",
+   "pop": 50,
+   "tags": {
+    "parent": "other",
+    "kind": "messaging",
+    "builtIn": false,
+    "year": 2015,
+    "iconColour": "purple",
+    "from": "usa"
+   }
+  },
+  {
+   "id": "tinder",
+   "name": "Tinder",
+   "pop": 50,
+   "tags": {
+    "parent": "other",
+    "kind": "dating",
+    "builtIn": false,
+    "year": 2012,
+    "iconColour": "red",
+    "from": "usa"
+   }
+  },
+  {
+   "id": "calculator",
+   "name": "Calculator",
+   "pop": 50,
+   "tags": {
+    "parent": "apple",
+    "kind": "tool",
+    "builtIn": true,
+    "year": 2007,
+    "iconColour": "orange",
+    "from": "usa"
+   }
+  },
+  {
+   "id": "telegram",
+   "name": "Telegram",
+   "pop": 45,
+   "tags": {
+    "parent": "other",
+    "kind": "messaging",
+    "builtIn": false,
+    "year": 2013,
+    "iconColour": "blue",
+    "from": "other"
+   }
+  },
+  {
+   "id": "linkedin",
+   "name": "LinkedIn",
+   "aliases": [
+    "linked in"
+   ],
+   "pop": 45,
+   "tags": {
+    "parent": "microsoft",
+    "kind": "work",
+    "builtIn": false,
+    "year": 2003,
+    "iconColour": "blue",
+    "from": "usa"
+   }
+  },
+  {
+   "id": "uber-eats",
+   "name": "Uber Eats",
+   "aliases": [
+    "ubereats"
+   ],
+   "pop": 45,
+   "tags": {
+    "parent": "other",
+    "kind": "food",
+    "builtIn": false,
+    "year": 2014,
+    "iconColour": "black",
+    "from": "usa"
+   }
+  },
+  {
+   "id": "google-chrome",
+   "name": "Google Chrome",
+   "aliases": [
+    "chrome"
+   ],
+   "pop": 45,
+   "tags": {
+    "parent": "google",
+    "kind": "tool",
+    "builtIn": true,
+    "year": 2008,
+    "iconColour": "multi",
+    "from": "usa"
+   }
+  },
+  {
+   "id": "airbnb",
+   "name": "Airbnb",
+   "aliases": [
+    "air bnb"
+   ],
+   "pop": 40,
+   "tags": {
+    "parent": "other",
+    "kind": "travel",
+    "builtIn": false,
+    "year": 2008,
+    "iconColour": "red",
+    "from": "usa"
+   }
+  },
+  {
+   "id": "paypal",
+   "name": "PayPal",
+   "aliases": [
+    "pay pal"
+   ],
+   "pop": 40,
+   "tags": {
+    "parent": "other",
+    "kind": "money",
+    "builtIn": false,
+    "year": 1998,
+    "iconColour": "blue",
+    "from": "usa"
+   }
+  },
+  {
+   "id": "weather",
+   "name": "Weather",
+   "pop": 40,
+   "tags": {
+    "parent": "apple",
+    "kind": "tool",
+    "builtIn": true,
+    "year": 2007,
+    "iconColour": "blue",
+    "from": "usa"
+   }
+  },
+  {
+   "id": "photos",
+   "name": "Photos",
+   "aliases": [
+    "gallery"
+   ],
+   "pop": 40,
+   "tags": {
+    "parent": "apple",
+    "kind": "tool",
+    "builtIn": true,
+    "year": 2007,
+    "iconColour": "multi",
+    "from": "usa"
+   }
+  },
+  {
+   "id": "disney",
+   "name": "Disney+",
+   "aliases": [
+    "disney plus"
+   ],
+   "pop": 40,
+   "tags": {
+    "parent": "other",
+    "kind": "video",
+    "builtIn": false,
+    "year": 2019,
+    "iconColour": "blue",
+    "from": "usa"
+   }
+  },
+  {
+   "id": "google",
+   "name": "Google",
+   "aliases": [
+    "google search"
+   ],
+   "pop": 40,
+   "tags": {
+    "parent": "google",
+    "kind": "tool",
+    "builtIn": true,
+    "year": 2008,
+    "iconColour": "multi",
+    "from": "usa"
+   }
+  },
+  {
+   "id": "deliveroo",
+   "name": "Deliveroo",
+   "pop": 35,
+   "tags": {
+    "parent": "other",
+    "kind": "food",
+    "builtIn": false,
+    "year": 2013,
+    "iconColour": "green",
+    "from": "uk"
+   }
+  },
+  {
+   "id": "doordash",
+   "name": "DoorDash",
+   "aliases": [
+    "door dash"
+   ],
+   "pop": 35,
+   "tags": {
+    "parent": "other",
+    "kind": "food",
+    "builtIn": false,
+    "year": 2013,
+    "iconColour": "red",
+    "from": "usa"
+   }
+  },
+  {
+   "id": "shazam",
+   "name": "Shazam",
+   "pop": 35,
+   "tags": {
+    "parent": "apple",
+    "kind": "music",
+    "builtIn": false,
+    "year": 2008,
+    "iconColour": "blue",
+    "from": "uk"
+   }
+  },
+  {
+   "id": "safari",
+   "name": "Safari",
+   "pop": 35,
+   "tags": {
+    "parent": "apple",
+    "kind": "tool",
+    "builtIn": true,
+    "year": 2003,
+    "iconColour": "blue",
+    "from": "usa"
+   }
+  },
+  {
+   "id": "google-translate",
+   "name": "Google Translate",
+   "aliases": [
+    "translate"
+   ],
+   "pop": 35,
+   "tags": {
+    "parent": "google",
+    "kind": "learning",
+    "builtIn": false,
+    "year": 2006,
+    "iconColour": "blue",
+    "from": "usa"
+   }
+  },
+  {
+   "id": "clock",
+   "name": "Clock",
+   "aliases": [
+    "alarm",
+    "alarm clock"
+   ],
+   "pop": 35,
+   "tags": {
+    "parent": "apple",
+    "kind": "tool",
+    "builtIn": true,
+    "year": 2007,
+    "iconColour": "black",
+    "from": "usa"
+   }
+  },
+  {
+   "id": "notes",
+   "name": "Notes",
+   "pop": 35,
+   "tags": {
+    "parent": "apple",
+    "kind": "tool",
+    "builtIn": true,
+    "year": 2007,
+    "iconColour": "yellow",
+    "from": "usa"
+   }
+  },
+  {
+   "id": "calendar",
+   "name": "Calendar",
+   "pop": 35,
+   "tags": {
+    "parent": "apple",
+    "kind": "tool",
+    "builtIn": true,
+    "year": 2007,
+    "iconColour": "white",
+    "from": "usa"
+   }
+  },
+  {
+   "id": "settings",
+   "name": "Settings",
+   "pop": 35,
+   "tags": {
+    "parent": "apple",
+    "kind": "tool",
+    "builtIn": true,
+    "year": 2007,
+    "iconColour": "black",
+    "from": "usa"
+   }
+  },
+  {
+   "id": "app-store",
+   "name": "App Store",
+   "pop": 35,
+   "tags": {
+    "parent": "apple",
+    "kind": "shopping",
+    "builtIn": true,
+    "year": 2008,
+    "iconColour": "blue",
+    "from": "usa"
+   }
+  },
+  {
+   "id": "apple-music",
+   "name": "Apple Music",
+   "pop": 35,
+   "tags": {
+    "parent": "apple",
+    "kind": "music",
+    "builtIn": true,
+    "year": 2015,
+    "iconColour": "red",
+    "from": "usa"
+   }
+  },
+  {
+   "id": "prime-video",
+   "name": "Prime Video",
+   "aliases": [
+    "amazon prime",
+    "amazon prime video"
+   ],
+   "pop": 35,
+   "tags": {
+    "parent": "amazon",
+    "kind": "video",
+    "builtIn": false,
+    "year": 2006,
+    "iconColour": "blue",
+    "from": "usa"
+   }
+  },
+  {
+   "id": "twitch",
+   "name": "Twitch",
+   "pop": 35,
+   "tags": {
+    "parent": "amazon",
+    "kind": "video",
+    "builtIn": false,
+    "year": 2011,
+    "iconColour": "purple",
+    "from": "usa"
+   }
+  },
+  {
+   "id": "ebay",
+   "name": "eBay",
+   "aliases": [
+    "ebay"
+   ],
+   "pop": 35,
+   "tags": {
+    "parent": "other",
+    "kind": "shopping",
+    "builtIn": false,
+    "year": 1995,
+    "iconColour": "multi",
+    "from": "usa"
+   }
+  },
+  {
+   "id": "bumble",
+   "name": "Bumble",
+   "pop": 30,
+   "tags": {
+    "parent": "other",
+    "kind": "dating",
+    "builtIn": false,
+    "year": 2014,
+    "iconColour": "yellow",
+    "from": "usa"
+   }
+  },
+  {
+   "id": "hinge",
+   "name": "Hinge",
+   "pop": 30,
+   "tags": {
+    "parent": "other",
+    "kind": "dating",
+    "builtIn": false,
+    "year": 2012,
+    "iconColour": "black",
+    "from": "usa"
+   }
+  },
+  {
+   "id": "venmo",
+   "name": "Venmo",
+   "pop": 30,
+   "tags": {
+    "parent": "other",
+    "kind": "money",
+    "builtIn": false,
+    "year": 2009,
+    "iconColour": "blue",
+    "from": "usa"
+   }
+  },
+  {
+   "id": "cash-app",
+   "name": "Cash App",
+   "aliases": [
+    "cashapp"
+   ],
+   "pop": 30,
+   "tags": {
+    "parent": "other",
+    "kind": "money",
+    "builtIn": false,
+    "year": 2013,
+    "iconColour": "green",
+    "from": "usa"
+   }
+  },
+  {
+   "id": "google-play",
+   "name": "Google Play",
+   "aliases": [
+    "play store"
+   ],
+   "pop": 30,
+   "tags": {
+    "parent": "google",
+    "kind": "shopping",
+    "builtIn": true,
+    "year": 2012,
+    "iconColour": "multi",
+    "from": "usa"
+   }
+  },
+  {
+   "id": "wechat",
+   "name": "WeChat",
+   "pop": 30,
+   "tags": {
+    "parent": "other",
+    "kind": "messaging",
+    "builtIn": false,
+    "year": 2011,
+    "iconColour": "green",
+    "from": "china"
+   }
+  },
+  {
+   "id": "microsoft-teams",
+   "name": "Microsoft Teams",
+   "aliases": [
+    "teams"
+   ],
+   "pop": 30,
+   "tags": {
+    "parent": "microsoft",
+    "kind": "work",
+    "builtIn": false,
+    "year": 2017,
+    "iconColour": "purple",
+    "from": "usa"
+   }
+  },
+  {
+   "id": "capcut",
+   "name": "CapCut",
+   "aliases": [
+    "cap cut"
+   ],
+   "pop": 30,
+   "tags": {
+    "parent": "bytedance",
+    "kind": "video",
+    "builtIn": false,
+    "year": 2019,
+    "iconColour": "black",
+    "from": "china"
+   }
+  },
+  {
+   "id": "vinted",
+   "name": "Vinted",
+   "pop": 30,
+   "tags": {
+    "parent": "other",
+    "kind": "shopping",
+    "builtIn": false,
+    "year": 2008,
+    "iconColour": "green",
+    "from": "other"
+   }
+  },
+  {
+   "id": "shein",
+   "name": "Shein",
+   "pop": 30,
+   "tags": {
+    "parent": "other",
+    "kind": "shopping",
+    "builtIn": false,
+    "year": 2008,
+    "iconColour": "black",
+    "from": "china"
+   }
+  },
+  {
+   "id": "temu",
+   "name": "Temu",
+   "pop": 30,
+   "tags": {
+    "parent": "other",
+    "kind": "shopping",
+    "builtIn": false,
+    "year": 2022,
+    "iconColour": "orange",
+    "from": "china"
+   }
+  },
+  {
+   "id": "facetime",
+   "name": "FaceTime",
+   "aliases": [
+    "facetime"
+   ],
+   "pop": 30,
+   "tags": {
+    "parent": "apple",
+    "kind": "messaging",
+    "builtIn": true,
+    "year": 2010,
+    "iconColour": "green",
+    "from": "usa"
+   }
+  },
+  {
+   "id": "imessage",
+   "name": "iMessage",
+   "aliases": [
+    "messages",
+    "imessage"
+   ],
+   "pop": 30,
+   "tags": {
+    "parent": "apple",
+    "kind": "messaging",
+    "builtIn": true,
+    "year": 2011,
+    "iconColour": "green",
+    "from": "usa"
+   }
+  },
+  {
+   "id": "signal",
+   "name": "Signal",
+   "pop": 25,
+   "tags": {
+    "parent": "other",
+    "kind": "messaging",
+    "builtIn": false,
+    "year": 2014,
+    "iconColour": "blue",
+    "from": "usa"
+   }
+  },
+  {
+   "id": "just-eat",
+   "name": "Just Eat",
+   "aliases": [
+    "justeat"
+   ],
+   "pop": 25,
+   "tags": {
+    "parent": "other",
+    "kind": "food",
+    "builtIn": false,
+    "year": 2001,
+    "iconColour": "orange",
+    "from": "other"
+   }
+  },
+  {
+   "id": "revolut",
+   "name": "Revolut",
+   "pop": 25,
+   "tags": {
+    "parent": "other",
+    "kind": "money",
+    "builtIn": false,
+    "year": 2015,
+    "iconColour": "black",
+    "from": "uk"
+   }
+  },
+  {
+   "id": "waze",
+   "name": "Waze",
+   "pop": 25,
+   "tags": {
+    "parent": "google",
+    "kind": "travel",
+    "builtIn": false,
+    "year": 2008,
+    "iconColour": "blue",
+    "from": "other"
+   }
+  },
+  {
+   "id": "find-my",
+   "name": "Find My",
+   "aliases": [
+    "find my iphone"
+   ],
+   "pop": 25,
+   "tags": {
+    "parent": "apple",
+    "kind": "tool",
+    "builtIn": true,
+    "year": 2010,
+    "iconColour": "green",
+    "from": "usa"
+   }
+  },
+  {
+   "id": "bereal",
+   "name": "BeReal",
+   "aliases": [
+    "be real"
+   ],
+   "pop": 25,
+   "tags": {
+    "parent": "other",
+    "kind": "social",
+    "builtIn": false,
+    "year": 2020,
+    "iconColour": "black",
+    "from": "other"
+   }
+  },
+  {
+   "id": "threads",
+   "name": "Threads",
+   "pop": 25,
+   "tags": {
+    "parent": "meta",
+    "kind": "social",
+    "builtIn": false,
+    "year": 2023,
+    "iconColour": "black",
+    "from": "usa"
+   }
+  },
+  {
+   "id": "strava",
+   "name": "Strava",
+   "pop": 25,
+   "tags": {
+    "parent": "other",
+    "kind": "health",
+    "builtIn": false,
+    "year": 2009,
+    "iconColour": "orange",
+    "from": "usa"
+   }
+  },
+  {
+   "id": "kindle",
+   "name": "Kindle",
+   "pop": 25,
+   "tags": {
+    "parent": "amazon",
+    "kind": "learning",
+    "builtIn": false,
+    "year": 2007,
+    "iconColour": "blue",
+    "from": "usa"
+   }
+  },
+  {
+   "id": "audible",
+   "name": "Audible",
+   "pop": 25,
+   "tags": {
+    "parent": "amazon",
+    "kind": "learning",
+    "builtIn": false,
+    "year": 2008,
+    "iconColour": "orange",
+    "from": "usa"
+   }
+  },
+  {
+   "id": "slack",
+   "name": "Slack",
+   "pop": 25,
+   "tags": {
+    "parent": "other",
+    "kind": "work",
+    "builtIn": false,
+    "year": 2013,
+    "iconColour": "multi",
+    "from": "usa"
+   }
+  },
+  {
+   "id": "outlook",
+   "name": "Outlook",
+   "pop": 25,
+   "tags": {
+    "parent": "microsoft",
+    "kind": "work",
+    "builtIn": false,
+    "year": 2012,
+    "iconColour": "blue",
+    "from": "usa"
+   }
+  },
+  {
+   "id": "canva",
+   "name": "Canva",
+   "pop": 25,
+   "tags": {
+    "parent": "other",
+    "kind": "work",
+    "builtIn": false,
+    "year": 2013,
+    "iconColour": "multi",
+    "from": "other"
+   }
+  },
+  {
+   "id": "booking-com",
+   "name": "Booking.com",
+   "aliases": [
+    "booking"
+   ],
+   "pop": 25,
+   "tags": {
+    "parent": "other",
+    "kind": "travel",
+    "builtIn": false,
+    "year": 1996,
+    "iconColour": "blue",
+    "from": "other"
+   }
+  },
+  {
+   "id": "mcdonald-s",
+   "name": "McDonald's",
+   "aliases": [
+    "mcdonalds"
+   ],
+   "pop": 25,
+   "tags": {
+    "parent": "other",
+    "kind": "food",
+    "builtIn": false,
+    "year": 2015,
+    "iconColour": "yellow",
+    "from": "usa"
+   }
+  },
+  {
+   "id": "myfitnesspal",
+   "name": "MyFitnessPal",
+   "aliases": [
+    "my fitness pal"
+   ],
+   "pop": 20,
+   "tags": {
+    "parent": "other",
+    "kind": "health",
+    "builtIn": false,
+    "year": 2005,
+    "iconColour": "blue",
+    "from": "usa"
+   }
+  },
+  {
+   "id": "headspace",
+   "name": "Headspace",
+   "pop": 20,
+   "tags": {
+    "parent": "other",
+    "kind": "health",
+    "builtIn": false,
+    "year": 2010,
+    "iconColour": "orange",
+    "from": "usa"
+   }
+  },
+  {
+   "id": "calm",
+   "name": "Calm",
+   "pop": 20,
+   "tags": {
+    "parent": "other",
+    "kind": "health",
+    "builtIn": false,
+    "year": 2012,
+    "iconColour": "blue",
+    "from": "usa"
+   }
+  },
+  {
+   "id": "google-drive",
+   "name": "Google Drive",
+   "aliases": [
+    "drive"
+   ],
+   "pop": 20,
+   "tags": {
+    "parent": "google",
+    "kind": "work",
+    "builtIn": false,
+    "year": 2012,
+    "iconColour": "multi",
+    "from": "usa"
+   }
+  },
+  {
+   "id": "gemini",
+   "name": "Gemini",
+   "aliases": [
+    "google gemini",
+    "bard"
+   ],
+   "pop": 20,
+   "tags": {
+    "parent": "google",
+    "kind": "ai",
+    "builtIn": false,
+    "year": 2023,
+    "iconColour": "multi",
+    "from": "usa"
+   }
+  },
+  {
+   "id": "lyft",
+   "name": "Lyft",
+   "pop": 20,
+   "tags": {
+    "parent": "other",
+    "kind": "travel",
+    "builtIn": false,
+    "year": 2012,
+    "iconColour": "pink",
+    "from": "usa"
+   }
+  },
+  {
+   "id": "etsy",
+   "name": "Etsy",
+   "pop": 20,
+   "tags": {
+    "parent": "other",
+    "kind": "shopping",
+    "builtIn": false,
+    "year": 2005,
+    "iconColour": "orange",
+    "from": "usa"
+   }
+  },
+  {
+   "id": "skype",
+   "name": "Skype",
+   "pop": 20,
+   "tags": {
+    "parent": "microsoft",
+    "kind": "messaging",
+    "builtIn": false,
+    "year": 2003,
+    "iconColour": "blue",
+    "from": "other"
+   }
+  },
+  {
+   "id": "word",
+   "name": "Word",
+   "aliases": [
+    "microsoft word"
+   ],
+   "pop": 15,
+   "tags": {
+    "parent": "microsoft",
+    "kind": "work",
+    "builtIn": false,
+    "year": 2014,
+    "iconColour": "blue",
+    "from": "usa"
+   }
+  },
+  {
+   "id": "excel",
+   "name": "Excel",
+   "aliases": [
+    "microsoft excel"
+   ],
+   "pop": 15,
+   "tags": {
+    "parent": "microsoft",
+    "kind": "work",
+    "builtIn": false,
+    "year": 2014,
+    "iconColour": "green",
+    "from": "usa"
+   }
+  },
+  {
+   "id": "dropbox",
+   "name": "Dropbox",
+   "pop": 15,
+   "tags": {
+    "parent": "other",
+    "kind": "work",
+    "builtIn": false,
+    "year": 2008,
+    "iconColour": "blue",
+    "from": "usa"
+   }
+  },
+  {
+   "id": "claude",
+   "name": "Claude",
+   "pop": 15,
+   "tags": {
+    "parent": "other",
+    "kind": "ai",
+    "builtIn": false,
+    "year": 2023,
+    "iconColour": "orange",
+    "from": "usa"
+   }
+  },
+  {
+   "id": "depop",
+   "name": "Depop",
+   "pop": 15,
+   "tags": {
+    "parent": "other",
+    "kind": "shopping",
+    "builtIn": false,
+    "year": 2011,
+    "iconColour": "red",
+    "from": "uk"
+   }
+  },
+  {
+   "id": "starbucks",
+   "name": "Starbucks",
+   "pop": 15,
+   "tags": {
+    "parent": "other",
+    "kind": "food",
+    "builtIn": false,
+    "year": 2009,
+    "iconColour": "green",
+    "from": "usa"
+   }
+  },
+  {
+   "id": "domino-s",
+   "name": "Domino's",
+   "aliases": [
+    "dominos"
+   ],
+   "pop": 15,
+   "tags": {
+    "parent": "other",
+    "kind": "food",
+    "builtIn": false,
+    "year": 2011,
+    "iconColour": "blue",
+    "from": "usa"
+   }
+  },
+  {
+   "id": "life360",
+   "name": "Life360",
+   "pop": 15,
+   "tags": {
+    "parent": "other",
+    "kind": "tool",
+    "builtIn": false,
+    "year": 2008,
+    "iconColour": "purple",
+    "from": "usa"
+   }
+  },
+  {
+   "id": "wikipedia",
+   "name": "Wikipedia",
+   "pop": 15,
+   "tags": {
+    "parent": "other",
+    "kind": "learning",
+    "builtIn": false,
+    "year": 2009,
+    "iconColour": "white",
+    "from": "usa"
+   }
+  },
+  {
+   "id": "tumblr",
+   "name": "Tumblr",
+   "pop": 15,
+   "tags": {
+    "parent": "other",
+    "kind": "social",
+    "builtIn": false,
+    "year": 2007,
+    "iconColour": "blue",
+    "from": "usa"
+   }
+  },
+  {
+   "id": "copilot",
+   "name": "Copilot",
+   "aliases": [
+    "microsoft copilot"
+   ],
+   "pop": 10,
+   "tags": {
+    "parent": "microsoft",
+    "kind": "ai",
+    "builtIn": false,
+    "year": 2023,
+    "iconColour": "multi",
+    "from": "usa"
+   }
+  },
+  {
+   "id": "citymapper",
+   "name": "Citymapper",
+   "pop": 10,
+   "tags": {
+    "parent": "other",
+    "kind": "travel",
+    "builtIn": false,
+    "year": 2011,
+    "iconColour": "green",
+    "from": "uk"
+   }
+  },
+  {
+   "id": "trainline",
+   "name": "Trainline",
+   "pop": 10,
+   "tags": {
+    "parent": "other",
+    "kind": "travel",
+    "builtIn": false,
+    "year": 1997,
+    "iconColour": "green",
+    "from": "uk"
+   }
+  }
+ ]
+}

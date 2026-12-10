@@ -1,0 +1,50 @@
+{
+  "id": "cereal-kelloggs-not-corn",
+  "area": "food",
+  "prompt": "Name a breakfast cereal",
+  "poolId": "cereal",
+  "difficulty": "easy",
+  "vein": "Kellogg's cereals not made of corn",
+  "filters": [
+    {
+      "rule": "Not made from corn",
+      "test": {
+        "tag": "grain",
+        "op": "!=",
+        "value": "corn"
+      }
+    },
+    {
+      "rule": "Not a sugary kids' cereal",
+      "test": {
+        "tag": "sugary",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Not biscuit or square-shaped",
+      "test": {
+        "tag": "shape",
+        "op": "!=",
+        "value": "squares"
+      }
+    },
+    {
+      "rule": "No dried fruit",
+      "test": {
+        "tag": "fruit",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Made by Kellogg's",
+      "test": {
+        "tag": "parent",
+        "op": "==",
+        "value": "kelloggs"
+      }
+    }
+  ]
+}

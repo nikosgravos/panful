@@ -1,0 +1,1511 @@
+{
+ "id": "aussie",
+ "title": "Australian animals",
+ "rules": "A wild animal that lives in Australia or its seas, by its everyday name (kangaroo, koala, kookaburra). Animals brought in by people and gone wild count (cane toad). group = mammal, bird, reptile, fish (incl. sharks and rays), amphibian, bug (insects and spiders), sea (other sea creatures: jellyfish, octopus, coral). marsupial = a marsupial (carries its young in a pouch). venomous = venomous or poisonous to people. nocturnal = mainly active at night. flies = can fly. introduced = brought to Australia by people. endangered = listed as threatened (vulnerable, endangered or critically endangered) in Australia. weight = a typical adult's weight in kilograms. legs = how many legs it has. habitat = where it mainly lives: sea, water (rivers, lakes, swamps), forest, outback (desert and dry grassland), everywhere (all over, incl. towns).",
+ "source": "Hand-made list: scripts/pools/lists/aussie.txt (npm run pool:list aussie)",
+ "built": "2026-12-10",
+ "answers": [
+  {
+   "id": "kangaroo",
+   "name": "Kangaroo",
+   "aliases": [
+    "kangaroos",
+    "roo",
+    "red kangaroo"
+   ],
+   "pop": 100,
+   "tags": {
+    "group": "mammal",
+    "marsupial": true,
+    "venomous": false,
+    "nocturnal": true,
+    "flies": false,
+    "introduced": false,
+    "endangered": false,
+    "weight": 60,
+    "legs": 4,
+    "habitat": "outback"
+   }
+  },
+  {
+   "id": "koala",
+   "name": "Koala",
+   "aliases": [
+    "koala bear",
+    "koalas"
+   ],
+   "pop": 95,
+   "tags": {
+    "group": "mammal",
+    "marsupial": true,
+    "venomous": false,
+    "nocturnal": true,
+    "flies": false,
+    "introduced": false,
+    "endangered": true,
+    "weight": 9,
+    "legs": 4,
+    "habitat": "forest"
+   }
+  },
+  {
+   "id": "wombat",
+   "name": "Wombat",
+   "aliases": [
+    "wombats"
+   ],
+   "pop": 75,
+   "tags": {
+    "group": "mammal",
+    "marsupial": true,
+    "venomous": false,
+    "nocturnal": true,
+    "flies": false,
+    "introduced": false,
+    "endangered": false,
+    "weight": 30,
+    "legs": 4,
+    "habitat": "forest"
+   }
+  },
+  {
+   "id": "platypus",
+   "name": "Platypus",
+   "aliases": [
+    "duck-billed platypus"
+   ],
+   "pop": 75,
+   "tags": {
+    "group": "mammal",
+    "marsupial": false,
+    "venomous": true,
+    "nocturnal": true,
+    "flies": false,
+    "introduced": false,
+    "endangered": false,
+    "weight": 2,
+    "legs": 4,
+    "habitat": "water"
+   }
+  },
+  {
+   "id": "emu",
+   "name": "Emu",
+   "aliases": [
+    "emus"
+   ],
+   "pop": 70,
+   "tags": {
+    "group": "bird",
+    "marsupial": false,
+    "venomous": false,
+    "nocturnal": false,
+    "flies": false,
+    "introduced": false,
+    "endangered": false,
+    "weight": 40,
+    "legs": 2,
+    "habitat": "outback"
+   }
+  },
+  {
+   "id": "kookaburra",
+   "name": "Kookaburra",
+   "aliases": [
+    "laughing kookaburra"
+   ],
+   "pop": 65,
+   "tags": {
+    "group": "bird",
+    "marsupial": false,
+    "venomous": false,
+    "nocturnal": false,
+    "flies": true,
+    "introduced": false,
+    "endangered": false,
+    "weight": 0.4,
+    "legs": 2,
+    "habitat": "forest"
+   }
+  },
+  {
+   "id": "tasmanian-devil",
+   "name": "Tasmanian devil",
+   "aliases": [
+    "devil",
+    "tassie devil"
+   ],
+   "pop": 65,
+   "tags": {
+    "group": "mammal",
+    "marsupial": true,
+    "venomous": false,
+    "nocturnal": true,
+    "flies": false,
+    "introduced": false,
+    "endangered": true,
+    "weight": 8,
+    "legs": 4,
+    "habitat": "forest"
+   }
+  },
+  {
+   "id": "dingo",
+   "name": "Dingo",
+   "aliases": [
+    "dingoes"
+   ],
+   "pop": 60,
+   "tags": {
+    "group": "mammal",
+    "marsupial": false,
+    "venomous": false,
+    "nocturnal": true,
+    "flies": false,
+    "introduced": true,
+    "endangered": false,
+    "weight": 15,
+    "legs": 4,
+    "habitat": "outback"
+   }
+  },
+  {
+   "id": "echidna",
+   "name": "Echidna",
+   "aliases": [
+    "spiny anteater"
+   ],
+   "pop": 55,
+   "tags": {
+    "group": "mammal",
+    "marsupial": false,
+    "venomous": false,
+    "nocturnal": true,
+    "flies": false,
+    "introduced": false,
+    "endangered": false,
+    "weight": 4,
+    "legs": 4,
+    "habitat": "everywhere"
+   }
+  },
+  {
+   "id": "wallaby",
+   "name": "Wallaby",
+   "aliases": [
+    "wallabies"
+   ],
+   "pop": 55,
+   "tags": {
+    "group": "mammal",
+    "marsupial": true,
+    "venomous": false,
+    "nocturnal": true,
+    "flies": false,
+    "introduced": false,
+    "endangered": false,
+    "weight": 15,
+    "legs": 4,
+    "habitat": "forest"
+   }
+  },
+  {
+   "id": "quokka",
+   "name": "Quokka",
+   "aliases": [
+    "quokkas"
+   ],
+   "pop": 50,
+   "tags": {
+    "group": "mammal",
+    "marsupial": true,
+    "venomous": false,
+    "nocturnal": true,
+    "flies": false,
+    "introduced": false,
+    "endangered": true,
+    "weight": 3,
+    "legs": 4,
+    "habitat": "forest"
+   }
+  },
+  {
+   "id": "saltwater-crocodile",
+   "name": "Saltwater crocodile",
+   "aliases": [
+    "crocodile",
+    "saltie",
+    "croc"
+   ],
+   "pop": 50,
+   "tags": {
+    "group": "reptile",
+    "marsupial": false,
+    "venomous": false,
+    "nocturnal": true,
+    "flies": false,
+    "introduced": false,
+    "endangered": false,
+    "weight": 500,
+    "legs": 4,
+    "habitat": "water"
+   }
+  },
+  {
+   "id": "cockatoo",
+   "name": "Cockatoo",
+   "aliases": [
+    "sulphur-crested cockatoo",
+    "cockatoos"
+   ],
+   "pop": 45,
+   "tags": {
+    "group": "bird",
+    "marsupial": false,
+    "venomous": false,
+    "nocturnal": false,
+    "flies": true,
+    "introduced": false,
+    "endangered": false,
+    "weight": 0.8,
+    "legs": 2,
+    "habitat": "everywhere"
+   }
+  },
+  {
+   "id": "cassowary",
+   "name": "Cassowary",
+   "aliases": [
+    "cassowaries"
+   ],
+   "pop": 40,
+   "tags": {
+    "group": "bird",
+    "marsupial": false,
+    "venomous": false,
+    "nocturnal": false,
+    "flies": false,
+    "introduced": false,
+    "endangered": true,
+    "weight": 50,
+    "legs": 2,
+    "habitat": "forest"
+   }
+  },
+  {
+   "id": "box-jellyfish",
+   "name": "Box jellyfish",
+   "aliases": [
+    "jellyfish"
+   ],
+   "pop": 40,
+   "tags": {
+    "group": "sea",
+    "marsupial": false,
+    "venomous": true,
+    "nocturnal": false,
+    "flies": false,
+    "introduced": false,
+    "endangered": false,
+    "weight": 2,
+    "legs": 0,
+    "habitat": "sea"
+   }
+  },
+  {
+   "id": "redback-spider",
+   "name": "Redback spider",
+   "aliases": [
+    "redback"
+   ],
+   "pop": 40,
+   "tags": {
+    "group": "bug",
+    "marsupial": false,
+    "venomous": true,
+    "nocturnal": true,
+    "flies": false,
+    "introduced": false,
+    "endangered": false,
+    "weight": 0.01,
+    "legs": 8,
+    "habitat": "everywhere"
+   }
+  },
+  {
+   "id": "funnel-web-spider",
+   "name": "Funnel-web spider",
+   "aliases": [
+    "funnel web",
+    "sydney funnel-web"
+   ],
+   "pop": 35,
+   "tags": {
+    "group": "bug",
+    "marsupial": false,
+    "venomous": true,
+    "nocturnal": true,
+    "flies": false,
+    "introduced": false,
+    "endangered": false,
+    "weight": 0.01,
+    "legs": 8,
+    "habitat": "forest"
+   }
+  },
+  {
+   "id": "great-white-shark",
+   "name": "Great white shark",
+   "aliases": [
+    "shark",
+    "great white"
+   ],
+   "pop": 35,
+   "tags": {
+    "group": "fish",
+    "marsupial": false,
+    "venomous": false,
+    "nocturnal": false,
+    "flies": false,
+    "introduced": false,
+    "endangered": true,
+    "weight": 1000,
+    "legs": 0,
+    "habitat": "sea"
+   }
+  },
+  {
+   "id": "cane-toad",
+   "name": "Cane toad",
+   "aliases": [
+    "toad"
+   ],
+   "pop": 35,
+   "tags": {
+    "group": "amphibian",
+    "marsupial": false,
+    "venomous": true,
+    "nocturnal": true,
+    "flies": false,
+    "introduced": true,
+    "endangered": false,
+    "weight": 1,
+    "legs": 4,
+    "habitat": "everywhere"
+   }
+  },
+  {
+   "id": "huntsman-spider",
+   "name": "Huntsman spider",
+   "aliases": [
+    "huntsman"
+   ],
+   "pop": 30,
+   "tags": {
+    "group": "bug",
+    "marsupial": false,
+    "venomous": true,
+    "nocturnal": true,
+    "flies": false,
+    "introduced": false,
+    "endangered": false,
+    "weight": 0.01,
+    "legs": 8,
+    "habitat": "everywhere"
+   }
+  },
+  {
+   "id": "inland-taipan",
+   "name": "Inland taipan",
+   "aliases": [
+    "taipan",
+    "fierce snake"
+   ],
+   "pop": 30,
+   "tags": {
+    "group": "reptile",
+    "marsupial": false,
+    "venomous": true,
+    "nocturnal": false,
+    "flies": false,
+    "introduced": false,
+    "endangered": false,
+    "weight": 2,
+    "legs": 0,
+    "habitat": "outback"
+   }
+  },
+  {
+   "id": "eastern-brown-snake",
+   "name": "Eastern brown snake",
+   "aliases": [
+    "brown snake"
+   ],
+   "pop": 30,
+   "tags": {
+    "group": "reptile",
+    "marsupial": false,
+    "venomous": true,
+    "nocturnal": false,
+    "flies": false,
+    "introduced": false,
+    "endangered": false,
+    "weight": 2,
+    "legs": 0,
+    "habitat": "everywhere"
+   }
+  },
+  {
+   "id": "frilled-lizard",
+   "name": "Frilled lizard",
+   "aliases": [
+    "frill-necked lizard"
+   ],
+   "pop": 30,
+   "tags": {
+    "group": "reptile",
+    "marsupial": false,
+    "venomous": false,
+    "nocturnal": false,
+    "flies": false,
+    "introduced": false,
+    "endangered": false,
+    "weight": 0.5,
+    "legs": 4,
+    "habitat": "forest"
+   }
+  },
+  {
+   "id": "possum",
+   "name": "Possum",
+   "aliases": [
+    "brushtail possum",
+    "ringtail possum"
+   ],
+   "pop": 30,
+   "tags": {
+    "group": "mammal",
+    "marsupial": true,
+    "venomous": false,
+    "nocturnal": true,
+    "flies": false,
+    "introduced": false,
+    "endangered": false,
+    "weight": 3,
+    "legs": 4,
+    "habitat": "everywhere"
+   }
+  },
+  {
+   "id": "magpie",
+   "name": "Magpie",
+   "aliases": [
+    "australian magpie"
+   ],
+   "pop": 30,
+   "tags": {
+    "group": "bird",
+    "marsupial": false,
+    "venomous": false,
+    "nocturnal": false,
+    "flies": true,
+    "introduced": false,
+    "endangered": false,
+    "weight": 0.3,
+    "legs": 2,
+    "habitat": "everywhere"
+   }
+  },
+  {
+   "id": "galah",
+   "name": "Galah",
+   "pop": 25,
+   "tags": {
+    "group": "bird",
+    "marsupial": false,
+    "venomous": false,
+    "nocturnal": false,
+    "flies": true,
+    "introduced": false,
+    "endangered": false,
+    "weight": 0.3,
+    "legs": 2,
+    "habitat": "everywhere"
+   }
+  },
+  {
+   "id": "budgerigar",
+   "name": "Budgerigar",
+   "aliases": [
+    "budgie",
+    "budgies"
+   ],
+   "pop": 25,
+   "tags": {
+    "group": "bird",
+    "marsupial": false,
+    "venomous": false,
+    "nocturnal": false,
+    "flies": true,
+    "introduced": false,
+    "endangered": false,
+    "weight": 0.03,
+    "legs": 2,
+    "habitat": "outback"
+   }
+  },
+  {
+   "id": "lyrebird",
+   "name": "Lyrebird",
+   "pop": 25,
+   "tags": {
+    "group": "bird",
+    "marsupial": false,
+    "venomous": false,
+    "nocturnal": false,
+    "flies": true,
+    "introduced": false,
+    "endangered": false,
+    "weight": 1,
+    "legs": 2,
+    "habitat": "forest"
+   }
+  },
+  {
+   "id": "goanna",
+   "name": "Goanna",
+   "aliases": [
+    "lace monitor",
+    "perentie"
+   ],
+   "pop": 25,
+   "tags": {
+    "group": "reptile",
+    "marsupial": false,
+    "venomous": false,
+    "nocturnal": false,
+    "flies": false,
+    "introduced": false,
+    "endangered": false,
+    "weight": 7,
+    "legs": 4,
+    "habitat": "outback"
+   }
+  },
+  {
+   "id": "bilby",
+   "name": "Bilby",
+   "pop": 25,
+   "tags": {
+    "group": "mammal",
+    "marsupial": true,
+    "venomous": false,
+    "nocturnal": true,
+    "flies": false,
+    "introduced": false,
+    "endangered": true,
+    "weight": 2,
+    "legs": 4,
+    "habitat": "outback"
+   }
+  },
+  {
+   "id": "sugar-glider",
+   "name": "Sugar glider",
+   "pop": 25,
+   "tags": {
+    "group": "mammal",
+    "marsupial": true,
+    "venomous": false,
+    "nocturnal": true,
+    "flies": false,
+    "introduced": false,
+    "endangered": false,
+    "weight": 0.1,
+    "legs": 4,
+    "habitat": "forest"
+   }
+  },
+  {
+   "id": "ibis",
+   "name": "Ibis",
+   "aliases": [
+    "bin chicken",
+    "white ibis"
+   ],
+   "pop": 25,
+   "tags": {
+    "group": "bird",
+    "marsupial": false,
+    "venomous": false,
+    "nocturnal": false,
+    "flies": true,
+    "introduced": false,
+    "endangered": false,
+    "weight": 2,
+    "legs": 2,
+    "habitat": "everywhere"
+   }
+  },
+  {
+   "id": "blue-ringed-octopus",
+   "name": "Blue-ringed octopus",
+   "aliases": [
+    "octopus"
+   ],
+   "pop": 25,
+   "tags": {
+    "group": "sea",
+    "marsupial": false,
+    "venomous": true,
+    "nocturnal": true,
+    "flies": false,
+    "introduced": false,
+    "endangered": false,
+    "weight": 0.1,
+    "legs": 8,
+    "habitat": "sea"
+   }
+  },
+  {
+   "id": "tasmanian-tiger",
+   "name": "Tasmanian tiger",
+   "aliases": [
+    "thylacine"
+   ],
+   "pop": 25,
+   "tags": {
+    "group": "mammal",
+    "marsupial": true,
+    "venomous": false,
+    "nocturnal": true,
+    "flies": false,
+    "introduced": false,
+    "endangered": true,
+    "weight": 20,
+    "legs": 4,
+    "habitat": "forest"
+   }
+  },
+  {
+   "id": "thorny-devil",
+   "name": "Thorny devil",
+   "pop": 20,
+   "tags": {
+    "group": "reptile",
+    "marsupial": false,
+    "venomous": false,
+    "nocturnal": false,
+    "flies": false,
+    "introduced": false,
+    "endangered": false,
+    "weight": 0.05,
+    "legs": 4,
+    "habitat": "outback"
+   }
+  },
+  {
+   "id": "blue-tongued-lizard",
+   "name": "Blue-tongued lizard",
+   "aliases": [
+    "blue-tongue",
+    "blue-tongued skink"
+   ],
+   "pop": 20,
+   "tags": {
+    "group": "reptile",
+    "marsupial": false,
+    "venomous": false,
+    "nocturnal": false,
+    "flies": false,
+    "introduced": false,
+    "endangered": false,
+    "weight": 0.5,
+    "legs": 4,
+    "habitat": "everywhere"
+   }
+  },
+  {
+   "id": "bandicoot",
+   "name": "Bandicoot",
+   "pop": 20,
+   "tags": {
+    "group": "mammal",
+    "marsupial": true,
+    "venomous": false,
+    "nocturnal": true,
+    "flies": false,
+    "introduced": false,
+    "endangered": false,
+    "weight": 1,
+    "legs": 4,
+    "habitat": "forest"
+   }
+  },
+  {
+   "id": "flying-fox",
+   "name": "Flying fox",
+   "aliases": [
+    "fruit bat",
+    "bat"
+   ],
+   "pop": 20,
+   "tags": {
+    "group": "mammal",
+    "marsupial": false,
+    "venomous": false,
+    "nocturnal": true,
+    "flies": true,
+    "introduced": false,
+    "endangered": true,
+    "weight": 0.8,
+    "legs": 2,
+    "habitat": "forest"
+   }
+  },
+  {
+   "id": "dugong",
+   "name": "Dugong",
+   "aliases": [
+    "sea cow"
+   ],
+   "pop": 20,
+   "tags": {
+    "group": "mammal",
+    "marsupial": false,
+    "venomous": false,
+    "nocturnal": false,
+    "flies": false,
+    "introduced": false,
+    "endangered": true,
+    "weight": 400,
+    "legs": 0,
+    "habitat": "sea"
+   }
+  },
+  {
+   "id": "camel",
+   "name": "Camel",
+   "aliases": [
+    "camels"
+   ],
+   "pop": 20,
+   "tags": {
+    "group": "mammal",
+    "marsupial": false,
+    "venomous": false,
+    "nocturnal": false,
+    "flies": false,
+    "introduced": true,
+    "endangered": false,
+    "weight": 500,
+    "legs": 4,
+    "habitat": "outback"
+   }
+  },
+  {
+   "id": "stonefish",
+   "name": "Stonefish",
+   "pop": 20,
+   "tags": {
+    "group": "fish",
+    "marsupial": false,
+    "venomous": true,
+    "nocturnal": false,
+    "flies": false,
+    "introduced": false,
+    "endangered": false,
+    "weight": 2,
+    "legs": 0,
+    "habitat": "sea"
+   }
+  },
+  {
+   "id": "clownfish",
+   "name": "Clownfish",
+   "aliases": [
+    "nemo"
+   ],
+   "pop": 20,
+   "tags": {
+    "group": "fish",
+    "marsupial": false,
+    "venomous": false,
+    "nocturnal": false,
+    "flies": false,
+    "introduced": false,
+    "endangered": false,
+    "weight": 0.25,
+    "legs": 0,
+    "habitat": "sea"
+   }
+  },
+  {
+   "id": "sea-turtle",
+   "name": "Sea turtle",
+   "aliases": [
+    "green turtle",
+    "turtle"
+   ],
+   "pop": 20,
+   "tags": {
+    "group": "reptile",
+    "marsupial": false,
+    "venomous": false,
+    "nocturnal": false,
+    "flies": false,
+    "introduced": false,
+    "endangered": true,
+    "weight": 150,
+    "legs": 4,
+    "habitat": "sea"
+   }
+  },
+  {
+   "id": "humpback-whale",
+   "name": "Humpback whale",
+   "aliases": [
+    "whale"
+   ],
+   "pop": 20,
+   "tags": {
+    "group": "mammal",
+    "marsupial": false,
+    "venomous": false,
+    "nocturnal": false,
+    "flies": false,
+    "introduced": false,
+    "endangered": false,
+    "weight": 30000,
+    "legs": 0,
+    "habitat": "sea"
+   }
+  },
+  {
+   "id": "rainbow-lorikeet",
+   "name": "Rainbow lorikeet",
+   "aliases": [
+    "lorikeet"
+   ],
+   "pop": 20,
+   "tags": {
+    "group": "bird",
+    "marsupial": false,
+    "venomous": false,
+    "nocturnal": false,
+    "flies": true,
+    "introduced": false,
+    "endangered": false,
+    "weight": 0.1,
+    "legs": 2,
+    "habitat": "everywhere"
+   }
+  },
+  {
+   "id": "tiger-snake",
+   "name": "Tiger snake",
+   "pop": 15,
+   "tags": {
+    "group": "reptile",
+    "marsupial": false,
+    "venomous": true,
+    "nocturnal": false,
+    "flies": false,
+    "introduced": false,
+    "endangered": false,
+    "weight": 1,
+    "legs": 0,
+    "habitat": "water"
+   }
+  },
+  {
+   "id": "numbat",
+   "name": "Numbat",
+   "pop": 15,
+   "tags": {
+    "group": "mammal",
+    "marsupial": true,
+    "venomous": false,
+    "nocturnal": false,
+    "flies": false,
+    "introduced": false,
+    "endangered": true,
+    "weight": 0.5,
+    "legs": 4,
+    "habitat": "forest"
+   }
+  },
+  {
+   "id": "quoll",
+   "name": "Quoll",
+   "pop": 15,
+   "tags": {
+    "group": "mammal",
+    "marsupial": true,
+    "venomous": false,
+    "nocturnal": true,
+    "flies": false,
+    "introduced": false,
+    "endangered": true,
+    "weight": 2,
+    "legs": 4,
+    "habitat": "forest"
+   }
+  },
+  {
+   "id": "tree-kangaroo",
+   "name": "Tree kangaroo",
+   "pop": 15,
+   "tags": {
+    "group": "mammal",
+    "marsupial": true,
+    "venomous": false,
+    "nocturnal": false,
+    "flies": false,
+    "introduced": false,
+    "endangered": true,
+    "weight": 10,
+    "legs": 4,
+    "habitat": "forest"
+   }
+  },
+  {
+   "id": "rabbit",
+   "name": "Rabbit",
+   "aliases": [
+    "rabbits"
+   ],
+   "pop": 15,
+   "tags": {
+    "group": "mammal",
+    "marsupial": false,
+    "venomous": false,
+    "nocturnal": true,
+    "flies": false,
+    "introduced": true,
+    "endangered": false,
+    "weight": 2,
+    "legs": 4,
+    "habitat": "everywhere"
+   }
+  },
+  {
+   "id": "little-penguin",
+   "name": "Little penguin",
+   "aliases": [
+    "fairy penguin",
+    "penguin"
+   ],
+   "pop": 15,
+   "tags": {
+    "group": "bird",
+    "marsupial": false,
+    "venomous": false,
+    "nocturnal": true,
+    "flies": false,
+    "introduced": false,
+    "endangered": false,
+    "weight": 1,
+    "legs": 2,
+    "habitat": "sea"
+   }
+  },
+  {
+   "id": "black-swan",
+   "name": "Black swan",
+   "pop": 15,
+   "tags": {
+    "group": "bird",
+    "marsupial": false,
+    "venomous": false,
+    "nocturnal": false,
+    "flies": true,
+    "introduced": false,
+    "endangered": false,
+    "weight": 6,
+    "legs": 2,
+    "habitat": "water"
+   }
+  },
+  {
+   "id": "wedge-tailed-eagle",
+   "name": "Wedge-tailed eagle",
+   "aliases": [
+    "eagle",
+    "wedgie"
+   ],
+   "pop": 15,
+   "tags": {
+    "group": "bird",
+    "marsupial": false,
+    "venomous": false,
+    "nocturnal": false,
+    "flies": true,
+    "introduced": false,
+    "endangered": false,
+    "weight": 4,
+    "legs": 2,
+    "habitat": "outback"
+   }
+  },
+  {
+   "id": "pelican",
+   "name": "Pelican",
+   "aliases": [
+    "australian pelican"
+   ],
+   "pop": 15,
+   "tags": {
+    "group": "bird",
+    "marsupial": false,
+    "venomous": false,
+    "nocturnal": false,
+    "flies": true,
+    "introduced": false,
+    "endangered": false,
+    "weight": 6,
+    "legs": 2,
+    "habitat": "water"
+   }
+  },
+  {
+   "id": "freshwater-crocodile",
+   "name": "Freshwater crocodile",
+   "aliases": [
+    "freshie"
+   ],
+   "pop": 10,
+   "tags": {
+    "group": "reptile",
+    "marsupial": false,
+    "venomous": false,
+    "nocturnal": false,
+    "flies": false,
+    "introduced": false,
+    "endangered": false,
+    "weight": 40,
+    "legs": 4,
+    "habitat": "water"
+   }
+  },
+  {
+   "id": "death-adder",
+   "name": "Death adder",
+   "pop": 10,
+   "tags": {
+    "group": "reptile",
+    "marsupial": false,
+    "venomous": true,
+    "nocturnal": true,
+    "flies": false,
+    "introduced": false,
+    "endangered": false,
+    "weight": 1,
+    "legs": 0,
+    "habitat": "outback"
+   }
+  },
+  {
+   "id": "bull-shark",
+   "name": "Bull shark",
+   "pop": 10,
+   "tags": {
+    "group": "fish",
+    "marsupial": false,
+    "venomous": false,
+    "nocturnal": false,
+    "flies": false,
+    "introduced": false,
+    "endangered": false,
+    "weight": 130,
+    "legs": 0,
+    "habitat": "water"
+   }
+  },
+  {
+   "id": "fox",
+   "name": "Fox",
+   "aliases": [
+    "red fox"
+   ],
+   "pop": 10,
+   "tags": {
+    "group": "mammal",
+    "marsupial": false,
+    "venomous": false,
+    "nocturnal": true,
+    "flies": false,
+    "introduced": true,
+    "endangered": false,
+    "weight": 6,
+    "legs": 4,
+    "habitat": "everywhere"
+   }
+  },
+  {
+   "id": "brush-turkey",
+   "name": "Brush turkey",
+   "aliases": [
+    "bush turkey"
+   ],
+   "pop": 10,
+   "tags": {
+    "group": "bird",
+    "marsupial": false,
+    "venomous": false,
+    "nocturnal": false,
+    "flies": true,
+    "introduced": false,
+    "endangered": false,
+    "weight": 2,
+    "legs": 2,
+    "habitat": "forest"
+   }
+  },
+  {
+   "id": "rosella",
+   "name": "Rosella",
+   "pop": 10,
+   "tags": {
+    "group": "bird",
+    "marsupial": false,
+    "venomous": false,
+    "nocturnal": false,
+    "flies": true,
+    "introduced": false,
+    "endangered": false,
+    "weight": 0.1,
+    "legs": 2,
+    "habitat": "forest"
+   }
+  },
+  {
+   "id": "tawny-frogmouth",
+   "name": "Tawny frogmouth",
+   "aliases": [
+    "frogmouth"
+   ],
+   "pop": 10,
+   "tags": {
+    "group": "bird",
+    "marsupial": false,
+    "venomous": false,
+    "nocturnal": true,
+    "flies": true,
+    "introduced": false,
+    "endangered": false,
+    "weight": 0.5,
+    "legs": 2,
+    "habitat": "forest"
+   }
+  },
+  {
+   "id": "sea-snake",
+   "name": "Sea snake",
+   "pop": 10,
+   "tags": {
+    "group": "reptile",
+    "marsupial": false,
+    "venomous": true,
+    "nocturnal": false,
+    "flies": false,
+    "introduced": false,
+    "endangered": false,
+    "weight": 1,
+    "legs": 0,
+    "habitat": "sea"
+   }
+  },
+  {
+   "id": "irukandji-jellyfish",
+   "name": "Irukandji jellyfish",
+   "aliases": [
+    "irukandji"
+   ],
+   "pop": 10,
+   "tags": {
+    "group": "sea",
+    "marsupial": false,
+    "venomous": true,
+    "nocturnal": false,
+    "flies": false,
+    "introduced": false,
+    "endangered": false,
+    "weight": 0.01,
+    "legs": 0,
+    "habitat": "sea"
+   }
+  },
+  {
+   "id": "bluebottle",
+   "name": "Bluebottle",
+   "aliases": [
+    "portuguese man o' war"
+   ],
+   "pop": 10,
+   "tags": {
+    "group": "sea",
+    "marsupial": false,
+    "venomous": true,
+    "nocturnal": false,
+    "flies": false,
+    "introduced": false,
+    "endangered": false,
+    "weight": 0.1,
+    "legs": 0,
+    "habitat": "sea"
+   }
+  },
+  {
+   "id": "gecko",
+   "name": "Gecko",
+   "aliases": [
+    "geckos"
+   ],
+   "pop": 10,
+   "tags": {
+    "group": "reptile",
+    "marsupial": false,
+    "venomous": false,
+    "nocturnal": true,
+    "flies": false,
+    "introduced": false,
+    "endangered": false,
+    "weight": 0.01,
+    "legs": 4,
+    "habitat": "everywhere"
+   }
+  },
+  {
+   "id": "mosquito",
+   "name": "Mosquito",
+   "aliases": [
+    "mosquitoes"
+   ],
+   "pop": 10,
+   "tags": {
+    "group": "bug",
+    "marsupial": false,
+    "venomous": false,
+    "nocturnal": false,
+    "flies": true,
+    "introduced": false,
+    "endangered": false,
+    "weight": 0.01,
+    "legs": 6,
+    "habitat": "everywhere"
+   }
+  },
+  {
+   "id": "bull-ant",
+   "name": "Bull ant",
+   "aliases": [
+    "bulldog ant"
+   ],
+   "pop": 10,
+   "tags": {
+    "group": "bug",
+    "marsupial": false,
+    "venomous": true,
+    "nocturnal": false,
+    "flies": false,
+    "introduced": false,
+    "endangered": false,
+    "weight": 0.01,
+    "legs": 6,
+    "habitat": "forest"
+   }
+  },
+  {
+   "id": "fly",
+   "name": "Fly",
+   "aliases": [
+    "flies",
+    "bush fly"
+   ],
+   "pop": 10,
+   "tags": {
+    "group": "bug",
+    "marsupial": false,
+    "venomous": false,
+    "nocturnal": false,
+    "flies": true,
+    "introduced": false,
+    "endangered": false,
+    "weight": 0.01,
+    "legs": 6,
+    "habitat": "everywhere"
+   }
+  },
+  {
+   "id": "manta-ray",
+   "name": "Manta ray",
+   "aliases": [
+    "ray"
+   ],
+   "pop": 10,
+   "tags": {
+    "group": "fish",
+    "marsupial": false,
+    "venomous": false,
+    "nocturnal": false,
+    "flies": false,
+    "introduced": false,
+    "endangered": false,
+    "weight": 1000,
+    "legs": 0,
+    "habitat": "sea"
+   }
+  },
+  {
+   "id": "green-tree-frog",
+   "name": "Green tree frog",
+   "aliases": [
+    "tree frog",
+    "frog"
+   ],
+   "pop": 10,
+   "tags": {
+    "group": "amphibian",
+    "marsupial": false,
+    "venomous": false,
+    "nocturnal": true,
+    "flies": false,
+    "introduced": false,
+    "endangered": false,
+    "weight": 0.1,
+    "legs": 4,
+    "habitat": "everywhere"
+   }
+  },
+  {
+   "id": "dolphin",
+   "name": "Dolphin",
+   "aliases": [
+    "bottlenose dolphin"
+   ],
+   "pop": 10,
+   "tags": {
+    "group": "mammal",
+    "marsupial": false,
+    "venomous": false,
+    "nocturnal": false,
+    "flies": false,
+    "introduced": false,
+    "endangered": false,
+    "weight": 200,
+    "legs": 0,
+    "habitat": "sea"
+   }
+  },
+  {
+   "id": "seal",
+   "name": "Seal",
+   "aliases": [
+    "fur seal",
+    "sea lion"
+   ],
+   "pop": 10,
+   "tags": {
+    "group": "mammal",
+    "marsupial": false,
+    "venomous": false,
+    "nocturnal": false,
+    "flies": false,
+    "introduced": false,
+    "endangered": false,
+    "weight": 100,
+    "legs": 0,
+    "habitat": "sea"
+   }
+  },
+  {
+   "id": "wallaroo",
+   "name": "Wallaroo",
+   "aliases": [
+    "euro"
+   ],
+   "pop": 5,
+   "tags": {
+    "group": "mammal",
+    "marsupial": true,
+    "venomous": false,
+    "nocturnal": true,
+    "flies": false,
+    "introduced": false,
+    "endangered": false,
+    "weight": 30,
+    "legs": 4,
+    "habitat": "outback"
+   }
+  },
+  {
+   "id": "pademelon",
+   "name": "Pademelon",
+   "pop": 5,
+   "tags": {
+    "group": "mammal",
+    "marsupial": true,
+    "venomous": false,
+    "nocturnal": true,
+    "flies": false,
+    "introduced": false,
+    "endangered": false,
+    "weight": 5,
+    "legs": 4,
+    "habitat": "forest"
+   }
+  },
+  {
+   "id": "brolga",
+   "name": "Brolga",
+   "pop": 5,
+   "tags": {
+    "group": "bird",
+    "marsupial": false,
+    "venomous": false,
+    "nocturnal": false,
+    "flies": true,
+    "introduced": false,
+    "endangered": false,
+    "weight": 6,
+    "legs": 2,
+    "habitat": "water"
+   }
+  },
+  {
+   "id": "cicada",
+   "name": "Cicada",
+   "pop": 5,
+   "tags": {
+    "group": "bug",
+    "marsupial": false,
+    "venomous": false,
+    "nocturnal": false,
+    "flies": true,
+    "introduced": false,
+    "endangered": false,
+    "weight": 0.01,
+    "legs": 6,
+    "habitat": "forest"
+   }
+  },
+  {
+   "id": "golden-orb-weaver",
+   "name": "Golden orb weaver",
+   "pop": 5,
+   "tags": {
+    "group": "bug",
+    "marsupial": false,
+    "venomous": true,
+    "nocturnal": false,
+    "flies": false,
+    "introduced": false,
+    "endangered": false,
+    "weight": 0.01,
+    "legs": 8,
+    "habitat": "forest"
+   }
+  }
+ ]
+}

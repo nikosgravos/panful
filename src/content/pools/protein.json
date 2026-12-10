@@ -1,0 +1,1490 @@
+{
+ "id": "protein",
+ "title": "High-protein foods",
+ "rules": "A food people eat for protein, by its everyday name (chicken, eggs, tofu, lentils). Protein shakes and bars count. source = where it comes from: meat, fish (and seafood), dairy, egg, plant (and fungi). animal = for meat: which animal (cow, pig, chicken, sheep, other); others are none. redMeat = counts as red meat. processed = cured, smoked, canned or factory-made (bacon, ham, tinned tuna, protein bars). breakfast = commonly eaten at breakfast. rawOk = commonly eaten raw or uncooked. fromSea = comes from the sea. vegan = contains no animal products. colour = its main colour as eaten: white, brown, red, pink, yellow, green, orange, black. legs = how many legs the animal it comes from has (0 for fish, shellfish without legs and plants; 2 for birds and eggs; 4 for cows, pigs, sheep and their milk; 10 for prawns, crabs and lobsters).",
+ "source": "Hand-made list: scripts/pools/lists/protein.txt (npm run pool:list protein)",
+ "built": "2026-12-10",
+ "answers": [
+  {
+   "id": "chicken",
+   "name": "Chicken",
+   "aliases": [
+    "chicken breast",
+    "chicken breasts"
+   ],
+   "pop": 100,
+   "tags": {
+    "source": "meat",
+    "animal": "chicken",
+    "redMeat": false,
+    "processed": false,
+    "breakfast": false,
+    "rawOk": false,
+    "fromSea": false,
+    "vegan": false,
+    "colour": "white",
+    "legs": 2
+   }
+  },
+  {
+   "id": "eggs",
+   "name": "Eggs",
+   "aliases": [
+    "egg"
+   ],
+   "pop": 95,
+   "tags": {
+    "source": "egg",
+    "animal": "none",
+    "redMeat": false,
+    "processed": false,
+    "breakfast": true,
+    "rawOk": false,
+    "fromSea": false,
+    "vegan": false,
+    "colour": "yellow",
+    "legs": 2
+   }
+  },
+  {
+   "id": "beef",
+   "name": "Beef",
+   "pop": 85,
+   "tags": {
+    "source": "meat",
+    "animal": "cow",
+    "redMeat": true,
+    "processed": false,
+    "breakfast": false,
+    "rawOk": false,
+    "fromSea": false,
+    "vegan": false,
+    "colour": "brown",
+    "legs": 4
+   }
+  },
+  {
+   "id": "fish",
+   "name": "Fish",
+   "aliases": [
+    "white fish"
+   ],
+   "pop": 75,
+   "tags": {
+    "source": "fish",
+    "animal": "none",
+    "redMeat": false,
+    "processed": false,
+    "breakfast": false,
+    "rawOk": false,
+    "fromSea": true,
+    "vegan": false,
+    "colour": "white",
+    "legs": 0
+   }
+  },
+  {
+   "id": "tuna",
+   "name": "Tuna",
+   "aliases": [
+    "tinned tuna",
+    "canned tuna"
+   ],
+   "pop": 75,
+   "tags": {
+    "source": "fish",
+    "animal": "none",
+    "redMeat": false,
+    "processed": true,
+    "breakfast": false,
+    "rawOk": true,
+    "fromSea": true,
+    "vegan": false,
+    "colour": "pink",
+    "legs": 0
+   }
+  },
+  {
+   "id": "salmon",
+   "name": "Salmon",
+   "pop": 70,
+   "tags": {
+    "source": "fish",
+    "animal": "none",
+    "redMeat": false,
+    "processed": false,
+    "breakfast": false,
+    "rawOk": true,
+    "fromSea": true,
+    "vegan": false,
+    "colour": "pink",
+    "legs": 0
+   }
+  },
+  {
+   "id": "tofu",
+   "name": "Tofu",
+   "aliases": [
+    "bean curd"
+   ],
+   "pop": 70,
+   "tags": {
+    "source": "plant",
+    "animal": "none",
+    "redMeat": false,
+    "processed": true,
+    "breakfast": false,
+    "rawOk": true,
+    "fromSea": false,
+    "vegan": true,
+    "colour": "white",
+    "legs": 0
+   }
+  },
+  {
+   "id": "beans",
+   "name": "Beans",
+   "aliases": [
+    "baked beans"
+   ],
+   "pop": 60,
+   "tags": {
+    "source": "plant",
+    "animal": "none",
+    "redMeat": false,
+    "processed": true,
+    "breakfast": true,
+    "rawOk": false,
+    "fromSea": false,
+    "vegan": true,
+    "colour": "brown",
+    "legs": 0
+   }
+  },
+  {
+   "id": "lentils",
+   "name": "Lentils",
+   "aliases": [
+    "lentil",
+    "dal",
+    "dhal"
+   ],
+   "pop": 60,
+   "tags": {
+    "source": "plant",
+    "animal": "none",
+    "redMeat": false,
+    "processed": false,
+    "breakfast": false,
+    "rawOk": false,
+    "fromSea": false,
+    "vegan": true,
+    "colour": "orange",
+    "legs": 0
+   }
+  },
+  {
+   "id": "greek-yogurt",
+   "name": "Greek yogurt",
+   "aliases": [
+    "yogurt",
+    "yoghurt",
+    "greek yoghurt"
+   ],
+   "pop": 55,
+   "tags": {
+    "source": "dairy",
+    "animal": "none",
+    "redMeat": false,
+    "processed": false,
+    "breakfast": true,
+    "rawOk": true,
+    "fromSea": false,
+    "vegan": false,
+    "colour": "white",
+    "legs": 4
+   }
+  },
+  {
+   "id": "turkey",
+   "name": "Turkey",
+   "aliases": [
+    "turkey breast"
+   ],
+   "pop": 55,
+   "tags": {
+    "source": "meat",
+    "animal": "other",
+    "redMeat": false,
+    "processed": false,
+    "breakfast": false,
+    "rawOk": false,
+    "fromSea": false,
+    "vegan": false,
+    "colour": "white",
+    "legs": 2
+   }
+  },
+  {
+   "id": "peanut-butter",
+   "name": "Peanut butter",
+   "pop": 55,
+   "tags": {
+    "source": "plant",
+    "animal": "none",
+    "redMeat": false,
+    "processed": true,
+    "breakfast": true,
+    "rawOk": true,
+    "fromSea": false,
+    "vegan": true,
+    "colour": "brown",
+    "legs": 0
+   }
+  },
+  {
+   "id": "pork",
+   "name": "Pork",
+   "aliases": [
+    "pork chop",
+    "pork chops"
+   ],
+   "pop": 50,
+   "tags": {
+    "source": "meat",
+    "animal": "pig",
+    "redMeat": true,
+    "processed": false,
+    "breakfast": false,
+    "rawOk": false,
+    "fromSea": false,
+    "vegan": false,
+    "colour": "white",
+    "legs": 4
+   }
+  },
+  {
+   "id": "cheese",
+   "name": "Cheese",
+   "aliases": [
+    "cheddar"
+   ],
+   "pop": 50,
+   "tags": {
+    "source": "dairy",
+    "animal": "none",
+    "redMeat": false,
+    "processed": true,
+    "breakfast": false,
+    "rawOk": true,
+    "fromSea": false,
+    "vegan": false,
+    "colour": "yellow",
+    "legs": 4
+   }
+  },
+  {
+   "id": "milk",
+   "name": "Milk",
+   "pop": 50,
+   "tags": {
+    "source": "dairy",
+    "animal": "none",
+    "redMeat": false,
+    "processed": false,
+    "breakfast": true,
+    "rawOk": true,
+    "fromSea": false,
+    "vegan": false,
+    "colour": "white",
+    "legs": 4
+   }
+  },
+  {
+   "id": "protein-shake",
+   "name": "Protein shake",
+   "aliases": [
+    "protein powder",
+    "whey",
+    "whey protein",
+    "shake"
+   ],
+   "pop": 50,
+   "tags": {
+    "source": "dairy",
+    "animal": "none",
+    "redMeat": false,
+    "processed": true,
+    "breakfast": true,
+    "rawOk": true,
+    "fromSea": false,
+    "vegan": false,
+    "colour": "brown",
+    "legs": 4
+   }
+  },
+  {
+   "id": "nuts",
+   "name": "Nuts",
+   "aliases": [
+    "mixed nuts"
+   ],
+   "pop": 45,
+   "tags": {
+    "source": "plant",
+    "animal": "none",
+    "redMeat": false,
+    "processed": false,
+    "breakfast": false,
+    "rawOk": true,
+    "fromSea": false,
+    "vegan": true,
+    "colour": "brown",
+    "legs": 0
+   }
+  },
+  {
+   "id": "cottage-cheese",
+   "name": "Cottage cheese",
+   "pop": 45,
+   "tags": {
+    "source": "dairy",
+    "animal": "none",
+    "redMeat": false,
+    "processed": true,
+    "breakfast": true,
+    "rawOk": true,
+    "fromSea": false,
+    "vegan": false,
+    "colour": "white",
+    "legs": 4
+   }
+  },
+  {
+   "id": "chickpeas",
+   "name": "Chickpeas",
+   "aliases": [
+    "chickpea",
+    "garbanzo beans",
+    "garbanzos"
+   ],
+   "pop": 45,
+   "tags": {
+    "source": "plant",
+    "animal": "none",
+    "redMeat": false,
+    "processed": false,
+    "breakfast": false,
+    "rawOk": false,
+    "fromSea": false,
+    "vegan": true,
+    "colour": "yellow",
+    "legs": 0
+   }
+  },
+  {
+   "id": "quinoa",
+   "name": "Quinoa",
+   "pop": 40,
+   "tags": {
+    "source": "plant",
+    "animal": "none",
+    "redMeat": false,
+    "processed": false,
+    "breakfast": false,
+    "rawOk": false,
+    "fromSea": false,
+    "vegan": true,
+    "colour": "white",
+    "legs": 0
+   }
+  },
+  {
+   "id": "lamb",
+   "name": "Lamb",
+   "aliases": [
+    "mutton"
+   ],
+   "pop": 40,
+   "tags": {
+    "source": "meat",
+    "animal": "sheep",
+    "redMeat": true,
+    "processed": false,
+    "breakfast": false,
+    "rawOk": false,
+    "fromSea": false,
+    "vegan": false,
+    "colour": "brown",
+    "legs": 4
+   }
+  },
+  {
+   "id": "prawns",
+   "name": "Prawns",
+   "aliases": [
+    "shrimp",
+    "king prawns"
+   ],
+   "pop": 40,
+   "tags": {
+    "source": "fish",
+    "animal": "none",
+    "redMeat": false,
+    "processed": false,
+    "breakfast": false,
+    "rawOk": false,
+    "fromSea": true,
+    "vegan": false,
+    "colour": "pink",
+    "legs": 10
+   }
+  },
+  {
+   "id": "bacon",
+   "name": "Bacon",
+   "pop": 40,
+   "tags": {
+    "source": "meat",
+    "animal": "pig",
+    "redMeat": true,
+    "processed": true,
+    "breakfast": true,
+    "rawOk": false,
+    "fromSea": false,
+    "vegan": false,
+    "colour": "red",
+    "legs": 4
+   }
+  },
+  {
+   "id": "protein-bar",
+   "name": "Protein bar",
+   "aliases": [
+    "protein bars"
+   ],
+   "pop": 35,
+   "tags": {
+    "source": "dairy",
+    "animal": "none",
+    "redMeat": false,
+    "processed": true,
+    "breakfast": true,
+    "rawOk": true,
+    "fromSea": false,
+    "vegan": false,
+    "colour": "brown",
+    "legs": 4
+   }
+  },
+  {
+   "id": "ham",
+   "name": "Ham",
+   "pop": 35,
+   "tags": {
+    "source": "meat",
+    "animal": "pig",
+    "redMeat": true,
+    "processed": true,
+    "breakfast": true,
+    "rawOk": false,
+    "fromSea": false,
+    "vegan": false,
+    "colour": "pink",
+    "legs": 4
+   }
+  },
+  {
+   "id": "hummus",
+   "name": "Hummus",
+   "aliases": [
+    "houmous"
+   ],
+   "pop": 30,
+   "tags": {
+    "source": "plant",
+    "animal": "none",
+    "redMeat": false,
+    "processed": true,
+    "breakfast": false,
+    "rawOk": true,
+    "fromSea": false,
+    "vegan": true,
+    "colour": "yellow",
+    "legs": 0
+   }
+  },
+  {
+   "id": "sausages",
+   "name": "Sausages",
+   "aliases": [
+    "sausage"
+   ],
+   "pop": 30,
+   "tags": {
+    "source": "meat",
+    "animal": "pig",
+    "redMeat": true,
+    "processed": true,
+    "breakfast": true,
+    "rawOk": false,
+    "fromSea": false,
+    "vegan": false,
+    "colour": "brown",
+    "legs": 4
+   }
+  },
+  {
+   "id": "mince",
+   "name": "Mince",
+   "aliases": [
+    "ground beef",
+    "minced beef",
+    "burger",
+    "burgers"
+   ],
+   "pop": 30,
+   "tags": {
+    "source": "meat",
+    "animal": "cow",
+    "redMeat": true,
+    "processed": false,
+    "breakfast": false,
+    "rawOk": false,
+    "fromSea": false,
+    "vegan": false,
+    "colour": "brown",
+    "legs": 4
+   }
+  },
+  {
+   "id": "edamame",
+   "name": "Edamame",
+   "aliases": [
+    "soy beans",
+    "soybeans"
+   ],
+   "pop": 30,
+   "tags": {
+    "source": "plant",
+    "animal": "none",
+    "redMeat": false,
+    "processed": false,
+    "breakfast": false,
+    "rawOk": false,
+    "fromSea": false,
+    "vegan": true,
+    "colour": "green",
+    "legs": 0
+   }
+  },
+  {
+   "id": "cod",
+   "name": "Cod",
+   "pop": 30,
+   "tags": {
+    "source": "fish",
+    "animal": "none",
+    "redMeat": false,
+    "processed": false,
+    "breakfast": false,
+    "rawOk": false,
+    "fromSea": true,
+    "vegan": false,
+    "colour": "white",
+    "legs": 0
+   }
+  },
+  {
+   "id": "steak",
+   "name": "Steak",
+   "aliases": [
+    "sirloin",
+    "ribeye"
+   ],
+   "pop": 30,
+   "tags": {
+    "source": "meat",
+    "animal": "cow",
+    "redMeat": true,
+    "processed": false,
+    "breakfast": false,
+    "rawOk": false,
+    "fromSea": false,
+    "vegan": false,
+    "colour": "red",
+    "legs": 4
+   }
+  },
+  {
+   "id": "tempeh",
+   "name": "Tempeh",
+   "pop": 25,
+   "tags": {
+    "source": "plant",
+    "animal": "none",
+    "redMeat": false,
+    "processed": true,
+    "breakfast": false,
+    "rawOk": false,
+    "fromSea": false,
+    "vegan": true,
+    "colour": "brown",
+    "legs": 0
+   }
+  },
+  {
+   "id": "peas",
+   "name": "Peas",
+   "pop": 25,
+   "tags": {
+    "source": "plant",
+    "animal": "none",
+    "redMeat": false,
+    "processed": false,
+    "breakfast": false,
+    "rawOk": false,
+    "fromSea": false,
+    "vegan": true,
+    "colour": "green",
+    "legs": 0
+   }
+  },
+  {
+   "id": "sardines",
+   "name": "Sardines",
+   "aliases": [
+    "sardine"
+   ],
+   "pop": 25,
+   "tags": {
+    "source": "fish",
+    "animal": "none",
+    "redMeat": false,
+    "processed": true,
+    "breakfast": true,
+    "rawOk": false,
+    "fromSea": true,
+    "vegan": false,
+    "colour": "black",
+    "legs": 0
+   }
+  },
+  {
+   "id": "mackerel",
+   "name": "Mackerel",
+   "aliases": [
+    "smoked mackerel"
+   ],
+   "pop": 25,
+   "tags": {
+    "source": "fish",
+    "animal": "none",
+    "redMeat": false,
+    "processed": true,
+    "breakfast": true,
+    "rawOk": false,
+    "fromSea": true,
+    "vegan": false,
+    "colour": "black",
+    "legs": 0
+   }
+  },
+  {
+   "id": "jerky",
+   "name": "Jerky",
+   "aliases": [
+    "beef jerky",
+    "biltong"
+   ],
+   "pop": 25,
+   "tags": {
+    "source": "meat",
+    "animal": "cow",
+    "redMeat": true,
+    "processed": true,
+    "breakfast": false,
+    "rawOk": false,
+    "fromSea": false,
+    "vegan": false,
+    "colour": "brown",
+    "legs": 4
+   }
+  },
+  {
+   "id": "almonds",
+   "name": "Almonds",
+   "aliases": [
+    "almond"
+   ],
+   "pop": 25,
+   "tags": {
+    "source": "plant",
+    "animal": "none",
+    "redMeat": false,
+    "processed": false,
+    "breakfast": false,
+    "rawOk": true,
+    "fromSea": false,
+    "vegan": true,
+    "colour": "brown",
+    "legs": 0
+   }
+  },
+  {
+   "id": "peanuts",
+   "name": "Peanuts",
+   "aliases": [
+    "peanut"
+   ],
+   "pop": 25,
+   "tags": {
+    "source": "plant",
+    "animal": "none",
+    "redMeat": false,
+    "processed": false,
+    "breakfast": false,
+    "rawOk": true,
+    "fromSea": false,
+    "vegan": true,
+    "colour": "brown",
+    "legs": 0
+   }
+  },
+  {
+   "id": "smoked-salmon",
+   "name": "Smoked salmon",
+   "aliases": [
+    "lox"
+   ],
+   "pop": 25,
+   "tags": {
+    "source": "fish",
+    "animal": "none",
+    "redMeat": false,
+    "processed": true,
+    "breakfast": true,
+    "rawOk": true,
+    "fromSea": true,
+    "vegan": false,
+    "colour": "pink",
+    "legs": 0
+   }
+  },
+  {
+   "id": "seitan",
+   "name": "Seitan",
+   "pop": 20,
+   "tags": {
+    "source": "plant",
+    "animal": "none",
+    "redMeat": false,
+    "processed": true,
+    "breakfast": false,
+    "rawOk": false,
+    "fromSea": false,
+    "vegan": true,
+    "colour": "brown",
+    "legs": 0
+   }
+  },
+  {
+   "id": "duck",
+   "name": "Duck",
+   "pop": 20,
+   "tags": {
+    "source": "meat",
+    "animal": "other",
+    "redMeat": true,
+    "processed": false,
+    "breakfast": false,
+    "rawOk": false,
+    "fromSea": false,
+    "vegan": false,
+    "colour": "brown",
+    "legs": 2
+   }
+  },
+  {
+   "id": "oats",
+   "name": "Oats",
+   "aliases": [
+    "porridge",
+    "oatmeal"
+   ],
+   "pop": 20,
+   "tags": {
+    "source": "plant",
+    "animal": "none",
+    "redMeat": false,
+    "processed": false,
+    "breakfast": true,
+    "rawOk": false,
+    "fromSea": false,
+    "vegan": true,
+    "colour": "white",
+    "legs": 0
+   }
+  },
+  {
+   "id": "egg-whites",
+   "name": "Egg whites",
+   "aliases": [
+    "egg white"
+   ],
+   "pop": 20,
+   "tags": {
+    "source": "egg",
+    "animal": "none",
+    "redMeat": false,
+    "processed": false,
+    "breakfast": true,
+    "rawOk": false,
+    "fromSea": false,
+    "vegan": false,
+    "colour": "white",
+    "legs": 2
+   }
+  },
+  {
+   "id": "quorn",
+   "name": "Quorn",
+   "aliases": [
+    "mycoprotein"
+   ],
+   "pop": 20,
+   "tags": {
+    "source": "plant",
+    "animal": "none",
+    "redMeat": false,
+    "processed": true,
+    "breakfast": false,
+    "rawOk": false,
+    "fromSea": false,
+    "vegan": false,
+    "colour": "brown",
+    "legs": 0
+   }
+  },
+  {
+   "id": "venison",
+   "name": "Venison",
+   "aliases": [
+    "deer"
+   ],
+   "pop": 15,
+   "tags": {
+    "source": "meat",
+    "animal": "other",
+    "redMeat": true,
+    "processed": false,
+    "breakfast": false,
+    "rawOk": false,
+    "fromSea": false,
+    "vegan": false,
+    "colour": "red",
+    "legs": 4
+   }
+  },
+  {
+   "id": "liver",
+   "name": "Liver",
+   "pop": 15,
+   "tags": {
+    "source": "meat",
+    "animal": "cow",
+    "redMeat": true,
+    "processed": false,
+    "breakfast": false,
+    "rawOk": false,
+    "fromSea": false,
+    "vegan": false,
+    "colour": "brown",
+    "legs": 4
+   }
+  },
+  {
+   "id": "pumpkin-seeds",
+   "name": "Pumpkin seeds",
+   "aliases": [
+    "pepitas"
+   ],
+   "pop": 15,
+   "tags": {
+    "source": "plant",
+    "animal": "none",
+    "redMeat": false,
+    "processed": false,
+    "breakfast": false,
+    "rawOk": true,
+    "fromSea": false,
+    "vegan": true,
+    "colour": "green",
+    "legs": 0
+   }
+  },
+  {
+   "id": "chia-seeds",
+   "name": "Chia seeds",
+   "aliases": [
+    "chia"
+   ],
+   "pop": 15,
+   "tags": {
+    "source": "plant",
+    "animal": "none",
+    "redMeat": false,
+    "processed": false,
+    "breakfast": true,
+    "rawOk": true,
+    "fromSea": false,
+    "vegan": true,
+    "colour": "black",
+    "legs": 0
+   }
+  },
+  {
+   "id": "skyr",
+   "name": "Skyr",
+   "aliases": [
+    "icelandic yogurt"
+   ],
+   "pop": 15,
+   "tags": {
+    "source": "dairy",
+    "animal": "none",
+    "redMeat": false,
+    "processed": false,
+    "breakfast": true,
+    "rawOk": true,
+    "fromSea": false,
+    "vegan": false,
+    "colour": "white",
+    "legs": 4
+   }
+  },
+  {
+   "id": "paneer",
+   "name": "Paneer",
+   "pop": 15,
+   "tags": {
+    "source": "dairy",
+    "animal": "none",
+    "redMeat": false,
+    "processed": false,
+    "breakfast": false,
+    "rawOk": false,
+    "fromSea": false,
+    "vegan": false,
+    "colour": "white",
+    "legs": 4
+   }
+  },
+  {
+   "id": "halloumi",
+   "name": "Halloumi",
+   "pop": 15,
+   "tags": {
+    "source": "dairy",
+    "animal": "none",
+    "redMeat": false,
+    "processed": false,
+    "breakfast": false,
+    "rawOk": false,
+    "fromSea": false,
+    "vegan": false,
+    "colour": "white",
+    "legs": 4
+   }
+  },
+  {
+   "id": "crab",
+   "name": "Crab",
+   "pop": 15,
+   "tags": {
+    "source": "fish",
+    "animal": "none",
+    "redMeat": false,
+    "processed": false,
+    "breakfast": false,
+    "rawOk": false,
+    "fromSea": true,
+    "vegan": false,
+    "colour": "white",
+    "legs": 10
+   }
+  },
+  {
+   "id": "lobster",
+   "name": "Lobster",
+   "pop": 15,
+   "tags": {
+    "source": "fish",
+    "animal": "none",
+    "redMeat": false,
+    "processed": false,
+    "breakfast": false,
+    "rawOk": false,
+    "fromSea": true,
+    "vegan": false,
+    "colour": "red",
+    "legs": 10
+   }
+  },
+  {
+   "id": "chicken-thighs",
+   "name": "Chicken thighs",
+   "aliases": [
+    "chicken thigh"
+   ],
+   "pop": 15,
+   "tags": {
+    "source": "meat",
+    "animal": "chicken",
+    "redMeat": false,
+    "processed": false,
+    "breakfast": false,
+    "rawOk": false,
+    "fromSea": false,
+    "vegan": false,
+    "colour": "brown",
+    "legs": 2
+   }
+  },
+  {
+   "id": "chicken-wings",
+   "name": "Chicken wings",
+   "aliases": [
+    "wings"
+   ],
+   "pop": 15,
+   "tags": {
+    "source": "meat",
+    "animal": "chicken",
+    "redMeat": false,
+    "processed": false,
+    "breakfast": false,
+    "rawOk": false,
+    "fromSea": false,
+    "vegan": false,
+    "colour": "brown",
+    "legs": 2
+   }
+  },
+  {
+   "id": "salami",
+   "name": "Salami",
+   "aliases": [
+    "pepperoni"
+   ],
+   "pop": 15,
+   "tags": {
+    "source": "meat",
+    "animal": "pig",
+    "redMeat": true,
+    "processed": true,
+    "breakfast": false,
+    "rawOk": true,
+    "fromSea": false,
+    "vegan": false,
+    "colour": "red",
+    "legs": 4
+   }
+  },
+  {
+   "id": "chorizo",
+   "name": "Chorizo",
+   "pop": 15,
+   "tags": {
+    "source": "meat",
+    "animal": "pig",
+    "redMeat": true,
+    "processed": true,
+    "breakfast": false,
+    "rawOk": true,
+    "fromSea": false,
+    "vegan": false,
+    "colour": "red",
+    "legs": 4
+   }
+  },
+  {
+   "id": "black-beans",
+   "name": "Black beans",
+   "pop": 15,
+   "tags": {
+    "source": "plant",
+    "animal": "none",
+    "redMeat": false,
+    "processed": false,
+    "breakfast": false,
+    "rawOk": false,
+    "fromSea": false,
+    "vegan": true,
+    "colour": "black",
+    "legs": 0
+   }
+  },
+  {
+   "id": "broccoli",
+   "name": "Broccoli",
+   "pop": 15,
+   "tags": {
+    "source": "plant",
+    "animal": "none",
+    "redMeat": false,
+    "processed": false,
+    "breakfast": false,
+    "rawOk": true,
+    "fromSea": false,
+    "vegan": true,
+    "colour": "green",
+    "legs": 0
+   }
+  },
+  {
+   "id": "quark",
+   "name": "Quark",
+   "pop": 10,
+   "tags": {
+    "source": "dairy",
+    "animal": "none",
+    "redMeat": false,
+    "processed": false,
+    "breakfast": true,
+    "rawOk": true,
+    "fromSea": false,
+    "vegan": false,
+    "colour": "white",
+    "legs": 4
+   }
+  },
+  {
+   "id": "mozzarella",
+   "name": "Mozzarella",
+   "pop": 10,
+   "tags": {
+    "source": "dairy",
+    "animal": "none",
+    "redMeat": false,
+    "processed": false,
+    "breakfast": false,
+    "rawOk": true,
+    "fromSea": false,
+    "vegan": false,
+    "colour": "white",
+    "legs": 4
+   }
+  },
+  {
+   "id": "parmesan",
+   "name": "Parmesan",
+   "pop": 10,
+   "tags": {
+    "source": "dairy",
+    "animal": "none",
+    "redMeat": false,
+    "processed": true,
+    "breakfast": false,
+    "rawOk": true,
+    "fromSea": false,
+    "vegan": false,
+    "colour": "yellow",
+    "legs": 4
+   }
+  },
+  {
+   "id": "tilapia",
+   "name": "Tilapia",
+   "pop": 10,
+   "tags": {
+    "source": "fish",
+    "animal": "none",
+    "redMeat": false,
+    "processed": false,
+    "breakfast": false,
+    "rawOk": false,
+    "fromSea": false,
+    "vegan": false,
+    "colour": "white",
+    "legs": 0
+   }
+  },
+  {
+   "id": "trout",
+   "name": "Trout",
+   "pop": 10,
+   "tags": {
+    "source": "fish",
+    "animal": "none",
+    "redMeat": false,
+    "processed": false,
+    "breakfast": false,
+    "rawOk": false,
+    "fromSea": false,
+    "vegan": false,
+    "colour": "pink",
+    "legs": 0
+   }
+  },
+  {
+   "id": "mussels",
+   "name": "Mussels",
+   "pop": 10,
+   "tags": {
+    "source": "fish",
+    "animal": "none",
+    "redMeat": false,
+    "processed": false,
+    "breakfast": false,
+    "rawOk": false,
+    "fromSea": true,
+    "vegan": false,
+    "colour": "orange",
+    "legs": 0
+   }
+  },
+  {
+   "id": "oysters",
+   "name": "Oysters",
+   "aliases": [
+    "oyster"
+   ],
+   "pop": 10,
+   "tags": {
+    "source": "fish",
+    "animal": "none",
+    "redMeat": false,
+    "processed": false,
+    "breakfast": false,
+    "rawOk": true,
+    "fromSea": true,
+    "vegan": false,
+    "colour": "white",
+    "legs": 0
+   }
+  },
+  {
+   "id": "squid",
+   "name": "Squid",
+   "aliases": [
+    "calamari"
+   ],
+   "pop": 10,
+   "tags": {
+    "source": "fish",
+    "animal": "none",
+    "redMeat": false,
+    "processed": false,
+    "breakfast": false,
+    "rawOk": false,
+    "fromSea": true,
+    "vegan": false,
+    "colour": "white",
+    "legs": 0
+   }
+  },
+  {
+   "id": "scallops",
+   "name": "Scallops",
+   "pop": 10,
+   "tags": {
+    "source": "fish",
+    "animal": "none",
+    "redMeat": false,
+    "processed": false,
+    "breakfast": false,
+    "rawOk": false,
+    "fromSea": true,
+    "vegan": false,
+    "colour": "white",
+    "legs": 0
+   }
+  },
+  {
+   "id": "anchovies",
+   "name": "Anchovies",
+   "aliases": [
+    "anchovy"
+   ],
+   "pop": 10,
+   "tags": {
+    "source": "fish",
+    "animal": "none",
+    "redMeat": false,
+    "processed": true,
+    "breakfast": false,
+    "rawOk": false,
+    "fromSea": true,
+    "vegan": false,
+    "colour": "brown",
+    "legs": 0
+   }
+  },
+  {
+   "id": "rotisserie-chicken",
+   "name": "Rotisserie chicken",
+   "aliases": [
+    "roast chicken"
+   ],
+   "pop": 10,
+   "tags": {
+    "source": "meat",
+    "animal": "chicken",
+    "redMeat": false,
+    "processed": false,
+    "breakfast": false,
+    "rawOk": false,
+    "fromSea": false,
+    "vegan": false,
+    "colour": "brown",
+    "legs": 2
+   }
+  },
+  {
+   "id": "pork-belly",
+   "name": "Pork belly",
+   "pop": 10,
+   "tags": {
+    "source": "meat",
+    "animal": "pig",
+    "redMeat": true,
+    "processed": false,
+    "breakfast": false,
+    "rawOk": false,
+    "fromSea": false,
+    "vegan": false,
+    "colour": "white",
+    "legs": 4
+   }
+  },
+  {
+   "id": "kidney-beans",
+   "name": "Kidney beans",
+   "pop": 10,
+   "tags": {
+    "source": "plant",
+    "animal": "none",
+    "redMeat": false,
+    "processed": false,
+    "breakfast": false,
+    "rawOk": false,
+    "fromSea": false,
+    "vegan": true,
+    "colour": "red",
+    "legs": 0
+   }
+  },
+  {
+   "id": "soy-milk",
+   "name": "Soy milk",
+   "aliases": [
+    "soya milk"
+   ],
+   "pop": 10,
+   "tags": {
+    "source": "plant",
+    "animal": "none",
+    "redMeat": false,
+    "processed": true,
+    "breakfast": true,
+    "rawOk": true,
+    "fromSea": false,
+    "vegan": true,
+    "colour": "white",
+    "legs": 0
+   }
+  },
+  {
+   "id": "hemp-seeds",
+   "name": "Hemp seeds",
+   "aliases": [
+    "hemp"
+   ],
+   "pop": 5,
+   "tags": {
+    "source": "plant",
+    "animal": "none",
+    "redMeat": false,
+    "processed": false,
+    "breakfast": true,
+    "rawOk": true,
+    "fromSea": false,
+    "vegan": true,
+    "colour": "green",
+    "legs": 0
+   }
+  },
+  {
+   "id": "spirulina",
+   "name": "Spirulina",
+   "pop": 5,
+   "tags": {
+    "source": "plant",
+    "animal": "none",
+    "redMeat": false,
+    "processed": true,
+    "breakfast": false,
+    "rawOk": true,
+    "fromSea": false,
+    "vegan": true,
+    "colour": "green",
+    "legs": 0
+   }
+  },
+  {
+   "id": "bison",
+   "name": "Bison",
+   "aliases": [
+    "buffalo"
+   ],
+   "pop": 5,
+   "tags": {
+    "source": "meat",
+    "animal": "other",
+    "redMeat": true,
+    "processed": false,
+    "breakfast": false,
+    "rawOk": false,
+    "fromSea": false,
+    "vegan": false,
+    "colour": "red",
+    "legs": 4
+   }
+  },
+  {
+   "id": "goat",
+   "name": "Goat",
+   "pop": 5,
+   "tags": {
+    "source": "meat",
+    "animal": "other",
+    "redMeat": true,
+    "processed": false,
+    "breakfast": false,
+    "rawOk": false,
+    "fromSea": false,
+    "vegan": false,
+    "colour": "brown",
+    "legs": 4
+   }
+  },
+  {
+   "id": "rabbit",
+   "name": "Rabbit",
+   "pop": 5,
+   "tags": {
+    "source": "meat",
+    "animal": "other",
+    "redMeat": false,
+    "processed": false,
+    "breakfast": false,
+    "rawOk": false,
+    "fromSea": false,
+    "vegan": false,
+    "colour": "white",
+    "legs": 4
+   }
+  }
+ ]
+}

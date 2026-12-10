@@ -1,0 +1,50 @@
+{
+  "id": "classical-sung-before-1810",
+  "area": "music",
+  "prompt": "Name a piece of classical music",
+  "poolId": "classical",
+  "difficulty": "hard",
+  "vein": "Sung pieces from before 1810",
+  "filters": [
+    {
+      "rule": "Not purely orchestral",
+      "test": {
+        "tag": "kind",
+        "op": "!=",
+        "value": "orchestra"
+      }
+    },
+    {
+      "rule": "Composer not from Germany",
+      "test": {
+        "tag": "from",
+        "op": "!=",
+        "value": "germany"
+      }
+    },
+    {
+      "rule": "No animal in it",
+      "test": {
+        "tag": "animal",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Has singing",
+      "test": {
+        "tag": "sung",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "Written before 1810",
+      "test": {
+        "tag": "year",
+        "op": "<",
+        "value": 1810
+      }
+    }
+  ]
+}

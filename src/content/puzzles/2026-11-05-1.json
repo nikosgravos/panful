@@ -1,0 +1,50 @@
+{
+  "id": "bathroom-big-movable",
+  "area": "home",
+  "prompt": "Name something in a bathroom",
+  "poolId": "bathroom",
+  "difficulty": "easy",
+  "vein": "Big bathroom things you can move",
+  "filters": [
+    {
+      "rule": "Not fixed to the wall or floor",
+      "test": {
+        "tag": "fixed",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Not a liquid, gel or cream",
+      "test": {
+        "tag": "liquid",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Not for teeth or the mouth",
+      "test": {
+        "tag": "teeth",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Not used on hair",
+      "test": {
+        "tag": "hair",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Bigger than your hand",
+      "test": {
+        "tag": "size",
+        "op": ">=",
+        "value": 2
+      }
+    }
+  ]
+}

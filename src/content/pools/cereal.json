@@ -1,0 +1,1209 @@
+{
+ "id": "cereal",
+ "title": "Breakfast cereals",
+ "rules": "A breakfast cereal, by the name on the box or its everyday name (Cornflakes, Cheerios, porridge). UK and US names of the same cereal count as one answer. parent = the company that makes it: kelloggs, generalmills, nestle, post, quaker, weetabix, other (several brands, or homemade). grain = what it's mostly made of: corn, rice, wheat, oats, mixed. chocolate = chocolate flavoured. sugary = a sugary cereal made for children. mascot = has a cartoon mascot on the box. shape = flakes, rings, puffs (balls, puffed grains and nuggets), squares (and biscuits or shreds), loose (oats, muesli, granola, clusters). hot = usually eaten hot. fruit = has pieces of dried fruit.",
+ "source": "Hand-made list: scripts/pools/lists/cereal.txt (npm run pool:list cereal)",
+ "built": "2026-12-10",
+ "answers": [
+  {
+   "id": "cornflakes",
+   "name": "Cornflakes",
+   "aliases": [
+    "corn flakes",
+    "kellogg's corn flakes"
+   ],
+   "pop": 100,
+   "tags": {
+    "parent": "kelloggs",
+    "grain": "corn",
+    "chocolate": false,
+    "sugary": false,
+    "mascot": true,
+    "shape": "flakes",
+    "hot": false,
+    "fruit": false
+   }
+  },
+  {
+   "id": "cheerios",
+   "name": "Cheerios",
+   "pop": 90,
+   "tags": {
+    "parent": "generalmills",
+    "grain": "oats",
+    "chocolate": false,
+    "sugary": false,
+    "mascot": false,
+    "shape": "rings",
+    "hot": false,
+    "fruit": false
+   }
+  },
+  {
+   "id": "frosties",
+   "name": "Frosties",
+   "aliases": [
+    "frosted flakes"
+   ],
+   "pop": 85,
+   "tags": {
+    "parent": "kelloggs",
+    "grain": "corn",
+    "chocolate": false,
+    "sugary": true,
+    "mascot": true,
+    "shape": "flakes",
+    "hot": false,
+    "fruit": false
+   }
+  },
+  {
+   "id": "rice-krispies",
+   "name": "Rice Krispies",
+   "aliases": [
+    "rice bubbles",
+    "snap crackle pop"
+   ],
+   "pop": 85,
+   "tags": {
+    "parent": "kelloggs",
+    "grain": "rice",
+    "chocolate": false,
+    "sugary": false,
+    "mascot": true,
+    "shape": "puffs",
+    "hot": false,
+    "fruit": false
+   }
+  },
+  {
+   "id": "weetabix",
+   "name": "Weetabix",
+   "pop": 80,
+   "tags": {
+    "parent": "weetabix",
+    "grain": "wheat",
+    "chocolate": false,
+    "sugary": false,
+    "mascot": false,
+    "shape": "squares",
+    "hot": false,
+    "fruit": false
+   }
+  },
+  {
+   "id": "coco-pops",
+   "name": "Coco Pops",
+   "aliases": [
+    "cocoa krispies",
+    "choco krispies",
+    "cocoa pops"
+   ],
+   "pop": 80,
+   "tags": {
+    "parent": "kelloggs",
+    "grain": "rice",
+    "chocolate": true,
+    "sugary": true,
+    "mascot": true,
+    "shape": "puffs",
+    "hot": false,
+    "fruit": false
+   }
+  },
+  {
+   "id": "porridge",
+   "name": "Porridge",
+   "aliases": [
+    "oatmeal",
+    "oats",
+    "porridge oats"
+   ],
+   "pop": 80,
+   "tags": {
+    "parent": "other",
+    "grain": "oats",
+    "chocolate": false,
+    "sugary": false,
+    "mascot": false,
+    "shape": "loose",
+    "hot": true,
+    "fruit": false
+   }
+  },
+  {
+   "id": "lucky-charms",
+   "name": "Lucky Charms",
+   "pop": 75,
+   "tags": {
+    "parent": "generalmills",
+    "grain": "oats",
+    "chocolate": false,
+    "sugary": true,
+    "mascot": true,
+    "shape": "puffs",
+    "hot": false,
+    "fruit": false
+   }
+  },
+  {
+   "id": "froot-loops",
+   "name": "Froot Loops",
+   "aliases": [
+    "fruit loops"
+   ],
+   "pop": 75,
+   "tags": {
+    "parent": "kelloggs",
+    "grain": "corn",
+    "chocolate": false,
+    "sugary": true,
+    "mascot": true,
+    "shape": "rings",
+    "hot": false,
+    "fruit": false
+   }
+  },
+  {
+   "id": "granola",
+   "name": "Granola",
+   "pop": 65,
+   "tags": {
+    "parent": "other",
+    "grain": "oats",
+    "chocolate": false,
+    "sugary": false,
+    "mascot": false,
+    "shape": "loose",
+    "hot": false,
+    "fruit": true
+   }
+  },
+  {
+   "id": "muesli",
+   "name": "Muesli",
+   "pop": 65,
+   "tags": {
+    "parent": "other",
+    "grain": "mixed",
+    "chocolate": false,
+    "sugary": false,
+    "mascot": false,
+    "shape": "loose",
+    "hot": false,
+    "fruit": true
+   }
+  },
+  {
+   "id": "special-k",
+   "name": "Special K",
+   "pop": 65,
+   "tags": {
+    "parent": "kelloggs",
+    "grain": "rice",
+    "chocolate": false,
+    "sugary": false,
+    "mascot": false,
+    "shape": "flakes",
+    "hot": false,
+    "fruit": false
+   }
+  },
+  {
+   "id": "shreddies",
+   "name": "Shreddies",
+   "pop": 60,
+   "tags": {
+    "parent": "nestle",
+    "grain": "wheat",
+    "chocolate": false,
+    "sugary": false,
+    "mascot": false,
+    "shape": "squares",
+    "hot": false,
+    "fruit": false
+   }
+  },
+  {
+   "id": "cinnamon-toast-crunch",
+   "name": "Cinnamon Toast Crunch",
+   "aliases": [
+    "curiously cinnamon",
+    "cinnamon grahams"
+   ],
+   "pop": 60,
+   "tags": {
+    "parent": "generalmills",
+    "grain": "wheat",
+    "chocolate": false,
+    "sugary": true,
+    "mascot": true,
+    "shape": "squares",
+    "hot": false,
+    "fruit": false
+   }
+  },
+  {
+   "id": "bran-flakes",
+   "name": "Bran Flakes",
+   "pop": 55,
+   "tags": {
+    "parent": "kelloggs",
+    "grain": "wheat",
+    "chocolate": false,
+    "sugary": false,
+    "mascot": false,
+    "shape": "flakes",
+    "hot": false,
+    "fruit": false
+   }
+  },
+  {
+   "id": "cap-n-crunch",
+   "name": "Cap'n Crunch",
+   "aliases": [
+    "captain crunch",
+    "capn crunch"
+   ],
+   "pop": 55,
+   "tags": {
+    "parent": "quaker",
+    "grain": "corn",
+    "chocolate": false,
+    "sugary": true,
+    "mascot": true,
+    "shape": "puffs",
+    "hot": false,
+    "fruit": false
+   }
+  },
+  {
+   "id": "honey-nut-cheerios",
+   "name": "Honey Nut Cheerios",
+   "aliases": [
+    "honey cheerios"
+   ],
+   "pop": 55,
+   "tags": {
+    "parent": "generalmills",
+    "grain": "oats",
+    "chocolate": false,
+    "sugary": false,
+    "mascot": true,
+    "shape": "rings",
+    "hot": false,
+    "fruit": false
+   }
+  },
+  {
+   "id": "crunchy-nut",
+   "name": "Crunchy Nut",
+   "aliases": [
+    "crunchy nut cornflakes"
+   ],
+   "pop": 50,
+   "tags": {
+    "parent": "kelloggs",
+    "grain": "corn",
+    "chocolate": false,
+    "sugary": false,
+    "mascot": false,
+    "shape": "flakes",
+    "hot": false,
+    "fruit": false
+   }
+  },
+  {
+   "id": "shredded-wheat",
+   "name": "Shredded Wheat",
+   "pop": 45,
+   "tags": {
+    "parent": "nestle",
+    "grain": "wheat",
+    "chocolate": false,
+    "sugary": false,
+    "mascot": false,
+    "shape": "squares",
+    "hot": false,
+    "fruit": false
+   }
+  },
+  {
+   "id": "cocoa-puffs",
+   "name": "Cocoa Puffs",
+   "pop": 45,
+   "tags": {
+    "parent": "generalmills",
+    "grain": "corn",
+    "chocolate": true,
+    "sugary": true,
+    "mascot": true,
+    "shape": "puffs",
+    "hot": false,
+    "fruit": false
+   }
+  },
+  {
+   "id": "cookie-crisp",
+   "name": "Cookie Crisp",
+   "pop": 40,
+   "tags": {
+    "parent": "generalmills",
+    "grain": "wheat",
+    "chocolate": true,
+    "sugary": true,
+    "mascot": true,
+    "shape": "puffs",
+    "hot": false,
+    "fruit": false
+   }
+  },
+  {
+   "id": "trix",
+   "name": "Trix",
+   "pop": 40,
+   "tags": {
+    "parent": "generalmills",
+    "grain": "corn",
+    "chocolate": false,
+    "sugary": true,
+    "mascot": true,
+    "shape": "puffs",
+    "hot": false,
+    "fruit": false
+   }
+  },
+  {
+   "id": "raisin-bran",
+   "name": "Raisin Bran",
+   "aliases": [
+    "sultana bran"
+   ],
+   "pop": 40,
+   "tags": {
+    "parent": "kelloggs",
+    "grain": "wheat",
+    "chocolate": false,
+    "sugary": false,
+    "mascot": false,
+    "shape": "flakes",
+    "hot": false,
+    "fruit": true
+   }
+  },
+  {
+   "id": "krave",
+   "name": "Krave",
+   "pop": 35,
+   "tags": {
+    "parent": "kelloggs",
+    "grain": "mixed",
+    "chocolate": true,
+    "sugary": true,
+    "mascot": false,
+    "shape": "squares",
+    "hot": false,
+    "fruit": false
+   }
+  },
+  {
+   "id": "frosted-mini-wheats",
+   "name": "Frosted Mini-Wheats",
+   "aliases": [
+    "mini wheats",
+    "frosted shreddies"
+   ],
+   "pop": 35,
+   "tags": {
+    "parent": "kelloggs",
+    "grain": "wheat",
+    "chocolate": false,
+    "sugary": false,
+    "mascot": false,
+    "shape": "squares",
+    "hot": false,
+    "fruit": false
+   }
+  },
+  {
+   "id": "reese-s-puffs",
+   "name": "Reese's Puffs",
+   "aliases": [
+    "reeses puffs"
+   ],
+   "pop": 35,
+   "tags": {
+    "parent": "generalmills",
+    "grain": "corn",
+    "chocolate": true,
+    "sugary": true,
+    "mascot": false,
+    "shape": "puffs",
+    "hot": false,
+    "fruit": false
+   }
+  },
+  {
+   "id": "fruit-n-fibre",
+   "name": "Fruit 'n Fibre",
+   "aliases": [
+    "fruit and fibre"
+   ],
+   "pop": 30,
+   "tags": {
+    "parent": "kelloggs",
+    "grain": "mixed",
+    "chocolate": false,
+    "sugary": false,
+    "mascot": false,
+    "shape": "flakes",
+    "hot": false,
+    "fruit": true
+   }
+  },
+  {
+   "id": "alpen",
+   "name": "Alpen",
+   "pop": 30,
+   "tags": {
+    "parent": "weetabix",
+    "grain": "mixed",
+    "chocolate": false,
+    "sugary": false,
+    "mascot": false,
+    "shape": "loose",
+    "hot": false,
+    "fruit": true
+   }
+  },
+  {
+   "id": "ready-brek",
+   "name": "Ready Brek",
+   "pop": 30,
+   "tags": {
+    "parent": "weetabix",
+    "grain": "oats",
+    "chocolate": false,
+    "sugary": false,
+    "mascot": false,
+    "shape": "loose",
+    "hot": true,
+    "fruit": false
+   }
+  },
+  {
+   "id": "golden-grahams",
+   "name": "Golden Grahams",
+   "pop": 30,
+   "tags": {
+    "parent": "generalmills",
+    "grain": "wheat",
+    "chocolate": false,
+    "sugary": true,
+    "mascot": false,
+    "shape": "squares",
+    "hot": false,
+    "fruit": false
+   }
+  },
+  {
+   "id": "apple-jacks",
+   "name": "Apple Jacks",
+   "pop": 30,
+   "tags": {
+    "parent": "kelloggs",
+    "grain": "corn",
+    "chocolate": false,
+    "sugary": true,
+    "mascot": true,
+    "shape": "rings",
+    "hot": false,
+    "fruit": false
+   }
+  },
+  {
+   "id": "honey-monster-puffs",
+   "name": "Honey Monster Puffs",
+   "aliases": [
+    "sugar puffs",
+    "golden crisp"
+   ],
+   "pop": 30,
+   "tags": {
+    "parent": "other",
+    "grain": "wheat",
+    "chocolate": false,
+    "sugary": true,
+    "mascot": true,
+    "shape": "puffs",
+    "hot": false,
+    "fruit": false
+   }
+  },
+  {
+   "id": "fruity-pebbles",
+   "name": "Fruity Pebbles",
+   "aliases": [
+    "cocoa pebbles",
+    "pebbles"
+   ],
+   "pop": 30,
+   "tags": {
+    "parent": "post",
+    "grain": "rice",
+    "chocolate": false,
+    "sugary": true,
+    "mascot": true,
+    "shape": "flakes",
+    "hot": false,
+    "fruit": false
+   }
+  },
+  {
+   "id": "golden-nuggets",
+   "name": "Golden Nuggets",
+   "pop": 25,
+   "tags": {
+    "parent": "nestle",
+    "grain": "corn",
+    "chocolate": false,
+    "sugary": true,
+    "mascot": false,
+    "shape": "puffs",
+    "hot": false,
+    "fruit": false
+   }
+  },
+  {
+   "id": "corn-pops",
+   "name": "Corn Pops",
+   "pop": 25,
+   "tags": {
+    "parent": "kelloggs",
+    "grain": "corn",
+    "chocolate": false,
+    "sugary": true,
+    "mascot": false,
+    "shape": "puffs",
+    "hot": false,
+    "fruit": false
+   }
+  },
+  {
+   "id": "chex",
+   "name": "Chex",
+   "aliases": [
+    "rice chex",
+    "corn chex"
+   ],
+   "pop": 25,
+   "tags": {
+    "parent": "generalmills",
+    "grain": "mixed",
+    "chocolate": false,
+    "sugary": false,
+    "mascot": false,
+    "shape": "squares",
+    "hot": false,
+    "fruit": false
+   }
+  },
+  {
+   "id": "honey-bunches-of-oats",
+   "name": "Honey Bunches of Oats",
+   "pop": 25,
+   "tags": {
+    "parent": "post",
+    "grain": "mixed",
+    "chocolate": false,
+    "sugary": false,
+    "mascot": false,
+    "shape": "flakes",
+    "hot": false,
+    "fruit": false
+   }
+  },
+  {
+   "id": "overnight-oats",
+   "name": "Overnight oats",
+   "pop": 25,
+   "tags": {
+    "parent": "other",
+    "grain": "oats",
+    "chocolate": false,
+    "sugary": false,
+    "mascot": false,
+    "shape": "loose",
+    "hot": false,
+    "fruit": false
+   }
+  },
+  {
+   "id": "grape-nuts",
+   "name": "Grape-Nuts",
+   "aliases": [
+    "grape nuts"
+   ],
+   "pop": 20,
+   "tags": {
+    "parent": "post",
+    "grain": "wheat",
+    "chocolate": false,
+    "sugary": false,
+    "mascot": false,
+    "shape": "puffs",
+    "hot": false,
+    "fruit": false
+   }
+  },
+  {
+   "id": "count-chocula",
+   "name": "Count Chocula",
+   "pop": 20,
+   "tags": {
+    "parent": "generalmills",
+    "grain": "corn",
+    "chocolate": true,
+    "sugary": true,
+    "mascot": true,
+    "shape": "puffs",
+    "hot": false,
+    "fruit": false
+   }
+  },
+  {
+   "id": "puffed-rice",
+   "name": "Puffed Rice",
+   "aliases": [
+    "puffed wheat"
+   ],
+   "pop": 20,
+   "tags": {
+    "parent": "other",
+    "grain": "rice",
+    "chocolate": false,
+    "sugary": false,
+    "mascot": false,
+    "shape": "puffs",
+    "hot": false,
+    "fruit": false
+   }
+  },
+  {
+   "id": "all-bran",
+   "name": "All-Bran",
+   "aliases": [
+    "all bran"
+   ],
+   "pop": 20,
+   "tags": {
+    "parent": "kelloggs",
+    "grain": "wheat",
+    "chocolate": false,
+    "sugary": false,
+    "mascot": false,
+    "shape": "squares",
+    "hot": false,
+    "fruit": false
+   }
+  },
+  {
+   "id": "wheaties",
+   "name": "Wheaties",
+   "pop": 20,
+   "tags": {
+    "parent": "generalmills",
+    "grain": "wheat",
+    "chocolate": false,
+    "sugary": false,
+    "mascot": false,
+    "shape": "flakes",
+    "hot": false,
+    "fruit": false
+   }
+  },
+  {
+   "id": "weetos",
+   "name": "Weetos",
+   "pop": 20,
+   "tags": {
+    "parent": "weetabix",
+    "grain": "wheat",
+    "chocolate": true,
+    "sugary": true,
+    "mascot": true,
+    "shape": "rings",
+    "hot": false,
+    "fruit": false
+   }
+  },
+  {
+   "id": "grits",
+   "name": "Grits",
+   "pop": 20,
+   "tags": {
+    "parent": "other",
+    "grain": "corn",
+    "chocolate": false,
+    "sugary": false,
+    "mascot": false,
+    "shape": "loose",
+    "hot": true,
+    "fruit": false
+   }
+  },
+  {
+   "id": "kix",
+   "name": "Kix",
+   "pop": 15,
+   "tags": {
+    "parent": "generalmills",
+    "grain": "corn",
+    "chocolate": false,
+    "sugary": false,
+    "mascot": false,
+    "shape": "puffs",
+    "hot": false,
+    "fruit": false
+   }
+  },
+  {
+   "id": "cream-of-wheat",
+   "name": "Cream of Wheat",
+   "pop": 15,
+   "tags": {
+    "parent": "other",
+    "grain": "wheat",
+    "chocolate": false,
+    "sugary": false,
+    "mascot": false,
+    "shape": "loose",
+    "hot": true,
+    "fruit": false
+   }
+  },
+  {
+   "id": "life",
+   "name": "Life",
+   "aliases": [
+    "life cereal"
+   ],
+   "pop": 15,
+   "tags": {
+    "parent": "quaker",
+    "grain": "oats",
+    "chocolate": false,
+    "sugary": false,
+    "mascot": false,
+    "shape": "squares",
+    "hot": false,
+    "fruit": false
+   }
+  },
+  {
+   "id": "chocapic",
+   "name": "Chocapic",
+   "pop": 15,
+   "tags": {
+    "parent": "nestle",
+    "grain": "wheat",
+    "chocolate": true,
+    "sugary": true,
+    "mascot": false,
+    "shape": "puffs",
+    "hot": false,
+    "fruit": false
+   }
+  },
+  {
+   "id": "nesquik-cereal",
+   "name": "Nesquik cereal",
+   "aliases": [
+    "nesquik"
+   ],
+   "pop": 15,
+   "tags": {
+    "parent": "nestle",
+    "grain": "mixed",
+    "chocolate": true,
+    "sugary": true,
+    "mascot": true,
+    "shape": "puffs",
+    "hot": false,
+    "fruit": false
+   }
+  },
+  {
+   "id": "coco-shreddies",
+   "name": "Coco Shreddies",
+   "pop": 15,
+   "tags": {
+    "parent": "nestle",
+    "grain": "wheat",
+    "chocolate": true,
+    "sugary": false,
+    "mascot": false,
+    "shape": "squares",
+    "hot": false,
+    "fruit": false
+   }
+  },
+  {
+   "id": "honey-loops",
+   "name": "Honey Loops",
+   "aliases": [
+    "honey hoops"
+   ],
+   "pop": 15,
+   "tags": {
+    "parent": "kelloggs",
+    "grain": "mixed",
+    "chocolate": false,
+    "sugary": true,
+    "mascot": true,
+    "shape": "rings",
+    "hot": false,
+    "fruit": false
+   }
+  },
+  {
+   "id": "fitness",
+   "name": "Fitness",
+   "aliases": [
+    "nestle fitness"
+   ],
+   "pop": 10,
+   "tags": {
+    "parent": "nestle",
+    "grain": "wheat",
+    "chocolate": false,
+    "sugary": false,
+    "mascot": false,
+    "shape": "flakes",
+    "hot": false,
+    "fruit": false
+   }
+  },
+  {
+   "id": "oatibix",
+   "name": "Oatibix",
+   "pop": 10,
+   "tags": {
+    "parent": "weetabix",
+    "grain": "oats",
+    "chocolate": false,
+    "sugary": false,
+    "mascot": false,
+    "shape": "squares",
+    "hot": false,
+    "fruit": false
+   }
+  },
+  {
+   "id": "malt-o-meal",
+   "name": "Malt-O-Meal",
+   "aliases": [
+    "malt o meal"
+   ],
+   "pop": 10,
+   "tags": {
+    "parent": "other",
+    "grain": "wheat",
+    "chocolate": false,
+    "sugary": false,
+    "mascot": false,
+    "shape": "loose",
+    "hot": true,
+    "fruit": false
+   }
+  },
+  {
+   "id": "cini-minis",
+   "name": "Cini Minis",
+   "pop": 10,
+   "tags": {
+    "parent": "nestle",
+    "grain": "wheat",
+    "chocolate": false,
+    "sugary": true,
+    "mascot": false,
+    "shape": "squares",
+    "hot": false,
+    "fruit": false
+   }
+  },
+  {
+   "id": "lion-cereal",
+   "name": "Lion cereal",
+   "aliases": [
+    "lion"
+   ],
+   "pop": 10,
+   "tags": {
+    "parent": "nestle",
+    "grain": "mixed",
+    "chocolate": false,
+    "sugary": true,
+    "mascot": true,
+    "shape": "puffs",
+    "hot": false,
+    "fruit": false
+   }
+  },
+  {
+   "id": "smacks",
+   "name": "Smacks",
+   "aliases": [
+    "honey smacks"
+   ],
+   "pop": 10,
+   "tags": {
+    "parent": "kelloggs",
+    "grain": "wheat",
+    "chocolate": false,
+    "sugary": true,
+    "mascot": true,
+    "shape": "puffs",
+    "hot": false,
+    "fruit": false
+   }
+  },
+  {
+   "id": "bircher-muesli",
+   "name": "Bircher muesli",
+   "aliases": [
+    "bircher"
+   ],
+   "pop": 10,
+   "tags": {
+    "parent": "other",
+    "grain": "oats",
+    "chocolate": false,
+    "sugary": false,
+    "mascot": false,
+    "shape": "loose",
+    "hot": false,
+    "fruit": true
+   }
+  },
+  {
+   "id": "cheerios-multigrain",
+   "name": "Cheerios Multigrain",
+   "aliases": [
+    "multigrain cheerios"
+   ],
+   "pop": 5,
+   "tags": {
+    "parent": "generalmills",
+    "grain": "mixed",
+    "chocolate": false,
+    "sugary": false,
+    "mascot": false,
+    "shape": "rings",
+    "hot": false,
+    "fruit": false
+   }
+  },
+  {
+   "id": "crunchy-nut-clusters",
+   "name": "Crunchy Nut Clusters",
+   "pop": 5,
+   "tags": {
+    "parent": "kelloggs",
+    "grain": "mixed",
+    "chocolate": false,
+    "sugary": false,
+    "mascot": false,
+    "shape": "loose",
+    "hot": false,
+    "fruit": false
+   }
+  },
+  {
+   "id": "krispies-squares",
+   "name": "Krispies Squares",
+   "aliases": [
+    "rice krispies squares"
+   ],
+   "pop": 5,
+   "tags": {
+    "parent": "kelloggs",
+    "grain": "rice",
+    "chocolate": false,
+    "sugary": true,
+    "mascot": false,
+    "shape": "squares",
+    "hot": false,
+    "fruit": false
+   }
+  },
+  {
+   "id": "clusters",
+   "name": "Clusters",
+   "pop": 5,
+   "tags": {
+    "parent": "nestle",
+    "grain": "wheat",
+    "chocolate": false,
+    "sugary": false,
+    "mascot": false,
+    "shape": "loose",
+    "hot": false,
+    "fruit": false
+   }
+  },
+  {
+   "id": "shredded-wheat-bitesize",
+   "name": "Shredded Wheat Bitesize",
+   "aliases": [
+    "bitesize shredded wheat"
+   ],
+   "pop": 5,
+   "tags": {
+    "parent": "nestle",
+    "grain": "wheat",
+    "chocolate": false,
+    "sugary": false,
+    "mascot": false,
+    "shape": "squares",
+    "hot": false,
+    "fruit": false
+   }
+  },
+  {
+   "id": "rice-pops",
+   "name": "Rice Pops",
+   "pop": 5,
+   "tags": {
+    "parent": "other",
+    "grain": "rice",
+    "chocolate": false,
+    "sugary": false,
+    "mascot": false,
+    "shape": "puffs",
+    "hot": false,
+    "fruit": false
+   }
+  },
+  {
+   "id": "cinnamon-life",
+   "name": "Cinnamon Life",
+   "pop": 5,
+   "tags": {
+    "parent": "quaker",
+    "grain": "oats",
+    "chocolate": false,
+    "sugary": false,
+    "mascot": false,
+    "shape": "squares",
+    "hot": false,
+    "fruit": false
+   }
+  },
+  {
+   "id": "oat-crunch",
+   "name": "Oat Crunch",
+   "pop": 5,
+   "tags": {
+    "parent": "other",
+    "grain": "oats",
+    "chocolate": false,
+    "sugary": false,
+    "mascot": false,
+    "shape": "squares",
+    "hot": false,
+    "fruit": false
+   }
+  },
+  {
+   "id": "bran-buds",
+   "name": "Bran Buds",
+   "pop": 5,
+   "tags": {
+    "parent": "kelloggs",
+    "grain": "wheat",
+    "chocolate": false,
+    "sugary": false,
+    "mascot": false,
+    "shape": "puffs",
+    "hot": false,
+    "fruit": false
+   }
+  },
+  {
+   "id": "coco-rocks",
+   "name": "Coco Rocks",
+   "pop": 5,
+   "tags": {
+    "parent": "other",
+    "grain": "rice",
+    "chocolate": true,
+    "sugary": true,
+    "mascot": false,
+    "shape": "puffs",
+    "hot": false,
+    "fruit": false
+   }
+  },
+  {
+   "id": "cornflake-crunch",
+   "name": "Cornflake Crunch",
+   "pop": 5,
+   "tags": {
+    "parent": "other",
+    "grain": "corn",
+    "chocolate": false,
+    "sugary": false,
+    "mascot": false,
+    "shape": "flakes",
+    "hot": false,
+    "fruit": false
+   }
+  },
+  {
+   "id": "frosted-cheerios",
+   "name": "Frosted Cheerios",
+   "pop": 5,
+   "tags": {
+    "parent": "generalmills",
+    "grain": "oats",
+    "chocolate": false,
+    "sugary": true,
+    "mascot": false,
+    "shape": "rings",
+    "hot": false,
+    "fruit": false
+   }
+  },
+  {
+   "id": "strawberry-pops",
+   "name": "Strawberry Pops",
+   "pop": 5,
+   "tags": {
+    "parent": "other",
+    "grain": "corn",
+    "chocolate": false,
+    "sugary": true,
+    "mascot": false,
+    "shape": "puffs",
+    "hot": false,
+    "fruit": false
+   }
+  },
+  {
+   "id": "krispy-rice",
+   "name": "Krispy Rice",
+   "pop": 5,
+   "tags": {
+    "parent": "other",
+    "grain": "rice",
+    "chocolate": false,
+    "sugary": false,
+    "mascot": false,
+    "shape": "puffs",
+    "hot": false,
+    "fruit": false
+   }
+  }
+ ]
+}

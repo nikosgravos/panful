@@ -1,0 +1,50 @@
+{
+  "id": "footballer-wc-barca",
+  "area": "sport",
+  "prompt": "Name a footballer",
+  "poolId": "footballer",
+  "difficulty": "medium",
+  "vein": "World Cup winners who played for Barça",
+  "filters": [
+    {
+      "rule": "Not a midfielder",
+      "test": {
+        "tag": "position",
+        "op": "!=",
+        "value": "midfielder"
+      }
+    },
+    {
+      "rule": "Won the World Cup",
+      "test": {
+        "tag": "worldCup",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "Born before 1980",
+      "test": {
+        "tag": "born",
+        "op": "<",
+        "value": 1980
+      }
+    },
+    {
+      "rule": "Played for Barcelona",
+      "test": {
+        "tag": "barca",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "Didn't play for Argentina",
+      "test": {
+        "tag": "country",
+        "op": "!=",
+        "value": "argentina"
+      }
+    }
+  ]
+}

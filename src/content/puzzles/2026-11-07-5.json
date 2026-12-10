@@ -1,0 +1,50 @@
+{
+  "id": "stadium-old-olympic-europe",
+  "area": "sport",
+  "prompt": "Name a famous sports stadium",
+  "poolId": "stadium",
+  "difficulty": "hard",
+  "vein": "Old European Olympic venues, not for football",
+  "filters": [
+    {
+      "rule": "Opened before 1940",
+      "test": {
+        "tag": "yearOpened",
+        "op": "<",
+        "value": 1940
+      }
+    },
+    {
+      "rule": "Hosted Olympic events",
+      "test": {
+        "tag": "olympic",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "Not mainly for football",
+      "test": {
+        "tag": "sport",
+        "op": "!=",
+        "value": "football"
+      }
+    },
+    {
+      "rule": "Holds over 25,000 people",
+      "test": {
+        "tag": "seatsCount",
+        "op": ">",
+        "value": 25
+      }
+    },
+    {
+      "rule": "In Europe",
+      "test": {
+        "tag": "continent",
+        "op": "==",
+        "value": "europe"
+      }
+    }
+  ]
+}

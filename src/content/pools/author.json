@@ -1,0 +1,1799 @@
+{
+ "id": "author",
+ "title": "Famous authors",
+ "rules": "A famous writer of books, plays or poems, by the name they're known by (Shakespeare, J.K. Rowling, Dr. Seuss). from = the country they're from: uk (Scotland, Wales and Northern Ireland count; Tolkien counts), usa, ireland, france, russia, other; T.S. Eliot counts as usa. born = the year they were born (roughly, for ancient writers). female = a woman. knownFor = what they're best known for: novels, plays, poems, children (children's and young-adult books), other (short stories, essays). nobel = won the Nobel Prize in Literature. penName = known by a pen name or professional name, not their birth name (Maya Angelou counts). scifiHorror = best known for science fiction or horror (dystopias count, fantasy doesn't). usesInitials = known by initials (J.K. Rowling, F. Scott Fitzgerald). alive = still alive in 2026.",
+ "source": "Hand-made list: scripts/pools/lists/author.txt (npm run pool:list author)",
+ "built": "2026-12-10",
+ "answers": [
+  {
+   "id": "william-shakespeare",
+   "name": "William Shakespeare",
+   "aliases": [
+    "shakespeare"
+   ],
+   "pop": 100,
+   "tags": {
+    "from": "uk",
+    "born": 1564,
+    "female": false,
+    "knownFor": "plays",
+    "nobel": false,
+    "penName": false,
+    "scifiHorror": false,
+    "usesInitials": false,
+    "alive": false
+   }
+  },
+  {
+   "id": "j-k-rowling",
+   "name": "J.K. Rowling",
+   "aliases": [
+    "jk rowling",
+    "rowling",
+    "j k rowling"
+   ],
+   "pop": 95,
+   "tags": {
+    "from": "uk",
+    "born": 1965,
+    "female": true,
+    "knownFor": "children",
+    "nobel": false,
+    "penName": false,
+    "scifiHorror": false,
+    "usesInitials": true,
+    "alive": true
+   }
+  },
+  {
+   "id": "charles-dickens",
+   "name": "Charles Dickens",
+   "aliases": [
+    "dickens"
+   ],
+   "pop": 92,
+   "tags": {
+    "from": "uk",
+    "born": 1812,
+    "female": false,
+    "knownFor": "novels",
+    "nobel": false,
+    "penName": false,
+    "scifiHorror": false,
+    "usesInitials": false,
+    "alive": false
+   }
+  },
+  {
+   "id": "jane-austen",
+   "name": "Jane Austen",
+   "aliases": [
+    "austen"
+   ],
+   "pop": 90,
+   "tags": {
+    "from": "uk",
+    "born": 1775,
+    "female": true,
+    "knownFor": "novels",
+    "nobel": false,
+    "penName": false,
+    "scifiHorror": false,
+    "usesInitials": false,
+    "alive": false
+   }
+  },
+  {
+   "id": "stephen-king",
+   "name": "Stephen King",
+   "pop": 88,
+   "tags": {
+    "from": "usa",
+    "born": 1947,
+    "female": false,
+    "knownFor": "novels",
+    "nobel": false,
+    "penName": false,
+    "scifiHorror": true,
+    "usesInitials": false,
+    "alive": true
+   }
+  },
+  {
+   "id": "roald-dahl",
+   "name": "Roald Dahl",
+   "aliases": [
+    "dahl"
+   ],
+   "pop": 88,
+   "tags": {
+    "from": "uk",
+    "born": 1916,
+    "female": false,
+    "knownFor": "children",
+    "nobel": false,
+    "penName": false,
+    "scifiHorror": false,
+    "usesInitials": false,
+    "alive": false
+   }
+  },
+  {
+   "id": "j-r-r-tolkien",
+   "name": "J.R.R. Tolkien",
+   "aliases": [
+    "tolkien",
+    "jrr tolkien"
+   ],
+   "pop": 85,
+   "tags": {
+    "from": "uk",
+    "born": 1892,
+    "female": false,
+    "knownFor": "novels",
+    "nobel": false,
+    "penName": false,
+    "scifiHorror": false,
+    "usesInitials": true,
+    "alive": false
+   }
+  },
+  {
+   "id": "george-orwell",
+   "name": "George Orwell",
+   "aliases": [
+    "orwell",
+    "eric blair"
+   ],
+   "pop": 85,
+   "tags": {
+    "from": "uk",
+    "born": 1903,
+    "female": false,
+    "knownFor": "novels",
+    "nobel": false,
+    "penName": true,
+    "scifiHorror": true,
+    "usesInitials": false,
+    "alive": false
+   }
+  },
+  {
+   "id": "agatha-christie",
+   "name": "Agatha Christie",
+   "aliases": [
+    "christie"
+   ],
+   "pop": 85,
+   "tags": {
+    "from": "uk",
+    "born": 1890,
+    "female": true,
+    "knownFor": "novels",
+    "nobel": false,
+    "penName": false,
+    "scifiHorror": false,
+    "usesInitials": false,
+    "alive": false
+   }
+  },
+  {
+   "id": "mark-twain",
+   "name": "Mark Twain",
+   "aliases": [
+    "twain",
+    "samuel clemens"
+   ],
+   "pop": 80,
+   "tags": {
+    "from": "usa",
+    "born": 1835,
+    "female": false,
+    "knownFor": "novels",
+    "nobel": false,
+    "penName": true,
+    "scifiHorror": false,
+    "usesInitials": false,
+    "alive": false
+   }
+  },
+  {
+   "id": "ernest-hemingway",
+   "name": "Ernest Hemingway",
+   "aliases": [
+    "hemingway"
+   ],
+   "pop": 80,
+   "tags": {
+    "from": "usa",
+    "born": 1899,
+    "female": false,
+    "knownFor": "novels",
+    "nobel": true,
+    "penName": false,
+    "scifiHorror": false,
+    "usesInitials": false,
+    "alive": false
+   }
+  },
+  {
+   "id": "dr-seuss",
+   "name": "Dr. Seuss",
+   "aliases": [
+    "dr seuss",
+    "seuss",
+    "theodor geisel"
+   ],
+   "pop": 80,
+   "tags": {
+    "from": "usa",
+    "born": 1904,
+    "female": false,
+    "knownFor": "children",
+    "nobel": false,
+    "penName": true,
+    "scifiHorror": false,
+    "usesInitials": false,
+    "alive": false
+   }
+  },
+  {
+   "id": "leo-tolstoy",
+   "name": "Leo Tolstoy",
+   "aliases": [
+    "tolstoy"
+   ],
+   "pop": 75,
+   "tags": {
+    "from": "russia",
+    "born": 1828,
+    "female": false,
+    "knownFor": "novels",
+    "nobel": false,
+    "penName": false,
+    "scifiHorror": false,
+    "usesInitials": false,
+    "alive": false
+   }
+  },
+  {
+   "id": "edgar-allan-poe",
+   "name": "Edgar Allan Poe",
+   "aliases": [
+    "poe",
+    "edgar allen poe"
+   ],
+   "pop": 75,
+   "tags": {
+    "from": "usa",
+    "born": 1809,
+    "female": false,
+    "knownFor": "other",
+    "nobel": false,
+    "penName": false,
+    "scifiHorror": true,
+    "usesInitials": false,
+    "alive": false
+   }
+  },
+  {
+   "id": "f-scott-fitzgerald",
+   "name": "F. Scott Fitzgerald",
+   "aliases": [
+    "fitzgerald",
+    "scott fitzgerald"
+   ],
+   "pop": 70,
+   "tags": {
+    "from": "usa",
+    "born": 1896,
+    "female": false,
+    "knownFor": "novels",
+    "nobel": false,
+    "penName": false,
+    "scifiHorror": false,
+    "usesInitials": true,
+    "alive": false
+   }
+  },
+  {
+   "id": "oscar-wilde",
+   "name": "Oscar Wilde",
+   "aliases": [
+    "wilde"
+   ],
+   "pop": 70,
+   "tags": {
+    "from": "ireland",
+    "born": 1854,
+    "female": false,
+    "knownFor": "plays",
+    "nobel": false,
+    "penName": false,
+    "scifiHorror": false,
+    "usesInitials": false,
+    "alive": false
+   }
+  },
+  {
+   "id": "lewis-carroll",
+   "name": "Lewis Carroll",
+   "aliases": [
+    "carroll",
+    "charles dodgson"
+   ],
+   "pop": 70,
+   "tags": {
+    "from": "uk",
+    "born": 1832,
+    "female": false,
+    "knownFor": "children",
+    "nobel": false,
+    "penName": true,
+    "scifiHorror": false,
+    "usesInitials": false,
+    "alive": false
+   }
+  },
+  {
+   "id": "c-s-lewis",
+   "name": "C.S. Lewis",
+   "aliases": [
+    "cs lewis"
+   ],
+   "pop": 70,
+   "tags": {
+    "from": "uk",
+    "born": 1898,
+    "female": false,
+    "knownFor": "children",
+    "nobel": false,
+    "penName": false,
+    "scifiHorror": false,
+    "usesInitials": true,
+    "alive": false
+   }
+  },
+  {
+   "id": "george-r-r-martin",
+   "name": "George R.R. Martin",
+   "aliases": [
+    "george rr martin",
+    "grrm"
+   ],
+   "pop": 70,
+   "tags": {
+    "from": "usa",
+    "born": 1948,
+    "female": false,
+    "knownFor": "novels",
+    "nobel": false,
+    "penName": false,
+    "scifiHorror": false,
+    "usesInitials": true,
+    "alive": true
+   }
+  },
+  {
+   "id": "fyodor-dostoevsky",
+   "name": "Fyodor Dostoevsky",
+   "aliases": [
+    "dostoevsky",
+    "dostoyevsky"
+   ],
+   "pop": 65,
+   "tags": {
+    "from": "russia",
+    "born": 1821,
+    "female": false,
+    "knownFor": "novels",
+    "nobel": false,
+    "penName": false,
+    "scifiHorror": false,
+    "usesInitials": false,
+    "alive": false
+   }
+  },
+  {
+   "id": "virginia-woolf",
+   "name": "Virginia Woolf",
+   "aliases": [
+    "woolf"
+   ],
+   "pop": 65,
+   "tags": {
+    "from": "uk",
+    "born": 1882,
+    "female": true,
+    "knownFor": "novels",
+    "nobel": false,
+    "penName": false,
+    "scifiHorror": false,
+    "usesInitials": false,
+    "alive": false
+   }
+  },
+  {
+   "id": "charlotte-bronte",
+   "name": "Charlotte Brontë",
+   "aliases": [
+    "charlotte bronte"
+   ],
+   "pop": 65,
+   "tags": {
+    "from": "uk",
+    "born": 1816,
+    "female": true,
+    "knownFor": "novels",
+    "nobel": false,
+    "penName": false,
+    "scifiHorror": false,
+    "usesInitials": false,
+    "alive": false
+   }
+  },
+  {
+   "id": "dan-brown",
+   "name": "Dan Brown",
+   "pop": 65,
+   "tags": {
+    "from": "usa",
+    "born": 1964,
+    "female": false,
+    "knownFor": "novels",
+    "nobel": false,
+    "penName": false,
+    "scifiHorror": false,
+    "usesInitials": false,
+    "alive": true
+   }
+  },
+  {
+   "id": "arthur-conan-doyle",
+   "name": "Arthur Conan Doyle",
+   "aliases": [
+    "conan doyle",
+    "sir arthur conan doyle"
+   ],
+   "pop": 65,
+   "tags": {
+    "from": "uk",
+    "born": 1859,
+    "female": false,
+    "knownFor": "novels",
+    "nobel": false,
+    "penName": false,
+    "scifiHorror": false,
+    "usesInitials": false,
+    "alive": false
+   }
+  },
+  {
+   "id": "homer",
+   "name": "Homer",
+   "pop": 60,
+   "tags": {
+    "from": "other",
+    "born": -750,
+    "female": false,
+    "knownFor": "poems",
+    "nobel": false,
+    "penName": false,
+    "scifiHorror": false,
+    "usesInitials": false,
+    "alive": false
+   }
+  },
+  {
+   "id": "emily-bronte",
+   "name": "Emily Brontë",
+   "aliases": [
+    "emily bronte"
+   ],
+   "pop": 60,
+   "tags": {
+    "from": "uk",
+    "born": 1818,
+    "female": true,
+    "knownFor": "novels",
+    "nobel": false,
+    "penName": false,
+    "scifiHorror": false,
+    "usesInitials": false,
+    "alive": false
+   }
+  },
+  {
+   "id": "victor-hugo",
+   "name": "Victor Hugo",
+   "aliases": [
+    "hugo"
+   ],
+   "pop": 60,
+   "tags": {
+    "from": "france",
+    "born": 1802,
+    "female": false,
+    "knownFor": "novels",
+    "nobel": false,
+    "penName": false,
+    "scifiHorror": false,
+    "usesInitials": false,
+    "alive": false
+   }
+  },
+  {
+   "id": "harper-lee",
+   "name": "Harper Lee",
+   "pop": 60,
+   "tags": {
+    "from": "usa",
+    "born": 1926,
+    "female": true,
+    "knownFor": "novels",
+    "nobel": false,
+    "penName": false,
+    "scifiHorror": false,
+    "usesInitials": false,
+    "alive": false
+   }
+  },
+  {
+   "id": "john-steinbeck",
+   "name": "John Steinbeck",
+   "aliases": [
+    "steinbeck"
+   ],
+   "pop": 60,
+   "tags": {
+    "from": "usa",
+    "born": 1902,
+    "female": false,
+    "knownFor": "novels",
+    "nobel": true,
+    "penName": false,
+    "scifiHorror": false,
+    "usesInitials": false,
+    "alive": false
+   }
+  },
+  {
+   "id": "mary-shelley",
+   "name": "Mary Shelley",
+   "pop": 60,
+   "tags": {
+    "from": "uk",
+    "born": 1797,
+    "female": true,
+    "knownFor": "novels",
+    "nobel": false,
+    "penName": false,
+    "scifiHorror": true,
+    "usesInitials": false,
+    "alive": false
+   }
+  },
+  {
+   "id": "bram-stoker",
+   "name": "Bram Stoker",
+   "aliases": [
+    "stoker"
+   ],
+   "pop": 55,
+   "tags": {
+    "from": "ireland",
+    "born": 1847,
+    "female": false,
+    "knownFor": "novels",
+    "nobel": false,
+    "penName": false,
+    "scifiHorror": true,
+    "usesInitials": false,
+    "alive": false
+   }
+  },
+  {
+   "id": "h-g-wells",
+   "name": "H.G. Wells",
+   "aliases": [
+    "hg wells"
+   ],
+   "pop": 55,
+   "tags": {
+    "from": "uk",
+    "born": 1866,
+    "female": false,
+    "knownFor": "novels",
+    "nobel": false,
+    "penName": false,
+    "scifiHorror": true,
+    "usesInitials": true,
+    "alive": false
+   }
+  },
+  {
+   "id": "jules-verne",
+   "name": "Jules Verne",
+   "aliases": [
+    "verne"
+   ],
+   "pop": 55,
+   "tags": {
+    "from": "france",
+    "born": 1828,
+    "female": false,
+    "knownFor": "novels",
+    "nobel": false,
+    "penName": false,
+    "scifiHorror": true,
+    "usesInitials": false,
+    "alive": false
+   }
+  },
+  {
+   "id": "beatrix-potter",
+   "name": "Beatrix Potter",
+   "pop": 55,
+   "tags": {
+    "from": "uk",
+    "born": 1866,
+    "female": true,
+    "knownFor": "children",
+    "nobel": false,
+    "penName": false,
+    "scifiHorror": false,
+    "usesInitials": false,
+    "alive": false
+   }
+  },
+  {
+   "id": "maya-angelou",
+   "name": "Maya Angelou",
+   "aliases": [
+    "angelou"
+   ],
+   "pop": 50,
+   "tags": {
+    "from": "usa",
+    "born": 1928,
+    "female": true,
+    "knownFor": "poems",
+    "nobel": false,
+    "penName": true,
+    "scifiHorror": false,
+    "usesInitials": false,
+    "alive": false
+   }
+  },
+  {
+   "id": "emily-dickinson",
+   "name": "Emily Dickinson",
+   "aliases": [
+    "dickinson"
+   ],
+   "pop": 50,
+   "tags": {
+    "from": "usa",
+    "born": 1830,
+    "female": true,
+    "knownFor": "poems",
+    "nobel": false,
+    "penName": false,
+    "scifiHorror": false,
+    "usesInitials": false,
+    "alive": false
+   }
+  },
+  {
+   "id": "hans-christian-andersen",
+   "name": "Hans Christian Andersen",
+   "aliases": [
+    "andersen"
+   ],
+   "pop": 50,
+   "tags": {
+    "from": "other",
+    "born": 1805,
+    "female": false,
+    "knownFor": "children",
+    "nobel": false,
+    "penName": false,
+    "scifiHorror": false,
+    "usesInitials": false,
+    "alive": false
+   }
+  },
+  {
+   "id": "enid-blyton",
+   "name": "Enid Blyton",
+   "aliases": [
+    "blyton"
+   ],
+   "pop": 50,
+   "tags": {
+    "from": "uk",
+    "born": 1897,
+    "female": true,
+    "knownFor": "children",
+    "nobel": false,
+    "penName": false,
+    "scifiHorror": false,
+    "usesInitials": false,
+    "alive": false
+   }
+  },
+  {
+   "id": "a-a-milne",
+   "name": "A.A. Milne",
+   "aliases": [
+    "aa milne"
+   ],
+   "pop": 50,
+   "tags": {
+    "from": "uk",
+    "born": 1882,
+    "female": false,
+    "knownFor": "children",
+    "nobel": false,
+    "penName": false,
+    "scifiHorror": false,
+    "usesInitials": true,
+    "alive": false
+   }
+  },
+  {
+   "id": "j-d-salinger",
+   "name": "J.D. Salinger",
+   "aliases": [
+    "salinger",
+    "jd salinger"
+   ],
+   "pop": 45,
+   "tags": {
+    "from": "usa",
+    "born": 1919,
+    "female": false,
+    "knownFor": "novels",
+    "nobel": false,
+    "penName": false,
+    "scifiHorror": false,
+    "usesInitials": true,
+    "alive": false
+   }
+  },
+  {
+   "id": "toni-morrison",
+   "name": "Toni Morrison",
+   "pop": 45,
+   "tags": {
+    "from": "usa",
+    "born": 1931,
+    "female": true,
+    "knownFor": "novels",
+    "nobel": true,
+    "penName": false,
+    "scifiHorror": false,
+    "usesInitials": false,
+    "alive": false
+   }
+  },
+  {
+   "id": "william-wordsworth",
+   "name": "William Wordsworth",
+   "aliases": [
+    "wordsworth"
+   ],
+   "pop": 45,
+   "tags": {
+    "from": "uk",
+    "born": 1770,
+    "female": false,
+    "knownFor": "poems",
+    "nobel": false,
+    "penName": false,
+    "scifiHorror": false,
+    "usesInitials": false,
+    "alive": false
+   }
+  },
+  {
+   "id": "t-s-eliot",
+   "name": "T.S. Eliot",
+   "aliases": [
+    "ts eliot"
+   ],
+   "pop": 45,
+   "tags": {
+    "from": "usa",
+    "born": 1888,
+    "female": false,
+    "knownFor": "poems",
+    "nobel": true,
+    "penName": false,
+    "scifiHorror": false,
+    "usesInitials": true,
+    "alive": false
+   }
+  },
+  {
+   "id": "franz-kafka",
+   "name": "Franz Kafka",
+   "aliases": [
+    "kafka"
+   ],
+   "pop": 45,
+   "tags": {
+    "from": "other",
+    "born": 1883,
+    "female": false,
+    "knownFor": "novels",
+    "nobel": false,
+    "penName": false,
+    "scifiHorror": false,
+    "usesInitials": false,
+    "alive": false
+   }
+  },
+  {
+   "id": "haruki-murakami",
+   "name": "Haruki Murakami",
+   "aliases": [
+    "murakami"
+   ],
+   "pop": 45,
+   "tags": {
+    "from": "other",
+    "born": 1949,
+    "female": false,
+    "knownFor": "novels",
+    "nobel": false,
+    "penName": false,
+    "scifiHorror": false,
+    "usesInitials": false,
+    "alive": true
+   }
+  },
+  {
+   "id": "terry-pratchett",
+   "name": "Terry Pratchett",
+   "aliases": [
+    "pratchett"
+   ],
+   "pop": 45,
+   "tags": {
+    "from": "uk",
+    "born": 1948,
+    "female": false,
+    "knownFor": "novels",
+    "nobel": false,
+    "penName": false,
+    "scifiHorror": false,
+    "usesInitials": false,
+    "alive": false
+   }
+  },
+  {
+   "id": "ian-fleming",
+   "name": "Ian Fleming",
+   "aliases": [
+    "fleming"
+   ],
+   "pop": 45,
+   "tags": {
+    "from": "uk",
+    "born": 1908,
+    "female": false,
+    "knownFor": "novels",
+    "nobel": false,
+    "penName": false,
+    "scifiHorror": false,
+    "usesInitials": false,
+    "alive": false
+   }
+  },
+  {
+   "id": "lord-byron",
+   "name": "Lord Byron",
+   "aliases": [
+    "byron"
+   ],
+   "pop": 40,
+   "tags": {
+    "from": "uk",
+    "born": 1788,
+    "female": false,
+    "knownFor": "poems",
+    "nobel": false,
+    "penName": false,
+    "scifiHorror": false,
+    "usesInitials": false,
+    "alive": false
+   }
+  },
+  {
+   "id": "robert-frost",
+   "name": "Robert Frost",
+   "aliases": [
+    "frost"
+   ],
+   "pop": 40,
+   "tags": {
+    "from": "usa",
+    "born": 1874,
+    "female": false,
+    "knownFor": "poems",
+    "nobel": false,
+    "penName": false,
+    "scifiHorror": false,
+    "usesInitials": false,
+    "alive": false
+   }
+  },
+  {
+   "id": "dante",
+   "name": "Dante",
+   "aliases": [
+    "dante alighieri"
+   ],
+   "pop": 40,
+   "tags": {
+    "from": "other",
+    "born": 1265,
+    "female": false,
+    "knownFor": "poems",
+    "nobel": false,
+    "penName": false,
+    "scifiHorror": false,
+    "usesInitials": false,
+    "alive": false
+   }
+  },
+  {
+   "id": "miguel-de-cervantes",
+   "name": "Miguel de Cervantes",
+   "aliases": [
+    "cervantes"
+   ],
+   "pop": 40,
+   "tags": {
+    "from": "other",
+    "born": 1547,
+    "female": false,
+    "knownFor": "novels",
+    "nobel": false,
+    "penName": false,
+    "scifiHorror": false,
+    "usesInitials": false,
+    "alive": false
+   }
+  },
+  {
+   "id": "alexandre-dumas",
+   "name": "Alexandre Dumas",
+   "aliases": [
+    "dumas"
+   ],
+   "pop": 40,
+   "tags": {
+    "from": "france",
+    "born": 1802,
+    "female": false,
+    "knownFor": "novels",
+    "nobel": false,
+    "penName": false,
+    "scifiHorror": false,
+    "usesInitials": false,
+    "alive": false
+   }
+  },
+  {
+   "id": "gabriel-garcia-marquez",
+   "name": "Gabriel García Márquez",
+   "aliases": [
+    "marquez",
+    "garcia marquez",
+    "gabriel garcia marquez"
+   ],
+   "pop": 40,
+   "tags": {
+    "from": "other",
+    "born": 1927,
+    "female": false,
+    "knownFor": "novels",
+    "nobel": true,
+    "penName": false,
+    "scifiHorror": false,
+    "usesInitials": false,
+    "alive": false
+   }
+  },
+  {
+   "id": "paulo-coelho",
+   "name": "Paulo Coelho",
+   "aliases": [
+    "coelho"
+   ],
+   "pop": 40,
+   "tags": {
+    "from": "other",
+    "born": 1947,
+    "female": false,
+    "knownFor": "novels",
+    "nobel": false,
+    "penName": false,
+    "scifiHorror": false,
+    "usesInitials": false,
+    "alive": true
+   }
+  },
+  {
+   "id": "margaret-atwood",
+   "name": "Margaret Atwood",
+   "aliases": [
+    "atwood"
+   ],
+   "pop": 40,
+   "tags": {
+    "from": "other",
+    "born": 1939,
+    "female": true,
+    "knownFor": "novels",
+    "nobel": false,
+    "penName": false,
+    "scifiHorror": true,
+    "usesInitials": false,
+    "alive": true
+   }
+  },
+  {
+   "id": "julia-donaldson",
+   "name": "Julia Donaldson",
+   "pop": 40,
+   "tags": {
+    "from": "uk",
+    "born": 1948,
+    "female": true,
+    "knownFor": "children",
+    "nobel": false,
+    "penName": false,
+    "scifiHorror": false,
+    "usesInitials": false,
+    "alive": true
+   }
+  },
+  {
+   "id": "suzanne-collins",
+   "name": "Suzanne Collins",
+   "pop": 40,
+   "tags": {
+    "from": "usa",
+    "born": 1962,
+    "female": true,
+    "knownFor": "children",
+    "nobel": false,
+    "penName": false,
+    "scifiHorror": true,
+    "usesInitials": false,
+    "alive": true
+   }
+  },
+  {
+   "id": "herman-melville",
+   "name": "Herman Melville",
+   "aliases": [
+    "melville"
+   ],
+   "pop": 40,
+   "tags": {
+    "from": "usa",
+    "born": 1819,
+    "female": false,
+    "knownFor": "novels",
+    "nobel": false,
+    "penName": false,
+    "scifiHorror": false,
+    "usesInitials": false,
+    "alive": false
+   }
+  },
+  {
+   "id": "rudyard-kipling",
+   "name": "Rudyard Kipling",
+   "aliases": [
+    "kipling"
+   ],
+   "pop": 40,
+   "tags": {
+    "from": "uk",
+    "born": 1865,
+    "female": false,
+    "knownFor": "children",
+    "nobel": true,
+    "penName": false,
+    "scifiHorror": false,
+    "usesInitials": false,
+    "alive": false
+   }
+  },
+  {
+   "id": "robert-louis-stevenson",
+   "name": "Robert Louis Stevenson",
+   "aliases": [
+    "stevenson"
+   ],
+   "pop": 40,
+   "tags": {
+    "from": "uk",
+    "born": 1850,
+    "female": false,
+    "knownFor": "novels",
+    "nobel": false,
+    "penName": false,
+    "scifiHorror": false,
+    "usesInitials": false,
+    "alive": false
+   }
+  },
+  {
+   "id": "james-joyce",
+   "name": "James Joyce",
+   "aliases": [
+    "joyce"
+   ],
+   "pop": 40,
+   "tags": {
+    "from": "ireland",
+    "born": 1882,
+    "female": false,
+    "knownFor": "novels",
+    "nobel": false,
+    "penName": false,
+    "scifiHorror": false,
+    "usesInitials": false,
+    "alive": false
+   }
+  },
+  {
+   "id": "george-eliot",
+   "name": "George Eliot",
+   "aliases": [
+    "mary ann evans"
+   ],
+   "pop": 35,
+   "tags": {
+    "from": "uk",
+    "born": 1819,
+    "female": true,
+    "knownFor": "novels",
+    "nobel": false,
+    "penName": true,
+    "scifiHorror": false,
+    "usesInitials": false,
+    "alive": false
+   }
+  },
+  {
+   "id": "geoffrey-chaucer",
+   "name": "Geoffrey Chaucer",
+   "aliases": [
+    "chaucer"
+   ],
+   "pop": 35,
+   "tags": {
+    "from": "uk",
+    "born": 1343,
+    "female": false,
+    "knownFor": "poems",
+    "nobel": false,
+    "penName": false,
+    "scifiHorror": false,
+    "usesInitials": false,
+    "alive": false
+   }
+  },
+  {
+   "id": "john-keats",
+   "name": "John Keats",
+   "aliases": [
+    "keats"
+   ],
+   "pop": 35,
+   "tags": {
+    "from": "uk",
+    "born": 1795,
+    "female": false,
+    "knownFor": "poems",
+    "nobel": false,
+    "penName": false,
+    "scifiHorror": false,
+    "usesInitials": false,
+    "alive": false
+   }
+  },
+  {
+   "id": "voltaire",
+   "name": "Voltaire",
+   "pop": 35,
+   "tags": {
+    "from": "france",
+    "born": 1694,
+    "female": false,
+    "knownFor": "other",
+    "nobel": false,
+    "penName": true,
+    "scifiHorror": false,
+    "usesInitials": false,
+    "alive": false
+   }
+  },
+  {
+   "id": "philip-pullman",
+   "name": "Philip Pullman",
+   "aliases": [
+    "pullman"
+   ],
+   "pop": 35,
+   "tags": {
+    "from": "uk",
+    "born": 1946,
+    "female": false,
+    "knownFor": "children",
+    "nobel": false,
+    "penName": false,
+    "scifiHorror": false,
+    "usesInitials": false,
+    "alive": true
+   }
+  },
+  {
+   "id": "neil-gaiman",
+   "name": "Neil Gaiman",
+   "aliases": [
+    "gaiman"
+   ],
+   "pop": 35,
+   "tags": {
+    "from": "uk",
+    "born": 1960,
+    "female": false,
+    "knownFor": "novels",
+    "nobel": false,
+    "penName": false,
+    "scifiHorror": false,
+    "usesInitials": false,
+    "alive": true
+   }
+  },
+  {
+   "id": "stephenie-meyer",
+   "name": "Stephenie Meyer",
+   "aliases": [
+    "stephanie meyer"
+   ],
+   "pop": 35,
+   "tags": {
+    "from": "usa",
+    "born": 1973,
+    "female": true,
+    "knownFor": "children",
+    "nobel": false,
+    "penName": false,
+    "scifiHorror": false,
+    "usesInitials": false,
+    "alive": true
+   }
+  },
+  {
+   "id": "rick-riordan",
+   "name": "Rick Riordan",
+   "aliases": [
+    "riordan"
+   ],
+   "pop": 35,
+   "tags": {
+    "from": "usa",
+    "born": 1964,
+    "female": false,
+    "knownFor": "children",
+    "nobel": false,
+    "penName": false,
+    "scifiHorror": false,
+    "usesInitials": false,
+    "alive": true
+   }
+  },
+  {
+   "id": "david-walliams",
+   "name": "David Walliams",
+   "aliases": [
+    "walliams"
+   ],
+   "pop": 35,
+   "tags": {
+    "from": "uk",
+    "born": 1971,
+    "female": false,
+    "knownFor": "children",
+    "nobel": false,
+    "penName": false,
+    "scifiHorror": false,
+    "usesInitials": false,
+    "alive": true
+   }
+  },
+  {
+   "id": "james-patterson",
+   "name": "James Patterson",
+   "aliases": [
+    "patterson"
+   ],
+   "pop": 35,
+   "tags": {
+    "from": "usa",
+    "born": 1947,
+    "female": false,
+    "knownFor": "novels",
+    "nobel": false,
+    "penName": false,
+    "scifiHorror": false,
+    "usesInitials": false,
+    "alive": true
+   }
+  },
+  {
+   "id": "john-grisham",
+   "name": "John Grisham",
+   "aliases": [
+    "grisham"
+   ],
+   "pop": 35,
+   "tags": {
+    "from": "usa",
+    "born": 1955,
+    "female": false,
+    "knownFor": "novels",
+    "nobel": false,
+    "penName": false,
+    "scifiHorror": false,
+    "usesInitials": false,
+    "alive": true
+   }
+  },
+  {
+   "id": "louisa-may-alcott",
+   "name": "Louisa May Alcott",
+   "aliases": [
+    "alcott"
+   ],
+   "pop": 35,
+   "tags": {
+    "from": "usa",
+    "born": 1832,
+    "female": true,
+    "knownFor": "novels",
+    "nobel": false,
+    "penName": false,
+    "scifiHorror": false,
+    "usesInitials": false,
+    "alive": false
+   }
+  },
+  {
+   "id": "ray-bradbury",
+   "name": "Ray Bradbury",
+   "aliases": [
+    "bradbury"
+   ],
+   "pop": 35,
+   "tags": {
+    "from": "usa",
+    "born": 1920,
+    "female": false,
+    "knownFor": "novels",
+    "nobel": false,
+    "penName": false,
+    "scifiHorror": true,
+    "usesInitials": false,
+    "alive": false
+   }
+  },
+  {
+   "id": "isaac-asimov",
+   "name": "Isaac Asimov",
+   "aliases": [
+    "asimov"
+   ],
+   "pop": 35,
+   "tags": {
+    "from": "usa",
+    "born": 1920,
+    "female": false,
+    "knownFor": "novels",
+    "nobel": false,
+    "penName": false,
+    "scifiHorror": true,
+    "usesInitials": false,
+    "alive": false
+   }
+  },
+  {
+   "id": "aldous-huxley",
+   "name": "Aldous Huxley",
+   "aliases": [
+    "huxley"
+   ],
+   "pop": 35,
+   "tags": {
+    "from": "uk",
+    "born": 1894,
+    "female": false,
+    "knownFor": "novels",
+    "nobel": false,
+    "penName": false,
+    "scifiHorror": true,
+    "usesInitials": false,
+    "alive": false
+   }
+  },
+  {
+   "id": "sylvia-plath",
+   "name": "Sylvia Plath",
+   "aliases": [
+    "plath"
+   ],
+   "pop": 35,
+   "tags": {
+    "from": "usa",
+    "born": 1932,
+    "female": true,
+    "knownFor": "poems",
+    "nobel": false,
+    "penName": false,
+    "scifiHorror": false,
+    "usesInitials": false,
+    "alive": false
+   }
+  },
+  {
+   "id": "salman-rushdie",
+   "name": "Salman Rushdie",
+   "aliases": [
+    "rushdie"
+   ],
+   "pop": 35,
+   "tags": {
+    "from": "uk",
+    "born": 1947,
+    "female": false,
+    "knownFor": "novels",
+    "nobel": false,
+    "penName": false,
+    "scifiHorror": false,
+    "usesInitials": false,
+    "alive": true
+   }
+  },
+  {
+   "id": "moliere",
+   "name": "Molière",
+   "aliases": [
+    "moliere"
+   ],
+   "pop": 30,
+   "tags": {
+    "from": "france",
+    "born": 1622,
+    "female": false,
+    "knownFor": "plays",
+    "nobel": false,
+    "penName": true,
+    "scifiHorror": false,
+    "usesInitials": false,
+    "alive": false
+   }
+  },
+  {
+   "id": "anton-chekhov",
+   "name": "Anton Chekhov",
+   "aliases": [
+    "chekhov"
+   ],
+   "pop": 30,
+   "tags": {
+    "from": "russia",
+    "born": 1860,
+    "female": false,
+    "knownFor": "plays",
+    "nobel": false,
+    "penName": false,
+    "scifiHorror": false,
+    "usesInitials": false,
+    "alive": false
+   }
+  },
+  {
+   "id": "judy-blume",
+   "name": "Judy Blume",
+   "pop": 30,
+   "tags": {
+    "from": "usa",
+    "born": 1938,
+    "female": true,
+    "knownFor": "children",
+    "nobel": false,
+    "penName": false,
+    "scifiHorror": false,
+    "usesInitials": false,
+    "alive": true
+   }
+  },
+  {
+   "id": "jacqueline-wilson",
+   "name": "Jacqueline Wilson",
+   "pop": 30,
+   "tags": {
+    "from": "uk",
+    "born": 1945,
+    "female": true,
+    "knownFor": "children",
+    "nobel": false,
+    "penName": false,
+    "scifiHorror": false,
+    "usesInitials": false,
+    "alive": true
+   }
+  },
+  {
+   "id": "r-l-stine",
+   "name": "R.L. Stine",
+   "aliases": [
+    "rl stine"
+   ],
+   "pop": 30,
+   "tags": {
+    "from": "usa",
+    "born": 1943,
+    "female": false,
+    "knownFor": "children",
+    "nobel": false,
+    "penName": false,
+    "scifiHorror": true,
+    "usesInitials": true,
+    "alive": true
+   }
+  },
+  {
+   "id": "john-green",
+   "name": "John Green",
+   "pop": 30,
+   "tags": {
+    "from": "usa",
+    "born": 1977,
+    "female": false,
+    "knownFor": "children",
+    "nobel": false,
+    "penName": false,
+    "scifiHorror": false,
+    "usesInitials": false,
+    "alive": true
+   }
+  },
+  {
+   "id": "e-l-james",
+   "name": "E.L. James",
+   "aliases": [
+    "el james"
+   ],
+   "pop": 30,
+   "tags": {
+    "from": "uk",
+    "born": 1963,
+    "female": true,
+    "knownFor": "novels",
+    "nobel": false,
+    "penName": true,
+    "scifiHorror": false,
+    "usesInitials": true,
+    "alive": true
+   }
+  },
+  {
+   "id": "danielle-steel",
+   "name": "Danielle Steel",
+   "pop": 30,
+   "tags": {
+    "from": "usa",
+    "born": 1947,
+    "female": true,
+    "knownFor": "novels",
+    "nobel": false,
+    "penName": false,
+    "scifiHorror": false,
+    "usesInitials": false,
+    "alive": true
+   }
+  },
+  {
+   "id": "kurt-vonnegut",
+   "name": "Kurt Vonnegut",
+   "aliases": [
+    "vonnegut"
+   ],
+   "pop": 30,
+   "tags": {
+    "from": "usa",
+    "born": 1922,
+    "female": false,
+    "knownFor": "novels",
+    "nobel": false,
+    "penName": false,
+    "scifiHorror": true,
+    "usesInitials": false,
+    "alive": false
+   }
+  },
+  {
+   "id": "h-p-lovecraft",
+   "name": "H.P. Lovecraft",
+   "aliases": [
+    "lovecraft",
+    "hp lovecraft"
+   ],
+   "pop": 30,
+   "tags": {
+    "from": "usa",
+    "born": 1890,
+    "female": false,
+    "knownFor": "other",
+    "nobel": false,
+    "penName": false,
+    "scifiHorror": true,
+    "usesInitials": true,
+    "alive": false
+   }
+  },
+  {
+   "id": "jonathan-swift",
+   "name": "Jonathan Swift",
+   "aliases": [
+    "swift"
+   ],
+   "pop": 30,
+   "tags": {
+    "from": "ireland",
+    "born": 1667,
+    "female": false,
+    "knownFor": "novels",
+    "nobel": false,
+    "penName": false,
+    "scifiHorror": false,
+    "usesInitials": false,
+    "alive": false
+   }
+  },
+  {
+   "id": "walt-whitman",
+   "name": "Walt Whitman",
+   "aliases": [
+    "whitman"
+   ],
+   "pop": 30,
+   "tags": {
+    "from": "usa",
+    "born": 1819,
+    "female": false,
+    "knownFor": "poems",
+    "nobel": false,
+    "penName": false,
+    "scifiHorror": false,
+    "usesInitials": false,
+    "alive": false
+   }
+  },
+  {
+   "id": "arthur-miller",
+   "name": "Arthur Miller",
+   "pop": 30,
+   "tags": {
+    "from": "usa",
+    "born": 1915,
+    "female": false,
+    "knownFor": "plays",
+    "nobel": false,
+    "penName": false,
+    "scifiHorror": false,
+    "usesInitials": false,
+    "alive": false
+   }
+  },
+  {
+   "id": "tennessee-williams",
+   "name": "Tennessee Williams",
+   "pop": 25,
+   "tags": {
+    "from": "usa",
+    "born": 1911,
+    "female": false,
+    "knownFor": "plays",
+    "nobel": false,
+    "penName": true,
+    "scifiHorror": false,
+    "usesInitials": false,
+    "alive": false
+   }
+  },
+  {
+   "id": "lee-child",
+   "name": "Lee Child",
+   "pop": 25,
+   "tags": {
+    "from": "uk",
+    "born": 1954,
+    "female": false,
+    "knownFor": "novels",
+    "nobel": false,
+    "penName": true,
+    "scifiHorror": false,
+    "usesInitials": false,
+    "alive": true
+   }
+  },
+  {
+   "id": "kazuo-ishiguro",
+   "name": "Kazuo Ishiguro",
+   "aliases": [
+    "ishiguro"
+   ],
+   "pop": 25,
+   "tags": {
+    "from": "uk",
+    "born": 1954,
+    "female": false,
+    "knownFor": "novels",
+    "nobel": true,
+    "penName": false,
+    "scifiHorror": false,
+    "usesInitials": false,
+    "alive": true
+   }
+  },
+  {
+   "id": "rabindranath-tagore",
+   "name": "Rabindranath Tagore",
+   "aliases": [
+    "tagore"
+   ],
+   "pop": 25,
+   "tags": {
+    "from": "other",
+    "born": 1861,
+    "female": false,
+    "knownFor": "poems",
+    "nobel": true,
+    "penName": false,
+    "scifiHorror": false,
+    "usesInitials": false,
+    "alive": false
+   }
+  },
+  {
+   "id": "alexander-pushkin",
+   "name": "Alexander Pushkin",
+   "aliases": [
+    "pushkin"
+   ],
+   "pop": 25,
+   "tags": {
+    "from": "russia",
+    "born": 1799,
+    "female": false,
+    "knownFor": "poems",
+    "nobel": false,
+    "penName": false,
+    "scifiHorror": false,
+    "usesInitials": false,
+    "alive": false
+   }
+  }
+ ]
+}

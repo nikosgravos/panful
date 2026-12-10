@@ -1,0 +1,50 @@
+{
+  "id": "historicwoman-single-british",
+  "area": "culture",
+  "prompt": "Name a famous woman from history",
+  "poolId": "historicwoman",
+  "difficulty": "hard",
+  "vein": "Single British women, not in science",
+  "filters": [
+    {
+      "rule": "Not royal",
+      "test": {
+        "tag": "royal",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Born before 1910",
+      "test": {
+        "tag": "born",
+        "op": "<",
+        "value": 1910
+      }
+    },
+    {
+      "rule": "Never married",
+      "test": {
+        "tag": "married",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "British",
+      "test": {
+        "tag": "from",
+        "op": "==",
+        "value": "uk"
+      }
+    },
+    {
+      "rule": "Not in science or medicine",
+      "test": {
+        "tag": "field",
+        "op": "!=",
+        "value": "science"
+      }
+    }
+  ]
+}

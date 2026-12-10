@@ -1,0 +1,1591 @@
+{
+ "id": "eurocity",
+ "title": "European cities",
+ "rules": "A city or big town in Europe, by its usual English name (Paris, Munich, Barcelona). Russia and Turkey count only for their European cities (Moscow, Istanbul). country = the country it's in. capital = a national capital. coast = on the sea coast. eu = in the European Union. population = people in the city itself, in millions (Brussels counts its capital region). olympicHost = has hosted the Summer or Winter Olympics. river = a big river runs through it. localName = locals call it by a different name (München, Firenze, Praha).",
+ "source": "Hand-made list: scripts/pools/lists/eurocity.txt (npm run pool:list eurocity)",
+ "built": "2026-12-10",
+ "answers": [
+  {
+   "id": "london",
+   "name": "London",
+   "pop": 100,
+   "tags": {
+    "country": "uk",
+    "capital": true,
+    "coast": false,
+    "eu": false,
+    "population": 8.9,
+    "olympicHost": true,
+    "river": true,
+    "localName": false
+   }
+  },
+  {
+   "id": "paris",
+   "name": "Paris",
+   "pop": 100,
+   "tags": {
+    "country": "france",
+    "capital": true,
+    "coast": false,
+    "eu": true,
+    "population": 2.1,
+    "olympicHost": true,
+    "river": true,
+    "localName": false
+   }
+  },
+  {
+   "id": "rome",
+   "name": "Rome",
+   "aliases": [
+    "roma"
+   ],
+   "pop": 90,
+   "tags": {
+    "country": "italy",
+    "capital": true,
+    "coast": false,
+    "eu": true,
+    "population": 2.8,
+    "olympicHost": true,
+    "river": true,
+    "localName": true
+   }
+  },
+  {
+   "id": "berlin",
+   "name": "Berlin",
+   "pop": 90,
+   "tags": {
+    "country": "germany",
+    "capital": true,
+    "coast": false,
+    "eu": true,
+    "population": 3.7,
+    "olympicHost": true,
+    "river": true,
+    "localName": false
+   }
+  },
+  {
+   "id": "madrid",
+   "name": "Madrid",
+   "pop": 85,
+   "tags": {
+    "country": "spain",
+    "capital": true,
+    "coast": false,
+    "eu": true,
+    "population": 3.3,
+    "olympicHost": false,
+    "river": false,
+    "localName": false
+   }
+  },
+  {
+   "id": "barcelona",
+   "name": "Barcelona",
+   "pop": 85,
+   "tags": {
+    "country": "spain",
+    "capital": false,
+    "coast": true,
+    "eu": true,
+    "population": 1.6,
+    "olympicHost": true,
+    "river": false,
+    "localName": false
+   }
+  },
+  {
+   "id": "amsterdam",
+   "name": "Amsterdam",
+   "pop": 85,
+   "tags": {
+    "country": "netherlands",
+    "capital": true,
+    "coast": false,
+    "eu": true,
+    "population": 0.9,
+    "olympicHost": true,
+    "river": false,
+    "localName": false
+   }
+  },
+  {
+   "id": "venice",
+   "name": "Venice",
+   "aliases": [
+    "venezia"
+   ],
+   "pop": 70,
+   "tags": {
+    "country": "italy",
+    "capital": false,
+    "coast": true,
+    "eu": true,
+    "population": 0.25,
+    "olympicHost": false,
+    "river": false,
+    "localName": true
+   }
+  },
+  {
+   "id": "vienna",
+   "name": "Vienna",
+   "aliases": [
+    "wien"
+   ],
+   "pop": 70,
+   "tags": {
+    "country": "austria",
+    "capital": true,
+    "coast": false,
+    "eu": true,
+    "population": 2,
+    "olympicHost": false,
+    "river": true,
+    "localName": true
+   }
+  },
+  {
+   "id": "prague",
+   "name": "Prague",
+   "aliases": [
+    "praha"
+   ],
+   "pop": 70,
+   "tags": {
+    "country": "czechia",
+    "capital": true,
+    "coast": false,
+    "eu": true,
+    "population": 1.3,
+    "olympicHost": false,
+    "river": true,
+    "localName": true
+   }
+  },
+  {
+   "id": "lisbon",
+   "name": "Lisbon",
+   "aliases": [
+    "lisboa"
+   ],
+   "pop": 70,
+   "tags": {
+    "country": "portugal",
+    "capital": true,
+    "coast": true,
+    "eu": true,
+    "population": 0.55,
+    "olympicHost": false,
+    "river": true,
+    "localName": true
+   }
+  },
+  {
+   "id": "athens",
+   "name": "Athens",
+   "aliases": [
+    "athina"
+   ],
+   "pop": 70,
+   "tags": {
+    "country": "greece",
+    "capital": true,
+    "coast": true,
+    "eu": true,
+    "population": 0.65,
+    "olympicHost": true,
+    "river": false,
+    "localName": true
+   }
+  },
+  {
+   "id": "dublin",
+   "name": "Dublin",
+   "pop": 70,
+   "tags": {
+    "country": "ireland",
+    "capital": true,
+    "coast": true,
+    "eu": true,
+    "population": 0.6,
+    "olympicHost": false,
+    "river": true,
+    "localName": false
+   }
+  },
+  {
+   "id": "milan",
+   "name": "Milan",
+   "aliases": [
+    "milano"
+   ],
+   "pop": 65,
+   "tags": {
+    "country": "italy",
+    "capital": false,
+    "coast": false,
+    "eu": true,
+    "population": 1.4,
+    "olympicHost": true,
+    "river": false,
+    "localName": true
+   }
+  },
+  {
+   "id": "munich",
+   "name": "Munich",
+   "aliases": [
+    "münchen",
+    "munchen"
+   ],
+   "pop": 65,
+   "tags": {
+    "country": "germany",
+    "capital": false,
+    "coast": false,
+    "eu": true,
+    "population": 1.5,
+    "olympicHost": true,
+    "river": true,
+    "localName": true
+   }
+  },
+  {
+   "id": "brussels",
+   "name": "Brussels",
+   "aliases": [
+    "bruxelles",
+    "brussel"
+   ],
+   "pop": 65,
+   "tags": {
+    "country": "belgium",
+    "capital": true,
+    "coast": false,
+    "eu": true,
+    "population": 1.2,
+    "olympicHost": false,
+    "river": false,
+    "localName": true
+   }
+  },
+  {
+   "id": "moscow",
+   "name": "Moscow",
+   "aliases": [
+    "moskva"
+   ],
+   "pop": 65,
+   "tags": {
+    "country": "russia",
+    "capital": true,
+    "coast": false,
+    "eu": false,
+    "population": 13,
+    "olympicHost": true,
+    "river": true,
+    "localName": true
+   }
+  },
+  {
+   "id": "istanbul",
+   "name": "Istanbul",
+   "pop": 60,
+   "tags": {
+    "country": "turkey",
+    "capital": false,
+    "coast": true,
+    "eu": false,
+    "population": 15.5,
+    "olympicHost": false,
+    "river": false,
+    "localName": false
+   }
+  },
+  {
+   "id": "edinburgh",
+   "name": "Edinburgh",
+   "pop": 60,
+   "tags": {
+    "country": "uk",
+    "capital": false,
+    "coast": true,
+    "eu": false,
+    "population": 0.5,
+    "olympicHost": false,
+    "river": false,
+    "localName": false
+   }
+  },
+  {
+   "id": "manchester",
+   "name": "Manchester",
+   "pop": 60,
+   "tags": {
+    "country": "uk",
+    "capital": false,
+    "coast": false,
+    "eu": false,
+    "population": 0.55,
+    "olympicHost": false,
+    "river": false,
+    "localName": false
+   }
+  },
+  {
+   "id": "florence",
+   "name": "Florence",
+   "aliases": [
+    "firenze"
+   ],
+   "pop": 60,
+   "tags": {
+    "country": "italy",
+    "capital": false,
+    "coast": false,
+    "eu": true,
+    "population": 0.37,
+    "olympicHost": false,
+    "river": true,
+    "localName": true
+   }
+  },
+  {
+   "id": "budapest",
+   "name": "Budapest",
+   "pop": 60,
+   "tags": {
+    "country": "hungary",
+    "capital": true,
+    "coast": false,
+    "eu": true,
+    "population": 1.7,
+    "olympicHost": false,
+    "river": true,
+    "localName": false
+   }
+  },
+  {
+   "id": "copenhagen",
+   "name": "Copenhagen",
+   "aliases": [
+    "københavn",
+    "kobenhavn"
+   ],
+   "pop": 60,
+   "tags": {
+    "country": "denmark",
+    "capital": true,
+    "coast": true,
+    "eu": true,
+    "population": 0.65,
+    "olympicHost": false,
+    "river": false,
+    "localName": true
+   }
+  },
+  {
+   "id": "stockholm",
+   "name": "Stockholm",
+   "pop": 60,
+   "tags": {
+    "country": "sweden",
+    "capital": true,
+    "coast": true,
+    "eu": true,
+    "population": 0.98,
+    "olympicHost": true,
+    "river": false,
+    "localName": false
+   }
+  },
+  {
+   "id": "oslo",
+   "name": "Oslo",
+   "pop": 55,
+   "tags": {
+    "country": "norway",
+    "capital": true,
+    "coast": true,
+    "eu": false,
+    "population": 0.7,
+    "olympicHost": true,
+    "river": false,
+    "localName": false
+   }
+  },
+  {
+   "id": "warsaw",
+   "name": "Warsaw",
+   "aliases": [
+    "warszawa"
+   ],
+   "pop": 55,
+   "tags": {
+    "country": "poland",
+    "capital": true,
+    "coast": false,
+    "eu": true,
+    "population": 1.8,
+    "olympicHost": false,
+    "river": true,
+    "localName": true
+   }
+  },
+  {
+   "id": "liverpool",
+   "name": "Liverpool",
+   "pop": 55,
+   "tags": {
+    "country": "uk",
+    "capital": false,
+    "coast": true,
+    "eu": false,
+    "population": 0.5,
+    "olympicHost": false,
+    "river": true,
+    "localName": false
+   }
+  },
+  {
+   "id": "naples",
+   "name": "Naples",
+   "aliases": [
+    "napoli"
+   ],
+   "pop": 50,
+   "tags": {
+    "country": "italy",
+    "capital": false,
+    "coast": true,
+    "eu": true,
+    "population": 0.9,
+    "olympicHost": false,
+    "river": false,
+    "localName": true
+   }
+  },
+  {
+   "id": "hamburg",
+   "name": "Hamburg",
+   "pop": 50,
+   "tags": {
+    "country": "germany",
+    "capital": false,
+    "coast": false,
+    "eu": true,
+    "population": 1.9,
+    "olympicHost": false,
+    "river": true,
+    "localName": false
+   }
+  },
+  {
+   "id": "helsinki",
+   "name": "Helsinki",
+   "pop": 50,
+   "tags": {
+    "country": "finland",
+    "capital": true,
+    "coast": true,
+    "eu": true,
+    "population": 0.66,
+    "olympicHost": true,
+    "river": false,
+    "localName": false
+   }
+  },
+  {
+   "id": "frankfurt",
+   "name": "Frankfurt",
+   "pop": 45,
+   "tags": {
+    "country": "germany",
+    "capital": false,
+    "coast": false,
+    "eu": true,
+    "population": 0.77,
+    "olympicHost": false,
+    "river": true,
+    "localName": false
+   }
+  },
+  {
+   "id": "geneva",
+   "name": "Geneva",
+   "aliases": [
+    "genève",
+    "geneve"
+   ],
+   "pop": 45,
+   "tags": {
+    "country": "switzerland",
+    "capital": false,
+    "coast": false,
+    "eu": false,
+    "population": 0.2,
+    "olympicHost": false,
+    "river": true,
+    "localName": true
+   }
+  },
+  {
+   "id": "zurich",
+   "name": "Zurich",
+   "aliases": [
+    "zürich"
+   ],
+   "pop": 45,
+   "tags": {
+    "country": "switzerland",
+    "capital": false,
+    "coast": false,
+    "eu": false,
+    "population": 0.42,
+    "olympicHost": false,
+    "river": true,
+    "localName": false
+   }
+  },
+  {
+   "id": "cologne",
+   "name": "Cologne",
+   "aliases": [
+    "köln",
+    "koln"
+   ],
+   "pop": 40,
+   "tags": {
+    "country": "germany",
+    "capital": false,
+    "coast": false,
+    "eu": true,
+    "population": 1.1,
+    "olympicHost": false,
+    "river": true,
+    "localName": true
+   }
+  },
+  {
+   "id": "seville",
+   "name": "Seville",
+   "aliases": [
+    "sevilla"
+   ],
+   "pop": 40,
+   "tags": {
+    "country": "spain",
+    "capital": false,
+    "coast": false,
+    "eu": true,
+    "population": 0.68,
+    "olympicHost": false,
+    "river": true,
+    "localName": true
+   }
+  },
+  {
+   "id": "marseille",
+   "name": "Marseille",
+   "aliases": [
+    "marseilles"
+   ],
+   "pop": 40,
+   "tags": {
+    "country": "france",
+    "capital": false,
+    "coast": true,
+    "eu": true,
+    "population": 0.87,
+    "olympicHost": false,
+    "river": false,
+    "localName": false
+   }
+  },
+  {
+   "id": "lyon",
+   "name": "Lyon",
+   "aliases": [
+    "lyons"
+   ],
+   "pop": 40,
+   "tags": {
+    "country": "france",
+    "capital": false,
+    "coast": false,
+    "eu": true,
+    "population": 0.52,
+    "olympicHost": false,
+    "river": true,
+    "localName": false
+   }
+  },
+  {
+   "id": "nice",
+   "name": "Nice",
+   "pop": 40,
+   "tags": {
+    "country": "france",
+    "capital": false,
+    "coast": true,
+    "eu": true,
+    "population": 0.34,
+    "olympicHost": false,
+    "river": false,
+    "localName": false
+   }
+  },
+  {
+   "id": "porto",
+   "name": "Porto",
+   "aliases": [
+    "oporto"
+   ],
+   "pop": 40,
+   "tags": {
+    "country": "portugal",
+    "capital": false,
+    "coast": true,
+    "eu": true,
+    "population": 0.23,
+    "olympicHost": false,
+    "river": true,
+    "localName": false
+   }
+  },
+  {
+   "id": "kyiv",
+   "name": "Kyiv",
+   "aliases": [
+    "kiev"
+   ],
+   "pop": 40,
+   "tags": {
+    "country": "ukraine",
+    "capital": true,
+    "coast": false,
+    "eu": false,
+    "population": 2.9,
+    "olympicHost": false,
+    "river": true,
+    "localName": false
+   }
+  },
+  {
+   "id": "saint-petersburg",
+   "name": "Saint Petersburg",
+   "aliases": [
+    "st petersburg",
+    "st. petersburg",
+    "leningrad"
+   ],
+   "pop": 40,
+   "tags": {
+    "country": "russia",
+    "capital": false,
+    "coast": true,
+    "eu": false,
+    "population": 5.6,
+    "olympicHost": false,
+    "river": true,
+    "localName": false
+   }
+  },
+  {
+   "id": "reykjavik",
+   "name": "Reykjavik",
+   "aliases": [
+    "reykjavík"
+   ],
+   "pop": 40,
+   "tags": {
+    "country": "iceland",
+    "capital": true,
+    "coast": true,
+    "eu": false,
+    "population": 0.14,
+    "olympicHost": false,
+    "river": false,
+    "localName": false
+   }
+  },
+  {
+   "id": "glasgow",
+   "name": "Glasgow",
+   "pop": 40,
+   "tags": {
+    "country": "uk",
+    "capital": false,
+    "coast": false,
+    "eu": false,
+    "population": 0.63,
+    "olympicHost": false,
+    "river": true,
+    "localName": false
+   }
+  },
+  {
+   "id": "birmingham",
+   "name": "Birmingham",
+   "pop": 40,
+   "tags": {
+    "country": "uk",
+    "capital": false,
+    "coast": false,
+    "eu": false,
+    "population": 1.15,
+    "olympicHost": false,
+    "river": false,
+    "localName": false
+   }
+  },
+  {
+   "id": "valencia",
+   "name": "Valencia",
+   "pop": 35,
+   "tags": {
+    "country": "spain",
+    "capital": false,
+    "coast": true,
+    "eu": true,
+    "population": 0.8,
+    "olympicHost": false,
+    "river": false,
+    "localName": false
+   }
+  },
+  {
+   "id": "belfast",
+   "name": "Belfast",
+   "pop": 35,
+   "tags": {
+    "country": "uk",
+    "capital": false,
+    "coast": true,
+    "eu": false,
+    "population": 0.35,
+    "olympicHost": false,
+    "river": true,
+    "localName": false
+   }
+  },
+  {
+   "id": "cardiff",
+   "name": "Cardiff",
+   "pop": 35,
+   "tags": {
+    "country": "uk",
+    "capital": false,
+    "coast": true,
+    "eu": false,
+    "population": 0.37,
+    "olympicHost": false,
+    "river": true,
+    "localName": false
+   }
+  },
+  {
+   "id": "rotterdam",
+   "name": "Rotterdam",
+   "pop": 35,
+   "tags": {
+    "country": "netherlands",
+    "capital": false,
+    "coast": false,
+    "eu": true,
+    "population": 0.66,
+    "olympicHost": false,
+    "river": true,
+    "localName": false
+   }
+  },
+  {
+   "id": "krakow",
+   "name": "Krakow",
+   "aliases": [
+    "kraków",
+    "cracow"
+   ],
+   "pop": 35,
+   "tags": {
+    "country": "poland",
+    "capital": false,
+    "coast": false,
+    "eu": true,
+    "population": 0.8,
+    "olympicHost": false,
+    "river": true,
+    "localName": false
+   }
+  },
+  {
+   "id": "salzburg",
+   "name": "Salzburg",
+   "pop": 30,
+   "tags": {
+    "country": "austria",
+    "capital": false,
+    "coast": false,
+    "eu": true,
+    "population": 0.16,
+    "olympicHost": false,
+    "river": true,
+    "localName": false
+   }
+  },
+  {
+   "id": "dubrovnik",
+   "name": "Dubrovnik",
+   "pop": 30,
+   "tags": {
+    "country": "croatia",
+    "capital": false,
+    "coast": true,
+    "eu": true,
+    "population": 0.04,
+    "olympicHost": false,
+    "river": false,
+    "localName": false
+   }
+  },
+  {
+   "id": "turin",
+   "name": "Turin",
+   "aliases": [
+    "torino"
+   ],
+   "pop": 30,
+   "tags": {
+    "country": "italy",
+    "capital": false,
+    "coast": false,
+    "eu": true,
+    "population": 0.85,
+    "olympicHost": true,
+    "river": true,
+    "localName": true
+   }
+  },
+  {
+   "id": "monaco",
+   "name": "Monaco",
+   "aliases": [
+    "monte carlo"
+   ],
+   "pop": 30,
+   "tags": {
+    "country": "monaco",
+    "capital": true,
+    "coast": true,
+    "eu": false,
+    "population": 0.04,
+    "olympicHost": false,
+    "river": false,
+    "localName": false
+   }
+  },
+  {
+   "id": "bern",
+   "name": "Bern",
+   "aliases": [
+    "berne"
+   ],
+   "pop": 25,
+   "tags": {
+    "country": "switzerland",
+    "capital": true,
+    "coast": false,
+    "eu": false,
+    "population": 0.14,
+    "olympicHost": false,
+    "river": true,
+    "localName": false
+   }
+  },
+  {
+   "id": "antwerp",
+   "name": "Antwerp",
+   "aliases": [
+    "antwerpen"
+   ],
+   "pop": 25,
+   "tags": {
+    "country": "belgium",
+    "capital": false,
+    "coast": false,
+    "eu": true,
+    "population": 0.53,
+    "olympicHost": true,
+    "river": true,
+    "localName": true
+   }
+  },
+  {
+   "id": "bruges",
+   "name": "Bruges",
+   "aliases": [
+    "brugge"
+   ],
+   "pop": 25,
+   "tags": {
+    "country": "belgium",
+    "capital": false,
+    "coast": false,
+    "eu": true,
+    "population": 0.12,
+    "olympicHost": false,
+    "river": false,
+    "localName": true
+   }
+  },
+  {
+   "id": "belgrade",
+   "name": "Belgrade",
+   "aliases": [
+    "beograd"
+   ],
+   "pop": 25,
+   "tags": {
+    "country": "serbia",
+    "capital": true,
+    "coast": false,
+    "eu": false,
+    "population": 1.2,
+    "olympicHost": false,
+    "river": true,
+    "localName": true
+   }
+  },
+  {
+   "id": "bucharest",
+   "name": "Bucharest",
+   "aliases": [
+    "bucurești",
+    "bucuresti"
+   ],
+   "pop": 25,
+   "tags": {
+    "country": "romania",
+    "capital": true,
+    "coast": false,
+    "eu": true,
+    "population": 1.7,
+    "olympicHost": false,
+    "river": false,
+    "localName": true
+   }
+  },
+  {
+   "id": "bologna",
+   "name": "Bologna",
+   "pop": 25,
+   "tags": {
+    "country": "italy",
+    "capital": false,
+    "coast": false,
+    "eu": true,
+    "population": 0.39,
+    "olympicHost": false,
+    "river": false,
+    "localName": false
+   }
+  },
+  {
+   "id": "pisa",
+   "name": "Pisa",
+   "pop": 25,
+   "tags": {
+    "country": "italy",
+    "capital": false,
+    "coast": false,
+    "eu": true,
+    "population": 0.09,
+    "olympicHost": false,
+    "river": true,
+    "localName": false
+   }
+  },
+  {
+   "id": "bordeaux",
+   "name": "Bordeaux",
+   "pop": 25,
+   "tags": {
+    "country": "france",
+    "capital": false,
+    "coast": false,
+    "eu": true,
+    "population": 0.26,
+    "olympicHost": false,
+    "river": true,
+    "localName": false
+   }
+  },
+  {
+   "id": "ibiza",
+   "name": "Ibiza",
+   "aliases": [
+    "eivissa"
+   ],
+   "pop": 25,
+   "tags": {
+    "country": "spain",
+    "capital": false,
+    "coast": true,
+    "eu": true,
+    "population": 0.05,
+    "olympicHost": false,
+    "river": false,
+    "localName": true
+   }
+  },
+  {
+   "id": "leeds",
+   "name": "Leeds",
+   "pop": 25,
+   "tags": {
+    "country": "uk",
+    "capital": false,
+    "coast": false,
+    "eu": false,
+    "population": 0.8,
+    "olympicHost": false,
+    "river": true,
+    "localName": false
+   }
+  },
+  {
+   "id": "bristol",
+   "name": "Bristol",
+   "pop": 25,
+   "tags": {
+    "country": "uk",
+    "capital": false,
+    "coast": false,
+    "eu": false,
+    "population": 0.47,
+    "olympicHost": false,
+    "river": true,
+    "localName": false
+   }
+  },
+  {
+   "id": "oxford",
+   "name": "Oxford",
+   "pop": 25,
+   "tags": {
+    "country": "uk",
+    "capital": false,
+    "coast": false,
+    "eu": false,
+    "population": 0.16,
+    "olympicHost": false,
+    "river": true,
+    "localName": false
+   }
+  },
+  {
+   "id": "zagreb",
+   "name": "Zagreb",
+   "pop": 20,
+   "tags": {
+    "country": "croatia",
+    "capital": true,
+    "coast": false,
+    "eu": true,
+    "population": 0.77,
+    "olympicHost": false,
+    "river": true,
+    "localName": false
+   }
+  },
+  {
+   "id": "sofia",
+   "name": "Sofia",
+   "pop": 20,
+   "tags": {
+    "country": "bulgaria",
+    "capital": true,
+    "coast": false,
+    "eu": true,
+    "population": 1.2,
+    "olympicHost": false,
+    "river": false,
+    "localName": false
+   }
+  },
+  {
+   "id": "riga",
+   "name": "Riga",
+   "pop": 20,
+   "tags": {
+    "country": "latvia",
+    "capital": true,
+    "coast": true,
+    "eu": true,
+    "population": 0.6,
+    "olympicHost": false,
+    "river": true,
+    "localName": false
+   }
+  },
+  {
+   "id": "tallinn",
+   "name": "Tallinn",
+   "pop": 20,
+   "tags": {
+    "country": "estonia",
+    "capital": true,
+    "coast": true,
+    "eu": true,
+    "population": 0.45,
+    "olympicHost": false,
+    "river": false,
+    "localName": false
+   }
+  },
+  {
+   "id": "sarajevo",
+   "name": "Sarajevo",
+   "pop": 20,
+   "tags": {
+    "country": "bosnia",
+    "capital": true,
+    "coast": false,
+    "eu": false,
+    "population": 0.28,
+    "olympicHost": true,
+    "river": false,
+    "localName": false
+   }
+  },
+  {
+   "id": "genoa",
+   "name": "Genoa",
+   "aliases": [
+    "genova"
+   ],
+   "pop": 20,
+   "tags": {
+    "country": "italy",
+    "capital": false,
+    "coast": true,
+    "eu": true,
+    "population": 0.56,
+    "olympicHost": false,
+    "river": false,
+    "localName": true
+   }
+  },
+  {
+   "id": "verona",
+   "name": "Verona",
+   "pop": 20,
+   "tags": {
+    "country": "italy",
+    "capital": false,
+    "coast": false,
+    "eu": true,
+    "population": 0.26,
+    "olympicHost": false,
+    "river": true,
+    "localName": false
+   }
+  },
+  {
+   "id": "palermo",
+   "name": "Palermo",
+   "pop": 20,
+   "tags": {
+    "country": "italy",
+    "capital": false,
+    "coast": true,
+    "eu": true,
+    "population": 0.63,
+    "olympicHost": false,
+    "river": false,
+    "localName": false
+   }
+  },
+  {
+   "id": "toulouse",
+   "name": "Toulouse",
+   "pop": 20,
+   "tags": {
+    "country": "france",
+    "capital": false,
+    "coast": false,
+    "eu": true,
+    "population": 0.5,
+    "olympicHost": false,
+    "river": true,
+    "localName": false
+   }
+  },
+  {
+   "id": "strasbourg",
+   "name": "Strasbourg",
+   "pop": 20,
+   "tags": {
+    "country": "france",
+    "capital": false,
+    "coast": false,
+    "eu": true,
+    "population": 0.29,
+    "olympicHost": false,
+    "river": true,
+    "localName": false
+   }
+  },
+  {
+   "id": "luxembourg",
+   "name": "Luxembourg",
+   "aliases": [
+    "luxembourg city"
+   ],
+   "pop": 20,
+   "tags": {
+    "country": "luxembourg",
+    "capital": true,
+    "coast": false,
+    "eu": true,
+    "population": 0.13,
+    "olympicHost": false,
+    "river": false,
+    "localName": false
+   }
+  },
+  {
+   "id": "malaga",
+   "name": "Malaga",
+   "aliases": [
+    "málaga"
+   ],
+   "pop": 20,
+   "tags": {
+    "country": "spain",
+    "capital": false,
+    "coast": true,
+    "eu": true,
+    "population": 0.58,
+    "olympicHost": false,
+    "river": false,
+    "localName": false
+   }
+  },
+  {
+   "id": "cambridge",
+   "name": "Cambridge",
+   "pop": 20,
+   "tags": {
+    "country": "uk",
+    "capital": false,
+    "coast": false,
+    "eu": false,
+    "population": 0.15,
+    "olympicHost": false,
+    "river": false,
+    "localName": false
+   }
+  },
+  {
+   "id": "split",
+   "name": "Split",
+   "pop": 15,
+   "tags": {
+    "country": "croatia",
+    "capital": false,
+    "coast": true,
+    "eu": true,
+    "population": 0.16,
+    "olympicHost": false,
+    "river": false,
+    "localName": false
+   }
+  },
+  {
+   "id": "vilnius",
+   "name": "Vilnius",
+   "pop": 15,
+   "tags": {
+    "country": "lithuania",
+    "capital": true,
+    "coast": false,
+    "eu": true,
+    "population": 0.58,
+    "olympicHost": false,
+    "river": true,
+    "localName": false
+   }
+  },
+  {
+   "id": "bratislava",
+   "name": "Bratislava",
+   "pop": 15,
+   "tags": {
+    "country": "slovakia",
+    "capital": true,
+    "coast": false,
+    "eu": true,
+    "population": 0.48,
+    "olympicHost": false,
+    "river": true,
+    "localName": false
+   }
+  },
+  {
+   "id": "ljubljana",
+   "name": "Ljubljana",
+   "pop": 15,
+   "tags": {
+    "country": "slovenia",
+    "capital": true,
+    "coast": false,
+    "eu": true,
+    "population": 0.29,
+    "olympicHost": false,
+    "river": true,
+    "localName": false
+   }
+  },
+  {
+   "id": "bilbao",
+   "name": "Bilbao",
+   "pop": 15,
+   "tags": {
+    "country": "spain",
+    "capital": false,
+    "coast": false,
+    "eu": true,
+    "population": 0.35,
+    "olympicHost": false,
+    "river": true,
+    "localName": false
+   }
+  },
+  {
+   "id": "granada",
+   "name": "Granada",
+   "pop": 15,
+   "tags": {
+    "country": "spain",
+    "capital": false,
+    "coast": false,
+    "eu": true,
+    "population": 0.23,
+    "olympicHost": false,
+    "river": false,
+    "localName": false
+   }
+  },
+  {
+   "id": "gothenburg",
+   "name": "Gothenburg",
+   "aliases": [
+    "göteborg",
+    "goteborg"
+   ],
+   "pop": 15,
+   "tags": {
+    "country": "sweden",
+    "capital": false,
+    "coast": true,
+    "eu": true,
+    "population": 0.6,
+    "olympicHost": false,
+    "river": true,
+    "localName": true
+   }
+  },
+  {
+   "id": "bergen",
+   "name": "Bergen",
+   "pop": 15,
+   "tags": {
+    "country": "norway",
+    "capital": false,
+    "coast": true,
+    "eu": false,
+    "population": 0.29,
+    "olympicHost": false,
+    "river": false,
+    "localName": false
+   }
+  },
+  {
+   "id": "thessaloniki",
+   "name": "Thessaloniki",
+   "aliases": [
+    "salonica"
+   ],
+   "pop": 15,
+   "tags": {
+    "country": "greece",
+    "capital": false,
+    "coast": true,
+    "eu": true,
+    "population": 0.32,
+    "olympicHost": false,
+    "river": false,
+    "localName": false
+   }
+  },
+  {
+   "id": "valletta",
+   "name": "Valletta",
+   "pop": 15,
+   "tags": {
+    "country": "malta",
+    "capital": true,
+    "coast": true,
+    "eu": true,
+    "population": 0.006,
+    "olympicHost": false,
+    "river": false,
+    "localName": false
+   }
+  },
+  {
+   "id": "minsk",
+   "name": "Minsk",
+   "pop": 15,
+   "tags": {
+    "country": "belarus",
+    "capital": true,
+    "coast": false,
+    "eu": false,
+    "population": 2,
+    "olympicHost": false,
+    "river": false,
+    "localName": false
+   }
+  },
+  {
+   "id": "cork",
+   "name": "Cork",
+   "pop": 15,
+   "tags": {
+    "country": "ireland",
+    "capital": false,
+    "coast": true,
+    "eu": true,
+    "population": 0.22,
+    "olympicHost": false,
+    "river": true,
+    "localName": false
+   }
+  },
+  {
+   "id": "dusseldorf",
+   "name": "Düsseldorf",
+   "aliases": [
+    "dusseldorf"
+   ],
+   "pop": 15,
+   "tags": {
+    "country": "germany",
+    "capital": false,
+    "coast": false,
+    "eu": true,
+    "population": 0.62,
+    "olympicHost": false,
+    "river": true,
+    "localName": false
+   }
+  },
+  {
+   "id": "stuttgart",
+   "name": "Stuttgart",
+   "pop": 15,
+   "tags": {
+    "country": "germany",
+    "capital": false,
+    "coast": false,
+    "eu": true,
+    "population": 0.63,
+    "olympicHost": false,
+    "river": false,
+    "localName": false
+   }
+  },
+  {
+   "id": "dresden",
+   "name": "Dresden",
+   "pop": 15,
+   "tags": {
+    "country": "germany",
+    "capital": false,
+    "coast": false,
+    "eu": true,
+    "population": 0.56,
+    "olympicHost": false,
+    "river": true,
+    "localName": false
+   }
+  },
+  {
+   "id": "grenoble",
+   "name": "Grenoble",
+   "pop": 10,
+   "tags": {
+    "country": "france",
+    "capital": false,
+    "coast": false,
+    "eu": true,
+    "population": 0.16,
+    "olympicHost": true,
+    "river": true,
+    "localName": false
+   }
+  },
+  {
+   "id": "lillehammer",
+   "name": "Lillehammer",
+   "pop": 10,
+   "tags": {
+    "country": "norway",
+    "capital": false,
+    "coast": false,
+    "eu": false,
+    "population": 0.03,
+    "olympicHost": true,
+    "river": false,
+    "localName": false
+   }
+  },
+  {
+   "id": "nicosia",
+   "name": "Nicosia",
+   "pop": 10,
+   "tags": {
+    "country": "cyprus",
+    "capital": true,
+    "coast": false,
+    "eu": true,
+    "population": 0.2,
+    "olympicHost": false,
+    "river": false,
+    "localName": false
+   }
+  },
+  {
+   "id": "innsbruck",
+   "name": "Innsbruck",
+   "pop": 10,
+   "tags": {
+    "country": "austria",
+    "capital": false,
+    "coast": false,
+    "eu": true,
+    "population": 0.13,
+    "olympicHost": true,
+    "river": true,
+    "localName": false
+   }
+  }
+ ]
+}

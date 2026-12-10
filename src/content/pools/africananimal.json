@@ -1,0 +1,1755 @@
+{
+ "id": "africananimal",
+ "title": "African animals",
+ "rules": "A wild animal that lives in Africa, by its everyday name (lion, giraffe, zebra). Farm animals and pets don't count. group = mammal, bird, reptile, fish, amphibian, insect (and other creepy-crawlies). diet = what it mainly eats: meat (including fish and insects), plants, both. bigFive = one of the safari \"Big Five\" (lion, leopard, elephant, rhino, buffalo). pattern = its coat or skin: stripes, spots, plain (one colour, or patches that are neither). horns = has horns, tusks or antlers. habitat = where it mainly lives: savanna (grassland), forest, desert, water (rivers, lakes, sea, swamps), mountain. endangered = listed as endangered or critically endangered on the IUCN Red List. weight = a typical adult's weight in kilograms. nativeOnlyAfrica = found in the wild only in Africa (and nearby islands). nocturnal = mainly active at night. legs = how many legs it has.",
+ "source": "Hand-made list: scripts/pools/lists/africananimal.txt (npm run pool:list africananimal)",
+ "built": "2026-12-10",
+ "answers": [
+  {
+   "id": "lion",
+   "name": "Lion",
+   "aliases": [
+    "lions",
+    "lioness"
+   ],
+   "pop": 100,
+   "tags": {
+    "group": "mammal",
+    "diet": "meat",
+    "bigFive": true,
+    "pattern": "plain",
+    "horns": false,
+    "habitat": "savanna",
+    "endangered": false,
+    "weight": 190,
+    "nativeOnlyAfrica": false,
+    "nocturnal": true,
+    "legs": 4
+   }
+  },
+  {
+   "id": "elephant",
+   "name": "Elephant",
+   "aliases": [
+    "elephants",
+    "african elephant"
+   ],
+   "pop": 95,
+   "tags": {
+    "group": "mammal",
+    "diet": "plants",
+    "bigFive": true,
+    "pattern": "plain",
+    "horns": true,
+    "habitat": "savanna",
+    "endangered": true,
+    "weight": 6000,
+    "nativeOnlyAfrica": true,
+    "nocturnal": false,
+    "legs": 4
+   }
+  },
+  {
+   "id": "giraffe",
+   "name": "Giraffe",
+   "aliases": [
+    "giraffes"
+   ],
+   "pop": 95,
+   "tags": {
+    "group": "mammal",
+    "diet": "plants",
+    "bigFive": false,
+    "pattern": "spots",
+    "horns": true,
+    "habitat": "savanna",
+    "endangered": false,
+    "weight": 1000,
+    "nativeOnlyAfrica": true,
+    "nocturnal": false,
+    "legs": 4
+   }
+  },
+  {
+   "id": "zebra",
+   "name": "Zebra",
+   "aliases": [
+    "zebras"
+   ],
+   "pop": 95,
+   "tags": {
+    "group": "mammal",
+    "diet": "plants",
+    "bigFive": false,
+    "pattern": "stripes",
+    "horns": false,
+    "habitat": "savanna",
+    "endangered": false,
+    "weight": 350,
+    "nativeOnlyAfrica": true,
+    "nocturnal": false,
+    "legs": 4
+   }
+  },
+  {
+   "id": "hippo",
+   "name": "Hippo",
+   "aliases": [
+    "hippopotamus",
+    "hippos"
+   ],
+   "pop": 85,
+   "tags": {
+    "group": "mammal",
+    "diet": "plants",
+    "bigFive": false,
+    "pattern": "plain",
+    "horns": true,
+    "habitat": "water",
+    "endangered": false,
+    "weight": 1500,
+    "nativeOnlyAfrica": true,
+    "nocturnal": true,
+    "legs": 4
+   }
+  },
+  {
+   "id": "rhino",
+   "name": "Rhino",
+   "aliases": [
+    "rhinoceros",
+    "rhinos",
+    "white rhino",
+    "black rhino"
+   ],
+   "pop": 85,
+   "tags": {
+    "group": "mammal",
+    "diet": "plants",
+    "bigFive": true,
+    "pattern": "plain",
+    "horns": true,
+    "habitat": "savanna",
+    "endangered": true,
+    "weight": 2000,
+    "nativeOnlyAfrica": false,
+    "nocturnal": false,
+    "legs": 4
+   }
+  },
+  {
+   "id": "cheetah",
+   "name": "Cheetah",
+   "aliases": [
+    "cheetahs"
+   ],
+   "pop": 80,
+   "tags": {
+    "group": "mammal",
+    "diet": "meat",
+    "bigFive": false,
+    "pattern": "spots",
+    "horns": false,
+    "habitat": "savanna",
+    "endangered": false,
+    "weight": 50,
+    "nativeOnlyAfrica": false,
+    "nocturnal": false,
+    "legs": 4
+   }
+  },
+  {
+   "id": "leopard",
+   "name": "Leopard",
+   "aliases": [
+    "leopards"
+   ],
+   "pop": 75,
+   "tags": {
+    "group": "mammal",
+    "diet": "meat",
+    "bigFive": true,
+    "pattern": "spots",
+    "horns": false,
+    "habitat": "savanna",
+    "endangered": false,
+    "weight": 60,
+    "nativeOnlyAfrica": false,
+    "nocturnal": true,
+    "legs": 4
+   }
+  },
+  {
+   "id": "gorilla",
+   "name": "Gorilla",
+   "aliases": [
+    "gorillas",
+    "silverback"
+   ],
+   "pop": 75,
+   "tags": {
+    "group": "mammal",
+    "diet": "plants",
+    "bigFive": false,
+    "pattern": "plain",
+    "horns": false,
+    "habitat": "forest",
+    "endangered": true,
+    "weight": 160,
+    "nativeOnlyAfrica": true,
+    "nocturnal": false,
+    "legs": 2
+   }
+  },
+  {
+   "id": "crocodile",
+   "name": "Crocodile",
+   "aliases": [
+    "crocodiles",
+    "nile crocodile",
+    "croc"
+   ],
+   "pop": 70,
+   "tags": {
+    "group": "reptile",
+    "diet": "meat",
+    "bigFive": false,
+    "pattern": "plain",
+    "horns": false,
+    "habitat": "water",
+    "endangered": false,
+    "weight": 400,
+    "nativeOnlyAfrica": false,
+    "nocturnal": false,
+    "legs": 4
+   }
+  },
+  {
+   "id": "hyena",
+   "name": "Hyena",
+   "aliases": [
+    "hyenas",
+    "spotted hyena"
+   ],
+   "pop": 65,
+   "tags": {
+    "group": "mammal",
+    "diet": "meat",
+    "bigFive": false,
+    "pattern": "spots",
+    "horns": false,
+    "habitat": "savanna",
+    "endangered": false,
+    "weight": 60,
+    "nativeOnlyAfrica": false,
+    "nocturnal": true,
+    "legs": 4
+   }
+  },
+  {
+   "id": "chimpanzee",
+   "name": "Chimpanzee",
+   "aliases": [
+    "chimp",
+    "chimps"
+   ],
+   "pop": 60,
+   "tags": {
+    "group": "mammal",
+    "diet": "both",
+    "bigFive": false,
+    "pattern": "plain",
+    "horns": false,
+    "habitat": "forest",
+    "endangered": true,
+    "weight": 50,
+    "nativeOnlyAfrica": true,
+    "nocturnal": false,
+    "legs": 2
+   }
+  },
+  {
+   "id": "warthog",
+   "name": "Warthog",
+   "aliases": [
+    "warthogs",
+    "pumbaa"
+   ],
+   "pop": 60,
+   "tags": {
+    "group": "mammal",
+    "diet": "plants",
+    "bigFive": false,
+    "pattern": "plain",
+    "horns": true,
+    "habitat": "savanna",
+    "endangered": false,
+    "weight": 75,
+    "nativeOnlyAfrica": true,
+    "nocturnal": false,
+    "legs": 4
+   }
+  },
+  {
+   "id": "meerkat",
+   "name": "Meerkat",
+   "aliases": [
+    "meerkats"
+   ],
+   "pop": 55,
+   "tags": {
+    "group": "mammal",
+    "diet": "meat",
+    "bigFive": false,
+    "pattern": "plain",
+    "horns": false,
+    "habitat": "desert",
+    "endangered": false,
+    "weight": 1,
+    "nativeOnlyAfrica": true,
+    "nocturnal": false,
+    "legs": 4
+   }
+  },
+  {
+   "id": "ostrich",
+   "name": "Ostrich",
+   "aliases": [
+    "ostriches"
+   ],
+   "pop": 55,
+   "tags": {
+    "group": "bird",
+    "diet": "both",
+    "bigFive": false,
+    "pattern": "plain",
+    "horns": false,
+    "habitat": "savanna",
+    "endangered": false,
+    "weight": 110,
+    "nativeOnlyAfrica": true,
+    "nocturnal": false,
+    "legs": 2
+   }
+  },
+  {
+   "id": "buffalo",
+   "name": "Buffalo",
+   "aliases": [
+    "cape buffalo",
+    "african buffalo"
+   ],
+   "pop": 50,
+   "tags": {
+    "group": "mammal",
+    "diet": "plants",
+    "bigFive": true,
+    "pattern": "plain",
+    "horns": true,
+    "habitat": "savanna",
+    "endangered": false,
+    "weight": 600,
+    "nativeOnlyAfrica": true,
+    "nocturnal": false,
+    "legs": 4
+   }
+  },
+  {
+   "id": "wildebeest",
+   "name": "Wildebeest",
+   "aliases": [
+    "gnu",
+    "gnus"
+   ],
+   "pop": 50,
+   "tags": {
+    "group": "mammal",
+    "diet": "plants",
+    "bigFive": false,
+    "pattern": "stripes",
+    "horns": true,
+    "habitat": "savanna",
+    "endangered": false,
+    "weight": 220,
+    "nativeOnlyAfrica": true,
+    "nocturnal": false,
+    "legs": 4
+   }
+  },
+  {
+   "id": "flamingo",
+   "name": "Flamingo",
+   "aliases": [
+    "flamingos",
+    "flamingoes"
+   ],
+   "pop": 45,
+   "tags": {
+    "group": "bird",
+    "diet": "meat",
+    "bigFive": false,
+    "pattern": "plain",
+    "horns": false,
+    "habitat": "water",
+    "endangered": false,
+    "weight": 3,
+    "nativeOnlyAfrica": false,
+    "nocturnal": false,
+    "legs": 2
+   }
+  },
+  {
+   "id": "baboon",
+   "name": "Baboon",
+   "aliases": [
+    "baboons"
+   ],
+   "pop": 45,
+   "tags": {
+    "group": "mammal",
+    "diet": "both",
+    "bigFive": false,
+    "pattern": "plain",
+    "horns": false,
+    "habitat": "savanna",
+    "endangered": false,
+    "weight": 25,
+    "nativeOnlyAfrica": false,
+    "nocturnal": false,
+    "legs": 4
+   }
+  },
+  {
+   "id": "lemur",
+   "name": "Lemur",
+   "aliases": [
+    "lemurs",
+    "ring-tailed lemur"
+   ],
+   "pop": 45,
+   "tags": {
+    "group": "mammal",
+    "diet": "plants",
+    "bigFive": false,
+    "pattern": "stripes",
+    "horns": false,
+    "habitat": "forest",
+    "endangered": true,
+    "weight": 2,
+    "nativeOnlyAfrica": true,
+    "nocturnal": false,
+    "legs": 4
+   }
+  },
+  {
+   "id": "camel",
+   "name": "Camel",
+   "aliases": [
+    "camels",
+    "dromedary"
+   ],
+   "pop": 45,
+   "tags": {
+    "group": "mammal",
+    "diet": "plants",
+    "bigFive": false,
+    "pattern": "plain",
+    "horns": false,
+    "habitat": "desert",
+    "endangered": false,
+    "weight": 500,
+    "nativeOnlyAfrica": false,
+    "nocturnal": false,
+    "legs": 4
+   }
+  },
+  {
+   "id": "antelope",
+   "name": "Antelope",
+   "aliases": [
+    "antelopes"
+   ],
+   "pop": 40,
+   "tags": {
+    "group": "mammal",
+    "diet": "plants",
+    "bigFive": false,
+    "pattern": "plain",
+    "horns": true,
+    "habitat": "savanna",
+    "endangered": false,
+    "weight": 50,
+    "nativeOnlyAfrica": false,
+    "nocturnal": false,
+    "legs": 4
+   }
+  },
+  {
+   "id": "gazelle",
+   "name": "Gazelle",
+   "aliases": [
+    "gazelles",
+    "thomson's gazelle"
+   ],
+   "pop": 40,
+   "tags": {
+    "group": "mammal",
+    "diet": "plants",
+    "bigFive": false,
+    "pattern": "stripes",
+    "horns": true,
+    "habitat": "savanna",
+    "endangered": false,
+    "weight": 25,
+    "nativeOnlyAfrica": false,
+    "nocturnal": false,
+    "legs": 4
+   }
+  },
+  {
+   "id": "impala",
+   "name": "Impala",
+   "aliases": [
+    "impalas"
+   ],
+   "pop": 35,
+   "tags": {
+    "group": "mammal",
+    "diet": "plants",
+    "bigFive": false,
+    "pattern": "plain",
+    "horns": true,
+    "habitat": "savanna",
+    "endangered": false,
+    "weight": 50,
+    "nativeOnlyAfrica": true,
+    "nocturnal": false,
+    "legs": 4
+   }
+  },
+  {
+   "id": "okapi",
+   "name": "Okapi",
+   "aliases": [
+    "okapis"
+   ],
+   "pop": 30,
+   "tags": {
+    "group": "mammal",
+    "diet": "plants",
+    "bigFive": false,
+    "pattern": "stripes",
+    "horns": true,
+    "habitat": "forest",
+    "endangered": true,
+    "weight": 250,
+    "nativeOnlyAfrica": true,
+    "nocturnal": false,
+    "legs": 4
+   }
+  },
+  {
+   "id": "wild-dog",
+   "name": "Wild dog",
+   "aliases": [
+    "african wild dog",
+    "painted dog",
+    "hunting dog"
+   ],
+   "pop": 30,
+   "tags": {
+    "group": "mammal",
+    "diet": "meat",
+    "bigFive": false,
+    "pattern": "spots",
+    "horns": false,
+    "habitat": "savanna",
+    "endangered": true,
+    "weight": 25,
+    "nativeOnlyAfrica": true,
+    "nocturnal": false,
+    "legs": 4
+   }
+  },
+  {
+   "id": "mongoose",
+   "name": "Mongoose",
+   "aliases": [
+    "mongooses"
+   ],
+   "pop": 30,
+   "tags": {
+    "group": "mammal",
+    "diet": "meat",
+    "bigFive": false,
+    "pattern": "plain",
+    "horns": false,
+    "habitat": "savanna",
+    "endangered": false,
+    "weight": 2,
+    "nativeOnlyAfrica": false,
+    "nocturnal": false,
+    "legs": 4
+   }
+  },
+  {
+   "id": "aardvark",
+   "name": "Aardvark",
+   "aliases": [
+    "aardvarks"
+   ],
+   "pop": 30,
+   "tags": {
+    "group": "mammal",
+    "diet": "meat",
+    "bigFive": false,
+    "pattern": "plain",
+    "horns": false,
+    "habitat": "savanna",
+    "endangered": false,
+    "weight": 60,
+    "nativeOnlyAfrica": true,
+    "nocturnal": true,
+    "legs": 4
+   }
+  },
+  {
+   "id": "vulture",
+   "name": "Vulture",
+   "aliases": [
+    "vultures"
+   ],
+   "pop": 30,
+   "tags": {
+    "group": "bird",
+    "diet": "meat",
+    "bigFive": false,
+    "pattern": "plain",
+    "horns": false,
+    "habitat": "savanna",
+    "endangered": true,
+    "weight": 6,
+    "nativeOnlyAfrica": false,
+    "nocturnal": false,
+    "legs": 2
+   }
+  },
+  {
+   "id": "black-mamba",
+   "name": "Black mamba",
+   "aliases": [
+    "mamba"
+   ],
+   "pop": 30,
+   "tags": {
+    "group": "reptile",
+    "diet": "meat",
+    "bigFive": false,
+    "pattern": "plain",
+    "horns": false,
+    "habitat": "savanna",
+    "endangered": false,
+    "weight": 2,
+    "nativeOnlyAfrica": true,
+    "nocturnal": false,
+    "legs": 0
+   }
+  },
+  {
+   "id": "chameleon",
+   "name": "Chameleon",
+   "aliases": [
+    "chameleons"
+   ],
+   "pop": 30,
+   "tags": {
+    "group": "reptile",
+    "diet": "meat",
+    "bigFive": false,
+    "pattern": "plain",
+    "horns": false,
+    "habitat": "forest",
+    "endangered": false,
+    "weight": 1,
+    "nativeOnlyAfrica": false,
+    "nocturnal": false,
+    "legs": 4
+   }
+  },
+  {
+   "id": "fennec-fox",
+   "name": "Fennec fox",
+   "aliases": [
+    "fennec"
+   ],
+   "pop": 30,
+   "tags": {
+    "group": "mammal",
+    "diet": "both",
+    "bigFive": false,
+    "pattern": "plain",
+    "horns": false,
+    "habitat": "desert",
+    "endangered": false,
+    "weight": 1,
+    "nativeOnlyAfrica": true,
+    "nocturnal": true,
+    "legs": 4
+   }
+  },
+  {
+   "id": "jackal",
+   "name": "Jackal",
+   "aliases": [
+    "jackals"
+   ],
+   "pop": 25,
+   "tags": {
+    "group": "mammal",
+    "diet": "meat",
+    "bigFive": false,
+    "pattern": "plain",
+    "horns": false,
+    "habitat": "savanna",
+    "endangered": false,
+    "weight": 10,
+    "nativeOnlyAfrica": false,
+    "nocturnal": true,
+    "legs": 4
+   }
+  },
+  {
+   "id": "pangolin",
+   "name": "Pangolin",
+   "aliases": [
+    "pangolins"
+   ],
+   "pop": 25,
+   "tags": {
+    "group": "mammal",
+    "diet": "meat",
+    "bigFive": false,
+    "pattern": "plain",
+    "horns": false,
+    "habitat": "forest",
+    "endangered": true,
+    "weight": 10,
+    "nativeOnlyAfrica": false,
+    "nocturnal": true,
+    "legs": 4
+   }
+  },
+  {
+   "id": "snake",
+   "name": "Snake",
+   "aliases": [
+    "snakes"
+   ],
+   "pop": 25,
+   "tags": {
+    "group": "reptile",
+    "diet": "meat",
+    "bigFive": false,
+    "pattern": "plain",
+    "horns": false,
+    "habitat": "savanna",
+    "endangered": false,
+    "weight": 2,
+    "nativeOnlyAfrica": false,
+    "nocturnal": false,
+    "legs": 0
+   }
+  },
+  {
+   "id": "python",
+   "name": "Python",
+   "aliases": [
+    "pythons",
+    "rock python"
+   ],
+   "pop": 25,
+   "tags": {
+    "group": "reptile",
+    "diet": "meat",
+    "bigFive": false,
+    "pattern": "spots",
+    "horns": false,
+    "habitat": "forest",
+    "endangered": false,
+    "weight": 50,
+    "nativeOnlyAfrica": false,
+    "nocturnal": true,
+    "legs": 0
+   }
+  },
+  {
+   "id": "scorpion",
+   "name": "Scorpion",
+   "aliases": [
+    "scorpions"
+   ],
+   "pop": 25,
+   "tags": {
+    "group": "insect",
+    "diet": "meat",
+    "bigFive": false,
+    "pattern": "plain",
+    "horns": false,
+    "habitat": "desert",
+    "endangered": false,
+    "weight": 1,
+    "nativeOnlyAfrica": false,
+    "nocturnal": true,
+    "legs": 8
+   }
+  },
+  {
+   "id": "honey-badger",
+   "name": "Honey badger",
+   "aliases": [
+    "ratel"
+   ],
+   "pop": 25,
+   "tags": {
+    "group": "mammal",
+    "diet": "meat",
+    "bigFive": false,
+    "pattern": "stripes",
+    "horns": false,
+    "habitat": "savanna",
+    "endangered": false,
+    "weight": 10,
+    "nativeOnlyAfrica": false,
+    "nocturnal": true,
+    "legs": 4
+   }
+  },
+  {
+   "id": "cobra",
+   "name": "Cobra",
+   "aliases": [
+    "cobras",
+    "egyptian cobra"
+   ],
+   "pop": 20,
+   "tags": {
+    "group": "reptile",
+    "diet": "meat",
+    "bigFive": false,
+    "pattern": "plain",
+    "horns": false,
+    "habitat": "savanna",
+    "endangered": false,
+    "weight": 3,
+    "nativeOnlyAfrica": false,
+    "nocturnal": true,
+    "legs": 0
+   }
+  },
+  {
+   "id": "tortoise",
+   "name": "Tortoise",
+   "aliases": [
+    "tortoises",
+    "leopard tortoise"
+   ],
+   "pop": 20,
+   "tags": {
+    "group": "reptile",
+    "diet": "plants",
+    "bigFive": false,
+    "pattern": "spots",
+    "horns": false,
+    "habitat": "savanna",
+    "endangered": false,
+    "weight": 15,
+    "nativeOnlyAfrica": false,
+    "nocturnal": false,
+    "legs": 4
+   }
+  },
+  {
+   "id": "dung-beetle",
+   "name": "Dung beetle",
+   "aliases": [
+    "scarab"
+   ],
+   "pop": 20,
+   "tags": {
+    "group": "insect",
+    "diet": "plants",
+    "bigFive": false,
+    "pattern": "plain",
+    "horns": false,
+    "habitat": "savanna",
+    "endangered": false,
+    "weight": 1,
+    "nativeOnlyAfrica": false,
+    "nocturnal": false,
+    "legs": 6
+   }
+  },
+  {
+   "id": "springbok",
+   "name": "Springbok",
+   "aliases": [
+    "springboks"
+   ],
+   "pop": 20,
+   "tags": {
+    "group": "mammal",
+    "diet": "plants",
+    "bigFive": false,
+    "pattern": "stripes",
+    "horns": true,
+    "habitat": "savanna",
+    "endangered": false,
+    "weight": 35,
+    "nativeOnlyAfrica": true,
+    "nocturnal": false,
+    "legs": 4
+   }
+  },
+  {
+   "id": "mandrill",
+   "name": "Mandrill",
+   "aliases": [
+    "mandrills"
+   ],
+   "pop": 20,
+   "tags": {
+    "group": "mammal",
+    "diet": "both",
+    "bigFive": false,
+    "pattern": "plain",
+    "horns": false,
+    "habitat": "forest",
+    "endangered": false,
+    "weight": 25,
+    "nativeOnlyAfrica": true,
+    "nocturnal": false,
+    "legs": 4
+   }
+  },
+  {
+   "id": "eagle",
+   "name": "Eagle",
+   "aliases": [
+    "african fish eagle",
+    "fish eagle",
+    "eagles"
+   ],
+   "pop": 20,
+   "tags": {
+    "group": "bird",
+    "diet": "meat",
+    "bigFive": false,
+    "pattern": "plain",
+    "horns": false,
+    "habitat": "water",
+    "endangered": false,
+    "weight": 3,
+    "nativeOnlyAfrica": true,
+    "nocturnal": false,
+    "legs": 2
+   }
+  },
+  {
+   "id": "penguin",
+   "name": "Penguin",
+   "aliases": [
+    "african penguin",
+    "penguins"
+   ],
+   "pop": 20,
+   "tags": {
+    "group": "bird",
+    "diet": "meat",
+    "bigFive": false,
+    "pattern": "plain",
+    "horns": false,
+    "habitat": "water",
+    "endangered": true,
+    "weight": 3,
+    "nativeOnlyAfrica": true,
+    "nocturnal": false,
+    "legs": 2
+   }
+  },
+  {
+   "id": "lizard",
+   "name": "Lizard",
+   "aliases": [
+    "lizards",
+    "agama"
+   ],
+   "pop": 15,
+   "tags": {
+    "group": "reptile",
+    "diet": "meat",
+    "bigFive": false,
+    "pattern": "plain",
+    "horns": false,
+    "habitat": "desert",
+    "endangered": false,
+    "weight": 1,
+    "nativeOnlyAfrica": false,
+    "nocturnal": false,
+    "legs": 4
+   }
+  },
+  {
+   "id": "locust",
+   "name": "Locust",
+   "aliases": [
+    "locusts"
+   ],
+   "pop": 15,
+   "tags": {
+    "group": "insect",
+    "diet": "plants",
+    "bigFive": false,
+    "pattern": "plain",
+    "horns": false,
+    "habitat": "desert",
+    "endangered": false,
+    "weight": 1,
+    "nativeOnlyAfrica": false,
+    "nocturnal": false,
+    "legs": 6
+   }
+  },
+  {
+   "id": "termite",
+   "name": "Termite",
+   "aliases": [
+    "termites"
+   ],
+   "pop": 15,
+   "tags": {
+    "group": "insect",
+    "diet": "plants",
+    "bigFive": false,
+    "pattern": "plain",
+    "horns": false,
+    "habitat": "savanna",
+    "endangered": false,
+    "weight": 1,
+    "nativeOnlyAfrica": false,
+    "nocturnal": false,
+    "legs": 6
+   }
+  },
+  {
+   "id": "mosquito",
+   "name": "Mosquito",
+   "aliases": [
+    "mosquitoes"
+   ],
+   "pop": 15,
+   "tags": {
+    "group": "insect",
+    "diet": "meat",
+    "bigFive": false,
+    "pattern": "plain",
+    "horns": false,
+    "habitat": "water",
+    "endangered": false,
+    "weight": 1,
+    "nativeOnlyAfrica": false,
+    "nocturnal": true,
+    "legs": 6
+   }
+  },
+  {
+   "id": "serval",
+   "name": "Serval",
+   "aliases": [
+    "servals"
+   ],
+   "pop": 15,
+   "tags": {
+    "group": "mammal",
+    "diet": "meat",
+    "bigFive": false,
+    "pattern": "spots",
+    "horns": false,
+    "habitat": "savanna",
+    "endangered": false,
+    "weight": 12,
+    "nativeOnlyAfrica": true,
+    "nocturnal": true,
+    "legs": 4
+   }
+  },
+  {
+   "id": "caracal",
+   "name": "Caracal",
+   "aliases": [
+    "caracals"
+   ],
+   "pop": 15,
+   "tags": {
+    "group": "mammal",
+    "diet": "meat",
+    "bigFive": false,
+    "pattern": "plain",
+    "horns": false,
+    "habitat": "savanna",
+    "endangered": false,
+    "weight": 15,
+    "nativeOnlyAfrica": false,
+    "nocturnal": true,
+    "legs": 4
+   }
+  },
+  {
+   "id": "kudu",
+   "name": "Kudu",
+   "aliases": [
+    "kudus",
+    "greater kudu"
+   ],
+   "pop": 15,
+   "tags": {
+    "group": "mammal",
+    "diet": "plants",
+    "bigFive": false,
+    "pattern": "stripes",
+    "horns": true,
+    "habitat": "savanna",
+    "endangered": false,
+    "weight": 250,
+    "nativeOnlyAfrica": true,
+    "nocturnal": false,
+    "legs": 4
+   }
+  },
+  {
+   "id": "oryx",
+   "name": "Oryx",
+   "aliases": [
+    "gemsbok",
+    "oryxes"
+   ],
+   "pop": 15,
+   "tags": {
+    "group": "mammal",
+    "diet": "plants",
+    "bigFive": false,
+    "pattern": "stripes",
+    "horns": true,
+    "habitat": "desert",
+    "endangered": false,
+    "weight": 200,
+    "nativeOnlyAfrica": false,
+    "nocturnal": false,
+    "legs": 4
+   }
+  },
+  {
+   "id": "bushbaby",
+   "name": "Bushbaby",
+   "aliases": [
+    "galago",
+    "bush baby"
+   ],
+   "pop": 15,
+   "tags": {
+    "group": "mammal",
+    "diet": "both",
+    "bigFive": false,
+    "pattern": "plain",
+    "horns": false,
+    "habitat": "forest",
+    "endangered": false,
+    "weight": 1,
+    "nativeOnlyAfrica": true,
+    "nocturnal": true,
+    "legs": 4
+   }
+  },
+  {
+   "id": "bonobo",
+   "name": "Bonobo",
+   "aliases": [
+    "bonobos"
+   ],
+   "pop": 15,
+   "tags": {
+    "group": "mammal",
+    "diet": "both",
+    "bigFive": false,
+    "pattern": "plain",
+    "horns": false,
+    "habitat": "forest",
+    "endangered": true,
+    "weight": 40,
+    "nativeOnlyAfrica": true,
+    "nocturnal": false,
+    "legs": 2
+   }
+  },
+  {
+   "id": "porcupine",
+   "name": "Porcupine",
+   "aliases": [
+    "porcupines"
+   ],
+   "pop": 15,
+   "tags": {
+    "group": "mammal",
+    "diet": "plants",
+    "bigFive": false,
+    "pattern": "stripes",
+    "horns": false,
+    "habitat": "savanna",
+    "endangered": false,
+    "weight": 18,
+    "nativeOnlyAfrica": false,
+    "nocturnal": true,
+    "legs": 4
+   }
+  },
+  {
+   "id": "pelican",
+   "name": "Pelican",
+   "aliases": [
+    "pelicans"
+   ],
+   "pop": 15,
+   "tags": {
+    "group": "bird",
+    "diet": "meat",
+    "bigFive": false,
+    "pattern": "plain",
+    "horns": false,
+    "habitat": "water",
+    "endangered": false,
+    "weight": 8,
+    "nativeOnlyAfrica": false,
+    "nocturnal": false,
+    "legs": 2
+   }
+  },
+  {
+   "id": "hornbill",
+   "name": "Hornbill",
+   "aliases": [
+    "hornbills",
+    "zazu"
+   ],
+   "pop": 15,
+   "tags": {
+    "group": "bird",
+    "diet": "both",
+    "bigFive": false,
+    "pattern": "plain",
+    "horns": false,
+    "habitat": "savanna",
+    "endangered": false,
+    "weight": 1,
+    "nativeOnlyAfrica": false,
+    "nocturnal": false,
+    "legs": 2
+   }
+  },
+  {
+   "id": "shark",
+   "name": "Shark",
+   "aliases": [
+    "great white shark",
+    "great white"
+   ],
+   "pop": 15,
+   "tags": {
+    "group": "fish",
+    "diet": "meat",
+    "bigFive": false,
+    "pattern": "plain",
+    "horns": false,
+    "habitat": "water",
+    "endangered": false,
+    "weight": 1000,
+    "nativeOnlyAfrica": false,
+    "nocturnal": false,
+    "legs": 0
+   }
+  },
+  {
+   "id": "tsetse-fly",
+   "name": "Tsetse fly",
+   "aliases": [
+    "tsetse"
+   ],
+   "pop": 10,
+   "tags": {
+    "group": "insect",
+    "diet": "meat",
+    "bigFive": false,
+    "pattern": "stripes",
+    "horns": false,
+    "habitat": "savanna",
+    "endangered": false,
+    "weight": 1,
+    "nativeOnlyAfrica": true,
+    "nocturnal": false,
+    "legs": 6
+   }
+  },
+  {
+   "id": "eland",
+   "name": "Eland",
+   "aliases": [
+    "elands"
+   ],
+   "pop": 10,
+   "tags": {
+    "group": "mammal",
+    "diet": "plants",
+    "bigFive": false,
+    "pattern": "stripes",
+    "horns": true,
+    "habitat": "savanna",
+    "endangered": false,
+    "weight": 600,
+    "nativeOnlyAfrica": true,
+    "nocturnal": false,
+    "legs": 4
+   }
+  },
+  {
+   "id": "dik-dik",
+   "name": "Dik-dik",
+   "aliases": [
+    "dik dik"
+   ],
+   "pop": 10,
+   "tags": {
+    "group": "mammal",
+    "diet": "plants",
+    "bigFive": false,
+    "pattern": "plain",
+    "horns": true,
+    "habitat": "savanna",
+    "endangered": false,
+    "weight": 5,
+    "nativeOnlyAfrica": true,
+    "nocturnal": false,
+    "legs": 4
+   }
+  },
+  {
+   "id": "colobus-monkey",
+   "name": "Colobus monkey",
+   "aliases": [
+    "colobus"
+   ],
+   "pop": 10,
+   "tags": {
+    "group": "mammal",
+    "diet": "plants",
+    "bigFive": false,
+    "pattern": "plain",
+    "horns": false,
+    "habitat": "forest",
+    "endangered": false,
+    "weight": 10,
+    "nativeOnlyAfrica": true,
+    "nocturnal": false,
+    "legs": 4
+   }
+  },
+  {
+   "id": "vervet-monkey",
+   "name": "Vervet monkey",
+   "aliases": [
+    "vervet",
+    "monkey"
+   ],
+   "pop": 10,
+   "tags": {
+    "group": "mammal",
+    "diet": "both",
+    "bigFive": false,
+    "pattern": "plain",
+    "horns": false,
+    "habitat": "savanna",
+    "endangered": false,
+    "weight": 5,
+    "nativeOnlyAfrica": true,
+    "nocturnal": false,
+    "legs": 4
+   }
+  },
+  {
+   "id": "hyrax",
+   "name": "Hyrax",
+   "aliases": [
+    "rock hyrax",
+    "dassie"
+   ],
+   "pop": 10,
+   "tags": {
+    "group": "mammal",
+    "diet": "plants",
+    "bigFive": false,
+    "pattern": "plain",
+    "horns": false,
+    "habitat": "mountain",
+    "endangered": false,
+    "weight": 4,
+    "nativeOnlyAfrica": false,
+    "nocturnal": false,
+    "legs": 4
+   }
+  },
+  {
+   "id": "secretary-bird",
+   "name": "Secretary bird",
+   "pop": 10,
+   "tags": {
+    "group": "bird",
+    "diet": "meat",
+    "bigFive": false,
+    "pattern": "plain",
+    "horns": false,
+    "habitat": "savanna",
+    "endangered": true,
+    "weight": 4,
+    "nativeOnlyAfrica": true,
+    "nocturnal": false,
+    "legs": 2
+   }
+  },
+  {
+   "id": "weaver-bird",
+   "name": "Weaver bird",
+   "aliases": [
+    "weaver"
+   ],
+   "pop": 10,
+   "tags": {
+    "group": "bird",
+    "diet": "plants",
+    "bigFive": false,
+    "pattern": "plain",
+    "horns": false,
+    "habitat": "savanna",
+    "endangered": false,
+    "weight": 1,
+    "nativeOnlyAfrica": false,
+    "nocturnal": false,
+    "legs": 2
+   }
+  },
+  {
+   "id": "shoebill",
+   "name": "Shoebill",
+   "aliases": [
+    "shoebill stork"
+   ],
+   "pop": 10,
+   "tags": {
+    "group": "bird",
+    "diet": "meat",
+    "bigFive": false,
+    "pattern": "plain",
+    "horns": false,
+    "habitat": "water",
+    "endangered": false,
+    "weight": 6,
+    "nativeOnlyAfrica": true,
+    "nocturnal": false,
+    "legs": 2
+   }
+  },
+  {
+   "id": "marabou-stork",
+   "name": "Marabou stork",
+   "aliases": [
+    "marabou",
+    "stork"
+   ],
+   "pop": 10,
+   "tags": {
+    "group": "bird",
+    "diet": "meat",
+    "bigFive": false,
+    "pattern": "plain",
+    "horns": false,
+    "habitat": "savanna",
+    "endangered": false,
+    "weight": 7,
+    "nativeOnlyAfrica": true,
+    "nocturnal": false,
+    "legs": 2
+   }
+  },
+  {
+   "id": "guinea-fowl",
+   "name": "Guinea fowl",
+   "aliases": [
+    "guineafowl"
+   ],
+   "pop": 10,
+   "tags": {
+    "group": "bird",
+    "diet": "both",
+    "bigFive": false,
+    "pattern": "spots",
+    "horns": false,
+    "habitat": "savanna",
+    "endangered": false,
+    "weight": 1,
+    "nativeOnlyAfrica": true,
+    "nocturnal": false,
+    "legs": 2
+   }
+  },
+  {
+   "id": "parrot",
+   "name": "Parrot",
+   "aliases": [
+    "african grey",
+    "grey parrot"
+   ],
+   "pop": 10,
+   "tags": {
+    "group": "bird",
+    "diet": "plants",
+    "bigFive": false,
+    "pattern": "plain",
+    "horns": false,
+    "habitat": "forest",
+    "endangered": true,
+    "weight": 1,
+    "nativeOnlyAfrica": true,
+    "nocturnal": false,
+    "legs": 2
+   }
+  },
+  {
+   "id": "goliath-frog",
+   "name": "Goliath frog",
+   "aliases": [
+    "frog",
+    "frogs"
+   ],
+   "pop": 10,
+   "tags": {
+    "group": "amphibian",
+    "diet": "meat",
+    "bigFive": false,
+    "pattern": "plain",
+    "horns": false,
+    "habitat": "water",
+    "endangered": true,
+    "weight": 3,
+    "nativeOnlyAfrica": true,
+    "nocturnal": false,
+    "legs": 4
+   }
+  },
+  {
+   "id": "seal",
+   "name": "Seal",
+   "aliases": [
+    "cape fur seal",
+    "fur seal"
+   ],
+   "pop": 10,
+   "tags": {
+    "group": "mammal",
+    "diet": "meat",
+    "bigFive": false,
+    "pattern": "plain",
+    "horns": false,
+    "habitat": "water",
+    "endangered": false,
+    "weight": 150,
+    "nativeOnlyAfrica": false,
+    "nocturnal": false,
+    "legs": 4
+   }
+  },
+  {
+   "id": "dolphin",
+   "name": "Dolphin",
+   "aliases": [
+    "dolphins"
+   ],
+   "pop": 10,
+   "tags": {
+    "group": "mammal",
+    "diet": "meat",
+    "bigFive": false,
+    "pattern": "plain",
+    "horns": false,
+    "habitat": "water",
+    "endangered": false,
+    "weight": 150,
+    "nativeOnlyAfrica": false,
+    "nocturnal": false,
+    "legs": 0
+   }
+  },
+  {
+   "id": "bat",
+   "name": "Bat",
+   "aliases": [
+    "fruit bat",
+    "bats"
+   ],
+   "pop": 10,
+   "tags": {
+    "group": "mammal",
+    "diet": "plants",
+    "bigFive": false,
+    "pattern": "plain",
+    "horns": false,
+    "habitat": "forest",
+    "endangered": false,
+    "weight": 1,
+    "nativeOnlyAfrica": false,
+    "nocturnal": true,
+    "legs": 2
+   }
+  },
+  {
+   "id": "nile-perch",
+   "name": "Nile perch",
+   "aliases": [
+    "perch"
+   ],
+   "pop": 5,
+   "tags": {
+    "group": "fish",
+    "diet": "meat",
+    "bigFive": false,
+    "pattern": "plain",
+    "horns": false,
+    "habitat": "water",
+    "endangered": false,
+    "weight": 50,
+    "nativeOnlyAfrica": true,
+    "nocturnal": false,
+    "legs": 0
+   }
+  },
+  {
+   "id": "tilapia",
+   "name": "Tilapia",
+   "pop": 5,
+   "tags": {
+    "group": "fish",
+    "diet": "both",
+    "bigFive": false,
+    "pattern": "plain",
+    "horns": false,
+    "habitat": "water",
+    "endangered": false,
+    "weight": 2,
+    "nativeOnlyAfrica": false,
+    "nocturnal": false,
+    "legs": 0
+   }
+  },
+  {
+   "id": "barbary-macaque",
+   "name": "Barbary macaque",
+   "aliases": [
+    "barbary ape"
+   ],
+   "pop": 5,
+   "tags": {
+    "group": "mammal",
+    "diet": "both",
+    "bigFive": false,
+    "pattern": "plain",
+    "horns": false,
+    "habitat": "mountain",
+    "endangered": true,
+    "weight": 12,
+    "nativeOnlyAfrica": true,
+    "nocturnal": false,
+    "legs": 4
+   }
+  },
+  {
+   "id": "ibex",
+   "name": "Ibex",
+   "aliases": [
+    "nubian ibex"
+   ],
+   "pop": 5,
+   "tags": {
+    "group": "mammal",
+    "diet": "plants",
+    "bigFive": false,
+    "pattern": "plain",
+    "horns": true,
+    "habitat": "mountain",
+    "endangered": false,
+    "weight": 60,
+    "nativeOnlyAfrica": false,
+    "nocturnal": false,
+    "legs": 4
+   }
+  },
+  {
+   "id": "bongo",
+   "name": "Bongo",
+   "pop": 5,
+   "tags": {
+    "group": "mammal",
+    "diet": "plants",
+    "bigFive": false,
+    "pattern": "stripes",
+    "horns": true,
+    "habitat": "forest",
+    "endangered": false,
+    "weight": 300,
+    "nativeOnlyAfrica": true,
+    "nocturnal": false,
+    "legs": 4
+   }
+  },
+  {
+   "id": "hartebeest",
+   "name": "Hartebeest",
+   "pop": 5,
+   "tags": {
+    "group": "mammal",
+    "diet": "plants",
+    "bigFive": false,
+    "pattern": "plain",
+    "horns": true,
+    "habitat": "savanna",
+    "endangered": false,
+    "weight": 150,
+    "nativeOnlyAfrica": true,
+    "nocturnal": false,
+    "legs": 4
+   }
+  },
+  {
+   "id": "sitatunga",
+   "name": "Sitatunga",
+   "pop": 3,
+   "tags": {
+    "group": "mammal",
+    "diet": "plants",
+    "bigFive": false,
+    "pattern": "stripes",
+    "horns": true,
+    "habitat": "water",
+    "endangered": false,
+    "weight": 100,
+    "nativeOnlyAfrica": true,
+    "nocturnal": false,
+    "legs": 4
+   }
+  }
+ ]
+}

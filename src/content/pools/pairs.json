@@ -1,0 +1,1291 @@
+{
+ "id": "pairs",
+ "title": "Things that come in pairs",
+ "rules": "Something that usually comes as a pair, by its everyday name (socks, chopsticks, earrings). Body parts count (eyes, ears). kind = clothing (clothes, shoes and accessories), body (a body part), sport, music, tool (tools, kitchen and household things), other. where = where on the body it's worn or found: head, hands, feet, legs, body (the rest of the body), none (not worn or part of a body). oneObject = a single object called \"a pair of\" (scissors, trousers, glasses). leftRight = there's a left one and a right one that aren't the same shape. electric = runs on electricity or batteries. material = what it's mostly made of: fabric, leather, plastic, metal, wood, glass, rubber, flesh (living body parts). size = 1 (fits in your hand), 2 (bigger than your hand), 3 (taller than a child).",
+ "source": "Hand-made list: scripts/pools/lists/pairs.txt (npm run pool:list pairs)",
+ "built": "2026-12-10",
+ "answers": [
+  {
+   "id": "socks",
+   "name": "Socks",
+   "aliases": [
+    "sock"
+   ],
+   "pop": 100,
+   "tags": {
+    "kind": "clothing",
+    "where": "feet",
+    "oneObject": false,
+    "leftRight": false,
+    "electric": false,
+    "material": "fabric",
+    "size": 2
+   }
+  },
+  {
+   "id": "shoes",
+   "name": "Shoes",
+   "aliases": [
+    "shoe",
+    "trainers",
+    "sneakers"
+   ],
+   "pop": 95,
+   "tags": {
+    "kind": "clothing",
+    "where": "feet",
+    "oneObject": false,
+    "leftRight": true,
+    "electric": false,
+    "material": "leather",
+    "size": 2
+   }
+  },
+  {
+   "id": "gloves",
+   "name": "Gloves",
+   "aliases": [
+    "glove"
+   ],
+   "pop": 85,
+   "tags": {
+    "kind": "clothing",
+    "where": "hands",
+    "oneObject": false,
+    "leftRight": true,
+    "electric": false,
+    "material": "fabric",
+    "size": 2
+   }
+  },
+  {
+   "id": "earrings",
+   "name": "Earrings",
+   "aliases": [
+    "earring",
+    "studs"
+   ],
+   "pop": 80,
+   "tags": {
+    "kind": "clothing",
+    "where": "head",
+    "oneObject": false,
+    "leftRight": false,
+    "electric": false,
+    "material": "metal",
+    "size": 1
+   }
+  },
+  {
+   "id": "eyes",
+   "name": "Eyes",
+   "aliases": [
+    "eye"
+   ],
+   "pop": 75,
+   "tags": {
+    "kind": "body",
+    "where": "head",
+    "oneObject": false,
+    "leftRight": false,
+    "electric": false,
+    "material": "flesh",
+    "size": 1
+   }
+  },
+  {
+   "id": "chopsticks",
+   "name": "Chopsticks",
+   "aliases": [
+    "chopstick"
+   ],
+   "pop": 75,
+   "tags": {
+    "kind": "tool",
+    "where": "none",
+    "oneObject": false,
+    "leftRight": false,
+    "electric": false,
+    "material": "wood",
+    "size": 2
+   }
+  },
+  {
+   "id": "ears",
+   "name": "Ears",
+   "aliases": [
+    "ear"
+   ],
+   "pop": 70,
+   "tags": {
+    "kind": "body",
+    "where": "head",
+    "oneObject": false,
+    "leftRight": true,
+    "electric": false,
+    "material": "flesh",
+    "size": 1
+   }
+  },
+  {
+   "id": "twins",
+   "name": "Twins",
+   "aliases": [
+    "twin"
+   ],
+   "pop": 70,
+   "tags": {
+    "kind": "other",
+    "where": "none",
+    "oneObject": false,
+    "leftRight": false,
+    "electric": false,
+    "material": "flesh",
+    "size": 3
+   }
+  },
+  {
+   "id": "glasses",
+   "name": "Glasses",
+   "aliases": [
+    "spectacles",
+    "specs"
+   ],
+   "pop": 60,
+   "tags": {
+    "kind": "clothing",
+    "where": "head",
+    "oneObject": true,
+    "leftRight": false,
+    "electric": false,
+    "material": "glass",
+    "size": 1
+   }
+  },
+  {
+   "id": "scissors",
+   "name": "Scissors",
+   "pop": 55,
+   "tags": {
+    "kind": "tool",
+    "where": "none",
+    "oneObject": true,
+    "leftRight": false,
+    "electric": false,
+    "material": "metal",
+    "size": 1
+   }
+  },
+  {
+   "id": "dice",
+   "name": "Dice",
+   "aliases": [
+    "die"
+   ],
+   "pop": 55,
+   "tags": {
+    "kind": "other",
+    "where": "none",
+    "oneObject": false,
+    "leftRight": false,
+    "electric": false,
+    "material": "plastic",
+    "size": 1
+   }
+  },
+  {
+   "id": "boots",
+   "name": "Boots",
+   "aliases": [
+    "boot",
+    "wellies",
+    "wellington boots"
+   ],
+   "pop": 55,
+   "tags": {
+    "kind": "clothing",
+    "where": "feet",
+    "oneObject": false,
+    "leftRight": true,
+    "electric": false,
+    "material": "leather",
+    "size": 2
+   }
+  },
+  {
+   "id": "trousers",
+   "name": "Trousers",
+   "aliases": [
+    "pants",
+    "jeans"
+   ],
+   "pop": 50,
+   "tags": {
+    "kind": "clothing",
+    "where": "legs",
+    "oneObject": true,
+    "leftRight": false,
+    "electric": false,
+    "material": "fabric",
+    "size": 3
+   }
+  },
+  {
+   "id": "hands",
+   "name": "Hands",
+   "aliases": [
+    "hand"
+   ],
+   "pop": 50,
+   "tags": {
+    "kind": "body",
+    "where": "hands",
+    "oneObject": false,
+    "leftRight": true,
+    "electric": false,
+    "material": "flesh",
+    "size": 2
+   }
+  },
+  {
+   "id": "feet",
+   "name": "Feet",
+   "aliases": [
+    "foot"
+   ],
+   "pop": 45,
+   "tags": {
+    "kind": "body",
+    "where": "feet",
+    "oneObject": false,
+    "leftRight": true,
+    "electric": false,
+    "material": "flesh",
+    "size": 2
+   }
+  },
+  {
+   "id": "headphones",
+   "name": "Headphones",
+   "aliases": [
+    "earphones",
+    "earbuds",
+    "airpods"
+   ],
+   "pop": 45,
+   "tags": {
+    "kind": "other",
+    "where": "head",
+    "oneObject": true,
+    "leftRight": true,
+    "electric": true,
+    "material": "plastic",
+    "size": 1
+   }
+  },
+  {
+   "id": "legs",
+   "name": "Legs",
+   "aliases": [
+    "leg"
+   ],
+   "pop": 40,
+   "tags": {
+    "kind": "body",
+    "where": "legs",
+    "oneObject": false,
+    "leftRight": true,
+    "electric": false,
+    "material": "flesh",
+    "size": 3
+   }
+  },
+  {
+   "id": "lungs",
+   "name": "Lungs",
+   "aliases": [
+    "lung"
+   ],
+   "pop": 40,
+   "tags": {
+    "kind": "body",
+    "where": "body",
+    "oneObject": false,
+    "leftRight": true,
+    "electric": false,
+    "material": "flesh",
+    "size": 2
+   }
+  },
+  {
+   "id": "skis",
+   "name": "Skis",
+   "aliases": [
+    "ski"
+   ],
+   "pop": 40,
+   "tags": {
+    "kind": "sport",
+    "where": "feet",
+    "oneObject": false,
+    "leftRight": false,
+    "electric": false,
+    "material": "wood",
+    "size": 3
+   }
+  },
+  {
+   "id": "sunglasses",
+   "name": "Sunglasses",
+   "aliases": [
+    "shades"
+   ],
+   "pop": 40,
+   "tags": {
+    "kind": "clothing",
+    "where": "head",
+    "oneObject": true,
+    "leftRight": false,
+    "electric": false,
+    "material": "plastic",
+    "size": 1
+   }
+  },
+  {
+   "id": "arms",
+   "name": "Arms",
+   "aliases": [
+    "arm"
+   ],
+   "pop": 35,
+   "tags": {
+    "kind": "body",
+    "where": "body",
+    "oneObject": false,
+    "leftRight": true,
+    "electric": false,
+    "material": "flesh",
+    "size": 3
+   }
+  },
+  {
+   "id": "kidneys",
+   "name": "Kidneys",
+   "aliases": [
+    "kidney"
+   ],
+   "pop": 35,
+   "tags": {
+    "kind": "body",
+    "where": "body",
+    "oneObject": false,
+    "leftRight": true,
+    "electric": false,
+    "material": "flesh",
+    "size": 1
+   }
+  },
+  {
+   "id": "slippers",
+   "name": "Slippers",
+   "aliases": [
+    "slipper"
+   ],
+   "pop": 35,
+   "tags": {
+    "kind": "clothing",
+    "where": "feet",
+    "oneObject": false,
+    "leftRight": true,
+    "electric": false,
+    "material": "fabric",
+    "size": 2
+   }
+  },
+  {
+   "id": "mittens",
+   "name": "Mittens",
+   "aliases": [
+    "mitten",
+    "mitts"
+   ],
+   "pop": 30,
+   "tags": {
+    "kind": "clothing",
+    "where": "hands",
+    "oneObject": false,
+    "leftRight": false,
+    "electric": false,
+    "material": "fabric",
+    "size": 2
+   }
+  },
+  {
+   "id": "flip-flops",
+   "name": "Flip-flops",
+   "aliases": [
+    "flip flops",
+    "thongs",
+    "sandals"
+   ],
+   "pop": 30,
+   "tags": {
+    "kind": "clothing",
+    "where": "feet",
+    "oneObject": false,
+    "leftRight": true,
+    "electric": false,
+    "material": "rubber",
+    "size": 2
+   }
+  },
+  {
+   "id": "contact-lenses",
+   "name": "Contact lenses",
+   "aliases": [
+    "contacts",
+    "contact lens"
+   ],
+   "pop": 30,
+   "tags": {
+    "kind": "other",
+    "where": "head",
+    "oneObject": false,
+    "leftRight": false,
+    "electric": false,
+    "material": "plastic",
+    "size": 1
+   }
+  },
+  {
+   "id": "drumsticks",
+   "name": "Drumsticks",
+   "aliases": [
+    "drum sticks"
+   ],
+   "pop": 30,
+   "tags": {
+    "kind": "music",
+    "where": "none",
+    "oneObject": false,
+    "leftRight": false,
+    "electric": false,
+    "material": "wood",
+    "size": 2
+   }
+  },
+  {
+   "id": "salt-and-pepper",
+   "name": "Salt and pepper",
+   "aliases": [
+    "salt and pepper shakers",
+    "salt shaker"
+   ],
+   "pop": 30,
+   "tags": {
+    "kind": "tool",
+    "where": "none",
+    "oneObject": false,
+    "leftRight": false,
+    "electric": false,
+    "material": "glass",
+    "size": 1
+   }
+  },
+  {
+   "id": "curtains",
+   "name": "Curtains",
+   "aliases": [
+    "curtain"
+   ],
+   "pop": 30,
+   "tags": {
+    "kind": "tool",
+    "where": "none",
+    "oneObject": false,
+    "leftRight": false,
+    "electric": false,
+    "material": "fabric",
+    "size": 3
+   }
+  },
+  {
+   "id": "oars",
+   "name": "Oars",
+   "aliases": [
+    "oar",
+    "paddles"
+   ],
+   "pop": 25,
+   "tags": {
+    "kind": "sport",
+    "where": "none",
+    "oneObject": false,
+    "leftRight": false,
+    "electric": false,
+    "material": "wood",
+    "size": 3
+   }
+  },
+  {
+   "id": "crutches",
+   "name": "Crutches",
+   "aliases": [
+    "crutch"
+   ],
+   "pop": 25,
+   "tags": {
+    "kind": "other",
+    "where": "none",
+    "oneObject": false,
+    "leftRight": false,
+    "electric": false,
+    "material": "metal",
+    "size": 3
+   }
+  },
+  {
+   "id": "dumbbells",
+   "name": "Dumbbells",
+   "aliases": [
+    "dumbbell",
+    "weights"
+   ],
+   "pop": 25,
+   "tags": {
+    "kind": "sport",
+    "where": "none",
+    "oneObject": false,
+    "leftRight": false,
+    "electric": false,
+    "material": "metal",
+    "size": 2
+   }
+  },
+  {
+   "id": "roller-skates",
+   "name": "Roller skates",
+   "aliases": [
+    "rollerskates",
+    "rollerblades"
+   ],
+   "pop": 25,
+   "tags": {
+    "kind": "sport",
+    "where": "feet",
+    "oneObject": false,
+    "leftRight": true,
+    "electric": false,
+    "material": "plastic",
+    "size": 2
+   }
+  },
+  {
+   "id": "wings",
+   "name": "Wings",
+   "aliases": [
+    "wing"
+   ],
+   "pop": 25,
+   "tags": {
+    "kind": "body",
+    "where": "body",
+    "oneObject": false,
+    "leftRight": true,
+    "electric": false,
+    "material": "flesh",
+    "size": 3
+   }
+  },
+  {
+   "id": "binoculars",
+   "name": "Binoculars",
+   "pop": 25,
+   "tags": {
+    "kind": "other",
+    "where": "none",
+    "oneObject": true,
+    "leftRight": false,
+    "electric": false,
+    "material": "glass",
+    "size": 2
+   }
+  },
+  {
+   "id": "goggles",
+   "name": "Goggles",
+   "aliases": [
+    "swimming goggles"
+   ],
+   "pop": 25,
+   "tags": {
+    "kind": "sport",
+    "where": "head",
+    "oneObject": true,
+    "leftRight": false,
+    "electric": false,
+    "material": "plastic",
+    "size": 1
+   }
+  },
+  {
+   "id": "shorts",
+   "name": "Shorts",
+   "pop": 25,
+   "tags": {
+    "kind": "clothing",
+    "where": "legs",
+    "oneObject": true,
+    "leftRight": false,
+    "electric": false,
+    "material": "fabric",
+    "size": 2
+   }
+  },
+  {
+   "id": "cymbals",
+   "name": "Cymbals",
+   "pop": 20,
+   "tags": {
+    "kind": "music",
+    "where": "none",
+    "oneObject": false,
+    "leftRight": false,
+    "electric": false,
+    "material": "metal",
+    "size": 2
+   }
+  },
+  {
+   "id": "maracas",
+   "name": "Maracas",
+   "pop": 20,
+   "tags": {
+    "kind": "music",
+    "where": "none",
+    "oneObject": false,
+    "leftRight": false,
+    "electric": false,
+    "material": "plastic",
+    "size": 2
+   }
+  },
+  {
+   "id": "ice-skates",
+   "name": "Ice skates",
+   "aliases": [
+    "skates"
+   ],
+   "pop": 20,
+   "tags": {
+    "kind": "sport",
+    "where": "feet",
+    "oneObject": false,
+    "leftRight": true,
+    "electric": false,
+    "material": "leather",
+    "size": 2
+   }
+  },
+  {
+   "id": "speakers",
+   "name": "Speakers",
+   "aliases": [
+    "speaker"
+   ],
+   "pop": 20,
+   "tags": {
+    "kind": "other",
+    "where": "none",
+    "oneObject": false,
+    "leftRight": false,
+    "electric": true,
+    "material": "plastic",
+    "size": 2
+   }
+  },
+  {
+   "id": "cufflinks",
+   "name": "Cufflinks",
+   "aliases": [
+    "cuff links"
+   ],
+   "pop": 20,
+   "tags": {
+    "kind": "clothing",
+    "where": "hands",
+    "oneObject": false,
+    "leftRight": false,
+    "electric": false,
+    "material": "metal",
+    "size": 1
+   }
+  },
+  {
+   "id": "handcuffs",
+   "name": "Handcuffs",
+   "aliases": [
+    "cuffs"
+   ],
+   "pop": 20,
+   "tags": {
+    "kind": "other",
+    "where": "hands",
+    "oneObject": true,
+    "leftRight": false,
+    "electric": false,
+    "material": "metal",
+    "size": 1
+   }
+  },
+  {
+   "id": "boxing-gloves",
+   "name": "Boxing gloves",
+   "pop": 20,
+   "tags": {
+    "kind": "sport",
+    "where": "hands",
+    "oneObject": false,
+    "leftRight": true,
+    "electric": false,
+    "material": "leather",
+    "size": 2
+   }
+  },
+  {
+   "id": "pyjamas",
+   "name": "Pyjamas",
+   "aliases": [
+    "pajamas",
+    "pjs"
+   ],
+   "pop": 20,
+   "tags": {
+    "kind": "clothing",
+    "where": "body",
+    "oneObject": true,
+    "leftRight": false,
+    "electric": false,
+    "material": "fabric",
+    "size": 3
+   }
+  },
+  {
+   "id": "knickers",
+   "name": "Knickers",
+   "aliases": [
+    "underpants",
+    "boxers",
+    "briefs"
+   ],
+   "pop": 20,
+   "tags": {
+    "kind": "clothing",
+    "where": "legs",
+    "oneObject": true,
+    "leftRight": false,
+    "electric": false,
+    "material": "fabric",
+    "size": 2
+   }
+  },
+  {
+   "id": "tights",
+   "name": "Tights",
+   "aliases": [
+    "leggings",
+    "stockings"
+   ],
+   "pop": 20,
+   "tags": {
+    "kind": "clothing",
+    "where": "legs",
+    "oneObject": true,
+    "leftRight": false,
+    "electric": false,
+    "material": "fabric",
+    "size": 3
+   }
+  },
+  {
+   "id": "knitting-needles",
+   "name": "Knitting needles",
+   "pop": 20,
+   "tags": {
+    "kind": "tool",
+    "where": "none",
+    "oneObject": false,
+    "leftRight": false,
+    "electric": false,
+    "material": "metal",
+    "size": 2
+   }
+  },
+  {
+   "id": "shoelaces",
+   "name": "Shoelaces",
+   "aliases": [
+    "laces"
+   ],
+   "pop": 20,
+   "tags": {
+    "kind": "clothing",
+    "where": "feet",
+    "oneObject": false,
+    "leftRight": false,
+    "electric": false,
+    "material": "fabric",
+    "size": 2
+   }
+  },
+  {
+   "id": "knees",
+   "name": "Knees",
+   "aliases": [
+    "knee"
+   ],
+   "pop": 15,
+   "tags": {
+    "kind": "body",
+    "where": "legs",
+    "oneObject": false,
+    "leftRight": true,
+    "electric": false,
+    "material": "flesh",
+    "size": 1
+   }
+  },
+  {
+   "id": "eyebrows",
+   "name": "Eyebrows",
+   "aliases": [
+    "eyebrow"
+   ],
+   "pop": 15,
+   "tags": {
+    "kind": "body",
+    "where": "head",
+    "oneObject": false,
+    "leftRight": true,
+    "electric": false,
+    "material": "flesh",
+    "size": 1
+   }
+  },
+  {
+   "id": "pliers",
+   "name": "Pliers",
+   "pop": 15,
+   "tags": {
+    "kind": "tool",
+    "where": "none",
+    "oneObject": true,
+    "leftRight": false,
+    "electric": false,
+    "material": "metal",
+    "size": 1
+   }
+  },
+  {
+   "id": "tongs",
+   "name": "Tongs",
+   "pop": 15,
+   "tags": {
+    "kind": "tool",
+    "where": "none",
+    "oneObject": true,
+    "leftRight": false,
+    "electric": false,
+    "material": "metal",
+    "size": 2
+   }
+  },
+  {
+   "id": "tweezers",
+   "name": "Tweezers",
+   "pop": 15,
+   "tags": {
+    "kind": "tool",
+    "where": "none",
+    "oneObject": true,
+    "leftRight": false,
+    "electric": false,
+    "material": "metal",
+    "size": 1
+   }
+  },
+  {
+   "id": "shin-pads",
+   "name": "Shin pads",
+   "aliases": [
+    "shin guards"
+   ],
+   "pop": 15,
+   "tags": {
+    "kind": "sport",
+    "where": "legs",
+    "oneObject": false,
+    "leftRight": true,
+    "electric": false,
+    "material": "plastic",
+    "size": 2
+   }
+  },
+  {
+   "id": "flippers",
+   "name": "Flippers",
+   "aliases": [
+    "fins",
+    "swim fins"
+   ],
+   "pop": 15,
+   "tags": {
+    "kind": "sport",
+    "where": "feet",
+    "oneObject": false,
+    "leftRight": true,
+    "electric": false,
+    "material": "rubber",
+    "size": 3
+   }
+  },
+  {
+   "id": "bookends",
+   "name": "Bookends",
+   "aliases": [
+    "bookend"
+   ],
+   "pop": 15,
+   "tags": {
+    "kind": "tool",
+    "where": "none",
+    "oneObject": false,
+    "leftRight": true,
+    "electric": false,
+    "material": "wood",
+    "size": 2
+   }
+  },
+  {
+   "id": "earmuffs",
+   "name": "Earmuffs",
+   "aliases": [
+    "ear muffs"
+   ],
+   "pop": 15,
+   "tags": {
+    "kind": "clothing",
+    "where": "head",
+    "oneObject": true,
+    "leftRight": false,
+    "electric": false,
+    "material": "fabric",
+    "size": 2
+   }
+  },
+  {
+   "id": "ski-poles",
+   "name": "Ski poles",
+   "aliases": [
+    "poles",
+    "walking poles"
+   ],
+   "pop": 15,
+   "tags": {
+    "kind": "sport",
+    "where": "hands",
+    "oneObject": false,
+    "leftRight": false,
+    "electric": false,
+    "material": "metal",
+    "size": 3
+   }
+  },
+  {
+   "id": "pillows",
+   "name": "Pillows",
+   "aliases": [
+    "pillowcases"
+   ],
+   "pop": 15,
+   "tags": {
+    "kind": "tool",
+    "where": "none",
+    "oneObject": false,
+    "leftRight": false,
+    "electric": false,
+    "material": "fabric",
+    "size": 2
+   }
+  },
+  {
+   "id": "nostrils",
+   "name": "Nostrils",
+   "aliases": [
+    "nostril"
+   ],
+   "pop": 10,
+   "tags": {
+    "kind": "body",
+    "where": "head",
+    "oneObject": false,
+    "leftRight": true,
+    "electric": false,
+    "material": "flesh",
+    "size": 1
+   }
+  },
+  {
+   "id": "stilts",
+   "name": "Stilts",
+   "pop": 10,
+   "tags": {
+    "kind": "other",
+    "where": "legs",
+    "oneObject": false,
+    "leftRight": false,
+    "electric": false,
+    "material": "wood",
+    "size": 3
+   }
+  },
+  {
+   "id": "castanets",
+   "name": "Castanets",
+   "pop": 10,
+   "tags": {
+    "kind": "music",
+    "where": "hands",
+    "oneObject": false,
+    "leftRight": false,
+    "electric": false,
+    "material": "wood",
+    "size": 1
+   }
+  },
+  {
+   "id": "candlesticks",
+   "name": "Candlesticks",
+   "aliases": [
+    "candlestick"
+   ],
+   "pop": 10,
+   "tags": {
+    "kind": "tool",
+    "where": "none",
+    "oneObject": false,
+    "leftRight": false,
+    "electric": false,
+    "material": "metal",
+    "size": 2
+   }
+  },
+  {
+   "id": "walkie-talkies",
+   "name": "Walkie-talkies",
+   "aliases": [
+    "walkie talkies"
+   ],
+   "pop": 10,
+   "tags": {
+    "kind": "other",
+    "where": "none",
+    "oneObject": false,
+    "leftRight": false,
+    "electric": true,
+    "material": "plastic",
+    "size": 1
+   }
+  },
+  {
+   "id": "bunk-beds",
+   "name": "Bunk beds",
+   "aliases": [
+    "bunk bed"
+   ],
+   "pop": 10,
+   "tags": {
+    "kind": "tool",
+    "where": "none",
+    "oneObject": false,
+    "leftRight": false,
+    "electric": false,
+    "material": "wood",
+    "size": 3
+   }
+  },
+  {
+   "id": "doves",
+   "name": "Doves",
+   "aliases": [
+    "turtle doves",
+    "lovebirds"
+   ],
+   "pop": 10,
+   "tags": {
+    "kind": "other",
+    "where": "none",
+    "oneObject": false,
+    "leftRight": false,
+    "electric": false,
+    "material": "flesh",
+    "size": 2
+   }
+  },
+  {
+   "id": "lovers",
+   "name": "Lovers",
+   "aliases": [
+    "couple",
+    "couples",
+    "husband and wife"
+   ],
+   "pop": 10,
+   "tags": {
+    "kind": "other",
+    "where": "none",
+    "oneObject": false,
+    "leftRight": false,
+    "electric": false,
+    "material": "flesh",
+    "size": 3
+   }
+  },
+  {
+   "id": "cheeks",
+   "name": "Cheeks",
+   "aliases": [
+    "cheek"
+   ],
+   "pop": 10,
+   "tags": {
+    "kind": "body",
+    "where": "head",
+    "oneObject": false,
+    "leftRight": true,
+    "electric": false,
+    "material": "flesh",
+    "size": 2
+   }
+  },
+  {
+   "id": "lips",
+   "name": "Lips",
+   "aliases": [
+    "lip"
+   ],
+   "pop": 10,
+   "tags": {
+    "kind": "body",
+    "where": "head",
+    "oneObject": false,
+    "leftRight": false,
+    "electric": false,
+    "material": "flesh",
+    "size": 1
+   }
+  },
+  {
+   "id": "shoulders",
+   "name": "Shoulders",
+   "aliases": [
+    "shoulder"
+   ],
+   "pop": 10,
+   "tags": {
+    "kind": "body",
+    "where": "body",
+    "oneObject": false,
+    "leftRight": true,
+    "electric": false,
+    "material": "flesh",
+    "size": 2
+   }
+  },
+  {
+   "id": "jump-leads",
+   "name": "Jump leads",
+   "aliases": [
+    "jumper cables"
+   ],
+   "pop": 5,
+   "tags": {
+    "kind": "tool",
+    "where": "none",
+    "oneObject": false,
+    "leftRight": false,
+    "electric": false,
+    "material": "metal",
+    "size": 3
+   }
+  },
+  {
+   "id": "bicycle-pedals",
+   "name": "Bicycle pedals",
+   "aliases": [
+    "pedals"
+   ],
+   "pop": 5,
+   "tags": {
+    "kind": "sport",
+    "where": "feet",
+    "oneObject": false,
+    "leftRight": true,
+    "electric": false,
+    "material": "metal",
+    "size": 1
+   }
+  },
+  {
+   "id": "windscreen-wipers",
+   "name": "Windscreen wipers",
+   "aliases": [
+    "wipers"
+   ],
+   "pop": 5,
+   "tags": {
+    "kind": "other",
+    "where": "none",
+    "oneObject": false,
+    "leftRight": false,
+    "electric": true,
+    "material": "rubber",
+    "size": 3
+   }
+  },
+  {
+   "id": "car-headlights",
+   "name": "Car headlights",
+   "aliases": [
+    "headlights"
+   ],
+   "pop": 5,
+   "tags": {
+    "kind": "other",
+    "where": "none",
+    "oneObject": false,
+    "leftRight": false,
+    "electric": true,
+    "material": "glass",
+    "size": 2
+   }
+  },
+  {
+   "id": "hips",
+   "name": "Hips",
+   "aliases": [
+    "hip"
+   ],
+   "pop": 5,
+   "tags": {
+    "kind": "body",
+    "where": "legs",
+    "oneObject": false,
+    "leftRight": true,
+    "electric": false,
+    "material": "flesh",
+    "size": 2
+   }
+  }
+ ]
+}

@@ -1,0 +1,50 @@
+{
+  "id": "shoe-slipons",
+  "area": "home",
+  "prompt": "Name a type of shoe",
+  "poolId": "shoe",
+  "difficulty": "easy",
+  "vein": "Slip-ons that cover your toes",
+  "filters": [
+    {
+      "rule": "Doesn't cover the ankle",
+      "test": {
+        "tag": "ankle",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "No laces",
+      "test": {
+        "tag": "laces",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Not mostly worn by women",
+      "test": {
+        "tag": "womens",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Not made of rubber",
+      "test": {
+        "tag": "material",
+        "op": "!=",
+        "value": "rubber"
+      }
+    },
+    {
+      "rule": "Covers your toes",
+      "test": {
+        "tag": "open",
+        "op": "==",
+        "value": false
+      }
+    }
+  ]
+}

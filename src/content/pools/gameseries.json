@@ -1,0 +1,1599 @@
+{
+ "id": "gameseries",
+ "title": "Video game series",
+ "rules": "A video game series or long-running game, by its everyday name (Mario, Call of Duty, Minecraft). Spin-offs with their own name count. publisher = who owns and publishes it today: nintendo, sony, microsoft (Activision, Bethesda, Blizzard, Rare and Mojang count), ea, ubisoft, sega (Rovio and Atlus count), other. genre = platformer, shooter, rpg, sports, racing, fighting, action (action-adventure), puzzle, horror, other. debut = the year its first game came out. from = the country where its first game was made: japan, usa, uk, canada, france, sweden, other. animalHero = the main character is a real kind of animal (hedgehog, gorilla, bandicoot, dragon, bird, fox, frog, worm). nintendoOnly = the main games only come out on Nintendo consoles. film = has been made into a feature film, live-action or animated (TV series don't count). namedAfterHero = the series is named after its main character (Mario Kart counts, Zelda doesn't).",
+ "source": "Hand-made list: scripts/pools/lists/gameseries.txt (npm run pool:list gameseries)",
+ "built": "2026-12-10",
+ "answers": [
+  {
+   "id": "super-mario",
+   "name": "Super Mario",
+   "aliases": [
+    "mario",
+    "mario bros",
+    "super mario bros",
+    "super mario bros."
+   ],
+   "pop": 100,
+   "tags": {
+    "publisher": "nintendo",
+    "genre": "platformer",
+    "debut": 1985,
+    "from": "japan",
+    "animalHero": false,
+    "nintendoOnly": true,
+    "film": true,
+    "namedAfterHero": true
+   }
+  },
+  {
+   "id": "pokemon",
+   "name": "Pokémon",
+   "aliases": [
+    "pokemon"
+   ],
+   "pop": 95,
+   "tags": {
+    "publisher": "nintendo",
+    "genre": "rpg",
+    "debut": 1996,
+    "from": "japan",
+    "animalHero": false,
+    "nintendoOnly": true,
+    "film": true,
+    "namedAfterHero": false
+   }
+  },
+  {
+   "id": "minecraft",
+   "name": "Minecraft",
+   "pop": 95,
+   "tags": {
+    "publisher": "microsoft",
+    "genre": "other",
+    "debut": 2009,
+    "from": "sweden",
+    "animalHero": false,
+    "nintendoOnly": false,
+    "film": true,
+    "namedAfterHero": false
+   }
+  },
+  {
+   "id": "call-of-duty",
+   "name": "Call of Duty",
+   "aliases": [
+    "cod"
+   ],
+   "pop": 90,
+   "tags": {
+    "publisher": "microsoft",
+    "genre": "shooter",
+    "debut": 2003,
+    "from": "usa",
+    "animalHero": false,
+    "nintendoOnly": false,
+    "film": false,
+    "namedAfterHero": false
+   }
+  },
+  {
+   "id": "the-legend-of-zelda",
+   "name": "The Legend of Zelda",
+   "aliases": [
+    "zelda",
+    "legend of zelda"
+   ],
+   "pop": 90,
+   "tags": {
+    "publisher": "nintendo",
+    "genre": "action",
+    "debut": 1986,
+    "from": "japan",
+    "animalHero": false,
+    "nintendoOnly": true,
+    "film": false,
+    "namedAfterHero": false
+   }
+  },
+  {
+   "id": "fortnite",
+   "name": "Fortnite",
+   "pop": 88,
+   "tags": {
+    "publisher": "other",
+    "genre": "shooter",
+    "debut": 2017,
+    "from": "usa",
+    "animalHero": false,
+    "nintendoOnly": false,
+    "film": false,
+    "namedAfterHero": false
+   }
+  },
+  {
+   "id": "grand-theft-auto",
+   "name": "Grand Theft Auto",
+   "aliases": [
+    "gta"
+   ],
+   "pop": 88,
+   "tags": {
+    "publisher": "other",
+    "genre": "action",
+    "debut": 1997,
+    "from": "uk",
+    "animalHero": false,
+    "nintendoOnly": false,
+    "film": false,
+    "namedAfterHero": false
+   }
+  },
+  {
+   "id": "fifa",
+   "name": "FIFA",
+   "aliases": [
+    "ea sports fc",
+    "ea fc",
+    "fc 24",
+    "fc 25"
+   ],
+   "pop": 85,
+   "tags": {
+    "publisher": "ea",
+    "genre": "sports",
+    "debut": 1993,
+    "from": "canada",
+    "animalHero": false,
+    "nintendoOnly": false,
+    "film": false,
+    "namedAfterHero": false
+   }
+  },
+  {
+   "id": "sonic-the-hedgehog",
+   "name": "Sonic the Hedgehog",
+   "aliases": [
+    "sonic"
+   ],
+   "pop": 85,
+   "tags": {
+    "publisher": "sega",
+    "genre": "platformer",
+    "debut": 1991,
+    "from": "japan",
+    "animalHero": true,
+    "nintendoOnly": false,
+    "film": true,
+    "namedAfterHero": true
+   }
+  },
+  {
+   "id": "mario-kart",
+   "name": "Mario Kart",
+   "pop": 80,
+   "tags": {
+    "publisher": "nintendo",
+    "genre": "racing",
+    "debut": 1992,
+    "from": "japan",
+    "animalHero": false,
+    "nintendoOnly": true,
+    "film": false,
+    "namedAfterHero": true
+   }
+  },
+  {
+   "id": "tetris",
+   "name": "Tetris",
+   "pop": 80,
+   "tags": {
+    "publisher": "other",
+    "genre": "puzzle",
+    "debut": 1984,
+    "from": "other",
+    "animalHero": false,
+    "nintendoOnly": false,
+    "film": true,
+    "namedAfterHero": false
+   }
+  },
+  {
+   "id": "halo",
+   "name": "Halo",
+   "pop": 75,
+   "tags": {
+    "publisher": "microsoft",
+    "genre": "shooter",
+    "debut": 2001,
+    "from": "usa",
+    "animalHero": false,
+    "nintendoOnly": false,
+    "film": false,
+    "namedAfterHero": false
+   }
+  },
+  {
+   "id": "pac-man",
+   "name": "Pac-Man",
+   "aliases": [
+    "pacman",
+    "pac man"
+   ],
+   "pop": 75,
+   "tags": {
+    "publisher": "other",
+    "genre": "other",
+    "debut": 1980,
+    "from": "japan",
+    "animalHero": false,
+    "nintendoOnly": false,
+    "film": false,
+    "namedAfterHero": true
+   }
+  },
+  {
+   "id": "street-fighter",
+   "name": "Street Fighter",
+   "pop": 70,
+   "tags": {
+    "publisher": "other",
+    "genre": "fighting",
+    "debut": 1987,
+    "from": "japan",
+    "animalHero": false,
+    "nintendoOnly": false,
+    "film": true,
+    "namedAfterHero": false
+   }
+  },
+  {
+   "id": "donkey-kong",
+   "name": "Donkey Kong",
+   "pop": 70,
+   "tags": {
+    "publisher": "nintendo",
+    "genre": "platformer",
+    "debut": 1981,
+    "from": "japan",
+    "animalHero": true,
+    "nintendoOnly": true,
+    "film": false,
+    "namedAfterHero": true
+   }
+  },
+  {
+   "id": "the-sims",
+   "name": "The Sims",
+   "aliases": [
+    "sims"
+   ],
+   "pop": 70,
+   "tags": {
+    "publisher": "ea",
+    "genre": "other",
+    "debut": 2000,
+    "from": "usa",
+    "animalHero": false,
+    "nintendoOnly": false,
+    "film": false,
+    "namedAfterHero": false
+   }
+  },
+  {
+   "id": "assassin-s-creed",
+   "name": "Assassin's Creed",
+   "aliases": [
+    "assassins creed"
+   ],
+   "pop": 65,
+   "tags": {
+    "publisher": "ubisoft",
+    "genre": "action",
+    "debut": 2007,
+    "from": "canada",
+    "animalHero": false,
+    "nintendoOnly": false,
+    "film": true,
+    "namedAfterHero": false
+   }
+  },
+  {
+   "id": "resident-evil",
+   "name": "Resident Evil",
+   "aliases": [
+    "biohazard"
+   ],
+   "pop": 65,
+   "tags": {
+    "publisher": "other",
+    "genre": "horror",
+    "debut": 1996,
+    "from": "japan",
+    "animalHero": false,
+    "nintendoOnly": false,
+    "film": true,
+    "namedAfterHero": false
+   }
+  },
+  {
+   "id": "mortal-kombat",
+   "name": "Mortal Kombat",
+   "pop": 65,
+   "tags": {
+    "publisher": "other",
+    "genre": "fighting",
+    "debut": 1992,
+    "from": "usa",
+    "animalHero": false,
+    "nintendoOnly": false,
+    "film": true,
+    "namedAfterHero": false
+   }
+  },
+  {
+   "id": "super-smash-bros",
+   "name": "Super Smash Bros.",
+   "aliases": [
+    "smash bros",
+    "super smash bros",
+    "smash"
+   ],
+   "pop": 65,
+   "tags": {
+    "publisher": "nintendo",
+    "genre": "fighting",
+    "debut": 1999,
+    "from": "japan",
+    "animalHero": false,
+    "nintendoOnly": true,
+    "film": false,
+    "namedAfterHero": false
+   }
+  },
+  {
+   "id": "crash-bandicoot",
+   "name": "Crash Bandicoot",
+   "aliases": [
+    "crash"
+   ],
+   "pop": 60,
+   "tags": {
+    "publisher": "microsoft",
+    "genre": "platformer",
+    "debut": 1996,
+    "from": "usa",
+    "animalHero": true,
+    "nintendoOnly": false,
+    "film": false,
+    "namedAfterHero": true
+   }
+  },
+  {
+   "id": "animal-crossing",
+   "name": "Animal Crossing",
+   "pop": 60,
+   "tags": {
+    "publisher": "nintendo",
+    "genre": "other",
+    "debut": 2001,
+    "from": "japan",
+    "animalHero": false,
+    "nintendoOnly": true,
+    "film": true,
+    "namedAfterHero": false
+   }
+  },
+  {
+   "id": "final-fantasy",
+   "name": "Final Fantasy",
+   "pop": 60,
+   "tags": {
+    "publisher": "other",
+    "genre": "rpg",
+    "debut": 1987,
+    "from": "japan",
+    "animalHero": false,
+    "nintendoOnly": false,
+    "film": true,
+    "namedAfterHero": false
+   }
+  },
+  {
+   "id": "angry-birds",
+   "name": "Angry Birds",
+   "pop": 60,
+   "tags": {
+    "publisher": "sega",
+    "genre": "puzzle",
+    "debut": 2009,
+    "from": "other",
+    "animalHero": true,
+    "nintendoOnly": false,
+    "film": true,
+    "namedAfterHero": true
+   }
+  },
+  {
+   "id": "god-of-war",
+   "name": "God of War",
+   "pop": 55,
+   "tags": {
+    "publisher": "sony",
+    "genre": "action",
+    "debut": 2005,
+    "from": "usa",
+    "animalHero": false,
+    "nintendoOnly": false,
+    "film": false,
+    "namedAfterHero": false
+   }
+  },
+  {
+   "id": "kirby",
+   "name": "Kirby",
+   "pop": 55,
+   "tags": {
+    "publisher": "nintendo",
+    "genre": "platformer",
+    "debut": 1992,
+    "from": "japan",
+    "animalHero": false,
+    "nintendoOnly": true,
+    "film": false,
+    "namedAfterHero": true
+   }
+  },
+  {
+   "id": "tomb-raider",
+   "name": "Tomb Raider",
+   "aliases": [
+    "lara croft"
+   ],
+   "pop": 55,
+   "tags": {
+    "publisher": "other",
+    "genre": "action",
+    "debut": 1996,
+    "from": "uk",
+    "animalHero": false,
+    "nintendoOnly": false,
+    "film": true,
+    "namedAfterHero": false
+   }
+  },
+  {
+   "id": "need-for-speed",
+   "name": "Need for Speed",
+   "pop": 55,
+   "tags": {
+    "publisher": "ea",
+    "genre": "racing",
+    "debut": 1994,
+    "from": "canada",
+    "animalHero": false,
+    "nintendoOnly": false,
+    "film": true,
+    "namedAfterHero": false
+   }
+  },
+  {
+   "id": "the-last-of-us",
+   "name": "The Last of Us",
+   "aliases": [
+    "last of us"
+   ],
+   "pop": 55,
+   "tags": {
+    "publisher": "sony",
+    "genre": "action",
+    "debut": 2013,
+    "from": "usa",
+    "animalHero": false,
+    "nintendoOnly": false,
+    "film": false,
+    "namedAfterHero": false
+   }
+  },
+  {
+   "id": "gran-turismo",
+   "name": "Gran Turismo",
+   "pop": 50,
+   "tags": {
+    "publisher": "sony",
+    "genre": "racing",
+    "debut": 1997,
+    "from": "japan",
+    "animalHero": false,
+    "nintendoOnly": false,
+    "film": true,
+    "namedAfterHero": false
+   }
+  },
+  {
+   "id": "uncharted",
+   "name": "Uncharted",
+   "pop": 50,
+   "tags": {
+    "publisher": "sony",
+    "genre": "action",
+    "debut": 2007,
+    "from": "usa",
+    "animalHero": false,
+    "nintendoOnly": false,
+    "film": true,
+    "namedAfterHero": false
+   }
+  },
+  {
+   "id": "doom",
+   "name": "Doom",
+   "pop": 50,
+   "tags": {
+    "publisher": "microsoft",
+    "genre": "shooter",
+    "debut": 1993,
+    "from": "usa",
+    "animalHero": false,
+    "nintendoOnly": false,
+    "film": true,
+    "namedAfterHero": false
+   }
+  },
+  {
+   "id": "fallout",
+   "name": "Fallout",
+   "pop": 50,
+   "tags": {
+    "publisher": "microsoft",
+    "genre": "rpg",
+    "debut": 1997,
+    "from": "usa",
+    "animalHero": false,
+    "nintendoOnly": false,
+    "film": false,
+    "namedAfterHero": false
+   }
+  },
+  {
+   "id": "the-elder-scrolls",
+   "name": "The Elder Scrolls",
+   "aliases": [
+    "elder scrolls",
+    "skyrim",
+    "oblivion"
+   ],
+   "pop": 50,
+   "tags": {
+    "publisher": "microsoft",
+    "genre": "rpg",
+    "debut": 1994,
+    "from": "usa",
+    "animalHero": false,
+    "nintendoOnly": false,
+    "film": false,
+    "namedAfterHero": false
+   }
+  },
+  {
+   "id": "warcraft",
+   "name": "Warcraft",
+   "aliases": [
+    "world of warcraft",
+    "wow"
+   ],
+   "pop": 50,
+   "tags": {
+    "publisher": "microsoft",
+    "genre": "other",
+    "debut": 1994,
+    "from": "usa",
+    "animalHero": false,
+    "nintendoOnly": false,
+    "film": true,
+    "namedAfterHero": false
+   }
+  },
+  {
+   "id": "metroid",
+   "name": "Metroid",
+   "pop": 45,
+   "tags": {
+    "publisher": "nintendo",
+    "genre": "action",
+    "debut": 1986,
+    "from": "japan",
+    "animalHero": false,
+    "nintendoOnly": true,
+    "film": false,
+    "namedAfterHero": false
+   }
+  },
+  {
+   "id": "spyro",
+   "name": "Spyro",
+   "aliases": [
+    "spyro the dragon"
+   ],
+   "pop": 45,
+   "tags": {
+    "publisher": "microsoft",
+    "genre": "platformer",
+    "debut": 1998,
+    "from": "usa",
+    "animalHero": true,
+    "nintendoOnly": false,
+    "film": false,
+    "namedAfterHero": true
+   }
+  },
+  {
+   "id": "mega-man",
+   "name": "Mega Man",
+   "aliases": [
+    "megaman",
+    "rockman"
+   ],
+   "pop": 45,
+   "tags": {
+    "publisher": "other",
+    "genre": "platformer",
+    "debut": 1987,
+    "from": "japan",
+    "animalHero": false,
+    "nintendoOnly": false,
+    "film": false,
+    "namedAfterHero": true
+   }
+  },
+  {
+   "id": "tekken",
+   "name": "Tekken",
+   "pop": 45,
+   "tags": {
+    "publisher": "other",
+    "genre": "fighting",
+    "debut": 1994,
+    "from": "japan",
+    "animalHero": false,
+    "nintendoOnly": false,
+    "film": true,
+    "namedAfterHero": false
+   }
+  },
+  {
+   "id": "just-dance",
+   "name": "Just Dance",
+   "pop": 45,
+   "tags": {
+    "publisher": "ubisoft",
+    "genre": "other",
+    "debut": 2009,
+    "from": "france",
+    "animalHero": false,
+    "nintendoOnly": false,
+    "film": false,
+    "namedAfterHero": false
+   }
+  },
+  {
+   "id": "five-nights-at-freddy-s",
+   "name": "Five Nights at Freddy's",
+   "aliases": [
+    "fnaf",
+    "five nights at freddys"
+   ],
+   "pop": 45,
+   "tags": {
+    "publisher": "other",
+    "genre": "horror",
+    "debut": 2014,
+    "from": "usa",
+    "animalHero": false,
+    "nintendoOnly": false,
+    "film": true,
+    "namedAfterHero": false
+   }
+  },
+  {
+   "id": "mario-party",
+   "name": "Mario Party",
+   "pop": 45,
+   "tags": {
+    "publisher": "nintendo",
+    "genre": "other",
+    "debut": 1998,
+    "from": "japan",
+    "animalHero": false,
+    "nintendoOnly": true,
+    "film": false,
+    "namedAfterHero": true
+   }
+  },
+  {
+   "id": "league-of-legends",
+   "name": "League of Legends",
+   "aliases": [
+    "lol"
+   ],
+   "pop": 45,
+   "tags": {
+    "publisher": "other",
+    "genre": "other",
+    "debut": 2009,
+    "from": "usa",
+    "animalHero": false,
+    "nintendoOnly": false,
+    "film": false,
+    "namedAfterHero": false
+   }
+  },
+  {
+   "id": "red-dead-redemption",
+   "name": "Red Dead Redemption",
+   "aliases": [
+    "red dead"
+   ],
+   "pop": 45,
+   "tags": {
+    "publisher": "other",
+    "genre": "action",
+    "debut": 2010,
+    "from": "usa",
+    "animalHero": false,
+    "nintendoOnly": false,
+    "film": false,
+    "namedAfterHero": false
+   }
+  },
+  {
+   "id": "battlefield",
+   "name": "Battlefield",
+   "pop": 40,
+   "tags": {
+    "publisher": "ea",
+    "genre": "shooter",
+    "debut": 2002,
+    "from": "sweden",
+    "animalHero": false,
+    "nintendoOnly": false,
+    "film": false,
+    "namedAfterHero": false
+   }
+  },
+  {
+   "id": "plants-vs-zombies",
+   "name": "Plants vs. Zombies",
+   "aliases": [
+    "plants vs zombies",
+    "pvz"
+   ],
+   "pop": 40,
+   "tags": {
+    "publisher": "ea",
+    "genre": "other",
+    "debut": 2009,
+    "from": "usa",
+    "animalHero": false,
+    "nintendoOnly": false,
+    "film": false,
+    "namedAfterHero": false
+   }
+  },
+  {
+   "id": "guitar-hero",
+   "name": "Guitar Hero",
+   "pop": 40,
+   "tags": {
+    "publisher": "microsoft",
+    "genre": "other",
+    "debut": 2005,
+    "from": "usa",
+    "animalHero": false,
+    "nintendoOnly": false,
+    "film": false,
+    "namedAfterHero": false
+   }
+  },
+  {
+   "id": "tony-hawk-s-pro-skater",
+   "name": "Tony Hawk's Pro Skater",
+   "aliases": [
+    "tony hawk",
+    "tony hawks pro skater"
+   ],
+   "pop": 40,
+   "tags": {
+    "publisher": "microsoft",
+    "genre": "sports",
+    "debut": 1999,
+    "from": "usa",
+    "animalHero": false,
+    "nintendoOnly": false,
+    "film": false,
+    "namedAfterHero": false
+   }
+  },
+  {
+   "id": "far-cry",
+   "name": "Far Cry",
+   "pop": 40,
+   "tags": {
+    "publisher": "ubisoft",
+    "genre": "shooter",
+    "debut": 2004,
+    "from": "other",
+    "animalHero": false,
+    "nintendoOnly": false,
+    "film": false,
+    "namedAfterHero": false
+   }
+  },
+  {
+   "id": "wii-sports",
+   "name": "Wii Sports",
+   "pop": 40,
+   "tags": {
+    "publisher": "nintendo",
+    "genre": "sports",
+    "debut": 2006,
+    "from": "japan",
+    "animalHero": false,
+    "nintendoOnly": true,
+    "film": false,
+    "namedAfterHero": false
+   }
+  },
+  {
+   "id": "kingdom-hearts",
+   "name": "Kingdom Hearts",
+   "pop": 40,
+   "tags": {
+    "publisher": "other",
+    "genre": "rpg",
+    "debut": 2002,
+    "from": "japan",
+    "animalHero": false,
+    "nintendoOnly": false,
+    "film": false,
+    "namedAfterHero": false
+   }
+  },
+  {
+   "id": "dark-souls",
+   "name": "Dark Souls",
+   "pop": 40,
+   "tags": {
+    "publisher": "other",
+    "genre": "rpg",
+    "debut": 2011,
+    "from": "japan",
+    "animalHero": false,
+    "nintendoOnly": false,
+    "film": false,
+    "namedAfterHero": false
+   }
+  },
+  {
+   "id": "metal-gear",
+   "name": "Metal Gear",
+   "aliases": [
+    "metal gear solid"
+   ],
+   "pop": 40,
+   "tags": {
+    "publisher": "other",
+    "genre": "action",
+    "debut": 1987,
+    "from": "japan",
+    "animalHero": false,
+    "nintendoOnly": false,
+    "film": false,
+    "namedAfterHero": false
+   }
+  },
+  {
+   "id": "among-us",
+   "name": "Among Us",
+   "pop": 40,
+   "tags": {
+    "publisher": "other",
+    "genre": "other",
+    "debut": 2018,
+    "from": "usa",
+    "animalHero": false,
+    "nintendoOnly": false,
+    "film": false,
+    "namedAfterHero": false
+   }
+  },
+  {
+   "id": "counter-strike",
+   "name": "Counter-Strike",
+   "aliases": [
+    "counter strike",
+    "cs",
+    "csgo",
+    "cs2"
+   ],
+   "pop": 40,
+   "tags": {
+    "publisher": "other",
+    "genre": "shooter",
+    "debut": 1999,
+    "from": "usa",
+    "animalHero": false,
+    "nintendoOnly": false,
+    "film": false,
+    "namedAfterHero": false
+   }
+  },
+  {
+   "id": "star-fox",
+   "name": "Star Fox",
+   "aliases": [
+    "starfox"
+   ],
+   "pop": 35,
+   "tags": {
+    "publisher": "nintendo",
+    "genre": "shooter",
+    "debut": 1993,
+    "from": "japan",
+    "animalHero": true,
+    "nintendoOnly": true,
+    "film": false,
+    "namedAfterHero": false
+   }
+  },
+  {
+   "id": "splatoon",
+   "name": "Splatoon",
+   "pop": 35,
+   "tags": {
+    "publisher": "nintendo",
+    "genre": "shooter",
+    "debut": 2015,
+    "from": "japan",
+    "animalHero": false,
+    "nintendoOnly": true,
+    "film": false,
+    "namedAfterHero": false
+   }
+  },
+  {
+   "id": "ratchet-clank",
+   "name": "Ratchet & Clank",
+   "aliases": [
+    "ratchet and clank"
+   ],
+   "pop": 35,
+   "tags": {
+    "publisher": "sony",
+    "genre": "platformer",
+    "debut": 2002,
+    "from": "usa",
+    "animalHero": false,
+    "nintendoOnly": false,
+    "film": true,
+    "namedAfterHero": true
+   }
+  },
+  {
+   "id": "monster-hunter",
+   "name": "Monster Hunter",
+   "pop": 35,
+   "tags": {
+    "publisher": "other",
+    "genre": "rpg",
+    "debut": 2004,
+    "from": "japan",
+    "animalHero": false,
+    "nintendoOnly": false,
+    "film": true,
+    "namedAfterHero": false
+   }
+  },
+  {
+   "id": "overwatch",
+   "name": "Overwatch",
+   "pop": 35,
+   "tags": {
+    "publisher": "microsoft",
+    "genre": "shooter",
+    "debut": 2016,
+    "from": "usa",
+    "animalHero": false,
+    "nintendoOnly": false,
+    "film": false,
+    "namedAfterHero": false
+   }
+  },
+  {
+   "id": "gears-of-war",
+   "name": "Gears of War",
+   "aliases": [
+    "gears"
+   ],
+   "pop": 35,
+   "tags": {
+    "publisher": "microsoft",
+    "genre": "shooter",
+    "debut": 2006,
+    "from": "usa",
+    "animalHero": false,
+    "nintendoOnly": false,
+    "film": false,
+    "namedAfterHero": false
+   }
+  },
+  {
+   "id": "forza",
+   "name": "Forza",
+   "aliases": [
+    "forza motorsport",
+    "forza horizon"
+   ],
+   "pop": 35,
+   "tags": {
+    "publisher": "microsoft",
+    "genre": "racing",
+    "debut": 2005,
+    "from": "usa",
+    "animalHero": false,
+    "nintendoOnly": false,
+    "film": false,
+    "namedAfterHero": false
+   }
+  },
+  {
+   "id": "madden-nfl",
+   "name": "Madden NFL",
+   "aliases": [
+    "madden"
+   ],
+   "pop": 35,
+   "tags": {
+    "publisher": "ea",
+    "genre": "sports",
+    "debut": 1988,
+    "from": "usa",
+    "animalHero": false,
+    "nintendoOnly": false,
+    "film": false,
+    "namedAfterHero": false
+   }
+  },
+  {
+   "id": "rocket-league",
+   "name": "Rocket League",
+   "pop": 35,
+   "tags": {
+    "publisher": "other",
+    "genre": "sports",
+    "debut": 2015,
+    "from": "usa",
+    "animalHero": false,
+    "nintendoOnly": false,
+    "film": false,
+    "namedAfterHero": false
+   }
+  },
+  {
+   "id": "half-life",
+   "name": "Half-Life",
+   "aliases": [
+    "half life"
+   ],
+   "pop": 35,
+   "tags": {
+    "publisher": "other",
+    "genre": "shooter",
+    "debut": 1998,
+    "from": "usa",
+    "animalHero": false,
+    "nintendoOnly": false,
+    "film": false,
+    "namedAfterHero": false
+   }
+  },
+  {
+   "id": "space-invaders",
+   "name": "Space Invaders",
+   "pop": 35,
+   "tags": {
+    "publisher": "other",
+    "genre": "shooter",
+    "debut": 1978,
+    "from": "japan",
+    "animalHero": false,
+    "nintendoOnly": false,
+    "film": false,
+    "namedAfterHero": false
+   }
+  },
+  {
+   "id": "diablo",
+   "name": "Diablo",
+   "pop": 30,
+   "tags": {
+    "publisher": "microsoft",
+    "genre": "rpg",
+    "debut": 1996,
+    "from": "usa",
+    "animalHero": false,
+    "nintendoOnly": false,
+    "film": false,
+    "namedAfterHero": false
+   }
+  },
+  {
+   "id": "apex-legends",
+   "name": "Apex Legends",
+   "aliases": [
+    "apex"
+   ],
+   "pop": 30,
+   "tags": {
+    "publisher": "ea",
+    "genre": "shooter",
+    "debut": 2019,
+    "from": "usa",
+    "animalHero": false,
+    "nintendoOnly": false,
+    "film": false,
+    "namedAfterHero": false
+   }
+  },
+  {
+   "id": "mass-effect",
+   "name": "Mass Effect",
+   "pop": 30,
+   "tags": {
+    "publisher": "ea",
+    "genre": "rpg",
+    "debut": 2007,
+    "from": "canada",
+    "animalHero": false,
+    "nintendoOnly": false,
+    "film": false,
+    "namedAfterHero": false
+   }
+  },
+  {
+   "id": "rayman",
+   "name": "Rayman",
+   "pop": 30,
+   "tags": {
+    "publisher": "ubisoft",
+    "genre": "platformer",
+    "debut": 1995,
+    "from": "france",
+    "animalHero": false,
+    "nintendoOnly": false,
+    "film": false,
+    "namedAfterHero": true
+   }
+  },
+  {
+   "id": "prince-of-persia",
+   "name": "Prince of Persia",
+   "pop": 30,
+   "tags": {
+    "publisher": "ubisoft",
+    "genre": "action",
+    "debut": 1989,
+    "from": "usa",
+    "animalHero": false,
+    "nintendoOnly": false,
+    "film": true,
+    "namedAfterHero": false
+   }
+  },
+  {
+   "id": "pikmin",
+   "name": "Pikmin",
+   "pop": 30,
+   "tags": {
+    "publisher": "nintendo",
+    "genre": "other",
+    "debut": 2001,
+    "from": "japan",
+    "animalHero": false,
+    "nintendoOnly": true,
+    "film": false,
+    "namedAfterHero": false
+   }
+  },
+  {
+   "id": "fire-emblem",
+   "name": "Fire Emblem",
+   "pop": 30,
+   "tags": {
+    "publisher": "nintendo",
+    "genre": "rpg",
+    "debut": 1990,
+    "from": "japan",
+    "animalHero": false,
+    "nintendoOnly": true,
+    "film": false,
+    "namedAfterHero": false
+   }
+  },
+  {
+   "id": "luigi-s-mansion",
+   "name": "Luigi's Mansion",
+   "aliases": [
+    "luigis mansion"
+   ],
+   "pop": 30,
+   "tags": {
+    "publisher": "nintendo",
+    "genre": "action",
+    "debut": 2001,
+    "from": "japan",
+    "animalHero": false,
+    "nintendoOnly": true,
+    "film": false,
+    "namedAfterHero": true
+   }
+  },
+  {
+   "id": "silent-hill",
+   "name": "Silent Hill",
+   "pop": 30,
+   "tags": {
+    "publisher": "other",
+    "genre": "horror",
+    "debut": 1999,
+    "from": "japan",
+    "animalHero": false,
+    "nintendoOnly": false,
+    "film": true,
+    "namedAfterHero": false
+   }
+  },
+  {
+   "id": "dragon-quest",
+   "name": "Dragon Quest",
+   "pop": 30,
+   "tags": {
+    "publisher": "other",
+    "genre": "rpg",
+    "debut": 1986,
+    "from": "japan",
+    "animalHero": false,
+    "nintendoOnly": false,
+    "film": true,
+    "namedAfterHero": false
+   }
+  },
+  {
+   "id": "borderlands",
+   "name": "Borderlands",
+   "pop": 30,
+   "tags": {
+    "publisher": "other",
+    "genre": "shooter",
+    "debut": 2009,
+    "from": "usa",
+    "animalHero": false,
+    "nintendoOnly": false,
+    "film": true,
+    "namedAfterHero": false
+   }
+  },
+  {
+   "id": "hitman",
+   "name": "Hitman",
+   "pop": 30,
+   "tags": {
+    "publisher": "other",
+    "genre": "action",
+    "debut": 2000,
+    "from": "other",
+    "animalHero": false,
+    "nintendoOnly": false,
+    "film": true,
+    "namedAfterHero": false
+   }
+  },
+  {
+   "id": "portal",
+   "name": "Portal",
+   "pop": 30,
+   "tags": {
+    "publisher": "other",
+    "genre": "puzzle",
+    "debut": 2007,
+    "from": "usa",
+    "animalHero": false,
+    "nintendoOnly": false,
+    "film": false,
+    "namedAfterHero": false
+   }
+  },
+  {
+   "id": "horizon",
+   "name": "Horizon",
+   "aliases": [
+    "horizon zero dawn",
+    "horizon forbidden west"
+   ],
+   "pop": 30,
+   "tags": {
+    "publisher": "sony",
+    "genre": "action",
+    "debut": 2017,
+    "from": "other",
+    "animalHero": false,
+    "nintendoOnly": false,
+    "film": false,
+    "namedAfterHero": false
+   }
+  },
+  {
+   "id": "persona",
+   "name": "Persona",
+   "pop": 30,
+   "tags": {
+    "publisher": "sega",
+    "genre": "rpg",
+    "debut": 1996,
+    "from": "japan",
+    "animalHero": false,
+    "nintendoOnly": false,
+    "film": false,
+    "namedAfterHero": false
+   }
+  },
+  {
+   "id": "yoshi",
+   "name": "Yoshi",
+   "aliases": [
+    "yoshi's island",
+    "yoshis island"
+   ],
+   "pop": 25,
+   "tags": {
+    "publisher": "nintendo",
+    "genre": "platformer",
+    "debut": 1995,
+    "from": "japan",
+    "animalHero": true,
+    "nintendoOnly": true,
+    "film": false,
+    "namedAfterHero": true
+   }
+  },
+  {
+   "id": "max-payne",
+   "name": "Max Payne",
+   "pop": 25,
+   "tags": {
+    "publisher": "other",
+    "genre": "shooter",
+    "debut": 2001,
+    "from": "other",
+    "animalHero": false,
+    "nintendoOnly": false,
+    "film": true,
+    "namedAfterHero": true
+   }
+  },
+  {
+   "id": "frogger",
+   "name": "Frogger",
+   "pop": 25,
+   "tags": {
+    "publisher": "other",
+    "genre": "other",
+    "debut": 1981,
+    "from": "japan",
+    "animalHero": true,
+    "nintendoOnly": false,
+    "film": false,
+    "namedAfterHero": true
+   }
+  },
+  {
+   "id": "worms",
+   "name": "Worms",
+   "pop": 25,
+   "tags": {
+    "publisher": "other",
+    "genre": "other",
+    "debut": 1995,
+    "from": "uk",
+    "animalHero": true,
+    "nintendoOnly": false,
+    "film": false,
+    "namedAfterHero": true
+   }
+  },
+  {
+   "id": "banjo-kazooie",
+   "name": "Banjo-Kazooie",
+   "aliases": [
+    "banjo kazooie",
+    "banjo"
+   ],
+   "pop": 25,
+   "tags": {
+    "publisher": "microsoft",
+    "genre": "platformer",
+    "debut": 1998,
+    "from": "uk",
+    "animalHero": true,
+    "nintendoOnly": false,
+    "film": false,
+    "namedAfterHero": true
+   }
+  },
+  {
+   "id": "littlebigplanet",
+   "name": "LittleBigPlanet",
+   "aliases": [
+    "little big planet"
+   ],
+   "pop": 25,
+   "tags": {
+    "publisher": "sony",
+    "genre": "platformer",
+    "debut": 2008,
+    "from": "uk",
+    "animalHero": false,
+    "nintendoOnly": false,
+    "film": false,
+    "namedAfterHero": false
+   }
+  },
+  {
+   "id": "bioshock",
+   "name": "BioShock",
+   "aliases": [
+    "bioshock"
+   ],
+   "pop": 25,
+   "tags": {
+    "publisher": "other",
+    "genre": "shooter",
+    "debut": 2007,
+    "from": "usa",
+    "animalHero": false,
+    "nintendoOnly": false,
+    "film": false,
+    "namedAfterHero": false
+   }
+  },
+  {
+   "id": "castlevania",
+   "name": "Castlevania",
+   "pop": 25,
+   "tags": {
+    "publisher": "other",
+    "genre": "action",
+    "debut": 1986,
+    "from": "japan",
+    "animalHero": false,
+    "nintendoOnly": false,
+    "film": false,
+    "namedAfterHero": false
+   }
+  },
+  {
+   "id": "skylanders",
+   "name": "Skylanders",
+   "pop": 25,
+   "tags": {
+    "publisher": "microsoft",
+    "genre": "action",
+    "debut": 2011,
+    "from": "usa",
+    "animalHero": false,
+    "nintendoOnly": false,
+    "film": false,
+    "namedAfterHero": false
+   }
+  },
+  {
+   "id": "starcraft",
+   "name": "StarCraft",
+   "aliases": [
+    "starcraft"
+   ],
+   "pop": 25,
+   "tags": {
+    "publisher": "microsoft",
+    "genre": "other",
+    "debut": 1998,
+    "from": "usa",
+    "animalHero": false,
+    "nintendoOnly": false,
+    "film": false,
+    "namedAfterHero": false
+   }
+  },
+  {
+   "id": "dead-space",
+   "name": "Dead Space",
+   "pop": 20,
+   "tags": {
+    "publisher": "ea",
+    "genre": "horror",
+    "debut": 2008,
+    "from": "usa",
+    "animalHero": false,
+    "nintendoOnly": false,
+    "film": false,
+    "namedAfterHero": false
+   }
+  },
+  {
+   "id": "lemmings",
+   "name": "Lemmings",
+   "pop": 20,
+   "tags": {
+    "publisher": "sony",
+    "genre": "puzzle",
+    "debut": 1991,
+    "from": "uk",
+    "animalHero": true,
+    "nintendoOnly": false,
+    "film": false,
+    "namedAfterHero": true
+   }
+  },
+  {
+   "id": "bayonetta",
+   "name": "Bayonetta",
+   "pop": 20,
+   "tags": {
+    "publisher": "nintendo",
+    "genre": "action",
+    "debut": 2009,
+    "from": "japan",
+    "animalHero": false,
+    "nintendoOnly": false,
+    "film": false,
+    "namedAfterHero": true
+   }
+  },
+  {
+   "id": "sly-cooper",
+   "name": "Sly Cooper",
+   "aliases": [
+    "sly"
+   ],
+   "pop": 15,
+   "tags": {
+    "publisher": "sony",
+    "genre": "platformer",
+    "debut": 2002,
+    "from": "usa",
+    "animalHero": true,
+    "nintendoOnly": false,
+    "film": false,
+    "namedAfterHero": true
+   }
+  },
+  {
+   "id": "jak-and-daxter",
+   "name": "Jak and Daxter",
+   "aliases": [
+    "jak"
+   ],
+   "pop": 15,
+   "tags": {
+    "publisher": "sony",
+    "genre": "platformer",
+    "debut": 2001,
+    "from": "usa",
+    "animalHero": false,
+    "nintendoOnly": false,
+    "film": false,
+    "namedAfterHero": true
+   }
+  }
+ ]
+}

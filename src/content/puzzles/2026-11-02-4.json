@@ -1,0 +1,50 @@
+{
+  "id": "eurocity-coast-outside-eu",
+  "area": "world",
+  "prompt": "Name a city in Europe",
+  "poolId": "eurocity",
+  "difficulty": "medium",
+  "vein": "Coastal cities outside the EU",
+  "filters": [
+    {
+      "rule": "Never hosted the Olympics",
+      "test": {
+        "tag": "olympicHost",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Not a capital city",
+      "test": {
+        "tag": "capital",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "No big river through it",
+      "test": {
+        "tag": "river",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Not in the EU",
+      "test": {
+        "tag": "eu",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "On the coast",
+      "test": {
+        "tag": "coast",
+        "op": "==",
+        "value": true
+      }
+    }
+  ]
+}

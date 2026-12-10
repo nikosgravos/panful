@@ -1,0 +1,50 @@
+{
+  "id": "partygame-kids-knockout",
+  "area": "games",
+  "prompt": "Name a party game",
+  "poolId": "partygame",
+  "difficulty": "easy",
+  "vein": "Kids' knockout games",
+  "filters": [
+    {
+      "rule": "Not a branded game",
+      "test": {
+        "tag": "brandName",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Not played in teams",
+      "test": {
+        "tag": "teams",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "A children's party game",
+      "test": {
+        "tag": "kids",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "No blindfold",
+      "test": {
+        "tag": "blindfold",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Players get knocked out",
+      "test": {
+        "tag": "elimination",
+        "op": "==",
+        "value": true
+      }
+    }
+  ]
+}

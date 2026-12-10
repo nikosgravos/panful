@@ -1,0 +1,1544 @@
+{
+ "id": "cookie",
+ "title": "Biscuits and cookies",
+ "rules": "A biscuit or cookie, by its usual name or brand (Oreo, digestive, chocolate chip cookie). Cakes and chocolate bars don't count, except Jaffa Cakes. chocolate = has chocolate in or on it. sandwich = two biscuits with a filling in between. brandName = its name is a brand. from = the country it comes from: uk, usa, france, italy, netherlands, belgium, germany, australia, japan, other. fruit = has fruit or jam in it. nuts = has nuts or peanut butter in it. spiced = flavoured with ginger or spice. soft = soft or chewy rather than crunchy. iced = has icing or sugar coating on top.",
+ "source": "Hand-made list: scripts/pools/lists/cookie.txt (npm run pool:list cookie)",
+ "built": "2026-12-10",
+ "answers": [
+  {
+   "id": "chocolate-chip-cookie",
+   "name": "Chocolate chip cookie",
+   "aliases": [
+    "choc chip cookie",
+    "chocolate chip",
+    "cookie",
+    "choc chip"
+   ],
+   "pop": 100,
+   "tags": {
+    "chocolate": true,
+    "sandwich": false,
+    "brandName": false,
+    "from": "usa",
+    "fruit": false,
+    "nuts": false,
+    "spiced": false,
+    "soft": true,
+    "iced": false
+   }
+  },
+  {
+   "id": "oreo",
+   "name": "Oreo",
+   "aliases": [
+    "oreos"
+   ],
+   "pop": 95,
+   "tags": {
+    "chocolate": true,
+    "sandwich": true,
+    "brandName": true,
+    "from": "usa",
+    "fruit": false,
+    "nuts": false,
+    "spiced": false,
+    "soft": false,
+    "iced": false
+   }
+  },
+  {
+   "id": "digestive",
+   "name": "Digestive",
+   "aliases": [
+    "digestives",
+    "digestive biscuit"
+   ],
+   "pop": 85,
+   "tags": {
+    "chocolate": false,
+    "sandwich": false,
+    "brandName": false,
+    "from": "uk",
+    "fruit": false,
+    "nuts": false,
+    "spiced": false,
+    "soft": false,
+    "iced": false
+   }
+  },
+  {
+   "id": "custard-cream",
+   "name": "Custard cream",
+   "aliases": [
+    "custard creams"
+   ],
+   "pop": 80,
+   "tags": {
+    "chocolate": false,
+    "sandwich": true,
+    "brandName": false,
+    "from": "uk",
+    "fruit": false,
+    "nuts": false,
+    "spiced": false,
+    "soft": false,
+    "iced": false
+   }
+  },
+  {
+   "id": "shortbread",
+   "name": "Shortbread",
+   "aliases": [
+    "shortbread biscuit"
+   ],
+   "pop": 75,
+   "tags": {
+    "chocolate": false,
+    "sandwich": false,
+    "brandName": false,
+    "from": "uk",
+    "fruit": false,
+    "nuts": false,
+    "spiced": false,
+    "soft": false,
+    "iced": false
+   }
+  },
+  {
+   "id": "bourbon",
+   "name": "Bourbon",
+   "aliases": [
+    "bourbons",
+    "bourbon biscuit",
+    "bourbon cream"
+   ],
+   "pop": 70,
+   "tags": {
+    "chocolate": true,
+    "sandwich": true,
+    "brandName": false,
+    "from": "uk",
+    "fruit": false,
+    "nuts": false,
+    "spiced": false,
+    "soft": false,
+    "iced": false
+   }
+  },
+  {
+   "id": "jammie-dodger",
+   "name": "Jammie Dodger",
+   "aliases": [
+    "jammie dodgers"
+   ],
+   "pop": 70,
+   "tags": {
+    "chocolate": false,
+    "sandwich": true,
+    "brandName": true,
+    "from": "uk",
+    "fruit": true,
+    "nuts": false,
+    "spiced": false,
+    "soft": false,
+    "iced": false
+   }
+  },
+  {
+   "id": "hobnob",
+   "name": "Hobnob",
+   "aliases": [
+    "hobnobs"
+   ],
+   "pop": 70,
+   "tags": {
+    "chocolate": false,
+    "sandwich": false,
+    "brandName": true,
+    "from": "uk",
+    "fruit": false,
+    "nuts": false,
+    "spiced": false,
+    "soft": false,
+    "iced": false
+   }
+  },
+  {
+   "id": "rich-tea",
+   "name": "Rich tea",
+   "aliases": [
+    "rich tea biscuit"
+   ],
+   "pop": 70,
+   "tags": {
+    "chocolate": false,
+    "sandwich": false,
+    "brandName": false,
+    "from": "uk",
+    "fruit": false,
+    "nuts": false,
+    "spiced": false,
+    "soft": false,
+    "iced": false
+   }
+  },
+  {
+   "id": "jaffa-cake",
+   "name": "Jaffa Cake",
+   "aliases": [
+    "jaffa cakes",
+    "jaffas"
+   ],
+   "pop": 70,
+   "tags": {
+    "chocolate": true,
+    "sandwich": false,
+    "brandName": true,
+    "from": "uk",
+    "fruit": true,
+    "nuts": false,
+    "spiced": false,
+    "soft": true,
+    "iced": false
+   }
+  },
+  {
+   "id": "ginger-nut",
+   "name": "Ginger nut",
+   "aliases": [
+    "ginger nuts",
+    "gingersnap",
+    "ginger snap",
+    "ginger biscuit"
+   ],
+   "pop": 65,
+   "tags": {
+    "chocolate": false,
+    "sandwich": false,
+    "brandName": false,
+    "from": "uk",
+    "fruit": false,
+    "nuts": false,
+    "spiced": true,
+    "soft": false,
+    "iced": false
+   }
+  },
+  {
+   "id": "macaron",
+   "name": "Macaron",
+   "aliases": [
+    "macarons",
+    "french macaron"
+   ],
+   "pop": 60,
+   "tags": {
+    "chocolate": false,
+    "sandwich": true,
+    "brandName": false,
+    "from": "france",
+    "fruit": false,
+    "nuts": true,
+    "spiced": false,
+    "soft": true,
+    "iced": false
+   }
+  },
+  {
+   "id": "gingerbread-man",
+   "name": "Gingerbread man",
+   "aliases": [
+    "gingerbread",
+    "gingerbread men",
+    "gingerbread cookie"
+   ],
+   "pop": 60,
+   "tags": {
+    "chocolate": false,
+    "sandwich": false,
+    "brandName": false,
+    "from": "other",
+    "fruit": false,
+    "nuts": false,
+    "spiced": true,
+    "soft": true,
+    "iced": true
+   }
+  },
+  {
+   "id": "oatmeal-raisin-cookie",
+   "name": "Oatmeal raisin cookie",
+   "aliases": [
+    "oatmeal raisin",
+    "oatmeal cookie",
+    "oat and raisin"
+   ],
+   "pop": 55,
+   "tags": {
+    "chocolate": false,
+    "sandwich": false,
+    "brandName": false,
+    "from": "usa",
+    "fruit": true,
+    "nuts": false,
+    "spiced": true,
+    "soft": true,
+    "iced": false
+   }
+  },
+  {
+   "id": "chocolate-digestive",
+   "name": "Chocolate digestive",
+   "aliases": [
+    "chocolate digestives",
+    "choc digestive"
+   ],
+   "pop": 55,
+   "tags": {
+    "chocolate": true,
+    "sandwich": false,
+    "brandName": false,
+    "from": "uk",
+    "fruit": false,
+    "nuts": false,
+    "spiced": false,
+    "soft": false,
+    "iced": false
+   }
+  },
+  {
+   "id": "peanut-butter-cookie",
+   "name": "Peanut butter cookie",
+   "aliases": [
+    "peanut butter cookies"
+   ],
+   "pop": 50,
+   "tags": {
+    "chocolate": false,
+    "sandwich": false,
+    "brandName": false,
+    "from": "usa",
+    "fruit": false,
+    "nuts": true,
+    "spiced": false,
+    "soft": true,
+    "iced": false
+   }
+  },
+  {
+   "id": "sugar-cookie",
+   "name": "Sugar cookie",
+   "aliases": [
+    "sugar cookies"
+   ],
+   "pop": 50,
+   "tags": {
+    "chocolate": false,
+    "sandwich": false,
+    "brandName": false,
+    "from": "usa",
+    "fruit": false,
+    "nuts": false,
+    "spiced": false,
+    "soft": true,
+    "iced": true
+   }
+  },
+  {
+   "id": "biscotti",
+   "name": "Biscotti",
+   "aliases": [
+    "cantucci"
+   ],
+   "pop": 50,
+   "tags": {
+    "chocolate": false,
+    "sandwich": false,
+    "brandName": false,
+    "from": "italy",
+    "fruit": false,
+    "nuts": true,
+    "spiced": false,
+    "soft": false,
+    "iced": false
+   }
+  },
+  {
+   "id": "fortune-cookie",
+   "name": "Fortune cookie",
+   "aliases": [
+    "fortune cookies"
+   ],
+   "pop": 50,
+   "tags": {
+    "chocolate": false,
+    "sandwich": false,
+    "brandName": false,
+    "from": "usa",
+    "fruit": false,
+    "nuts": false,
+    "spiced": false,
+    "soft": false,
+    "iced": false
+   }
+  },
+  {
+   "id": "biscoff",
+   "name": "Biscoff",
+   "aliases": [
+    "lotus biscoff",
+    "speculoos",
+    "lotus biscuit",
+    "speculaas"
+   ],
+   "pop": 50,
+   "tags": {
+    "chocolate": false,
+    "sandwich": false,
+    "brandName": true,
+    "from": "belgium",
+    "fruit": false,
+    "nuts": false,
+    "spiced": true,
+    "soft": false,
+    "iced": false
+   }
+  },
+  {
+   "id": "pink-wafer",
+   "name": "Pink wafer",
+   "aliases": [
+    "wafer",
+    "wafers"
+   ],
+   "pop": 45,
+   "tags": {
+    "chocolate": false,
+    "sandwich": true,
+    "brandName": false,
+    "from": "uk",
+    "fruit": false,
+    "nuts": false,
+    "spiced": false,
+    "soft": false,
+    "iced": false
+   }
+  },
+  {
+   "id": "snickerdoodle",
+   "name": "Snickerdoodle",
+   "aliases": [
+    "snickerdoodles"
+   ],
+   "pop": 45,
+   "tags": {
+    "chocolate": false,
+    "sandwich": false,
+    "brandName": false,
+    "from": "usa",
+    "fruit": false,
+    "nuts": false,
+    "spiced": true,
+    "soft": true,
+    "iced": true
+   }
+  },
+  {
+   "id": "fig-roll",
+   "name": "Fig roll",
+   "aliases": [
+    "fig rolls"
+   ],
+   "pop": 40,
+   "tags": {
+    "chocolate": false,
+    "sandwich": false,
+    "brandName": false,
+    "from": "uk",
+    "fruit": true,
+    "nuts": false,
+    "spiced": false,
+    "soft": true,
+    "iced": false
+   }
+  },
+  {
+   "id": "party-ring",
+   "name": "Party ring",
+   "aliases": [
+    "party rings"
+   ],
+   "pop": 40,
+   "tags": {
+    "chocolate": false,
+    "sandwich": false,
+    "brandName": true,
+    "from": "uk",
+    "fruit": false,
+    "nuts": false,
+    "spiced": false,
+    "soft": false,
+    "iced": true
+   }
+  },
+  {
+   "id": "macaroon",
+   "name": "Macaroon",
+   "aliases": [
+    "coconut macaroon",
+    "macaroons"
+   ],
+   "pop": 40,
+   "tags": {
+    "chocolate": false,
+    "sandwich": false,
+    "brandName": false,
+    "from": "other",
+    "fruit": false,
+    "nuts": false,
+    "spiced": false,
+    "soft": true,
+    "iced": false
+   }
+  },
+  {
+   "id": "chips-ahoy",
+   "name": "Chips Ahoy!",
+   "aliases": [
+    "chips ahoy"
+   ],
+   "pop": 40,
+   "tags": {
+    "chocolate": true,
+    "sandwich": false,
+    "brandName": true,
+    "from": "usa",
+    "fruit": false,
+    "nuts": false,
+    "spiced": false,
+    "soft": false,
+    "iced": false
+   }
+  },
+  {
+   "id": "stroopwafel",
+   "name": "Stroopwafel",
+   "aliases": [
+    "stroopwafels"
+   ],
+   "pop": 40,
+   "tags": {
+    "chocolate": false,
+    "sandwich": true,
+    "brandName": false,
+    "from": "netherlands",
+    "fruit": false,
+    "nuts": false,
+    "spiced": true,
+    "soft": true,
+    "iced": false
+   }
+  },
+  {
+   "id": "tim-tam",
+   "name": "Tim Tam",
+   "aliases": [
+    "tim tams"
+   ],
+   "pop": 40,
+   "tags": {
+    "chocolate": true,
+    "sandwich": true,
+    "brandName": true,
+    "from": "australia",
+    "fruit": false,
+    "nuts": false,
+    "spiced": false,
+    "soft": false,
+    "iced": false
+   }
+  },
+  {
+   "id": "garibaldi",
+   "name": "Garibaldi",
+   "aliases": [
+    "squashed fly biscuit"
+   ],
+   "pop": 35,
+   "tags": {
+    "chocolate": false,
+    "sandwich": false,
+    "brandName": false,
+    "from": "uk",
+    "fruit": true,
+    "nuts": false,
+    "spiced": false,
+    "soft": false,
+    "iced": false
+   }
+  },
+  {
+   "id": "malted-milk",
+   "name": "Malted milk",
+   "aliases": [
+    "malted milks"
+   ],
+   "pop": 35,
+   "tags": {
+    "chocolate": false,
+    "sandwich": false,
+    "brandName": false,
+    "from": "uk",
+    "fruit": false,
+    "nuts": false,
+    "spiced": false,
+    "soft": false,
+    "iced": false
+   }
+  },
+  {
+   "id": "viennese-whirl",
+   "name": "Viennese whirl",
+   "aliases": [
+    "viennese whirls"
+   ],
+   "pop": 35,
+   "tags": {
+    "chocolate": false,
+    "sandwich": true,
+    "brandName": false,
+    "from": "uk",
+    "fruit": true,
+    "nuts": false,
+    "spiced": false,
+    "soft": false,
+    "iced": false
+   }
+  },
+  {
+   "id": "graham-cracker",
+   "name": "Graham cracker",
+   "aliases": [
+    "graham crackers"
+   ],
+   "pop": 35,
+   "tags": {
+    "chocolate": false,
+    "sandwich": false,
+    "brandName": false,
+    "from": "usa",
+    "fruit": false,
+    "nuts": false,
+    "spiced": true,
+    "soft": false,
+    "iced": false
+   }
+  },
+  {
+   "id": "thin-mints",
+   "name": "Thin Mints",
+   "aliases": [
+    "thin mint"
+   ],
+   "pop": 35,
+   "tags": {
+    "chocolate": true,
+    "sandwich": false,
+    "brandName": true,
+    "from": "usa",
+    "fruit": false,
+    "nuts": false,
+    "spiced": false,
+    "soft": false,
+    "iced": false
+   }
+  },
+  {
+   "id": "pocky",
+   "name": "Pocky",
+   "pop": 35,
+   "tags": {
+    "chocolate": true,
+    "sandwich": false,
+    "brandName": true,
+    "from": "japan",
+    "fruit": false,
+    "nuts": false,
+    "spiced": false,
+    "soft": false,
+    "iced": false
+   }
+  },
+  {
+   "id": "butter-cookie",
+   "name": "Butter cookie",
+   "aliases": [
+    "danish butter cookies",
+    "butter cookies"
+   ],
+   "pop": 35,
+   "tags": {
+    "chocolate": false,
+    "sandwich": false,
+    "brandName": false,
+    "from": "other",
+    "fruit": false,
+    "nuts": false,
+    "spiced": false,
+    "soft": false,
+    "iced": false
+   }
+  },
+  {
+   "id": "penguin",
+   "name": "Penguin",
+   "aliases": [
+    "penguin biscuit"
+   ],
+   "pop": 35,
+   "tags": {
+    "chocolate": true,
+    "sandwich": false,
+    "brandName": true,
+    "from": "uk",
+    "fruit": false,
+    "nuts": false,
+    "spiced": false,
+    "soft": false,
+    "iced": false
+   }
+  },
+  {
+   "id": "chocolate-fingers",
+   "name": "Chocolate fingers",
+   "aliases": [
+    "cadbury fingers",
+    "fingers"
+   ],
+   "pop": 35,
+   "tags": {
+    "chocolate": true,
+    "sandwich": false,
+    "brandName": false,
+    "from": "uk",
+    "fruit": false,
+    "nuts": false,
+    "spiced": false,
+    "soft": false,
+    "iced": false
+   }
+  },
+  {
+   "id": "nice-biscuit",
+   "name": "Nice biscuit",
+   "aliases": [
+    "nice"
+   ],
+   "pop": 30,
+   "tags": {
+    "chocolate": false,
+    "sandwich": false,
+    "brandName": false,
+    "from": "uk",
+    "fruit": false,
+    "nuts": false,
+    "spiced": false,
+    "soft": false,
+    "iced": true
+   }
+  },
+  {
+   "id": "animal-crackers",
+   "name": "Animal crackers",
+   "pop": 30,
+   "tags": {
+    "chocolate": false,
+    "sandwich": false,
+    "brandName": false,
+    "from": "usa",
+    "fruit": false,
+    "nuts": false,
+    "spiced": false,
+    "soft": false,
+    "iced": false
+   }
+  },
+  {
+   "id": "fig-newton",
+   "name": "Fig Newton",
+   "aliases": [
+    "fig newtons"
+   ],
+   "pop": 30,
+   "tags": {
+    "chocolate": false,
+    "sandwich": false,
+    "brandName": true,
+    "from": "usa",
+    "fruit": true,
+    "nuts": false,
+    "spiced": false,
+    "soft": true,
+    "iced": false
+   }
+  },
+  {
+   "id": "wagon-wheel",
+   "name": "Wagon Wheel",
+   "aliases": [
+    "wagon wheels"
+   ],
+   "pop": 30,
+   "tags": {
+    "chocolate": true,
+    "sandwich": true,
+    "brandName": true,
+    "from": "uk",
+    "fruit": true,
+    "nuts": false,
+    "spiced": false,
+    "soft": true,
+    "iced": false
+   }
+  },
+  {
+   "id": "anzac-biscuit",
+   "name": "Anzac biscuit",
+   "aliases": [
+    "anzac biscuits",
+    "anzac"
+   ],
+   "pop": 30,
+   "tags": {
+    "chocolate": false,
+    "sandwich": false,
+    "brandName": false,
+    "from": "australia",
+    "fruit": false,
+    "nuts": false,
+    "spiced": false,
+    "soft": true,
+    "iced": false
+   }
+  },
+  {
+   "id": "ladyfingers",
+   "name": "Ladyfingers",
+   "aliases": [
+    "savoiardi",
+    "lady fingers",
+    "sponge fingers"
+   ],
+   "pop": 30,
+   "tags": {
+    "chocolate": false,
+    "sandwich": false,
+    "brandName": false,
+    "from": "italy",
+    "fruit": false,
+    "nuts": false,
+    "spiced": false,
+    "soft": true,
+    "iced": true
+   }
+  },
+  {
+   "id": "club-biscuit",
+   "name": "Club biscuit",
+   "aliases": [
+    "club"
+   ],
+   "pop": 30,
+   "tags": {
+    "chocolate": true,
+    "sandwich": false,
+    "brandName": true,
+    "from": "uk",
+    "fruit": false,
+    "nuts": false,
+    "spiced": false,
+    "soft": false,
+    "iced": false
+   }
+  },
+  {
+   "id": "double-chocolate-cookie",
+   "name": "Double chocolate cookie",
+   "aliases": [
+    "double choc cookie"
+   ],
+   "pop": 30,
+   "tags": {
+    "chocolate": true,
+    "sandwich": false,
+    "brandName": false,
+    "from": "usa",
+    "fruit": false,
+    "nuts": false,
+    "spiced": false,
+    "soft": true,
+    "iced": false
+   }
+  },
+  {
+   "id": "madeleine",
+   "name": "Madeleine",
+   "aliases": [
+    "madeleines"
+   ],
+   "pop": 30,
+   "tags": {
+    "chocolate": false,
+    "sandwich": false,
+    "brandName": false,
+    "from": "france",
+    "fruit": false,
+    "nuts": false,
+    "spiced": false,
+    "soft": true,
+    "iced": false
+   }
+  },
+  {
+   "id": "nutter-butter",
+   "name": "Nutter Butter",
+   "pop": 25,
+   "tags": {
+    "chocolate": false,
+    "sandwich": true,
+    "brandName": true,
+    "from": "usa",
+    "fruit": false,
+    "nuts": true,
+    "spiced": false,
+    "soft": false,
+    "iced": false
+   }
+  },
+  {
+   "id": "florentine",
+   "name": "Florentine",
+   "aliases": [
+    "florentines"
+   ],
+   "pop": 25,
+   "tags": {
+    "chocolate": true,
+    "sandwich": false,
+    "brandName": false,
+    "from": "italy",
+    "fruit": true,
+    "nuts": true,
+    "spiced": false,
+    "soft": false,
+    "iced": false
+   }
+  },
+  {
+   "id": "amaretti",
+   "name": "Amaretti",
+   "aliases": [
+    "amaretto biscuits"
+   ],
+   "pop": 25,
+   "tags": {
+    "chocolate": false,
+    "sandwich": false,
+    "brandName": false,
+    "from": "italy",
+    "fruit": false,
+    "nuts": true,
+    "spiced": false,
+    "soft": false,
+    "iced": true
+   }
+  },
+  {
+   "id": "white-chocolate-macadamia-cookie",
+   "name": "White chocolate macadamia cookie",
+   "aliases": [
+    "white chocolate macadamia"
+   ],
+   "pop": 25,
+   "tags": {
+    "chocolate": true,
+    "sandwich": false,
+    "brandName": false,
+    "from": "usa",
+    "fruit": false,
+    "nuts": true,
+    "spiced": false,
+    "soft": true,
+    "iced": false
+   }
+  },
+  {
+   "id": "samoas",
+   "name": "Samoas",
+   "aliases": [
+    "caramel delites"
+   ],
+   "pop": 20,
+   "tags": {
+    "chocolate": true,
+    "sandwich": false,
+    "brandName": true,
+    "from": "usa",
+    "fruit": false,
+    "nuts": false,
+    "spiced": false,
+    "soft": true,
+    "iced": false
+   }
+  },
+  {
+   "id": "milano",
+   "name": "Milano",
+   "aliases": [
+    "milanos"
+   ],
+   "pop": 20,
+   "tags": {
+    "chocolate": true,
+    "sandwich": true,
+    "brandName": true,
+    "from": "usa",
+    "fruit": false,
+    "nuts": false,
+    "spiced": false,
+    "soft": false,
+    "iced": false
+   }
+  },
+  {
+   "id": "black-and-white-cookie",
+   "name": "Black and white cookie",
+   "aliases": [
+    "black & white cookie"
+   ],
+   "pop": 20,
+   "tags": {
+    "chocolate": true,
+    "sandwich": false,
+    "brandName": false,
+    "from": "usa",
+    "fruit": false,
+    "nuts": false,
+    "spiced": false,
+    "soft": true,
+    "iced": true
+   }
+  },
+  {
+   "id": "lebkuchen",
+   "name": "Lebkuchen",
+   "pop": 20,
+   "tags": {
+    "chocolate": true,
+    "sandwich": false,
+    "brandName": false,
+    "from": "germany",
+    "fruit": false,
+    "nuts": true,
+    "spiced": true,
+    "soft": true,
+    "iced": true
+   }
+  },
+  {
+   "id": "iced-gem",
+   "name": "Iced gem",
+   "aliases": [
+    "iced gems"
+   ],
+   "pop": 20,
+   "tags": {
+    "chocolate": false,
+    "sandwich": false,
+    "brandName": false,
+    "from": "uk",
+    "fruit": false,
+    "nuts": false,
+    "spiced": false,
+    "soft": false,
+    "iced": true
+   }
+  },
+  {
+   "id": "alfajor",
+   "name": "Alfajor",
+   "aliases": [
+    "alfajores"
+   ],
+   "pop": 20,
+   "tags": {
+    "chocolate": false,
+    "sandwich": true,
+    "brandName": false,
+    "from": "other",
+    "fruit": false,
+    "nuts": false,
+    "spiced": false,
+    "soft": true,
+    "iced": true
+   }
+  },
+  {
+   "id": "snowball-cookie",
+   "name": "Snowball cookie",
+   "aliases": [
+    "mexican wedding cookie",
+    "russian tea cake",
+    "snowballs"
+   ],
+   "pop": 20,
+   "tags": {
+    "chocolate": false,
+    "sandwich": false,
+    "brandName": false,
+    "from": "other",
+    "fruit": false,
+    "nuts": true,
+    "spiced": false,
+    "soft": false,
+    "iced": true
+   }
+  },
+  {
+   "id": "m-m-cookie",
+   "name": "M&M cookie",
+   "aliases": [
+    "m&m cookies",
+    "smartie cookie"
+   ],
+   "pop": 20,
+   "tags": {
+    "chocolate": true,
+    "sandwich": false,
+    "brandName": false,
+    "from": "usa",
+    "fruit": false,
+    "nuts": false,
+    "spiced": false,
+    "soft": true,
+    "iced": false
+   }
+  },
+  {
+   "id": "oat-biscuit",
+   "name": "Oat biscuit",
+   "aliases": [
+    "oaty biscuit",
+    "flapjack biscuit"
+   ],
+   "pop": 20,
+   "tags": {
+    "chocolate": false,
+    "sandwich": false,
+    "brandName": false,
+    "from": "uk",
+    "fruit": false,
+    "nuts": false,
+    "spiced": false,
+    "soft": false,
+    "iced": false
+   }
+  },
+  {
+   "id": "crackers",
+   "name": "Crackers",
+   "aliases": [
+    "cracker",
+    "cream crackers"
+   ],
+   "pop": 20,
+   "tags": {
+    "chocolate": false,
+    "sandwich": false,
+    "brandName": false,
+    "from": "other",
+    "fruit": false,
+    "nuts": false,
+    "spiced": false,
+    "soft": false,
+    "iced": false
+   }
+  },
+  {
+   "id": "teddy-grahams",
+   "name": "Teddy Grahams",
+   "pop": 15,
+   "tags": {
+    "chocolate": false,
+    "sandwich": false,
+    "brandName": true,
+    "from": "usa",
+    "fruit": false,
+    "nuts": false,
+    "spiced": false,
+    "soft": false,
+    "iced": false
+   }
+  },
+  {
+   "id": "nilla-wafers",
+   "name": "Nilla wafers",
+   "aliases": [
+    "vanilla wafers"
+   ],
+   "pop": 15,
+   "tags": {
+    "chocolate": false,
+    "sandwich": false,
+    "brandName": true,
+    "from": "usa",
+    "fruit": false,
+    "nuts": false,
+    "spiced": false,
+    "soft": false,
+    "iced": false
+   }
+  },
+  {
+   "id": "breakaway",
+   "name": "Breakaway",
+   "pop": 15,
+   "tags": {
+    "chocolate": true,
+    "sandwich": false,
+    "brandName": true,
+    "from": "uk",
+    "fruit": false,
+    "nuts": false,
+    "spiced": false,
+    "soft": false,
+    "iced": false
+   }
+  },
+  {
+   "id": "linzer-cookie",
+   "name": "Linzer cookie",
+   "aliases": [
+    "linzer"
+   ],
+   "pop": 15,
+   "tags": {
+    "chocolate": false,
+    "sandwich": true,
+    "brandName": false,
+    "from": "other",
+    "fruit": true,
+    "nuts": true,
+    "spiced": false,
+    "soft": false,
+    "iced": true
+   }
+  },
+  {
+   "id": "thumbprint-cookie",
+   "name": "Thumbprint cookie",
+   "aliases": [
+    "thumbprints"
+   ],
+   "pop": 15,
+   "tags": {
+    "chocolate": false,
+    "sandwich": false,
+    "brandName": false,
+    "from": "usa",
+    "fruit": true,
+    "nuts": false,
+    "spiced": false,
+    "soft": false,
+    "iced": false
+   }
+  },
+  {
+   "id": "rugelach",
+   "name": "Rugelach",
+   "pop": 15,
+   "tags": {
+    "chocolate": false,
+    "sandwich": false,
+    "brandName": false,
+    "from": "other",
+    "fruit": true,
+    "nuts": true,
+    "spiced": true,
+    "soft": true,
+    "iced": false
+   }
+  },
+  {
+   "id": "melting-moments",
+   "name": "Melting moments",
+   "pop": 15,
+   "tags": {
+    "chocolate": false,
+    "sandwich": true,
+    "brandName": false,
+    "from": "australia",
+    "fruit": false,
+    "nuts": false,
+    "spiced": false,
+    "soft": false,
+    "iced": false
+   }
+  },
+  {
+   "id": "choco-leibniz",
+   "name": "Choco Leibniz",
+   "aliases": [
+    "leibniz"
+   ],
+   "pop": 15,
+   "tags": {
+    "chocolate": true,
+    "sandwich": false,
+    "brandName": true,
+    "from": "germany",
+    "fruit": false,
+    "nuts": false,
+    "spiced": false,
+    "soft": false,
+    "iced": false
+   }
+  },
+  {
+   "id": "whoopie-pie",
+   "name": "Whoopie pie",
+   "pop": 15,
+   "tags": {
+    "chocolate": true,
+    "sandwich": true,
+    "brandName": false,
+    "from": "usa",
+    "fruit": false,
+    "nuts": false,
+    "spiced": false,
+    "soft": true,
+    "iced": false
+   }
+  },
+  {
+   "id": "tunnock-s-caramel-wafer",
+   "name": "Tunnock's Caramel Wafer",
+   "aliases": [
+    "caramel wafer",
+    "tunnocks"
+   ],
+   "pop": 15,
+   "tags": {
+    "chocolate": true,
+    "sandwich": false,
+    "brandName": true,
+    "from": "uk",
+    "fruit": false,
+    "nuts": false,
+    "spiced": false,
+    "soft": false,
+    "iced": false
+   }
+  },
+  {
+   "id": "chocolate-hobnob",
+   "name": "Chocolate Hobnob",
+   "aliases": [
+    "chocolate hobnobs"
+   ],
+   "pop": 15,
+   "tags": {
+    "chocolate": true,
+    "sandwich": false,
+    "brandName": true,
+    "from": "uk",
+    "fruit": false,
+    "nuts": false,
+    "spiced": false,
+    "soft": false,
+    "iced": false
+   }
+  },
+  {
+   "id": "pfeffernusse",
+   "name": "Pfeffernüsse",
+   "aliases": [
+    "pfeffernusse",
+    "pepper nuts"
+   ],
+   "pop": 10,
+   "tags": {
+    "chocolate": false,
+    "sandwich": false,
+    "brandName": false,
+    "from": "germany",
+    "fruit": false,
+    "nuts": false,
+    "spiced": true,
+    "soft": true,
+    "iced": true
+   }
+  },
+  {
+   "id": "langue-de-chat",
+   "name": "Langue de chat",
+   "aliases": [
+    "cat's tongue"
+   ],
+   "pop": 10,
+   "tags": {
+    "chocolate": false,
+    "sandwich": false,
+    "brandName": false,
+    "from": "france",
+    "fruit": false,
+    "nuts": false,
+    "spiced": false,
+    "soft": false,
+    "iced": false
+   }
+  },
+  {
+   "id": "polvoron",
+   "name": "Polvorón",
+   "aliases": [
+    "polvoron",
+    "polvorones"
+   ],
+   "pop": 10,
+   "tags": {
+    "chocolate": false,
+    "sandwich": false,
+    "brandName": false,
+    "from": "other",
+    "fruit": false,
+    "nuts": true,
+    "spiced": false,
+    "soft": false,
+    "iced": true
+   }
+  },
+  {
+   "id": "lincoln-biscuit",
+   "name": "Lincoln biscuit",
+   "aliases": [
+    "lincoln"
+   ],
+   "pop": 10,
+   "tags": {
+    "chocolate": false,
+    "sandwich": false,
+    "brandName": false,
+    "from": "uk",
+    "fruit": false,
+    "nuts": false,
+    "spiced": false,
+    "soft": false,
+    "iced": false
+   }
+  },
+  {
+   "id": "petit-beurre",
+   "name": "Petit beurre",
+   "pop": 10,
+   "tags": {
+    "chocolate": false,
+    "sandwich": false,
+    "brandName": false,
+    "from": "france",
+    "fruit": false,
+    "nuts": false,
+    "spiced": false,
+    "soft": false,
+    "iced": false
+   }
+  },
+  {
+   "id": "shortcake-biscuit",
+   "name": "Shortcake biscuit",
+   "aliases": [
+    "shortcake"
+   ],
+   "pop": 10,
+   "tags": {
+    "chocolate": false,
+    "sandwich": false,
+    "brandName": false,
+    "from": "uk",
+    "fruit": false,
+    "nuts": false,
+    "spiced": false,
+    "soft": false,
+    "iced": false
+   }
+  },
+  {
+   "id": "kourabiedes",
+   "name": "Kourabiedes",
+   "pop": 5,
+   "tags": {
+    "chocolate": false,
+    "sandwich": false,
+    "brandName": false,
+    "from": "other",
+    "fruit": false,
+    "nuts": true,
+    "spiced": false,
+    "soft": false,
+    "iced": true
+   }
+  },
+  {
+   "id": "elephant-ear",
+   "name": "Elephant ear",
+   "aliases": [
+    "palmier",
+    "palmiers"
+   ],
+   "pop": 5,
+   "tags": {
+    "chocolate": false,
+    "sandwich": false,
+    "brandName": false,
+    "from": "france",
+    "fruit": false,
+    "nuts": false,
+    "spiced": false,
+    "soft": false,
+    "iced": true
+   }
+  },
+  {
+   "id": "krumkake",
+   "name": "Krumkake",
+   "pop": 5,
+   "tags": {
+    "chocolate": false,
+    "sandwich": false,
+    "brandName": false,
+    "from": "other",
+    "fruit": false,
+    "nuts": false,
+    "spiced": true,
+    "soft": false,
+    "iced": false
+   }
+  },
+  {
+   "id": "ginger-crinkle",
+   "name": "Ginger crinkle",
+   "pop": 5,
+   "tags": {
+    "chocolate": false,
+    "sandwich": false,
+    "brandName": false,
+    "from": "usa",
+    "fruit": false,
+    "nuts": false,
+    "spiced": true,
+    "soft": true,
+    "iced": true
+   }
+  }
+ ]
+}

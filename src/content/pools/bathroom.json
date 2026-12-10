@@ -1,0 +1,1578 @@
+{
+ "id": "bathroom",
+ "title": "Things in a bathroom",
+ "rules": "Something you'd usually find in a bathroom, by its everyday name (toilet, toothbrush, towel). Things you can buy for it count (shampoo, bath bomb). fixed = fixed to the wall or floor. liquid = a liquid, gel, cream or spray. electric = runs on electricity or batteries. water = water comes out of it or runs through it. material = what it's mostly made of: plastic, ceramic (and stone), glass, metal, fabric, paper, rubber, other (for liquids, creams and mixed things). hair = used on hair. teeth = used on teeth or in the mouth. cleaning = used to clean the bathroom itself. usedUp = gets used up and replaced. size = how big: 1 (fits in your hand), 2 (bigger than your hand), 3 (bigger than you).",
+ "source": "Hand-made list: scripts/pools/lists/bathroom.txt (npm run pool:list bathroom)",
+ "built": "2026-12-10",
+ "answers": [
+  {
+   "id": "toilet",
+   "name": "Toilet",
+   "aliases": [
+    "loo",
+    "wc",
+    "lavatory",
+    "john",
+    "toilet bowl"
+   ],
+   "pop": 100,
+   "tags": {
+    "fixed": true,
+    "liquid": false,
+    "electric": false,
+    "water": true,
+    "material": "ceramic",
+    "hair": false,
+    "teeth": false,
+    "cleaning": false,
+    "usedUp": false,
+    "size": 2
+   }
+  },
+  {
+   "id": "sink",
+   "name": "Sink",
+   "aliases": [
+    "basin",
+    "washbasin",
+    "wash basin"
+   ],
+   "pop": 90,
+   "tags": {
+    "fixed": true,
+    "liquid": false,
+    "electric": false,
+    "water": true,
+    "material": "ceramic",
+    "hair": false,
+    "teeth": false,
+    "cleaning": false,
+    "usedUp": false,
+    "size": 2
+   }
+  },
+  {
+   "id": "bath",
+   "name": "Bath",
+   "aliases": [
+    "bathtub",
+    "tub",
+    "bath tub"
+   ],
+   "pop": 90,
+   "tags": {
+    "fixed": true,
+    "liquid": false,
+    "electric": false,
+    "water": true,
+    "material": "ceramic",
+    "hair": false,
+    "teeth": false,
+    "cleaning": false,
+    "usedUp": false,
+    "size": 3
+   }
+  },
+  {
+   "id": "shower",
+   "name": "Shower",
+   "pop": 90,
+   "tags": {
+    "fixed": true,
+    "liquid": false,
+    "electric": false,
+    "water": true,
+    "material": "metal",
+    "hair": false,
+    "teeth": false,
+    "cleaning": false,
+    "usedUp": false,
+    "size": 3
+   }
+  },
+  {
+   "id": "toothbrush",
+   "name": "Toothbrush",
+   "aliases": [
+    "tooth brush"
+   ],
+   "pop": 90,
+   "tags": {
+    "fixed": false,
+    "liquid": false,
+    "electric": false,
+    "water": false,
+    "material": "plastic",
+    "hair": false,
+    "teeth": true,
+    "cleaning": false,
+    "usedUp": false,
+    "size": 1
+   }
+  },
+  {
+   "id": "toothpaste",
+   "name": "Toothpaste",
+   "aliases": [
+    "tooth paste"
+   ],
+   "pop": 85,
+   "tags": {
+    "fixed": false,
+    "liquid": true,
+    "electric": false,
+    "water": false,
+    "material": "other",
+    "hair": false,
+    "teeth": true,
+    "cleaning": false,
+    "usedUp": true,
+    "size": 1
+   }
+  },
+  {
+   "id": "towel",
+   "name": "Towel",
+   "aliases": [
+    "towels",
+    "bath towel",
+    "hand towel"
+   ],
+   "pop": 85,
+   "tags": {
+    "fixed": false,
+    "liquid": false,
+    "electric": false,
+    "water": false,
+    "material": "fabric",
+    "hair": false,
+    "teeth": false,
+    "cleaning": false,
+    "usedUp": false,
+    "size": 2
+   }
+  },
+  {
+   "id": "soap",
+   "name": "Soap",
+   "aliases": [
+    "bar of soap"
+   ],
+   "pop": 85,
+   "tags": {
+    "fixed": false,
+    "liquid": false,
+    "electric": false,
+    "water": false,
+    "material": "other",
+    "hair": false,
+    "teeth": false,
+    "cleaning": false,
+    "usedUp": true,
+    "size": 1
+   }
+  },
+  {
+   "id": "mirror",
+   "name": "Mirror",
+   "pop": 85,
+   "tags": {
+    "fixed": true,
+    "liquid": false,
+    "electric": false,
+    "water": false,
+    "material": "glass",
+    "hair": false,
+    "teeth": false,
+    "cleaning": false,
+    "usedUp": false,
+    "size": 2
+   }
+  },
+  {
+   "id": "shampoo",
+   "name": "Shampoo",
+   "pop": 85,
+   "tags": {
+    "fixed": false,
+    "liquid": true,
+    "electric": false,
+    "water": false,
+    "material": "other",
+    "hair": true,
+    "teeth": false,
+    "cleaning": false,
+    "usedUp": true,
+    "size": 1
+   }
+  },
+  {
+   "id": "toilet-paper",
+   "name": "Toilet paper",
+   "aliases": [
+    "toilet roll",
+    "loo roll",
+    "bog roll",
+    "tissue paper"
+   ],
+   "pop": 85,
+   "tags": {
+    "fixed": false,
+    "liquid": false,
+    "electric": false,
+    "water": false,
+    "material": "paper",
+    "hair": false,
+    "teeth": false,
+    "cleaning": false,
+    "usedUp": true,
+    "size": 1
+   }
+  },
+  {
+   "id": "conditioner",
+   "name": "Conditioner",
+   "aliases": [
+    "hair conditioner"
+   ],
+   "pop": 60,
+   "tags": {
+    "fixed": false,
+    "liquid": true,
+    "electric": false,
+    "water": false,
+    "material": "other",
+    "hair": true,
+    "teeth": false,
+    "cleaning": false,
+    "usedUp": true,
+    "size": 1
+   }
+  },
+  {
+   "id": "razor",
+   "name": "Razor",
+   "aliases": [
+    "razors",
+    "shaver"
+   ],
+   "pop": 55,
+   "tags": {
+    "fixed": false,
+    "liquid": false,
+    "electric": false,
+    "water": false,
+    "material": "plastic",
+    "hair": true,
+    "teeth": false,
+    "cleaning": false,
+    "usedUp": false,
+    "size": 1
+   }
+  },
+  {
+   "id": "bath-mat",
+   "name": "Bath mat",
+   "aliases": [
+    "bathmat"
+   ],
+   "pop": 50,
+   "tags": {
+    "fixed": false,
+    "liquid": false,
+    "electric": false,
+    "water": false,
+    "material": "fabric",
+    "hair": false,
+    "teeth": false,
+    "cleaning": false,
+    "usedUp": false,
+    "size": 2
+   }
+  },
+  {
+   "id": "shower-curtain",
+   "name": "Shower curtain",
+   "pop": 50,
+   "tags": {
+    "fixed": false,
+    "liquid": false,
+    "electric": false,
+    "water": false,
+    "material": "plastic",
+    "hair": false,
+    "teeth": false,
+    "cleaning": false,
+    "usedUp": false,
+    "size": 3
+   }
+  },
+  {
+   "id": "hairdryer",
+   "name": "Hairdryer",
+   "aliases": [
+    "hair dryer",
+    "blow dryer"
+   ],
+   "pop": 50,
+   "tags": {
+    "fixed": false,
+    "liquid": false,
+    "electric": true,
+    "water": false,
+    "material": "plastic",
+    "hair": true,
+    "teeth": false,
+    "cleaning": false,
+    "usedUp": false,
+    "size": 1
+   }
+  },
+  {
+   "id": "hairbrush",
+   "name": "Hairbrush",
+   "aliases": [
+    "hair brush",
+    "brush"
+   ],
+   "pop": 50,
+   "tags": {
+    "fixed": false,
+    "liquid": false,
+    "electric": false,
+    "water": false,
+    "material": "plastic",
+    "hair": true,
+    "teeth": false,
+    "cleaning": false,
+    "usedUp": false,
+    "size": 1
+   }
+  },
+  {
+   "id": "tap",
+   "name": "Tap",
+   "aliases": [
+    "taps",
+    "faucet"
+   ],
+   "pop": 50,
+   "tags": {
+    "fixed": true,
+    "liquid": false,
+    "electric": false,
+    "water": true,
+    "material": "metal",
+    "hair": false,
+    "teeth": false,
+    "cleaning": false,
+    "usedUp": false,
+    "size": 1
+   }
+  },
+  {
+   "id": "shower-gel",
+   "name": "Shower gel",
+   "aliases": [
+    "body wash"
+   ],
+   "pop": 50,
+   "tags": {
+    "fixed": false,
+    "liquid": true,
+    "electric": false,
+    "water": false,
+    "material": "other",
+    "hair": false,
+    "teeth": false,
+    "cleaning": false,
+    "usedUp": true,
+    "size": 1
+   }
+  },
+  {
+   "id": "comb",
+   "name": "Comb",
+   "pop": 45,
+   "tags": {
+    "fixed": false,
+    "liquid": false,
+    "electric": false,
+    "water": false,
+    "material": "plastic",
+    "hair": true,
+    "teeth": false,
+    "cleaning": false,
+    "usedUp": false,
+    "size": 1
+   }
+  },
+  {
+   "id": "sponge",
+   "name": "Sponge",
+   "pop": 45,
+   "tags": {
+    "fixed": false,
+    "liquid": false,
+    "electric": false,
+    "water": false,
+    "material": "other",
+    "hair": false,
+    "teeth": false,
+    "cleaning": false,
+    "usedUp": false,
+    "size": 1
+   }
+  },
+  {
+   "id": "rubber-duck",
+   "name": "Rubber duck",
+   "aliases": [
+    "rubber ducky",
+    "bath duck"
+   ],
+   "pop": 45,
+   "tags": {
+    "fixed": false,
+    "liquid": false,
+    "electric": false,
+    "water": false,
+    "material": "rubber",
+    "hair": false,
+    "teeth": false,
+    "cleaning": false,
+    "usedUp": false,
+    "size": 1
+   }
+  },
+  {
+   "id": "toilet-brush",
+   "name": "Toilet brush",
+   "aliases": [
+    "loo brush"
+   ],
+   "pop": 45,
+   "tags": {
+    "fixed": false,
+    "liquid": false,
+    "electric": false,
+    "water": false,
+    "material": "plastic",
+    "hair": false,
+    "teeth": false,
+    "cleaning": true,
+    "usedUp": false,
+    "size": 2
+   }
+  },
+  {
+   "id": "scales",
+   "name": "Scales",
+   "aliases": [
+    "bathroom scales",
+    "weighing scales"
+   ],
+   "pop": 40,
+   "tags": {
+    "fixed": false,
+    "liquid": false,
+    "electric": true,
+    "water": false,
+    "material": "glass",
+    "hair": false,
+    "teeth": false,
+    "cleaning": false,
+    "usedUp": false,
+    "size": 2
+   }
+  },
+  {
+   "id": "plunger",
+   "name": "Plunger",
+   "pop": 40,
+   "tags": {
+    "fixed": false,
+    "liquid": false,
+    "electric": false,
+    "water": false,
+    "material": "rubber",
+    "hair": false,
+    "teeth": false,
+    "cleaning": true,
+    "usedUp": false,
+    "size": 2
+   }
+  },
+  {
+   "id": "mouthwash",
+   "name": "Mouthwash",
+   "aliases": [
+    "mouth wash"
+   ],
+   "pop": 40,
+   "tags": {
+    "fixed": false,
+    "liquid": true,
+    "electric": false,
+    "water": false,
+    "material": "other",
+    "hair": false,
+    "teeth": true,
+    "cleaning": false,
+    "usedUp": true,
+    "size": 1
+   }
+  },
+  {
+   "id": "dental-floss",
+   "name": "Dental floss",
+   "aliases": [
+    "floss"
+   ],
+   "pop": 40,
+   "tags": {
+    "fixed": false,
+    "liquid": false,
+    "electric": false,
+    "water": false,
+    "material": "other",
+    "hair": false,
+    "teeth": true,
+    "cleaning": false,
+    "usedUp": true,
+    "size": 1
+   }
+  },
+  {
+   "id": "deodorant",
+   "name": "Deodorant",
+   "aliases": [
+    "deo",
+    "antiperspirant"
+   ],
+   "pop": 40,
+   "tags": {
+    "fixed": false,
+    "liquid": true,
+    "electric": false,
+    "water": false,
+    "material": "other",
+    "hair": false,
+    "teeth": false,
+    "cleaning": false,
+    "usedUp": true,
+    "size": 1
+   }
+  },
+  {
+   "id": "bubble-bath",
+   "name": "Bubble bath",
+   "aliases": [
+    "bath foam",
+    "bubbles"
+   ],
+   "pop": 40,
+   "tags": {
+    "fixed": false,
+    "liquid": true,
+    "electric": false,
+    "water": false,
+    "material": "other",
+    "hair": false,
+    "teeth": false,
+    "cleaning": false,
+    "usedUp": true,
+    "size": 1
+   }
+  },
+  {
+   "id": "bathroom-cabinet",
+   "name": "Bathroom cabinet",
+   "aliases": [
+    "medicine cabinet",
+    "cabinet",
+    "cupboard"
+   ],
+   "pop": 35,
+   "tags": {
+    "fixed": true,
+    "liquid": false,
+    "electric": false,
+    "water": false,
+    "material": "other",
+    "hair": false,
+    "teeth": false,
+    "cleaning": false,
+    "usedUp": false,
+    "size": 2
+   }
+  },
+  {
+   "id": "cotton-buds",
+   "name": "Cotton buds",
+   "aliases": [
+    "q-tips",
+    "cotton swabs",
+    "ear buds"
+   ],
+   "pop": 35,
+   "tags": {
+    "fixed": false,
+    "liquid": false,
+    "electric": false,
+    "water": false,
+    "material": "other",
+    "hair": false,
+    "teeth": false,
+    "cleaning": false,
+    "usedUp": true,
+    "size": 1
+   }
+  },
+  {
+   "id": "bath-bomb",
+   "name": "Bath bomb",
+   "aliases": [
+    "bath bombs"
+   ],
+   "pop": 35,
+   "tags": {
+    "fixed": false,
+    "liquid": false,
+    "electric": false,
+    "water": false,
+    "material": "other",
+    "hair": false,
+    "teeth": false,
+    "cleaning": false,
+    "usedUp": true,
+    "size": 1
+   }
+  },
+  {
+   "id": "flannel",
+   "name": "Flannel",
+   "aliases": [
+    "face cloth",
+    "washcloth",
+    "wash cloth",
+    "facecloth"
+   ],
+   "pop": 35,
+   "tags": {
+    "fixed": false,
+    "liquid": false,
+    "electric": false,
+    "water": false,
+    "material": "fabric",
+    "hair": false,
+    "teeth": false,
+    "cleaning": false,
+    "usedUp": false,
+    "size": 1
+   }
+  },
+  {
+   "id": "hand-wash",
+   "name": "Hand wash",
+   "aliases": [
+    "hand soap",
+    "liquid soap",
+    "soap dispenser"
+   ],
+   "pop": 35,
+   "tags": {
+    "fixed": false,
+    "liquid": true,
+    "electric": false,
+    "water": false,
+    "material": "other",
+    "hair": false,
+    "teeth": false,
+    "cleaning": false,
+    "usedUp": true,
+    "size": 1
+   }
+  },
+  {
+   "id": "bleach",
+   "name": "Bleach",
+   "pop": 35,
+   "tags": {
+    "fixed": false,
+    "liquid": true,
+    "electric": false,
+    "water": false,
+    "material": "other",
+    "hair": false,
+    "teeth": false,
+    "cleaning": true,
+    "usedUp": true,
+    "size": 1
+   }
+  },
+  {
+   "id": "electric-toothbrush",
+   "name": "Electric toothbrush",
+   "pop": 35,
+   "tags": {
+    "fixed": false,
+    "liquid": false,
+    "electric": true,
+    "water": false,
+    "material": "plastic",
+    "hair": false,
+    "teeth": true,
+    "cleaning": false,
+    "usedUp": false,
+    "size": 1
+   }
+  },
+  {
+   "id": "loofah",
+   "name": "Loofah",
+   "aliases": [
+    "luffa",
+    "bath puff",
+    "shower puff"
+   ],
+   "pop": 30,
+   "tags": {
+    "fixed": false,
+    "liquid": false,
+    "electric": false,
+    "water": false,
+    "material": "other",
+    "hair": false,
+    "teeth": false,
+    "cleaning": false,
+    "usedUp": false,
+    "size": 1
+   }
+  },
+  {
+   "id": "bin",
+   "name": "Bin",
+   "aliases": [
+    "waste bin",
+    "trash can",
+    "pedal bin"
+   ],
+   "pop": 30,
+   "tags": {
+    "fixed": false,
+    "liquid": false,
+    "electric": false,
+    "water": false,
+    "material": "metal",
+    "hair": false,
+    "teeth": false,
+    "cleaning": false,
+    "usedUp": false,
+    "size": 2
+   }
+  },
+  {
+   "id": "plug",
+   "name": "Plug",
+   "aliases": [
+    "plughole",
+    "drain"
+   ],
+   "pop": 30,
+   "tags": {
+    "fixed": true,
+    "liquid": false,
+    "electric": false,
+    "water": true,
+    "material": "metal",
+    "hair": false,
+    "teeth": false,
+    "cleaning": false,
+    "usedUp": false,
+    "size": 1
+   }
+  },
+  {
+   "id": "bidet",
+   "name": "Bidet",
+   "pop": 30,
+   "tags": {
+    "fixed": true,
+    "liquid": false,
+    "electric": false,
+    "water": true,
+    "material": "ceramic",
+    "hair": false,
+    "teeth": false,
+    "cleaning": false,
+    "usedUp": false,
+    "size": 2
+   }
+  },
+  {
+   "id": "tissues",
+   "name": "Tissues",
+   "aliases": [
+    "tissue",
+    "kleenex"
+   ],
+   "pop": 30,
+   "tags": {
+    "fixed": false,
+    "liquid": false,
+    "electric": false,
+    "water": false,
+    "material": "paper",
+    "hair": false,
+    "teeth": false,
+    "cleaning": false,
+    "usedUp": true,
+    "size": 1
+   }
+  },
+  {
+   "id": "towel-rail",
+   "name": "Towel rail",
+   "aliases": [
+    "heated towel rail",
+    "towel rack",
+    "towel radiator"
+   ],
+   "pop": 30,
+   "tags": {
+    "fixed": true,
+    "liquid": false,
+    "electric": true,
+    "water": false,
+    "material": "metal",
+    "hair": false,
+    "teeth": false,
+    "cleaning": false,
+    "usedUp": false,
+    "size": 2
+   }
+  },
+  {
+   "id": "tiles",
+   "name": "Tiles",
+   "aliases": [
+    "tile"
+   ],
+   "pop": 30,
+   "tags": {
+    "fixed": true,
+    "liquid": false,
+    "electric": false,
+    "water": false,
+    "material": "ceramic",
+    "hair": false,
+    "teeth": false,
+    "cleaning": false,
+    "usedUp": false,
+    "size": 3
+   }
+  },
+  {
+   "id": "laundry-basket",
+   "name": "Laundry basket",
+   "aliases": [
+    "hamper",
+    "washing basket"
+   ],
+   "pop": 30,
+   "tags": {
+    "fixed": false,
+    "liquid": false,
+    "electric": false,
+    "water": false,
+    "material": "other",
+    "hair": false,
+    "teeth": false,
+    "cleaning": false,
+    "usedUp": false,
+    "size": 2
+   }
+  },
+  {
+   "id": "air-freshener",
+   "name": "Air freshener",
+   "pop": 30,
+   "tags": {
+    "fixed": false,
+    "liquid": true,
+    "electric": false,
+    "water": false,
+    "material": "other",
+    "hair": false,
+    "teeth": false,
+    "cleaning": false,
+    "usedUp": true,
+    "size": 1
+   }
+  },
+  {
+   "id": "perfume",
+   "name": "Perfume",
+   "pop": 30,
+   "tags": {
+    "fixed": false,
+    "liquid": true,
+    "electric": false,
+    "water": false,
+    "material": "other",
+    "hair": false,
+    "teeth": false,
+    "cleaning": false,
+    "usedUp": true,
+    "size": 1
+   }
+  },
+  {
+   "id": "shaving-foam",
+   "name": "Shaving foam",
+   "aliases": [
+    "shaving cream",
+    "shaving gel"
+   ],
+   "pop": 30,
+   "tags": {
+    "fixed": false,
+    "liquid": true,
+    "electric": false,
+    "water": false,
+    "material": "other",
+    "hair": true,
+    "teeth": false,
+    "cleaning": false,
+    "usedUp": true,
+    "size": 1
+   }
+  },
+  {
+   "id": "makeup",
+   "name": "Makeup",
+   "aliases": [
+    "make-up",
+    "make up"
+   ],
+   "pop": 30,
+   "tags": {
+    "fixed": false,
+    "liquid": false,
+    "electric": false,
+    "water": false,
+    "material": "other",
+    "hair": false,
+    "teeth": false,
+    "cleaning": false,
+    "usedUp": true,
+    "size": 1
+   }
+  },
+  {
+   "id": "moisturiser",
+   "name": "Moisturiser",
+   "aliases": [
+    "moisturizer",
+    "face cream",
+    "lotion",
+    "body lotion"
+   ],
+   "pop": 30,
+   "tags": {
+    "fixed": false,
+    "liquid": true,
+    "electric": false,
+    "water": false,
+    "material": "other",
+    "hair": false,
+    "teeth": false,
+    "cleaning": false,
+    "usedUp": true,
+    "size": 1
+   }
+  },
+  {
+   "id": "bathrobe",
+   "name": "Bathrobe",
+   "aliases": [
+    "dressing gown",
+    "robe"
+   ],
+   "pop": 30,
+   "tags": {
+    "fixed": false,
+    "liquid": false,
+    "electric": false,
+    "water": false,
+    "material": "fabric",
+    "hair": false,
+    "teeth": false,
+    "cleaning": false,
+    "usedUp": false,
+    "size": 2
+   }
+  },
+  {
+   "id": "nail-clippers",
+   "name": "Nail clippers",
+   "aliases": [
+    "nail scissors"
+   ],
+   "pop": 25,
+   "tags": {
+    "fixed": false,
+    "liquid": false,
+    "electric": false,
+    "water": false,
+    "material": "metal",
+    "hair": false,
+    "teeth": false,
+    "cleaning": false,
+    "usedUp": false,
+    "size": 1
+   }
+  },
+  {
+   "id": "tweezers",
+   "name": "Tweezers",
+   "pop": 25,
+   "tags": {
+    "fixed": false,
+    "liquid": false,
+    "electric": false,
+    "water": false,
+    "material": "metal",
+    "hair": true,
+    "teeth": false,
+    "cleaning": false,
+    "usedUp": false,
+    "size": 1
+   }
+  },
+  {
+   "id": "extractor-fan",
+   "name": "Extractor fan",
+   "aliases": [
+    "fan",
+    "vent"
+   ],
+   "pop": 25,
+   "tags": {
+    "fixed": true,
+    "liquid": false,
+    "electric": true,
+    "water": false,
+    "material": "plastic",
+    "hair": false,
+    "teeth": false,
+    "cleaning": false,
+    "usedUp": false,
+    "size": 1
+   }
+  },
+  {
+   "id": "toilet-seat",
+   "name": "Toilet seat",
+   "pop": 25,
+   "tags": {
+    "fixed": true,
+    "liquid": false,
+    "electric": false,
+    "water": false,
+    "material": "plastic",
+    "hair": false,
+    "teeth": false,
+    "cleaning": false,
+    "usedUp": false,
+    "size": 2
+   }
+  },
+  {
+   "id": "candle",
+   "name": "Candle",
+   "aliases": [
+    "candles"
+   ],
+   "pop": 25,
+   "tags": {
+    "fixed": false,
+    "liquid": false,
+    "electric": false,
+    "water": false,
+    "material": "other",
+    "hair": false,
+    "teeth": false,
+    "cleaning": false,
+    "usedUp": true,
+    "size": 1
+   }
+  },
+  {
+   "id": "aftershave",
+   "name": "Aftershave",
+   "aliases": [
+    "cologne"
+   ],
+   "pop": 25,
+   "tags": {
+    "fixed": false,
+    "liquid": true,
+    "electric": false,
+    "water": false,
+    "material": "other",
+    "hair": false,
+    "teeth": false,
+    "cleaning": false,
+    "usedUp": true,
+    "size": 1
+   }
+  },
+  {
+   "id": "toilet-cleaner",
+   "name": "Toilet cleaner",
+   "aliases": [
+    "toilet duck"
+   ],
+   "pop": 25,
+   "tags": {
+    "fixed": false,
+    "liquid": true,
+    "electric": false,
+    "water": false,
+    "material": "other",
+    "hair": false,
+    "teeth": false,
+    "cleaning": true,
+    "usedUp": true,
+    "size": 1
+   }
+  },
+  {
+   "id": "shower-head",
+   "name": "Shower head",
+   "aliases": [
+    "showerhead"
+   ],
+   "pop": 25,
+   "tags": {
+    "fixed": true,
+    "liquid": false,
+    "electric": false,
+    "water": true,
+    "material": "metal",
+    "hair": false,
+    "teeth": false,
+    "cleaning": false,
+    "usedUp": false,
+    "size": 1
+   }
+  },
+  {
+   "id": "hair-straighteners",
+   "name": "Hair straighteners",
+   "aliases": [
+    "straighteners",
+    "flat iron"
+   ],
+   "pop": 25,
+   "tags": {
+    "fixed": false,
+    "liquid": false,
+    "electric": true,
+    "water": false,
+    "material": "metal",
+    "hair": true,
+    "teeth": false,
+    "cleaning": false,
+    "usedUp": false,
+    "size": 1
+   }
+  },
+  {
+   "id": "plasters",
+   "name": "Plasters",
+   "aliases": [
+    "band-aids",
+    "bandaids",
+    "plaster"
+   ],
+   "pop": 25,
+   "tags": {
+    "fixed": false,
+    "liquid": false,
+    "electric": false,
+    "water": false,
+    "material": "other",
+    "hair": false,
+    "teeth": false,
+    "cleaning": false,
+    "usedUp": true,
+    "size": 1
+   }
+  },
+  {
+   "id": "cotton-wool",
+   "name": "Cotton wool",
+   "aliases": [
+    "cotton pads",
+    "cotton balls"
+   ],
+   "pop": 20,
+   "tags": {
+    "fixed": false,
+    "liquid": false,
+    "electric": false,
+    "water": false,
+    "material": "other",
+    "hair": false,
+    "teeth": false,
+    "cleaning": false,
+    "usedUp": true,
+    "size": 1
+   }
+  },
+  {
+   "id": "electric-shaver",
+   "name": "Electric shaver",
+   "aliases": [
+    "electric razor"
+   ],
+   "pop": 20,
+   "tags": {
+    "fixed": false,
+    "liquid": false,
+    "electric": true,
+    "water": false,
+    "material": "plastic",
+    "hair": true,
+    "teeth": false,
+    "cleaning": false,
+    "usedUp": false,
+    "size": 1
+   }
+  },
+  {
+   "id": "nail-polish",
+   "name": "Nail polish",
+   "aliases": [
+    "nail varnish"
+   ],
+   "pop": 20,
+   "tags": {
+    "fixed": false,
+    "liquid": true,
+    "electric": false,
+    "water": false,
+    "material": "other",
+    "hair": false,
+    "teeth": false,
+    "cleaning": false,
+    "usedUp": true,
+    "size": 1
+   }
+  },
+  {
+   "id": "medicine",
+   "name": "Medicine",
+   "aliases": [
+    "pills",
+    "tablets",
+    "paracetamol"
+   ],
+   "pop": 20,
+   "tags": {
+    "fixed": false,
+    "liquid": false,
+    "electric": false,
+    "water": false,
+    "material": "other",
+    "hair": false,
+    "teeth": false,
+    "cleaning": false,
+    "usedUp": true,
+    "size": 1
+   }
+  },
+  {
+   "id": "soap-dish",
+   "name": "Soap dish",
+   "pop": 20,
+   "tags": {
+    "fixed": false,
+    "liquid": false,
+    "electric": false,
+    "water": false,
+    "material": "ceramic",
+    "hair": false,
+    "teeth": false,
+    "cleaning": false,
+    "usedUp": false,
+    "size": 1
+   }
+  },
+  {
+   "id": "bath-toys",
+   "name": "Bath toys",
+   "pop": 20,
+   "tags": {
+    "fixed": false,
+    "liquid": false,
+    "electric": false,
+    "water": false,
+    "material": "plastic",
+    "hair": false,
+    "teeth": false,
+    "cleaning": false,
+    "usedUp": false,
+    "size": 1
+   }
+  },
+  {
+   "id": "hair-gel",
+   "name": "Hair gel",
+   "aliases": [
+    "gel",
+    "hair wax"
+   ],
+   "pop": 20,
+   "tags": {
+    "fixed": false,
+    "liquid": true,
+    "electric": false,
+    "water": false,
+    "material": "other",
+    "hair": true,
+    "teeth": false,
+    "cleaning": false,
+    "usedUp": true,
+    "size": 1
+   }
+  },
+  {
+   "id": "shower-cap",
+   "name": "Shower cap",
+   "pop": 20,
+   "tags": {
+    "fixed": false,
+    "liquid": false,
+    "electric": false,
+    "water": false,
+    "material": "plastic",
+    "hair": true,
+    "teeth": false,
+    "cleaning": false,
+    "usedUp": false,
+    "size": 1
+   }
+  },
+  {
+   "id": "toothbrush-holder",
+   "name": "Toothbrush holder",
+   "aliases": [
+    "toothbrush cup",
+    "tooth mug"
+   ],
+   "pop": 15,
+   "tags": {
+    "fixed": false,
+    "liquid": false,
+    "electric": false,
+    "water": false,
+    "material": "ceramic",
+    "hair": false,
+    "teeth": true,
+    "cleaning": false,
+    "usedUp": false,
+    "size": 1
+   }
+  },
+  {
+   "id": "toilet-roll-holder",
+   "name": "Toilet roll holder",
+   "pop": 15,
+   "tags": {
+    "fixed": true,
+    "liquid": false,
+    "electric": false,
+    "water": false,
+    "material": "metal",
+    "hair": false,
+    "teeth": false,
+    "cleaning": false,
+    "usedUp": false,
+    "size": 1
+   }
+  },
+  {
+   "id": "face-mask",
+   "name": "Face mask",
+   "aliases": [
+    "sheet mask"
+   ],
+   "pop": 15,
+   "tags": {
+    "fixed": false,
+    "liquid": true,
+    "electric": false,
+    "water": false,
+    "material": "other",
+    "hair": false,
+    "teeth": false,
+    "cleaning": false,
+    "usedUp": true,
+    "size": 1
+   }
+  },
+  {
+   "id": "pumice-stone",
+   "name": "Pumice stone",
+   "aliases": [
+    "pumice"
+   ],
+   "pop": 15,
+   "tags": {
+    "fixed": false,
+    "liquid": false,
+    "electric": false,
+    "water": false,
+    "material": "ceramic",
+    "hair": false,
+    "teeth": false,
+    "cleaning": false,
+    "usedUp": false,
+    "size": 1
+   }
+  },
+  {
+   "id": "bath-salts",
+   "name": "Bath salts",
+   "aliases": [
+    "epsom salts"
+   ],
+   "pop": 15,
+   "tags": {
+    "fixed": false,
+    "liquid": false,
+    "electric": false,
+    "water": false,
+    "material": "other",
+    "hair": false,
+    "teeth": false,
+    "cleaning": false,
+    "usedUp": true,
+    "size": 1
+   }
+  },
+  {
+   "id": "shower-screen",
+   "name": "Shower screen",
+   "aliases": [
+    "shower door"
+   ],
+   "pop": 15,
+   "tags": {
+    "fixed": true,
+    "liquid": false,
+    "electric": false,
+    "water": false,
+    "material": "glass",
+    "hair": false,
+    "teeth": false,
+    "cleaning": false,
+    "usedUp": false,
+    "size": 3
+   }
+  },
+  {
+   "id": "sun-cream",
+   "name": "Sun cream",
+   "aliases": [
+    "sunscreen",
+    "suncream"
+   ],
+   "pop": 15,
+   "tags": {
+    "fixed": false,
+    "liquid": true,
+    "electric": false,
+    "water": false,
+    "material": "other",
+    "hair": false,
+    "teeth": false,
+    "cleaning": false,
+    "usedUp": true,
+    "size": 1
+   }
+  },
+  {
+   "id": "radiator",
+   "name": "Radiator",
+   "pop": 15,
+   "tags": {
+    "fixed": true,
+    "liquid": false,
+    "electric": false,
+    "water": true,
+    "material": "metal",
+    "hair": false,
+    "teeth": false,
+    "cleaning": false,
+    "usedUp": false,
+    "size": 2
+   }
+  },
+  {
+   "id": "window",
+   "name": "Window",
+   "pop": 15,
+   "tags": {
+    "fixed": true,
+    "liquid": false,
+    "electric": false,
+    "water": false,
+    "material": "glass",
+    "hair": false,
+    "teeth": false,
+    "cleaning": false,
+    "usedUp": false,
+    "size": 2
+   }
+  },
+  {
+   "id": "mop",
+   "name": "Mop",
+   "pop": 15,
+   "tags": {
+    "fixed": false,
+    "liquid": false,
+    "electric": false,
+    "water": false,
+    "material": "other",
+    "hair": false,
+    "teeth": false,
+    "cleaning": true,
+    "usedUp": false,
+    "size": 2
+   }
+  },
+  {
+   "id": "thermometer",
+   "name": "Thermometer",
+   "pop": 10,
+   "tags": {
+    "fixed": false,
+    "liquid": false,
+    "electric": true,
+    "water": false,
+    "material": "plastic",
+    "hair": false,
+    "teeth": false,
+    "cleaning": false,
+    "usedUp": false,
+    "size": 1
+   }
+  }
+ ]
+}

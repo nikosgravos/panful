@@ -1,0 +1,1568 @@
+{
+ "id": "takeaway",
+ "title": "Takeaway dishes",
+ "rules": "A dish people order as a takeaway or delivery, by its usual name (chicken tikka masala, pad thai, fish and chips). Restaurant chains don't count; pizza counts as a plain cheese and tomato pizza. from = the country the dish comes from: italy, usa, uk, china, india, japan, thailand, mexico, turkey, greece, middleeast, vietnam, korea, indonesia, spain, portugal, jamaica, belgium, canada, malaysia. spicy = the usual version is spicy-hot. meat = the usual version has meat or fish in it. base = what it's served on or in: rice, noodles, pasta, bread (including buns, wraps, tortillas and pizza dough), potato, other. fried = deep-fried. cheese = the usual version has cheese in it (paneer counts). curry = a curry. soup = served in a broth or soup. wrapped = wrapped, rolled or folded around a filling. hands = usually eaten with your hands.",
+ "source": "Hand-made list: scripts/pools/lists/takeaway.txt (npm run pool:list takeaway)",
+ "built": "2026-12-10",
+ "answers": [
+  {
+   "id": "pizza",
+   "name": "Pizza",
+   "aliases": [
+    "pizzas",
+    "margherita"
+   ],
+   "pop": 100,
+   "tags": {
+    "from": "italy",
+    "spicy": false,
+    "meat": false,
+    "base": "bread",
+    "fried": false,
+    "cheese": true,
+    "curry": false,
+    "soup": false,
+    "wrapped": false,
+    "hands": true
+   }
+  },
+  {
+   "id": "burger",
+   "name": "Burger",
+   "aliases": [
+    "burgers",
+    "hamburger",
+    "cheeseburger"
+   ],
+   "pop": 90,
+   "tags": {
+    "from": "usa",
+    "spicy": false,
+    "meat": true,
+    "base": "bread",
+    "fried": false,
+    "cheese": false,
+    "curry": false,
+    "soup": false,
+    "wrapped": false,
+    "hands": true
+   }
+  },
+  {
+   "id": "fried-chicken",
+   "name": "Fried chicken",
+   "aliases": [
+    "chicken bucket",
+    "southern fried chicken"
+   ],
+   "pop": 85,
+   "tags": {
+    "from": "usa",
+    "spicy": false,
+    "meat": true,
+    "base": "other",
+    "fried": true,
+    "cheese": false,
+    "curry": false,
+    "soup": false,
+    "wrapped": false,
+    "hands": true
+   }
+  },
+  {
+   "id": "fish-and-chips",
+   "name": "Fish and chips",
+   "aliases": [
+    "fish & chips",
+    "fish n chips",
+    "fish and chip"
+   ],
+   "pop": 85,
+   "tags": {
+    "from": "uk",
+    "spicy": false,
+    "meat": true,
+    "base": "potato",
+    "fried": true,
+    "cheese": false,
+    "curry": false,
+    "soup": false,
+    "wrapped": false,
+    "hands": true
+   }
+  },
+  {
+   "id": "sushi",
+   "name": "Sushi",
+   "aliases": [
+    "sushi rolls",
+    "maki"
+   ],
+   "pop": 85,
+   "tags": {
+    "from": "japan",
+    "spicy": false,
+    "meat": true,
+    "base": "rice",
+    "fried": false,
+    "cheese": false,
+    "curry": false,
+    "soup": false,
+    "wrapped": true,
+    "hands": false
+   }
+  },
+  {
+   "id": "chicken-curry",
+   "name": "Chicken curry",
+   "aliases": [
+    "curry",
+    "curries"
+   ],
+   "pop": 80,
+   "tags": {
+    "from": "india",
+    "spicy": true,
+    "meat": true,
+    "base": "rice",
+    "fried": false,
+    "cheese": false,
+    "curry": true,
+    "soup": false,
+    "wrapped": false,
+    "hands": false
+   }
+  },
+  {
+   "id": "kebab",
+   "name": "Kebab",
+   "aliases": [
+    "kebabs",
+    "doner",
+    "doner kebab",
+    "döner"
+   ],
+   "pop": 80,
+   "tags": {
+    "from": "turkey",
+    "spicy": false,
+    "meat": true,
+    "base": "bread",
+    "fried": false,
+    "cheese": false,
+    "curry": false,
+    "soup": false,
+    "wrapped": true,
+    "hands": true
+   }
+  },
+  {
+   "id": "tacos",
+   "name": "Tacos",
+   "aliases": [
+    "taco"
+   ],
+   "pop": 80,
+   "tags": {
+    "from": "mexico",
+    "spicy": false,
+    "meat": true,
+    "base": "bread",
+    "fried": false,
+    "cheese": false,
+    "curry": false,
+    "soup": false,
+    "wrapped": true,
+    "hands": true
+   }
+  },
+  {
+   "id": "chicken-tikka-masala",
+   "name": "Chicken tikka masala",
+   "aliases": [
+    "tikka masala",
+    "chicken tikka",
+    "ctm"
+   ],
+   "pop": 75,
+   "tags": {
+    "from": "india",
+    "spicy": false,
+    "meat": true,
+    "base": "rice",
+    "fried": false,
+    "cheese": false,
+    "curry": true,
+    "soup": false,
+    "wrapped": false,
+    "hands": false
+   }
+  },
+  {
+   "id": "burrito",
+   "name": "Burrito",
+   "aliases": [
+    "burritos"
+   ],
+   "pop": 75,
+   "tags": {
+    "from": "mexico",
+    "spicy": false,
+    "meat": true,
+    "base": "bread",
+    "fried": false,
+    "cheese": true,
+    "curry": false,
+    "soup": false,
+    "wrapped": true,
+    "hands": true
+   }
+  },
+  {
+   "id": "pad-thai",
+   "name": "Pad thai",
+   "aliases": [
+    "phad thai"
+   ],
+   "pop": 70,
+   "tags": {
+    "from": "thailand",
+    "spicy": false,
+    "meat": true,
+    "base": "noodles",
+    "fried": false,
+    "cheese": false,
+    "curry": false,
+    "soup": false,
+    "wrapped": false,
+    "hands": false
+   }
+  },
+  {
+   "id": "ramen",
+   "name": "Ramen",
+   "aliases": [
+    "ramen noodles"
+   ],
+   "pop": 65,
+   "tags": {
+    "from": "japan",
+    "spicy": false,
+    "meat": true,
+    "base": "noodles",
+    "fried": false,
+    "cheese": false,
+    "curry": false,
+    "soup": true,
+    "wrapped": false,
+    "hands": false
+   }
+  },
+  {
+   "id": "fried-rice",
+   "name": "Fried rice",
+   "aliases": [
+    "egg fried rice"
+   ],
+   "pop": 65,
+   "tags": {
+    "from": "china",
+    "spicy": false,
+    "meat": false,
+    "base": "rice",
+    "fried": false,
+    "cheese": false,
+    "curry": false,
+    "soup": false,
+    "wrapped": false,
+    "hands": false
+   }
+  },
+  {
+   "id": "nachos",
+   "name": "Nachos",
+   "aliases": [
+    "nacho"
+   ],
+   "pop": 60,
+   "tags": {
+    "from": "mexico",
+    "spicy": false,
+    "meat": false,
+    "base": "other",
+    "fried": true,
+    "cheese": true,
+    "curry": false,
+    "soup": false,
+    "wrapped": false,
+    "hands": true
+   }
+  },
+  {
+   "id": "chow-mein",
+   "name": "Chow mein",
+   "aliases": [
+    "chowmein"
+   ],
+   "pop": 60,
+   "tags": {
+    "from": "china",
+    "spicy": false,
+    "meat": true,
+    "base": "noodles",
+    "fried": false,
+    "cheese": false,
+    "curry": false,
+    "soup": false,
+    "wrapped": false,
+    "hands": false
+   }
+  },
+  {
+   "id": "spring-rolls",
+   "name": "Spring rolls",
+   "aliases": [
+    "spring roll",
+    "egg rolls",
+    "egg roll"
+   ],
+   "pop": 60,
+   "tags": {
+    "from": "china",
+    "spicy": false,
+    "meat": false,
+    "base": "other",
+    "fried": true,
+    "cheese": false,
+    "curry": false,
+    "soup": false,
+    "wrapped": true,
+    "hands": true
+   }
+  },
+  {
+   "id": "dumplings",
+   "name": "Dumplings",
+   "aliases": [
+    "dumpling",
+    "dim sum",
+    "potstickers"
+   ],
+   "pop": 60,
+   "tags": {
+    "from": "china",
+    "spicy": false,
+    "meat": true,
+    "base": "other",
+    "fried": false,
+    "cheese": false,
+    "curry": false,
+    "soup": false,
+    "wrapped": true,
+    "hands": false
+   }
+  },
+  {
+   "id": "sweet-and-sour-chicken",
+   "name": "Sweet and sour chicken",
+   "aliases": [
+    "sweet and sour",
+    "sweet & sour chicken",
+    "sweet and sour pork"
+   ],
+   "pop": 55,
+   "tags": {
+    "from": "china",
+    "spicy": false,
+    "meat": true,
+    "base": "rice",
+    "fried": true,
+    "cheese": false,
+    "curry": false,
+    "soup": false,
+    "wrapped": false,
+    "hands": false
+   }
+  },
+  {
+   "id": "chicken-wings",
+   "name": "Chicken wings",
+   "aliases": [
+    "wings",
+    "buffalo wings",
+    "hot wings"
+   ],
+   "pop": 55,
+   "tags": {
+    "from": "usa",
+    "spicy": true,
+    "meat": true,
+    "base": "other",
+    "fried": true,
+    "cheese": false,
+    "curry": false,
+    "soup": false,
+    "wrapped": false,
+    "hands": true
+   }
+  },
+  {
+   "id": "chips",
+   "name": "Chips",
+   "aliases": [
+    "fries",
+    "french fries",
+    "chip"
+   ],
+   "pop": 55,
+   "tags": {
+    "from": "belgium",
+    "spicy": false,
+    "meat": false,
+    "base": "potato",
+    "fried": true,
+    "cheese": false,
+    "curry": false,
+    "soup": false,
+    "wrapped": false,
+    "hands": true
+   }
+  },
+  {
+   "id": "quesadilla",
+   "name": "Quesadilla",
+   "aliases": [
+    "quesadillas"
+   ],
+   "pop": 50,
+   "tags": {
+    "from": "mexico",
+    "spicy": false,
+    "meat": false,
+    "base": "bread",
+    "fried": false,
+    "cheese": true,
+    "curry": false,
+    "soup": false,
+    "wrapped": true,
+    "hands": true
+   }
+  },
+  {
+   "id": "biryani",
+   "name": "Biryani",
+   "aliases": [
+    "biriyani",
+    "chicken biryani"
+   ],
+   "pop": 50,
+   "tags": {
+    "from": "india",
+    "spicy": true,
+    "meat": true,
+    "base": "rice",
+    "fried": false,
+    "cheese": false,
+    "curry": false,
+    "soup": false,
+    "wrapped": false,
+    "hands": false
+   }
+  },
+  {
+   "id": "butter-chicken",
+   "name": "Butter chicken",
+   "aliases": [
+    "murgh makhani"
+   ],
+   "pop": 50,
+   "tags": {
+    "from": "india",
+    "spicy": false,
+    "meat": true,
+    "base": "rice",
+    "fried": false,
+    "cheese": false,
+    "curry": true,
+    "soup": false,
+    "wrapped": false,
+    "hands": false
+   }
+  },
+  {
+   "id": "hot-dog",
+   "name": "Hot dog",
+   "aliases": [
+    "hotdog",
+    "hot dogs"
+   ],
+   "pop": 50,
+   "tags": {
+    "from": "usa",
+    "spicy": false,
+    "meat": true,
+    "base": "bread",
+    "fried": false,
+    "cheese": false,
+    "curry": false,
+    "soup": false,
+    "wrapped": false,
+    "hands": true
+   }
+  },
+  {
+   "id": "chicken-nuggets",
+   "name": "Chicken nuggets",
+   "aliases": [
+    "nuggets"
+   ],
+   "pop": 50,
+   "tags": {
+    "from": "usa",
+    "spicy": false,
+    "meat": true,
+    "base": "other",
+    "fried": true,
+    "cheese": false,
+    "curry": false,
+    "soup": false,
+    "wrapped": false,
+    "hands": true
+   }
+  },
+  {
+   "id": "pho",
+   "name": "Pho",
+   "aliases": [
+    "phở"
+   ],
+   "pop": 45,
+   "tags": {
+    "from": "vietnam",
+    "spicy": false,
+    "meat": true,
+    "base": "noodles",
+    "fried": false,
+    "cheese": false,
+    "curry": false,
+    "soup": true,
+    "wrapped": false,
+    "hands": false
+   }
+  },
+  {
+   "id": "korma",
+   "name": "Korma",
+   "aliases": [
+    "chicken korma"
+   ],
+   "pop": 45,
+   "tags": {
+    "from": "india",
+    "spicy": false,
+    "meat": true,
+    "base": "rice",
+    "fried": false,
+    "cheese": false,
+    "curry": true,
+    "soup": false,
+    "wrapped": false,
+    "hands": false
+   }
+  },
+  {
+   "id": "samosa",
+   "name": "Samosa",
+   "aliases": [
+    "samosas"
+   ],
+   "pop": 45,
+   "tags": {
+    "from": "india",
+    "spicy": false,
+    "meat": false,
+    "base": "other",
+    "fried": true,
+    "cheese": false,
+    "curry": false,
+    "soup": false,
+    "wrapped": true,
+    "hands": true
+   }
+  },
+  {
+   "id": "shawarma",
+   "name": "Shawarma",
+   "aliases": [
+    "chicken shawarma"
+   ],
+   "pop": 45,
+   "tags": {
+    "from": "middleeast",
+    "spicy": false,
+    "meat": true,
+    "base": "bread",
+    "fried": false,
+    "cheese": false,
+    "curry": false,
+    "soup": false,
+    "wrapped": true,
+    "hands": true
+   }
+  },
+  {
+   "id": "lasagne",
+   "name": "Lasagne",
+   "aliases": [
+    "lasagna"
+   ],
+   "pop": 45,
+   "tags": {
+    "from": "italy",
+    "spicy": false,
+    "meat": true,
+    "base": "pasta",
+    "fried": false,
+    "cheese": true,
+    "curry": false,
+    "soup": false,
+    "wrapped": false,
+    "hands": false
+   }
+  },
+  {
+   "id": "spaghetti-bolognese",
+   "name": "Spaghetti bolognese",
+   "aliases": [
+    "spag bol",
+    "bolognese",
+    "spaghetti"
+   ],
+   "pop": 45,
+   "tags": {
+    "from": "italy",
+    "spicy": false,
+    "meat": true,
+    "base": "pasta",
+    "fried": false,
+    "cheese": false,
+    "curry": false,
+    "soup": false,
+    "wrapped": false,
+    "hands": false
+   }
+  },
+  {
+   "id": "crispy-duck",
+   "name": "Crispy duck",
+   "aliases": [
+    "peking duck",
+    "aromatic duck",
+    "crispy aromatic duck"
+   ],
+   "pop": 40,
+   "tags": {
+    "from": "china",
+    "spicy": false,
+    "meat": true,
+    "base": "bread",
+    "fried": false,
+    "cheese": false,
+    "curry": false,
+    "soup": false,
+    "wrapped": true,
+    "hands": true
+   }
+  },
+  {
+   "id": "vindaloo",
+   "name": "Vindaloo",
+   "aliases": [
+    "chicken vindaloo"
+   ],
+   "pop": 40,
+   "tags": {
+    "from": "india",
+    "spicy": true,
+    "meat": true,
+    "base": "rice",
+    "fried": false,
+    "cheese": false,
+    "curry": true,
+    "soup": false,
+    "wrapped": false,
+    "hands": false
+   }
+  },
+  {
+   "id": "naan",
+   "name": "Naan",
+   "aliases": [
+    "naan bread",
+    "nan"
+   ],
+   "pop": 40,
+   "tags": {
+    "from": "india",
+    "spicy": false,
+    "meat": false,
+    "base": "bread",
+    "fried": false,
+    "cheese": false,
+    "curry": false,
+    "soup": false,
+    "wrapped": false,
+    "hands": true
+   }
+  },
+  {
+   "id": "green-curry",
+   "name": "Green curry",
+   "aliases": [
+    "thai green curry"
+   ],
+   "pop": 40,
+   "tags": {
+    "from": "thailand",
+    "spicy": true,
+    "meat": true,
+    "base": "rice",
+    "fried": false,
+    "cheese": false,
+    "curry": true,
+    "soup": false,
+    "wrapped": false,
+    "hands": false
+   }
+  },
+  {
+   "id": "katsu-curry",
+   "name": "Katsu curry",
+   "aliases": [
+    "chicken katsu",
+    "katsu"
+   ],
+   "pop": 40,
+   "tags": {
+    "from": "japan",
+    "spicy": false,
+    "meat": true,
+    "base": "rice",
+    "fried": true,
+    "cheese": false,
+    "curry": true,
+    "soup": false,
+    "wrapped": false,
+    "hands": false
+   }
+  },
+  {
+   "id": "falafel",
+   "name": "Falafel",
+   "aliases": [
+    "falafels"
+   ],
+   "pop": 40,
+   "tags": {
+    "from": "middleeast",
+    "spicy": false,
+    "meat": false,
+    "base": "bread",
+    "fried": true,
+    "cheese": false,
+    "curry": false,
+    "soup": false,
+    "wrapped": true,
+    "hands": true
+   }
+  },
+  {
+   "id": "mac-and-cheese",
+   "name": "Mac and cheese",
+   "aliases": [
+    "macaroni cheese",
+    "mac n cheese",
+    "macaroni and cheese"
+   ],
+   "pop": 40,
+   "tags": {
+    "from": "usa",
+    "spicy": false,
+    "meat": false,
+    "base": "pasta",
+    "fried": false,
+    "cheese": true,
+    "curry": false,
+    "soup": false,
+    "wrapped": false,
+    "hands": false
+   }
+  },
+  {
+   "id": "kung-pao-chicken",
+   "name": "Kung pao chicken",
+   "aliases": [
+    "kung po chicken",
+    "gong bao chicken"
+   ],
+   "pop": 35,
+   "tags": {
+    "from": "china",
+    "spicy": true,
+    "meat": true,
+    "base": "rice",
+    "fried": false,
+    "cheese": false,
+    "curry": false,
+    "soup": false,
+    "wrapped": false,
+    "hands": false
+   }
+  },
+  {
+   "id": "onion-bhaji",
+   "name": "Onion bhaji",
+   "aliases": [
+    "bhaji",
+    "onion bhajis"
+   ],
+   "pop": 35,
+   "tags": {
+    "from": "india",
+    "spicy": false,
+    "meat": false,
+    "base": "other",
+    "fried": true,
+    "cheese": false,
+    "curry": false,
+    "soup": false,
+    "wrapped": false,
+    "hands": true
+   }
+  },
+  {
+   "id": "teriyaki-chicken",
+   "name": "Teriyaki chicken",
+   "aliases": [
+    "teriyaki"
+   ],
+   "pop": 35,
+   "tags": {
+    "from": "japan",
+    "spicy": false,
+    "meat": true,
+    "base": "rice",
+    "fried": false,
+    "cheese": false,
+    "curry": false,
+    "soup": false,
+    "wrapped": false,
+    "hands": false
+   }
+  },
+  {
+   "id": "gyros",
+   "name": "Gyros",
+   "aliases": [
+    "gyro"
+   ],
+   "pop": 35,
+   "tags": {
+    "from": "greece",
+    "spicy": false,
+    "meat": true,
+    "base": "bread",
+    "fried": false,
+    "cheese": false,
+    "curry": false,
+    "soup": false,
+    "wrapped": true,
+    "hands": true
+   }
+  },
+  {
+   "id": "ribs",
+   "name": "Ribs",
+   "aliases": [
+    "bbq ribs",
+    "spare ribs",
+    "spareribs"
+   ],
+   "pop": 35,
+   "tags": {
+    "from": "usa",
+    "spicy": false,
+    "meat": true,
+    "base": "other",
+    "fried": false,
+    "cheese": false,
+    "curry": false,
+    "soup": false,
+    "wrapped": false,
+    "hands": true
+   }
+  },
+  {
+   "id": "fajitas",
+   "name": "Fajitas",
+   "aliases": [
+    "fajita"
+   ],
+   "pop": 35,
+   "tags": {
+    "from": "usa",
+    "spicy": false,
+    "meat": true,
+    "base": "bread",
+    "fried": false,
+    "cheese": false,
+    "curry": false,
+    "soup": false,
+    "wrapped": true,
+    "hands": true
+   }
+  },
+  {
+   "id": "orange-chicken",
+   "name": "Orange chicken",
+   "pop": 30,
+   "tags": {
+    "from": "usa",
+    "spicy": false,
+    "meat": true,
+    "base": "rice",
+    "fried": true,
+    "cheese": false,
+    "curry": false,
+    "soup": false,
+    "wrapped": false,
+    "hands": false
+   }
+  },
+  {
+   "id": "satay",
+   "name": "Satay",
+   "aliases": [
+    "chicken satay",
+    "sate"
+   ],
+   "pop": 30,
+   "tags": {
+    "from": "indonesia",
+    "spicy": false,
+    "meat": true,
+    "base": "other",
+    "fried": false,
+    "cheese": false,
+    "curry": false,
+    "soup": false,
+    "wrapped": false,
+    "hands": true
+   }
+  },
+  {
+   "id": "tempura",
+   "name": "Tempura",
+   "aliases": [
+    "prawn tempura"
+   ],
+   "pop": 30,
+   "tags": {
+    "from": "japan",
+    "spicy": false,
+    "meat": true,
+    "base": "other",
+    "fried": true,
+    "cheese": false,
+    "curry": false,
+    "soup": false,
+    "wrapped": false,
+    "hands": false
+   }
+  },
+  {
+   "id": "gyoza",
+   "name": "Gyoza",
+   "pop": 30,
+   "tags": {
+    "from": "japan",
+    "spicy": false,
+    "meat": true,
+    "base": "other",
+    "fried": false,
+    "cheese": false,
+    "curry": false,
+    "soup": false,
+    "wrapped": true,
+    "hands": false
+   }
+  },
+  {
+   "id": "poke-bowl",
+   "name": "Poke bowl",
+   "aliases": [
+    "poke"
+   ],
+   "pop": 30,
+   "tags": {
+    "from": "usa",
+    "spicy": false,
+    "meat": true,
+    "base": "rice",
+    "fried": false,
+    "cheese": false,
+    "curry": false,
+    "soup": false,
+    "wrapped": false,
+    "hands": false
+   }
+  },
+  {
+   "id": "korean-fried-chicken",
+   "name": "Korean fried chicken",
+   "aliases": [
+    "kfc korean",
+    "yangnyeom chicken"
+   ],
+   "pop": 30,
+   "tags": {
+    "from": "korea",
+    "spicy": false,
+    "meat": true,
+    "base": "other",
+    "fried": true,
+    "cheese": false,
+    "curry": false,
+    "soup": false,
+    "wrapped": false,
+    "hands": true
+   }
+  },
+  {
+   "id": "carbonara",
+   "name": "Carbonara",
+   "aliases": [
+    "spaghetti carbonara"
+   ],
+   "pop": 30,
+   "tags": {
+    "from": "italy",
+    "spicy": false,
+    "meat": true,
+    "base": "pasta",
+    "fried": false,
+    "cheese": true,
+    "curry": false,
+    "soup": false,
+    "wrapped": false,
+    "hands": false
+   }
+  },
+  {
+   "id": "calzone",
+   "name": "Calzone",
+   "aliases": [
+    "calzones"
+   ],
+   "pop": 30,
+   "tags": {
+    "from": "italy",
+    "spicy": false,
+    "meat": false,
+    "base": "bread",
+    "fried": false,
+    "cheese": true,
+    "curry": false,
+    "soup": false,
+    "wrapped": true,
+    "hands": true
+   }
+  },
+  {
+   "id": "philly-cheesesteak",
+   "name": "Philly cheesesteak",
+   "aliases": [
+    "cheesesteak"
+   ],
+   "pop": 30,
+   "tags": {
+    "from": "usa",
+    "spicy": false,
+    "meat": true,
+    "base": "bread",
+    "fried": false,
+    "cheese": true,
+    "curry": false,
+    "soup": false,
+    "wrapped": false,
+    "hands": true
+   }
+  },
+  {
+   "id": "chilli-con-carne",
+   "name": "Chilli con carne",
+   "aliases": [
+    "chili",
+    "chilli",
+    "chili con carne"
+   ],
+   "pop": 30,
+   "tags": {
+    "from": "usa",
+    "spicy": true,
+    "meat": true,
+    "base": "rice",
+    "fried": false,
+    "cheese": false,
+    "curry": false,
+    "soup": false,
+    "wrapped": false,
+    "hands": false
+   }
+  },
+  {
+   "id": "enchiladas",
+   "name": "Enchiladas",
+   "aliases": [
+    "enchilada"
+   ],
+   "pop": 30,
+   "tags": {
+    "from": "mexico",
+    "spicy": false,
+    "meat": true,
+    "base": "bread",
+    "fried": false,
+    "cheese": true,
+    "curry": false,
+    "soup": false,
+    "wrapped": true,
+    "hands": false
+   }
+  },
+  {
+   "id": "jerk-chicken",
+   "name": "Jerk chicken",
+   "aliases": [
+    "jerk"
+   ],
+   "pop": 30,
+   "tags": {
+    "from": "jamaica",
+    "spicy": true,
+    "meat": true,
+    "base": "rice",
+    "fried": false,
+    "cheese": false,
+    "curry": false,
+    "soup": false,
+    "wrapped": false,
+    "hands": false
+   }
+  },
+  {
+   "id": "paella",
+   "name": "Paella",
+   "pop": 30,
+   "tags": {
+    "from": "spain",
+    "spicy": false,
+    "meat": true,
+    "base": "rice",
+    "fried": false,
+    "cheese": false,
+    "curry": false,
+    "soup": false,
+    "wrapped": false,
+    "hands": false
+   }
+  },
+  {
+   "id": "peri-peri-chicken",
+   "name": "Peri peri chicken",
+   "aliases": [
+    "piri piri chicken",
+    "peri-peri chicken",
+    "nandos chicken"
+   ],
+   "pop": 30,
+   "tags": {
+    "from": "portugal",
+    "spicy": true,
+    "meat": true,
+    "base": "other",
+    "fried": false,
+    "cheese": false,
+    "curry": false,
+    "soup": false,
+    "wrapped": false,
+    "hands": false
+   }
+  },
+  {
+   "id": "saag-paneer",
+   "name": "Saag paneer",
+   "aliases": [
+    "palak paneer",
+    "sag paneer"
+   ],
+   "pop": 25,
+   "tags": {
+    "from": "india",
+    "spicy": false,
+    "meat": false,
+    "base": "rice",
+    "fried": false,
+    "cheese": true,
+    "curry": true,
+    "soup": false,
+    "wrapped": false,
+    "hands": false
+   }
+  },
+  {
+   "id": "rogan-josh",
+   "name": "Rogan josh",
+   "aliases": [
+    "lamb rogan josh"
+   ],
+   "pop": 25,
+   "tags": {
+    "from": "india",
+    "spicy": true,
+    "meat": true,
+    "base": "rice",
+    "fried": false,
+    "cheese": false,
+    "curry": true,
+    "soup": false,
+    "wrapped": false,
+    "hands": false
+   }
+  },
+  {
+   "id": "jalfrezi",
+   "name": "Jalfrezi",
+   "aliases": [
+    "chicken jalfrezi"
+   ],
+   "pop": 25,
+   "tags": {
+    "from": "india",
+    "spicy": true,
+    "meat": true,
+    "base": "rice",
+    "fried": false,
+    "cheese": false,
+    "curry": true,
+    "soup": false,
+    "wrapped": false,
+    "hands": false
+   }
+  },
+  {
+   "id": "bibimbap",
+   "name": "Bibimbap",
+   "pop": 25,
+   "tags": {
+    "from": "korea",
+    "spicy": true,
+    "meat": true,
+    "base": "rice",
+    "fried": false,
+    "cheese": false,
+    "curry": false,
+    "soup": false,
+    "wrapped": false,
+    "hands": false
+   }
+  },
+  {
+   "id": "souvlaki",
+   "name": "Souvlaki",
+   "pop": 25,
+   "tags": {
+    "from": "greece",
+    "spicy": false,
+    "meat": true,
+    "base": "other",
+    "fried": false,
+    "cheese": false,
+    "curry": false,
+    "soup": false,
+    "wrapped": false,
+    "hands": true
+   }
+  },
+  {
+   "id": "jacket-potato",
+   "name": "Jacket potato",
+   "aliases": [
+    "baked potato",
+    "jacket potatoes"
+   ],
+   "pop": 25,
+   "tags": {
+    "from": "uk",
+    "spicy": false,
+    "meat": false,
+    "base": "potato",
+    "fried": false,
+    "cheese": false,
+    "curry": false,
+    "soup": false,
+    "wrapped": false,
+    "hands": false
+   }
+  },
+  {
+   "id": "sausage-roll",
+   "name": "Sausage roll",
+   "aliases": [
+    "sausage rolls"
+   ],
+   "pop": 25,
+   "tags": {
+    "from": "uk",
+    "spicy": false,
+    "meat": true,
+    "base": "other",
+    "fried": false,
+    "cheese": false,
+    "curry": false,
+    "soup": false,
+    "wrapped": true,
+    "hands": true
+   }
+  },
+  {
+   "id": "cornish-pasty",
+   "name": "Cornish pasty",
+   "aliases": [
+    "pasty",
+    "pasties"
+   ],
+   "pop": 25,
+   "tags": {
+    "from": "uk",
+    "spicy": false,
+    "meat": true,
+    "base": "other",
+    "fried": false,
+    "cheese": false,
+    "curry": false,
+    "soup": false,
+    "wrapped": true,
+    "hands": true
+   }
+  },
+  {
+   "id": "bao-buns",
+   "name": "Bao buns",
+   "aliases": [
+    "bao",
+    "gua bao",
+    "steamed buns"
+   ],
+   "pop": 25,
+   "tags": {
+    "from": "china",
+    "spicy": false,
+    "meat": true,
+    "base": "bread",
+    "fried": false,
+    "cheese": false,
+    "curry": false,
+    "soup": false,
+    "wrapped": true,
+    "hands": true
+   }
+  },
+  {
+   "id": "banh-mi",
+   "name": "Banh mi",
+   "aliases": [
+    "bánh mì"
+   ],
+   "pop": 25,
+   "tags": {
+    "from": "vietnam",
+    "spicy": false,
+    "meat": true,
+    "base": "bread",
+    "fried": false,
+    "cheese": false,
+    "curry": false,
+    "soup": false,
+    "wrapped": false,
+    "hands": true
+   }
+  },
+  {
+   "id": "wonton-soup",
+   "name": "Wonton soup",
+   "aliases": [
+    "wontons",
+    "wonton"
+   ],
+   "pop": 25,
+   "tags": {
+    "from": "china",
+    "spicy": false,
+    "meat": true,
+    "base": "other",
+    "fried": false,
+    "cheese": false,
+    "curry": false,
+    "soup": true,
+    "wrapped": true,
+    "hands": false
+   }
+  },
+  {
+   "id": "massaman-curry",
+   "name": "Massaman curry",
+   "aliases": [
+    "massaman"
+   ],
+   "pop": 20,
+   "tags": {
+    "from": "thailand",
+    "spicy": false,
+    "meat": true,
+    "base": "rice",
+    "fried": false,
+    "cheese": false,
+    "curry": true,
+    "soup": false,
+    "wrapped": false,
+    "hands": false
+   }
+  },
+  {
+   "id": "tom-yum",
+   "name": "Tom yum",
+   "aliases": [
+    "tom yum soup"
+   ],
+   "pop": 20,
+   "tags": {
+    "from": "thailand",
+    "spicy": true,
+    "meat": true,
+    "base": "other",
+    "fried": false,
+    "cheese": false,
+    "curry": false,
+    "soup": true,
+    "wrapped": false,
+    "hands": false
+   }
+  },
+  {
+   "id": "nasi-goreng",
+   "name": "Nasi goreng",
+   "pop": 20,
+   "tags": {
+    "from": "indonesia",
+    "spicy": false,
+    "meat": true,
+    "base": "rice",
+    "fried": false,
+    "cheese": false,
+    "curry": false,
+    "soup": false,
+    "wrapped": false,
+    "hands": false
+   }
+  },
+  {
+   "id": "laksa",
+   "name": "Laksa",
+   "pop": 20,
+   "tags": {
+    "from": "malaysia",
+    "spicy": true,
+    "meat": true,
+    "base": "noodles",
+    "fried": false,
+    "cheese": false,
+    "curry": false,
+    "soup": true,
+    "wrapped": false,
+    "hands": false
+   }
+  },
+  {
+   "id": "poutine",
+   "name": "Poutine",
+   "pop": 20,
+   "tags": {
+    "from": "canada",
+    "spicy": false,
+    "meat": false,
+    "base": "potato",
+    "fried": true,
+    "cheese": true,
+    "curry": false,
+    "soup": false,
+    "wrapped": false,
+    "hands": false
+   }
+  },
+  {
+   "id": "pie-and-mash",
+   "name": "Pie and mash",
+   "aliases": [
+    "pie & mash"
+   ],
+   "pop": 20,
+   "tags": {
+    "from": "uk",
+    "spicy": false,
+    "meat": true,
+    "base": "potato",
+    "fried": false,
+    "cheese": false,
+    "curry": false,
+    "soup": false,
+    "wrapped": false,
+    "hands": false
+   }
+  },
+  {
+   "id": "hot-and-sour-soup",
+   "name": "Hot and sour soup",
+   "pop": 20,
+   "tags": {
+    "from": "china",
+    "spicy": true,
+    "meat": true,
+    "base": "other",
+    "fried": false,
+    "cheese": false,
+    "curry": false,
+    "soup": true,
+    "wrapped": false,
+    "hands": false
+   }
+  },
+  {
+   "id": "mapo-tofu",
+   "name": "Mapo tofu",
+   "pop": 15,
+   "tags": {
+    "from": "china",
+    "spicy": true,
+    "meat": true,
+    "base": "rice",
+    "fried": false,
+    "cheese": false,
+    "curry": false,
+    "soup": false,
+    "wrapped": false,
+    "hands": false
+   }
+  }
+ ]
+}

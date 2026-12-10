@@ -1,0 +1,50 @@
+{
+  "id": "mjsong-dangerous-misses",
+  "area": "music",
+  "prompt": "Name a Michael Jackson song",
+  "poolId": "mjsong",
+  "difficulty": "medium",
+  "vein": "Dangerous songs that missed No. 1",
+  "filters": [
+    {
+      "rule": "Title has two or more words",
+      "test": {
+        "tag": "words",
+        "op": ">=",
+        "value": 2
+      }
+    },
+    {
+      "rule": "Michael helped write it",
+      "test": {
+        "tag": "writtenByMJ",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "Never a US No. 1",
+      "test": {
+        "tag": "usNumber1",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Released in 1990 or later",
+      "test": {
+        "tag": "year",
+        "op": ">=",
+        "value": 1990
+      }
+    },
+    {
+      "rule": "From the album Dangerous",
+      "test": {
+        "tag": "album",
+        "op": "==",
+        "value": "dangerous"
+      }
+    }
+  ]
+}

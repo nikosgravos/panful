@@ -1,0 +1,50 @@
+{
+  "id": "trophy-player-prizes",
+  "area": "sport",
+  "prompt": "Name a sports trophy or prize",
+  "poolId": "trophy",
+  "difficulty": "easy",
+  "vein": "Unnamed player prizes that aren't trophies",
+  "filters": [
+    {
+      "rule": "Not between national teams",
+      "test": {
+        "tag": "countries",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "First awarded after 1920",
+      "test": {
+        "tag": "founded",
+        "op": ">",
+        "value": 1920
+      }
+    },
+    {
+      "rule": "Not cup- or bowl-shaped",
+      "test": {
+        "tag": "holdsLiquid",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "No person's name in it",
+      "test": {
+        "tag": "personName",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "A medal, jersey, ring or award",
+      "test": {
+        "tag": "kind",
+        "op": "!=",
+        "value": "trophy"
+      }
+    }
+  ]
+}

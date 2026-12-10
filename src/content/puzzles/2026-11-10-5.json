@@ -1,0 +1,50 @@
+{
+  "id": "timetravel-modern-original-machines",
+  "area": "screen",
+  "prompt": "Name a time travel film or show",
+  "poolId": "timetravel",
+  "difficulty": "hard",
+  "vein": "Original sci-fi franchises with time machines",
+  "filters": [
+    {
+      "rule": "Uses a time machine or gadget",
+      "test": {
+        "tag": "how",
+        "op": "==",
+        "value": "machine"
+      }
+    },
+    {
+      "rule": "Not a comedy",
+      "test": {
+        "tag": "genre",
+        "op": "!=",
+        "value": "comedy"
+      }
+    },
+    {
+      "rule": "Came out in 1995 or later",
+      "test": {
+        "tag": "year",
+        "op": ">=",
+        "value": 1995
+      }
+    },
+    {
+      "rule": "Part of a bigger franchise",
+      "test": {
+        "tag": "series",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "Not based on a book or comic",
+      "test": {
+        "tag": "basedOnBook",
+        "op": "==",
+        "value": false
+      }
+    }
+  ]
+}

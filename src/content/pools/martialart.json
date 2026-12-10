@@ -1,0 +1,1493 @@
+{
+ "id": "martialart",
+ "title": "Martial arts and combat sports",
+ "rules": "A martial art or combat sport, by its usual name (karate, boxing, judo). Styles within one art (Shotokan) don't count separately. from = the country it comes from: japan, china, korea, thailand, brazil, usa, uk, france, russia, israel, philippines, india, other. continent = the continent it comes from: asia, europe, americas, africa, oceania. olympic = in the Summer Olympics at Paris 2024 or a recent Games. strikes = mainly hitting (punches, kicks, elbows, knees). grapples = mainly throws, holds, locks or pins. weapon = uses weapons (swords, sticks, knives, bows). kicks = kicking is allowed. belts = has coloured belts or sashes for grades. founded = roughly when it took its modern form (a year; ancient arts use their first records). ring = usually fought in a ring or cage (not on a mat or open floor).",
+ "source": "Hand-made list: scripts/pools/lists/martialart.txt (npm run pool:list martialart)",
+ "built": "2026-12-10",
+ "answers": [
+  {
+   "id": "karate",
+   "name": "Karate",
+   "pop": 100,
+   "tags": {
+    "from": "japan",
+    "continent": "asia",
+    "olympic": true,
+    "strikes": true,
+    "grapples": false,
+    "weapon": false,
+    "kicks": true,
+    "belts": true,
+    "founded": 1922,
+    "ring": false
+   }
+  },
+  {
+   "id": "boxing",
+   "name": "Boxing",
+   "pop": 95,
+   "tags": {
+    "from": "uk",
+    "continent": "europe",
+    "olympic": true,
+    "strikes": true,
+    "grapples": false,
+    "weapon": false,
+    "kicks": false,
+    "belts": false,
+    "founded": 1867,
+    "ring": true
+   }
+  },
+  {
+   "id": "judo",
+   "name": "Judo",
+   "pop": 90,
+   "tags": {
+    "from": "japan",
+    "continent": "asia",
+    "olympic": true,
+    "strikes": false,
+    "grapples": true,
+    "weapon": false,
+    "kicks": false,
+    "belts": true,
+    "founded": 1882,
+    "ring": false
+   }
+  },
+  {
+   "id": "kung-fu",
+   "name": "Kung fu",
+   "aliases": [
+    "kung-fu",
+    "gung fu"
+   ],
+   "pop": 85,
+   "tags": {
+    "from": "china",
+    "continent": "asia",
+    "olympic": false,
+    "strikes": true,
+    "grapples": false,
+    "weapon": false,
+    "kicks": true,
+    "belts": true,
+    "founded": 500,
+    "ring": false
+   }
+  },
+  {
+   "id": "taekwondo",
+   "name": "Taekwondo",
+   "aliases": [
+    "tae kwon do",
+    "tkd"
+   ],
+   "pop": 85,
+   "tags": {
+    "from": "korea",
+    "continent": "asia",
+    "olympic": true,
+    "strikes": true,
+    "grapples": false,
+    "weapon": false,
+    "kicks": true,
+    "belts": true,
+    "founded": 1955,
+    "ring": false
+   }
+  },
+  {
+   "id": "wrestling",
+   "name": "Wrestling",
+   "aliases": [
+    "freestyle wrestling",
+    "greco-roman",
+    "greco-roman wrestling"
+   ],
+   "pop": 80,
+   "tags": {
+    "from": "other",
+    "continent": "europe",
+    "olympic": true,
+    "strikes": false,
+    "grapples": true,
+    "weapon": false,
+    "kicks": false,
+    "belts": false,
+    "founded": -700,
+    "ring": false
+   }
+  },
+  {
+   "id": "jiu-jitsu",
+   "name": "Jiu-jitsu",
+   "aliases": [
+    "jujitsu",
+    "ju-jitsu",
+    "jujutsu",
+    "jiu jitsu"
+   ],
+   "pop": 75,
+   "tags": {
+    "from": "japan",
+    "continent": "asia",
+    "olympic": false,
+    "strikes": false,
+    "grapples": true,
+    "weapon": false,
+    "kicks": false,
+    "belts": true,
+    "founded": 1530,
+    "ring": false
+   }
+  },
+  {
+   "id": "muay-thai",
+   "name": "Muay Thai",
+   "aliases": [
+    "thai boxing",
+    "muay thai boxing"
+   ],
+   "pop": 75,
+   "tags": {
+    "from": "thailand",
+    "continent": "asia",
+    "olympic": false,
+    "strikes": true,
+    "grapples": false,
+    "weapon": false,
+    "kicks": true,
+    "belts": false,
+    "founded": 1930,
+    "ring": true
+   }
+  },
+  {
+   "id": "kickboxing",
+   "name": "Kickboxing",
+   "aliases": [
+    "kick boxing"
+   ],
+   "pop": 70,
+   "tags": {
+    "from": "japan",
+    "continent": "asia",
+    "olympic": false,
+    "strikes": true,
+    "grapples": false,
+    "weapon": false,
+    "kicks": true,
+    "belts": false,
+    "founded": 1966,
+    "ring": true
+   }
+  },
+  {
+   "id": "mma",
+   "name": "MMA",
+   "aliases": [
+    "mixed martial arts",
+    "cage fighting",
+    "ufc"
+   ],
+   "pop": 70,
+   "tags": {
+    "from": "usa",
+    "continent": "americas",
+    "olympic": false,
+    "strikes": true,
+    "grapples": true,
+    "weapon": false,
+    "kicks": true,
+    "belts": false,
+    "founded": 1993,
+    "ring": true
+   }
+  },
+  {
+   "id": "brazilian-jiu-jitsu",
+   "name": "Brazilian jiu-jitsu",
+   "aliases": [
+    "bjj",
+    "brazilian jujitsu",
+    "gracie jiu-jitsu"
+   ],
+   "pop": 65,
+   "tags": {
+    "from": "brazil",
+    "continent": "americas",
+    "olympic": false,
+    "strikes": false,
+    "grapples": true,
+    "weapon": false,
+    "kicks": false,
+    "belts": true,
+    "founded": 1925,
+    "ring": false
+   }
+  },
+  {
+   "id": "sumo",
+   "name": "Sumo",
+   "aliases": [
+    "sumo wrestling"
+   ],
+   "pop": 65,
+   "tags": {
+    "from": "japan",
+    "continent": "asia",
+    "olympic": false,
+    "strikes": false,
+    "grapples": true,
+    "weapon": false,
+    "kicks": false,
+    "belts": false,
+    "founded": 1684,
+    "ring": true
+   }
+  },
+  {
+   "id": "fencing",
+   "name": "Fencing",
+   "pop": 60,
+   "tags": {
+    "from": "france",
+    "continent": "europe",
+    "olympic": true,
+    "strikes": false,
+    "grapples": false,
+    "weapon": true,
+    "kicks": false,
+    "belts": false,
+    "founded": 1896,
+    "ring": false
+   }
+  },
+  {
+   "id": "aikido",
+   "name": "Aikido",
+   "pop": 55,
+   "tags": {
+    "from": "japan",
+    "continent": "asia",
+    "olympic": false,
+    "strikes": false,
+    "grapples": true,
+    "weapon": false,
+    "kicks": false,
+    "belts": true,
+    "founded": 1925,
+    "ring": false
+   }
+  },
+  {
+   "id": "krav-maga",
+   "name": "Krav Maga",
+   "aliases": [
+    "krav"
+   ],
+   "pop": 55,
+   "tags": {
+    "from": "israel",
+    "continent": "asia",
+    "olympic": false,
+    "strikes": true,
+    "grapples": true,
+    "weapon": false,
+    "kicks": true,
+    "belts": true,
+    "founded": 1940,
+    "ring": false
+   }
+  },
+  {
+   "id": "capoeira",
+   "name": "Capoeira",
+   "pop": 50,
+   "tags": {
+    "from": "brazil",
+    "continent": "americas",
+    "olympic": false,
+    "strikes": true,
+    "grapples": false,
+    "weapon": false,
+    "kicks": true,
+    "belts": true,
+    "founded": 1890,
+    "ring": false
+   }
+  },
+  {
+   "id": "kendo",
+   "name": "Kendo",
+   "pop": 45,
+   "tags": {
+    "from": "japan",
+    "continent": "asia",
+    "olympic": false,
+    "strikes": false,
+    "grapples": false,
+    "weapon": true,
+    "kicks": false,
+    "belts": false,
+    "founded": 1920,
+    "ring": false
+   }
+  },
+  {
+   "id": "tai-chi",
+   "name": "Tai chi",
+   "aliases": [
+    "tai chi chuan",
+    "taiji"
+   ],
+   "pop": 45,
+   "tags": {
+    "from": "china",
+    "continent": "asia",
+    "olympic": false,
+    "strikes": false,
+    "grapples": false,
+    "weapon": false,
+    "kicks": true,
+    "belts": false,
+    "founded": 1650,
+    "ring": false
+   }
+  },
+  {
+   "id": "wing-chun",
+   "name": "Wing Chun",
+   "aliases": [
+    "wing tsun"
+   ],
+   "pop": 40,
+   "tags": {
+    "from": "china",
+    "continent": "asia",
+    "olympic": false,
+    "strikes": true,
+    "grapples": false,
+    "weapon": false,
+    "kicks": true,
+    "belts": false,
+    "founded": 1750,
+    "ring": false
+   }
+  },
+  {
+   "id": "pro-wrestling",
+   "name": "Pro wrestling",
+   "aliases": [
+    "professional wrestling",
+    "wwe"
+   ],
+   "pop": 40,
+   "tags": {
+    "from": "usa",
+    "continent": "americas",
+    "olympic": false,
+    "strikes": true,
+    "grapples": true,
+    "weapon": false,
+    "kicks": true,
+    "belts": false,
+    "founded": 1900,
+    "ring": true
+   }
+  },
+  {
+   "id": "jeet-kune-do",
+   "name": "Jeet Kune Do",
+   "aliases": [
+    "jkd"
+   ],
+   "pop": 30,
+   "tags": {
+    "from": "usa",
+    "continent": "americas",
+    "olympic": false,
+    "strikes": true,
+    "grapples": false,
+    "weapon": false,
+    "kicks": true,
+    "belts": false,
+    "founded": 1967,
+    "ring": false
+   }
+  },
+  {
+   "id": "sambo",
+   "name": "Sambo",
+   "pop": 30,
+   "tags": {
+    "from": "russia",
+    "continent": "europe",
+    "olympic": false,
+    "strikes": false,
+    "grapples": true,
+    "weapon": false,
+    "kicks": true,
+    "belts": false,
+    "founded": 1938,
+    "ring": false
+   }
+  },
+  {
+   "id": "ninjutsu",
+   "name": "Ninjutsu",
+   "aliases": [
+    "ninja"
+   ],
+   "pop": 30,
+   "tags": {
+    "from": "japan",
+    "continent": "asia",
+    "olympic": false,
+    "strikes": true,
+    "grapples": true,
+    "weapon": true,
+    "kicks": true,
+    "belts": true,
+    "founded": 1400,
+    "ring": false
+   }
+  },
+  {
+   "id": "savate",
+   "name": "Savate",
+   "aliases": [
+    "french boxing",
+    "boxe francaise"
+   ],
+   "pop": 20,
+   "tags": {
+    "from": "france",
+    "continent": "europe",
+    "olympic": false,
+    "strikes": true,
+    "grapples": false,
+    "weapon": false,
+    "kicks": true,
+    "belts": false,
+    "founded": 1830,
+    "ring": true
+   }
+  },
+  {
+   "id": "escrima",
+   "name": "Escrima",
+   "aliases": [
+    "eskrima",
+    "arnis",
+    "kali"
+   ],
+   "pop": 20,
+   "tags": {
+    "from": "philippines",
+    "continent": "asia",
+    "olympic": false,
+    "strikes": true,
+    "grapples": false,
+    "weapon": true,
+    "kicks": true,
+    "belts": false,
+    "founded": 1600,
+    "ring": false
+   }
+  },
+  {
+   "id": "hapkido",
+   "name": "Hapkido",
+   "pop": 20,
+   "tags": {
+    "from": "korea",
+    "continent": "asia",
+    "olympic": false,
+    "strikes": true,
+    "grapples": true,
+    "weapon": false,
+    "kicks": true,
+    "belts": true,
+    "founded": 1950,
+    "ring": false
+   }
+  },
+  {
+   "id": "lucha-libre",
+   "name": "Lucha libre",
+   "pop": 20,
+   "tags": {
+    "from": "other",
+    "continent": "americas",
+    "olympic": false,
+    "strikes": true,
+    "grapples": true,
+    "weapon": false,
+    "kicks": true,
+    "belts": false,
+    "founded": 1933,
+    "ring": true
+   }
+  },
+  {
+   "id": "kenjutsu",
+   "name": "Kenjutsu",
+   "pop": 15,
+   "tags": {
+    "from": "japan",
+    "continent": "asia",
+    "olympic": false,
+    "strikes": false,
+    "grapples": false,
+    "weapon": true,
+    "kicks": false,
+    "belts": false,
+    "founded": 1400,
+    "ring": false
+   }
+  },
+  {
+   "id": "kalaripayattu",
+   "name": "Kalaripayattu",
+   "aliases": [
+    "kalari"
+   ],
+   "pop": 15,
+   "tags": {
+    "from": "india",
+    "continent": "asia",
+    "olympic": false,
+    "strikes": true,
+    "grapples": true,
+    "weapon": true,
+    "kicks": true,
+    "belts": false,
+    "founded": 1200,
+    "ring": false
+   }
+  },
+  {
+   "id": "silat",
+   "name": "Silat",
+   "aliases": [
+    "pencak silat"
+   ],
+   "pop": 15,
+   "tags": {
+    "from": "other",
+    "continent": "asia",
+    "olympic": false,
+    "strikes": true,
+    "grapples": true,
+    "weapon": true,
+    "kicks": true,
+    "belts": true,
+    "founded": 1500,
+    "ring": false
+   }
+  },
+  {
+   "id": "pankration",
+   "name": "Pankration",
+   "pop": 15,
+   "tags": {
+    "from": "other",
+    "continent": "europe",
+    "olympic": false,
+    "strikes": true,
+    "grapples": true,
+    "weapon": false,
+    "kicks": true,
+    "belts": false,
+    "founded": -648,
+    "ring": false
+   }
+  },
+  {
+   "id": "bare-knuckle-boxing",
+   "name": "Bare-knuckle boxing",
+   "aliases": [
+    "bare knuckle boxing",
+    "bareknuckle"
+   ],
+   "pop": 15,
+   "tags": {
+    "from": "uk",
+    "continent": "europe",
+    "olympic": false,
+    "strikes": true,
+    "grapples": false,
+    "weapon": false,
+    "kicks": false,
+    "belts": false,
+    "founded": 1681,
+    "ring": true
+   }
+  },
+  {
+   "id": "kempo",
+   "name": "Kempo",
+   "aliases": [
+    "kenpo",
+    "american kenpo"
+   ],
+   "pop": 15,
+   "tags": {
+    "from": "usa",
+    "continent": "americas",
+    "olympic": false,
+    "strikes": true,
+    "grapples": false,
+    "weapon": false,
+    "kicks": true,
+    "belts": true,
+    "founded": 1950,
+    "ring": false
+   }
+  },
+  {
+   "id": "wushu",
+   "name": "Wushu",
+   "pop": 15,
+   "tags": {
+    "from": "china",
+    "continent": "asia",
+    "olympic": false,
+    "strikes": true,
+    "grapples": false,
+    "weapon": true,
+    "kicks": true,
+    "belts": false,
+    "founded": 1949,
+    "ring": false
+   }
+  },
+  {
+   "id": "iaido",
+   "name": "Iaido",
+   "pop": 10,
+   "tags": {
+    "from": "japan",
+    "continent": "asia",
+    "olympic": false,
+    "strikes": false,
+    "grapples": false,
+    "weapon": true,
+    "kicks": false,
+    "belts": false,
+    "founded": 1600,
+    "ring": false
+   }
+  },
+  {
+   "id": "systema",
+   "name": "Systema",
+   "pop": 10,
+   "tags": {
+    "from": "russia",
+    "continent": "europe",
+    "olympic": false,
+    "strikes": true,
+    "grapples": true,
+    "weapon": false,
+    "kicks": true,
+    "belts": false,
+    "founded": 1990,
+    "ring": false
+   }
+  },
+  {
+   "id": "sanda",
+   "name": "Sanda",
+   "aliases": [
+    "sanshou",
+    "chinese kickboxing"
+   ],
+   "pop": 10,
+   "tags": {
+    "from": "china",
+    "continent": "asia",
+    "olympic": false,
+    "strikes": true,
+    "grapples": true,
+    "weapon": false,
+    "kicks": true,
+    "belts": false,
+    "founded": 1979,
+    "ring": true
+   }
+  },
+  {
+   "id": "lethwei",
+   "name": "Lethwei",
+   "aliases": [
+    "burmese boxing"
+   ],
+   "pop": 10,
+   "tags": {
+    "from": "other",
+    "continent": "asia",
+    "olympic": false,
+    "strikes": true,
+    "grapples": false,
+    "weapon": false,
+    "kicks": true,
+    "belts": false,
+    "founded": 1000,
+    "ring": true
+   }
+  },
+  {
+   "id": "catch-wrestling",
+   "name": "Catch wrestling",
+   "aliases": [
+    "catch-as-catch-can"
+   ],
+   "pop": 10,
+   "tags": {
+    "from": "uk",
+    "continent": "europe",
+    "olympic": false,
+    "strikes": false,
+    "grapples": true,
+    "weapon": false,
+    "kicks": false,
+    "belts": false,
+    "founded": 1870,
+    "ring": true
+   }
+  },
+  {
+   "id": "tang-soo-do",
+   "name": "Tang Soo Do",
+   "pop": 10,
+   "tags": {
+    "from": "korea",
+    "continent": "asia",
+    "olympic": false,
+    "strikes": true,
+    "grapples": false,
+    "weapon": false,
+    "kicks": true,
+    "belts": true,
+    "founded": 1944,
+    "ring": false
+   }
+  },
+  {
+   "id": "kyudo",
+   "name": "Kyudo",
+   "aliases": [
+    "japanese archery"
+   ],
+   "pop": 10,
+   "tags": {
+    "from": "japan",
+    "continent": "asia",
+    "olympic": false,
+    "strikes": false,
+    "grapples": false,
+    "weapon": true,
+    "kicks": false,
+    "belts": false,
+    "founded": 1600,
+    "ring": false
+   }
+  },
+  {
+   "id": "glima",
+   "name": "Glima",
+   "pop": 5,
+   "tags": {
+    "from": "other",
+    "continent": "europe",
+    "olympic": false,
+    "strikes": false,
+    "grapples": true,
+    "weapon": false,
+    "kicks": false,
+    "belts": false,
+    "founded": 1100,
+    "ring": false
+   }
+  },
+  {
+   "id": "bartitsu",
+   "name": "Bartitsu",
+   "pop": 5,
+   "tags": {
+    "from": "uk",
+    "continent": "europe",
+    "olympic": false,
+    "strikes": true,
+    "grapples": true,
+    "weapon": true,
+    "kicks": true,
+    "belts": false,
+    "founded": 1898,
+    "ring": false
+   }
+  },
+  {
+   "id": "kudo",
+   "name": "Kudo",
+   "aliases": [
+    "daido juku"
+   ],
+   "pop": 5,
+   "tags": {
+    "from": "japan",
+    "continent": "asia",
+    "olympic": false,
+    "strikes": true,
+    "grapples": true,
+    "weapon": false,
+    "kicks": true,
+    "belts": true,
+    "founded": 1981,
+    "ring": false
+   }
+  },
+  {
+   "id": "shorinji-kempo",
+   "name": "Shorinji Kempo",
+   "pop": 5,
+   "tags": {
+    "from": "japan",
+    "continent": "asia",
+    "olympic": false,
+    "strikes": true,
+    "grapples": true,
+    "weapon": false,
+    "kicks": true,
+    "belts": true,
+    "founded": 1947,
+    "ring": false
+   }
+  },
+  {
+   "id": "choi-kwang-do",
+   "name": "Choi Kwang Do",
+   "pop": 5,
+   "tags": {
+    "from": "usa",
+    "continent": "americas",
+    "olympic": false,
+    "strikes": true,
+    "grapples": false,
+    "weapon": false,
+    "kicks": true,
+    "belts": true,
+    "founded": 1987,
+    "ring": false
+   }
+  },
+  {
+   "id": "hwa-rang-do",
+   "name": "Hwa Rang Do",
+   "pop": 5,
+   "tags": {
+    "from": "korea",
+    "continent": "asia",
+    "olympic": false,
+    "strikes": true,
+    "grapples": true,
+    "weapon": true,
+    "kicks": true,
+    "belts": true,
+    "founded": 1960,
+    "ring": false
+   }
+  },
+  {
+   "id": "ssireum",
+   "name": "Ssireum",
+   "aliases": [
+    "korean wrestling"
+   ],
+   "pop": 5,
+   "tags": {
+    "from": "korea",
+    "continent": "asia",
+    "olympic": false,
+    "strikes": false,
+    "grapples": true,
+    "weapon": false,
+    "kicks": false,
+    "belts": false,
+    "founded": 400,
+    "ring": true
+   }
+  },
+  {
+   "id": "bokator",
+   "name": "Bokator",
+   "pop": 5,
+   "tags": {
+    "from": "other",
+    "continent": "asia",
+    "olympic": false,
+    "strikes": true,
+    "grapples": true,
+    "weapon": true,
+    "kicks": true,
+    "belts": true,
+    "founded": 800,
+    "ring": false
+   }
+  },
+  {
+   "id": "vovinam",
+   "name": "Vovinam",
+   "pop": 5,
+   "tags": {
+    "from": "other",
+    "continent": "asia",
+    "olympic": false,
+    "strikes": true,
+    "grapples": true,
+    "weapon": true,
+    "kicks": true,
+    "belts": true,
+    "founded": 1938,
+    "ring": false
+   }
+  },
+  {
+   "id": "krabi-krabong",
+   "name": "Krabi krabong",
+   "pop": 5,
+   "tags": {
+    "from": "thailand",
+    "continent": "asia",
+    "olympic": false,
+    "strikes": true,
+    "grapples": false,
+    "weapon": true,
+    "kicks": true,
+    "belts": false,
+    "founded": 1500,
+    "ring": false
+   }
+  },
+  {
+   "id": "muay-boran",
+   "name": "Muay boran",
+   "pop": 5,
+   "tags": {
+    "from": "thailand",
+    "continent": "asia",
+    "olympic": false,
+    "strikes": true,
+    "grapples": true,
+    "weapon": false,
+    "kicks": true,
+    "belts": false,
+    "founded": 1500,
+    "ring": false
+   }
+  },
+  {
+   "id": "baguazhang",
+   "name": "Baguazhang",
+   "aliases": [
+    "bagua"
+   ],
+   "pop": 5,
+   "tags": {
+    "from": "china",
+    "continent": "asia",
+    "olympic": false,
+    "strikes": true,
+    "grapples": true,
+    "weapon": false,
+    "kicks": true,
+    "belts": false,
+    "founded": 1850,
+    "ring": false
+   }
+  },
+  {
+   "id": "xingyiquan",
+   "name": "Xingyiquan",
+   "aliases": [
+    "xingyi"
+   ],
+   "pop": 5,
+   "tags": {
+    "from": "china",
+    "continent": "asia",
+    "olympic": false,
+    "strikes": true,
+    "grapples": false,
+    "weapon": false,
+    "kicks": true,
+    "belts": false,
+    "founded": 1650,
+    "ring": false
+   }
+  },
+  {
+   "id": "kobudo",
+   "name": "Kobudo",
+   "pop": 5,
+   "tags": {
+    "from": "japan",
+    "continent": "asia",
+    "olympic": false,
+    "strikes": true,
+    "grapples": false,
+    "weapon": true,
+    "kicks": false,
+    "belts": false,
+    "founded": 1600,
+    "ring": false
+   }
+  },
+  {
+   "id": "naginatajutsu",
+   "name": "Naginatajutsu",
+   "aliases": [
+    "naginata"
+   ],
+   "pop": 5,
+   "tags": {
+    "from": "japan",
+    "continent": "asia",
+    "olympic": false,
+    "strikes": false,
+    "grapples": false,
+    "weapon": true,
+    "kicks": false,
+    "belts": false,
+    "founded": 1100,
+    "ring": false
+   }
+  },
+  {
+   "id": "zulu-stick-fighting",
+   "name": "Zulu stick fighting",
+   "aliases": [
+    "nguni stick fighting"
+   ],
+   "pop": 5,
+   "tags": {
+    "from": "other",
+    "continent": "africa",
+    "olympic": false,
+    "strikes": true,
+    "grapples": false,
+    "weapon": true,
+    "kicks": false,
+    "belts": false,
+    "founded": 1700,
+    "ring": false
+   }
+  },
+  {
+   "id": "laamb",
+   "name": "Laamb",
+   "aliases": [
+    "senegalese wrestling"
+   ],
+   "pop": 5,
+   "tags": {
+    "from": "other",
+    "continent": "africa",
+    "olympic": false,
+    "strikes": true,
+    "grapples": true,
+    "weapon": false,
+    "kicks": false,
+    "belts": false,
+    "founded": 1400,
+    "ring": true
+   }
+  },
+  {
+   "id": "dambe",
+   "name": "Dambe",
+   "pop": 5,
+   "tags": {
+    "from": "other",
+    "continent": "africa",
+    "olympic": false,
+    "strikes": true,
+    "grapples": false,
+    "weapon": false,
+    "kicks": true,
+    "belts": false,
+    "founded": 1300,
+    "ring": false
+   }
+  },
+  {
+   "id": "bajiquan",
+   "name": "Bajiquan",
+   "pop": 5,
+   "tags": {
+    "from": "china",
+    "continent": "asia",
+    "olympic": false,
+    "strikes": true,
+    "grapples": false,
+    "weapon": false,
+    "kicks": true,
+    "belts": false,
+    "founded": 1700,
+    "ring": false
+   }
+  },
+  {
+   "id": "combat-sambo",
+   "name": "Combat sambo",
+   "pop": 5,
+   "tags": {
+    "from": "russia",
+    "continent": "europe",
+    "olympic": false,
+    "strikes": true,
+    "grapples": true,
+    "weapon": false,
+    "kicks": true,
+    "belts": false,
+    "founded": 1938,
+    "ring": true
+   }
+  },
+  {
+   "id": "kushti",
+   "name": "Kushti",
+   "aliases": [
+    "pehlwani"
+   ],
+   "pop": 5,
+   "tags": {
+    "from": "india",
+    "continent": "asia",
+    "olympic": false,
+    "strikes": false,
+    "grapples": true,
+    "weapon": false,
+    "kicks": false,
+    "belts": false,
+    "founded": 1500,
+    "ring": false
+   }
+  },
+  {
+   "id": "kajukenbo",
+   "name": "Kajukenbo",
+   "pop": 5,
+   "tags": {
+    "from": "usa",
+    "continent": "americas",
+    "olympic": false,
+    "strikes": true,
+    "grapples": true,
+    "weapon": false,
+    "kicks": true,
+    "belts": true,
+    "founded": 1947,
+    "ring": false
+   }
+  },
+  {
+   "id": "gatka",
+   "name": "Gatka",
+   "pop": 5,
+   "tags": {
+    "from": "india",
+    "continent": "asia",
+    "olympic": false,
+    "strikes": true,
+    "grapples": false,
+    "weapon": true,
+    "kicks": false,
+    "belts": false,
+    "founded": 1700,
+    "ring": false
+   }
+  },
+  {
+   "id": "mongolian-wrestling",
+   "name": "Mongolian wrestling",
+   "aliases": [
+    "bokh"
+   ],
+   "pop": 5,
+   "tags": {
+    "from": "other",
+    "continent": "asia",
+    "olympic": false,
+    "strikes": false,
+    "grapples": true,
+    "weapon": false,
+    "kicks": false,
+    "belts": false,
+    "founded": 1200,
+    "ring": false
+   }
+  },
+  {
+   "id": "bojutsu",
+   "name": "Bojutsu",
+   "aliases": [
+    "bo staff"
+   ],
+   "pop": 5,
+   "tags": {
+    "from": "japan",
+    "continent": "asia",
+    "olympic": false,
+    "strikes": true,
+    "grapples": false,
+    "weapon": true,
+    "kicks": false,
+    "belts": false,
+    "founded": 1600,
+    "ring": false
+   }
+  },
+  {
+   "id": "taido",
+   "name": "Taido",
+   "pop": 3,
+   "tags": {
+    "from": "japan",
+    "continent": "asia",
+    "olympic": false,
+    "strikes": true,
+    "grapples": false,
+    "weapon": false,
+    "kicks": true,
+    "belts": true,
+    "founded": 1965,
+    "ring": false
+   }
+  },
+  {
+   "id": "shootfighting",
+   "name": "Shootfighting",
+   "aliases": [
+    "shoot wrestling"
+   ],
+   "pop": 3,
+   "tags": {
+    "from": "japan",
+    "continent": "asia",
+    "olympic": false,
+    "strikes": true,
+    "grapples": true,
+    "weapon": false,
+    "kicks": true,
+    "belts": false,
+    "founded": 1985,
+    "ring": true
+   }
+  },
+  {
+   "id": "taekkyon",
+   "name": "Taekkyon",
+   "pop": 3,
+   "tags": {
+    "from": "korea",
+    "continent": "asia",
+    "olympic": false,
+    "strikes": true,
+    "grapples": false,
+    "weapon": false,
+    "kicks": true,
+    "belts": false,
+    "founded": 1700,
+    "ring": false
+   }
+  },
+  {
+   "id": "varma-kalai",
+   "name": "Varma kalai",
+   "pop": 3,
+   "tags": {
+    "from": "india",
+    "continent": "asia",
+    "olympic": false,
+    "strikes": true,
+    "grapples": false,
+    "weapon": false,
+    "kicks": false,
+    "belts": false,
+    "founded": 1000,
+    "ring": false
+   }
+  },
+  {
+   "id": "schwingen",
+   "name": "Schwingen",
+   "aliases": [
+    "swiss wrestling"
+   ],
+   "pop": 3,
+   "tags": {
+    "from": "other",
+    "continent": "europe",
+    "olympic": false,
+    "strikes": false,
+    "grapples": true,
+    "weapon": false,
+    "kicks": false,
+    "belts": false,
+    "founded": 1600,
+    "ring": false
+   }
+  },
+  {
+   "id": "yaglı-gures",
+   "name": "Yağlı güreş",
+   "aliases": [
+    "oil wrestling",
+    "turkish oil wrestling"
+   ],
+   "pop": 3,
+   "tags": {
+    "from": "other",
+    "continent": "europe",
+    "olympic": false,
+    "strikes": false,
+    "grapples": true,
+    "weapon": false,
+    "kicks": false,
+    "belts": false,
+    "founded": 1360,
+    "ring": false
+   }
+  },
+  {
+   "id": "shuai-jiao",
+   "name": "Shuai jiao",
+   "aliases": [
+    "chinese wrestling"
+   ],
+   "pop": 3,
+   "tags": {
+    "from": "china",
+    "continent": "asia",
+    "olympic": false,
+    "strikes": false,
+    "grapples": true,
+    "weapon": false,
+    "kicks": false,
+    "belts": false,
+    "founded": 1600,
+    "ring": false
+   }
+  },
+  {
+   "id": "kurash",
+   "name": "Kurash",
+   "pop": 3,
+   "tags": {
+    "from": "other",
+    "continent": "asia",
+    "olympic": false,
+    "strikes": false,
+    "grapples": true,
+    "weapon": false,
+    "kicks": false,
+    "belts": false,
+    "founded": 1000,
+    "ring": false
+   }
+  },
+  {
+   "id": "jogo-do-pau",
+   "name": "Jogo do pau",
+   "pop": 3,
+   "tags": {
+    "from": "other",
+    "continent": "europe",
+    "olympic": false,
+    "strikes": true,
+    "grapples": false,
+    "weapon": true,
+    "kicks": false,
+    "belts": false,
+    "founded": 1700,
+    "ring": false
+   }
+  },
+  {
+   "id": "canne-de-combat",
+   "name": "Canne de combat",
+   "pop": 3,
+   "tags": {
+    "from": "france",
+    "continent": "europe",
+    "olympic": false,
+    "strikes": true,
+    "grapples": false,
+    "weapon": true,
+    "kicks": false,
+    "belts": false,
+    "founded": 1850,
+    "ring": false
+   }
+  },
+  {
+   "id": "bando",
+   "name": "Bando",
+   "pop": 3,
+   "tags": {
+    "from": "other",
+    "continent": "asia",
+    "olympic": false,
+    "strikes": true,
+    "grapples": true,
+    "weapon": true,
+    "kicks": true,
+    "belts": false,
+    "founded": 1900,
+    "ring": false
+   }
+  },
+  {
+   "id": "jukendo",
+   "name": "Jukendo",
+   "pop": 3,
+   "tags": {
+    "from": "japan",
+    "continent": "asia",
+    "olympic": false,
+    "strikes": false,
+    "grapples": false,
+    "weapon": true,
+    "kicks": false,
+    "belts": false,
+    "founded": 1940,
+    "ring": false
+   }
+  },
+  {
+   "id": "thang-ta",
+   "name": "Thang-ta",
+   "aliases": [
+    "huyen lallong"
+   ],
+   "pop": 3,
+   "tags": {
+    "from": "india",
+    "continent": "asia",
+    "olympic": false,
+    "strikes": true,
+    "grapples": false,
+    "weapon": true,
+    "kicks": true,
+    "belts": false,
+    "founded": 1600,
+    "ring": false
+   }
+  }
+ ]
+}

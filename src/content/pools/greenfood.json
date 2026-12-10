@@ -1,0 +1,1465 @@
+{
+ "id": "greenfood",
+ "title": "Green foods",
+ "rules": "A food or drink that is green when you eat it, by its everyday name (broccoli, lime, pesto). Green only on the outside counts (cucumber, apple). kind = vegetable, fruit, herb, nut (nuts and seeds), dish (made from several ingredients, incl. sauces), drink, sweet (sweets and desserts). grows = how it grows: tree, bush, vine (climbing or trailing), plant (any other plant), made (prepared, not grown). raw = usually eaten raw. leafy = you eat the leaves. sweet = tastes sweet. pod = grows in a pod. peel = you usually peel it or take off the skin or shell first. size = 1 (smaller than a grape), 2 (between a grape and your fist), 3 (bigger than your fist); dishes and drinks by a typical serving. native = where the plant first comes from: europe, asia, americas, africa (for dishes: where the dish comes from).",
+ "source": "Hand-made list: scripts/pools/lists/greenfood.txt (npm run pool:list greenfood)",
+ "built": "2026-12-10",
+ "answers": [
+  {
+   "id": "broccoli",
+   "name": "Broccoli",
+   "aliases": [
+    "brocoli",
+    "tenderstem"
+   ],
+   "pop": 100,
+   "tags": {
+    "kind": "vegetable",
+    "grows": "plant",
+    "raw": false,
+    "leafy": false,
+    "sweet": false,
+    "pod": false,
+    "peel": false,
+    "size": 3,
+    "native": "europe"
+   }
+  },
+  {
+   "id": "peas",
+   "name": "Peas",
+   "aliases": [
+    "pea",
+    "garden peas",
+    "petit pois"
+   ],
+   "pop": 90,
+   "tags": {
+    "kind": "vegetable",
+    "grows": "vine",
+    "raw": false,
+    "leafy": false,
+    "sweet": true,
+    "pod": true,
+    "peel": true,
+    "size": 1,
+    "native": "asia"
+   }
+  },
+  {
+   "id": "lettuce",
+   "name": "Lettuce",
+   "aliases": [
+    "iceberg lettuce",
+    "romaine",
+    "cos lettuce"
+   ],
+   "pop": 85,
+   "tags": {
+    "kind": "vegetable",
+    "grows": "plant",
+    "raw": true,
+    "leafy": true,
+    "sweet": false,
+    "pod": false,
+    "peel": false,
+    "size": 3,
+    "native": "europe"
+   }
+  },
+  {
+   "id": "cucumber",
+   "name": "Cucumber",
+   "aliases": [
+    "cucumbers"
+   ],
+   "pop": 85,
+   "tags": {
+    "kind": "vegetable",
+    "grows": "vine",
+    "raw": true,
+    "leafy": false,
+    "sweet": false,
+    "pod": false,
+    "peel": false,
+    "size": 3,
+    "native": "asia"
+   }
+  },
+  {
+   "id": "avocado",
+   "name": "Avocado",
+   "aliases": [
+    "avocados",
+    "avo"
+   ],
+   "pop": 85,
+   "tags": {
+    "kind": "fruit",
+    "grows": "tree",
+    "raw": true,
+    "leafy": false,
+    "sweet": false,
+    "pod": false,
+    "peel": true,
+    "size": 3,
+    "native": "americas"
+   }
+  },
+  {
+   "id": "spinach",
+   "name": "Spinach",
+   "pop": 80,
+   "tags": {
+    "kind": "vegetable",
+    "grows": "plant",
+    "raw": true,
+    "leafy": true,
+    "sweet": false,
+    "pod": false,
+    "peel": false,
+    "size": 3,
+    "native": "asia"
+   }
+  },
+  {
+   "id": "kiwi",
+   "name": "Kiwi",
+   "aliases": [
+    "kiwi fruit",
+    "kiwifruit"
+   ],
+   "pop": 80,
+   "tags": {
+    "kind": "fruit",
+    "grows": "vine",
+    "raw": true,
+    "leafy": false,
+    "sweet": true,
+    "pod": false,
+    "peel": true,
+    "size": 2,
+    "native": "asia"
+   }
+  },
+  {
+   "id": "lime",
+   "name": "Lime",
+   "aliases": [
+    "limes"
+   ],
+   "pop": 75,
+   "tags": {
+    "kind": "fruit",
+    "grows": "tree",
+    "raw": true,
+    "leafy": false,
+    "sweet": false,
+    "pod": false,
+    "peel": true,
+    "size": 2,
+    "native": "asia"
+   }
+  },
+  {
+   "id": "green-apple",
+   "name": "Green apple",
+   "aliases": [
+    "apple",
+    "granny smith",
+    "apples"
+   ],
+   "pop": 75,
+   "tags": {
+    "kind": "fruit",
+    "grows": "tree",
+    "raw": true,
+    "leafy": false,
+    "sweet": true,
+    "pod": false,
+    "peel": false,
+    "size": 3,
+    "native": "asia"
+   }
+  },
+  {
+   "id": "grapes",
+   "name": "Grapes",
+   "aliases": [
+    "green grapes",
+    "grape"
+   ],
+   "pop": 70,
+   "tags": {
+    "kind": "fruit",
+    "grows": "vine",
+    "raw": true,
+    "leafy": false,
+    "sweet": true,
+    "pod": false,
+    "peel": false,
+    "size": 1,
+    "native": "asia"
+   }
+  },
+  {
+   "id": "kale",
+   "name": "Kale",
+   "pop": 60,
+   "tags": {
+    "kind": "vegetable",
+    "grows": "plant",
+    "raw": false,
+    "leafy": true,
+    "sweet": false,
+    "pod": false,
+    "peel": false,
+    "size": 3,
+    "native": "europe"
+   }
+  },
+  {
+   "id": "celery",
+   "name": "Celery",
+   "pop": 60,
+   "tags": {
+    "kind": "vegetable",
+    "grows": "plant",
+    "raw": true,
+    "leafy": false,
+    "sweet": false,
+    "pod": false,
+    "peel": false,
+    "size": 3,
+    "native": "europe"
+   }
+  },
+  {
+   "id": "green-beans",
+   "name": "Green beans",
+   "aliases": [
+    "french beans",
+    "string beans",
+    "runner beans"
+   ],
+   "pop": 60,
+   "tags": {
+    "kind": "vegetable",
+    "grows": "vine",
+    "raw": false,
+    "leafy": false,
+    "sweet": false,
+    "pod": true,
+    "peel": false,
+    "size": 2,
+    "native": "americas"
+   }
+  },
+  {
+   "id": "cabbage",
+   "name": "Cabbage",
+   "aliases": [
+    "savoy cabbage",
+    "green cabbage"
+   ],
+   "pop": 55,
+   "tags": {
+    "kind": "vegetable",
+    "grows": "plant",
+    "raw": false,
+    "leafy": true,
+    "sweet": false,
+    "pod": false,
+    "peel": false,
+    "size": 3,
+    "native": "europe"
+   }
+  },
+  {
+   "id": "courgette",
+   "name": "Courgette",
+   "aliases": [
+    "zucchini"
+   ],
+   "pop": 55,
+   "tags": {
+    "kind": "vegetable",
+    "grows": "vine",
+    "raw": false,
+    "leafy": false,
+    "sweet": false,
+    "pod": false,
+    "peel": false,
+    "size": 3,
+    "native": "americas"
+   }
+  },
+  {
+   "id": "brussels-sprouts",
+   "name": "Brussels sprouts",
+   "aliases": [
+    "sprouts",
+    "brussel sprouts"
+   ],
+   "pop": 55,
+   "tags": {
+    "kind": "vegetable",
+    "grows": "plant",
+    "raw": false,
+    "leafy": true,
+    "sweet": false,
+    "pod": false,
+    "peel": false,
+    "size": 2,
+    "native": "europe"
+   }
+  },
+  {
+   "id": "guacamole",
+   "name": "Guacamole",
+   "aliases": [
+    "guac"
+   ],
+   "pop": 55,
+   "tags": {
+    "kind": "dish",
+    "grows": "made",
+    "raw": true,
+    "leafy": false,
+    "sweet": false,
+    "pod": false,
+    "peel": false,
+    "size": 3,
+    "native": "americas"
+   }
+  },
+  {
+   "id": "asparagus",
+   "name": "Asparagus",
+   "pop": 50,
+   "tags": {
+    "kind": "vegetable",
+    "grows": "plant",
+    "raw": false,
+    "leafy": false,
+    "sweet": false,
+    "pod": false,
+    "peel": false,
+    "size": 3,
+    "native": "europe"
+   }
+  },
+  {
+   "id": "olive",
+   "name": "Olive",
+   "aliases": [
+    "olives",
+    "green olives"
+   ],
+   "pop": 50,
+   "tags": {
+    "kind": "fruit",
+    "grows": "tree",
+    "raw": true,
+    "leafy": false,
+    "sweet": false,
+    "pod": false,
+    "peel": false,
+    "size": 1,
+    "native": "europe"
+   }
+  },
+  {
+   "id": "pear",
+   "name": "Pear",
+   "aliases": [
+    "pears"
+   ],
+   "pop": 50,
+   "tags": {
+    "kind": "fruit",
+    "grows": "tree",
+    "raw": true,
+    "leafy": false,
+    "sweet": true,
+    "pod": false,
+    "peel": false,
+    "size": 3,
+    "native": "asia"
+   }
+  },
+  {
+   "id": "pistachio",
+   "name": "Pistachio",
+   "aliases": [
+    "pistachios"
+   ],
+   "pop": 45,
+   "tags": {
+    "kind": "nut",
+    "grows": "tree",
+    "raw": true,
+    "leafy": false,
+    "sweet": false,
+    "pod": false,
+    "peel": true,
+    "size": 1,
+    "native": "asia"
+   }
+  },
+  {
+   "id": "green-pepper",
+   "name": "Green pepper",
+   "aliases": [
+    "pepper",
+    "bell pepper",
+    "capsicum"
+   ],
+   "pop": 45,
+   "tags": {
+    "kind": "vegetable",
+    "grows": "plant",
+    "raw": true,
+    "leafy": false,
+    "sweet": false,
+    "pod": false,
+    "peel": false,
+    "size": 3,
+    "native": "americas"
+   }
+  },
+  {
+   "id": "pesto",
+   "name": "Pesto",
+   "pop": 45,
+   "tags": {
+    "kind": "dish",
+    "grows": "made",
+    "raw": true,
+    "leafy": false,
+    "sweet": false,
+    "pod": false,
+    "peel": false,
+    "size": 3,
+    "native": "europe"
+   }
+  },
+  {
+   "id": "matcha",
+   "name": "Matcha",
+   "aliases": [
+    "matcha latte"
+   ],
+   "pop": 35,
+   "tags": {
+    "kind": "drink",
+    "grows": "bush",
+    "raw": false,
+    "leafy": false,
+    "sweet": false,
+    "pod": false,
+    "peel": false,
+    "size": 3,
+    "native": "asia"
+   }
+  },
+  {
+   "id": "green-tea",
+   "name": "Green tea",
+   "pop": 35,
+   "tags": {
+    "kind": "drink",
+    "grows": "bush",
+    "raw": false,
+    "leafy": false,
+    "sweet": false,
+    "pod": false,
+    "peel": false,
+    "size": 3,
+    "native": "asia"
+   }
+  },
+  {
+   "id": "leek",
+   "name": "Leek",
+   "aliases": [
+    "leeks"
+   ],
+   "pop": 35,
+   "tags": {
+    "kind": "vegetable",
+    "grows": "plant",
+    "raw": false,
+    "leafy": true,
+    "sweet": false,
+    "pod": false,
+    "peel": false,
+    "size": 3,
+    "native": "asia"
+   }
+  },
+  {
+   "id": "basil",
+   "name": "Basil",
+   "pop": 35,
+   "tags": {
+    "kind": "herb",
+    "grows": "plant",
+    "raw": true,
+    "leafy": true,
+    "sweet": false,
+    "pod": false,
+    "peel": false,
+    "size": 1,
+    "native": "asia"
+   }
+  },
+  {
+   "id": "mint",
+   "name": "Mint",
+   "pop": 35,
+   "tags": {
+    "kind": "herb",
+    "grows": "plant",
+    "raw": true,
+    "leafy": true,
+    "sweet": false,
+    "pod": false,
+    "peel": false,
+    "size": 1,
+    "native": "europe"
+   }
+  },
+  {
+   "id": "parsley",
+   "name": "Parsley",
+   "pop": 35,
+   "tags": {
+    "kind": "herb",
+    "grows": "plant",
+    "raw": true,
+    "leafy": true,
+    "sweet": false,
+    "pod": false,
+    "peel": false,
+    "size": 1,
+    "native": "europe"
+   }
+  },
+  {
+   "id": "jalapeno",
+   "name": "Jalapeño",
+   "aliases": [
+    "jalapeno",
+    "jalapenos"
+   ],
+   "pop": 30,
+   "tags": {
+    "kind": "vegetable",
+    "grows": "plant",
+    "raw": true,
+    "leafy": false,
+    "sweet": false,
+    "pod": false,
+    "peel": false,
+    "size": 2,
+    "native": "americas"
+   }
+  },
+  {
+   "id": "edamame",
+   "name": "Edamame",
+   "aliases": [
+    "soybeans",
+    "soy beans"
+   ],
+   "pop": 30,
+   "tags": {
+    "kind": "vegetable",
+    "grows": "plant",
+    "raw": false,
+    "leafy": false,
+    "sweet": false,
+    "pod": true,
+    "peel": true,
+    "size": 1,
+    "native": "asia"
+   }
+  },
+  {
+   "id": "spring-onion",
+   "name": "Spring onion",
+   "aliases": [
+    "scallion",
+    "scallions",
+    "green onion",
+    "spring onions"
+   ],
+   "pop": 30,
+   "tags": {
+    "kind": "vegetable",
+    "grows": "plant",
+    "raw": true,
+    "leafy": true,
+    "sweet": false,
+    "pod": false,
+    "peel": false,
+    "size": 3,
+    "native": "asia"
+   }
+  },
+  {
+   "id": "coriander",
+   "name": "Coriander",
+   "aliases": [
+    "cilantro"
+   ],
+   "pop": 30,
+   "tags": {
+    "kind": "herb",
+    "grows": "plant",
+    "raw": true,
+    "leafy": true,
+    "sweet": false,
+    "pod": false,
+    "peel": false,
+    "size": 1,
+    "native": "europe"
+   }
+  },
+  {
+   "id": "rocket",
+   "name": "Rocket",
+   "aliases": [
+    "arugula"
+   ],
+   "pop": 30,
+   "tags": {
+    "kind": "vegetable",
+    "grows": "plant",
+    "raw": true,
+    "leafy": true,
+    "sweet": false,
+    "pod": false,
+    "peel": false,
+    "size": 3,
+    "native": "europe"
+   }
+  },
+  {
+   "id": "wasabi",
+   "name": "Wasabi",
+   "pop": 30,
+   "tags": {
+    "kind": "dish",
+    "grows": "plant",
+    "raw": true,
+    "leafy": false,
+    "sweet": false,
+    "pod": false,
+    "peel": false,
+    "size": 1,
+    "native": "asia"
+   }
+  },
+  {
+   "id": "seaweed",
+   "name": "Seaweed",
+   "aliases": [
+    "nori",
+    "kelp"
+   ],
+   "pop": 30,
+   "tags": {
+    "kind": "vegetable",
+    "grows": "plant",
+    "raw": true,
+    "leafy": true,
+    "sweet": false,
+    "pod": false,
+    "peel": false,
+    "size": 3,
+    "native": "asia"
+   }
+  },
+  {
+   "id": "gherkin",
+   "name": "Gherkin",
+   "aliases": [
+    "pickle",
+    "pickles",
+    "gherkins"
+   ],
+   "pop": 30,
+   "tags": {
+    "kind": "vegetable",
+    "grows": "vine",
+    "raw": true,
+    "leafy": false,
+    "sweet": false,
+    "pod": false,
+    "peel": false,
+    "size": 2,
+    "native": "asia"
+   }
+  },
+  {
+   "id": "salad",
+   "name": "Salad",
+   "aliases": [
+    "green salad",
+    "side salad"
+   ],
+   "pop": 30,
+   "tags": {
+    "kind": "dish",
+    "grows": "made",
+    "raw": true,
+    "leafy": true,
+    "sweet": false,
+    "pod": false,
+    "peel": false,
+    "size": 3,
+    "native": "europe"
+   }
+  },
+  {
+   "id": "green-chilli",
+   "name": "Green chilli",
+   "aliases": [
+    "chilli",
+    "chili",
+    "green chili"
+   ],
+   "pop": 25,
+   "tags": {
+    "kind": "vegetable",
+    "grows": "plant",
+    "raw": false,
+    "leafy": false,
+    "sweet": false,
+    "pod": false,
+    "peel": false,
+    "size": 2,
+    "native": "americas"
+   }
+  },
+  {
+   "id": "okra",
+   "name": "Okra",
+   "aliases": [
+    "ladies fingers",
+    "bhindi"
+   ],
+   "pop": 25,
+   "tags": {
+    "kind": "vegetable",
+    "grows": "plant",
+    "raw": false,
+    "leafy": false,
+    "sweet": false,
+    "pod": true,
+    "peel": false,
+    "size": 2,
+    "native": "africa"
+   }
+  },
+  {
+   "id": "artichoke",
+   "name": "Artichoke",
+   "aliases": [
+    "globe artichoke"
+   ],
+   "pop": 25,
+   "tags": {
+    "kind": "vegetable",
+    "grows": "plant",
+    "raw": false,
+    "leafy": true,
+    "sweet": false,
+    "pod": false,
+    "peel": true,
+    "size": 3,
+    "native": "africa"
+   }
+  },
+  {
+   "id": "honeydew-melon",
+   "name": "Honeydew melon",
+   "aliases": [
+    "honeydew",
+    "melon"
+   ],
+   "pop": 25,
+   "tags": {
+    "kind": "fruit",
+    "grows": "vine",
+    "raw": true,
+    "leafy": false,
+    "sweet": true,
+    "pod": false,
+    "peel": true,
+    "size": 3,
+    "native": "africa"
+   }
+  },
+  {
+   "id": "mushy-peas",
+   "name": "Mushy peas",
+   "pop": 25,
+   "tags": {
+    "kind": "dish",
+    "grows": "made",
+    "raw": false,
+    "leafy": false,
+    "sweet": false,
+    "pod": false,
+    "peel": false,
+    "size": 3,
+    "native": "europe"
+   }
+  },
+  {
+   "id": "mint-choc-chip-ice-cream",
+   "name": "Mint choc chip ice cream",
+   "aliases": [
+    "mint ice cream",
+    "mint chocolate chip"
+   ],
+   "pop": 25,
+   "tags": {
+    "kind": "sweet",
+    "grows": "made",
+    "raw": false,
+    "leafy": false,
+    "sweet": true,
+    "pod": false,
+    "peel": false,
+    "size": 3,
+    "native": "americas"
+   }
+  },
+  {
+   "id": "watercress",
+   "name": "Watercress",
+   "aliases": [
+    "cress"
+   ],
+   "pop": 20,
+   "tags": {
+    "kind": "vegetable",
+    "grows": "plant",
+    "raw": true,
+    "leafy": true,
+    "sweet": false,
+    "pod": false,
+    "peel": false,
+    "size": 3,
+    "native": "europe"
+   }
+  },
+  {
+   "id": "pak-choi",
+   "name": "Pak choi",
+   "aliases": [
+    "bok choy",
+    "bok choi"
+   ],
+   "pop": 20,
+   "tags": {
+    "kind": "vegetable",
+    "grows": "plant",
+    "raw": false,
+    "leafy": true,
+    "sweet": false,
+    "pod": false,
+    "peel": false,
+    "size": 3,
+    "native": "asia"
+   }
+  },
+  {
+   "id": "gooseberry",
+   "name": "Gooseberry",
+   "aliases": [
+    "gooseberries"
+   ],
+   "pop": 20,
+   "tags": {
+    "kind": "fruit",
+    "grows": "bush",
+    "raw": true,
+    "leafy": false,
+    "sweet": false,
+    "pod": false,
+    "peel": false,
+    "size": 1,
+    "native": "europe"
+   }
+  },
+  {
+   "id": "mangetout",
+   "name": "Mangetout",
+   "aliases": [
+    "snow peas",
+    "sugar snap peas",
+    "sugar snaps"
+   ],
+   "pop": 20,
+   "tags": {
+    "kind": "vegetable",
+    "grows": "vine",
+    "raw": true,
+    "leafy": false,
+    "sweet": true,
+    "pod": true,
+    "peel": false,
+    "size": 2,
+    "native": "asia"
+   }
+  },
+  {
+   "id": "broad-beans",
+   "name": "Broad beans",
+   "aliases": [
+    "fava beans",
+    "broad bean"
+   ],
+   "pop": 20,
+   "tags": {
+    "kind": "vegetable",
+    "grows": "plant",
+    "raw": false,
+    "leafy": false,
+    "sweet": false,
+    "pod": true,
+    "peel": true,
+    "size": 1,
+    "native": "africa"
+   }
+  },
+  {
+   "id": "key-lime-pie",
+   "name": "Key lime pie",
+   "aliases": [
+    "lime pie"
+   ],
+   "pop": 20,
+   "tags": {
+    "kind": "sweet",
+    "grows": "made",
+    "raw": false,
+    "leafy": false,
+    "sweet": true,
+    "pod": false,
+    "peel": false,
+    "size": 3,
+    "native": "americas"
+   }
+  },
+  {
+   "id": "green-curry",
+   "name": "Green curry",
+   "aliases": [
+    "thai green curry"
+   ],
+   "pop": 20,
+   "tags": {
+    "kind": "dish",
+    "grows": "made",
+    "raw": false,
+    "leafy": false,
+    "sweet": false,
+    "pod": false,
+    "peel": false,
+    "size": 3,
+    "native": "asia"
+   }
+  },
+  {
+   "id": "pea-soup",
+   "name": "Pea soup",
+   "aliases": [
+    "split pea soup"
+   ],
+   "pop": 15,
+   "tags": {
+    "kind": "dish",
+    "grows": "made",
+    "raw": false,
+    "leafy": false,
+    "sweet": false,
+    "pod": false,
+    "peel": false,
+    "size": 3,
+    "native": "europe"
+   }
+  },
+  {
+   "id": "chives",
+   "name": "Chives",
+   "pop": 15,
+   "tags": {
+    "kind": "herb",
+    "grows": "plant",
+    "raw": true,
+    "leafy": true,
+    "sweet": false,
+    "pod": false,
+    "peel": false,
+    "size": 1,
+    "native": "europe"
+   }
+  },
+  {
+   "id": "lime-jelly",
+   "name": "Lime jelly",
+   "aliases": [
+    "green jelly",
+    "jelly",
+    "jello"
+   ],
+   "pop": 15,
+   "tags": {
+    "kind": "sweet",
+    "grows": "made",
+    "raw": false,
+    "leafy": false,
+    "sweet": true,
+    "pod": false,
+    "peel": false,
+    "size": 3,
+    "native": "americas"
+   }
+  },
+  {
+   "id": "green-smoothie",
+   "name": "Green smoothie",
+   "aliases": [
+    "smoothie"
+   ],
+   "pop": 15,
+   "tags": {
+    "kind": "drink",
+    "grows": "made",
+    "raw": true,
+    "leafy": false,
+    "sweet": false,
+    "pod": false,
+    "peel": false,
+    "size": 3,
+    "native": "americas"
+   }
+  },
+  {
+   "id": "fennel",
+   "name": "Fennel",
+   "pop": 15,
+   "tags": {
+    "kind": "vegetable",
+    "grows": "plant",
+    "raw": true,
+    "leafy": false,
+    "sweet": false,
+    "pod": false,
+    "peel": false,
+    "size": 3,
+    "native": "europe"
+   }
+  },
+  {
+   "id": "lima-beans",
+   "name": "Lima beans",
+   "aliases": [
+    "butter beans"
+   ],
+   "pop": 10,
+   "tags": {
+    "kind": "vegetable",
+    "grows": "vine",
+    "raw": false,
+    "leafy": false,
+    "sweet": false,
+    "pod": true,
+    "peel": true,
+    "size": 1,
+    "native": "americas"
+   }
+  },
+  {
+   "id": "dill",
+   "name": "Dill",
+   "pop": 10,
+   "tags": {
+    "kind": "herb",
+    "grows": "plant",
+    "raw": true,
+    "leafy": true,
+    "sweet": false,
+    "pod": false,
+    "peel": false,
+    "size": 1,
+    "native": "europe"
+   }
+  },
+  {
+   "id": "sage",
+   "name": "Sage",
+   "pop": 10,
+   "tags": {
+    "kind": "herb",
+    "grows": "bush",
+    "raw": false,
+    "leafy": true,
+    "sweet": false,
+    "pod": false,
+    "peel": false,
+    "size": 1,
+    "native": "europe"
+   }
+  },
+  {
+   "id": "pistachio-ice-cream",
+   "name": "Pistachio ice cream",
+   "pop": 10,
+   "tags": {
+    "kind": "sweet",
+    "grows": "made",
+    "raw": false,
+    "leafy": false,
+    "sweet": true,
+    "pod": false,
+    "peel": false,
+    "size": 3,
+    "native": "europe"
+   }
+  },
+  {
+   "id": "swiss-chard",
+   "name": "Swiss chard",
+   "aliases": [
+    "chard"
+   ],
+   "pop": 10,
+   "tags": {
+    "kind": "vegetable",
+    "grows": "plant",
+    "raw": false,
+    "leafy": true,
+    "sweet": false,
+    "pod": false,
+    "peel": false,
+    "size": 3,
+    "native": "europe"
+   }
+  },
+  {
+   "id": "collard-greens",
+   "name": "Collard greens",
+   "aliases": [
+    "collards",
+    "greens",
+    "spring greens"
+   ],
+   "pop": 10,
+   "tags": {
+    "kind": "vegetable",
+    "grows": "plant",
+    "raw": false,
+    "leafy": true,
+    "sweet": false,
+    "pod": false,
+    "peel": false,
+    "size": 3,
+    "native": "europe"
+   }
+  },
+  {
+   "id": "romanesco",
+   "name": "Romanesco",
+   "pop": 10,
+   "tags": {
+    "kind": "vegetable",
+    "grows": "plant",
+    "raw": false,
+    "leafy": false,
+    "sweet": false,
+    "pod": false,
+    "peel": false,
+    "size": 3,
+    "native": "europe"
+   }
+  },
+  {
+   "id": "green-lentils",
+   "name": "Green lentils",
+   "aliases": [
+    "lentils"
+   ],
+   "pop": 10,
+   "tags": {
+    "kind": "vegetable",
+    "grows": "plant",
+    "raw": false,
+    "leafy": false,
+    "sweet": false,
+    "pod": true,
+    "peel": false,
+    "size": 1,
+    "native": "asia"
+   }
+  },
+  {
+   "id": "pumpkin-seeds",
+   "name": "Pumpkin seeds",
+   "aliases": [
+    "pepitas"
+   ],
+   "pop": 10,
+   "tags": {
+    "kind": "nut",
+    "grows": "vine",
+    "raw": true,
+    "leafy": false,
+    "sweet": false,
+    "pod": false,
+    "peel": true,
+    "size": 1,
+    "native": "americas"
+   }
+  },
+  {
+   "id": "salsa-verde",
+   "name": "Salsa verde",
+   "pop": 10,
+   "tags": {
+    "kind": "dish",
+    "grows": "made",
+    "raw": true,
+    "leafy": false,
+    "sweet": false,
+    "pod": false,
+    "peel": false,
+    "size": 3,
+    "native": "americas"
+   }
+  },
+  {
+   "id": "absinthe",
+   "name": "Absinthe",
+   "pop": 10,
+   "tags": {
+    "kind": "drink",
+    "grows": "made",
+    "raw": false,
+    "leafy": false,
+    "sweet": false,
+    "pod": false,
+    "peel": false,
+    "size": 3,
+    "native": "europe"
+   }
+  },
+  {
+   "id": "kohlrabi",
+   "name": "Kohlrabi",
+   "pop": 5,
+   "tags": {
+    "kind": "vegetable",
+    "grows": "plant",
+    "raw": false,
+    "leafy": false,
+    "sweet": false,
+    "pod": false,
+    "peel": true,
+    "size": 3,
+    "native": "europe"
+   }
+  },
+  {
+   "id": "tomatillo",
+   "name": "Tomatillo",
+   "aliases": [
+    "tomatillos"
+   ],
+   "pop": 5,
+   "tags": {
+    "kind": "fruit",
+    "grows": "plant",
+    "raw": false,
+    "leafy": false,
+    "sweet": false,
+    "pod": false,
+    "peel": true,
+    "size": 2,
+    "native": "americas"
+   }
+  },
+  {
+   "id": "green-tomato",
+   "name": "Green tomato",
+   "aliases": [
+    "green tomatoes"
+   ],
+   "pop": 5,
+   "tags": {
+    "kind": "fruit",
+    "grows": "vine",
+    "raw": false,
+    "leafy": false,
+    "sweet": false,
+    "pod": false,
+    "peel": false,
+    "size": 2,
+    "native": "americas"
+   }
+  },
+  {
+   "id": "feijoa",
+   "name": "Feijoa",
+   "aliases": [
+    "pineapple guava"
+   ],
+   "pop": 5,
+   "tags": {
+    "kind": "fruit",
+    "grows": "tree",
+    "raw": true,
+    "leafy": false,
+    "sweet": true,
+    "pod": false,
+    "peel": true,
+    "size": 2,
+    "native": "americas"
+   }
+  },
+  {
+   "id": "custard-apple",
+   "name": "Custard apple",
+   "aliases": [
+    "cherimoya",
+    "sweetsop"
+   ],
+   "pop": 5,
+   "tags": {
+    "kind": "fruit",
+    "grows": "tree",
+    "raw": true,
+    "leafy": false,
+    "sweet": true,
+    "pod": false,
+    "peel": true,
+    "size": 3,
+    "native": "americas"
+   }
+  },
+  {
+   "id": "mung-beans",
+   "name": "Mung beans",
+   "aliases": [
+    "moong"
+   ],
+   "pop": 5,
+   "tags": {
+    "kind": "vegetable",
+    "grows": "plant",
+    "raw": false,
+    "leafy": false,
+    "sweet": false,
+    "pod": true,
+    "peel": false,
+    "size": 1,
+    "native": "asia"
+   }
+  },
+  {
+   "id": "spirulina",
+   "name": "Spirulina",
+   "pop": 5,
+   "tags": {
+    "kind": "vegetable",
+    "grows": "plant",
+    "raw": false,
+    "leafy": false,
+    "sweet": false,
+    "pod": false,
+    "peel": false,
+    "size": 1,
+    "native": "americas"
+   }
+  },
+  {
+   "id": "pandan",
+   "name": "Pandan",
+   "aliases": [
+    "pandan cake"
+   ],
+   "pop": 5,
+   "tags": {
+    "kind": "herb",
+    "grows": "plant",
+    "raw": false,
+    "leafy": true,
+    "sweet": true,
+    "pod": false,
+    "peel": false,
+    "size": 3,
+    "native": "asia"
+   }
+  },
+  {
+   "id": "sorrel",
+   "name": "Sorrel",
+   "pop": 5,
+   "tags": {
+    "kind": "herb",
+    "grows": "plant",
+    "raw": true,
+    "leafy": true,
+    "sweet": false,
+    "pod": false,
+    "peel": false,
+    "size": 1,
+    "native": "europe"
+   }
+  },
+  {
+   "id": "greengage",
+   "name": "Greengage",
+   "aliases": [
+    "greengages"
+   ],
+   "pop": 5,
+   "tags": {
+    "kind": "fruit",
+    "grows": "tree",
+    "raw": true,
+    "leafy": false,
+    "sweet": true,
+    "pod": false,
+    "peel": false,
+    "size": 2,
+    "native": "asia"
+   }
+  },
+  {
+   "id": "creme-de-menthe",
+   "name": "Crème de menthe",
+   "aliases": [
+    "creme de menthe"
+   ],
+   "pop": 5,
+   "tags": {
+    "kind": "drink",
+    "grows": "made",
+    "raw": false,
+    "leafy": false,
+    "sweet": true,
+    "pod": false,
+    "peel": false,
+    "size": 3,
+    "native": "europe"
+   }
+  }
+ ]
+}

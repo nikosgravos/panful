@@ -1,0 +1,50 @@
+{
+  "id": "hairstyle-loose-midlength",
+  "area": "home",
+  "prompt": "Name a hairstyle",
+  "poolId": "hairstyle",
+  "difficulty": "medium",
+  "vein": "Loose mid-length styles from the 60s on",
+  "filters": [
+    {
+      "rule": "Not tied, pinned or knotted",
+      "test": {
+        "tag": "tied",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Not mainly worn by men",
+      "test": {
+        "tag": "who",
+        "op": "!=",
+        "value": "men"
+      }
+    },
+    {
+      "rule": "Jaw- to shoulder-length",
+      "test": {
+        "tag": "length",
+        "op": "==",
+        "value": "medium"
+      }
+    },
+    {
+      "rule": "Doesn't stand up or pile high",
+      "test": {
+        "tag": "upright",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Most famous from the 1960s on",
+      "test": {
+        "tag": "decade",
+        "op": ">=",
+        "value": 1960
+      }
+    }
+  ]
+}

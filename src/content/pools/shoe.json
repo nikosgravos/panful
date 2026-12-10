@@ -1,0 +1,1259 @@
+{
+ "id": "shoe",
+ "title": "Shoes",
+ "rules": "A type or style of shoe, boot or sandal, by its everyday name (trainers, flip-flops, wellies). Brands count when people use them as the name of the shoe (Crocs, Uggs, Converse). ankle = covers the ankle. heel = flat (no real heel), low (a small heel), high. laces = usually has laces. open = open toes. womens = mostly worn by women and girls. sport = made for a sport, dance or exercise. material = what it's mostly made of: leather (suede and fake leather count), rubber, fabric, plastic (foam counts), wood, sheepskin. brandName = its name is a brand. indoor = mostly worn indoors.",
+ "source": "Hand-made list: scripts/pools/lists/shoe.txt (npm run pool:list shoe)",
+ "built": "2026-12-10",
+ "answers": [
+  {
+   "id": "trainers",
+   "name": "Trainers",
+   "aliases": [
+    "sneakers",
+    "trainer",
+    "sneaker",
+    "running shoes",
+    "tennis shoes",
+    "kicks",
+    "running shoe"
+   ],
+   "pop": 100,
+   "tags": {
+    "ankle": false,
+    "heel": "flat",
+    "laces": true,
+    "open": false,
+    "womens": false,
+    "sport": true,
+    "material": "fabric",
+    "brandName": false,
+    "indoor": false
+   }
+  },
+  {
+   "id": "boots",
+   "name": "Boots",
+   "aliases": [
+    "boot"
+   ],
+   "pop": 90,
+   "tags": {
+    "ankle": true,
+    "heel": "low",
+    "laces": true,
+    "open": false,
+    "womens": false,
+    "sport": false,
+    "material": "leather",
+    "brandName": false,
+    "indoor": false
+   }
+  },
+  {
+   "id": "sandals",
+   "name": "Sandals",
+   "aliases": [
+    "sandal"
+   ],
+   "pop": 90,
+   "tags": {
+    "ankle": false,
+    "heel": "flat",
+    "laces": false,
+    "open": true,
+    "womens": false,
+    "sport": false,
+    "material": "leather",
+    "brandName": false,
+    "indoor": false
+   }
+  },
+  {
+   "id": "flip-flops",
+   "name": "Flip-flops",
+   "aliases": [
+    "flip flops",
+    "flip flop",
+    "thongs",
+    "jandals"
+   ],
+   "pop": 90,
+   "tags": {
+    "ankle": false,
+    "heel": "flat",
+    "laces": false,
+    "open": true,
+    "womens": false,
+    "sport": false,
+    "material": "rubber",
+    "brandName": false,
+    "indoor": false
+   }
+  },
+  {
+   "id": "high-heels",
+   "name": "High heels",
+   "aliases": [
+    "heels",
+    "high heel",
+    "pumps"
+   ],
+   "pop": 90,
+   "tags": {
+    "ankle": false,
+    "heel": "high",
+    "laces": false,
+    "open": false,
+    "womens": true,
+    "sport": false,
+    "material": "leather",
+    "brandName": false,
+    "indoor": false
+   }
+  },
+  {
+   "id": "slippers",
+   "name": "Slippers",
+   "aliases": [
+    "slipper",
+    "house shoes"
+   ],
+   "pop": 85,
+   "tags": {
+    "ankle": false,
+    "heel": "flat",
+    "laces": false,
+    "open": false,
+    "womens": false,
+    "sport": false,
+    "material": "fabric",
+    "brandName": false,
+    "indoor": true
+   }
+  },
+  {
+   "id": "wellies",
+   "name": "Wellies",
+   "aliases": [
+    "wellington boots",
+    "wellington",
+    "wellingtons",
+    "rain boots",
+    "rubber boots",
+    "gumboots",
+    "galoshes",
+    "welly"
+   ],
+   "pop": 75,
+   "tags": {
+    "ankle": true,
+    "heel": "flat",
+    "laces": false,
+    "open": false,
+    "womens": false,
+    "sport": false,
+    "material": "rubber",
+    "brandName": false,
+    "indoor": false
+   }
+  },
+  {
+   "id": "crocs",
+   "name": "Crocs",
+   "aliases": [
+    "croc"
+   ],
+   "pop": 75,
+   "tags": {
+    "ankle": false,
+    "heel": "flat",
+    "laces": false,
+    "open": false,
+    "womens": false,
+    "sport": false,
+    "material": "plastic",
+    "brandName": true,
+    "indoor": false
+   }
+  },
+  {
+   "id": "converse",
+   "name": "Converse",
+   "aliases": [
+    "chucks",
+    "chuck taylors",
+    "all stars"
+   ],
+   "pop": 70,
+   "tags": {
+    "ankle": true,
+    "heel": "flat",
+    "laces": true,
+    "open": false,
+    "womens": false,
+    "sport": false,
+    "material": "fabric",
+    "brandName": true,
+    "indoor": false
+   }
+  },
+  {
+   "id": "uggs",
+   "name": "Uggs",
+   "aliases": [
+    "ugg boots",
+    "ugg",
+    "ugg boot"
+   ],
+   "pop": 70,
+   "tags": {
+    "ankle": true,
+    "heel": "flat",
+    "laces": false,
+    "open": false,
+    "womens": true,
+    "sport": false,
+    "material": "sheepskin",
+    "brandName": true,
+    "indoor": false
+   }
+  },
+  {
+   "id": "loafers",
+   "name": "Loafers",
+   "aliases": [
+    "loafer",
+    "penny loafers"
+   ],
+   "pop": 70,
+   "tags": {
+    "ankle": false,
+    "heel": "low",
+    "laces": false,
+    "open": false,
+    "womens": false,
+    "sport": false,
+    "material": "leather",
+    "brandName": false,
+    "indoor": false
+   }
+  },
+  {
+   "id": "stilettos",
+   "name": "Stilettos",
+   "aliases": [
+    "stiletto",
+    "stiletto heels"
+   ],
+   "pop": 65,
+   "tags": {
+    "ankle": false,
+    "heel": "high",
+    "laces": false,
+    "open": false,
+    "womens": true,
+    "sport": false,
+    "material": "leather",
+    "brandName": false,
+    "indoor": false
+   }
+  },
+  {
+   "id": "cowboy-boots",
+   "name": "Cowboy boots",
+   "aliases": [
+    "western boots",
+    "cowboy boot"
+   ],
+   "pop": 65,
+   "tags": {
+    "ankle": true,
+    "heel": "low",
+    "laces": false,
+    "open": false,
+    "womens": false,
+    "sport": false,
+    "material": "leather",
+    "brandName": false,
+    "indoor": false
+   }
+  },
+  {
+   "id": "doc-martens",
+   "name": "Doc Martens",
+   "aliases": [
+    "docs",
+    "dr martens",
+    "doc marten",
+    "dms",
+    "dr. martens"
+   ],
+   "pop": 60,
+   "tags": {
+    "ankle": true,
+    "heel": "low",
+    "laces": true,
+    "open": false,
+    "womens": false,
+    "sport": false,
+    "material": "leather",
+    "brandName": true,
+    "indoor": false
+   }
+  },
+  {
+   "id": "ballet-flats",
+   "name": "Ballet flats",
+   "aliases": [
+    "flats",
+    "ballerinas",
+    "ballet pumps"
+   ],
+   "pop": 55,
+   "tags": {
+    "ankle": false,
+    "heel": "flat",
+    "laces": false,
+    "open": false,
+    "womens": true,
+    "sport": false,
+    "material": "leather",
+    "brandName": false,
+    "indoor": false
+   }
+  },
+  {
+   "id": "brogues",
+   "name": "Brogues",
+   "aliases": [
+    "brogue"
+   ],
+   "pop": 55,
+   "tags": {
+    "ankle": false,
+    "heel": "low",
+    "laces": true,
+    "open": false,
+    "womens": false,
+    "sport": false,
+    "material": "leather",
+    "brandName": false,
+    "indoor": false
+   }
+  },
+  {
+   "id": "clogs",
+   "name": "Clogs",
+   "aliases": [
+    "clog",
+    "wooden clogs",
+    "klompen"
+   ],
+   "pop": 55,
+   "tags": {
+    "ankle": false,
+    "heel": "low",
+    "laces": false,
+    "open": false,
+    "womens": false,
+    "sport": false,
+    "material": "wood",
+    "brandName": false,
+    "indoor": false
+   }
+  },
+  {
+   "id": "hiking-boots",
+   "name": "Hiking boots",
+   "aliases": [
+    "walking boots",
+    "hiking boot",
+    "walking boot"
+   ],
+   "pop": 55,
+   "tags": {
+    "ankle": true,
+    "heel": "low",
+    "laces": true,
+    "open": false,
+    "womens": false,
+    "sport": true,
+    "material": "leather",
+    "brandName": false,
+    "indoor": false
+   }
+  },
+  {
+   "id": "football-boots",
+   "name": "Football boots",
+   "aliases": [
+    "cleats",
+    "soccer cleats",
+    "studs",
+    "football boot",
+    "soccer boots"
+   ],
+   "pop": 55,
+   "tags": {
+    "ankle": false,
+    "heel": "flat",
+    "laces": true,
+    "open": false,
+    "womens": false,
+    "sport": true,
+    "material": "leather",
+    "brandName": false,
+    "indoor": false
+   }
+  },
+  {
+   "id": "ballet-shoes",
+   "name": "Ballet shoes",
+   "aliases": [
+    "pointe shoes",
+    "ballet slippers",
+    "pointe shoe"
+   ],
+   "pop": 50,
+   "tags": {
+    "ankle": false,
+    "heel": "flat",
+    "laces": false,
+    "open": false,
+    "womens": true,
+    "sport": true,
+    "material": "fabric",
+    "brandName": false,
+    "indoor": true
+   }
+  },
+  {
+   "id": "oxfords",
+   "name": "Oxfords",
+   "aliases": [
+    "oxford shoes",
+    "oxford"
+   ],
+   "pop": 50,
+   "tags": {
+    "ankle": false,
+    "heel": "low",
+    "laces": true,
+    "open": false,
+    "womens": false,
+    "sport": false,
+    "material": "leather",
+    "brandName": false,
+    "indoor": false
+   }
+  },
+  {
+   "id": "moccasins",
+   "name": "Moccasins",
+   "aliases": [
+    "moccasin"
+   ],
+   "pop": 50,
+   "tags": {
+    "ankle": false,
+    "heel": "flat",
+    "laces": false,
+    "open": false,
+    "womens": false,
+    "sport": false,
+    "material": "leather",
+    "brandName": false,
+    "indoor": false
+   }
+  },
+  {
+   "id": "wedges",
+   "name": "Wedges",
+   "aliases": [
+    "wedge heels",
+    "wedge"
+   ],
+   "pop": 50,
+   "tags": {
+    "ankle": false,
+    "heel": "high",
+    "laces": false,
+    "open": false,
+    "womens": true,
+    "sport": false,
+    "material": "leather",
+    "brandName": false,
+    "indoor": false
+   }
+  },
+  {
+   "id": "chelsea-boots",
+   "name": "Chelsea boots",
+   "aliases": [
+    "chelsea boot"
+   ],
+   "pop": 50,
+   "tags": {
+    "ankle": true,
+    "heel": "low",
+    "laces": false,
+    "open": false,
+    "womens": false,
+    "sport": false,
+    "material": "leather",
+    "brandName": false,
+    "indoor": false
+   }
+  },
+  {
+   "id": "ice-skates",
+   "name": "Ice skates",
+   "aliases": [
+    "skates",
+    "figure skates",
+    "hockey skates",
+    "ice skate"
+   ],
+   "pop": 50,
+   "tags": {
+    "ankle": true,
+    "heel": "flat",
+    "laces": true,
+    "open": false,
+    "womens": false,
+    "sport": true,
+    "material": "leather",
+    "brandName": false,
+    "indoor": false
+   }
+  },
+  {
+   "id": "espadrilles",
+   "name": "Espadrilles",
+   "aliases": [
+    "espadrille"
+   ],
+   "pop": 45,
+   "tags": {
+    "ankle": false,
+    "heel": "flat",
+    "laces": false,
+    "open": false,
+    "womens": false,
+    "sport": false,
+    "material": "fabric",
+    "brandName": false,
+    "indoor": false
+   }
+  },
+  {
+   "id": "platform-shoes",
+   "name": "Platform shoes",
+   "aliases": [
+    "platforms",
+    "platform"
+   ],
+   "pop": 45,
+   "tags": {
+    "ankle": false,
+    "heel": "high",
+    "laces": false,
+    "open": false,
+    "womens": true,
+    "sport": false,
+    "material": "leather",
+    "brandName": false,
+    "indoor": false
+   }
+  },
+  {
+   "id": "roller-skates",
+   "name": "Roller skates",
+   "aliases": [
+    "rollerskates",
+    "rollerblades",
+    "inline skates",
+    "roller skate"
+   ],
+   "pop": 45,
+   "tags": {
+    "ankle": true,
+    "heel": "flat",
+    "laces": true,
+    "open": false,
+    "womens": false,
+    "sport": true,
+    "material": "plastic",
+    "brandName": false,
+    "indoor": false
+   }
+  },
+  {
+   "id": "ski-boots",
+   "name": "Ski boots",
+   "aliases": [
+    "ski boot"
+   ],
+   "pop": 45,
+   "tags": {
+    "ankle": true,
+    "heel": "flat",
+    "laces": false,
+    "open": false,
+    "womens": false,
+    "sport": true,
+    "material": "plastic",
+    "brandName": false,
+    "indoor": false
+   }
+  },
+  {
+   "id": "birkenstocks",
+   "name": "Birkenstocks",
+   "aliases": [
+    "birkenstock",
+    "birks"
+   ],
+   "pop": 45,
+   "tags": {
+    "ankle": false,
+    "heel": "flat",
+    "laces": false,
+    "open": true,
+    "womens": false,
+    "sport": false,
+    "material": "leather",
+    "brandName": true,
+    "indoor": false
+   }
+  },
+  {
+   "id": "vans",
+   "name": "Vans",
+   "pop": 45,
+   "tags": {
+    "ankle": false,
+    "heel": "flat",
+    "laces": true,
+    "open": false,
+    "womens": false,
+    "sport": true,
+    "material": "fabric",
+    "brandName": true,
+    "indoor": false
+   }
+  },
+  {
+   "id": "jordans",
+   "name": "Jordans",
+   "aliases": [
+    "air jordans",
+    "nike jordans"
+   ],
+   "pop": 45,
+   "tags": {
+    "ankle": true,
+    "heel": "flat",
+    "laces": true,
+    "open": false,
+    "womens": false,
+    "sport": true,
+    "material": "leather",
+    "brandName": true,
+    "indoor": false
+   }
+  },
+  {
+   "id": "mules",
+   "name": "Mules",
+   "aliases": [
+    "mule"
+   ],
+   "pop": 40,
+   "tags": {
+    "ankle": false,
+    "heel": "low",
+    "laces": false,
+    "open": false,
+    "womens": true,
+    "sport": false,
+    "material": "leather",
+    "brandName": false,
+    "indoor": false
+   }
+  },
+  {
+   "id": "snow-boots",
+   "name": "Snow boots",
+   "aliases": [
+    "snow boot"
+   ],
+   "pop": 40,
+   "tags": {
+    "ankle": true,
+    "heel": "flat",
+    "laces": false,
+    "open": false,
+    "womens": false,
+    "sport": false,
+    "material": "rubber",
+    "brandName": false,
+    "indoor": false
+   }
+  },
+  {
+   "id": "combat-boots",
+   "name": "Combat boots",
+   "aliases": [
+    "army boots",
+    "military boots",
+    "combat boot"
+   ],
+   "pop": 40,
+   "tags": {
+    "ankle": true,
+    "heel": "flat",
+    "laces": true,
+    "open": false,
+    "womens": false,
+    "sport": false,
+    "material": "leather",
+    "brandName": false,
+    "indoor": false
+   }
+  },
+  {
+   "id": "ankle-boots",
+   "name": "Ankle boots",
+   "aliases": [
+    "booties",
+    "ankle boot"
+   ],
+   "pop": 40,
+   "tags": {
+    "ankle": true,
+    "heel": "low",
+    "laces": false,
+    "open": false,
+    "womens": true,
+    "sport": false,
+    "material": "leather",
+    "brandName": false,
+    "indoor": false
+   }
+  },
+  {
+   "id": "timberlands",
+   "name": "Timberlands",
+   "aliases": [
+    "timbs",
+    "timberland boots",
+    "timberland"
+   ],
+   "pop": 40,
+   "tags": {
+    "ankle": true,
+    "heel": "low",
+    "laces": true,
+    "open": false,
+    "womens": false,
+    "sport": false,
+    "material": "leather",
+    "brandName": true,
+    "indoor": false
+   }
+  },
+  {
+   "id": "sliders",
+   "name": "Sliders",
+   "aliases": [
+    "slides",
+    "pool slides",
+    "slider"
+   ],
+   "pop": 40,
+   "tags": {
+    "ankle": false,
+    "heel": "flat",
+    "laces": false,
+    "open": true,
+    "womens": false,
+    "sport": false,
+    "material": "rubber",
+    "brandName": false,
+    "indoor": false
+   }
+  },
+  {
+   "id": "tap-shoes",
+   "name": "Tap shoes",
+   "aliases": [
+    "tap shoe"
+   ],
+   "pop": 35,
+   "tags": {
+    "ankle": false,
+    "heel": "low",
+    "laces": true,
+    "open": false,
+    "womens": false,
+    "sport": true,
+    "material": "leather",
+    "brandName": false,
+    "indoor": true
+   }
+  },
+  {
+   "id": "golf-shoes",
+   "name": "Golf shoes",
+   "aliases": [
+    "golf shoe"
+   ],
+   "pop": 35,
+   "tags": {
+    "ankle": false,
+    "heel": "flat",
+    "laces": true,
+    "open": false,
+    "womens": false,
+    "sport": true,
+    "material": "leather",
+    "brandName": false,
+    "indoor": false
+   }
+  },
+  {
+   "id": "bowling-shoes",
+   "name": "Bowling shoes",
+   "aliases": [
+    "bowling shoe"
+   ],
+   "pop": 35,
+   "tags": {
+    "ankle": false,
+    "heel": "flat",
+    "laces": true,
+    "open": false,
+    "womens": false,
+    "sport": true,
+    "material": "leather",
+    "brandName": false,
+    "indoor": true
+   }
+  },
+  {
+   "id": "knee-high-boots",
+   "name": "Knee-high boots",
+   "aliases": [
+    "knee high boots",
+    "long boots"
+   ],
+   "pop": 35,
+   "tags": {
+    "ankle": true,
+    "heel": "low",
+    "laces": false,
+    "open": false,
+    "womens": true,
+    "sport": false,
+    "material": "leather",
+    "brandName": false,
+    "indoor": false
+   }
+  },
+  {
+   "id": "mary-janes",
+   "name": "Mary Janes",
+   "aliases": [
+    "mary jane"
+   ],
+   "pop": 35,
+   "tags": {
+    "ankle": false,
+    "heel": "low",
+    "laces": false,
+    "open": false,
+    "womens": true,
+    "sport": false,
+    "material": "leather",
+    "brandName": false,
+    "indoor": false
+   }
+  },
+  {
+   "id": "boat-shoes",
+   "name": "Boat shoes",
+   "aliases": [
+    "deck shoes",
+    "topsiders",
+    "boat shoe"
+   ],
+   "pop": 35,
+   "tags": {
+    "ankle": false,
+    "heel": "flat",
+    "laces": true,
+    "open": false,
+    "womens": false,
+    "sport": false,
+    "material": "leather",
+    "brandName": false,
+    "indoor": false
+   }
+  },
+  {
+   "id": "work-boots",
+   "name": "Work boots",
+   "aliases": [
+    "steel toe boots",
+    "safety boots",
+    "steel toecaps",
+    "work boot"
+   ],
+   "pop": 35,
+   "tags": {
+    "ankle": true,
+    "heel": "low",
+    "laces": true,
+    "open": false,
+    "womens": false,
+    "sport": false,
+    "material": "leather",
+    "brandName": false,
+    "indoor": false
+   }
+  },
+  {
+   "id": "climbing-shoes",
+   "name": "Climbing shoes",
+   "aliases": [
+    "rock shoes",
+    "climbing shoe"
+   ],
+   "pop": 30,
+   "tags": {
+    "ankle": false,
+    "heel": "flat",
+    "laces": true,
+    "open": false,
+    "womens": false,
+    "sport": true,
+    "material": "rubber",
+    "brandName": false,
+    "indoor": false
+   }
+  },
+  {
+   "id": "kitten-heels",
+   "name": "Kitten heels",
+   "aliases": [
+    "kitten heel"
+   ],
+   "pop": 30,
+   "tags": {
+    "ankle": false,
+    "heel": "low",
+    "laces": false,
+    "open": false,
+    "womens": true,
+    "sport": false,
+    "material": "leather",
+    "brandName": false,
+    "indoor": false
+   }
+  },
+  {
+   "id": "gladiator-sandals",
+   "name": "Gladiator sandals",
+   "aliases": [
+    "gladiators"
+   ],
+   "pop": 30,
+   "tags": {
+    "ankle": false,
+    "heel": "flat",
+    "laces": false,
+    "open": true,
+    "womens": true,
+    "sport": false,
+    "material": "leather",
+    "brandName": false,
+    "indoor": false
+   }
+  },
+  {
+   "id": "plimsolls",
+   "name": "Plimsolls",
+   "aliases": [
+    "plimsoll",
+    "sandshoes",
+    "pe shoes"
+   ],
+   "pop": 30,
+   "tags": {
+    "ankle": false,
+    "heel": "flat",
+    "laces": true,
+    "open": false,
+    "womens": false,
+    "sport": true,
+    "material": "fabric",
+    "brandName": false,
+    "indoor": false
+   }
+  },
+  {
+   "id": "high-tops",
+   "name": "High-tops",
+   "aliases": [
+    "high tops",
+    "hi-tops",
+    "high top sneakers"
+   ],
+   "pop": 30,
+   "tags": {
+    "ankle": true,
+    "heel": "flat",
+    "laces": true,
+    "open": false,
+    "womens": false,
+    "sport": false,
+    "material": "fabric",
+    "brandName": false,
+    "indoor": false
+   }
+  },
+  {
+   "id": "moon-boots",
+   "name": "Moon Boots",
+   "aliases": [
+    "moon boot"
+   ],
+   "pop": 25,
+   "tags": {
+    "ankle": true,
+    "heel": "flat",
+    "laces": false,
+    "open": false,
+    "womens": false,
+    "sport": false,
+    "material": "fabric",
+    "brandName": true,
+    "indoor": false
+   }
+  },
+  {
+   "id": "thigh-high-boots",
+   "name": "Thigh-high boots",
+   "aliases": [
+    "over the knee boots",
+    "thigh high boots"
+   ],
+   "pop": 25,
+   "tags": {
+    "ankle": true,
+    "heel": "high",
+    "laces": false,
+    "open": false,
+    "womens": true,
+    "sport": false,
+    "material": "leather",
+    "brandName": false,
+    "indoor": false
+   }
+  },
+  {
+   "id": "slingbacks",
+   "name": "Slingbacks",
+   "aliases": [
+    "slingback"
+   ],
+   "pop": 25,
+   "tags": {
+    "ankle": false,
+    "heel": "low",
+    "laces": false,
+    "open": false,
+    "womens": true,
+    "sport": false,
+    "material": "leather",
+    "brandName": false,
+    "indoor": false
+   }
+  },
+  {
+   "id": "peep-toes",
+   "name": "Peep-toes",
+   "aliases": [
+    "peep toe",
+    "peep toes",
+    "peep-toe"
+   ],
+   "pop": 25,
+   "tags": {
+    "ankle": false,
+    "heel": "high",
+    "laces": false,
+    "open": true,
+    "womens": true,
+    "sport": false,
+    "material": "leather",
+    "brandName": false,
+    "indoor": false
+   }
+  },
+  {
+   "id": "desert-boots",
+   "name": "Desert boots",
+   "aliases": [
+    "chukka boots",
+    "chukkas",
+    "chukka"
+   ],
+   "pop": 25,
+   "tags": {
+    "ankle": true,
+    "heel": "flat",
+    "laces": true,
+    "open": false,
+    "womens": false,
+    "sport": false,
+    "material": "leather",
+    "brandName": false,
+    "indoor": false
+   }
+  },
+  {
+   "id": "waders",
+   "name": "Waders",
+   "aliases": [
+    "fishing waders"
+   ],
+   "pop": 25,
+   "tags": {
+    "ankle": true,
+    "heel": "flat",
+    "laces": false,
+    "open": false,
+    "womens": false,
+    "sport": false,
+    "material": "rubber",
+    "brandName": false,
+    "indoor": false
+   }
+  },
+  {
+   "id": "jelly-shoes",
+   "name": "Jelly shoes",
+   "aliases": [
+    "jellies",
+    "jelly sandals"
+   ],
+   "pop": 25,
+   "tags": {
+    "ankle": false,
+    "heel": "flat",
+    "laces": false,
+    "open": false,
+    "womens": true,
+    "sport": false,
+    "material": "plastic",
+    "brandName": false,
+    "indoor": false
+   }
+  },
+  {
+   "id": "court-shoes",
+   "name": "Court shoes",
+   "aliases": [
+    "court shoe"
+   ],
+   "pop": 25,
+   "tags": {
+    "ankle": false,
+    "heel": "high",
+    "laces": false,
+    "open": false,
+    "womens": true,
+    "sport": false,
+    "material": "leather",
+    "brandName": false,
+    "indoor": false
+   }
+  },
+  {
+   "id": "derby-shoes",
+   "name": "Derby shoes",
+   "aliases": [
+    "derbies",
+    "derby"
+   ],
+   "pop": 20,
+   "tags": {
+    "ankle": false,
+    "heel": "low",
+    "laces": true,
+    "open": false,
+    "womens": false,
+    "sport": false,
+    "material": "leather",
+    "brandName": false,
+    "indoor": false
+   }
+  },
+  {
+   "id": "running-spikes",
+   "name": "Running spikes",
+   "aliases": [
+    "spikes"
+   ],
+   "pop": 20,
+   "tags": {
+    "ankle": false,
+    "heel": "flat",
+    "laces": true,
+    "open": false,
+    "womens": false,
+    "sport": true,
+    "material": "fabric",
+    "brandName": false,
+    "indoor": false
+   }
+  },
+  {
+   "id": "geta",
+   "name": "Geta",
+   "pop": 15,
+   "tags": {
+    "ankle": false,
+    "heel": "low",
+    "laces": false,
+    "open": true,
+    "womens": false,
+    "sport": false,
+    "material": "wood",
+    "brandName": false,
+    "indoor": false
+   }
+  },
+  {
+   "id": "huaraches",
+   "name": "Huaraches",
+   "aliases": [
+    "huarache"
+   ],
+   "pop": 15,
+   "tags": {
+    "ankle": false,
+    "heel": "flat",
+    "laces": false,
+    "open": true,
+    "womens": false,
+    "sport": false,
+    "material": "leather",
+    "brandName": false,
+    "indoor": false
+   }
+  }
+ ]
+}

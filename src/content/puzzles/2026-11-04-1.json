@@ -1,0 +1,50 @@
+{
+  "id": "cookie-sandwich",
+  "area": "food",
+  "prompt": "Name a biscuit or cookie",
+  "poolId": "cookie",
+  "difficulty": "easy",
+  "vein": "Sandwich biscuits",
+  "filters": [
+    {
+      "rule": "Not from America",
+      "test": {
+        "tag": "from",
+        "op": "!=",
+        "value": "usa"
+      }
+    },
+    {
+      "rule": "No fruit or jam",
+      "test": {
+        "tag": "fruit",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "No ginger or spice",
+      "test": {
+        "tag": "spiced",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Not a brand name",
+      "test": {
+        "tag": "brandName",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Two biscuits with a filling",
+      "test": {
+        "tag": "sandwich",
+        "op": "==",
+        "value": true
+      }
+    }
+  ]
+}

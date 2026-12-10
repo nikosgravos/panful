@@ -1,0 +1,50 @@
+{
+  "id": "fightgame-sf-grapplers",
+  "area": "games",
+  "prompt": "Name a fighting game character",
+  "poolId": "fightgame",
+  "difficulty": "medium",
+  "vein": "Street Fighter men with no fireball",
+  "filters": [
+    {
+      "rule": "Not playable in Smash Ultimate",
+      "test": {
+        "tag": "smash",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "An ordinary human",
+      "test": {
+        "tag": "human",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "From Street Fighter",
+      "test": {
+        "tag": "series",
+        "op": "==",
+        "value": "streetfighter"
+      }
+    },
+    {
+      "rule": "Not a woman",
+      "test": {
+        "tag": "female",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "No fireball or thrown move",
+      "test": {
+        "tag": "projectile",
+        "op": "==",
+        "value": false
+      }
+    }
+  ]
+}

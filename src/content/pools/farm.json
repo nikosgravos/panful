@@ -1,0 +1,1282 @@
+{
+ "id": "farm",
+ "title": "Farm animals",
+ "rules": "An animal kept on farms, by its everyday name (cow, sheep, chicken). Males, females and young count as their own answers (bull, hen, lamb). legs = how many legs it has. milk = kept for its milk. eggs = people buy and eat its eggs. wool = gives wool or fleece. ridden = people ride it. horns = usually has horns or antlers. hooves = has hooves. young = a young animal. big = grows heavier than a grown-up person. native = where it was first farmed: asia (the Middle East counts), europe, africa, americas, australia. meat = eaten as meat in Britain or America. sex = male (a male animal's name: bull, ram, rooster), female (hen, ewe, mare), either. swims = spends much of its life in water.",
+ "source": "Hand-made list: scripts/pools/lists/farm.txt (npm run pool:list farm)",
+ "built": "2026-12-10",
+ "answers": [
+  {
+   "id": "cow",
+   "name": "Cow",
+   "aliases": [
+    "cows",
+    "cattle",
+    "dairy cow"
+   ],
+   "pop": 100,
+   "tags": {
+    "legs": 4,
+    "milk": true,
+    "eggs": false,
+    "wool": false,
+    "ridden": false,
+    "horns": true,
+    "hooves": true,
+    "young": false,
+    "big": true,
+    "native": "asia",
+    "meat": true,
+    "sex": "either",
+    "swims": false
+   }
+  },
+  {
+   "id": "pig",
+   "name": "Pig",
+   "aliases": [
+    "pigs",
+    "hog",
+    "hogs",
+    "swine"
+   ],
+   "pop": 95,
+   "tags": {
+    "legs": 4,
+    "milk": false,
+    "eggs": false,
+    "wool": false,
+    "ridden": false,
+    "horns": false,
+    "hooves": true,
+    "young": false,
+    "big": true,
+    "native": "asia",
+    "meat": true,
+    "sex": "either",
+    "swims": false
+   }
+  },
+  {
+   "id": "sheep",
+   "name": "Sheep",
+   "pop": 95,
+   "tags": {
+    "legs": 4,
+    "milk": false,
+    "eggs": false,
+    "wool": true,
+    "ridden": false,
+    "horns": false,
+    "hooves": true,
+    "young": false,
+    "big": false,
+    "native": "asia",
+    "meat": true,
+    "sex": "either",
+    "swims": false
+   }
+  },
+  {
+   "id": "chicken",
+   "name": "Chicken",
+   "aliases": [
+    "chickens",
+    "chook"
+   ],
+   "pop": 95,
+   "tags": {
+    "legs": 2,
+    "milk": false,
+    "eggs": true,
+    "wool": false,
+    "ridden": false,
+    "horns": false,
+    "hooves": false,
+    "young": false,
+    "big": false,
+    "native": "asia",
+    "meat": true,
+    "sex": "either",
+    "swims": false
+   }
+  },
+  {
+   "id": "horse",
+   "name": "Horse",
+   "aliases": [
+    "horses"
+   ],
+   "pop": 90,
+   "tags": {
+    "legs": 4,
+    "milk": false,
+    "eggs": false,
+    "wool": false,
+    "ridden": true,
+    "horns": false,
+    "hooves": true,
+    "young": false,
+    "big": true,
+    "native": "asia",
+    "meat": false,
+    "sex": "either",
+    "swims": false
+   }
+  },
+  {
+   "id": "goat",
+   "name": "Goat",
+   "aliases": [
+    "goats",
+    "billy goat",
+    "nanny goat"
+   ],
+   "pop": 85,
+   "tags": {
+    "legs": 4,
+    "milk": true,
+    "eggs": false,
+    "wool": false,
+    "ridden": false,
+    "horns": true,
+    "hooves": true,
+    "young": false,
+    "big": false,
+    "native": "asia",
+    "meat": true,
+    "sex": "either",
+    "swims": false
+   }
+  },
+  {
+   "id": "duck",
+   "name": "Duck",
+   "aliases": [
+    "ducks"
+   ],
+   "pop": 85,
+   "tags": {
+    "legs": 2,
+    "milk": false,
+    "eggs": true,
+    "wool": false,
+    "ridden": false,
+    "horns": false,
+    "hooves": false,
+    "young": false,
+    "big": false,
+    "native": "asia",
+    "meat": true,
+    "sex": "either",
+    "swims": true
+   }
+  },
+  {
+   "id": "donkey",
+   "name": "Donkey",
+   "aliases": [
+    "donkeys",
+    "ass",
+    "burro"
+   ],
+   "pop": 75,
+   "tags": {
+    "legs": 4,
+    "milk": false,
+    "eggs": false,
+    "wool": false,
+    "ridden": true,
+    "horns": false,
+    "hooves": true,
+    "young": false,
+    "big": true,
+    "native": "africa",
+    "meat": false,
+    "sex": "either",
+    "swims": false
+   }
+  },
+  {
+   "id": "turkey",
+   "name": "Turkey",
+   "aliases": [
+    "turkeys"
+   ],
+   "pop": 75,
+   "tags": {
+    "legs": 2,
+    "milk": false,
+    "eggs": false,
+    "wool": false,
+    "ridden": false,
+    "horns": false,
+    "hooves": false,
+    "young": false,
+    "big": false,
+    "native": "americas",
+    "meat": true,
+    "sex": "either",
+    "swims": false
+   }
+  },
+  {
+   "id": "goose",
+   "name": "Goose",
+   "aliases": [
+    "geese"
+   ],
+   "pop": 65,
+   "tags": {
+    "legs": 2,
+    "milk": false,
+    "eggs": false,
+    "wool": false,
+    "ridden": false,
+    "horns": false,
+    "hooves": false,
+    "young": false,
+    "big": false,
+    "native": "europe",
+    "meat": true,
+    "sex": "either",
+    "swims": true
+   }
+  },
+  {
+   "id": "rabbit",
+   "name": "Rabbit",
+   "aliases": [
+    "rabbits",
+    "bunny"
+   ],
+   "pop": 60,
+   "tags": {
+    "legs": 4,
+    "milk": false,
+    "eggs": false,
+    "wool": false,
+    "ridden": false,
+    "horns": false,
+    "hooves": false,
+    "young": false,
+    "big": false,
+    "native": "europe",
+    "meat": true,
+    "sex": "either",
+    "swims": false
+   }
+  },
+  {
+   "id": "llama",
+   "name": "Llama",
+   "aliases": [
+    "llamas"
+   ],
+   "pop": 60,
+   "tags": {
+    "legs": 4,
+    "milk": false,
+    "eggs": false,
+    "wool": true,
+    "ridden": false,
+    "horns": false,
+    "hooves": false,
+    "young": false,
+    "big": true,
+    "native": "americas",
+    "meat": false,
+    "sex": "either",
+    "swims": false
+   }
+  },
+  {
+   "id": "bull",
+   "name": "Bull",
+   "aliases": [
+    "bulls"
+   ],
+   "pop": 60,
+   "tags": {
+    "legs": 4,
+    "milk": false,
+    "eggs": false,
+    "wool": false,
+    "ridden": false,
+    "horns": true,
+    "hooves": true,
+    "young": false,
+    "big": true,
+    "native": "asia",
+    "meat": true,
+    "sex": "male",
+    "swims": false
+   }
+  },
+  {
+   "id": "alpaca",
+   "name": "Alpaca",
+   "aliases": [
+    "alpacas"
+   ],
+   "pop": 55,
+   "tags": {
+    "legs": 4,
+    "milk": false,
+    "eggs": false,
+    "wool": true,
+    "ridden": false,
+    "horns": false,
+    "hooves": false,
+    "young": false,
+    "big": false,
+    "native": "americas",
+    "meat": false,
+    "sex": "either",
+    "swims": false
+   }
+  },
+  {
+   "id": "hen",
+   "name": "Hen",
+   "aliases": [
+    "hens"
+   ],
+   "pop": 55,
+   "tags": {
+    "legs": 2,
+    "milk": false,
+    "eggs": true,
+    "wool": false,
+    "ridden": false,
+    "horns": false,
+    "hooves": false,
+    "young": false,
+    "big": false,
+    "native": "asia",
+    "meat": true,
+    "sex": "female",
+    "swims": false
+   }
+  },
+  {
+   "id": "lamb",
+   "name": "Lamb",
+   "aliases": [
+    "lambs"
+   ],
+   "pop": 55,
+   "tags": {
+    "legs": 4,
+    "milk": false,
+    "eggs": false,
+    "wool": true,
+    "ridden": false,
+    "horns": false,
+    "hooves": true,
+    "young": true,
+    "big": false,
+    "native": "asia",
+    "meat": true,
+    "sex": "either",
+    "swims": false
+   }
+  },
+  {
+   "id": "rooster",
+   "name": "Rooster",
+   "aliases": [
+    "cockerel",
+    "cock",
+    "roosters"
+   ],
+   "pop": 50,
+   "tags": {
+    "legs": 2,
+    "milk": false,
+    "eggs": false,
+    "wool": false,
+    "ridden": false,
+    "horns": false,
+    "hooves": false,
+    "young": false,
+    "big": false,
+    "native": "asia",
+    "meat": true,
+    "sex": "male",
+    "swims": false
+   }
+  },
+  {
+   "id": "piglet",
+   "name": "Piglet",
+   "aliases": [
+    "piglets"
+   ],
+   "pop": 45,
+   "tags": {
+    "legs": 4,
+    "milk": false,
+    "eggs": false,
+    "wool": false,
+    "ridden": false,
+    "horns": false,
+    "hooves": true,
+    "young": true,
+    "big": false,
+    "native": "asia",
+    "meat": false,
+    "sex": "either",
+    "swims": false
+   }
+  },
+  {
+   "id": "pony",
+   "name": "Pony",
+   "aliases": [
+    "ponies",
+    "shetland pony"
+   ],
+   "pop": 45,
+   "tags": {
+    "legs": 4,
+    "milk": false,
+    "eggs": false,
+    "wool": false,
+    "ridden": true,
+    "horns": false,
+    "hooves": true,
+    "young": false,
+    "big": true,
+    "native": "asia",
+    "meat": false,
+    "sex": "either",
+    "swims": false
+   }
+  },
+  {
+   "id": "ox",
+   "name": "Ox",
+   "aliases": [
+    "oxen"
+   ],
+   "pop": 45,
+   "tags": {
+    "legs": 4,
+    "milk": false,
+    "eggs": false,
+    "wool": false,
+    "ridden": false,
+    "horns": true,
+    "hooves": true,
+    "young": false,
+    "big": true,
+    "native": "asia",
+    "meat": false,
+    "sex": "male",
+    "swims": false
+   }
+  },
+  {
+   "id": "camel",
+   "name": "Camel",
+   "aliases": [
+    "camels",
+    "dromedary"
+   ],
+   "pop": 45,
+   "tags": {
+    "legs": 4,
+    "milk": true,
+    "eggs": false,
+    "wool": false,
+    "ridden": true,
+    "horns": false,
+    "hooves": false,
+    "young": false,
+    "big": true,
+    "native": "asia",
+    "meat": false,
+    "sex": "either",
+    "swims": false
+   }
+  },
+  {
+   "id": "calf",
+   "name": "Calf",
+   "aliases": [
+    "calves"
+   ],
+   "pop": 40,
+   "tags": {
+    "legs": 4,
+    "milk": false,
+    "eggs": false,
+    "wool": false,
+    "ridden": false,
+    "horns": false,
+    "hooves": true,
+    "young": true,
+    "big": false,
+    "native": "asia",
+    "meat": true,
+    "sex": "either",
+    "swims": false
+   }
+  },
+  {
+   "id": "chick",
+   "name": "Chick",
+   "aliases": [
+    "chicks"
+   ],
+   "pop": 40,
+   "tags": {
+    "legs": 2,
+    "milk": false,
+    "eggs": false,
+    "wool": false,
+    "ridden": false,
+    "horns": false,
+    "hooves": false,
+    "young": true,
+    "big": false,
+    "native": "asia",
+    "meat": false,
+    "sex": "either",
+    "swims": false
+   }
+  },
+  {
+   "id": "water-buffalo",
+   "name": "Water buffalo",
+   "aliases": [
+    "buffalo",
+    "buffaloes"
+   ],
+   "pop": 40,
+   "tags": {
+    "legs": 4,
+    "milk": true,
+    "eggs": false,
+    "wool": false,
+    "ridden": false,
+    "horns": true,
+    "hooves": true,
+    "young": false,
+    "big": true,
+    "native": "asia",
+    "meat": false,
+    "sex": "either",
+    "swims": true
+   }
+  },
+  {
+   "id": "bee",
+   "name": "Bee",
+   "aliases": [
+    "bees",
+    "honeybee",
+    "honey bee"
+   ],
+   "pop": 40,
+   "tags": {
+    "legs": 6,
+    "milk": false,
+    "eggs": false,
+    "wool": false,
+    "ridden": false,
+    "horns": false,
+    "hooves": false,
+    "young": false,
+    "big": false,
+    "native": "europe",
+    "meat": false,
+    "sex": "either",
+    "swims": false
+   }
+  },
+  {
+   "id": "mule",
+   "name": "Mule",
+   "aliases": [
+    "mules"
+   ],
+   "pop": 35,
+   "tags": {
+    "legs": 4,
+    "milk": false,
+    "eggs": false,
+    "wool": false,
+    "ridden": true,
+    "horns": false,
+    "hooves": true,
+    "young": false,
+    "big": true,
+    "native": "asia",
+    "meat": false,
+    "sex": "either",
+    "swims": false
+   }
+  },
+  {
+   "id": "yak",
+   "name": "Yak",
+   "aliases": [
+    "yaks"
+   ],
+   "pop": 35,
+   "tags": {
+    "legs": 4,
+    "milk": true,
+    "eggs": false,
+    "wool": true,
+    "ridden": true,
+    "horns": true,
+    "hooves": true,
+    "young": false,
+    "big": true,
+    "native": "asia",
+    "meat": false,
+    "sex": "either",
+    "swims": false
+   }
+  },
+  {
+   "id": "ostrich",
+   "name": "Ostrich",
+   "aliases": [
+    "ostriches"
+   ],
+   "pop": 35,
+   "tags": {
+    "legs": 2,
+    "milk": false,
+    "eggs": false,
+    "wool": false,
+    "ridden": false,
+    "horns": false,
+    "hooves": false,
+    "young": false,
+    "big": true,
+    "native": "africa",
+    "meat": false,
+    "sex": "either",
+    "swims": false
+   }
+  },
+  {
+   "id": "guinea-pig",
+   "name": "Guinea pig",
+   "aliases": [
+    "cavy",
+    "guinea pigs"
+   ],
+   "pop": 35,
+   "tags": {
+    "legs": 4,
+    "milk": false,
+    "eggs": false,
+    "wool": false,
+    "ridden": false,
+    "horns": false,
+    "hooves": false,
+    "young": false,
+    "big": false,
+    "native": "americas",
+    "meat": false,
+    "sex": "either",
+    "swims": false
+   }
+  },
+  {
+   "id": "ram",
+   "name": "Ram",
+   "aliases": [
+    "rams",
+    "tup"
+   ],
+   "pop": 35,
+   "tags": {
+    "legs": 4,
+    "milk": false,
+    "eggs": false,
+    "wool": true,
+    "ridden": false,
+    "horns": true,
+    "hooves": true,
+    "young": false,
+    "big": false,
+    "native": "asia",
+    "meat": false,
+    "sex": "male",
+    "swims": false
+   }
+  },
+  {
+   "id": "foal",
+   "name": "Foal",
+   "aliases": [
+    "foals"
+   ],
+   "pop": 30,
+   "tags": {
+    "legs": 4,
+    "milk": false,
+    "eggs": false,
+    "wool": false,
+    "ridden": false,
+    "horns": false,
+    "hooves": true,
+    "young": true,
+    "big": false,
+    "native": "asia",
+    "meat": false,
+    "sex": "either",
+    "swims": false
+   }
+  },
+  {
+   "id": "duckling",
+   "name": "Duckling",
+   "aliases": [
+    "ducklings"
+   ],
+   "pop": 30,
+   "tags": {
+    "legs": 2,
+    "milk": false,
+    "eggs": false,
+    "wool": false,
+    "ridden": false,
+    "horns": false,
+    "hooves": false,
+    "young": true,
+    "big": false,
+    "native": "asia",
+    "meat": false,
+    "sex": "either",
+    "swims": true
+   }
+  },
+  {
+   "id": "deer",
+   "name": "Deer",
+   "aliases": [
+    "red deer"
+   ],
+   "pop": 30,
+   "tags": {
+    "legs": 4,
+    "milk": false,
+    "eggs": false,
+    "wool": false,
+    "ridden": false,
+    "horns": true,
+    "hooves": true,
+    "young": false,
+    "big": true,
+    "native": "europe",
+    "meat": true,
+    "sex": "either",
+    "swims": false
+   }
+  },
+  {
+   "id": "sheepdog",
+   "name": "Sheepdog",
+   "aliases": [
+    "sheep dog",
+    "collie",
+    "border collie",
+    "farm dog",
+    "dog"
+   ],
+   "pop": 30,
+   "tags": {
+    "legs": 4,
+    "milk": false,
+    "eggs": false,
+    "wool": false,
+    "ridden": false,
+    "horns": false,
+    "hooves": false,
+    "young": false,
+    "big": false,
+    "native": "asia",
+    "meat": false,
+    "sex": "either",
+    "swims": false
+   }
+  },
+  {
+   "id": "barn-cat",
+   "name": "Barn cat",
+   "aliases": [
+    "farm cat",
+    "cat"
+   ],
+   "pop": 30,
+   "tags": {
+    "legs": 4,
+    "milk": false,
+    "eggs": false,
+    "wool": false,
+    "ridden": false,
+    "horns": false,
+    "hooves": false,
+    "young": false,
+    "big": false,
+    "native": "asia",
+    "meat": false,
+    "sex": "either",
+    "swims": false
+   }
+  },
+  {
+   "id": "emu",
+   "name": "Emu",
+   "aliases": [
+    "emus"
+   ],
+   "pop": 25,
+   "tags": {
+    "legs": 2,
+    "milk": false,
+    "eggs": false,
+    "wool": false,
+    "ridden": false,
+    "horns": false,
+    "hooves": false,
+    "young": false,
+    "big": false,
+    "native": "australia",
+    "meat": false,
+    "sex": "either",
+    "swims": false
+   }
+  },
+  {
+   "id": "quail",
+   "name": "Quail",
+   "aliases": [
+    "quails"
+   ],
+   "pop": 25,
+   "tags": {
+    "legs": 2,
+    "milk": false,
+    "eggs": true,
+    "wool": false,
+    "ridden": false,
+    "horns": false,
+    "hooves": false,
+    "young": false,
+    "big": false,
+    "native": "asia",
+    "meat": false,
+    "sex": "either",
+    "swims": false
+   }
+  },
+  {
+   "id": "reindeer",
+   "name": "Reindeer",
+   "aliases": [
+    "reindeers"
+   ],
+   "pop": 25,
+   "tags": {
+    "legs": 4,
+    "milk": false,
+    "eggs": false,
+    "wool": false,
+    "ridden": false,
+    "horns": true,
+    "hooves": true,
+    "young": false,
+    "big": true,
+    "native": "europe",
+    "meat": false,
+    "sex": "either",
+    "swims": false
+   }
+  },
+  {
+   "id": "ewe",
+   "name": "Ewe",
+   "aliases": [
+    "ewes"
+   ],
+   "pop": 25,
+   "tags": {
+    "legs": 4,
+    "milk": false,
+    "eggs": false,
+    "wool": true,
+    "ridden": false,
+    "horns": false,
+    "hooves": true,
+    "young": false,
+    "big": false,
+    "native": "asia",
+    "meat": true,
+    "sex": "female",
+    "swims": false
+   }
+  },
+  {
+   "id": "stallion",
+   "name": "Stallion",
+   "aliases": [
+    "stallions"
+   ],
+   "pop": 25,
+   "tags": {
+    "legs": 4,
+    "milk": false,
+    "eggs": false,
+    "wool": false,
+    "ridden": true,
+    "horns": false,
+    "hooves": true,
+    "young": false,
+    "big": true,
+    "native": "asia",
+    "meat": false,
+    "sex": "male",
+    "swims": false
+   }
+  },
+  {
+   "id": "boar",
+   "name": "Boar",
+   "aliases": [
+    "boars",
+    "wild boar"
+   ],
+   "pop": 25,
+   "tags": {
+    "legs": 4,
+    "milk": false,
+    "eggs": false,
+    "wool": false,
+    "ridden": false,
+    "horns": false,
+    "hooves": true,
+    "young": false,
+    "big": true,
+    "native": "asia",
+    "meat": true,
+    "sex": "male",
+    "swims": false
+   }
+  },
+  {
+   "id": "fish",
+   "name": "Fish",
+   "aliases": [
+    "fishes",
+    "carp"
+   ],
+   "pop": 25,
+   "tags": {
+    "legs": 0,
+    "milk": false,
+    "eggs": false,
+    "wool": false,
+    "ridden": false,
+    "horns": false,
+    "hooves": false,
+    "young": false,
+    "big": false,
+    "native": "asia",
+    "meat": true,
+    "sex": "either",
+    "swims": true
+   }
+  },
+  {
+   "id": "guinea-fowl",
+   "name": "Guinea fowl",
+   "aliases": [
+    "guinea hen"
+   ],
+   "pop": 20,
+   "tags": {
+    "legs": 2,
+    "milk": false,
+    "eggs": false,
+    "wool": false,
+    "ridden": false,
+    "horns": false,
+    "hooves": false,
+    "young": false,
+    "big": false,
+    "native": "africa",
+    "meat": false,
+    "sex": "either",
+    "swims": false
+   }
+  },
+  {
+   "id": "bison",
+   "name": "Bison",
+   "aliases": [
+    "american bison"
+   ],
+   "pop": 20,
+   "tags": {
+    "legs": 4,
+    "milk": false,
+    "eggs": false,
+    "wool": false,
+    "ridden": false,
+    "horns": true,
+    "hooves": true,
+    "young": false,
+    "big": true,
+    "native": "americas",
+    "meat": false,
+    "sex": "either",
+    "swims": false
+   }
+  },
+  {
+   "id": "mare",
+   "name": "Mare",
+   "aliases": [
+    "mares"
+   ],
+   "pop": 20,
+   "tags": {
+    "legs": 4,
+    "milk": false,
+    "eggs": false,
+    "wool": false,
+    "ridden": true,
+    "horns": false,
+    "hooves": true,
+    "young": false,
+    "big": true,
+    "native": "asia",
+    "meat": false,
+    "sex": "female",
+    "swims": false
+   }
+  },
+  {
+   "id": "sow",
+   "name": "Sow",
+   "aliases": [
+    "sows"
+   ],
+   "pop": 20,
+   "tags": {
+    "legs": 4,
+    "milk": false,
+    "eggs": false,
+    "wool": false,
+    "ridden": false,
+    "horns": false,
+    "hooves": true,
+    "young": false,
+    "big": true,
+    "native": "asia",
+    "meat": true,
+    "sex": "female",
+    "swims": false
+   }
+  },
+  {
+   "id": "pigeon",
+   "name": "Pigeon",
+   "aliases": [
+    "pigeons",
+    "dove",
+    "doves"
+   ],
+   "pop": 20,
+   "tags": {
+    "legs": 2,
+    "milk": false,
+    "eggs": false,
+    "wool": false,
+    "ridden": false,
+    "horns": false,
+    "hooves": false,
+    "young": false,
+    "big": false,
+    "native": "asia",
+    "meat": false,
+    "sex": "either",
+    "swims": false
+   }
+  },
+  {
+   "id": "salmon",
+   "name": "Salmon",
+   "aliases": [
+    "farmed salmon"
+   ],
+   "pop": 20,
+   "tags": {
+    "legs": 0,
+    "milk": false,
+    "eggs": false,
+    "wool": false,
+    "ridden": false,
+    "horns": false,
+    "hooves": false,
+    "young": false,
+    "big": false,
+    "native": "europe",
+    "meat": true,
+    "sex": "either",
+    "swims": true
+   }
+  },
+  {
+   "id": "heifer",
+   "name": "Heifer",
+   "aliases": [
+    "heifers"
+   ],
+   "pop": 15,
+   "tags": {
+    "legs": 4,
+    "milk": false,
+    "eggs": false,
+    "wool": false,
+    "ridden": false,
+    "horns": true,
+    "hooves": true,
+    "young": false,
+    "big": true,
+    "native": "asia",
+    "meat": true,
+    "sex": "female",
+    "swims": false
+   }
+  },
+  {
+   "id": "kid",
+   "name": "Kid",
+   "aliases": [
+    "baby goat",
+    "kids"
+   ],
+   "pop": 15,
+   "tags": {
+    "legs": 4,
+    "milk": false,
+    "eggs": false,
+    "wool": false,
+    "ridden": false,
+    "horns": false,
+    "hooves": true,
+    "young": true,
+    "big": false,
+    "native": "asia",
+    "meat": false,
+    "sex": "either",
+    "swims": false
+   }
+  },
+  {
+   "id": "peacock",
+   "name": "Peacock",
+   "aliases": [
+    "peafowl",
+    "peahen",
+    "peacocks"
+   ],
+   "pop": 15,
+   "tags": {
+    "legs": 2,
+    "milk": false,
+    "eggs": false,
+    "wool": false,
+    "ridden": false,
+    "horns": false,
+    "hooves": false,
+    "young": false,
+    "big": false,
+    "native": "asia",
+    "meat": false,
+    "sex": "either",
+    "swims": false
+   }
+  },
+  {
+   "id": "trout",
+   "name": "Trout",
+   "aliases": [
+    "trouts"
+   ],
+   "pop": 15,
+   "tags": {
+    "legs": 0,
+    "milk": false,
+    "eggs": false,
+    "wool": false,
+    "ridden": false,
+    "horns": false,
+    "hooves": false,
+    "young": false,
+    "big": false,
+    "native": "europe",
+    "meat": true,
+    "sex": "either",
+    "swims": true
+   }
+  },
+  {
+   "id": "silkworm",
+   "name": "Silkworm",
+   "aliases": [
+    "silk worm",
+    "silkworms"
+   ],
+   "pop": 10,
+   "tags": {
+    "legs": 6,
+    "milk": false,
+    "eggs": false,
+    "wool": false,
+    "ridden": false,
+    "horns": false,
+    "hooves": false,
+    "young": false,
+    "big": false,
+    "native": "asia",
+    "meat": false,
+    "sex": "either",
+    "swims": false
+   }
+  },
+  {
+   "id": "snail",
+   "name": "Snail",
+   "aliases": [
+    "snails",
+    "escargot"
+   ],
+   "pop": 10,
+   "tags": {
+    "legs": 0,
+    "milk": false,
+    "eggs": false,
+    "wool": false,
+    "ridden": false,
+    "horns": false,
+    "hooves": false,
+    "young": false,
+    "big": false,
+    "native": "europe",
+    "meat": false,
+    "sex": "either",
+    "swims": false
+   }
+  }
+ ]
+}

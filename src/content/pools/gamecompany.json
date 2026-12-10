@@ -1,0 +1,1433 @@
+{
+ "id": "gamecompany",
+ "title": "Video game companies",
+ "rules": "A company that makes or publishes video games, past or present, by its usual name (Nintendo, Sony, EA). Studios owned by a bigger company count. from = the country it's based in: usa, japan, uk, france, canada, sweden, china, poland, other. founded = the year it was founded. console = has made its own games console or handheld. parent = who owns it: microsoft, sony, nintendo, tencent, embracer, ea, none (independent or listed itself), other. mascot = has a famous mascot character (Mario, Sonic, Crash, Pac-Man). shooters = best known for shooting games. sports = best known for sports games. madeCards = started out making something other than video games (cards, toys, electronics). stillMaking = still making games today.",
+ "source": "Hand-made list: scripts/pools/lists/gamecompany.txt (npm run pool:list gamecompany)",
+ "built": "2026-12-10",
+ "answers": [
+  {
+   "id": "nintendo",
+   "name": "Nintendo",
+   "pop": 100,
+   "tags": {
+    "from": "japan",
+    "founded": 1889,
+    "console": true,
+    "parent": "none",
+    "mascot": true,
+    "shooters": false,
+    "sports": false,
+    "madeCards": true,
+    "stillMaking": true
+   }
+  },
+  {
+   "id": "ea",
+   "name": "EA",
+   "aliases": [
+    "electronic arts",
+    "ea sports"
+   ],
+   "pop": 85,
+   "tags": {
+    "from": "usa",
+    "founded": 1982,
+    "console": false,
+    "parent": "none",
+    "mascot": false,
+    "shooters": false,
+    "sports": true,
+    "madeCards": false,
+    "stillMaking": true
+   }
+  },
+  {
+   "id": "sony",
+   "name": "Sony",
+   "aliases": [
+    "playstation",
+    "sony interactive",
+    "sie"
+   ],
+   "pop": 80,
+   "tags": {
+    "from": "japan",
+    "founded": 1946,
+    "console": true,
+    "parent": "none",
+    "mascot": true,
+    "shooters": false,
+    "sports": false,
+    "madeCards": true,
+    "stillMaking": true
+   }
+  },
+  {
+   "id": "microsoft",
+   "name": "Microsoft",
+   "aliases": [
+    "xbox",
+    "xbox game studios"
+   ],
+   "pop": 70,
+   "tags": {
+    "from": "usa",
+    "founded": 1975,
+    "console": true,
+    "parent": "none",
+    "mascot": false,
+    "shooters": false,
+    "sports": false,
+    "madeCards": true,
+    "stillMaking": true
+   }
+  },
+  {
+   "id": "ubisoft",
+   "name": "Ubisoft",
+   "pop": 70,
+   "tags": {
+    "from": "france",
+    "founded": 1986,
+    "console": false,
+    "parent": "none",
+    "mascot": true,
+    "shooters": false,
+    "sports": false,
+    "madeCards": false,
+    "stillMaking": true
+   }
+  },
+  {
+   "id": "rockstar",
+   "name": "Rockstar",
+   "aliases": [
+    "rockstar games",
+    "rockstar north"
+   ],
+   "pop": 70,
+   "tags": {
+    "from": "usa",
+    "founded": 1998,
+    "console": false,
+    "parent": "other",
+    "mascot": false,
+    "shooters": false,
+    "sports": false,
+    "madeCards": false,
+    "stillMaking": true
+   }
+  },
+  {
+   "id": "sega",
+   "name": "Sega",
+   "pop": 70,
+   "tags": {
+    "from": "japan",
+    "founded": 1960,
+    "console": true,
+    "parent": "none",
+    "mascot": true,
+    "shooters": false,
+    "sports": false,
+    "madeCards": true,
+    "stillMaking": true
+   }
+  },
+  {
+   "id": "activision",
+   "name": "Activision",
+   "aliases": [
+    "activision blizzard"
+   ],
+   "pop": 60,
+   "tags": {
+    "from": "usa",
+    "founded": 1979,
+    "console": false,
+    "parent": "microsoft",
+    "mascot": false,
+    "shooters": true,
+    "sports": false,
+    "madeCards": false,
+    "stillMaking": true
+   }
+  },
+  {
+   "id": "epic-games",
+   "name": "Epic Games",
+   "aliases": [
+    "epic"
+   ],
+   "pop": 55,
+   "tags": {
+    "from": "usa",
+    "founded": 1991,
+    "console": false,
+    "parent": "none",
+    "mascot": false,
+    "shooters": true,
+    "sports": false,
+    "madeCards": false,
+    "stillMaking": true
+   }
+  },
+  {
+   "id": "valve",
+   "name": "Valve",
+   "aliases": [
+    "steam"
+   ],
+   "pop": 50,
+   "tags": {
+    "from": "usa",
+    "founded": 1996,
+    "console": true,
+    "parent": "none",
+    "mascot": false,
+    "shooters": true,
+    "sports": false,
+    "madeCards": false,
+    "stillMaking": true
+   }
+  },
+  {
+   "id": "bethesda",
+   "name": "Bethesda",
+   "aliases": [
+    "bethesda softworks"
+   ],
+   "pop": 45,
+   "tags": {
+    "from": "usa",
+    "founded": 1986,
+    "console": false,
+    "parent": "microsoft",
+    "mascot": false,
+    "shooters": false,
+    "sports": false,
+    "madeCards": false,
+    "stillMaking": true
+   }
+  },
+  {
+   "id": "blizzard",
+   "name": "Blizzard",
+   "aliases": [
+    "blizzard entertainment"
+   ],
+   "pop": 45,
+   "tags": {
+    "from": "usa",
+    "founded": 1991,
+    "console": false,
+    "parent": "microsoft",
+    "mascot": false,
+    "shooters": false,
+    "sports": false,
+    "madeCards": false,
+    "stillMaking": true
+   }
+  },
+  {
+   "id": "capcom",
+   "name": "Capcom",
+   "pop": 45,
+   "tags": {
+    "from": "japan",
+    "founded": 1979,
+    "console": false,
+    "parent": "none",
+    "mascot": true,
+    "shooters": false,
+    "sports": false,
+    "madeCards": false,
+    "stillMaking": true
+   }
+  },
+  {
+   "id": "atari",
+   "name": "Atari",
+   "pop": 45,
+   "tags": {
+    "from": "usa",
+    "founded": 1972,
+    "console": true,
+    "parent": "other",
+    "mascot": false,
+    "shooters": false,
+    "sports": false,
+    "madeCards": false,
+    "stillMaking": true
+   }
+  },
+  {
+   "id": "square-enix",
+   "name": "Square Enix",
+   "aliases": [
+    "square",
+    "squaresoft",
+    "enix"
+   ],
+   "pop": 40,
+   "tags": {
+    "from": "japan",
+    "founded": 1975,
+    "console": false,
+    "parent": "none",
+    "mascot": false,
+    "shooters": false,
+    "sports": false,
+    "madeCards": false,
+    "stillMaking": true
+   }
+  },
+  {
+   "id": "mojang",
+   "name": "Mojang",
+   "aliases": [
+    "mojang studios"
+   ],
+   "pop": 40,
+   "tags": {
+    "from": "sweden",
+    "founded": 2009,
+    "console": false,
+    "parent": "microsoft",
+    "mascot": true,
+    "shooters": false,
+    "sports": false,
+    "madeCards": false,
+    "stillMaking": true
+   }
+  },
+  {
+   "id": "konami",
+   "name": "Konami",
+   "pop": 35,
+   "tags": {
+    "from": "japan",
+    "founded": 1969,
+    "console": false,
+    "parent": "none",
+    "mascot": false,
+    "shooters": false,
+    "sports": true,
+    "madeCards": true,
+    "stillMaking": true
+   }
+  },
+  {
+   "id": "bandai-namco",
+   "name": "Bandai Namco",
+   "aliases": [
+    "namco",
+    "bandai"
+   ],
+   "pop": 35,
+   "tags": {
+    "from": "japan",
+    "founded": 1955,
+    "console": false,
+    "parent": "none",
+    "mascot": true,
+    "shooters": false,
+    "sports": false,
+    "madeCards": true,
+    "stillMaking": true
+   }
+  },
+  {
+   "id": "riot-games",
+   "name": "Riot Games",
+   "aliases": [
+    "riot"
+   ],
+   "pop": 35,
+   "tags": {
+    "from": "usa",
+    "founded": 2006,
+    "console": false,
+    "parent": "tencent",
+    "mascot": false,
+    "shooters": true,
+    "sports": false,
+    "madeCards": false,
+    "stillMaking": true
+   }
+  },
+  {
+   "id": "bungie",
+   "name": "Bungie",
+   "pop": 30,
+   "tags": {
+    "from": "usa",
+    "founded": 1991,
+    "console": false,
+    "parent": "sony",
+    "mascot": false,
+    "shooters": true,
+    "sports": false,
+    "madeCards": false,
+    "stillMaking": true
+   }
+  },
+  {
+   "id": "naughty-dog",
+   "name": "Naughty Dog",
+   "pop": 30,
+   "tags": {
+    "from": "usa",
+    "founded": 1984,
+    "console": false,
+    "parent": "sony",
+    "mascot": true,
+    "shooters": false,
+    "sports": false,
+    "madeCards": false,
+    "stillMaking": true
+   }
+  },
+  {
+   "id": "rare",
+   "name": "Rare",
+   "aliases": [
+    "rareware"
+   ],
+   "pop": 30,
+   "tags": {
+    "from": "uk",
+    "founded": 1985,
+    "console": false,
+    "parent": "microsoft",
+    "mascot": true,
+    "shooters": false,
+    "sports": false,
+    "madeCards": false,
+    "stillMaking": true
+   }
+  },
+  {
+   "id": "cd-projekt",
+   "name": "CD Projekt",
+   "aliases": [
+    "cd projekt red",
+    "cdpr"
+   ],
+   "pop": 30,
+   "tags": {
+    "from": "poland",
+    "founded": 1994,
+    "console": false,
+    "parent": "none",
+    "mascot": false,
+    "shooters": false,
+    "sports": false,
+    "madeCards": false,
+    "stillMaking": true
+   }
+  },
+  {
+   "id": "fromsoftware",
+   "name": "FromSoftware",
+   "aliases": [
+    "from software"
+   ],
+   "pop": 30,
+   "tags": {
+    "from": "japan",
+    "founded": 1986,
+    "console": false,
+    "parent": "other",
+    "mascot": false,
+    "shooters": false,
+    "sports": false,
+    "madeCards": false,
+    "stillMaking": true
+   }
+  },
+  {
+   "id": "roblox",
+   "name": "Roblox",
+   "aliases": [
+    "roblox corporation"
+   ],
+   "pop": 30,
+   "tags": {
+    "from": "usa",
+    "founded": 2004,
+    "console": false,
+    "parent": "none",
+    "mascot": false,
+    "shooters": false,
+    "sports": false,
+    "madeCards": false,
+    "stillMaking": true
+   }
+  },
+  {
+   "id": "tencent",
+   "name": "Tencent",
+   "pop": 25,
+   "tags": {
+    "from": "china",
+    "founded": 1998,
+    "console": false,
+    "parent": "none",
+    "mascot": false,
+    "shooters": false,
+    "sports": false,
+    "madeCards": true,
+    "stillMaking": true
+   }
+  },
+  {
+   "id": "game-freak",
+   "name": "Game Freak",
+   "aliases": [
+    "gamefreak"
+   ],
+   "pop": 25,
+   "tags": {
+    "from": "japan",
+    "founded": 1989,
+    "console": false,
+    "parent": "other",
+    "mascot": true,
+    "shooters": false,
+    "sports": false,
+    "madeCards": false,
+    "stillMaking": true
+   }
+  },
+  {
+   "id": "2k",
+   "name": "2K",
+   "aliases": [
+    "2k games",
+    "2k sports"
+   ],
+   "pop": 25,
+   "tags": {
+    "from": "usa",
+    "founded": 2005,
+    "console": false,
+    "parent": "other",
+    "mascot": false,
+    "shooters": false,
+    "sports": true,
+    "madeCards": false,
+    "stillMaking": true
+   }
+  },
+  {
+   "id": "supercell",
+   "name": "Supercell",
+   "pop": 25,
+   "tags": {
+    "from": "other",
+    "founded": 2010,
+    "console": false,
+    "parent": "tencent",
+    "mascot": false,
+    "shooters": false,
+    "sports": false,
+    "madeCards": false,
+    "stillMaking": true
+   }
+  },
+  {
+   "id": "insomniac",
+   "name": "Insomniac",
+   "aliases": [
+    "insomniac games"
+   ],
+   "pop": 20,
+   "tags": {
+    "from": "usa",
+    "founded": 1994,
+    "console": false,
+    "parent": "sony",
+    "mascot": true,
+    "shooters": false,
+    "sports": false,
+    "madeCards": false,
+    "stillMaking": true
+   }
+  },
+  {
+   "id": "id-software",
+   "name": "id Software",
+   "aliases": [
+    "id"
+   ],
+   "pop": 20,
+   "tags": {
+    "from": "usa",
+    "founded": 1991,
+    "console": false,
+    "parent": "microsoft",
+    "mascot": false,
+    "shooters": true,
+    "sports": false,
+    "madeCards": false,
+    "stillMaking": true
+   }
+  },
+  {
+   "id": "bioware",
+   "name": "BioWare",
+   "pop": 20,
+   "tags": {
+    "from": "canada",
+    "founded": 1995,
+    "console": false,
+    "parent": "ea",
+    "mascot": false,
+    "shooters": false,
+    "sports": false,
+    "madeCards": false,
+    "stillMaking": true
+   }
+  },
+  {
+   "id": "rovio",
+   "name": "Rovio",
+   "pop": 20,
+   "tags": {
+    "from": "other",
+    "founded": 2003,
+    "console": false,
+    "parent": "other",
+    "mascot": true,
+    "shooters": false,
+    "sports": false,
+    "madeCards": false,
+    "stillMaking": true
+   }
+  },
+  {
+   "id": "king",
+   "name": "King",
+   "aliases": [
+    "king digital"
+   ],
+   "pop": 20,
+   "tags": {
+    "from": "sweden",
+    "founded": 2003,
+    "console": false,
+    "parent": "microsoft",
+    "mascot": false,
+    "shooters": false,
+    "sports": false,
+    "madeCards": false,
+    "stillMaking": true
+   }
+  },
+  {
+   "id": "midway",
+   "name": "Midway",
+   "pop": 20,
+   "tags": {
+    "from": "usa",
+    "founded": 1958,
+    "console": false,
+    "parent": "other",
+    "mascot": false,
+    "shooters": false,
+    "sports": false,
+    "madeCards": true,
+    "stillMaking": false
+   }
+  },
+  {
+   "id": "mihoyo",
+   "name": "miHoYo",
+   "aliases": [
+    "hoyoverse",
+    "mihoyo"
+   ],
+   "pop": 20,
+   "tags": {
+    "from": "china",
+    "founded": 2012,
+    "console": false,
+    "parent": "none",
+    "mascot": false,
+    "shooters": false,
+    "sports": false,
+    "madeCards": false,
+    "stillMaking": true
+   }
+  },
+  {
+   "id": "infinity-ward",
+   "name": "Infinity Ward",
+   "pop": 15,
+   "tags": {
+    "from": "usa",
+    "founded": 2002,
+    "console": false,
+    "parent": "microsoft",
+    "mascot": false,
+    "shooters": true,
+    "sports": false,
+    "madeCards": false,
+    "stillMaking": true
+   }
+  },
+  {
+   "id": "dice",
+   "name": "DICE",
+   "aliases": [
+    "ea dice"
+   ],
+   "pop": 15,
+   "tags": {
+    "from": "sweden",
+    "founded": 1992,
+    "console": false,
+    "parent": "ea",
+    "mascot": false,
+    "shooters": true,
+    "sports": false,
+    "madeCards": false,
+    "stillMaking": true
+   }
+  },
+  {
+   "id": "respawn",
+   "name": "Respawn",
+   "aliases": [
+    "respawn entertainment"
+   ],
+   "pop": 15,
+   "tags": {
+    "from": "usa",
+    "founded": 2010,
+    "console": false,
+    "parent": "ea",
+    "mascot": false,
+    "shooters": true,
+    "sports": false,
+    "madeCards": false,
+    "stillMaking": true
+   }
+  },
+  {
+   "id": "maxis",
+   "name": "Maxis",
+   "pop": 15,
+   "tags": {
+    "from": "usa",
+    "founded": 1987,
+    "console": false,
+    "parent": "ea",
+    "mascot": false,
+    "shooters": false,
+    "sports": false,
+    "madeCards": false,
+    "stillMaking": true
+   }
+  },
+  {
+   "id": "take-two",
+   "name": "Take-Two",
+   "aliases": [
+    "take two"
+   ],
+   "pop": 15,
+   "tags": {
+    "from": "usa",
+    "founded": 1993,
+    "console": false,
+    "parent": "none",
+    "mascot": false,
+    "shooters": false,
+    "sports": false,
+    "madeCards": false,
+    "stillMaking": true
+   }
+  },
+  {
+   "id": "codemasters",
+   "name": "Codemasters",
+   "pop": 15,
+   "tags": {
+    "from": "uk",
+    "founded": 1986,
+    "console": false,
+    "parent": "ea",
+    "mascot": false,
+    "shooters": false,
+    "sports": true,
+    "madeCards": false,
+    "stillMaking": true
+   }
+  },
+  {
+   "id": "eidos",
+   "name": "Eidos",
+   "pop": 15,
+   "tags": {
+    "from": "uk",
+    "founded": 1990,
+    "console": false,
+    "parent": "embracer",
+    "mascot": false,
+    "shooters": false,
+    "sports": false,
+    "madeCards": false,
+    "stillMaking": true
+   }
+  },
+  {
+   "id": "thq",
+   "name": "THQ",
+   "aliases": [
+    "thq nordic"
+   ],
+   "pop": 15,
+   "tags": {
+    "from": "usa",
+    "founded": 1989,
+    "console": false,
+    "parent": "embracer",
+    "mascot": false,
+    "shooters": false,
+    "sports": false,
+    "madeCards": false,
+    "stillMaking": true
+   }
+  },
+  {
+   "id": "taito",
+   "name": "Taito",
+   "pop": 15,
+   "tags": {
+    "from": "japan",
+    "founded": 1953,
+    "console": false,
+    "parent": "other",
+    "mascot": false,
+    "shooters": false,
+    "sports": false,
+    "madeCards": true,
+    "stillMaking": true
+   }
+  },
+  {
+   "id": "snk",
+   "name": "SNK",
+   "aliases": [
+    "neo geo"
+   ],
+   "pop": 15,
+   "tags": {
+    "from": "japan",
+    "founded": 1978,
+    "console": true,
+    "parent": "other",
+    "mascot": false,
+    "shooters": false,
+    "sports": false,
+    "madeCards": false,
+    "stillMaking": true
+   }
+  },
+  {
+   "id": "lucasarts",
+   "name": "LucasArts",
+   "aliases": [
+    "lucasfilm games"
+   ],
+   "pop": 15,
+   "tags": {
+    "from": "usa",
+    "founded": 1982,
+    "console": false,
+    "parent": "other",
+    "mascot": false,
+    "shooters": false,
+    "sports": false,
+    "madeCards": false,
+    "stillMaking": false
+   }
+  },
+  {
+   "id": "netease",
+   "name": "NetEase",
+   "pop": 15,
+   "tags": {
+    "from": "china",
+    "founded": 1997,
+    "console": false,
+    "parent": "none",
+    "mascot": false,
+    "shooters": false,
+    "sports": false,
+    "madeCards": false,
+    "stillMaking": true
+   }
+  },
+  {
+   "id": "santa-monica-studio",
+   "name": "Santa Monica Studio",
+   "aliases": [
+    "sony santa monica"
+   ],
+   "pop": 10,
+   "tags": {
+    "from": "usa",
+    "founded": 1999,
+    "console": false,
+    "parent": "sony",
+    "mascot": false,
+    "shooters": false,
+    "sports": false,
+    "madeCards": false,
+    "stillMaking": true
+   }
+  },
+  {
+   "id": "guerrilla",
+   "name": "Guerrilla",
+   "aliases": [
+    "guerrilla games"
+   ],
+   "pop": 10,
+   "tags": {
+    "from": "other",
+    "founded": 2000,
+    "console": false,
+    "parent": "sony",
+    "mascot": false,
+    "shooters": true,
+    "sports": false,
+    "madeCards": false,
+    "stillMaking": true
+   }
+  },
+  {
+   "id": "hal-laboratory",
+   "name": "HAL Laboratory",
+   "aliases": [
+    "hal"
+   ],
+   "pop": 10,
+   "tags": {
+    "from": "japan",
+    "founded": 1980,
+    "console": false,
+    "parent": "other",
+    "mascot": true,
+    "shooters": false,
+    "sports": false,
+    "madeCards": false,
+    "stillMaking": true
+   }
+  },
+  {
+   "id": "343-industries",
+   "name": "343 Industries",
+   "aliases": [
+    "halo studios"
+   ],
+   "pop": 10,
+   "tags": {
+    "from": "usa",
+    "founded": 2007,
+    "console": false,
+    "parent": "microsoft",
+    "mascot": false,
+    "shooters": true,
+    "sports": false,
+    "madeCards": false,
+    "stillMaking": true
+   }
+  },
+  {
+   "id": "treyarch",
+   "name": "Treyarch",
+   "pop": 10,
+   "tags": {
+    "from": "usa",
+    "founded": 1996,
+    "console": false,
+    "parent": "microsoft",
+    "mascot": false,
+    "shooters": true,
+    "sports": false,
+    "madeCards": false,
+    "stillMaking": true
+   }
+  },
+  {
+   "id": "gameloft",
+   "name": "Gameloft",
+   "pop": 10,
+   "tags": {
+    "from": "france",
+    "founded": 1999,
+    "console": false,
+    "parent": "other",
+    "mascot": false,
+    "shooters": false,
+    "sports": false,
+    "madeCards": false,
+    "stillMaking": true
+   }
+  },
+  {
+   "id": "zynga",
+   "name": "Zynga",
+   "pop": 10,
+   "tags": {
+    "from": "usa",
+    "founded": 2007,
+    "console": false,
+    "parent": "other",
+    "mascot": false,
+    "shooters": false,
+    "sports": false,
+    "madeCards": false,
+    "stillMaking": true
+   }
+  },
+  {
+   "id": "paradox",
+   "name": "Paradox",
+   "aliases": [
+    "paradox interactive"
+   ],
+   "pop": 10,
+   "tags": {
+    "from": "sweden",
+    "founded": 1999,
+    "console": false,
+    "parent": "none",
+    "mascot": false,
+    "shooters": false,
+    "sports": false,
+    "madeCards": false,
+    "stillMaking": true
+   }
+  },
+  {
+   "id": "sports-interactive",
+   "name": "Sports Interactive",
+   "pop": 10,
+   "tags": {
+    "from": "uk",
+    "founded": 1994,
+    "console": false,
+    "parent": "other",
+    "mascot": false,
+    "shooters": false,
+    "sports": true,
+    "madeCards": false,
+    "stillMaking": true
+   }
+  },
+  {
+   "id": "team17",
+   "name": "Team17",
+   "pop": 10,
+   "tags": {
+    "from": "uk",
+    "founded": 1990,
+    "console": false,
+    "parent": "none",
+    "mascot": true,
+    "shooters": false,
+    "sports": false,
+    "madeCards": false,
+    "stillMaking": true
+   }
+  },
+  {
+   "id": "lionhead",
+   "name": "Lionhead",
+   "aliases": [
+    "lionhead studios"
+   ],
+   "pop": 10,
+   "tags": {
+    "from": "uk",
+    "founded": 1997,
+    "console": false,
+    "parent": "microsoft",
+    "mascot": false,
+    "shooters": false,
+    "sports": false,
+    "madeCards": false,
+    "stillMaking": false
+   }
+  },
+  {
+   "id": "bullfrog",
+   "name": "Bullfrog",
+   "pop": 10,
+   "tags": {
+    "from": "uk",
+    "founded": 1987,
+    "console": false,
+    "parent": "ea",
+    "mascot": false,
+    "shooters": false,
+    "sports": false,
+    "madeCards": false,
+    "stillMaking": false
+   }
+  },
+  {
+   "id": "core-design",
+   "name": "Core Design",
+   "pop": 10,
+   "tags": {
+    "from": "uk",
+    "founded": 1988,
+    "console": false,
+    "parent": "other",
+    "mascot": false,
+    "shooters": false,
+    "sports": false,
+    "madeCards": false,
+    "stillMaking": false
+   }
+  },
+  {
+   "id": "crystal-dynamics",
+   "name": "Crystal Dynamics",
+   "pop": 10,
+   "tags": {
+    "from": "usa",
+    "founded": 1992,
+    "console": false,
+    "parent": "embracer",
+    "mascot": false,
+    "shooters": false,
+    "sports": false,
+    "madeCards": false,
+    "stillMaking": true
+   }
+  },
+  {
+   "id": "koei-tecmo",
+   "name": "Koei Tecmo",
+   "aliases": [
+    "koei",
+    "tecmo"
+   ],
+   "pop": 10,
+   "tags": {
+    "from": "japan",
+    "founded": 1978,
+    "console": false,
+    "parent": "none",
+    "mascot": false,
+    "shooters": false,
+    "sports": false,
+    "madeCards": false,
+    "stillMaking": true
+   }
+  },
+  {
+   "id": "atlus",
+   "name": "Atlus",
+   "pop": 10,
+   "tags": {
+    "from": "japan",
+    "founded": 1986,
+    "console": false,
+    "parent": "other",
+    "mascot": false,
+    "shooters": false,
+    "sports": false,
+    "madeCards": false,
+    "stillMaking": true
+   }
+  },
+  {
+   "id": "platinumgames",
+   "name": "PlatinumGames",
+   "aliases": [
+    "platinum games"
+   ],
+   "pop": 10,
+   "tags": {
+    "from": "japan",
+    "founded": 2006,
+    "console": false,
+    "parent": "other",
+    "mascot": false,
+    "shooters": false,
+    "sports": false,
+    "madeCards": false,
+    "stillMaking": true
+   }
+  },
+  {
+   "id": "level-5",
+   "name": "Level-5",
+   "aliases": [
+    "level 5"
+   ],
+   "pop": 10,
+   "tags": {
+    "from": "japan",
+    "founded": 1998,
+    "console": false,
+    "parent": "none",
+    "mascot": false,
+    "shooters": false,
+    "sports": false,
+    "madeCards": false,
+    "stillMaking": true
+   }
+  },
+  {
+   "id": "sierra",
+   "name": "Sierra",
+   "aliases": [
+    "sierra on-line"
+   ],
+   "pop": 10,
+   "tags": {
+    "from": "usa",
+    "founded": 1979,
+    "console": false,
+    "parent": "microsoft",
+    "mascot": false,
+    "shooters": false,
+    "sports": false,
+    "madeCards": false,
+    "stillMaking": false
+   }
+  },
+  {
+   "id": "popcap",
+   "name": "Popcap",
+   "aliases": [
+    "popcap games"
+   ],
+   "pop": 10,
+   "tags": {
+    "from": "usa",
+    "founded": 2000,
+    "console": false,
+    "parent": "ea",
+    "mascot": true,
+    "shooters": false,
+    "sports": false,
+    "madeCards": false,
+    "stillMaking": true
+   }
+  },
+  {
+   "id": "krafton",
+   "name": "Krafton",
+   "aliases": [
+    "pubg"
+   ],
+   "pop": 10,
+   "tags": {
+    "from": "other",
+    "founded": 2007,
+    "console": false,
+    "parent": "none",
+    "mascot": false,
+    "shooters": true,
+    "sports": false,
+    "madeCards": false,
+    "stillMaking": true
+   }
+  },
+  {
+   "id": "innersloth",
+   "name": "Innersloth",
+   "pop": 10,
+   "tags": {
+    "from": "usa",
+    "founded": 2015,
+    "console": false,
+    "parent": "none",
+    "mascot": false,
+    "shooters": false,
+    "sports": false,
+    "madeCards": false,
+    "stillMaking": true
+   }
+  },
+  {
+   "id": "commodore",
+   "name": "Commodore",
+   "pop": 10,
+   "tags": {
+    "from": "usa",
+    "founded": 1954,
+    "console": true,
+    "parent": "none",
+    "mascot": false,
+    "shooters": false,
+    "sports": false,
+    "madeCards": true,
+    "stillMaking": false
+   }
+  },
+  {
+   "id": "media-molecule",
+   "name": "Media Molecule",
+   "pop": 5,
+   "tags": {
+    "from": "uk",
+    "founded": 2006,
+    "console": false,
+    "parent": "sony",
+    "mascot": true,
+    "shooters": false,
+    "sports": false,
+    "madeCards": false,
+    "stillMaking": true
+   }
+  },
+  {
+   "id": "retro-studios",
+   "name": "Retro Studios",
+   "pop": 5,
+   "tags": {
+    "from": "usa",
+    "founded": 1998,
+    "console": false,
+    "parent": "nintendo",
+    "mascot": false,
+    "shooters": false,
+    "sports": false,
+    "madeCards": false,
+    "stillMaking": true
+   }
+  },
+  {
+   "id": "sumo-digital",
+   "name": "Sumo Digital",
+   "pop": 5,
+   "tags": {
+    "from": "uk",
+    "founded": 2003,
+    "console": false,
+    "parent": "tencent",
+    "mascot": false,
+    "shooters": false,
+    "sports": false,
+    "madeCards": false,
+    "stillMaking": true
+   }
+  },
+  {
+   "id": "frontier",
+   "name": "Frontier",
+   "aliases": [
+    "frontier developments"
+   ],
+   "pop": 5,
+   "tags": {
+    "from": "uk",
+    "founded": 1994,
+    "console": false,
+    "parent": "none",
+    "mascot": false,
+    "shooters": false,
+    "sports": false,
+    "madeCards": false,
+    "stillMaking": true
+   }
+  },
+  {
+   "id": "psygnosis",
+   "name": "Psygnosis",
+   "pop": 5,
+   "tags": {
+    "from": "uk",
+    "founded": 1984,
+    "console": false,
+    "parent": "sony",
+    "mascot": false,
+    "shooters": false,
+    "sports": false,
+    "madeCards": false,
+    "stillMaking": false
+   }
+  },
+  {
+   "id": "hudson-soft",
+   "name": "Hudson Soft",
+   "pop": 5,
+   "tags": {
+    "from": "japan",
+    "founded": 1973,
+    "console": false,
+    "parent": "other",
+    "mascot": true,
+    "shooters": false,
+    "sports": false,
+    "madeCards": false,
+    "stillMaking": false
+   }
+  },
+  {
+   "id": "nexon",
+   "name": "Nexon",
+   "pop": 5,
+   "tags": {
+    "from": "other",
+    "founded": 1994,
+    "console": false,
+    "parent": "none",
+    "mascot": false,
+    "shooters": false,
+    "sports": false,
+    "madeCards": false,
+    "stillMaking": true
+   }
+  },
+  {
+   "id": "philips",
+   "name": "Philips",
+   "aliases": [
+    "cd-i"
+   ],
+   "pop": 5,
+   "tags": {
+    "from": "other",
+    "founded": 1891,
+    "console": true,
+    "parent": "none",
+    "mascot": false,
+    "shooters": false,
+    "sports": false,
+    "madeCards": true,
+    "stillMaking": false
+   }
+  },
+  {
+   "id": "magnavox",
+   "name": "Magnavox",
+   "aliases": [
+    "odyssey"
+   ],
+   "pop": 5,
+   "tags": {
+    "from": "usa",
+    "founded": 1917,
+    "console": true,
+    "parent": "other",
+    "mascot": false,
+    "shooters": false,
+    "sports": false,
+    "madeCards": true,
+    "stillMaking": false
+   }
+  }
+ ]
+}

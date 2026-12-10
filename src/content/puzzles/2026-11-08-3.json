@@ -1,0 +1,50 @@
+{
+  "id": "aussie-big-placental",
+  "area": "nature",
+  "prompt": "Name an Australian animal",
+  "poolId": "aussie",
+  "difficulty": "medium",
+  "vein": "Big four-legged animals without a pouch",
+  "filters": [
+    {
+      "rule": "Not threatened",
+      "test": {
+        "tag": "endangered",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Not a marsupial",
+      "test": {
+        "tag": "marsupial",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Has four or more legs",
+      "test": {
+        "tag": "legs",
+        "op": ">=",
+        "value": 4
+      }
+    },
+    {
+      "rule": "Not venomous or poisonous",
+      "test": {
+        "tag": "venomous",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Weighs more than 10 kg",
+      "test": {
+        "tag": "weight",
+        "op": ">",
+        "value": 10
+      }
+    }
+  ]
+}

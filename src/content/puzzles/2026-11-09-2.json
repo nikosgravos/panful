@@ -1,0 +1,50 @@
+{
+  "id": "animallogo-named-colourful",
+  "area": "culture",
+  "prompt": "Name a brand with an animal logo",
+  "poolId": "animallogo",
+  "difficulty": "easy",
+  "vein": "Colourful newer logos named after their animal",
+  "filters": [
+    {
+      "rule": "The animal isn't a horse",
+      "test": {
+        "tag": "animal",
+        "op": "!=",
+        "value": "horse"
+      }
+    },
+    {
+      "rule": "Founded after 1930",
+      "test": {
+        "tag": "founded",
+        "op": ">",
+        "value": 1930
+      }
+    },
+    {
+      "rule": "Logo is in colour",
+      "test": {
+        "tag": "colourLogo",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "Not Italian",
+      "test": {
+        "tag": "from",
+        "op": "!=",
+        "value": "italy"
+      }
+    },
+    {
+      "rule": "The animal is in its name",
+      "test": {
+        "tag": "nameIsAnimal",
+        "op": "==",
+        "value": true
+      }
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "id": "gamecompany-old-independents",
+  "area": "games",
+  "prompt": "Name a video game company",
+  "poolId": "gamecompany",
+  "difficulty": "medium",
+  "vein": "Old independents with no console or sports",
+  "filters": [
+    {
+      "rule": "Never made a games console",
+      "test": {
+        "tag": "console",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Not owned by another company",
+      "test": {
+        "tag": "parent",
+        "op": "==",
+        "value": "none"
+      }
+    },
+    {
+      "rule": "Not known for sports games",
+      "test": {
+        "tag": "sports",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Not based in France",
+      "test": {
+        "tag": "from",
+        "op": "!=",
+        "value": "france"
+      }
+    },
+    {
+      "rule": "Founded before 1990",
+      "test": {
+        "tag": "founded",
+        "op": "<",
+        "value": 1990
+      }
+    }
+  ]
+}

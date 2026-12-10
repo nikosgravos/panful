@@ -1,0 +1,50 @@
+{
+  "id": "puzzle-old-off-paper",
+  "area": "games",
+  "prompt": "Name a puzzle",
+  "poolId": "puzzle",
+  "difficulty": "medium",
+  "vein": "Old puzzles you don't do on paper",
+  "filters": [
+    {
+      "rule": "Colours don't matter",
+      "test": {
+        "tag": "colours",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "No numbers or maths",
+      "test": {
+        "tag": "numbers",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Not from the USA",
+      "test": {
+        "tag": "from",
+        "op": "!=",
+        "value": "usa"
+      }
+    },
+    {
+      "rule": "Invented before 1885",
+      "test": {
+        "tag": "invented",
+        "op": "<",
+        "value": 1885
+      }
+    },
+    {
+      "rule": "Not printed on paper",
+      "test": {
+        "tag": "format",
+        "op": "!=",
+        "value": "paper"
+      }
+    }
+  ]
+}

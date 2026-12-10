@@ -1,0 +1,1329 @@
+{
+ "id": "puzzle",
+ "title": "Puzzles and puzzle games",
+ "rules": "A puzzle or puzzle game, by its usual name (crossword, sudoku, Rubik's Cube, Tetris). Puzzle video games and apps count. format = paper (printed in papers or books), physical (a thing you hold or build), video (a video game or app), spoken (said out loud), place (a real place or event). letters = uses words or letters. numbers = uses numbers or maths. grid = played on a grid of squares. invented = the year it was invented or first came out. from = the country it comes from: usa, uk, japan, russia, sweden, hungary, other. colours = telling colours apart matters to solving it. daily = famous for a new one every day (in a paper, app or website). timed = you race a clock or falling pieces.",
+ "source": "Hand-made list: scripts/pools/lists/puzzle.txt (npm run pool:list puzzle)",
+ "built": "2026-12-10",
+ "answers": [
+  {
+   "id": "crossword",
+   "name": "Crossword",
+   "aliases": [
+    "crosswords",
+    "crossword puzzle"
+   ],
+   "pop": 100,
+   "tags": {
+    "format": "paper",
+    "letters": true,
+    "numbers": false,
+    "grid": true,
+    "invented": 1913,
+    "from": "usa",
+    "colours": false,
+    "daily": true,
+    "timed": false
+   }
+  },
+  {
+   "id": "sudoku",
+   "name": "Sudoku",
+   "pop": 95,
+   "tags": {
+    "format": "paper",
+    "letters": false,
+    "numbers": true,
+    "grid": true,
+    "invented": 1979,
+    "from": "usa",
+    "colours": false,
+    "daily": true,
+    "timed": false
+   }
+  },
+  {
+   "id": "jigsaw",
+   "name": "Jigsaw",
+   "aliases": [
+    "jigsaw puzzle",
+    "jigsaws"
+   ],
+   "pop": 95,
+   "tags": {
+    "format": "physical",
+    "letters": false,
+    "numbers": false,
+    "grid": false,
+    "invented": 1760,
+    "from": "uk",
+    "colours": true,
+    "daily": false,
+    "timed": false
+   }
+  },
+  {
+   "id": "rubik-s-cube",
+   "name": "Rubik's Cube",
+   "aliases": [
+    "rubiks cube",
+    "rubix cube",
+    "rubik cube"
+   ],
+   "pop": 90,
+   "tags": {
+    "format": "physical",
+    "letters": false,
+    "numbers": false,
+    "grid": true,
+    "invented": 1974,
+    "from": "hungary",
+    "colours": true,
+    "daily": false,
+    "timed": false
+   }
+  },
+  {
+   "id": "word-search",
+   "name": "Word search",
+   "aliases": [
+    "wordsearch",
+    "word find"
+   ],
+   "pop": 80,
+   "tags": {
+    "format": "paper",
+    "letters": true,
+    "numbers": false,
+    "grid": true,
+    "invented": 1968,
+    "from": "usa",
+    "colours": false,
+    "daily": false,
+    "timed": false
+   }
+  },
+  {
+   "id": "tetris",
+   "name": "Tetris",
+   "pop": 75,
+   "tags": {
+    "format": "video",
+    "letters": false,
+    "numbers": false,
+    "grid": true,
+    "invented": 1984,
+    "from": "russia",
+    "colours": false,
+    "daily": false,
+    "timed": true
+   }
+  },
+  {
+   "id": "wordle",
+   "name": "Wordle",
+   "pop": 75,
+   "tags": {
+    "format": "video",
+    "letters": true,
+    "numbers": false,
+    "grid": true,
+    "invented": 2021,
+    "from": "usa",
+    "colours": true,
+    "daily": true,
+    "timed": false
+   }
+  },
+  {
+   "id": "candy-crush",
+   "name": "Candy Crush",
+   "aliases": [
+    "candy crush saga"
+   ],
+   "pop": 60,
+   "tags": {
+    "format": "video",
+    "letters": false,
+    "numbers": false,
+    "grid": true,
+    "invented": 2012,
+    "from": "sweden",
+    "colours": true,
+    "daily": false,
+    "timed": false
+   }
+  },
+  {
+   "id": "maze",
+   "name": "Maze",
+   "aliases": [
+    "mazes",
+    "labyrinth"
+   ],
+   "pop": 60,
+   "tags": {
+    "format": "paper",
+    "letters": false,
+    "numbers": false,
+    "grid": false,
+    "invented": -2000,
+    "from": "other",
+    "colours": false,
+    "daily": false,
+    "timed": false
+   }
+  },
+  {
+   "id": "riddle",
+   "name": "Riddle",
+   "aliases": [
+    "riddles"
+   ],
+   "pop": 55,
+   "tags": {
+    "format": "spoken",
+    "letters": true,
+    "numbers": false,
+    "grid": false,
+    "invented": -1000,
+    "from": "other",
+    "colours": false,
+    "daily": false,
+    "timed": false
+   }
+  },
+  {
+   "id": "minesweeper",
+   "name": "Minesweeper",
+   "pop": 50,
+   "tags": {
+    "format": "video",
+    "letters": false,
+    "numbers": true,
+    "grid": true,
+    "invented": 1990,
+    "from": "usa",
+    "colours": false,
+    "daily": false,
+    "timed": true
+   }
+  },
+  {
+   "id": "escape-room",
+   "name": "Escape room",
+   "aliases": [
+    "escape rooms",
+    "escape game"
+   ],
+   "pop": 45,
+   "tags": {
+    "format": "place",
+    "letters": false,
+    "numbers": false,
+    "grid": false,
+    "invented": 2007,
+    "from": "japan",
+    "colours": false,
+    "daily": false,
+    "timed": true
+   }
+  },
+  {
+   "id": "portal",
+   "name": "Portal",
+   "aliases": [
+    "portal 2"
+   ],
+   "pop": 40,
+   "tags": {
+    "format": "video",
+    "letters": false,
+    "numbers": false,
+    "grid": false,
+    "invented": 2007,
+    "from": "usa",
+    "colours": false,
+    "daily": false,
+    "timed": false
+   }
+  },
+  {
+   "id": "connections",
+   "name": "Connections",
+   "aliases": [
+    "nyt connections"
+   ],
+   "pop": 40,
+   "tags": {
+    "format": "video",
+    "letters": true,
+    "numbers": false,
+    "grid": true,
+    "invented": 2023,
+    "from": "usa",
+    "colours": true,
+    "daily": true,
+    "timed": false
+   }
+  },
+  {
+   "id": "tangram",
+   "name": "Tangram",
+   "aliases": [
+    "tangrams"
+   ],
+   "pop": 35,
+   "tags": {
+    "format": "physical",
+    "letters": false,
+    "numbers": false,
+    "grid": false,
+    "invented": 1800,
+    "from": "other",
+    "colours": false,
+    "daily": false,
+    "timed": false
+   }
+  },
+  {
+   "id": "2048",
+   "name": "2048",
+   "pop": 35,
+   "tags": {
+    "format": "video",
+    "letters": false,
+    "numbers": true,
+    "grid": true,
+    "invented": 2014,
+    "from": "other",
+    "colours": false,
+    "daily": false,
+    "timed": false
+   }
+  },
+  {
+   "id": "where-s-wally",
+   "name": "Where's Wally?",
+   "aliases": [
+    "where's waldo",
+    "wheres wally",
+    "wheres waldo"
+   ],
+   "pop": 35,
+   "tags": {
+    "format": "paper",
+    "letters": false,
+    "numbers": false,
+    "grid": false,
+    "invented": 1987,
+    "from": "uk",
+    "colours": true,
+    "daily": false,
+    "timed": false
+   }
+  },
+  {
+   "id": "hangman",
+   "name": "Hangman",
+   "pop": 35,
+   "tags": {
+    "format": "spoken",
+    "letters": true,
+    "numbers": false,
+    "grid": false,
+    "invented": 1890,
+    "from": "uk",
+    "colours": false,
+    "daily": false,
+    "timed": false
+   }
+  },
+  {
+   "id": "scrabble",
+   "name": "Scrabble",
+   "pop": 35,
+   "tags": {
+    "format": "physical",
+    "letters": true,
+    "numbers": true,
+    "grid": true,
+    "invented": 1938,
+    "from": "usa",
+    "colours": false,
+    "daily": false,
+    "timed": false
+   }
+  },
+  {
+   "id": "solitaire",
+   "name": "Solitaire",
+   "aliases": [
+    "patience",
+    "klondike"
+   ],
+   "pop": 35,
+   "tags": {
+    "format": "video",
+    "letters": false,
+    "numbers": true,
+    "grid": false,
+    "invented": 1780,
+    "from": "other",
+    "colours": true,
+    "daily": false,
+    "timed": false
+   }
+  },
+  {
+   "id": "logic-puzzle",
+   "name": "Logic puzzle",
+   "aliases": [
+    "logic grid",
+    "logic puzzles"
+   ],
+   "pop": 30,
+   "tags": {
+    "format": "paper",
+    "letters": false,
+    "numbers": false,
+    "grid": true,
+    "invented": 1900,
+    "from": "other",
+    "colours": false,
+    "daily": false,
+    "timed": false
+   }
+  },
+  {
+   "id": "bejeweled",
+   "name": "Bejeweled",
+   "pop": 30,
+   "tags": {
+    "format": "video",
+    "letters": false,
+    "numbers": false,
+    "grid": true,
+    "invented": 2001,
+    "from": "usa",
+    "colours": true,
+    "daily": false,
+    "timed": true
+   }
+  },
+  {
+   "id": "brain-teaser",
+   "name": "Brain teaser",
+   "aliases": [
+    "brainteaser",
+    "brain teasers"
+   ],
+   "pop": 30,
+   "tags": {
+    "format": "spoken",
+    "letters": false,
+    "numbers": false,
+    "grid": false,
+    "invented": 1900,
+    "from": "other",
+    "colours": false,
+    "daily": false,
+    "timed": false
+   }
+  },
+  {
+   "id": "anagram",
+   "name": "Anagram",
+   "aliases": [
+    "anagrams"
+   ],
+   "pop": 30,
+   "tags": {
+    "format": "spoken",
+    "letters": true,
+    "numbers": false,
+    "grid": false,
+    "invented": -300,
+    "from": "other",
+    "colours": false,
+    "daily": false,
+    "timed": false
+   }
+  },
+  {
+   "id": "spot-the-difference",
+   "name": "Spot the difference",
+   "pop": 30,
+   "tags": {
+    "format": "paper",
+    "letters": false,
+    "numbers": false,
+    "grid": false,
+    "invented": 1900,
+    "from": "other",
+    "colours": true,
+    "daily": false,
+    "timed": false
+   }
+  },
+  {
+   "id": "angry-birds",
+   "name": "Angry Birds",
+   "pop": 30,
+   "tags": {
+    "format": "video",
+    "letters": false,
+    "numbers": false,
+    "grid": false,
+    "invented": 2009,
+    "from": "other",
+    "colours": false,
+    "daily": false,
+    "timed": false
+   }
+  },
+  {
+   "id": "spelling-bee",
+   "name": "Spelling Bee",
+   "pop": 25,
+   "tags": {
+    "format": "video",
+    "letters": true,
+    "numbers": false,
+    "grid": false,
+    "invented": 2018,
+    "from": "usa",
+    "colours": false,
+    "daily": true,
+    "timed": false
+   }
+  },
+  {
+   "id": "mahjong-solitaire",
+   "name": "Mahjong solitaire",
+   "aliases": [
+    "mahjong",
+    "shanghai"
+   ],
+   "pop": 25,
+   "tags": {
+    "format": "video",
+    "letters": false,
+    "numbers": false,
+    "grid": false,
+    "invented": 1981,
+    "from": "usa",
+    "colours": false,
+    "daily": false,
+    "timed": false
+   }
+  },
+  {
+   "id": "lemmings",
+   "name": "Lemmings",
+   "pop": 25,
+   "tags": {
+    "format": "video",
+    "letters": false,
+    "numbers": false,
+    "grid": false,
+    "invented": 1991,
+    "from": "uk",
+    "colours": false,
+    "daily": false,
+    "timed": true
+   }
+  },
+  {
+   "id": "sliding-puzzle",
+   "name": "Sliding puzzle",
+   "aliases": [
+    "15 puzzle",
+    "fifteen puzzle",
+    "sliding tile puzzle"
+   ],
+   "pop": 25,
+   "tags": {
+    "format": "physical",
+    "letters": false,
+    "numbers": true,
+    "grid": true,
+    "invented": 1880,
+    "from": "usa",
+    "colours": false,
+    "daily": false,
+    "timed": false
+   }
+  },
+  {
+   "id": "cryptic-crossword",
+   "name": "Cryptic crossword",
+   "aliases": [
+    "cryptic"
+   ],
+   "pop": 25,
+   "tags": {
+    "format": "paper",
+    "letters": true,
+    "numbers": false,
+    "grid": true,
+    "invented": 1925,
+    "from": "uk",
+    "colours": false,
+    "daily": true,
+    "timed": false
+   }
+  },
+  {
+   "id": "treasure-hunt",
+   "name": "Treasure hunt",
+   "aliases": [
+    "scavenger hunt"
+   ],
+   "pop": 25,
+   "tags": {
+    "format": "place",
+    "letters": false,
+    "numbers": false,
+    "grid": false,
+    "invented": 1900,
+    "from": "other",
+    "colours": false,
+    "daily": false,
+    "timed": false
+   }
+  },
+  {
+   "id": "dot-to-dot",
+   "name": "Dot-to-dot",
+   "aliases": [
+    "dot to dot",
+    "join the dots",
+    "connect the dots"
+   ],
+   "pop": 25,
+   "tags": {
+    "format": "paper",
+    "letters": false,
+    "numbers": true,
+    "grid": false,
+    "invented": 1900,
+    "from": "other",
+    "colours": false,
+    "daily": false,
+    "timed": false
+   }
+  },
+  {
+   "id": "boggle",
+   "name": "Boggle",
+   "pop": 25,
+   "tags": {
+    "format": "physical",
+    "letters": true,
+    "numbers": false,
+    "grid": true,
+    "invented": 1972,
+    "from": "usa",
+    "colours": false,
+    "daily": false,
+    "timed": true
+   }
+  },
+  {
+   "id": "mastermind",
+   "name": "Mastermind",
+   "pop": 25,
+   "tags": {
+    "format": "physical",
+    "letters": false,
+    "numbers": false,
+    "grid": false,
+    "invented": 1970,
+    "from": "uk",
+    "colours": true,
+    "daily": false,
+    "timed": false
+   }
+  },
+  {
+   "id": "professor-layton",
+   "name": "Professor Layton",
+   "pop": 20,
+   "tags": {
+    "format": "video",
+    "letters": true,
+    "numbers": true,
+    "grid": false,
+    "invented": 2007,
+    "from": "japan",
+    "colours": false,
+    "daily": false,
+    "timed": false
+   }
+  },
+  {
+   "id": "monument-valley",
+   "name": "Monument Valley",
+   "pop": 20,
+   "tags": {
+    "format": "video",
+    "letters": false,
+    "numbers": false,
+    "grid": false,
+    "invented": 2014,
+    "from": "uk",
+    "colours": false,
+    "daily": false,
+    "timed": false
+   }
+  },
+  {
+   "id": "cut-the-rope",
+   "name": "Cut the Rope",
+   "pop": 20,
+   "tags": {
+    "format": "video",
+    "letters": false,
+    "numbers": false,
+    "grid": false,
+    "invented": 2010,
+    "from": "other",
+    "colours": false,
+    "daily": false,
+    "timed": false
+   }
+  },
+  {
+   "id": "tower-of-hanoi",
+   "name": "Tower of Hanoi",
+   "aliases": [
+    "towers of hanoi"
+   ],
+   "pop": 20,
+   "tags": {
+    "format": "physical",
+    "letters": false,
+    "numbers": false,
+    "grid": false,
+    "invented": 1883,
+    "from": "other",
+    "colours": false,
+    "daily": false,
+    "timed": false
+   }
+  },
+  {
+   "id": "brain-training",
+   "name": "Brain Training",
+   "aliases": [
+    "dr kawashima",
+    "brain age"
+   ],
+   "pop": 20,
+   "tags": {
+    "format": "video",
+    "letters": false,
+    "numbers": true,
+    "grid": false,
+    "invented": 2005,
+    "from": "japan",
+    "colours": false,
+    "daily": true,
+    "timed": false
+   }
+  },
+  {
+   "id": "kakuro",
+   "name": "Kakuro",
+   "aliases": [
+    "cross sums"
+   ],
+   "pop": 15,
+   "tags": {
+    "format": "paper",
+    "letters": false,
+    "numbers": true,
+    "grid": true,
+    "invented": 1950,
+    "from": "usa",
+    "colours": false,
+    "daily": false,
+    "timed": false
+   }
+  },
+  {
+   "id": "nonogram",
+   "name": "Nonogram",
+   "aliases": [
+    "picross",
+    "griddlers",
+    "paint by numbers"
+   ],
+   "pop": 15,
+   "tags": {
+    "format": "paper",
+    "letters": false,
+    "numbers": true,
+    "grid": true,
+    "invented": 1987,
+    "from": "japan",
+    "colours": false,
+    "daily": false,
+    "timed": false
+   }
+  },
+  {
+   "id": "myst",
+   "name": "Myst",
+   "pop": 15,
+   "tags": {
+    "format": "video",
+    "letters": false,
+    "numbers": false,
+    "grid": false,
+    "invented": 1993,
+    "from": "usa",
+    "colours": false,
+    "daily": false,
+    "timed": false
+   }
+  },
+  {
+   "id": "dr-mario",
+   "name": "Dr. Mario",
+   "aliases": [
+    "dr mario"
+   ],
+   "pop": 15,
+   "tags": {
+    "format": "video",
+    "letters": false,
+    "numbers": false,
+    "grid": true,
+    "invented": 1990,
+    "from": "japan",
+    "colours": true,
+    "daily": false,
+    "timed": true
+   }
+  },
+  {
+   "id": "chess-puzzle",
+   "name": "Chess puzzle",
+   "aliases": [
+    "chess problem"
+   ],
+   "pop": 15,
+   "tags": {
+    "format": "paper",
+    "letters": false,
+    "numbers": false,
+    "grid": true,
+    "invented": 1850,
+    "from": "other",
+    "colours": false,
+    "daily": true,
+    "timed": false
+   }
+  },
+  {
+   "id": "peg-solitaire",
+   "name": "Peg solitaire",
+   "pop": 15,
+   "tags": {
+    "format": "physical",
+    "letters": false,
+    "numbers": false,
+    "grid": true,
+    "invented": 1690,
+    "from": "other",
+    "colours": false,
+    "daily": false,
+    "timed": false
+   }
+  },
+  {
+   "id": "the-witness",
+   "name": "The Witness",
+   "pop": 10,
+   "tags": {
+    "format": "video",
+    "letters": false,
+    "numbers": false,
+    "grid": true,
+    "invented": 2016,
+    "from": "usa",
+    "colours": true,
+    "daily": false,
+    "timed": false
+   }
+  },
+  {
+   "id": "puyo-puyo",
+   "name": "Puyo Puyo",
+   "pop": 10,
+   "tags": {
+    "format": "video",
+    "letters": false,
+    "numbers": false,
+    "grid": true,
+    "invented": 1991,
+    "from": "japan",
+    "colours": true,
+    "daily": false,
+    "timed": true
+   }
+  },
+  {
+   "id": "rush-hour",
+   "name": "Rush Hour",
+   "pop": 10,
+   "tags": {
+    "format": "physical",
+    "letters": false,
+    "numbers": false,
+    "grid": true,
+    "invented": 1996,
+    "from": "usa",
+    "colours": false,
+    "daily": false,
+    "timed": false
+   }
+  },
+  {
+   "id": "countdown-conundrum",
+   "name": "Countdown conundrum",
+   "aliases": [
+    "conundrum",
+    "countdown"
+   ],
+   "pop": 10,
+   "tags": {
+    "format": "spoken",
+    "letters": true,
+    "numbers": false,
+    "grid": false,
+    "invented": 1982,
+    "from": "uk",
+    "colours": false,
+    "daily": false,
+    "timed": true
+   }
+  },
+  {
+   "id": "magic-square",
+   "name": "Magic square",
+   "pop": 10,
+   "tags": {
+    "format": "paper",
+    "letters": false,
+    "numbers": true,
+    "grid": true,
+    "invented": -190,
+    "from": "other",
+    "colours": false,
+    "daily": false,
+    "timed": false
+   }
+  },
+  {
+   "id": "kenken",
+   "name": "KenKen",
+   "aliases": [
+    "ken ken"
+   ],
+   "pop": 10,
+   "tags": {
+    "format": "paper",
+    "letters": false,
+    "numbers": true,
+    "grid": true,
+    "invented": 2004,
+    "from": "japan",
+    "colours": false,
+    "daily": false,
+    "timed": false
+   }
+  },
+  {
+   "id": "killer-sudoku",
+   "name": "Killer sudoku",
+   "pop": 10,
+   "tags": {
+    "format": "paper",
+    "letters": false,
+    "numbers": true,
+    "grid": true,
+    "invented": 1990,
+    "from": "japan",
+    "colours": false,
+    "daily": false,
+    "timed": false
+   }
+  },
+  {
+   "id": "cryptogram",
+   "name": "Cryptogram",
+   "pop": 10,
+   "tags": {
+    "format": "paper",
+    "letters": true,
+    "numbers": false,
+    "grid": false,
+    "invented": 1840,
+    "from": "other",
+    "colours": false,
+    "daily": false,
+    "timed": false
+   }
+  },
+  {
+   "id": "word-ladder",
+   "name": "Word ladder",
+   "aliases": [
+    "doublets"
+   ],
+   "pop": 10,
+   "tags": {
+    "format": "paper",
+    "letters": true,
+    "numbers": false,
+    "grid": false,
+    "invented": 1877,
+    "from": "uk",
+    "colours": false,
+    "daily": false,
+    "timed": false
+   }
+  },
+  {
+   "id": "rebus",
+   "name": "Rebus",
+   "pop": 10,
+   "tags": {
+    "format": "paper",
+    "letters": true,
+    "numbers": false,
+    "grid": false,
+    "invented": 1600,
+    "from": "other",
+    "colours": false,
+    "daily": false,
+    "timed": false
+   }
+  },
+  {
+   "id": "puzzle-box",
+   "name": "Puzzle box",
+   "aliases": [
+    "secret box"
+   ],
+   "pop": 10,
+   "tags": {
+    "format": "physical",
+    "letters": false,
+    "numbers": false,
+    "grid": false,
+    "invented": 1890,
+    "from": "japan",
+    "colours": false,
+    "daily": false,
+    "timed": false
+   }
+  },
+  {
+   "id": "sokoban",
+   "name": "Sokoban",
+   "pop": 10,
+   "tags": {
+    "format": "video",
+    "letters": false,
+    "numbers": false,
+    "grid": true,
+    "invented": 1982,
+    "from": "japan",
+    "colours": false,
+    "daily": false,
+    "timed": false
+   }
+  },
+  {
+   "id": "flow-free",
+   "name": "Flow Free",
+   "pop": 10,
+   "tags": {
+    "format": "video",
+    "letters": false,
+    "numbers": false,
+    "grid": true,
+    "invented": 2012,
+    "from": "usa",
+    "colours": true,
+    "daily": false,
+    "timed": false
+   }
+  },
+  {
+   "id": "zuma",
+   "name": "Zuma",
+   "pop": 10,
+   "tags": {
+    "format": "video",
+    "letters": false,
+    "numbers": false,
+    "grid": false,
+    "invented": 2003,
+    "from": "usa",
+    "colours": true,
+    "daily": false,
+    "timed": true
+   }
+  },
+  {
+   "id": "baba-is-you",
+   "name": "Baba Is You",
+   "pop": 10,
+   "tags": {
+    "format": "video",
+    "letters": true,
+    "numbers": false,
+    "grid": true,
+    "invented": 2019,
+    "from": "other",
+    "colours": false,
+    "daily": false,
+    "timed": false
+   }
+  },
+  {
+   "id": "limbo",
+   "name": "Limbo",
+   "pop": 10,
+   "tags": {
+    "format": "video",
+    "letters": false,
+    "numbers": false,
+    "grid": false,
+    "invented": 2010,
+    "from": "other",
+    "colours": false,
+    "daily": false,
+    "timed": false
+   }
+  },
+  {
+   "id": "the-room",
+   "name": "The Room",
+   "pop": 10,
+   "tags": {
+    "format": "video",
+    "letters": false,
+    "numbers": false,
+    "grid": false,
+    "invented": 2012,
+    "from": "uk",
+    "colours": false,
+    "daily": false,
+    "timed": false
+   }
+  },
+  {
+   "id": "mini-crossword",
+   "name": "Mini crossword",
+   "aliases": [
+    "the mini"
+   ],
+   "pop": 10,
+   "tags": {
+    "format": "video",
+    "letters": true,
+    "numbers": false,
+    "grid": true,
+    "invented": 2014,
+    "from": "usa",
+    "colours": false,
+    "daily": true,
+    "timed": false
+   }
+  },
+  {
+   "id": "strands",
+   "name": "Strands",
+   "pop": 10,
+   "tags": {
+    "format": "video",
+    "letters": true,
+    "numbers": false,
+    "grid": true,
+    "invented": 2024,
+    "from": "usa",
+    "colours": false,
+    "daily": true,
+    "timed": false
+   }
+  },
+  {
+   "id": "wooden-puzzle",
+   "name": "Wooden puzzle",
+   "aliases": [
+    "burr puzzle"
+   ],
+   "pop": 5,
+   "tags": {
+    "format": "physical",
+    "letters": false,
+    "numbers": false,
+    "grid": false,
+    "invented": 1700,
+    "from": "other",
+    "colours": false,
+    "daily": false,
+    "timed": false
+   }
+  },
+  {
+   "id": "pyraminx",
+   "name": "Pyraminx",
+   "pop": 5,
+   "tags": {
+    "format": "physical",
+    "letters": false,
+    "numbers": false,
+    "grid": true,
+    "invented": 1970,
+    "from": "other",
+    "colours": true,
+    "daily": false,
+    "timed": false
+   }
+  },
+  {
+   "id": "rubik-s-snake",
+   "name": "Rubik's Snake",
+   "pop": 5,
+   "tags": {
+    "format": "physical",
+    "letters": false,
+    "numbers": false,
+    "grid": false,
+    "invented": 1981,
+    "from": "hungary",
+    "colours": false,
+    "daily": false,
+    "timed": false
+   }
+  },
+  {
+   "id": "lights-out",
+   "name": "Lights Out",
+   "pop": 5,
+   "tags": {
+    "format": "physical",
+    "letters": false,
+    "numbers": false,
+    "grid": true,
+    "invented": 1995,
+    "from": "usa",
+    "colours": false,
+    "daily": false,
+    "timed": false
+   }
+  },
+  {
+   "id": "threes",
+   "name": "Threes",
+   "pop": 5,
+   "tags": {
+    "format": "video",
+    "letters": false,
+    "numbers": true,
+    "grid": true,
+    "invented": 2014,
+    "from": "usa",
+    "colours": false,
+    "daily": false,
+    "timed": false
+   }
+  },
+  {
+   "id": "two-dots",
+   "name": "Two Dots",
+   "pop": 5,
+   "tags": {
+    "format": "video",
+    "letters": false,
+    "numbers": false,
+    "grid": true,
+    "invented": 2014,
+    "from": "usa",
+    "colours": true,
+    "daily": false,
+    "timed": false
+   }
+  },
+  {
+   "id": "quordle",
+   "name": "Quordle",
+   "pop": 5,
+   "tags": {
+    "format": "video",
+    "letters": true,
+    "numbers": false,
+    "grid": true,
+    "invented": 2022,
+    "from": "other",
+    "colours": true,
+    "daily": true,
+    "timed": false
+   }
+  },
+  {
+   "id": "heardle",
+   "name": "Heardle",
+   "pop": 5,
+   "tags": {
+    "format": "video",
+    "letters": false,
+    "numbers": false,
+    "grid": false,
+    "invented": 2022,
+    "from": "uk",
+    "colours": false,
+    "daily": true,
+    "timed": false
+   }
+  },
+  {
+   "id": "worldle",
+   "name": "Worldle",
+   "pop": 5,
+   "tags": {
+    "format": "video",
+    "letters": false,
+    "numbers": false,
+    "grid": false,
+    "invented": 2022,
+    "from": "other",
+    "colours": false,
+    "daily": true,
+    "timed": false
+   }
+  },
+  {
+   "id": "megaminx",
+   "name": "Megaminx",
+   "pop": 3,
+   "tags": {
+    "format": "physical",
+    "letters": false,
+    "numbers": false,
+    "grid": true,
+    "invented": 1981,
+    "from": "other",
+    "colours": true,
+    "daily": false,
+    "timed": false
+   }
+  }
+ ]
+}

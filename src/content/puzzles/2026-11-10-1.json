@@ -1,0 +1,50 @@
+{
+  "id": "japanbrand-old-electronics",
+  "area": "world",
+  "prompt": "Name a Japanese brand",
+  "poolId": "japanbrand",
+  "difficulty": "easy",
+  "vein": "Old electronics names that aren't English words",
+  "filters": [
+    {
+      "rule": "Founded before 1940",
+      "test": {
+        "tag": "founded",
+        "op": "<",
+        "value": 1940
+      }
+    },
+    {
+      "rule": "Not named after a founder",
+      "test": {
+        "tag": "namedAfterFounder",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Doesn't make cars",
+      "test": {
+        "tag": "cars",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Best known for electronics",
+      "test": {
+        "tag": "sector",
+        "op": "==",
+        "value": "electronics"
+      }
+    },
+    {
+      "rule": "Name isn't an English word",
+      "test": {
+        "tag": "englishName",
+        "op": "==",
+        "value": false
+      }
+    }
+  ]
+}

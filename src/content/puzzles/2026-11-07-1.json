@@ -1,0 +1,50 @@
+{
+  "id": "protein-cold-dairy",
+  "area": "food",
+  "prompt": "Name a food high in protein",
+  "poolId": "protein",
+  "difficulty": "easy",
+  "vein": "Dairy you can eat straight from the fridge",
+  "filters": [
+    {
+      "rule": "Not yellow",
+      "test": {
+        "tag": "colour",
+        "op": "!=",
+        "value": "yellow"
+      }
+    },
+    {
+      "rule": "Not meat",
+      "test": {
+        "tag": "source",
+        "op": "!=",
+        "value": "meat"
+      }
+    },
+    {
+      "rule": "Not from the sea",
+      "test": {
+        "tag": "fromSea",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Can be eaten without cooking",
+      "test": {
+        "tag": "rawOk",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "From a four-legged animal",
+      "test": {
+        "tag": "legs",
+        "op": "==",
+        "value": 4
+      }
+    }
+  ]
+}

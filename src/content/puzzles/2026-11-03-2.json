@@ -1,0 +1,50 @@
+{
+  "id": "subject-languages",
+  "area": "culture",
+  "prompt": "Name a school subject",
+  "poolId": "subject",
+  "difficulty": "easy",
+  "vein": "Foreign languages",
+  "filters": [
+    {
+      "rule": "Not marked mostly on essays",
+      "test": {
+        "tag": "essays",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Not taught at primary school",
+      "test": {
+        "tag": "primary",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Not about numbers",
+      "test": {
+        "tag": "numbers",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Name doesn't end in -ology",
+      "test": {
+        "tag": "endsOlogy",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "A language",
+      "test": {
+        "tag": "branch",
+        "op": "==",
+        "value": "language"
+      }
+    }
+  ]
+}

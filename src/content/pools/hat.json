@@ -1,0 +1,1624 @@
+{
+ "id": "hat",
+ "title": "Hats",
+ "rules": "A hat or something you wear on your head, by its everyday name (baseball cap, beanie, top hat). Hair accessories and glasses don't count. brim = has a brim all the way round. peak = has a peak at the front only. material = what it's mostly made of: fabric, knit (wool or knitted), felt, straw, fur, metal, plastic, paper, other. job = worn for a job or as part of a uniform. formal = worn at formal events like weddings or races. religious = worn for religious reasons. origin = the country it comes from: usa, uk, france, mexico, russia, turkey, ecuador, italy, vietnam, other. warm = worn mainly to keep warm. costume = worn mainly for fancy dress or parties. protects = made to protect your head from knocks. tall = taller than it is wide.",
+ "source": "Hand-made list: scripts/pools/lists/hat.txt (npm run pool:list hat)",
+ "built": "2026-12-10",
+ "answers": [
+  {
+   "id": "baseball-cap",
+   "name": "Baseball cap",
+   "aliases": [
+    "cap",
+    "snapback",
+    "trucker cap",
+    "ball cap",
+    "baseball hat"
+   ],
+   "pop": 100,
+   "tags": {
+    "brim": false,
+    "peak": true,
+    "material": "fabric",
+    "job": false,
+    "formal": false,
+    "religious": false,
+    "origin": "usa",
+    "warm": false,
+    "costume": false,
+    "protects": false,
+    "tall": false
+   }
+  },
+  {
+   "id": "beanie",
+   "name": "Beanie",
+   "aliases": [
+    "woolly hat",
+    "beanie hat",
+    "toque"
+   ],
+   "pop": 95,
+   "tags": {
+    "brim": false,
+    "peak": false,
+    "material": "knit",
+    "job": false,
+    "formal": false,
+    "religious": false,
+    "origin": "other",
+    "warm": true,
+    "costume": false,
+    "protects": false,
+    "tall": false
+   }
+  },
+  {
+   "id": "top-hat",
+   "name": "Top hat",
+   "pop": 90,
+   "tags": {
+    "brim": true,
+    "peak": false,
+    "material": "felt",
+    "job": false,
+    "formal": true,
+    "religious": false,
+    "origin": "uk",
+    "warm": false,
+    "costume": false,
+    "protects": false,
+    "tall": true
+   }
+  },
+  {
+   "id": "cowboy-hat",
+   "name": "Cowboy hat",
+   "aliases": [
+    "stetson",
+    "ten-gallon hat"
+   ],
+   "pop": 90,
+   "tags": {
+    "brim": true,
+    "peak": false,
+    "material": "felt",
+    "job": false,
+    "formal": false,
+    "religious": false,
+    "origin": "usa",
+    "warm": false,
+    "costume": false,
+    "protects": false,
+    "tall": false
+   }
+  },
+  {
+   "id": "bowler-hat",
+   "name": "Bowler hat",
+   "aliases": [
+    "bowler",
+    "derby hat"
+   ],
+   "pop": 75,
+   "tags": {
+    "brim": true,
+    "peak": false,
+    "material": "felt",
+    "job": false,
+    "formal": false,
+    "religious": false,
+    "origin": "uk",
+    "warm": false,
+    "costume": false,
+    "protects": false,
+    "tall": false
+   }
+  },
+  {
+   "id": "fedora",
+   "name": "Fedora",
+   "pop": 75,
+   "tags": {
+    "brim": true,
+    "peak": false,
+    "material": "felt",
+    "job": false,
+    "formal": false,
+    "religious": false,
+    "origin": "usa",
+    "warm": false,
+    "costume": false,
+    "protects": false,
+    "tall": false
+   }
+  },
+  {
+   "id": "beret",
+   "name": "Beret",
+   "pop": 75,
+   "tags": {
+    "brim": false,
+    "peak": false,
+    "material": "felt",
+    "job": false,
+    "formal": false,
+    "religious": false,
+    "origin": "france",
+    "warm": false,
+    "costume": false,
+    "protects": false,
+    "tall": false
+   }
+  },
+  {
+   "id": "sombrero",
+   "name": "Sombrero",
+   "pop": 75,
+   "tags": {
+    "brim": true,
+    "peak": false,
+    "material": "straw",
+    "job": false,
+    "formal": false,
+    "religious": false,
+    "origin": "mexico",
+    "warm": false,
+    "costume": false,
+    "protects": false,
+    "tall": false
+   }
+  },
+  {
+   "id": "crown",
+   "name": "Crown",
+   "pop": 75,
+   "tags": {
+    "brim": false,
+    "peak": false,
+    "material": "metal",
+    "job": false,
+    "formal": true,
+    "religious": false,
+    "origin": "other",
+    "warm": false,
+    "costume": false,
+    "protects": false,
+    "tall": false
+   }
+  },
+  {
+   "id": "helmet",
+   "name": "Helmet",
+   "aliases": [
+    "crash helmet",
+    "bike helmet",
+    "cycling helmet"
+   ],
+   "pop": 75,
+   "tags": {
+    "brim": false,
+    "peak": false,
+    "material": "plastic",
+    "job": false,
+    "formal": false,
+    "religious": false,
+    "origin": "other",
+    "warm": false,
+    "costume": false,
+    "protects": true,
+    "tall": false
+   }
+  },
+  {
+   "id": "bucket-hat",
+   "name": "Bucket hat",
+   "aliases": [
+    "fishing hat"
+   ],
+   "pop": 70,
+   "tags": {
+    "brim": true,
+    "peak": false,
+    "material": "fabric",
+    "job": false,
+    "formal": false,
+    "religious": false,
+    "origin": "other",
+    "warm": false,
+    "costume": false,
+    "protects": false,
+    "tall": false
+   }
+  },
+  {
+   "id": "chef-s-hat",
+   "name": "Chef's hat",
+   "aliases": [
+    "toque blanche",
+    "chef hat"
+   ],
+   "pop": 65,
+   "tags": {
+    "brim": false,
+    "peak": false,
+    "material": "fabric",
+    "job": true,
+    "formal": false,
+    "religious": false,
+    "origin": "france",
+    "warm": false,
+    "costume": false,
+    "protects": false,
+    "tall": true
+   }
+  },
+  {
+   "id": "sun-hat",
+   "name": "Sun hat",
+   "aliases": [
+    "sunhat",
+    "floppy hat"
+   ],
+   "pop": 60,
+   "tags": {
+    "brim": true,
+    "peak": false,
+    "material": "straw",
+    "job": false,
+    "formal": false,
+    "religious": false,
+    "origin": "other",
+    "warm": false,
+    "costume": false,
+    "protects": false,
+    "tall": false
+   }
+  },
+  {
+   "id": "hard-hat",
+   "name": "Hard hat",
+   "aliases": [
+    "safety helmet",
+    "builder's hat"
+   ],
+   "pop": 60,
+   "tags": {
+    "brim": false,
+    "peak": true,
+    "material": "plastic",
+    "job": true,
+    "formal": false,
+    "religious": false,
+    "origin": "usa",
+    "warm": false,
+    "costume": false,
+    "protects": true,
+    "tall": false
+   }
+  },
+  {
+   "id": "party-hat",
+   "name": "Party hat",
+   "pop": 60,
+   "tags": {
+    "brim": false,
+    "peak": false,
+    "material": "paper",
+    "job": false,
+    "formal": false,
+    "religious": false,
+    "origin": "other",
+    "warm": false,
+    "costume": true,
+    "protects": false,
+    "tall": true
+   }
+  },
+  {
+   "id": "witch-s-hat",
+   "name": "Witch's hat",
+   "aliases": [
+    "witch hat"
+   ],
+   "pop": 60,
+   "tags": {
+    "brim": true,
+    "peak": false,
+    "material": "felt",
+    "job": false,
+    "formal": false,
+    "religious": false,
+    "origin": "other",
+    "warm": false,
+    "costume": true,
+    "protects": false,
+    "tall": true
+   }
+  },
+  {
+   "id": "straw-hat",
+   "name": "Straw hat",
+   "pop": 55,
+   "tags": {
+    "brim": true,
+    "peak": false,
+    "material": "straw",
+    "job": false,
+    "formal": false,
+    "religious": false,
+    "origin": "other",
+    "warm": false,
+    "costume": false,
+    "protects": false,
+    "tall": false
+   }
+  },
+  {
+   "id": "flat-cap",
+   "name": "Flat cap",
+   "aliases": [
+    "newsboy cap",
+    "baker boy cap",
+    "cabbie hat"
+   ],
+   "pop": 55,
+   "tags": {
+    "brim": false,
+    "peak": true,
+    "material": "fabric",
+    "job": false,
+    "formal": false,
+    "religious": false,
+    "origin": "uk",
+    "warm": false,
+    "costume": false,
+    "protects": false,
+    "tall": false
+   }
+  },
+  {
+   "id": "santa-hat",
+   "name": "Santa hat",
+   "aliases": [
+    "father christmas hat"
+   ],
+   "pop": 55,
+   "tags": {
+    "brim": false,
+    "peak": false,
+    "material": "fabric",
+    "job": false,
+    "formal": false,
+    "religious": false,
+    "origin": "other",
+    "warm": true,
+    "costume": true,
+    "protects": false,
+    "tall": true
+   }
+  },
+  {
+   "id": "panama-hat",
+   "name": "Panama hat",
+   "aliases": [
+    "panama"
+   ],
+   "pop": 50,
+   "tags": {
+    "brim": true,
+    "peak": false,
+    "material": "straw",
+    "job": false,
+    "formal": false,
+    "religious": false,
+    "origin": "ecuador",
+    "warm": false,
+    "costume": false,
+    "protects": false,
+    "tall": false
+   }
+  },
+  {
+   "id": "bobble-hat",
+   "name": "Bobble hat",
+   "aliases": [
+    "pom-pom hat",
+    "bobble",
+    "pom pom hat"
+   ],
+   "pop": 50,
+   "tags": {
+    "brim": false,
+    "peak": false,
+    "material": "knit",
+    "job": false,
+    "formal": false,
+    "religious": false,
+    "origin": "other",
+    "warm": true,
+    "costume": false,
+    "protects": false,
+    "tall": false
+   }
+  },
+  {
+   "id": "turban",
+   "name": "Turban",
+   "pop": 50,
+   "tags": {
+    "brim": false,
+    "peak": false,
+    "material": "fabric",
+    "job": false,
+    "formal": false,
+    "religious": true,
+    "origin": "other",
+    "warm": false,
+    "costume": false,
+    "protects": false,
+    "tall": false
+   }
+  },
+  {
+   "id": "trilby",
+   "name": "Trilby",
+   "pop": 45,
+   "tags": {
+    "brim": true,
+    "peak": false,
+    "material": "felt",
+    "job": false,
+    "formal": false,
+    "religious": false,
+    "origin": "uk",
+    "warm": false,
+    "costume": false,
+    "protects": false,
+    "tall": false
+   }
+  },
+  {
+   "id": "deerstalker",
+   "name": "Deerstalker",
+   "aliases": [
+    "sherlock holmes hat"
+   ],
+   "pop": 45,
+   "tags": {
+    "brim": false,
+    "peak": true,
+    "material": "fabric",
+    "job": false,
+    "formal": false,
+    "religious": false,
+    "origin": "uk",
+    "warm": true,
+    "costume": false,
+    "protects": false,
+    "tall": false
+   }
+  },
+  {
+   "id": "tiara",
+   "name": "Tiara",
+   "pop": 45,
+   "tags": {
+    "brim": false,
+    "peak": false,
+    "material": "metal",
+    "job": false,
+    "formal": true,
+    "religious": false,
+    "origin": "other",
+    "warm": false,
+    "costume": false,
+    "protects": false,
+    "tall": false
+   }
+  },
+  {
+   "id": "fez",
+   "name": "Fez",
+   "pop": 45,
+   "tags": {
+    "brim": false,
+    "peak": false,
+    "material": "felt",
+    "job": false,
+    "formal": false,
+    "religious": false,
+    "origin": "turkey",
+    "warm": false,
+    "costume": false,
+    "protects": false,
+    "tall": true
+   }
+  },
+  {
+   "id": "wizard-hat",
+   "name": "Wizard hat",
+   "aliases": [
+    "wizard's hat"
+   ],
+   "pop": 40,
+   "tags": {
+    "brim": false,
+    "peak": false,
+    "material": "fabric",
+    "job": false,
+    "formal": false,
+    "religious": false,
+    "origin": "other",
+    "warm": false,
+    "costume": true,
+    "protects": false,
+    "tall": true
+   }
+  },
+  {
+   "id": "balaclava",
+   "name": "Balaclava",
+   "aliases": [
+    "ski mask"
+   ],
+   "pop": 40,
+   "tags": {
+    "brim": false,
+    "peak": false,
+    "material": "knit",
+    "job": false,
+    "formal": false,
+    "religious": false,
+    "origin": "uk",
+    "warm": true,
+    "costume": false,
+    "protects": false,
+    "tall": false
+   }
+  },
+  {
+   "id": "headscarf",
+   "name": "Headscarf",
+   "aliases": [
+    "head scarf",
+    "scarf"
+   ],
+   "pop": 40,
+   "tags": {
+    "brim": false,
+    "peak": false,
+    "material": "fabric",
+    "job": false,
+    "formal": false,
+    "religious": false,
+    "origin": "other",
+    "warm": false,
+    "costume": false,
+    "protects": false,
+    "tall": false
+   }
+  },
+  {
+   "id": "bandana",
+   "name": "Bandana",
+   "aliases": [
+    "bandanna"
+   ],
+   "pop": 40,
+   "tags": {
+    "brim": false,
+    "peak": false,
+    "material": "fabric",
+    "job": false,
+    "formal": false,
+    "religious": false,
+    "origin": "other",
+    "warm": false,
+    "costume": false,
+    "protects": false,
+    "tall": false
+   }
+  },
+  {
+   "id": "mortarboard",
+   "name": "Mortarboard",
+   "aliases": [
+    "graduation cap",
+    "graduation hat",
+    "square academic cap"
+   ],
+   "pop": 40,
+   "tags": {
+    "brim": false,
+    "peak": false,
+    "material": "fabric",
+    "job": false,
+    "formal": true,
+    "religious": false,
+    "origin": "uk",
+    "warm": false,
+    "costume": false,
+    "protects": false,
+    "tall": false
+   }
+  },
+  {
+   "id": "bonnet",
+   "name": "Bonnet",
+   "pop": 40,
+   "tags": {
+    "brim": false,
+    "peak": false,
+    "material": "fabric",
+    "job": false,
+    "formal": false,
+    "religious": false,
+    "origin": "other",
+    "warm": true,
+    "costume": false,
+    "protects": false,
+    "tall": false
+   }
+  },
+  {
+   "id": "visor",
+   "name": "Visor",
+   "aliases": [
+    "sun visor"
+   ],
+   "pop": 35,
+   "tags": {
+    "brim": false,
+    "peak": true,
+    "material": "plastic",
+    "job": false,
+    "formal": false,
+    "religious": false,
+    "origin": "usa",
+    "warm": false,
+    "costume": false,
+    "protects": false,
+    "tall": false
+   }
+  },
+  {
+   "id": "tricorn",
+   "name": "Tricorn",
+   "aliases": [
+    "tricorne",
+    "pirate hat",
+    "three-cornered hat"
+   ],
+   "pop": 35,
+   "tags": {
+    "brim": true,
+    "peak": false,
+    "material": "felt",
+    "job": false,
+    "formal": false,
+    "religious": false,
+    "origin": "other",
+    "warm": false,
+    "costume": true,
+    "protects": false,
+    "tall": false
+   }
+  },
+  {
+   "id": "bearskin",
+   "name": "Bearskin",
+   "aliases": [
+    "guards hat",
+    "busby"
+   ],
+   "pop": 35,
+   "tags": {
+    "brim": false,
+    "peak": false,
+    "material": "fur",
+    "job": true,
+    "formal": false,
+    "religious": false,
+    "origin": "uk",
+    "warm": false,
+    "costume": false,
+    "protects": false,
+    "tall": true
+   }
+  },
+  {
+   "id": "viking-helmet",
+   "name": "Viking helmet",
+   "aliases": [
+    "horned helmet"
+   ],
+   "pop": 35,
+   "tags": {
+    "brim": false,
+    "peak": false,
+    "material": "metal",
+    "job": false,
+    "formal": false,
+    "religious": false,
+    "origin": "other",
+    "warm": false,
+    "costume": true,
+    "protects": true,
+    "tall": false
+   }
+  },
+  {
+   "id": "veil",
+   "name": "Veil",
+   "aliases": [
+    "wedding veil"
+   ],
+   "pop": 35,
+   "tags": {
+    "brim": false,
+    "peak": false,
+    "material": "fabric",
+    "job": false,
+    "formal": true,
+    "religious": false,
+    "origin": "other",
+    "warm": false,
+    "costume": false,
+    "protects": false,
+    "tall": false
+   }
+  },
+  {
+   "id": "fascinator",
+   "name": "Fascinator",
+   "pop": 35,
+   "tags": {
+    "brim": false,
+    "peak": false,
+    "material": "other",
+    "job": false,
+    "formal": true,
+    "religious": false,
+    "origin": "uk",
+    "warm": false,
+    "costume": false,
+    "protects": false,
+    "tall": false
+   }
+  },
+  {
+   "id": "hijab",
+   "name": "Hijab",
+   "pop": 35,
+   "tags": {
+    "brim": false,
+    "peak": false,
+    "material": "fabric",
+    "job": false,
+    "formal": false,
+    "religious": true,
+    "origin": "other",
+    "warm": false,
+    "costume": false,
+    "protects": false,
+    "tall": false
+   }
+  },
+  {
+   "id": "ushanka",
+   "name": "Ushanka",
+   "aliases": [
+    "trapper hat",
+    "russian hat",
+    "fur hat"
+   ],
+   "pop": 30,
+   "tags": {
+    "brim": false,
+    "peak": false,
+    "material": "fur",
+    "job": false,
+    "formal": false,
+    "religious": false,
+    "origin": "russia",
+    "warm": true,
+    "costume": false,
+    "protects": false,
+    "tall": false
+   }
+  },
+  {
+   "id": "headband",
+   "name": "Headband",
+   "aliases": [
+    "sweatband"
+   ],
+   "pop": 30,
+   "tags": {
+    "brim": false,
+    "peak": false,
+    "material": "fabric",
+    "job": false,
+    "formal": false,
+    "religious": false,
+    "origin": "other",
+    "warm": false,
+    "costume": false,
+    "protects": false,
+    "tall": false
+   }
+  },
+  {
+   "id": "kippah",
+   "name": "Kippah",
+   "aliases": [
+    "yarmulke",
+    "skullcap",
+    "kipa"
+   ],
+   "pop": 30,
+   "tags": {
+    "brim": false,
+    "peak": false,
+    "material": "fabric",
+    "job": false,
+    "formal": false,
+    "religious": true,
+    "origin": "other",
+    "warm": false,
+    "costume": false,
+    "protects": false,
+    "tall": false
+   }
+  },
+  {
+   "id": "swim-cap",
+   "name": "Swim cap",
+   "aliases": [
+    "swimming cap",
+    "bathing cap"
+   ],
+   "pop": 30,
+   "tags": {
+    "brim": false,
+    "peak": false,
+    "material": "plastic",
+    "job": false,
+    "formal": false,
+    "religious": false,
+    "origin": "other",
+    "warm": false,
+    "costume": false,
+    "protects": false,
+    "tall": false
+   }
+  },
+  {
+   "id": "shower-cap",
+   "name": "Shower cap",
+   "pop": 30,
+   "tags": {
+    "brim": false,
+    "peak": false,
+    "material": "plastic",
+    "job": false,
+    "formal": false,
+    "religious": false,
+    "origin": "other",
+    "warm": false,
+    "costume": false,
+    "protects": false,
+    "tall": false
+   }
+  },
+  {
+   "id": "hood",
+   "name": "Hood",
+   "aliases": [
+    "hoodie hood"
+   ],
+   "pop": 30,
+   "tags": {
+    "brim": false,
+    "peak": false,
+    "material": "fabric",
+    "job": false,
+    "formal": false,
+    "religious": false,
+    "origin": "other",
+    "warm": true,
+    "costume": false,
+    "protects": false,
+    "tall": false
+   }
+  },
+  {
+   "id": "football-helmet",
+   "name": "Football helmet",
+   "aliases": [
+    "american football helmet"
+   ],
+   "pop": 30,
+   "tags": {
+    "brim": false,
+    "peak": false,
+    "material": "plastic",
+    "job": false,
+    "formal": false,
+    "religious": false,
+    "origin": "usa",
+    "warm": false,
+    "costume": false,
+    "protects": true,
+    "tall": false
+   }
+  },
+  {
+   "id": "boater",
+   "name": "Boater",
+   "aliases": [
+    "straw boater"
+   ],
+   "pop": 25,
+   "tags": {
+    "brim": true,
+    "peak": false,
+    "material": "straw",
+    "job": false,
+    "formal": true,
+    "religious": false,
+    "origin": "uk",
+    "warm": false,
+    "costume": false,
+    "protects": false,
+    "tall": false
+   }
+  },
+  {
+   "id": "sailor-hat",
+   "name": "Sailor hat",
+   "aliases": [
+    "sailor cap",
+    "dixie cup hat"
+   ],
+   "pop": 25,
+   "tags": {
+    "brim": true,
+    "peak": false,
+    "material": "fabric",
+    "job": true,
+    "formal": false,
+    "religious": false,
+    "origin": "usa",
+    "warm": false,
+    "costume": false,
+    "protects": false,
+    "tall": false
+   }
+  },
+  {
+   "id": "captain-s-hat",
+   "name": "Captain's hat",
+   "aliases": [
+    "captain hat",
+    "skipper cap"
+   ],
+   "pop": 25,
+   "tags": {
+    "brim": false,
+    "peak": true,
+    "material": "fabric",
+    "job": true,
+    "formal": false,
+    "religious": false,
+    "origin": "other",
+    "warm": false,
+    "costume": false,
+    "protects": false,
+    "tall": false
+   }
+  },
+  {
+   "id": "police-helmet",
+   "name": "Police helmet",
+   "aliases": [
+    "custodian helmet",
+    "bobby helmet"
+   ],
+   "pop": 25,
+   "tags": {
+    "brim": false,
+    "peak": false,
+    "material": "felt",
+    "job": true,
+    "formal": false,
+    "religious": false,
+    "origin": "uk",
+    "warm": false,
+    "costume": false,
+    "protects": true,
+    "tall": true
+   }
+  },
+  {
+   "id": "conical-hat",
+   "name": "Conical hat",
+   "aliases": [
+    "rice hat",
+    "non la",
+    "coolie hat",
+    "asian conical hat"
+   ],
+   "pop": 25,
+   "tags": {
+    "brim": true,
+    "peak": false,
+    "material": "straw",
+    "job": false,
+    "formal": false,
+    "religious": false,
+    "origin": "vietnam",
+    "warm": false,
+    "costume": false,
+    "protects": false,
+    "tall": false
+   }
+  },
+  {
+   "id": "jester-hat",
+   "name": "Jester hat",
+   "aliases": [
+    "jester's hat",
+    "fool's cap"
+   ],
+   "pop": 25,
+   "tags": {
+    "brim": false,
+    "peak": false,
+    "material": "fabric",
+    "job": false,
+    "formal": false,
+    "religious": false,
+    "origin": "other",
+    "warm": false,
+    "costume": true,
+    "protects": false,
+    "tall": false
+   }
+  },
+  {
+   "id": "earmuffs",
+   "name": "Earmuffs",
+   "aliases": [
+    "ear muffs"
+   ],
+   "pop": 25,
+   "tags": {
+    "brim": false,
+    "peak": false,
+    "material": "fur",
+    "job": false,
+    "formal": false,
+    "religious": false,
+    "origin": "usa",
+    "warm": true,
+    "costume": false,
+    "protects": false,
+    "tall": false
+   }
+  },
+  {
+   "id": "pork-pie-hat",
+   "name": "Pork pie hat",
+   "aliases": [
+    "pork pie"
+   ],
+   "pop": 20,
+   "tags": {
+    "brim": true,
+    "peak": false,
+    "material": "felt",
+    "job": false,
+    "formal": false,
+    "religious": false,
+    "origin": "usa",
+    "warm": false,
+    "costume": false,
+    "protects": false,
+    "tall": false
+   }
+  },
+  {
+   "id": "pith-helmet",
+   "name": "Pith helmet",
+   "aliases": [
+    "sun helmet"
+   ],
+   "pop": 20,
+   "tags": {
+    "brim": true,
+    "peak": false,
+    "material": "other",
+    "job": false,
+    "formal": false,
+    "religious": false,
+    "origin": "uk",
+    "warm": false,
+    "costume": false,
+    "protects": false,
+    "tall": false
+   }
+  },
+  {
+   "id": "cloche",
+   "name": "Cloche",
+   "aliases": [
+    "cloche hat"
+   ],
+   "pop": 20,
+   "tags": {
+    "brim": true,
+    "peak": false,
+    "material": "felt",
+    "job": false,
+    "formal": false,
+    "religious": false,
+    "origin": "france",
+    "warm": false,
+    "costume": false,
+    "protects": false,
+    "tall": false
+   }
+  },
+  {
+   "id": "pillbox-hat",
+   "name": "Pillbox hat",
+   "aliases": [
+    "pillbox"
+   ],
+   "pop": 20,
+   "tags": {
+    "brim": false,
+    "peak": false,
+    "material": "felt",
+    "job": false,
+    "formal": true,
+    "religious": false,
+    "origin": "usa",
+    "warm": false,
+    "costume": false,
+    "protects": false,
+    "tall": false
+   }
+  },
+  {
+   "id": "mitre",
+   "name": "Mitre",
+   "aliases": [
+    "miter",
+    "bishop's hat"
+   ],
+   "pop": 20,
+   "tags": {
+    "brim": false,
+    "peak": false,
+    "material": "fabric",
+    "job": true,
+    "formal": false,
+    "religious": true,
+    "origin": "italy",
+    "warm": false,
+    "costume": false,
+    "protects": false,
+    "tall": true
+   }
+  },
+  {
+   "id": "nightcap",
+   "name": "Nightcap",
+   "aliases": [
+    "sleeping cap"
+   ],
+   "pop": 20,
+   "tags": {
+    "brim": false,
+    "peak": false,
+    "material": "fabric",
+    "job": false,
+    "formal": false,
+    "religious": false,
+    "origin": "other",
+    "warm": true,
+    "costume": false,
+    "protects": false,
+    "tall": true
+   }
+  },
+  {
+   "id": "mickey-mouse-ears",
+   "name": "Mickey Mouse ears",
+   "aliases": [
+    "mouse ears",
+    "mickey ears"
+   ],
+   "pop": 20,
+   "tags": {
+    "brim": false,
+    "peak": false,
+    "material": "other",
+    "job": false,
+    "formal": false,
+    "religious": false,
+    "origin": "usa",
+    "warm": false,
+    "costume": true,
+    "protects": false,
+    "tall": false
+   }
+  },
+  {
+   "id": "riding-hat",
+   "name": "Riding hat",
+   "aliases": [
+    "riding helmet",
+    "jockey cap"
+   ],
+   "pop": 20,
+   "tags": {
+    "brim": false,
+    "peak": true,
+    "material": "other",
+    "job": false,
+    "formal": false,
+    "religious": false,
+    "origin": "uk",
+    "warm": false,
+    "costume": false,
+    "protects": true,
+    "tall": false
+   }
+  },
+  {
+   "id": "military-cap",
+   "name": "Military cap",
+   "aliases": [
+    "peaked cap",
+    "officer's cap",
+    "army hat"
+   ],
+   "pop": 20,
+   "tags": {
+    "brim": false,
+    "peak": true,
+    "material": "fabric",
+    "job": true,
+    "formal": true,
+    "religious": false,
+    "origin": "other",
+    "warm": false,
+    "costume": false,
+    "protects": false,
+    "tall": false
+   }
+  },
+  {
+   "id": "bicorne",
+   "name": "Bicorne",
+   "aliases": [
+    "napoleon hat"
+   ],
+   "pop": 15,
+   "tags": {
+    "brim": true,
+    "peak": false,
+    "material": "felt",
+    "job": false,
+    "formal": false,
+    "religious": false,
+    "origin": "france",
+    "warm": false,
+    "costume": false,
+    "protects": false,
+    "tall": false
+   }
+  },
+  {
+   "id": "tam-o-shanter",
+   "name": "Tam o' shanter",
+   "aliases": [
+    "tam",
+    "tam o shanter",
+    "tammy"
+   ],
+   "pop": 15,
+   "tags": {
+    "brim": false,
+    "peak": false,
+    "material": "knit",
+    "job": false,
+    "formal": false,
+    "religious": false,
+    "origin": "uk",
+    "warm": true,
+    "costume": false,
+    "protects": false,
+    "tall": false
+   }
+  },
+  {
+   "id": "sou-wester",
+   "name": "Sou'wester",
+   "aliases": [
+    "souwester"
+   ],
+   "pop": 15,
+   "tags": {
+    "brim": true,
+    "peak": false,
+    "material": "plastic",
+    "job": false,
+    "formal": false,
+    "religious": false,
+    "origin": "uk",
+    "warm": false,
+    "costume": false,
+    "protects": false,
+    "tall": false
+   }
+  },
+  {
+   "id": "dunce-cap",
+   "name": "Dunce cap",
+   "aliases": [
+    "dunce hat"
+   ],
+   "pop": 15,
+   "tags": {
+    "brim": false,
+    "peak": false,
+    "material": "paper",
+    "job": false,
+    "formal": false,
+    "religious": false,
+    "origin": "other",
+    "warm": false,
+    "costume": true,
+    "protects": false,
+    "tall": true
+   }
+  },
+  {
+   "id": "nurse-s-cap",
+   "name": "Nurse's cap",
+   "aliases": [
+    "nurse cap"
+   ],
+   "pop": 15,
+   "tags": {
+    "brim": false,
+    "peak": false,
+    "material": "fabric",
+    "job": true,
+    "formal": false,
+    "religious": false,
+    "origin": "other",
+    "warm": false,
+    "costume": false,
+    "protects": false,
+    "tall": false
+   }
+  },
+  {
+   "id": "hairnet",
+   "name": "Hairnet",
+   "aliases": [
+    "hair net"
+   ],
+   "pop": 15,
+   "tags": {
+    "brim": false,
+    "peak": false,
+    "material": "fabric",
+    "job": true,
+    "formal": false,
+    "religious": false,
+    "origin": "other",
+    "warm": false,
+    "costume": false,
+    "protects": false,
+    "tall": false
+   }
+  },
+  {
+   "id": "ski-helmet",
+   "name": "Ski helmet",
+   "pop": 15,
+   "tags": {
+    "brim": false,
+    "peak": false,
+    "material": "plastic",
+    "job": false,
+    "formal": false,
+    "religious": false,
+    "origin": "other",
+    "warm": true,
+    "costume": false,
+    "protects": true,
+    "tall": false
+   }
+  },
+  {
+   "id": "propeller-hat",
+   "name": "Propeller hat",
+   "aliases": [
+    "propeller beanie"
+   ],
+   "pop": 10,
+   "tags": {
+    "brim": false,
+    "peak": false,
+    "material": "fabric",
+    "job": false,
+    "formal": false,
+    "religious": false,
+    "origin": "usa",
+    "warm": false,
+    "costume": true,
+    "protects": false,
+    "tall": false
+   }
+  },
+  {
+   "id": "akubra",
+   "name": "Akubra",
+   "pop": 10,
+   "tags": {
+    "brim": true,
+    "peak": false,
+    "material": "felt",
+    "job": false,
+    "formal": false,
+    "religious": false,
+    "origin": "other",
+    "warm": false,
+    "costume": false,
+    "protects": false,
+    "tall": false
+   }
+  },
+  {
+   "id": "homburg",
+   "name": "Homburg",
+   "pop": 10,
+   "tags": {
+    "brim": true,
+    "peak": false,
+    "material": "felt",
+    "job": false,
+    "formal": true,
+    "religious": false,
+    "origin": "other",
+    "warm": false,
+    "costume": false,
+    "protects": false,
+    "tall": false
+   }
+  },
+  {
+   "id": "snood",
+   "name": "Snood",
+   "pop": 10,
+   "tags": {
+    "brim": false,
+    "peak": false,
+    "material": "knit",
+    "job": false,
+    "formal": false,
+    "religious": false,
+    "origin": "other",
+    "warm": true,
+    "costume": false,
+    "protects": false,
+    "tall": false
+   }
+  },
+  {
+   "id": "halo",
+   "name": "Halo",
+   "pop": 10,
+   "tags": {
+    "brim": false,
+    "peak": false,
+    "material": "other",
+    "job": false,
+    "formal": false,
+    "religious": false,
+    "origin": "other",
+    "warm": false,
+    "costume": true,
+    "protects": false,
+    "tall": false
+   }
+  },
+  {
+   "id": "kufi",
+   "name": "Kufi",
+   "aliases": [
+    "taqiyah"
+   ],
+   "pop": 10,
+   "tags": {
+    "brim": false,
+    "peak": false,
+    "material": "knit",
+    "job": false,
+    "formal": false,
+    "religious": true,
+    "origin": "other",
+    "warm": false,
+    "costume": false,
+    "protects": false,
+    "tall": false
+   }
+  },
+  {
+   "id": "party-crown",
+   "name": "Party crown",
+   "aliases": [
+    "paper crown",
+    "cracker hat"
+   ],
+   "pop": 10,
+   "tags": {
+    "brim": false,
+    "peak": false,
+    "material": "paper",
+    "job": false,
+    "formal": false,
+    "religious": false,
+    "origin": "uk",
+    "warm": false,
+    "costume": true,
+    "protects": false,
+    "tall": false
+   }
+  },
+  {
+   "id": "zucchetto",
+   "name": "Zucchetto",
+   "pop": 5,
+   "tags": {
+    "brim": false,
+    "peak": false,
+    "material": "fabric",
+    "job": true,
+    "formal": false,
+    "religious": true,
+    "origin": "italy",
+    "warm": false,
+    "costume": false,
+    "protects": false,
+    "tall": false
+   }
+  },
+  {
+   "id": "cocked-hat",
+   "name": "Cocked hat",
+   "pop": 5,
+   "tags": {
+    "brim": true,
+    "peak": false,
+    "material": "felt",
+    "job": false,
+    "formal": true,
+    "religious": false,
+    "origin": "other",
+    "warm": false,
+    "costume": false,
+    "protects": false,
+    "tall": false
+   }
+  }
+ ]
+}

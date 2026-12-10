@@ -1,0 +1,50 @@
+{
+  "id": "greenfood-cooked-leaves",
+  "area": "food",
+  "prompt": "Name a green food",
+  "poolId": "greenfood",
+  "difficulty": "easy",
+  "vein": "European leafy greens you cook",
+  "filters": [
+    {
+      "rule": "No peel, pod or shell",
+      "test": {
+        "tag": "peel",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Not from a tree, bush or vine",
+      "test": {
+        "tag": "grows",
+        "op": "==",
+        "value": "plant"
+      }
+    },
+    {
+      "rule": "You eat the leaves",
+      "test": {
+        "tag": "leafy",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "First grown in Europe",
+      "test": {
+        "tag": "native",
+        "op": "==",
+        "value": "europe"
+      }
+    },
+    {
+      "rule": "Usually eaten cooked",
+      "test": {
+        "tag": "raw",
+        "op": "==",
+        "value": false
+      }
+    }
+  ]
+}

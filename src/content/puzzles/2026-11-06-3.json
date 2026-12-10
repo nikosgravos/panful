@@ -1,0 +1,50 @@
+{
+  "id": "kidsshow-classic-animal-names",
+  "area": "screen",
+  "prompt": "Name a children's TV show",
+  "poolId": "kidsshow",
+  "difficulty": "medium",
+  "vein": "Old non-British toddler shows named after their star",
+  "filters": [
+    {
+      "rule": "First aired before 2000",
+      "test": {
+        "tag": "debut",
+        "op": "<",
+        "value": 2000
+      }
+    },
+    {
+      "rule": "Made for under-fives",
+      "test": {
+        "tag": "preschool",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "Not made in the UK",
+      "test": {
+        "tag": "from",
+        "op": "!=",
+        "value": "uk"
+      }
+    },
+    {
+      "rule": "Title names a character",
+      "test": {
+        "tag": "nameInTitle",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "Not first shown on Nickelodeon",
+      "test": {
+        "tag": "channel",
+        "op": "!=",
+        "value": "nickelodeon"
+      }
+    }
+  ]
+}

@@ -1,0 +1,1385 @@
+{
+ "id": "wintersport",
+ "title": "Winter sports",
+ "rules": "A sport, race or pastime on snow or ice, by its usual name (skiing, ice hockey, curling). Single Olympic events count (slalom, ski jumping). surface = snow or ice. team = you compete as a pair, crew or team. olympic = an event at the 2026 Winter Olympics. judged = won on points from judges. gear = what you ride or wear to move: skis, board, skates, sled, other. jumps = big jumps in the air are part of it. race = a race against the clock or other racers. puck = played with a puck, ball or stone. downhill = done going down a slope. position = how you ride it: standing (or skating), sitting, lying. poles = you hold poles, sticks or brooms.",
+ "source": "Hand-made list: scripts/pools/lists/wintersport.txt (npm run pool:list wintersport)",
+ "built": "2026-12-10",
+ "answers": [
+  {
+   "id": "skiing",
+   "name": "Skiing",
+   "aliases": [
+    "ski",
+    "downhill skiing",
+    "alpine skiing"
+   ],
+   "pop": 100,
+   "tags": {
+    "surface": "snow",
+    "team": false,
+    "olympic": true,
+    "judged": false,
+    "gear": "skis",
+    "jumps": false,
+    "race": true,
+    "puck": false,
+    "downhill": true,
+    "position": "standing",
+    "poles": true
+   }
+  },
+  {
+   "id": "ice-hockey",
+   "name": "Ice hockey",
+   "aliases": [
+    "hockey"
+   ],
+   "pop": 95,
+   "tags": {
+    "surface": "ice",
+    "team": true,
+    "olympic": true,
+    "judged": false,
+    "gear": "skates",
+    "jumps": false,
+    "race": false,
+    "puck": true,
+    "downhill": false,
+    "position": "standing",
+    "poles": true
+   }
+  },
+  {
+   "id": "snowboarding",
+   "name": "Snowboarding",
+   "aliases": [
+    "snowboard"
+   ],
+   "pop": 90,
+   "tags": {
+    "surface": "snow",
+    "team": false,
+    "olympic": true,
+    "judged": true,
+    "gear": "board",
+    "jumps": true,
+    "race": false,
+    "puck": false,
+    "downhill": true,
+    "position": "standing",
+    "poles": false
+   }
+  },
+  {
+   "id": "figure-skating",
+   "name": "Figure skating",
+   "aliases": [
+    "figure skate"
+   ],
+   "pop": 90,
+   "tags": {
+    "surface": "ice",
+    "team": false,
+    "olympic": true,
+    "judged": true,
+    "gear": "skates",
+    "jumps": true,
+    "race": false,
+    "puck": false,
+    "downhill": false,
+    "position": "standing",
+    "poles": false
+   }
+  },
+  {
+   "id": "curling",
+   "name": "Curling",
+   "pop": 80,
+   "tags": {
+    "surface": "ice",
+    "team": true,
+    "olympic": true,
+    "judged": false,
+    "gear": "other",
+    "jumps": false,
+    "race": false,
+    "puck": true,
+    "downhill": false,
+    "position": "standing",
+    "poles": true
+   }
+  },
+  {
+   "id": "bobsleigh",
+   "name": "Bobsleigh",
+   "aliases": [
+    "bobsled",
+    "bobsledding",
+    "bob",
+    "bobsled racing",
+    "monobob"
+   ],
+   "pop": 75,
+   "tags": {
+    "surface": "ice",
+    "team": true,
+    "olympic": true,
+    "judged": false,
+    "gear": "sled",
+    "jumps": false,
+    "race": true,
+    "puck": false,
+    "downhill": true,
+    "position": "sitting",
+    "poles": false
+   }
+  },
+  {
+   "id": "ice-skating",
+   "name": "Ice skating",
+   "aliases": [
+    "skating"
+   ],
+   "pop": 70,
+   "tags": {
+    "surface": "ice",
+    "team": false,
+    "olympic": false,
+    "judged": false,
+    "gear": "skates",
+    "jumps": false,
+    "race": false,
+    "puck": false,
+    "downhill": false,
+    "position": "standing",
+    "poles": false
+   }
+  },
+  {
+   "id": "ski-jumping",
+   "name": "Ski jumping",
+   "aliases": [
+    "ski jump"
+   ],
+   "pop": 65,
+   "tags": {
+    "surface": "snow",
+    "team": false,
+    "olympic": true,
+    "judged": true,
+    "gear": "skis",
+    "jumps": true,
+    "race": false,
+    "puck": false,
+    "downhill": true,
+    "position": "standing",
+    "poles": false
+   }
+  },
+  {
+   "id": "speed-skating",
+   "name": "Speed skating",
+   "aliases": [
+    "speed-skating",
+    "long track"
+   ],
+   "pop": 60,
+   "tags": {
+    "surface": "ice",
+    "team": false,
+    "olympic": true,
+    "judged": false,
+    "gear": "skates",
+    "jumps": false,
+    "race": true,
+    "puck": false,
+    "downhill": false,
+    "position": "standing",
+    "poles": false
+   }
+  },
+  {
+   "id": "luge",
+   "name": "Luge",
+   "pop": 55,
+   "tags": {
+    "surface": "ice",
+    "team": false,
+    "olympic": true,
+    "judged": false,
+    "gear": "sled",
+    "jumps": false,
+    "race": true,
+    "puck": false,
+    "downhill": true,
+    "position": "lying",
+    "poles": false
+   }
+  },
+  {
+   "id": "cross-country-skiing",
+   "name": "Cross-country skiing",
+   "aliases": [
+    "cross country skiing",
+    "nordic skiing",
+    "langlauf"
+   ],
+   "pop": 55,
+   "tags": {
+    "surface": "snow",
+    "team": false,
+    "olympic": true,
+    "judged": false,
+    "gear": "skis",
+    "jumps": false,
+    "race": true,
+    "puck": false,
+    "downhill": false,
+    "position": "standing",
+    "poles": true
+   }
+  },
+  {
+   "id": "sledging",
+   "name": "Sledging",
+   "aliases": [
+    "sledding",
+    "tobogganing",
+    "toboggan",
+    "sled",
+    "sledge"
+   ],
+   "pop": 55,
+   "tags": {
+    "surface": "snow",
+    "team": false,
+    "olympic": false,
+    "judged": false,
+    "gear": "sled",
+    "jumps": false,
+    "race": false,
+    "puck": false,
+    "downhill": true,
+    "position": "sitting",
+    "poles": false
+   }
+  },
+  {
+   "id": "biathlon",
+   "name": "Biathlon",
+   "pop": 50,
+   "tags": {
+    "surface": "snow",
+    "team": false,
+    "olympic": true,
+    "judged": false,
+    "gear": "skis",
+    "jumps": false,
+    "race": true,
+    "puck": false,
+    "downhill": false,
+    "position": "standing",
+    "poles": true
+   }
+  },
+  {
+   "id": "skeleton",
+   "name": "Skeleton",
+   "pop": 45,
+   "tags": {
+    "surface": "ice",
+    "team": false,
+    "olympic": true,
+    "judged": false,
+    "gear": "sled",
+    "jumps": false,
+    "race": true,
+    "puck": false,
+    "downhill": true,
+    "position": "lying",
+    "poles": false
+   }
+  },
+  {
+   "id": "slalom",
+   "name": "Slalom",
+   "aliases": [
+    "giant slalom",
+    "slalom skiing"
+   ],
+   "pop": 45,
+   "tags": {
+    "surface": "snow",
+    "team": false,
+    "olympic": true,
+    "judged": false,
+    "gear": "skis",
+    "jumps": false,
+    "race": true,
+    "puck": false,
+    "downhill": true,
+    "position": "standing",
+    "poles": true
+   }
+  },
+  {
+   "id": "ice-dancing",
+   "name": "Ice dancing",
+   "aliases": [
+    "ice dance"
+   ],
+   "pop": 40,
+   "tags": {
+    "surface": "ice",
+    "team": true,
+    "olympic": true,
+    "judged": true,
+    "gear": "skates",
+    "jumps": false,
+    "race": false,
+    "puck": false,
+    "downhill": false,
+    "position": "standing",
+    "poles": false
+   }
+  },
+  {
+   "id": "short-track",
+   "name": "Short track",
+   "aliases": [
+    "short track speed skating",
+    "short-track"
+   ],
+   "pop": 35,
+   "tags": {
+    "surface": "ice",
+    "team": false,
+    "olympic": true,
+    "judged": false,
+    "gear": "skates",
+    "jumps": false,
+    "race": true,
+    "puck": false,
+    "downhill": false,
+    "position": "standing",
+    "poles": false
+   }
+  },
+  {
+   "id": "freestyle-skiing",
+   "name": "Freestyle skiing",
+   "aliases": [
+    "freestyle"
+   ],
+   "pop": 35,
+   "tags": {
+    "surface": "snow",
+    "team": false,
+    "olympic": true,
+    "judged": true,
+    "gear": "skis",
+    "jumps": true,
+    "race": false,
+    "puck": false,
+    "downhill": true,
+    "position": "standing",
+    "poles": true
+   }
+  },
+  {
+   "id": "downhill",
+   "name": "Downhill",
+   "aliases": [
+    "downhill race"
+   ],
+   "pop": 35,
+   "tags": {
+    "surface": "snow",
+    "team": false,
+    "olympic": true,
+    "judged": false,
+    "gear": "skis",
+    "jumps": false,
+    "race": true,
+    "puck": false,
+    "downhill": true,
+    "position": "standing",
+    "poles": true
+   }
+  },
+  {
+   "id": "moguls",
+   "name": "Moguls",
+   "aliases": [
+    "mogul skiing"
+   ],
+   "pop": 30,
+   "tags": {
+    "surface": "snow",
+    "team": false,
+    "olympic": true,
+    "judged": true,
+    "gear": "skis",
+    "jumps": true,
+    "race": false,
+    "puck": false,
+    "downhill": true,
+    "position": "standing",
+    "poles": true
+   }
+  },
+  {
+   "id": "halfpipe",
+   "name": "Halfpipe",
+   "aliases": [
+    "half-pipe",
+    "superpipe"
+   ],
+   "pop": 30,
+   "tags": {
+    "surface": "snow",
+    "team": false,
+    "olympic": true,
+    "judged": true,
+    "gear": "board",
+    "jumps": true,
+    "race": false,
+    "puck": false,
+    "downhill": false,
+    "position": "standing",
+    "poles": false
+   }
+  },
+  {
+   "id": "dog-sledding",
+   "name": "Dog sledding",
+   "aliases": [
+    "mushing",
+    "sled dog racing",
+    "husky sledding",
+    "dog sled racing"
+   ],
+   "pop": 30,
+   "tags": {
+    "surface": "snow",
+    "team": true,
+    "olympic": false,
+    "judged": false,
+    "gear": "sled",
+    "jumps": false,
+    "race": true,
+    "puck": false,
+    "downhill": false,
+    "position": "standing",
+    "poles": false
+   }
+  },
+  {
+   "id": "nordic-combined",
+   "name": "Nordic combined",
+   "pop": 25,
+   "tags": {
+    "surface": "snow",
+    "team": false,
+    "olympic": true,
+    "judged": true,
+    "gear": "skis",
+    "jumps": true,
+    "race": true,
+    "puck": false,
+    "downhill": false,
+    "position": "standing",
+    "poles": true
+   }
+  },
+  {
+   "id": "pairs-skating",
+   "name": "Pairs skating",
+   "aliases": [
+    "pair skating"
+   ],
+   "pop": 25,
+   "tags": {
+    "surface": "ice",
+    "team": true,
+    "olympic": true,
+    "judged": true,
+    "gear": "skates",
+    "jumps": true,
+    "race": false,
+    "puck": false,
+    "downhill": false,
+    "position": "standing",
+    "poles": false
+   }
+  },
+  {
+   "id": "aerials",
+   "name": "Aerials",
+   "aliases": [
+    "aerial skiing"
+   ],
+   "pop": 20,
+   "tags": {
+    "surface": "snow",
+    "team": false,
+    "olympic": true,
+    "judged": true,
+    "gear": "skis",
+    "jumps": true,
+    "race": false,
+    "puck": false,
+    "downhill": true,
+    "position": "standing",
+    "poles": false
+   }
+  },
+  {
+   "id": "super-g",
+   "name": "Super-G",
+   "aliases": [
+    "super g",
+    "super giant slalom"
+   ],
+   "pop": 20,
+   "tags": {
+    "surface": "snow",
+    "team": false,
+    "olympic": true,
+    "judged": false,
+    "gear": "skis",
+    "jumps": false,
+    "race": true,
+    "puck": false,
+    "downhill": true,
+    "position": "standing",
+    "poles": true
+   }
+  },
+  {
+   "id": "ski-cross",
+   "name": "Ski cross",
+   "aliases": [
+    "skicross"
+   ],
+   "pop": 20,
+   "tags": {
+    "surface": "snow",
+    "team": false,
+    "olympic": true,
+    "judged": false,
+    "gear": "skis",
+    "jumps": true,
+    "race": true,
+    "puck": false,
+    "downhill": true,
+    "position": "standing",
+    "poles": true
+   }
+  },
+  {
+   "id": "snowboard-cross",
+   "name": "Snowboard cross",
+   "aliases": [
+    "boardercross",
+    "sbx"
+   ],
+   "pop": 20,
+   "tags": {
+    "surface": "snow",
+    "team": false,
+    "olympic": true,
+    "judged": false,
+    "gear": "board",
+    "jumps": true,
+    "race": true,
+    "puck": false,
+    "downhill": true,
+    "position": "standing",
+    "poles": false
+   }
+  },
+  {
+   "id": "big-air",
+   "name": "Big air",
+   "pop": 20,
+   "tags": {
+    "surface": "snow",
+    "team": false,
+    "olympic": true,
+    "judged": true,
+    "gear": "board",
+    "jumps": true,
+    "race": false,
+    "puck": false,
+    "downhill": true,
+    "position": "standing",
+    "poles": false
+   }
+  },
+  {
+   "id": "slopestyle",
+   "name": "Slopestyle",
+   "pop": 20,
+   "tags": {
+    "surface": "snow",
+    "team": false,
+    "olympic": true,
+    "judged": true,
+    "gear": "board",
+    "jumps": true,
+    "race": false,
+    "puck": false,
+    "downhill": true,
+    "position": "standing",
+    "poles": false
+   }
+  },
+  {
+   "id": "snowshoeing",
+   "name": "Snowshoeing",
+   "aliases": [
+    "snowshoe",
+    "snowshoes"
+   ],
+   "pop": 20,
+   "tags": {
+    "surface": "snow",
+    "team": false,
+    "olympic": false,
+    "judged": false,
+    "gear": "other",
+    "jumps": false,
+    "race": false,
+    "puck": false,
+    "downhill": false,
+    "position": "standing",
+    "poles": true
+   }
+  },
+  {
+   "id": "ice-climbing",
+   "name": "Ice climbing",
+   "pop": 20,
+   "tags": {
+    "surface": "ice",
+    "team": false,
+    "olympic": false,
+    "judged": false,
+    "gear": "other",
+    "jumps": false,
+    "race": false,
+    "puck": false,
+    "downhill": false,
+    "position": "standing",
+    "poles": false
+   }
+  },
+  {
+   "id": "ice-fishing",
+   "name": "Ice fishing",
+   "pop": 20,
+   "tags": {
+    "surface": "ice",
+    "team": false,
+    "olympic": false,
+    "judged": false,
+    "gear": "other",
+    "jumps": false,
+    "race": false,
+    "puck": false,
+    "downhill": false,
+    "position": "standing",
+    "poles": false
+   }
+  },
+  {
+   "id": "snowmobiling",
+   "name": "Snowmobiling",
+   "aliases": [
+    "snowmobile",
+    "skidoo",
+    "snowmobile racing"
+   ],
+   "pop": 20,
+   "tags": {
+    "surface": "snow",
+    "team": false,
+    "olympic": false,
+    "judged": false,
+    "gear": "other",
+    "jumps": false,
+    "race": true,
+    "puck": false,
+    "downhill": false,
+    "position": "sitting",
+    "poles": false
+   }
+  },
+  {
+   "id": "snowball-fight",
+   "name": "Snowball fight",
+   "aliases": [
+    "snowballs",
+    "snowball fighting"
+   ],
+   "pop": 20,
+   "tags": {
+    "surface": "snow",
+    "team": true,
+    "olympic": false,
+    "judged": false,
+    "gear": "other",
+    "jumps": false,
+    "race": false,
+    "puck": true,
+    "downhill": false,
+    "position": "standing",
+    "poles": false
+   }
+  },
+  {
+   "id": "snow-tubing",
+   "name": "Snow tubing",
+   "aliases": [
+    "tubing"
+   ],
+   "pop": 15,
+   "tags": {
+    "surface": "snow",
+    "team": false,
+    "olympic": false,
+    "judged": false,
+    "gear": "sled",
+    "jumps": false,
+    "race": false,
+    "puck": false,
+    "downhill": true,
+    "position": "sitting",
+    "poles": false
+   }
+  },
+  {
+   "id": "bandy",
+   "name": "Bandy",
+   "pop": 10,
+   "tags": {
+    "surface": "ice",
+    "team": true,
+    "olympic": false,
+    "judged": false,
+    "gear": "skates",
+    "jumps": false,
+    "race": false,
+    "puck": true,
+    "downhill": false,
+    "position": "standing",
+    "poles": true
+   }
+  },
+  {
+   "id": "ringette",
+   "name": "Ringette",
+   "pop": 10,
+   "tags": {
+    "surface": "ice",
+    "team": true,
+    "olympic": false,
+    "judged": false,
+    "gear": "skates",
+    "jumps": false,
+    "race": false,
+    "puck": true,
+    "downhill": false,
+    "position": "standing",
+    "poles": true
+   }
+  },
+  {
+   "id": "broomball",
+   "name": "Broomball",
+   "pop": 10,
+   "tags": {
+    "surface": "ice",
+    "team": true,
+    "olympic": false,
+    "judged": false,
+    "gear": "other",
+    "jumps": false,
+    "race": false,
+    "puck": true,
+    "downhill": false,
+    "position": "standing",
+    "poles": true
+   }
+  },
+  {
+   "id": "ski-mountaineering",
+   "name": "Ski mountaineering",
+   "aliases": [
+    "skimo"
+   ],
+   "pop": 10,
+   "tags": {
+    "surface": "snow",
+    "team": false,
+    "olympic": true,
+    "judged": false,
+    "gear": "skis",
+    "jumps": false,
+    "race": true,
+    "puck": false,
+    "downhill": false,
+    "position": "standing",
+    "poles": true
+   }
+  },
+  {
+   "id": "telemark",
+   "name": "Telemark",
+   "aliases": [
+    "telemark skiing"
+   ],
+   "pop": 10,
+   "tags": {
+    "surface": "snow",
+    "team": false,
+    "olympic": false,
+    "judged": false,
+    "gear": "skis",
+    "jumps": true,
+    "race": true,
+    "puck": false,
+    "downhill": true,
+    "position": "standing",
+    "poles": true
+   }
+  },
+  {
+   "id": "ski-touring",
+   "name": "Ski touring",
+   "aliases": [
+    "backcountry skiing"
+   ],
+   "pop": 10,
+   "tags": {
+    "surface": "snow",
+    "team": false,
+    "olympic": false,
+    "judged": false,
+    "gear": "skis",
+    "jumps": false,
+    "race": false,
+    "puck": false,
+    "downhill": false,
+    "position": "standing",
+    "poles": true
+   }
+  },
+  {
+   "id": "ice-cross-downhill",
+   "name": "Ice cross downhill",
+   "aliases": [
+    "crashed ice",
+    "red bull crashed ice"
+   ],
+   "pop": 10,
+   "tags": {
+    "surface": "ice",
+    "team": false,
+    "olympic": false,
+    "judged": false,
+    "gear": "skates",
+    "jumps": true,
+    "race": true,
+    "puck": false,
+    "downhill": true,
+    "position": "standing",
+    "poles": false
+   }
+  },
+  {
+   "id": "ski-flying",
+   "name": "Ski flying",
+   "pop": 10,
+   "tags": {
+    "surface": "snow",
+    "team": false,
+    "olympic": false,
+    "judged": true,
+    "gear": "skis",
+    "jumps": true,
+    "race": false,
+    "puck": false,
+    "downhill": true,
+    "position": "standing",
+    "poles": false
+   }
+  },
+  {
+   "id": "team-pursuit",
+   "name": "Team pursuit",
+   "pop": 10,
+   "tags": {
+    "surface": "ice",
+    "team": true,
+    "olympic": true,
+    "judged": false,
+    "gear": "skates",
+    "jumps": false,
+    "race": true,
+    "puck": false,
+    "downhill": false,
+    "position": "standing",
+    "poles": false
+   }
+  },
+  {
+   "id": "parallel-giant-slalom",
+   "name": "Parallel giant slalom",
+   "aliases": [
+    "parallel slalom",
+    "pgs"
+   ],
+   "pop": 10,
+   "tags": {
+    "surface": "snow",
+    "team": false,
+    "olympic": true,
+    "judged": false,
+    "gear": "board",
+    "jumps": false,
+    "race": true,
+    "puck": false,
+    "downhill": true,
+    "position": "standing",
+    "poles": false
+   }
+  },
+  {
+   "id": "alpine-combined",
+   "name": "Alpine combined",
+   "aliases": [
+    "combined",
+    "team combined"
+   ],
+   "pop": 10,
+   "tags": {
+    "surface": "snow",
+    "team": false,
+    "olympic": true,
+    "judged": false,
+    "gear": "skis",
+    "jumps": false,
+    "race": true,
+    "puck": false,
+    "downhill": true,
+    "position": "standing",
+    "poles": true
+   }
+  },
+  {
+   "id": "sledge-hockey",
+   "name": "Sledge hockey",
+   "aliases": [
+    "para ice hockey",
+    "sled hockey"
+   ],
+   "pop": 10,
+   "tags": {
+    "surface": "ice",
+    "team": true,
+    "olympic": false,
+    "judged": false,
+    "gear": "sled",
+    "jumps": false,
+    "race": false,
+    "puck": true,
+    "downhill": false,
+    "position": "sitting",
+    "poles": true
+   }
+  },
+  {
+   "id": "ice-yachting",
+   "name": "Ice yachting",
+   "aliases": [
+    "ice sailing",
+    "ice boating"
+   ],
+   "pop": 5,
+   "tags": {
+    "surface": "ice",
+    "team": false,
+    "olympic": false,
+    "judged": false,
+    "gear": "other",
+    "jumps": false,
+    "race": true,
+    "puck": false,
+    "downhill": false,
+    "position": "sitting",
+    "poles": false
+   }
+  },
+  {
+   "id": "snowkiting",
+   "name": "Snowkiting",
+   "aliases": [
+    "snow kiting",
+    "kite skiing"
+   ],
+   "pop": 5,
+   "tags": {
+    "surface": "snow",
+    "team": false,
+    "olympic": false,
+    "judged": false,
+    "gear": "board",
+    "jumps": true,
+    "race": false,
+    "puck": false,
+    "downhill": false,
+    "position": "standing",
+    "poles": false
+   }
+  },
+  {
+   "id": "skijoring",
+   "name": "Skijoring",
+   "pop": 5,
+   "tags": {
+    "surface": "snow",
+    "team": false,
+    "olympic": false,
+    "judged": false,
+    "gear": "skis",
+    "jumps": false,
+    "race": true,
+    "puck": false,
+    "downhill": false,
+    "position": "standing",
+    "poles": false
+   }
+  },
+  {
+   "id": "ice-speedway",
+   "name": "Ice speedway",
+   "aliases": [
+    "ice racing"
+   ],
+   "pop": 5,
+   "tags": {
+    "surface": "ice",
+    "team": false,
+    "olympic": false,
+    "judged": false,
+    "gear": "other",
+    "jumps": false,
+    "race": true,
+    "puck": false,
+    "downhill": false,
+    "position": "sitting",
+    "poles": false
+   }
+  },
+  {
+   "id": "doubles-luge",
+   "name": "Doubles luge",
+   "aliases": [
+    "luge doubles"
+   ],
+   "pop": 5,
+   "tags": {
+    "surface": "ice",
+    "team": true,
+    "olympic": true,
+    "judged": false,
+    "gear": "sled",
+    "jumps": false,
+    "race": true,
+    "puck": false,
+    "downhill": true,
+    "position": "lying",
+    "poles": false
+   }
+  },
+  {
+   "id": "mass-start",
+   "name": "Mass start",
+   "pop": 5,
+   "tags": {
+    "surface": "ice",
+    "team": false,
+    "olympic": true,
+    "judged": false,
+    "gear": "skates",
+    "jumps": false,
+    "race": true,
+    "puck": false,
+    "downhill": false,
+    "position": "standing",
+    "poles": false
+   }
+  },
+  {
+   "id": "wheelchair-curling",
+   "name": "Wheelchair curling",
+   "pop": 5,
+   "tags": {
+    "surface": "ice",
+    "team": true,
+    "olympic": false,
+    "judged": false,
+    "gear": "other",
+    "jumps": false,
+    "race": false,
+    "puck": true,
+    "downhill": false,
+    "position": "sitting",
+    "poles": false
+   }
+  },
+  {
+   "id": "ice-stock-sport",
+   "name": "Ice stock sport",
+   "aliases": [
+    "eisstock",
+    "bavarian curling"
+   ],
+   "pop": 5,
+   "tags": {
+    "surface": "ice",
+    "team": true,
+    "olympic": false,
+    "judged": false,
+    "gear": "other",
+    "jumps": false,
+    "race": false,
+    "puck": true,
+    "downhill": false,
+    "position": "standing",
+    "poles": false
+   }
+  },
+  {
+   "id": "snow-polo",
+   "name": "Snow polo",
+   "pop": 5,
+   "tags": {
+    "surface": "snow",
+    "team": true,
+    "olympic": false,
+    "judged": false,
+    "gear": "other",
+    "jumps": false,
+    "race": false,
+    "puck": true,
+    "downhill": false,
+    "position": "sitting",
+    "poles": true
+   }
+  },
+  {
+   "id": "fat-biking",
+   "name": "Fat biking",
+   "aliases": [
+    "snow biking",
+    "fatbike"
+   ],
+   "pop": 5,
+   "tags": {
+    "surface": "snow",
+    "team": false,
+    "olympic": false,
+    "judged": false,
+    "gear": "other",
+    "jumps": false,
+    "race": true,
+    "puck": false,
+    "downhill": false,
+    "position": "sitting",
+    "poles": false
+   }
+  },
+  {
+   "id": "snowskating",
+   "name": "Snowskating",
+   "aliases": [
+    "snowskate"
+   ],
+   "pop": 5,
+   "tags": {
+    "surface": "snow",
+    "team": false,
+    "olympic": false,
+    "judged": false,
+    "gear": "board",
+    "jumps": true,
+    "race": false,
+    "puck": false,
+    "downhill": true,
+    "position": "standing",
+    "poles": false
+   }
+  },
+  {
+   "id": "speed-skiing",
+   "name": "Speed skiing",
+   "pop": 5,
+   "tags": {
+    "surface": "snow",
+    "team": false,
+    "olympic": false,
+    "judged": false,
+    "gear": "skis",
+    "jumps": false,
+    "race": true,
+    "puck": false,
+    "downhill": true,
+    "position": "standing",
+    "poles": true
+   }
+  },
+  {
+   "id": "freeride",
+   "name": "Freeride",
+   "aliases": [
+    "freeriding"
+   ],
+   "pop": 5,
+   "tags": {
+    "surface": "snow",
+    "team": false,
+    "olympic": false,
+    "judged": true,
+    "gear": "skis",
+    "jumps": true,
+    "race": false,
+    "puck": false,
+    "downhill": true,
+    "position": "standing",
+    "poles": true
+   }
+  },
+  {
+   "id": "ski-ballet",
+   "name": "Ski ballet",
+   "aliases": [
+    "acro skiing"
+   ],
+   "pop": 5,
+   "tags": {
+    "surface": "snow",
+    "team": false,
+    "olympic": false,
+    "judged": true,
+    "gear": "skis",
+    "jumps": true,
+    "race": false,
+    "puck": false,
+    "downhill": true,
+    "position": "standing",
+    "poles": true
+   }
+  },
+  {
+   "id": "skibobbing",
+   "name": "Skibobbing",
+   "aliases": [
+    "skibob",
+    "snow bike"
+   ],
+   "pop": 5,
+   "tags": {
+    "surface": "snow",
+    "team": false,
+    "olympic": false,
+    "judged": false,
+    "gear": "other",
+    "jumps": false,
+    "race": true,
+    "puck": false,
+    "downhill": true,
+    "position": "sitting",
+    "poles": false
+   }
+  },
+  {
+   "id": "ski-orienteering",
+   "name": "Ski orienteering",
+   "pop": 5,
+   "tags": {
+    "surface": "snow",
+    "team": false,
+    "olympic": false,
+    "judged": false,
+    "gear": "skis",
+    "jumps": false,
+    "race": true,
+    "puck": false,
+    "downhill": false,
+    "position": "standing",
+    "poles": true
+   }
+  },
+  {
+   "id": "ice-canoeing",
+   "name": "Ice canoeing",
+   "pop": 5,
+   "tags": {
+    "surface": "ice",
+    "team": true,
+    "olympic": false,
+    "judged": false,
+    "gear": "other",
+    "jumps": false,
+    "race": true,
+    "puck": false,
+    "downhill": false,
+    "position": "sitting",
+    "poles": false
+   }
+  },
+  {
+   "id": "snow-volleyball",
+   "name": "Snow volleyball",
+   "pop": 5,
+   "tags": {
+    "surface": "snow",
+    "team": true,
+    "olympic": false,
+    "judged": false,
+    "gear": "other",
+    "jumps": false,
+    "race": false,
+    "puck": true,
+    "downhill": false,
+    "position": "standing",
+    "poles": false
+   }
+  },
+  {
+   "id": "kicksledding",
+   "name": "Kicksledding",
+   "aliases": [
+    "kicksled",
+    "spark"
+   ],
+   "pop": 5,
+   "tags": {
+    "surface": "snow",
+    "team": false,
+    "olympic": false,
+    "judged": false,
+    "gear": "sled",
+    "jumps": false,
+    "race": true,
+    "puck": false,
+    "downhill": false,
+    "position": "standing",
+    "poles": false
+   }
+  }
+ ]
+}

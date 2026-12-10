@@ -1,0 +1,1485 @@
+{
+ "id": "asiacity",
+ "title": "Asian cities",
+ "rules": "A city in Asia, by its usual English name (Tokyo, Mumbai, Dubai). The Middle East counts; Istanbul and Moscow don't. country = the country it's in. capital = a national capital (Hong Kong and Macau count as no). coast = on the sea coast. population = people in the city itself, in millions. olympicHost = has hosted the Summer or Winter Olympics. religion = the main religion there: buddhism, hinduism, islam, judaism, christianity, none (mostly no religion, or folk religions, as in China and Japan). drivesLeft = cars drive on the left. oldName = it has had another well-known name in English (Bombay, Saigon, Peking).",
+ "source": "Hand-made list: scripts/pools/lists/asiacity.txt (npm run pool:list asiacity)",
+ "built": "2026-12-10",
+ "answers": [
+  {
+   "id": "tokyo",
+   "name": "Tokyo",
+   "pop": 100,
+   "tags": {
+    "country": "japan",
+    "capital": true,
+    "coast": true,
+    "population": 14,
+    "olympicHost": true,
+    "religion": "none",
+    "drivesLeft": true,
+    "oldName": true
+   }
+  },
+  {
+   "id": "beijing",
+   "name": "Beijing",
+   "aliases": [
+    "peking"
+   ],
+   "pop": 90,
+   "tags": {
+    "country": "china",
+    "capital": true,
+    "coast": false,
+    "population": 21.5,
+    "olympicHost": true,
+    "religion": "none",
+    "drivesLeft": false,
+    "oldName": true
+   }
+  },
+  {
+   "id": "hong-kong",
+   "name": "Hong Kong",
+   "pop": 85,
+   "tags": {
+    "country": "china",
+    "capital": false,
+    "coast": true,
+    "population": 7.5,
+    "olympicHost": false,
+    "religion": "none",
+    "drivesLeft": true,
+    "oldName": false
+   }
+  },
+  {
+   "id": "seoul",
+   "name": "Seoul",
+   "pop": 85,
+   "tags": {
+    "country": "southkorea",
+    "capital": true,
+    "coast": false,
+    "population": 9.4,
+    "olympicHost": true,
+    "religion": "none",
+    "drivesLeft": false,
+    "oldName": false
+   }
+  },
+  {
+   "id": "bangkok",
+   "name": "Bangkok",
+   "aliases": [
+    "krung thep"
+   ],
+   "pop": 85,
+   "tags": {
+    "country": "thailand",
+    "capital": true,
+    "coast": false,
+    "population": 10.5,
+    "olympicHost": false,
+    "religion": "buddhism",
+    "drivesLeft": true,
+    "oldName": false
+   }
+  },
+  {
+   "id": "dubai",
+   "name": "Dubai",
+   "pop": 85,
+   "tags": {
+    "country": "uae",
+    "capital": false,
+    "coast": true,
+    "population": 3.6,
+    "olympicHost": false,
+    "religion": "islam",
+    "drivesLeft": false,
+    "oldName": false
+   }
+  },
+  {
+   "id": "shanghai",
+   "name": "Shanghai",
+   "pop": 80,
+   "tags": {
+    "country": "china",
+    "capital": false,
+    "coast": true,
+    "population": 24.9,
+    "olympicHost": false,
+    "religion": "none",
+    "drivesLeft": false,
+    "oldName": false
+   }
+  },
+  {
+   "id": "singapore",
+   "name": "Singapore",
+   "pop": 80,
+   "tags": {
+    "country": "singapore",
+    "capital": true,
+    "coast": true,
+    "population": 5.9,
+    "olympicHost": false,
+    "religion": "buddhism",
+    "drivesLeft": true,
+    "oldName": false
+   }
+  },
+  {
+   "id": "mumbai",
+   "name": "Mumbai",
+   "aliases": [
+    "bombay"
+   ],
+   "pop": 80,
+   "tags": {
+    "country": "india",
+    "capital": false,
+    "coast": true,
+    "population": 12.5,
+    "olympicHost": false,
+    "religion": "hinduism",
+    "drivesLeft": true,
+    "oldName": true
+   }
+  },
+  {
+   "id": "delhi",
+   "name": "Delhi",
+   "aliases": [
+    "new delhi"
+   ],
+   "pop": 75,
+   "tags": {
+    "country": "india",
+    "capital": true,
+    "coast": false,
+    "population": 16.8,
+    "olympicHost": false,
+    "religion": "hinduism",
+    "drivesLeft": true,
+    "oldName": false
+   }
+  },
+  {
+   "id": "kyoto",
+   "name": "Kyoto",
+   "pop": 60,
+   "tags": {
+    "country": "japan",
+    "capital": false,
+    "coast": false,
+    "population": 1.5,
+    "olympicHost": false,
+    "religion": "none",
+    "drivesLeft": true,
+    "oldName": false
+   }
+  },
+  {
+   "id": "osaka",
+   "name": "Osaka",
+   "pop": 60,
+   "tags": {
+    "country": "japan",
+    "capital": false,
+    "coast": true,
+    "population": 2.7,
+    "olympicHost": false,
+    "religion": "none",
+    "drivesLeft": true,
+    "oldName": false
+   }
+  },
+  {
+   "id": "manila",
+   "name": "Manila",
+   "pop": 60,
+   "tags": {
+    "country": "philippines",
+    "capital": true,
+    "coast": true,
+    "population": 1.8,
+    "olympicHost": false,
+    "religion": "christianity",
+    "drivesLeft": false,
+    "oldName": false
+   }
+  },
+  {
+   "id": "jakarta",
+   "name": "Jakarta",
+   "aliases": [
+    "batavia"
+   ],
+   "pop": 55,
+   "tags": {
+    "country": "indonesia",
+    "capital": true,
+    "coast": true,
+    "population": 10.6,
+    "olympicHost": false,
+    "religion": "islam",
+    "drivesLeft": true,
+    "oldName": true
+   }
+  },
+  {
+   "id": "kuala-lumpur",
+   "name": "Kuala Lumpur",
+   "aliases": [
+    "kl"
+   ],
+   "pop": 55,
+   "tags": {
+    "country": "malaysia",
+    "capital": true,
+    "coast": false,
+    "population": 2,
+    "olympicHost": false,
+    "religion": "islam",
+    "drivesLeft": true,
+    "oldName": false
+   }
+  },
+  {
+   "id": "hanoi",
+   "name": "Hanoi",
+   "pop": 50,
+   "tags": {
+    "country": "vietnam",
+    "capital": true,
+    "coast": false,
+    "population": 8.4,
+    "olympicHost": false,
+    "religion": "none",
+    "drivesLeft": false,
+    "oldName": false
+   }
+  },
+  {
+   "id": "ho-chi-minh-city",
+   "name": "Ho Chi Minh City",
+   "aliases": [
+    "saigon",
+    "hcmc"
+   ],
+   "pop": 50,
+   "tags": {
+    "country": "vietnam",
+    "capital": false,
+    "coast": false,
+    "population": 9.3,
+    "olympicHost": false,
+    "religion": "none",
+    "drivesLeft": false,
+    "oldName": true
+   }
+  },
+  {
+   "id": "taipei",
+   "name": "Taipei",
+   "pop": 50,
+   "tags": {
+    "country": "taiwan",
+    "capital": true,
+    "coast": false,
+    "population": 2.5,
+    "olympicHost": false,
+    "religion": "none",
+    "drivesLeft": false,
+    "oldName": false
+   }
+  },
+  {
+   "id": "jerusalem",
+   "name": "Jerusalem",
+   "pop": 50,
+   "tags": {
+    "country": "israel",
+    "capital": true,
+    "coast": false,
+    "population": 0.98,
+    "olympicHost": false,
+    "religion": "judaism",
+    "drivesLeft": false,
+    "oldName": false
+   }
+  },
+  {
+   "id": "tel-aviv",
+   "name": "Tel Aviv",
+   "pop": 45,
+   "tags": {
+    "country": "israel",
+    "capital": false,
+    "coast": true,
+    "population": 0.47,
+    "olympicHost": false,
+    "religion": "judaism",
+    "drivesLeft": false,
+    "oldName": false
+   }
+  },
+  {
+   "id": "abu-dhabi",
+   "name": "Abu Dhabi",
+   "pop": 45,
+   "tags": {
+    "country": "uae",
+    "capital": true,
+    "coast": true,
+    "population": 1.5,
+    "olympicHost": false,
+    "religion": "islam",
+    "drivesLeft": false,
+    "oldName": false
+   }
+  },
+  {
+   "id": "karachi",
+   "name": "Karachi",
+   "pop": 40,
+   "tags": {
+    "country": "pakistan",
+    "capital": false,
+    "coast": true,
+    "population": 16,
+    "olympicHost": false,
+    "religion": "islam",
+    "drivesLeft": true,
+    "oldName": false
+   }
+  },
+  {
+   "id": "kathmandu",
+   "name": "Kathmandu",
+   "pop": 40,
+   "tags": {
+    "country": "nepal",
+    "capital": true,
+    "coast": false,
+    "population": 0.85,
+    "olympicHost": false,
+    "religion": "hinduism",
+    "drivesLeft": true,
+    "oldName": false
+   }
+  },
+  {
+   "id": "tehran",
+   "name": "Tehran",
+   "pop": 40,
+   "tags": {
+    "country": "iran",
+    "capital": true,
+    "coast": false,
+    "population": 9,
+    "olympicHost": false,
+    "religion": "islam",
+    "drivesLeft": false,
+    "oldName": false
+   }
+  },
+  {
+   "id": "baghdad",
+   "name": "Baghdad",
+   "pop": 40,
+   "tags": {
+    "country": "iraq",
+    "capital": true,
+    "coast": false,
+    "population": 7.5,
+    "olympicHost": false,
+    "religion": "islam",
+    "drivesLeft": false,
+    "oldName": false
+   }
+  },
+  {
+   "id": "doha",
+   "name": "Doha",
+   "pop": 40,
+   "tags": {
+    "country": "qatar",
+    "capital": true,
+    "coast": true,
+    "population": 1.2,
+    "olympicHost": false,
+    "religion": "islam",
+    "drivesLeft": false,
+    "oldName": false
+   }
+  },
+  {
+   "id": "dhaka",
+   "name": "Dhaka",
+   "aliases": [
+    "dacca"
+   ],
+   "pop": 35,
+   "tags": {
+    "country": "bangladesh",
+    "capital": true,
+    "coast": false,
+    "population": 10.3,
+    "olympicHost": false,
+    "religion": "islam",
+    "drivesLeft": true,
+    "oldName": true
+   }
+  },
+  {
+   "id": "riyadh",
+   "name": "Riyadh",
+   "pop": 35,
+   "tags": {
+    "country": "saudiarabia",
+    "capital": true,
+    "coast": false,
+    "population": 7,
+    "olympicHost": false,
+    "religion": "islam",
+    "drivesLeft": false,
+    "oldName": false
+   }
+  },
+  {
+   "id": "mecca",
+   "name": "Mecca",
+   "aliases": [
+    "makkah"
+   ],
+   "pop": 35,
+   "tags": {
+    "country": "saudiarabia",
+    "capital": false,
+    "coast": false,
+    "population": 2.4,
+    "olympicHost": false,
+    "religion": "islam",
+    "drivesLeft": false,
+    "oldName": false
+   }
+  },
+  {
+   "id": "bangalore",
+   "name": "Bangalore",
+   "aliases": [
+    "bengaluru"
+   ],
+   "pop": 35,
+   "tags": {
+    "country": "india",
+    "capital": false,
+    "coast": false,
+    "population": 8.4,
+    "olympicHost": false,
+    "religion": "hinduism",
+    "drivesLeft": true,
+    "oldName": true
+   }
+  },
+  {
+   "id": "kolkata",
+   "name": "Kolkata",
+   "aliases": [
+    "calcutta"
+   ],
+   "pop": 35,
+   "tags": {
+    "country": "india",
+    "capital": false,
+    "coast": false,
+    "population": 4.5,
+    "olympicHost": false,
+    "religion": "hinduism",
+    "drivesLeft": true,
+    "oldName": true
+   }
+  },
+  {
+   "id": "hiroshima",
+   "name": "Hiroshima",
+   "pop": 35,
+   "tags": {
+    "country": "japan",
+    "capital": false,
+    "coast": true,
+    "population": 1.2,
+    "olympicHost": false,
+    "religion": "none",
+    "drivesLeft": true,
+    "oldName": false
+   }
+  },
+  {
+   "id": "lahore",
+   "name": "Lahore",
+   "pop": 30,
+   "tags": {
+    "country": "pakistan",
+    "capital": false,
+    "coast": false,
+    "population": 13,
+    "olympicHost": false,
+    "religion": "islam",
+    "drivesLeft": true,
+    "oldName": false
+   }
+  },
+  {
+   "id": "islamabad",
+   "name": "Islamabad",
+   "pop": 30,
+   "tags": {
+    "country": "pakistan",
+    "capital": true,
+    "coast": false,
+    "population": 1.2,
+    "olympicHost": false,
+    "religion": "islam",
+    "drivesLeft": true,
+    "oldName": false
+   }
+  },
+  {
+   "id": "chennai",
+   "name": "Chennai",
+   "aliases": [
+    "madras"
+   ],
+   "pop": 30,
+   "tags": {
+    "country": "india",
+    "capital": false,
+    "coast": true,
+    "population": 7.1,
+    "olympicHost": false,
+    "religion": "hinduism",
+    "drivesLeft": true,
+    "oldName": true
+   }
+  },
+  {
+   "id": "shenzhen",
+   "name": "Shenzhen",
+   "pop": 30,
+   "tags": {
+    "country": "china",
+    "capital": false,
+    "coast": true,
+    "population": 17.5,
+    "olympicHost": false,
+    "religion": "none",
+    "drivesLeft": false,
+    "oldName": false
+   }
+  },
+  {
+   "id": "kabul",
+   "name": "Kabul",
+   "pop": 30,
+   "tags": {
+    "country": "afghanistan",
+    "capital": true,
+    "coast": false,
+    "population": 4.6,
+    "olympicHost": false,
+    "religion": "islam",
+    "drivesLeft": false,
+    "oldName": false
+   }
+  },
+  {
+   "id": "pyongyang",
+   "name": "Pyongyang",
+   "pop": 30,
+   "tags": {
+    "country": "northkorea",
+    "capital": true,
+    "coast": false,
+    "population": 3,
+    "olympicHost": false,
+    "religion": "none",
+    "drivesLeft": false,
+    "oldName": false
+   }
+  },
+  {
+   "id": "beirut",
+   "name": "Beirut",
+   "pop": 30,
+   "tags": {
+    "country": "lebanon",
+    "capital": true,
+    "coast": true,
+    "population": 2.4,
+    "olympicHost": false,
+    "religion": "islam",
+    "drivesLeft": false,
+    "oldName": false
+   }
+  },
+  {
+   "id": "damascus",
+   "name": "Damascus",
+   "pop": 30,
+   "tags": {
+    "country": "syria",
+    "capital": true,
+    "coast": false,
+    "population": 2.5,
+    "olympicHost": false,
+    "religion": "islam",
+    "drivesLeft": false,
+    "oldName": false
+   }
+  },
+  {
+   "id": "hyderabad",
+   "name": "Hyderabad",
+   "pop": 25,
+   "tags": {
+    "country": "india",
+    "capital": false,
+    "coast": false,
+    "population": 6.8,
+    "olympicHost": false,
+    "religion": "hinduism",
+    "drivesLeft": true,
+    "oldName": false
+   }
+  },
+  {
+   "id": "guangzhou",
+   "name": "Guangzhou",
+   "aliases": [
+    "canton"
+   ],
+   "pop": 25,
+   "tags": {
+    "country": "china",
+    "capital": false,
+    "coast": false,
+    "population": 18.7,
+    "olympicHost": false,
+    "religion": "none",
+    "drivesLeft": false,
+    "oldName": true
+   }
+  },
+  {
+   "id": "wuhan",
+   "name": "Wuhan",
+   "pop": 25,
+   "tags": {
+    "country": "china",
+    "capital": false,
+    "coast": false,
+    "population": 13.7,
+    "olympicHost": false,
+    "religion": "none",
+    "drivesLeft": false,
+    "oldName": false
+   }
+  },
+  {
+   "id": "macau",
+   "name": "Macau",
+   "aliases": [
+    "macao"
+   ],
+   "pop": 25,
+   "tags": {
+    "country": "china",
+    "capital": false,
+    "coast": true,
+    "population": 0.68,
+    "olympicHost": false,
+    "religion": "none",
+    "drivesLeft": true,
+    "oldName": false
+   }
+  },
+  {
+   "id": "busan",
+   "name": "Busan",
+   "aliases": [
+    "pusan"
+   ],
+   "pop": 25,
+   "tags": {
+    "country": "southkorea",
+    "capital": false,
+    "coast": true,
+    "population": 3.3,
+    "olympicHost": false,
+    "religion": "none",
+    "drivesLeft": false,
+    "oldName": false
+   }
+  },
+  {
+   "id": "phnom-penh",
+   "name": "Phnom Penh",
+   "pop": 25,
+   "tags": {
+    "country": "cambodia",
+    "capital": true,
+    "coast": false,
+    "population": 2.3,
+    "olympicHost": false,
+    "religion": "buddhism",
+    "drivesLeft": false,
+    "oldName": false
+   }
+  },
+  {
+   "id": "colombo",
+   "name": "Colombo",
+   "pop": 25,
+   "tags": {
+    "country": "srilanka",
+    "capital": false,
+    "coast": true,
+    "population": 0.75,
+    "olympicHost": false,
+    "religion": "buddhism",
+    "drivesLeft": true,
+    "oldName": false
+   }
+  },
+  {
+   "id": "phuket",
+   "name": "Phuket",
+   "pop": 25,
+   "tags": {
+    "country": "thailand",
+    "capital": false,
+    "coast": true,
+    "population": 0.08,
+    "olympicHost": false,
+    "religion": "buddhism",
+    "drivesLeft": true,
+    "oldName": false
+   }
+  },
+  {
+   "id": "agra",
+   "name": "Agra",
+   "pop": 25,
+   "tags": {
+    "country": "india",
+    "capital": false,
+    "coast": false,
+    "population": 1.6,
+    "olympicHost": false,
+    "religion": "hinduism",
+    "drivesLeft": true,
+    "oldName": false
+   }
+  },
+  {
+   "id": "ankara",
+   "name": "Ankara",
+   "aliases": [
+    "angora"
+   ],
+   "pop": 25,
+   "tags": {
+    "country": "turkey",
+    "capital": true,
+    "coast": false,
+    "population": 5.8,
+    "olympicHost": false,
+    "religion": "islam",
+    "drivesLeft": false,
+    "oldName": true
+   }
+  },
+  {
+   "id": "chengdu",
+   "name": "Chengdu",
+   "pop": 20,
+   "tags": {
+    "country": "china",
+    "capital": false,
+    "coast": false,
+    "population": 21,
+    "olympicHost": false,
+    "religion": "none",
+    "drivesLeft": false,
+    "oldName": false
+   }
+  },
+  {
+   "id": "xi-an",
+   "name": "Xi'an",
+   "aliases": [
+    "xian"
+   ],
+   "pop": 20,
+   "tags": {
+    "country": "china",
+    "capital": false,
+    "coast": false,
+    "population": 13,
+    "olympicHost": false,
+    "religion": "none",
+    "drivesLeft": false,
+    "oldName": false
+   }
+  },
+  {
+   "id": "nagasaki",
+   "name": "Nagasaki",
+   "pop": 20,
+   "tags": {
+    "country": "japan",
+    "capital": false,
+    "coast": true,
+    "population": 0.4,
+    "olympicHost": false,
+    "religion": "none",
+    "drivesLeft": true,
+    "oldName": false
+   }
+  },
+  {
+   "id": "sapporo",
+   "name": "Sapporo",
+   "pop": 20,
+   "tags": {
+    "country": "japan",
+    "capital": false,
+    "coast": false,
+    "population": 1.95,
+    "olympicHost": true,
+    "religion": "none",
+    "drivesLeft": true,
+    "oldName": false
+   }
+  },
+  {
+   "id": "yokohama",
+   "name": "Yokohama",
+   "pop": 20,
+   "tags": {
+    "country": "japan",
+    "capital": false,
+    "coast": true,
+    "population": 3.7,
+    "olympicHost": false,
+    "religion": "none",
+    "drivesLeft": true,
+    "oldName": false
+   }
+  },
+  {
+   "id": "yangon",
+   "name": "Yangon",
+   "aliases": [
+    "rangoon"
+   ],
+   "pop": 20,
+   "tags": {
+    "country": "myanmar",
+    "capital": false,
+    "coast": false,
+    "population": 5.6,
+    "olympicHost": false,
+    "religion": "buddhism",
+    "drivesLeft": false,
+    "oldName": true
+   }
+  },
+  {
+   "id": "ulaanbaatar",
+   "name": "Ulaanbaatar",
+   "aliases": [
+    "ulan bator"
+   ],
+   "pop": 20,
+   "tags": {
+    "country": "mongolia",
+    "capital": true,
+    "coast": false,
+    "population": 1.7,
+    "olympicHost": false,
+    "religion": "buddhism",
+    "drivesLeft": false,
+    "oldName": true
+   }
+  },
+  {
+   "id": "amman",
+   "name": "Amman",
+   "pop": 20,
+   "tags": {
+    "country": "jordan",
+    "capital": true,
+    "coast": false,
+    "population": 4,
+    "olympicHost": false,
+    "religion": "islam",
+    "drivesLeft": false,
+    "oldName": false
+   }
+  },
+  {
+   "id": "kuwait-city",
+   "name": "Kuwait City",
+   "pop": 20,
+   "tags": {
+    "country": "kuwait",
+    "capital": true,
+    "coast": true,
+    "population": 3,
+    "olympicHost": false,
+    "religion": "islam",
+    "drivesLeft": false,
+    "oldName": false
+   }
+  },
+  {
+   "id": "chiang-mai",
+   "name": "Chiang Mai",
+   "pop": 20,
+   "tags": {
+    "country": "thailand",
+    "capital": false,
+    "coast": false,
+    "population": 0.13,
+    "olympicHost": false,
+    "religion": "buddhism",
+    "drivesLeft": true,
+    "oldName": false
+   }
+  },
+  {
+   "id": "jaipur",
+   "name": "Jaipur",
+   "pop": 20,
+   "tags": {
+    "country": "india",
+    "capital": false,
+    "coast": false,
+    "population": 3.1,
+    "olympicHost": false,
+    "religion": "hinduism",
+    "drivesLeft": true,
+    "oldName": false
+   }
+  },
+  {
+   "id": "jeddah",
+   "name": "Jeddah",
+   "aliases": [
+    "jidda"
+   ],
+   "pop": 20,
+   "tags": {
+    "country": "saudiarabia",
+    "capital": false,
+    "coast": true,
+    "population": 4.7,
+    "olympicHost": false,
+    "religion": "islam",
+    "drivesLeft": false,
+    "oldName": false
+   }
+  },
+  {
+   "id": "goa",
+   "name": "Goa",
+   "aliases": [
+    "panaji"
+   ],
+   "pop": 20,
+   "tags": {
+    "country": "india",
+    "capital": false,
+    "coast": true,
+    "population": 0.1,
+    "olympicHost": false,
+    "religion": "hinduism",
+    "drivesLeft": true,
+    "oldName": false
+   }
+  },
+  {
+   "id": "kobe",
+   "name": "Kobe",
+   "pop": 20,
+   "tags": {
+    "country": "japan",
+    "capital": false,
+    "coast": true,
+    "population": 1.5,
+    "olympicHost": false,
+    "religion": "none",
+    "drivesLeft": true,
+    "oldName": false
+   }
+  },
+  {
+   "id": "siem-reap",
+   "name": "Siem Reap",
+   "pop": 15,
+   "tags": {
+    "country": "cambodia",
+    "capital": false,
+    "coast": false,
+    "population": 0.25,
+    "olympicHost": false,
+    "religion": "buddhism",
+    "drivesLeft": false,
+    "oldName": false
+   }
+  },
+  {
+   "id": "tashkent",
+   "name": "Tashkent",
+   "pop": 15,
+   "tags": {
+    "country": "uzbekistan",
+    "capital": true,
+    "coast": false,
+    "population": 3,
+    "olympicHost": false,
+    "religion": "islam",
+    "drivesLeft": false,
+    "oldName": false
+   }
+  },
+  {
+   "id": "almaty",
+   "name": "Almaty",
+   "aliases": [
+    "alma-ata",
+    "alma ata"
+   ],
+   "pop": 15,
+   "tags": {
+    "country": "kazakhstan",
+    "capital": false,
+    "coast": false,
+    "population": 2.2,
+    "olympicHost": false,
+    "religion": "islam",
+    "drivesLeft": false,
+    "oldName": true
+   }
+  },
+  {
+   "id": "astana",
+   "name": "Astana",
+   "aliases": [
+    "nur-sultan",
+    "nur sultan"
+   ],
+   "pop": 15,
+   "tags": {
+    "country": "kazakhstan",
+    "capital": true,
+    "coast": false,
+    "population": 1.4,
+    "olympicHost": false,
+    "religion": "islam",
+    "drivesLeft": false,
+    "oldName": true
+   }
+  },
+  {
+   "id": "muscat",
+   "name": "Muscat",
+   "pop": 15,
+   "tags": {
+    "country": "oman",
+    "capital": true,
+    "coast": true,
+    "population": 1.5,
+    "olympicHost": false,
+    "religion": "islam",
+    "drivesLeft": false,
+    "oldName": false
+   }
+  },
+  {
+   "id": "varanasi",
+   "name": "Varanasi",
+   "aliases": [
+    "benares"
+   ],
+   "pop": 15,
+   "tags": {
+    "country": "india",
+    "capital": false,
+    "coast": false,
+    "population": 1.2,
+    "olympicHost": false,
+    "religion": "hinduism",
+    "drivesLeft": true,
+    "oldName": true
+   }
+  },
+  {
+   "id": "medina",
+   "name": "Medina",
+   "aliases": [
+    "madinah"
+   ],
+   "pop": 15,
+   "tags": {
+    "country": "saudiarabia",
+    "capital": false,
+    "coast": false,
+    "population": 1.5,
+    "olympicHost": false,
+    "religion": "islam",
+    "drivesLeft": false,
+    "oldName": false
+   }
+  },
+  {
+   "id": "bethlehem",
+   "name": "Bethlehem",
+   "pop": 15,
+   "tags": {
+    "country": "palestine",
+    "capital": false,
+    "coast": false,
+    "population": 0.03,
+    "olympicHost": false,
+    "religion": "islam",
+    "drivesLeft": false,
+    "oldName": false
+   }
+  },
+  {
+   "id": "nagoya",
+   "name": "Nagoya",
+   "pop": 15,
+   "tags": {
+    "country": "japan",
+    "capital": false,
+    "coast": true,
+    "population": 2.3,
+    "olympicHost": false,
+    "religion": "none",
+    "drivesLeft": true,
+    "oldName": false
+   }
+  },
+  {
+   "id": "incheon",
+   "name": "Incheon",
+   "pop": 15,
+   "tags": {
+    "country": "southkorea",
+    "capital": false,
+    "coast": true,
+    "population": 3,
+    "olympicHost": false,
+    "religion": "none",
+    "drivesLeft": false,
+    "oldName": false
+   }
+  },
+  {
+   "id": "pyeongchang",
+   "name": "Pyeongchang",
+   "pop": 15,
+   "tags": {
+    "country": "southkorea",
+    "capital": false,
+    "coast": false,
+    "population": 0.04,
+    "olympicHost": true,
+    "religion": "none",
+    "drivesLeft": false,
+    "oldName": false
+   }
+  },
+  {
+   "id": "da-nang",
+   "name": "Da Nang",
+   "aliases": [
+    "danang"
+   ],
+   "pop": 15,
+   "tags": {
+    "country": "vietnam",
+    "capital": false,
+    "coast": true,
+    "population": 1.2,
+    "olympicHost": false,
+    "religion": "none",
+    "drivesLeft": false,
+    "oldName": false
+   }
+  },
+  {
+   "id": "lhasa",
+   "name": "Lhasa",
+   "pop": 15,
+   "tags": {
+    "country": "china",
+    "capital": false,
+    "coast": false,
+    "population": 0.9,
+    "olympicHost": false,
+    "religion": "buddhism",
+    "drivesLeft": false,
+    "oldName": false
+   }
+  },
+  {
+   "id": "nanjing",
+   "name": "Nanjing",
+   "aliases": [
+    "nanking"
+   ],
+   "pop": 15,
+   "tags": {
+    "country": "china",
+    "capital": false,
+    "coast": false,
+    "population": 9.3,
+    "olympicHost": false,
+    "religion": "none",
+    "drivesLeft": false,
+    "oldName": true
+   }
+  },
+  {
+   "id": "nagano",
+   "name": "Nagano",
+   "pop": 10,
+   "tags": {
+    "country": "japan",
+    "capital": false,
+    "coast": false,
+    "population": 0.37,
+    "olympicHost": true,
+    "religion": "none",
+    "drivesLeft": true,
+    "oldName": false
+   }
+  },
+  {
+   "id": "manama",
+   "name": "Manama",
+   "pop": 10,
+   "tags": {
+    "country": "bahrain",
+    "capital": true,
+    "coast": true,
+    "population": 0.2,
+    "olympicHost": false,
+    "religion": "islam",
+    "drivesLeft": false,
+    "oldName": false
+   }
+  },
+  {
+   "id": "thimphu",
+   "name": "Thimphu",
+   "pop": 10,
+   "tags": {
+    "country": "bhutan",
+    "capital": true,
+    "coast": false,
+    "population": 0.11,
+    "olympicHost": false,
+    "religion": "buddhism",
+    "drivesLeft": true,
+    "oldName": false
+   }
+  },
+  {
+   "id": "male",
+   "name": "Malé",
+   "aliases": [
+    "male"
+   ],
+   "pop": 10,
+   "tags": {
+    "country": "maldives",
+    "capital": true,
+    "coast": true,
+    "population": 0.25,
+    "olympicHost": false,
+    "religion": "islam",
+    "drivesLeft": true,
+    "oldName": false
+   }
+  },
+  {
+   "id": "sharjah",
+   "name": "Sharjah",
+   "pop": 10,
+   "tags": {
+    "country": "uae",
+    "capital": false,
+    "coast": true,
+    "population": 1.8,
+    "olympicHost": false,
+    "religion": "islam",
+    "drivesLeft": false,
+    "oldName": false
+   }
+  },
+  {
+   "id": "isfahan",
+   "name": "Isfahan",
+   "aliases": [
+    "esfahan"
+   ],
+   "pop": 10,
+   "tags": {
+    "country": "iran",
+    "capital": false,
+    "coast": false,
+    "population": 2.2,
+    "olympicHost": false,
+    "religion": "islam",
+    "drivesLeft": false,
+    "oldName": false
+   }
+  },
+  {
+   "id": "kandy",
+   "name": "Kandy",
+   "pop": 10,
+   "tags": {
+    "country": "srilanka",
+    "capital": false,
+    "coast": false,
+    "population": 0.1,
+    "olympicHost": false,
+    "religion": "buddhism",
+    "drivesLeft": true,
+    "oldName": false
+   }
+  },
+  {
+   "id": "cebu",
+   "name": "Cebu",
+   "aliases": [
+    "cebu city"
+   ],
+   "pop": 10,
+   "tags": {
+    "country": "philippines",
+    "capital": false,
+    "coast": true,
+    "population": 0.96,
+    "olympicHost": false,
+    "religion": "christianity",
+    "drivesLeft": false,
+    "oldName": false
+   }
+  },
+  {
+   "id": "surabaya",
+   "name": "Surabaya",
+   "pop": 10,
+   "tags": {
+    "country": "indonesia",
+    "capital": false,
+    "coast": true,
+    "population": 2.9,
+    "olympicHost": false,
+    "religion": "islam",
+    "drivesLeft": true,
+    "oldName": false
+   }
+  },
+  {
+   "id": "penang",
+   "name": "Penang",
+   "aliases": [
+    "george town"
+   ],
+   "pop": 10,
+   "tags": {
+    "country": "malaysia",
+    "capital": false,
+    "coast": true,
+    "population": 0.8,
+    "olympicHost": false,
+    "religion": "islam",
+    "drivesLeft": true,
+    "oldName": false
+   }
+  },
+  {
+   "id": "harbin",
+   "name": "Harbin",
+   "pop": 10,
+   "tags": {
+    "country": "china",
+    "capital": false,
+    "coast": false,
+    "population": 10,
+    "olympicHost": false,
+    "religion": "none",
+    "drivesLeft": false,
+    "oldName": false
+   }
+  },
+  {
+   "id": "bishkek",
+   "name": "Bishkek",
+   "pop": 5,
+   "tags": {
+    "country": "kyrgyzstan",
+    "capital": true,
+    "coast": false,
+    "population": 1.1,
+    "olympicHost": false,
+    "religion": "islam",
+    "drivesLeft": false,
+    "oldName": false
+   }
+  },
+  {
+   "id": "dushanbe",
+   "name": "Dushanbe",
+   "pop": 5,
+   "tags": {
+    "country": "tajikistan",
+    "capital": true,
+    "coast": false,
+    "population": 0.9,
+    "olympicHost": false,
+    "religion": "islam",
+    "drivesLeft": false,
+    "oldName": false
+   }
+  },
+  {
+   "id": "davao",
+   "name": "Davao",
+   "pop": 5,
+   "tags": {
+    "country": "philippines",
+    "capital": false,
+    "coast": true,
+    "population": 1.8,
+    "olympicHost": false,
+    "religion": "christianity",
+    "drivesLeft": false,
+    "oldName": false
+   }
+  }
+ ]
+}

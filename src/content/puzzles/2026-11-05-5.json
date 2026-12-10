@@ -1,0 +1,50 @@
+{
+  "id": "martialart-americas-belts",
+  "area": "sport",
+  "prompt": "Name a martial art",
+  "poolId": "martialart",
+  "difficulty": "hard",
+  "vein": "Belted kicking arts from the Americas",
+  "filters": [
+    {
+      "rule": "Kicking is allowed",
+      "test": {
+        "tag": "kicks",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "Not in the Olympics",
+      "test": {
+        "tag": "olympic",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Has coloured belts or sashes",
+      "test": {
+        "tag": "belts",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "Modern form dates after 1800",
+      "test": {
+        "tag": "founded",
+        "op": ">",
+        "value": 1800
+      }
+    },
+    {
+      "rule": "From the Americas",
+      "test": {
+        "tag": "continent",
+        "op": "==",
+        "value": "americas"
+      }
+    }
+  ]
+}

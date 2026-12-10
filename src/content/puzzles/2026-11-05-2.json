@@ -1,0 +1,50 @@
+{
+  "id": "app-social-not-meta",
+  "area": "culture",
+  "prompt": "Name an app on your phone",
+  "poolId": "app",
+  "difficulty": "easy",
+  "vein": "Social apps not owned by Meta",
+  "filters": [
+    {
+      "rule": "Icon isn't mainly green",
+      "test": {
+        "tag": "iconColour",
+        "op": "!=",
+        "value": "green"
+      }
+    },
+    {
+      "rule": "Came out before 2015",
+      "test": {
+        "tag": "year",
+        "op": "<",
+        "value": 2015
+      }
+    },
+    {
+      "rule": "Doesn't come built into phones",
+      "test": {
+        "tag": "builtIn",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "A social media app",
+      "test": {
+        "tag": "kind",
+        "op": "==",
+        "value": "social"
+      }
+    },
+    {
+      "rule": "Not owned by Meta",
+      "test": {
+        "tag": "parent",
+        "op": "!=",
+        "value": "meta"
+      }
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "id": "fictionalplace-old-otherworlds",
+  "area": "screen",
+  "prompt": "Name a fictional place",
+  "poolId": "fictionalplace",
+  "difficulty": "easy",
+  "vein": "Old non-British worlds away from Earth",
+  "filters": [
+    {
+      "rule": "First appeared before 1985",
+      "test": {
+        "tag": "debut",
+        "op": "<",
+        "value": 1985
+      }
+    },
+    {
+      "rule": "Creator isn't British",
+      "test": {
+        "tag": "from",
+        "op": "!=",
+        "value": "uk"
+      }
+    },
+    {
+      "rule": "Not from a comic",
+      "test": {
+        "tag": "medium",
+        "op": "!=",
+        "value": "comic"
+      }
+    },
+    {
+      "rule": "Not on water or an island",
+      "test": {
+        "tag": "water",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Not on Earth",
+      "test": {
+        "tag": "earth",
+        "op": "==",
+        "value": false
+      }
+    }
+  ]
+}

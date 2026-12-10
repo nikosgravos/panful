@@ -1,0 +1,50 @@
+{
+  "id": "takeaway-noodles",
+  "area": "food",
+  "prompt": "Name a takeaway dish",
+  "poolId": "takeaway",
+  "difficulty": "easy",
+  "vein": "Noodle dishes",
+  "filters": [
+    {
+      "rule": "Not deep-fried",
+      "test": {
+        "tag": "fried",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Not wrapped, rolled or folded",
+      "test": {
+        "tag": "wrapped",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Not eaten with your hands",
+      "test": {
+        "tag": "hands",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Not from India",
+      "test": {
+        "tag": "from",
+        "op": "!=",
+        "value": "india"
+      }
+    },
+    {
+      "rule": "A noodle dish",
+      "test": {
+        "tag": "base",
+        "op": "==",
+        "value": "noodles"
+      }
+    }
+  ]
+}

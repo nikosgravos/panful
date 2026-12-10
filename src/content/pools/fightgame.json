@@ -1,0 +1,1453 @@
+{
+ "id": "fightgame",
+ "title": "Fighting game characters",
+ "rules": "A playable fighter from a one-on-one fighting game series (Street Fighter, Mortal Kombat, Tekken, Super Smash Bros.), by their usual name (Ryu, Scorpion, Kazuya, Mario). Guest fighters count under the series they first appeared in. series = the fighting series they first appeared in: streetfighter, mortalkombat, tekken, smash (only fighters who began in Smash), other. smash = playable in Super Smash Bros. Ultimate. female = a female character. human = an ordinary human (not a robot, alien, monster, animal, god or ninja spectre). weapon = fights mainly with a weapon (sword, spear, fans, blades). projectile = has a fireball or other thrown or shot special move. debut = the year they first appeared in any game. from = the country they're from in the story: japan, usa, china, other (and blank if not from Earth). publisherNintendo = first appeared in a game published by Nintendo.",
+ "source": "Hand-made list: scripts/pools/lists/fightgame.txt (npm run pool:list fightgame)",
+ "built": "2026-12-10",
+ "answers": [
+  {
+   "id": "ryu",
+   "name": "Ryu",
+   "pop": 100,
+   "tags": {
+    "series": "streetfighter",
+    "smash": true,
+    "female": false,
+    "human": true,
+    "weapon": false,
+    "projectile": true,
+    "debut": 1987,
+    "from": "japan",
+    "publisherNintendo": false
+   }
+  },
+  {
+   "id": "scorpion",
+   "name": "Scorpion",
+   "pop": 95,
+   "tags": {
+    "series": "mortalkombat",
+    "smash": false,
+    "female": false,
+    "human": false,
+    "weapon": true,
+    "projectile": false,
+    "debut": 1992,
+    "from": "japan",
+    "publisherNintendo": false
+   }
+  },
+  {
+   "id": "chun-li",
+   "name": "Chun-Li",
+   "aliases": [
+    "chun li",
+    "chunli"
+   ],
+   "pop": 90,
+   "tags": {
+    "series": "streetfighter",
+    "smash": false,
+    "female": true,
+    "human": true,
+    "weapon": false,
+    "projectile": true,
+    "debut": 1991,
+    "from": "china",
+    "publisherNintendo": false
+   }
+  },
+  {
+   "id": "sub-zero",
+   "name": "Sub-Zero",
+   "aliases": [
+    "sub zero",
+    "subzero"
+   ],
+   "pop": 90,
+   "tags": {
+    "series": "mortalkombat",
+    "smash": false,
+    "female": false,
+    "human": true,
+    "weapon": false,
+    "projectile": true,
+    "debut": 1992,
+    "from": "china",
+    "publisherNintendo": false
+   }
+  },
+  {
+   "id": "ken",
+   "name": "Ken",
+   "aliases": [
+    "ken masters"
+   ],
+   "pop": 85,
+   "tags": {
+    "series": "streetfighter",
+    "smash": true,
+    "female": false,
+    "human": true,
+    "weapon": false,
+    "projectile": true,
+    "debut": 1987,
+    "from": "usa",
+    "publisherNintendo": false
+   }
+  },
+  {
+   "id": "mario",
+   "name": "Mario",
+   "pop": 85,
+   "tags": {
+    "series": "other",
+    "smash": true,
+    "female": false,
+    "human": true,
+    "weapon": false,
+    "projectile": true,
+    "debut": 1981,
+    "publisherNintendo": true
+   }
+  },
+  {
+   "id": "pikachu",
+   "name": "Pikachu",
+   "pop": 75,
+   "tags": {
+    "series": "other",
+    "smash": true,
+    "female": false,
+    "human": false,
+    "weapon": false,
+    "projectile": true,
+    "debut": 1996,
+    "publisherNintendo": true
+   }
+  },
+  {
+   "id": "link",
+   "name": "Link",
+   "pop": 70,
+   "tags": {
+    "series": "other",
+    "smash": true,
+    "female": false,
+    "human": true,
+    "weapon": true,
+    "projectile": true,
+    "debut": 1986,
+    "publisherNintendo": true
+   }
+  },
+  {
+   "id": "raiden",
+   "name": "Raiden",
+   "aliases": [
+    "rayden"
+   ],
+   "pop": 65,
+   "tags": {
+    "series": "mortalkombat",
+    "smash": false,
+    "female": false,
+    "human": false,
+    "weapon": false,
+    "projectile": true,
+    "debut": 1992,
+    "publisherNintendo": false
+   }
+  },
+  {
+   "id": "liu-kang",
+   "name": "Liu Kang",
+   "pop": 65,
+   "tags": {
+    "series": "mortalkombat",
+    "smash": false,
+    "female": false,
+    "human": true,
+    "weapon": false,
+    "projectile": true,
+    "debut": 1992,
+    "from": "china",
+    "publisherNintendo": false
+   }
+  },
+  {
+   "id": "kirby",
+   "name": "Kirby",
+   "pop": 65,
+   "tags": {
+    "series": "other",
+    "smash": true,
+    "female": false,
+    "human": false,
+    "weapon": false,
+    "projectile": true,
+    "debut": 1992,
+    "publisherNintendo": true
+   }
+  },
+  {
+   "id": "guile",
+   "name": "Guile",
+   "pop": 60,
+   "tags": {
+    "series": "streetfighter",
+    "smash": false,
+    "female": false,
+    "human": true,
+    "weapon": false,
+    "projectile": true,
+    "debut": 1991,
+    "from": "usa",
+    "publisherNintendo": false
+   }
+  },
+  {
+   "id": "blanka",
+   "name": "Blanka",
+   "pop": 55,
+   "tags": {
+    "series": "streetfighter",
+    "smash": false,
+    "female": false,
+    "human": false,
+    "weapon": false,
+    "projectile": false,
+    "debut": 1991,
+    "from": "other",
+    "publisherNintendo": false
+   }
+  },
+  {
+   "id": "zangief",
+   "name": "Zangief",
+   "pop": 55,
+   "tags": {
+    "series": "streetfighter",
+    "smash": false,
+    "female": false,
+    "human": true,
+    "weapon": false,
+    "projectile": false,
+    "debut": 1991,
+    "from": "other",
+    "publisherNintendo": false
+   }
+  },
+  {
+   "id": "m-bison",
+   "name": "M. Bison",
+   "aliases": [
+    "bison",
+    "vega",
+    "dictator"
+   ],
+   "pop": 55,
+   "tags": {
+    "series": "streetfighter",
+    "smash": false,
+    "female": false,
+    "human": true,
+    "weapon": false,
+    "projectile": false,
+    "debut": 1991,
+    "from": "other",
+    "publisherNintendo": false
+   }
+  },
+  {
+   "id": "johnny-cage",
+   "name": "Johnny Cage",
+   "pop": 55,
+   "tags": {
+    "series": "mortalkombat",
+    "smash": false,
+    "female": false,
+    "human": true,
+    "weapon": false,
+    "projectile": true,
+    "debut": 1992,
+    "from": "usa",
+    "publisherNintendo": false
+   }
+  },
+  {
+   "id": "kazuya",
+   "name": "Kazuya",
+   "aliases": [
+    "kazuya mishima"
+   ],
+   "pop": 55,
+   "tags": {
+    "series": "tekken",
+    "smash": true,
+    "female": false,
+    "human": true,
+    "weapon": false,
+    "projectile": true,
+    "debut": 1994,
+    "from": "japan",
+    "publisherNintendo": false
+   }
+  },
+  {
+   "id": "donkey-kong",
+   "name": "Donkey Kong",
+   "aliases": [
+    "dk"
+   ],
+   "pop": 55,
+   "tags": {
+    "series": "other",
+    "smash": true,
+    "female": false,
+    "human": false,
+    "weapon": false,
+    "projectile": false,
+    "debut": 1981,
+    "publisherNintendo": true
+   }
+  },
+  {
+   "id": "dhalsim",
+   "name": "Dhalsim",
+   "pop": 50,
+   "tags": {
+    "series": "streetfighter",
+    "smash": false,
+    "female": false,
+    "human": true,
+    "weapon": false,
+    "projectile": true,
+    "debut": 1991,
+    "from": "other",
+    "publisherNintendo": false
+   }
+  },
+  {
+   "id": "akuma",
+   "name": "Akuma",
+   "aliases": [
+    "gouki"
+   ],
+   "pop": 50,
+   "tags": {
+    "series": "streetfighter",
+    "smash": false,
+    "female": false,
+    "human": true,
+    "weapon": false,
+    "projectile": true,
+    "debut": 1994,
+    "from": "japan",
+    "publisherNintendo": false
+   }
+  },
+  {
+   "id": "cammy",
+   "name": "Cammy",
+   "pop": 50,
+   "tags": {
+    "series": "streetfighter",
+    "smash": false,
+    "female": true,
+    "human": true,
+    "weapon": false,
+    "projectile": false,
+    "debut": 1993,
+    "from": "other",
+    "publisherNintendo": false
+   }
+  },
+  {
+   "id": "kitana",
+   "name": "Kitana",
+   "pop": 50,
+   "tags": {
+    "series": "mortalkombat",
+    "smash": false,
+    "female": true,
+    "human": false,
+    "weapon": true,
+    "projectile": true,
+    "debut": 1993,
+    "publisherNintendo": false
+   }
+  },
+  {
+   "id": "fox",
+   "name": "Fox",
+   "aliases": [
+    "fox mccloud"
+   ],
+   "pop": 50,
+   "tags": {
+    "series": "other",
+    "smash": true,
+    "female": false,
+    "human": false,
+    "weapon": false,
+    "projectile": true,
+    "debut": 1993,
+    "publisherNintendo": true
+   }
+  },
+  {
+   "id": "bowser",
+   "name": "Bowser",
+   "pop": 50,
+   "tags": {
+    "series": "other",
+    "smash": true,
+    "female": false,
+    "human": false,
+    "weapon": false,
+    "projectile": true,
+    "debut": 1985,
+    "publisherNintendo": true
+   }
+  },
+  {
+   "id": "sonic",
+   "name": "Sonic",
+   "aliases": [
+    "sonic the hedgehog"
+   ],
+   "pop": 50,
+   "tags": {
+    "series": "other",
+    "smash": true,
+    "female": false,
+    "human": false,
+    "weapon": false,
+    "projectile": false,
+    "debut": 1991,
+    "publisherNintendo": false
+   }
+  },
+  {
+   "id": "e-honda",
+   "name": "E. Honda",
+   "aliases": [
+    "honda",
+    "edmond honda"
+   ],
+   "pop": 45,
+   "tags": {
+    "series": "streetfighter",
+    "smash": false,
+    "female": false,
+    "human": true,
+    "weapon": false,
+    "projectile": false,
+    "debut": 1991,
+    "from": "japan",
+    "publisherNintendo": false
+   }
+  },
+  {
+   "id": "sonya-blade",
+   "name": "Sonya Blade",
+   "aliases": [
+    "sonya"
+   ],
+   "pop": 45,
+   "tags": {
+    "series": "mortalkombat",
+    "smash": false,
+    "female": true,
+    "human": true,
+    "weapon": false,
+    "projectile": true,
+    "debut": 1992,
+    "from": "usa",
+    "publisherNintendo": false
+   }
+  },
+  {
+   "id": "heihachi",
+   "name": "Heihachi",
+   "aliases": [
+    "heihachi mishima"
+   ],
+   "pop": 45,
+   "tags": {
+    "series": "tekken",
+    "smash": false,
+    "female": false,
+    "human": true,
+    "weapon": false,
+    "projectile": false,
+    "debut": 1994,
+    "from": "japan",
+    "publisherNintendo": false
+   }
+  },
+  {
+   "id": "jin",
+   "name": "Jin",
+   "aliases": [
+    "jin kazama"
+   ],
+   "pop": 45,
+   "tags": {
+    "series": "tekken",
+    "smash": false,
+    "female": false,
+    "human": true,
+    "weapon": false,
+    "projectile": false,
+    "debut": 1997,
+    "from": "japan",
+    "publisherNintendo": false
+   }
+  },
+  {
+   "id": "samus",
+   "name": "Samus",
+   "aliases": [
+    "samus aran"
+   ],
+   "pop": 45,
+   "tags": {
+    "series": "other",
+    "smash": true,
+    "female": true,
+    "human": true,
+    "weapon": false,
+    "projectile": true,
+    "debut": 1986,
+    "publisherNintendo": true
+   }
+  },
+  {
+   "id": "yoshi",
+   "name": "Yoshi",
+   "pop": 45,
+   "tags": {
+    "series": "other",
+    "smash": true,
+    "female": false,
+    "human": false,
+    "weapon": false,
+    "projectile": true,
+    "debut": 1990,
+    "publisherNintendo": true
+   }
+  },
+  {
+   "id": "luigi",
+   "name": "Luigi",
+   "pop": 45,
+   "tags": {
+    "series": "other",
+    "smash": true,
+    "female": false,
+    "human": true,
+    "weapon": false,
+    "projectile": true,
+    "debut": 1983,
+    "publisherNintendo": true
+   }
+  },
+  {
+   "id": "sagat",
+   "name": "Sagat",
+   "pop": 40,
+   "tags": {
+    "series": "streetfighter",
+    "smash": false,
+    "female": false,
+    "human": true,
+    "weapon": false,
+    "projectile": true,
+    "debut": 1987,
+    "from": "other",
+    "publisherNintendo": false
+   }
+  },
+  {
+   "id": "mileena",
+   "name": "Mileena",
+   "pop": 40,
+   "tags": {
+    "series": "mortalkombat",
+    "smash": false,
+    "female": true,
+    "human": false,
+    "weapon": true,
+    "projectile": true,
+    "debut": 1993,
+    "publisherNintendo": false
+   }
+  },
+  {
+   "id": "jax",
+   "name": "Jax",
+   "aliases": [
+    "jax briggs"
+   ],
+   "pop": 40,
+   "tags": {
+    "series": "mortalkombat",
+    "smash": false,
+    "female": false,
+    "human": true,
+    "weapon": false,
+    "projectile": true,
+    "debut": 1993,
+    "from": "usa",
+    "publisherNintendo": false
+   }
+  },
+  {
+   "id": "shang-tsung",
+   "name": "Shang Tsung",
+   "pop": 40,
+   "tags": {
+    "series": "mortalkombat",
+    "smash": false,
+    "female": false,
+    "human": false,
+    "weapon": false,
+    "projectile": true,
+    "debut": 1992,
+    "publisherNintendo": false
+   }
+  },
+  {
+   "id": "kung-lao",
+   "name": "Kung Lao",
+   "pop": 40,
+   "tags": {
+    "series": "mortalkombat",
+    "smash": false,
+    "female": false,
+    "human": true,
+    "weapon": true,
+    "projectile": true,
+    "debut": 1993,
+    "from": "china",
+    "publisherNintendo": false
+   }
+  },
+  {
+   "id": "princess-peach",
+   "name": "Princess Peach",
+   "aliases": [
+    "peach"
+   ],
+   "pop": 40,
+   "tags": {
+    "series": "other",
+    "smash": true,
+    "female": true,
+    "human": true,
+    "weapon": false,
+    "projectile": true,
+    "debut": 1985,
+    "publisherNintendo": true
+   }
+  },
+  {
+   "id": "captain-falcon",
+   "name": "Captain Falcon",
+   "aliases": [
+    "falcon"
+   ],
+   "pop": 40,
+   "tags": {
+    "series": "other",
+    "smash": true,
+    "female": false,
+    "human": true,
+    "weapon": false,
+    "projectile": false,
+    "debut": 1990,
+    "publisherNintendo": true
+   }
+  },
+  {
+   "id": "kano",
+   "name": "Kano",
+   "pop": 35,
+   "tags": {
+    "series": "mortalkombat",
+    "smash": false,
+    "female": false,
+    "human": true,
+    "weapon": true,
+    "projectile": false,
+    "debut": 1992,
+    "from": "other",
+    "publisherNintendo": false
+   }
+  },
+  {
+   "id": "goro",
+   "name": "Goro",
+   "pop": 35,
+   "tags": {
+    "series": "mortalkombat",
+    "smash": false,
+    "female": false,
+    "human": false,
+    "weapon": false,
+    "projectile": false,
+    "debut": 1992,
+    "publisherNintendo": false
+   }
+  },
+  {
+   "id": "reptile",
+   "name": "Reptile",
+   "pop": 35,
+   "tags": {
+    "series": "mortalkombat",
+    "smash": false,
+    "female": false,
+    "human": false,
+    "weapon": false,
+    "projectile": true,
+    "debut": 1992,
+    "publisherNintendo": false
+   }
+  },
+  {
+   "id": "shao-kahn",
+   "name": "Shao Kahn",
+   "pop": 35,
+   "tags": {
+    "series": "mortalkombat",
+    "smash": false,
+    "female": false,
+    "human": false,
+    "weapon": true,
+    "projectile": true,
+    "debut": 1993,
+    "publisherNintendo": false
+   }
+  },
+  {
+   "id": "paul-phoenix",
+   "name": "Paul Phoenix",
+   "aliases": [
+    "paul"
+   ],
+   "pop": 35,
+   "tags": {
+    "series": "tekken",
+    "smash": false,
+    "female": false,
+    "human": true,
+    "weapon": false,
+    "projectile": false,
+    "debut": 1994,
+    "from": "usa",
+    "publisherNintendo": false
+   }
+  },
+  {
+   "id": "king",
+   "name": "King",
+   "pop": 35,
+   "tags": {
+    "series": "tekken",
+    "smash": false,
+    "female": false,
+    "human": true,
+    "weapon": false,
+    "projectile": false,
+    "debut": 1994,
+    "from": "other",
+    "publisherNintendo": false
+   }
+  },
+  {
+   "id": "yoshimitsu",
+   "name": "Yoshimitsu",
+   "pop": 35,
+   "tags": {
+    "series": "tekken",
+    "smash": false,
+    "female": false,
+    "human": true,
+    "weapon": true,
+    "projectile": false,
+    "debut": 1994,
+    "from": "japan",
+    "publisherNintendo": false
+   }
+  },
+  {
+   "id": "nina-williams",
+   "name": "Nina Williams",
+   "aliases": [
+    "nina"
+   ],
+   "pop": 35,
+   "tags": {
+    "series": "tekken",
+    "smash": false,
+    "female": true,
+    "human": true,
+    "weapon": false,
+    "projectile": false,
+    "debut": 1994,
+    "from": "other",
+    "publisherNintendo": false
+   }
+  },
+  {
+   "id": "eddy-gordo",
+   "name": "Eddy Gordo",
+   "aliases": [
+    "eddy"
+   ],
+   "pop": 35,
+   "tags": {
+    "series": "tekken",
+    "smash": false,
+    "female": false,
+    "human": true,
+    "weapon": false,
+    "projectile": false,
+    "debut": 1997,
+    "from": "other",
+    "publisherNintendo": false
+   }
+  },
+  {
+   "id": "ness",
+   "name": "Ness",
+   "pop": 35,
+   "tags": {
+    "series": "other",
+    "smash": true,
+    "female": false,
+    "human": true,
+    "weapon": false,
+    "projectile": true,
+    "debut": 1994,
+    "publisherNintendo": true
+   }
+  },
+  {
+   "id": "jigglypuff",
+   "name": "Jigglypuff",
+   "pop": 35,
+   "tags": {
+    "series": "other",
+    "smash": true,
+    "female": false,
+    "human": false,
+    "weapon": false,
+    "projectile": false,
+    "debut": 1996,
+    "publisherNintendo": true
+   }
+  },
+  {
+   "id": "balrog",
+   "name": "Balrog",
+   "aliases": [
+    "boxer",
+    "m. bison boxer"
+   ],
+   "pop": 30,
+   "tags": {
+    "series": "streetfighter",
+    "smash": false,
+    "female": false,
+    "human": true,
+    "weapon": false,
+    "projectile": false,
+    "debut": 1991,
+    "from": "usa",
+    "publisherNintendo": false
+   }
+  },
+  {
+   "id": "juri",
+   "name": "Juri",
+   "pop": 30,
+   "tags": {
+    "series": "streetfighter",
+    "smash": false,
+    "female": true,
+    "human": true,
+    "weapon": false,
+    "projectile": true,
+    "debut": 2010,
+    "from": "other",
+    "publisherNintendo": false
+   }
+  },
+  {
+   "id": "baraka",
+   "name": "Baraka",
+   "pop": 30,
+   "tags": {
+    "series": "mortalkombat",
+    "smash": false,
+    "female": false,
+    "human": false,
+    "weapon": true,
+    "projectile": false,
+    "debut": 1993,
+    "publisherNintendo": false
+   }
+  },
+  {
+   "id": "law",
+   "name": "Law",
+   "aliases": [
+    "marshall law"
+   ],
+   "pop": 30,
+   "tags": {
+    "series": "tekken",
+    "smash": false,
+    "female": false,
+    "human": true,
+    "weapon": false,
+    "projectile": false,
+    "debut": 1994,
+    "from": "usa",
+    "publisherNintendo": false
+   }
+  },
+  {
+   "id": "marth",
+   "name": "Marth",
+   "pop": 30,
+   "tags": {
+    "series": "other",
+    "smash": true,
+    "female": false,
+    "human": true,
+    "weapon": true,
+    "projectile": false,
+    "debut": 1990,
+    "publisherNintendo": true
+   }
+  },
+  {
+   "id": "zelda",
+   "name": "Zelda",
+   "aliases": [
+    "princess zelda"
+   ],
+   "pop": 30,
+   "tags": {
+    "series": "other",
+    "smash": true,
+    "female": true,
+    "human": true,
+    "weapon": false,
+    "projectile": true,
+    "debut": 1986,
+    "publisherNintendo": true
+   }
+  },
+  {
+   "id": "ganondorf",
+   "name": "Ganondorf",
+   "aliases": [
+    "ganon"
+   ],
+   "pop": 30,
+   "tags": {
+    "series": "other",
+    "smash": true,
+    "female": false,
+    "human": false,
+    "weapon": false,
+    "projectile": false,
+    "debut": 1986,
+    "publisherNintendo": true
+   }
+  },
+  {
+   "id": "cloud",
+   "name": "Cloud",
+   "aliases": [
+    "cloud strife"
+   ],
+   "pop": 30,
+   "tags": {
+    "series": "other",
+    "smash": true,
+    "female": false,
+    "human": true,
+    "weapon": true,
+    "projectile": true,
+    "debut": 1997,
+    "publisherNintendo": false
+   }
+  },
+  {
+   "id": "mega-man",
+   "name": "Mega Man",
+   "aliases": [
+    "megaman",
+    "rockman"
+   ],
+   "pop": 30,
+   "tags": {
+    "series": "other",
+    "smash": true,
+    "female": false,
+    "human": false,
+    "weapon": false,
+    "projectile": true,
+    "debut": 1987,
+    "publisherNintendo": false
+   }
+  },
+  {
+   "id": "steve",
+   "name": "Steve",
+   "aliases": [
+    "minecraft steve"
+   ],
+   "pop": 30,
+   "tags": {
+    "series": "other",
+    "smash": true,
+    "female": false,
+    "human": true,
+    "weapon": true,
+    "projectile": true,
+    "debut": 2009,
+    "publisherNintendo": false
+   }
+  },
+  {
+   "id": "hwoarang",
+   "name": "Hwoarang",
+   "pop": 25,
+   "tags": {
+    "series": "tekken",
+    "smash": false,
+    "female": false,
+    "human": true,
+    "weapon": false,
+    "projectile": false,
+    "debut": 1997,
+    "from": "other",
+    "publisherNintendo": false
+   }
+  },
+  {
+   "id": "xiaoyu",
+   "name": "Xiaoyu",
+   "aliases": [
+    "ling xiaoyu"
+   ],
+   "pop": 25,
+   "tags": {
+    "series": "tekken",
+    "smash": false,
+    "female": true,
+    "human": true,
+    "weapon": false,
+    "projectile": false,
+    "debut": 1997,
+    "from": "china",
+    "publisherNintendo": false
+   }
+  },
+  {
+   "id": "pac-man",
+   "name": "Pac-Man",
+   "aliases": [
+    "pacman",
+    "pac man"
+   ],
+   "pop": 25,
+   "tags": {
+    "series": "other",
+    "smash": true,
+    "female": false,
+    "human": false,
+    "weapon": false,
+    "projectile": true,
+    "debut": 1980,
+    "publisherNintendo": false
+   }
+  },
+  {
+   "id": "snake",
+   "name": "Snake",
+   "aliases": [
+    "solid snake"
+   ],
+   "pop": 25,
+   "tags": {
+    "series": "other",
+    "smash": true,
+    "female": false,
+    "human": true,
+    "weapon": false,
+    "projectile": true,
+    "debut": 1987,
+    "publisherNintendo": false
+   }
+  },
+  {
+   "id": "sephiroth",
+   "name": "Sephiroth",
+   "pop": 25,
+   "tags": {
+    "series": "other",
+    "smash": true,
+    "female": false,
+    "human": false,
+    "weapon": true,
+    "projectile": true,
+    "debut": 1997,
+    "publisherNintendo": false
+   }
+  },
+  {
+   "id": "smoke",
+   "name": "Smoke",
+   "pop": 20,
+   "tags": {
+    "series": "mortalkombat",
+    "smash": false,
+    "female": false,
+    "human": false,
+    "weapon": false,
+    "projectile": false,
+    "debut": 1993,
+    "publisherNintendo": false
+   }
+  },
+  {
+   "id": "jade",
+   "name": "Jade",
+   "pop": 20,
+   "tags": {
+    "series": "mortalkombat",
+    "smash": false,
+    "female": true,
+    "human": false,
+    "weapon": true,
+    "projectile": true,
+    "debut": 1995,
+    "publisherNintendo": false
+   }
+  },
+  {
+   "id": "bayonetta",
+   "name": "Bayonetta",
+   "pop": 20,
+   "tags": {
+    "series": "other",
+    "smash": true,
+    "female": true,
+    "human": false,
+    "weapon": true,
+    "projectile": true,
+    "debut": 2009,
+    "publisherNintendo": false
+   }
+  },
+  {
+   "id": "pit",
+   "name": "Pit",
+   "pop": 20,
+   "tags": {
+    "series": "other",
+    "smash": true,
+    "female": false,
+    "human": false,
+    "weapon": true,
+    "projectile": true,
+    "debut": 1986,
+    "publisherNintendo": true
+   }
+  },
+  {
+   "id": "terry-bogard",
+   "name": "Terry Bogard",
+   "aliases": [
+    "terry"
+   ],
+   "pop": 20,
+   "tags": {
+    "series": "other",
+    "smash": true,
+    "female": false,
+    "human": true,
+    "weapon": false,
+    "projectile": true,
+    "debut": 1991,
+    "from": "usa",
+    "publisherNintendo": false
+   }
+  },
+  {
+   "id": "mai-shiranui",
+   "name": "Mai Shiranui",
+   "aliases": [
+    "mai"
+   ],
+   "pop": 20,
+   "tags": {
+    "series": "other",
+    "smash": false,
+    "female": true,
+    "human": true,
+    "weapon": true,
+    "projectile": true,
+    "debut": 1992,
+    "from": "japan",
+    "publisherNintendo": false
+   }
+  },
+  {
+   "id": "luke",
+   "name": "Luke",
+   "pop": 15,
+   "tags": {
+    "series": "streetfighter",
+    "smash": false,
+    "female": false,
+    "human": true,
+    "weapon": false,
+    "projectile": true,
+    "debut": 2020,
+    "from": "usa",
+    "publisherNintendo": false
+   }
+  },
+  {
+   "id": "panda",
+   "name": "Panda",
+   "pop": 15,
+   "tags": {
+    "series": "tekken",
+    "smash": false,
+    "female": false,
+    "human": false,
+    "weapon": false,
+    "projectile": false,
+    "debut": 1997,
+    "from": "china",
+    "publisherNintendo": false
+   }
+  },
+  {
+   "id": "armor-king",
+   "name": "Armor King",
+   "pop": 15,
+   "tags": {
+    "series": "tekken",
+    "smash": false,
+    "female": false,
+    "human": true,
+    "weapon": false,
+    "projectile": false,
+    "debut": 1994,
+    "from": "other",
+    "publisherNintendo": false
+   }
+  },
+  {
+   "id": "ice-climbers",
+   "name": "Ice Climbers",
+   "pop": 15,
+   "tags": {
+    "series": "other",
+    "smash": true,
+    "female": false,
+    "human": true,
+    "weapon": true,
+    "projectile": false,
+    "debut": 1985,
+    "publisherNintendo": true
+   }
+  },
+  {
+   "id": "inkling",
+   "name": "Inkling",
+   "pop": 15,
+   "tags": {
+    "series": "other",
+    "smash": true,
+    "female": false,
+    "human": false,
+    "weapon": true,
+    "projectile": true,
+    "debut": 2015,
+    "publisherNintendo": true
+   }
+  },
+  {
+   "id": "pokemon-trainer",
+   "name": "Pokémon Trainer",
+   "aliases": [
+    "pokemon trainer"
+   ],
+   "pop": 15,
+   "tags": {
+    "series": "smash",
+    "smash": true,
+    "female": false,
+    "human": true,
+    "weapon": false,
+    "projectile": true,
+    "debut": 2008,
+    "publisherNintendo": true
+   }
+  },
+  {
+   "id": "kyo-kusanagi",
+   "name": "Kyo Kusanagi",
+   "aliases": [
+    "kyo"
+   ],
+   "pop": 15,
+   "tags": {
+    "series": "other",
+    "smash": false,
+    "female": false,
+    "human": true,
+    "weapon": false,
+    "projectile": true,
+    "debut": 1994,
+    "from": "japan",
+    "publisherNintendo": false
+   }
+  },
+  {
+   "id": "lars",
+   "name": "Lars",
+   "aliases": [
+    "lars alexandersson"
+   ],
+   "pop": 10,
+   "tags": {
+    "series": "tekken",
+    "smash": false,
+    "female": false,
+    "human": true,
+    "weapon": false,
+    "projectile": false,
+    "debut": 2007,
+    "from": "other",
+    "publisherNintendo": false
+   }
+  },
+  {
+   "id": "pyra",
+   "name": "Pyra",
+   "aliases": [
+    "mythra"
+   ],
+   "pop": 10,
+   "tags": {
+    "series": "other",
+    "smash": true,
+    "female": true,
+    "human": false,
+    "weapon": true,
+    "projectile": true,
+    "debut": 2017,
+    "publisherNintendo": true
+   }
+  },
+  {
+   "id": "wolf",
+   "name": "Wolf",
+   "aliases": [
+    "wolf o'donnell"
+   ],
+   "pop": 10,
+   "tags": {
+    "series": "other",
+    "smash": true,
+    "female": false,
+    "human": false,
+    "weapon": false,
+    "projectile": true,
+    "debut": 1997,
+    "publisherNintendo": true
+   }
+  },
+  {
+   "id": "mii-fighter",
+   "name": "Mii Fighter",
+   "aliases": [
+    "mii"
+   ],
+   "pop": 10,
+   "tags": {
+    "series": "smash",
+    "smash": true,
+    "female": false,
+    "human": true,
+    "weapon": false,
+    "projectile": true,
+    "debut": 2014,
+    "publisherNintendo": true
+   }
+  },
+  {
+   "id": "nightmare",
+   "name": "Nightmare",
+   "pop": 10,
+   "tags": {
+    "series": "other",
+    "smash": false,
+    "female": false,
+    "human": false,
+    "weapon": true,
+    "projectile": false,
+    "debut": 1996,
+    "publisherNintendo": false
+   }
+  },
+  {
+   "id": "mitsurugi",
+   "name": "Mitsurugi",
+   "pop": 10,
+   "tags": {
+    "series": "other",
+    "smash": false,
+    "female": false,
+    "human": true,
+    "weapon": true,
+    "projectile": false,
+    "debut": 1995,
+    "from": "japan",
+    "publisherNintendo": false
+   }
+  },
+  {
+   "id": "sol-badguy",
+   "name": "Sol Badguy",
+   "aliases": [
+    "sol"
+   ],
+   "pop": 10,
+   "tags": {
+    "series": "other",
+    "smash": false,
+    "female": false,
+    "human": false,
+    "weapon": true,
+    "projectile": true,
+    "debut": 1998,
+    "publisherNintendo": false
+   }
+  }
+ ]
+}

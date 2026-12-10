@@ -1,0 +1,1434 @@
+{
+ "id": "airline",
+ "title": "Airlines",
+ "rules": "An airline, past or present, by its usual name (British Airways, Ryanair, Emirates). from = the country it's based in: usa, uk, ireland, germany, france, netherlands, uae, qatar, australia, japan, china, other. continent = the continent it's based in: europe, asia, americas, oceania, africa (the Middle East counts as asia). budget = a low-cost or budget airline. flagCarrier = its country's flag carrier (the main national airline). founded = the year it was founded. operating = still flying passengers today. alliance = its airline alliance: star, oneworld, skyteam, none. logoColour = the main colour of its logo or tail: red, blue, orange, yellow, green, purple, white, black. countryInName = the name includes its country, nationality or region.",
+ "source": "Hand-made list: scripts/pools/lists/airline.txt (npm run pool:list airline)",
+ "built": "2026-12-10",
+ "answers": [
+  {
+   "id": "british-airways",
+   "name": "British Airways",
+   "aliases": [
+    "ba"
+   ],
+   "pop": 100,
+   "tags": {
+    "from": "uk",
+    "continent": "europe",
+    "budget": false,
+    "flagCarrier": true,
+    "founded": 1974,
+    "operating": true,
+    "alliance": "oneworld",
+    "logoColour": "blue",
+    "countryInName": true
+   }
+  },
+  {
+   "id": "ryanair",
+   "name": "Ryanair",
+   "pop": 90,
+   "tags": {
+    "from": "ireland",
+    "continent": "europe",
+    "budget": true,
+    "flagCarrier": false,
+    "founded": 1984,
+    "operating": true,
+    "alliance": "none",
+    "logoColour": "blue",
+    "countryInName": false
+   }
+  },
+  {
+   "id": "easyjet",
+   "name": "EasyJet",
+   "aliases": [
+    "easy jet"
+   ],
+   "pop": 90,
+   "tags": {
+    "from": "uk",
+    "continent": "europe",
+    "budget": true,
+    "flagCarrier": false,
+    "founded": 1995,
+    "operating": true,
+    "alliance": "none",
+    "logoColour": "orange",
+    "countryInName": false
+   }
+  },
+  {
+   "id": "emirates",
+   "name": "Emirates",
+   "pop": 90,
+   "tags": {
+    "from": "uae",
+    "continent": "asia",
+    "budget": false,
+    "flagCarrier": true,
+    "founded": 1985,
+    "operating": true,
+    "alliance": "none",
+    "logoColour": "red",
+    "countryInName": true
+   }
+  },
+  {
+   "id": "virgin-atlantic",
+   "name": "Virgin Atlantic",
+   "aliases": [
+    "virgin"
+   ],
+   "pop": 75,
+   "tags": {
+    "from": "uk",
+    "continent": "europe",
+    "budget": false,
+    "flagCarrier": false,
+    "founded": 1984,
+    "operating": true,
+    "alliance": "skyteam",
+    "logoColour": "red",
+    "countryInName": false
+   }
+  },
+  {
+   "id": "lufthansa",
+   "name": "Lufthansa",
+   "pop": 75,
+   "tags": {
+    "from": "germany",
+    "continent": "europe",
+    "budget": false,
+    "flagCarrier": true,
+    "founded": 1953,
+    "operating": true,
+    "alliance": "star",
+    "logoColour": "blue",
+    "countryInName": false
+   }
+  },
+  {
+   "id": "qatar-airways",
+   "name": "Qatar Airways",
+   "aliases": [
+    "qatar"
+   ],
+   "pop": 75,
+   "tags": {
+    "from": "qatar",
+    "continent": "asia",
+    "budget": false,
+    "flagCarrier": true,
+    "founded": 1993,
+    "operating": true,
+    "alliance": "oneworld",
+    "logoColour": "purple",
+    "countryInName": true
+   }
+  },
+  {
+   "id": "american-airlines",
+   "name": "American Airlines",
+   "aliases": [
+    "american"
+   ],
+   "pop": 75,
+   "tags": {
+    "from": "usa",
+    "continent": "americas",
+    "budget": false,
+    "flagCarrier": false,
+    "founded": 1930,
+    "operating": true,
+    "alliance": "oneworld",
+    "logoColour": "red",
+    "countryInName": true
+   }
+  },
+  {
+   "id": "delta",
+   "name": "Delta",
+   "aliases": [
+    "delta air lines",
+    "delta airlines"
+   ],
+   "pop": 70,
+   "tags": {
+    "from": "usa",
+    "continent": "americas",
+    "budget": false,
+    "flagCarrier": false,
+    "founded": 1928,
+    "operating": true,
+    "alliance": "skyteam",
+    "logoColour": "red",
+    "countryInName": false
+   }
+  },
+  {
+   "id": "united-airlines",
+   "name": "United Airlines",
+   "aliases": [
+    "united"
+   ],
+   "pop": 70,
+   "tags": {
+    "from": "usa",
+    "continent": "americas",
+    "budget": false,
+    "flagCarrier": false,
+    "founded": 1926,
+    "operating": true,
+    "alliance": "star",
+    "logoColour": "blue",
+    "countryInName": false
+   }
+  },
+  {
+   "id": "air-france",
+   "name": "Air France",
+   "pop": 70,
+   "tags": {
+    "from": "france",
+    "continent": "europe",
+    "budget": false,
+    "flagCarrier": true,
+    "founded": 1933,
+    "operating": true,
+    "alliance": "skyteam",
+    "logoColour": "blue",
+    "countryInName": true
+   }
+  },
+  {
+   "id": "klm",
+   "name": "KLM",
+   "aliases": [
+    "royal dutch airlines"
+   ],
+   "pop": 65,
+   "tags": {
+    "from": "netherlands",
+    "continent": "europe",
+    "budget": false,
+    "flagCarrier": true,
+    "founded": 1919,
+    "operating": true,
+    "alliance": "skyteam",
+    "logoColour": "blue",
+    "countryInName": false
+   }
+  },
+  {
+   "id": "qantas",
+   "name": "Qantas",
+   "pop": 65,
+   "tags": {
+    "from": "australia",
+    "continent": "oceania",
+    "budget": false,
+    "flagCarrier": true,
+    "founded": 1920,
+    "operating": true,
+    "alliance": "oneworld",
+    "logoColour": "red",
+    "countryInName": false
+   }
+  },
+  {
+   "id": "southwest",
+   "name": "Southwest",
+   "aliases": [
+    "southwest airlines"
+   ],
+   "pop": 60,
+   "tags": {
+    "from": "usa",
+    "continent": "americas",
+    "budget": true,
+    "flagCarrier": false,
+    "founded": 1967,
+    "operating": true,
+    "alliance": "none",
+    "logoColour": "blue",
+    "countryInName": false
+   }
+  },
+  {
+   "id": "singapore-airlines",
+   "name": "Singapore Airlines",
+   "aliases": [
+    "singapore"
+   ],
+   "pop": 60,
+   "tags": {
+    "from": "other",
+    "continent": "asia",
+    "budget": false,
+    "flagCarrier": true,
+    "founded": 1947,
+    "operating": true,
+    "alliance": "star",
+    "logoColour": "yellow",
+    "countryInName": true
+   }
+  },
+  {
+   "id": "jet2",
+   "name": "Jet2",
+   "aliases": [
+    "jet 2"
+   ],
+   "pop": 55,
+   "tags": {
+    "from": "uk",
+    "continent": "europe",
+    "budget": true,
+    "flagCarrier": false,
+    "founded": 2002,
+    "operating": true,
+    "alliance": "none",
+    "logoColour": "red",
+    "countryInName": false
+   }
+  },
+  {
+   "id": "etihad",
+   "name": "Etihad",
+   "aliases": [
+    "etihad airways"
+   ],
+   "pop": 50,
+   "tags": {
+    "from": "uae",
+    "continent": "asia",
+    "budget": false,
+    "flagCarrier": true,
+    "founded": 2003,
+    "operating": true,
+    "alliance": "none",
+    "logoColour": "yellow",
+    "countryInName": false
+   }
+  },
+  {
+   "id": "turkish-airlines",
+   "name": "Turkish Airlines",
+   "pop": 50,
+   "tags": {
+    "from": "other",
+    "continent": "europe",
+    "budget": false,
+    "flagCarrier": true,
+    "founded": 1933,
+    "operating": true,
+    "alliance": "star",
+    "logoColour": "red",
+    "countryInName": true
+   }
+  },
+  {
+   "id": "wizz-air",
+   "name": "Wizz Air",
+   "aliases": [
+    "wizz",
+    "wizzair"
+   ],
+   "pop": 50,
+   "tags": {
+    "from": "other",
+    "continent": "europe",
+    "budget": true,
+    "flagCarrier": false,
+    "founded": 2003,
+    "operating": true,
+    "alliance": "none",
+    "logoColour": "purple",
+    "countryInName": false
+   }
+  },
+  {
+   "id": "aer-lingus",
+   "name": "Aer Lingus",
+   "pop": 50,
+   "tags": {
+    "from": "ireland",
+    "continent": "europe",
+    "budget": false,
+    "flagCarrier": true,
+    "founded": 1936,
+    "operating": true,
+    "alliance": "none",
+    "logoColour": "green",
+    "countryInName": false
+   }
+  },
+  {
+   "id": "air-canada",
+   "name": "Air Canada",
+   "pop": 45,
+   "tags": {
+    "from": "other",
+    "continent": "americas",
+    "budget": false,
+    "flagCarrier": true,
+    "founded": 1937,
+    "operating": true,
+    "alliance": "star",
+    "logoColour": "red",
+    "countryInName": true
+   }
+  },
+  {
+   "id": "cathay-pacific",
+   "name": "Cathay Pacific",
+   "aliases": [
+    "cathay"
+   ],
+   "pop": 45,
+   "tags": {
+    "from": "china",
+    "continent": "asia",
+    "budget": false,
+    "flagCarrier": true,
+    "founded": 1946,
+    "operating": true,
+    "alliance": "oneworld",
+    "logoColour": "green",
+    "countryInName": false
+   }
+  },
+  {
+   "id": "jetblue",
+   "name": "JetBlue",
+   "aliases": [
+    "jet blue"
+   ],
+   "pop": 45,
+   "tags": {
+    "from": "usa",
+    "continent": "americas",
+    "budget": true,
+    "flagCarrier": false,
+    "founded": 1998,
+    "operating": true,
+    "alliance": "none",
+    "logoColour": "blue",
+    "countryInName": false
+   }
+  },
+  {
+   "id": "pan-am",
+   "name": "Pan Am",
+   "aliases": [
+    "pan american"
+   ],
+   "pop": 45,
+   "tags": {
+    "from": "usa",
+    "continent": "americas",
+    "budget": false,
+    "flagCarrier": false,
+    "founded": 1927,
+    "operating": false,
+    "alliance": "none",
+    "logoColour": "blue",
+    "countryInName": true
+   }
+  },
+  {
+   "id": "japan-airlines",
+   "name": "Japan Airlines",
+   "aliases": [
+    "jal"
+   ],
+   "pop": 40,
+   "tags": {
+    "from": "japan",
+    "continent": "asia",
+    "budget": false,
+    "flagCarrier": true,
+    "founded": 1951,
+    "operating": true,
+    "alliance": "oneworld",
+    "logoColour": "red",
+    "countryInName": true
+   }
+  },
+  {
+   "id": "spirit-airlines",
+   "name": "Spirit Airlines",
+   "aliases": [
+    "spirit"
+   ],
+   "pop": 35,
+   "tags": {
+    "from": "usa",
+    "continent": "americas",
+    "budget": true,
+    "flagCarrier": false,
+    "founded": 1983,
+    "operating": true,
+    "alliance": "none",
+    "logoColour": "yellow",
+    "countryInName": false
+   }
+  },
+  {
+   "id": "tui",
+   "name": "TUI",
+   "aliases": [
+    "tui airways",
+    "thomson"
+   ],
+   "pop": 35,
+   "tags": {
+    "from": "uk",
+    "continent": "europe",
+    "budget": true,
+    "flagCarrier": false,
+    "founded": 1962,
+    "operating": true,
+    "alliance": "none",
+    "logoColour": "blue",
+    "countryInName": false
+   }
+  },
+  {
+   "id": "norwegian",
+   "name": "Norwegian",
+   "aliases": [
+    "norwegian air"
+   ],
+   "pop": 35,
+   "tags": {
+    "from": "other",
+    "continent": "europe",
+    "budget": true,
+    "flagCarrier": false,
+    "founded": 1993,
+    "operating": true,
+    "alliance": "none",
+    "logoColour": "red",
+    "countryInName": true
+   }
+  },
+  {
+   "id": "iberia",
+   "name": "Iberia",
+   "pop": 35,
+   "tags": {
+    "from": "other",
+    "continent": "europe",
+    "budget": false,
+    "flagCarrier": true,
+    "founded": 1927,
+    "operating": true,
+    "alliance": "oneworld",
+    "logoColour": "red",
+    "countryInName": true
+   }
+  },
+  {
+   "id": "air-india",
+   "name": "Air India",
+   "pop": 35,
+   "tags": {
+    "from": "other",
+    "continent": "asia",
+    "budget": false,
+    "flagCarrier": true,
+    "founded": 1932,
+    "operating": true,
+    "alliance": "star",
+    "logoColour": "red",
+    "countryInName": true
+   }
+  },
+  {
+   "id": "ana",
+   "name": "ANA",
+   "aliases": [
+    "all nippon airways"
+   ],
+   "pop": 30,
+   "tags": {
+    "from": "japan",
+    "continent": "asia",
+    "budget": false,
+    "flagCarrier": false,
+    "founded": 1952,
+    "operating": true,
+    "alliance": "star",
+    "logoColour": "blue",
+    "countryInName": true
+   }
+  },
+  {
+   "id": "alaska-airlines",
+   "name": "Alaska Airlines",
+   "aliases": [
+    "alaska"
+   ],
+   "pop": 30,
+   "tags": {
+    "from": "usa",
+    "continent": "americas",
+    "budget": false,
+    "flagCarrier": false,
+    "founded": 1932,
+    "operating": true,
+    "alliance": "oneworld",
+    "logoColour": "blue",
+    "countryInName": true
+   }
+  },
+  {
+   "id": "twa",
+   "name": "TWA",
+   "aliases": [
+    "trans world airlines"
+   ],
+   "pop": 30,
+   "tags": {
+    "from": "usa",
+    "continent": "americas",
+    "budget": false,
+    "flagCarrier": false,
+    "founded": 1930,
+    "operating": false,
+    "alliance": "none",
+    "logoColour": "red",
+    "countryInName": false
+   }
+  },
+  {
+   "id": "alitalia",
+   "name": "Alitalia",
+   "aliases": [
+    "ita airways",
+    "ita"
+   ],
+   "pop": 30,
+   "tags": {
+    "from": "other",
+    "continent": "europe",
+    "budget": false,
+    "flagCarrier": true,
+    "founded": 1946,
+    "operating": false,
+    "alliance": "skyteam",
+    "logoColour": "green",
+    "countryInName": true
+   }
+  },
+  {
+   "id": "swiss",
+   "name": "Swiss",
+   "aliases": [
+    "swiss international air lines",
+    "swissair"
+   ],
+   "pop": 30,
+   "tags": {
+    "from": "other",
+    "continent": "europe",
+    "budget": false,
+    "flagCarrier": true,
+    "founded": 2002,
+    "operating": true,
+    "alliance": "star",
+    "logoColour": "red",
+    "countryInName": true
+   }
+  },
+  {
+   "id": "aeroflot",
+   "name": "Aeroflot",
+   "pop": 30,
+   "tags": {
+    "from": "other",
+    "continent": "europe",
+    "budget": false,
+    "flagCarrier": true,
+    "founded": 1923,
+    "operating": true,
+    "alliance": "none",
+    "logoColour": "blue",
+    "countryInName": false
+   }
+  },
+  {
+   "id": "malaysia-airlines",
+   "name": "Malaysia Airlines",
+   "pop": 30,
+   "tags": {
+    "from": "other",
+    "continent": "asia",
+    "budget": false,
+    "flagCarrier": true,
+    "founded": 1972,
+    "operating": true,
+    "alliance": "oneworld",
+    "logoColour": "red",
+    "countryInName": true
+   }
+  },
+  {
+   "id": "airasia",
+   "name": "AirAsia",
+   "aliases": [
+    "air asia"
+   ],
+   "pop": 30,
+   "tags": {
+    "from": "other",
+    "continent": "asia",
+    "budget": true,
+    "flagCarrier": false,
+    "founded": 1993,
+    "operating": true,
+    "alliance": "none",
+    "logoColour": "red",
+    "countryInName": true
+   }
+  },
+  {
+   "id": "air-new-zealand",
+   "name": "Air New Zealand",
+   "pop": 30,
+   "tags": {
+    "from": "other",
+    "continent": "oceania",
+    "budget": false,
+    "flagCarrier": true,
+    "founded": 1940,
+    "operating": true,
+    "alliance": "star",
+    "logoColour": "black",
+    "countryInName": true
+   }
+  },
+  {
+   "id": "monarch",
+   "name": "Monarch",
+   "aliases": [
+    "monarch airlines"
+   ],
+   "pop": 25,
+   "tags": {
+    "from": "uk",
+    "continent": "europe",
+    "budget": true,
+    "flagCarrier": false,
+    "founded": 1968,
+    "operating": false,
+    "alliance": "none",
+    "logoColour": "yellow",
+    "countryInName": false
+   }
+  },
+  {
+   "id": "sas",
+   "name": "SAS",
+   "aliases": [
+    "scandinavian airlines"
+   ],
+   "pop": 25,
+   "tags": {
+    "from": "other",
+    "continent": "europe",
+    "budget": false,
+    "flagCarrier": true,
+    "founded": 1946,
+    "operating": true,
+    "alliance": "skyteam",
+    "logoColour": "blue",
+    "countryInName": true
+   }
+  },
+  {
+   "id": "finnair",
+   "name": "Finnair",
+   "pop": 25,
+   "tags": {
+    "from": "other",
+    "continent": "europe",
+    "budget": false,
+    "flagCarrier": true,
+    "founded": 1923,
+    "operating": true,
+    "alliance": "oneworld",
+    "logoColour": "blue",
+    "countryInName": true
+   }
+  },
+  {
+   "id": "vueling",
+   "name": "Vueling",
+   "pop": 25,
+   "tags": {
+    "from": "other",
+    "continent": "europe",
+    "budget": true,
+    "flagCarrier": false,
+    "founded": 2004,
+    "operating": true,
+    "alliance": "none",
+    "logoColour": "yellow",
+    "countryInName": false
+   }
+  },
+  {
+   "id": "air-china",
+   "name": "Air China",
+   "pop": 25,
+   "tags": {
+    "from": "china",
+    "continent": "asia",
+    "budget": false,
+    "flagCarrier": true,
+    "founded": 1988,
+    "operating": true,
+    "alliance": "star",
+    "logoColour": "red",
+    "countryInName": true
+   }
+  },
+  {
+   "id": "korean-air",
+   "name": "Korean Air",
+   "pop": 25,
+   "tags": {
+    "from": "other",
+    "continent": "asia",
+    "budget": false,
+    "flagCarrier": true,
+    "founded": 1969,
+    "operating": true,
+    "alliance": "skyteam",
+    "logoColour": "blue",
+    "countryInName": true
+   }
+  },
+  {
+   "id": "thai-airways",
+   "name": "Thai Airways",
+   "aliases": [
+    "thai"
+   ],
+   "pop": 25,
+   "tags": {
+    "from": "other",
+    "continent": "asia",
+    "budget": false,
+    "flagCarrier": true,
+    "founded": 1960,
+    "operating": true,
+    "alliance": "star",
+    "logoColour": "purple",
+    "countryInName": true
+   }
+  },
+  {
+   "id": "jetstar",
+   "name": "Jetstar",
+   "pop": 25,
+   "tags": {
+    "from": "australia",
+    "continent": "oceania",
+    "budget": true,
+    "flagCarrier": false,
+    "founded": 2004,
+    "operating": true,
+    "alliance": "none",
+    "logoColour": "orange",
+    "countryInName": false
+   }
+  },
+  {
+   "id": "flybe",
+   "name": "Flybe",
+   "pop": 20,
+   "tags": {
+    "from": "uk",
+    "continent": "europe",
+    "budget": true,
+    "flagCarrier": false,
+    "founded": 1979,
+    "operating": false,
+    "alliance": "none",
+    "logoColour": "purple",
+    "countryInName": false
+   }
+  },
+  {
+   "id": "thomas-cook-airlines",
+   "name": "Thomas Cook Airlines",
+   "aliases": [
+    "thomas cook"
+   ],
+   "pop": 20,
+   "tags": {
+    "from": "uk",
+    "continent": "europe",
+    "budget": true,
+    "flagCarrier": false,
+    "founded": 2000,
+    "operating": false,
+    "alliance": "none",
+    "logoColour": "yellow",
+    "countryInName": false
+   }
+  },
+  {
+   "id": "tap-air-portugal",
+   "name": "TAP Air Portugal",
+   "aliases": [
+    "tap",
+    "tap portugal"
+   ],
+   "pop": 20,
+   "tags": {
+    "from": "other",
+    "continent": "europe",
+    "budget": false,
+    "flagCarrier": true,
+    "founded": 1945,
+    "operating": true,
+    "alliance": "star",
+    "logoColour": "green",
+    "countryInName": true
+   }
+  },
+  {
+   "id": "icelandair",
+   "name": "Icelandair",
+   "pop": 20,
+   "tags": {
+    "from": "other",
+    "continent": "europe",
+    "budget": false,
+    "flagCarrier": true,
+    "founded": 1937,
+    "operating": true,
+    "alliance": "none",
+    "logoColour": "blue",
+    "countryInName": true
+   }
+  },
+  {
+   "id": "indigo",
+   "name": "IndiGo",
+   "aliases": [
+    "indigo"
+   ],
+   "pop": 20,
+   "tags": {
+    "from": "other",
+    "continent": "asia",
+    "budget": true,
+    "flagCarrier": false,
+    "founded": 2006,
+    "operating": true,
+    "alliance": "none",
+    "logoColour": "blue",
+    "countryInName": false
+   }
+  },
+  {
+   "id": "el-al",
+   "name": "El Al",
+   "pop": 20,
+   "tags": {
+    "from": "other",
+    "continent": "asia",
+    "budget": false,
+    "flagCarrier": true,
+    "founded": 1948,
+    "operating": true,
+    "alliance": "none",
+    "logoColour": "blue",
+    "countryInName": false
+   }
+  },
+  {
+   "id": "virgin-australia",
+   "name": "Virgin Australia",
+   "pop": 20,
+   "tags": {
+    "from": "australia",
+    "continent": "oceania",
+    "budget": false,
+    "flagCarrier": false,
+    "founded": 2000,
+    "operating": true,
+    "alliance": "none",
+    "logoColour": "red",
+    "countryInName": true
+   }
+  },
+  {
+   "id": "ethiopian-airlines",
+   "name": "Ethiopian Airlines",
+   "aliases": [
+    "ethiopian"
+   ],
+   "pop": 20,
+   "tags": {
+    "from": "other",
+    "continent": "africa",
+    "budget": false,
+    "flagCarrier": true,
+    "founded": 1945,
+    "operating": true,
+    "alliance": "star",
+    "logoColour": "green",
+    "countryInName": true
+   }
+  },
+  {
+   "id": "latam",
+   "name": "LATAM",
+   "aliases": [
+    "lan",
+    "tam"
+   ],
+   "pop": 20,
+   "tags": {
+    "from": "other",
+    "continent": "americas",
+    "budget": false,
+    "flagCarrier": false,
+    "founded": 2012,
+    "operating": true,
+    "alliance": "none",
+    "logoColour": "blue",
+    "countryInName": false
+   }
+  },
+  {
+   "id": "austrian-airlines",
+   "name": "Austrian Airlines",
+   "aliases": [
+    "austrian"
+   ],
+   "pop": 15,
+   "tags": {
+    "from": "other",
+    "continent": "europe",
+    "budget": false,
+    "flagCarrier": true,
+    "founded": 1957,
+    "operating": true,
+    "alliance": "star",
+    "logoColour": "red",
+    "countryInName": true
+   }
+  },
+  {
+   "id": "lot",
+   "name": "LOT",
+   "aliases": [
+    "lot polish airlines"
+   ],
+   "pop": 15,
+   "tags": {
+    "from": "other",
+    "continent": "europe",
+    "budget": false,
+    "flagCarrier": true,
+    "founded": 1929,
+    "operating": true,
+    "alliance": "star",
+    "logoColour": "blue",
+    "countryInName": true
+   }
+  },
+  {
+   "id": "eurowings",
+   "name": "Eurowings",
+   "pop": 15,
+   "tags": {
+    "from": "germany",
+    "continent": "europe",
+    "budget": true,
+    "flagCarrier": false,
+    "founded": 1993,
+    "operating": true,
+    "alliance": "none",
+    "logoColour": "purple",
+    "countryInName": false
+   }
+  },
+  {
+   "id": "china-eastern",
+   "name": "China Eastern",
+   "pop": 15,
+   "tags": {
+    "from": "china",
+    "continent": "asia",
+    "budget": false,
+    "flagCarrier": false,
+    "founded": 1988,
+    "operating": true,
+    "alliance": "skyteam",
+    "logoColour": "blue",
+    "countryInName": true
+   }
+  },
+  {
+   "id": "china-southern",
+   "name": "China Southern",
+   "pop": 15,
+   "tags": {
+    "from": "china",
+    "continent": "asia",
+    "budget": false,
+    "flagCarrier": false,
+    "founded": 1988,
+    "operating": true,
+    "alliance": "none",
+    "logoColour": "blue",
+    "countryInName": true
+   }
+  },
+  {
+   "id": "garuda-indonesia",
+   "name": "Garuda Indonesia",
+   "aliases": [
+    "garuda"
+   ],
+   "pop": 15,
+   "tags": {
+    "from": "other",
+    "continent": "asia",
+    "budget": false,
+    "flagCarrier": true,
+    "founded": 1949,
+    "operating": true,
+    "alliance": "skyteam",
+    "logoColour": "blue",
+    "countryInName": true
+   }
+  },
+  {
+   "id": "philippine-airlines",
+   "name": "Philippine Airlines",
+   "pop": 15,
+   "tags": {
+    "from": "other",
+    "continent": "asia",
+    "budget": false,
+    "flagCarrier": true,
+    "founded": 1941,
+    "operating": true,
+    "alliance": "none",
+    "logoColour": "blue",
+    "countryInName": true
+   }
+  },
+  {
+   "id": "vietnam-airlines",
+   "name": "Vietnam Airlines",
+   "pop": 15,
+   "tags": {
+    "from": "other",
+    "continent": "asia",
+    "budget": false,
+    "flagCarrier": true,
+    "founded": 1956,
+    "operating": true,
+    "alliance": "skyteam",
+    "logoColour": "blue",
+    "countryInName": true
+   }
+  },
+  {
+   "id": "saudia",
+   "name": "Saudia",
+   "aliases": [
+    "saudi arabian airlines"
+   ],
+   "pop": 15,
+   "tags": {
+    "from": "other",
+    "continent": "asia",
+    "budget": false,
+    "flagCarrier": true,
+    "founded": 1945,
+    "operating": true,
+    "alliance": "skyteam",
+    "logoColour": "green",
+    "countryInName": true
+   }
+  },
+  {
+   "id": "flydubai",
+   "name": "Flydubai",
+   "aliases": [
+    "fly dubai"
+   ],
+   "pop": 15,
+   "tags": {
+    "from": "uae",
+    "continent": "asia",
+    "budget": true,
+    "flagCarrier": false,
+    "founded": 2008,
+    "operating": true,
+    "alliance": "none",
+    "logoColour": "orange",
+    "countryInName": true
+   }
+  },
+  {
+   "id": "south-african-airways",
+   "name": "South African Airways",
+   "aliases": [
+    "saa"
+   ],
+   "pop": 15,
+   "tags": {
+    "from": "other",
+    "continent": "africa",
+    "budget": false,
+    "flagCarrier": true,
+    "founded": 1934,
+    "operating": true,
+    "alliance": "star",
+    "logoColour": "blue",
+    "countryInName": true
+   }
+  },
+  {
+   "id": "egyptair",
+   "name": "EgyptAir",
+   "aliases": [
+    "egypt air"
+   ],
+   "pop": 15,
+   "tags": {
+    "from": "other",
+    "continent": "africa",
+    "budget": false,
+    "flagCarrier": true,
+    "founded": 1932,
+    "operating": true,
+    "alliance": "star",
+    "logoColour": "blue",
+    "countryInName": true
+   }
+  },
+  {
+   "id": "avianca",
+   "name": "Avianca",
+   "pop": 15,
+   "tags": {
+    "from": "other",
+    "continent": "americas",
+    "budget": false,
+    "flagCarrier": true,
+    "founded": 1919,
+    "operating": true,
+    "alliance": "star",
+    "logoColour": "red",
+    "countryInName": false
+   }
+  },
+  {
+   "id": "aeromexico",
+   "name": "Aeroméxico",
+   "aliases": [
+    "aeromexico"
+   ],
+   "pop": 15,
+   "tags": {
+    "from": "other",
+    "continent": "americas",
+    "budget": false,
+    "flagCarrier": true,
+    "founded": 1934,
+    "operating": true,
+    "alliance": "skyteam",
+    "logoColour": "blue",
+    "countryInName": true
+   }
+  },
+  {
+   "id": "westjet",
+   "name": "WestJet",
+   "pop": 15,
+   "tags": {
+    "from": "other",
+    "continent": "americas",
+    "budget": true,
+    "flagCarrier": false,
+    "founded": 1996,
+    "operating": true,
+    "alliance": "none",
+    "logoColour": "blue",
+    "countryInName": false
+   }
+  },
+  {
+   "id": "hawaiian-airlines",
+   "name": "Hawaiian Airlines",
+   "aliases": [
+    "hawaiian"
+   ],
+   "pop": 15,
+   "tags": {
+    "from": "usa",
+    "continent": "americas",
+    "budget": false,
+    "flagCarrier": false,
+    "founded": 1929,
+    "operating": true,
+    "alliance": "oneworld",
+    "logoColour": "purple",
+    "countryInName": true
+   }
+  },
+  {
+   "id": "frontier",
+   "name": "Frontier",
+   "aliases": [
+    "frontier airlines"
+   ],
+   "pop": 15,
+   "tags": {
+    "from": "usa",
+    "continent": "americas",
+    "budget": true,
+    "flagCarrier": false,
+    "founded": 1994,
+    "operating": true,
+    "alliance": "none",
+    "logoColour": "green",
+    "countryInName": false
+   }
+  },
+  {
+   "id": "brussels-airlines",
+   "name": "Brussels Airlines",
+   "pop": 10,
+   "tags": {
+    "from": "other",
+    "continent": "europe",
+    "budget": false,
+    "flagCarrier": true,
+    "founded": 2006,
+    "operating": true,
+    "alliance": "star",
+    "logoColour": "red",
+    "countryInName": true
+   }
+  },
+  {
+   "id": "transavia",
+   "name": "Transavia",
+   "pop": 10,
+   "tags": {
+    "from": "netherlands",
+    "continent": "europe",
+    "budget": true,
+    "flagCarrier": false,
+    "founded": 1965,
+    "operating": true,
+    "alliance": "none",
+    "logoColour": "green",
+    "countryInName": false
+   }
+  },
+  {
+   "id": "gulf-air",
+   "name": "Gulf Air",
+   "pop": 10,
+   "tags": {
+    "from": "other",
+    "continent": "asia",
+    "budget": false,
+    "flagCarrier": true,
+    "founded": 1950,
+    "operating": true,
+    "alliance": "none",
+    "logoColour": "red",
+    "countryInName": true
+   }
+  },
+  {
+   "id": "kenya-airways",
+   "name": "Kenya Airways",
+   "pop": 10,
+   "tags": {
+    "from": "other",
+    "continent": "africa",
+    "budget": false,
+    "flagCarrier": true,
+    "founded": 1977,
+    "operating": true,
+    "alliance": "skyteam",
+    "logoColour": "red",
+    "countryInName": true
+   }
+  },
+  {
+   "id": "royal-air-maroc",
+   "name": "Royal Air Maroc",
+   "pop": 10,
+   "tags": {
+    "from": "other",
+    "continent": "africa",
+    "budget": false,
+    "flagCarrier": true,
+    "founded": 1957,
+    "operating": true,
+    "alliance": "oneworld",
+    "logoColour": "red",
+    "countryInName": false
+   }
+  },
+  {
+   "id": "allegiant",
+   "name": "Allegiant",
+   "aliases": [
+    "allegiant air"
+   ],
+   "pop": 5,
+   "tags": {
+    "from": "usa",
+    "continent": "americas",
+    "budget": true,
+    "flagCarrier": false,
+    "founded": 1997,
+    "operating": true,
+    "alliance": "none",
+    "logoColour": "orange",
+    "countryInName": false
+   }
+  },
+  {
+   "id": "copa",
+   "name": "Copa",
+   "aliases": [
+    "copa airlines"
+   ],
+   "pop": 5,
+   "tags": {
+    "from": "other",
+    "continent": "americas",
+    "budget": false,
+    "flagCarrier": true,
+    "founded": 1947,
+    "operating": true,
+    "alliance": "star",
+    "logoColour": "blue",
+    "countryInName": false
+   }
+  }
+ ]
+}

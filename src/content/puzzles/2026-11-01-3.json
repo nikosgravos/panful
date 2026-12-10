@@ -1,0 +1,50 @@
+{
+  "id": "farm-small-meat",
+  "area": "nature",
+  "prompt": "Name a farm animal",
+  "poolId": "farm",
+  "difficulty": "medium",
+  "vein": "Small four-legged meat animals",
+  "filters": [
+    {
+      "rule": "Its eggs aren't eaten",
+      "test": {
+        "tag": "eggs",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Eaten as meat",
+      "test": {
+        "tag": "meat",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "Lighter than a grown-up",
+      "test": {
+        "tag": "big",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Gives no wool",
+      "test": {
+        "tag": "wool",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Four legs",
+      "test": {
+        "tag": "legs",
+        "op": ">=",
+        "value": 4
+      }
+    }
+  ]
+}

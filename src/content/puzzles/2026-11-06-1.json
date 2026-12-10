@@ -1,0 +1,50 @@
+{
+  "id": "africananimal-horned-grazers",
+  "area": "nature",
+  "prompt": "Name an African animal",
+  "poolId": "africananimal",
+  "difficulty": "easy",
+  "vein": "Horned plant-eaters found only in Africa",
+  "filters": [
+    {
+      "rule": "Not a meat-eater",
+      "test": {
+        "tag": "diet",
+        "op": "!=",
+        "value": "meat"
+      }
+    },
+    {
+      "rule": "Has horns or tusks",
+      "test": {
+        "tag": "horns",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "No stripes or spots",
+      "test": {
+        "tag": "pattern",
+        "op": "==",
+        "value": "plain"
+      }
+    },
+    {
+      "rule": "Found wild only in Africa",
+      "test": {
+        "tag": "nativeOnlyAfrica",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "Not endangered",
+      "test": {
+        "tag": "endangered",
+        "op": "==",
+        "value": false
+      }
+    }
+  ]
+}

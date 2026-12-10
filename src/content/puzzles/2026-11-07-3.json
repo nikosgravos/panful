@@ -1,0 +1,50 @@
+{
+  "id": "pairs-handheld-matching",
+  "area": "home",
+  "prompt": "Name something that comes in pairs",
+  "poolId": "pairs",
+  "difficulty": "medium",
+  "vein": "Hand-sized pairs you don't wear",
+  "filters": [
+    {
+      "rule": "No separate left and right",
+      "test": {
+        "tag": "leftRight",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Not made of fabric",
+      "test": {
+        "tag": "material",
+        "op": "!=",
+        "value": "fabric"
+      }
+    },
+    {
+      "rule": "Fits in your hand",
+      "test": {
+        "tag": "size",
+        "op": "<",
+        "value": 2
+      }
+    },
+    {
+      "rule": "Not clothing or accessories",
+      "test": {
+        "tag": "kind",
+        "op": "!=",
+        "value": "clothing"
+      }
+    },
+    {
+      "rule": "Not worn or part of a body",
+      "test": {
+        "tag": "where",
+        "op": "==",
+        "value": "none"
+      }
+    }
+  ]
+}

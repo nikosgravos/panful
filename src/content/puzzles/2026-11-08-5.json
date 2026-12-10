@@ -1,0 +1,50 @@
+{
+  "id": "boat-ancient-paddled",
+  "area": "world",
+  "prompt": "Name a type of boat or ship",
+  "poolId": "boat",
+  "difficulty": "hard",
+  "vein": "Tiny ancient river boats you paddle",
+  "filters": [
+    {
+      "rule": "First used before 1500",
+      "test": {
+        "tag": "invented",
+        "op": "<",
+        "value": 1500
+      }
+    },
+    {
+      "rule": "Not from the Americas",
+      "test": {
+        "tag": "origin",
+        "op": "!=",
+        "value": "americas"
+      }
+    },
+    {
+      "rule": "Mainly for rivers or lakes",
+      "test": {
+        "tag": "rivers",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "Holds one or two people",
+      "test": {
+        "tag": "size",
+        "op": "<",
+        "value": 2
+      }
+    },
+    {
+      "rule": "Moved with oars or paddles",
+      "test": {
+        "tag": "power",
+        "op": "==",
+        "value": "oars"
+      }
+    }
+  ]
+}

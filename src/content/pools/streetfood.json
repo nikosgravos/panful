@@ -1,0 +1,1454 @@
+{
+ "id": "streetfood",
+ "title": "Street foods",
+ "rules": "A food commonly sold from street stalls, carts or vans, by its everyday name (hot dog, taco, churros). Drinks don't count. from = where it comes from: usa, mexico, uk, france, germany, italy, spain, turkey, greece, india, china, japan, thailand, vietnam, other. continent = europe, asia, americas, africa, oceania (Turkey counts as Europe, the Middle East as Asia). sweet = a sweet food (a treat or dessert). meat = usually contains meat or fish. fried = usually deep-fried. stick = served on a stick or skewer. wrapped = the filling comes wrapped in or between bread, dough, a tortilla or a pancake. cold = usually eaten cold.",
+ "source": "Hand-made list: scripts/pools/lists/streetfood.txt (npm run pool:list streetfood)",
+ "built": "2026-12-10",
+ "answers": [
+  {
+   "id": "hot-dog",
+   "name": "Hot dog",
+   "aliases": [
+    "hotdog",
+    "hot dogs"
+   ],
+   "pop": 100,
+   "tags": {
+    "from": "usa",
+    "continent": "americas",
+    "sweet": false,
+    "meat": true,
+    "fried": false,
+    "stick": false,
+    "wrapped": true,
+    "cold": false
+   }
+  },
+  {
+   "id": "taco",
+   "name": "Taco",
+   "aliases": [
+    "tacos"
+   ],
+   "pop": 90,
+   "tags": {
+    "from": "mexico",
+    "continent": "americas",
+    "sweet": false,
+    "meat": true,
+    "fried": false,
+    "stick": false,
+    "wrapped": true,
+    "cold": false
+   }
+  },
+  {
+   "id": "kebab",
+   "name": "Kebab",
+   "aliases": [
+    "doner kebab",
+    "doner",
+    "döner"
+   ],
+   "pop": 90,
+   "tags": {
+    "from": "turkey",
+    "continent": "europe",
+    "sweet": false,
+    "meat": true,
+    "fried": false,
+    "stick": false,
+    "wrapped": true,
+    "cold": false
+   }
+  },
+  {
+   "id": "burger",
+   "name": "Burger",
+   "aliases": [
+    "hamburger",
+    "burgers"
+   ],
+   "pop": 80,
+   "tags": {
+    "from": "usa",
+    "continent": "americas",
+    "sweet": false,
+    "meat": true,
+    "fried": false,
+    "stick": false,
+    "wrapped": true,
+    "cold": false
+   }
+  },
+  {
+   "id": "churros",
+   "name": "Churros",
+   "aliases": [
+    "churro"
+   ],
+   "pop": 75,
+   "tags": {
+    "from": "spain",
+    "continent": "europe",
+    "sweet": true,
+    "meat": false,
+    "fried": true,
+    "stick": false,
+    "wrapped": false,
+    "cold": false
+   }
+  },
+  {
+   "id": "crepe",
+   "name": "Crêpe",
+   "aliases": [
+    "crepe",
+    "crepes",
+    "pancake"
+   ],
+   "pop": 70,
+   "tags": {
+    "from": "france",
+    "continent": "europe",
+    "sweet": true,
+    "meat": false,
+    "fried": false,
+    "stick": false,
+    "wrapped": true,
+    "cold": false
+   }
+  },
+  {
+   "id": "falafel",
+   "name": "Falafel",
+   "aliases": [
+    "falafels"
+   ],
+   "pop": 65,
+   "tags": {
+    "from": "other",
+    "continent": "asia",
+    "sweet": false,
+    "meat": false,
+    "fried": true,
+    "stick": false,
+    "wrapped": false,
+    "cold": false
+   }
+  },
+  {
+   "id": "fish-and-chips",
+   "name": "Fish and chips",
+   "aliases": [
+    "fish & chips"
+   ],
+   "pop": 65,
+   "tags": {
+    "from": "uk",
+    "continent": "europe",
+    "sweet": false,
+    "meat": true,
+    "fried": true,
+    "stick": false,
+    "wrapped": false,
+    "cold": false
+   }
+  },
+  {
+   "id": "burrito",
+   "name": "Burrito",
+   "aliases": [
+    "burritos"
+   ],
+   "pop": 60,
+   "tags": {
+    "from": "mexico",
+    "continent": "americas",
+    "sweet": false,
+    "meat": true,
+    "fried": false,
+    "stick": false,
+    "wrapped": true,
+    "cold": false
+   }
+  },
+  {
+   "id": "pretzel",
+   "name": "Pretzel",
+   "aliases": [
+    "pretzels"
+   ],
+   "pop": 55,
+   "tags": {
+    "from": "germany",
+    "continent": "europe",
+    "sweet": false,
+    "meat": false,
+    "fried": false,
+    "stick": false,
+    "wrapped": false,
+    "cold": false
+   }
+  },
+  {
+   "id": "dumplings",
+   "name": "Dumplings",
+   "aliases": [
+    "dumpling",
+    "gyoza"
+   ],
+   "pop": 55,
+   "tags": {
+    "from": "china",
+    "continent": "asia",
+    "sweet": false,
+    "meat": true,
+    "fried": false,
+    "stick": false,
+    "wrapped": true,
+    "cold": false
+   }
+  },
+  {
+   "id": "chips",
+   "name": "Chips",
+   "aliases": [
+    "fries",
+    "french fries"
+   ],
+   "pop": 50,
+   "tags": {
+    "from": "other",
+    "continent": "europe",
+    "sweet": false,
+    "meat": false,
+    "fried": true,
+    "stick": false,
+    "wrapped": false,
+    "cold": false
+   }
+  },
+  {
+   "id": "samosa",
+   "name": "Samosa",
+   "aliases": [
+    "samosas"
+   ],
+   "pop": 50,
+   "tags": {
+    "from": "india",
+    "continent": "asia",
+    "sweet": false,
+    "meat": false,
+    "fried": true,
+    "stick": false,
+    "wrapped": true,
+    "cold": false
+   }
+  },
+  {
+   "id": "shawarma",
+   "name": "Shawarma",
+   "pop": 50,
+   "tags": {
+    "from": "other",
+    "continent": "asia",
+    "sweet": false,
+    "meat": true,
+    "fried": false,
+    "stick": false,
+    "wrapped": true,
+    "cold": false
+   }
+  },
+  {
+   "id": "spring-rolls",
+   "name": "Spring rolls",
+   "aliases": [
+    "spring roll",
+    "egg rolls"
+   ],
+   "pop": 45,
+   "tags": {
+    "from": "china",
+    "continent": "asia",
+    "sweet": false,
+    "meat": true,
+    "fried": true,
+    "stick": false,
+    "wrapped": true,
+    "cold": false
+   }
+  },
+  {
+   "id": "pizza-slice",
+   "name": "Pizza slice",
+   "aliases": [
+    "pizza"
+   ],
+   "pop": 45,
+   "tags": {
+    "from": "italy",
+    "continent": "europe",
+    "sweet": false,
+    "meat": false,
+    "fried": false,
+    "stick": false,
+    "wrapped": false,
+    "cold": false
+   }
+  },
+  {
+   "id": "gyro",
+   "name": "Gyro",
+   "aliases": [
+    "gyros"
+   ],
+   "pop": 40,
+   "tags": {
+    "from": "greece",
+    "continent": "europe",
+    "sweet": false,
+    "meat": true,
+    "fried": false,
+    "stick": false,
+    "wrapped": true,
+    "cold": false
+   }
+  },
+  {
+   "id": "pad-thai",
+   "name": "Pad thai",
+   "pop": 40,
+   "tags": {
+    "from": "thailand",
+    "continent": "asia",
+    "sweet": false,
+    "meat": true,
+    "fried": false,
+    "stick": false,
+    "wrapped": false,
+    "cold": false
+   }
+  },
+  {
+   "id": "candy-floss",
+   "name": "Candy floss",
+   "aliases": [
+    "cotton candy",
+    "fairy floss"
+   ],
+   "pop": 40,
+   "tags": {
+    "from": "usa",
+    "continent": "americas",
+    "sweet": true,
+    "meat": false,
+    "fried": false,
+    "stick": true,
+    "wrapped": false,
+    "cold": false
+   }
+  },
+  {
+   "id": "doughnuts",
+   "name": "Doughnuts",
+   "aliases": [
+    "donuts",
+    "doughnut",
+    "donut"
+   ],
+   "pop": 40,
+   "tags": {
+    "from": "usa",
+    "continent": "americas",
+    "sweet": true,
+    "meat": false,
+    "fried": true,
+    "stick": false,
+    "wrapped": false,
+    "cold": false
+   }
+  },
+  {
+   "id": "satay",
+   "name": "Satay",
+   "aliases": [
+    "sate"
+   ],
+   "pop": 35,
+   "tags": {
+    "from": "other",
+    "continent": "asia",
+    "sweet": false,
+    "meat": true,
+    "fried": false,
+    "stick": true,
+    "wrapped": false,
+    "cold": false
+   }
+  },
+  {
+   "id": "banh-mi",
+   "name": "Bánh mì",
+   "aliases": [
+    "banh mi"
+   ],
+   "pop": 35,
+   "tags": {
+    "from": "vietnam",
+    "continent": "asia",
+    "sweet": false,
+    "meat": true,
+    "fried": false,
+    "stick": false,
+    "wrapped": true,
+    "cold": false
+   }
+  },
+  {
+   "id": "corn-dog",
+   "name": "Corn dog",
+   "aliases": [
+    "corndog"
+   ],
+   "pop": 35,
+   "tags": {
+    "from": "usa",
+    "continent": "americas",
+    "sweet": false,
+    "meat": true,
+    "fried": true,
+    "stick": true,
+    "wrapped": false,
+    "cold": false
+   }
+  },
+  {
+   "id": "empanada",
+   "name": "Empanada",
+   "aliases": [
+    "empanadas"
+   ],
+   "pop": 35,
+   "tags": {
+    "from": "spain",
+    "continent": "europe",
+    "sweet": false,
+    "meat": true,
+    "fried": true,
+    "stick": false,
+    "wrapped": true,
+    "cold": false
+   }
+  },
+  {
+   "id": "waffles",
+   "name": "Waffles",
+   "aliases": [
+    "waffle",
+    "belgian waffle"
+   ],
+   "pop": 35,
+   "tags": {
+    "from": "other",
+    "continent": "europe",
+    "sweet": true,
+    "meat": false,
+    "fried": false,
+    "stick": false,
+    "wrapped": false,
+    "cold": false
+   }
+  },
+  {
+   "id": "souvlaki",
+   "name": "Souvlaki",
+   "pop": 30,
+   "tags": {
+    "from": "greece",
+    "continent": "europe",
+    "sweet": false,
+    "meat": true,
+    "fried": false,
+    "stick": true,
+    "wrapped": false,
+    "cold": false
+   }
+  },
+  {
+   "id": "currywurst",
+   "name": "Currywurst",
+   "pop": 30,
+   "tags": {
+    "from": "germany",
+    "continent": "europe",
+    "sweet": false,
+    "meat": true,
+    "fried": false,
+    "stick": false,
+    "wrapped": false,
+    "cold": false
+   }
+  },
+  {
+   "id": "bratwurst",
+   "name": "Bratwurst",
+   "aliases": [
+    "brat"
+   ],
+   "pop": 30,
+   "tags": {
+    "from": "germany",
+    "continent": "europe",
+    "sweet": false,
+    "meat": true,
+    "fried": false,
+    "stick": false,
+    "wrapped": true,
+    "cold": false
+   }
+  },
+  {
+   "id": "takoyaki",
+   "name": "Takoyaki",
+   "pop": 30,
+   "tags": {
+    "from": "japan",
+    "continent": "asia",
+    "sweet": false,
+    "meat": true,
+    "fried": true,
+    "stick": true,
+    "wrapped": false,
+    "cold": false
+   }
+  },
+  {
+   "id": "ramen",
+   "name": "Ramen",
+   "pop": 30,
+   "tags": {
+    "from": "japan",
+    "continent": "asia",
+    "sweet": false,
+    "meat": true,
+    "fried": false,
+    "stick": false,
+    "wrapped": false,
+    "cold": false
+   }
+  },
+  {
+   "id": "dim-sum",
+   "name": "Dim sum",
+   "pop": 30,
+   "tags": {
+    "from": "china",
+    "continent": "asia",
+    "sweet": false,
+    "meat": true,
+    "fried": false,
+    "stick": false,
+    "wrapped": true,
+    "cold": false
+   }
+  },
+  {
+   "id": "bao",
+   "name": "Bao",
+   "aliases": [
+    "bao buns",
+    "baozi",
+    "steamed buns"
+   ],
+   "pop": 30,
+   "tags": {
+    "from": "china",
+    "continent": "asia",
+    "sweet": false,
+    "meat": true,
+    "fried": false,
+    "stick": false,
+    "wrapped": true,
+    "cold": false
+   }
+  },
+  {
+   "id": "quesadilla",
+   "name": "Quesadilla",
+   "aliases": [
+    "quesadillas"
+   ],
+   "pop": 30,
+   "tags": {
+    "from": "mexico",
+    "continent": "americas",
+    "sweet": false,
+    "meat": false,
+    "fried": false,
+    "stick": false,
+    "wrapped": true,
+    "cold": false
+   }
+  },
+  {
+   "id": "nachos",
+   "name": "Nachos",
+   "pop": 30,
+   "tags": {
+    "from": "mexico",
+    "continent": "americas",
+    "sweet": false,
+    "meat": false,
+    "fried": false,
+    "stick": false,
+    "wrapped": false,
+    "cold": false
+   }
+  },
+  {
+   "id": "poutine",
+   "name": "Poutine",
+   "pop": 25,
+   "tags": {
+    "from": "other",
+    "continent": "americas",
+    "sweet": false,
+    "meat": false,
+    "fried": true,
+    "stick": false,
+    "wrapped": false,
+    "cold": false
+   }
+  },
+  {
+   "id": "corn-on-the-cob",
+   "name": "Corn on the cob",
+   "aliases": [
+    "corn"
+   ],
+   "pop": 25,
+   "tags": {
+    "from": "other",
+    "continent": "americas",
+    "sweet": false,
+    "meat": false,
+    "fried": false,
+    "stick": false,
+    "wrapped": false,
+    "cold": false
+   }
+  },
+  {
+   "id": "yakitori",
+   "name": "Yakitori",
+   "pop": 25,
+   "tags": {
+    "from": "japan",
+    "continent": "asia",
+    "sweet": false,
+    "meat": true,
+    "fried": false,
+    "stick": true,
+    "wrapped": false,
+    "cold": false
+   }
+  },
+  {
+   "id": "pho",
+   "name": "Pho",
+   "aliases": [
+    "phở"
+   ],
+   "pop": 25,
+   "tags": {
+    "from": "vietnam",
+    "continent": "asia",
+    "sweet": false,
+    "meat": true,
+    "fried": false,
+    "stick": false,
+    "wrapped": false,
+    "cold": false
+   }
+  },
+  {
+   "id": "pani-puri",
+   "name": "Pani puri",
+   "aliases": [
+    "golgappa",
+    "puchka"
+   ],
+   "pop": 25,
+   "tags": {
+    "from": "india",
+    "continent": "asia",
+    "sweet": false,
+    "meat": false,
+    "fried": true,
+    "stick": false,
+    "wrapped": true,
+    "cold": false
+   }
+  },
+  {
+   "id": "gelato",
+   "name": "Gelato",
+   "aliases": [
+    "ice cream"
+   ],
+   "pop": 25,
+   "tags": {
+    "from": "italy",
+    "continent": "europe",
+    "sweet": true,
+    "meat": false,
+    "fried": false,
+    "stick": false,
+    "wrapped": false,
+    "cold": true
+   }
+  },
+  {
+   "id": "toffee-apple",
+   "name": "Toffee apple",
+   "aliases": [
+    "candy apple",
+    "caramel apple"
+   ],
+   "pop": 25,
+   "tags": {
+    "from": "uk",
+    "continent": "europe",
+    "sweet": true,
+    "meat": false,
+    "fried": false,
+    "stick": true,
+    "wrapped": false,
+    "cold": true
+   }
+  },
+  {
+   "id": "sausage-roll",
+   "name": "Sausage roll",
+   "aliases": [
+    "sausage rolls"
+   ],
+   "pop": 25,
+   "tags": {
+    "from": "uk",
+    "continent": "europe",
+    "sweet": false,
+    "meat": true,
+    "fried": false,
+    "stick": false,
+    "wrapped": true,
+    "cold": false
+   }
+  },
+  {
+   "id": "elote",
+   "name": "Elote",
+   "aliases": [
+    "mexican street corn"
+   ],
+   "pop": 20,
+   "tags": {
+    "from": "mexico",
+    "continent": "americas",
+    "sweet": false,
+    "meat": false,
+    "fried": false,
+    "stick": true,
+    "wrapped": false,
+    "cold": false
+   }
+  },
+  {
+   "id": "onigiri",
+   "name": "Onigiri",
+   "aliases": [
+    "rice ball"
+   ],
+   "pop": 20,
+   "tags": {
+    "from": "japan",
+    "continent": "asia",
+    "sweet": false,
+    "meat": true,
+    "fried": false,
+    "stick": false,
+    "wrapped": true,
+    "cold": true
+   }
+  },
+  {
+   "id": "bhaji",
+   "name": "Bhaji",
+   "aliases": [
+    "onion bhaji",
+    "pakora"
+   ],
+   "pop": 20,
+   "tags": {
+    "from": "india",
+    "continent": "asia",
+    "sweet": false,
+    "meat": false,
+    "fried": true,
+    "stick": false,
+    "wrapped": false,
+    "cold": false
+   }
+  },
+  {
+   "id": "arepa",
+   "name": "Arepa",
+   "aliases": [
+    "arepas"
+   ],
+   "pop": 20,
+   "tags": {
+    "from": "other",
+    "continent": "americas",
+    "sweet": false,
+    "meat": true,
+    "fried": false,
+    "stick": false,
+    "wrapped": true,
+    "cold": false
+   }
+  },
+  {
+   "id": "tamale",
+   "name": "Tamale",
+   "aliases": [
+    "tamales"
+   ],
+   "pop": 20,
+   "tags": {
+    "from": "mexico",
+    "continent": "americas",
+    "sweet": false,
+    "meat": true,
+    "fried": false,
+    "stick": false,
+    "wrapped": true,
+    "cold": false
+   }
+  },
+  {
+   "id": "arancini",
+   "name": "Arancini",
+   "pop": 20,
+   "tags": {
+    "from": "italy",
+    "continent": "europe",
+    "sweet": false,
+    "meat": false,
+    "fried": true,
+    "stick": false,
+    "wrapped": false,
+    "cold": false
+   }
+  },
+  {
+   "id": "roasted-chestnuts",
+   "name": "Roasted chestnuts",
+   "aliases": [
+    "chestnuts"
+   ],
+   "pop": 20,
+   "tags": {
+    "from": "other",
+    "continent": "europe",
+    "sweet": true,
+    "meat": false,
+    "fried": false,
+    "stick": false,
+    "wrapped": false,
+    "cold": false
+   }
+  },
+  {
+   "id": "pasty",
+   "name": "Pasty",
+   "aliases": [
+    "cornish pasty"
+   ],
+   "pop": 20,
+   "tags": {
+    "from": "uk",
+    "continent": "europe",
+    "sweet": false,
+    "meat": true,
+    "fried": false,
+    "stick": false,
+    "wrapped": true,
+    "cold": false
+   }
+  },
+  {
+   "id": "bacon-sandwich",
+   "name": "Bacon sandwich",
+   "aliases": [
+    "bacon butty",
+    "bacon roll"
+   ],
+   "pop": 20,
+   "tags": {
+    "from": "uk",
+    "continent": "europe",
+    "sweet": false,
+    "meat": true,
+    "fried": false,
+    "stick": false,
+    "wrapped": true,
+    "cold": false
+   }
+  },
+  {
+   "id": "jerk-chicken",
+   "name": "Jerk chicken",
+   "pop": 20,
+   "tags": {
+    "from": "other",
+    "continent": "americas",
+    "sweet": false,
+    "meat": true,
+    "fried": false,
+    "stick": false,
+    "wrapped": false,
+    "cold": false
+   }
+  },
+  {
+   "id": "philly-cheesesteak",
+   "name": "Philly cheesesteak",
+   "aliases": [
+    "cheesesteak"
+   ],
+   "pop": 20,
+   "tags": {
+    "from": "usa",
+    "continent": "americas",
+    "sweet": false,
+    "meat": true,
+    "fried": false,
+    "stick": false,
+    "wrapped": true,
+    "cold": false
+   }
+  },
+  {
+   "id": "okonomiyaki",
+   "name": "Okonomiyaki",
+   "pop": 15,
+   "tags": {
+    "from": "japan",
+    "continent": "asia",
+    "sweet": false,
+    "meat": true,
+    "fried": false,
+    "stick": false,
+    "wrapped": false,
+    "cold": false
+   }
+  },
+  {
+   "id": "vada-pav",
+   "name": "Vada pav",
+   "pop": 15,
+   "tags": {
+    "from": "india",
+    "continent": "asia",
+    "sweet": false,
+    "meat": false,
+    "fried": true,
+    "stick": false,
+    "wrapped": true,
+    "cold": false
+   }
+  },
+  {
+   "id": "jalebi",
+   "name": "Jalebi",
+   "pop": 15,
+   "tags": {
+    "from": "india",
+    "continent": "asia",
+    "sweet": true,
+    "meat": false,
+    "fried": true,
+    "stick": false,
+    "wrapped": false,
+    "cold": false
+   }
+  },
+  {
+   "id": "momo",
+   "name": "Momo",
+   "aliases": [
+    "momos"
+   ],
+   "pop": 15,
+   "tags": {
+    "from": "other",
+    "continent": "asia",
+    "sweet": false,
+    "meat": true,
+    "fried": false,
+    "stick": false,
+    "wrapped": true,
+    "cold": false
+   }
+  },
+  {
+   "id": "stroopwafel",
+   "name": "Stroopwafel",
+   "aliases": [
+    "stroopwafels"
+   ],
+   "pop": 15,
+   "tags": {
+    "from": "other",
+    "continent": "europe",
+    "sweet": true,
+    "meat": false,
+    "fried": false,
+    "stick": false,
+    "wrapped": true,
+    "cold": false
+   }
+  },
+  {
+   "id": "pierogi",
+   "name": "Pierogi",
+   "aliases": [
+    "pierogies",
+    "perogies"
+   ],
+   "pop": 15,
+   "tags": {
+    "from": "other",
+    "continent": "europe",
+    "sweet": false,
+    "meat": true,
+    "fried": false,
+    "stick": false,
+    "wrapped": true,
+    "cold": false
+   }
+  },
+  {
+   "id": "burek",
+   "name": "Burek",
+   "aliases": [
+    "börek",
+    "borek"
+   ],
+   "pop": 15,
+   "tags": {
+    "from": "turkey",
+    "continent": "europe",
+    "sweet": false,
+    "meat": true,
+    "fried": false,
+    "stick": false,
+    "wrapped": true,
+    "cold": false
+   }
+  },
+  {
+   "id": "mochi",
+   "name": "Mochi",
+   "pop": 15,
+   "tags": {
+    "from": "japan",
+    "continent": "asia",
+    "sweet": true,
+    "meat": false,
+    "fried": false,
+    "stick": false,
+    "wrapped": true,
+    "cold": true
+   }
+  },
+  {
+   "id": "meat-pie",
+   "name": "Meat pie",
+   "aliases": [
+    "pie"
+   ],
+   "pop": 15,
+   "tags": {
+    "from": "other",
+    "continent": "oceania",
+    "sweet": false,
+    "meat": true,
+    "fried": false,
+    "stick": false,
+    "wrapped": true,
+    "cold": false
+   }
+  },
+  {
+   "id": "shish-kebab",
+   "name": "Shish kebab",
+   "aliases": [
+    "shish",
+    "shashlik",
+    "kebab on a stick"
+   ],
+   "pop": 15,
+   "tags": {
+    "from": "turkey",
+    "continent": "europe",
+    "sweet": false,
+    "meat": true,
+    "fried": false,
+    "stick": true,
+    "wrapped": false,
+    "cold": false
+   }
+  },
+  {
+   "id": "jianbing",
+   "name": "Jianbing",
+   "pop": 10,
+   "tags": {
+    "from": "china",
+    "continent": "asia",
+    "sweet": false,
+    "meat": false,
+    "fried": true,
+    "stick": false,
+    "wrapped": true,
+    "cold": false
+   }
+  },
+  {
+   "id": "egg-waffle",
+   "name": "Egg waffle",
+   "aliases": [
+    "bubble waffle"
+   ],
+   "pop": 10,
+   "tags": {
+    "from": "china",
+    "continent": "asia",
+    "sweet": true,
+    "meat": false,
+    "fried": false,
+    "stick": false,
+    "wrapped": false,
+    "cold": false
+   }
+  },
+  {
+   "id": "chaat",
+   "name": "Chaat",
+   "pop": 10,
+   "tags": {
+    "from": "india",
+    "continent": "asia",
+    "sweet": false,
+    "meat": false,
+    "fried": true,
+    "stick": false,
+    "wrapped": false,
+    "cold": true
+   }
+  },
+  {
+   "id": "pupusa",
+   "name": "Pupusa",
+   "aliases": [
+    "pupusas"
+   ],
+   "pop": 10,
+   "tags": {
+    "from": "other",
+    "continent": "americas",
+    "sweet": false,
+    "meat": true,
+    "fried": false,
+    "stick": false,
+    "wrapped": true,
+    "cold": false
+   }
+  },
+  {
+   "id": "langos",
+   "name": "Lángos",
+   "aliases": [
+    "langos"
+   ],
+   "pop": 10,
+   "tags": {
+    "from": "other",
+    "continent": "europe",
+    "sweet": false,
+    "meat": false,
+    "fried": true,
+    "stick": false,
+    "wrapped": false,
+    "cold": false
+   }
+  },
+  {
+   "id": "funnel-cake",
+   "name": "Funnel cake",
+   "pop": 10,
+   "tags": {
+    "from": "usa",
+    "continent": "americas",
+    "sweet": true,
+    "meat": false,
+    "fried": true,
+    "stick": false,
+    "wrapped": false,
+    "cold": false
+   }
+  },
+  {
+   "id": "lobster-roll",
+   "name": "Lobster roll",
+   "pop": 10,
+   "tags": {
+    "from": "usa",
+    "continent": "americas",
+    "sweet": false,
+    "meat": true,
+    "fried": false,
+    "stick": false,
+    "wrapped": true,
+    "cold": true
+   }
+  },
+  {
+   "id": "taiyaki",
+   "name": "Taiyaki",
+   "pop": 10,
+   "tags": {
+    "from": "japan",
+    "continent": "asia",
+    "sweet": true,
+    "meat": false,
+    "fried": false,
+    "stick": false,
+    "wrapped": true,
+    "cold": false
+   }
+  },
+  {
+   "id": "nasi-lemak",
+   "name": "Nasi lemak",
+   "pop": 10,
+   "tags": {
+    "from": "other",
+    "continent": "asia",
+    "sweet": false,
+    "meat": true,
+    "fried": false,
+    "stick": false,
+    "wrapped": false,
+    "cold": false
+   }
+  },
+  {
+   "id": "roti-canai",
+   "name": "Roti canai",
+   "aliases": [
+    "roti"
+   ],
+   "pop": 10,
+   "tags": {
+    "from": "other",
+    "continent": "asia",
+    "sweet": false,
+    "meat": false,
+    "fried": false,
+    "stick": false,
+    "wrapped": false,
+    "cold": false
+   }
+  },
+  {
+   "id": "laksa",
+   "name": "Laksa",
+   "pop": 10,
+   "tags": {
+    "from": "other",
+    "continent": "asia",
+    "sweet": false,
+    "meat": true,
+    "fried": false,
+    "stick": false,
+    "wrapped": false,
+    "cold": false
+   }
+  },
+  {
+   "id": "bunny-chow",
+   "name": "Bunny chow",
+   "pop": 10,
+   "tags": {
+    "from": "other",
+    "continent": "africa",
+    "sweet": false,
+    "meat": true,
+    "fried": false,
+    "stick": false,
+    "wrapped": true,
+    "cold": false
+   }
+  },
+  {
+   "id": "lahmacun",
+   "name": "Lahmacun",
+   "aliases": [
+    "turkish pizza"
+   ],
+   "pop": 10,
+   "tags": {
+    "from": "turkey",
+    "continent": "europe",
+    "sweet": false,
+    "meat": true,
+    "fried": false,
+    "stick": false,
+    "wrapped": false,
+    "cold": false
+   }
+  },
+  {
+   "id": "mango-sticky-rice",
+   "name": "Mango sticky rice",
+   "pop": 10,
+   "tags": {
+    "from": "thailand",
+    "continent": "asia",
+    "sweet": true,
+    "meat": false,
+    "fried": false,
+    "stick": false,
+    "wrapped": false,
+    "cold": true
+   }
+  },
+  {
+   "id": "poffertjes",
+   "name": "Poffertjes",
+   "pop": 5,
+   "tags": {
+    "from": "other",
+    "continent": "europe",
+    "sweet": true,
+    "meat": false,
+    "fried": false,
+    "stick": false,
+    "wrapped": false,
+    "cold": false
+   }
+  },
+  {
+   "id": "kottu",
+   "name": "Kottu",
+   "aliases": [
+    "kottu roti"
+   ],
+   "pop": 5,
+   "tags": {
+    "from": "other",
+    "continent": "asia",
+    "sweet": false,
+    "meat": true,
+    "fried": false,
+    "stick": false,
+    "wrapped": false,
+    "cold": false
+   }
+  },
+  {
+   "id": "boerewors-roll",
+   "name": "Boerewors roll",
+   "aliases": [
+    "boerewors"
+   ],
+   "pop": 5,
+   "tags": {
+    "from": "other",
+    "continent": "africa",
+    "sweet": false,
+    "meat": true,
+    "fried": false,
+    "stick": false,
+    "wrapped": true,
+    "cold": false
+   }
+  },
+  {
+   "id": "suya",
+   "name": "Suya",
+   "pop": 5,
+   "tags": {
+    "from": "other",
+    "continent": "africa",
+    "sweet": false,
+    "meat": true,
+    "fried": false,
+    "stick": true,
+    "wrapped": false,
+    "cold": false
+   }
+  },
+  {
+   "id": "mandazi",
+   "name": "Mandazi",
+   "pop": 5,
+   "tags": {
+    "from": "other",
+    "continent": "africa",
+    "sweet": true,
+    "meat": false,
+    "fried": true,
+    "stick": false,
+    "wrapped": false,
+    "cold": false
+   }
+  },
+  {
+   "id": "sausage-sizzle",
+   "name": "Sausage sizzle",
+   "pop": 5,
+   "tags": {
+    "from": "other",
+    "continent": "oceania",
+    "sweet": false,
+    "meat": true,
+    "fried": false,
+    "stick": false,
+    "wrapped": true,
+    "cold": false
+   }
+  },
+  {
+   "id": "halloumi-fries",
+   "name": "Halloumi fries",
+   "pop": 5,
+   "tags": {
+    "from": "uk",
+    "continent": "europe",
+    "sweet": false,
+    "meat": false,
+    "fried": true,
+    "stick": false,
+    "wrapped": false,
+    "cold": false
+   }
+  }
+ ]
+}

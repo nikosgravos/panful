@@ -1,0 +1,50 @@
+{
+  "id": "tennis-young-women-no-no1",
+  "area": "sport",
+  "prompt": "Name a tennis player",
+  "poolId": "tennis",
+  "difficulty": "medium",
+  "vein": "Young women yet to be world No. 1",
+  "filters": [
+    {
+      "rule": "Right-handed",
+      "test": {
+        "tag": "leftHanded",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Born in 1990 or later",
+      "test": {
+        "tag": "born",
+        "op": ">=",
+        "value": 1990
+      }
+    },
+    {
+      "rule": "Plays women's tennis",
+      "test": {
+        "tag": "female",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "Never won Wimbledon singles",
+      "test": {
+        "tag": "wonWimbledon",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Never world No. 1 in singles",
+      "test": {
+        "tag": "number1",
+        "op": "==",
+        "value": false
+      }
+    }
+  ]
+}

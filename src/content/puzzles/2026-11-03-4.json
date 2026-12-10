@@ -1,0 +1,50 @@
+{
+  "id": "romcom-nyc-originals",
+  "area": "screen",
+  "prompt": "Name a romantic comedy",
+  "poolId": "romcom",
+  "difficulty": "medium",
+  "vein": "New York romcoms since 2000",
+  "filters": [
+    {
+      "rule": "Came out in 2000 or later",
+      "test": {
+        "tag": "year",
+        "op": ">=",
+        "value": 2000
+      }
+    },
+    {
+      "rule": "Nobody bursts into song",
+      "test": {
+        "tag": "singing",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "No big wedding in the story",
+      "test": {
+        "tag": "wedding",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "An original story",
+      "test": {
+        "tag": "basedOnBook",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Mostly set in New York",
+      "test": {
+        "tag": "nyc",
+        "op": "==",
+        "value": true
+      }
+    }
+  ]
+}

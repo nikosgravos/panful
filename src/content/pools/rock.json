@@ -1,0 +1,1352 @@
+{
+ "id": "rock",
+ "title": "Rocks, metals and minerals",
+ "rules": "Something dug or mined out of the ground, by its everyday name (gold, coal, granite, diamond). Oil, gas and man-made alloys like steel don't count. kind = metal, rock, mineral, gem, fuel. element = a chemical element in its own right. magnetic = sticks to a magnet. colour = its usual colour: yellow, grey, clear, black, orange, red, white, green, blue, purple, brown. jewellery = often used in jewellery. metallic = has a metallic shine. building = used to build houses, roads or walls. mohsNumber = Mohs hardness (glass is about 5.5; mercury is a liquid). discovered = the year it was first identified or used (-5000 for things used since prehistoric times).",
+ "source": "Hand-made list: scripts/pools/lists/rock.txt (npm run pool:list rock)",
+ "built": "2026-12-10",
+ "answers": [
+  {
+   "id": "gold",
+   "name": "Gold",
+   "aliases": [
+    "gold nugget"
+   ],
+   "pop": 100,
+   "tags": {
+    "kind": "metal",
+    "element": true,
+    "magnetic": false,
+    "colour": "yellow",
+    "jewellery": true,
+    "metallic": true,
+    "building": false,
+    "mohsNumber": 2.5,
+    "discovered": -5000
+   }
+  },
+  {
+   "id": "diamond",
+   "name": "Diamond",
+   "aliases": [
+    "diamonds"
+   ],
+   "pop": 95,
+   "tags": {
+    "kind": "gem",
+    "element": false,
+    "magnetic": false,
+    "colour": "clear",
+    "jewellery": true,
+    "metallic": false,
+    "building": false,
+    "mohsNumber": 10,
+    "discovered": -3000
+   }
+  },
+  {
+   "id": "silver",
+   "name": "Silver",
+   "pop": 90,
+   "tags": {
+    "kind": "metal",
+    "element": true,
+    "magnetic": false,
+    "colour": "grey",
+    "jewellery": true,
+    "metallic": true,
+    "building": false,
+    "mohsNumber": 2.5,
+    "discovered": -5000
+   }
+  },
+  {
+   "id": "coal",
+   "name": "Coal",
+   "pop": 90,
+   "tags": {
+    "kind": "fuel",
+    "element": false,
+    "magnetic": false,
+    "colour": "black",
+    "jewellery": false,
+    "metallic": false,
+    "building": false,
+    "mohsNumber": 2,
+    "discovered": -3000
+   }
+  },
+  {
+   "id": "iron",
+   "name": "Iron",
+   "aliases": [
+    "iron ore"
+   ],
+   "pop": 85,
+   "tags": {
+    "kind": "metal",
+    "element": true,
+    "magnetic": true,
+    "colour": "grey",
+    "jewellery": false,
+    "metallic": true,
+    "building": true,
+    "mohsNumber": 4,
+    "discovered": -3000
+   }
+  },
+  {
+   "id": "copper",
+   "name": "Copper",
+   "pop": 85,
+   "tags": {
+    "kind": "metal",
+    "element": true,
+    "magnetic": false,
+    "colour": "orange",
+    "jewellery": false,
+    "metallic": true,
+    "building": true,
+    "mohsNumber": 3,
+    "discovered": -5000
+   }
+  },
+  {
+   "id": "marble",
+   "name": "Marble",
+   "pop": 75,
+   "tags": {
+    "kind": "rock",
+    "element": false,
+    "magnetic": false,
+    "colour": "white",
+    "jewellery": false,
+    "metallic": false,
+    "building": true,
+    "mohsNumber": 3.5,
+    "discovered": -5000
+   }
+  },
+  {
+   "id": "granite",
+   "name": "Granite",
+   "pop": 70,
+   "tags": {
+    "kind": "rock",
+    "element": false,
+    "magnetic": false,
+    "colour": "grey",
+    "jewellery": false,
+    "metallic": false,
+    "building": true,
+    "mohsNumber": 6.5,
+    "discovered": -5000
+   }
+  },
+  {
+   "id": "quartz",
+   "name": "Quartz",
+   "aliases": [
+    "rose quartz",
+    "crystal",
+    "quartz crystal"
+   ],
+   "pop": 65,
+   "tags": {
+    "kind": "mineral",
+    "element": false,
+    "magnetic": false,
+    "colour": "clear",
+    "jewellery": true,
+    "metallic": false,
+    "building": false,
+    "mohsNumber": 7,
+    "discovered": -5000
+   }
+  },
+  {
+   "id": "limestone",
+   "name": "Limestone",
+   "pop": 60,
+   "tags": {
+    "kind": "rock",
+    "element": false,
+    "magnetic": false,
+    "colour": "white",
+    "jewellery": false,
+    "metallic": false,
+    "building": true,
+    "mohsNumber": 3.5,
+    "discovered": -5000
+   }
+  },
+  {
+   "id": "chalk",
+   "name": "Chalk",
+   "pop": 60,
+   "tags": {
+    "kind": "rock",
+    "element": false,
+    "magnetic": false,
+    "colour": "white",
+    "jewellery": false,
+    "metallic": false,
+    "building": false,
+    "mohsNumber": 1.5,
+    "discovered": -5000
+   }
+  },
+  {
+   "id": "salt",
+   "name": "Salt",
+   "aliases": [
+    "rock salt",
+    "halite"
+   ],
+   "pop": 60,
+   "tags": {
+    "kind": "mineral",
+    "element": false,
+    "magnetic": false,
+    "colour": "white",
+    "jewellery": false,
+    "metallic": false,
+    "building": false,
+    "mohsNumber": 2.5,
+    "discovered": -5000
+   }
+  },
+  {
+   "id": "uranium",
+   "name": "Uranium",
+   "pop": 60,
+   "tags": {
+    "kind": "metal",
+    "element": true,
+    "magnetic": false,
+    "colour": "grey",
+    "jewellery": false,
+    "metallic": true,
+    "building": false,
+    "mohsNumber": 6,
+    "discovered": 1789
+   }
+  },
+  {
+   "id": "emerald",
+   "name": "Emerald",
+   "aliases": [
+    "emeralds"
+   ],
+   "pop": 60,
+   "tags": {
+    "kind": "gem",
+    "element": false,
+    "magnetic": false,
+    "colour": "green",
+    "jewellery": true,
+    "metallic": false,
+    "building": false,
+    "mohsNumber": 7.5,
+    "discovered": -1500
+   }
+  },
+  {
+   "id": "ruby",
+   "name": "Ruby",
+   "aliases": [
+    "rubies"
+   ],
+   "pop": 60,
+   "tags": {
+    "kind": "gem",
+    "element": false,
+    "magnetic": false,
+    "colour": "red",
+    "jewellery": true,
+    "metallic": false,
+    "building": false,
+    "mohsNumber": 9,
+    "discovered": -1000
+   }
+  },
+  {
+   "id": "slate",
+   "name": "Slate",
+   "pop": 55,
+   "tags": {
+    "kind": "rock",
+    "element": false,
+    "magnetic": false,
+    "colour": "grey",
+    "jewellery": false,
+    "metallic": false,
+    "building": true,
+    "mohsNumber": 3.5,
+    "discovered": -5000
+   }
+  },
+  {
+   "id": "aluminium",
+   "name": "Aluminium",
+   "aliases": [
+    "aluminum"
+   ],
+   "pop": 55,
+   "tags": {
+    "kind": "metal",
+    "element": true,
+    "magnetic": false,
+    "colour": "grey",
+    "jewellery": false,
+    "metallic": true,
+    "building": true,
+    "mohsNumber": 2.75,
+    "discovered": 1825
+   }
+  },
+  {
+   "id": "sapphire",
+   "name": "Sapphire",
+   "aliases": [
+    "sapphires"
+   ],
+   "pop": 55,
+   "tags": {
+    "kind": "gem",
+    "element": false,
+    "magnetic": false,
+    "colour": "blue",
+    "jewellery": true,
+    "metallic": false,
+    "building": false,
+    "mohsNumber": 9,
+    "discovered": -800
+   }
+  },
+  {
+   "id": "sandstone",
+   "name": "Sandstone",
+   "pop": 50,
+   "tags": {
+    "kind": "rock",
+    "element": false,
+    "magnetic": false,
+    "colour": "yellow",
+    "jewellery": false,
+    "metallic": false,
+    "building": true,
+    "mohsNumber": 6.5,
+    "discovered": -5000
+   }
+  },
+  {
+   "id": "lithium",
+   "name": "Lithium",
+   "pop": 50,
+   "tags": {
+    "kind": "metal",
+    "element": true,
+    "magnetic": false,
+    "colour": "grey",
+    "jewellery": false,
+    "metallic": true,
+    "building": false,
+    "mohsNumber": 0.6,
+    "discovered": 1817
+   }
+  },
+  {
+   "id": "tin",
+   "name": "Tin",
+   "pop": 50,
+   "tags": {
+    "kind": "metal",
+    "element": true,
+    "magnetic": false,
+    "colour": "grey",
+    "jewellery": false,
+    "metallic": true,
+    "building": false,
+    "mohsNumber": 1.5,
+    "discovered": -3000
+   }
+  },
+  {
+   "id": "lead",
+   "name": "Lead",
+   "pop": 50,
+   "tags": {
+    "kind": "metal",
+    "element": true,
+    "magnetic": false,
+    "colour": "grey",
+    "jewellery": false,
+    "metallic": true,
+    "building": true,
+    "mohsNumber": 1.5,
+    "discovered": -5000
+   }
+  },
+  {
+   "id": "platinum",
+   "name": "Platinum",
+   "pop": 50,
+   "tags": {
+    "kind": "metal",
+    "element": true,
+    "magnetic": false,
+    "colour": "grey",
+    "jewellery": true,
+    "metallic": true,
+    "building": false,
+    "mohsNumber": 4,
+    "discovered": 1748
+   }
+  },
+  {
+   "id": "clay",
+   "name": "Clay",
+   "pop": 45,
+   "tags": {
+    "kind": "rock",
+    "element": false,
+    "magnetic": false,
+    "colour": "brown",
+    "jewellery": false,
+    "metallic": false,
+    "building": true,
+    "mohsNumber": 1.5,
+    "discovered": -5000
+   }
+  },
+  {
+   "id": "zinc",
+   "name": "Zinc",
+   "pop": 40,
+   "tags": {
+    "kind": "metal",
+    "element": true,
+    "magnetic": false,
+    "colour": "grey",
+    "jewellery": false,
+    "metallic": true,
+    "building": true,
+    "mohsNumber": 2.5,
+    "discovered": 1300
+   }
+  },
+  {
+   "id": "nickel",
+   "name": "Nickel",
+   "pop": 40,
+   "tags": {
+    "kind": "metal",
+    "element": true,
+    "magnetic": true,
+    "colour": "grey",
+    "jewellery": false,
+    "metallic": true,
+    "building": false,
+    "mohsNumber": 4,
+    "discovered": 1751
+   }
+  },
+  {
+   "id": "obsidian",
+   "name": "Obsidian",
+   "pop": 40,
+   "tags": {
+    "kind": "rock",
+    "element": false,
+    "magnetic": false,
+    "colour": "black",
+    "jewellery": false,
+    "metallic": false,
+    "building": false,
+    "mohsNumber": 5.5,
+    "discovered": -5000
+   }
+  },
+  {
+   "id": "amethyst",
+   "name": "Amethyst",
+   "pop": 40,
+   "tags": {
+    "kind": "gem",
+    "element": false,
+    "magnetic": false,
+    "colour": "purple",
+    "jewellery": true,
+    "metallic": false,
+    "building": false,
+    "mohsNumber": 7,
+    "discovered": -2000
+   }
+  },
+  {
+   "id": "jade",
+   "name": "Jade",
+   "pop": 40,
+   "tags": {
+    "kind": "gem",
+    "element": false,
+    "magnetic": false,
+    "colour": "green",
+    "jewellery": true,
+    "metallic": false,
+    "building": false,
+    "mohsNumber": 6.5,
+    "discovered": -5000
+   }
+  },
+  {
+   "id": "sand",
+   "name": "Sand",
+   "pop": 40,
+   "tags": {
+    "kind": "rock",
+    "element": false,
+    "magnetic": false,
+    "colour": "yellow",
+    "jewellery": false,
+    "metallic": false,
+    "building": true,
+    "mohsNumber": 7,
+    "discovered": -5000
+   }
+  },
+  {
+   "id": "basalt",
+   "name": "Basalt",
+   "pop": 35,
+   "tags": {
+    "kind": "rock",
+    "element": false,
+    "magnetic": false,
+    "colour": "black",
+    "jewellery": false,
+    "metallic": false,
+    "building": true,
+    "mohsNumber": 6,
+    "discovered": -5000
+   }
+  },
+  {
+   "id": "pumice",
+   "name": "Pumice",
+   "aliases": [
+    "pumice stone"
+   ],
+   "pop": 35,
+   "tags": {
+    "kind": "rock",
+    "element": false,
+    "magnetic": false,
+    "colour": "grey",
+    "jewellery": false,
+    "metallic": false,
+    "building": false,
+    "mohsNumber": 6,
+    "discovered": -5000
+   }
+  },
+  {
+   "id": "flint",
+   "name": "Flint",
+   "pop": 35,
+   "tags": {
+    "kind": "rock",
+    "element": false,
+    "magnetic": false,
+    "colour": "grey",
+    "jewellery": false,
+    "metallic": false,
+    "building": true,
+    "mohsNumber": 7,
+    "discovered": -5000
+   }
+  },
+  {
+   "id": "opal",
+   "name": "Opal",
+   "pop": 35,
+   "tags": {
+    "kind": "gem",
+    "element": false,
+    "magnetic": false,
+    "colour": "white",
+    "jewellery": true,
+    "metallic": false,
+    "building": false,
+    "mohsNumber": 6,
+    "discovered": -500
+   }
+  },
+  {
+   "id": "mercury",
+   "name": "Mercury",
+   "aliases": [
+    "quicksilver"
+   ],
+   "pop": 35,
+   "tags": {
+    "kind": "metal",
+    "element": true,
+    "magnetic": false,
+    "colour": "grey",
+    "jewellery": false,
+    "metallic": true,
+    "building": false,
+    "discovered": -1500
+   }
+  },
+  {
+   "id": "amber",
+   "name": "Amber",
+   "pop": 35,
+   "tags": {
+    "kind": "gem",
+    "element": false,
+    "magnetic": false,
+    "colour": "orange",
+    "jewellery": true,
+    "metallic": false,
+    "building": false,
+    "mohsNumber": 2.25,
+    "discovered": -5000
+   }
+  },
+  {
+   "id": "cobalt",
+   "name": "Cobalt",
+   "pop": 30,
+   "tags": {
+    "kind": "metal",
+    "element": true,
+    "magnetic": true,
+    "colour": "grey",
+    "jewellery": false,
+    "metallic": true,
+    "building": false,
+    "mohsNumber": 5,
+    "discovered": 1735
+   }
+  },
+  {
+   "id": "graphite",
+   "name": "Graphite",
+   "pop": 30,
+   "tags": {
+    "kind": "mineral",
+    "element": false,
+    "magnetic": false,
+    "colour": "black",
+    "jewellery": false,
+    "metallic": true,
+    "building": false,
+    "mohsNumber": 1.5,
+    "discovered": 1560
+   }
+  },
+  {
+   "id": "sulphur",
+   "name": "Sulphur",
+   "aliases": [
+    "sulfur",
+    "brimstone"
+   ],
+   "pop": 30,
+   "tags": {
+    "kind": "mineral",
+    "element": true,
+    "magnetic": false,
+    "colour": "yellow",
+    "jewellery": false,
+    "metallic": false,
+    "building": false,
+    "mohsNumber": 2,
+    "discovered": -2000
+   }
+  },
+  {
+   "id": "turquoise",
+   "name": "Turquoise",
+   "pop": 30,
+   "tags": {
+    "kind": "gem",
+    "element": false,
+    "magnetic": false,
+    "colour": "blue",
+    "jewellery": true,
+    "metallic": false,
+    "building": false,
+    "mohsNumber": 5.5,
+    "discovered": -3000
+   }
+  },
+  {
+   "id": "topaz",
+   "name": "Topaz",
+   "pop": 30,
+   "tags": {
+    "kind": "gem",
+    "element": false,
+    "magnetic": false,
+    "colour": "yellow",
+    "jewellery": true,
+    "metallic": false,
+    "building": false,
+    "mohsNumber": 8,
+    "discovered": -100
+   }
+  },
+  {
+   "id": "pyrite",
+   "name": "Pyrite",
+   "aliases": [
+    "fool's gold",
+    "fools gold",
+    "iron pyrite"
+   ],
+   "pop": 30,
+   "tags": {
+    "kind": "mineral",
+    "element": false,
+    "magnetic": false,
+    "colour": "yellow",
+    "jewellery": false,
+    "metallic": true,
+    "building": false,
+    "mohsNumber": 6.25,
+    "discovered": -1000
+   }
+  },
+  {
+   "id": "titanium",
+   "name": "Titanium",
+   "pop": 30,
+   "tags": {
+    "kind": "metal",
+    "element": true,
+    "magnetic": false,
+    "colour": "grey",
+    "jewellery": false,
+    "metallic": true,
+    "building": false,
+    "mohsNumber": 6,
+    "discovered": 1791
+   }
+  },
+  {
+   "id": "gypsum",
+   "name": "Gypsum",
+   "pop": 25,
+   "tags": {
+    "kind": "mineral",
+    "element": false,
+    "magnetic": false,
+    "colour": "white",
+    "jewellery": false,
+    "metallic": false,
+    "building": true,
+    "mohsNumber": 2,
+    "discovered": -5000
+   }
+  },
+  {
+   "id": "talc",
+   "name": "Talc",
+   "aliases": [
+    "talcum"
+   ],
+   "pop": 25,
+   "tags": {
+    "kind": "mineral",
+    "element": false,
+    "magnetic": false,
+    "colour": "white",
+    "jewellery": false,
+    "metallic": false,
+    "building": false,
+    "mohsNumber": 1,
+    "discovered": -1000
+   }
+  },
+  {
+   "id": "garnet",
+   "name": "Garnet",
+   "pop": 25,
+   "tags": {
+    "kind": "gem",
+    "element": false,
+    "magnetic": false,
+    "colour": "red",
+    "jewellery": true,
+    "metallic": false,
+    "building": false,
+    "mohsNumber": 7,
+    "discovered": -3000
+   }
+  },
+  {
+   "id": "gravel",
+   "name": "Gravel",
+   "pop": 25,
+   "tags": {
+    "kind": "rock",
+    "element": false,
+    "magnetic": false,
+    "colour": "grey",
+    "jewellery": false,
+    "metallic": false,
+    "building": true,
+    "mohsNumber": 6,
+    "discovered": -5000
+   }
+  },
+  {
+   "id": "bauxite",
+   "name": "Bauxite",
+   "pop": 20,
+   "tags": {
+    "kind": "mineral",
+    "element": false,
+    "magnetic": false,
+    "colour": "red",
+    "jewellery": false,
+    "metallic": false,
+    "building": false,
+    "mohsNumber": 2,
+    "discovered": 1821
+   }
+  },
+  {
+   "id": "mica",
+   "name": "Mica",
+   "pop": 20,
+   "tags": {
+    "kind": "mineral",
+    "element": false,
+    "magnetic": false,
+    "colour": "grey",
+    "jewellery": false,
+    "metallic": true,
+    "building": false,
+    "mohsNumber": 2.5,
+    "discovered": -1000
+   }
+  },
+  {
+   "id": "malachite",
+   "name": "Malachite",
+   "pop": 20,
+   "tags": {
+    "kind": "mineral",
+    "element": false,
+    "magnetic": false,
+    "colour": "green",
+    "jewellery": true,
+    "metallic": false,
+    "building": false,
+    "mohsNumber": 3.75,
+    "discovered": -5000
+   }
+  },
+  {
+   "id": "lapis-lazuli",
+   "name": "Lapis lazuli",
+   "aliases": [
+    "lapis"
+   ],
+   "pop": 20,
+   "tags": {
+    "kind": "rock",
+    "element": false,
+    "magnetic": false,
+    "colour": "blue",
+    "jewellery": true,
+    "metallic": false,
+    "building": false,
+    "mohsNumber": 5.25,
+    "discovered": -5000
+   }
+  },
+  {
+   "id": "shale",
+   "name": "Shale",
+   "pop": 20,
+   "tags": {
+    "kind": "rock",
+    "element": false,
+    "magnetic": false,
+    "colour": "grey",
+    "jewellery": false,
+    "metallic": false,
+    "building": false,
+    "mohsNumber": 3,
+    "discovered": -5000
+   }
+  },
+  {
+   "id": "magnetite",
+   "name": "Magnetite",
+   "aliases": [
+    "lodestone"
+   ],
+   "pop": 20,
+   "tags": {
+    "kind": "mineral",
+    "element": false,
+    "magnetic": true,
+    "colour": "black",
+    "jewellery": false,
+    "metallic": true,
+    "building": false,
+    "mohsNumber": 6,
+    "discovered": -500
+   }
+  },
+  {
+   "id": "hematite",
+   "name": "Hematite",
+   "aliases": [
+    "haematite"
+   ],
+   "pop": 20,
+   "tags": {
+    "kind": "mineral",
+    "element": false,
+    "magnetic": false,
+    "colour": "black",
+    "jewellery": true,
+    "metallic": true,
+    "building": false,
+    "mohsNumber": 6,
+    "discovered": -5000
+   }
+  },
+  {
+   "id": "tungsten",
+   "name": "Tungsten",
+   "aliases": [
+    "wolfram"
+   ],
+   "pop": 20,
+   "tags": {
+    "kind": "metal",
+    "element": true,
+    "magnetic": false,
+    "colour": "grey",
+    "jewellery": true,
+    "metallic": true,
+    "building": false,
+    "mohsNumber": 7.5,
+    "discovered": 1783
+   }
+  },
+  {
+   "id": "onyx",
+   "name": "Onyx",
+   "pop": 20,
+   "tags": {
+    "kind": "gem",
+    "element": false,
+    "magnetic": false,
+    "colour": "black",
+    "jewellery": true,
+    "metallic": false,
+    "building": false,
+    "mohsNumber": 7,
+    "discovered": -2000
+   }
+  },
+  {
+   "id": "peat",
+   "name": "Peat",
+   "pop": 20,
+   "tags": {
+    "kind": "fuel",
+    "element": false,
+    "magnetic": false,
+    "colour": "brown",
+    "jewellery": false,
+    "metallic": false,
+    "building": false,
+    "mohsNumber": 1,
+    "discovered": -100
+   }
+  },
+  {
+   "id": "feldspar",
+   "name": "Feldspar",
+   "pop": 15,
+   "tags": {
+    "kind": "mineral",
+    "element": false,
+    "magnetic": false,
+    "colour": "white",
+    "jewellery": false,
+    "metallic": false,
+    "building": false,
+    "mohsNumber": 6,
+    "discovered": -5000
+   }
+  },
+  {
+   "id": "chromium",
+   "name": "Chromium",
+   "aliases": [
+    "chrome"
+   ],
+   "pop": 15,
+   "tags": {
+    "kind": "metal",
+    "element": true,
+    "magnetic": false,
+    "colour": "grey",
+    "jewellery": false,
+    "metallic": true,
+    "building": false,
+    "mohsNumber": 8.5,
+    "discovered": 1797
+   }
+  },
+  {
+   "id": "agate",
+   "name": "Agate",
+   "pop": 15,
+   "tags": {
+    "kind": "gem",
+    "element": false,
+    "magnetic": false,
+    "colour": "brown",
+    "jewellery": true,
+    "metallic": false,
+    "building": false,
+    "mohsNumber": 7,
+    "discovered": -3000
+   }
+  },
+  {
+   "id": "pebbles",
+   "name": "Pebbles",
+   "aliases": [
+    "pebble",
+    "stone",
+    "stones"
+   ],
+   "pop": 15,
+   "tags": {
+    "kind": "rock",
+    "element": false,
+    "magnetic": false,
+    "colour": "grey",
+    "jewellery": false,
+    "metallic": false,
+    "building": true,
+    "mohsNumber": 6,
+    "discovered": -5000
+   }
+  },
+  {
+   "id": "galena",
+   "name": "Galena",
+   "pop": 10,
+   "tags": {
+    "kind": "mineral",
+    "element": false,
+    "magnetic": false,
+    "colour": "grey",
+    "jewellery": false,
+    "metallic": true,
+    "building": false,
+    "mohsNumber": 2.5,
+    "discovered": -3000
+   }
+  },
+  {
+   "id": "cinnabar",
+   "name": "Cinnabar",
+   "pop": 10,
+   "tags": {
+    "kind": "mineral",
+    "element": false,
+    "magnetic": false,
+    "colour": "red",
+    "jewellery": false,
+    "metallic": false,
+    "building": false,
+    "mohsNumber": 2.25,
+    "discovered": -3000
+   }
+  },
+  {
+   "id": "manganese",
+   "name": "Manganese",
+   "pop": 10,
+   "tags": {
+    "kind": "metal",
+    "element": true,
+    "magnetic": false,
+    "colour": "grey",
+    "jewellery": false,
+    "metallic": true,
+    "building": false,
+    "mohsNumber": 6,
+    "discovered": 1774
+   }
+  },
+  {
+   "id": "potash",
+   "name": "Potash",
+   "pop": 10,
+   "tags": {
+    "kind": "mineral",
+    "element": false,
+    "magnetic": false,
+    "colour": "white",
+    "jewellery": false,
+    "metallic": false,
+    "building": false,
+    "mohsNumber": 2,
+    "discovered": -1000
+   }
+  },
+  {
+   "id": "soapstone",
+   "name": "Soapstone",
+   "aliases": [
+    "steatite"
+   ],
+   "pop": 10,
+   "tags": {
+    "kind": "rock",
+    "element": false,
+    "magnetic": false,
+    "colour": "grey",
+    "jewellery": false,
+    "metallic": false,
+    "building": false,
+    "mohsNumber": 1.5,
+    "discovered": -5000
+   }
+  },
+  {
+   "id": "alabaster",
+   "name": "Alabaster",
+   "pop": 10,
+   "tags": {
+    "kind": "mineral",
+    "element": false,
+    "magnetic": false,
+    "colour": "white",
+    "jewellery": false,
+    "metallic": false,
+    "building": false,
+    "mohsNumber": 2,
+    "discovered": -3000
+   }
+  },
+  {
+   "id": "jasper",
+   "name": "Jasper",
+   "pop": 10,
+   "tags": {
+    "kind": "gem",
+    "element": false,
+    "magnetic": false,
+    "colour": "red",
+    "jewellery": true,
+    "metallic": false,
+    "building": false,
+    "mohsNumber": 7,
+    "discovered": -5000
+   }
+  },
+  {
+   "id": "travertine",
+   "name": "Travertine",
+   "pop": 10,
+   "tags": {
+    "kind": "rock",
+    "element": false,
+    "magnetic": false,
+    "colour": "white",
+    "jewellery": false,
+    "metallic": false,
+    "building": true,
+    "mohsNumber": 4,
+    "discovered": -100
+   }
+  },
+  {
+   "id": "gneiss",
+   "name": "Gneiss",
+   "pop": 10,
+   "tags": {
+    "kind": "rock",
+    "element": false,
+    "magnetic": false,
+    "colour": "grey",
+    "jewellery": false,
+    "metallic": false,
+    "building": false,
+    "mohsNumber": 6.5,
+    "discovered": -5000
+   }
+  },
+  {
+   "id": "zircon",
+   "name": "Zircon",
+   "pop": 10,
+   "tags": {
+    "kind": "gem",
+    "element": false,
+    "magnetic": false,
+    "colour": "clear",
+    "jewellery": true,
+    "metallic": false,
+    "building": false,
+    "mohsNumber": 7.5,
+    "discovered": -500
+   }
+  },
+  {
+   "id": "tanzanite",
+   "name": "Tanzanite",
+   "pop": 10,
+   "tags": {
+    "kind": "gem",
+    "element": false,
+    "magnetic": false,
+    "colour": "purple",
+    "jewellery": true,
+    "metallic": false,
+    "building": false,
+    "mohsNumber": 6.5,
+    "discovered": 1967
+   }
+  },
+  {
+   "id": "palladium",
+   "name": "Palladium",
+   "pop": 10,
+   "tags": {
+    "kind": "metal",
+    "element": true,
+    "magnetic": false,
+    "colour": "grey",
+    "jewellery": true,
+    "metallic": true,
+    "building": false,
+    "mohsNumber": 4.75,
+    "discovered": 1803
+   }
+  },
+  {
+   "id": "bismuth",
+   "name": "Bismuth",
+   "pop": 10,
+   "tags": {
+    "kind": "metal",
+    "element": true,
+    "magnetic": false,
+    "colour": "grey",
+    "jewellery": false,
+    "metallic": true,
+    "building": false,
+    "mohsNumber": 2.25,
+    "discovered": 1500
+   }
+  },
+  {
+   "id": "phosphate",
+   "name": "Phosphate",
+   "aliases": [
+    "phosphate rock"
+   ],
+   "pop": 10,
+   "tags": {
+    "kind": "rock",
+    "element": false,
+    "magnetic": false,
+    "colour": "grey",
+    "jewellery": false,
+    "metallic": false,
+    "building": false,
+    "mohsNumber": 5,
+    "discovered": 1840
+   }
+  },
+  {
+   "id": "fluorite",
+   "name": "Fluorite",
+   "aliases": [
+    "fluorspar"
+   ],
+   "pop": 10,
+   "tags": {
+    "kind": "mineral",
+    "element": false,
+    "magnetic": false,
+    "colour": "purple",
+    "jewellery": false,
+    "metallic": false,
+    "building": false,
+    "mohsNumber": 4,
+    "discovered": -1000
+   }
+  },
+  {
+   "id": "borax",
+   "name": "Borax",
+   "pop": 5,
+   "tags": {
+    "kind": "mineral",
+    "element": false,
+    "magnetic": false,
+    "colour": "white",
+    "jewellery": false,
+    "metallic": false,
+    "building": false,
+    "mohsNumber": 2.25,
+    "discovered": 700
+   }
+  },
+  {
+   "id": "schist",
+   "name": "Schist",
+   "pop": 5,
+   "tags": {
+    "kind": "rock",
+    "element": false,
+    "magnetic": false,
+    "colour": "grey",
+    "jewellery": false,
+    "metallic": false,
+    "building": false,
+    "mohsNumber": 5,
+    "discovered": -5000
+   }
+  },
+  {
+   "id": "lignite",
+   "name": "Lignite",
+   "aliases": [
+    "brown coal"
+   ],
+   "pop": 5,
+   "tags": {
+    "kind": "fuel",
+    "element": false,
+    "magnetic": false,
+    "colour": "brown",
+    "jewellery": false,
+    "metallic": false,
+    "building": false,
+    "mohsNumber": 1.5,
+    "discovered": -100
+   }
+  }
+ ]
+}

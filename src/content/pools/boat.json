@@ -1,0 +1,1213 @@
+{
+ "id": "boat",
+ "title": "Boats and ships",
+ "rules": "A type of boat or ship, by its everyday name (canoe, yacht, submarine). Named ships (Titanic) don't count. power = what moves it: sail, oars (oars, paddles or poles), engine, pedals, none (pulled or drifting). military = built for war or the navy. passengers = mainly carries paying passengers. cargo = mainly carries goods. size = 1 (for one or two people), 2 (a handful to dozens of people), 3 (a big ship). rivers = used mainly on rivers, canals or lakes. origin = where it was first used: europe, asia, americas, oceania, africa, worldwide (no one place). invented = roughly when it first appeared (negative for BC). stillUsed = still commonly used for its original job today.",
+ "source": "Hand-made list: scripts/pools/lists/boat.txt (npm run pool:list boat)",
+ "built": "2026-12-10",
+ "answers": [
+  {
+   "id": "canoe",
+   "name": "Canoe",
+   "aliases": [
+    "canoes"
+   ],
+   "pop": 95,
+   "tags": {
+    "power": "oars",
+    "military": false,
+    "passengers": false,
+    "cargo": false,
+    "size": 1,
+    "rivers": true,
+    "origin": "americas",
+    "invented": -8000,
+    "stillUsed": true
+   }
+  },
+  {
+   "id": "kayak",
+   "name": "Kayak",
+   "aliases": [
+    "kayaks"
+   ],
+   "pop": 90,
+   "tags": {
+    "power": "oars",
+    "military": false,
+    "passengers": false,
+    "cargo": false,
+    "size": 1,
+    "rivers": true,
+    "origin": "americas",
+    "invented": -2000,
+    "stillUsed": true
+   }
+  },
+  {
+   "id": "yacht",
+   "name": "Yacht",
+   "aliases": [
+    "yachts",
+    "superyacht"
+   ],
+   "pop": 90,
+   "tags": {
+    "power": "sail",
+    "military": false,
+    "passengers": false,
+    "cargo": false,
+    "size": 2,
+    "rivers": false,
+    "origin": "europe",
+    "invented": 1600,
+    "stillUsed": true
+   }
+  },
+  {
+   "id": "submarine",
+   "name": "Submarine",
+   "aliases": [
+    "sub"
+   ],
+   "pop": 85,
+   "tags": {
+    "power": "engine",
+    "military": true,
+    "passengers": false,
+    "cargo": false,
+    "size": 3,
+    "rivers": false,
+    "origin": "europe",
+    "invented": 1620,
+    "stillUsed": true
+   }
+  },
+  {
+   "id": "sailboat",
+   "name": "Sailboat",
+   "aliases": [
+    "sailing boat",
+    "sailing ship"
+   ],
+   "pop": 80,
+   "tags": {
+    "power": "sail",
+    "military": false,
+    "passengers": false,
+    "cargo": false,
+    "size": 2,
+    "rivers": false,
+    "origin": "worldwide",
+    "invented": -4000,
+    "stillUsed": true
+   }
+  },
+  {
+   "id": "cruise-ship",
+   "name": "Cruise ship",
+   "aliases": [
+    "cruise liner",
+    "ocean liner",
+    "liner"
+   ],
+   "pop": 80,
+   "tags": {
+    "power": "engine",
+    "military": false,
+    "passengers": true,
+    "cargo": false,
+    "size": 3,
+    "rivers": false,
+    "origin": "europe",
+    "invented": 1844,
+    "stillUsed": true
+   }
+  },
+  {
+   "id": "ferry",
+   "name": "Ferry",
+   "aliases": [
+    "ferries"
+   ],
+   "pop": 75,
+   "tags": {
+    "power": "engine",
+    "military": false,
+    "passengers": true,
+    "cargo": true,
+    "size": 3,
+    "rivers": false,
+    "origin": "worldwide",
+    "invented": 1800,
+    "stillUsed": true
+   }
+  },
+  {
+   "id": "rowing-boat",
+   "name": "Rowing boat",
+   "aliases": [
+    "rowboat",
+    "row boat"
+   ],
+   "pop": 65,
+   "tags": {
+    "power": "oars",
+    "military": false,
+    "passengers": false,
+    "cargo": false,
+    "size": 1,
+    "rivers": true,
+    "origin": "worldwide",
+    "invented": -4000,
+    "stillUsed": true
+   }
+  },
+  {
+   "id": "gondola",
+   "name": "Gondola",
+   "pop": 60,
+   "tags": {
+    "power": "oars",
+    "military": false,
+    "passengers": true,
+    "cargo": false,
+    "size": 2,
+    "rivers": true,
+    "origin": "europe",
+    "invented": 1100,
+    "stillUsed": true
+   }
+  },
+  {
+   "id": "speedboat",
+   "name": "Speedboat",
+   "aliases": [
+    "motorboat",
+    "motor boat",
+    "power boat"
+   ],
+   "pop": 60,
+   "tags": {
+    "power": "engine",
+    "military": false,
+    "passengers": false,
+    "cargo": false,
+    "size": 2,
+    "rivers": false,
+    "origin": "worldwide",
+    "invented": 1880,
+    "stillUsed": true
+   }
+  },
+  {
+   "id": "aircraft-carrier",
+   "name": "Aircraft carrier",
+   "aliases": [
+    "carrier"
+   ],
+   "pop": 55,
+   "tags": {
+    "power": "engine",
+    "military": true,
+    "passengers": false,
+    "cargo": false,
+    "size": 3,
+    "rivers": false,
+    "origin": "europe",
+    "invented": 1918,
+    "stillUsed": true
+   }
+  },
+  {
+   "id": "raft",
+   "name": "Raft",
+   "aliases": [
+    "rafts",
+    "life raft"
+   ],
+   "pop": 55,
+   "tags": {
+    "power": "none",
+    "military": false,
+    "passengers": false,
+    "cargo": false,
+    "size": 1,
+    "rivers": true,
+    "origin": "worldwide",
+    "invented": -40000,
+    "stillUsed": true
+   }
+  },
+  {
+   "id": "pirate-ship",
+   "name": "Pirate ship",
+   "pop": 55,
+   "tags": {
+    "power": "sail",
+    "military": true,
+    "passengers": false,
+    "cargo": false,
+    "size": 3,
+    "rivers": false,
+    "origin": "europe",
+    "invented": 1600,
+    "stillUsed": false
+   }
+  },
+  {
+   "id": "battleship",
+   "name": "Battleship",
+   "aliases": [
+    "warship",
+    "man-of-war"
+   ],
+   "pop": 50,
+   "tags": {
+    "power": "engine",
+    "military": true,
+    "passengers": false,
+    "cargo": false,
+    "size": 3,
+    "rivers": false,
+    "origin": "europe",
+    "invented": 1890,
+    "stillUsed": false
+   }
+  },
+  {
+   "id": "tugboat",
+   "name": "Tugboat",
+   "aliases": [
+    "tug"
+   ],
+   "pop": 50,
+   "tags": {
+    "power": "engine",
+    "military": false,
+    "passengers": false,
+    "cargo": false,
+    "size": 2,
+    "rivers": false,
+    "origin": "europe",
+    "invented": 1800,
+    "stillUsed": true
+   }
+  },
+  {
+   "id": "catamaran",
+   "name": "Catamaran",
+   "pop": 45,
+   "tags": {
+    "power": "sail",
+    "military": false,
+    "passengers": false,
+    "cargo": false,
+    "size": 2,
+    "rivers": false,
+    "origin": "asia",
+    "invented": -1500,
+    "stillUsed": true
+   }
+  },
+  {
+   "id": "dinghy",
+   "name": "Dinghy",
+   "aliases": [
+    "rubber dinghy"
+   ],
+   "pop": 45,
+   "tags": {
+    "power": "oars",
+    "military": false,
+    "passengers": false,
+    "cargo": false,
+    "size": 1,
+    "rivers": false,
+    "origin": "asia",
+    "invented": 1800,
+    "stillUsed": true
+   }
+  },
+  {
+   "id": "jet-ski",
+   "name": "Jet ski",
+   "aliases": [
+    "jetski",
+    "personal watercraft"
+   ],
+   "pop": 45,
+   "tags": {
+    "power": "engine",
+    "military": false,
+    "passengers": false,
+    "cargo": false,
+    "size": 1,
+    "rivers": false,
+    "origin": "asia",
+    "invented": 1972,
+    "stillUsed": true
+   }
+  },
+  {
+   "id": "container-ship",
+   "name": "Container ship",
+   "aliases": [
+    "cargo ship"
+   ],
+   "pop": 40,
+   "tags": {
+    "power": "engine",
+    "military": false,
+    "passengers": false,
+    "cargo": true,
+    "size": 3,
+    "rivers": false,
+    "origin": "americas",
+    "invented": 1956,
+    "stillUsed": true
+   }
+  },
+  {
+   "id": "tanker",
+   "name": "Tanker",
+   "aliases": [
+    "oil tanker"
+   ],
+   "pop": 40,
+   "tags": {
+    "power": "engine",
+    "military": false,
+    "passengers": false,
+    "cargo": true,
+    "size": 3,
+    "rivers": false,
+    "origin": "europe",
+    "invented": 1878,
+    "stillUsed": true
+   }
+  },
+  {
+   "id": "fishing-boat",
+   "name": "Fishing boat",
+   "aliases": [
+    "trawler",
+    "fishing trawler"
+   ],
+   "pop": 40,
+   "tags": {
+    "power": "engine",
+    "military": false,
+    "passengers": false,
+    "cargo": false,
+    "size": 2,
+    "rivers": false,
+    "origin": "worldwide",
+    "invented": -5000,
+    "stillUsed": true
+   }
+  },
+  {
+   "id": "lifeboat",
+   "name": "Lifeboat",
+   "aliases": [
+    "life boat"
+   ],
+   "pop": 40,
+   "tags": {
+    "power": "engine",
+    "military": false,
+    "passengers": false,
+    "cargo": false,
+    "size": 2,
+    "rivers": false,
+    "origin": "europe",
+    "invented": 1790,
+    "stillUsed": true
+   }
+  },
+  {
+   "id": "viking-longship",
+   "name": "Viking longship",
+   "aliases": [
+    "longship",
+    "longboat",
+    "viking ship"
+   ],
+   "pop": 40,
+   "tags": {
+    "power": "oars",
+    "military": true,
+    "passengers": false,
+    "cargo": false,
+    "size": 3,
+    "rivers": false,
+    "origin": "europe",
+    "invented": 750,
+    "stillUsed": false
+   }
+  },
+  {
+   "id": "pedalo",
+   "name": "Pedalo",
+   "aliases": [
+    "paddle boat",
+    "pedal boat",
+    "swan boat"
+   ],
+   "pop": 35,
+   "tags": {
+    "power": "pedals",
+    "military": false,
+    "passengers": false,
+    "cargo": false,
+    "size": 1,
+    "rivers": true,
+    "origin": "europe",
+    "invented": 1870,
+    "stillUsed": true
+   }
+  },
+  {
+   "id": "hovercraft",
+   "name": "Hovercraft",
+   "pop": 35,
+   "tags": {
+    "power": "engine",
+    "military": false,
+    "passengers": true,
+    "cargo": false,
+    "size": 2,
+    "rivers": false,
+    "origin": "europe",
+    "invented": 1959,
+    "stillUsed": false
+   }
+  },
+  {
+   "id": "galleon",
+   "name": "Galleon",
+   "pop": 35,
+   "tags": {
+    "power": "sail",
+    "military": true,
+    "passengers": false,
+    "cargo": true,
+    "size": 3,
+    "rivers": false,
+    "origin": "europe",
+    "invented": 1530,
+    "stillUsed": false
+   }
+  },
+  {
+   "id": "barge",
+   "name": "Barge",
+   "aliases": [
+    "barges"
+   ],
+   "pop": 35,
+   "tags": {
+    "power": "engine",
+    "military": false,
+    "passengers": false,
+    "cargo": true,
+    "size": 2,
+    "rivers": true,
+    "origin": "europe",
+    "invented": -2000,
+    "stillUsed": true
+   }
+  },
+  {
+   "id": "narrowboat",
+   "name": "Narrowboat",
+   "aliases": [
+    "narrow boat",
+    "canal boat"
+   ],
+   "pop": 30,
+   "tags": {
+    "power": "engine",
+    "military": false,
+    "passengers": false,
+    "cargo": false,
+    "size": 2,
+    "rivers": true,
+    "origin": "europe",
+    "invented": 1760,
+    "stillUsed": true
+   }
+  },
+  {
+   "id": "houseboat",
+   "name": "Houseboat",
+   "aliases": [
+    "house boat"
+   ],
+   "pop": 30,
+   "tags": {
+    "power": "engine",
+    "military": false,
+    "passengers": false,
+    "cargo": false,
+    "size": 2,
+    "rivers": true,
+    "origin": "worldwide",
+    "invented": 1800,
+    "stillUsed": true
+   }
+  },
+  {
+   "id": "paddle-steamer",
+   "name": "Paddle steamer",
+   "aliases": [
+    "steamboat",
+    "steamer",
+    "riverboat"
+   ],
+   "pop": 30,
+   "tags": {
+    "power": "engine",
+    "military": false,
+    "passengers": true,
+    "cargo": false,
+    "size": 3,
+    "rivers": true,
+    "origin": "americas",
+    "invented": 1807,
+    "stillUsed": false
+   }
+  },
+  {
+   "id": "junk",
+   "name": "Junk",
+   "aliases": [
+    "chinese junk"
+   ],
+   "pop": 30,
+   "tags": {
+    "power": "sail",
+    "military": false,
+    "passengers": false,
+    "cargo": true,
+    "size": 3,
+    "rivers": false,
+    "origin": "asia",
+    "invented": 200,
+    "stillUsed": false
+   }
+  },
+  {
+   "id": "punt",
+   "name": "Punt",
+   "aliases": [
+    "punting"
+   ],
+   "pop": 25,
+   "tags": {
+    "power": "oars",
+    "military": false,
+    "passengers": false,
+    "cargo": false,
+    "size": 1,
+    "rivers": true,
+    "origin": "europe",
+    "invented": 1500,
+    "stillUsed": true
+   }
+  },
+  {
+   "id": "destroyer",
+   "name": "Destroyer",
+   "pop": 25,
+   "tags": {
+    "power": "engine",
+    "military": true,
+    "passengers": false,
+    "cargo": false,
+    "size": 3,
+    "rivers": false,
+    "origin": "europe",
+    "invented": 1885,
+    "stillUsed": true
+   }
+  },
+  {
+   "id": "frigate",
+   "name": "Frigate",
+   "pop": 25,
+   "tags": {
+    "power": "engine",
+    "military": true,
+    "passengers": false,
+    "cargo": false,
+    "size": 3,
+    "rivers": false,
+    "origin": "europe",
+    "invented": 1600,
+    "stillUsed": true
+   }
+  },
+  {
+   "id": "clipper",
+   "name": "Clipper",
+   "aliases": [
+    "clipper ship"
+   ],
+   "pop": 20,
+   "tags": {
+    "power": "sail",
+    "military": false,
+    "passengers": false,
+    "cargo": true,
+    "size": 3,
+    "rivers": false,
+    "origin": "americas",
+    "invented": 1840,
+    "stillUsed": false
+   }
+  },
+  {
+   "id": "schooner",
+   "name": "Schooner",
+   "pop": 20,
+   "tags": {
+    "power": "sail",
+    "military": false,
+    "passengers": false,
+    "cargo": true,
+    "size": 2,
+    "rivers": false,
+    "origin": "americas",
+    "invented": 1713,
+    "stillUsed": false
+   }
+  },
+  {
+   "id": "dragon-boat",
+   "name": "Dragon boat",
+   "pop": 20,
+   "tags": {
+    "power": "oars",
+    "military": false,
+    "passengers": false,
+    "cargo": false,
+    "size": 2,
+    "rivers": true,
+    "origin": "asia",
+    "invented": -300,
+    "stillUsed": true
+   }
+  },
+  {
+   "id": "icebreaker",
+   "name": "Icebreaker",
+   "pop": 20,
+   "tags": {
+    "power": "engine",
+    "military": false,
+    "passengers": false,
+    "cargo": false,
+    "size": 3,
+    "rivers": false,
+    "origin": "europe",
+    "invented": 1864,
+    "stillUsed": true
+   }
+  },
+  {
+   "id": "u-boat",
+   "name": "U-boat",
+   "aliases": [
+    "uboat"
+   ],
+   "pop": 20,
+   "tags": {
+    "power": "engine",
+    "military": true,
+    "passengers": false,
+    "cargo": false,
+    "size": 3,
+    "rivers": false,
+    "origin": "europe",
+    "invented": 1906,
+    "stillUsed": false
+   }
+  },
+  {
+   "id": "trireme",
+   "name": "Trireme",
+   "aliases": [
+    "galley"
+   ],
+   "pop": 15,
+   "tags": {
+    "power": "oars",
+    "military": true,
+    "passengers": false,
+    "cargo": false,
+    "size": 3,
+    "rivers": false,
+    "origin": "europe",
+    "invented": -700,
+    "stillUsed": false
+   }
+  },
+  {
+   "id": "coracle",
+   "name": "Coracle",
+   "pop": 15,
+   "tags": {
+    "power": "oars",
+    "military": false,
+    "passengers": false,
+    "cargo": false,
+    "size": 1,
+    "rivers": true,
+    "origin": "europe",
+    "invented": -500,
+    "stillUsed": false
+   }
+  },
+  {
+   "id": "dugout",
+   "name": "Dugout",
+   "aliases": [
+    "dugout canoe"
+   ],
+   "pop": 15,
+   "tags": {
+    "power": "oars",
+    "military": false,
+    "passengers": false,
+    "cargo": false,
+    "size": 1,
+    "rivers": true,
+    "origin": "worldwide",
+    "invented": -8000,
+    "stillUsed": false
+   }
+  },
+  {
+   "id": "outrigger",
+   "name": "Outrigger",
+   "aliases": [
+    "outrigger canoe"
+   ],
+   "pop": 15,
+   "tags": {
+    "power": "oars",
+    "military": false,
+    "passengers": false,
+    "cargo": false,
+    "size": 2,
+    "rivers": false,
+    "origin": "oceania",
+    "invented": -1500,
+    "stillUsed": true
+   }
+  },
+  {
+   "id": "dhow",
+   "name": "Dhow",
+   "pop": 15,
+   "tags": {
+    "power": "sail",
+    "military": false,
+    "passengers": false,
+    "cargo": true,
+    "size": 2,
+    "rivers": false,
+    "origin": "asia",
+    "invented": 600,
+    "stillUsed": true
+   }
+  },
+  {
+   "id": "rowing-eight",
+   "name": "Rowing eight",
+   "aliases": [
+    "eight",
+    "racing shell",
+    "scull"
+   ],
+   "pop": 15,
+   "tags": {
+    "power": "oars",
+    "military": false,
+    "passengers": false,
+    "cargo": false,
+    "size": 2,
+    "rivers": true,
+    "origin": "europe",
+    "invented": 1800,
+    "stillUsed": true
+   }
+  },
+  {
+   "id": "banana-boat",
+   "name": "Banana boat",
+   "pop": 15,
+   "tags": {
+    "power": "none",
+    "military": false,
+    "passengers": false,
+    "cargo": false,
+    "size": 2,
+    "rivers": false,
+    "origin": "worldwide",
+    "invented": 1980,
+    "stillUsed": true
+   }
+  },
+  {
+   "id": "inflatable-boat",
+   "name": "Inflatable boat",
+   "aliases": [
+    "rib",
+    "inflatable"
+   ],
+   "pop": 15,
+   "tags": {
+    "power": "engine",
+    "military": false,
+    "passengers": false,
+    "cargo": false,
+    "size": 1,
+    "rivers": false,
+    "origin": "europe",
+    "invented": 1840,
+    "stillUsed": true
+   }
+  },
+  {
+   "id": "water-taxi",
+   "name": "Water taxi",
+   "pop": 15,
+   "tags": {
+    "power": "engine",
+    "military": false,
+    "passengers": true,
+    "cargo": false,
+    "size": 2,
+    "rivers": true,
+    "origin": "worldwide",
+    "invented": 1900,
+    "stillUsed": true
+   }
+  },
+  {
+   "id": "freighter",
+   "name": "Freighter",
+   "aliases": [
+    "bulk carrier"
+   ],
+   "pop": 15,
+   "tags": {
+    "power": "engine",
+    "military": false,
+    "passengers": false,
+    "cargo": true,
+    "size": 3,
+    "rivers": false,
+    "origin": "worldwide",
+    "invented": 1850,
+    "stillUsed": true
+   }
+  },
+  {
+   "id": "paddleboard",
+   "name": "Paddleboard",
+   "aliases": [
+    "sup",
+    "stand-up paddleboard"
+   ],
+   "pop": 15,
+   "tags": {
+    "power": "oars",
+    "military": false,
+    "passengers": false,
+    "cargo": false,
+    "size": 1,
+    "rivers": true,
+    "origin": "oceania",
+    "invented": 1940,
+    "stillUsed": true
+   }
+  },
+  {
+   "id": "tall-ship",
+   "name": "Tall ship",
+   "pop": 15,
+   "tags": {
+    "power": "sail",
+    "military": false,
+    "passengers": false,
+    "cargo": false,
+    "size": 3,
+    "rivers": false,
+    "origin": "europe",
+    "invented": 1600,
+    "stillUsed": false
+   }
+  },
+  {
+   "id": "ark",
+   "name": "Ark",
+   "aliases": [
+    "noah's ark"
+   ],
+   "pop": 15,
+   "tags": {
+    "power": "none",
+    "military": false,
+    "passengers": false,
+    "cargo": false,
+    "size": 3,
+    "rivers": false,
+    "origin": "asia",
+    "invented": -3000,
+    "stillUsed": false
+   }
+  },
+  {
+   "id": "steamship",
+   "name": "Steamship",
+   "pop": 15,
+   "tags": {
+    "power": "engine",
+    "military": false,
+    "passengers": true,
+    "cargo": true,
+    "size": 3,
+    "rivers": false,
+    "origin": "europe",
+    "invented": 1820,
+    "stillUsed": false
+   }
+  },
+  {
+   "id": "sampan",
+   "name": "Sampan",
+   "pop": 10,
+   "tags": {
+    "power": "oars",
+    "military": false,
+    "passengers": false,
+    "cargo": false,
+    "size": 1,
+    "rivers": true,
+    "origin": "asia",
+    "invented": -200,
+    "stillUsed": true
+   }
+  },
+  {
+   "id": "hydrofoil",
+   "name": "Hydrofoil",
+   "pop": 10,
+   "tags": {
+    "power": "engine",
+    "military": false,
+    "passengers": true,
+    "cargo": false,
+    "size": 2,
+    "rivers": false,
+    "origin": "europe",
+    "invented": 1906,
+    "stillUsed": false
+   }
+  },
+  {
+   "id": "airboat",
+   "name": "Airboat",
+   "aliases": [
+    "fan boat"
+   ],
+   "pop": 10,
+   "tags": {
+    "power": "engine",
+    "military": false,
+    "passengers": false,
+    "cargo": false,
+    "size": 2,
+    "rivers": true,
+    "origin": "americas",
+    "invented": 1905,
+    "stillUsed": true
+   }
+  },
+  {
+   "id": "pontoon-boat",
+   "name": "Pontoon boat",
+   "aliases": [
+    "pontoon"
+   ],
+   "pop": 10,
+   "tags": {
+    "power": "engine",
+    "military": false,
+    "passengers": false,
+    "cargo": false,
+    "size": 2,
+    "rivers": true,
+    "origin": "americas",
+    "invented": 1950,
+    "stillUsed": true
+   }
+  },
+  {
+   "id": "windsurfer",
+   "name": "Windsurfer",
+   "aliases": [
+    "windsurf board"
+   ],
+   "pop": 10,
+   "tags": {
+    "power": "sail",
+    "military": false,
+    "passengers": false,
+    "cargo": false,
+    "size": 1,
+    "rivers": false,
+    "origin": "americas",
+    "invented": 1964,
+    "stillUsed": true
+   }
+  },
+  {
+   "id": "cruiser",
+   "name": "Cruiser",
+   "pop": 10,
+   "tags": {
+    "power": "engine",
+    "military": true,
+    "passengers": false,
+    "cargo": false,
+    "size": 3,
+    "rivers": false,
+    "origin": "europe",
+    "invented": 1870,
+    "stillUsed": false
+   }
+  },
+  {
+   "id": "cutter",
+   "name": "Cutter",
+   "aliases": [
+    "coastguard cutter"
+   ],
+   "pop": 5,
+   "tags": {
+    "power": "engine",
+    "military": true,
+    "passengers": false,
+    "cargo": false,
+    "size": 2,
+    "rivers": false,
+    "origin": "europe",
+    "invented": 1700,
+    "stillUsed": true
+   }
+  },
+  {
+   "id": "corvette",
+   "name": "Corvette",
+   "pop": 5,
+   "tags": {
+    "power": "engine",
+    "military": true,
+    "passengers": false,
+    "cargo": false,
+    "size": 3,
+    "rivers": false,
+    "origin": "europe",
+    "invented": 1670,
+    "stillUsed": true
+   }
+  },
+  {
+   "id": "felucca",
+   "name": "Felucca",
+   "pop": 5,
+   "tags": {
+    "power": "sail",
+    "military": false,
+    "passengers": true,
+    "cargo": false,
+    "size": 2,
+    "rivers": true,
+    "origin": "africa",
+    "invented": -2000,
+    "stillUsed": true
+   }
+  },
+  {
+   "id": "reed-boat",
+   "name": "Reed boat",
+   "pop": 5,
+   "tags": {
+    "power": "oars",
+    "military": false,
+    "passengers": false,
+    "cargo": false,
+    "size": 1,
+    "rivers": true,
+    "origin": "africa",
+    "invented": -4000,
+    "stillUsed": true
+   }
+  },
+  {
+   "id": "landing-craft",
+   "name": "Landing craft",
+   "pop": 5,
+   "tags": {
+    "power": "engine",
+    "military": true,
+    "passengers": false,
+    "cargo": false,
+    "size": 2,
+    "rivers": false,
+    "origin": "americas",
+    "invented": 1940,
+    "stillUsed": true
+   }
+  },
+  {
+   "id": "water-bus",
+   "name": "Water bus",
+   "aliases": [
+    "vaporetto"
+   ],
+   "pop": 5,
+   "tags": {
+    "power": "engine",
+    "military": false,
+    "passengers": true,
+    "cargo": false,
+    "size": 3,
+    "rivers": true,
+    "origin": "europe",
+    "invented": 1881,
+    "stillUsed": true
+   }
+  },
+  {
+   "id": "gunboat",
+   "name": "Gunboat",
+   "pop": 5,
+   "tags": {
+    "power": "engine",
+    "military": true,
+    "passengers": false,
+    "cargo": false,
+    "size": 2,
+    "rivers": false,
+    "origin": "europe",
+    "invented": 1800,
+    "stillUsed": false
+   }
+  }
+ ]
+}

@@ -1,0 +1,1713 @@
+{
+ "id": "stadium",
+ "title": "Sports stadiums and venues",
+ "rules": "A famous sports stadium, arena, ground, course or circuit, by its usual name (Wembley, Camp Nou, Madison Square Garden). Old names count. sport = its main sport: football (soccer), rugby, cricket, tennis, nfl (American football), baseball, basketball (and ice hockey arenas), motor (motor racing), golf, horses (horse racing), athletics, other. from = its country: england, scotland, spain, italy, germany, france, usa, australia, brazil, argentina, other. continent = its continent: europe, americas, asia, oceania, africa. seatsCount = roughly how many people it holds, in thousands. yearOpened = the year it first opened (the current building). roof = covered (a full or sliding roof), open. olympic = hosted events at a Summer or Winter Olympics. sponsor = its name is a company's name (Emirates, Allianz, SoFi). personName = its name includes a person's name (Santiago Bernabéu, Arthur Ashe). national = the home of a national team (not a club).",
+ "source": "Hand-made list: scripts/pools/lists/stadium.txt (npm run pool:list stadium)",
+ "built": "2026-12-10",
+ "answers": [
+  {
+   "id": "wembley",
+   "name": "Wembley",
+   "aliases": [
+    "wembley stadium"
+   ],
+   "pop": 100,
+   "tags": {
+    "sport": "football",
+    "from": "england",
+    "continent": "europe",
+    "seatsCount": 90,
+    "yearOpened": 2007,
+    "roof": "open",
+    "olympic": true,
+    "sponsor": false,
+    "personName": false,
+    "national": true
+   }
+  },
+  {
+   "id": "old-trafford",
+   "name": "Old Trafford",
+   "pop": 85,
+   "tags": {
+    "sport": "football",
+    "from": "england",
+    "continent": "europe",
+    "seatsCount": 74,
+    "yearOpened": 1910,
+    "roof": "open",
+    "olympic": true,
+    "sponsor": false,
+    "personName": false,
+    "national": false
+   }
+  },
+  {
+   "id": "camp-nou",
+   "name": "Camp Nou",
+   "aliases": [
+    "nou camp",
+    "spotify camp nou"
+   ],
+   "pop": 85,
+   "tags": {
+    "sport": "football",
+    "from": "spain",
+    "continent": "europe",
+    "seatsCount": 99,
+    "yearOpened": 1957,
+    "roof": "open",
+    "olympic": true,
+    "sponsor": false,
+    "personName": false,
+    "national": false
+   }
+  },
+  {
+   "id": "anfield",
+   "name": "Anfield",
+   "pop": 80,
+   "tags": {
+    "sport": "football",
+    "from": "england",
+    "continent": "europe",
+    "seatsCount": 61,
+    "yearOpened": 1884,
+    "roof": "open",
+    "olympic": false,
+    "sponsor": false,
+    "personName": false,
+    "national": false
+   }
+  },
+  {
+   "id": "santiago-bernabeu",
+   "name": "Santiago Bernabéu",
+   "aliases": [
+    "bernabeu",
+    "santiago bernabeu"
+   ],
+   "pop": 75,
+   "tags": {
+    "sport": "football",
+    "from": "spain",
+    "continent": "europe",
+    "seatsCount": 83,
+    "yearOpened": 1947,
+    "roof": "covered",
+    "olympic": false,
+    "sponsor": false,
+    "personName": true,
+    "national": false
+   }
+  },
+  {
+   "id": "wimbledon",
+   "name": "Wimbledon",
+   "aliases": [
+    "centre court",
+    "all england club"
+   ],
+   "pop": 70,
+   "tags": {
+    "sport": "tennis",
+    "from": "england",
+    "continent": "europe",
+    "seatsCount": 15,
+    "yearOpened": 1922,
+    "roof": "covered",
+    "olympic": true,
+    "sponsor": false,
+    "personName": false,
+    "national": false
+   }
+  },
+  {
+   "id": "madison-square-garden",
+   "name": "Madison Square Garden",
+   "aliases": [
+    "msg",
+    "the garden"
+   ],
+   "pop": 65,
+   "tags": {
+    "sport": "basketball",
+    "from": "usa",
+    "continent": "americas",
+    "seatsCount": 20,
+    "yearOpened": 1968,
+    "roof": "covered",
+    "olympic": false,
+    "sponsor": false,
+    "personName": true,
+    "national": false
+   }
+  },
+  {
+   "id": "san-siro",
+   "name": "San Siro",
+   "aliases": [
+    "giuseppe meazza"
+   ],
+   "pop": 60,
+   "tags": {
+    "sport": "football",
+    "from": "italy",
+    "continent": "europe",
+    "seatsCount": 75,
+    "yearOpened": 1926,
+    "roof": "open",
+    "olympic": true,
+    "sponsor": false,
+    "personName": true,
+    "national": false
+   }
+  },
+  {
+   "id": "maracana",
+   "name": "Maracanã",
+   "aliases": [
+    "maracana"
+   ],
+   "pop": 60,
+   "tags": {
+    "sport": "football",
+    "from": "brazil",
+    "continent": "americas",
+    "seatsCount": 79,
+    "yearOpened": 1950,
+    "roof": "open",
+    "olympic": true,
+    "sponsor": false,
+    "personName": false,
+    "national": false
+   }
+  },
+  {
+   "id": "allianz-arena",
+   "name": "Allianz Arena",
+   "pop": 55,
+   "tags": {
+    "sport": "football",
+    "from": "germany",
+    "continent": "europe",
+    "seatsCount": 75,
+    "yearOpened": 2005,
+    "roof": "open",
+    "olympic": false,
+    "sponsor": true,
+    "personName": false,
+    "national": false
+   }
+  },
+  {
+   "id": "emirates-stadium",
+   "name": "Emirates Stadium",
+   "aliases": [
+    "emirates"
+   ],
+   "pop": 55,
+   "tags": {
+    "sport": "football",
+    "from": "england",
+    "continent": "europe",
+    "seatsCount": 60,
+    "yearOpened": 2006,
+    "roof": "open",
+    "olympic": false,
+    "sponsor": true,
+    "personName": false,
+    "national": false
+   }
+  },
+  {
+   "id": "stamford-bridge",
+   "name": "Stamford Bridge",
+   "pop": 55,
+   "tags": {
+    "sport": "football",
+    "from": "england",
+    "continent": "europe",
+    "seatsCount": 40,
+    "yearOpened": 1877,
+    "roof": "open",
+    "olympic": false,
+    "sponsor": false,
+    "personName": false,
+    "national": false
+   }
+  },
+  {
+   "id": "twickenham",
+   "name": "Twickenham",
+   "aliases": [
+    "allianz stadium twickenham"
+   ],
+   "pop": 50,
+   "tags": {
+    "sport": "rugby",
+    "from": "england",
+    "continent": "europe",
+    "seatsCount": 82,
+    "yearOpened": 1909,
+    "roof": "open",
+    "olympic": false,
+    "sponsor": false,
+    "personName": false,
+    "national": true
+   }
+  },
+  {
+   "id": "yankee-stadium",
+   "name": "Yankee Stadium",
+   "pop": 50,
+   "tags": {
+    "sport": "baseball",
+    "from": "usa",
+    "continent": "americas",
+    "seatsCount": 47,
+    "yearOpened": 2009,
+    "roof": "open",
+    "olympic": false,
+    "sponsor": false,
+    "personName": false,
+    "national": false
+   }
+  },
+  {
+   "id": "silverstone",
+   "name": "Silverstone",
+   "pop": 50,
+   "tags": {
+    "sport": "motor",
+    "from": "england",
+    "continent": "europe",
+    "seatsCount": 150,
+    "yearOpened": 1948,
+    "roof": "open",
+    "olympic": false,
+    "sponsor": false,
+    "personName": false,
+    "national": false
+   }
+  },
+  {
+   "id": "etihad-stadium",
+   "name": "Etihad Stadium",
+   "aliases": [
+    "etihad",
+    "city of manchester stadium"
+   ],
+   "pop": 45,
+   "tags": {
+    "sport": "football",
+    "from": "england",
+    "continent": "europe",
+    "seatsCount": 53,
+    "yearOpened": 2002,
+    "roof": "open",
+    "olympic": false,
+    "sponsor": true,
+    "personName": false,
+    "national": false
+   }
+  },
+  {
+   "id": "lord-s",
+   "name": "Lord's",
+   "aliases": [
+    "lords"
+   ],
+   "pop": 45,
+   "tags": {
+    "sport": "cricket",
+    "from": "england",
+    "continent": "europe",
+    "seatsCount": 31,
+    "yearOpened": 1814,
+    "roof": "open",
+    "olympic": true,
+    "sponsor": false,
+    "personName": true,
+    "national": false
+   }
+  },
+  {
+   "id": "mcg",
+   "name": "MCG",
+   "aliases": [
+    "melbourne cricket ground"
+   ],
+   "pop": 40,
+   "tags": {
+    "sport": "cricket",
+    "from": "australia",
+    "continent": "oceania",
+    "seatsCount": 100,
+    "yearOpened": 1853,
+    "roof": "open",
+    "olympic": true,
+    "sponsor": false,
+    "personName": false,
+    "national": false
+   }
+  },
+  {
+   "id": "tottenham-hotspur-stadium",
+   "name": "Tottenham Hotspur Stadium",
+   "aliases": [
+    "spurs stadium"
+   ],
+   "pop": 35,
+   "tags": {
+    "sport": "football",
+    "from": "england",
+    "continent": "europe",
+    "seatsCount": 62,
+    "yearOpened": 2019,
+    "roof": "open",
+    "olympic": false,
+    "sponsor": false,
+    "personName": false,
+    "national": false
+   }
+  },
+  {
+   "id": "signal-iduna-park",
+   "name": "Signal Iduna Park",
+   "aliases": [
+    "westfalenstadion"
+   ],
+   "pop": 35,
+   "tags": {
+    "sport": "football",
+    "from": "germany",
+    "continent": "europe",
+    "seatsCount": 81,
+    "yearOpened": 1974,
+    "roof": "open",
+    "olympic": false,
+    "sponsor": true,
+    "personName": false,
+    "national": false
+   }
+  },
+  {
+   "id": "estadio-azteca",
+   "name": "Estadio Azteca",
+   "aliases": [
+    "azteca",
+    "estadio banorte"
+   ],
+   "pop": 35,
+   "tags": {
+    "sport": "football",
+    "from": "other",
+    "continent": "americas",
+    "seatsCount": 87,
+    "yearOpened": 1966,
+    "roof": "open",
+    "olympic": true,
+    "sponsor": false,
+    "personName": false,
+    "national": true
+   }
+  },
+  {
+   "id": "fenway-park",
+   "name": "Fenway Park",
+   "aliases": [
+    "fenway"
+   ],
+   "pop": 35,
+   "tags": {
+    "sport": "baseball",
+    "from": "usa",
+    "continent": "americas",
+    "seatsCount": 37,
+    "yearOpened": 1912,
+    "roof": "open",
+    "olympic": false,
+    "sponsor": false,
+    "personName": false,
+    "national": false
+   }
+  },
+  {
+   "id": "augusta-national",
+   "name": "Augusta National",
+   "aliases": [
+    "augusta"
+   ],
+   "pop": 35,
+   "tags": {
+    "sport": "golf",
+    "from": "usa",
+    "continent": "americas",
+    "seatsCount": 40,
+    "yearOpened": 1933,
+    "roof": "open",
+    "olympic": false,
+    "sponsor": false,
+    "personName": false,
+    "national": false
+   }
+  },
+  {
+   "id": "st-james-park",
+   "name": "St James' Park",
+   "aliases": [
+    "st james park"
+   ],
+   "pop": 30,
+   "tags": {
+    "sport": "football",
+    "from": "england",
+    "continent": "europe",
+    "seatsCount": 52,
+    "yearOpened": 1880,
+    "roof": "open",
+    "olympic": true,
+    "sponsor": false,
+    "personName": true,
+    "national": false
+   }
+  },
+  {
+   "id": "stade-de-france",
+   "name": "Stade de France",
+   "pop": 30,
+   "tags": {
+    "sport": "football",
+    "from": "france",
+    "continent": "europe",
+    "seatsCount": 80,
+    "yearOpened": 1998,
+    "roof": "open",
+    "olympic": true,
+    "sponsor": false,
+    "personName": false,
+    "national": true
+   }
+  },
+  {
+   "id": "la-bombonera",
+   "name": "La Bombonera",
+   "aliases": [
+    "bombonera"
+   ],
+   "pop": 30,
+   "tags": {
+    "sport": "football",
+    "from": "argentina",
+    "continent": "americas",
+    "seatsCount": 54,
+    "yearOpened": 1940,
+    "roof": "open",
+    "olympic": false,
+    "sponsor": false,
+    "personName": false,
+    "national": false
+   }
+  },
+  {
+   "id": "murrayfield",
+   "name": "Murrayfield",
+   "pop": 30,
+   "tags": {
+    "sport": "rugby",
+    "from": "scotland",
+    "continent": "europe",
+    "seatsCount": 67,
+    "yearOpened": 1925,
+    "roof": "open",
+    "olympic": false,
+    "sponsor": false,
+    "personName": false,
+    "national": true
+   }
+  },
+  {
+   "id": "principality-stadium",
+   "name": "Principality Stadium",
+   "aliases": [
+    "millennium stadium"
+   ],
+   "pop": 30,
+   "tags": {
+    "sport": "rugby",
+    "from": "other",
+    "continent": "europe",
+    "seatsCount": 74,
+    "yearOpened": 1999,
+    "roof": "covered",
+    "olympic": false,
+    "sponsor": true,
+    "personName": false,
+    "national": true
+   }
+  },
+  {
+   "id": "roland-garros",
+   "name": "Roland Garros",
+   "aliases": [
+    "stade roland garros"
+   ],
+   "pop": 30,
+   "tags": {
+    "sport": "tennis",
+    "from": "france",
+    "continent": "europe",
+    "seatsCount": 15,
+    "yearOpened": 1928,
+    "roof": "covered",
+    "olympic": true,
+    "sponsor": false,
+    "personName": true,
+    "national": false
+   }
+  },
+  {
+   "id": "wrigley-field",
+   "name": "Wrigley Field",
+   "aliases": [
+    "wrigley"
+   ],
+   "pop": 30,
+   "tags": {
+    "sport": "baseball",
+    "from": "usa",
+    "continent": "americas",
+    "seatsCount": 41,
+    "yearOpened": 1914,
+    "roof": "open",
+    "olympic": false,
+    "sponsor": true,
+    "personName": false,
+    "national": false
+   }
+  },
+  {
+   "id": "rose-bowl",
+   "name": "Rose Bowl",
+   "pop": 30,
+   "tags": {
+    "sport": "nfl",
+    "from": "usa",
+    "continent": "americas",
+    "seatsCount": 89,
+    "yearOpened": 1922,
+    "roof": "open",
+    "olympic": true,
+    "sponsor": false,
+    "personName": false,
+    "national": false
+   }
+  },
+  {
+   "id": "st-andrews",
+   "name": "St Andrews",
+   "aliases": [
+    "old course",
+    "st andrews links"
+   ],
+   "pop": 30,
+   "tags": {
+    "sport": "golf",
+    "from": "scotland",
+    "continent": "europe",
+    "seatsCount": 40,
+    "yearOpened": 1552,
+    "roof": "open",
+    "olympic": false,
+    "sponsor": false,
+    "personName": true,
+    "national": false
+   }
+  },
+  {
+   "id": "monza",
+   "name": "Monza",
+   "aliases": [
+    "autodromo nazionale monza"
+   ],
+   "pop": 30,
+   "tags": {
+    "sport": "motor",
+    "from": "italy",
+    "continent": "europe",
+    "seatsCount": 118,
+    "yearOpened": 1922,
+    "roof": "open",
+    "olympic": false,
+    "sponsor": false,
+    "personName": false,
+    "national": false
+   }
+  },
+  {
+   "id": "monaco",
+   "name": "Monaco",
+   "aliases": [
+    "circuit de monaco",
+    "monte carlo"
+   ],
+   "pop": 30,
+   "tags": {
+    "sport": "motor",
+    "from": "other",
+    "continent": "europe",
+    "seatsCount": 37,
+    "yearOpened": 1929,
+    "roof": "open",
+    "olympic": false,
+    "sponsor": false,
+    "personName": false,
+    "national": false
+   }
+  },
+  {
+   "id": "white-hart-lane",
+   "name": "White Hart Lane",
+   "pop": 25,
+   "tags": {
+    "sport": "football",
+    "from": "england",
+    "continent": "europe",
+    "seatsCount": 36,
+    "yearOpened": 1899,
+    "roof": "open",
+    "olympic": false,
+    "sponsor": false,
+    "personName": false,
+    "national": false
+   }
+  },
+  {
+   "id": "goodison-park",
+   "name": "Goodison Park",
+   "pop": 25,
+   "tags": {
+    "sport": "football",
+    "from": "england",
+    "continent": "europe",
+    "seatsCount": 39,
+    "yearOpened": 1892,
+    "roof": "open",
+    "olympic": false,
+    "sponsor": false,
+    "personName": false,
+    "national": false
+   }
+  },
+  {
+   "id": "celtic-park",
+   "name": "Celtic Park",
+   "aliases": [
+    "parkhead"
+   ],
+   "pop": 25,
+   "tags": {
+    "sport": "football",
+    "from": "scotland",
+    "continent": "europe",
+    "seatsCount": 60,
+    "yearOpened": 1892,
+    "roof": "open",
+    "olympic": false,
+    "sponsor": false,
+    "personName": false,
+    "national": false
+   }
+  },
+  {
+   "id": "ibrox",
+   "name": "Ibrox",
+   "pop": 25,
+   "tags": {
+    "sport": "football",
+    "from": "scotland",
+    "continent": "europe",
+    "seatsCount": 50,
+    "yearOpened": 1899,
+    "roof": "open",
+    "olympic": false,
+    "sponsor": false,
+    "personName": false,
+    "national": false
+   }
+  },
+  {
+   "id": "hampden-park",
+   "name": "Hampden Park",
+   "aliases": [
+    "hampden"
+   ],
+   "pop": 25,
+   "tags": {
+    "sport": "football",
+    "from": "scotland",
+    "continent": "europe",
+    "seatsCount": 52,
+    "yearOpened": 1903,
+    "roof": "open",
+    "olympic": true,
+    "sponsor": false,
+    "personName": false,
+    "national": true
+   }
+  },
+  {
+   "id": "parc-des-princes",
+   "name": "Parc des Princes",
+   "pop": 25,
+   "tags": {
+    "sport": "football",
+    "from": "france",
+    "continent": "europe",
+    "seatsCount": 48,
+    "yearOpened": 1972,
+    "roof": "open",
+    "olympic": true,
+    "sponsor": false,
+    "personName": false,
+    "national": false
+   }
+  },
+  {
+   "id": "croke-park",
+   "name": "Croke Park",
+   "pop": 25,
+   "tags": {
+    "sport": "other",
+    "from": "other",
+    "continent": "europe",
+    "seatsCount": 82,
+    "yearOpened": 1913,
+    "roof": "open",
+    "olympic": false,
+    "sponsor": false,
+    "personName": false,
+    "national": false
+   }
+  },
+  {
+   "id": "the-oval",
+   "name": "The Oval",
+   "aliases": [
+    "kia oval",
+    "oval"
+   ],
+   "pop": 25,
+   "tags": {
+    "sport": "cricket",
+    "from": "england",
+    "continent": "europe",
+    "seatsCount": 27,
+    "yearOpened": 1845,
+    "roof": "open",
+    "olympic": false,
+    "sponsor": false,
+    "personName": false,
+    "national": false
+   }
+  },
+  {
+   "id": "staples-center",
+   "name": "Staples Center",
+   "aliases": [
+    "crypto.com arena"
+   ],
+   "pop": 25,
+   "tags": {
+    "sport": "basketball",
+    "from": "usa",
+    "continent": "americas",
+    "seatsCount": 19,
+    "yearOpened": 1999,
+    "roof": "covered",
+    "olympic": false,
+    "sponsor": true,
+    "personName": false,
+    "national": false
+   }
+  },
+  {
+   "id": "dodger-stadium",
+   "name": "Dodger Stadium",
+   "pop": 25,
+   "tags": {
+    "sport": "baseball",
+    "from": "usa",
+    "continent": "americas",
+    "seatsCount": 56,
+    "yearOpened": 1962,
+    "roof": "open",
+    "olympic": false,
+    "sponsor": false,
+    "personName": false,
+    "national": false
+   }
+  },
+  {
+   "id": "metlife-stadium",
+   "name": "MetLife Stadium",
+   "aliases": [
+    "metlife",
+    "giants stadium"
+   ],
+   "pop": 25,
+   "tags": {
+    "sport": "nfl",
+    "from": "usa",
+    "continent": "americas",
+    "seatsCount": 82,
+    "yearOpened": 2010,
+    "roof": "open",
+    "olympic": false,
+    "sponsor": true,
+    "personName": false,
+    "national": false
+   }
+  },
+  {
+   "id": "superdome",
+   "name": "Superdome",
+   "aliases": [
+    "caesars superdome",
+    "louisiana superdome"
+   ],
+   "pop": 25,
+   "tags": {
+    "sport": "nfl",
+    "from": "usa",
+    "continent": "americas",
+    "seatsCount": 73,
+    "yearOpened": 1975,
+    "roof": "covered",
+    "olympic": false,
+    "sponsor": false,
+    "personName": false,
+    "national": false
+   }
+  },
+  {
+   "id": "indianapolis-motor-speedway",
+   "name": "Indianapolis Motor Speedway",
+   "aliases": [
+    "indy",
+    "indianapolis",
+    "brickyard"
+   ],
+   "pop": 25,
+   "tags": {
+    "sport": "motor",
+    "from": "usa",
+    "continent": "americas",
+    "seatsCount": 257,
+    "yearOpened": 1909,
+    "roof": "open",
+    "olympic": false,
+    "sponsor": false,
+    "personName": false,
+    "national": false
+   }
+  },
+  {
+   "id": "ascot",
+   "name": "Ascot",
+   "aliases": [
+    "royal ascot"
+   ],
+   "pop": 25,
+   "tags": {
+    "sport": "horses",
+    "from": "england",
+    "continent": "europe",
+    "seatsCount": 80,
+    "yearOpened": 1711,
+    "roof": "open",
+    "olympic": false,
+    "sponsor": false,
+    "personName": false,
+    "national": false
+   }
+  },
+  {
+   "id": "aintree",
+   "name": "Aintree",
+   "aliases": [
+    "grand national"
+   ],
+   "pop": 25,
+   "tags": {
+    "sport": "horses",
+    "from": "england",
+    "continent": "europe",
+    "seatsCount": 75,
+    "yearOpened": 1829,
+    "roof": "open",
+    "olympic": false,
+    "sponsor": false,
+    "personName": false,
+    "national": false
+   }
+  },
+  {
+   "id": "bird-s-nest",
+   "name": "Bird's Nest",
+   "aliases": [
+    "beijing national stadium"
+   ],
+   "pop": 25,
+   "tags": {
+    "sport": "athletics",
+    "from": "other",
+    "continent": "asia",
+    "seatsCount": 80,
+    "yearOpened": 2008,
+    "roof": "open",
+    "olympic": true,
+    "sponsor": false,
+    "personName": false,
+    "national": true
+   }
+  },
+  {
+   "id": "colosseum",
+   "name": "Colosseum",
+   "aliases": [
+    "roman colosseum"
+   ],
+   "pop": 25,
+   "tags": {
+    "sport": "other",
+    "from": "italy",
+    "continent": "europe",
+    "seatsCount": 50,
+    "yearOpened": 80,
+    "roof": "open",
+    "olympic": false,
+    "sponsor": false,
+    "personName": false,
+    "national": false
+   }
+  },
+  {
+   "id": "highbury",
+   "name": "Highbury",
+   "pop": 20,
+   "tags": {
+    "sport": "football",
+    "from": "england",
+    "continent": "europe",
+    "seatsCount": 38,
+    "yearOpened": 1913,
+    "roof": "open",
+    "olympic": false,
+    "sponsor": false,
+    "personName": false,
+    "national": false
+   }
+  },
+  {
+   "id": "villa-park",
+   "name": "Villa Park",
+   "pop": 20,
+   "tags": {
+    "sport": "football",
+    "from": "england",
+    "continent": "europe",
+    "seatsCount": 42,
+    "yearOpened": 1897,
+    "roof": "open",
+    "olympic": false,
+    "sponsor": false,
+    "personName": false,
+    "national": false
+   }
+  },
+  {
+   "id": "olympiastadion",
+   "name": "Olympiastadion",
+   "aliases": [
+    "berlin olympic stadium"
+   ],
+   "pop": 20,
+   "tags": {
+    "sport": "athletics",
+    "from": "germany",
+    "continent": "europe",
+    "seatsCount": 74,
+    "yearOpened": 1936,
+    "roof": "open",
+    "olympic": true,
+    "sponsor": false,
+    "personName": false,
+    "national": true
+   }
+  },
+  {
+   "id": "metropolitano",
+   "name": "Metropolitano",
+   "aliases": [
+    "wanda metropolitano",
+    "riyadh air metropolitano"
+   ],
+   "pop": 20,
+   "tags": {
+    "sport": "football",
+    "from": "spain",
+    "continent": "europe",
+    "seatsCount": 70,
+    "yearOpened": 2017,
+    "roof": "open",
+    "olympic": false,
+    "sponsor": true,
+    "personName": false,
+    "national": false
+   }
+  },
+  {
+   "id": "arthur-ashe-stadium",
+   "name": "Arthur Ashe Stadium",
+   "aliases": [
+    "flushing meadows"
+   ],
+   "pop": 20,
+   "tags": {
+    "sport": "tennis",
+    "from": "usa",
+    "continent": "americas",
+    "seatsCount": 24,
+    "yearOpened": 1997,
+    "roof": "covered",
+    "olympic": false,
+    "sponsor": false,
+    "personName": true,
+    "national": false
+   }
+  },
+  {
+   "id": "lambeau-field",
+   "name": "Lambeau Field",
+   "aliases": [
+    "lambeau"
+   ],
+   "pop": 20,
+   "tags": {
+    "sport": "nfl",
+    "from": "usa",
+    "continent": "americas",
+    "seatsCount": 81,
+    "yearOpened": 1957,
+    "roof": "open",
+    "olympic": false,
+    "sponsor": false,
+    "personName": true,
+    "national": false
+   }
+  },
+  {
+   "id": "at-t-stadium",
+   "name": "AT&T Stadium",
+   "aliases": [
+    "cowboys stadium",
+    "jerryworld"
+   ],
+   "pop": 20,
+   "tags": {
+    "sport": "nfl",
+    "from": "usa",
+    "continent": "americas",
+    "seatsCount": 80,
+    "yearOpened": 2009,
+    "roof": "covered",
+    "olympic": false,
+    "sponsor": true,
+    "personName": false,
+    "national": false
+   }
+  },
+  {
+   "id": "sofi-stadium",
+   "name": "SoFi Stadium",
+   "aliases": [
+    "sofi"
+   ],
+   "pop": 20,
+   "tags": {
+    "sport": "nfl",
+    "from": "usa",
+    "continent": "americas",
+    "seatsCount": 70,
+    "yearOpened": 2020,
+    "roof": "covered",
+    "olympic": false,
+    "sponsor": true,
+    "personName": false,
+    "national": false
+   }
+  },
+  {
+   "id": "daytona",
+   "name": "Daytona",
+   "aliases": [
+    "daytona international speedway"
+   ],
+   "pop": 20,
+   "tags": {
+    "sport": "motor",
+    "from": "usa",
+    "continent": "americas",
+    "seatsCount": 101,
+    "yearOpened": 1959,
+    "roof": "open",
+    "olympic": false,
+    "sponsor": false,
+    "personName": false,
+    "national": false
+   }
+  },
+  {
+   "id": "le-mans",
+   "name": "Le Mans",
+   "aliases": [
+    "circuit de la sarthe"
+   ],
+   "pop": 20,
+   "tags": {
+    "sport": "motor",
+    "from": "france",
+    "continent": "europe",
+    "seatsCount": 100,
+    "yearOpened": 1923,
+    "roof": "open",
+    "olympic": false,
+    "sponsor": false,
+    "personName": false,
+    "national": false
+   }
+  },
+  {
+   "id": "cheltenham",
+   "name": "Cheltenham",
+   "aliases": [
+    "cheltenham racecourse"
+   ],
+   "pop": 20,
+   "tags": {
+    "sport": "horses",
+    "from": "england",
+    "continent": "europe",
+    "seatsCount": 70,
+    "yearOpened": 1831,
+    "roof": "open",
+    "olympic": false,
+    "sponsor": false,
+    "personName": false,
+    "national": false
+   }
+  },
+  {
+   "id": "london-stadium",
+   "name": "London Stadium",
+   "aliases": [
+    "olympic stadium",
+    "london olympic stadium"
+   ],
+   "pop": 20,
+   "tags": {
+    "sport": "football",
+    "from": "england",
+    "continent": "europe",
+    "seatsCount": 62,
+    "yearOpened": 2012,
+    "roof": "open",
+    "olympic": true,
+    "sponsor": false,
+    "personName": false,
+    "national": false
+   }
+  },
+  {
+   "id": "o2-arena",
+   "name": "O2 Arena",
+   "aliases": [
+    "the o2"
+   ],
+   "pop": 20,
+   "tags": {
+    "sport": "other",
+    "from": "england",
+    "continent": "europe",
+    "seatsCount": 20,
+    "yearOpened": 2007,
+    "roof": "covered",
+    "olympic": true,
+    "sponsor": true,
+    "personName": false,
+    "national": false
+   }
+  },
+  {
+   "id": "el-monumental",
+   "name": "El Monumental",
+   "aliases": [
+    "monumental",
+    "mas monumental"
+   ],
+   "pop": 15,
+   "tags": {
+    "sport": "football",
+    "from": "argentina",
+    "continent": "americas",
+    "seatsCount": 85,
+    "yearOpened": 1938,
+    "roof": "open",
+    "olympic": false,
+    "sponsor": false,
+    "personName": false,
+    "national": true
+   }
+  },
+  {
+   "id": "johan-cruyff-arena",
+   "name": "Johan Cruyff Arena",
+   "aliases": [
+    "amsterdam arena"
+   ],
+   "pop": 15,
+   "tags": {
+    "sport": "football",
+    "from": "other",
+    "continent": "europe",
+    "seatsCount": 55,
+    "yearOpened": 1996,
+    "roof": "covered",
+    "olympic": false,
+    "sponsor": false,
+    "personName": true,
+    "national": false
+   }
+  },
+  {
+   "id": "aviva-stadium",
+   "name": "Aviva Stadium",
+   "aliases": [
+    "lansdowne road"
+   ],
+   "pop": 15,
+   "tags": {
+    "sport": "rugby",
+    "from": "other",
+    "continent": "europe",
+    "seatsCount": 51,
+    "yearOpened": 2010,
+    "roof": "open",
+    "olympic": false,
+    "sponsor": true,
+    "personName": false,
+    "national": true
+   }
+  },
+  {
+   "id": "eden-park",
+   "name": "Eden Park",
+   "pop": 15,
+   "tags": {
+    "sport": "rugby",
+    "from": "other",
+    "continent": "oceania",
+    "seatsCount": 50,
+    "yearOpened": 1900,
+    "roof": "open",
+    "olympic": false,
+    "sponsor": false,
+    "personName": false,
+    "national": true
+   }
+  },
+  {
+   "id": "scg",
+   "name": "SCG",
+   "aliases": [
+    "sydney cricket ground"
+   ],
+   "pop": 15,
+   "tags": {
+    "sport": "cricket",
+    "from": "australia",
+    "continent": "oceania",
+    "seatsCount": 48,
+    "yearOpened": 1848,
+    "roof": "open",
+    "olympic": false,
+    "sponsor": false,
+    "personName": false,
+    "national": false
+   }
+  },
+  {
+   "id": "eden-gardens",
+   "name": "Eden Gardens",
+   "pop": 15,
+   "tags": {
+    "sport": "cricket",
+    "from": "other",
+    "continent": "asia",
+    "seatsCount": 68,
+    "yearOpened": 1864,
+    "roof": "open",
+    "olympic": false,
+    "sponsor": false,
+    "personName": false,
+    "national": false
+   }
+  },
+  {
+   "id": "rod-laver-arena",
+   "name": "Rod Laver Arena",
+   "aliases": [
+    "melbourne park"
+   ],
+   "pop": 15,
+   "tags": {
+    "sport": "tennis",
+    "from": "australia",
+    "continent": "oceania",
+    "seatsCount": 15,
+    "yearOpened": 1988,
+    "roof": "covered",
+    "olympic": false,
+    "sponsor": false,
+    "personName": true,
+    "national": false
+   }
+  },
+  {
+   "id": "la-coliseum",
+   "name": "LA Coliseum",
+   "aliases": [
+    "los angeles memorial coliseum",
+    "coliseum"
+   ],
+   "pop": 15,
+   "tags": {
+    "sport": "nfl",
+    "from": "usa",
+    "continent": "americas",
+    "seatsCount": 77,
+    "yearOpened": 1923,
+    "roof": "open",
+    "olympic": true,
+    "sponsor": false,
+    "personName": false,
+    "national": false
+   }
+  },
+  {
+   "id": "spa",
+   "name": "Spa",
+   "aliases": [
+    "spa-francorchamps"
+   ],
+   "pop": 15,
+   "tags": {
+    "sport": "motor",
+    "from": "other",
+    "continent": "europe",
+    "seatsCount": 70,
+    "yearOpened": 1921,
+    "roof": "open",
+    "olympic": false,
+    "sponsor": false,
+    "personName": false,
+    "national": false
+   }
+  },
+  {
+   "id": "nurburgring",
+   "name": "Nürburgring",
+   "aliases": [
+    "nurburgring"
+   ],
+   "pop": 15,
+   "tags": {
+    "sport": "motor",
+    "from": "germany",
+    "continent": "europe",
+    "seatsCount": 150,
+    "yearOpened": 1927,
+    "roof": "open",
+    "olympic": false,
+    "sponsor": false,
+    "personName": false,
+    "national": false
+   }
+  },
+  {
+   "id": "churchill-downs",
+   "name": "Churchill Downs",
+   "aliases": [
+    "kentucky derby"
+   ],
+   "pop": 15,
+   "tags": {
+    "sport": "horses",
+    "from": "usa",
+    "continent": "americas",
+    "seatsCount": 170,
+    "yearOpened": 1875,
+    "roof": "open",
+    "olympic": false,
+    "sponsor": false,
+    "personName": false,
+    "national": false
+   }
+  },
+  {
+   "id": "crucible-theatre",
+   "name": "Crucible Theatre",
+   "aliases": [
+    "the crucible"
+   ],
+   "pop": 15,
+   "tags": {
+    "sport": "other",
+    "from": "england",
+    "continent": "europe",
+    "seatsCount": 1,
+    "yearOpened": 1971,
+    "roof": "covered",
+    "olympic": false,
+    "sponsor": false,
+    "personName": false,
+    "national": false
+   }
+  },
+  {
+   "id": "alexandra-palace",
+   "name": "Alexandra Palace",
+   "aliases": [
+    "ally pally"
+   ],
+   "pop": 15,
+   "tags": {
+    "sport": "other",
+    "from": "england",
+    "continent": "europe",
+    "seatsCount": 3,
+    "yearOpened": 1873,
+    "roof": "covered",
+    "olympic": false,
+    "sponsor": false,
+    "personName": false,
+    "national": false
+   }
+  },
+  {
+   "id": "edgbaston",
+   "name": "Edgbaston",
+   "pop": 10,
+   "tags": {
+    "sport": "cricket",
+    "from": "england",
+    "continent": "europe",
+    "seatsCount": 25,
+    "yearOpened": 1886,
+    "roof": "open",
+    "olympic": false,
+    "sponsor": false,
+    "personName": false,
+    "national": false
+   }
+  },
+  {
+   "id": "headingley",
+   "name": "Headingley",
+   "pop": 10,
+   "tags": {
+    "sport": "cricket",
+    "from": "england",
+    "continent": "europe",
+    "seatsCount": 18,
+    "yearOpened": 1890,
+    "roof": "open",
+    "olympic": false,
+    "sponsor": false,
+    "personName": false,
+    "national": false
+   }
+  },
+  {
+   "id": "narendra-modi-stadium",
+   "name": "Narendra Modi Stadium",
+   "aliases": [
+    "motera"
+   ],
+   "pop": 10,
+   "tags": {
+    "sport": "cricket",
+    "from": "other",
+    "continent": "asia",
+    "seatsCount": 132,
+    "yearOpened": 2020,
+    "roof": "open",
+    "olympic": false,
+    "sponsor": false,
+    "personName": true,
+    "national": true
+   }
+  },
+  {
+   "id": "united-center",
+   "name": "United Center",
+   "pop": 10,
+   "tags": {
+    "sport": "basketball",
+    "from": "usa",
+    "continent": "americas",
+    "seatsCount": 21,
+    "yearOpened": 1994,
+    "roof": "covered",
+    "olympic": false,
+    "sponsor": true,
+    "personName": false,
+    "national": false
+   }
+  },
+  {
+   "id": "td-garden",
+   "name": "TD Garden",
+   "aliases": [
+    "boston garden"
+   ],
+   "pop": 10,
+   "tags": {
+    "sport": "basketball",
+    "from": "usa",
+    "continent": "americas",
+    "seatsCount": 19,
+    "yearOpened": 1995,
+    "roof": "covered",
+    "olympic": false,
+    "sponsor": true,
+    "personName": false,
+    "national": false
+   }
+  },
+  {
+   "id": "arrowhead",
+   "name": "Arrowhead",
+   "aliases": [
+    "arrowhead stadium",
+    "geha field"
+   ],
+   "pop": 10,
+   "tags": {
+    "sport": "nfl",
+    "from": "usa",
+    "continent": "americas",
+    "seatsCount": 76,
+    "yearOpened": 1972,
+    "roof": "open",
+    "olympic": false,
+    "sponsor": false,
+    "personName": false,
+    "national": false
+   }
+  },
+  {
+   "id": "pebble-beach",
+   "name": "Pebble Beach",
+   "pop": 10,
+   "tags": {
+    "sport": "golf",
+    "from": "usa",
+    "continent": "americas",
+    "seatsCount": 30,
+    "yearOpened": 1919,
+    "roof": "open",
+    "olympic": false,
+    "sponsor": false,
+    "personName": false,
+    "national": false
+   }
+  },
+  {
+   "id": "suzuka",
+   "name": "Suzuka",
+   "pop": 10,
+   "tags": {
+    "sport": "motor",
+    "from": "other",
+    "continent": "asia",
+    "seatsCount": 155,
+    "yearOpened": 1962,
+    "roof": "open",
+    "olympic": false,
+    "sponsor": false,
+    "personName": false,
+    "national": false
+   }
+  },
+  {
+   "id": "circus-maximus",
+   "name": "Circus Maximus",
+   "pop": 10,
+   "tags": {
+    "sport": "horses",
+    "from": "italy",
+    "continent": "europe",
+    "seatsCount": 150,
+    "yearOpened": -500,
+    "roof": "open",
+    "olympic": false,
+    "sponsor": false,
+    "personName": false,
+    "national": false
+   }
+  },
+  {
+   "id": "panathenaic-stadium",
+   "name": "Panathenaic Stadium",
+   "aliases": [
+    "kallimarmaro"
+   ],
+   "pop": 10,
+   "tags": {
+    "sport": "athletics",
+    "from": "other",
+    "continent": "europe",
+    "seatsCount": 45,
+    "yearOpened": 1896,
+    "roof": "open",
+    "olympic": true,
+    "sponsor": false,
+    "personName": false,
+    "national": false
+   }
+  },
+  {
+   "id": "optus-stadium",
+   "name": "Optus Stadium",
+   "aliases": [
+    "perth stadium"
+   ],
+   "pop": 5,
+   "tags": {
+    "sport": "other",
+    "from": "australia",
+    "continent": "oceania",
+    "seatsCount": 61,
+    "yearOpened": 2018,
+    "roof": "open",
+    "olympic": false,
+    "sponsor": true,
+    "personName": false,
+    "national": false
+   }
+  }
+ ]
+}

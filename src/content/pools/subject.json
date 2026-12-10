@@ -1,0 +1,1378 @@
+{
+ "id": "subject",
+ "title": "School and college subjects",
+ "rules": "A subject you can study at school, college or university, by its usual name (maths, history, psychology). Single topics inside a subject count when they're taught as their own class (algebra, chemistry). branch = science, maths, language, humanities (history, geography, religion, philosophy, politics, social sciences), arts (art, music, drama, dance, design, writing, media), practical (sport, cooking, making things), tech (computing, engineering), business (business, money, law), health (medicine, nursing, care). school = taught at most secondary or high schools. primary = taught at most primary or elementary schools. lab = has experiments in a lab. numbers = lots of numbers and calculations. essays = mostly marked on written essays. endsOlogy = its name ends in -ology.",
+ "source": "Hand-made list: scripts/pools/lists/subject.txt (npm run pool:list subject)",
+ "built": "2026-12-10",
+ "answers": [
+  {
+   "id": "maths",
+   "name": "Maths",
+   "aliases": [
+    "math",
+    "mathematics"
+   ],
+   "pop": 100,
+   "tags": {
+    "branch": "maths",
+    "school": true,
+    "primary": true,
+    "lab": false,
+    "numbers": true,
+    "essays": false,
+    "endsOlogy": false
+   }
+  },
+  {
+   "id": "english",
+   "name": "English",
+   "aliases": [
+    "english language",
+    "english literature",
+    "literature"
+   ],
+   "pop": 95,
+   "tags": {
+    "branch": "language",
+    "school": true,
+    "primary": true,
+    "lab": false,
+    "numbers": false,
+    "essays": true,
+    "endsOlogy": false
+   }
+  },
+  {
+   "id": "science",
+   "name": "Science",
+   "aliases": [
+    "general science"
+   ],
+   "pop": 90,
+   "tags": {
+    "branch": "science",
+    "school": true,
+    "primary": true,
+    "lab": true,
+    "numbers": false,
+    "essays": false,
+    "endsOlogy": false
+   }
+  },
+  {
+   "id": "history",
+   "name": "History",
+   "pop": 90,
+   "tags": {
+    "branch": "humanities",
+    "school": true,
+    "primary": true,
+    "lab": false,
+    "numbers": false,
+    "essays": true,
+    "endsOlogy": false
+   }
+  },
+  {
+   "id": "geography",
+   "name": "Geography",
+   "aliases": [
+    "geog"
+   ],
+   "pop": 85,
+   "tags": {
+    "branch": "humanities",
+    "school": true,
+    "primary": true,
+    "lab": false,
+    "numbers": false,
+    "essays": true,
+    "endsOlogy": false
+   }
+  },
+  {
+   "id": "art",
+   "name": "Art",
+   "aliases": [
+    "art and design",
+    "fine art"
+   ],
+   "pop": 85,
+   "tags": {
+    "branch": "arts",
+    "school": true,
+    "primary": true,
+    "lab": false,
+    "numbers": false,
+    "essays": false,
+    "endsOlogy": false
+   }
+  },
+  {
+   "id": "pe",
+   "name": "PE",
+   "aliases": [
+    "physical education",
+    "gym",
+    "p.e.",
+    "sport",
+    "games"
+   ],
+   "pop": 85,
+   "tags": {
+    "branch": "practical",
+    "school": true,
+    "primary": true,
+    "lab": false,
+    "numbers": false,
+    "essays": false,
+    "endsOlogy": false
+   }
+  },
+  {
+   "id": "music",
+   "name": "Music",
+   "pop": 80,
+   "tags": {
+    "branch": "arts",
+    "school": true,
+    "primary": true,
+    "lab": false,
+    "numbers": false,
+    "essays": false,
+    "endsOlogy": false
+   }
+  },
+  {
+   "id": "chemistry",
+   "name": "Chemistry",
+   "aliases": [
+    "chem"
+   ],
+   "pop": 80,
+   "tags": {
+    "branch": "science",
+    "school": true,
+    "primary": false,
+    "lab": true,
+    "numbers": true,
+    "essays": false,
+    "endsOlogy": false
+   }
+  },
+  {
+   "id": "physics",
+   "name": "Physics",
+   "pop": 80,
+   "tags": {
+    "branch": "science",
+    "school": true,
+    "primary": false,
+    "lab": true,
+    "numbers": true,
+    "essays": false,
+    "endsOlogy": false
+   }
+  },
+  {
+   "id": "biology",
+   "name": "Biology",
+   "aliases": [
+    "bio"
+   ],
+   "pop": 80,
+   "tags": {
+    "branch": "science",
+    "school": true,
+    "primary": false,
+    "lab": true,
+    "numbers": false,
+    "essays": false,
+    "endsOlogy": true
+   }
+  },
+  {
+   "id": "french",
+   "name": "French",
+   "pop": 75,
+   "tags": {
+    "branch": "language",
+    "school": true,
+    "primary": false,
+    "lab": false,
+    "numbers": false,
+    "essays": false,
+    "endsOlogy": false
+   }
+  },
+  {
+   "id": "spanish",
+   "name": "Spanish",
+   "pop": 75,
+   "tags": {
+    "branch": "language",
+    "school": true,
+    "primary": false,
+    "lab": false,
+    "numbers": false,
+    "essays": false,
+    "endsOlogy": false
+   }
+  },
+  {
+   "id": "computing",
+   "name": "Computing",
+   "aliases": [
+    "computer science",
+    "it",
+    "ict",
+    "information technology",
+    "comp sci",
+    "coding"
+   ],
+   "pop": 70,
+   "tags": {
+    "branch": "tech",
+    "school": true,
+    "primary": true,
+    "lab": false,
+    "numbers": true,
+    "essays": false,
+    "endsOlogy": false
+   }
+  },
+  {
+   "id": "drama",
+   "name": "Drama",
+   "aliases": [
+    "theatre",
+    "theater"
+   ],
+   "pop": 65,
+   "tags": {
+    "branch": "arts",
+    "school": true,
+    "primary": false,
+    "lab": false,
+    "numbers": false,
+    "essays": false,
+    "endsOlogy": false
+   }
+  },
+  {
+   "id": "psychology",
+   "name": "Psychology",
+   "aliases": [
+    "psych"
+   ],
+   "pop": 65,
+   "tags": {
+    "branch": "humanities",
+    "school": true,
+    "primary": false,
+    "lab": false,
+    "numbers": false,
+    "essays": true,
+    "endsOlogy": true
+   }
+  },
+  {
+   "id": "german",
+   "name": "German",
+   "pop": 60,
+   "tags": {
+    "branch": "language",
+    "school": true,
+    "primary": false,
+    "lab": false,
+    "numbers": false,
+    "essays": false,
+    "endsOlogy": false
+   }
+  },
+  {
+   "id": "economics",
+   "name": "Economics",
+   "aliases": [
+    "econ",
+    "econs"
+   ],
+   "pop": 60,
+   "tags": {
+    "branch": "business",
+    "school": true,
+    "primary": false,
+    "lab": false,
+    "numbers": true,
+    "essays": true,
+    "endsOlogy": false
+   }
+  },
+  {
+   "id": "religious-education",
+   "name": "Religious education",
+   "aliases": [
+    "re",
+    "religious studies",
+    "rs",
+    "religion"
+   ],
+   "pop": 55,
+   "tags": {
+    "branch": "humanities",
+    "school": true,
+    "primary": true,
+    "lab": false,
+    "numbers": false,
+    "essays": true,
+    "endsOlogy": false
+   }
+  },
+  {
+   "id": "medicine",
+   "name": "Medicine",
+   "pop": 55,
+   "tags": {
+    "branch": "health",
+    "school": false,
+    "primary": false,
+    "lab": true,
+    "numbers": false,
+    "essays": false,
+    "endsOlogy": false
+   }
+  },
+  {
+   "id": "business-studies",
+   "name": "Business studies",
+   "aliases": [
+    "business"
+   ],
+   "pop": 50,
+   "tags": {
+    "branch": "business",
+    "school": true,
+    "primary": false,
+    "lab": false,
+    "numbers": true,
+    "essays": true,
+    "endsOlogy": false
+   }
+  },
+  {
+   "id": "philosophy",
+   "name": "Philosophy",
+   "pop": 50,
+   "tags": {
+    "branch": "humanities",
+    "school": false,
+    "primary": false,
+    "lab": false,
+    "numbers": false,
+    "essays": true,
+    "endsOlogy": false
+   }
+  },
+  {
+   "id": "law",
+   "name": "Law",
+   "pop": 50,
+   "tags": {
+    "branch": "business",
+    "school": false,
+    "primary": false,
+    "lab": false,
+    "numbers": false,
+    "essays": true,
+    "endsOlogy": false
+   }
+  },
+  {
+   "id": "engineering",
+   "name": "Engineering",
+   "pop": 50,
+   "tags": {
+    "branch": "tech",
+    "school": false,
+    "primary": false,
+    "lab": true,
+    "numbers": true,
+    "essays": false,
+    "endsOlogy": false
+   }
+  },
+  {
+   "id": "design-and-technology",
+   "name": "Design and technology",
+   "aliases": [
+    "dt",
+    "d&t",
+    "design technology"
+   ],
+   "pop": 45,
+   "tags": {
+    "branch": "practical",
+    "school": true,
+    "primary": false,
+    "lab": false,
+    "numbers": false,
+    "essays": false,
+    "endsOlogy": false
+   }
+  },
+  {
+   "id": "home-economics",
+   "name": "Home economics",
+   "aliases": [
+    "food technology",
+    "food tech",
+    "cooking",
+    "home ec"
+   ],
+   "pop": 45,
+   "tags": {
+    "branch": "practical",
+    "school": true,
+    "primary": false,
+    "lab": false,
+    "numbers": false,
+    "essays": false,
+    "endsOlogy": false
+   }
+  },
+  {
+   "id": "sociology",
+   "name": "Sociology",
+   "pop": 45,
+   "tags": {
+    "branch": "humanities",
+    "school": true,
+    "primary": false,
+    "lab": false,
+    "numbers": false,
+    "essays": true,
+    "endsOlogy": true
+   }
+  },
+  {
+   "id": "latin",
+   "name": "Latin",
+   "pop": 40,
+   "tags": {
+    "branch": "language",
+    "school": false,
+    "primary": false,
+    "lab": false,
+    "numbers": false,
+    "essays": false,
+    "endsOlogy": false
+   }
+  },
+  {
+   "id": "politics",
+   "name": "Politics",
+   "aliases": [
+    "government",
+    "political science",
+    "government and politics"
+   ],
+   "pop": 40,
+   "tags": {
+    "branch": "humanities",
+    "school": true,
+    "primary": false,
+    "lab": false,
+    "numbers": false,
+    "essays": true,
+    "endsOlogy": false
+   }
+  },
+  {
+   "id": "media-studies",
+   "name": "Media studies",
+   "aliases": [
+    "media"
+   ],
+   "pop": 35,
+   "tags": {
+    "branch": "arts",
+    "school": true,
+    "primary": false,
+    "lab": false,
+    "numbers": false,
+    "essays": true,
+    "endsOlogy": false
+   }
+  },
+  {
+   "id": "accounting",
+   "name": "Accounting",
+   "aliases": [
+    "accountancy"
+   ],
+   "pop": 35,
+   "tags": {
+    "branch": "business",
+    "school": false,
+    "primary": false,
+    "lab": false,
+    "numbers": true,
+    "essays": false,
+    "endsOlogy": false
+   }
+  },
+  {
+   "id": "nursing",
+   "name": "Nursing",
+   "pop": 35,
+   "tags": {
+    "branch": "health",
+    "school": false,
+    "primary": false,
+    "lab": false,
+    "numbers": false,
+    "essays": false,
+    "endsOlogy": false
+   }
+  },
+  {
+   "id": "dance",
+   "name": "Dance",
+   "pop": 35,
+   "tags": {
+    "branch": "arts",
+    "school": true,
+    "primary": false,
+    "lab": false,
+    "numbers": false,
+    "essays": false,
+    "endsOlogy": false
+   }
+  },
+  {
+   "id": "algebra",
+   "name": "Algebra",
+   "pop": 35,
+   "tags": {
+    "branch": "maths",
+    "school": true,
+    "primary": false,
+    "lab": false,
+    "numbers": true,
+    "essays": false,
+    "endsOlogy": false
+   }
+  },
+  {
+   "id": "architecture",
+   "name": "Architecture",
+   "pop": 30,
+   "tags": {
+    "branch": "arts",
+    "school": false,
+    "primary": false,
+    "lab": false,
+    "numbers": true,
+    "essays": false,
+    "endsOlogy": false
+   }
+  },
+  {
+   "id": "statistics",
+   "name": "Statistics",
+   "aliases": [
+    "stats"
+   ],
+   "pop": 30,
+   "tags": {
+    "branch": "maths",
+    "school": false,
+    "primary": false,
+    "lab": false,
+    "numbers": true,
+    "essays": false,
+    "endsOlogy": false
+   }
+  },
+  {
+   "id": "geometry",
+   "name": "Geometry",
+   "pop": 30,
+   "tags": {
+    "branch": "maths",
+    "school": true,
+    "primary": false,
+    "lab": false,
+    "numbers": true,
+    "essays": false,
+    "endsOlogy": false
+   }
+  },
+  {
+   "id": "calculus",
+   "name": "Calculus",
+   "pop": 30,
+   "tags": {
+    "branch": "maths",
+    "school": false,
+    "primary": false,
+    "lab": false,
+    "numbers": true,
+    "essays": false,
+    "endsOlogy": false
+   }
+  },
+  {
+   "id": "astronomy",
+   "name": "Astronomy",
+   "pop": 25,
+   "tags": {
+    "branch": "science",
+    "school": false,
+    "primary": false,
+    "lab": false,
+    "numbers": true,
+    "essays": false,
+    "endsOlogy": false
+   }
+  },
+  {
+   "id": "geology",
+   "name": "Geology",
+   "pop": 25,
+   "tags": {
+    "branch": "science",
+    "school": false,
+    "primary": false,
+    "lab": true,
+    "numbers": false,
+    "essays": false,
+    "endsOlogy": true
+   }
+  },
+  {
+   "id": "creative-writing",
+   "name": "Creative writing",
+   "pop": 25,
+   "tags": {
+    "branch": "arts",
+    "school": false,
+    "primary": false,
+    "lab": false,
+    "numbers": false,
+    "essays": true,
+    "endsOlogy": false
+   }
+  },
+  {
+   "id": "photography",
+   "name": "Photography",
+   "pop": 25,
+   "tags": {
+    "branch": "arts",
+    "school": false,
+    "primary": false,
+    "lab": false,
+    "numbers": false,
+    "essays": false,
+    "endsOlogy": false
+   }
+  },
+  {
+   "id": "woodwork",
+   "name": "Woodwork",
+   "aliases": [
+    "shop class",
+    "woodshop",
+    "carpentry"
+   ],
+   "pop": 25,
+   "tags": {
+    "branch": "practical",
+    "school": true,
+    "primary": false,
+    "lab": false,
+    "numbers": false,
+    "essays": false,
+    "endsOlogy": false
+   }
+  },
+  {
+   "id": "anthropology",
+   "name": "Anthropology",
+   "pop": 20,
+   "tags": {
+    "branch": "humanities",
+    "school": false,
+    "primary": false,
+    "lab": false,
+    "numbers": false,
+    "essays": true,
+    "endsOlogy": true
+   }
+  },
+  {
+   "id": "classics",
+   "name": "Classics",
+   "aliases": [
+    "classical civilisation"
+   ],
+   "pop": 20,
+   "tags": {
+    "branch": "humanities",
+    "school": false,
+    "primary": false,
+    "lab": false,
+    "numbers": false,
+    "essays": true,
+    "endsOlogy": false
+   }
+  },
+  {
+   "id": "film-studies",
+   "name": "Film studies",
+   "aliases": [
+    "film"
+   ],
+   "pop": 20,
+   "tags": {
+    "branch": "arts",
+    "school": false,
+    "primary": false,
+    "lab": false,
+    "numbers": false,
+    "essays": true,
+    "endsOlogy": false
+   }
+  },
+  {
+   "id": "textiles",
+   "name": "Textiles",
+   "pop": 20,
+   "tags": {
+    "branch": "practical",
+    "school": true,
+    "primary": false,
+    "lab": false,
+    "numbers": false,
+    "essays": false,
+    "endsOlogy": false
+   }
+  },
+  {
+   "id": "health-education",
+   "name": "Health education",
+   "aliases": [
+    "health",
+    "sex education",
+    "sex ed"
+   ],
+   "pop": 20,
+   "tags": {
+    "branch": "health",
+    "school": true,
+    "primary": false,
+    "lab": false,
+    "numbers": false,
+    "essays": false,
+    "endsOlogy": false
+   }
+  },
+  {
+   "id": "mandarin",
+   "name": "Mandarin",
+   "aliases": [
+    "chinese"
+   ],
+   "pop": 20,
+   "tags": {
+    "branch": "language",
+    "school": false,
+    "primary": false,
+    "lab": false,
+    "numbers": false,
+    "essays": false,
+    "endsOlogy": false
+   }
+  },
+  {
+   "id": "japanese",
+   "name": "Japanese",
+   "pop": 20,
+   "tags": {
+    "branch": "language",
+    "school": false,
+    "primary": false,
+    "lab": false,
+    "numbers": false,
+    "essays": false,
+    "endsOlogy": false
+   }
+  },
+  {
+   "id": "italian",
+   "name": "Italian",
+   "pop": 20,
+   "tags": {
+    "branch": "language",
+    "school": false,
+    "primary": false,
+    "lab": false,
+    "numbers": false,
+    "essays": false,
+    "endsOlogy": false
+   }
+  },
+  {
+   "id": "trigonometry",
+   "name": "Trigonometry",
+   "aliases": [
+    "trig"
+   ],
+   "pop": 20,
+   "tags": {
+    "branch": "maths",
+    "school": true,
+    "primary": false,
+    "lab": false,
+    "numbers": true,
+    "essays": false,
+    "endsOlogy": false
+   }
+  },
+  {
+   "id": "environmental-science",
+   "name": "Environmental science",
+   "aliases": [
+    "environmental studies"
+   ],
+   "pop": 20,
+   "tags": {
+    "branch": "science",
+    "school": false,
+    "primary": false,
+    "lab": true,
+    "numbers": false,
+    "essays": false,
+    "endsOlogy": false
+   }
+  },
+  {
+   "id": "marine-biology",
+   "name": "Marine biology",
+   "pop": 20,
+   "tags": {
+    "branch": "science",
+    "school": false,
+    "primary": false,
+    "lab": true,
+    "numbers": false,
+    "essays": false,
+    "endsOlogy": true
+   }
+  },
+  {
+   "id": "zoology",
+   "name": "Zoology",
+   "pop": 20,
+   "tags": {
+    "branch": "science",
+    "school": false,
+    "primary": false,
+    "lab": true,
+    "numbers": false,
+    "essays": false,
+    "endsOlogy": true
+   }
+  },
+  {
+   "id": "archaeology",
+   "name": "Archaeology",
+   "pop": 20,
+   "tags": {
+    "branch": "humanities",
+    "school": false,
+    "primary": false,
+    "lab": false,
+    "numbers": false,
+    "essays": true,
+    "endsOlogy": true
+   }
+  },
+  {
+   "id": "journalism",
+   "name": "Journalism",
+   "pop": 20,
+   "tags": {
+    "branch": "arts",
+    "school": false,
+    "primary": false,
+    "lab": false,
+    "numbers": false,
+    "essays": true,
+    "endsOlogy": false
+   }
+  },
+  {
+   "id": "marketing",
+   "name": "Marketing",
+   "pop": 20,
+   "tags": {
+    "branch": "business",
+    "school": false,
+    "primary": false,
+    "lab": false,
+    "numbers": false,
+    "essays": true,
+    "endsOlogy": false
+   }
+  },
+  {
+   "id": "finance",
+   "name": "Finance",
+   "pop": 20,
+   "tags": {
+    "branch": "business",
+    "school": false,
+    "primary": false,
+    "lab": false,
+    "numbers": true,
+    "essays": false,
+    "endsOlogy": false
+   }
+  },
+  {
+   "id": "graphic-design",
+   "name": "Graphic design",
+   "pop": 20,
+   "tags": {
+    "branch": "arts",
+    "school": false,
+    "primary": false,
+    "lab": false,
+    "numbers": false,
+    "essays": false,
+    "endsOlogy": false
+   }
+  },
+  {
+   "id": "fashion",
+   "name": "Fashion",
+   "aliases": [
+    "fashion design"
+   ],
+   "pop": 20,
+   "tags": {
+    "branch": "arts",
+    "school": false,
+    "primary": false,
+    "lab": false,
+    "numbers": false,
+    "essays": false,
+    "endsOlogy": false
+   }
+  },
+  {
+   "id": "sport-science",
+   "name": "Sport science",
+   "aliases": [
+    "sports science",
+    "kinesiology"
+   ],
+   "pop": 20,
+   "tags": {
+    "branch": "health",
+    "school": false,
+    "primary": false,
+    "lab": true,
+    "numbers": false,
+    "essays": false,
+    "endsOlogy": false
+   }
+  },
+  {
+   "id": "criminology",
+   "name": "Criminology",
+   "pop": 20,
+   "tags": {
+    "branch": "humanities",
+    "school": false,
+    "primary": false,
+    "lab": false,
+    "numbers": false,
+    "essays": true,
+    "endsOlogy": true
+   }
+  },
+  {
+   "id": "citizenship",
+   "name": "Citizenship",
+   "aliases": [
+    "pshe",
+    "civics",
+    "social studies"
+   ],
+   "pop": 15,
+   "tags": {
+    "branch": "humanities",
+    "school": true,
+    "primary": true,
+    "lab": false,
+    "numbers": false,
+    "essays": false,
+    "endsOlogy": false
+   }
+  },
+  {
+   "id": "botany",
+   "name": "Botany",
+   "pop": 15,
+   "tags": {
+    "branch": "science",
+    "school": false,
+    "primary": false,
+    "lab": true,
+    "numbers": false,
+    "essays": false,
+    "endsOlogy": false
+   }
+  },
+  {
+   "id": "genetics",
+   "name": "Genetics",
+   "pop": 15,
+   "tags": {
+    "branch": "science",
+    "school": false,
+    "primary": false,
+    "lab": true,
+    "numbers": false,
+    "essays": false,
+    "endsOlogy": false
+   }
+  },
+  {
+   "id": "neuroscience",
+   "name": "Neuroscience",
+   "pop": 15,
+   "tags": {
+    "branch": "science",
+    "school": false,
+    "primary": false,
+    "lab": true,
+    "numbers": false,
+    "essays": false,
+    "endsOlogy": false
+   }
+  },
+  {
+   "id": "linguistics",
+   "name": "Linguistics",
+   "pop": 15,
+   "tags": {
+    "branch": "language",
+    "school": false,
+    "primary": false,
+    "lab": false,
+    "numbers": false,
+    "essays": true,
+    "endsOlogy": false
+   }
+  },
+  {
+   "id": "theology",
+   "name": "Theology",
+   "aliases": [
+    "divinity"
+   ],
+   "pop": 15,
+   "tags": {
+    "branch": "humanities",
+    "school": false,
+    "primary": false,
+    "lab": false,
+    "numbers": false,
+    "essays": true,
+    "endsOlogy": true
+   }
+  },
+  {
+   "id": "nutrition",
+   "name": "Nutrition",
+   "aliases": [
+    "dietetics"
+   ],
+   "pop": 15,
+   "tags": {
+    "branch": "health",
+    "school": false,
+    "primary": false,
+    "lab": false,
+    "numbers": false,
+    "essays": false,
+    "endsOlogy": false
+   }
+  },
+  {
+   "id": "veterinary-science",
+   "name": "Veterinary science",
+   "aliases": [
+    "vet science",
+    "veterinary medicine"
+   ],
+   "pop": 15,
+   "tags": {
+    "branch": "health",
+    "school": false,
+    "primary": false,
+    "lab": true,
+    "numbers": false,
+    "essays": false,
+    "endsOlogy": false
+   }
+  },
+  {
+   "id": "dentistry",
+   "name": "Dentistry",
+   "pop": 15,
+   "tags": {
+    "branch": "health",
+    "school": false,
+    "primary": false,
+    "lab": true,
+    "numbers": false,
+    "essays": false,
+    "endsOlogy": false
+   }
+  },
+  {
+   "id": "pharmacy",
+   "name": "Pharmacy",
+   "aliases": [
+    "pharmacology"
+   ],
+   "pop": 15,
+   "tags": {
+    "branch": "health",
+    "school": false,
+    "primary": false,
+    "lab": true,
+    "numbers": false,
+    "essays": false,
+    "endsOlogy": false
+   }
+  },
+  {
+   "id": "agriculture",
+   "name": "Agriculture",
+   "aliases": [
+    "farming"
+   ],
+   "pop": 15,
+   "tags": {
+    "branch": "science",
+    "school": false,
+    "primary": false,
+    "lab": false,
+    "numbers": false,
+    "essays": false,
+    "endsOlogy": false
+   }
+  },
+  {
+   "id": "phonics",
+   "name": "Phonics",
+   "aliases": [
+    "spelling",
+    "reading"
+   ],
+   "pop": 15,
+   "tags": {
+    "branch": "language",
+    "school": false,
+    "primary": true,
+    "lab": false,
+    "numbers": false,
+    "essays": false,
+    "endsOlogy": false
+   }
+  },
+  {
+   "id": "robotics",
+   "name": "Robotics",
+   "pop": 15,
+   "tags": {
+    "branch": "tech",
+    "school": false,
+    "primary": false,
+    "lab": true,
+    "numbers": true,
+    "essays": false,
+    "endsOlogy": false
+   }
+  },
+  {
+   "id": "metalwork",
+   "name": "Metalwork",
+   "pop": 10,
+   "tags": {
+    "branch": "practical",
+    "school": false,
+    "primary": false,
+    "lab": false,
+    "numbers": false,
+    "essays": false,
+    "endsOlogy": false
+   }
+  },
+  {
+   "id": "russian",
+   "name": "Russian",
+   "pop": 10,
+   "tags": {
+    "branch": "language",
+    "school": false,
+    "primary": false,
+    "lab": false,
+    "numbers": false,
+    "essays": false,
+    "endsOlogy": false
+   }
+  },
+  {
+   "id": "arabic",
+   "name": "Arabic",
+   "pop": 10,
+   "tags": {
+    "branch": "language",
+    "school": false,
+    "primary": false,
+    "lab": false,
+    "numbers": false,
+    "essays": false,
+    "endsOlogy": false
+   }
+  },
+  {
+   "id": "ancient-greek",
+   "name": "Ancient Greek",
+   "aliases": [
+    "greek"
+   ],
+   "pop": 10,
+   "tags": {
+    "branch": "language",
+    "school": false,
+    "primary": false,
+    "lab": false,
+    "numbers": false,
+    "essays": false,
+    "endsOlogy": false
+   }
+  },
+  {
+   "id": "hospitality",
+   "name": "Hospitality",
+   "pop": 10,
+   "tags": {
+    "branch": "business",
+    "school": false,
+    "primary": false,
+    "lab": false,
+    "numbers": false,
+    "essays": false,
+    "endsOlogy": false
+   }
+  },
+  {
+   "id": "music-technology",
+   "name": "Music technology",
+   "pop": 10,
+   "tags": {
+    "branch": "tech",
+    "school": false,
+    "primary": false,
+    "lab": false,
+    "numbers": false,
+    "essays": false,
+    "endsOlogy": false
+   }
+  },
+  {
+   "id": "ecology",
+   "name": "Ecology",
+   "pop": 10,
+   "tags": {
+    "branch": "science",
+    "school": false,
+    "primary": false,
+    "lab": true,
+    "numbers": false,
+    "essays": false,
+    "endsOlogy": true
+   }
+  },
+  {
+   "id": "microbiology",
+   "name": "Microbiology",
+   "pop": 10,
+   "tags": {
+    "branch": "science",
+    "school": false,
+    "primary": false,
+    "lab": true,
+    "numbers": false,
+    "essays": false,
+    "endsOlogy": true
+   }
+  },
+  {
+   "id": "physiology",
+   "name": "Physiology",
+   "pop": 10,
+   "tags": {
+    "branch": "health",
+    "school": false,
+    "primary": false,
+    "lab": true,
+    "numbers": false,
+    "essays": false,
+    "endsOlogy": false
+   }
+  },
+  {
+   "id": "handwriting",
+   "name": "Handwriting",
+   "aliases": [
+    "penmanship"
+   ],
+   "pop": 10,
+   "tags": {
+    "branch": "language",
+    "school": false,
+    "primary": true,
+    "lab": false,
+    "numbers": false,
+    "essays": false,
+    "endsOlogy": false
+   }
+  },
+  {
+   "id": "typing",
+   "name": "Typing",
+   "aliases": [
+    "keyboarding"
+   ],
+   "pop": 10,
+   "tags": {
+    "branch": "tech",
+    "school": false,
+    "primary": false,
+    "lab": false,
+    "numbers": false,
+    "essays": false,
+    "endsOlogy": false
+   }
+  }
+ ]
+}

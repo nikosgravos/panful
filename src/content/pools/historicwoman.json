@@ -1,0 +1,1326 @@
+{
+ "id": "historicwoman",
+ "title": "Famous women in history",
+ "rules": "A real woman famous for something she did before the year 2000, by her usual name (Cleopatra, Marie Curie, Rosa Parks). field = what she's best known for: ruler (queens, empresses and other rulers), politics (elected leaders and politicians), science (science, medicine and maths), activism (rights, protest and causes), arts (writing, painting and music), explorer (exploring and flying), warrior (fighting and war), other. from = her country: uk, usa, france, egypt, russia, india, other. born = the year she was born (negative for BC). nobel = won a Nobel Prize. royal = born into or married into a royal family. murdered = was executed or murdered. onMoney = has appeared on a banknote of her country. married = was married at some point.",
+ "source": "Hand-made list: scripts/pools/lists/historicwoman.txt (npm run pool:list historicwoman)",
+ "built": "2026-12-10",
+ "answers": [
+  {
+   "id": "cleopatra",
+   "name": "Cleopatra",
+   "aliases": [
+    "cleopatra vii"
+   ],
+   "pop": 100,
+   "tags": {
+    "field": "ruler",
+    "from": "egypt",
+    "born": -69,
+    "nobel": false,
+    "royal": true,
+    "murdered": false,
+    "onMoney": false,
+    "married": true
+   }
+  },
+  {
+   "id": "marie-curie",
+   "name": "Marie Curie",
+   "aliases": [
+    "madame curie",
+    "marie sklodowska curie"
+   ],
+   "pop": 95,
+   "tags": {
+    "field": "science",
+    "from": "france",
+    "born": 1867,
+    "nobel": true,
+    "royal": false,
+    "murdered": false,
+    "onMoney": true,
+    "married": true
+   }
+  },
+  {
+   "id": "queen-elizabeth-i",
+   "name": "Queen Elizabeth I",
+   "aliases": [
+    "elizabeth i",
+    "elizabeth the first",
+    "the virgin queen"
+   ],
+   "pop": 85,
+   "tags": {
+    "field": "ruler",
+    "from": "uk",
+    "born": 1533,
+    "nobel": false,
+    "royal": true,
+    "murdered": false,
+    "onMoney": false,
+    "married": false
+   }
+  },
+  {
+   "id": "queen-victoria",
+   "name": "Queen Victoria",
+   "aliases": [
+    "victoria"
+   ],
+   "pop": 85,
+   "tags": {
+    "field": "ruler",
+    "from": "uk",
+    "born": 1819,
+    "nobel": false,
+    "royal": true,
+    "murdered": false,
+    "onMoney": false,
+    "married": true
+   }
+  },
+  {
+   "id": "joan-of-arc",
+   "name": "Joan of Arc",
+   "aliases": [
+    "jeanne d'arc"
+   ],
+   "pop": 85,
+   "tags": {
+    "field": "warrior",
+    "from": "france",
+    "born": 1412,
+    "nobel": false,
+    "royal": false,
+    "murdered": true,
+    "onMoney": false,
+    "married": false
+   }
+  },
+  {
+   "id": "rosa-parks",
+   "name": "Rosa Parks",
+   "pop": 80,
+   "tags": {
+    "field": "activism",
+    "from": "usa",
+    "born": 1913,
+    "nobel": false,
+    "royal": false,
+    "murdered": false,
+    "onMoney": false,
+    "married": true
+   }
+  },
+  {
+   "id": "florence-nightingale",
+   "name": "Florence Nightingale",
+   "pop": 80,
+   "tags": {
+    "field": "science",
+    "from": "uk",
+    "born": 1820,
+    "nobel": false,
+    "royal": false,
+    "murdered": false,
+    "onMoney": true,
+    "married": false
+   }
+  },
+  {
+   "id": "amelia-earhart",
+   "name": "Amelia Earhart",
+   "pop": 75,
+   "tags": {
+    "field": "explorer",
+    "from": "usa",
+    "born": 1897,
+    "nobel": false,
+    "royal": false,
+    "murdered": false,
+    "onMoney": false,
+    "married": true
+   }
+  },
+  {
+   "id": "anne-frank",
+   "name": "Anne Frank",
+   "pop": 75,
+   "tags": {
+    "field": "arts",
+    "from": "other",
+    "born": 1929,
+    "nobel": false,
+    "royal": false,
+    "murdered": true,
+    "onMoney": false,
+    "married": false
+   }
+  },
+  {
+   "id": "mother-teresa",
+   "name": "Mother Teresa",
+   "aliases": [
+    "saint teresa"
+   ],
+   "pop": 70,
+   "tags": {
+    "field": "other",
+    "from": "india",
+    "born": 1910,
+    "nobel": true,
+    "royal": false,
+    "murdered": false,
+    "onMoney": false,
+    "married": false
+   }
+  },
+  {
+   "id": "margaret-thatcher",
+   "name": "Margaret Thatcher",
+   "aliases": [
+    "thatcher"
+   ],
+   "pop": 70,
+   "tags": {
+    "field": "politics",
+    "from": "uk",
+    "born": 1925,
+    "nobel": false,
+    "royal": false,
+    "murdered": false,
+    "onMoney": false,
+    "married": true
+   }
+  },
+  {
+   "id": "marie-antoinette",
+   "name": "Marie Antoinette",
+   "pop": 70,
+   "tags": {
+    "field": "ruler",
+    "from": "france",
+    "born": 1755,
+    "nobel": false,
+    "royal": true,
+    "murdered": true,
+    "onMoney": false,
+    "married": true
+   }
+  },
+  {
+   "id": "princess-diana",
+   "name": "Princess Diana",
+   "aliases": [
+    "diana",
+    "lady di",
+    "diana spencer"
+   ],
+   "pop": 70,
+   "tags": {
+    "field": "other",
+    "from": "uk",
+    "born": 1961,
+    "nobel": false,
+    "royal": true,
+    "murdered": false,
+    "onMoney": false,
+    "married": true
+   }
+  },
+  {
+   "id": "frida-kahlo",
+   "name": "Frida Kahlo",
+   "aliases": [
+    "frida"
+   ],
+   "pop": 65,
+   "tags": {
+    "field": "arts",
+    "from": "other",
+    "born": 1907,
+    "nobel": false,
+    "royal": false,
+    "murdered": false,
+    "onMoney": true,
+    "married": true
+   }
+  },
+  {
+   "id": "jane-austen",
+   "name": "Jane Austen",
+   "pop": 65,
+   "tags": {
+    "field": "arts",
+    "from": "uk",
+    "born": 1775,
+    "nobel": false,
+    "royal": false,
+    "murdered": false,
+    "onMoney": true,
+    "married": false
+   }
+  },
+  {
+   "id": "emmeline-pankhurst",
+   "name": "Emmeline Pankhurst",
+   "aliases": [
+    "pankhurst"
+   ],
+   "pop": 60,
+   "tags": {
+    "field": "activism",
+    "from": "uk",
+    "born": 1858,
+    "nobel": false,
+    "royal": false,
+    "murdered": false,
+    "onMoney": false,
+    "married": true
+   }
+  },
+  {
+   "id": "harriet-tubman",
+   "name": "Harriet Tubman",
+   "pop": 60,
+   "tags": {
+    "field": "activism",
+    "from": "usa",
+    "born": 1822,
+    "nobel": false,
+    "royal": false,
+    "murdered": false,
+    "onMoney": false,
+    "married": true
+   }
+  },
+  {
+   "id": "catherine-the-great",
+   "name": "Catherine the Great",
+   "aliases": [
+    "catherine ii"
+   ],
+   "pop": 60,
+   "tags": {
+    "field": "ruler",
+    "from": "russia",
+    "born": 1729,
+    "nobel": false,
+    "royal": true,
+    "murdered": false,
+    "onMoney": true,
+    "married": true
+   }
+  },
+  {
+   "id": "queen-elizabeth-ii",
+   "name": "Queen Elizabeth II",
+   "aliases": [
+    "elizabeth ii",
+    "the queen"
+   ],
+   "pop": 60,
+   "tags": {
+    "field": "ruler",
+    "from": "uk",
+    "born": 1926,
+    "nobel": false,
+    "royal": true,
+    "murdered": false,
+    "onMoney": true,
+    "married": true
+   }
+  },
+  {
+   "id": "boudicca",
+   "name": "Boudicca",
+   "aliases": [
+    "boadicea"
+   ],
+   "pop": 55,
+   "tags": {
+    "field": "warrior",
+    "from": "uk",
+    "born": 30,
+    "nobel": false,
+    "royal": true,
+    "murdered": false,
+    "onMoney": false,
+    "married": true
+   }
+  },
+  {
+   "id": "ada-lovelace",
+   "name": "Ada Lovelace",
+   "pop": 55,
+   "tags": {
+    "field": "science",
+    "from": "uk",
+    "born": 1815,
+    "nobel": false,
+    "royal": false,
+    "murdered": false,
+    "onMoney": false,
+    "married": true
+   }
+  },
+  {
+   "id": "anne-boleyn",
+   "name": "Anne Boleyn",
+   "pop": 55,
+   "tags": {
+    "field": "ruler",
+    "from": "uk",
+    "born": 1501,
+    "nobel": false,
+    "royal": true,
+    "murdered": true,
+    "onMoney": false,
+    "married": true
+   }
+  },
+  {
+   "id": "helen-keller",
+   "name": "Helen Keller",
+   "pop": 50,
+   "tags": {
+    "field": "activism",
+    "from": "usa",
+    "born": 1880,
+    "nobel": false,
+    "royal": false,
+    "murdered": false,
+    "onMoney": false,
+    "married": false
+   }
+  },
+  {
+   "id": "marilyn-monroe",
+   "name": "Marilyn Monroe",
+   "pop": 50,
+   "tags": {
+    "field": "arts",
+    "from": "usa",
+    "born": 1926,
+    "nobel": false,
+    "royal": false,
+    "murdered": false,
+    "onMoney": false,
+    "married": true
+   }
+  },
+  {
+   "id": "eleanor-roosevelt",
+   "name": "Eleanor Roosevelt",
+   "pop": 45,
+   "tags": {
+    "field": "politics",
+    "from": "usa",
+    "born": 1884,
+    "nobel": false,
+    "royal": false,
+    "murdered": false,
+    "onMoney": false,
+    "married": true
+   }
+  },
+  {
+   "id": "indira-gandhi",
+   "name": "Indira Gandhi",
+   "pop": 45,
+   "tags": {
+    "field": "politics",
+    "from": "india",
+    "born": 1917,
+    "nobel": false,
+    "royal": false,
+    "murdered": true,
+    "onMoney": false,
+    "married": true
+   }
+  },
+  {
+   "id": "mary-queen-of-scots",
+   "name": "Mary, Queen of Scots",
+   "aliases": [
+    "mary queen of scots",
+    "mary stuart"
+   ],
+   "pop": 45,
+   "tags": {
+    "field": "ruler",
+    "from": "uk",
+    "born": 1542,
+    "nobel": false,
+    "royal": true,
+    "murdered": true,
+    "onMoney": false,
+    "married": true
+   }
+  },
+  {
+   "id": "nefertiti",
+   "name": "Nefertiti",
+   "pop": 45,
+   "tags": {
+    "field": "ruler",
+    "from": "egypt",
+    "born": -1370,
+    "nobel": false,
+    "royal": true,
+    "murdered": false,
+    "onMoney": false,
+    "married": true
+   }
+  },
+  {
+   "id": "pocahontas",
+   "name": "Pocahontas",
+   "pop": 45,
+   "tags": {
+    "field": "other",
+    "from": "usa",
+    "born": 1596,
+    "nobel": false,
+    "royal": true,
+    "murdered": false,
+    "onMoney": false,
+    "married": true
+   }
+  },
+  {
+   "id": "coco-chanel",
+   "name": "Coco Chanel",
+   "aliases": [
+    "chanel"
+   ],
+   "pop": 45,
+   "tags": {
+    "field": "arts",
+    "from": "france",
+    "born": 1883,
+    "nobel": false,
+    "royal": false,
+    "murdered": false,
+    "onMoney": false,
+    "married": false
+   }
+  },
+  {
+   "id": "agatha-christie",
+   "name": "Agatha Christie",
+   "pop": 45,
+   "tags": {
+    "field": "arts",
+    "from": "uk",
+    "born": 1890,
+    "nobel": false,
+    "royal": false,
+    "murdered": false,
+    "onMoney": false,
+    "married": true
+   }
+  },
+  {
+   "id": "rosalind-franklin",
+   "name": "Rosalind Franklin",
+   "pop": 40,
+   "tags": {
+    "field": "science",
+    "from": "uk",
+    "born": 1920,
+    "nobel": false,
+    "royal": false,
+    "murdered": false,
+    "onMoney": false,
+    "married": false
+   }
+  },
+  {
+   "id": "mary-seacole",
+   "name": "Mary Seacole",
+   "pop": 35,
+   "tags": {
+    "field": "science",
+    "from": "uk",
+    "born": 1805,
+    "nobel": false,
+    "royal": false,
+    "murdered": false,
+    "onMoney": false,
+    "married": true
+   }
+  },
+  {
+   "id": "susan-b-anthony",
+   "name": "Susan B. Anthony",
+   "aliases": [
+    "susan b anthony"
+   ],
+   "pop": 35,
+   "tags": {
+    "field": "activism",
+    "from": "usa",
+    "born": 1820,
+    "nobel": false,
+    "royal": false,
+    "murdered": false,
+    "onMoney": false,
+    "married": false
+   }
+  },
+  {
+   "id": "virginia-woolf",
+   "name": "Virginia Woolf",
+   "pop": 35,
+   "tags": {
+    "field": "arts",
+    "from": "uk",
+    "born": 1882,
+    "nobel": false,
+    "royal": false,
+    "murdered": false,
+    "onMoney": false,
+    "married": true
+   }
+  },
+  {
+   "id": "mary-shelley",
+   "name": "Mary Shelley",
+   "pop": 35,
+   "tags": {
+    "field": "arts",
+    "from": "uk",
+    "born": 1797,
+    "nobel": false,
+    "royal": false,
+    "murdered": false,
+    "onMoney": false,
+    "married": true
+   }
+  },
+  {
+   "id": "maya-angelou",
+   "name": "Maya Angelou",
+   "pop": 35,
+   "tags": {
+    "field": "arts",
+    "from": "usa",
+    "born": 1928,
+    "nobel": false,
+    "royal": false,
+    "murdered": false,
+    "onMoney": false,
+    "married": true
+   }
+  },
+  {
+   "id": "audrey-hepburn",
+   "name": "Audrey Hepburn",
+   "pop": 35,
+   "tags": {
+    "field": "arts",
+    "from": "other",
+    "born": 1929,
+    "nobel": false,
+    "royal": false,
+    "murdered": false,
+    "onMoney": false,
+    "married": true
+   }
+  },
+  {
+   "id": "jane-goodall",
+   "name": "Jane Goodall",
+   "pop": 35,
+   "tags": {
+    "field": "science",
+    "from": "uk",
+    "born": 1934,
+    "nobel": false,
+    "royal": false,
+    "murdered": false,
+    "onMoney": false,
+    "married": true
+   }
+  },
+  {
+   "id": "golda-meir",
+   "name": "Golda Meir",
+   "pop": 30,
+   "tags": {
+    "field": "politics",
+    "from": "other",
+    "born": 1898,
+    "nobel": false,
+    "royal": false,
+    "murdered": false,
+    "onMoney": true,
+    "married": true
+   }
+  },
+  {
+   "id": "hatshepsut",
+   "name": "Hatshepsut",
+   "pop": 30,
+   "tags": {
+    "field": "ruler",
+    "from": "egypt",
+    "born": -1507,
+    "nobel": false,
+    "royal": true,
+    "murdered": false,
+    "onMoney": false,
+    "married": true
+   }
+  },
+  {
+   "id": "valentina-tereshkova",
+   "name": "Valentina Tereshkova",
+   "aliases": [
+    "tereshkova"
+   ],
+   "pop": 30,
+   "tags": {
+    "field": "explorer",
+    "from": "russia",
+    "born": 1937,
+    "nobel": false,
+    "royal": false,
+    "murdered": false,
+    "onMoney": false,
+    "married": true
+   }
+  },
+  {
+   "id": "sacagawea",
+   "name": "Sacagawea",
+   "aliases": [
+    "sakakawea"
+   ],
+   "pop": 30,
+   "tags": {
+    "field": "explorer",
+    "from": "usa",
+    "born": 1788,
+    "nobel": false,
+    "royal": false,
+    "murdered": false,
+    "onMoney": false,
+    "married": true
+   }
+  },
+  {
+   "id": "emily-bronte",
+   "name": "Emily Brontë",
+   "aliases": [
+    "emily bronte"
+   ],
+   "pop": 30,
+   "tags": {
+    "field": "arts",
+    "from": "uk",
+    "born": 1818,
+    "nobel": false,
+    "royal": false,
+    "murdered": false,
+    "onMoney": false,
+    "married": false
+   }
+  },
+  {
+   "id": "mata-hari",
+   "name": "Mata Hari",
+   "pop": 30,
+   "tags": {
+    "field": "other",
+    "from": "other",
+    "born": 1876,
+    "nobel": false,
+    "royal": false,
+    "murdered": true,
+    "onMoney": false,
+    "married": true
+   }
+  },
+  {
+   "id": "anastasia",
+   "name": "Anastasia",
+   "aliases": [
+    "grand duchess anastasia"
+   ],
+   "pop": 30,
+   "tags": {
+    "field": "other",
+    "from": "russia",
+    "born": 1901,
+    "nobel": false,
+    "royal": true,
+    "murdered": true,
+    "onMoney": false,
+    "married": false
+   }
+  },
+  {
+   "id": "benazir-bhutto",
+   "name": "Benazir Bhutto",
+   "pop": 25,
+   "tags": {
+    "field": "politics",
+    "from": "other",
+    "born": 1953,
+    "nobel": false,
+    "royal": false,
+    "murdered": true,
+    "onMoney": false,
+    "married": true
+   }
+  },
+  {
+   "id": "queen-mary-i",
+   "name": "Queen Mary I",
+   "aliases": [
+    "bloody mary",
+    "mary i",
+    "mary tudor"
+   ],
+   "pop": 25,
+   "tags": {
+    "field": "ruler",
+    "from": "uk",
+    "born": 1516,
+    "nobel": false,
+    "royal": true,
+    "murdered": false,
+    "onMoney": false,
+    "married": true
+   }
+  },
+  {
+   "id": "sally-ride",
+   "name": "Sally Ride",
+   "pop": 25,
+   "tags": {
+    "field": "explorer",
+    "from": "usa",
+    "born": 1951,
+    "nobel": false,
+    "royal": false,
+    "murdered": false,
+    "onMoney": false,
+    "married": true
+   }
+  },
+  {
+   "id": "sojourner-truth",
+   "name": "Sojourner Truth",
+   "pop": 25,
+   "tags": {
+    "field": "activism",
+    "from": "usa",
+    "born": 1797,
+    "nobel": false,
+    "royal": false,
+    "murdered": false,
+    "onMoney": false,
+    "married": true
+   }
+  },
+  {
+   "id": "emily-dickinson",
+   "name": "Emily Dickinson",
+   "pop": 25,
+   "tags": {
+    "field": "arts",
+    "from": "usa",
+    "born": 1830,
+    "nobel": false,
+    "royal": false,
+    "murdered": false,
+    "onMoney": false,
+    "married": false
+   }
+  },
+  {
+   "id": "billie-holiday",
+   "name": "Billie Holiday",
+   "pop": 25,
+   "tags": {
+    "field": "arts",
+    "from": "usa",
+    "born": 1915,
+    "nobel": false,
+    "royal": false,
+    "murdered": false,
+    "onMoney": false,
+    "married": true
+   }
+  },
+  {
+   "id": "edith-piaf",
+   "name": "Édith Piaf",
+   "aliases": [
+    "edith piaf"
+   ],
+   "pop": 25,
+   "tags": {
+    "field": "arts",
+    "from": "france",
+    "born": 1915,
+    "nobel": false,
+    "royal": false,
+    "murdered": false,
+    "onMoney": false,
+    "married": true
+   }
+  },
+  {
+   "id": "aretha-franklin",
+   "name": "Aretha Franklin",
+   "pop": 25,
+   "tags": {
+    "field": "arts",
+    "from": "usa",
+    "born": 1942,
+    "nobel": false,
+    "royal": false,
+    "murdered": false,
+    "onMoney": false,
+    "married": true
+   }
+  },
+  {
+   "id": "ruth-bader-ginsburg",
+   "name": "Ruth Bader Ginsburg",
+   "aliases": [
+    "rbg"
+   ],
+   "pop": 25,
+   "tags": {
+    "field": "politics",
+    "from": "usa",
+    "born": 1933,
+    "nobel": false,
+    "royal": false,
+    "murdered": false,
+    "onMoney": false,
+    "married": true
+   }
+  },
+  {
+   "id": "eva-peron",
+   "name": "Eva Perón",
+   "aliases": [
+    "evita",
+    "eva peron"
+   ],
+   "pop": 25,
+   "tags": {
+    "field": "politics",
+    "from": "other",
+    "born": 1919,
+    "nobel": false,
+    "royal": false,
+    "murdered": false,
+    "onMoney": true,
+    "married": true
+   }
+  },
+  {
+   "id": "edith-cavell",
+   "name": "Edith Cavell",
+   "pop": 20,
+   "tags": {
+    "field": "science",
+    "from": "uk",
+    "born": 1865,
+    "nobel": false,
+    "royal": false,
+    "murdered": true,
+    "onMoney": false,
+    "married": false
+   }
+  },
+  {
+   "id": "elizabeth-fry",
+   "name": "Elizabeth Fry",
+   "pop": 20,
+   "tags": {
+    "field": "activism",
+    "from": "uk",
+    "born": 1780,
+    "nobel": false,
+    "royal": false,
+    "murdered": false,
+    "onMoney": true,
+    "married": true
+   }
+  },
+  {
+   "id": "amy-johnson",
+   "name": "Amy Johnson",
+   "pop": 20,
+   "tags": {
+    "field": "explorer",
+    "from": "uk",
+    "born": 1903,
+    "nobel": false,
+    "royal": false,
+    "murdered": false,
+    "onMoney": false,
+    "married": true
+   }
+  },
+  {
+   "id": "toni-morrison",
+   "name": "Toni Morrison",
+   "pop": 20,
+   "tags": {
+    "field": "arts",
+    "from": "usa",
+    "born": 1931,
+    "nobel": true,
+    "royal": false,
+    "murdered": false,
+    "onMoney": false,
+    "married": true
+   }
+  },
+  {
+   "id": "lady-jane-grey",
+   "name": "Lady Jane Grey",
+   "pop": 20,
+   "tags": {
+    "field": "ruler",
+    "from": "uk",
+    "born": 1537,
+    "nobel": false,
+    "royal": true,
+    "murdered": true,
+    "onMoney": false,
+    "married": true
+   }
+  },
+  {
+   "id": "grace-hopper",
+   "name": "Grace Hopper",
+   "pop": 20,
+   "tags": {
+    "field": "science",
+    "from": "usa",
+    "born": 1906,
+    "nobel": false,
+    "royal": false,
+    "murdered": false,
+    "onMoney": false,
+    "married": true
+   }
+  },
+  {
+   "id": "katherine-johnson",
+   "name": "Katherine Johnson",
+   "pop": 20,
+   "tags": {
+    "field": "science",
+    "from": "usa",
+    "born": 1918,
+    "nobel": false,
+    "royal": false,
+    "murdered": false,
+    "onMoney": false,
+    "married": true
+   }
+  },
+  {
+   "id": "mary-anning",
+   "name": "Mary Anning",
+   "pop": 20,
+   "tags": {
+    "field": "science",
+    "from": "uk",
+    "born": 1799,
+    "nobel": false,
+    "royal": false,
+    "murdered": false,
+    "onMoney": false,
+    "married": false
+   }
+  },
+  {
+   "id": "billie-jean-king",
+   "name": "Billie Jean King",
+   "pop": 20,
+   "tags": {
+    "field": "other",
+    "from": "usa",
+    "born": 1943,
+    "nobel": false,
+    "royal": false,
+    "murdered": false,
+    "onMoney": false,
+    "married": true
+   }
+  },
+  {
+   "id": "grace-darling",
+   "name": "Grace Darling",
+   "pop": 15,
+   "tags": {
+    "field": "other",
+    "from": "uk",
+    "born": 1815,
+    "nobel": false,
+    "royal": false,
+    "murdered": false,
+    "onMoney": false,
+    "married": false
+   }
+  },
+  {
+   "id": "wangari-maathai",
+   "name": "Wangari Maathai",
+   "pop": 15,
+   "tags": {
+    "field": "activism",
+    "from": "other",
+    "born": 1940,
+    "nobel": true,
+    "royal": false,
+    "murdered": false,
+    "onMoney": false,
+    "married": true
+   }
+  },
+  {
+   "id": "harriet-beecher-stowe",
+   "name": "Harriet Beecher Stowe",
+   "pop": 15,
+   "tags": {
+    "field": "arts",
+    "from": "usa",
+    "born": 1811,
+    "nobel": false,
+    "royal": false,
+    "murdered": false,
+    "onMoney": false,
+    "married": true
+   }
+  },
+  {
+   "id": "anne-bonny",
+   "name": "Anne Bonny",
+   "pop": 15,
+   "tags": {
+    "field": "warrior",
+    "from": "other",
+    "born": 1697,
+    "nobel": false,
+    "royal": false,
+    "murdered": false,
+    "onMoney": false,
+    "married": true
+   }
+  },
+  {
+   "id": "isabella-of-castile",
+   "name": "Isabella of Castile",
+   "aliases": [
+    "queen isabella",
+    "isabella i"
+   ],
+   "pop": 15,
+   "tags": {
+    "field": "ruler",
+    "from": "other",
+    "born": 1451,
+    "nobel": false,
+    "royal": true,
+    "murdered": false,
+    "onMoney": false,
+    "married": true
+   }
+  },
+  {
+   "id": "eleanor-of-aquitaine",
+   "name": "Eleanor of Aquitaine",
+   "pop": 15,
+   "tags": {
+    "field": "ruler",
+    "from": "france",
+    "born": 1122,
+    "nobel": false,
+    "royal": true,
+    "murdered": false,
+    "onMoney": false,
+    "married": true
+   }
+  },
+  {
+   "id": "hypatia",
+   "name": "Hypatia",
+   "pop": 15,
+   "tags": {
+    "field": "science",
+    "from": "egypt",
+    "born": 360,
+    "nobel": false,
+    "royal": false,
+    "murdered": true,
+    "onMoney": false,
+    "married": false
+   }
+  },
+  {
+   "id": "dorothy-hodgkin",
+   "name": "Dorothy Hodgkin",
+   "pop": 10,
+   "tags": {
+    "field": "science",
+    "from": "uk",
+    "born": 1910,
+    "nobel": true,
+    "royal": false,
+    "murdered": false,
+    "onMoney": false,
+    "married": true
+   }
+  },
+  {
+   "id": "grace-o-malley",
+   "name": "Grace O'Malley",
+   "aliases": [
+    "granuaile"
+   ],
+   "pop": 10,
+   "tags": {
+    "field": "warrior",
+    "from": "other",
+    "born": 1530,
+    "nobel": false,
+    "royal": false,
+    "murdered": false,
+    "onMoney": false,
+    "married": true
+   }
+  },
+  {
+   "id": "lakshmibai",
+   "name": "Lakshmibai",
+   "aliases": [
+    "rani of jhansi",
+    "rani lakshmibai"
+   ],
+   "pop": 10,
+   "tags": {
+    "field": "warrior",
+    "from": "india",
+    "born": 1828,
+    "nobel": false,
+    "royal": true,
+    "murdered": false,
+    "onMoney": false,
+    "married": true
+   }
+  },
+  {
+   "id": "mulan",
+   "name": "Mulan",
+   "aliases": [
+    "hua mulan"
+   ],
+   "pop": 10,
+   "tags": {
+    "field": "warrior",
+    "from": "other",
+    "born": 400,
+    "nobel": false,
+    "royal": false,
+    "murdered": false,
+    "onMoney": false,
+    "married": false
+   }
+  },
+  {
+   "id": "empress-wu",
+   "name": "Empress Wu",
+   "aliases": [
+    "wu zetian"
+   ],
+   "pop": 10,
+   "tags": {
+    "field": "ruler",
+    "from": "other",
+    "born": 624,
+    "nobel": false,
+    "royal": true,
+    "murdered": false,
+    "onMoney": false,
+    "married": true
+   }
+  },
+  {
+   "id": "maria-theresa",
+   "name": "Maria Theresa",
+   "pop": 10,
+   "tags": {
+    "field": "ruler",
+    "from": "other",
+    "born": 1717,
+    "nobel": false,
+    "royal": true,
+    "murdered": false,
+    "onMoney": false,
+    "married": true
+   }
+  },
+  {
+   "id": "lise-meitner",
+   "name": "Lise Meitner",
+   "pop": 10,
+   "tags": {
+    "field": "science",
+    "from": "other",
+    "born": 1878,
+    "nobel": false,
+    "royal": false,
+    "murdered": false,
+    "onMoney": false,
+    "married": false
+   }
+  },
+  {
+   "id": "sophie-scholl",
+   "name": "Sophie Scholl",
+   "pop": 10,
+   "tags": {
+    "field": "activism",
+    "from": "other",
+    "born": 1921,
+    "nobel": false,
+    "royal": false,
+    "murdered": true,
+    "onMoney": false,
+    "married": false
+   }
+  },
+  {
+   "id": "ida-b-wells",
+   "name": "Ida B. Wells",
+   "aliases": [
+    "ida b wells"
+   ],
+   "pop": 10,
+   "tags": {
+    "field": "activism",
+    "from": "usa",
+    "born": 1862,
+    "nobel": false,
+    "royal": false,
+    "murdered": false,
+    "onMoney": false,
+    "married": true
+   }
+  }
+ ]
+}

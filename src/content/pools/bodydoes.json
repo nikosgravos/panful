@@ -1,0 +1,1510 @@
+{
+ "id": "bodydoes",
+ "title": "Things your body does",
+ "rules": "Something your body does by itself or as a reflex, a bodily function or process (sneeze, yawn, sweat). Sports and everyday actions like walking or talking don't count. onPurpose = you can do it on purpose whenever you like. noise = usually makes a noise others can hear. region = where on the body it mostly happens: head (face, mouth, throat, eyes, brain), chest (lungs, heart), belly (stomach, bowels, bladder), skin, whole (the whole body or muscles). asleep = can happen while you're asleep. liquid = makes a liquid come out (tears, sweat, blood). rude = thought rude to do in public. nonstop = never stops while you're alive. ill = mainly happens when you're ill or hurt.",
+ "source": "Hand-made list: scripts/pools/lists/bodydoes.txt (npm run pool:list bodydoes)",
+ "built": "2026-12-10",
+ "answers": [
+  {
+   "id": "sneeze",
+   "name": "Sneeze",
+   "aliases": [
+    "sneezing",
+    "achoo"
+   ],
+   "pop": 100,
+   "tags": {
+    "onPurpose": false,
+    "noise": true,
+    "region": "head",
+    "asleep": false,
+    "liquid": false,
+    "rude": false,
+    "nonstop": false,
+    "ill": false
+   }
+  },
+  {
+   "id": "yawn",
+   "name": "Yawn",
+   "aliases": [
+    "yawning"
+   ],
+   "pop": 90,
+   "tags": {
+    "onPurpose": true,
+    "noise": false,
+    "region": "head",
+    "asleep": false,
+    "liquid": false,
+    "rude": false,
+    "nonstop": false,
+    "ill": false
+   }
+  },
+  {
+   "id": "cough",
+   "name": "Cough",
+   "aliases": [
+    "coughing"
+   ],
+   "pop": 90,
+   "tags": {
+    "onPurpose": true,
+    "noise": true,
+    "region": "chest",
+    "asleep": false,
+    "liquid": false,
+    "rude": false,
+    "nonstop": false,
+    "ill": true
+   }
+  },
+  {
+   "id": "breathe",
+   "name": "Breathe",
+   "aliases": [
+    "breathing",
+    "respiration",
+    "inhale",
+    "exhale",
+    "breath"
+   ],
+   "pop": 90,
+   "tags": {
+    "onPurpose": true,
+    "noise": false,
+    "region": "chest",
+    "asleep": true,
+    "liquid": false,
+    "rude": false,
+    "nonstop": true,
+    "ill": false
+   }
+  },
+  {
+   "id": "hiccup",
+   "name": "Hiccup",
+   "aliases": [
+    "hiccups",
+    "hiccough",
+    "hiccuping"
+   ],
+   "pop": 85,
+   "tags": {
+    "onPurpose": false,
+    "noise": true,
+    "region": "chest",
+    "asleep": false,
+    "liquid": false,
+    "rude": false,
+    "nonstop": false,
+    "ill": false
+   }
+  },
+  {
+   "id": "burp",
+   "name": "Burp",
+   "aliases": [
+    "burping",
+    "belch",
+    "belching"
+   ],
+   "pop": 85,
+   "tags": {
+    "onPurpose": true,
+    "noise": true,
+    "region": "belly",
+    "asleep": false,
+    "liquid": false,
+    "rude": true,
+    "nonstop": false,
+    "ill": false
+   }
+  },
+  {
+   "id": "fart",
+   "name": "Fart",
+   "aliases": [
+    "farting",
+    "pass gas",
+    "trump",
+    "toot",
+    "flatulence",
+    "break wind",
+    "passing wind"
+   ],
+   "pop": 85,
+   "tags": {
+    "onPurpose": true,
+    "noise": true,
+    "region": "belly",
+    "asleep": true,
+    "liquid": false,
+    "rude": true,
+    "nonstop": false,
+    "ill": false
+   }
+  },
+  {
+   "id": "blink",
+   "name": "Blink",
+   "aliases": [
+    "blinking"
+   ],
+   "pop": 80,
+   "tags": {
+    "onPurpose": true,
+    "noise": false,
+    "region": "head",
+    "asleep": false,
+    "liquid": false,
+    "rude": false,
+    "nonstop": false,
+    "ill": false
+   }
+  },
+  {
+   "id": "sweat",
+   "name": "Sweat",
+   "aliases": [
+    "sweating",
+    "perspire",
+    "perspiration"
+   ],
+   "pop": 80,
+   "tags": {
+    "onPurpose": false,
+    "noise": false,
+    "region": "skin",
+    "asleep": true,
+    "liquid": true,
+    "rude": false,
+    "nonstop": false,
+    "ill": false
+   }
+  },
+  {
+   "id": "cry",
+   "name": "Cry",
+   "aliases": [
+    "crying",
+    "tears",
+    "weep",
+    "weeping"
+   ],
+   "pop": 75,
+   "tags": {
+    "onPurpose": false,
+    "noise": true,
+    "region": "head",
+    "asleep": false,
+    "liquid": true,
+    "rude": false,
+    "nonstop": false,
+    "ill": false
+   }
+  },
+  {
+   "id": "laugh",
+   "name": "Laugh",
+   "aliases": [
+    "laughing",
+    "laughter",
+    "giggle"
+   ],
+   "pop": 75,
+   "tags": {
+    "onPurpose": true,
+    "noise": true,
+    "region": "head",
+    "asleep": false,
+    "liquid": false,
+    "rude": false,
+    "nonstop": false,
+    "ill": false
+   }
+  },
+  {
+   "id": "heartbeat",
+   "name": "Heartbeat",
+   "aliases": [
+    "heart beat",
+    "beat",
+    "pulse",
+    "heart beating",
+    "heart beats"
+   ],
+   "pop": 75,
+   "tags": {
+    "onPurpose": false,
+    "noise": false,
+    "region": "chest",
+    "asleep": true,
+    "liquid": false,
+    "rude": false,
+    "nonstop": true,
+    "ill": false
+   }
+  },
+  {
+   "id": "pee",
+   "name": "Pee",
+   "aliases": [
+    "wee",
+    "urinate",
+    "urination",
+    "peeing",
+    "weeing"
+   ],
+   "pop": 75,
+   "tags": {
+    "onPurpose": true,
+    "noise": false,
+    "region": "belly",
+    "asleep": false,
+    "liquid": true,
+    "rude": false,
+    "nonstop": false,
+    "ill": false
+   }
+  },
+  {
+   "id": "snore",
+   "name": "Snore",
+   "aliases": [
+    "snoring"
+   ],
+   "pop": 70,
+   "tags": {
+    "onPurpose": false,
+    "noise": true,
+    "region": "head",
+    "asleep": true,
+    "liquid": false,
+    "rude": false,
+    "nonstop": false,
+    "ill": false
+   }
+  },
+  {
+   "id": "sleep",
+   "name": "Sleep",
+   "aliases": [
+    "sleeping"
+   ],
+   "pop": 70,
+   "tags": {
+    "onPurpose": false,
+    "noise": false,
+    "region": "whole",
+    "asleep": true,
+    "liquid": false,
+    "rude": false,
+    "nonstop": false,
+    "ill": false
+   }
+  },
+  {
+   "id": "poop",
+   "name": "Poop",
+   "aliases": [
+    "poo",
+    "defecate",
+    "number two",
+    "pooping"
+   ],
+   "pop": 70,
+   "tags": {
+    "onPurpose": true,
+    "noise": false,
+    "region": "belly",
+    "asleep": false,
+    "liquid": false,
+    "rude": false,
+    "nonstop": false,
+    "ill": false
+   }
+  },
+  {
+   "id": "shiver",
+   "name": "Shiver",
+   "aliases": [
+    "shivering",
+    "shake",
+    "shaking"
+   ],
+   "pop": 65,
+   "tags": {
+    "onPurpose": false,
+    "noise": false,
+    "region": "whole",
+    "asleep": false,
+    "liquid": false,
+    "rude": false,
+    "nonstop": false,
+    "ill": false
+   }
+  },
+  {
+   "id": "vomit",
+   "name": "Vomit",
+   "aliases": [
+    "throw up",
+    "be sick",
+    "puke",
+    "vomiting",
+    "being sick",
+    "throwing up"
+   ],
+   "pop": 65,
+   "tags": {
+    "onPurpose": false,
+    "noise": true,
+    "region": "belly",
+    "asleep": false,
+    "liquid": true,
+    "rude": false,
+    "nonstop": false,
+    "ill": true
+   }
+  },
+  {
+   "id": "swallow",
+   "name": "Swallow",
+   "aliases": [
+    "swallowing",
+    "gulp"
+   ],
+   "pop": 60,
+   "tags": {
+    "onPurpose": true,
+    "noise": false,
+    "region": "head",
+    "asleep": true,
+    "liquid": false,
+    "rude": false,
+    "nonstop": false,
+    "ill": false
+   }
+  },
+  {
+   "id": "digest",
+   "name": "Digest",
+   "aliases": [
+    "digestion",
+    "digesting"
+   ],
+   "pop": 60,
+   "tags": {
+    "onPurpose": false,
+    "noise": false,
+    "region": "belly",
+    "asleep": true,
+    "liquid": false,
+    "rude": false,
+    "nonstop": true,
+    "ill": false
+   }
+  },
+  {
+   "id": "dream",
+   "name": "Dream",
+   "aliases": [
+    "dreaming"
+   ],
+   "pop": 60,
+   "tags": {
+    "onPurpose": false,
+    "noise": false,
+    "region": "head",
+    "asleep": true,
+    "liquid": false,
+    "rude": false,
+    "nonstop": false,
+    "ill": false
+   }
+  },
+  {
+   "id": "bleed",
+   "name": "Bleed",
+   "aliases": [
+    "bleeding",
+    "blood"
+   ],
+   "pop": 60,
+   "tags": {
+    "onPurpose": false,
+    "noise": false,
+    "region": "skin",
+    "asleep": false,
+    "liquid": true,
+    "rude": false,
+    "nonstop": false,
+    "ill": true
+   }
+  },
+  {
+   "id": "blush",
+   "name": "Blush",
+   "aliases": [
+    "blushing"
+   ],
+   "pop": 55,
+   "tags": {
+    "onPurpose": false,
+    "noise": false,
+    "region": "head",
+    "asleep": false,
+    "liquid": false,
+    "rude": false,
+    "nonstop": false,
+    "ill": false
+   }
+  },
+  {
+   "id": "itch",
+   "name": "Itch",
+   "aliases": [
+    "itching",
+    "itchy"
+   ],
+   "pop": 50,
+   "tags": {
+    "onPurpose": false,
+    "noise": false,
+    "region": "skin",
+    "asleep": false,
+    "liquid": false,
+    "rude": false,
+    "nonstop": false,
+    "ill": false
+   }
+  },
+  {
+   "id": "drool",
+   "name": "Drool",
+   "aliases": [
+    "dribble",
+    "salivate",
+    "saliva",
+    "drooling"
+   ],
+   "pop": 50,
+   "tags": {
+    "onPurpose": false,
+    "noise": false,
+    "region": "head",
+    "asleep": true,
+    "liquid": true,
+    "rude": false,
+    "nonstop": false,
+    "ill": false
+   }
+  },
+  {
+   "id": "grow",
+   "name": "Grow",
+   "aliases": [
+    "growing",
+    "growth"
+   ],
+   "pop": 50,
+   "tags": {
+    "onPurpose": false,
+    "noise": false,
+    "region": "whole",
+    "asleep": true,
+    "liquid": false,
+    "rude": false,
+    "nonstop": true,
+    "ill": false
+   }
+  },
+  {
+   "id": "goosebumps",
+   "name": "Goosebumps",
+   "aliases": [
+    "goose bumps",
+    "goose pimples"
+   ],
+   "pop": 50,
+   "tags": {
+    "onPurpose": false,
+    "noise": false,
+    "region": "skin",
+    "asleep": false,
+    "liquid": false,
+    "rude": false,
+    "nonstop": false,
+    "ill": false
+   }
+  },
+  {
+   "id": "smile",
+   "name": "Smile",
+   "aliases": [
+    "smiling"
+   ],
+   "pop": 50,
+   "tags": {
+    "onPurpose": true,
+    "noise": false,
+    "region": "head",
+    "asleep": false,
+    "liquid": false,
+    "rude": false,
+    "nonstop": false,
+    "ill": false
+   }
+  },
+  {
+   "id": "spit",
+   "name": "Spit",
+   "aliases": [
+    "spitting"
+   ],
+   "pop": 45,
+   "tags": {
+    "onPurpose": true,
+    "noise": false,
+    "region": "head",
+    "asleep": false,
+    "liquid": true,
+    "rude": true,
+    "nonstop": false,
+    "ill": false
+   }
+  },
+  {
+   "id": "sigh",
+   "name": "Sigh",
+   "aliases": [
+    "sighing"
+   ],
+   "pop": 40,
+   "tags": {
+    "onPurpose": true,
+    "noise": true,
+    "region": "chest",
+    "asleep": false,
+    "liquid": false,
+    "rude": false,
+    "nonstop": false,
+    "ill": false
+   }
+  },
+  {
+   "id": "stretch",
+   "name": "Stretch",
+   "aliases": [
+    "stretching"
+   ],
+   "pop": 40,
+   "tags": {
+    "onPurpose": true,
+    "noise": false,
+    "region": "whole",
+    "asleep": false,
+    "liquid": false,
+    "rude": false,
+    "nonstop": false,
+    "ill": false
+   }
+  },
+  {
+   "id": "faint",
+   "name": "Faint",
+   "aliases": [
+    "pass out",
+    "passing out",
+    "fainting"
+   ],
+   "pop": 40,
+   "tags": {
+    "onPurpose": false,
+    "noise": false,
+    "region": "head",
+    "asleep": false,
+    "liquid": false,
+    "rude": false,
+    "nonstop": false,
+    "ill": true
+   }
+  },
+  {
+   "id": "stomach-rumble",
+   "name": "Stomach rumble",
+   "aliases": [
+    "tummy rumble",
+    "growl",
+    "gurgle",
+    "rumbling stomach",
+    "stomach growl"
+   ],
+   "pop": 40,
+   "tags": {
+    "onPurpose": false,
+    "noise": true,
+    "region": "belly",
+    "asleep": true,
+    "liquid": false,
+    "rude": false,
+    "nonstop": false,
+    "ill": false
+   }
+  },
+  {
+   "id": "think",
+   "name": "Think",
+   "aliases": [
+    "thinking"
+   ],
+   "pop": 40,
+   "tags": {
+    "onPurpose": true,
+    "noise": false,
+    "region": "head",
+    "asleep": false,
+    "liquid": false,
+    "rude": false,
+    "nonstop": false,
+    "ill": false
+   }
+  },
+  {
+   "id": "wink",
+   "name": "Wink",
+   "aliases": [
+    "winking"
+   ],
+   "pop": 35,
+   "tags": {
+    "onPurpose": true,
+    "noise": false,
+    "region": "head",
+    "asleep": false,
+    "liquid": false,
+    "rude": false,
+    "nonstop": false,
+    "ill": false
+   }
+  },
+  {
+   "id": "twitch",
+   "name": "Twitch",
+   "aliases": [
+    "twitching",
+    "muscle twitch"
+   ],
+   "pop": 35,
+   "tags": {
+    "onPurpose": false,
+    "noise": false,
+    "region": "whole",
+    "asleep": true,
+    "liquid": false,
+    "rude": false,
+    "nonstop": false,
+    "ill": false
+   }
+  },
+  {
+   "id": "heal",
+   "name": "Heal",
+   "aliases": [
+    "healing"
+   ],
+   "pop": 35,
+   "tags": {
+    "onPurpose": false,
+    "noise": false,
+    "region": "skin",
+    "asleep": true,
+    "liquid": false,
+    "rude": false,
+    "nonstop": false,
+    "ill": true
+   }
+  },
+  {
+   "id": "sniff",
+   "name": "Sniff",
+   "aliases": [
+    "sniffing",
+    "sniffle"
+   ],
+   "pop": 35,
+   "tags": {
+    "onPurpose": true,
+    "noise": true,
+    "region": "head",
+    "asleep": false,
+    "liquid": false,
+    "rude": false,
+    "nonstop": false,
+    "ill": false
+   }
+  },
+  {
+   "id": "sleepwalk",
+   "name": "Sleepwalk",
+   "aliases": [
+    "sleepwalking"
+   ],
+   "pop": 30,
+   "tags": {
+    "onPurpose": false,
+    "noise": false,
+    "region": "whole",
+    "asleep": true,
+    "liquid": false,
+    "rude": false,
+    "nonstop": false,
+    "ill": false
+   }
+  },
+  {
+   "id": "choke",
+   "name": "Choke",
+   "aliases": [
+    "choking"
+   ],
+   "pop": 30,
+   "tags": {
+    "onPurpose": false,
+    "noise": true,
+    "region": "head",
+    "asleep": false,
+    "liquid": false,
+    "rude": false,
+    "nonstop": false,
+    "ill": false
+   }
+  },
+  {
+   "id": "period",
+   "name": "Period",
+   "aliases": [
+    "menstruate",
+    "menstruation"
+   ],
+   "pop": 30,
+   "tags": {
+    "onPurpose": false,
+    "noise": false,
+    "region": "belly",
+    "asleep": true,
+    "liquid": true,
+    "rude": false,
+    "nonstop": false,
+    "ill": false
+   }
+  },
+  {
+   "id": "fever",
+   "name": "Fever",
+   "aliases": [
+    "get a fever",
+    "temperature",
+    "high temperature"
+   ],
+   "pop": 30,
+   "tags": {
+    "onPurpose": false,
+    "noise": false,
+    "region": "whole",
+    "asleep": true,
+    "liquid": false,
+    "rude": false,
+    "nonstop": false,
+    "ill": true
+   }
+  },
+  {
+   "id": "cramp",
+   "name": "Cramp",
+   "aliases": [
+    "cramps",
+    "cramping"
+   ],
+   "pop": 30,
+   "tags": {
+    "onPurpose": false,
+    "noise": false,
+    "region": "whole",
+    "asleep": true,
+    "liquid": false,
+    "rude": false,
+    "nonstop": false,
+    "ill": false
+   }
+  },
+  {
+   "id": "runny-nose",
+   "name": "Runny nose",
+   "aliases": [
+    "snot",
+    "sniffles"
+   ],
+   "pop": 30,
+   "tags": {
+    "onPurpose": false,
+    "noise": false,
+    "region": "head",
+    "asleep": true,
+    "liquid": true,
+    "rude": false,
+    "nonstop": false,
+    "ill": true
+   }
+  },
+  {
+   "id": "chew",
+   "name": "Chew",
+   "aliases": [
+    "chewing"
+   ],
+   "pop": 30,
+   "tags": {
+    "onPurpose": true,
+    "noise": false,
+    "region": "head",
+    "asleep": false,
+    "liquid": false,
+    "rude": false,
+    "nonstop": false,
+    "ill": false
+   }
+  },
+  {
+   "id": "feel-hungry",
+   "name": "Feel hungry",
+   "aliases": [
+    "hunger",
+    "hungry",
+    "get hungry"
+   ],
+   "pop": 30,
+   "tags": {
+    "onPurpose": false,
+    "noise": false,
+    "region": "belly",
+    "asleep": false,
+    "liquid": false,
+    "rude": false,
+    "nonstop": false,
+    "ill": false
+   }
+  },
+  {
+   "id": "grind-teeth",
+   "name": "Grind teeth",
+   "aliases": [
+    "teeth grinding",
+    "grinding teeth"
+   ],
+   "pop": 25,
+   "tags": {
+    "onPurpose": false,
+    "noise": true,
+    "region": "head",
+    "asleep": true,
+    "liquid": false,
+    "rude": false,
+    "nonstop": false,
+    "ill": false
+   }
+  },
+  {
+   "id": "gag",
+   "name": "Gag",
+   "aliases": [
+    "gagging"
+   ],
+   "pop": 25,
+   "tags": {
+    "onPurpose": false,
+    "noise": true,
+    "region": "head",
+    "asleep": false,
+    "liquid": false,
+    "rude": false,
+    "nonstop": false,
+    "ill": false
+   }
+  },
+  {
+   "id": "age",
+   "name": "Age",
+   "aliases": [
+    "ageing",
+    "aging",
+    "get old",
+    "grow old"
+   ],
+   "pop": 25,
+   "tags": {
+    "onPurpose": false,
+    "noise": false,
+    "region": "whole",
+    "asleep": true,
+    "liquid": false,
+    "rude": false,
+    "nonstop": true,
+    "ill": false
+   }
+  },
+  {
+   "id": "pins-and-needles",
+   "name": "Pins and needles",
+   "pop": 25,
+   "tags": {
+    "onPurpose": false,
+    "noise": false,
+    "region": "skin",
+    "asleep": false,
+    "liquid": false,
+    "rude": false,
+    "nonstop": false,
+    "ill": false
+   }
+  },
+  {
+   "id": "crack-knuckles",
+   "name": "Crack knuckles",
+   "aliases": [
+    "knuckle cracking",
+    "cracking knuckles"
+   ],
+   "pop": 25,
+   "tags": {
+    "onPurpose": true,
+    "noise": true,
+    "region": "whole",
+    "asleep": false,
+    "liquid": false,
+    "rude": false,
+    "nonstop": false,
+    "ill": false
+   }
+  },
+  {
+   "id": "nosebleed",
+   "name": "Nosebleed",
+   "aliases": [
+    "nose bleed"
+   ],
+   "pop": 25,
+   "tags": {
+    "onPurpose": false,
+    "noise": false,
+    "region": "head",
+    "asleep": true,
+    "liquid": true,
+    "rude": false,
+    "nonstop": false,
+    "ill": false
+   }
+  },
+  {
+   "id": "wake-up",
+   "name": "Wake up",
+   "aliases": [
+    "waking up"
+   ],
+   "pop": 25,
+   "tags": {
+    "onPurpose": false,
+    "noise": false,
+    "region": "head",
+    "asleep": false,
+    "liquid": false,
+    "rude": false,
+    "nonstop": false,
+    "ill": false
+   }
+  },
+  {
+   "id": "bruise",
+   "name": "Bruise",
+   "aliases": [
+    "bruising"
+   ],
+   "pop": 25,
+   "tags": {
+    "onPurpose": false,
+    "noise": false,
+    "region": "skin",
+    "asleep": false,
+    "liquid": false,
+    "rude": false,
+    "nonstop": false,
+    "ill": true
+   }
+  },
+  {
+   "id": "pick-your-nose",
+   "name": "Pick your nose",
+   "aliases": [
+    "nose picking",
+    "picking nose"
+   ],
+   "pop": 25,
+   "tags": {
+    "onPurpose": true,
+    "noise": false,
+    "region": "head",
+    "asleep": false,
+    "liquid": false,
+    "rude": true,
+    "nonstop": false,
+    "ill": false
+   }
+  },
+  {
+   "id": "lose-hair",
+   "name": "Lose hair",
+   "aliases": [
+    "hair loss",
+    "shed hair",
+    "go bald"
+   ],
+   "pop": 20,
+   "tags": {
+    "onPurpose": false,
+    "noise": false,
+    "region": "head",
+    "asleep": true,
+    "liquid": false,
+    "rude": false,
+    "nonstop": false,
+    "ill": false
+   }
+  },
+  {
+   "id": "shed-skin",
+   "name": "Shed skin",
+   "aliases": [
+    "skin shedding"
+   ],
+   "pop": 20,
+   "tags": {
+    "onPurpose": false,
+    "noise": false,
+    "region": "skin",
+    "asleep": true,
+    "liquid": false,
+    "rude": false,
+    "nonstop": true,
+    "ill": false
+   }
+  },
+  {
+   "id": "clear-throat",
+   "name": "Clear throat",
+   "aliases": [
+    "clearing throat",
+    "ahem"
+   ],
+   "pop": 20,
+   "tags": {
+    "onPurpose": true,
+    "noise": true,
+    "region": "head",
+    "asleep": false,
+    "liquid": false,
+    "rude": false,
+    "nonstop": false,
+    "ill": false
+   }
+  },
+  {
+   "id": "snort",
+   "name": "Snort",
+   "aliases": [
+    "snorting"
+   ],
+   "pop": 20,
+   "tags": {
+    "onPurpose": true,
+    "noise": true,
+    "region": "head",
+    "asleep": false,
+    "liquid": false,
+    "rude": false,
+    "nonstop": false,
+    "ill": false
+   }
+  },
+  {
+   "id": "gasp",
+   "name": "Gasp",
+   "aliases": [
+    "gasping"
+   ],
+   "pop": 20,
+   "tags": {
+    "onPurpose": false,
+    "noise": true,
+    "region": "chest",
+    "asleep": false,
+    "liquid": false,
+    "rude": false,
+    "nonstop": false,
+    "ill": false
+   }
+  },
+  {
+   "id": "squint",
+   "name": "Squint",
+   "aliases": [
+    "squinting"
+   ],
+   "pop": 20,
+   "tags": {
+    "onPurpose": true,
+    "noise": false,
+    "region": "head",
+    "asleep": false,
+    "liquid": false,
+    "rude": false,
+    "nonstop": false,
+    "ill": false
+   }
+  },
+  {
+   "id": "frown",
+   "name": "Frown",
+   "aliases": [
+    "frowning"
+   ],
+   "pop": 20,
+   "tags": {
+    "onPurpose": true,
+    "noise": false,
+    "region": "head",
+    "asleep": false,
+    "liquid": false,
+    "rude": false,
+    "nonstop": false,
+    "ill": false
+   }
+  },
+  {
+   "id": "feel-thirsty",
+   "name": "Feel thirsty",
+   "aliases": [
+    "thirst",
+    "thirsty"
+   ],
+   "pop": 20,
+   "tags": {
+    "onPurpose": false,
+    "noise": false,
+    "region": "head",
+    "asleep": false,
+    "liquid": false,
+    "rude": false,
+    "nonstop": false,
+    "ill": false
+   }
+  },
+  {
+   "id": "get-tired",
+   "name": "Get tired",
+   "aliases": [
+    "tiredness",
+    "tired"
+   ],
+   "pop": 20,
+   "tags": {
+    "onPurpose": false,
+    "noise": false,
+    "region": "whole",
+    "asleep": false,
+    "liquid": false,
+    "rude": false,
+    "nonstop": false,
+    "ill": false
+   }
+  },
+  {
+   "id": "tan",
+   "name": "Tan",
+   "aliases": [
+    "suntan",
+    "get a tan",
+    "tanning"
+   ],
+   "pop": 20,
+   "tags": {
+    "onPurpose": false,
+    "noise": false,
+    "region": "skin",
+    "asleep": false,
+    "liquid": false,
+    "rude": false,
+    "nonstop": false,
+    "ill": false
+   }
+  },
+  {
+   "id": "hold-breath",
+   "name": "Hold breath",
+   "aliases": [
+    "holding breath"
+   ],
+   "pop": 20,
+   "tags": {
+    "onPurpose": true,
+    "noise": false,
+    "region": "chest",
+    "asleep": false,
+    "liquid": false,
+    "rude": false,
+    "nonstop": false,
+    "ill": false
+   }
+  },
+  {
+   "id": "blow-nose",
+   "name": "Blow nose",
+   "aliases": [
+    "blowing your nose"
+   ],
+   "pop": 20,
+   "tags": {
+    "onPurpose": true,
+    "noise": true,
+    "region": "head",
+    "asleep": false,
+    "liquid": true,
+    "rude": false,
+    "nonstop": false,
+    "ill": false
+   }
+  },
+  {
+   "id": "tremble",
+   "name": "Tremble",
+   "aliases": [
+    "trembling"
+   ],
+   "pop": 15,
+   "tags": {
+    "onPurpose": false,
+    "noise": false,
+    "region": "whole",
+    "asleep": false,
+    "liquid": false,
+    "rude": false,
+    "nonstop": false,
+    "ill": false
+   }
+  },
+  {
+   "id": "flinch",
+   "name": "Flinch",
+   "aliases": [
+    "flinching"
+   ],
+   "pop": 15,
+   "tags": {
+    "onPurpose": false,
+    "noise": false,
+    "region": "whole",
+    "asleep": false,
+    "liquid": false,
+    "rude": false,
+    "nonstop": false,
+    "ill": false
+   }
+  },
+  {
+   "id": "scab",
+   "name": "Scab",
+   "aliases": [
+    "scabs"
+   ],
+   "pop": 15,
+   "tags": {
+    "onPurpose": false,
+    "noise": false,
+    "region": "skin",
+    "asleep": true,
+    "liquid": false,
+    "rude": false,
+    "nonstop": false,
+    "ill": true
+   }
+  },
+  {
+   "id": "whistle",
+   "name": "Whistle",
+   "aliases": [
+    "whistling"
+   ],
+   "pop": 15,
+   "tags": {
+    "onPurpose": true,
+    "noise": true,
+    "region": "head",
+    "asleep": false,
+    "liquid": false,
+    "rude": false,
+    "nonstop": false,
+    "ill": false
+   }
+  },
+  {
+   "id": "hum",
+   "name": "Hum",
+   "aliases": [
+    "humming"
+   ],
+   "pop": 15,
+   "tags": {
+    "onPurpose": true,
+    "noise": true,
+    "region": "head",
+    "asleep": false,
+    "liquid": false,
+    "rude": false,
+    "nonstop": false,
+    "ill": false
+   }
+  },
+  {
+   "id": "sleep-talk",
+   "name": "Sleep talk",
+   "aliases": [
+    "sleep talking",
+    "talk in your sleep"
+   ],
+   "pop": 15,
+   "tags": {
+    "onPurpose": false,
+    "noise": true,
+    "region": "head",
+    "asleep": true,
+    "liquid": false,
+    "rude": false,
+    "nonstop": false,
+    "ill": false
+   }
+  },
+  {
+   "id": "wet-the-bed",
+   "name": "Wet the bed",
+   "aliases": [
+    "bedwetting",
+    "bed wetting"
+   ],
+   "pop": 15,
+   "tags": {
+    "onPurpose": false,
+    "noise": false,
+    "region": "belly",
+    "asleep": true,
+    "liquid": true,
+    "rude": false,
+    "nonstop": false,
+    "ill": false
+   }
+  },
+  {
+   "id": "pant",
+   "name": "Pant",
+   "aliases": [
+    "panting"
+   ],
+   "pop": 15,
+   "tags": {
+    "onPurpose": false,
+    "noise": true,
+    "region": "chest",
+    "asleep": false,
+    "liquid": false,
+    "rude": false,
+    "nonstop": false,
+    "ill": false
+   }
+  },
+  {
+   "id": "lactate",
+   "name": "Lactate",
+   "aliases": [
+    "breastfeed",
+    "make milk"
+   ],
+   "pop": 10,
+   "tags": {
+    "onPurpose": false,
+    "noise": false,
+    "region": "chest",
+    "asleep": true,
+    "liquid": true,
+    "rude": false,
+    "nonstop": false,
+    "ill": false
+   }
+  },
+  {
+   "id": "moan",
+   "name": "Moan",
+   "aliases": [
+    "groan",
+    "moaning"
+   ],
+   "pop": 10,
+   "tags": {
+    "onPurpose": true,
+    "noise": true,
+    "region": "head",
+    "asleep": true,
+    "liquid": false,
+    "rude": false,
+    "nonstop": false,
+    "ill": false
+   }
+  },
+  {
+   "id": "shudder",
+   "name": "Shudder",
+   "aliases": [
+    "shuddering"
+   ],
+   "pop": 10,
+   "tags": {
+    "onPurpose": false,
+    "noise": false,
+    "region": "whole",
+    "asleep": false,
+    "liquid": false,
+    "rude": false,
+    "nonstop": false,
+    "ill": false
+   }
+  },
+  {
+   "id": "tear-up",
+   "name": "Tear up",
+   "aliases": [
+    "eyes water",
+    "watery eyes"
+   ],
+   "pop": 10,
+   "tags": {
+    "onPurpose": false,
+    "noise": false,
+    "region": "head",
+    "asleep": false,
+    "liquid": true,
+    "rude": false,
+    "nonstop": false,
+    "ill": false
+   }
+  }
+ ]
+}
