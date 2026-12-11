@@ -1,28 +1,28 @@
-/* PANFUL admin, in the game's look: slate panels with thin light rings, flat buttons with a dark
-   bottom edge, Pixelify Sans for labels and Special Elite for anything a player would read.
+/* PANFUL admin, in the game's look: saddle-leather panels with thin light rings, flat buttons with a dark
+   bottom edge, VT323 for labels and Special Elite for anything a player would read.
    See src/ui/pixel.ts. The fonts are the game's own, in public/fonts. */
-@font-face { font-family: 'Pixelify Sans'; font-weight: 400 700; src: url(/fonts/pixelify.woff2) format('woff2') }
+@font-face { font-family: 'VT323'; src: url(/fonts/vt323.woff2) format('woff2') }
 @font-face { font-family: 'Special Elite'; src: url(/fonts/special-elite.woff2) format('woff2') }
 @font-face { font-family: 'Rye'; src: url(/fonts/rye.woff2) format('woff2') }
 :root {
   color-scheme: dark;
-  --bg: #081114;
-  --face: #15262c;
-  --well: #0c181c;
-  --edge: #050b0d;
-  --lit: #2c4950;
-  --line: #3b5a61;
+  --bg: #1a0f0b;
+  --face: #2a1a14;
+  --well: #1a0f0b;
+  --edge: #140a06;
+  --lit: #3a2419;
+  --line: #7a4c22;
   --cream: #efe2c4;
-  --dim: #9fb4b0;
+  --dim: #dcc4a0;
   --gold: #f2b325;
   --good: #7fd37a;
   --bad: #f08a76;
   --easy: #5fb84d;
   --medium: #e0a31c;
   --hard: #e06a33;
-  --px: 'Pixelify Sans', 'Arial Narrow', sans-serif;
+  --px: 'VT323', monospace;
   --elite: 'Special Elite', monospace;
-  font: 14px/1.35 var(--px);
+  font: 19px/1.35 var(--px);
   background: var(--bg);
   color: var(--cream);
 }
@@ -41,7 +41,7 @@ button { cursor: pointer; border: none; background: none; padding: 0 }
   text-transform: uppercase;
   box-shadow: inset 0 0 0 2px var(--line), inset 0 -3px 0 var(--edge);
 }
-.btn-icon { width: 30px; padding: 0; font-size: 16px }
+.btn-icon { width: 30px; padding: 0; font-size: 22px }
 .btn:hover, .btn-icon:hover { color: var(--gold) }
 .btn:active, .btn-icon:active { box-shadow: inset 0 0 0 2px var(--line), inset 0 -1px 0 var(--edge) }
 
@@ -54,7 +54,7 @@ input {
   font: 14px var(--elite);
 }
 input:focus { outline: none; box-shadow: inset 0 0 0 2px var(--gold) }
-input::placeholder { color: #6f8884 }
+input::placeholder { color: #a8865f }
 
 /* Page */
 .adm { display: flex; flex-direction: column; height: 100vh }
@@ -69,7 +69,7 @@ input::placeholder { color: #6f8884 }
 }
 .adm-logo { display: flex; align-items: center; gap: 12px; font: 30px/1 'Rye', serif; color: #ffcf3a; text-shadow: 2px 2px 0 var(--edge) }
 .plate {
-  font: 500 12px var(--px);
+  font: 500 16px var(--px);
   letter-spacing: 3px;
   text-transform: uppercase;
   color: var(--cream);
@@ -78,7 +78,7 @@ input::placeholder { color: #6f8884 }
   background: var(--well);
   box-shadow: inset 0 0 0 2px var(--gold);
 }
-.adm-today { margin-left: auto; font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: var(--dim) }
+.adm-today { margin-left: auto; font-size: 16px; letter-spacing: 2px; text-transform: uppercase; color: var(--dim) }
 .adm-error { background: #7a2a1e; color: #fff; padding: 7px 22px }
 .adm-toast {
   position: fixed;
@@ -96,9 +96,9 @@ input::placeholder { color: #6f8884 }
 /* Calendar */
 .cal { flex: 1; display: flex; flex-direction: column; min-height: 0; min-width: 0 }
 .cal-nav { display: flex; align-items: center; gap: 8px; margin-bottom: 10px }
-.cal-nav h2 { margin: 0 4px; min-width: 190px; text-align: center; font: 500 22px var(--px); letter-spacing: 2px }
+.cal-nav h2 { margin: 0 4px; min-width: 190px; text-align: center; font: 500 30px var(--px); letter-spacing: 2px }
 .cal-nav h2 span { color: var(--gold) }
-.cal-help { margin-left: auto; font-size: 13px; color: var(--dim) }
+.cal-help { margin-left: auto; font-size: 18px; color: var(--dim) }
 .cal-grid {
   flex: 1;
   display: grid;
@@ -107,7 +107,7 @@ input::placeholder { color: #6f8884 }
   gap: 6px;
   min-height: 0;
 }
-.cal-wd { font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: var(--dim); padding-left: 4px }
+.cal-wd { font-size: 15px; letter-spacing: 3px; text-transform: uppercase; color: var(--dim); padding-left: 4px }
 .cal-day {
   display: flex;
   flex-direction: column;
@@ -123,9 +123,9 @@ input::placeholder { color: #6f8884 }
 .cal-day.past .slip { opacity: 0.72 }
 .cal-day.today { box-shadow: inset 0 0 0 2px var(--gold) }
 .cal-day.over { background: #f2b32526; box-shadow: inset 0 0 0 2px var(--gold) }
-.cal-date { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--dim) }
-.cal-live { font-size: 9px; letter-spacing: 2px; text-transform: uppercase; color: var(--gold) }
-.cal-short { margin-left: auto; font-size: 10px; color: var(--bad) }
+.cal-date { display: flex; align-items: center; gap: 6px; font-size: 16px; color: var(--dim) }
+.cal-live { font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: var(--gold) }
+.cal-short { margin-left: auto; font-size: 14px; color: var(--bad) }
 
 /* A round on the calendar: one line, its level as a coloured edge. */
 .slip {
@@ -137,21 +137,21 @@ input::placeholder { color: #6f8884 }
   background: var(--face);
   box-shadow: inset 3px 0 0 var(--lvl, var(--line)), inset 0 -2px 0 var(--edge);
   cursor: grab;
-  font-size: 12px;
+  font-size: 16px;
 }
 .slip:hover { background: var(--lit) }
 .slip:active { cursor: grabbing }
 .slip:focus-visible { outline: 2px solid var(--gold); outline-offset: 1px }
-.slip-num { color: var(--dim); font-size: 11px }
+.slip-num { color: var(--dim); font-size: 15px }
 .slip-prompt { flex: 1; min-width: 0; font: 12px var(--elite); white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
-.slip-warn { color: #f0a33c; font-size: 11px }
-.slip-live { color: var(--gold); font-size: 9px; letter-spacing: 1.5px; text-transform: uppercase }
+.slip-warn { color: #f0a33c; font-size: 15px }
+.slip-live { color: var(--gold); font-size: 12px; letter-spacing: 1.5px; text-transform: uppercase }
 .lvl-easy { --lvl: var(--easy) }
 .lvl-medium { --lvl: var(--medium) }
 .lvl-hard { --lvl: var(--hard) }
 
 /* Round details */
-.dt-back { position: fixed; inset: 0; z-index: 20; display: flex; align-items: center; justify-content: center; background: #050b0dcc }
+.dt-back { position: fixed; inset: 0; z-index: 20; display: flex; align-items: center; justify-content: center; background: #140a06cc }
 .dt {
   display: flex;
   flex-direction: column;
@@ -161,10 +161,10 @@ input::placeholder { color: #6f8884 }
   box-shadow: inset 0 0 0 2px var(--line), inset 0 3px 0 var(--lit), 0 10px 0 -3px var(--edge);
 }
 .dt-head { display: flex; align-items: center; gap: 12px; padding: 10px 16px; box-shadow: inset 0 -2px 0 var(--well) }
-.dt-head h2 { margin: 0; font: 500 16px var(--px); letter-spacing: 2px; text-transform: uppercase }
+.dt-head h2 { margin: 0; font: 500 22px var(--px); letter-spacing: 2px; text-transform: uppercase }
 .dt-x { margin-left: auto }
 .dt-wait { padding: 30px; color: var(--dim) }
-.badge { font-size: 10px; letter-spacing: 2px; text-transform: uppercase; padding: 2px 7px; box-shadow: inset 0 0 0 2px currentColor }
+.badge { font-size: 14px; letter-spacing: 2px; text-transform: uppercase; padding: 2px 7px; box-shadow: inset 0 0 0 2px currentColor }
 .badge.live { color: var(--gold) }
 .badge.past { color: var(--dim) }
 .dt-body {
@@ -179,33 +179,33 @@ input::placeholder { color: #6f8884 }
 .dt-hero { grid-column: 1 / -1; display: flex; flex-direction: column; gap: 8px }
 .dt-prompt { font: 26px var(--elite) }
 .dt-chips { display: flex; flex-wrap: wrap; gap: 6px }
-.chip { font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; padding: 3px 8px; background: var(--well); box-shadow: inset 0 0 0 1px var(--line) }
+.chip { font-size: 15px; letter-spacing: 1.5px; text-transform: uppercase; padding: 3px 8px; background: var(--well); box-shadow: inset 0 0 0 1px var(--line) }
 .chip.lvl-easy, .chip.lvl-medium, .chip.lvl-hard { color: var(--lvl); box-shadow: inset 0 0 0 2px var(--lvl) }
 .chip.ok { color: var(--good) }
 .chip.off { color: #f0a33c }
 .dt-vein { font: 16px var(--elite); color: #ffd34d }
-.dt-vein span { font: 11px var(--px); letter-spacing: 2px; text-transform: uppercase; color: var(--dim); margin-right: 6px }
+.dt-vein span { font: 15px var(--px); letter-spacing: 2px; text-transform: uppercase; color: var(--dim); margin-right: 6px }
 .dt-stats { display: flex; gap: 6px; flex-wrap: wrap }
 .stat { display: flex; align-items: baseline; gap: 6px; padding: 4px 9px; background: var(--well); box-shadow: inset 3px 0 0 var(--good) }
 .stat.off { box-shadow: inset 3px 0 0 #f0a33c }
-.stat b { font-size: 15px; font-weight: 500 }
-.stat span { font-size: 12px; color: var(--dim) }
-.dt-warn { margin: 0; padding: 6px 10px 6px 26px; background: #3a2a10; color: #f6d9a8; font-size: 13px; line-height: 1.5 }
+.stat b { font-size: 20px; font-weight: 500 }
+.stat span { font-size: 16px; color: var(--dim) }
+.dt-warn { margin: 0; padding: 6px 10px 6px 26px; background: #3a2a10; color: #f6d9a8; font-size: 18px; line-height: 1.5 }
 .dt-col { display: flex; flex-direction: column; gap: 8px; min-height: 0; overflow-y: auto; padding-right: 4px }
-.dt-col h3 { margin: 4px 0 0; font: 500 13px var(--px); letter-spacing: 2.5px; text-transform: uppercase; color: var(--gold) }
-.dt-col h3 span { margin-left: 6px; color: var(--dim); letter-spacing: 1px; text-transform: none; font-size: 12px }
+.dt-col h3 { margin: 4px 0 0; font: 500 18px var(--px); letter-spacing: 2.5px; text-transform: uppercase; color: var(--gold) }
+.dt-col h3 span { margin-left: 6px; color: var(--dim); letter-spacing: 1px; text-transform: none; font-size: 16px }
 
 /* A sieve */
 .sv { padding: 8px 10px 9px; background: var(--well); display: flex; flex-direction: column; gap: 3px }
 .sv-top { display: flex; align-items: baseline; gap: 8px }
 .sv-k { color: var(--gold) }
 .sv-rule { flex: 1; font: 16px var(--elite) }
-.sv-keep { font-size: 13px; color: var(--good) }
+.sv-keep { font-size: 18px; color: var(--good) }
 .sv-keep.off { color: #f0a33c }
 .sv-test { font: 11px ui-monospace, Consolas, monospace; color: var(--dim) }
 .sv-bar { height: 4px; background: #ffffff10; margin: 3px 0 }
 .sv-bar i { display: block; height: 100%; background: var(--line) }
-.sv-line { font-size: 13px; color: var(--dim) }
+.sv-line { font-size: 18px; color: var(--dim) }
 .sv-line b { font-weight: 500; margin-right: 4px }
 .yes { color: var(--good) }
 .no { color: var(--bad) }
@@ -215,8 +215,8 @@ input::placeholder { color: #6f8884 }
 .vein em { color: var(--bad) }
 .nug { font: 13px var(--elite); padding: 3px 8px; background: #3a2c08; color: #ffd34d; box-shadow: inset 0 0 0 1px #8a6a1a }
 .picks { margin: 0; padding: 0; list-style: none; counter-reset: pick }
-.picks li { display: flex; align-items: baseline; gap: 8px; padding: 3px 4px; font-size: 12px; counter-increment: pick; box-shadow: inset 0 -1px 0 #ffffff0d }
-.picks li::before { content: counter(pick); width: 18px; color: #6f8884; font-size: 11px }
+.picks li { display: flex; align-items: baseline; gap: 8px; padding: 3px 4px; font-size: 16px; counter-increment: pick; box-shadow: inset 0 -1px 0 #ffffff0d }
+.picks li::before { content: counter(pick); width: 18px; color: #a8865f; font-size: 15px }
 .picks li.gold { background: #3a2c0866 }
 .pk-name { width: 150px; flex: none; font: 13px var(--elite); white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
 .pk-share { width: 44px; flex: none; text-align: right; color: var(--dim) }
@@ -225,10 +225,10 @@ input::placeholder { color: #6f8884 }
 
 /* Try an answer */
 .lookup-list { background: var(--well); padding: 2px 9px; box-shadow: inset 0 0 0 2px var(--line); margin-top: -2px }
-.lk { display: flex; align-items: center; gap: 10px; padding: 4px 0; font-size: 12px; box-shadow: inset 0 -1px 0 #ffffff0d }
+.lk { display: flex; align-items: center; gap: 10px; padding: 4px 0; font-size: 16px; box-shadow: inset 0 -1px 0 #ffffff0d }
 .lk-name { width: 160px; flex: none; font: 13px var(--elite); white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
 .lk-fits { display: flex; gap: 3px }
-.lk-fits i { width: 17px; height: 17px; display: grid; place-items: center; font: normal 10px var(--px); color: var(--edge) }
+.lk-fits i { width: 17px; height: 17px; display: grid; place-items: center; font: normal 14px var(--px); color: var(--edge) }
 .lk-fits .yes { background: var(--good) }
 .lk-fits .no { background: var(--bad) }
 .lk-fate { color: var(--dim) }

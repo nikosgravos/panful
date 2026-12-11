@@ -1,7 +1,7 @@
 import { useCallback, useState, type CSSProperties } from 'react'
 import { TIER_NAME, formatGold, type Day } from '../engine'
 import { dateMs, formatPanDate } from '../ui/format'
-import { FONT, SLATE, darkButton, drop, goldButton, label, ring, shadow } from '../ui/pixel'
+import { FONT, darkButton, drop, goldButton, label, ring, shadow } from '../ui/pixel'
 import { Settings, SettingsButton } from '../ui/Settings'
 import { SoundButton } from '../ui/SoundButton'
 import { TIER_COLOR } from '../ui/tiers'
@@ -59,8 +59,8 @@ export function Title({ day, isToday, ready, loadError, onStart, onArchive, onTo
             </span>
           ))}
         </h1>
-        <div style={{ padding: '6px 16px', background: SLATE.face, boxShadow: shadow(ring(2, '#f2b325'), drop()) }}>
-          <p style={{ ...label('#ffd34d', 14), margin: 0, letterSpacing: 4 }}>The daily pan</p>
+        <div style={{ padding: '7px 16px', background: '#2a1a14', boxShadow: shadow(ring(2, '#f2b325'), drop('#1a0f0b', 7)) }}>
+          <p style={{ ...label('#ffd34d', 14), margin: 0, letterSpacing: 6 }}>The daily pan</p>
         </div>
       </div>
 
@@ -90,16 +90,16 @@ export function Title({ day, isToday, ready, loadError, onStart, onArchive, onTo
             </span>
           )}
         </section>
-        <button type="button" onClick={onStart} disabled={!ready} aria-busy={!ready} style={{ ...goldButton, height: 60, fontSize: 24, letterSpacing: 4, opacity: ready ? 1 : 0.7 }}>
+        <button type="button" onClick={onStart} disabled={!ready} aria-busy={!ready} style={{ ...goldButton, height: 60, fontSize: 32, letterSpacing: 6, opacity: ready ? 1 : 0.7 }}>
           {loadError ? "Couldn't load" : ready ? 'Pan' : '…'}
         </button>
         <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
           {isToday && streak > 0 && (
-            <span aria-label={`${streak}-day streak`} style={{ ...label('#ffd34d', 13), padding: '0 12px', height: 40, display: 'flex', alignItems: 'center', background: SLATE.face, boxShadow: ring(2, SLATE.line) }}>
+            <span aria-label={`${streak}-day streak`} style={{ ...label('#ffd34d', 13), padding: '0 12px', height: 40, display: 'flex', alignItems: 'center', background: '#1a0f0bcc', boxShadow: ring(2, '#7a4c22') }}>
               {streak}-day streak
             </span>
           )}
-          <button type="button" onClick={isToday ? onArchive : onToday} style={{ ...darkButton, flex: 1, height: 40, fontSize: 13 }}>
+          <button type="button" onClick={isToday ? onArchive : onToday} style={{ ...darkButton, flex: 1, height: 40, fontSize: 19 }}>
             {isToday ? 'Previous pans' : 'Today'}
           </button>
         </div>

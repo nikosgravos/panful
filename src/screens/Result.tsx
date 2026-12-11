@@ -7,7 +7,7 @@ import { ScoreCurve } from '../ui/ScoreCurve'
 import { SoundButton } from '../ui/SoundButton'
 import { useNow } from '../ui/hooks'
 import { NugsBadge } from '../ui/NugsBadge'
-import { FONT, darkButton, goldButton, label, panel } from '../ui/pixel'
+import { FONT, darkButton, goldButton, label, walnut } from '../ui/pixel'
 import { recordDay, saveResult, streakOn } from '../ui/results'
 import { shareOrCopy } from '../ui/share'
 import { TIER_COLOR } from '../ui/tiers'
@@ -63,7 +63,7 @@ export function Result({ day, ctxs, games, isToday, onBack }: ResultProps) {
   return (
     <>
       <div className="layout-col layout-top">
-        <section ref={sectionRef} tabIndex={-1} aria-label="Your result" style={{ ...panel(TIER_COLOR[tier]), display: 'flex', flexDirection: 'column', gap: 8, padding: '10px 14px 12px', outline: 'none' }}>
+        <section ref={sectionRef} tabIndex={-1} aria-label="Your result" style={{ ...walnut(TIER_COLOR[tier]), background: 'var(--walnut, #2a1a14)', display: 'flex', flexDirection: 'column', gap: 8, padding: '10px 14px 12px', outline: 'none' }}>
           <span style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}>
             <span style={label('#e8d3a8', 11)}>
               #{day.number} · {isToday ? 'Today' : formatPanDate(dateMs(day.date))}
@@ -73,7 +73,7 @@ export function Result({ day, ctxs, games, isToday, onBack }: ResultProps) {
           <div style={{ display: 'flex', alignItems: 'center', gap: 9 }}>
             <NugsBadge variant={tier} size={50} label={`Nugs as ${TIER_NAME[tier]}`} />
             <div style={{ display: 'flex', flexDirection: 'column', gap: 3, minWidth: 0 }}>
-              <h1 style={{ margin: 0, fontFamily: FONT.rye, fontWeight: 400, fontSize: 'clamp(19px, 5.5vw, 30px)', lineHeight: 1.05, color: TIER_COLOR[tier], textShadow: '2px 2px 0 #081114' }}>{TIER_NAME[tier]}</h1>
+              <h1 style={{ margin: 0, fontFamily: FONT.rye, fontWeight: 400, fontSize: 'clamp(19px, 5.5vw, 30px)', lineHeight: 1.05, color: TIER_COLOR[tier], textShadow: '2px 2px 0 #1a0f0b' }}>{TIER_NAME[tier]}</h1>
               <span style={label('#e8d3a8', 12)}>
                 <span className="struck-dots" aria-label={`${sum.struck} of ${games.length} struck`}>
                   {games.map((g, i) => (

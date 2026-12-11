@@ -3,19 +3,19 @@
 @font-face { font-family: 'Oswald'; font-weight: 500 600; font-display: swap; src: url(/fonts/oswald-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF }
 @font-face { font-family: 'Rye'; font-weight: 400; font-display: swap; src: url(/fonts/rye.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD }
 @font-face { font-family: 'Rye'; font-weight: 400; font-display: swap; src: url(/fonts/rye-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF }
+@font-face { font-family: 'VT323'; font-weight: 400; font-display: swap; src: url(/fonts/vt323.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD }
+@font-face { font-family: 'VT323'; font-weight: 400; font-display: swap; src: url(/fonts/vt323-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF }
 @font-face { font-family: 'Special Elite'; font-weight: 400; font-display: swap; src: url(/fonts/special-elite.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD }
 @font-face { font-family: 'Special Elite'; font-weight: 400; font-display: swap; src: url(/fonts/special-elite-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF }
-@font-face { font-family: 'Pixelify Sans'; font-weight: 400 700; font-display: swap; src: url(/fonts/pixelify.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD }
-@font-face { font-family: 'Pixelify Sans'; font-weight: 400 700; font-display: swap; src: url(/fonts/pixelify-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF }
 /* Global styles. Component styles are inline (see src/ui/pixel.ts). */
-:root { color-scheme: dark; background: #081114; -webkit-text-size-adjust: 100%; text-size-adjust: 100% }
+:root { color-scheme: dark; background: #1a0f0b; -webkit-text-size-adjust: 100%; text-size-adjust: 100% }
 html, body, #root { height: 100% }
 body { margin: 0; overflow: hidden; overscroll-behavior: none; -webkit-tap-highlight-color: transparent }
 button { cursor: pointer }
 button:disabled { cursor: default }
 input::placeholder { color: #b8a07a; text-overflow: ellipsis }
 input:placeholder-shown { text-overflow: ellipsis }
-:focus-visible { outline: 3px solid #ffd34d; outline-offset: 5px }
+:focus-visible { outline: 2px solid #ffd34d; outline-offset: 5px }
 input:focus-visible { outline-offset: 0 }
 /* ---------------------------------------------------------------------------
    Game layout (see App.tsx). The pixel scene always covers the whole window.
@@ -83,7 +83,7 @@ input:focus-visible { outline-offset: 0 }
     box-sizing: border-box;
     gap: 14px;
     scrollbar-width: thin;
-    scrollbar-color: #3b5a61 #081114;
+    scrollbar-color: #7a4c22 #1a0f0b;
   }
   .layout-col { max-width: none; gap: 14px; padding: 0 }
   /* Centred vertically, scrolling (not clipping) when taller than the window. */
@@ -94,15 +94,6 @@ input:focus-visible { outline-offset: 0 }
 }
 @keyframes enter {
   from { opacity: 0; transform: translateY(10px) }
-}
-/* The title, now and then: a small wave runs along its letters, each lifting and settling in turn,
-   with a glint as it passes. Still the rest of the time (one wave every 7 s). */
-.logo span { display: inline-block; animation: logo-hop 7s ease-in-out calc(1.6s + var(--i) * 85ms) infinite both }
-@keyframes logo-hop {
-  0%, 84%, 100% { transform: none; filter: none }
-  88% { transform: translateY(-5px) rotate(-2deg); filter: brightness(1.18) }
-  92% { transform: translateY(1px); filter: brightness(1.05) }
-  95% { transform: none; filter: none }
 }
 /* Nugs on the result card bobs gently. */
 @keyframes nugs-bob {
@@ -119,7 +110,7 @@ input:focus-visible { outline-offset: 0 }
 .curve-glint { transform-origin: 50% 50%; animation: curve-glint 2.8s ease-out 200ms infinite both }
 @media (prefers-reduced-motion: reduce) {
   .curve-glint { animation: none; opacity: 0.85 }
-  .layout-col, .nugs-badge, .appear, .logo span { animation: none !important }
+  .layout-col, .nugs-badge, .appear, .logo span, .pips li.next svg { animation: none !important }
   .tint.out { display: none }
 }
 /* The title's corner: the speaker (one tap: on or off) and the settings gear. */
@@ -140,7 +131,7 @@ input:focus-visible { outline-offset: 0 }
     repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.18) 0 1px, transparent 1px 3px);
 }
 /* The result's panels let the canyon show through a little, on every screen. */
-.layout-ui[data-screen='result'] { --panel: #15262cd0; --ink: #0c181c80 }
+.layout-ui[data-screen='result'] { --walnut: #2a1a14c4; --parchment: #f3dfb4d4; --ink: #1a0f0b80 }
 /* The result on phones: your score on top, then the pan and Nugs in plain view, then the rest. */
 @media not all and (min-width: 1000px) and (min-height: 560px) {
   /* The scene is 281u tall, with the pan's foot 84u from the bottom (drawScene.ts): what follows starts below it. */
@@ -148,16 +139,32 @@ input:focus-visible { outline-offset: 0 }
   .result-gap { flex: 0 0 8px }
 }
 /* ---------------------------------------------------------------------------
-   A round (Play.tsx): a slate sign with the prompt, then the gold pan seen
+   A round (Play.tsx): a wooden sign with the prompt, then the gold pan seen
    from above: five rings of sand round the vein. A ring is under sand until an
    answer reaches it; each new pan rolls in as a nugget, one ring every 300 ms
    after a 420 ms drop (--d on each ring; sieveAt in src/audio/cues.ts).
    --------------------------------------------------------------------------- */
-/* Panels: flat dark slate in the manner of Wonderhop, a thin notched dark border, a lit top edge,
-   a darker bottom edge and a hard shadow. The sign, the dock and the guide's board share it. */
+/* Wood. Planks with grain, knots, seams and nailed butt joints; iron brackets on the corners; and a
+   darker grain for the walnut panels (walnut() in src/ui/pixel.ts). */
+:root {
+  --wood: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='260' height='46'><rect width='260' height='23' fill='%237c4a27'/><rect x='172' width='88' height='23' fill='%23784625'/><rect y='23' width='260' height='23' fill='%23724322'/><rect y='23' width='72' height='23' fill='%236c3f20'/><g fill='none' stroke-linecap='round'><path d='M0 5 C40 3 70 8 110 5 S190 2 260 6' stroke='%235a3418' stroke-opacity='.55'/><path d='M0 11 C50 13 90 9 140 12 S220 14 260 11' stroke='%23955e34' stroke-opacity='.5'/><path d='M0 16 C30 15 80 18 130 16 S210 13 260 17' stroke='%235a3418' stroke-opacity='.45'/><path d='M118 9 c6 -4 16 -4 22 0 c-6 5 -16 5 -22 0z' stroke='%234a2a12' stroke-opacity='.7'/><path d='M112 9 c8 -7 26 -7 34 0 c-8 7 -26 7 -34 0z' stroke='%235a3418' stroke-opacity='.35'/><path d='M0 28 C50 26 100 31 150 28 S220 26 260 29' stroke='%235a3418' stroke-opacity='.5'/><path d='M0 34 C40 36 90 32 140 35 S210 37 260 34' stroke='%23946035' stroke-opacity='.45'/><path d='M0 40 C60 39 110 42 170 40 S230 38 260 41' stroke='%235a3418' stroke-opacity='.45'/><path d='M200 33 c5 -3 13 -3 18 0 c-5 4 -13 4 -18 0z' stroke='%234a2a12' stroke-opacity='.7'/></g><ellipse cx='129' cy='9' rx='4' ry='2' fill='%234a2a12' fill-opacity='.8'/><ellipse cx='209' cy='33' rx='3' ry='1.6' fill='%234a2a12' fill-opacity='.8'/><rect width='260' height='1' fill='%23a06a3c' fill-opacity='.7'/><rect y='23' width='260' height='1' fill='%23a06a3c' fill-opacity='.7'/><rect y='21' width='260' height='2' fill='%233a2414'/><rect y='44' width='260' height='2' fill='%233a2414'/><rect x='172' width='2' height='21' fill='%233a2414'/><rect x='72' y='23' width='2' height='21' fill='%233a2414'/><g fill='%23c9a46a' stroke='%233a2414' stroke-width='.8'><circle cx='167' cy='11' r='1.4'/><circle cx='178' cy='11' r='1.4'/><circle cx='67' cy='34' r='1.4'/><circle cx='78' cy='34' r='1.4'/></g></svg>");
+  --iron: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='22' height='22' viewBox='0 0 28 28'><path d='M1 1H27V9H9V27H1Z' fill='%234a4a52' stroke='%231a1a1e' stroke-width='2'/><path d='M3 3H25M3 3V25' stroke='%238a8a94' stroke-width='1.2'/><g fill='%23b8b8c0' stroke='%231a1a1e' stroke-width='.8'><circle cx='5' cy='5' r='1.9'/><circle cx='20' cy='5' r='1.6'/><circle cx='5' cy='20' r='1.6'/></g></svg>");
+  --iron-tr: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='22' height='22' viewBox='0 0 28 28'><g transform='matrix(-1 0 0 1 28 0)'><path d='M1 1H27V9H9V27H1Z' fill='%234a4a52' stroke='%231a1a1e' stroke-width='2'/><path d='M3 3H25M3 3V25' stroke='%238a8a94' stroke-width='1.2'/><g fill='%23b8b8c0' stroke='%231a1a1e' stroke-width='.8'><circle cx='5' cy='5' r='1.9'/><circle cx='20' cy='5' r='1.6'/><circle cx='5' cy='20' r='1.6'/></g></g></svg>");
+  --iron-bl: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='22' height='22' viewBox='0 0 28 28'><g transform='matrix(1 0 0 -1 0 28)'><path d='M1 1H27V9H9V27H1Z' fill='%234a4a52' stroke='%231a1a1e' stroke-width='2'/><path d='M3 3H25M3 3V25' stroke='%236a6a74' stroke-width='1.2'/><g fill='%23b8b8c0' stroke='%231a1a1e' stroke-width='.8'><circle cx='5' cy='5' r='1.9'/><circle cx='20' cy='5' r='1.6'/><circle cx='5' cy='20' r='1.6'/></g></g></svg>");
+  --iron-br: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='22' height='22' viewBox='0 0 28 28'><g transform='matrix(-1 0 0 -1 28 28)'><path d='M1 1H27V9H9V27H1Z' fill='%234a4a52' stroke='%231a1a1e' stroke-width='2'/><path d='M3 3H25M3 3V25' stroke='%236a6a74' stroke-width='1.2'/><g fill='%23b8b8c0' stroke='%231a1a1e' stroke-width='.8'><circle cx='5' cy='5' r='1.9'/><circle cx='20' cy='5' r='1.6'/><circle cx='5' cy='20' r='1.6'/></g></g></svg>");
+  --grain-dark: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='44'><g fill='none' stroke-linecap='round'><path d='M0 6 C50 4 90 9 140 6 S210 3 240 7' stroke='%23000' stroke-opacity='.22'/><path d='M0 15 C40 17 100 13 150 16 S220 18 240 15' stroke='%23fff' stroke-opacity='.035'/><path d='M0 26 C60 24 110 29 170 26 S220 24 240 27' stroke='%23000' stroke-opacity='.2'/><path d='M0 37 C30 39 90 35 140 38 S210 40 240 37' stroke='%23fff' stroke-opacity='.035'/><path d='M60 21 c6 -4 16 -4 22 0 c-6 5 -16 5 -22 0z' stroke='%23000' stroke-opacity='.25'/></g></svg>");
+}
+/* Planks: the sign and the dock are the same weathered wood, bracketed with iron. */
 .sign, .dock, .tut {
-  background: linear-gradient(180deg, #ffffff0b, transparent 45%), var(--panel, #15262c);
-  box-shadow: 0 -2px 0 #081114, 0 2px 0 #081114, -2px 0 0 #081114, 2px 0 0 #081114, inset 0 2px 0 #2c4950, inset 0 -3px 0 #0e1d22, 0 6px 0 -2px #081114cc;
+  background:
+    var(--iron) left 3px top 3px no-repeat,
+    var(--iron-tr) right 3px top 3px no-repeat,
+    var(--iron-bl) left 3px bottom 3px no-repeat,
+    var(--iron-br) right 3px bottom 3px no-repeat,
+    linear-gradient(180deg, #ffffff0d, transparent 40%, #00000024),
+    var(--wood) 0 0 / 260px 46px,
+    #744424;
+  box-shadow: 0 -2px 0 #1a0f0b, 0 2px 0 #1a0f0b, -2px 0 0 #1a0f0b, 2px 0 0 #1a0f0b, inset 0 3px 0 #9a6236, inset 0 -3px 0 #4a2a16, inset 0 0 14px #2a14084d, 0 9px 0 -3px #1a0f0bcc;
 }
 .sign {
   position: relative;
@@ -172,10 +179,10 @@ input:focus-visible { outline-offset: 0 }
   margin: 0;
   font: 400 clamp(18px, 5.4vw, 24px)/1.1 'Rye', serif;
   color: #fbe8c0;
-  text-shadow: 2px 2px 0 #081114, 0 0 1px #081114;
+  text-shadow: 2px 2px 0 #2a1408, 0 0 1px #2a1408;
   text-wrap: balance;
 }
-/* The day's rounds, as tokens set into the sign. */
+/* The day's rounds, as three brass-rimmed tokens burned into the sign. */
 .rounds { display: flex; gap: 5px; margin: 0; padding: 0; list-style: none }
 .rounds li {
   width: 26px;
@@ -184,14 +191,14 @@ input:focus-visible { outline-offset: 0 }
   place-items: center;
   border-radius: 50%;
   font: 400 14px/1 'Rye', serif;
-  color: #9fb7b8;
-  background: #0c181c;
-  box-shadow: inset 0 0 0 2px #3b5a61, inset 0 2px 3px #00000080, 0 0 0 2px #081114;
+  color: #c9a46a;
+  background: radial-gradient(circle at 40% 35%, #4a2c16, #2a1408 70%);
+  box-shadow: inset 0 0 0 2px #8a6a3a, inset 0 2px 3px #00000080, 0 0 0 2px #2a1408;
 }
 .rounds li.later { opacity: 0.5 }
-.rounds li.now { color: #ffd34d; box-shadow: inset 0 0 0 2px #ffd34d, inset 0 2px 3px #00000080, 0 0 0 2px #081114, 0 0 9px #ffd34d88 }
-.rounds li.struck { color: #3a1a1e; background: radial-gradient(circle at 35% 30%, #fff3b0 0 15%, #ffd34d 45%, #c97a0e 100%); box-shadow: inset 0 0 0 2px #8a5208, 0 0 0 2px #081114 }
-.rounds li.dry { color: #e8d3a8; background: radial-gradient(circle at 40% 35%, #8a8f94, #4e555b 75%); box-shadow: inset 0 0 0 2px #2a2e32, 0 0 0 2px #081114 }
+.rounds li.now { color: #ffd34d; box-shadow: inset 0 0 0 2px #ffd34d, inset 0 2px 3px #00000080, 0 0 0 2px #2a1408, 0 0 9px #ffd34d88 }
+.rounds li.struck { color: #3a1a1e; background: radial-gradient(circle at 35% 30%, #fff3b0 0 15%, #ffd34d 45%, #c97a0e 100%); box-shadow: inset 0 0 0 2px #8a5208, 0 0 0 2px #2a1408 }
+.rounds li.dry { color: #e8d3a8; background: radial-gradient(circle at 40% 35%, #8a8f94, #4e555b 75%); box-shadow: inset 0 0 0 2px #2a2e32, 0 0 0 2px #2a1408 }
 /* How to play, on the title: a small text toggle, and four short lines under it. No sign. */
 .how-menu { align-self: center; max-width: 340px; text-align: left }
 .how-menu summary {
@@ -202,8 +209,8 @@ input:focus-visible { outline-offset: 0 }
   padding: 4px 8px;
   cursor: pointer;
   list-style: none;
-  font: 500 12px/1 'Pixelify Sans', 'Oswald', sans-serif;
-  letter-spacing: 1.5px;
+  font: 400 17px/1 'VT323', monospace;
+  letter-spacing: 2px;
   text-transform: uppercase;
   color: #fbe8c0;
   text-shadow: 1px 1px 0 #0a2a2f, 0 0 4px #0a2a2f;
@@ -227,7 +234,7 @@ input:focus-visible { outline-offset: 0 }
 .settings .tut-text { min-height: 0 }
 .how-row { display: flex; justify-content: center; align-items: flex-start; flex-wrap: wrap; gap: 4px 10px }
 
-/* How to play: four pictures on a slate board, over the river. */
+/* How to play: four pictures on a wooden board, over the river. */
 .tut-backdrop {
   position: fixed;
   inset: 0;
@@ -253,7 +260,7 @@ input:focus-visible { outline-offset: 0 }
   touch-action: pan-y;
   user-select: none;
 }
-.tut-count { margin: 0; font: 500 11px/1 'Pixelify Sans', 'Oswald', sans-serif; letter-spacing: 1.5px; text-transform: uppercase; color: #ffd34d; text-shadow: 1px 1px 0 #081114 }
+.tut-count { margin: 0; font: 400 15px/1 'VT323', monospace; letter-spacing: 2px; text-transform: uppercase; color: #ffd34d; text-shadow: 1px 1px 0 #2a1408 }
 .tut-close {
   position: absolute;
   top: 7px;
@@ -263,9 +270,9 @@ input:focus-visible { outline-offset: 0 }
   border: none;
   background: none;
   cursor: pointer;
-  font: 400 26px/1 'Pixelify Sans', 'Oswald', sans-serif;
+  font: 400 36px/1 'VT323', monospace;
   color: #fbe8c0;
-  text-shadow: 1px 1px 0 #081114;
+  text-shadow: 1px 1px 0 #2a1408;
 }
 .tut-close:focus-visible, .tut-stage:focus-visible { outline: 2px solid #ffd34d; outline-offset: 2px }
 .tut-stage {
@@ -275,15 +282,15 @@ input:focus-visible { outline-offset: 0 }
   border: none;
   cursor: pointer;
   background: linear-gradient(180deg, #1f8689, #145a60);
-  box-shadow: inset 0 0 0 2px #081114, inset 0 4px 10px #00000066;
+  box-shadow: inset 0 0 0 2px #1a0f0b, inset 0 4px 10px #00000066;
 }
 .tut-stage svg { display: block; overflow: visible; width: 100%; height: auto; max-height: min(42dvh, 240px); margin: 0 auto }
-.tut-title { margin: 2px 0 0; font: 400 clamp(19px, 5.6vw, 23px)/1.1 'Rye', serif; color: #ffd34d; text-shadow: 2px 2px 0 #081114 }
-.tut-text { margin: 0; min-height: 2.7em; font: 16px/1.35 'Special Elite', monospace; color: #fbe8c0; text-shadow: 1px 1px 0 #081114 }
+.tut-title { margin: 2px 0 0; font: 400 clamp(19px, 5.6vw, 23px)/1.1 'Rye', serif; color: #ffd34d; text-shadow: 2px 2px 0 #2a1408 }
+.tut-text { margin: 0; min-height: 2.7em; font: 16px/1.35 'Special Elite', monospace; color: #fbe8c0; text-shadow: 1px 1px 0 #2a1408 }
 .tut-dots { display: flex; justify-content: center; gap: 4px; margin: 0; padding: 0; list-style: none }
-.tut-dots button { display: block; width: 24px; height: 24px; padding: 0; border: none; cursor: pointer; background: radial-gradient(circle, #081114 0 4px, transparent 4.5px) }
-.tut-dots button::before { content: ''; display: block; width: 10px; height: 10px; margin: 7px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px #5d7f86; transition: background 200ms }
-.tut-dots button.on::before { background: #ffd34d; box-shadow: 0 0 0 1.5px #081114 }
+.tut-dots button { display: block; width: 24px; height: 24px; padding: 0; border: none; cursor: pointer; background: radial-gradient(circle, #2a1408 0 4px, transparent 4.5px) }
+.tut-dots button::before { content: ''; display: block; width: 10px; height: 10px; margin: 7px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px #8a6a3a; transition: background 200ms }
+.tut-dots button.on::before { background: #ffd34d; box-shadow: 0 0 0 1.5px #2a1408 }
 .tut-dots button:focus-visible { outline: 2px solid #ffd34d; outline-offset: -2px }
 @media (max-height: 600px) {
   .tut { padding: 10px 14px 12px }
@@ -292,7 +299,7 @@ input:focus-visible { outline-offset: 0 }
 .tut-nav { display: flex; gap: 10px; margin-top: 2px }
 .tut-rye { font-family: 'Rye', serif }
 .tut-elite { font-family: 'Special Elite', monospace }
-.tut-ui { font-family: 'Pixelify Sans', 'Oswald', sans-serif; font-weight: 500 }
+.tut-ui { font-family: 'VT323', monospace; font-weight: 400 }
 
 /* The pictures' motion. Each plays once when its step opens (tapping the picture replays it). */
 .tut-show { animation: tut-in 350ms ease-out both }
@@ -475,39 +482,31 @@ input:focus-visible { outline-offset: 0 }
 .dock { position: relative; z-index: 1; display: flex; flex-direction: column; gap: 9px; padding: 11px }
 /* As tall as the answer bar it replaces, so the dock (and the river pan on it) stays put. */
 .dock-next { display: flex; align-items: center; gap: 12px; min-height: 52px; transition: opacity 200ms }
-.round-gold { min-width: 76px; text-align: center; font: 400 26px/1 'Rye', serif; color: #ffd34d; text-shadow: 2px 2px 0 #081114 }
+.round-gold { min-width: 76px; text-align: center; font: 400 26px/1 'Rye', serif; color: #ffd34d; text-shadow: 2px 2px 0 #2a1408 }
 /* The pan's minute: a burning fuse across the dock, and the seconds left. */
 .pan-timer { display: flex; align-items: center; gap: 8px; margin: -2px 2px 0 }
-.pan-timer-track { flex: 1; height: 7px; overflow: hidden; background: #0c181c; box-shadow: inset 0 0 0 1.5px #3b5a61, 0 0 0 1.5px #081114 }
+.pan-timer-track { flex: 1; height: 7px; overflow: hidden; background: #2a1408; box-shadow: inset 0 0 0 1.5px #5e3a1a, 0 0 0 1.5px #1a0f0b }
 .pan-timer-track i { display: block; height: 100%; transform-origin: left center; background: linear-gradient(180deg, #ffe98a, #f2b325 55%, #c97a0e); transition: transform 250ms linear; will-change: transform }
-.pan-timer-secs { min-width: 34px; text-align: right; font: 500 14px/1 'Pixelify Sans', 'Oswald', sans-serif; letter-spacing: 1px; color: #fbe8c0; text-shadow: 1px 1px 0 #081114; font-variant-numeric: tabular-nums }
+.pan-timer-secs { min-width: 34px; text-align: right; font: 400 20px/1 'VT323', monospace; letter-spacing: 1px; color: #fbe8c0; text-shadow: 1px 1px 0 #2a1408; font-variant-numeric: tabular-nums }
 .pan-timer.paused { opacity: 0.6 }
 .pan-timer.low .pan-timer-track i { background: linear-gradient(180deg, #ff9a80, #d8432f 55%, #8a1c10) }
 .pan-timer.low .pan-timer-secs { color: #ff8a70; animation: timer-pulse 1s ease-in-out infinite }
 @keyframes timer-pulse { 50% { opacity: 0.55 } }
-/* The pans left: slots set into the dock like the round tokens on the sign, each holding a small pan. */
-.pips { display: flex; justify-content: center; gap: 6px; margin: 0; padding: 0; list-style: none }
-.pips li {
-  width: 38px;
-  height: 26px;
-  display: grid;
-  place-items: center;
-  border-radius: 50%;
-  background: #0c181c;
-  box-shadow: inset 0 0 0 2px #3b5a61, inset 0 2px 3px #00000080, 0 0 0 2px #081114;
-  transition: box-shadow 300ms;
-}
-.pips li svg { display: block; margin-top: 1px }
-.pips li.used { box-shadow: inset 0 0 0 2px #22383e, inset 0 2px 4px #000000a0, 0 0 0 2px #081114 }
-.pips li.next { box-shadow: inset 0 0 0 2px #ffd34d, inset 0 2px 3px #00000080, 0 0 0 2px #081114, 0 0 9px #ffd34d88 }
+/* The pans left: little pans resting on the dock, each with a shadow on the planks. The next one
+   bobs and glints; a used one is washed out and tipped over. */
+.pips { display: flex; justify-content: center; gap: 4px; margin: 0; padding: 0; list-style: none }
+.pips li { width: 40px; height: 28px; display: grid; place-items: center; transition: transform 350ms, opacity 350ms }
+.pips li svg { display: block; filter: drop-shadow(0 2px 0 #1a0f0bb3) }
+.pips li.used { opacity: 0.55; transform: rotate(-16deg) translateY(2px) scale(0.88) }
+.pips li.next svg { animation: pip-bob 1.8s ease-in-out infinite; filter: drop-shadow(0 2px 0 #1a0f0bb3) drop-shadow(0 0 5px #ffd34dcc) }
+@keyframes pip-bob { 50% { transform: translateY(-3px) } }
 @media (max-width: 340px) {
-  .pips { gap: 4px }
   .pips li { width: 34px }
 }
 /* The result: a line per round: its prompt, a square per pan (the rules it passed, ✓ for the vein, – out of time), its gold. */
 .day-rounds { display: flex; flex-direction: column; gap: 5px; margin: 0; padding: 0; list-style: none }
 .day-round { display: grid; grid-template-columns: 18px minmax(0, 1fr) auto 44px; align-items: center; gap: 8px }
-.day-round-num { font: 400 14px/1 'Rye', serif; color: #9fb7b8; text-align: center }
+.day-round-num { font: 400 14px/1 'Rye', serif; color: #c9a46a; text-align: center }
 .day-round-prompt { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 15px/1.2 'Special Elite', monospace; color: #fbe8c0 }
 .day-round-gold { font: 16px/1 'Rye', serif; color: #ffd34d; text-align: right }
 .day-round-gold.dry { color: #c9b48c }
@@ -517,29 +516,29 @@ input:focus-visible { outline-offset: 0 }
   place-items: center;
   width: 15px;
   height: 15px;
-  font: normal 500 11px/1 'Pixelify Sans', 'Oswald', sans-serif;
+  font: normal 400 15px/1 'VT323', monospace;
   color: #fbe8c0;
-  background: #0c181c;
-  box-shadow: inset 0 0 0 1.5px #3b5a61;
+  background: #1a0f0b;
+  box-shadow: inset 0 0 0 1.5px #7a4c22;
 }
 .day-round-pans .struck, .day-key .struck { color: #3a1a1e; background: #ffd34d; box-shadow: inset 0 0 0 1.5px #b8650a, 0 0 5px #ffd34d88 }
-.day-round-pans .lost, .day-key .lost { color: #7f9a9f; background: #0c181c80; box-shadow: inset 0 0 0 1.5px #22383e }
-.day-key { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 6px; margin: -2px 0 0; font: 500 11px/1 'Pixelify Sans', 'Oswald', sans-serif; letter-spacing: 0.5px; color: #c9d6d2 }
+.day-round-pans .lost, .day-key .lost { color: #8a7a62; background: #1a0f0b80; box-shadow: inset 0 0 0 1.5px #5e4526 }
+.day-key { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 6px; margin: -2px 0 0; font: 400 15px/1 'VT323', monospace; letter-spacing: 0.5px; color: #c9b48c }
 .day-key i:not(:first-child) { margin-left: 8px }
 .vein-list { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none }
-.vein-list li { padding: 3px 8px; font-family: 'Special Elite', monospace; font-size: 14px; color: #fbe8c0; background: #0c181c; box-shadow: inset 0 0 0 2px #3b5a61; text-shadow: none }
-.vein-list li.more { background: none; box-shadow: none; color: #c9d6d2 }
+.vein-list li { padding: 3px 8px; font-family: 'Special Elite', monospace; font-size: 14px; color: #3a1a1e; background: #f3dfb4; box-shadow: inset 0 0 0 2px #c9a46a; text-shadow: none }
+.vein-list li.more { background: none; box-shadow: none; color: #c9b48c }
 /* The rounds struck, as three gold dots on the result card. */
 .struck-dots { display: inline-flex; gap: 5px; vertical-align: middle }
-.struck-dots i { width: 12px; height: 12px; border-radius: 50%; background: #0c181c; box-shadow: inset 0 0 0 2px #3b5a61 }
-.struck-dots i.on { background: radial-gradient(circle at 35% 30%, #fff3b0 0 15%, #ffd34d 45%, #c97a0e 100%); box-shadow: 0 0 0 2px #081114 }
+.struck-dots i { width: 12px; height: 12px; border-radius: 50%; background: #4a2e16; box-shadow: inset 0 0 0 2px #2a1a0e }
+.struck-dots i.on { background: radial-gradient(circle at 35% 30%, #fff3b0 0 15%, #ffd34d 45%, #c97a0e 100%); box-shadow: 0 0 0 2px #2a1408 }
 /* Every accepted answer of a round, behind a dropdown: see-through, so the river shows behind. */
 .answers {
-  background: #0c181c47;
+  background: #1a0f0b47;
   box-shadow: inset 0 0 0 2px #ffd34d99;
   text-shadow: 1px 1px 0 #0a1a1e, 0 0 4px #0a1a1e;
 }
-.answers[open] { background: #0c181c8c }
+.answers[open] { background: #1a0f0b8c }
 .answers summary {
   display: grid;
   grid-template-columns: 24px minmax(0, 1fr) 14px;
@@ -560,13 +559,75 @@ input:focus-visible { outline-offset: 0 }
   transition: transform 160ms;
 }
 .answers[open] summary::after { transform: rotate(180deg) }
-.answers summary:focus-visible { outline: 3px solid #ffd34d; outline-offset: 2px }
-.answers-round { font: 400 16px/1 'Rye', serif; color: #9fb7b8; text-align: center }
+.answers summary:focus-visible { outline: 2px solid #ffd34d; outline-offset: 2px }
+.answers-round { font: 400 16px/1 'Rye', serif; color: #c9a46a; text-align: center }
 .answers-title { display: flex; flex-direction: column; gap: 2px; min-width: 0 }
 .answers-prompt { font: 400 17px/1.15 'Rye', serif; color: #fbe8c0 }
-.answers-count { font: 500 12px/1.2 'Pixelify Sans', 'Oswald', sans-serif; letter-spacing: 1px; text-transform: uppercase; color: #ffd34d }
-.answers .vein-list { max-height: 260px; overflow-y: auto; padding: 0 14px 14px; scrollbar-width: thin; scrollbar-color: #3b5a61 #081114 }
+.answers-count { font: 400 17px/1.2 'VT323', monospace; letter-spacing: 1px; text-transform: uppercase; color: #ffd34d }
+.answers .vein-list { max-height: 260px; overflow-y: auto; padding: 0 14px 14px; scrollbar-width: thin; scrollbar-color: #7a4c22 #1a0f0b }
 @media (prefers-reduced-motion: reduce) {
   .ring, .goldpan *, .vein-label { animation: none !important }
   .flash, .nugget-drop { display: none }
 }
+
+/* The title, now and then: a small wave runs along its letters, each hopping up and settling in turn,
+   with a glint as it passes. Still the rest of the time (one wave every 7 s). */
+.logo span { display: inline-block; animation: logo-hop 7s ease-in-out calc(1.6s + var(--i) * 85ms) infinite both }
+@keyframes logo-hop {
+  0%, 84%, 100% { transform: none; filter: none }
+  88% { transform: translateY(-5px); filter: brightness(1.18) }
+  92% { transform: translateY(1px); filter: brightness(1.05) }
+  95% { transform: none; filter: none }
+}
+
+/* Previous pans: no board. The days float over the scene in outlined lettering, like the title,
+   split by dashed lines; Back is a bare word. */
+.archive { display: flex; flex-direction: column; gap: 6px }
+.archive-head { display: flex; align-items: center; justify-content: space-between; gap: 8px }
+.archive h1 {
+  margin: 0;
+  font: 400 clamp(28px, 8vw, 36px)/1.1 'Rye', serif;
+  color: #ffd34d;
+  text-shadow: -2px 0 0 #3a1a1e, 2px 0 0 #3a1a1e, 0 -2px 0 #3a1a1e, 0 2px 0 #3a1a1e, 3px 3px 0 #b8650a, 5px 5px 0 #3a1a1e;
+}
+.archive-list { margin: 0; padding: 0; list-style: none }
+.archive-list li + li { background: linear-gradient(90deg, #fbe8c066 50%, transparent 50%) 0 0 / 10px 2px repeat-x }
+.archive-day {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 2px;
+  border: none;
+  background: none;
+  cursor: pointer;
+  text-align: left;
+  color: #fbe8c0;
+  text-shadow: -1.5px 0 0 #2a1408, 1.5px 0 0 #2a1408, 0 -1.5px 0 #2a1408, 0 1.5px 0 #2a1408, 2px 2px 0 #2a1408;
+}
+.archive-day:hover .archive-date, .archive-day:focus-visible .archive-date { color: #ffd34d; transform: translateX(4px) }
+.archive-day:focus-visible { outline: 2px solid #ffd34d; outline-offset: 2px }
+.archive-date { font: 400 19px/1.2 'Rye', serif; transition: transform 150ms, color 150ms }
+.archive-num { color: #ffd34d }
+.archive-result { display: flex; flex-direction: column; align-items: flex-end; gap: 3px; flex: none }
+.archive-gold { font: 400 18px/1.1 'Rye', serif; color: #ffd34d }
+.archive-tier, .archive-new { font: 400 17px/1 'VT323', monospace; letter-spacing: 1.5px; text-transform: uppercase }
+.archive-new { color: #e8d3a8; opacity: 0.85 }
+.float-text { text-shadow: -1.5px 0 0 #2a1408, 1.5px 0 0 #2a1408, 0 -1.5px 0 #2a1408, 0 1.5px 0 #2a1408, 2px 2px 0 #2a1408 }
+.ghost-btn {
+  height: 44px;
+  padding: 0 4px;
+  border: none;
+  background: none;
+  cursor: pointer;
+  font: 400 22px/1 'VT323', monospace;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: #fbe8c0;
+  transition: color 150ms;
+}
+.ghost-btn:hover, .ghost-btn:focus-visible { color: #ffd34d }
+
+/* The sound and settings icons: bare pixel art with a dark outline, no tile. */
+.bare-icon { filter: drop-shadow(1.5px 0 0 #2a1408) drop-shadow(-1.5px 0 0 #2a1408) drop-shadow(0 1.5px 0 #2a1408) drop-shadow(0 -1.5px 0 #2a1408) }

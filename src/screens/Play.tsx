@@ -224,13 +224,13 @@ function Rounds({ day, round, games }: { day: Day; round: number; games: readonl
   )
 }
 
-/** The pans left: a little steel pan of sand and gold in a slot carved in the dock, the slot empty once used. */
+/** The pans left: little steel pans of sand and gold resting on the dock; a used one is washed out and tipped over. */
 function Pips({ used, done }: { used: number; done: boolean }) {
   return (
     <ol className="pips" aria-label={`${PAN_COUNT - used} of ${PAN_COUNT} pans left`}>
       {Array.from({ length: PAN_COUNT }, (_, i) => (
         <li key={i} className={i < used ? 'used' : i === used && !done ? 'next' : undefined}>
-          {i >= used && <MiniPan />}
+          <MiniPan empty={i < used} />
         </li>
       ))}
     </ol>
