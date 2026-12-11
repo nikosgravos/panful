@@ -97,7 +97,7 @@ export function Tutorial({ onClose }: { onClose: () => void }) {
 }
 
 // ---------------------------------------------------------------------------------------------
-// The pictures, all 260 × 150 viewBox units, drawn like the game: wood, steel, sand, teal water.
+// The pictures, all 260 × 150 viewBox units, drawn like the game: slate, steel, sand, teal water.
 
 const W = 260
 const H = 150
@@ -111,13 +111,13 @@ const Art = ({ children }: { children: ReactNode }) => (
 function TypeArt() {
   return (
     <Art>
-      <rect x={30} y={14} width={200} height={38} fill="#7c4a27" stroke="#1a0f0b" strokeWidth={3} />
-      <path d="M33 21 H227" stroke="#9a6236" strokeWidth={2} />
+      <rect x={30} y={14} width={200} height={38} fill="#15262c" stroke="#081114" strokeWidth={2} />
+      <path d="M32 16 H228" stroke="#2c4950" strokeWidth={2} />
       <text x={130} y={40} textAnchor="middle" className="tut-rye" fontSize={19} fill="#fbe8c0">
         Name a fruit
       </text>
       <g>
-        <rect x={30} y={78} width={138} height={40} fill="#2a1a14" stroke="#ffd34d" strokeWidth={3} />
+        <rect x={30} y={78} width={138} height={40} fill="#0f2025" stroke="#3b5a61" strokeWidth={2} />
         <clipPath id="tut-typed">
           <rect className="tut-typed" x={40} y={82} width={80} height={32} />
         </clipPath>
@@ -127,7 +127,7 @@ function TypeArt() {
         <rect className="tut-caret" x={42} y={88} width={2} height={20} fill="#ffd34d" />
       </g>
       <g className="tut-press">
-        <rect x={176} y={78} width={54} height={40} fill="#f2b325" stroke="#3a1a1e" strokeWidth={3} />
+        <rect x={176} y={78} width={54} height={40} fill="#f2b325" stroke="#2a1a14" strokeWidth={2} />
         <rect x={177.5} y={111} width={51} height={5.5} fill="#c97a0e" />
         <text x={203} y={104} textAnchor="middle" className="tut-ui" fontSize={16} fill="#2a1a14">
           PAN

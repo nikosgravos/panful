@@ -9,10 +9,15 @@ const pan = (...ids: string[]) => ids.reduce<GameState>((s, id) => panAnswer(s, 
 const day = { number: 7 }
 
 describe('share text', () => {
-  it('shows a line per round, a square per pan, warmer the deeper it got', () => {
+  it('shows a line per round, a plain mark per pan, taller the deeper it got', () => {
     const games = [pan('tiger', 'lion', 'giraffe'), pan('elephant'), pan('ostrich', 'tiger', 'lion', 'okapi', 'wildebeest', 'zebra'), pan('giraffe'), pan('lion', 'hippopotamus')]
     // 400 + 450 + 4 × 50 + 450 + 450 = 1,950.
-    expect(shareText(games, day)).toBe(['PANFUL #7 · 1,950 gold · Golden Pan', '1 🟫🟥🟩', '2 🟩', '3 ⬛🟫🟥🟧🟨🟧', '4 🟩', '5 🟥🟩'].join('\n'))
+    expect(shareText(games, day)).toBe(['PANFUL #7 · 1,950 gold · Golden Pan', '1 ▂▃★', '2 ★', '3 ▁▂▃▄▅▄', '4 ★', '5 ▃★'].join('\n'))
+  })
+
+  it('uses no colour emoji', () => {
+    const games = [pan('tiger', 'lion', 'giraffe'), pan('ostrich', 'tiger', 'lion', 'okapi', 'wildebeest', 'zebra')]
+    expect(shareText(games, day)).not.toMatch(/\p{Emoji_Presentation}/u)
   })
 
   it('adds the sweep bonus when every round is struck', () => {
@@ -20,7 +25,7 @@ describe('share text', () => {
   })
 
   it('reads a round', () => {
-    expect(roundLine(pan('lion', 'giraffe'))).toBe('1 🟥🟩')
+    expect(roundLine(pan('lion', 'giraffe'))).toBe('1 ▃★')
     expect(roundScoreLine(pan('lion', 'giraffe'))).toBe('2/6')
     expect(roundScoreLine(pan('ostrich', 'tiger', 'lion', 'okapi', 'wildebeest', 'zebra'))).toBe('X/6')
   })

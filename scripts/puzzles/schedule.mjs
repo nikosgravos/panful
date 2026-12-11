@@ -1,8 +1,8 @@
-// Changes to the schedule and the drafts, shared by `npm run puzzle:add` and the admin page.
+// Changes to the schedule, shared by `npm run puzzle:add` and the admin page (which only moves rounds).
 // Rounds live in src/content/puzzles/YYYY-MM-DD-N.json (N = 1–5, the day's round); a round is
 // addressed by its key "YYYY-MM-DD-N". Drafts live in drafts/*.json (not committed).
 
-import { existsSync, mkdirSync, readFileSync, readdirSync, renameSync, unlinkSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, renameSync, writeFileSync } from 'node:fs'
 import { basename, join, resolve } from 'node:path'
 import { DRAFTS_DIR, PUZZLES_DIR, ROUND_COUNT, SLOT_KEY, checkDraft, scheduled } from './common.mjs'
 import { blockingProblems, previewDraft } from './preview.mjs'
@@ -64,7 +64,7 @@ export function queueDraft(draft, where, { file, name } = {}) {
   const key = slotFor(where)
   const date = key.slice(0, 10)
   if (existsSync(fileOf(key))) throw new Error(`${key} already has a round`)
-  if (areasOn(date).includes(draft.area)) throw new Error(`${date} already has a "${draft.area}" round; a day's rounds come from three different areas`)
+  if (areasOn(date).includes(draft.area)) throw new Error(`${date} already has a "${draft.area}" round; a day's rounds come from five different areas`)
   const taken = new Set(scheduled().map((p) => p.puzzle.id))
   const id = draft.id && !taken.has(draft.id) ? draft.id : uniqueId(draft.id ?? name ?? (file ? basename(file, '.json') : draft.prompt), taken)
   mkdirSync(PUZZLES_DIR, { recursive: true })
@@ -97,69 +97,3 @@ export function movePuzzle(from, toWhere) {
   renameSync(fileOf(from), fileOf(to))
   return { swapped: false }
 }
-
-/** Takes the round `key` off the schedule and back into drafts/ (it keeps its id). */
-export function unschedulePuzzle(key) {
-  if (!SLOT_KEY.test(key) || !existsSync(fileOf(key))) throw new Error(`${key} has no round`)
-  const puzzle = JSON.parse(readFileSync(fileOf(key), 'utf8'))
-  const file = freeDraftFile(puzzle.id)
-  mkdirSync(DRAFTS_DIR, { recursive: true })
-  write(file, puzzle)
-  unlinkSync(fileOf(key))
-  return { file: relative(file) }
-}
-
-/** Replaces the round `key` (keeping its permanent id). */
-export function updatePuzzle(key, draft) {
-  if (!SLOT_KEY.test(key) || !existsSync(fileOf(key))) throw new Error(`${key} has no round`)
-  const problems = scheduleProblems(draft)
-  if (problems.length) throw new Error(listed('Not saved:', problems))
-  if (areasOn(key.slice(0, 10), key).includes(draft.area)) throw new Error(`${key.slice(0, 10)} already has a "${draft.area}" round`)
-  const { id } = JSON.parse(readFileSync(fileOf(key), 'utf8'))
-  write(fileOf(key), puzzleFields(id, draft))
-}
-
-// Drafts.
-
-const relative = (file) => `drafts/${basename(file)}`
-const draftPath = (file) => {
-  const path = join(DRAFTS_DIR, basename(file))
-  if (!path.endsWith('.json')) throw new Error('drafts are .json files')
-  return path
-}
-function freeDraftFile(name) {
-  const taken = new Set(existsSync(DRAFTS_DIR) ? readdirSync(DRAFTS_DIR).map((f) => f.replace(/\.json$/, '')) : [])
-  return join(DRAFTS_DIR, `${uniqueId(name, taken)}.json`)
-}
-
-/** Drafts waiting in drafts/ (not the queued copies): { file, draft, problems }. */
-export function listDrafts() {
-  if (!existsSync(DRAFTS_DIR)) return []
-  return readdirSync(DRAFTS_DIR)
-    .filter((f) => f.endsWith('.json'))
-    .sort()
-    .map((f) => {
-      try {
-        const draft = JSON.parse(readFileSync(join(DRAFTS_DIR, f), 'utf8'))
-        return { file: `drafts/${f}`, draft, problems: checkDraft(draft) }
-      } catch (e) {
-        return { file: `drafts/${f}`, draft: null, problems: [`not valid JSON: ${e.message}`] }
-      }
-    })
-}
-
-/** Saves a draft: over `file` when given, else as a new drafts/<name>.json. Returns its path. */
-export function saveDraft(draft, file) {
-  mkdirSync(DRAFTS_DIR, { recursive: true })
-  const path = file ? draftPath(file) : freeDraftFile(draft.id ?? draft.vein ?? draft.prompt ?? 'draft')
-  write(path, draft)
-  return relative(path)
-}
-
-export function deleteDraft(file) {
-  const path = draftPath(file)
-  if (existsSync(path)) unlinkSync(path)
-}
-
-/** Where a draft lives on disk (for queueDraft's move to drafts/queued/). */
-export const draftFile = (file) => draftPath(file)

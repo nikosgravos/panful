@@ -1,7 +1,7 @@
 // The local admin page:  npm run admin  → http://localhost:5180/admin/
-// A calendar to schedule puzzles by drag and drop, an editor with a live preview, Claude Code for
-// designing drafts, and a publish button. Only this dev server has the admin API (it writes the
-// puzzle files), and the admin page is never part of the built site.
+// A calendar to rearrange rounds between days by drag and drop, and a read-only view of how each
+// round plays out. Only this dev server has the admin API (it moves the puzzle files), and the
+// admin page is never part of the built site.
 import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vite'
 import { adminApi } from './scripts/admin/api.mjs'

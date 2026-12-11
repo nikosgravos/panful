@@ -1,7 +1,7 @@
 import { useEffect, type FormEvent, type RefObject } from 'react'
 import { sound } from '../audio/sound'
 import { FINE_POINTER } from './hooks'
-import { FONT, buttonReset, inset, key, ring, srOnly } from './pixel'
+import { FONT, SLATE, goldButton, inset, ring, srOnly } from './pixel'
 
 export interface AnswerBarProps {
   value: string
@@ -32,11 +32,11 @@ export function AnswerBar({ value, onChange, onSubmit, submitLabel, placeholder,
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
       {note && (
-        <p role={note.error ? 'alert' : 'status'} style={{ margin: 0, alignSelf: 'flex-start', padding: '4px 8px', background: '#1a0f0b', fontFamily: FONT.elite, fontSize: 14, lineHeight: 1.3, color: note.error ? '#ffb3a6' : '#bff5ea', boxShadow: inset(2, note.error ? '#a1301f' : '#2bb3a8') }}>
+        <p role={note.error ? 'alert' : 'status'} style={{ margin: 0, alignSelf: 'flex-start', padding: '4px 8px', background: SLATE.well, fontFamily: FONT.elite, fontSize: 14, lineHeight: 1.3, color: note.error ? '#ffb3a6' : '#bff5ea', boxShadow: inset(2, note.error ? '#a1301f' : '#2bb3a8') }}>
           {note.text}
         </p>
       )}
-      <form onSubmit={submit} style={{ display: 'flex', alignItems: 'center', gap: 6, padding: 6, background: '#1a0f0b', boxShadow: ring(2, '#5e3a1a') }}>
+      <form onSubmit={submit} style={{ display: 'flex', alignItems: 'center', gap: 6, padding: 6, background: SLATE.well, boxShadow: ring(2, SLATE.edge) }}>
         <label htmlFor="answer" style={srOnly}>
           {placeholder}
         </label>
@@ -55,9 +55,9 @@ export function AnswerBar({ value, onChange, onSubmit, submitLabel, placeholder,
           spellCheck={false}
           enterKeyHint="go"
           autoFocus={FINE_POINTER}
-          style={{ flex: 1, minWidth: 0, height: 40, padding: '0 10px', border: 'none', background: '#2a1a14', color: '#fff6e0', fontFamily: FONT.elite, fontSize: 18, boxShadow: inset(2, '#7a4c22'), outlineColor: '#ffd34d' }}
+          style={{ flex: 1, minWidth: 0, height: 40, padding: '0 10px', border: 'none', background: '#0f2025', color: '#fff6e0', fontFamily: FONT.elite, fontSize: 18, boxShadow: inset(2, SLATE.line), outlineColor: '#ffd34d' }}
         />
-        <button type="submit" disabled={busy} style={{ ...buttonReset, opacity: busy ? 0.55 : 1, flex: 'none', height: 40, padding: '0 12px', background: '#f2b325', color: '#2a1a14', fontSize: 14, fontWeight: 600, letterSpacing: 1, boxShadow: key('#c97a0e', 4), whiteSpace: 'nowrap' }}>
+        <button type="submit" disabled={busy} style={{ ...goldButton, opacity: busy ? 0.55 : 1, flex: 'none', height: 40, padding: '0 14px', fontSize: 15, whiteSpace: 'nowrap' }}>
           {submitLabel}
         </button>
       </form>

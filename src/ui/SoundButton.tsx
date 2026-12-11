@@ -1,6 +1,6 @@
 import { sound } from '../audio/sound'
 import { useSoundSettings } from '../audio/useSound'
-import { buttonReset, inset } from './pixel'
+import { SLATE, buttonReset, inset, key, shadow } from './pixel'
 
 /** The speaker: one tap turns the sound on or off. */
 export function SoundButton({ size }: { size: number }) {
@@ -14,7 +14,7 @@ export function SoundButton({ size }: { size: number }) {
       title={on ? 'Sound on' : 'Sound off'}
       className="sound-button"
       onClick={() => sound.set({ on: !on })}
-      style={{ ...buttonReset, flex: 'none', position: 'relative', width: size, height: size, display: 'grid', placeItems: 'center', background: '#2a1a14', color: on ? '#ffd34d' : '#a8916c', boxShadow: inset(2, '#7a4c22') }}
+      style={{ ...buttonReset, flex: 'none', position: 'relative', width: size, height: size, display: 'grid', placeItems: 'center', background: SLATE.face, color: on ? '#ffd34d' : '#8fa6aa', boxShadow: shadow(inset(2, SLATE.line), key(SLATE.edge, 2)) }}
     >
       <Speaker on={on} size={Math.round(size * 0.62)} />
     </button>

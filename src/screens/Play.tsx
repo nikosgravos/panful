@@ -256,8 +256,12 @@ const STONE_SPAN = 128
 const BADGE_Y = 18
 const RULE_FONT = 18
 const STONE_FONT = 14
-/** The rules' typewriter font (Special Elite) is at most about this wide per letter, in ems (measured over every rule). */
-const RULE_EM = 0.57
+/** Before the rules' typewriter font (Special Elite) has loaded: a safe guess at its width per letter, in ems. */
+const RULE_EM = 0.64
+/** A rule's baseline sits this many ems inside its ring's middle (so the letters straddle it). */
+const RULE_SINK = 0.34
+/** A rule fills at most this share of its arc: room for its dark outline and a little air at each end. */
+const RULE_FILL = 0.92
 
 const at = (r: number, deg: number) => `${(C + r * Math.cos((deg * Math.PI) / 180)).toFixed(2)} ${(C + r * Math.sin((deg * Math.PI) / 180)).toFixed(2)}`
 /** An arc over the top, 9 o'clock to 3 o'clock, left to right (text on it reads upright, its top outwards). */
@@ -266,8 +270,47 @@ const topArc = (r: number) => `M ${at(r, -90 - RULE_SPAN / 2)} A ${r} ${r} 0 0 1
 const bottomArc = (r: number) => `M ${at(r, 90 + STONE_SPAN / 2)} A ${r} ${r} 0 0 0 ${at(r, 90 - STONE_SPAN / 2)}`
 const arcLength = (r: number, span: number) => (Math.PI * r * span) / 180
 
-/** A rule's font size: as big as fits along its ring. */
-const ruleFont = (k: number, rule: string) => Math.min(RULE_FONT, arcLength(ringMid(k), RULE_SPAN) / (rule.length * RULE_EM))
+/** Each rule's width in ems, measured in the loaded font (so a wide W or M counts as wide). */
+const ruleEms = new Map<string, number>()
+let measure: CanvasRenderingContext2D | null | undefined
+function ruleWidthEm(rule: string): number {
+  const known = ruleEms.get(rule)
+  if (known !== undefined) return known
+  const guess = rule.length * RULE_EM
+  if (typeof document === 'undefined' || !document.fonts?.check("16px 'Special Elite'")) return guess
+  measure ??= document.createElement('canvas').getContext('2d')
+  if (!measure) return guess
+  measure.font = "100px 'Special Elite'"
+  const em = measure.measureText(rule).width / 100
+  ruleEms.set(rule, em)
+  return em
+}
+
+/**
+ * A rule's font size: as big as fits along the arc it's written on. That arc is a little inside
+ * the ring's middle, by RULE_SINK ems, so a bigger font has less room: solving
+ * size × width ≤ fill × span × (middle − sink × size) for the size.
+ */
+const ruleFont = (k: number, rule: string) => {
+  const c = (Math.PI * RULE_SPAN * RULE_FILL) / 180
+  return Math.min(RULE_FONT, (c * ringMid(k)) / (ruleWidthEm(rule) + RULE_SINK * c))
+}
+/** The radius of the arc a rule is written on. */
+const ruleArc = (k: number, rule: string) => ringMid(k) - ruleFont(k, rule) * RULE_SINK
+
+/** Re-renders once the web fonts have loaded, so the rules are measured in their real font. */
+function useFontsReady(): boolean {
+  const [ready, setReady] = useState(() => typeof document === 'undefined' || document.fonts?.status === 'loaded')
+  useEffect(() => {
+    if (ready) return
+    let live = true
+    void document.fonts?.ready.then(() => live && setReady(true))
+    return () => {
+      live = false
+    }
+  }, [ready])
+  return ready
+}
 
 /** The answers a ring caught, newest first, as many as fit along its bottom ("+2 · …" for the rest). */
 function stoneText(k: number, names: string[]): string {
@@ -400,6 +443,8 @@ export const GoldPan = memo(function GoldPan({ ctx, game, revealed = false }: { 
   const { filters } = ctx.puzzle
   const art = panArt()
   const reduced = useReducedMotion()
+  // The rules are fitted to their rings in their real font, once it has loaded.
+  const fontsReady = useFontsReady()
   const ref = useRef<HTMLElement>(null)
   const size = usePanFit(ref)
   const n = game.pans.length
@@ -509,7 +554,7 @@ export const GoldPan = memo(function GoldPan({ ctx, game, revealed = false }: { 
             <stop offset="1" stopColor="#fff3c4" stopOpacity="0" />
           </radialGradient>
           {filters.map((f, k) => (
-            <path key={`t${k}`} id={`gp-top-${k}`} d={topArc(ringMid(k) - ruleFont(k, f.rule) * 0.34)} />
+            <path key={`t${k}-${fontsReady}`} id={`gp-top-${k}`} d={topArc(ruleArc(k, f.rule))} />
           ))}
           {filters.map((_, k) => (
             <path key={`b${k}`} id={`gp-bottom-${k}`} d={bottomArc(ringMid(k) + STONE_FONT * 0.34)} />
@@ -559,7 +604,7 @@ export const GoldPan = memo(function GoldPan({ ctx, game, revealed = false }: { 
         <circle cx={C} cy={C} r={FLOOR + 1} fill="url(#gp-water)" />
         <circle cx={C} cy={C} r={FLOOR + 1} fill="url(#gp-sky)" />
         <circle cx={C} cy={C} r={FLOOR + 1} fill="url(#gp-wall)" />
-        {/* The vein's faint edge, until gold covers it (and spills past it). */}
+        {/* The vein's faint edge, until gold covers it. */}
         {!struck && !example && <circle cx={C} cy={C} r={VEIN + 0.5} fill="none" stroke="#ffd34d" strokeOpacity={0.35} strokeWidth={1} strokeDasharray="2 5" />}
       </svg>
       {/* Its surface: the sun glittering in a column on the far side, sparkles coming and going, the water's edge sloshing against the wall, and foam outside on the waterline (panWater.ts). */}

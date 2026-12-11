@@ -1,16 +1,13 @@
 import type { DragEvent } from 'react'
 
-/** What's being dragged: a scheduled round (by key) or a draft (by file). */
-export type Drag = { type: 'puzzle'; key: string } | { type: 'draft'; file: string }
+/** A scheduled round being dragged, by its key. */
+const MIME = 'application/x-panful-round'
 
-const MIME = 'application/x-panful'
-
-export function dragStart(e: DragEvent, drag: Drag) {
-  e.dataTransfer.setData(MIME, JSON.stringify(drag))
+export function dragStart(e: DragEvent, key: string) {
+  e.dataTransfer.setData(MIME, key)
   e.dataTransfer.effectAllowed = 'move'
 }
 
-export function dragData(e: DragEvent): Drag | null {
-  const raw = e.dataTransfer.getData(MIME)
-  return raw ? (JSON.parse(raw) as Drag) : null
+export function dragData(e: DragEvent): string | null {
+  return e.dataTransfer.getData(MIME) || null
 }

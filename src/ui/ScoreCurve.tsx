@@ -80,7 +80,7 @@ export function ScoreCurve({ dist, gold, animate = true }: { dist: ScoreDistribu
     <figure
       role="img"
       aria-label={`${standingText(dist, gold)}. Today's average is ${formatGold(Math.round(dist.mean / 10) * 10)} gold; you have ${formatGold(gold)}.${estimate ? ' Estimated.' : ''}`}
-      style={{ margin: 0, height: CARD_HEIGHT, boxSizing: 'border-box', padding: '7px 10px 4px', display: 'flex', flexDirection: 'column', gap: 4, background: 'var(--ink, #1a0f0b)', boxShadow: inset(2, '#7a4c22') }}
+      style={{ margin: 0, height: CARD_HEIGHT, boxSizing: 'border-box', padding: '7px 10px 4px', display: 'flex', flexDirection: 'column', gap: 4, background: 'var(--ink, #0c181c)', boxShadow: inset(2, '#3b5a61') }}
     >
       <div aria-hidden style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: 8, height: 18 }}>
         <span style={{ ...label('#ffd34d', 10), whiteSpace: 'nowrap' }}>
@@ -102,8 +102,8 @@ export function ScoreCurve({ dist, gold, animate = true }: { dist: ScoreDistribu
               <stop offset="1" stopColor="#b8650a" stopOpacity="0.75" />
             </linearGradient>
             <linearGradient id={`${id}-rest`} x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stopColor="#8a5a2a" stopOpacity="0.75" />
-              <stop offset="1" stopColor="#5e3a1a" stopOpacity="0.15" />
+              <stop offset="0" stopColor="#5d7f86" stopOpacity="0.75" />
+              <stop offset="1" stopColor="#3b5a61" stopOpacity="0.15" />
             </linearGradient>
             <radialGradient id={`${id}-coin`} cx="0.35" cy="0.3" r="0.8">
               <stop offset="0" stopColor="#fff6c8" />
@@ -116,7 +116,7 @@ export function ScoreCurve({ dist, gold, animate = true }: { dist: ScoreDistribu
           </defs>
 
           {TICKS.map((g) => (
-            <line key={g} x1={x(g)} x2={x(g)} y1={TOP} y2={H - 1} stroke="#7a4c22" strokeWidth={1} opacity={0.22} />
+            <line key={g} x1={x(g)} x2={x(g)} y1={TOP} y2={H - 1} stroke="#3b5a61" strokeWidth={1} opacity={0.5} />
           ))}
 
           {/* Everyone. */}
@@ -130,10 +130,10 @@ export function ScoreCurve({ dist, gold, animate = true }: { dist: ScoreDistribu
           </g>
 
           {/* The day's average. */}
-          <line x1={x(dist.mean)} x2={x(dist.mean)} y1={y(dist.mean) + 3} y2={H - 1} stroke={coinX > x(dist.mean) ? '#7a4c22' : '#c9a46a'} strokeWidth={1} strokeDasharray="1.5 2.5" opacity={0.9} />
+          <line x1={x(dist.mean)} x2={x(dist.mean)} y1={y(dist.mean) + 3} y2={H - 1} stroke={coinX > x(dist.mean) ? '#3b5a61' : '#c9a46a'} strokeWidth={1} strokeDasharray="1.5 2.5" opacity={0.9} />
 
           {/* The scale. */}
-          <line x1={x(0)} x2={x(MAX_GOLD)} y1={H - 0.5} y2={H - 0.5} stroke="#7a4c22" strokeWidth={1} />
+          <line x1={x(0)} x2={x(MAX_GOLD)} y1={H - 0.5} y2={H - 0.5} stroke="#3b5a61" strokeWidth={1} />
           {[0, ...TICKS, MAX_GOLD].map((g) => (
             <g key={g}>
               <line x1={x(g)} x2={x(g)} y1={H} y2={H + 3.5} stroke="#b39a72" strokeWidth={1} opacity={0.7} />

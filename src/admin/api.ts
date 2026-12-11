@@ -1,13 +1,9 @@
 // Typed client for the admin API (scripts/admin/api.mjs), served by `npm run admin`.
 import type { Area, Difficulty, Filter, TagValue } from '../engine'
 
-export const LEVELS: Difficulty[] = ['easy', 'medium', 'hard']
-export const AREA_IDS: Area[] = ['screen', 'music', 'games', 'food', 'nature', 'world', 'culture']
-
-/** A puzzle being written: a puzzle file, possibly incomplete, with an id once scheduled. */
-export interface Draft {
-  id?: string
-  area?: Area
+export interface Puzzle {
+  id: string
+  area: Area
   prompt: string
   poolId: string
   difficulty: Difficulty
@@ -24,69 +20,19 @@ export interface Scheduled {
   round: number
   number: number
   status: 'past' | 'live' | 'queued'
-  puzzle: Draft & { id: string }
-  summary: { vein: number; verdict: string; favourite: string | null; veinCount: number; fresh: number; freshOk: boolean } | null
+  puzzle: Puzzle
+  summary: { vein: number; verdict: string; favourite: string | null; veinCount: number } | null
   warnings: string[]
-}
-
-export interface DraftFile {
-  file: string
-  draft: Draft | null
-  problems: string[]
-}
-
-export interface Job {
-  id: string
-  kind: 'claude' | 'publish'
-  title: string
-  status: 'running' | 'done' | 'failed'
-  log: string[]
-  started: number
-  ended: number | null
-  result: string | null
 }
 
 export interface State {
   today: string
   puzzles: Scheduled[]
-  drafts: DraftFile[]
-  jobs: Job[]
-}
-
-export interface TagInfo {
-  tag: string
-  kind: 'boolean' | 'number' | 'string' | 'list'
-  coverage: number
-  values?: { value: string | number | boolean; count: number }[]
-  min?: number
-  max?: number
-  p10?: number
-  median?: number
-  p90?: number
-}
-
-export interface PoolInfo {
-  id: string
-  title: string
-  rules: string
-  built: string
-  size: number
-  top: string[]
-  tags: TagInfo[]
 }
 
 export interface Named {
   name: string
   share: number
-}
-
-export interface Freshness {
-  filters: { k: number; rule: string; kind: string; test: string; verdict: 'fresh' | 'STALE' | 'REPEAT'; where: string[] }[]
-  notes: string[]
-  fresh: number
-  timePlace: number
-  kinds: string[]
-  ok: boolean
 }
 
 export interface Step {
@@ -102,32 +48,35 @@ export interface Step {
   out: Named[]
 }
 
-export interface Preview {
-  problems: string[]
-  poolSize?: number
-  mostPicked?: Named[]
-  steps?: Step[]
-  shape?: { allInBand: boolean; broadFirst: boolean; shortRules: boolean; ok: boolean }
-  repeats?: string[]
-  favourite?: Named | null
-  vein?: { count: number; share: number; names: string[] }
-  difficulty?: {
-    level: Difficulty
-    vein: { value: number; min: number; max: number; verdict: string }
-    firstKeeps: { value: number; min: number; verdict: string }
-    notable: { value: number; min: number; verdict: string }
-    famous: { value: number; names: string[]; max: number; verdict: string }
-  }
-  onTarget?: boolean
-  verify?: { name: string; why: string }[]
-  freshness?: Freshness
+interface Metric {
+  value: number
+  min: number
+  max?: number
+  verdict: string
 }
 
-export interface Found {
-  id: string
-  name: string
-  pop: number
-  tags: Record<string, TagValue>
+export interface Preview {
+  problems: string[]
+  steps?: Step[]
+  difficulty?: { vein: Metric; size: Metric; firstKeeps: Metric; notable: Metric; famous: Metric & { names: string[] } }
+  onTarget?: boolean
+}
+
+/** An answer, its share of first answers and the sieve that catches it (0–4), or null for the vein. */
+export interface Played extends Named {
+  caught: number | null
+}
+
+export interface Detail extends Scheduled {
+  preview: Preview
+  pool: { title: string; rules: string; size: number }
+  picks: Played[]
+  vein: Played[]
+}
+
+export interface Found extends Played {
+  passes: boolean[]
+  values: (TagValue | null)[]
 }
 
 async function call<T>(method: 'GET' | 'POST', path: string, body?: unknown): Promise<T> {
@@ -139,20 +88,10 @@ async function call<T>(method: 'GET' | 'POST', path: string, body?: unknown): Pr
 
 export const api = {
   state: () => call<State>('GET', '/api/state'),
-  pools: () => call<PoolInfo[]>('GET', '/api/pools'),
-  find: (poolId: string, q: string) => call<Found[]>('GET', `/api/pool/${poolId}/find?q=${encodeURIComponent(q)}`),
-  /** `date`: a day or a round's key; the preview's freshness compares with what comes before it. */
-  preview: (draft: Draft, date?: string) => call<Preview>('POST', '/api/preview', { draft, date }),
+  round: (key: string) => call<Detail>('GET', `/api/round/${key}`),
+  find: (key: string, q: string) => call<Found[]>('GET', `/api/round/${key}/find?q=${encodeURIComponent(q)}`),
+  /** `to`: another round's key (the two swap) or a date (its first free round). */
   move: (from: string, to: string) => call<{ swapped: boolean }>('POST', '/api/move', { from, to }),
-  scheduleFile: (file: string, date: string) => call<{ key: string; date: string; id: string }>('POST', '/api/schedule', { file, date }),
-  unschedule: (key: string) => call<{ file: string }>('POST', '/api/unschedule', { key }),
-  updatePuzzle: (key: string, draft: Draft) => call('POST', '/api/puzzle', { key, draft }),
-  saveDraft: (draft: Draft, file?: string) => call<{ file: string }>('POST', '/api/draft', { draft, file }),
-  deleteDraft: (file: string) => call('POST', '/api/draft/delete', { file }),
-  /** A new draft (optionally meant for `forDate`), or a revision of a draft ({ file }) or scheduled round ({ key }). */
-  claude: (request: string, opts: { target?: { file: string } | { key: string }; forDate?: string } = {}) => call<{ id: string }>('POST', '/api/claude', { request, ...opts }),
-  git: () => call<{ changes: string[] }>('GET', '/api/git'),
-  publish: (message: string) => call<{ id: string }>('POST', '/api/publish', { message }),
 }
 
 /** 0.069 → "6.9%" */

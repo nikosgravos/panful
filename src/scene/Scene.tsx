@@ -20,6 +20,10 @@ const LEAN_PIXELS = 1_300_000
 /** Stepping down: when more than this many of 150 frames (2.5 s) come late. */
 const LATE_LIMIT = 40
 
+/** A touch counts as a tap (and pokes the scene) only if it moves at most this many CSS px, for at most this long. */
+const TAP_SLOP = 10
+const TAP_MS = 500
+
 /** The bare scene, not a panel or control over it: the canvas, or the empty layout boxes above it. */
 const BACKDROP = /\b(layout|layout-ui|layout-gap|layout-col|layout-scene|nugget)\b/
 const isBackdrop = (el: EventTarget | null) => el instanceof HTMLCanvasElement || (el instanceof HTMLElement && el.tagName === 'DIV' && BACKDROP.test(el.className))
@@ -98,7 +102,9 @@ export function Scene({ variant = 'title', outcome = 'gold', nugs = 'golden', la
   }, [variant, outcome, nugs, reducedMotion, layout, stage, shakeKey, lean])
 
   // Tapping the scene: the river splashes, the fire flares, birds scatter. Purely decorative, so it
-  // never takes a press from the controls, which sit above the scene.
+  // never takes a press from the controls, which sit above the scene. A mouse pokes as it presses;
+  // a finger only on a real tap (lifted where it touched down, soon after), so scrolling the page
+  // with a swipe never splashes the river.
   useEffect(() => {
     const at = (e: PointerEvent) => {
       const cv = canvasRef.current, box = cv?.getBoundingClientRect()
@@ -106,21 +112,44 @@ export function Scene({ variant = 'title', outcome = 'gold', nugs = 'golden', la
       const k = cv.width / Math.max(1, box.width)
       return [(e.clientX - box.left) * k, (e.clientY - box.top) * k] as const
     }
-    const down = (e: PointerEvent) => {
+    const poke = (e: PointerEvent) => {
       const p = at(e)
-      const poked = p && e.button === 0 ? rendererRef.current?.poke(...p) : null
+      const poked = p ? rendererRef.current?.poke(...p) : null
       if (poked) sound.cue({ cue: 'poke', ...poked })
     }
+    // The finger down that may yet be a tap.
+    let press: { id: number; x: number; y: number; t: number } | null = null
+    const down = (e: PointerEvent) => {
+      if (e.button !== 0) return
+      if (e.pointerType === 'mouse') return poke(e)
+      press = isBackdrop(e.target) && e.isPrimary ? { id: e.pointerId, x: e.clientX, y: e.clientY, t: e.timeStamp } : null
+    }
+    const up = (e: PointerEvent) => {
+      if (!press || e.pointerId !== press.id) return
+      const tap = Math.hypot(e.clientX - press.x, e.clientY - press.y) <= TAP_SLOP && e.timeStamp - press.t <= TAP_MS
+      press = null
+      if (tap) poke(e)
+    }
+    const cancel = () => {
+      press = null
+    }
     const move = (e: PointerEvent) => {
+      if (press && e.pointerId === press.id && Math.hypot(e.clientX - press.x, e.clientY - press.y) > TAP_SLOP) press = null
       if (e.pointerType !== 'mouse') return
       const p = at(e), thing = p ? rendererRef.current?.hit(...p) : null
       if (e.target instanceof HTMLElement && isBackdrop(e.target)) e.target.style.cursor = thing && !['sky', 'sand', 'cliff', 'water'].includes(thing) ? 'pointer' : ''
     }
     document.addEventListener('pointerdown', down)
+    document.addEventListener('pointerup', up)
+    document.addEventListener('pointercancel', cancel)
+    document.addEventListener('scroll', cancel, { capture: true, passive: true })
     document.addEventListener('pointermove', move, { passive: true })
     soundstage.fish = () => rendererRef.current?.fish() ?? null
     return () => {
       document.removeEventListener('pointerdown', down)
+      document.removeEventListener('pointerup', up)
+      document.removeEventListener('pointercancel', cancel)
+      document.removeEventListener('scroll', cancel, { capture: true })
       document.removeEventListener('pointermove', move)
       soundstage.fish = () => null
     }

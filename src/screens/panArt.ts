@@ -26,7 +26,7 @@ export interface PanArt {
 /** The pan's geometry, in pan units (the SVG is 400 wide): the floor's radius and the vein's. */
 export const PAN_FLOOR = 185
 export const PAN_VEIN = 52
-/** The gold picture covers this many times the vein's radius: its dust and strays spill past the black sand. */
+/** The gold picture covers this many times the vein's radius (the heap itself stays inside the vein). */
 export const GOLD_SPREAD = 1.3
 
 /** The pan's centre in its SVG, and the width of each ring of sand. */
@@ -376,55 +376,75 @@ function paintVein(): string {
 }
 
 /**
- * The vein struck: a heap of gold dust as it settles in a real pan, uneven and a little off-centre,
- * thinning into scattered grains at its edge, with nuggets in and around it and a few that spilled
- * further. Transparent round the heap (the black sand under it washes away as it lands: Play.tsx).
- * Painted GOLD_SPREAD times the vein's radius, for the spill.
+ * The vein struck: a heap of gold dust as it settles in a real pan, centred on the vein and lumpy
+ * (never a circle), thinning into loose grains at its foot, with nuggets settled in it. Everything
+ * stays inside the innermost ring's edge. Transparent round the heap (the black sand under it washes
+ * away as it lands: Play.tsx). Painted GOLD_SPREAD times the vein's radius, for its shadow and the
+ * strike's swell.
  */
 function paintGold(): string {
   const S = 440, R = S / 2, V = R / GOLD_SPREAD
   const [c, g] = canvas(S)
   const r = rng(91)
-  // The heap: a lumpy outline (never a circle), its shadow on the sand, then the dust lit from above.
-  const heap = lumpy(R + V * 0.05, R + V * 0.04, V * 0.8, V * 0.74, r, 13, 0.42)
+  /** Nothing reaches past this, in vein radii: the pile stays inside the innermost ring's edge. */
+  const REACH = 0.9
+  // The heap: centred on the vein, its outline lumpy and lopsided (a main mound with a couple of
+  // smaller ones slumped against it, as gold dust settles), its shadow, then the dust lit from above.
+  const mounds = [
+    lumpy(R, R, V * 0.66, V * 0.62, r, 13, 0.36),
+    lumpy(R + V * 0.24, R + V * 0.2, V * 0.42, V * 0.36, r, 9, 0.4),
+    lumpy(R - V * 0.26, R + V * 0.14, V * 0.36, V * 0.32, r, 9, 0.4),
+  ].map((pts) => pts.map(([x, y]): Pt => {
+    // Pulled back inside the reach where a lump would poke past it.
+    const dx = x - R, dy = y - R, d = Math.hypot(dx, dy), max = V * (REACH - 0.08)
+    return d > max ? [R + (dx / d) * max, R + (dy / d) * max] : [x, y]
+  }))
+  const fillHeap = () => mounds.forEach((m) => {
+    blob(g, m)
+    g.fill()
+  })
   g.save()
-  g.translate(V * 0.04, V * 0.08)
-  blob(g, heap)
-  g.fillStyle = 'rgba(30,18,4,0.4)'
-  g.filter = `blur(${V * 0.06}px)`
-  g.fill()
+  g.translate(V * 0.03, V * 0.06)
+  g.fillStyle = 'rgba(30,18,4,0.38)'
+  g.filter = `blur(${V * 0.05}px)`
+  fillHeap()
   g.restore()
   g.filter = 'none'
-  blob(g, heap)
-  g.fillStyle = radial(g, R - V * 0.25, R - V * 0.3, V * 1.15, [[0, '#fff3b0'], [0.4, '#ffd34d'], [0.78, '#e0a028'], [1, '#b8700c']])
-  g.fill()
-  g.save()
-  blob(g, heap)
-  g.clip()
-  for (let k = 0; k < 700; k++) {
-    const x = R + (r() - 0.5) * 2 * V, y = R + (r() - 0.5) * 2 * V, s = 0.8 + r() * 1.6
-    ellipse(g, x, y, s * 1.3, s, r() * 3)
-    g.fillStyle = k % 3 ? 'rgba(255,246,200,0.7)' : 'rgba(160,96,10,0.45)'
-    g.fill()
-  }
-  g.restore()
-  // The heap thins out: gold grains scattered round its edge, fewer the further they are.
-  for (let k = 0; k < 520; k++) {
-    const a = r() * TAU, d = V * (0.62 + r() ** 1.8 * 0.72), s = 0.7 + r() * 1.5
+  // Lit from the far side's sunset, top left; the dust darker where it slopes away at the foot.
+  g.fillStyle = radial(g, R - V * 0.22, R - V * 0.26, V * 0.95, [[0, '#fff3b0'], [0.35, '#ffd34d'], [0.75, '#e0a028'], [1, '#b8700c']])
+  fillHeap()
+  // Grains in the dust, kept inside each mound.
+  mounds.forEach((m) => {
+    g.save()
+    blob(g, m)
+    g.clip()
+    for (let k = 0; k < 260; k++) {
+      const x = R + (r() - 0.5) * 2 * V, y = R + (r() - 0.5) * 2 * V, s = 0.8 + r() * 1.6
+      ellipse(g, x, y, s * 1.3, s, r() * 3)
+      g.fillStyle = k % 3 ? 'rgba(255,246,200,0.7)' : 'rgba(160,96,10,0.45)'
+      g.fill()
+    }
+    g.restore()
+  })
+  // The heap thins out at its foot: loose grains just round its edge, never past the reach.
+  for (let k = 0; k < 360; k++) {
+    const a = r() * TAU, d = V * (0.56 + r() ** 1.6 * (REACH - 0.6)), s = 0.7 + r() * 1.4
     ellipse(g, R + Math.cos(a) * d, R + Math.sin(a) * d, s * 1.2, s, r() * 3)
     g.fillStyle = k % 4 ? 'rgba(255,214,90,0.85)' : 'rgba(255,246,200,0.9)'
     g.fill()
   }
-  // Nuggets: a ring of them round the heap (clear of the answer's name in the middle), at uneven
-  // distances, and a few strays that rolled further out.
+  // Nuggets, settled in the heap: a loose ring round its middle (clear of the answer's name there),
+  // at uneven distances and sizes, bunched more on the near side where the heap slumps.
   const lumps: { x: number; y: number; s: number }[] = []
-  for (let k = 0; k < 15; k++) {
-    const a = (k / 15) * TAU + (r() - 0.5) * 0.5, d = V * (0.58 + r() * 0.38)
-    lumps.push({ x: R + Math.cos(a) * d, y: R + Math.sin(a) * d, s: 8 + r() * 12 })
+  for (let k = 0; k < 14; k++) {
+    const s = 7 + r() * 10
+    const a = (k / 14) * TAU + (r() - 0.5) * 0.6, d = Math.min(V * (0.44 + r() * 0.3), V * REACH - s * 1.1)
+    lumps.push({ x: R + Math.cos(a) * d, y: R + Math.sin(a) * d * 0.94 + V * 0.03, s })
   }
-  for (let k = 0; k < 5; k++) {
-    const a = r() * TAU, d = V * (1.02 + r() * 0.22)
-    lumps.push({ x: R + Math.cos(a) * d, y: R + Math.sin(a) * d, s: 5 + r() * 5 })
+  for (let k = 0; k < 4; k++) {
+    const s = 5 + r() * 4
+    const a = TAU * (0.1 + r() * 0.3), d = V * (0.3 + r() * 0.2)
+    lumps.push({ x: R + Math.cos(a) * d, y: R + Math.sin(a) * d, s })
   }
   lumps.sort((p, q) => p.y - q.y).forEach(({ x, y, s }) => nugget(g, x, y, s, r))
   return imageURL(c, 'image/png')
