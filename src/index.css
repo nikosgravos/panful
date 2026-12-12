@@ -45,6 +45,8 @@ input:focus-visible { outline-offset: 0 }
   -webkit-overflow-scrolling: touch;
   overscroll-behavior-y: contain;
   padding: max(10px, env(safe-area-inset-top)) 12px max(20px, env(safe-area-inset-bottom));
+  /* Its own layer on every browser (some phones make it one anyway), always above the scene. */
+  z-index: 1;
 }
 .layout-col {
   position: relative;
@@ -120,9 +122,12 @@ input:focus-visible { outline-offset: 0 }
 @media (min-width: 1000px) and (min-height: 560px) {
   .sound-corner { position: fixed; top: 20px; right: 20px }
 }
-/* An old TV over the scene and the title (never over the panels): a dark line every third pixel, and darker corners. */
+/* An old TV over the scene and the title (never over the panels): a dark line every third pixel, and
+   darker corners. It lives inside .layout-ui, pinned to the window, so it stacks against the panels
+   (z-index 3) and the logo (1) in the same layer on every browser. When it sat in the scene, phones
+   that make the scrolling column its own layer drew the lines over every panel. */
 .crt {
-  position: absolute;
+  position: fixed;
   inset: 0;
   z-index: 2;
   pointer-events: none;

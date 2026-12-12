@@ -19,7 +19,15 @@ export function Archive({ onChoose, onBack }: ArchiveProps) {
   const [results] = useState(loadResults)
   const today = todaysDay(now)
   const todayRef = useRef<HTMLButtonElement>(null)
-  useEffect(() => todayRef.current?.scrollIntoView({ block: 'center' }), [])
+  // Scroll only the column (never the page or the fixed layout around it) so today's day is centred.
+  useEffect(() => {
+    const day = todayRef.current
+    const column = day?.closest('.layout-ui')
+    if (!day || !column) return
+    const d = day.getBoundingClientRect()
+    const c = column.getBoundingClientRect()
+    column.scrollTop += d.top - c.top - (c.height - d.height) / 2
+  }, [])
 
   // No board: the days float over the scene in outlined lettering, like the title.
   return (

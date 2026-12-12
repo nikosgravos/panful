@@ -127,6 +127,8 @@ export default function App() {
         <Scene variant={sceneFor(screen, game)} outcome={nugs === 'fool' ? 'fool' : 'gold'} nugs={nugs} layout={wide ? WIDE_LAYOUT : undefined} stage={stage} shakeKey={screen === 'play' ? round * 10 + game.pans.length : undefined} />
       </div>
       <div className="layout-ui" data-screen={screen} key={screen}>
+        {/* The old-TV lines: over the scene and the logo, under every panel (index.css: .crt). */}
+        <div className="crt" aria-hidden />
         {screen === 'title' && (
           <Title
             day={day}
