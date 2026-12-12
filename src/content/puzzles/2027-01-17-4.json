@@ -1,49 +1,49 @@
 {
-  "id": "river-capital-crossers",
-  "area": "world",
-  "prompt": "Name a river",
-  "poolId": "river",
+  "id": "vegetable-onion-family",
+  "area": "food",
+  "prompt": "Name a vegetable",
+  "poolId": "vegetable",
   "difficulty": "medium",
-  "vein": "Border-crossing rivers through capitals, beyond Europe",
+  "vein": "The sharp onion family underground",
   "filters": [
     {
-      "rule": "Flows through 2+ countries",
+      "rule": "Not eaten for its leaves",
       "test": {
-        "tag": "international",
-        "op": "==",
-        "value": true
-      }
-    },
-    {
-      "rule": "Under 5,000 km long",
-      "test": {
-        "tag": "length",
+        "tag": "part",
         "op": "!=",
-        "value": "over5000"
+        "value": "leaf"
       }
     },
     {
-      "rule": "Flows through a capital city",
+      "rule": "Not from the Americas",
       "test": {
-        "tag": "capital",
-        "op": "==",
-        "value": true
-      }
-    },
-    {
-      "rule": "Not in Europe",
-      "test": {
-        "tag": "continent",
-        "op": "!=",
-        "value": "europe"
-      }
-    },
-    {
-      "rule": "Not also a country or state",
-      "test": {
-        "tag": "namedPlace",
+        "tag": "americas",
         "op": "==",
         "value": false
+      }
+    },
+    {
+      "rule": "Grows underground",
+      "test": {
+        "tag": "underground",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "Sharp or hot to eat",
+      "test": {
+        "tag": "spicy",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "In the onion family",
+      "test": {
+        "tag": "onion",
+        "op": "==",
+        "value": true
       }
     }
   ]

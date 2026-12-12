@@ -1,47 +1,47 @@
 {
-  "id": "fightgame-sf-grapplers",
-  "area": "games",
-  "prompt": "Name a fighting game character",
-  "poolId": "fightgame",
+  "id": "instrument-modern-acoustic",
+  "area": "music",
+  "prompt": "Name a musical instrument",
+  "poolId": "instrument",
   "difficulty": "medium",
-  "vein": "Street Fighter men with no fireball",
+  "vein": "Modern acoustic instruments outside the orchestra",
   "filters": [
     {
-      "rule": "Not playable in Smash Ultimate",
+      "rule": "Not in a symphony orchestra",
       "test": {
-        "tag": "smash",
+        "tag": "orchestra",
         "op": "==",
         "value": false
       }
     },
     {
-      "rule": "An ordinary human",
+      "rule": "Invented after 1800",
       "test": {
-        "tag": "human",
+        "tag": "invented",
+        "op": "==",
+        "value": "modern"
+      }
+    },
+    {
+      "rule": "Can play a tune",
+      "test": {
+        "tag": "tune",
         "op": "==",
         "value": true
       }
     },
     {
-      "rule": "From Street Fighter",
+      "rule": "You don't blow into it",
       "test": {
-        "tag": "series",
-        "op": "==",
-        "value": "streetfighter"
-      }
-    },
-    {
-      "rule": "Not a woman",
-      "test": {
-        "tag": "female",
+        "tag": "blow",
         "op": "==",
         "value": false
       }
     },
     {
-      "rule": "No fireball or thrown move",
+      "rule": "No electricity needed",
       "test": {
-        "tag": "projectile",
+        "tag": "electric",
         "op": "==",
         "value": false
       }

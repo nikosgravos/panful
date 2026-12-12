@@ -1,51 +1,50 @@
 {
-  "id": "flower-orange-americas",
+  "id": "animal-black-white",
   "area": "nature",
-  "prompt": "Name a flower",
-  "poolId": "flower",
+  "prompt": "Name an animal",
+  "poolId": "animal",
   "difficulty": "hard",
-  "vein": "Orange flowers from the Americas",
+  "vein": "Wild meat-eaters in black and white",
   "filters": [
     {
-      "rule": "Comes in orange",
+      "rule": "Not usually kept as a pet",
       "test": {
-        "tag": "colours",
-        "op": "includes",
-        "value": "orange"
-      }
-    },
-    {
-      "rule": "Doesn't grow on a bush or tree",
-      "test": {
-        "tag": "woody",
+        "tag": "pet",
         "op": "==",
         "value": false
       }
     },
     {
-      "rule": "Not known for its scent",
+      "rule": "Eats some meat",
       "test": {
-        "tag": "scent",
+        "tag": "diet",
+        "op": "!=",
+        "value": "plants"
+      }
+    },
+    {
+      "rule": "Doesn't live only in water",
+      "test": {
+        "tag": "water",
         "op": "==",
         "value": false
       }
     },
     {
-      "rule": "No bulb, corm or tuber",
+      "rule": "Walks on legs",
       "test": {
-        "tag": "bulb",
-        "op": "==",
-        "value": false
+        "tag": "legs",
+        "op": ">=",
+        "value": 2
       }
     },
     {
-      "rule": "Native to the Americas",
+      "rule": "Black and white",
       "test": {
-        "tag": "native",
+        "tag": "blackWhite",
         "op": "==",
-        "value": "americas"
-      },
-      "ifMissing": "fails"
+        "value": true
+      }
     }
   ]
 }

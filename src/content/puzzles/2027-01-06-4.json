@@ -1,49 +1,49 @@
 {
-  "id": "airline-old-us-no-place",
-  "area": "world",
-  "prompt": "Name an airline",
-  "poolId": "airline",
+  "id": "wintersport-flat-snow",
+  "area": "sport",
+  "prompt": "Name a winter sport",
+  "poolId": "wintersport",
   "difficulty": "medium",
-  "vein": "Old airlines with no place in the name",
+  "vein": "Flat Olympic snow races",
   "filters": [
     {
-      "rule": "Founded before 1980",
+      "rule": "Doesn't go down a slope",
       "test": {
-        "tag": "founded",
-        "op": "<",
-        "value": 1980
-      }
-    },
-    {
-      "rule": "Not based in Europe",
-      "test": {
-        "tag": "continent",
-        "op": "!=",
-        "value": "europe"
-      }
-    },
-    {
-      "rule": "Not a national flag carrier",
-      "test": {
-        "tag": "flagCarrier",
+        "tag": "downhill",
         "op": "==",
         "value": false
       }
     },
     {
-      "rule": "Name has no country or region",
+      "rule": "Done on your own",
       "test": {
-        "tag": "countryInName",
+        "tag": "team",
         "op": "==",
         "value": false
       }
     },
     {
-      "rule": "Not in the Star Alliance",
+      "rule": "No big jumps",
       "test": {
-        "tag": "alliance",
-        "op": "!=",
-        "value": "star"
+        "tag": "jumps",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "At the Winter Olympics",
+      "test": {
+        "tag": "olympic",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "Done on snow",
+      "test": {
+        "tag": "surface",
+        "op": "==",
+        "value": "snow"
       }
     }
   ]

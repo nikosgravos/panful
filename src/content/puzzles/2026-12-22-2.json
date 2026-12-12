@@ -1,49 +1,49 @@
 {
-  "id": "mobilegame-console-ports",
-  "area": "games",
-  "prompt": "Name a mobile game",
-  "poolId": "mobilegame",
+  "id": "subject-languages",
+  "area": "culture",
+  "prompt": "Name a school subject",
+  "poolId": "subject",
   "difficulty": "easy",
-  "vein": "Newer PC and console hits",
+  "vein": "Foreign languages",
   "filters": [
     {
-      "rule": "Hero isn't an animal",
+      "rule": "Not marked mostly on essays",
       "test": {
-        "tag": "animal",
+        "tag": "essays",
         "op": "==",
         "value": false
       }
     },
     {
-      "rule": "Not a runner or one-tap game",
+      "rule": "Not taught at primary school",
       "test": {
-        "tag": "genre",
-        "op": "!=",
-        "value": "runner"
-      }
-    },
-    {
-      "rule": "Started out on PC or console",
-      "test": {
-        "tag": "phoneFirst",
+        "tag": "primary",
         "op": "==",
         "value": false
       }
     },
     {
-      "rule": "Not made in Sweden",
+      "rule": "Not about numbers",
       "test": {
-        "tag": "from",
-        "op": "!=",
-        "value": "sweden"
+        "tag": "numbers",
+        "op": "==",
+        "value": false
       }
     },
     {
-      "rule": "Came out in 2015 or later",
+      "rule": "Name doesn't end in -ology",
       "test": {
-        "tag": "year",
-        "op": ">=",
-        "value": 2015
+        "tag": "endsOlogy",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "A language",
+      "test": {
+        "tag": "branch",
+        "op": "==",
+        "value": "language"
       }
     }
   ]

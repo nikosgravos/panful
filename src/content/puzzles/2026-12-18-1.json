@@ -1,49 +1,49 @@
 {
-  "id": "currency-weight",
-  "area": "world",
-  "prompt": "Name a currency",
-  "poolId": "currency",
+  "id": "light-coolout",
+  "area": "home",
+  "prompt": "Name a source of light",
+  "poolId": "light",
   "difficulty": "easy",
-  "vein": "Currencies named after a weight, outside Europe",
+  "vein": "Cool outdoor lights that aren't yellow",
   "filters": [
     {
-      "rule": "Still in use today",
+      "rule": "Not carried in your hand",
       "test": {
-        "tag": "current",
-        "op": "==",
-        "value": true
-      }
-    },
-    {
-      "rule": "Not used mainly in Europe",
-      "test": {
-        "tag": "continent",
-        "op": "!=",
-        "value": "europe"
-      }
-    },
-    {
-      "rule": "Has its own sign, like $ or €",
-      "test": {
-        "tag": "symbol",
-        "op": "==",
-        "value": true
-      }
-    },
-    {
-      "rule": "Not named after a person",
-      "test": {
-        "tag": "namedAfterPerson",
+        "tag": "carried",
         "op": "==",
         "value": false
       }
     },
     {
-      "rule": "Name meant a unit of weight",
+      "rule": "Its light isn't yellow",
       "test": {
-        "tag": "meaning",
+        "tag": "colour",
+        "op": "!=",
+        "value": "yellow"
+      }
+    },
+    {
+      "rule": "Not hot to touch",
+      "test": {
+        "tag": "hot",
         "op": "==",
-        "value": "weight"
+        "value": false
+      }
+    },
+    {
+      "rule": "Mainly seen outdoors",
+      "test": {
+        "tag": "outdoor",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "Name is one word",
+      "test": {
+        "tag": "words",
+        "op": "==",
+        "value": 1
       }
     }
   ]

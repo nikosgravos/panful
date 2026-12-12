@@ -1,49 +1,49 @@
 {
-  "id": "footballclub-old-london",
-  "area": "sport",
-  "prompt": "Name a football club",
-  "poolId": "footballclub",
+  "id": "houseplant-shady-toxic",
+  "area": "home",
+  "prompt": "Name a houseplant",
+  "poolId": "houseplant",
   "difficulty": "medium",
-  "vein": "Old London clubs without a European Cup",
+  "vein": "Shade-proof plain greens that pets mustn't eat",
   "filters": [
     {
-      "rule": "Doesn't play in red",
+      "rule": "Poisonous to cats or dogs",
       "test": {
-        "tag": "colour",
+        "tag": "toxicPets",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "Under a metre tall indoors",
+      "test": {
+        "tag": "size",
         "op": "!=",
-        "value": "red"
+        "value": "large"
       }
     },
     {
-      "rule": "Founded in the 1800s",
+      "rule": "Copes with low light",
       "test": {
-        "tag": "founded",
+        "tag": "lowLight",
         "op": "==",
-        "value": "1800s"
+        "value": true
       }
     },
     {
-      "rule": "An English club",
+      "rule": "Plain green leaves",
       "test": {
-        "tag": "country",
-        "op": "==",
-        "value": "england"
-      }
-    },
-    {
-      "rule": "Never won the Champions League",
-      "test": {
-        "tag": "wonEurope",
+        "tag": "patterned",
         "op": "==",
         "value": false
       }
     },
     {
-      "rule": "Based in a capital city",
+      "rule": "Not from the Americas",
       "test": {
-        "tag": "capital",
-        "op": "==",
-        "value": true
+        "tag": "nativeTo",
+        "op": "!=",
+        "value": "americas"
       }
     }
   ]

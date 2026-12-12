@@ -1,49 +1,49 @@
 {
-  "id": "instrument-european-metal",
-  "area": "music",
-  "prompt": "Name a musical instrument",
-  "poolId": "instrument",
+  "id": "scifi-space-robots-aliens",
+  "area": "screen",
+  "prompt": "Name a sci-fi film",
+  "poolId": "scifi",
   "difficulty": "easy",
-  "vein": "European metal instruments that aren't brass",
+  "vein": "Original space films with robots and aliens",
   "filters": [
     {
-      "rule": "Can be played marching",
+      "rule": "Not based on a book",
       "test": {
-        "tag": "march",
-        "op": "==",
-        "value": true
-      }
-    },
-    {
-      "rule": "Not plucked",
-      "test": {
-        "tag": "plucked",
+        "tag": "basedOnBook",
         "op": "==",
         "value": false
       }
     },
     {
-      "rule": "First made in Europe",
+      "rule": "Has a robot or AI character",
       "test": {
-        "tag": "from",
-        "op": "==",
-        "value": "europe"
-      }
-    },
-    {
-      "rule": "Mostly metal",
-      "test": {
-        "tag": "metal",
+        "tag": "robot",
         "op": "==",
         "value": true
       }
     },
     {
-      "rule": "Not a brass instrument",
+      "rule": "Mostly set in space",
       "test": {
-        "tag": "brass",
+        "tag": "space",
         "op": "==",
-        "value": false
+        "value": true
+      }
+    },
+    {
+      "rule": "Not directed by George Lucas",
+      "test": {
+        "tag": "director",
+        "op": "!=",
+        "value": "lucas"
+      }
+    },
+    {
+      "rule": "Aliens appear on screen",
+      "test": {
+        "tag": "aliens",
+        "op": "==",
+        "value": true
       }
     }
   ]

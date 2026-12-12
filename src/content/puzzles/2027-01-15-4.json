@@ -1,37 +1,21 @@
 {
-  "id": "jewellery-royal-rank",
-  "area": "home",
-  "prompt": "Name a piece of jewellery",
-  "poolId": "jewellery",
+  "id": "uniform-outdoor",
+  "area": "culture",
+  "prompt": "Name a job with a uniform",
+  "poolId": "uniform",
   "difficulty": "medium",
-  "vein": "Headpieces that show royalty or rank",
+  "vein": "Unarmed hat-wearers working outdoors",
   "filters": [
     {
-      "rule": "Not on a chain",
+      "rule": "Wears a hat or helmet",
       "test": {
-        "tag": "chain",
+        "tag": "hat",
         "op": "==",
-        "value": false
+        "value": true
       }
     },
     {
-      "rule": "Not worn on the wrist",
-      "test": {
-        "tag": "body",
-        "op": "!=",
-        "value": "wrist"
-      }
-    },
-    {
-      "rule": "Doesn't dangle",
-      "test": {
-        "tag": "dangles",
-        "op": "==",
-        "value": false
-      }
-    },
-    {
-      "rule": "A one-word name",
+      "rule": "Job name is one word",
       "test": {
         "tag": "words",
         "op": "==",
@@ -39,11 +23,27 @@
       }
     },
     {
-      "rule": "A sign of royalty or rank",
+      "rule": "Works mainly outdoors",
       "test": {
-        "tag": "royal",
+        "tag": "outdoors",
         "op": "==",
         "value": true
+      }
+    },
+    {
+      "rule": "Not an emergency service",
+      "test": {
+        "tag": "emergency",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Doesn't carry a weapon",
+      "test": {
+        "tag": "armed",
+        "op": "==",
+        "value": false
       }
     }
   ]

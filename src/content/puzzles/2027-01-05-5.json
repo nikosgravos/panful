@@ -1,49 +1,49 @@
 {
-  "id": "animal-wild-omnivore-birds",
-  "area": "nature",
-  "prompt": "Name an animal",
-  "poolId": "animal",
+  "id": "historicwoman-single-british",
+  "area": "culture",
+  "prompt": "Name a famous woman from history",
+  "poolId": "historicwoman",
   "difficulty": "hard",
-  "vein": "Wild flying birds that eat anything",
+  "vein": "Single British women, not in science",
   "filters": [
     {
-      "rule": "Not a pet",
+      "rule": "Not royal",
       "test": {
-        "tag": "pet",
+        "tag": "royal",
         "op": "==",
         "value": false
       }
     },
     {
-      "rule": "Fewer than four legs",
+      "rule": "Born before 1910",
       "test": {
-        "tag": "legs",
+        "tag": "born",
         "op": "<",
-        "value": 4
+        "value": 1910
       }
     },
     {
-      "rule": "A bird",
+      "rule": "Never married",
       "test": {
-        "tag": "class",
+        "tag": "married",
         "op": "==",
-        "value": "bird"
+        "value": false
       }
     },
     {
-      "rule": "Eats plants and meat",
+      "rule": "British",
       "test": {
-        "tag": "diet",
+        "tag": "from",
         "op": "==",
-        "value": "both"
+        "value": "uk"
       }
     },
     {
-      "rule": "Can fly",
+      "rule": "Not in science or medicine",
       "test": {
-        "tag": "flies",
-        "op": "==",
-        "value": true
+        "tag": "field",
+        "op": "!=",
+        "value": "science"
       }
     }
   ]

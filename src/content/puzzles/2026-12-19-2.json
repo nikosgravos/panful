@@ -1,47 +1,47 @@
 {
-  "id": "rice-spicymeat",
-  "area": "food",
-  "prompt": "Name a rice dish",
-  "poolId": "rice",
+  "id": "genre-club",
+  "area": "music",
+  "prompt": "Name a music genre",
+  "poolId": "genre",
   "difficulty": "easy",
-  "vein": "Spicy meaty rice from outside East Asia",
+  "vein": "Electronic club music, mostly without words",
   "filters": [
     {
-      "rule": "Not from East Asia",
+      "rule": "Not a kind of rock or metal",
       "test": {
-        "tag": "from",
-        "op": "!=",
-        "value": "east asia"
-      }
-    },
-    {
-      "rule": "No cheese",
-      "test": {
-        "tag": "cheese",
+        "tag": "rock",
         "op": "==",
         "value": false
       }
     },
     {
-      "rule": "Not sweet",
+      "rule": "Began in the 1940s or later",
       "test": {
-        "tag": "sweet",
-        "op": "==",
-        "value": false
+        "tag": "debut",
+        "op": ">=",
+        "value": 1940
       }
     },
     {
-      "rule": "Has meat in it",
+      "rule": "Made mainly with electronics",
       "test": {
-        "tag": "meat",
+        "tag": "electronic",
         "op": "==",
         "value": true
       }
     },
     {
-      "rule": "Spicy hot",
+      "rule": "Made for dancing",
       "test": {
-        "tag": "spicy",
+        "tag": "dance",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "Often has no singing",
+      "test": {
+        "tag": "instrumental",
         "op": "==",
         "value": true
       }

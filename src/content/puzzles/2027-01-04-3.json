@@ -1,49 +1,49 @@
 {
-  "id": "dinosaur-flying",
-  "area": "nature",
-  "prompt": "Name a dinosaur",
-  "poolId": "dinosaur",
+  "id": "country-crown-kingdoms",
+  "area": "world",
+  "prompt": "Name a country",
+  "poolId": "country",
   "difficulty": "medium",
-  "vein": "Flying reptiles",
+  "vein": "Scandinavian crowns",
   "filters": [
     {
-      "rule": "Walked on four legs",
+      "rule": "Under 60 million people",
       "test": {
-        "tag": "legs",
-        "op": "==",
-        "value": 4
+        "tag": "population",
+        "op": "<",
+        "value": 60000000
       }
     },
     {
-      "rule": "No horns",
+      "rule": "Bigger than 300,000 km²",
       "test": {
-        "tag": "horns",
-        "op": "==",
-        "value": false
+        "tag": "areaKm2",
+        "op": ">=",
+        "value": 300000
       }
     },
     {
-      "rule": "No armour, spikes or club",
+      "rule": "Capital is the biggest city",
       "test": {
-        "tag": "armour",
-        "op": "==",
-        "value": false
-      }
-    },
-    {
-      "rule": "Under 15 metres long",
-      "test": {
-        "tag": "size",
-        "op": "!=",
-        "value": "giant"
-      }
-    },
-    {
-      "rule": "Could fly",
-      "test": {
-        "tag": "flies",
+        "tag": "capitalLargest",
         "op": "==",
         "value": true
+      }
+    },
+    {
+      "rule": "Has a king or queen",
+      "test": {
+        "tag": "monarchy",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "Currency called a crown",
+      "test": {
+        "tag": "currency",
+        "op": "==",
+        "value": "crown"
       }
     }
   ]

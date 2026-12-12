@@ -1,49 +1,49 @@
 {
-  "id": "container-open-carriers",
-  "area": "home",
-  "prompt": "Name a container",
-  "poolId": "container",
+  "id": "partygame-kids-knockout",
+  "area": "games",
+  "prompt": "Name a party game",
+  "poolId": "partygame",
   "difficulty": "easy",
-  "vein": "Lidless things you carry in your arms",
+  "vein": "Kids' knockout games",
   "filters": [
     {
-      "rule": "Not thrown away after use",
+      "rule": "Not a branded game",
       "test": {
-        "tag": "thrownAway",
+        "tag": "brandName",
         "op": "==",
         "value": false
       }
     },
     {
-      "rule": "Not for food or drink",
+      "rule": "Not played in teams",
       "test": {
-        "tag": "kitchen",
+        "tag": "teams",
         "op": "==",
         "value": false
       }
     },
     {
-      "rule": "Has no lid",
+      "rule": "A children's party game",
       "test": {
-        "tag": "lid",
+        "tag": "kids",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "No blindfold",
+      "test": {
+        "tag": "blindfold",
         "op": "==",
         "value": false
       }
     },
     {
-      "rule": "Carried in your arms",
+      "rule": "Players get knocked out",
       "test": {
-        "tag": "size",
+        "tag": "elimination",
         "op": "==",
-        "value": "medium"
-      }
-    },
-    {
-      "rule": "Not wicker or leather",
-      "test": {
-        "tag": "material",
-        "op": "!=",
-        "value": "other"
+        "value": true
       }
     }
   ]

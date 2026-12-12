@@ -1,49 +1,49 @@
 {
-  "id": "appliance-hot-handheld",
-  "area": "home",
-  "prompt": "Name a household appliance",
-  "poolId": "appliance",
+  "id": "watersport-poolteam",
+  "area": "sport",
+  "prompt": "Name a water sport",
+  "poolId": "watersport",
   "difficulty": "medium",
-  "vein": "Hot tools you hold in your hand",
+  "vein": "Olympic team events in the pool",
   "filters": [
     {
-      "rule": "Doesn't cook food",
+      "rule": "Not done at sea",
       "test": {
-        "tag": "cooks",
+        "tag": "sea",
         "op": "==",
         "value": false
       }
     },
     {
-      "rule": "Has no door",
+      "rule": "No engine involved",
       "test": {
-        "tag": "door",
+        "tag": "motor",
         "op": "==",
         "value": false
       }
     },
     {
-      "rule": "Easy to lift with one hand",
+      "rule": "Done as a team",
       "test": {
-        "tag": "size",
-        "op": "==",
-        "value": "small"
-      }
-    },
-    {
-      "rule": "Its job is to heat something",
-      "test": {
-        "tag": "heats",
+        "tag": "team",
         "op": "==",
         "value": true
       }
     },
     {
-      "rule": "You hold it while it works",
+      "rule": "At the Paris 2024 Olympics",
       "test": {
-        "tag": "handheld",
+        "tag": "olympic",
         "op": "==",
         "value": true
+      }
+    },
+    {
+      "rule": "Not in a boat",
+      "test": {
+        "tag": "boat",
+        "op": "==",
+        "value": false
       }
     }
   ]

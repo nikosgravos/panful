@@ -1,49 +1,49 @@
 {
-  "id": "office-paper",
-  "area": "home",
-  "prompt": "Name an office supply",
-  "poolId": "office",
+  "id": "job-desk-graduates",
+  "area": "culture",
+  "prompt": "Name a job",
+  "poolId": "job",
   "difficulty": "easy",
-  "vein": "Paper you write on or post",
+  "vein": "Graduate jobs with no uniform and no -er",
   "filters": [
     {
-      "rule": "Not kept in a pencil case",
+      "rule": "Name doesn't end in -er",
       "test": {
-        "tag": "pencilCase",
+        "tag": "endsEr",
         "op": "==",
         "value": false
       }
     },
     {
-      "rule": "Too big for a pocket",
+      "rule": "Not in human healthcare",
       "test": {
-        "tag": "size",
+        "tag": "field",
         "op": "!=",
-        "value": "pocket"
+        "value": "health"
       }
     },
     {
-      "rule": "Doesn't need power",
+      "rule": "Not mainly driving or flying",
       "test": {
-        "tag": "electric",
+        "tag": "vehicle",
         "op": "==",
         "value": false
       }
     },
     {
-      "rule": "Gets used up",
+      "rule": "No uniform",
       "test": {
-        "tag": "usedUp",
+        "tag": "uniform",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Usually needs a degree",
+      "test": {
+        "tag": "degree",
         "op": "==",
         "value": true
-      }
-    },
-    {
-      "rule": "Sheets, pads or cards",
-      "test": {
-        "tag": "kind",
-        "op": "==",
-        "value": "paper"
       }
     }
   ]

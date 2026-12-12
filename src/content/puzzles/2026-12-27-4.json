@@ -1,49 +1,49 @@
 {
-  "id": "country-big-g20",
-  "area": "world",
-  "prompt": "Name a country",
-  "poolId": "country",
+  "id": "alien-green-cartoons",
+  "area": "screen",
+  "prompt": "Name a fictional alien",
+  "poolId": "alien",
   "difficulty": "medium",
-  "vein": "Big G20 countries outside Asia and NATO",
+  "vein": "Green cartoon aliens living among us",
   "filters": [
     {
-      "rule": "Over 10 million people",
+      "rule": "First seen in 1980 or later",
       "test": {
-        "tag": "population",
+        "tag": "debut",
         "op": ">=",
-        "value": 10000000
+        "value": 1980
       }
     },
     {
-      "rule": "Over 500,000 km² in area",
+      "rule": "Its stories are set on Earth",
       "test": {
-        "tag": "areaKm2",
-        "op": ">=",
-        "value": 500000
-      }
-    },
-    {
-      "rule": "A G20 member",
-      "test": {
-        "tag": "g20",
+        "tag": "earth",
         "op": "==",
         "value": true
       }
     },
     {
-      "rule": "Not in Asia",
+      "rule": "No superpowers",
       "test": {
-        "tag": "continents",
-        "op": "excludes",
-        "value": "asia"
+        "tag": "powers",
+        "op": "==",
+        "value": false
       }
     },
     {
-      "rule": "Not in NATO",
+      "rule": "Began as a cartoon",
       "test": {
-        "tag": "nato",
+        "tag": "animated",
         "op": "==",
-        "value": false
+        "value": true
+      }
+    },
+    {
+      "rule": "Mostly green",
+      "test": {
+        "tag": "green",
+        "op": "==",
+        "value": true
       }
     }
   ]

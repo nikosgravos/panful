@@ -1,49 +1,49 @@
 {
-  "id": "philosopher-ancient",
-  "area": "culture",
-  "prompt": "Name a philosopher",
-  "poolId": "philosopher",
+  "id": "usstate-landlocked-west",
+  "area": "world",
+  "prompt": "Name a US state",
+  "poolId": "usstate",
   "difficulty": "hard",
-  "vein": "Ancient non-Greek thinkers who died in peace",
+  "vein": "Landlocked western states with no NBA team",
   "filters": [
     {
-      "rule": "Born before the year 1000",
+      "rule": "Not named after a person",
       "test": {
-        "tag": "born",
-        "op": "<",
-        "value": 1000
-      }
-    },
-    {
-      "rule": "Not famous for politics",
-      "test": {
-        "tag": "politics",
+        "tag": "namedPerson",
         "op": "==",
         "value": false
       }
     },
     {
-      "rule": "Not a religious figure",
+      "rule": "In the western US",
       "test": {
-        "tag": "religious",
+        "tag": "region",
+        "op": "==",
+        "value": "west"
+      }
+    },
+    {
+      "rule": "No NBA team",
+      "test": {
+        "tag": "nba",
         "op": "==",
         "value": false
       }
     },
     {
-      "rule": "Not put to death",
+      "rule": "Doesn't border Canada",
       "test": {
-        "tag": "executed",
+        "tag": "bordersCanada",
         "op": "==",
         "value": false
       }
     },
     {
-      "rule": "Not Greek",
+      "rule": "No coastline",
       "test": {
-        "tag": "from",
-        "op": "!=",
-        "value": "greece"
+        "tag": "coast",
+        "op": "==",
+        "value": false
       }
     }
   ]

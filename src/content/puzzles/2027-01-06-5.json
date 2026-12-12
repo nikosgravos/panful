@@ -1,49 +1,49 @@
 {
-  "id": "historicwoman-single-british",
+  "id": "scientist-nobel-europe",
   "area": "culture",
-  "prompt": "Name a famous woman from history",
-  "poolId": "historicwoman",
+  "prompt": "Name a scientist",
+  "poolId": "scientist",
   "difficulty": "hard",
-  "vein": "Single British women, not in science",
+  "vein": "Modern European Nobel winners, not physicists",
   "filters": [
     {
-      "rule": "Not royal",
-      "test": {
-        "tag": "royal",
-        "op": "==",
-        "value": false
-      }
-    },
-    {
-      "rule": "Born before 1910",
-      "test": {
-        "tag": "born",
-        "op": "<",
-        "value": 1910
-      }
-    },
-    {
-      "rule": "Never married",
-      "test": {
-        "tag": "married",
-        "op": "==",
-        "value": false
-      }
-    },
-    {
-      "rule": "British",
-      "test": {
-        "tag": "from",
-        "op": "==",
-        "value": "uk"
-      }
-    },
-    {
-      "rule": "Not in science or medicine",
+      "rule": "Not a physicist",
       "test": {
         "tag": "field",
         "op": "!=",
-        "value": "science"
+        "value": "physics"
+      }
+    },
+    {
+      "rule": "Born in 1830 or later",
+      "test": {
+        "tag": "year",
+        "op": ">=",
+        "value": 1830
+      }
+    },
+    {
+      "rule": "No unit named after them",
+      "test": {
+        "tag": "namedUnit",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Born in Europe",
+      "test": {
+        "tag": "continent",
+        "op": "==",
+        "value": "europe"
+      }
+    },
+    {
+      "rule": "Won a Nobel Prize",
+      "test": {
+        "tag": "nobel",
+        "op": "==",
+        "value": true
       }
     }
   ]

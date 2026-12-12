@@ -1,49 +1,49 @@
 {
-  "id": "gameseries-old-filmed",
-  "area": "games",
-  "prompt": "Name a video game series",
-  "poolId": "gameseries",
+  "id": "sportgear-ride-no-wheels",
+  "area": "sport",
+  "prompt": "Name a piece of sports equipment",
+  "poolId": "sportgear",
   "difficulty": "easy",
-  "vein": "Old series turned into films",
+  "vein": "Olympic things you ride without wheels",
   "filters": [
     {
-      "rule": "First game before 2000",
+      "rule": "Used at the Olympics",
       "test": {
-        "tag": "debut",
-        "op": "<",
-        "value": 2000
-      }
-    },
-    {
-      "rule": "Not named after its hero",
-      "test": {
-        "tag": "namedAfterHero",
-        "op": "==",
-        "value": false
-      }
-    },
-    {
-      "rule": "Made into a film",
-      "test": {
-        "tag": "film",
+        "tag": "olympic",
         "op": "==",
         "value": true
       }
     },
     {
-      "rule": "Not a role-playing game",
+      "rule": "Not mainly for team sports",
       "test": {
-        "tag": "genre",
-        "op": "!=",
-        "value": "rpg"
+        "tag": "teamSport",
+        "op": "==",
+        "value": false
       }
     },
     {
-      "rule": "Name has two or more words",
+      "rule": "Not used to hit anything",
       "test": {
-        "tag": "words",
-        "op": ">=",
-        "value": 2
+        "tag": "hits",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "You ride on it or in it",
+      "test": {
+        "tag": "kind",
+        "op": "==",
+        "value": "ride"
+      }
+    },
+    {
+      "rule": "Has no wheels",
+      "test": {
+        "tag": "wheels",
+        "op": "==",
+        "value": false
       }
     }
   ]

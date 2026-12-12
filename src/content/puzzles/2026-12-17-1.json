@@ -1,49 +1,49 @@
 {
-  "id": "tableware-personal-soft",
-  "area": "home",
-  "prompt": "Name something on a dinner table",
-  "poolId": "tableware",
+  "id": "currency-weight",
+  "area": "world",
+  "prompt": "Name a currency",
+  "poolId": "currency",
   "difficulty": "easy",
-  "vein": "Personal table bits that hold nothing",
+  "vein": "Currencies named after a weight, outside Europe",
   "filters": [
     {
-      "rule": "Not a plate, bowl, cup or pot",
+      "rule": "Still in use today",
       "test": {
-        "tag": "kind",
-        "op": "!=",
-        "value": "crockery"
-      }
-    },
-    {
-      "rule": "Can't hold a drink or soup",
-      "test": {
-        "tag": "holdsLiquid",
-        "op": "==",
-        "value": false
-      }
-    },
-    {
-      "rule": "Nothing sharp about it",
-      "test": {
-        "tag": "sharp",
-        "op": "==",
-        "value": false
-      }
-    },
-    {
-      "rule": "A one-word name",
-      "test": {
-        "tag": "words",
-        "op": "==",
-        "value": 1
-      }
-    },
-    {
-      "rule": "Everyone gets their own",
-      "test": {
-        "tag": "personal",
+        "tag": "current",
         "op": "==",
         "value": true
+      }
+    },
+    {
+      "rule": "Not used mainly in Europe",
+      "test": {
+        "tag": "continent",
+        "op": "!=",
+        "value": "europe"
+      }
+    },
+    {
+      "rule": "Has its own sign, like $ or €",
+      "test": {
+        "tag": "symbol",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "Not named after a person",
+      "test": {
+        "tag": "namedAfterPerson",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Name meant a unit of weight",
+      "test": {
+        "tag": "meaning",
+        "op": "==",
+        "value": "weight"
       }
     }
   ]

@@ -1,49 +1,49 @@
 {
-  "id": "boardgame-american-teams",
-  "area": "games",
-  "prompt": "Name a board game",
-  "poolId": "boardgame",
+  "id": "island-italian",
+  "area": "world",
+  "prompt": "Name an island",
+  "poolId": "island",
   "difficulty": "hard",
-  "vein": "American dice games played in teams",
+  "vein": "Italian islands with no volcano",
   "filters": [
     {
-      "rule": "Invented in the USA",
+      "rule": "Smaller than 100,000 km²",
       "test": {
-        "tag": "from",
-        "op": "==",
-        "value": "usa"
+        "tag": "size",
+        "op": "!=",
+        "value": "big"
       }
     },
     {
-      "rule": "Not just for two players",
+      "rule": "No national capital on it",
       "test": {
-        "tag": "twoPlayer",
+        "tag": "hasCapital",
         "op": "==",
         "value": false
       }
     },
     {
-      "rule": "You roll dice",
+      "rule": "In the Mediterranean",
       "test": {
-        "tag": "dice",
+        "tag": "sea",
         "op": "==",
-        "value": true
+        "value": "mediterranean"
       }
     },
     {
-      "rule": "No play money",
+      "rule": "Belongs to Italy",
       "test": {
-        "tag": "money",
+        "tag": "country",
+        "op": "==",
+        "value": "italy"
+      }
+    },
+    {
+      "rule": "No famous volcano",
+      "test": {
+        "tag": "volcanic",
         "op": "==",
         "value": false
-      }
-    },
-    {
-      "rule": "Played in teams",
-      "test": {
-        "tag": "teams",
-        "op": "==",
-        "value": true
       }
     }
   ]

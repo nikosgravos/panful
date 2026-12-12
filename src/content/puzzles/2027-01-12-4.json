@@ -1,49 +1,49 @@
 {
-  "id": "exercise-kit-cardio",
-  "area": "sport",
-  "prompt": "Name an exercise",
-  "poolId": "exercise",
+  "id": "strategygame-usawar",
+  "area": "games",
+  "prompt": "Name a strategy or sim game",
+  "poolId": "strategygame",
   "difficulty": "medium",
-  "vein": "One-word cardio that needs some kit",
+  "vein": "American war series on Earth, not history",
   "filters": [
     {
-      "rule": "Not named after anything",
+      "rule": "Has numbered sequels",
       "test": {
-        "tag": "namedAfter",
-        "op": "==",
-        "value": false
-      }
-    },
-    {
-      "rule": "Not done on the floor",
-      "test": {
-        "tag": "floor",
-        "op": "==",
-        "value": false
-      }
-    },
-    {
-      "rule": "Needs some equipment",
-      "test": {
-        "tag": "equipment",
-        "op": "!=",
-        "value": "none"
-      }
-    },
-    {
-      "rule": "A one-word name",
-      "test": {
-        "tag": "words",
-        "op": "==",
-        "value": 1
-      }
-    },
-    {
-      "rule": "Gets your heart pumping",
-      "test": {
-        "tag": "cardio",
+        "tag": "series",
         "op": "==",
         "value": true
+      }
+    },
+    {
+      "rule": "Not set in real history",
+      "test": {
+        "tag": "history",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "About war or battles",
+      "test": {
+        "tag": "war",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "Not set in space",
+      "test": {
+        "tag": "space",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Made in the USA",
+      "test": {
+        "tag": "from",
+        "op": "==",
+        "value": "usa"
       }
     }
   ]

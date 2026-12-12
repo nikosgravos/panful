@@ -1,49 +1,49 @@
 {
-  "id": "nurseryrhyme-falling-down",
-  "area": "music",
-  "prompt": "Name a nursery rhyme",
-  "poolId": "nurseryrhyme",
+  "id": "console-nintendo-cartridge",
+  "area": "games",
+  "prompt": "Name a games console",
+  "poolId": "console",
   "difficulty": "easy",
-  "vein": "British rhymes where it all falls down",
+  "vein": "Nintendo's disc-free TV consoles",
   "filters": [
     {
-      "rule": "No character with a name",
+      "rule": "No motion controls",
       "test": {
-        "tag": "namedCharacter",
+        "tag": "motion",
         "op": "==",
         "value": false
       }
     },
     {
-      "rule": "Title doesn't repeat a word",
+      "rule": "Not released in the 2000s",
       "test": {
-        "tag": "repeatInName",
+        "tag": "released",
+        "op": "!=",
+        "value": "2000s"
+      }
+    },
+    {
+      "rule": "Doesn't play discs",
+      "test": {
+        "tag": "discs",
         "op": "==",
         "value": false
       }
     },
     {
-      "rule": "No animals in it",
+      "rule": "Not a handheld",
       "test": {
-        "tag": "animal",
+        "tag": "handheld",
         "op": "==",
         "value": false
       }
     },
     {
-      "rule": "Comes from Britain",
+      "rule": "Made by Nintendo",
       "test": {
-        "tag": "origin",
+        "tag": "maker",
         "op": "==",
-        "value": "britain"
-      }
-    },
-    {
-      "rule": "Something falls or breaks",
-      "test": {
-        "tag": "falls",
-        "op": "==",
-        "value": true
+        "value": "nintendo"
       }
     }
   ]

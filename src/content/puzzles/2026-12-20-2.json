@@ -1,49 +1,49 @@
 {
-  "id": "genre-club",
-  "area": "music",
-  "prompt": "Name a music genre",
-  "poolId": "genre",
+  "id": "sauce-hot-homemade",
+  "area": "food",
+  "prompt": "Name a sauce",
+  "poolId": "sauce",
   "difficulty": "easy",
-  "vein": "Electronic club music, mostly without words",
+  "vein": "Hot homemade sauces with one-word names",
   "filters": [
     {
-      "rule": "Not a kind of rock or metal",
+      "rule": "A one-word name",
       "test": {
-        "tag": "rock",
+        "tag": "words",
+        "op": "==",
+        "value": 1
+      }
+    },
+    {
+      "rule": "Not spicy",
+      "test": {
+        "tag": "spicy",
         "op": "==",
         "value": false
       }
     },
     {
-      "rule": "Began in the 1940s or later",
+      "rule": "Not usually from a bottle",
       "test": {
-        "tag": "debut",
-        "op": ">=",
-        "value": 1940
+        "tag": "bottled",
+        "op": "==",
+        "value": false
       }
     },
     {
-      "rule": "Made mainly with electronics",
+      "rule": "Served hot",
       "test": {
-        "tag": "electronic",
+        "tag": "servedHot",
         "op": "==",
         "value": true
       }
     },
     {
-      "rule": "Made for dancing",
+      "rule": "Not brown",
       "test": {
-        "tag": "dance",
-        "op": "==",
-        "value": true
-      }
-    },
-    {
-      "rule": "Often has no singing",
-      "test": {
-        "tag": "instrumental",
-        "op": "==",
-        "value": true
+        "tag": "colour",
+        "op": "!=",
+        "value": "brown"
       }
     }
   ]

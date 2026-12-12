@@ -1,49 +1,49 @@
 {
-  "id": "gemstone-cloudy-quartz",
-  "area": "nature",
-  "prompt": "Name a gemstone",
-  "poolId": "gemstone",
+  "id": "hat-tall-party",
+  "area": "home",
+  "prompt": "Name a type of hat",
+  "poolId": "hat",
   "difficulty": "medium",
-  "vein": "Cloudy quartz stones that aren't birthstones",
+  "vein": "Tall party and costume hats",
   "filters": [
     {
-      "rule": "Not blue",
+      "rule": "Not from America",
       "test": {
-        "tag": "colour",
+        "tag": "origin",
         "op": "!=",
-        "value": "blue"
+        "value": "usa"
       }
     },
     {
-      "rule": "Not a precious stone",
+      "rule": "Not worn to keep warm",
       "test": {
-        "tag": "bigFour",
+        "tag": "warm",
         "op": "==",
         "value": false
       }
     },
     {
-      "rule": "Not see-through",
+      "rule": "Not made of cloth",
       "test": {
-        "tag": "transparent",
-        "op": "==",
-        "value": false
+        "tag": "material",
+        "op": "!=",
+        "value": "fabric"
       }
     },
     {
-      "rule": "Not a birthstone",
+      "rule": "Taller than it is wide",
       "test": {
-        "tag": "birthstone",
+        "tag": "tall",
         "op": "==",
-        "value": false
+        "value": true
       }
     },
     {
-      "rule": "A type of quartz",
+      "rule": "For fancy dress or parties",
       "test": {
-        "tag": "family",
+        "tag": "costume",
         "op": "==",
-        "value": "quartz"
+        "value": true
       }
     }
   ]

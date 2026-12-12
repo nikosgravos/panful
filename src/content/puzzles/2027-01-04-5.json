@@ -1,49 +1,49 @@
 {
-  "id": "holiday-indian-one-day",
-  "area": "culture",
-  "prompt": "Name a holiday or festival",
-  "poolId": "holiday",
+  "id": "animal-wild-omnivore-birds",
+  "area": "nature",
+  "prompt": "Name an animal",
+  "poolId": "animal",
   "difficulty": "hard",
-  "vein": "One-day festivals of India",
+  "vein": "Wild flying birds that eat anything",
   "filters": [
     {
-      "rule": "Lasts just one day",
+      "rule": "Not a pet",
       "test": {
-        "tag": "multiDay",
+        "tag": "pet",
         "op": "==",
         "value": false
       }
     },
     {
-      "rule": "Its date is set by the moon",
+      "rule": "Fewer than four legs",
       "test": {
-        "tag": "lunar",
+        "tag": "legs",
+        "op": "<",
+        "value": 4
+      }
+    },
+    {
+      "rule": "A bird",
+      "test": {
+        "tag": "class",
+        "op": "==",
+        "value": "bird"
+      }
+    },
+    {
+      "rule": "Eats plants and meat",
+      "test": {
+        "tag": "diet",
+        "op": "==",
+        "value": "both"
+      }
+    },
+    {
+      "rule": "Can fly",
+      "test": {
+        "tag": "flies",
         "op": "==",
         "value": true
-      }
-    },
-    {
-      "rule": "Not a Christian holiday",
-      "test": {
-        "tag": "religion",
-        "op": "!=",
-        "value": "christian"
-      }
-    },
-    {
-      "rule": "Gifts aren't a tradition",
-      "test": {
-        "tag": "gifts",
-        "op": "==",
-        "value": false
-      }
-    },
-    {
-      "rule": "Celebrated mainly in India",
-      "test": {
-        "tag": "country",
-        "op": "==",
-        "value": "india"
       }
     }
   ]

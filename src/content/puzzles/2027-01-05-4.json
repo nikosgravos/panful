@@ -1,49 +1,49 @@
 {
-  "id": "vgchar-talking-heroes",
-  "area": "games",
-  "prompt": "Name a video game character",
-  "poolId": "vgchar",
+  "id": "airline-old-us-no-place",
+  "area": "world",
+  "prompt": "Name an airline",
+  "poolId": "airline",
   "difficulty": "medium",
-  "vein": "Talking human heroes from before 1995",
+  "vein": "Old airlines with no place in the name",
   "filters": [
     {
-      "rule": "First appeared before 1995",
+      "rule": "Founded before 1980",
       "test": {
-        "tag": "debut",
+        "tag": "founded",
         "op": "<",
-        "value": 1995
+        "value": 1980
       }
     },
     {
-      "rule": "Talks in full sentences",
+      "rule": "Not based in Europe",
       "test": {
-        "tag": "speaks",
-        "op": "==",
-        "value": true
+        "tag": "continent",
+        "op": "!=",
+        "value": "europe"
       }
     },
     {
-      "rule": "Human",
+      "rule": "Not a national flag carrier",
       "test": {
-        "tag": "human",
-        "op": "==",
-        "value": true
-      }
-    },
-    {
-      "rule": "Male",
-      "test": {
-        "tag": "female",
+        "tag": "flagCarrier",
         "op": "==",
         "value": false
       }
     },
     {
-      "rule": "The series' main hero",
+      "rule": "Name has no country or region",
       "test": {
-        "tag": "hero",
+        "tag": "countryInName",
         "op": "==",
-        "value": true
+        "value": false
+      }
+    },
+    {
+      "rule": "Not in the Star Alliance",
+      "test": {
+        "tag": "alliance",
+        "op": "!=",
+        "value": "star"
       }
     }
   ]

@@ -1,0 +1,50 @@
+{
+  "id": "crisps-tortilla",
+  "area": "food",
+  "prompt": "Name a brand of crisps or chips",
+  "poolId": "crisps",
+  "difficulty": "easy",
+  "vein": "American tortilla chips",
+  "filters": [
+    {
+      "rule": "Not sold in a tube",
+      "test": {
+        "tag": "tube",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "First made in the USA",
+      "test": {
+        "tag": "from",
+        "op": "==",
+        "value": "us"
+      }
+    },
+    {
+      "rule": "Not a puffed snack",
+      "test": {
+        "tag": "puffed",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Made from corn",
+      "test": {
+        "tag": "base",
+        "op": "==",
+        "value": "corn"
+      }
+    },
+    {
+      "rule": "Shaped like a triangle",
+      "test": {
+        "tag": "shape",
+        "op": "==",
+        "value": "triangle"
+      }
+    }
+  ]
+}

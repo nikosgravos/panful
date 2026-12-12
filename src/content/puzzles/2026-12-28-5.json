@@ -1,49 +1,49 @@
 {
-  "id": "animal-black-white",
-  "area": "nature",
-  "prompt": "Name an animal",
-  "poolId": "animal",
+  "id": "boat-ancient-paddled",
+  "area": "world",
+  "prompt": "Name a type of boat or ship",
+  "poolId": "boat",
   "difficulty": "hard",
-  "vein": "Wild meat-eaters in black and white",
+  "vein": "Tiny ancient river boats you paddle",
   "filters": [
     {
-      "rule": "Not usually kept as a pet",
+      "rule": "First used before 1500",
       "test": {
-        "tag": "pet",
-        "op": "==",
-        "value": false
+        "tag": "invented",
+        "op": "<",
+        "value": 1500
       }
     },
     {
-      "rule": "Eats some meat",
+      "rule": "Not from the Americas",
       "test": {
-        "tag": "diet",
+        "tag": "origin",
         "op": "!=",
-        "value": "plants"
+        "value": "americas"
       }
     },
     {
-      "rule": "Doesn't live only in water",
+      "rule": "Mainly for rivers or lakes",
       "test": {
-        "tag": "water",
+        "tag": "rivers",
         "op": "==",
-        "value": false
+        "value": true
       }
     },
     {
-      "rule": "Walks on legs",
+      "rule": "Holds one or two people",
       "test": {
-        "tag": "legs",
-        "op": ">=",
+        "tag": "size",
+        "op": "<",
         "value": 2
       }
     },
     {
-      "rule": "Black and white",
+      "rule": "Moved with oars or paddles",
       "test": {
-        "tag": "blackWhite",
+        "tag": "power",
         "op": "==",
-        "value": true
+        "value": "oars"
       }
     }
   ]

@@ -1,49 +1,49 @@
 {
-  "id": "primate-gripping-tails",
-  "area": "nature",
-  "prompt": "Name a primate",
-  "poolId": "primate",
+  "id": "dance-solostage",
+  "area": "music",
+  "prompt": "Name a dance",
+  "poolId": "dance",
   "difficulty": "medium",
-  "vein": "Tree monkeys that hang by their tails",
+  "vein": "Solo stage dances from abroad",
   "filters": [
     {
-      "rule": "Has a tail",
+      "rule": "Not danced as a couple",
       "test": {
-        "tag": "tail",
-        "op": "==",
-        "value": true
-      }
-    },
-    {
-      "rule": "Bigger than a cat",
-      "test": {
-        "tag": "size",
-        "op": "!=",
-        "value": "small"
-      }
-    },
-    {
-      "rule": "No brightly coloured face",
-      "test": {
-        "tag": "colourfulFace",
+        "tag": "partner",
         "op": "==",
         "value": false
       }
     },
     {
-      "rule": "Lives mostly up in trees",
+      "rule": "Not a crowd doing set steps",
       "test": {
-        "tag": "trees",
+        "tag": "group",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Performed on a stage",
+      "test": {
+        "tag": "stage",
         "op": "==",
         "value": true
       }
     },
     {
-      "rule": "Can grip with its tail",
+      "rule": "No flips, spins or lifts",
       "test": {
-        "tag": "gripTail",
+        "tag": "acrobatic",
         "op": "==",
-        "value": true
+        "value": false
+      }
+    },
+    {
+      "rule": "Didn't start in the USA",
+      "test": {
+        "tag": "from",
+        "op": "!=",
+        "value": "usa"
       }
     }
   ]

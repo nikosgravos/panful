@@ -1,49 +1,49 @@
 {
-  "id": "dance-solostage",
-  "area": "music",
-  "prompt": "Name a dance",
-  "poolId": "dance",
+  "id": "cardgame-usatricks",
+  "area": "games",
+  "prompt": "Name a card game",
+  "poolId": "cardgame",
   "difficulty": "medium",
-  "vein": "Solo stage dances from abroad",
+  "vein": "American trick-taking games",
   "filters": [
     {
-      "rule": "Not danced as a couple",
+      "rule": "Not a game for young kids",
       "test": {
-        "tag": "partner",
+        "tag": "kids",
         "op": "==",
         "value": false
       }
     },
     {
-      "rule": "Not a crowd doing set steps",
+      "rule": "Uses a normal deck of cards",
       "test": {
-        "tag": "group",
-        "op": "==",
-        "value": false
-      }
-    },
-    {
-      "rule": "Performed on a stage",
-      "test": {
-        "tag": "stage",
+        "tag": "deck",
         "op": "==",
         "value": true
       }
     },
     {
-      "rule": "No flips, spins or lifts",
+      "rule": "Not won by emptying your hand",
       "test": {
-        "tag": "acrobatic",
+        "tag": "shedding",
         "op": "==",
         "value": false
       }
     },
     {
-      "rule": "Didn't start in the USA",
+      "rule": "First played in the USA",
       "test": {
         "tag": "from",
-        "op": "!=",
+        "op": "==",
         "value": "usa"
+      }
+    },
+    {
+      "rule": "You win tricks",
+      "test": {
+        "tag": "tricks",
+        "op": "==",
+        "value": true
       }
     }
   ]

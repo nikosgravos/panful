@@ -1,47 +1,47 @@
 {
-  "id": "league-solo",
-  "area": "sport",
-  "prompt": "Name a sports league or competition",
-  "poolId": "league",
+  "id": "primate-gripping-tails",
+  "area": "nature",
+  "prompt": "Name a primate",
+  "poolId": "primate",
   "difficulty": "medium",
-  "vein": "Yearly races won by one rider or driver",
+  "vein": "Tree monkeys that hang by their tails",
   "filters": [
     {
-      "rule": "Name is two words or more",
+      "rule": "Has a tail",
       "test": {
-        "tag": "words",
-        "op": ">=",
-        "value": 2
+        "tag": "tail",
+        "op": "==",
+        "value": true
       }
     },
     {
-      "rule": "Fewer than 30 teams or players",
+      "rule": "Bigger than a cat",
       "test": {
-        "tag": "teamCount",
-        "op": "<",
-        "value": 30
-      }
-    },
-    {
-      "rule": "Not football (soccer)",
-      "test": {
-        "tag": "sport",
+        "tag": "size",
         "op": "!=",
-        "value": "football"
+        "value": "small"
       }
     },
     {
-      "rule": "No knockout games or final",
+      "rule": "No brightly coloured face",
       "test": {
-        "tag": "knockout",
+        "tag": "colourfulFace",
         "op": "==",
         "value": false
       }
     },
     {
-      "rule": "Won by one player or driver",
+      "rule": "Lives mostly up in trees",
       "test": {
-        "tag": "individual",
+        "tag": "trees",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "Can grip with its tail",
+      "test": {
+        "tag": "gripTail",
         "op": "==",
         "value": true
       }

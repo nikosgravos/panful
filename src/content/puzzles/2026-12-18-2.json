@@ -1,49 +1,49 @@
 {
-  "id": "pizza-styles",
+  "id": "rice-spicymeat",
   "area": "food",
-  "prompt": "Name a pizza",
-  "poolId": "pizza",
+  "prompt": "Name a rice dish",
+  "poolId": "rice",
   "difficulty": "easy",
-  "vein": "Round pizza styles named after places",
+  "vein": "Spicy meaty rice from outside East Asia",
   "filters": [
     {
-      "rule": "No pork on it",
+      "rule": "Not from East Asia",
       "test": {
-        "tag": "pork",
+        "tag": "from",
+        "op": "!=",
+        "value": "east asia"
+      }
+    },
+    {
+      "rule": "No cheese",
+      "test": {
+        "tag": "cheese",
         "op": "==",
         "value": false
       }
     },
     {
-      "rule": "Thin or thick crust",
+      "rule": "Not sweet",
       "test": {
-        "tag": "crust",
-        "op": "!=",
-        "value": "regular"
+        "tag": "sweet",
+        "op": "==",
+        "value": false
       }
     },
     {
-      "rule": "Named after a place or person",
+      "rule": "Has meat in it",
       "test": {
-        "tag": "namedAfter",
+        "tag": "meat",
         "op": "==",
         "value": true
       }
     },
     {
-      "rule": "A style, not a topping",
+      "rule": "Spicy hot",
       "test": {
-        "tag": "kind",
+        "tag": "spicy",
         "op": "==",
-        "value": "style"
-      }
-    },
-    {
-      "rule": "Round, not square",
-      "test": {
-        "tag": "square",
-        "op": "==",
-        "value": false
+        "value": true
       }
     }
   ]

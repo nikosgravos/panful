@@ -1,49 +1,49 @@
 {
-  "id": "console-nintendo-cartridge",
-  "area": "games",
-  "prompt": "Name a games console",
-  "poolId": "console",
+  "id": "cereal-kelloggs-not-corn",
+  "area": "food",
+  "prompt": "Name a breakfast cereal",
+  "poolId": "cereal",
   "difficulty": "easy",
-  "vein": "Nintendo's disc-free TV consoles",
+  "vein": "Kellogg's cereals not made of corn",
   "filters": [
     {
-      "rule": "No motion controls",
+      "rule": "Not made from corn",
       "test": {
-        "tag": "motion",
-        "op": "==",
-        "value": false
-      }
-    },
-    {
-      "rule": "Not released in the 2000s",
-      "test": {
-        "tag": "released",
+        "tag": "grain",
         "op": "!=",
-        "value": "2000s"
+        "value": "corn"
       }
     },
     {
-      "rule": "Doesn't play discs",
+      "rule": "Not a sugary kids' cereal",
       "test": {
-        "tag": "discs",
+        "tag": "sugary",
         "op": "==",
         "value": false
       }
     },
     {
-      "rule": "Not a handheld",
+      "rule": "Not biscuit or square-shaped",
       "test": {
-        "tag": "handheld",
+        "tag": "shape",
+        "op": "!=",
+        "value": "squares"
+      }
+    },
+    {
+      "rule": "No dried fruit",
+      "test": {
+        "tag": "fruit",
         "op": "==",
         "value": false
       }
     },
     {
-      "rule": "Made by Nintendo",
+      "rule": "Made by Kellogg's",
       "test": {
-        "tag": "maker",
+        "tag": "parent",
         "op": "==",
-        "value": "nintendo"
+        "value": "kelloggs"
       }
     }
   ]

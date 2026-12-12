@@ -1,49 +1,49 @@
 {
-  "id": "pairs-handheld-matching",
-  "area": "home",
-  "prompt": "Name something that comes in pairs",
-  "poolId": "pairs",
+  "id": "cartoon-hanna-barbera-humans",
+  "area": "screen",
+  "prompt": "Name a cartoon character",
+  "poolId": "cartoon",
   "difficulty": "medium",
-  "vein": "Hand-sized pairs you don't wear",
+  "vein": "Hanna-Barbera's humans",
   "filters": [
     {
-      "rule": "No separate left and right",
+      "rule": "Wears clothes",
       "test": {
-        "tag": "leftRight",
+        "tag": "clothes",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "Not from a grown-up cartoon",
+      "test": {
+        "tag": "forAdults",
         "op": "==",
         "value": false
       }
     },
     {
-      "rule": "Not made of fabric",
+      "rule": "Created in the USA",
       "test": {
-        "tag": "material",
-        "op": "!=",
-        "value": "fabric"
-      }
-    },
-    {
-      "rule": "Fits in your hand",
-      "test": {
-        "tag": "size",
-        "op": "<",
-        "value": 2
-      }
-    },
-    {
-      "rule": "Not clothing or accessories",
-      "test": {
-        "tag": "kind",
-        "op": "!=",
-        "value": "clothing"
-      }
-    },
-    {
-      "rule": "Not worn or part of a body",
-      "test": {
-        "tag": "where",
+        "tag": "country",
         "op": "==",
-        "value": "none"
+        "value": "usa"
+      }
+    },
+    {
+      "rule": "A human",
+      "test": {
+        "tag": "species",
+        "op": "==",
+        "value": "human"
+      }
+    },
+    {
+      "rule": "Made by Hanna-Barbera",
+      "test": {
+        "tag": "studio",
+        "op": "==",
+        "value": "hannabarbera"
       }
     }
   ]

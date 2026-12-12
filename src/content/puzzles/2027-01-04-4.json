@@ -1,49 +1,49 @@
 {
-  "id": "athlete-french-football",
-  "area": "sport",
-  "prompt": "Name a famous athlete",
-  "poolId": "athlete",
+  "id": "vgchar-talking-heroes",
+  "area": "games",
+  "prompt": "Name a video game character",
+  "poolId": "vgchar",
   "difficulty": "medium",
-  "vein": "French football stars",
+  "vein": "Talking human heroes from before 1995",
   "filters": [
     {
-      "rule": "Never won Olympic gold",
+      "rule": "First appeared before 1995",
       "test": {
-        "tag": "olympic",
+        "tag": "debut",
+        "op": "<",
+        "value": 1995
+      }
+    },
+    {
+      "rule": "Talks in full sentences",
+      "test": {
+        "tag": "speaks",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "Human",
+      "test": {
+        "tag": "human",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "Male",
+      "test": {
+        "tag": "female",
         "op": "==",
         "value": false
       }
     },
     {
-      "rule": "Plays football (soccer)",
+      "rule": "The series' main hero",
       "test": {
-        "tag": "sport",
+        "tag": "hero",
         "op": "==",
-        "value": "football"
-      }
-    },
-    {
-      "rule": "Not born in the 1980s",
-      "test": {
-        "tag": "born",
-        "op": "!=",
-        "value": "1980s"
-      }
-    },
-    {
-      "rule": "Not known by just one name",
-      "test": {
-        "tag": "oneName",
-        "op": "==",
-        "value": false
-      }
-    },
-    {
-      "rule": "Played for France",
-      "test": {
-        "tag": "country",
-        "op": "==",
-        "value": "france"
+        "value": true
       }
     }
   ]

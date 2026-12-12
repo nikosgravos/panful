@@ -1,49 +1,49 @@
 {
-  "id": "duo-notusa",
-  "area": "screen",
-  "prompt": "Name a famous duo",
-  "poolId": "duo",
+  "id": "jewellery-royal-rank",
+  "area": "home",
+  "prompt": "Name a piece of jewellery",
+  "poolId": "jewellery",
   "difficulty": "medium",
-  "vein": "Old non-American duos, no sleuths or siblings",
+  "vein": "Headpieces that show royalty or rank",
   "filters": [
     {
-      "rule": "First seen before 1990",
+      "rule": "Not on a chain",
       "test": {
-        "tag": "debut",
-        "op": "<",
-        "value": 1990
-      }
-    },
-    {
-      "rule": "Not created in the USA",
-      "test": {
-        "tag": "from",
-        "op": "!=",
-        "value": "usa"
-      }
-    },
-    {
-      "rule": "Not from a book",
-      "test": {
-        "tag": "medium",
-        "op": "!=",
-        "value": "book"
-      }
-    },
-    {
-      "rule": "Not brothers or sisters",
-      "test": {
-        "tag": "siblings",
+        "tag": "chain",
         "op": "==",
         "value": false
       }
     },
     {
-      "rule": "Don't fight crime",
+      "rule": "Not worn on the wrist",
       "test": {
-        "tag": "crime",
+        "tag": "body",
+        "op": "!=",
+        "value": "wrist"
+      }
+    },
+    {
+      "rule": "Doesn't dangle",
+      "test": {
+        "tag": "dangles",
         "op": "==",
         "value": false
+      }
+    },
+    {
+      "rule": "A one-word name",
+      "test": {
+        "tag": "words",
+        "op": "==",
+        "value": 1
+      }
+    },
+    {
+      "rule": "A sign of royalty or rank",
+      "test": {
+        "tag": "royal",
+        "op": "==",
+        "value": true
       }
     }
   ]

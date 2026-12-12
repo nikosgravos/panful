@@ -1,49 +1,49 @@
 {
-  "id": "coffeetea-milky",
-  "area": "food",
-  "prompt": "Name a coffee or tea",
-  "poolId": "coffeetea",
+  "id": "furniture-doors",
+  "area": "home",
+  "prompt": "Name a piece of furniture",
+  "poolId": "furniture",
   "difficulty": "easy",
-  "vein": "Plain milky coffees without foam",
+  "vein": "Furniture with doors",
   "filters": [
     {
-      "rule": "Didn't start in Asia",
+      "rule": "Not padded or cushioned",
       "test": {
-        "tag": "origin",
-        "op": "!=",
-        "value": "asia"
-      }
-    },
-    {
-      "rule": "A coffee",
-      "test": {
-        "tag": "drink",
+        "tag": "soft",
         "op": "==",
-        "value": "coffee"
+        "value": false
       }
     },
     {
-      "rule": "Made with milk",
+      "rule": "Not made for sitting on",
       "test": {
-        "tag": "milk",
+        "tag": "seat",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "A one-word name",
+      "test": {
+        "tag": "words",
+        "op": "==",
+        "value": 1
+      }
+    },
+    {
+      "rule": "Made for storing things",
+      "test": {
+        "tag": "storage",
         "op": "==",
         "value": true
       }
     },
     {
-      "rule": "No added flavour",
+      "rule": "Has doors",
       "test": {
-        "tag": "flavoured",
+        "tag": "doors",
         "op": "==",
-        "value": false
-      }
-    },
-    {
-      "rule": "No thick foam on top",
-      "test": {
-        "tag": "foam",
-        "op": "==",
-        "value": false
+        "value": true
       }
     }
   ]

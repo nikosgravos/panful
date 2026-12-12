@@ -1,49 +1,49 @@
 {
-  "id": "band-girl-groups",
-  "area": "music",
-  "prompt": "Name a band or group",
-  "poolId": "band",
+  "id": "tennis-young-women-no-no1",
+  "area": "sport",
+  "prompt": "Name a tennis player",
+  "poolId": "tennis",
   "difficulty": "medium",
-  "vein": "Girl groups from outside the USA",
+  "vein": "Young women yet to be world No. 1",
   "filters": [
     {
-      "rule": "Name doesn't start with \"The\"",
+      "rule": "Right-handed",
       "test": {
-        "tag": "startsThe",
+        "tag": "leftHanded",
         "op": "==",
         "value": false
       }
     },
     {
-      "rule": "Not from the USA",
+      "rule": "Born in 1990 or later",
       "test": {
-        "tag": "country",
-        "op": "!=",
-        "value": "usa"
+        "tag": "born",
+        "op": ">=",
+        "value": 1990
       }
     },
     {
-      "rule": "Not a rock band",
+      "rule": "Plays women's tennis",
       "test": {
-        "tag": "genre",
-        "op": "!=",
-        "value": "rock"
-      }
-    },
-    {
-      "rule": "Singers, not a band",
-      "test": {
-        "tag": "vocalGroup",
+        "tag": "female",
         "op": "==",
         "value": true
       }
     },
     {
-      "rule": "All women",
+      "rule": "Never won Wimbledon singles",
       "test": {
-        "tag": "lineup",
+        "tag": "wonWimbledon",
         "op": "==",
-        "value": "female"
+        "value": false
+      }
+    },
+    {
+      "rule": "Never world No. 1 in singles",
+      "test": {
+        "tag": "number1",
+        "op": "==",
+        "value": false
       }
     }
   ]

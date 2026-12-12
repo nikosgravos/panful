@@ -1,49 +1,49 @@
 {
-  "id": "boardgame-ancient-asia",
-  "area": "games",
-  "prompt": "Name a board game",
-  "poolId": "boardgame",
+  "id": "taylorsong-1989-misses",
+  "area": "music",
+  "prompt": "Name a Taylor Swift song",
+  "poolId": "taylorsong",
   "difficulty": "medium",
-  "vein": "Ancient dice races from Asia",
+  "vein": "1989 singles that missed No. 1",
   "filters": [
     {
-      "rule": "No cards",
+      "rule": "Has an official music video",
       "test": {
-        "tag": "cards",
+        "tag": "video",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "Never reached US No. 1",
+      "test": {
+        "tag": "number1",
         "op": "==",
         "value": false
       }
     },
     {
-      "rule": "Played on a board",
+      "rule": "Not a country song",
       "test": {
-        "tag": "board",
+        "tag": "country",
         "op": "==",
-        "value": true
+        "value": false
       }
     },
     {
-      "rule": "Over 500 years old",
+      "rule": "Came out before 2015",
       "test": {
-        "tag": "ancient",
-        "op": "==",
-        "value": true
+        "tag": "year",
+        "op": "<",
+        "value": 2015
       }
     },
     {
-      "rule": "Invented in Asia",
+      "rule": "Not on the album Red",
       "test": {
-        "tag": "from",
-        "op": "==",
-        "value": "asia"
-      }
-    },
-    {
-      "rule": "You roll dice",
-      "test": {
-        "tag": "dice",
-        "op": "==",
-        "value": true
+        "tag": "album",
+        "op": "!=",
+        "value": "red"
       }
     }
   ]

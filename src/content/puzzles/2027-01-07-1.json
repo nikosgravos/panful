@@ -1,49 +1,49 @@
 {
-  "id": "takeaway-noodles",
+  "id": "protein-cold-dairy",
   "area": "food",
-  "prompt": "Name a takeaway dish",
-  "poolId": "takeaway",
+  "prompt": "Name a food high in protein",
+  "poolId": "protein",
   "difficulty": "easy",
-  "vein": "Noodle dishes",
+  "vein": "Dairy you can eat straight from the fridge",
   "filters": [
     {
-      "rule": "Not deep-fried",
+      "rule": "Not yellow",
       "test": {
-        "tag": "fried",
-        "op": "==",
-        "value": false
-      }
-    },
-    {
-      "rule": "Not wrapped, rolled or folded",
-      "test": {
-        "tag": "wrapped",
-        "op": "==",
-        "value": false
-      }
-    },
-    {
-      "rule": "Not eaten with your hands",
-      "test": {
-        "tag": "hands",
-        "op": "==",
-        "value": false
-      }
-    },
-    {
-      "rule": "Not from India",
-      "test": {
-        "tag": "from",
+        "tag": "colour",
         "op": "!=",
-        "value": "india"
+        "value": "yellow"
       }
     },
     {
-      "rule": "A noodle dish",
+      "rule": "Not meat",
       "test": {
-        "tag": "base",
+        "tag": "source",
+        "op": "!=",
+        "value": "meat"
+      }
+    },
+    {
+      "rule": "Not from the sea",
+      "test": {
+        "tag": "fromSea",
         "op": "==",
-        "value": "noodles"
+        "value": false
+      }
+    },
+    {
+      "rule": "Can be eaten without cooking",
+      "test": {
+        "tag": "rawOk",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "From a four-legged animal",
+      "test": {
+        "tag": "legs",
+        "op": "==",
+        "value": 4
       }
     }
   ]

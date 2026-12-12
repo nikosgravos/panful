@@ -1,49 +1,49 @@
 {
-  "id": "invention-home-appliances",
-  "area": "culture",
-  "prompt": "Name an invention",
-  "poolId": "invention",
+  "id": "reptile-giant-snakes",
+  "area": "nature",
+  "prompt": "Name a reptile",
+  "poolId": "reptile",
   "difficulty": "medium",
-  "vein": "Household appliances with no famous inventor",
+  "vein": "Giant two-word snakes of Africa and Asia",
   "filters": [
     {
-      "rule": "Runs on electricity",
+      "rule": "Not often kept as a pet",
       "test": {
-        "tag": "electric",
-        "op": "==",
-        "value": true
-      }
-    },
-    {
-      "rule": "No famous inventor",
-      "test": {
-        "tag": "famousInventor",
+        "tag": "pet",
         "op": "==",
         "value": false
       }
     },
     {
-      "rule": "Invented before 1960",
+      "rule": "Has no legs",
       "test": {
-        "tag": "invented",
-        "op": "<",
-        "value": 1960
+        "tag": "legs",
+        "op": "==",
+        "value": 0
       }
     },
     {
-      "rule": "A one-word name",
+      "rule": "Not from the Americas",
+      "test": {
+        "tag": "native",
+        "op": "!=",
+        "value": "americas"
+      }
+    },
+    {
+      "rule": "Longer than a person is tall",
+      "test": {
+        "tag": "size",
+        "op": "==",
+        "value": "large"
+      }
+    },
+    {
+      "rule": "A two-word name",
       "test": {
         "tag": "words",
         "op": "==",
-        "value": 1
-      }
-    },
-    {
-      "rule": "A household appliance",
-      "test": {
-        "tag": "field",
-        "op": "==",
-        "value": "home"
+        "value": 2
       }
     }
   ]

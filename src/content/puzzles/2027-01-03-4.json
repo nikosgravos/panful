@@ -1,49 +1,49 @@
 {
-  "id": "eurocity-coast-outside-eu",
-  "area": "world",
-  "prompt": "Name a city in Europe",
-  "poolId": "eurocity",
+  "id": "athlete-french-football",
+  "area": "sport",
+  "prompt": "Name a famous athlete",
+  "poolId": "athlete",
   "difficulty": "medium",
-  "vein": "Coastal cities outside the EU",
+  "vein": "French football stars",
   "filters": [
     {
-      "rule": "Never hosted the Olympics",
+      "rule": "Never won Olympic gold",
       "test": {
-        "tag": "olympicHost",
+        "tag": "olympic",
         "op": "==",
         "value": false
       }
     },
     {
-      "rule": "Not a capital city",
+      "rule": "Plays football (soccer)",
       "test": {
-        "tag": "capital",
+        "tag": "sport",
+        "op": "==",
+        "value": "football"
+      }
+    },
+    {
+      "rule": "Not born in the 1980s",
+      "test": {
+        "tag": "born",
+        "op": "!=",
+        "value": "1980s"
+      }
+    },
+    {
+      "rule": "Not known by just one name",
+      "test": {
+        "tag": "oneName",
         "op": "==",
         "value": false
       }
     },
     {
-      "rule": "No big river through it",
+      "rule": "Played for France",
       "test": {
-        "tag": "river",
+        "tag": "country",
         "op": "==",
-        "value": false
-      }
-    },
-    {
-      "rule": "Not in the EU",
-      "test": {
-        "tag": "eu",
-        "op": "==",
-        "value": false
-      }
-    },
-    {
-      "rule": "On the coast",
-      "test": {
-        "tag": "coast",
-        "op": "==",
-        "value": true
+        "value": "france"
       }
     }
   ]

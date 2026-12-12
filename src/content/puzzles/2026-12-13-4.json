@@ -1,49 +1,49 @@
 {
-  "id": "villain-singing-sorcerers",
-  "area": "screen",
-  "prompt": "Name a villain from an animated film",
-  "poolId": "villain",
+  "id": "fightgame-sf-grapplers",
+  "area": "games",
+  "prompt": "Name a fighting game character",
+  "poolId": "fightgame",
   "difficulty": "medium",
-  "vein": "Modern sorcerers with their own song",
+  "vein": "Street Fighter men with no fireball",
   "filters": [
     {
-      "rule": "Not a Pixar film",
+      "rule": "Not playable in Smash Ultimate",
       "test": {
-        "tag": "studio",
-        "op": "!=",
-        "value": "pixar"
+        "tag": "smash",
+        "op": "==",
+        "value": false
       }
     },
     {
-      "rule": "Sings their own song",
+      "rule": "An ordinary human",
       "test": {
-        "tag": "sings",
+        "tag": "human",
         "op": "==",
         "value": true
       }
     },
     {
-      "rule": "Uses magic or powers",
+      "rule": "From Street Fighter",
       "test": {
-        "tag": "magic",
+        "tag": "series",
         "op": "==",
-        "value": true
+        "value": "streetfighter"
       }
     },
     {
-      "rule": "A human or an animal",
+      "rule": "Not a woman",
       "test": {
-        "tag": "kind",
-        "op": "!=",
-        "value": "other"
+        "tag": "female",
+        "op": "==",
+        "value": false
       }
     },
     {
-      "rule": "Film from 2000 or later",
+      "rule": "No fireball or thrown move",
       "test": {
-        "tag": "year",
-        "op": ">=",
-        "value": 2000
+        "tag": "projectile",
+        "op": "==",
+        "value": false
       }
     }
   ]

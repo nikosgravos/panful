@@ -1,49 +1,49 @@
 {
-  "id": "soup-smooth-european-veg",
-  "area": "food",
-  "prompt": "Name a soup",
-  "poolId": "soup",
+  "id": "simpsons-shopkeepers",
+  "area": "screen",
+  "prompt": "Name a Simpsons character",
+  "poolId": "simpsons",
   "difficulty": "medium",
-  "vein": "Smooth European soups named for their veg",
+  "vein": "Springfield shopkeepers",
   "filters": [
     {
-      "rule": "Not red",
+      "rule": "Male",
       "test": {
-        "tag": "colour",
-        "op": "!=",
-        "value": "red"
-      }
-    },
-    {
-      "rule": "Named for its main ingredient",
-      "test": {
-        "tag": "namedIngredient",
-        "op": "==",
-        "value": true
-      }
-    },
-    {
-      "rule": "No fish or seafood",
-      "test": {
-        "tag": "seafood",
+        "tag": "female",
         "op": "==",
         "value": false
       }
     },
     {
-      "rule": "From Europe",
+      "rule": "Not a Moe's Tavern regular",
       "test": {
-        "tag": "origin",
+        "tag": "moes",
         "op": "==",
-        "value": "europe"
+        "value": false
       }
     },
     {
-      "rule": "Blended smooth",
+      "rule": "Doesn't wear glasses",
       "test": {
-        "tag": "smooth",
+        "tag": "glasses",
         "op": "==",
-        "value": true
+        "value": false
+      }
+    },
+    {
+      "rule": "A grown-up",
+      "test": {
+        "tag": "child",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Works in a shop, bar or diner",
+      "test": {
+        "tag": "work",
+        "op": "==",
+        "value": "shop"
       }
     }
   ]

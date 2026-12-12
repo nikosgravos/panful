@@ -1,49 +1,49 @@
 {
-  "id": "carbrand-f1-founders",
-  "area": "culture",
-  "prompt": "Name a car brand",
-  "poolId": "carbrand",
+  "id": "bird-farm-flightless",
+  "area": "nature",
+  "prompt": "Name a bird",
+  "poolId": "bird",
   "difficulty": "easy",
-  "vein": "Luxury racing names, none of them Italian",
+  "vein": "Farm birds that can't fly",
   "filters": [
     {
-      "rule": "Not only electric",
+      "rule": "Too big to fit in your hand",
       "test": {
-        "tag": "electric",
+        "tag": "size",
+        "op": "!=",
+        "value": "small"
+      }
+    },
+    {
+      "rule": "Not a bird of prey",
+      "test": {
+        "tag": "prey",
         "op": "==",
         "value": false
       }
     },
     {
-      "rule": "Named after a person",
+      "rule": "Doesn't swim or dive",
       "test": {
-        "tag": "namedPerson",
+        "tag": "swims",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Kept as a pet or on farms",
+      "test": {
+        "tag": "kept",
         "op": "==",
         "value": true
       }
     },
     {
-      "rule": "A luxury or sports brand",
+      "rule": "Can't fly",
       "test": {
-        "tag": "luxury",
+        "tag": "flies",
         "op": "==",
-        "value": true
-      }
-    },
-    {
-      "rule": "Not Italian",
-      "test": {
-        "tag": "country",
-        "op": "!=",
-        "value": "italy"
-      }
-    },
-    {
-      "rule": "Has raced in Formula One",
-      "test": {
-        "tag": "f1",
-        "op": "==",
-        "value": true
+        "value": false
       }
     }
   ]

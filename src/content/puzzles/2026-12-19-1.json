@@ -1,49 +1,49 @@
 {
-  "id": "light-coolout",
+  "id": "office-paper",
   "area": "home",
-  "prompt": "Name a source of light",
-  "poolId": "light",
+  "prompt": "Name an office supply",
+  "poolId": "office",
   "difficulty": "easy",
-  "vein": "Cool outdoor lights that aren't yellow",
+  "vein": "Paper you write on or post",
   "filters": [
     {
-      "rule": "Not carried in your hand",
+      "rule": "Not kept in a pencil case",
       "test": {
-        "tag": "carried",
+        "tag": "pencilCase",
         "op": "==",
         "value": false
       }
     },
     {
-      "rule": "Its light isn't yellow",
+      "rule": "Too big for a pocket",
       "test": {
-        "tag": "colour",
+        "tag": "size",
         "op": "!=",
-        "value": "yellow"
+        "value": "pocket"
       }
     },
     {
-      "rule": "Not hot to touch",
+      "rule": "Doesn't need power",
       "test": {
-        "tag": "hot",
+        "tag": "electric",
         "op": "==",
         "value": false
       }
     },
     {
-      "rule": "Mainly seen outdoors",
+      "rule": "Gets used up",
       "test": {
-        "tag": "outdoor",
+        "tag": "usedUp",
         "op": "==",
         "value": true
       }
     },
     {
-      "rule": "Name is one word",
+      "rule": "Sheets, pads or cards",
       "test": {
-        "tag": "words",
+        "tag": "kind",
         "op": "==",
-        "value": 1
+        "value": "paper"
       }
     }
   ]

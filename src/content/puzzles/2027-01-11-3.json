@@ -1,49 +1,49 @@
 {
-  "id": "bookseries-women-mysteries",
-  "area": "culture",
-  "prompt": "Name a book series",
-  "poolId": "bookseries",
+  "id": "cleaning-kitchen-cupboard",
+  "area": "home",
+  "prompt": "Name something used for cleaning",
+  "poolId": "cleaning",
   "difficulty": "medium",
-  "vein": "Classic mysteries by women writers",
+  "vein": "Cleaners straight from the kitchen cupboard",
   "filters": [
     {
-      "rule": "No magic in it",
+      "rule": "No long handle",
       "test": {
-        "tag": "magic",
+        "tag": "longHandle",
         "op": "==",
         "value": false
       }
     },
     {
-      "rule": "Made into a TV series",
+      "rule": "Gets used up",
       "test": {
-        "tag": "tvShow",
+        "tag": "usedUp",
         "op": "==",
         "value": true
       }
     },
     {
-      "rule": "First book before 1950",
+      "rule": "Not a brand name",
       "test": {
-        "tag": "firstYear",
-        "op": "<",
-        "value": 1950
+        "tag": "brandName",
+        "op": "==",
+        "value": false
       }
     },
     {
-      "rule": "Written by a woman",
+      "rule": "Used in the kitchen",
       "test": {
-        "tag": "womanAuthor",
+        "tag": "kitchen",
         "op": "==",
         "value": true
       }
     },
     {
-      "rule": "Solving mysteries or crimes",
+      "rule": "A plain cooking ingredient",
       "test": {
-        "tag": "genre",
+        "tag": "natural",
         "op": "==",
-        "value": "mystery"
+        "value": true
       }
     }
   ]

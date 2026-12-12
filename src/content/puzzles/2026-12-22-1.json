@@ -1,49 +1,49 @@
 {
-  "id": "cookie-sandwich",
-  "area": "food",
-  "prompt": "Name a biscuit or cookie",
-  "poolId": "cookie",
+  "id": "bodydoes-on-purpose",
+  "area": "nature",
+  "prompt": "Name something your body does",
+  "poolId": "bodydoes",
   "difficulty": "easy",
-  "vein": "Sandwich biscuits",
+  "vein": "Things you can choose to do",
   "filters": [
     {
-      "rule": "Not from America",
+      "rule": "Not in your head or throat",
       "test": {
-        "tag": "from",
+        "tag": "region",
         "op": "!=",
-        "value": "usa"
+        "value": "head"
       }
     },
     {
-      "rule": "No fruit or jam",
+      "rule": "Doesn't go on nonstop",
       "test": {
-        "tag": "fruit",
+        "tag": "nonstop",
         "op": "==",
         "value": false
       }
     },
     {
-      "rule": "No ginger or spice",
+      "rule": "Can't happen in your sleep",
       "test": {
-        "tag": "spiced",
+        "tag": "asleep",
         "op": "==",
         "value": false
       }
     },
     {
-      "rule": "Not a brand name",
+      "rule": "You can do it on purpose",
       "test": {
-        "tag": "brandName",
-        "op": "==",
-        "value": false
-      }
-    },
-    {
-      "rule": "Two biscuits with a filling",
-      "test": {
-        "tag": "sandwich",
+        "tag": "onPurpose",
         "op": "==",
         "value": true
+      }
+    },
+    {
+      "rule": "Not mainly when you're ill",
+      "test": {
+        "tag": "ill",
+        "op": "==",
+        "value": false
       }
     }
   ]

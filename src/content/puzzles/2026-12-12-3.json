@@ -1,49 +1,49 @@
 {
-  "id": "festival-old-campouts",
-  "area": "music",
-  "prompt": "Name a music festival",
-  "poolId": "festival",
+  "id": "boardgame-ancient-asia",
+  "area": "games",
+  "prompt": "Name a board game",
+  "poolId": "boardgame",
   "difficulty": "medium",
-  "vein": "Old one-word camping festivals",
+  "vein": "Ancient dice races from Asia",
   "filters": [
     {
-      "rule": "Plays a mix of genres",
+      "rule": "No cards",
       "test": {
-        "tag": "genre",
+        "tag": "cards",
         "op": "==",
-        "value": "mixed"
+        "value": false
       }
     },
     {
-      "rule": "First held before 1995",
+      "rule": "Played on a board",
       "test": {
-        "tag": "founded",
-        "op": "<",
-        "value": 1995
-      }
-    },
-    {
-      "rule": "Not held in the UK",
-      "test": {
-        "tag": "from",
-        "op": "!=",
-        "value": "uk"
-      }
-    },
-    {
-      "rule": "You can camp there",
-      "test": {
-        "tag": "camping",
+        "tag": "board",
         "op": "==",
         "value": true
       }
     },
     {
-      "rule": "A one-word name",
+      "rule": "Over 500 years old",
       "test": {
-        "tag": "words",
+        "tag": "ancient",
         "op": "==",
-        "value": 1
+        "value": true
+      }
+    },
+    {
+      "rule": "Invented in Asia",
+      "test": {
+        "tag": "from",
+        "op": "==",
+        "value": "asia"
+      }
+    },
+    {
+      "rule": "You roll dice",
+      "test": {
+        "tag": "dice",
+        "op": "==",
+        "value": true
       }
     }
   ]

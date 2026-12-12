@@ -1,49 +1,49 @@
 {
-  "id": "protein-cold-dairy",
-  "area": "food",
-  "prompt": "Name a food high in protein",
-  "poolId": "protein",
+  "id": "xmassong-crooners",
+  "area": "music",
+  "prompt": "Name a Christmas song",
+  "poolId": "xmassong",
   "difficulty": "easy",
-  "vein": "Dairy you can eat straight from the fridge",
+  "vein": "Feel-good Christmas songs, not British",
   "filters": [
     {
-      "rule": "Not yellow",
+      "rule": "Not a church carol or hymn",
       "test": {
-        "tag": "colour",
-        "op": "!=",
-        "value": "yellow"
-      }
-    },
-    {
-      "rule": "Not meat",
-      "test": {
-        "tag": "source",
-        "op": "!=",
-        "value": "meat"
-      }
-    },
-    {
-      "rule": "Not from the sea",
-      "test": {
-        "tag": "fromSea",
+        "tag": "carol",
         "op": "==",
         "value": false
       }
     },
     {
-      "rule": "Can be eaten without cooking",
+      "rule": "Santa isn't in it",
       "test": {
-        "tag": "rawOk",
+        "tag": "santa",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "\"Christmas\" is in the title",
+      "test": {
+        "tag": "christmasTitle",
         "op": "==",
         "value": true
       }
     },
     {
-      "rule": "From a four-legged animal",
+      "rule": "Not a British song",
       "test": {
-        "tag": "legs",
+        "tag": "from",
+        "op": "!=",
+        "value": "uk"
+      }
+    },
+    {
+      "rule": "About festive fun and cheer",
+      "test": {
+        "tag": "about",
         "op": "==",
-        "value": 4
+        "value": "party"
       }
     }
   ]

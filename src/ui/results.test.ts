@@ -40,4 +40,19 @@ describe('daily streak', () => {
     expect(streakOn('2026-12-13', days, '2026-12-12')).toBe(1) // today not played yet
     expect(streakOn('2026-12-12', days)).toBe(3)
   })
+  it('counts days ahead played early, but only while they join the chain', async () => {
+    const { streakOn } = await import('./results')
+    expect(streakOn('2026-12-11', ['2026-12-11', '2026-12-12'])).toBe(2) // today and tomorrow
+    expect(streakOn('2026-12-11', ['2026-12-11', '2026-12-12', '2026-12-13', '2027-01-21'])).toBe(3) // day 42 stands apart
+    expect(streakOn('2026-12-11', ['2026-12-11', '2027-01-21'])).toBe(1)
+    expect(streakOn('2026-12-11', ['2026-12-12', '2026-12-13'])).toBe(0) // today unplayed: the days ahead don't join yet
+    expect(streakOn('2026-12-12', ['2026-12-11', '2026-12-13'])).toBe(1) // yesterday still counts until today ends
+  })
+})
+
+describe('re-dated schedule', () => {
+  it('moves dates from the new schedule a day back and drops the old schedule', async () => {
+    const { rescheduleDates } = await import('./results')
+    expect(Object.fromEntries(rescheduleDates(['2026-12-05', '2026-12-11', '2026-12-12', '2026-12-13']))).toEqual({ '2026-12-12': '2026-12-11', '2026-12-13': '2026-12-12' })
+  })
 })

@@ -1,49 +1,49 @@
 {
-  "id": "water-warm-gulfs",
-  "area": "world",
-  "prompt": "Name a sea, lake or ocean",
-  "poolId": "water",
+  "id": "rock-modern-metals",
+  "area": "nature",
+  "prompt": "Name something mined from the ground",
+  "poolId": "rock",
   "difficulty": "hard",
-  "vein": "Ice-free gulfs and bays outside Europe",
+  "vein": "Metals discovered in modern times",
   "filters": [
     {
-      "rule": "Under a million km²",
+      "rule": "Not used in jewellery",
       "test": {
-        "tag": "size",
-        "op": "!=",
-        "value": "huge"
-      }
-    },
-    {
-      "rule": "Doesn't freeze over in winter",
-      "test": {
-        "tag": "freezes",
+        "tag": "jewellery",
         "op": "==",
         "value": false
       }
     },
     {
-      "rule": "Joined to the ocean",
+      "rule": "Not used for building",
       "test": {
-        "tag": "openSea",
+        "tag": "building",
         "op": "==",
-        "value": true
+        "value": false
       }
     },
     {
-      "rule": "Not in Europe",
+      "rule": "A metal",
       "test": {
-        "tag": "continent",
-        "op": "!=",
-        "value": "europe"
+        "tag": "kind",
+        "op": "==",
+        "value": "metal"
       }
     },
     {
-      "rule": "A gulf or bay",
+      "rule": "Discovered after 1700",
       "test": {
-        "tag": "type",
+        "tag": "discovered",
+        "op": ">",
+        "value": 1700
+      }
+    },
+    {
+      "rule": "Doesn't stick to a magnet",
+      "test": {
+        "tag": "magnetic",
         "op": "==",
-        "value": "gulf"
+        "value": false
       }
     }
   ]

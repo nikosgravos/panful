@@ -1,49 +1,49 @@
 {
-  "id": "singer-soul-players",
-  "area": "music",
-  "prompt": "Name a solo singer",
-  "poolId": "singer",
+  "id": "flag-europe",
+  "area": "world",
+  "prompt": "Name a symbol on a flag",
+  "poolId": "flag",
   "difficulty": "medium",
-  "vein": "American soul legends who play on stage",
+  "vein": "Rare man-made symbols on European flags",
   "filters": [
     {
-      "rule": "First big hit before 2000",
+      "rule": "Drawn with curves",
       "test": {
-        "tag": "debutDecade",
-        "op": "<",
-        "value": 2000
-      }
-    },
-    {
-      "rule": "Never starred in a film",
-      "test": {
-        "tag": "actor",
-        "op": "==",
-        "value": false
-      }
-    },
-    {
-      "rule": "From the USA",
-      "test": {
-        "tag": "fromCountry",
-        "op": "==",
-        "value": "usa"
-      }
-    },
-    {
-      "rule": "Plays an instrument on stage",
-      "test": {
-        "tag": "instrument",
+        "tag": "curved",
         "op": "==",
         "value": true
       }
     },
     {
-      "rule": "A soul or R&B singer",
+      "rule": "On fewer than 7 flags today",
       "test": {
-        "tag": "genre",
+        "tag": "flagCount",
+        "op": "<",
+        "value": 7
+      }
+    },
+    {
+      "rule": "Not red",
+      "test": {
+        "tag": "colour",
+        "op": "!=",
+        "value": "red"
+      }
+    },
+    {
+      "rule": "Made by people",
+      "test": {
+        "tag": "kind",
         "op": "==",
-        "value": "soul"
+        "value": "object"
+      }
+    },
+    {
+      "rule": "Mostly on European flags",
+      "test": {
+        "tag": "where",
+        "op": "==",
+        "value": "europe"
       }
     }
   ]

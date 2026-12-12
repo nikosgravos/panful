@@ -1,49 +1,49 @@
 {
-  "id": "bug-flying-pests",
+  "id": "dog-bigplain",
   "area": "nature",
-  "prompt": "Name a bug",
-  "poolId": "bug",
+  "prompt": "Name a dog breed",
+  "poolId": "dog",
   "difficulty": "easy",
-  "vein": "Flying pests that don't bite or sting",
+  "vein": "Big short-coated dogs named after places",
   "filters": [
     {
-      "rule": "Doesn't sting",
+      "rule": "Not a small dog",
       "test": {
-        "tag": "stings",
-        "op": "==",
-        "value": false
+        "tag": "size",
+        "op": "!=",
+        "value": "small"
       }
     },
     {
-      "rule": "Name doesn't end in \"fly\"",
+      "rule": "Not bred for hunting",
       "test": {
-        "tag": "endsFly",
-        "op": "==",
-        "value": false
+        "tag": "job",
+        "op": "!=",
+        "value": "hunting"
       }
     },
     {
-      "rule": "A pest in homes or crops",
+      "rule": "Named after a place or person",
       "test": {
-        "tag": "pest",
+        "tag": "namedAfter",
         "op": "==",
         "value": true
       }
     },
     {
-      "rule": "Doesn't drink blood",
+      "rule": "Ears don't stand up",
       "test": {
-        "tag": "blood",
+        "tag": "pointyEars",
         "op": "==",
         "value": false
       }
     },
     {
-      "rule": "Can fly",
+      "rule": "Doesn't have long fur",
       "test": {
-        "tag": "flies",
-        "op": "==",
-        "value": true
+        "tag": "coat",
+        "op": "!=",
+        "value": "long"
       }
     }
   ]

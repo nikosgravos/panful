@@ -1,49 +1,49 @@
 {
-  "id": "author-modern-initials",
+  "id": "invention-home-appliances",
   "area": "culture",
-  "prompt": "Name a famous author",
-  "poolId": "author",
+  "prompt": "Name an invention",
+  "poolId": "invention",
   "difficulty": "medium",
-  "vein": "Modern novelists known by their initials",
+  "vein": "Household appliances with no famous inventor",
   "filters": [
     {
-      "rule": "Born in 1895 or later",
+      "rule": "Runs on electricity",
       "test": {
-        "tag": "born",
-        "op": ">=",
-        "value": 1895
-      }
-    },
-    {
-      "rule": "Best known for novels",
-      "test": {
-        "tag": "knownFor",
-        "op": "==",
-        "value": "novels"
-      }
-    },
-    {
-      "rule": "Not sci-fi or horror",
-      "test": {
-        "tag": "scifiHorror",
-        "op": "==",
-        "value": false
-      }
-    },
-    {
-      "rule": "Never won the Nobel Prize",
-      "test": {
-        "tag": "nobel",
-        "op": "==",
-        "value": false
-      }
-    },
-    {
-      "rule": "Known by their initials",
-      "test": {
-        "tag": "usesInitials",
+        "tag": "electric",
         "op": "==",
         "value": true
+      }
+    },
+    {
+      "rule": "No famous inventor",
+      "test": {
+        "tag": "famousInventor",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Invented before 1960",
+      "test": {
+        "tag": "invented",
+        "op": "<",
+        "value": 1960
+      }
+    },
+    {
+      "rule": "A one-word name",
+      "test": {
+        "tag": "words",
+        "op": "==",
+        "value": 1
+      }
+    },
+    {
+      "rule": "A household appliance",
+      "test": {
+        "tag": "field",
+        "op": "==",
+        "value": "home"
       }
     }
   ]

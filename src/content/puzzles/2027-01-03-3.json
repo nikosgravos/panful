@@ -1,49 +1,49 @@
 {
-  "id": "simpsons-shopkeepers",
-  "area": "screen",
-  "prompt": "Name a Simpsons character",
-  "poolId": "simpsons",
+  "id": "dinosaur-flying",
+  "area": "nature",
+  "prompt": "Name a dinosaur",
+  "poolId": "dinosaur",
   "difficulty": "medium",
-  "vein": "Springfield shopkeepers",
+  "vein": "Flying reptiles",
   "filters": [
     {
-      "rule": "Male",
+      "rule": "Walked on four legs",
       "test": {
-        "tag": "female",
+        "tag": "legs",
+        "op": "==",
+        "value": 4
+      }
+    },
+    {
+      "rule": "No horns",
+      "test": {
+        "tag": "horns",
         "op": "==",
         "value": false
       }
     },
     {
-      "rule": "Not a Moe's Tavern regular",
+      "rule": "No armour, spikes or club",
       "test": {
-        "tag": "moes",
+        "tag": "armour",
         "op": "==",
         "value": false
       }
     },
     {
-      "rule": "Doesn't wear glasses",
+      "rule": "Under 15 metres long",
       "test": {
-        "tag": "glasses",
-        "op": "==",
-        "value": false
+        "tag": "size",
+        "op": "!=",
+        "value": "giant"
       }
     },
     {
-      "rule": "A grown-up",
+      "rule": "Could fly",
       "test": {
-        "tag": "child",
+        "tag": "flies",
         "op": "==",
-        "value": false
-      }
-    },
-    {
-      "rule": "Works in a shop, bar or diner",
-      "test": {
-        "tag": "work",
-        "op": "==",
-        "value": "shop"
+        "value": true
       }
     }
   ]

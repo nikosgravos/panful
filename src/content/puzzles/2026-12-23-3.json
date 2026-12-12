@@ -1,49 +1,49 @@
 {
-  "id": "footballer-wc-barca",
-  "area": "sport",
-  "prompt": "Name a footballer",
-  "poolId": "footballer",
+  "id": "bag-travel",
+  "area": "home",
+  "prompt": "Name a type of bag",
+  "poolId": "bag",
   "difficulty": "medium",
-  "vein": "World Cup winners who played for Barça",
+  "vein": "Big two-word bags for travelling",
   "filters": [
     {
-      "rule": "Not a midfielder",
+      "rule": "Not a fashion accessory",
       "test": {
-        "tag": "position",
-        "op": "!=",
-        "value": "midfielder"
+        "tag": "fashion",
+        "op": "==",
+        "value": false
       }
     },
     {
-      "rule": "Won the World Cup",
+      "rule": "Made for carrying things",
       "test": {
-        "tag": "worldCup",
+        "tag": "notCarrying",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Name is two words or more",
+      "test": {
+        "tag": "words",
+        "op": ">=",
+        "value": 2
+      }
+    },
+    {
+      "rule": "Large",
+      "test": {
+        "tag": "size",
+        "op": "==",
+        "value": "large"
+      }
+    },
+    {
+      "rule": "Made for travelling",
+      "test": {
+        "tag": "travel",
         "op": "==",
         "value": true
-      }
-    },
-    {
-      "rule": "Born before 1980",
-      "test": {
-        "tag": "born",
-        "op": "<",
-        "value": 1980
-      }
-    },
-    {
-      "rule": "Played for Barcelona",
-      "test": {
-        "tag": "barca",
-        "op": "==",
-        "value": true
-      }
-    },
-    {
-      "rule": "Didn't play for Argentina",
-      "test": {
-        "tag": "country",
-        "op": "!=",
-        "value": "argentina"
       }
     }
   ]

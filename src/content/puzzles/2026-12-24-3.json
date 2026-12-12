@@ -1,47 +1,47 @@
 {
-  "id": "bag-travel",
+  "id": "appliance-hot-handheld",
   "area": "home",
-  "prompt": "Name a type of bag",
-  "poolId": "bag",
+  "prompt": "Name a household appliance",
+  "poolId": "appliance",
   "difficulty": "medium",
-  "vein": "Big two-word bags for travelling",
+  "vein": "Hot tools you hold in your hand",
   "filters": [
     {
-      "rule": "Not a fashion accessory",
+      "rule": "Doesn't cook food",
       "test": {
-        "tag": "fashion",
+        "tag": "cooks",
         "op": "==",
         "value": false
       }
     },
     {
-      "rule": "Made for carrying things",
+      "rule": "Has no door",
       "test": {
-        "tag": "notCarrying",
+        "tag": "door",
         "op": "==",
         "value": false
       }
     },
     {
-      "rule": "Name is two words or more",
-      "test": {
-        "tag": "words",
-        "op": ">=",
-        "value": 2
-      }
-    },
-    {
-      "rule": "Large",
+      "rule": "Easy to lift with one hand",
       "test": {
         "tag": "size",
         "op": "==",
-        "value": "large"
+        "value": "small"
       }
     },
     {
-      "rule": "Made for travelling",
+      "rule": "Its job is to heat something",
       "test": {
-        "tag": "travel",
+        "tag": "heats",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "You hold it while it works",
+      "test": {
+        "tag": "handheld",
         "op": "==",
         "value": true
       }

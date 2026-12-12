@@ -1,49 +1,49 @@
 {
-  "id": "app-social-not-meta",
-  "area": "culture",
-  "prompt": "Name an app on your phone",
-  "poolId": "app",
+  "id": "kitchen-old-handheld",
+  "area": "home",
+  "prompt": "Name something in a kitchen",
+  "poolId": "kitchen",
   "difficulty": "easy",
-  "vein": "Social apps not owned by Meta",
+  "vein": "Old one-hand things kept on the shelf",
   "filters": [
     {
-      "rule": "Icon isn't mainly green",
+      "rule": "Not kept in a drawer",
       "test": {
-        "tag": "iconColour",
-        "op": "!=",
-        "value": "green"
-      }
-    },
-    {
-      "rule": "Came out before 2015",
-      "test": {
-        "tag": "year",
-        "op": "<",
-        "value": 2015
-      }
-    },
-    {
-      "rule": "Doesn't come built into phones",
-      "test": {
-        "tag": "builtIn",
+        "tag": "drawer",
         "op": "==",
         "value": false
       }
     },
     {
-      "rule": "A social media app",
+      "rule": "Doesn't heat food",
       "test": {
-        "tag": "kind",
+        "tag": "heats",
         "op": "==",
-        "value": "social"
+        "value": false
       }
     },
     {
-      "rule": "Not owned by Meta",
+      "rule": "In kitchens before 1850",
       "test": {
-        "tag": "parent",
+        "tag": "invented",
+        "op": "==",
+        "value": "old"
+      }
+    },
+    {
+      "rule": "Not a pot, pan or tray",
+      "test": {
+        "tag": "kind",
         "op": "!=",
-        "value": "meta"
+        "value": "cookware"
+      }
+    },
+    {
+      "rule": "Held in one hand",
+      "test": {
+        "tag": "hand",
+        "op": "==",
+        "value": true
       }
     }
   ]

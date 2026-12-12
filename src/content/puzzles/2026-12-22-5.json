@@ -1,49 +1,49 @@
 {
-  "id": "rock-modern-metals",
-  "area": "nature",
-  "prompt": "Name something mined from the ground",
-  "poolId": "rock",
+  "id": "asiacity-inland-renamed",
+  "area": "world",
+  "prompt": "Name a city in Asia",
+  "poolId": "asiacity",
   "difficulty": "hard",
-  "vein": "Metals discovered in modern times",
+  "vein": "Big inland cities that were renamed",
   "filters": [
     {
-      "rule": "Not used in jewellery",
+      "rule": "Cars drive on the right",
       "test": {
-        "tag": "jewellery",
+        "tag": "drivesLeft",
         "op": "==",
         "value": false
       }
     },
     {
-      "rule": "Not used for building",
+      "rule": "8 million people or more",
       "test": {
-        "tag": "building",
+        "tag": "population",
+        "op": ">=",
+        "value": 8
+      }
+    },
+    {
+      "rule": "Never hosted the Olympics",
+      "test": {
+        "tag": "olympicHost",
         "op": "==",
         "value": false
       }
     },
     {
-      "rule": "A metal",
+      "rule": "Not on the coast",
       "test": {
-        "tag": "kind",
-        "op": "==",
-        "value": "metal"
-      }
-    },
-    {
-      "rule": "Discovered after 1700",
-      "test": {
-        "tag": "discovered",
-        "op": ">",
-        "value": 1700
-      }
-    },
-    {
-      "rule": "Doesn't stick to a magnet",
-      "test": {
-        "tag": "magnetic",
+        "tag": "coast",
         "op": "==",
         "value": false
+      }
+    },
+    {
+      "rule": "Had another English name",
+      "test": {
+        "tag": "oldName",
+        "op": "==",
+        "value": true
       }
     }
   ]

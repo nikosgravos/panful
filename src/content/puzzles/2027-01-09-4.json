@@ -1,49 +1,49 @@
 {
-  "id": "spice-asian-curry-spices",
-  "area": "food",
-  "prompt": "Name a herb or spice",
-  "poolId": "spice",
+  "id": "footballclub-old-london",
+  "area": "sport",
+  "prompt": "Name a football club",
+  "poolId": "footballclub",
   "difficulty": "medium",
-  "vein": "Savoury curry spices native to Asia",
+  "vein": "Old London clubs without a European Cup",
   "filters": [
     {
-      "rule": "Not big in Italian cooking",
+      "rule": "Doesn't play in red",
       "test": {
-        "tag": "italian",
+        "tag": "colour",
+        "op": "!=",
+        "value": "red"
+      }
+    },
+    {
+      "rule": "Founded in the 1800s",
+      "test": {
+        "tag": "founded",
+        "op": "==",
+        "value": "1800s"
+      }
+    },
+    {
+      "rule": "An English club",
+      "test": {
+        "tag": "country",
+        "op": "==",
+        "value": "england"
+      }
+    },
+    {
+      "rule": "Never won the Champions League",
+      "test": {
+        "tag": "wonEurope",
         "op": "==",
         "value": false
       }
     },
     {
-      "rule": "A classic in curries",
+      "rule": "Based in a capital city",
       "test": {
-        "tag": "curry",
+        "tag": "capital",
         "op": "==",
         "value": true
-      }
-    },
-    {
-      "rule": "Not used in sweet baking",
-      "test": {
-        "tag": "sweet",
-        "op": "==",
-        "value": false
-      }
-    },
-    {
-      "rule": "A spice, not a herb or blend",
-      "test": {
-        "tag": "type",
-        "op": "==",
-        "value": "spice"
-      }
-    },
-    {
-      "rule": "First grew wild in Asia",
-      "test": {
-        "tag": "native",
-        "op": "==",
-        "value": "asia"
       }
     }
   ]

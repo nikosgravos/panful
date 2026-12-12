@@ -1,49 +1,49 @@
 {
-  "id": "sport-snow-ice",
-  "area": "sport",
-  "prompt": "Name a sport",
-  "poolId": "sport",
+  "id": "sandwich-meat-cheese-roll",
+  "area": "food",
+  "prompt": "Name a sandwich",
+  "poolId": "sandwich",
   "difficulty": "easy",
-  "vein": "Winter sports on snow and ice",
+  "vein": "Meat and cheese in a roll",
   "filters": [
     {
-      "rule": "Six or fewer a side",
+      "rule": "No bacon",
       "test": {
-        "tag": "players",
-        "op": "<",
-        "value": 7
-      }
-    },
-    {
-      "rule": "Not invented in Britain",
-      "test": {
-        "tag": "from",
-        "op": "!=",
-        "value": "uk"
-      }
-    },
-    {
-      "rule": "No ball",
-      "test": {
-        "tag": "ball",
+        "tag": "bacon",
         "op": "==",
         "value": false
       }
     },
     {
-      "rule": "Not a fighting sport",
+      "rule": "Has meat in it",
       "test": {
-        "tag": "combat",
-        "op": "==",
-        "value": false
-      }
-    },
-    {
-      "rule": "On snow or ice",
-      "test": {
-        "tag": "winter",
+        "tag": "meat",
         "op": "==",
         "value": true
+      }
+    },
+    {
+      "rule": "Not on sliced bread",
+      "test": {
+        "tag": "bread",
+        "op": "!=",
+        "value": "sliced"
+      }
+    },
+    {
+      "rule": "Has cheese in it",
+      "test": {
+        "tag": "cheese",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "Not named after a person/place",
+      "test": {
+        "tag": "namedAfter",
+        "op": "==",
+        "value": false
       }
     }
   ]

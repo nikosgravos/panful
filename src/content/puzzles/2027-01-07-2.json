@@ -1,49 +1,49 @@
 {
-  "id": "shoe-slipons",
-  "area": "home",
-  "prompt": "Name a type of shoe",
-  "poolId": "shoe",
+  "id": "karaoke-foreign-band-hits",
+  "area": "music",
+  "prompt": "Name a karaoke song",
+  "poolId": "karaoke",
   "difficulty": "easy",
-  "vein": "Slip-ons that cover your toes",
+  "vein": "Non-American band No. 1s before 1995",
   "filters": [
     {
-      "rule": "Doesn't cover the ankle",
+      "rule": "Came out before 1995",
       "test": {
-        "tag": "ankle",
+        "tag": "released",
+        "op": "<",
+        "value": 1995
+      }
+    },
+    {
+      "rule": "Reached No. 1 in the US or UK",
+      "test": {
+        "tag": "number1",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "Not from a film or musical",
+      "test": {
+        "tag": "film",
         "op": "==",
         "value": false
       }
     },
     {
-      "rule": "No laces",
+      "rule": "Sung by a band",
       "test": {
-        "tag": "laces",
+        "tag": "singer",
         "op": "==",
-        "value": false
+        "value": "band"
       }
     },
     {
-      "rule": "Not mostly worn by women",
+      "rule": "Not by an American act",
       "test": {
-        "tag": "womens",
-        "op": "==",
-        "value": false
-      }
-    },
-    {
-      "rule": "Not made of rubber",
-      "test": {
-        "tag": "material",
+        "tag": "from",
         "op": "!=",
-        "value": "rubber"
-      }
-    },
-    {
-      "rule": "Covers your toes",
-      "test": {
-        "tag": "open",
-        "op": "==",
-        "value": false
+        "value": "usa"
       }
     }
   ]

@@ -1,29 +1,13 @@
 {
-  "id": "furniture-doors",
-  "area": "home",
-  "prompt": "Name a piece of furniture",
-  "poolId": "furniture",
+  "id": "streetfood-fried-veggie",
+  "area": "food",
+  "prompt": "Name a street food",
+  "poolId": "streetfood",
   "difficulty": "easy",
-  "vein": "Furniture with doors",
+  "vein": "Fried meat-free bites from outside the Americas",
   "filters": [
     {
-      "rule": "Not padded or cushioned",
-      "test": {
-        "tag": "soft",
-        "op": "==",
-        "value": false
-      }
-    },
-    {
-      "rule": "Not made for sitting on",
-      "test": {
-        "tag": "seat",
-        "op": "==",
-        "value": false
-      }
-    },
-    {
-      "rule": "A one-word name",
+      "rule": "Its name is one word",
       "test": {
         "tag": "words",
         "op": "==",
@@ -31,17 +15,33 @@
       }
     },
     {
-      "rule": "Made for storing things",
+      "rule": "Not from the Americas",
       "test": {
-        "tag": "storage",
-        "op": "==",
-        "value": true
+        "tag": "continent",
+        "op": "!=",
+        "value": "americas"
       }
     },
     {
-      "rule": "Has doors",
+      "rule": "No meat or fish",
       "test": {
-        "tag": "doors",
+        "tag": "meat",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Nothing wrapped around it",
+      "test": {
+        "tag": "wrapped",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Deep-fried",
+      "test": {
+        "tag": "fried",
         "op": "==",
         "value": true
       }

@@ -1,49 +1,49 @@
 {
-  "id": "athletics-newfield",
-  "area": "sport",
-  "prompt": "Name a track and field event",
-  "poolId": "athletics",
+  "id": "bread-eggy",
+  "area": "food",
+  "prompt": "Name a bread",
+  "poolId": "bread",
   "difficulty": "medium",
-  "vein": "One-word Olympic field events newer than 1896",
+  "vein": "Eggy breads for any day of the year",
   "filters": [
     {
-      "rule": "Not held on the track",
+      "rule": "Made from wheat flour",
       "test": {
-        "tag": "track",
+        "tag": "grain",
+        "op": "==",
+        "value": "wheat"
+      }
+    },
+    {
+      "rule": "Not a flatbread",
+      "test": {
+        "tag": "flat",
         "op": "==",
         "value": false
       }
     },
     {
-      "rule": "Not a race",
+      "rule": "Not from the Americas",
       "test": {
-        "tag": "metres",
-        "op": "==",
-        "value": 0
+        "tag": "from",
+        "op": "!=",
+        "value": "americas"
       }
     },
     {
-      "rule": "Not at the 1896 Olympics",
+      "rule": "Eggs in the dough",
       "test": {
-        "tag": "first",
-        "op": "==",
-        "value": false
-      }
-    },
-    {
-      "rule": "Name is one word",
-      "test": {
-        "tag": "words",
-        "op": "==",
-        "value": 1
-      }
-    },
-    {
-      "rule": "At the Paris 2024 Olympics",
-      "test": {
-        "tag": "olympic",
+        "tag": "egg",
         "op": "==",
         "value": true
+      }
+    },
+    {
+      "rule": "Not baked for a holiday",
+      "test": {
+        "tag": "holiday",
+        "op": "==",
+        "value": false
       }
     }
   ]

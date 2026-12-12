@@ -1,49 +1,49 @@
 {
-  "id": "country-green-crowds",
-  "area": "world",
-  "prompt": "Name a country",
-  "poolId": "country",
+  "id": "martialart-americas-belts",
+  "area": "sport",
+  "prompt": "Name a martial art",
+  "poolId": "martialart",
   "difficulty": "hard",
-  "vein": "Giants with green flags, driving on the right",
+  "vein": "Belted kicking arts from the Americas",
   "filters": [
     {
-      "rule": "Not in Europe",
+      "rule": "Kicking is allowed",
       "test": {
-        "tag": "continents",
-        "op": "excludes",
-        "value": "europe"
+        "tag": "kicks",
+        "op": "==",
+        "value": true
       }
     },
     {
-      "rule": "Never hosted Summer Olympics",
+      "rule": "Not in the Olympics",
       "test": {
-        "tag": "summerOlympics",
+        "tag": "olympic",
         "op": "==",
         "value": false
       }
     },
     {
-      "rule": "Green on its flag",
+      "rule": "Has coloured belts or sashes",
       "test": {
-        "tag": "flag",
-        "op": "includes",
-        "value": "green"
-      }
-    },
-    {
-      "rule": "Drives on the right",
-      "test": {
-        "tag": "drivesLeft",
+        "tag": "belts",
         "op": "==",
-        "value": false
+        "value": true
       }
     },
     {
-      "rule": "Over 60 million people",
+      "rule": "Modern form dates after 1800",
       "test": {
-        "tag": "population",
-        "op": ">=",
-        "value": 60000000
+        "tag": "founded",
+        "op": ">",
+        "value": 1800
+      }
+    },
+    {
+      "rule": "From the Americas",
+      "test": {
+        "tag": "continent",
+        "op": "==",
+        "value": "americas"
       }
     }
   ]

@@ -1,49 +1,49 @@
 {
-  "id": "room-storage-updown",
-  "area": "home",
-  "prompt": "Name a room in a house",
-  "poolId": "room",
+  "id": "country-mainland-crowds",
+  "area": "world",
+  "prompt": "Name a country",
+  "poolId": "country",
   "difficulty": "easy",
-  "vein": "Storage spaces up top or down below",
+  "vein": "Crowded mainland nations outside the English world",
   "filters": [
     {
-      "rule": "No sink, toilet or tap",
+      "rule": "Smaller than 900,000 km²",
       "test": {
-        "tag": "water",
+        "tag": "areaKm2",
+        "op": "<",
+        "value": 900000
+      }
+    },
+    {
+      "rule": "Over 45 million people",
+      "test": {
+        "tag": "population",
+        "op": ">=",
+        "value": 45000000
+      }
+    },
+    {
+      "rule": "Not in the EU",
+      "test": {
+        "tag": "eu",
         "op": "==",
         "value": false
       }
     },
     {
-      "rule": "A one-word name",
+      "rule": "English isn't official",
       "test": {
-        "tag": "words",
-        "op": "==",
-        "value": 1
-      }
-    },
-    {
-      "rule": "Not on the ground floor",
-      "test": {
-        "tag": "floor",
-        "op": "!=",
-        "value": "ground"
-      }
-    },
-    {
-      "rule": "Nobody sleeps there",
-      "test": {
-        "tag": "bed",
+        "tag": "englishOfficial",
         "op": "==",
         "value": false
       }
     },
     {
-      "rule": "Mainly for storing things",
+      "rule": "Not an island nation",
       "test": {
-        "tag": "storage",
+        "tag": "island",
         "op": "==",
-        "value": true
+        "value": false
       }
     }
   ]

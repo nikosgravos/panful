@@ -1,49 +1,49 @@
 {
-  "id": "instrument-orchestra-wood",
-  "area": "music",
-  "prompt": "Name a musical instrument",
-  "poolId": "instrument",
+  "id": "bread-european-loaves",
+  "area": "food",
+  "prompt": "Name a bread",
+  "poolId": "bread",
   "difficulty": "medium",
-  "vein": "Wooden orchestra instruments you can't march with",
+  "vein": "Savoury European yeast loaves",
   "filters": [
     {
-      "rule": "Not a keyboard instrument",
+      "rule": "Baked in an oven",
       "test": {
-        "tag": "family",
-        "op": "!=",
-        "value": "keyboard"
-      }
-    },
-    {
-      "rule": "Plays in a symphony orchestra",
-      "test": {
-        "tag": "orchestra",
+        "tag": "cooked",
         "op": "==",
-        "value": true
+        "value": "oven"
       }
     },
     {
-      "rule": "Not made of metal",
+      "rule": "Risen with yeast",
       "test": {
-        "tag": "metal",
+        "tag": "rise",
         "op": "==",
-        "value": false
+        "value": "yeast"
       }
     },
     {
-      "rule": "Not played with a bow",
+      "rule": "Not a sweet bread",
       "test": {
-        "tag": "bow",
+        "tag": "sweet",
         "op": "==",
         "value": false
       }
     },
     {
-      "rule": "Can't be played marching",
+      "rule": "Comes from Europe",
       "test": {
-        "tag": "march",
+        "tag": "from",
         "op": "==",
-        "value": false
+        "value": "europe"
+      }
+    },
+    {
+      "rule": "Shaped like a loaf",
+      "test": {
+        "tag": "shape",
+        "op": "==",
+        "value": "loaf"
       }
     }
   ]

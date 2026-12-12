@@ -1,49 +1,49 @@
 {
-  "id": "island-italian",
-  "area": "world",
-  "prompt": "Name an island",
-  "poolId": "island",
+  "id": "kitchen-plastic-blades",
+  "area": "home",
+  "prompt": "Name something in a kitchen",
+  "poolId": "kitchen",
   "difficulty": "hard",
-  "vein": "Italian islands with no volcano",
+  "vein": "Plastic machines with spinning blades",
   "filters": [
     {
-      "rule": "Smaller than 100,000 km²",
+      "rule": "Not a utensil",
       "test": {
-        "tag": "size",
+        "tag": "kind",
         "op": "!=",
-        "value": "big"
+        "value": "utensil"
       }
     },
     {
-      "rule": "No national capital on it",
+      "rule": "Needs electricity",
       "test": {
-        "tag": "hasCapital",
+        "tag": "electric",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "Invented after 1850",
+      "test": {
+        "tag": "invented",
+        "op": "==",
+        "value": "modern"
+      }
+    },
+    {
+      "rule": "Not mostly metal",
+      "test": {
+        "tag": "metal",
         "op": "==",
         "value": false
       }
     },
     {
-      "rule": "In the Mediterranean",
+      "rule": "Has a blade",
       "test": {
-        "tag": "sea",
+        "tag": "blade",
         "op": "==",
-        "value": "mediterranean"
-      }
-    },
-    {
-      "rule": "Belongs to Italy",
-      "test": {
-        "tag": "country",
-        "op": "==",
-        "value": "italy"
-      }
-    },
-    {
-      "rule": "No famous volcano",
-      "test": {
-        "tag": "volcanic",
-        "op": "==",
-        "value": false
+        "value": true
       }
     }
   ]

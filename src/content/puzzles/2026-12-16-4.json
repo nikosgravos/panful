@@ -1,49 +1,49 @@
 {
-  "id": "americas-starflag",
-  "area": "world",
-  "prompt": "Name a country in the Americas",
-  "poolId": "americas",
+  "id": "musical-british-book-shows",
+  "area": "music",
+  "prompt": "Name a musical",
+  "poolId": "musical",
   "difficulty": "medium",
-  "vein": "Spanish speakers with a starry flag, free by 1900",
+  "vein": "Modern British musicals with new songs",
   "filters": [
     {
-      "rule": "Not in North America",
+      "rule": "Has spoken dialogue",
       "test": {
-        "tag": "region",
-        "op": "!=",
-        "value": "north"
-      }
-    },
-    {
-      "rule": "Spanish-speaking",
-      "test": {
-        "tag": "language",
-        "op": "==",
-        "value": "spanish"
-      }
-    },
-    {
-      "rule": "The Equator doesn't cross it",
-      "test": {
-        "tag": "equator",
+        "tag": "sungThrough",
         "op": "==",
         "value": false
       }
     },
     {
-      "rule": "A star on its flag",
+      "rule": "Opened in 1980 or later",
       "test": {
-        "tag": "flagStar",
-        "op": "==",
-        "value": true
+        "tag": "opened",
+        "op": ">=",
+        "value": 1980
       }
     },
     {
-      "rule": "Independent before 1900",
+      "rule": "Not based on a film",
       "test": {
-        "tag": "independence",
-        "op": "<",
-        "value": 1900
+        "tag": "basedOn",
+        "op": "!=",
+        "value": "film"
+      }
+    },
+    {
+      "rule": "Didn't open in the US",
+      "test": {
+        "tag": "from",
+        "op": "!=",
+        "value": "usa"
+      }
+    },
+    {
+      "rule": "Not a jukebox musical",
+      "test": {
+        "tag": "jukebox",
+        "op": "==",
+        "value": false
       }
     }
   ]

@@ -1,47 +1,47 @@
 {
-  "id": "country-mainland-crowds",
-  "area": "world",
-  "prompt": "Name a country",
-  "poolId": "country",
+  "id": "clothing-pairs",
+  "area": "home",
+  "prompt": "Name something you wear",
+  "poolId": "clothing",
   "difficulty": "easy",
-  "vein": "Crowded mainland nations outside the English world",
+  "vein": "Pairs you don't wear on your feet",
   "filters": [
     {
-      "rule": "Smaller than 900,000 km²",
+      "rule": "Worn by men and women alike",
       "test": {
-        "tag": "areaKm2",
-        "op": "<",
-        "value": 900000
+        "tag": "wornBy",
+        "op": "==",
+        "value": "anyone"
       }
     },
     {
-      "rule": "Over 45 million people",
+      "rule": "Has no sleeves",
       "test": {
-        "tag": "population",
-        "op": ">=",
-        "value": 45000000
-      }
-    },
-    {
-      "rule": "Not in the EU",
-      "test": {
-        "tag": "eu",
+        "tag": "sleeves",
         "op": "==",
         "value": false
       }
     },
     {
-      "rule": "English isn't official",
+      "rule": "Not worn on your feet",
       "test": {
-        "tag": "englishOfficial",
-        "op": "==",
-        "value": false
+        "tag": "body",
+        "op": "!=",
+        "value": "feet"
       }
     },
     {
-      "rule": "Not an island nation",
+      "rule": "You wear \"a pair\" of them",
       "test": {
-        "tag": "island",
+        "tag": "pair",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "Not named after a person/place",
+      "test": {
+        "tag": "namedAfter",
         "op": "==",
         "value": false
       }

@@ -1,49 +1,49 @@
 {
-  "id": "gamegirl-weapon",
-  "area": "games",
-  "prompt": "Name a female game character",
-  "poolId": "gamegirl",
+  "id": "country-big-g20",
+  "area": "world",
+  "prompt": "Name a country",
+  "poolId": "country",
   "difficulty": "medium",
-  "vein": "Armed fighters from before 2000",
+  "vein": "Big G20 countries outside Asia and NATO",
   "filters": [
     {
-      "rule": "Not from a Nintendo series",
+      "rule": "Over 10 million people",
       "test": {
-        "tag": "nintendo",
-        "op": "==",
-        "value": false
+        "tag": "population",
+        "op": ">=",
+        "value": 10000000
       }
     },
     {
-      "rule": "Fights with a weapon",
+      "rule": "Over 500,000 km² in area",
       "test": {
-        "tag": "weapon",
+        "tag": "areaKm2",
+        "op": ">=",
+        "value": 500000
+      }
+    },
+    {
+      "rule": "A G20 member",
+      "test": {
+        "tag": "g20",
         "op": "==",
         "value": true
       }
     },
     {
-      "rule": "First seen before 2000",
+      "rule": "Not in Asia",
       "test": {
-        "tag": "debut",
-        "op": "<",
-        "value": 2000
+        "tag": "continents",
+        "op": "excludes",
+        "value": "asia"
       }
     },
     {
-      "rule": "Not from a British game",
+      "rule": "Not in NATO",
       "test": {
-        "tag": "from",
-        "op": "!=",
-        "value": "uk"
-      }
-    },
-    {
-      "rule": "Not from an adventure game",
-      "test": {
-        "tag": "genre",
-        "op": "!=",
-        "value": "adventure"
+        "tag": "nato",
+        "op": "==",
+        "value": false
       }
     }
   ]

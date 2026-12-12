@@ -1,49 +1,49 @@
 {
-  "id": "casino-solo-number-luck",
-  "area": "games",
-  "prompt": "Name a casino game",
-  "poolId": "casino",
+  "id": "beatles-early-duets",
+  "area": "music",
+  "prompt": "Name a Beatles song",
+  "poolId": "beatles",
   "difficulty": "medium",
-  "vein": "Pure-luck tickets and draws, no dealer",
+  "vein": "Early number ones with a shared lead",
   "filters": [
     {
-      "rule": "No 'poker' in its name",
+      "rule": "A UK or US number one",
       "test": {
-        "tag": "pokerInName",
-        "op": "==",
-        "value": false
-      }
-    },
-    {
-      "rule": "All down to luck",
-      "test": {
-        "tag": "skill",
-        "op": "==",
-        "value": false
-      }
-    },
-    {
-      "rule": "No dealer or croupier",
-      "test": {
-        "tag": "dealer",
-        "op": "==",
-        "value": false
-      }
-    },
-    {
-      "rule": "Not played on a machine",
-      "test": {
-        "tag": "kit",
-        "op": "!=",
-        "value": "machine"
-      }
-    },
-    {
-      "rule": "You play against the house",
-      "test": {
-        "tag": "vsHouse",
+        "tag": "number1",
         "op": "==",
         "value": true
+      }
+    },
+    {
+      "rule": "Not in a Beatles film",
+      "test": {
+        "tag": "film",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "No name in the title",
+      "test": {
+        "tag": "personName",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Came out before 1965",
+      "test": {
+        "tag": "year",
+        "op": "<",
+        "value": 1965
+      }
+    },
+    {
+      "rule": "Two Beatles share the lead",
+      "test": {
+        "tag": "singer",
+        "op": "==",
+        "value": "shared"
       }
     }
   ]

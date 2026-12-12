@@ -1,49 +1,49 @@
 {
-  "id": "horror-demon-house",
-  "area": "screen",
-  "prompt": "Name a horror film",
-  "poolId": "horror",
+  "id": "disneysong-sidekick-princess",
+  "area": "music",
+  "prompt": "Name a Disney song",
+  "poolId": "disneysong",
   "difficulty": "easy",
-  "vein": "Demon-in-the-house film series",
+  "vein": "Sidekick songs from older princess films",
   "filters": [
     {
-      "rule": "Not based on a book",
+      "rule": "From a Disney Princess film",
       "test": {
-        "tag": "basedOnBook",
-        "op": "==",
-        "value": false
-      }
-    },
-    {
-      "rule": "Nobody wears a mask",
-      "test": {
-        "tag": "masked",
-        "op": "==",
-        "value": false
-      }
-    },
-    {
-      "rule": "Has a sequel or prequel",
-      "test": {
-        "tag": "series",
+        "tag": "princess",
         "op": "==",
         "value": true
       }
     },
     {
-      "rule": "Mostly set in one house",
+      "rule": "Film came out before 2010",
       "test": {
-        "tag": "oneHouse",
-        "op": "==",
-        "value": true
+        "tag": "released",
+        "op": "<",
+        "value": 2010
       }
     },
     {
-      "rule": "A demon is the threat",
+      "rule": "Sung by a sidekick",
       "test": {
-        "tag": "villain",
+        "tag": "singer",
         "op": "==",
-        "value": "demon"
+        "value": "sidekick"
+      }
+    },
+    {
+      "rule": "Not sung by an animal",
+      "test": {
+        "tag": "animalSinger",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Title of two or more words",
+      "test": {
+        "tag": "words",
+        "op": ">=",
+        "value": 2
       }
     }
   ]

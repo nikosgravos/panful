@@ -1,47 +1,47 @@
 {
-  "id": "fried-plaindeep",
-  "area": "food",
-  "prompt": "Name a fried food",
-  "poolId": "fried",
+  "id": "gameshow-physical-solo",
+  "area": "screen",
+  "prompt": "Name a TV game show",
+  "poolId": "gameshow",
   "difficulty": "easy",
-  "vein": "Plain deep-fried snacks from outside the Americas",
+  "vein": "Solo obstacle shows from outside Britain",
   "filters": [
     {
-      "rule": "No meat",
+      "rule": "Not down to luck",
       "test": {
-        "tag": "meat",
+        "tag": "luck",
         "op": "==",
         "value": false
       }
     },
     {
-      "rule": "Not from the Americas",
+      "rule": "Played solo, not in teams",
       "test": {
-        "tag": "from",
+        "tag": "teams",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Its title isn't a question",
+      "test": {
+        "tag": "questionInName",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Didn't start in the UK",
+      "test": {
+        "tag": "origin",
         "op": "!=",
-        "value": "americas"
+        "value": "uk"
       }
     },
     {
-      "rule": "No batter or breadcrumbs",
+      "rule": "Has physical challenges",
       "test": {
-        "tag": "coated",
-        "op": "==",
-        "value": false
-      }
-    },
-    {
-      "rule": "Not made from a dough",
-      "test": {
-        "tag": "dough",
-        "op": "==",
-        "value": false
-      }
-    },
-    {
-      "rule": "Deep-fried",
-      "test": {
-        "tag": "deep",
+        "tag": "physical",
         "op": "==",
         "value": true
       }

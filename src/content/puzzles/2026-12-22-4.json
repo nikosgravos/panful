@@ -1,49 +1,49 @@
 {
-  "id": "beatles-early-duets",
-  "area": "music",
-  "prompt": "Name a Beatles song",
-  "poolId": "beatles",
+  "id": "romcom-nyc-originals",
+  "area": "screen",
+  "prompt": "Name a romantic comedy",
+  "poolId": "romcom",
   "difficulty": "medium",
-  "vein": "Early number ones with a shared lead",
+  "vein": "New York romcoms since 2000",
   "filters": [
     {
-      "rule": "A UK or US number one",
-      "test": {
-        "tag": "number1",
-        "op": "==",
-        "value": true
-      }
-    },
-    {
-      "rule": "Not in a Beatles film",
-      "test": {
-        "tag": "film",
-        "op": "==",
-        "value": false
-      }
-    },
-    {
-      "rule": "No name in the title",
-      "test": {
-        "tag": "personName",
-        "op": "==",
-        "value": false
-      }
-    },
-    {
-      "rule": "Came out before 1965",
+      "rule": "Came out in 2000 or later",
       "test": {
         "tag": "year",
-        "op": "<",
-        "value": 1965
+        "op": ">=",
+        "value": 2000
       }
     },
     {
-      "rule": "Two Beatles share the lead",
+      "rule": "Nobody bursts into song",
       "test": {
-        "tag": "singer",
+        "tag": "singing",
         "op": "==",
-        "value": "shared"
+        "value": false
+      }
+    },
+    {
+      "rule": "No big wedding in the story",
+      "test": {
+        "tag": "wedding",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "An original story",
+      "test": {
+        "tag": "basedOnBook",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Mostly set in New York",
+      "test": {
+        "tag": "nyc",
+        "op": "==",
+        "value": true
       }
     }
   ]

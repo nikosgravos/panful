@@ -1,49 +1,49 @@
 {
-  "id": "nodice-oldfamily",
-  "area": "games",
-  "prompt": "Name a game without dice",
-  "poolId": "nodice",
+  "id": "cocktail-fizzy-citrus-abroad",
+  "area": "food",
+  "prompt": "Name a cocktail",
+  "poolId": "cocktail",
   "difficulty": "hard",
-  "vein": "Old card-free games for three or more",
+  "vein": "Fizzy citrus drinks from outside the US",
   "filters": [
     {
-      "rule": "For more than two players",
+      "rule": "Not first made in the US",
       "test": {
-        "tag": "twoPlayer",
+        "tag": "fromCountry",
+        "op": "!=",
+        "value": "usa"
+      }
+    },
+    {
+      "rule": "Has citrus juice in it",
+      "test": {
+        "tag": "citrus",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "Topped with something fizzy",
+      "test": {
+        "tag": "fizzy",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "No mint in it",
+      "test": {
+        "tag": "mint",
         "op": "==",
         "value": false
       }
     },
     {
-      "rule": "Not a party game",
+      "rule": "A one-word name",
       "test": {
-        "tag": "party",
+        "tag": "words",
         "op": "==",
-        "value": false
-      }
-    },
-    {
-      "rule": "Not made for young kids",
-      "test": {
-        "tag": "kids",
-        "op": "==",
-        "value": false
-      }
-    },
-    {
-      "rule": "No cards",
-      "test": {
-        "tag": "cards",
-        "op": "==",
-        "value": false
-      }
-    },
-    {
-      "rule": "Invented before 1900",
-      "test": {
-        "tag": "year",
-        "op": "<",
-        "value": 1900
+        "value": 1
       }
     }
   ]

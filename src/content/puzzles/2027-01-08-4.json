@@ -1,49 +1,49 @@
 {
-  "id": "puzzle-old-off-paper",
-  "area": "games",
-  "prompt": "Name a puzzle",
-  "poolId": "puzzle",
+  "id": "spice-asian-curry-spices",
+  "area": "food",
+  "prompt": "Name a herb or spice",
+  "poolId": "spice",
   "difficulty": "medium",
-  "vein": "Old puzzles you don't do on paper",
+  "vein": "Savoury curry spices native to Asia",
   "filters": [
     {
-      "rule": "Colours don't matter",
+      "rule": "Not big in Italian cooking",
       "test": {
-        "tag": "colours",
+        "tag": "italian",
         "op": "==",
         "value": false
       }
     },
     {
-      "rule": "No numbers or maths",
+      "rule": "A classic in curries",
       "test": {
-        "tag": "numbers",
+        "tag": "curry",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "Not used in sweet baking",
+      "test": {
+        "tag": "sweet",
         "op": "==",
         "value": false
       }
     },
     {
-      "rule": "Not from the USA",
+      "rule": "A spice, not a herb or blend",
       "test": {
-        "tag": "from",
-        "op": "!=",
-        "value": "usa"
+        "tag": "type",
+        "op": "==",
+        "value": "spice"
       }
     },
     {
-      "rule": "Invented before 1885",
+      "rule": "First grew wild in Asia",
       "test": {
-        "tag": "invented",
-        "op": "<",
-        "value": 1885
-      }
-    },
-    {
-      "rule": "Not printed on paper",
-      "test": {
-        "tag": "format",
-        "op": "!=",
-        "value": "paper"
+        "tag": "native",
+        "op": "==",
+        "value": "asia"
       }
     }
   ]

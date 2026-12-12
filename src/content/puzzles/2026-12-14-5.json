@@ -1,49 +1,49 @@
 {
-  "id": "martialart-americas-belts",
-  "area": "sport",
-  "prompt": "Name a martial art",
-  "poolId": "martialart",
+  "id": "vegetable-green-americas",
+  "area": "food",
+  "prompt": "Name a vegetable",
+  "poolId": "vegetable",
   "difficulty": "hard",
-  "vein": "Belted kicking arts from the Americas",
+  "vein": "Green, cooked, and first grown in the Americas",
   "filters": [
     {
-      "rule": "Kicking is allowed",
+      "rule": "Not in the cabbage family",
       "test": {
-        "tag": "kicks",
-        "op": "==",
-        "value": true
-      }
-    },
-    {
-      "rule": "Not in the Olympics",
-      "test": {
-        "tag": "olympic",
+        "tag": "cabbage",
         "op": "==",
         "value": false
       }
     },
     {
-      "rule": "Has coloured belts or sashes",
+      "rule": "First grown in the Americas",
       "test": {
-        "tag": "belts",
+        "tag": "americas",
         "op": "==",
         "value": true
       }
     },
     {
-      "rule": "Modern form dates after 1800",
+      "rule": "Grows above ground",
       "test": {
-        "tag": "founded",
-        "op": ">",
-        "value": 1800
+        "tag": "underground",
+        "op": "==",
+        "value": false
       }
     },
     {
-      "rule": "From the Americas",
+      "rule": "Sold green",
       "test": {
-        "tag": "continent",
+        "tag": "colours",
+        "op": "includes",
+        "value": "green"
+      }
+    },
+    {
+      "rule": "Usually eaten cooked",
+      "test": {
+        "tag": "raw",
         "op": "==",
-        "value": "americas"
+        "value": false
       }
     }
   ]

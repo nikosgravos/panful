@@ -1,49 +1,49 @@
 {
-  "id": "strategygame-usawar",
-  "area": "games",
-  "prompt": "Name a strategy or sim game",
-  "poolId": "strategygame",
+  "id": "duo-notusa",
+  "area": "screen",
+  "prompt": "Name a famous duo",
+  "poolId": "duo",
   "difficulty": "medium",
-  "vein": "American war series on Earth, not history",
+  "vein": "Old non-American duos, no sleuths or siblings",
   "filters": [
     {
-      "rule": "Has numbered sequels",
+      "rule": "First seen before 1990",
       "test": {
-        "tag": "series",
-        "op": "==",
-        "value": true
+        "tag": "debut",
+        "op": "<",
+        "value": 1990
       }
     },
     {
-      "rule": "Not set in real history",
-      "test": {
-        "tag": "history",
-        "op": "==",
-        "value": false
-      }
-    },
-    {
-      "rule": "About war or battles",
-      "test": {
-        "tag": "war",
-        "op": "==",
-        "value": true
-      }
-    },
-    {
-      "rule": "Not set in space",
-      "test": {
-        "tag": "space",
-        "op": "==",
-        "value": false
-      }
-    },
-    {
-      "rule": "Made in the USA",
+      "rule": "Not created in the USA",
       "test": {
         "tag": "from",
-        "op": "==",
+        "op": "!=",
         "value": "usa"
+      }
+    },
+    {
+      "rule": "Not from a book",
+      "test": {
+        "tag": "medium",
+        "op": "!=",
+        "value": "book"
+      }
+    },
+    {
+      "rule": "Not brothers or sisters",
+      "test": {
+        "tag": "siblings",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Don't fight crime",
+      "test": {
+        "tag": "crime",
+        "op": "==",
+        "value": false
       }
     }
   ]

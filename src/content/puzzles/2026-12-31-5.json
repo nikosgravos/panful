@@ -1,49 +1,49 @@
 {
-  "id": "anime-original-japan",
-  "area": "screen",
-  "prompt": "Name an anime",
-  "poolId": "anime",
+  "id": "mountain-holy-snowless",
+  "area": "world",
+  "prompt": "Name a mountain",
+  "poolId": "mountain",
   "difficulty": "hard",
-  "vein": "Pre-2005 originals set in Japan",
+  "vein": "Holy mountains outside Europe without snow",
   "filters": [
     {
-      "rule": "Under 100 TV episodes",
+      "rule": "Not a volcano",
       "test": {
-        "tag": "longRunner",
+        "tag": "volcano",
         "op": "==",
         "value": false
       }
     },
     {
-      "rule": "First came out before 2005",
+      "rule": "Not in the Himalayas",
       "test": {
-        "tag": "debut",
-        "op": "<",
-        "value": 2005
+        "tag": "range",
+        "op": "!=",
+        "value": "himalaya"
       }
     },
     {
-      "rule": "Not by Studio Ghibli",
+      "rule": "Not in Europe",
       "test": {
-        "tag": "ghibli",
-        "op": "==",
-        "value": false
+        "tag": "continent",
+        "op": "!=",
+        "value": "europe"
       }
     },
     {
-      "rule": "Not based on a manga",
+      "rule": "Holy in a religion or myth",
       "test": {
-        "tag": "basedOnManga",
-        "op": "==",
-        "value": false
-      }
-    },
-    {
-      "rule": "Set in Japan",
-      "test": {
-        "tag": "japanSetting",
+        "tag": "sacred",
         "op": "==",
         "value": true
+      }
+    },
+    {
+      "rule": "No snow on top all year",
+      "test": {
+        "tag": "snowCapped",
+        "op": "==",
+        "value": false
       }
     }
   ]

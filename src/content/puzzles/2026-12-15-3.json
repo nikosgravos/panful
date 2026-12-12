@@ -1,49 +1,49 @@
 {
-  "id": "carbrand-animal-luxury",
-  "area": "culture",
-  "prompt": "Name a car brand",
-  "poolId": "carbrand",
+  "id": "league-solo",
+  "area": "sport",
+  "prompt": "Name a sports league or competition",
+  "poolId": "league",
   "difficulty": "medium",
-  "vein": "Luxury badges with animals, free of VW",
+  "vein": "Yearly races won by one rider or driver",
   "filters": [
     {
-      "rule": "Founded in 1920 or later",
+      "rule": "Name is two words or more",
       "test": {
-        "tag": "founded",
+        "tag": "words",
         "op": ">=",
-        "value": 1920
+        "value": 2
       }
     },
     {
-      "rule": "Not Japanese",
+      "rule": "Fewer than 30 teams or players",
       "test": {
-        "tag": "country",
+        "tag": "teamCount",
+        "op": "<",
+        "value": 30
+      }
+    },
+    {
+      "rule": "Not football (soccer)",
+      "test": {
+        "tag": "sport",
         "op": "!=",
-        "value": "japan"
+        "value": "football"
       }
     },
     {
-      "rule": "A luxury or sports brand",
+      "rule": "No knockout games or final",
       "test": {
-        "tag": "luxury",
-        "op": "==",
-        "value": true
-      }
-    },
-    {
-      "rule": "An animal on its logo",
-      "test": {
-        "tag": "animal",
-        "op": "==",
-        "value": true
-      }
-    },
-    {
-      "rule": "Not owned by Volkswagen",
-      "test": {
-        "tag": "vw",
+        "tag": "knockout",
         "op": "==",
         "value": false
+      }
+    },
+    {
+      "rule": "Won by one player or driver",
+      "test": {
+        "tag": "individual",
+        "op": "==",
+        "value": true
       }
     }
   ]

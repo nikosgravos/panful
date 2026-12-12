@@ -1,49 +1,49 @@
 {
-  "id": "doctor-modern-scientists",
-  "area": "screen",
-  "prompt": "Name a fictional doctor",
-  "poolId": "doctor",
+  "id": "country-green-crowds",
+  "area": "world",
+  "prompt": "Name a country",
+  "poolId": "country",
   "difficulty": "hard",
-  "vein": "Modern TV and manga scientists",
+  "vein": "Giants with green flags, driving on the right",
   "filters": [
     {
-      "rule": "Doesn't treat patients",
+      "rule": "Not in Europe",
       "test": {
-        "tag": "medical",
+        "tag": "continents",
+        "op": "excludes",
+        "value": "europe"
+      }
+    },
+    {
+      "rule": "Never hosted Summer Olympics",
+      "test": {
+        "tag": "summerOlympics",
         "op": "==",
         "value": false
       }
     },
     {
-      "rule": "Not from a British writer",
+      "rule": "Green on its flag",
       "test": {
-        "tag": "british",
+        "tag": "flag",
+        "op": "includes",
+        "value": "green"
+      }
+    },
+    {
+      "rule": "Drives on the right",
+      "test": {
+        "tag": "drivesLeft",
         "op": "==",
         "value": false
       }
     },
     {
-      "rule": "Not a villain",
+      "rule": "Over 60 million people",
       "test": {
-        "tag": "villain",
-        "op": "==",
-        "value": false
-      }
-    },
-    {
-      "rule": "Didn't debut in a film",
-      "test": {
-        "tag": "medium",
-        "op": "!=",
-        "value": "film"
-      }
-    },
-    {
-      "rule": "Debuted in 2000 or later",
-      "test": {
-        "tag": "debut",
+        "tag": "population",
         "op": ">=",
-        "value": 2000
+        "value": 60000000
       }
     }
   ]

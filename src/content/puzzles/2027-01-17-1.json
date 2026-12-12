@@ -1,49 +1,49 @@
 {
-  "id": "pasta-plain-ribbons",
-  "area": "food",
-  "prompt": "Name a pasta",
-  "poolId": "pasta",
+  "id": "sport-snow-ice",
+  "area": "sport",
+  "prompt": "Name a sport",
+  "poolId": "sport",
   "difficulty": "easy",
-  "vein": "Plain long ribbons and strands",
+  "vein": "Winter sports on snow and ice",
   "filters": [
     {
-      "rule": "No meat or fish",
+      "rule": "Six or fewer a side",
       "test": {
-        "tag": "meat",
+        "tag": "players",
+        "op": "<",
+        "value": 7
+      }
+    },
+    {
+      "rule": "Not invented in Britain",
+      "test": {
+        "tag": "from",
+        "op": "!=",
+        "value": "uk"
+      }
+    },
+    {
+      "rule": "No ball",
+      "test": {
+        "tag": "ball",
         "op": "==",
         "value": false
       }
     },
     {
-      "rule": "Not a hollow tube",
+      "rule": "Not a fighting sport",
       "test": {
-        "tag": "hollow",
+        "tag": "combat",
         "op": "==",
         "value": false
       }
     },
     {
-      "rule": "Not served in tomato sauce",
+      "rule": "On snow or ice",
       "test": {
-        "tag": "tomato",
+        "tag": "winter",
         "op": "==",
-        "value": false
-      }
-    },
-    {
-      "rule": "Long strands or ribbons",
-      "test": {
-        "tag": "form",
-        "op": "==",
-        "value": "long"
-      }
-    },
-    {
-      "rule": "A one-word name",
-      "test": {
-        "tag": "words",
-        "op": "==",
-        "value": 1
+        "value": true
       }
     }
   ]

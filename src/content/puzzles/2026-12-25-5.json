@@ -1,47 +1,47 @@
 {
-  "id": "capital-landlocked-euro",
-  "area": "world",
-  "prompt": "Name a capital city",
-  "poolId": "capital",
+  "id": "rabbitbearfox-toons",
+  "area": "screen",
+  "prompt": "Name a rabbit, bear or fox",
+  "poolId": "rabbitbearfox",
   "difficulty": "hard",
-  "vein": "Landlocked capitals that use the euro",
+  "vein": "Talking, clothed rabbits from screen and games",
   "filters": [
     {
-      "rule": "English isn't official there",
+      "rule": "Not from a book",
       "test": {
-        "tag": "english",
-        "op": "==",
-        "value": false
+        "tag": "medium",
+        "op": "!=",
+        "value": "book"
       }
     },
     {
-      "rule": "Never hosted the Olympics",
+      "rule": "First seen before 1995",
       "test": {
-        "tag": "olympic",
-        "op": "==",
-        "value": false
+        "tag": "debut",
+        "op": "<",
+        "value": 1995
       }
     },
     {
-      "rule": "In Europe",
+      "rule": "A rabbit or hare",
       "test": {
-        "tag": "continent",
+        "tag": "animal",
         "op": "==",
-        "value": "europe"
+        "value": "rabbit"
       }
     },
     {
-      "rule": "Its country has no coast",
+      "rule": "Wears clothes",
       "test": {
-        "tag": "landlocked",
+        "tag": "clothes",
         "op": "==",
         "value": true
       }
     },
     {
-      "rule": "Its country uses the euro",
+      "rule": "Talks",
       "test": {
-        "tag": "euro",
+        "tag": "talks",
         "op": "==",
         "value": true
       }

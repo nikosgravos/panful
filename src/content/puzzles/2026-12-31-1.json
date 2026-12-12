@@ -1,49 +1,49 @@
 {
-  "id": "playground-running-no-it",
-  "area": "games",
-  "prompt": "Name a playground game",
-  "poolId": "playground",
+  "id": "fastfood-red-one-word",
+  "area": "food",
+  "prompt": "Name a fast food chain",
+  "poolId": "fastfood",
   "difficulty": "easy",
-  "vein": "Running games with no ball and no 'it'",
+  "vein": "Red one-word chains that aren't burger joints",
   "filters": [
     {
-      "rule": "Not played sitting down",
+      "rule": "Not mainly burgers",
       "test": {
-        "tag": "sitting",
-        "op": "==",
-        "value": false
+        "tag": "food",
+        "op": "!=",
+        "value": "burgers"
       }
     },
     {
-      "rule": "Involves running around",
+      "rule": "Its logo is mainly red",
       "test": {
-        "tag": "running",
+        "tag": "redLogo",
         "op": "==",
         "value": true
       }
     },
     {
-      "rule": "Needs 3 or more players",
+      "rule": "No mascot in its ads",
       "test": {
-        "tag": "players",
-        "op": ">=",
-        "value": 3
-      }
-    },
-    {
-      "rule": "Nobody is 'it'",
-      "test": {
-        "tag": "hasIt",
+        "tag": "mascot",
         "op": "==",
         "value": false
       }
     },
     {
-      "rule": "No ball needed",
+      "rule": "Not named after a person",
       "test": {
-        "tag": "ball",
+        "tag": "namedPerson",
         "op": "==",
         "value": false
+      }
+    },
+    {
+      "rule": "A one-word name",
+      "test": {
+        "tag": "words",
+        "op": "==",
+        "value": 1
       }
     }
   ]

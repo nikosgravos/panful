@@ -1,49 +1,49 @@
 {
-  "id": "drink-plain-fruit",
-  "area": "food",
-  "prompt": "Name a drink",
-  "poolId": "drink",
+  "id": "bathroom-big-movable",
+  "area": "home",
+  "prompt": "Name something in a bathroom",
+  "poolId": "bathroom",
   "difficulty": "easy",
-  "vein": "Still fruit drinks, no brands, not American",
+  "vein": "Big bathroom things you can move",
   "filters": [
     {
-      "rule": "No milk or cream",
+      "rule": "Not fixed to the wall or floor",
       "test": {
-        "tag": "milk",
+        "tag": "fixed",
         "op": "==",
         "value": false
       }
     },
     {
-      "rule": "Not fizzy",
+      "rule": "Not a liquid, gel or cream",
       "test": {
-        "tag": "fizzy",
+        "tag": "liquid",
         "op": "==",
         "value": false
       }
     },
     {
-      "rule": "Not from the USA",
+      "rule": "Not for teeth or the mouth",
       "test": {
-        "tag": "from",
-        "op": "!=",
-        "value": "usa"
-      }
-    },
-    {
-      "rule": "Not a brand name",
-      "test": {
-        "tag": "brand",
+        "tag": "teeth",
         "op": "==",
         "value": false
       }
     },
     {
-      "rule": "Made from fruit",
+      "rule": "Not used on hair",
       "test": {
-        "tag": "base",
+        "tag": "hair",
         "op": "==",
-        "value": "fruit"
+        "value": false
+      }
+    },
+    {
+      "rule": "Bigger than your hand",
+      "test": {
+        "tag": "size",
+        "op": ">=",
+        "value": 2
       }
     }
   ]

@@ -1,49 +1,49 @@
 {
-  "id": "disneysong-sidekick-princess",
-  "area": "music",
-  "prompt": "Name a Disney song",
-  "poolId": "disneysong",
+  "id": "disneyfilm-pixaroscar",
+  "area": "screen",
+  "prompt": "Name a Disney or Pixar cartoon",
+  "poolId": "disneyfilm",
   "difficulty": "easy",
-  "vein": "Sidekick songs from older princess films",
+  "vein": "Original Oscar-winning Pixar films",
   "filters": [
     {
-      "rule": "From a Disney Princess film",
+      "rule": "No princess in the lead",
       "test": {
         "tag": "princess",
-        "op": "==",
-        "value": true
-      }
-    },
-    {
-      "rule": "Film came out before 2010",
-      "test": {
-        "tag": "released",
-        "op": "<",
-        "value": 2010
-      }
-    },
-    {
-      "rule": "Sung by a sidekick",
-      "test": {
-        "tag": "singer",
-        "op": "==",
-        "value": "sidekick"
-      }
-    },
-    {
-      "rule": "Not sung by an animal",
-      "test": {
-        "tag": "animalSinger",
         "op": "==",
         "value": false
       }
     },
     {
-      "rule": "Title of two or more words",
+      "rule": "Not based on a book or tale",
       "test": {
-        "tag": "words",
-        "op": ">=",
-        "value": 2
+        "tag": "based",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Came out before 2015",
+      "test": {
+        "tag": "year",
+        "op": "<",
+        "value": 2015
+      }
+    },
+    {
+      "rule": "Made by Pixar",
+      "test": {
+        "tag": "studio",
+        "op": "==",
+        "value": "pixar"
+      }
+    },
+    {
+      "rule": "Won an Oscar",
+      "test": {
+        "tag": "oscar",
+        "op": "==",
+        "value": true
       }
     }
   ]

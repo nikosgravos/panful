@@ -1,49 +1,49 @@
 {
-  "id": "weather-brief-harmless",
-  "area": "nature",
-  "prompt": "Name a kind of weather",
-  "poolId": "weather",
+  "id": "superhero-flying-humans",
+  "area": "screen",
+  "prompt": "Name a superhero",
+  "poolId": "superhero",
   "difficulty": "medium",
-  "vein": "Brief, harmless and dry",
+  "vein": "Old-school flying men with real powers",
   "filters": [
     {
-      "rule": "Doesn't fall from the sky",
+      "rule": "Can fly",
       "test": {
-        "tag": "falls",
+        "tag": "flies",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "First appeared before 1970",
+      "test": {
+        "tag": "debut",
+        "op": "<",
+        "value": 1970
+      }
+    },
+    {
+      "rule": "Born a human on Earth",
+      "test": {
+        "tag": "human",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "Has superpowers",
+      "test": {
+        "tag": "powers",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "Male",
+      "test": {
+        "tag": "female",
         "op": "==",
         "value": false
-      }
-    },
-    {
-      "rule": "Can't destroy or kill",
-      "test": {
-        "tag": "severe",
-        "op": "==",
-        "value": false
-      }
-    },
-    {
-      "rule": "Not wet",
-      "test": {
-        "tag": "water",
-        "op": "==",
-        "value": false
-      }
-    },
-    {
-      "rule": "Happens hot or cold",
-      "test": {
-        "tag": "temp",
-        "op": "==",
-        "value": "any"
-      }
-    },
-    {
-      "rule": "Over in minutes",
-      "test": {
-        "tag": "duration",
-        "op": "==",
-        "value": "minutes"
       }
     }
   ]

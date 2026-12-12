@@ -1,49 +1,49 @@
 {
-  "id": "starwars-good-survivors",
-  "area": "screen",
-  "prompt": "Name a Star Wars character",
-  "poolId": "starwars",
+  "id": "rapper-group-actors",
+  "area": "music",
+  "prompt": "Name a rapper",
+  "poolId": "rapper",
   "difficulty": "easy",
-  "vein": "Good guys who live, talk and aren't aliens",
+  "vein": "Old-school group rappers turned film stars",
   "filters": [
     {
-      "rule": "One of the good guys",
+      "rule": "Not from the South",
       "test": {
-        "tag": "side",
-        "op": "==",
-        "value": "good"
-      }
-    },
-    {
-      "rule": "Doesn't die on screen",
-      "test": {
-        "tag": "dies",
-        "op": "==",
-        "value": false
-      }
-    },
-    {
-      "rule": "Not an alien",
-      "test": {
-        "tag": "species",
+        "tag": "fromRegion",
         "op": "!=",
-        "value": "alien"
+        "value": "south"
       }
     },
     {
-      "rule": "Speaks English",
+      "rule": "First big hit before 2000",
       "test": {
-        "tag": "english",
+        "tag": "debutDecade",
+        "op": "<",
+        "value": 2000
+      }
+    },
+    {
+      "rule": "Has starred in a film",
+      "test": {
+        "tag": "actor",
         "op": "==",
         "value": true
       }
     },
     {
-      "rule": "Not from the sequel films",
+      "rule": "Was in a group or duo",
       "test": {
-        "tag": "debut",
-        "op": "!=",
-        "value": "sequel"
+        "tag": "memberGroup",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "Not known as a producer",
+      "test": {
+        "tag": "producer",
+        "op": "==",
+        "value": false
       }
     }
   ]

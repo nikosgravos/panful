@@ -1,49 +1,49 @@
 {
-  "id": "bird-farm-flightless",
-  "area": "nature",
-  "prompt": "Name a bird",
-  "poolId": "bird",
+  "id": "animallogo-named-colourful",
+  "area": "culture",
+  "prompt": "Name a brand with an animal logo",
+  "poolId": "animallogo",
   "difficulty": "easy",
-  "vein": "Farm birds that can't fly",
+  "vein": "Colourful newer logos named after their animal",
   "filters": [
     {
-      "rule": "Too big to fit in your hand",
+      "rule": "The animal isn't a horse",
       "test": {
-        "tag": "size",
+        "tag": "animal",
         "op": "!=",
-        "value": "small"
+        "value": "horse"
       }
     },
     {
-      "rule": "Not a bird of prey",
+      "rule": "Founded after 1930",
       "test": {
-        "tag": "prey",
-        "op": "==",
-        "value": false
+        "tag": "founded",
+        "op": ">",
+        "value": 1930
       }
     },
     {
-      "rule": "Doesn't swim or dive",
+      "rule": "Logo is in colour",
       "test": {
-        "tag": "swims",
-        "op": "==",
-        "value": false
-      }
-    },
-    {
-      "rule": "Kept as a pet or on farms",
-      "test": {
-        "tag": "kept",
+        "tag": "colourLogo",
         "op": "==",
         "value": true
       }
     },
     {
-      "rule": "Can't fly",
+      "rule": "Not Italian",
       "test": {
-        "tag": "flies",
+        "tag": "from",
+        "op": "!=",
+        "value": "italy"
+      }
+    },
+    {
+      "rule": "The animal is in its name",
+      "test": {
+        "tag": "nameIsAnimal",
         "op": "==",
-        "value": false
+        "value": true
       }
     }
   ]

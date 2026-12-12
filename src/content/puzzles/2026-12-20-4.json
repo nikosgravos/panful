@@ -1,49 +1,49 @@
 {
-  "id": "bread-eggy",
-  "area": "food",
-  "prompt": "Name a bread",
-  "poolId": "bread",
+  "id": "casino-solo-number-luck",
+  "area": "games",
+  "prompt": "Name a casino game",
+  "poolId": "casino",
   "difficulty": "medium",
-  "vein": "Eggy breads for any day of the year",
+  "vein": "Pure-luck tickets and draws, no dealer",
   "filters": [
     {
-      "rule": "Made from wheat flour",
+      "rule": "No 'poker' in its name",
       "test": {
-        "tag": "grain",
-        "op": "==",
-        "value": "wheat"
-      }
-    },
-    {
-      "rule": "Not a flatbread",
-      "test": {
-        "tag": "flat",
+        "tag": "pokerInName",
         "op": "==",
         "value": false
       }
     },
     {
-      "rule": "Not from the Americas",
+      "rule": "All down to luck",
       "test": {
-        "tag": "from",
-        "op": "!=",
-        "value": "americas"
+        "tag": "skill",
+        "op": "==",
+        "value": false
       }
     },
     {
-      "rule": "Eggs in the dough",
+      "rule": "No dealer or croupier",
       "test": {
-        "tag": "egg",
+        "tag": "dealer",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Not played on a machine",
+      "test": {
+        "tag": "kit",
+        "op": "!=",
+        "value": "machine"
+      }
+    },
+    {
+      "rule": "You play against the house",
+      "test": {
+        "tag": "vsHouse",
         "op": "==",
         "value": true
-      }
-    },
-    {
-      "rule": "Not baked for a holiday",
-      "test": {
-        "tag": "holiday",
-        "op": "==",
-        "value": false
       }
     }
   ]

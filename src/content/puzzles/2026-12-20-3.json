@@ -1,49 +1,49 @@
 {
-  "id": "country-asian-islands",
-  "area": "world",
-  "prompt": "Name a country",
-  "poolId": "country",
+  "id": "gemstone-cloudy-quartz",
+  "area": "nature",
+  "prompt": "Name a gemstone",
+  "poolId": "gemstone",
   "difficulty": "medium",
-  "vein": "Big island nations of Asia",
+  "vein": "Cloudy quartz stones that aren't birthstones",
   "filters": [
     {
-      "rule": "Not in the European Union",
+      "rule": "Not blue",
       "test": {
-        "tag": "eu",
+        "tag": "colour",
+        "op": "!=",
+        "value": "blue"
+      }
+    },
+    {
+      "rule": "Not a precious stone",
+      "test": {
+        "tag": "bigFour",
         "op": "==",
         "value": false
       }
     },
     {
-      "rule": "Not in the Commonwealth",
+      "rule": "Not see-through",
       "test": {
-        "tag": "commonwealth",
+        "tag": "transparent",
         "op": "==",
         "value": false
       }
     },
     {
-      "rule": "20 million people or more",
+      "rule": "Not a birthstone",
       "test": {
-        "tag": "population",
-        "op": ">=",
-        "value": 20000000
-      }
-    },
-    {
-      "rule": "An island country",
-      "test": {
-        "tag": "island",
+        "tag": "birthstone",
         "op": "==",
-        "value": true
+        "value": false
       }
     },
     {
-      "rule": "In Asia",
+      "rule": "A type of quartz",
       "test": {
-        "tag": "continents",
-        "op": "includes",
-        "value": "asia"
+        "tag": "family",
+        "op": "==",
+        "value": "quartz"
       }
     }
   ]

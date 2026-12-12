@@ -1,49 +1,49 @@
 {
-  "id": "pokemon-tall-flyers",
-  "area": "games",
-  "prompt": "Name a Pokémon",
-  "poolId": "pokemon",
+  "id": "painter-italian-long-lives",
+  "area": "culture",
+  "prompt": "Name a painter",
+  "poolId": "painter",
   "difficulty": "hard",
-  "vein": "Big evolved fliers that aren't starters",
+  "vein": "Italian old masters who lived past 40",
   "filters": [
     {
-      "rule": "Evolves from another Pokémon",
+      "rule": "Not famous as a sculptor",
       "test": {
-        "tag": "evolvedForm",
-        "op": "==",
-        "value": true
-      }
-    },
-    {
-      "rule": "1.5 m tall or more",
-      "test": {
-        "tag": "height",
-        "op": "==",
-        "value": "tall"
-      }
-    },
-    {
-      "rule": "Part Flying type",
-      "test": {
-        "tag": "types",
-        "op": "includes",
-        "value": "flying"
-      }
-    },
-    {
-      "rule": "Not a starter Pokémon",
-      "test": {
-        "tag": "starter",
+        "tag": "sculptor",
         "op": "==",
         "value": false
       }
     },
     {
-      "rule": "Not blue",
+      "rule": "Known by a one-word name",
       "test": {
-        "tag": "colour",
+        "tag": "words",
+        "op": "==",
+        "value": 1
+      }
+    },
+    {
+      "rule": "Not born in the 1800s",
+      "test": {
+        "tag": "born",
         "op": "!=",
-        "value": "blue"
+        "value": "1800s"
+      }
+    },
+    {
+      "rule": "Born in Italy",
+      "test": {
+        "tag": "from",
+        "op": "==",
+        "value": "italy"
+      }
+    },
+    {
+      "rule": "Lived past 40",
+      "test": {
+        "tag": "diedYoung",
+        "op": "==",
+        "value": false
       }
     }
   ]

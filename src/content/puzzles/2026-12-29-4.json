@@ -1,49 +1,49 @@
 {
-  "id": "gamecompany-old-independents",
-  "area": "games",
-  "prompt": "Name a video game company",
-  "poolId": "gamecompany",
+  "id": "author-modern-initials",
+  "area": "culture",
+  "prompt": "Name a famous author",
+  "poolId": "author",
   "difficulty": "medium",
-  "vein": "Old independents with no console or sports",
+  "vein": "Modern novelists known by their initials",
   "filters": [
     {
-      "rule": "Never made a games console",
+      "rule": "Born in 1895 or later",
       "test": {
-        "tag": "console",
+        "tag": "born",
+        "op": ">=",
+        "value": 1895
+      }
+    },
+    {
+      "rule": "Best known for novels",
+      "test": {
+        "tag": "knownFor",
+        "op": "==",
+        "value": "novels"
+      }
+    },
+    {
+      "rule": "Not sci-fi or horror",
+      "test": {
+        "tag": "scifiHorror",
         "op": "==",
         "value": false
       }
     },
     {
-      "rule": "Not owned by another company",
+      "rule": "Never won the Nobel Prize",
       "test": {
-        "tag": "parent",
-        "op": "==",
-        "value": "none"
-      }
-    },
-    {
-      "rule": "Not known for sports games",
-      "test": {
-        "tag": "sports",
+        "tag": "nobel",
         "op": "==",
         "value": false
       }
     },
     {
-      "rule": "Not based in France",
+      "rule": "Known by their initials",
       "test": {
-        "tag": "from",
-        "op": "!=",
-        "value": "france"
-      }
-    },
-    {
-      "rule": "Founded before 1990",
-      "test": {
-        "tag": "founded",
-        "op": "<",
-        "value": 1990
+        "tag": "usesInitials",
+        "op": "==",
+        "value": true
       }
     }
   ]

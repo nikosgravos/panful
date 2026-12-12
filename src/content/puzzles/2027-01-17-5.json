@@ -1,49 +1,49 @@
 {
-  "id": "composer-russian-no-ballet",
-  "area": "music",
-  "prompt": "Name a composer",
-  "poolId": "composer",
+  "id": "boardgame-american-teams",
+  "area": "games",
+  "prompt": "Name a board game",
+  "poolId": "boardgame",
   "difficulty": "hard",
-  "vein": "Russian composers with no famous ballet",
+  "vein": "American dice games played in teams",
   "filters": [
     {
-      "rule": "Lived past 40",
-      "test": {
-        "tag": "diedYoung",
-        "op": "==",
-        "value": false
-      }
-    },
-    {
-      "rule": "Not from the Baroque era",
-      "test": {
-        "tag": "era",
-        "op": "!=",
-        "value": "baroque"
-      }
-    },
-    {
-      "rule": "Known by one name",
-      "test": {
-        "tag": "words",
-        "op": "==",
-        "value": 1
-      }
-    },
-    {
-      "rule": "Born in Russia",
+      "rule": "Invented in the USA",
       "test": {
         "tag": "from",
         "op": "==",
-        "value": "russia"
+        "value": "usa"
       }
     },
     {
-      "rule": "No famous ballet",
+      "rule": "Not just for two players",
       "test": {
-        "tag": "ballet",
+        "tag": "twoPlayer",
         "op": "==",
         "value": false
+      }
+    },
+    {
+      "rule": "You roll dice",
+      "test": {
+        "tag": "dice",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "No play money",
+      "test": {
+        "tag": "money",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Played in teams",
+      "test": {
+        "tag": "teams",
+        "op": "==",
+        "value": true
       }
     }
   ]

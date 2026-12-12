@@ -1,47 +1,47 @@
 {
-  "id": "villain-doomed-henchmen",
-  "area": "screen",
-  "prompt": "Name a villain from an animated film",
-  "poolId": "villain",
+  "id": "dessert-fried",
+  "area": "food",
+  "prompt": "Name a dessert",
+  "poolId": "dessert",
   "difficulty": "medium",
-  "vein": "Doomed men with henchmen",
+  "vein": "Fried sweet treats",
   "filters": [
     {
-      "rule": "Not a king, queen or prince",
+      "rule": "Chocolate isn't a main part",
       "test": {
-        "tag": "royal",
+        "tag": "chocolate",
         "op": "==",
         "value": false
       }
     },
     {
-      "rule": "Dies at the end",
+      "rule": "Not served as a slice",
       "test": {
-        "tag": "dies",
+        "tag": "slice",
         "op": "==",
-        "value": true
+        "value": false
       }
     },
     {
-      "rule": "Human",
+      "rule": "A one-word name",
       "test": {
-        "tag": "kind",
+        "tag": "words",
         "op": "==",
-        "value": "human"
+        "value": 1
       }
     },
     {
-      "rule": "Film from before 2002",
+      "rule": "Not baked in an oven",
       "test": {
-        "tag": "year",
-        "op": "<",
-        "value": 2002
+        "tag": "baked",
+        "op": "==",
+        "value": false
       }
     },
     {
-      "rule": "Has a sidekick or henchman",
+      "rule": "Deep-fried in oil",
       "test": {
-        "tag": "sidekick",
+        "tag": "fried",
         "op": "==",
         "value": true
       }

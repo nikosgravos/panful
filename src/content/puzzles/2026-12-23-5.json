@@ -1,47 +1,47 @@
 {
-  "id": "asiacity-inland-renamed",
+  "id": "monarchy-micro",
   "area": "world",
-  "prompt": "Name a city in Asia",
-  "poolId": "asiacity",
+  "prompt": "Name a country with a king or queen",
+  "poolId": "monarchy",
   "difficulty": "hard",
-  "vein": "Big inland cities that were renamed",
+  "vein": "Landlocked European microstates",
   "filters": [
     {
-      "rule": "Cars drive on the right",
+      "rule": "In Europe",
       "test": {
-        "tag": "drivesLeft",
+        "tag": "continent",
         "op": "==",
-        "value": false
+        "value": "europe"
       }
     },
     {
-      "rule": "8 million people or more",
+      "rule": "Under 15 million people",
       "test": {
         "tag": "population",
-        "op": ">=",
-        "value": 8
+        "op": "<",
+        "value": 15000000
       }
     },
     {
-      "rule": "Never hosted the Olympics",
+      "rule": "Not in the EU",
       "test": {
-        "tag": "olympicHost",
+        "tag": "eu",
         "op": "==",
         "value": false
       }
     },
     {
-      "rule": "Not on the coast",
+      "rule": "Ruler isn't a king or queen",
       "test": {
-        "tag": "coast",
-        "op": "==",
-        "value": false
+        "tag": "title",
+        "op": "!=",
+        "value": "king"
       }
     },
     {
-      "rule": "Had another English name",
+      "rule": "Landlocked",
       "test": {
-        "tag": "oldName",
+        "tag": "landlocked",
         "op": "==",
         "value": true
       }

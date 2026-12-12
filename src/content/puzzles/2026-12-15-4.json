@@ -1,49 +1,49 @@
 {
-  "id": "instrument-modern-acoustic",
-  "area": "music",
-  "prompt": "Name a musical instrument",
-  "poolId": "instrument",
+  "id": "americas-starflag",
+  "area": "world",
+  "prompt": "Name a country in the Americas",
+  "poolId": "americas",
   "difficulty": "medium",
-  "vein": "Modern acoustic instruments outside the orchestra",
+  "vein": "Spanish speakers with a starry flag, free by 1900",
   "filters": [
     {
-      "rule": "Not in a symphony orchestra",
+      "rule": "Not in North America",
       "test": {
-        "tag": "orchestra",
+        "tag": "region",
+        "op": "!=",
+        "value": "north"
+      }
+    },
+    {
+      "rule": "Spanish-speaking",
+      "test": {
+        "tag": "language",
+        "op": "==",
+        "value": "spanish"
+      }
+    },
+    {
+      "rule": "The Equator doesn't cross it",
+      "test": {
+        "tag": "equator",
         "op": "==",
         "value": false
       }
     },
     {
-      "rule": "Invented after 1800",
+      "rule": "A star on its flag",
       "test": {
-        "tag": "invented",
-        "op": "==",
-        "value": "modern"
-      }
-    },
-    {
-      "rule": "Can play a tune",
-      "test": {
-        "tag": "tune",
+        "tag": "flagStar",
         "op": "==",
         "value": true
       }
     },
     {
-      "rule": "You don't blow into it",
+      "rule": "Independent before 1900",
       "test": {
-        "tag": "blow",
-        "op": "==",
-        "value": false
-      }
-    },
-    {
-      "rule": "No electricity needed",
-      "test": {
-        "tag": "electric",
-        "op": "==",
-        "value": false
+        "tag": "independence",
+        "op": "<",
+        "value": 1900
       }
     }
   ]

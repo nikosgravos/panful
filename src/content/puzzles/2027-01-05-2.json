@@ -1,49 +1,49 @@
 {
-  "id": "drink-brown-bottles",
+  "id": "greenfood-cooked-leaves",
   "area": "food",
-  "prompt": "Name a drink",
-  "poolId": "drink",
+  "prompt": "Name a green food",
+  "poolId": "greenfood",
   "difficulty": "easy",
-  "vein": "Brown caffeinated drinks in a bottle or can",
+  "vein": "European leafy greens you cook",
   "filters": [
     {
-      "rule": "Has caffeine",
+      "rule": "No peel, pod or shell",
       "test": {
-        "tag": "caffeine",
+        "tag": "peel",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Not from a tree, bush or vine",
+      "test": {
+        "tag": "grows",
+        "op": "==",
+        "value": "plant"
+      }
+    },
+    {
+      "rule": "You eat the leaves",
+      "test": {
+        "tag": "leafy",
         "op": "==",
         "value": true
       }
     },
     {
-      "rule": "Not made from coffee",
+      "rule": "First grown in Europe",
       "test": {
-        "tag": "base",
-        "op": "!=",
-        "value": "coffee"
-      }
-    },
-    {
-      "rule": "Not invented in China",
-      "test": {
-        "tag": "from",
-        "op": "!=",
-        "value": "china"
-      }
-    },
-    {
-      "rule": "Sold in a bottle or can",
-      "test": {
-        "tag": "bottle",
+        "tag": "native",
         "op": "==",
-        "value": true
+        "value": "europe"
       }
     },
     {
-      "rule": "Brown",
+      "rule": "Usually eaten cooked",
       "test": {
-        "tag": "colour",
+        "tag": "raw",
         "op": "==",
-        "value": "brown"
+        "value": false
       }
     }
   ]

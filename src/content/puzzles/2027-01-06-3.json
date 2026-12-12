@@ -1,49 +1,49 @@
 {
-  "id": "kidsshow-classic-animal-names",
-  "area": "screen",
-  "prompt": "Name a children's TV show",
-  "poolId": "kidsshow",
+  "id": "farm-small-meat",
+  "area": "nature",
+  "prompt": "Name a farm animal",
+  "poolId": "farm",
   "difficulty": "medium",
-  "vein": "Old non-British toddler shows named after their star",
+  "vein": "Small four-legged meat animals",
   "filters": [
     {
-      "rule": "First aired before 2000",
+      "rule": "Its eggs aren't eaten",
       "test": {
-        "tag": "debut",
-        "op": "<",
-        "value": 2000
+        "tag": "eggs",
+        "op": "==",
+        "value": false
       }
     },
     {
-      "rule": "Made for under-fives",
+      "rule": "Eaten as meat",
       "test": {
-        "tag": "preschool",
+        "tag": "meat",
         "op": "==",
         "value": true
       }
     },
     {
-      "rule": "Not made in the UK",
+      "rule": "Lighter than a grown-up",
       "test": {
-        "tag": "from",
-        "op": "!=",
-        "value": "uk"
-      }
-    },
-    {
-      "rule": "Title names a character",
-      "test": {
-        "tag": "nameInTitle",
+        "tag": "big",
         "op": "==",
-        "value": true
+        "value": false
       }
     },
     {
-      "rule": "Not first shown on Nickelodeon",
+      "rule": "Gives no wool",
       "test": {
-        "tag": "channel",
-        "op": "!=",
-        "value": "nickelodeon"
+        "tag": "wool",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Four legs",
+      "test": {
+        "tag": "legs",
+        "op": ">=",
+        "value": 4
       }
     }
   ]

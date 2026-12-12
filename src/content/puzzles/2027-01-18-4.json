@@ -1,49 +1,49 @@
 {
-  "id": "vegetable-onion-family",
-  "area": "food",
-  "prompt": "Name a vegetable",
-  "poolId": "vegetable",
+  "id": "sitcom-workplace",
+  "area": "screen",
+  "prompt": "Name a sitcom",
+  "poolId": "sitcom",
   "difficulty": "medium",
-  "vein": "The sharp onion family underground",
+  "vein": "Workplace comedies outside New York",
   "filters": [
     {
-      "rule": "Not eaten for its leaves",
+      "rule": "Didn't start in the 2000s",
       "test": {
-        "tag": "part",
+        "tag": "debut",
         "op": "!=",
-        "value": "leaf"
+        "value": "2000s"
       }
     },
     {
-      "rule": "Not from the Americas",
+      "rule": "No laugh track or audience",
       "test": {
-        "tag": "americas",
+        "tag": "laughTrack",
         "op": "==",
         "value": false
       }
     },
     {
-      "rule": "Grows underground",
+      "rule": "Not about a family",
       "test": {
-        "tag": "underground",
+        "tag": "family",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Mostly set at a workplace",
+      "test": {
+        "tag": "workplace",
         "op": "==",
         "value": true
       }
     },
     {
-      "rule": "Sharp or hot to eat",
+      "rule": "Not set in New York",
       "test": {
-        "tag": "spicy",
+        "tag": "newYork",
         "op": "==",
-        "value": true
-      }
-    },
-    {
-      "rule": "In the onion family",
-      "test": {
-        "tag": "onion",
-        "op": "==",
-        "value": true
+        "value": false
       }
     }
   ]

@@ -1,49 +1,49 @@
 {
-  "id": "solarsystem-moonless-sights",
-  "area": "nature",
-  "prompt": "Name something in our solar system",
-  "poolId": "solarsystem",
+  "id": "starwars-good-survivors",
+  "area": "screen",
+  "prompt": "Name a Star Wars character",
+  "poolId": "starwars",
   "difficulty": "easy",
-  "vein": "Rocky sights in the sky with no moons",
+  "vein": "Good guys who live, talk and aren't aliens",
   "filters": [
     {
-      "rule": "Seen in the night sky",
+      "rule": "One of the good guys",
       "test": {
-        "tag": "visible",
+        "tag": "side",
         "op": "==",
-        "value": true
+        "value": "good"
       }
     },
     {
-      "rule": "Not bigger than Earth",
+      "rule": "Doesn't die on screen",
       "test": {
-        "tag": "size",
-        "op": "!=",
-        "value": "huge"
-      }
-    },
-    {
-      "rule": "Not a moon",
-      "test": {
-        "tag": "kind",
-        "op": "!=",
-        "value": "moon"
-      }
-    },
-    {
-      "rule": "Made of rock or ice, not gas",
-      "test": {
-        "tag": "rocky",
-        "op": "==",
-        "value": true
-      }
-    },
-    {
-      "rule": "Has no moons of its own",
-      "test": {
-        "tag": "moons",
+        "tag": "dies",
         "op": "==",
         "value": false
+      }
+    },
+    {
+      "rule": "Not an alien",
+      "test": {
+        "tag": "species",
+        "op": "!=",
+        "value": "alien"
+      }
+    },
+    {
+      "rule": "Speaks English",
+      "test": {
+        "tag": "english",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "Not from the sequel films",
+      "test": {
+        "tag": "debut",
+        "op": "!=",
+        "value": "sequel"
       }
     }
   ]

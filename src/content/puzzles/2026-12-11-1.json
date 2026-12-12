@@ -1,0 +1,50 @@
+{
+  "id": "baby-little-lasting",
+  "area": "home",
+  "prompt": "Name something made for babies",
+  "poolId": "baby",
+  "difficulty": "easy",
+  "vein": "Little baby things that last",
+  "filters": [
+    {
+      "rule": "Not something the baby sits in",
+      "test": {
+        "tag": "holdsBaby",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Not used for feeding",
+      "test": {
+        "tag": "feeding",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Fits in one hand",
+      "test": {
+        "tag": "size",
+        "op": "==",
+        "value": "small"
+      }
+    },
+    {
+      "rule": "Not worn by the baby",
+      "test": {
+        "tag": "worn",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Not used up or thrown away",
+      "test": {
+        "tag": "usedUp",
+        "op": "==",
+        "value": false
+      }
+    }
+  ]
+}

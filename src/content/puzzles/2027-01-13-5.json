@@ -1,49 +1,49 @@
 {
-  "id": "empire-asia",
-  "area": "culture",
-  "prompt": "Name an empire or dynasty",
-  "poolId": "empire",
+  "id": "nodice-oldfamily",
+  "area": "games",
+  "prompt": "Name a game without dice",
+  "poolId": "nodice",
   "difficulty": "hard",
-  "vein": "Asian empires from after 1450",
+  "vein": "Old card-free games for three or more",
   "filters": [
     {
-      "rule": "Rulers followed a major faith",
+      "rule": "For more than two players",
       "test": {
-        "tag": "religion",
-        "op": "!=",
-        "value": "other"
-      }
-    },
-    {
-      "rule": "Began after 1450",
-      "test": {
-        "tag": "began",
-        "op": ">=",
-        "value": 1450
-      }
-    },
-    {
-      "rule": "No colonies over the sea",
-      "test": {
-        "tag": "overseas",
+        "tag": "twoPlayer",
         "op": "==",
         "value": false
       }
     },
     {
-      "rule": "Based in Asia",
+      "rule": "Not a party game",
       "test": {
-        "tag": "continent",
+        "tag": "party",
         "op": "==",
-        "value": "asia"
+        "value": false
       }
     },
     {
-      "rule": "Not called a dynasty",
+      "rule": "Not made for young kids",
       "test": {
-        "tag": "dynasty",
+        "tag": "kids",
         "op": "==",
         "value": false
+      }
+    },
+    {
+      "rule": "No cards",
+      "test": {
+        "tag": "cards",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Invented before 1900",
+      "test": {
+        "tag": "year",
+        "op": "<",
+        "value": 1900
       }
     }
   ]

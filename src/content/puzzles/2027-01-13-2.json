@@ -1,49 +1,49 @@
 {
-  "id": "aimsport-pub",
-  "area": "sport",
-  "prompt": "Name a sport where you aim",
-  "poolId": "aimsport",
+  "id": "instrument-european-metal",
+  "area": "music",
+  "prompt": "Name a musical instrument",
+  "poolId": "instrument",
   "difficulty": "easy",
-  "vein": "Solo indoor ball games you find in pubs",
+  "vein": "European metal instruments that aren't brass",
   "filters": [
     {
-      "rule": "Played on your own",
+      "rule": "Can be played marching",
       "test": {
-        "tag": "team",
-        "op": "==",
-        "value": false
-      }
-    },
-    {
-      "rule": "Not at the Olympics",
-      "test": {
-        "tag": "olympic",
-        "op": "==",
-        "value": false
-      }
-    },
-    {
-      "rule": "Played indoors",
-      "test": {
-        "tag": "outdoors",
-        "op": "==",
-        "value": false
-      }
-    },
-    {
-      "rule": "You aim a ball",
-      "test": {
-        "tag": "ball",
+        "tag": "march",
         "op": "==",
         "value": true
       }
     },
     {
-      "rule": "Often played in pubs",
+      "rule": "Not plucked",
       "test": {
-        "tag": "pub",
+        "tag": "plucked",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "First made in Europe",
+      "test": {
+        "tag": "from",
+        "op": "==",
+        "value": "europe"
+      }
+    },
+    {
+      "rule": "Mostly metal",
+      "test": {
+        "tag": "metal",
         "op": "==",
         "value": true
+      }
+    },
+    {
+      "rule": "Not a brass instrument",
+      "test": {
+        "tag": "brass",
+        "op": "==",
+        "value": false
       }
     }
   ]

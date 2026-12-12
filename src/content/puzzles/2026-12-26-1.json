@@ -1,13 +1,21 @@
 {
-  "id": "dog-bigplain",
-  "area": "nature",
-  "prompt": "Name a dog breed",
-  "poolId": "dog",
+  "id": "fruit-tropical-stones",
+  "area": "food",
+  "prompt": "Name a fruit",
+  "poolId": "fruit",
   "difficulty": "easy",
-  "vein": "Big short-coated dogs named after places",
+  "vein": "Tropical fruits with one big stone",
   "filters": [
     {
-      "rule": "Not a small dog",
+      "rule": "Doesn't grow on a vine",
+      "test": {
+        "tag": "grows",
+        "op": "!=",
+        "value": "vine"
+      }
+    },
+    {
+      "rule": "Bigger than a golf ball",
       "test": {
         "tag": "size",
         "op": "!=",
@@ -15,35 +23,27 @@
       }
     },
     {
-      "rule": "Not bred for hunting",
+      "rule": "Not a citrus fruit",
       "test": {
-        "tag": "job",
-        "op": "!=",
-        "value": "hunting"
-      }
-    },
-    {
-      "rule": "Named after a place or person",
-      "test": {
-        "tag": "namedAfter",
-        "op": "==",
-        "value": true
-      }
-    },
-    {
-      "rule": "Ears don't stand up",
-      "test": {
-        "tag": "pointyEars",
+        "tag": "citrus",
         "op": "==",
         "value": false
       }
     },
     {
-      "rule": "Doesn't have long fur",
+      "rule": "One big seed or stone",
       "test": {
-        "tag": "coat",
-        "op": "!=",
-        "value": "long"
+        "tag": "stone",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "Grown in the tropics",
+      "test": {
+        "tag": "tropical",
+        "op": "==",
+        "value": true
       }
     }
   ]

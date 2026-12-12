@@ -1,49 +1,49 @@
 {
-  "id": "heroteam-nopowers",
-  "area": "screen",
-  "prompt": "Name a team of heroes",
-  "poolId": "heroteam",
+  "id": "athletics-newfield",
+  "area": "sport",
+  "prompt": "Name a track and field event",
+  "poolId": "athletics",
   "difficulty": "medium",
-  "vein": "Old non-Marvel teams with no superpowers",
+  "vein": "One-word Olympic field events newer than 1896",
   "filters": [
     {
-      "rule": "First seen before 1975",
+      "rule": "Not held on the track",
       "test": {
-        "tag": "debut",
-        "op": "<",
-        "value": 1975
-      }
-    },
-    {
-      "rule": "Not Marvel characters",
-      "test": {
-        "tag": "studio",
-        "op": "!=",
-        "value": "marvel"
-      }
-    },
-    {
-      "rule": "No superpowers or magic",
-      "test": {
-        "tag": "powers",
+        "tag": "track",
         "op": "==",
         "value": false
       }
     },
     {
-      "rule": "Not created in the UK",
+      "rule": "Not a race",
       "test": {
-        "tag": "from",
-        "op": "!=",
-        "value": "uk"
+        "tag": "metres",
+        "op": "==",
+        "value": 0
       }
     },
     {
-      "rule": "No number in its name",
+      "rule": "Not at the 1896 Olympics",
       "test": {
-        "tag": "numberName",
+        "tag": "first",
         "op": "==",
         "value": false
+      }
+    },
+    {
+      "rule": "Name is one word",
+      "test": {
+        "tag": "words",
+        "op": "==",
+        "value": 1
+      }
+    },
+    {
+      "rule": "At the Paris 2024 Olympics",
+      "test": {
+        "tag": "olympic",
+        "op": "==",
+        "value": true
       }
     }
   ]

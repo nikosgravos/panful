@@ -1,49 +1,49 @@
 {
-  "id": "superhero-flying-humans",
-  "area": "screen",
-  "prompt": "Name a superhero",
-  "poolId": "superhero",
+  "id": "tree-evergreen-fruit",
+  "area": "nature",
+  "prompt": "Name a tree",
+  "poolId": "tree",
   "difficulty": "medium",
-  "vein": "Old-school flying men with real powers",
+  "vein": "Evergreen fruit trees from Asia",
   "filters": [
     {
-      "rule": "Can fly",
+      "rule": "No famous autumn colours",
       "test": {
-        "tag": "flies",
-        "op": "==",
-        "value": true
-      }
-    },
-    {
-      "rule": "First appeared before 1970",
-      "test": {
-        "tag": "debut",
-        "op": "<",
-        "value": 1970
-      }
-    },
-    {
-      "rule": "Born a human on Earth",
-      "test": {
-        "tag": "human",
-        "op": "==",
-        "value": true
-      }
-    },
-    {
-      "rule": "Has superpowers",
-      "test": {
-        "tag": "powers",
-        "op": "==",
-        "value": true
-      }
-    },
-    {
-      "rule": "Male",
-      "test": {
-        "tag": "female",
+        "tag": "autumn",
         "op": "==",
         "value": false
+      }
+    },
+    {
+      "rule": "Not a conifer",
+      "test": {
+        "tag": "conifer",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Keeps its leaves all year",
+      "test": {
+        "tag": "evergreen",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "Grows a fruit people eat",
+      "test": {
+        "tag": "fruit",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "First grew wild in Asia",
+      "test": {
+        "tag": "native",
+        "op": "==",
+        "value": "asia"
       }
     }
   ]

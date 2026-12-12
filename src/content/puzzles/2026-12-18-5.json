@@ -1,49 +1,49 @@
 {
-  "id": "myth-planetarmed",
+  "id": "monster-undead",
   "area": "culture",
-  "prompt": "Name a god or goddess",
-  "poolId": "myth",
+  "prompt": "Name a Halloween monster",
+  "poolId": "monster",
   "difficulty": "hard",
-  "vein": "Armed Roman gods with planets",
+  "vein": "Unmasked undead with full names",
   "filters": [
     {
-      "rule": "A god, not a goddess",
+      "rule": "Dead but still around",
       "test": {
-        "tag": "female",
-        "op": "==",
-        "value": false
-      }
-    },
-    {
-      "rule": "Carries a weapon",
-      "test": {
-        "tag": "weapon",
+        "tag": "undead",
         "op": "==",
         "value": true
       }
     },
     {
-      "rule": "Not from Greek myths",
+      "rule": "Doesn't feed on people",
       "test": {
-        "tag": "myth",
+        "tag": "eats",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Name is two words or more",
+      "test": {
+        "tag": "words",
+        "op": ">=",
+        "value": 2
+      }
+    },
+    {
+      "rule": "Not from a book",
+      "test": {
+        "tag": "medium",
         "op": "!=",
-        "value": "greek"
+        "value": "book"
       }
     },
     {
-      "rule": "No weekday named after them",
+      "rule": "Doesn't wear a mask",
       "test": {
-        "tag": "weekday",
+        "tag": "mask",
         "op": "==",
         "value": false
-      }
-    },
-    {
-      "rule": "A planet is named after them",
-      "test": {
-        "tag": "planet",
-        "op": "==",
-        "value": true
       }
     }
   ]

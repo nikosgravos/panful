@@ -1,49 +1,49 @@
 {
-  "id": "reptile-giant-snakes",
-  "area": "nature",
-  "prompt": "Name a reptile",
-  "poolId": "reptile",
+  "id": "uscity-named-capitals",
+  "area": "world",
+  "prompt": "Name an American city",
+  "poolId": "uscity",
   "difficulty": "medium",
-  "vein": "Giant two-word snakes of Africa and Asia",
+  "vein": "Mid-size capitals named after people",
   "filters": [
     {
-      "rule": "Not often kept as a pet",
+      "rule": "Not in the western US",
       "test": {
-        "tag": "pet",
+        "tag": "region",
+        "op": "!=",
+        "value": "west"
+      }
+    },
+    {
+      "rule": "Population 300k to 1 million",
+      "test": {
+        "tag": "population",
+        "op": "==",
+        "value": "300kto1m"
+      }
+    },
+    {
+      "rule": "Its state's capital",
+      "test": {
+        "tag": "stateCapital",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "Named after a person",
+      "test": {
+        "tag": "namedPerson",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "No NBA team",
+      "test": {
+        "tag": "nba",
         "op": "==",
         "value": false
-      }
-    },
-    {
-      "rule": "Has no legs",
-      "test": {
-        "tag": "legs",
-        "op": "==",
-        "value": 0
-      }
-    },
-    {
-      "rule": "Not from the Americas",
-      "test": {
-        "tag": "native",
-        "op": "!=",
-        "value": "americas"
-      }
-    },
-    {
-      "rule": "Longer than a person is tall",
-      "test": {
-        "tag": "size",
-        "op": "==",
-        "value": "large"
-      }
-    },
-    {
-      "rule": "A two-word name",
-      "test": {
-        "tag": "words",
-        "op": "==",
-        "value": 2
       }
     }
   ]

@@ -1,47 +1,47 @@
 {
-  "id": "superhero-early-avengers",
-  "area": "screen",
-  "prompt": "Name a superhero",
-  "poolId": "superhero",
+  "id": "africananimal-horned-grazers",
+  "area": "nature",
+  "prompt": "Name an African animal",
+  "poolId": "africananimal",
   "difficulty": "easy",
-  "vein": "Unmasked early Avengers who can't fly",
+  "vein": "Horned plant-eaters found only in Africa",
   "filters": [
     {
-      "rule": "A Marvel hero",
+      "rule": "Not a meat-eater",
       "test": {
-        "tag": "publisher",
+        "tag": "diet",
+        "op": "!=",
+        "value": "meat"
+      }
+    },
+    {
+      "rule": "Has horns or tusks",
+      "test": {
+        "tag": "horns",
         "op": "==",
-        "value": "marvel"
+        "value": true
       }
     },
     {
-      "rule": "Can't fly",
+      "rule": "No stripes or spots",
       "test": {
-        "tag": "flies",
+        "tag": "pattern",
         "op": "==",
-        "value": false
+        "value": "plain"
       }
     },
     {
-      "rule": "First appeared before 1965",
+      "rule": "Found wild only in Africa",
       "test": {
-        "tag": "debut",
-        "op": "<",
-        "value": 1965
-      }
-    },
-    {
-      "rule": "An Avenger",
-      "test": {
-        "tag": "team",
+        "tag": "nativeOnlyAfrica",
         "op": "==",
-        "value": "avengers"
+        "value": true
       }
     },
     {
-      "rule": "No mask",
+      "rule": "Not endangered",
       "test": {
-        "tag": "mask",
+        "tag": "endangered",
         "op": "==",
         "value": false
       }

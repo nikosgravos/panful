@@ -1,49 +1,49 @@
 {
-  "id": "sitcom-workplace",
-  "area": "screen",
-  "prompt": "Name a sitcom",
-  "poolId": "sitcom",
+  "id": "vgchar-armed-nintendo-heroes",
+  "area": "games",
+  "prompt": "Name a video game character",
+  "poolId": "vgchar",
   "difficulty": "medium",
-  "vein": "Workplace comedies outside New York",
+  "vein": "Armed Nintendo heroes in Smash",
   "filters": [
     {
-      "rule": "Didn't start in the 2000s",
+      "rule": "First appeared before 2000",
       "test": {
         "tag": "debut",
-        "op": "!=",
-        "value": "2000s"
+        "op": "<",
+        "value": 2000
       }
     },
     {
-      "rule": "No laugh track or audience",
+      "rule": "A fighter in Smash Bros.",
       "test": {
-        "tag": "laughTrack",
-        "op": "==",
-        "value": false
-      }
-    },
-    {
-      "rule": "Not about a family",
-      "test": {
-        "tag": "family",
-        "op": "==",
-        "value": false
-      }
-    },
-    {
-      "rule": "Mostly set at a workplace",
-      "test": {
-        "tag": "workplace",
+        "tag": "smash",
         "op": "==",
         "value": true
       }
     },
     {
-      "rule": "Not set in New York",
+      "rule": "From a Nintendo series",
       "test": {
-        "tag": "newYork",
+        "tag": "nintendo",
         "op": "==",
-        "value": false
+        "value": true
+      }
+    },
+    {
+      "rule": "Fights with a weapon",
+      "test": {
+        "tag": "weapon",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "The series' main hero",
+      "test": {
+        "tag": "hero",
+        "op": "==",
+        "value": true
       }
     }
   ]

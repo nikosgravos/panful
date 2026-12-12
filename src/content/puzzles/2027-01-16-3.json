@@ -1,49 +1,49 @@
 {
-  "id": "flag-europe",
-  "area": "world",
-  "prompt": "Name a symbol on a flag",
-  "poolId": "flag",
+  "id": "weather-brief-harmless",
+  "area": "nature",
+  "prompt": "Name a kind of weather",
+  "poolId": "weather",
   "difficulty": "medium",
-  "vein": "Rare man-made symbols on European flags",
+  "vein": "Brief, harmless and dry",
   "filters": [
     {
-      "rule": "Drawn with curves",
+      "rule": "Doesn't fall from the sky",
       "test": {
-        "tag": "curved",
+        "tag": "falls",
         "op": "==",
-        "value": true
+        "value": false
       }
     },
     {
-      "rule": "On fewer than 7 flags today",
+      "rule": "Can't destroy or kill",
       "test": {
-        "tag": "flagCount",
-        "op": "<",
-        "value": 7
-      }
-    },
-    {
-      "rule": "Not red",
-      "test": {
-        "tag": "colour",
-        "op": "!=",
-        "value": "red"
-      }
-    },
-    {
-      "rule": "Made by people",
-      "test": {
-        "tag": "kind",
+        "tag": "severe",
         "op": "==",
-        "value": "object"
+        "value": false
       }
     },
     {
-      "rule": "Mostly on European flags",
+      "rule": "Not wet",
       "test": {
-        "tag": "where",
+        "tag": "water",
         "op": "==",
-        "value": "europe"
+        "value": false
+      }
+    },
+    {
+      "rule": "Happens hot or cold",
+      "test": {
+        "tag": "temp",
+        "op": "==",
+        "value": "any"
+      }
+    },
+    {
+      "rule": "Over in minutes",
+      "test": {
+        "tag": "duration",
+        "op": "==",
+        "value": "minutes"
       }
     }
   ]

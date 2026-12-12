@@ -1,49 +1,49 @@
 {
-  "id": "sport-water-solo",
-  "area": "sport",
-  "prompt": "Name a sport",
-  "poolId": "sport",
+  "id": "fairytale-disney",
+  "area": "culture",
+  "prompt": "Name a fairy tale",
+  "poolId": "fairytale",
   "difficulty": "easy",
-  "vein": "Olympic sports you do alone on the water",
+  "vein": "Disney princess tales Andersen never wrote",
   "filters": [
     {
-      "rule": "In the Olympics",
+      "rule": "The hero is a girl or woman",
       "test": {
-        "tag": "olympic",
+        "tag": "girl",
         "op": "==",
         "value": true
       }
     },
     {
-      "rule": "Played on your own",
+      "rule": "A prince appears",
       "test": {
-        "tag": "team",
-        "op": "==",
-        "value": false
-      }
-    },
-    {
-      "rule": "No ball",
-      "test": {
-        "tag": "ball",
-        "op": "==",
-        "value": false
-      }
-    },
-    {
-      "rule": "Not a fighting sport",
-      "test": {
-        "tag": "combat",
-        "op": "==",
-        "value": false
-      }
-    },
-    {
-      "rule": "Done in or on water",
-      "test": {
-        "tag": "water",
+        "tag": "prince",
         "op": "==",
         "value": true
+      }
+    },
+    {
+      "rule": "Made into a Disney film",
+      "test": {
+        "tag": "disney",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "Nobody falls into magic sleep",
+      "test": {
+        "tag": "sleep",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Not by Hans Christian Andersen",
+      "test": {
+        "tag": "collector",
+        "op": "!=",
+        "value": "andersen"
       }
     }
   ]

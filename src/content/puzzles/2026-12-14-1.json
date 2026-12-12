@@ -1,49 +1,49 @@
 {
-  "id": "bathroom-big-movable",
-  "area": "home",
-  "prompt": "Name something in a bathroom",
-  "poolId": "bathroom",
+  "id": "sport-solo-judged",
+  "area": "sport",
+  "prompt": "Name a sport",
+  "poolId": "sport",
   "difficulty": "easy",
-  "vein": "Big bathroom things you can move",
+  "vein": "Solo Olympic sports scored by judges",
   "filters": [
     {
-      "rule": "Not fixed to the wall or floor",
+      "rule": "In the Olympics",
       "test": {
-        "tag": "fixed",
+        "tag": "olympic",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "Done on your own",
+      "test": {
+        "tag": "team",
         "op": "==",
         "value": false
       }
     },
     {
-      "rule": "Not a liquid, gel or cream",
+      "rule": "No net",
       "test": {
-        "tag": "liquid",
+        "tag": "net",
         "op": "==",
         "value": false
       }
     },
     {
-      "rule": "Not for teeth or the mouth",
+      "rule": "Not aiming at a target",
       "test": {
-        "tag": "teeth",
+        "tag": "target",
         "op": "==",
         "value": false
       }
     },
     {
-      "rule": "Not used on hair",
+      "rule": "Scored by judges",
       "test": {
-        "tag": "hair",
+        "tag": "judged",
         "op": "==",
-        "value": false
-      }
-    },
-    {
-      "rule": "Bigger than your hand",
-      "test": {
-        "tag": "size",
-        "op": ">=",
-        "value": 2
+        "value": true
       }
     }
   ]

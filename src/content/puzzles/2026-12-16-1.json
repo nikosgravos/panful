@@ -1,49 +1,49 @@
 {
-  "id": "fastener-building",
+  "id": "tableware-personal-soft",
   "area": "home",
-  "prompt": "Name something that fastens",
-  "poolId": "fastener",
+  "prompt": "Name something on a dinner table",
+  "poolId": "tableware",
   "difficulty": "easy",
-  "vein": "Old metal fixings for building",
+  "vein": "Personal table bits that hold nothing",
   "filters": [
     {
-      "rule": "Has hard parts",
+      "rule": "Not a plate, bowl, cup or pot",
       "test": {
-        "tag": "soft",
+        "tag": "kind",
+        "op": "!=",
+        "value": "crockery"
+      }
+    },
+    {
+      "rule": "Can't hold a drink or soup",
+      "test": {
+        "tag": "holdsLiquid",
         "op": "==",
         "value": false
       }
     },
     {
-      "rule": "Invented before 1600",
+      "rule": "Nothing sharp about it",
       "test": {
-        "tag": "invented",
-        "op": "<",
-        "value": 1600
+        "tag": "sharp",
+        "op": "==",
+        "value": false
       }
     },
     {
-      "rule": "Made of metal",
+      "rule": "A one-word name",
       "test": {
-        "tag": "metal",
+        "tag": "words",
+        "op": "==",
+        "value": 1
+      }
+    },
+    {
+      "rule": "Everyone gets their own",
+      "test": {
+        "tag": "personal",
         "op": "==",
         "value": true
-      }
-    },
-    {
-      "rule": "No key or code needed",
-      "test": {
-        "tag": "lock",
-        "op": "==",
-        "value": false
-      }
-    },
-    {
-      "rule": "Used in building",
-      "test": {
-        "tag": "on",
-        "op": "==",
-        "value": "building"
       }
     }
   ]

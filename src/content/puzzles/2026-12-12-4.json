@@ -1,49 +1,49 @@
 {
-  "id": "africacity-north-coast",
-  "area": "world",
-  "prompt": "Name a city in Africa",
-  "poolId": "africacity",
+  "id": "villain-singing-sorcerers",
+  "area": "screen",
+  "prompt": "Name a villain from an animated film",
+  "poolId": "villain",
   "difficulty": "medium",
-  "vein": "Seaside capitals of North Africa",
+  "vein": "Modern sorcerers with their own song",
   "filters": [
     {
-      "rule": "A national capital",
+      "rule": "Not a Pixar film",
       "test": {
-        "tag": "capital",
+        "tag": "studio",
+        "op": "!=",
+        "value": "pixar"
+      }
+    },
+    {
+      "rule": "Sings their own song",
+      "test": {
+        "tag": "sings",
         "op": "==",
         "value": true
       }
     },
     {
-      "rule": "Traffic drives on the right",
+      "rule": "Uses magic or powers",
       "test": {
-        "tag": "drivesLeft",
-        "op": "==",
-        "value": false
-      }
-    },
-    {
-      "rule": "Arabic is an official language",
-      "test": {
-        "tag": "languages",
-        "op": "includes",
-        "value": "arabic"
-      }
-    },
-    {
-      "rule": "On the coast",
-      "test": {
-        "tag": "coast",
+        "tag": "magic",
         "op": "==",
         "value": true
       }
     },
     {
-      "rule": "In North Africa",
+      "rule": "A human or an animal",
       "test": {
-        "tag": "region",
-        "op": "==",
-        "value": "north"
+        "tag": "kind",
+        "op": "!=",
+        "value": "other"
+      }
+    },
+    {
+      "rule": "Film from 2000 or later",
+      "test": {
+        "tag": "year",
+        "op": ">=",
+        "value": 2000
       }
     }
   ]

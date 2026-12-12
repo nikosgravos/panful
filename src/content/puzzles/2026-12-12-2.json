@@ -1,49 +1,49 @@
 {
-  "id": "crisps-tortilla",
-  "area": "food",
-  "prompt": "Name a brand of crisps or chips",
-  "poolId": "crisps",
+  "id": "animal-big-sea-hunters",
+  "area": "nature",
+  "prompt": "Name an animal",
+  "poolId": "animal",
   "difficulty": "easy",
-  "vein": "American tortilla chips",
+  "vein": "Big hunters of the open sea",
   "filters": [
     {
-      "rule": "Not sold in a tube",
+      "rule": "Not a pet",
       "test": {
-        "tag": "tube",
+        "tag": "pet",
         "op": "==",
         "value": false
       }
     },
     {
-      "rule": "First made in the USA",
+      "rule": "Not a farm animal",
       "test": {
-        "tag": "from",
-        "op": "==",
-        "value": "us"
-      }
-    },
-    {
-      "rule": "Not a puffed snack",
-      "test": {
-        "tag": "puffed",
+        "tag": "farm",
         "op": "==",
         "value": false
       }
     },
     {
-      "rule": "Made from corn",
+      "rule": "Lives in the ocean",
       "test": {
-        "tag": "base",
+        "tag": "native",
         "op": "==",
-        "value": "corn"
+        "value": "oceans"
       }
     },
     {
-      "rule": "Shaped like a triangle",
+      "rule": "Eats meat",
       "test": {
-        "tag": "shape",
+        "tag": "diet",
         "op": "==",
-        "value": "triangle"
+        "value": "meat"
+      }
+    },
+    {
+      "rule": "Heavier than a person",
+      "test": {
+        "tag": "big",
+        "op": "==",
+        "value": true
       }
     }
   ]

@@ -1,49 +1,49 @@
 {
-  "id": "fruit-tropical-stones",
-  "area": "food",
-  "prompt": "Name a fruit",
-  "poolId": "fruit",
+  "id": "office-sticky",
+  "area": "home",
+  "prompt": "Name an office supply",
+  "poolId": "office",
   "difficulty": "easy",
-  "vein": "Tropical fruits with one big stone",
+  "vein": "Sticky supplies with two-word names",
   "filters": [
     {
-      "rule": "Doesn't grow on a vine",
+      "rule": "Doesn't use ink",
       "test": {
-        "tag": "grows",
-        "op": "!=",
-        "value": "vine"
-      }
-    },
-    {
-      "rule": "Bigger than a golf ball",
-      "test": {
-        "tag": "size",
-        "op": "!=",
-        "value": "small"
-      }
-    },
-    {
-      "rule": "Not a citrus fruit",
-      "test": {
-        "tag": "citrus",
+        "tag": "ink",
         "op": "==",
         "value": false
       }
     },
     {
-      "rule": "One big seed or stone",
+      "rule": "Not made of metal",
       "test": {
-        "tag": "stone",
+        "tag": "material",
+        "op": "!=",
+        "value": "metal"
+      }
+    },
+    {
+      "rule": "Gets used up",
+      "test": {
+        "tag": "usedUp",
         "op": "==",
         "value": true
       }
     },
     {
-      "rule": "Grown in the tropics",
+      "rule": "Sticky",
       "test": {
-        "tag": "tropical",
+        "tag": "sticky",
         "op": "==",
         "value": true
+      }
+    },
+    {
+      "rule": "Name is two words or more",
+      "test": {
+        "tag": "words",
+        "op": ">=",
+        "value": 2
       }
     }
   ]

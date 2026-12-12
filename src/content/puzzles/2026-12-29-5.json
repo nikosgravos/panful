@@ -1,49 +1,49 @@
 {
-  "id": "boat-ancient-paddled",
-  "area": "world",
-  "prompt": "Name a type of boat or ship",
-  "poolId": "boat",
+  "id": "timetravel-modern-original-machines",
+  "area": "screen",
+  "prompt": "Name a time travel film or show",
+  "poolId": "timetravel",
   "difficulty": "hard",
-  "vein": "Tiny ancient river boats you paddle",
+  "vein": "Original sci-fi franchises with time machines",
   "filters": [
     {
-      "rule": "First used before 1500",
+      "rule": "Uses a time machine or gadget",
       "test": {
-        "tag": "invented",
-        "op": "<",
-        "value": 1500
+        "tag": "how",
+        "op": "==",
+        "value": "machine"
       }
     },
     {
-      "rule": "Not from the Americas",
+      "rule": "Not a comedy",
       "test": {
-        "tag": "origin",
+        "tag": "genre",
         "op": "!=",
-        "value": "americas"
+        "value": "comedy"
       }
     },
     {
-      "rule": "Mainly for rivers or lakes",
+      "rule": "Came out in 1995 or later",
       "test": {
-        "tag": "rivers",
+        "tag": "year",
+        "op": ">=",
+        "value": 1995
+      }
+    },
+    {
+      "rule": "Part of a bigger franchise",
+      "test": {
+        "tag": "series",
         "op": "==",
         "value": true
       }
     },
     {
-      "rule": "Holds one or two people",
+      "rule": "Not based on a book or comic",
       "test": {
-        "tag": "size",
-        "op": "<",
-        "value": 2
-      }
-    },
-    {
-      "rule": "Moved with oars or paddles",
-      "test": {
-        "tag": "power",
+        "tag": "basedOnBook",
         "op": "==",
-        "value": "oars"
+        "value": false
       }
     }
   ]

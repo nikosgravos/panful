@@ -1,35 +1,11 @@
 {
-  "id": "cat-americas",
+  "id": "seaanimal-smallfish",
   "area": "nature",
-  "prompt": "Name a cat",
-  "poolId": "cat",
+  "prompt": "Name a sea animal",
+  "poolId": "seaanimal",
   "difficulty": "medium",
-  "vein": "Plain short-haired cats from the Americas",
+  "vein": "Small harmless fish nobody eats",
   "filters": [
-    {
-      "rule": "No spots",
-      "test": {
-        "tag": "spots",
-        "op": "==",
-        "value": false
-      }
-    },
-    {
-      "rule": "Can't roar",
-      "test": {
-        "tag": "roars",
-        "op": "==",
-        "value": false
-      }
-    },
-    {
-      "rule": "Not long-haired",
-      "test": {
-        "tag": "longHair",
-        "op": "==",
-        "value": false
-      }
-    },
     {
       "rule": "Name is one word",
       "test": {
@@ -39,11 +15,35 @@
       }
     },
     {
-      "rule": "From the Americas",
+      "rule": "Smaller than a person",
       "test": {
-        "tag": "from",
+        "tag": "big",
         "op": "==",
-        "value": "americas"
+        "value": false
+      }
+    },
+    {
+      "rule": "Not commonly eaten",
+      "test": {
+        "tag": "eaten",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Can't sting or poison you",
+      "test": {
+        "tag": "stings",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "A fish",
+      "test": {
+        "tag": "class",
+        "op": "==",
+        "value": "fish"
       }
     }
   ]

@@ -1,47 +1,47 @@
 {
-  "id": "sandwich-meat-cheese-roll",
+  "id": "coffeetea-milky",
   "area": "food",
-  "prompt": "Name a sandwich",
-  "poolId": "sandwich",
+  "prompt": "Name a coffee or tea",
+  "poolId": "coffeetea",
   "difficulty": "easy",
-  "vein": "Meat and cheese in a roll",
+  "vein": "Plain milky coffees without foam",
   "filters": [
     {
-      "rule": "No bacon",
+      "rule": "Didn't start in Asia",
       "test": {
-        "tag": "bacon",
+        "tag": "origin",
+        "op": "!=",
+        "value": "asia"
+      }
+    },
+    {
+      "rule": "A coffee",
+      "test": {
+        "tag": "drink",
+        "op": "==",
+        "value": "coffee"
+      }
+    },
+    {
+      "rule": "Made with milk",
+      "test": {
+        "tag": "milk",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "No added flavour",
+      "test": {
+        "tag": "flavoured",
         "op": "==",
         "value": false
       }
     },
     {
-      "rule": "Has meat in it",
+      "rule": "No thick foam on top",
       "test": {
-        "tag": "meat",
-        "op": "==",
-        "value": true
-      }
-    },
-    {
-      "rule": "Not on sliced bread",
-      "test": {
-        "tag": "bread",
-        "op": "!=",
-        "value": "sliced"
-      }
-    },
-    {
-      "rule": "Has cheese in it",
-      "test": {
-        "tag": "cheese",
-        "op": "==",
-        "value": true
-      }
-    },
-    {
-      "rule": "Not named after a person/place",
-      "test": {
-        "tag": "namedAfter",
+        "tag": "foam",
         "op": "==",
         "value": false
       }

@@ -1,49 +1,49 @@
 {
-  "id": "cartoon-hanna-barbera-humans",
-  "area": "screen",
-  "prompt": "Name a cartoon character",
-  "poolId": "cartoon",
+  "id": "fish-dangerous-tropical",
+  "area": "nature",
+  "prompt": "Name a fish",
+  "poolId": "fish",
   "difficulty": "medium",
-  "vein": "Hanna-Barbera's humans",
+  "vein": "Dangerous fish of warm waters",
   "filters": [
     {
-      "rule": "Wears clothes",
+      "rule": "Not kept as a pet",
       "test": {
-        "tag": "clothes",
-        "op": "==",
-        "value": true
-      }
-    },
-    {
-      "rule": "Not from a grown-up cartoon",
-      "test": {
-        "tag": "forAdults",
+        "tag": "pet",
         "op": "==",
         "value": false
       }
     },
     {
-      "rule": "Created in the USA",
+      "rule": "Not something people eat",
       "test": {
-        "tag": "country",
+        "tag": "eaten",
         "op": "==",
-        "value": "usa"
+        "value": false
       }
     },
     {
-      "rule": "A human",
+      "rule": "A one-word name",
       "test": {
-        "tag": "species",
+        "tag": "words",
         "op": "==",
-        "value": "human"
+        "value": 1
       }
     },
     {
-      "rule": "Made by Hanna-Barbera",
+      "rule": "Can hurt people",
       "test": {
-        "tag": "studio",
+        "tag": "dangerous",
         "op": "==",
-        "value": "hannabarbera"
+        "value": true
+      }
+    },
+    {
+      "rule": "Lives in tropical waters",
+      "test": {
+        "tag": "tropical",
+        "op": "==",
+        "value": true
       }
     }
   ]

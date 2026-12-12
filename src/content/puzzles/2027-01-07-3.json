@@ -1,49 +1,49 @@
 {
-  "id": "farm-small-meat",
-  "area": "nature",
-  "prompt": "Name a farm animal",
-  "poolId": "farm",
+  "id": "pairs-handheld-matching",
+  "area": "home",
+  "prompt": "Name something that comes in pairs",
+  "poolId": "pairs",
   "difficulty": "medium",
-  "vein": "Small four-legged meat animals",
+  "vein": "Hand-sized pairs you don't wear",
   "filters": [
     {
-      "rule": "Its eggs aren't eaten",
+      "rule": "No separate left and right",
       "test": {
-        "tag": "eggs",
+        "tag": "leftRight",
         "op": "==",
         "value": false
       }
     },
     {
-      "rule": "Eaten as meat",
+      "rule": "Not made of fabric",
       "test": {
-        "tag": "meat",
-        "op": "==",
-        "value": true
+        "tag": "material",
+        "op": "!=",
+        "value": "fabric"
       }
     },
     {
-      "rule": "Lighter than a grown-up",
+      "rule": "Fits in your hand",
       "test": {
-        "tag": "big",
-        "op": "==",
-        "value": false
+        "tag": "size",
+        "op": "<",
+        "value": 2
       }
     },
     {
-      "rule": "Gives no wool",
+      "rule": "Not clothing or accessories",
       "test": {
-        "tag": "wool",
-        "op": "==",
-        "value": false
+        "tag": "kind",
+        "op": "!=",
+        "value": "clothing"
       }
     },
     {
-      "rule": "Four legs",
+      "rule": "Not worn or part of a body",
       "test": {
-        "tag": "legs",
-        "op": ">=",
-        "value": 4
+        "tag": "where",
+        "op": "==",
+        "value": "none"
       }
     }
   ]

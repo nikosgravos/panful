@@ -1,50 +1,51 @@
 {
-  "id": "rabbitbearfox-toons",
-  "area": "screen",
-  "prompt": "Name a rabbit, bear or fox",
-  "poolId": "rabbitbearfox",
+  "id": "flower-orange-americas",
+  "area": "nature",
+  "prompt": "Name a flower",
+  "poolId": "flower",
   "difficulty": "hard",
-  "vein": "Talking, clothed rabbits from screen and games",
+  "vein": "Orange flowers from the Americas",
   "filters": [
     {
-      "rule": "Not from a book",
+      "rule": "Comes in orange",
       "test": {
-        "tag": "medium",
-        "op": "!=",
-        "value": "book"
+        "tag": "colours",
+        "op": "includes",
+        "value": "orange"
       }
     },
     {
-      "rule": "First seen before 1995",
+      "rule": "Doesn't grow on a bush or tree",
       "test": {
-        "tag": "debut",
-        "op": "<",
-        "value": 1995
-      }
-    },
-    {
-      "rule": "A rabbit or hare",
-      "test": {
-        "tag": "animal",
+        "tag": "woody",
         "op": "==",
-        "value": "rabbit"
+        "value": false
       }
     },
     {
-      "rule": "Wears clothes",
+      "rule": "Not known for its scent",
       "test": {
-        "tag": "clothes",
+        "tag": "scent",
         "op": "==",
-        "value": true
+        "value": false
       }
     },
     {
-      "rule": "Talks",
+      "rule": "No bulb, corm or tuber",
       "test": {
-        "tag": "talks",
+        "tag": "bulb",
         "op": "==",
-        "value": true
+        "value": false
       }
+    },
+    {
+      "rule": "Native to the Americas",
+      "test": {
+        "tag": "native",
+        "op": "==",
+        "value": "americas"
+      },
+      "ifMissing": "fails"
     }
   ]
 }

@@ -1,49 +1,49 @@
 {
-  "id": "cereal-kelloggs-not-corn",
+  "id": "breakfast-fryup",
   "area": "food",
-  "prompt": "Name a breakfast cereal",
-  "poolId": "cereal",
+  "prompt": "Name a breakfast food",
+  "poolId": "breakfast",
   "difficulty": "easy",
-  "vein": "Kellogg's cereals not made of corn",
+  "vein": "Fried bits of a full English",
   "filters": [
     {
-      "rule": "Not made from corn",
+      "rule": "Served hot",
       "test": {
-        "tag": "grain",
-        "op": "!=",
-        "value": "corn"
+        "tag": "hot",
+        "op": "==",
+        "value": true
       }
     },
     {
-      "rule": "Not a sugary kids' cereal",
+      "rule": "Part of a full English fry-up",
       "test": {
-        "tag": "sugary",
+        "tag": "fryup",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "Not eaten with your hands",
+      "test": {
+        "tag": "handheld",
         "op": "==",
         "value": false
       }
     },
     {
-      "rule": "Not biscuit or square-shaped",
+      "rule": "Fried until crisp or golden",
       "test": {
-        "tag": "shape",
-        "op": "!=",
-        "value": "squares"
+        "tag": "fried",
+        "op": "==",
+        "value": true
       }
     },
     {
-      "rule": "No dried fruit",
+      "rule": "A name of two or more words",
       "test": {
-        "tag": "fruit",
-        "op": "==",
-        "value": false
-      }
-    },
-    {
-      "rule": "Made by Kellogg's",
-      "test": {
-        "tag": "parent",
-        "op": "==",
-        "value": "kelloggs"
+        "tag": "words",
+        "op": ">=",
+        "value": 2
       }
     }
   ]

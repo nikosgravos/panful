@@ -1,49 +1,49 @@
 {
-  "id": "fictionalplace-old-otherworlds",
-  "area": "screen",
-  "prompt": "Name a fictional place",
-  "poolId": "fictionalplace",
+  "id": "gameseries-old-filmed",
+  "area": "games",
+  "prompt": "Name a video game series",
+  "poolId": "gameseries",
   "difficulty": "easy",
-  "vein": "Old non-British worlds away from Earth",
+  "vein": "Old series turned into films",
   "filters": [
     {
-      "rule": "First appeared before 1985",
+      "rule": "First game before 2000",
       "test": {
         "tag": "debut",
         "op": "<",
-        "value": 1985
+        "value": 2000
       }
     },
     {
-      "rule": "Creator isn't British",
+      "rule": "Not named after its hero",
       "test": {
-        "tag": "from",
-        "op": "!=",
-        "value": "uk"
-      }
-    },
-    {
-      "rule": "Not from a comic",
-      "test": {
-        "tag": "medium",
-        "op": "!=",
-        "value": "comic"
-      }
-    },
-    {
-      "rule": "Not on water or an island",
-      "test": {
-        "tag": "water",
+        "tag": "namedAfterHero",
         "op": "==",
         "value": false
       }
     },
     {
-      "rule": "Not on Earth",
+      "rule": "Made into a film",
       "test": {
-        "tag": "earth",
+        "tag": "film",
         "op": "==",
-        "value": false
+        "value": true
+      }
+    },
+    {
+      "rule": "Not a role-playing game",
+      "test": {
+        "tag": "genre",
+        "op": "!=",
+        "value": "rpg"
+      }
+    },
+    {
+      "rule": "Name has two or more words",
+      "test": {
+        "tag": "words",
+        "op": ">=",
+        "value": 2
       }
     }
   ]

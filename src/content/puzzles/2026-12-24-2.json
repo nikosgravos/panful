@@ -1,49 +1,49 @@
 {
-  "id": "prickly-eaten",
-  "area": "nature",
-  "prompt": "Name something prickly",
-  "poolId": "prickly",
+  "id": "vehicle-open-air",
+  "area": "culture",
+  "prompt": "Name a vehicle",
+  "poolId": "vehicle",
   "difficulty": "easy",
-  "vein": "Prickly things people eat, from outside Europe",
+  "vein": "Open-air rides with no engine",
   "filters": [
     {
-      "rule": "Not from Europe",
+      "rule": "Not public transport",
       "test": {
-        "tag": "from",
-        "op": "!=",
-        "value": "europe"
-      }
-    },
-    {
-      "rule": "Not a plant (fruit is fine)",
-      "test": {
-        "tag": "kind",
-        "op": "!=",
-        "value": "plant"
-      }
-    },
-    {
-      "rule": "Not made of metal",
-      "test": {
-        "tag": "metal",
+        "tag": "public",
         "op": "==",
         "value": false
       }
     },
     {
-      "rule": "People eat it",
+      "rule": "Fewer than three wheels",
       "test": {
-        "tag": "eaten",
+        "tag": "wheelCount",
+        "op": "<",
+        "value": 3
+      }
+    },
+    {
+      "rule": "You ride out in the open air",
+      "test": {
+        "tag": "open",
         "op": "==",
         "value": true
       }
     },
     {
-      "rule": "Name is one word",
+      "rule": "Doesn't go on water",
       "test": {
-        "tag": "words",
+        "tag": "travels",
+        "op": "!=",
+        "value": "water"
+      }
+    },
+    {
+      "rule": "Has no engine or motor",
+      "test": {
+        "tag": "engine",
         "op": "==",
-        "value": 1
+        "value": false
       }
     }
   ]

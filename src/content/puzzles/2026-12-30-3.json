@@ -1,49 +1,49 @@
 {
-  "id": "mjsong-dangerous-misses",
-  "area": "music",
-  "prompt": "Name a Michael Jackson song",
-  "poolId": "mjsong",
+  "id": "cake-british-named",
+  "area": "food",
+  "prompt": "Name a cake",
+  "poolId": "cake",
   "difficulty": "medium",
-  "vein": "Dangerous songs that missed No. 1",
+  "vein": "British cakes named after people or places",
   "filters": [
     {
-      "rule": "Title has two or more words",
+      "rule": "Not a chocolate cake",
       "test": {
-        "tag": "words",
-        "op": ">=",
-        "value": 2
-      }
-    },
-    {
-      "rule": "Michael helped write it",
-      "test": {
-        "tag": "writtenByMJ",
-        "op": "==",
-        "value": true
-      }
-    },
-    {
-      "rule": "Never a US No. 1",
-      "test": {
-        "tag": "usNumber1",
+        "tag": "chocolate",
         "op": "==",
         "value": false
       }
     },
     {
-      "rule": "Released in 1990 or later",
+      "rule": "Not made in stacked layers",
       "test": {
-        "tag": "year",
-        "op": ">=",
-        "value": 1990
+        "tag": "layers",
+        "op": "==",
+        "value": false
       }
     },
     {
-      "rule": "From the album Dangerous",
+      "rule": "Comes from the UK",
       "test": {
-        "tag": "album",
+        "tag": "origin",
         "op": "==",
-        "value": "dangerous"
+        "value": "uk"
+      }
+    },
+    {
+      "rule": "No alcohol in it",
+      "test": {
+        "tag": "alcohol",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Named after a person or place",
+      "test": {
+        "tag": "namedAfter",
+        "op": "==",
+        "value": true
       }
     }
   ]

@@ -1,47 +1,47 @@
 {
-  "id": "uniform-outdoor",
-  "area": "culture",
-  "prompt": "Name a job with a uniform",
-  "poolId": "uniform",
+  "id": "river-capital-crossers",
+  "area": "world",
+  "prompt": "Name a river",
+  "poolId": "river",
   "difficulty": "medium",
-  "vein": "Unarmed hat-wearers working outdoors",
+  "vein": "Border-crossing rivers through capitals, beyond Europe",
   "filters": [
     {
-      "rule": "Wears a hat or helmet",
+      "rule": "Flows through 2+ countries",
       "test": {
-        "tag": "hat",
+        "tag": "international",
         "op": "==",
         "value": true
       }
     },
     {
-      "rule": "Job name is one word",
+      "rule": "Under 5,000 km long",
       "test": {
-        "tag": "words",
-        "op": "==",
-        "value": 1
+        "tag": "length",
+        "op": "!=",
+        "value": "over5000"
       }
     },
     {
-      "rule": "Works mainly outdoors",
+      "rule": "Flows through a capital city",
       "test": {
-        "tag": "outdoors",
+        "tag": "capital",
         "op": "==",
         "value": true
       }
     },
     {
-      "rule": "Not an emergency service",
+      "rule": "Not in Europe",
       "test": {
-        "tag": "emergency",
-        "op": "==",
-        "value": false
+        "tag": "continent",
+        "op": "!=",
+        "value": "europe"
       }
     },
     {
-      "rule": "Doesn't carry a weapon",
+      "rule": "Not also a country or state",
       "test": {
-        "tag": "armed",
+        "tag": "namedPlace",
         "op": "==",
         "value": false
       }

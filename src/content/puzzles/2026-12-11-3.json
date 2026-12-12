@@ -1,0 +1,50 @@
+{
+  "id": "festival-old-campouts",
+  "area": "music",
+  "prompt": "Name a music festival",
+  "poolId": "festival",
+  "difficulty": "medium",
+  "vein": "Old one-word camping festivals",
+  "filters": [
+    {
+      "rule": "Plays a mix of genres",
+      "test": {
+        "tag": "genre",
+        "op": "==",
+        "value": "mixed"
+      }
+    },
+    {
+      "rule": "First held before 1995",
+      "test": {
+        "tag": "founded",
+        "op": "<",
+        "value": 1995
+      }
+    },
+    {
+      "rule": "Not held in the UK",
+      "test": {
+        "tag": "from",
+        "op": "!=",
+        "value": "uk"
+      }
+    },
+    {
+      "rule": "You can camp there",
+      "test": {
+        "tag": "camping",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "A one-word name",
+      "test": {
+        "tag": "words",
+        "op": "==",
+        "value": 1
+      }
+    }
+  ]
+}

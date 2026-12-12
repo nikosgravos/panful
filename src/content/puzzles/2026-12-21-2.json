@@ -1,49 +1,49 @@
 {
-  "id": "sauce-hot-homemade",
-  "area": "food",
-  "prompt": "Name a sauce",
-  "poolId": "sauce",
+  "id": "mobilegame-console-ports",
+  "area": "games",
+  "prompt": "Name a mobile game",
+  "poolId": "mobilegame",
   "difficulty": "easy",
-  "vein": "Hot homemade sauces with one-word names",
+  "vein": "Newer PC and console hits",
   "filters": [
     {
-      "rule": "A one-word name",
+      "rule": "Hero isn't an animal",
       "test": {
-        "tag": "words",
-        "op": "==",
-        "value": 1
-      }
-    },
-    {
-      "rule": "Not spicy",
-      "test": {
-        "tag": "spicy",
+        "tag": "animal",
         "op": "==",
         "value": false
       }
     },
     {
-      "rule": "Not usually from a bottle",
+      "rule": "Not a runner or one-tap game",
       "test": {
-        "tag": "bottled",
-        "op": "==",
-        "value": false
-      }
-    },
-    {
-      "rule": "Served hot",
-      "test": {
-        "tag": "servedHot",
-        "op": "==",
-        "value": true
-      }
-    },
-    {
-      "rule": "Not brown",
-      "test": {
-        "tag": "colour",
+        "tag": "genre",
         "op": "!=",
-        "value": "brown"
+        "value": "runner"
+      }
+    },
+    {
+      "rule": "Started out on PC or console",
+      "test": {
+        "tag": "phoneFirst",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Not made in Sweden",
+      "test": {
+        "tag": "from",
+        "op": "!=",
+        "value": "sweden"
+      }
+    },
+    {
+      "rule": "Came out in 2015 or later",
+      "test": {
+        "tag": "year",
+        "op": ">=",
+        "value": 2015
       }
     }
   ]

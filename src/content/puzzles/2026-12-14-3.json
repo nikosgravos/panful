@@ -1,49 +1,49 @@
 {
-  "id": "taylorsong-1989-misses",
-  "area": "music",
-  "prompt": "Name a Taylor Swift song",
-  "poolId": "taylorsong",
+  "id": "carbrand-animal-luxury",
+  "area": "culture",
+  "prompt": "Name a car brand",
+  "poolId": "carbrand",
   "difficulty": "medium",
-  "vein": "1989 singles that missed No. 1",
+  "vein": "Luxury badges with animals, free of VW",
   "filters": [
     {
-      "rule": "Has an official music video",
+      "rule": "Founded in 1920 or later",
       "test": {
-        "tag": "video",
+        "tag": "founded",
+        "op": ">=",
+        "value": 1920
+      }
+    },
+    {
+      "rule": "Not Japanese",
+      "test": {
+        "tag": "country",
+        "op": "!=",
+        "value": "japan"
+      }
+    },
+    {
+      "rule": "A luxury or sports brand",
+      "test": {
+        "tag": "luxury",
         "op": "==",
         "value": true
       }
     },
     {
-      "rule": "Never reached US No. 1",
+      "rule": "An animal on its logo",
       "test": {
-        "tag": "number1",
+        "tag": "animal",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "Not owned by Volkswagen",
+      "test": {
+        "tag": "vw",
         "op": "==",
         "value": false
-      }
-    },
-    {
-      "rule": "Not a country song",
-      "test": {
-        "tag": "country",
-        "op": "==",
-        "value": false
-      }
-    },
-    {
-      "rule": "Came out before 2015",
-      "test": {
-        "tag": "year",
-        "op": "<",
-        "value": 2015
-      }
-    },
-    {
-      "rule": "Not on the album Red",
-      "test": {
-        "tag": "album",
-        "op": "!=",
-        "value": "red"
       }
     }
   ]

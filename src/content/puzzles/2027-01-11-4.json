@@ -1,49 +1,49 @@
 {
-  "id": "houseplant-shady-toxic",
-  "area": "home",
-  "prompt": "Name a houseplant",
-  "poolId": "houseplant",
+  "id": "exercise-kit-cardio",
+  "area": "sport",
+  "prompt": "Name an exercise",
+  "poolId": "exercise",
   "difficulty": "medium",
-  "vein": "Shade-proof plain greens that pets mustn't eat",
+  "vein": "One-word cardio that needs some kit",
   "filters": [
     {
-      "rule": "Poisonous to cats or dogs",
+      "rule": "Not named after anything",
       "test": {
-        "tag": "toxicPets",
-        "op": "==",
-        "value": true
-      }
-    },
-    {
-      "rule": "Under a metre tall indoors",
-      "test": {
-        "tag": "size",
-        "op": "!=",
-        "value": "large"
-      }
-    },
-    {
-      "rule": "Copes with low light",
-      "test": {
-        "tag": "lowLight",
-        "op": "==",
-        "value": true
-      }
-    },
-    {
-      "rule": "Plain green leaves",
-      "test": {
-        "tag": "patterned",
+        "tag": "namedAfter",
         "op": "==",
         "value": false
       }
     },
     {
-      "rule": "Not from the Americas",
+      "rule": "Not done on the floor",
       "test": {
-        "tag": "nativeTo",
+        "tag": "floor",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Needs some equipment",
+      "test": {
+        "tag": "equipment",
         "op": "!=",
-        "value": "americas"
+        "value": "none"
+      }
+    },
+    {
+      "rule": "A one-word name",
+      "test": {
+        "tag": "words",
+        "op": "==",
+        "value": 1
+      }
+    },
+    {
+      "rule": "Gets your heart pumping",
+      "test": {
+        "tag": "cardio",
+        "op": "==",
+        "value": true
       }
     }
   ]

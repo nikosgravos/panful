@@ -1,47 +1,47 @@
 {
-  "id": "greenfood-cooked-leaves",
-  "area": "food",
-  "prompt": "Name a green food",
-  "poolId": "greenfood",
+  "id": "shoe-slipons",
+  "area": "home",
+  "prompt": "Name a type of shoe",
+  "poolId": "shoe",
   "difficulty": "easy",
-  "vein": "European leafy greens you cook",
+  "vein": "Slip-ons that cover your toes",
   "filters": [
     {
-      "rule": "No peel, pod or shell",
+      "rule": "Doesn't cover the ankle",
       "test": {
-        "tag": "peel",
+        "tag": "ankle",
         "op": "==",
         "value": false
       }
     },
     {
-      "rule": "Not from a tree, bush or vine",
+      "rule": "No laces",
       "test": {
-        "tag": "grows",
+        "tag": "laces",
         "op": "==",
-        "value": "plant"
+        "value": false
       }
     },
     {
-      "rule": "You eat the leaves",
+      "rule": "Not mostly worn by women",
       "test": {
-        "tag": "leafy",
+        "tag": "womens",
         "op": "==",
-        "value": true
+        "value": false
       }
     },
     {
-      "rule": "First grown in Europe",
+      "rule": "Not made of rubber",
       "test": {
-        "tag": "native",
-        "op": "==",
-        "value": "europe"
+        "tag": "material",
+        "op": "!=",
+        "value": "rubber"
       }
     },
     {
-      "rule": "Usually eaten cooked",
+      "rule": "Covers your toes",
       "test": {
-        "tag": "raw",
+        "tag": "open",
         "op": "==",
         "value": false
       }

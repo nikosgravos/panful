@@ -1,49 +1,49 @@
 {
-  "id": "language-semitic",
-  "area": "world",
-  "prompt": "Name a language",
-  "poolId": "language",
+  "id": "lotr-hobbit-new-villains",
+  "area": "screen",
+  "prompt": "Name a Lord of the Rings character",
+  "poolId": "lotr",
   "difficulty": "hard",
-  "vein": "Smaller cousins of Arabic",
+  "vein": "Villains new to the Hobbit films",
   "filters": [
     {
-      "rule": "Not an official UN language",
+      "rule": "Never carried the One Ring",
       "test": {
-        "tag": "unOfficial",
+        "tag": "ringBearer",
         "op": "==",
         "value": false
       }
     },
     {
-      "rule": "Not written in A–Z letters",
+      "rule": "Not in the Fellowship",
       "test": {
-        "tag": "script",
-        "op": "!=",
-        "value": "latin"
-      }
-    },
-    {
-      "rule": "Not named after a country",
-      "test": {
-        "tag": "namedCountry",
+        "tag": "fellowshipMember",
         "op": "==",
         "value": false
       }
     },
     {
-      "rule": "Under 100 million speakers",
+      "rule": "Appears in The Hobbit films",
       "test": {
-        "tag": "size",
-        "op": "!=",
-        "value": "huge"
+        "tag": "inHobbit",
+        "op": "==",
+        "value": true
       }
     },
     {
-      "rule": "A Semitic language",
+      "rule": "A villain",
       "test": {
-        "tag": "family",
+        "tag": "villain",
         "op": "==",
-        "value": "semitic"
+        "value": true
+      }
+    },
+    {
+      "rule": "First seen in a Hobbit film",
+      "test": {
+        "tag": "debut",
+        "op": ">=",
+        "value": 2010
       }
     }
   ]

@@ -1,49 +1,49 @@
 {
-  "id": "subject-languages",
-  "area": "culture",
-  "prompt": "Name a school subject",
-  "poolId": "subject",
+  "id": "prickly-eaten",
+  "area": "nature",
+  "prompt": "Name something prickly",
+  "poolId": "prickly",
   "difficulty": "easy",
-  "vein": "Foreign languages",
+  "vein": "Prickly things people eat, from outside Europe",
   "filters": [
     {
-      "rule": "Not marked mostly on essays",
+      "rule": "Not from Europe",
       "test": {
-        "tag": "essays",
+        "tag": "from",
+        "op": "!=",
+        "value": "europe"
+      }
+    },
+    {
+      "rule": "Not a plant (fruit is fine)",
+      "test": {
+        "tag": "kind",
+        "op": "!=",
+        "value": "plant"
+      }
+    },
+    {
+      "rule": "Not made of metal",
+      "test": {
+        "tag": "metal",
         "op": "==",
         "value": false
       }
     },
     {
-      "rule": "Not taught at primary school",
+      "rule": "People eat it",
       "test": {
-        "tag": "primary",
+        "tag": "eaten",
         "op": "==",
-        "value": false
+        "value": true
       }
     },
     {
-      "rule": "Not about numbers",
+      "rule": "Name is one word",
       "test": {
-        "tag": "numbers",
+        "tag": "words",
         "op": "==",
-        "value": false
-      }
-    },
-    {
-      "rule": "Name doesn't end in -ology",
-      "test": {
-        "tag": "endsOlogy",
-        "op": "==",
-        "value": false
-      }
-    },
-    {
-      "rule": "A language",
-      "test": {
-        "tag": "branch",
-        "op": "==",
-        "value": "language"
+        "value": 1
       }
     }
   ]

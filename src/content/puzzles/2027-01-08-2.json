@@ -1,49 +1,49 @@
 {
-  "id": "karaoke-foreign-band-hits",
-  "area": "music",
-  "prompt": "Name a karaoke song",
-  "poolId": "karaoke",
+  "id": "solarsystem-moonless-sights",
+  "area": "nature",
+  "prompt": "Name something in our solar system",
+  "poolId": "solarsystem",
   "difficulty": "easy",
-  "vein": "Non-American band No. 1s before 1995",
+  "vein": "Rocky sights in the sky with no moons",
   "filters": [
     {
-      "rule": "Came out before 1995",
+      "rule": "Seen in the night sky",
       "test": {
-        "tag": "released",
-        "op": "<",
-        "value": 1995
-      }
-    },
-    {
-      "rule": "Reached No. 1 in the US or UK",
-      "test": {
-        "tag": "number1",
+        "tag": "visible",
         "op": "==",
         "value": true
       }
     },
     {
-      "rule": "Not from a film or musical",
+      "rule": "Not bigger than Earth",
       "test": {
-        "tag": "film",
+        "tag": "size",
+        "op": "!=",
+        "value": "huge"
+      }
+    },
+    {
+      "rule": "Not a moon",
+      "test": {
+        "tag": "kind",
+        "op": "!=",
+        "value": "moon"
+      }
+    },
+    {
+      "rule": "Made of rock or ice, not gas",
+      "test": {
+        "tag": "rocky",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "Has no moons of its own",
+      "test": {
+        "tag": "moons",
         "op": "==",
         "value": false
-      }
-    },
-    {
-      "rule": "Sung by a band",
-      "test": {
-        "tag": "singer",
-        "op": "==",
-        "value": "band"
-      }
-    },
-    {
-      "rule": "Not by an American act",
-      "test": {
-        "tag": "from",
-        "op": "!=",
-        "value": "usa"
       }
     }
   ]

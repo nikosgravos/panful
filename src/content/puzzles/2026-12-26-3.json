@@ -1,47 +1,47 @@
 {
-  "id": "watersport-poolteam",
-  "area": "sport",
-  "prompt": "Name a water sport",
-  "poolId": "watersport",
+  "id": "instrument-orchestra-wood",
+  "area": "music",
+  "prompt": "Name a musical instrument",
+  "poolId": "instrument",
   "difficulty": "medium",
-  "vein": "Olympic team events in the pool",
+  "vein": "Wooden orchestra instruments you can't march with",
   "filters": [
     {
-      "rule": "Not done at sea",
+      "rule": "Not a keyboard instrument",
       "test": {
-        "tag": "sea",
-        "op": "==",
-        "value": false
+        "tag": "family",
+        "op": "!=",
+        "value": "keyboard"
       }
     },
     {
-      "rule": "No engine involved",
+      "rule": "Plays in a symphony orchestra",
       "test": {
-        "tag": "motor",
-        "op": "==",
-        "value": false
-      }
-    },
-    {
-      "rule": "Done as a team",
-      "test": {
-        "tag": "team",
+        "tag": "orchestra",
         "op": "==",
         "value": true
       }
     },
     {
-      "rule": "At the Paris 2024 Olympics",
+      "rule": "Not made of metal",
       "test": {
-        "tag": "olympic",
+        "tag": "metal",
         "op": "==",
-        "value": true
+        "value": false
       }
     },
     {
-      "rule": "Not in a boat",
+      "rule": "Not played with a bow",
       "test": {
-        "tag": "boat",
+        "tag": "bow",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Can't be played marching",
+      "test": {
+        "tag": "march",
         "op": "==",
         "value": false
       }

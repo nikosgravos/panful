@@ -1,49 +1,49 @@
 {
-  "id": "partygame-kids-knockout",
+  "id": "toy-us-brands",
   "area": "games",
-  "prompt": "Name a party game",
-  "poolId": "partygame",
+  "prompt": "Name a toy",
+  "poolId": "toy",
   "difficulty": "easy",
-  "vein": "Kids' knockout games",
+  "vein": "American toy brands for indoors",
   "filters": [
     {
-      "rule": "Not a branded game",
+      "rule": "Not a doll, figure or animal",
       "test": {
-        "tag": "brandName",
+        "tag": "figure",
         "op": "==",
         "value": false
       }
     },
     {
-      "rule": "Not played in teams",
+      "rule": "Played with indoors",
       "test": {
-        "tag": "teams",
+        "tag": "outdoor",
         "op": "==",
         "value": false
       }
     },
     {
-      "rule": "A children's party game",
+      "rule": "Doesn't come in lots of pieces",
       "test": {
-        "tag": "kids",
+        "tag": "pieces",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "A brand name",
+      "test": {
+        "tag": "brand",
         "op": "==",
         "value": true
       }
     },
     {
-      "rule": "No blindfold",
+      "rule": "First sold in the USA",
       "test": {
-        "tag": "blindfold",
+        "tag": "from",
         "op": "==",
-        "value": false
-      }
-    },
-    {
-      "rule": "Players get knocked out",
-      "test": {
-        "tag": "elimination",
-        "op": "==",
-        "value": true
+        "value": "usa"
       }
     }
   ]

@@ -1,49 +1,49 @@
 {
-  "id": "toy-us-brands",
-  "area": "games",
-  "prompt": "Name a toy",
-  "poolId": "toy",
+  "id": "superhero-early-avengers",
+  "area": "screen",
+  "prompt": "Name a superhero",
+  "poolId": "superhero",
   "difficulty": "easy",
-  "vein": "American toy brands for indoors",
+  "vein": "Unmasked early Avengers who can't fly",
   "filters": [
     {
-      "rule": "Not a doll, figure or animal",
+      "rule": "A Marvel hero",
       "test": {
-        "tag": "figure",
+        "tag": "publisher",
+        "op": "==",
+        "value": "marvel"
+      }
+    },
+    {
+      "rule": "Can't fly",
+      "test": {
+        "tag": "flies",
         "op": "==",
         "value": false
       }
     },
     {
-      "rule": "Played with indoors",
+      "rule": "First appeared before 1965",
       "test": {
-        "tag": "outdoor",
+        "tag": "debut",
+        "op": "<",
+        "value": 1965
+      }
+    },
+    {
+      "rule": "An Avenger",
+      "test": {
+        "tag": "team",
+        "op": "==",
+        "value": "avengers"
+      }
+    },
+    {
+      "rule": "No mask",
+      "test": {
+        "tag": "mask",
         "op": "==",
         "value": false
-      }
-    },
-    {
-      "rule": "Doesn't come in lots of pieces",
-      "test": {
-        "tag": "pieces",
-        "op": "==",
-        "value": false
-      }
-    },
-    {
-      "rule": "A brand name",
-      "test": {
-        "tag": "brand",
-        "op": "==",
-        "value": true
-      }
-    },
-    {
-      "rule": "First sold in the USA",
-      "test": {
-        "tag": "from",
-        "op": "==",
-        "value": "usa"
       }
     }
   ]

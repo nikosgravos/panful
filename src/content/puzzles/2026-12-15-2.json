@@ -1,47 +1,47 @@
 {
-  "id": "kitchen-old-handheld",
-  "area": "home",
-  "prompt": "Name something in a kitchen",
-  "poolId": "kitchen",
+  "id": "fried-plaindeep",
+  "area": "food",
+  "prompt": "Name a fried food",
+  "poolId": "fried",
   "difficulty": "easy",
-  "vein": "Old one-hand things kept on the shelf",
+  "vein": "Plain deep-fried snacks from outside the Americas",
   "filters": [
     {
-      "rule": "Not kept in a drawer",
+      "rule": "No meat",
       "test": {
-        "tag": "drawer",
+        "tag": "meat",
         "op": "==",
         "value": false
       }
     },
     {
-      "rule": "Doesn't heat food",
+      "rule": "Not from the Americas",
       "test": {
-        "tag": "heats",
-        "op": "==",
-        "value": false
-      }
-    },
-    {
-      "rule": "In kitchens before 1850",
-      "test": {
-        "tag": "invented",
-        "op": "==",
-        "value": "old"
-      }
-    },
-    {
-      "rule": "Not a pot, pan or tray",
-      "test": {
-        "tag": "kind",
+        "tag": "from",
         "op": "!=",
-        "value": "cookware"
+        "value": "americas"
       }
     },
     {
-      "rule": "Held in one hand",
+      "rule": "No batter or breadcrumbs",
       "test": {
-        "tag": "hand",
+        "tag": "coated",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Not made from a dough",
+      "test": {
+        "tag": "dough",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Deep-fried",
+      "test": {
+        "tag": "deep",
         "op": "==",
         "value": true
       }

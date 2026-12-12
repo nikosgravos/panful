@@ -1,49 +1,49 @@
 {
-  "id": "xmassong-crooners",
-  "area": "music",
-  "prompt": "Name a Christmas song",
-  "poolId": "xmassong",
+  "id": "candy-us-rainbow",
+  "area": "food",
+  "prompt": "Name a sweet or candy",
+  "poolId": "candy",
   "difficulty": "easy",
-  "vein": "Feel-good Christmas songs, not British",
+  "vein": "Colourful American candy, loose in the pack",
   "filters": [
     {
-      "rule": "Not a church carol or hymn",
+      "rule": "Pieces aren't wrapped",
       "test": {
-        "tag": "carol",
+        "tag": "wrapped",
         "op": "==",
         "value": false
       }
     },
     {
-      "rule": "Santa isn't in it",
+      "rule": "Lots of colours in one pack",
       "test": {
-        "tag": "santa",
-        "op": "==",
-        "value": false
-      }
-    },
-    {
-      "rule": "\"Christmas\" is in the title",
-      "test": {
-        "tag": "christmasTitle",
+        "tag": "rainbow",
         "op": "==",
         "value": true
       }
     },
     {
-      "rule": "Not a British song",
+      "rule": "A brand name",
       "test": {
-        "tag": "from",
-        "op": "!=",
-        "value": "uk"
+        "tag": "brand",
+        "op": "==",
+        "value": true
       }
     },
     {
-      "rule": "About festive fun and cheer",
+      "rule": "No gelatine",
       "test": {
-        "tag": "about",
+        "tag": "gelatine",
         "op": "==",
-        "value": "party"
+        "value": false
+      }
+    },
+    {
+      "rule": "First made in the USA",
+      "test": {
+        "tag": "from",
+        "op": "==",
+        "value": "usa"
       }
     }
   ]

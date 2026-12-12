@@ -1,47 +1,47 @@
 {
-  "id": "musical-british-book-shows",
-  "area": "music",
-  "prompt": "Name a musical",
-  "poolId": "musical",
+  "id": "heroteam-nopowers",
+  "area": "screen",
+  "prompt": "Name a team of heroes",
+  "poolId": "heroteam",
   "difficulty": "medium",
-  "vein": "Modern British musicals with new songs",
+  "vein": "Old non-Marvel teams with no superpowers",
   "filters": [
     {
-      "rule": "Has spoken dialogue",
+      "rule": "First seen before 1975",
       "test": {
-        "tag": "sungThrough",
+        "tag": "debut",
+        "op": "<",
+        "value": 1975
+      }
+    },
+    {
+      "rule": "Not Marvel characters",
+      "test": {
+        "tag": "studio",
+        "op": "!=",
+        "value": "marvel"
+      }
+    },
+    {
+      "rule": "No superpowers or magic",
+      "test": {
+        "tag": "powers",
         "op": "==",
         "value": false
       }
     },
     {
-      "rule": "Opened in 1980 or later",
-      "test": {
-        "tag": "opened",
-        "op": ">=",
-        "value": 1980
-      }
-    },
-    {
-      "rule": "Not based on a film",
-      "test": {
-        "tag": "basedOn",
-        "op": "!=",
-        "value": "film"
-      }
-    },
-    {
-      "rule": "Didn't open in the US",
+      "rule": "Not created in the UK",
       "test": {
         "tag": "from",
         "op": "!=",
-        "value": "usa"
+        "value": "uk"
       }
     },
     {
-      "rule": "Not a jukebox musical",
+      "rule": "No number in its name",
       "test": {
-        "tag": "jukebox",
+        "tag": "numberName",
         "op": "==",
         "value": false
       }

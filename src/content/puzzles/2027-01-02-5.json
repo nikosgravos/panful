@@ -1,49 +1,49 @@
 {
-  "id": "element-jewellery-metals",
-  "area": "nature",
-  "prompt": "Name a chemical element",
-  "poolId": "element",
+  "id": "classical-sung-before-1810",
+  "area": "music",
+  "prompt": "Name a piece of classical music",
+  "poolId": "classical",
   "difficulty": "hard",
-  "vein": "Silvery metals made into jewellery",
+  "vein": "Sung pieces from before 1810",
   "filters": [
     {
-      "rule": "Silvery or grey in colour",
+      "rule": "Not purely orchestral",
       "test": {
-        "tag": "colour",
-        "op": "==",
-        "value": "silvery"
+        "tag": "kind",
+        "op": "!=",
+        "value": "orchestra"
       }
     },
     {
-      "rule": "Symbol comes from its name",
+      "rule": "Composer not from Germany",
       "test": {
-        "tag": "symbolMatches",
-        "op": "==",
-        "value": true
+        "tag": "from",
+        "op": "!=",
+        "value": "germany"
       }
     },
     {
-      "rule": "Not radioactive",
+      "rule": "No animal in it",
       "test": {
-        "tag": "radioactive",
+        "tag": "animal",
         "op": "==",
         "value": false
       }
     },
     {
-      "rule": "A transition metal",
+      "rule": "Has singing",
       "test": {
-        "tag": "family",
+        "tag": "sung",
         "op": "==",
-        "value": "transition"
+        "value": true
       }
     },
     {
-      "rule": "Made into jewellery",
+      "rule": "Written before 1810",
       "test": {
-        "tag": "jewellery",
-        "op": "==",
-        "value": true
+        "tag": "year",
+        "op": "<",
+        "value": 1810
       }
     }
   ]

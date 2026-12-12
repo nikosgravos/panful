@@ -1,49 +1,49 @@
 {
-  "id": "kitchen-plastic-blades",
-  "area": "home",
-  "prompt": "Name something in a kitchen",
-  "poolId": "kitchen",
+  "id": "language-semitic",
+  "area": "world",
+  "prompt": "Name a language",
+  "poolId": "language",
   "difficulty": "hard",
-  "vein": "Plastic machines with spinning blades",
+  "vein": "Smaller cousins of Arabic",
   "filters": [
     {
-      "rule": "Not a utensil",
+      "rule": "Not an official UN language",
       "test": {
-        "tag": "kind",
-        "op": "!=",
-        "value": "utensil"
-      }
-    },
-    {
-      "rule": "Needs electricity",
-      "test": {
-        "tag": "electric",
-        "op": "==",
-        "value": true
-      }
-    },
-    {
-      "rule": "Invented after 1850",
-      "test": {
-        "tag": "invented",
-        "op": "==",
-        "value": "modern"
-      }
-    },
-    {
-      "rule": "Not mostly metal",
-      "test": {
-        "tag": "metal",
+        "tag": "unOfficial",
         "op": "==",
         "value": false
       }
     },
     {
-      "rule": "Has a blade",
+      "rule": "Not written in A–Z letters",
       "test": {
-        "tag": "blade",
+        "tag": "script",
+        "op": "!=",
+        "value": "latin"
+      }
+    },
+    {
+      "rule": "Not named after a country",
+      "test": {
+        "tag": "namedCountry",
         "op": "==",
-        "value": true
+        "value": false
+      }
+    },
+    {
+      "rule": "Under 100 million speakers",
+      "test": {
+        "tag": "size",
+        "op": "!=",
+        "value": "huge"
+      }
+    },
+    {
+      "rule": "A Semitic language",
+      "test": {
+        "tag": "family",
+        "op": "==",
+        "value": "semitic"
       }
     }
   ]

@@ -1,49 +1,49 @@
 {
-  "id": "vegetable-green-americas",
-  "area": "food",
-  "prompt": "Name a vegetable",
-  "poolId": "vegetable",
+  "id": "philosopher-ancient",
+  "area": "culture",
+  "prompt": "Name a philosopher",
+  "poolId": "philosopher",
   "difficulty": "hard",
-  "vein": "Green, cooked, and first grown in the Americas",
+  "vein": "Ancient non-Greek thinkers who died in peace",
   "filters": [
     {
-      "rule": "Not in the cabbage family",
+      "rule": "Born before the year 1000",
       "test": {
-        "tag": "cabbage",
+        "tag": "born",
+        "op": "<",
+        "value": 1000
+      }
+    },
+    {
+      "rule": "Not famous for politics",
+      "test": {
+        "tag": "politics",
         "op": "==",
         "value": false
       }
     },
     {
-      "rule": "First grown in the Americas",
+      "rule": "Not a religious figure",
       "test": {
-        "tag": "americas",
-        "op": "==",
-        "value": true
-      }
-    },
-    {
-      "rule": "Grows above ground",
-      "test": {
-        "tag": "underground",
+        "tag": "religious",
         "op": "==",
         "value": false
       }
     },
     {
-      "rule": "Sold green",
+      "rule": "Not put to death",
       "test": {
-        "tag": "colours",
-        "op": "includes",
-        "value": "green"
+        "tag": "executed",
+        "op": "==",
+        "value": false
       }
     },
     {
-      "rule": "Usually eaten cooked",
+      "rule": "Not Greek",
       "test": {
-        "tag": "raw",
-        "op": "==",
-        "value": false
+        "tag": "from",
+        "op": "!=",
+        "value": "greece"
       }
     }
   ]

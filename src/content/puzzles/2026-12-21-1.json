@@ -1,47 +1,47 @@
 {
-  "id": "job-desk-graduates",
-  "area": "culture",
-  "prompt": "Name a job",
-  "poolId": "job",
+  "id": "cookie-sandwich",
+  "area": "food",
+  "prompt": "Name a biscuit or cookie",
+  "poolId": "cookie",
   "difficulty": "easy",
-  "vein": "Graduate jobs with no uniform and no -er",
+  "vein": "Sandwich biscuits",
   "filters": [
     {
-      "rule": "Name doesn't end in -er",
+      "rule": "Not from America",
       "test": {
-        "tag": "endsEr",
-        "op": "==",
-        "value": false
-      }
-    },
-    {
-      "rule": "Not in human healthcare",
-      "test": {
-        "tag": "field",
+        "tag": "from",
         "op": "!=",
-        "value": "health"
+        "value": "usa"
       }
     },
     {
-      "rule": "Not mainly driving or flying",
+      "rule": "No fruit or jam",
       "test": {
-        "tag": "vehicle",
+        "tag": "fruit",
         "op": "==",
         "value": false
       }
     },
     {
-      "rule": "No uniform",
+      "rule": "No ginger or spice",
       "test": {
-        "tag": "uniform",
+        "tag": "spiced",
         "op": "==",
         "value": false
       }
     },
     {
-      "rule": "Usually needs a degree",
+      "rule": "Not a brand name",
       "test": {
-        "tag": "degree",
+        "tag": "brandName",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Two biscuits with a filling",
+      "test": {
+        "tag": "sandwich",
         "op": "==",
         "value": true
       }

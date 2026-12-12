@@ -1,49 +1,49 @@
 {
-  "id": "bread-european-loaves",
-  "area": "food",
-  "prompt": "Name a bread",
-  "poolId": "bread",
+  "id": "aussie-big-placental",
+  "area": "nature",
+  "prompt": "Name an Australian animal",
+  "poolId": "aussie",
   "difficulty": "medium",
-  "vein": "Savoury European yeast loaves",
+  "vein": "Big four-legged animals without a pouch",
   "filters": [
     {
-      "rule": "Baked in an oven",
+      "rule": "Not threatened",
       "test": {
-        "tag": "cooked",
-        "op": "==",
-        "value": "oven"
-      }
-    },
-    {
-      "rule": "Risen with yeast",
-      "test": {
-        "tag": "rise",
-        "op": "==",
-        "value": "yeast"
-      }
-    },
-    {
-      "rule": "Not a sweet bread",
-      "test": {
-        "tag": "sweet",
+        "tag": "endangered",
         "op": "==",
         "value": false
       }
     },
     {
-      "rule": "Comes from Europe",
+      "rule": "Not a marsupial",
       "test": {
-        "tag": "from",
+        "tag": "marsupial",
         "op": "==",
-        "value": "europe"
+        "value": false
       }
     },
     {
-      "rule": "Shaped like a loaf",
+      "rule": "Has four or more legs",
       "test": {
-        "tag": "shape",
+        "tag": "legs",
+        "op": ">=",
+        "value": 4
+      }
+    },
+    {
+      "rule": "Not venomous or poisonous",
+      "test": {
+        "tag": "venomous",
         "op": "==",
-        "value": "loaf"
+        "value": false
+      }
+    },
+    {
+      "rule": "Weighs more than 10 kg",
+      "test": {
+        "tag": "weight",
+        "op": ">",
+        "value": 10
       }
     }
   ]

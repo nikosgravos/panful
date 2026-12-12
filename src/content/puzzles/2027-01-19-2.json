@@ -1,49 +1,49 @@
 {
-  "id": "clothing-pairs",
-  "area": "home",
-  "prompt": "Name something you wear",
-  "poolId": "clothing",
+  "id": "carbrand-f1-founders",
+  "area": "culture",
+  "prompt": "Name a car brand",
+  "poolId": "carbrand",
   "difficulty": "easy",
-  "vein": "Pairs you don't wear on your feet",
+  "vein": "Luxury racing names, none of them Italian",
   "filters": [
     {
-      "rule": "Worn by men and women alike",
+      "rule": "Not only electric",
       "test": {
-        "tag": "wornBy",
-        "op": "==",
-        "value": "anyone"
-      }
-    },
-    {
-      "rule": "Has no sleeves",
-      "test": {
-        "tag": "sleeves",
+        "tag": "electric",
         "op": "==",
         "value": false
       }
     },
     {
-      "rule": "Not worn on your feet",
+      "rule": "Named after a person",
       "test": {
-        "tag": "body",
-        "op": "!=",
-        "value": "feet"
-      }
-    },
-    {
-      "rule": "You wear \"a pair\" of them",
-      "test": {
-        "tag": "pair",
+        "tag": "namedPerson",
         "op": "==",
         "value": true
       }
     },
     {
-      "rule": "Not named after a person/place",
+      "rule": "A luxury or sports brand",
       "test": {
-        "tag": "namedAfter",
+        "tag": "luxury",
         "op": "==",
-        "value": false
+        "value": true
+      }
+    },
+    {
+      "rule": "Not Italian",
+      "test": {
+        "tag": "country",
+        "op": "!=",
+        "value": "italy"
+      }
+    },
+    {
+      "rule": "Has raced in Formula One",
+      "test": {
+        "tag": "f1",
+        "op": "==",
+        "value": true
       }
     }
   ]

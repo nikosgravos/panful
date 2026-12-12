@@ -1,49 +1,49 @@
 {
-  "id": "fairytale-disney",
-  "area": "culture",
-  "prompt": "Name a fairy tale",
-  "poolId": "fairytale",
+  "id": "fictionalplace-old-otherworlds",
+  "area": "screen",
+  "prompt": "Name a fictional place",
+  "poolId": "fictionalplace",
   "difficulty": "easy",
-  "vein": "Disney princess tales Andersen never wrote",
+  "vein": "Old non-British worlds away from Earth",
   "filters": [
     {
-      "rule": "The hero is a girl or woman",
+      "rule": "First appeared before 1985",
       "test": {
-        "tag": "girl",
-        "op": "==",
-        "value": true
+        "tag": "debut",
+        "op": "<",
+        "value": 1985
       }
     },
     {
-      "rule": "A prince appears",
+      "rule": "Creator isn't British",
       "test": {
-        "tag": "prince",
-        "op": "==",
-        "value": true
+        "tag": "from",
+        "op": "!=",
+        "value": "uk"
       }
     },
     {
-      "rule": "Made into a Disney film",
+      "rule": "Not from a comic",
       "test": {
-        "tag": "disney",
-        "op": "==",
-        "value": true
+        "tag": "medium",
+        "op": "!=",
+        "value": "comic"
       }
     },
     {
-      "rule": "Nobody falls into magic sleep",
+      "rule": "Not on water or an island",
       "test": {
-        "tag": "sleep",
+        "tag": "water",
         "op": "==",
         "value": false
       }
     },
     {
-      "rule": "Not by Hans Christian Andersen",
+      "rule": "Not on Earth",
       "test": {
-        "tag": "collector",
-        "op": "!=",
-        "value": "andersen"
+        "tag": "earth",
+        "op": "==",
+        "value": false
       }
     }
   ]

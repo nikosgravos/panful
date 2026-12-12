@@ -1,47 +1,47 @@
 {
-  "id": "harrypotter-surviving-villains",
-  "area": "screen",
-  "prompt": "Name a Harry Potter character",
-  "poolId": "harrypotter",
+  "id": "soup-smooth-european-veg",
+  "area": "food",
+  "prompt": "Name a soup",
+  "poolId": "soup",
   "difficulty": "medium",
-  "vein": "Grown-up villains who make it to the end",
+  "vein": "Smooth European soups named for their veg",
   "filters": [
     {
-      "rule": "Survives all seven books",
+      "rule": "Not red",
       "test": {
-        "tag": "dies",
-        "op": "==",
-        "value": false
+        "tag": "colour",
+        "op": "!=",
+        "value": "red"
       }
     },
     {
-      "rule": "Never plays Quidditch",
+      "rule": "Named for its main ingredient",
       "test": {
-        "tag": "quidditch",
-        "op": "==",
-        "value": false
-      }
-    },
-    {
-      "rule": "An adult when we meet them",
-      "test": {
-        "tag": "adult",
+        "tag": "namedIngredient",
         "op": "==",
         "value": true
       }
     },
     {
-      "rule": "Not in the first book",
+      "rule": "No fish or seafood",
       "test": {
-        "tag": "debut",
-        "op": ">=",
-        "value": 2
+        "tag": "seafood",
+        "op": "==",
+        "value": false
       }
     },
     {
-      "rule": "One of the villains",
+      "rule": "From Europe",
       "test": {
-        "tag": "villain",
+        "tag": "origin",
+        "op": "==",
+        "value": "europe"
+      }
+    },
+    {
+      "rule": "Blended smooth",
+      "test": {
+        "tag": "smooth",
         "op": "==",
         "value": true
       }

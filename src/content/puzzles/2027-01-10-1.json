@@ -1,49 +1,49 @@
 {
-  "id": "candy-us-rainbow",
-  "area": "food",
-  "prompt": "Name a sweet or candy",
-  "poolId": "candy",
+  "id": "horror-demon-house",
+  "area": "screen",
+  "prompt": "Name a horror film",
+  "poolId": "horror",
   "difficulty": "easy",
-  "vein": "Colourful American candy, loose in the pack",
+  "vein": "Demon-in-the-house film series",
   "filters": [
     {
-      "rule": "Pieces aren't wrapped",
+      "rule": "Not based on a book",
       "test": {
-        "tag": "wrapped",
+        "tag": "basedOnBook",
         "op": "==",
         "value": false
       }
     },
     {
-      "rule": "Lots of colours in one pack",
+      "rule": "Nobody wears a mask",
       "test": {
-        "tag": "rainbow",
-        "op": "==",
-        "value": true
-      }
-    },
-    {
-      "rule": "A brand name",
-      "test": {
-        "tag": "brand",
-        "op": "==",
-        "value": true
-      }
-    },
-    {
-      "rule": "No gelatine",
-      "test": {
-        "tag": "gelatine",
+        "tag": "masked",
         "op": "==",
         "value": false
       }
     },
     {
-      "rule": "First made in the USA",
+      "rule": "Has a sequel or prequel",
       "test": {
-        "tag": "from",
+        "tag": "series",
         "op": "==",
-        "value": "usa"
+        "value": true
+      }
+    },
+    {
+      "rule": "Mostly set in one house",
+      "test": {
+        "tag": "oneHouse",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "A demon is the threat",
+      "test": {
+        "tag": "villain",
+        "op": "==",
+        "value": "demon"
       }
     }
   ]

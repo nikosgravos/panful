@@ -1,47 +1,47 @@
 {
-  "id": "cake-british-named",
-  "area": "food",
-  "prompt": "Name a cake",
-  "poolId": "cake",
+  "id": "harrypotter-surviving-villains",
+  "area": "screen",
+  "prompt": "Name a Harry Potter character",
+  "poolId": "harrypotter",
   "difficulty": "medium",
-  "vein": "British cakes named after people or places",
+  "vein": "Grown-up villains who make it to the end",
   "filters": [
     {
-      "rule": "Not a chocolate cake",
+      "rule": "Survives all seven books",
       "test": {
-        "tag": "chocolate",
+        "tag": "dies",
         "op": "==",
         "value": false
       }
     },
     {
-      "rule": "Not made in stacked layers",
+      "rule": "Never plays Quidditch",
       "test": {
-        "tag": "layers",
+        "tag": "quidditch",
         "op": "==",
         "value": false
       }
     },
     {
-      "rule": "Comes from the UK",
+      "rule": "An adult when we meet them",
       "test": {
-        "tag": "origin",
+        "tag": "adult",
         "op": "==",
-        "value": "uk"
+        "value": true
       }
     },
     {
-      "rule": "No alcohol in it",
+      "rule": "Not in the first book",
       "test": {
-        "tag": "alcohol",
-        "op": "==",
-        "value": false
+        "tag": "debut",
+        "op": ">=",
+        "value": 2
       }
     },
     {
-      "rule": "Named after a person or place",
+      "rule": "One of the villains",
       "test": {
-        "tag": "namedAfter",
+        "tag": "villain",
         "op": "==",
         "value": true
       }

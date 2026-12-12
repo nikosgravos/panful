@@ -1,49 +1,49 @@
 {
-  "id": "gameshow-physical-solo",
-  "area": "screen",
-  "prompt": "Name a TV game show",
-  "poolId": "gameshow",
+  "id": "pizza-styles",
+  "area": "food",
+  "prompt": "Name a pizza",
+  "poolId": "pizza",
   "difficulty": "easy",
-  "vein": "Solo obstacle shows from outside Britain",
+  "vein": "Round pizza styles named after places",
   "filters": [
     {
-      "rule": "Not down to luck",
+      "rule": "No pork on it",
       "test": {
-        "tag": "luck",
+        "tag": "pork",
         "op": "==",
         "value": false
       }
     },
     {
-      "rule": "Played solo, not in teams",
+      "rule": "Thin or thick crust",
       "test": {
-        "tag": "teams",
-        "op": "==",
-        "value": false
-      }
-    },
-    {
-      "rule": "Its title isn't a question",
-      "test": {
-        "tag": "questionInName",
-        "op": "==",
-        "value": false
-      }
-    },
-    {
-      "rule": "Didn't start in the UK",
-      "test": {
-        "tag": "origin",
+        "tag": "crust",
         "op": "!=",
-        "value": "uk"
+        "value": "regular"
       }
     },
     {
-      "rule": "Has physical challenges",
+      "rule": "Named after a place or person",
       "test": {
-        "tag": "physical",
+        "tag": "namedAfter",
         "op": "==",
         "value": true
+      }
+    },
+    {
+      "rule": "A style, not a topping",
+      "test": {
+        "tag": "kind",
+        "op": "==",
+        "value": "style"
+      }
+    },
+    {
+      "rule": "Round, not square",
+      "test": {
+        "tag": "square",
+        "op": "==",
+        "value": false
       }
     }
   ]

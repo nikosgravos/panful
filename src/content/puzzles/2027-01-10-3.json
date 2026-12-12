@@ -1,49 +1,49 @@
 {
-  "id": "fish-dangerous-tropical",
-  "area": "nature",
-  "prompt": "Name a fish",
-  "poolId": "fish",
+  "id": "bookseries-women-mysteries",
+  "area": "culture",
+  "prompt": "Name a book series",
+  "poolId": "bookseries",
   "difficulty": "medium",
-  "vein": "Dangerous fish of warm waters",
+  "vein": "Classic mysteries by women writers",
   "filters": [
     {
-      "rule": "Not kept as a pet",
+      "rule": "No magic in it",
       "test": {
-        "tag": "pet",
+        "tag": "magic",
         "op": "==",
         "value": false
       }
     },
     {
-      "rule": "Not something people eat",
+      "rule": "Made into a TV series",
       "test": {
-        "tag": "eaten",
-        "op": "==",
-        "value": false
-      }
-    },
-    {
-      "rule": "A one-word name",
-      "test": {
-        "tag": "words",
-        "op": "==",
-        "value": 1
-      }
-    },
-    {
-      "rule": "Can hurt people",
-      "test": {
-        "tag": "dangerous",
+        "tag": "tvShow",
         "op": "==",
         "value": true
       }
     },
     {
-      "rule": "Lives in tropical waters",
+      "rule": "First book before 1950",
       "test": {
-        "tag": "tropical",
+        "tag": "firstYear",
+        "op": "<",
+        "value": 1950
+      }
+    },
+    {
+      "rule": "Written by a woman",
+      "test": {
+        "tag": "womanAuthor",
         "op": "==",
         "value": true
+      }
+    },
+    {
+      "rule": "Solving mysteries or crimes",
+      "test": {
+        "tag": "genre",
+        "op": "==",
+        "value": "mystery"
       }
     }
   ]

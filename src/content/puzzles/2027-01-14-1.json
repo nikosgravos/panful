@@ -1,47 +1,47 @@
 {
-  "id": "salad-cooked",
-  "area": "food",
-  "prompt": "Name a salad",
-  "poolId": "salad",
+  "id": "proteam-northeast-champs",
+  "area": "sport",
+  "prompt": "Name an American sports team",
+  "poolId": "proteam",
   "difficulty": "easy",
-  "vein": "Cheese-free salads of cooked potato, pasta or grains",
+  "vein": "Recent northeastern champions outside the NFL",
   "filters": [
     {
-      "rule": "No cheese",
+      "rule": "Nickname isn't an animal",
       "test": {
-        "tag": "cheese",
-        "op": "==",
-        "value": false
-      }
-    },
-    {
-      "rule": "Not from the Americas",
-      "test": {
-        "tag": "from",
+        "tag": "nickname",
         "op": "!=",
-        "value": "americas"
+        "value": "animal"
       }
     },
     {
-      "rule": "Not mainly fruit",
+      "rule": "Champions in 2000 or later",
       "test": {
-        "tag": "fruit",
+        "tag": "wonSince2000",
         "op": "==",
-        "value": false
+        "value": true
       }
     },
     {
-      "rule": "Name is two words or more",
+      "rule": "From the northeastern US",
       "test": {
-        "tag": "words",
-        "op": ">=",
-        "value": 2
+        "tag": "fromRegion",
+        "op": "==",
+        "value": "northeast"
       }
     },
     {
-      "rule": "Main part is cooked",
+      "rule": "Not an NFL team",
       "test": {
-        "tag": "cooked",
+        "tag": "league",
+        "op": "!=",
+        "value": "nfl"
+      }
+    },
+    {
+      "rule": "Nickname ends in S",
+      "test": {
+        "tag": "plural",
         "op": "==",
         "value": true
       }

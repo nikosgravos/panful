@@ -1,49 +1,49 @@
 {
-  "id": "stadium-old-olympic-europe",
-  "area": "sport",
-  "prompt": "Name a famous sports stadium",
-  "poolId": "stadium",
+  "id": "pokemon-tall-flyers",
+  "area": "games",
+  "prompt": "Name a Pokémon",
+  "poolId": "pokemon",
   "difficulty": "hard",
-  "vein": "Old European Olympic venues, not for football",
+  "vein": "Big evolved fliers that aren't starters",
   "filters": [
     {
-      "rule": "Opened before 1940",
+      "rule": "Evolves from another Pokémon",
       "test": {
-        "tag": "yearOpened",
-        "op": "<",
-        "value": 1940
-      }
-    },
-    {
-      "rule": "Hosted Olympic events",
-      "test": {
-        "tag": "olympic",
+        "tag": "evolvedForm",
         "op": "==",
         "value": true
       }
     },
     {
-      "rule": "Not mainly for football",
+      "rule": "1.5 m tall or more",
       "test": {
-        "tag": "sport",
-        "op": "!=",
-        "value": "football"
-      }
-    },
-    {
-      "rule": "Holds over 25,000 people",
-      "test": {
-        "tag": "seatsCount",
-        "op": ">",
-        "value": 25
-      }
-    },
-    {
-      "rule": "In Europe",
-      "test": {
-        "tag": "continent",
+        "tag": "height",
         "op": "==",
-        "value": "europe"
+        "value": "tall"
+      }
+    },
+    {
+      "rule": "Part Flying type",
+      "test": {
+        "tag": "types",
+        "op": "includes",
+        "value": "flying"
+      }
+    },
+    {
+      "rule": "Not a starter Pokémon",
+      "test": {
+        "tag": "starter",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Not blue",
+      "test": {
+        "tag": "colour",
+        "op": "!=",
+        "value": "blue"
       }
     }
   ]

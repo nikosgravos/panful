@@ -1,49 +1,49 @@
 {
-  "id": "landmark-outdoor-america",
-  "area": "world",
-  "prompt": "Name a famous landmark",
-  "poolId": "landmark",
+  "id": "aimsport-pub",
+  "area": "sport",
+  "prompt": "Name a sport where you aim",
+  "poolId": "aimsport",
   "difficulty": "easy",
-  "vein": "Outdoor North American sights outside capitals",
+  "vein": "Solo indoor ball games you find in pubs",
   "filters": [
     {
-      "rule": "Not a tower or skyscraper",
+      "rule": "Played on your own",
       "test": {
-        "tag": "kind",
-        "op": "!=",
-        "value": "tower"
-      }
-    },
-    {
-      "rule": "A name of two or more words",
-      "test": {
-        "tag": "words",
-        "op": ">=",
-        "value": 2
-      }
-    },
-    {
-      "rule": "Not in a capital city",
-      "test": {
-        "tag": "inCapital",
+        "tag": "team",
         "op": "==",
         "value": false
       }
     },
     {
-      "rule": "You can't go inside it",
+      "rule": "Not at the Olympics",
       "test": {
-        "tag": "inside",
+        "tag": "olympic",
         "op": "==",
         "value": false
       }
     },
     {
-      "rule": "In North America",
+      "rule": "Played indoors",
       "test": {
-        "tag": "continent",
+        "tag": "outdoors",
         "op": "==",
-        "value": "northamerica"
+        "value": false
+      }
+    },
+    {
+      "rule": "You aim a ball",
+      "test": {
+        "tag": "ball",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "Often played in pubs",
+      "test": {
+        "tag": "pub",
+        "op": "==",
+        "value": true
       }
     }
   ]

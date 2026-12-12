@@ -1,49 +1,49 @@
 {
-  "id": "usstate-landlocked-west",
-  "area": "world",
-  "prompt": "Name a US state",
-  "poolId": "usstate",
+  "id": "myth-planetarmed",
+  "area": "culture",
+  "prompt": "Name a god or goddess",
+  "poolId": "myth",
   "difficulty": "hard",
-  "vein": "Landlocked western states with no NBA team",
+  "vein": "Armed Roman gods with planets",
   "filters": [
     {
-      "rule": "Not named after a person",
+      "rule": "A god, not a goddess",
       "test": {
-        "tag": "namedPerson",
+        "tag": "female",
         "op": "==",
         "value": false
       }
     },
     {
-      "rule": "In the western US",
+      "rule": "Carries a weapon",
       "test": {
-        "tag": "region",
+        "tag": "weapon",
         "op": "==",
-        "value": "west"
+        "value": true
       }
     },
     {
-      "rule": "No NBA team",
+      "rule": "Not from Greek myths",
       "test": {
-        "tag": "nba",
+        "tag": "myth",
+        "op": "!=",
+        "value": "greek"
+      }
+    },
+    {
+      "rule": "No weekday named after them",
+      "test": {
+        "tag": "weekday",
         "op": "==",
         "value": false
       }
     },
     {
-      "rule": "Doesn't border Canada",
+      "rule": "A planet is named after them",
       "test": {
-        "tag": "bordersCanada",
+        "tag": "planet",
         "op": "==",
-        "value": false
-      }
-    },
-    {
-      "rule": "No coastline",
-      "test": {
-        "tag": "coast",
-        "op": "==",
-        "value": false
+        "value": true
       }
     }
   ]

@@ -1,49 +1,49 @@
 {
-  "id": "mountain-holy-snowless",
-  "area": "world",
-  "prompt": "Name a mountain",
-  "poolId": "mountain",
+  "id": "element-jewellery-metals",
+  "area": "nature",
+  "prompt": "Name a chemical element",
+  "poolId": "element",
   "difficulty": "hard",
-  "vein": "Holy mountains outside Europe without snow",
+  "vein": "Silvery metals made into jewellery",
   "filters": [
     {
-      "rule": "Not a volcano",
+      "rule": "Silvery or grey in colour",
       "test": {
-        "tag": "volcano",
+        "tag": "colour",
         "op": "==",
-        "value": false
+        "value": "silvery"
       }
     },
     {
-      "rule": "Not in the Himalayas",
+      "rule": "Symbol comes from its name",
       "test": {
-        "tag": "range",
-        "op": "!=",
-        "value": "himalaya"
-      }
-    },
-    {
-      "rule": "Not in Europe",
-      "test": {
-        "tag": "continent",
-        "op": "!=",
-        "value": "europe"
-      }
-    },
-    {
-      "rule": "Holy in a religion or myth",
-      "test": {
-        "tag": "sacred",
+        "tag": "symbolMatches",
         "op": "==",
         "value": true
       }
     },
     {
-      "rule": "No snow on top all year",
+      "rule": "Not radioactive",
       "test": {
-        "tag": "snowCapped",
+        "tag": "radioactive",
         "op": "==",
         "value": false
+      }
+    },
+    {
+      "rule": "A transition metal",
+      "test": {
+        "tag": "family",
+        "op": "==",
+        "value": "transition"
+      }
+    },
+    {
+      "rule": "Made into jewellery",
+      "test": {
+        "tag": "jewellery",
+        "op": "==",
+        "value": true
       }
     }
   ]

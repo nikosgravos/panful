@@ -1,49 +1,49 @@
 {
-  "id": "scifi-space-robots-aliens",
-  "area": "screen",
-  "prompt": "Name a sci-fi film",
-  "poolId": "scifi",
+  "id": "icecream-chocchunks",
+  "area": "food",
+  "prompt": "Name an ice cream flavour",
+  "poolId": "icecream",
   "difficulty": "easy",
-  "vein": "Original space films with robots and aliens",
+  "vein": "Chocolatey flavours with long names",
   "filters": [
     {
-      "rule": "Not based on a book",
+      "rule": "Not fruity",
       "test": {
-        "tag": "basedOnBook",
+        "tag": "fruit",
         "op": "==",
         "value": false
       }
     },
     {
-      "rule": "Has a robot or AI character",
+      "rule": "No nuts",
       "test": {
-        "tag": "robot",
+        "tag": "nut",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Has chocolate in it",
+      "test": {
+        "tag": "chocolate",
         "op": "==",
         "value": true
       }
     },
     {
-      "rule": "Mostly set in space",
+      "rule": "Name is two words or more",
       "test": {
-        "tag": "space",
-        "op": "==",
-        "value": true
+        "tag": "words",
+        "op": ">=",
+        "value": 2
       }
     },
     {
-      "rule": "Not directed by George Lucas",
+      "rule": "Not green",
       "test": {
-        "tag": "director",
+        "tag": "colour",
         "op": "!=",
-        "value": "lucas"
-      }
-    },
-    {
-      "rule": "Aliens appear on screen",
-      "test": {
-        "tag": "aliens",
-        "op": "==",
-        "value": true
+        "value": "green"
       }
     }
   ]

@@ -1,49 +1,49 @@
 {
-  "id": "painter-italian-long-lives",
-  "area": "culture",
-  "prompt": "Name a painter",
-  "poolId": "painter",
+  "id": "shooter-alien-campaigns",
+  "area": "games",
+  "prompt": "Name a shooter game",
+  "poolId": "shooter",
   "difficulty": "hard",
-  "vein": "Italian old masters who lived past 40",
+  "vein": "Newer alien-shooting campaigns away from Xbox",
   "filters": [
     {
-      "rule": "Not famous as a sculptor",
+      "rule": "Has a story campaign",
       "test": {
-        "tag": "sculptor",
+        "tag": "campaign",
         "op": "==",
-        "value": false
+        "value": true
       }
     },
     {
-      "rule": "Known by a one-word name",
+      "rule": "A sci-fi setting",
       "test": {
-        "tag": "words",
+        "tag": "setting",
         "op": "==",
-        "value": 1
+        "value": "scifi"
       }
     },
     {
-      "rule": "Not born in the 1800s",
+      "rule": "You mostly shoot aliens",
       "test": {
-        "tag": "born",
+        "tag": "enemies",
+        "op": "==",
+        "value": "aliens"
+      }
+    },
+    {
+      "rule": "Didn't debut on Xbox",
+      "test": {
+        "tag": "firstPlatform",
         "op": "!=",
-        "value": "1800s"
+        "value": "xbox"
       }
     },
     {
-      "rule": "Born in Italy",
+      "rule": "First game in 2005 or later",
       "test": {
-        "tag": "from",
-        "op": "==",
-        "value": "italy"
-      }
-    },
-    {
-      "rule": "Lived past 40",
-      "test": {
-        "tag": "diedYoung",
-        "op": "==",
-        "value": false
+        "tag": "year",
+        "op": ">=",
+        "value": 2005
       }
     }
   ]

@@ -1,49 +1,49 @@
 {
-  "id": "cardgame-usatricks",
-  "area": "games",
-  "prompt": "Name a card game",
-  "poolId": "cardgame",
+  "id": "country-asian-islands",
+  "area": "world",
+  "prompt": "Name a country",
+  "poolId": "country",
   "difficulty": "medium",
-  "vein": "American trick-taking games",
+  "vein": "Big island nations of Asia",
   "filters": [
     {
-      "rule": "Not a game for young kids",
+      "rule": "Not in the European Union",
       "test": {
-        "tag": "kids",
+        "tag": "eu",
         "op": "==",
         "value": false
       }
     },
     {
-      "rule": "Uses a normal deck of cards",
+      "rule": "Not in the Commonwealth",
       "test": {
-        "tag": "deck",
-        "op": "==",
-        "value": true
-      }
-    },
-    {
-      "rule": "Not won by emptying your hand",
-      "test": {
-        "tag": "shedding",
+        "tag": "commonwealth",
         "op": "==",
         "value": false
       }
     },
     {
-      "rule": "First played in the USA",
+      "rule": "20 million people or more",
       "test": {
-        "tag": "from",
-        "op": "==",
-        "value": "usa"
+        "tag": "population",
+        "op": ">=",
+        "value": 20000000
       }
     },
     {
-      "rule": "You win tricks",
+      "rule": "An island country",
       "test": {
-        "tag": "tricks",
+        "tag": "island",
         "op": "==",
         "value": true
+      }
+    },
+    {
+      "rule": "In Asia",
+      "test": {
+        "tag": "continents",
+        "op": "includes",
+        "value": "asia"
       }
     }
   ]

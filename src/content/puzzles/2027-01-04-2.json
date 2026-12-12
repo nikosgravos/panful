@@ -1,49 +1,49 @@
 {
-  "id": "breakfast-fryup",
+  "id": "drink-brown-bottles",
   "area": "food",
-  "prompt": "Name a breakfast food",
-  "poolId": "breakfast",
+  "prompt": "Name a drink",
+  "poolId": "drink",
   "difficulty": "easy",
-  "vein": "Fried bits of a full English",
+  "vein": "Brown caffeinated drinks in a bottle or can",
   "filters": [
     {
-      "rule": "Served hot",
+      "rule": "Has caffeine",
       "test": {
-        "tag": "hot",
+        "tag": "caffeine",
         "op": "==",
         "value": true
       }
     },
     {
-      "rule": "Part of a full English fry-up",
+      "rule": "Not made from coffee",
       "test": {
-        "tag": "fryup",
+        "tag": "base",
+        "op": "!=",
+        "value": "coffee"
+      }
+    },
+    {
+      "rule": "Not invented in China",
+      "test": {
+        "tag": "from",
+        "op": "!=",
+        "value": "china"
+      }
+    },
+    {
+      "rule": "Sold in a bottle or can",
+      "test": {
+        "tag": "bottle",
         "op": "==",
         "value": true
       }
     },
     {
-      "rule": "Not eaten with your hands",
+      "rule": "Brown",
       "test": {
-        "tag": "handheld",
+        "tag": "colour",
         "op": "==",
-        "value": false
-      }
-    },
-    {
-      "rule": "Fried until crisp or golden",
-      "test": {
-        "tag": "fried",
-        "op": "==",
-        "value": true
-      }
-    },
-    {
-      "rule": "A name of two or more words",
-      "test": {
-        "tag": "words",
-        "op": ">=",
-        "value": 2
+        "value": "brown"
       }
     }
   ]

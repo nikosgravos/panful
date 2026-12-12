@@ -1,49 +1,49 @@
 {
-  "id": "cleaning-kitchen-cupboard",
-  "area": "home",
-  "prompt": "Name something used for cleaning",
-  "poolId": "cleaning",
+  "id": "cat-americas",
+  "area": "nature",
+  "prompt": "Name a cat",
+  "poolId": "cat",
   "difficulty": "medium",
-  "vein": "Cleaners straight from the kitchen cupboard",
+  "vein": "Plain short-haired cats from the Americas",
   "filters": [
     {
-      "rule": "No long handle",
+      "rule": "No spots",
       "test": {
-        "tag": "longHandle",
+        "tag": "spots",
         "op": "==",
         "value": false
       }
     },
     {
-      "rule": "Gets used up",
+      "rule": "Can't roar",
       "test": {
-        "tag": "usedUp",
-        "op": "==",
-        "value": true
-      }
-    },
-    {
-      "rule": "Not a brand name",
-      "test": {
-        "tag": "brandName",
+        "tag": "roars",
         "op": "==",
         "value": false
       }
     },
     {
-      "rule": "Used in the kitchen",
+      "rule": "Not long-haired",
       "test": {
-        "tag": "kitchen",
+        "tag": "longHair",
         "op": "==",
-        "value": true
+        "value": false
       }
     },
     {
-      "rule": "A plain cooking ingredient",
+      "rule": "Name is one word",
       "test": {
-        "tag": "natural",
+        "tag": "words",
         "op": "==",
-        "value": true
+        "value": 1
+      }
+    },
+    {
+      "rule": "From the Americas",
+      "test": {
+        "tag": "from",
+        "op": "==",
+        "value": "americas"
       }
     }
   ]

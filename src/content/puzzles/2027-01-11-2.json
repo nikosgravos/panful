@@ -1,49 +1,49 @@
 {
-  "id": "rapper-group-actors",
-  "area": "music",
-  "prompt": "Name a rapper",
-  "poolId": "rapper",
+  "id": "landmark-outdoor-america",
+  "area": "world",
+  "prompt": "Name a famous landmark",
+  "poolId": "landmark",
   "difficulty": "easy",
-  "vein": "Old-school group rappers turned film stars",
+  "vein": "Outdoor North American sights outside capitals",
   "filters": [
     {
-      "rule": "Not from the South",
+      "rule": "Not a tower or skyscraper",
       "test": {
-        "tag": "fromRegion",
+        "tag": "kind",
         "op": "!=",
-        "value": "south"
+        "value": "tower"
       }
     },
     {
-      "rule": "First big hit before 2000",
+      "rule": "A name of two or more words",
       "test": {
-        "tag": "debutDecade",
-        "op": "<",
-        "value": 2000
+        "tag": "words",
+        "op": ">=",
+        "value": 2
       }
     },
     {
-      "rule": "Has starred in a film",
+      "rule": "Not in a capital city",
       "test": {
-        "tag": "actor",
-        "op": "==",
-        "value": true
-      }
-    },
-    {
-      "rule": "Was in a group or duo",
-      "test": {
-        "tag": "memberGroup",
-        "op": "==",
-        "value": true
-      }
-    },
-    {
-      "rule": "Not known as a producer",
-      "test": {
-        "tag": "producer",
+        "tag": "inCapital",
         "op": "==",
         "value": false
+      }
+    },
+    {
+      "rule": "You can't go inside it",
+      "test": {
+        "tag": "inside",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "In North America",
+      "test": {
+        "tag": "continent",
+        "op": "==",
+        "value": "northamerica"
       }
     }
   ]

@@ -1,49 +1,49 @@
 {
-  "id": "scientist-nobel-europe",
-  "area": "culture",
-  "prompt": "Name a scientist",
-  "poolId": "scientist",
+  "id": "stadium-old-olympic-europe",
+  "area": "sport",
+  "prompt": "Name a famous sports stadium",
+  "poolId": "stadium",
   "difficulty": "hard",
-  "vein": "Modern European Nobel winners, not physicists",
+  "vein": "Old European Olympic venues, not for football",
   "filters": [
     {
-      "rule": "Not a physicist",
+      "rule": "Opened before 1940",
       "test": {
-        "tag": "field",
-        "op": "!=",
-        "value": "physics"
+        "tag": "yearOpened",
+        "op": "<",
+        "value": 1940
       }
     },
     {
-      "rule": "Born in 1830 or later",
+      "rule": "Hosted Olympic events",
       "test": {
-        "tag": "year",
-        "op": ">=",
-        "value": 1830
-      }
-    },
-    {
-      "rule": "No unit named after them",
-      "test": {
-        "tag": "namedUnit",
+        "tag": "olympic",
         "op": "==",
-        "value": false
+        "value": true
       }
     },
     {
-      "rule": "Born in Europe",
+      "rule": "Not mainly for football",
+      "test": {
+        "tag": "sport",
+        "op": "!=",
+        "value": "football"
+      }
+    },
+    {
+      "rule": "Holds over 25,000 people",
+      "test": {
+        "tag": "seatsCount",
+        "op": ">",
+        "value": 25
+      }
+    },
+    {
+      "rule": "In Europe",
       "test": {
         "tag": "continent",
         "op": "==",
         "value": "europe"
-      }
-    },
-    {
-      "rule": "Won a Nobel Prize",
-      "test": {
-        "tag": "nobel",
-        "op": "==",
-        "value": true
       }
     }
   ]

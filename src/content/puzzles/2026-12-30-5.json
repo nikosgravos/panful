@@ -1,49 +1,49 @@
 {
-  "id": "timetravel-modern-original-machines",
+  "id": "anime-original-japan",
   "area": "screen",
-  "prompt": "Name a time travel film or show",
-  "poolId": "timetravel",
+  "prompt": "Name an anime",
+  "poolId": "anime",
   "difficulty": "hard",
-  "vein": "Original sci-fi franchises with time machines",
+  "vein": "Pre-2005 originals set in Japan",
   "filters": [
     {
-      "rule": "Uses a time machine or gadget",
+      "rule": "Under 100 TV episodes",
       "test": {
-        "tag": "how",
-        "op": "==",
-        "value": "machine"
-      }
-    },
-    {
-      "rule": "Not a comedy",
-      "test": {
-        "tag": "genre",
-        "op": "!=",
-        "value": "comedy"
-      }
-    },
-    {
-      "rule": "Came out in 1995 or later",
-      "test": {
-        "tag": "year",
-        "op": ">=",
-        "value": 1995
-      }
-    },
-    {
-      "rule": "Part of a bigger franchise",
-      "test": {
-        "tag": "series",
-        "op": "==",
-        "value": true
-      }
-    },
-    {
-      "rule": "Not based on a book or comic",
-      "test": {
-        "tag": "basedOnBook",
+        "tag": "longRunner",
         "op": "==",
         "value": false
+      }
+    },
+    {
+      "rule": "First came out before 2005",
+      "test": {
+        "tag": "debut",
+        "op": "<",
+        "value": 2005
+      }
+    },
+    {
+      "rule": "Not by Studio Ghibli",
+      "test": {
+        "tag": "ghibli",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Not based on a manga",
+      "test": {
+        "tag": "basedOnManga",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Set in Japan",
+      "test": {
+        "tag": "japanSetting",
+        "op": "==",
+        "value": true
       }
     }
   ]

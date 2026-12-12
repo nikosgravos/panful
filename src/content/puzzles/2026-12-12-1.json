@@ -1,49 +1,49 @@
 {
-  "id": "baby-little-lasting",
-  "area": "home",
-  "prompt": "Name something made for babies",
-  "poolId": "baby",
+  "id": "drink-plain-fruit",
+  "area": "food",
+  "prompt": "Name a drink",
+  "poolId": "drink",
   "difficulty": "easy",
-  "vein": "Little baby things that last",
+  "vein": "Still fruit drinks, no brands, not American",
   "filters": [
     {
-      "rule": "Not something the baby sits in",
+      "rule": "No milk or cream",
       "test": {
-        "tag": "holdsBaby",
+        "tag": "milk",
         "op": "==",
         "value": false
       }
     },
     {
-      "rule": "Not used for feeding",
+      "rule": "Not fizzy",
       "test": {
-        "tag": "feeding",
+        "tag": "fizzy",
         "op": "==",
         "value": false
       }
     },
     {
-      "rule": "Fits in one hand",
+      "rule": "Not from the USA",
       "test": {
-        "tag": "size",
-        "op": "==",
-        "value": "small"
+        "tag": "from",
+        "op": "!=",
+        "value": "usa"
       }
     },
     {
-      "rule": "Not worn by the baby",
+      "rule": "Not a brand name",
       "test": {
-        "tag": "worn",
+        "tag": "brand",
         "op": "==",
         "value": false
       }
     },
     {
-      "rule": "Not used up or thrown away",
+      "rule": "Made from fruit",
       "test": {
-        "tag": "usedUp",
+        "tag": "base",
         "op": "==",
-        "value": false
+        "value": "fruit"
       }
     }
   ]

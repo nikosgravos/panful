@@ -1,49 +1,49 @@
 {
-  "id": "chocolate-oldplain",
-  "area": "food",
-  "prompt": "Name a chocolate bar",
-  "poolId": "chocolate",
+  "id": "bug-flying-pests",
+  "area": "nature",
+  "prompt": "Name a bug",
+  "poolId": "bug",
   "difficulty": "easy",
-  "vein": "Old one-word bars from outside Britain",
+  "vein": "Flying pests that don't bite or sting",
   "filters": [
     {
-      "rule": "No caramel or toffee",
+      "rule": "Doesn't sting",
       "test": {
-        "tag": "caramel",
+        "tag": "stings",
         "op": "==",
         "value": false
       }
     },
     {
-      "rule": "Name is one word",
+      "rule": "Name doesn't end in \"fly\"",
       "test": {
-        "tag": "words",
+        "tag": "endsFly",
         "op": "==",
-        "value": 1
+        "value": false
       }
     },
     {
-      "rule": "On sale before 1935",
+      "rule": "A pest in homes or crops",
       "test": {
-        "tag": "launched",
-        "op": "<",
-        "value": 1935
+        "tag": "pest",
+        "op": "==",
+        "value": true
       }
     },
     {
-      "rule": "Not made by Hershey's",
+      "rule": "Doesn't drink blood",
       "test": {
-        "tag": "maker",
-        "op": "!=",
-        "value": "hershey"
+        "tag": "blood",
+        "op": "==",
+        "value": false
       }
     },
     {
-      "rule": "Not first sold in the UK",
+      "rule": "Can fly",
       "test": {
-        "tag": "from",
-        "op": "!=",
-        "value": "uk"
+        "tag": "flies",
+        "op": "==",
+        "value": true
       }
     }
   ]

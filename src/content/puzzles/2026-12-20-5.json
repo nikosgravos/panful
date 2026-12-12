@@ -1,49 +1,49 @@
 {
-  "id": "fairytale-numbered-animals",
-  "area": "culture",
-  "prompt": "Name a fairy tale",
-  "poolId": "fairytale",
+  "id": "water-warm-gulfs",
+  "area": "world",
+  "prompt": "Name a sea, lake or ocean",
+  "poolId": "water",
   "difficulty": "hard",
-  "vein": "Animal tales with a number in the title",
+  "vein": "Ice-free gulfs and bays outside Europe",
   "filters": [
     {
-      "rule": "No witch in the story",
+      "rule": "Under a million km²",
       "test": {
-        "tag": "witch",
+        "tag": "size",
+        "op": "!=",
+        "value": "huge"
+      }
+    },
+    {
+      "rule": "Doesn't freeze over in winter",
+      "test": {
+        "tag": "freezes",
         "op": "==",
         "value": false
       }
     },
     {
-      "rule": "Doesn't end with a wedding",
+      "rule": "Joined to the ocean",
       "test": {
-        "tag": "wedding",
-        "op": "==",
-        "value": false
-      }
-    },
-    {
-      "rule": "An animal talks",
-      "test": {
-        "tag": "talkingAnimal",
+        "tag": "openSea",
         "op": "==",
         "value": true
       }
     },
     {
-      "rule": "The hero is an animal",
+      "rule": "Not in Europe",
       "test": {
-        "tag": "animalHero",
-        "op": "==",
-        "value": true
+        "tag": "continent",
+        "op": "!=",
+        "value": "europe"
       }
     },
     {
-      "rule": "A number in its title",
+      "rule": "A gulf or bay",
       "test": {
-        "tag": "number",
+        "tag": "type",
         "op": "==",
-        "value": true
+        "value": "gulf"
       }
     }
   ]

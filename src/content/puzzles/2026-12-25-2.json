@@ -1,49 +1,49 @@
 {
-  "id": "vehicle-open-air",
-  "area": "culture",
-  "prompt": "Name a vehicle",
-  "poolId": "vehicle",
+  "id": "tool-oldhand",
+  "area": "home",
+  "prompt": "Name a tool",
+  "poolId": "tool",
   "difficulty": "easy",
-  "vein": "Open-air rides with no engine",
+  "vein": "Ancient hand tools for the toolbox",
   "filters": [
     {
-      "rule": "Not public transport",
+      "rule": "Not a garden tool",
       "test": {
-        "tag": "public",
+        "tag": "garden",
         "op": "==",
         "value": false
       }
     },
     {
-      "rule": "Fewer than three wheels",
+      "rule": "Toolbox-sized",
       "test": {
-        "tag": "wheelCount",
-        "op": "<",
-        "value": 3
+        "tag": "size",
+        "op": "==",
+        "value": "medium"
       }
     },
     {
-      "rule": "You ride out in the open air",
+      "rule": "Not for hitting",
       "test": {
-        "tag": "open",
+        "tag": "job",
+        "op": "!=",
+        "value": "hit"
+      }
+    },
+    {
+      "rule": "No power needed",
+      "test": {
+        "tag": "electric",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Used before the year 1500",
+      "test": {
+        "tag": "ancient",
         "op": "==",
         "value": true
-      }
-    },
-    {
-      "rule": "Doesn't go on water",
-      "test": {
-        "tag": "travels",
-        "op": "!=",
-        "value": "water"
-      }
-    },
-    {
-      "rule": "Has no engine or motor",
-      "test": {
-        "tag": "engine",
-        "op": "==",
-        "value": false
       }
     }
   ]

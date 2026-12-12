@@ -1,49 +1,49 @@
 {
-  "id": "trophy-player-prizes",
-  "area": "sport",
-  "prompt": "Name a sports trophy or prize",
-  "poolId": "trophy",
+  "id": "japanbrand-old-electronics",
+  "area": "world",
+  "prompt": "Name a Japanese brand",
+  "poolId": "japanbrand",
   "difficulty": "easy",
-  "vein": "Unnamed player prizes that aren't trophies",
+  "vein": "Old electronics names that aren't English words",
   "filters": [
     {
-      "rule": "Not between national teams",
-      "test": {
-        "tag": "countries",
-        "op": "==",
-        "value": false
-      }
-    },
-    {
-      "rule": "First awarded after 1920",
+      "rule": "Founded before 1940",
       "test": {
         "tag": "founded",
-        "op": ">",
-        "value": 1920
+        "op": "<",
+        "value": 1940
       }
     },
     {
-      "rule": "Not cup- or bowl-shaped",
+      "rule": "Not named after a founder",
       "test": {
-        "tag": "holdsLiquid",
+        "tag": "namedAfterFounder",
         "op": "==",
         "value": false
       }
     },
     {
-      "rule": "No person's name in it",
+      "rule": "Doesn't make cars",
       "test": {
-        "tag": "personName",
+        "tag": "cars",
         "op": "==",
         "value": false
       }
     },
     {
-      "rule": "A medal, jersey, ring or award",
+      "rule": "Best known for electronics",
       "test": {
-        "tag": "kind",
-        "op": "!=",
-        "value": "trophy"
+        "tag": "sector",
+        "op": "==",
+        "value": "electronics"
+      }
+    },
+    {
+      "rule": "Name isn't an English word",
+      "test": {
+        "tag": "englishName",
+        "op": "==",
+        "value": false
       }
     }
   ]

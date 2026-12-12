@@ -1,11 +1,27 @@
 {
-  "id": "monarchy-micro",
+  "id": "capital-landlocked-euro",
   "area": "world",
-  "prompt": "Name a country with a king or queen",
-  "poolId": "monarchy",
+  "prompt": "Name a capital city",
+  "poolId": "capital",
   "difficulty": "hard",
-  "vein": "Landlocked European microstates",
+  "vein": "Landlocked capitals that use the euro",
   "filters": [
+    {
+      "rule": "English isn't official there",
+      "test": {
+        "tag": "english",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Never hosted the Olympics",
+      "test": {
+        "tag": "olympic",
+        "op": "==",
+        "value": false
+      }
+    },
     {
       "rule": "In Europe",
       "test": {
@@ -15,33 +31,17 @@
       }
     },
     {
-      "rule": "Under 15 million people",
-      "test": {
-        "tag": "population",
-        "op": "<",
-        "value": 15000000
-      }
-    },
-    {
-      "rule": "Not in the EU",
-      "test": {
-        "tag": "eu",
-        "op": "==",
-        "value": false
-      }
-    },
-    {
-      "rule": "Ruler isn't a king or queen",
-      "test": {
-        "tag": "title",
-        "op": "!=",
-        "value": "king"
-      }
-    },
-    {
-      "rule": "Landlocked",
+      "rule": "Its country has no coast",
       "test": {
         "tag": "landlocked",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "Its country uses the euro",
+      "test": {
+        "tag": "euro",
         "op": "==",
         "value": true
       }

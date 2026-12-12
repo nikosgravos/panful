@@ -1,49 +1,49 @@
 {
-  "id": "bodydoes-on-purpose",
-  "area": "nature",
-  "prompt": "Name something your body does",
-  "poolId": "bodydoes",
+  "id": "chocolate-oldplain",
+  "area": "food",
+  "prompt": "Name a chocolate bar",
+  "poolId": "chocolate",
   "difficulty": "easy",
-  "vein": "Things you can choose to do",
+  "vein": "Old one-word bars from outside Britain",
   "filters": [
     {
-      "rule": "Not in your head or throat",
+      "rule": "No caramel or toffee",
       "test": {
-        "tag": "region",
+        "tag": "caramel",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Name is one word",
+      "test": {
+        "tag": "words",
+        "op": "==",
+        "value": 1
+      }
+    },
+    {
+      "rule": "On sale before 1935",
+      "test": {
+        "tag": "launched",
+        "op": "<",
+        "value": 1935
+      }
+    },
+    {
+      "rule": "Not made by Hershey's",
+      "test": {
+        "tag": "maker",
         "op": "!=",
-        "value": "head"
+        "value": "hershey"
       }
     },
     {
-      "rule": "Doesn't go on nonstop",
+      "rule": "Not first sold in the UK",
       "test": {
-        "tag": "nonstop",
-        "op": "==",
-        "value": false
-      }
-    },
-    {
-      "rule": "Can't happen in your sleep",
-      "test": {
-        "tag": "asleep",
-        "op": "==",
-        "value": false
-      }
-    },
-    {
-      "rule": "You can do it on purpose",
-      "test": {
-        "tag": "onPurpose",
-        "op": "==",
-        "value": true
-      }
-    },
-    {
-      "rule": "Not mainly when you're ill",
-      "test": {
-        "tag": "ill",
-        "op": "==",
-        "value": false
+        "tag": "from",
+        "op": "!=",
+        "value": "uk"
       }
     }
   ]

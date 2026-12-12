@@ -1,49 +1,49 @@
 {
-  "id": "classical-sung-before-1810",
-  "area": "music",
-  "prompt": "Name a piece of classical music",
-  "poolId": "classical",
+  "id": "holiday-indian-one-day",
+  "area": "culture",
+  "prompt": "Name a holiday or festival",
+  "poolId": "holiday",
   "difficulty": "hard",
-  "vein": "Sung pieces from before 1810",
+  "vein": "One-day festivals of India",
   "filters": [
     {
-      "rule": "Not purely orchestral",
+      "rule": "Lasts just one day",
       "test": {
-        "tag": "kind",
-        "op": "!=",
-        "value": "orchestra"
-      }
-    },
-    {
-      "rule": "Composer not from Germany",
-      "test": {
-        "tag": "from",
-        "op": "!=",
-        "value": "germany"
-      }
-    },
-    {
-      "rule": "No animal in it",
-      "test": {
-        "tag": "animal",
+        "tag": "multiDay",
         "op": "==",
         "value": false
       }
     },
     {
-      "rule": "Has singing",
+      "rule": "Its date is set by the moon",
       "test": {
-        "tag": "sung",
+        "tag": "lunar",
         "op": "==",
         "value": true
       }
     },
     {
-      "rule": "Written before 1810",
+      "rule": "Not a Christian holiday",
       "test": {
-        "tag": "year",
-        "op": "<",
-        "value": 1810
+        "tag": "religion",
+        "op": "!=",
+        "value": "christian"
+      }
+    },
+    {
+      "rule": "Gifts aren't a tradition",
+      "test": {
+        "tag": "gifts",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Celebrated mainly in India",
+      "test": {
+        "tag": "country",
+        "op": "==",
+        "value": "india"
       }
     }
   ]

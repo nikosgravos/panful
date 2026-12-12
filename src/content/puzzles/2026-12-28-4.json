@@ -1,49 +1,49 @@
 {
-  "id": "alien-green-cartoons",
-  "area": "screen",
-  "prompt": "Name a fictional alien",
-  "poolId": "alien",
+  "id": "gamecompany-old-independents",
+  "area": "games",
+  "prompt": "Name a video game company",
+  "poolId": "gamecompany",
   "difficulty": "medium",
-  "vein": "Green cartoon aliens living among us",
+  "vein": "Old independents with no console or sports",
   "filters": [
     {
-      "rule": "First seen in 1980 or later",
+      "rule": "Never made a games console",
       "test": {
-        "tag": "debut",
-        "op": ">=",
-        "value": 1980
-      }
-    },
-    {
-      "rule": "Its stories are set on Earth",
-      "test": {
-        "tag": "earth",
-        "op": "==",
-        "value": true
-      }
-    },
-    {
-      "rule": "No superpowers",
-      "test": {
-        "tag": "powers",
+        "tag": "console",
         "op": "==",
         "value": false
       }
     },
     {
-      "rule": "Began as a cartoon",
+      "rule": "Not owned by another company",
       "test": {
-        "tag": "animated",
+        "tag": "parent",
         "op": "==",
-        "value": true
+        "value": "none"
       }
     },
     {
-      "rule": "Mostly green",
+      "rule": "Not known for sports games",
       "test": {
-        "tag": "green",
+        "tag": "sports",
         "op": "==",
-        "value": true
+        "value": false
+      }
+    },
+    {
+      "rule": "Not based in France",
+      "test": {
+        "tag": "from",
+        "op": "!=",
+        "value": "france"
+      }
+    },
+    {
+      "rule": "Founded before 1990",
+      "test": {
+        "tag": "founded",
+        "op": "<",
+        "value": 1990
       }
     }
   ]

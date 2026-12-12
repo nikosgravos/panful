@@ -1,49 +1,49 @@
 {
-  "id": "hat-tall-party",
-  "area": "home",
-  "prompt": "Name a type of hat",
-  "poolId": "hat",
+  "id": "footballer-wc-barca",
+  "area": "sport",
+  "prompt": "Name a footballer",
+  "poolId": "footballer",
   "difficulty": "medium",
-  "vein": "Tall party and costume hats",
+  "vein": "World Cup winners who played for Barça",
   "filters": [
     {
-      "rule": "Not from America",
+      "rule": "Not a midfielder",
       "test": {
-        "tag": "origin",
+        "tag": "position",
         "op": "!=",
-        "value": "usa"
+        "value": "midfielder"
       }
     },
     {
-      "rule": "Not worn to keep warm",
+      "rule": "Won the World Cup",
       "test": {
-        "tag": "warm",
-        "op": "==",
-        "value": false
-      }
-    },
-    {
-      "rule": "Not made of cloth",
-      "test": {
-        "tag": "material",
-        "op": "!=",
-        "value": "fabric"
-      }
-    },
-    {
-      "rule": "Taller than it is wide",
-      "test": {
-        "tag": "tall",
+        "tag": "worldCup",
         "op": "==",
         "value": true
       }
     },
     {
-      "rule": "For fancy dress or parties",
+      "rule": "Born before 1980",
       "test": {
-        "tag": "costume",
+        "tag": "born",
+        "op": "<",
+        "value": 1980
+      }
+    },
+    {
+      "rule": "Played for Barcelona",
+      "test": {
+        "tag": "barca",
         "op": "==",
         "value": true
+      }
+    },
+    {
+      "rule": "Didn't play for Argentina",
+      "test": {
+        "tag": "country",
+        "op": "!=",
+        "value": "argentina"
       }
     }
   ]

@@ -1,49 +1,49 @@
 {
-  "id": "aussie-big-placental",
-  "area": "nature",
-  "prompt": "Name an Australian animal",
-  "poolId": "aussie",
+  "id": "mjsong-dangerous-misses",
+  "area": "music",
+  "prompt": "Name a Michael Jackson song",
+  "poolId": "mjsong",
   "difficulty": "medium",
-  "vein": "Big four-legged animals without a pouch",
+  "vein": "Dangerous songs that missed No. 1",
   "filters": [
     {
-      "rule": "Not threatened",
+      "rule": "Title has two or more words",
       "test": {
-        "tag": "endangered",
-        "op": "==",
-        "value": false
-      }
-    },
-    {
-      "rule": "Not a marsupial",
-      "test": {
-        "tag": "marsupial",
-        "op": "==",
-        "value": false
-      }
-    },
-    {
-      "rule": "Has four or more legs",
-      "test": {
-        "tag": "legs",
+        "tag": "words",
         "op": ">=",
-        "value": 4
+        "value": 2
       }
     },
     {
-      "rule": "Not venomous or poisonous",
+      "rule": "Michael helped write it",
       "test": {
-        "tag": "venomous",
+        "tag": "writtenByMJ",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "Never a US No. 1",
+      "test": {
+        "tag": "usNumber1",
         "op": "==",
         "value": false
       }
     },
     {
-      "rule": "Weighs more than 10 kg",
+      "rule": "Released in 1990 or later",
       "test": {
-        "tag": "weight",
-        "op": ">",
-        "value": 10
+        "tag": "year",
+        "op": ">=",
+        "value": 1990
+      }
+    },
+    {
+      "rule": "From the album Dangerous",
+      "test": {
+        "tag": "album",
+        "op": "==",
+        "value": "dangerous"
       }
     }
   ]

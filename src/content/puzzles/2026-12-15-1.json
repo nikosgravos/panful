@@ -1,49 +1,49 @@
 {
-  "id": "sport-solo-judged",
-  "area": "sport",
-  "prompt": "Name a sport",
-  "poolId": "sport",
+  "id": "fastener-building",
+  "area": "home",
+  "prompt": "Name something that fastens",
+  "poolId": "fastener",
   "difficulty": "easy",
-  "vein": "Solo Olympic sports scored by judges",
+  "vein": "Old metal fixings for building",
   "filters": [
     {
-      "rule": "In the Olympics",
+      "rule": "Has hard parts",
       "test": {
-        "tag": "olympic",
+        "tag": "soft",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Invented before 1600",
+      "test": {
+        "tag": "invented",
+        "op": "<",
+        "value": 1600
+      }
+    },
+    {
+      "rule": "Made of metal",
+      "test": {
+        "tag": "metal",
         "op": "==",
         "value": true
       }
     },
     {
-      "rule": "Done on your own",
+      "rule": "No key or code needed",
       "test": {
-        "tag": "team",
+        "tag": "lock",
         "op": "==",
         "value": false
       }
     },
     {
-      "rule": "No net",
+      "rule": "Used in building",
       "test": {
-        "tag": "net",
+        "tag": "on",
         "op": "==",
-        "value": false
-      }
-    },
-    {
-      "rule": "Not aiming at a target",
-      "test": {
-        "tag": "target",
-        "op": "==",
-        "value": false
-      }
-    },
-    {
-      "rule": "Scored by judges",
-      "test": {
-        "tag": "judged",
-        "op": "==",
-        "value": true
+        "value": "building"
       }
     }
   ]

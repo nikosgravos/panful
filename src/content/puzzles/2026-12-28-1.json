@@ -1,49 +1,49 @@
 {
-  "id": "office-sticky",
-  "area": "home",
-  "prompt": "Name an office supply",
-  "poolId": "office",
+  "id": "trophy-player-prizes",
+  "area": "sport",
+  "prompt": "Name a sports trophy or prize",
+  "poolId": "trophy",
   "difficulty": "easy",
-  "vein": "Sticky supplies with two-word names",
+  "vein": "Unnamed player prizes that aren't trophies",
   "filters": [
     {
-      "rule": "Doesn't use ink",
+      "rule": "Not between national teams",
       "test": {
-        "tag": "ink",
+        "tag": "countries",
         "op": "==",
         "value": false
       }
     },
     {
-      "rule": "Not made of metal",
+      "rule": "First awarded after 1920",
       "test": {
-        "tag": "material",
+        "tag": "founded",
+        "op": ">",
+        "value": 1920
+      }
+    },
+    {
+      "rule": "Not cup- or bowl-shaped",
+      "test": {
+        "tag": "holdsLiquid",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "No person's name in it",
+      "test": {
+        "tag": "personName",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "A medal, jersey, ring or award",
+      "test": {
+        "tag": "kind",
         "op": "!=",
-        "value": "metal"
-      }
-    },
-    {
-      "rule": "Gets used up",
-      "test": {
-        "tag": "usedUp",
-        "op": "==",
-        "value": true
-      }
-    },
-    {
-      "rule": "Sticky",
-      "test": {
-        "tag": "sticky",
-        "op": "==",
-        "value": true
-      }
-    },
-    {
-      "rule": "Name is two words or more",
-      "test": {
-        "tag": "words",
-        "op": ">=",
-        "value": 2
+        "value": "trophy"
       }
     }
   ]

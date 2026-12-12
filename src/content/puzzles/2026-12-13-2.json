@@ -1,49 +1,49 @@
 {
-  "id": "animal-big-sea-hunters",
-  "area": "nature",
-  "prompt": "Name an animal",
-  "poolId": "animal",
+  "id": "app-social-not-meta",
+  "area": "culture",
+  "prompt": "Name an app on your phone",
+  "poolId": "app",
   "difficulty": "easy",
-  "vein": "Big hunters of the open sea",
+  "vein": "Social apps not owned by Meta",
   "filters": [
     {
-      "rule": "Not a pet",
+      "rule": "Icon isn't mainly green",
       "test": {
-        "tag": "pet",
+        "tag": "iconColour",
+        "op": "!=",
+        "value": "green"
+      }
+    },
+    {
+      "rule": "Came out before 2015",
+      "test": {
+        "tag": "year",
+        "op": "<",
+        "value": 2015
+      }
+    },
+    {
+      "rule": "Doesn't come built into phones",
+      "test": {
+        "tag": "builtIn",
         "op": "==",
         "value": false
       }
     },
     {
-      "rule": "Not a farm animal",
+      "rule": "A social media app",
       "test": {
-        "tag": "farm",
+        "tag": "kind",
         "op": "==",
-        "value": false
+        "value": "social"
       }
     },
     {
-      "rule": "Lives in the ocean",
+      "rule": "Not owned by Meta",
       "test": {
-        "tag": "native",
-        "op": "==",
-        "value": "oceans"
-      }
-    },
-    {
-      "rule": "Eats meat",
-      "test": {
-        "tag": "diet",
-        "op": "==",
-        "value": "meat"
-      }
-    },
-    {
-      "rule": "Heavier than a person",
-      "test": {
-        "tag": "big",
-        "op": "==",
-        "value": true
+        "tag": "parent",
+        "op": "!=",
+        "value": "meta"
       }
     }
   ]

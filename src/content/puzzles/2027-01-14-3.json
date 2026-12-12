@@ -1,49 +1,49 @@
 {
-  "id": "seaanimal-smallfish",
-  "area": "nature",
-  "prompt": "Name a sea animal",
-  "poolId": "seaanimal",
+  "id": "singer-soul-players",
+  "area": "music",
+  "prompt": "Name a solo singer",
+  "poolId": "singer",
   "difficulty": "medium",
-  "vein": "Small harmless fish nobody eats",
+  "vein": "American soul legends who play on stage",
   "filters": [
     {
-      "rule": "Name is one word",
+      "rule": "First big hit before 2000",
       "test": {
-        "tag": "words",
-        "op": "==",
-        "value": 1
+        "tag": "debutDecade",
+        "op": "<",
+        "value": 2000
       }
     },
     {
-      "rule": "Smaller than a person",
+      "rule": "Never starred in a film",
       "test": {
-        "tag": "big",
+        "tag": "actor",
         "op": "==",
         "value": false
       }
     },
     {
-      "rule": "Not commonly eaten",
+      "rule": "From the USA",
       "test": {
-        "tag": "eaten",
+        "tag": "fromCountry",
         "op": "==",
-        "value": false
+        "value": "usa"
       }
     },
     {
-      "rule": "Can't sting or poison you",
+      "rule": "Plays an instrument on stage",
       "test": {
-        "tag": "stings",
+        "tag": "instrument",
         "op": "==",
-        "value": false
+        "value": true
       }
     },
     {
-      "rule": "A fish",
+      "rule": "A soul or R&B singer",
       "test": {
-        "tag": "class",
+        "tag": "genre",
         "op": "==",
-        "value": "fish"
+        "value": "soul"
       }
     }
   ]

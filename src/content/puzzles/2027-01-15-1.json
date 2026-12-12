@@ -1,47 +1,47 @@
 {
-  "id": "proteam-northeast-champs",
-  "area": "sport",
-  "prompt": "Name an American sports team",
-  "poolId": "proteam",
+  "id": "nintendo-together",
+  "area": "games",
+  "prompt": "Name a Nintendo game",
+  "poolId": "nintendo",
   "difficulty": "easy",
-  "vein": "Recent northeastern champions outside the NFL",
+  "vein": "Modern 3D games to play together, no Mario",
   "filters": [
     {
-      "rule": "Nickname isn't an animal",
+      "rule": "Played in a 3D world",
       "test": {
-        "tag": "nickname",
-        "op": "!=",
-        "value": "animal"
-      }
-    },
-    {
-      "rule": "Champions in 2000 or later",
-      "test": {
-        "tag": "wonSince2000",
+        "tag": "threeD",
         "op": "==",
         "value": true
       }
     },
     {
-      "rule": "From the northeastern US",
+      "rule": "Came out in 2005 or later",
       "test": {
-        "tag": "fromRegion",
-        "op": "==",
-        "value": "northeast"
+        "tag": "year",
+        "op": ">=",
+        "value": 2005
       }
     },
     {
-      "rule": "Not an NFL team",
+      "rule": "Not a Mario game",
       "test": {
-        "tag": "league",
+        "tag": "series",
         "op": "!=",
-        "value": "nfl"
+        "value": "mario"
       }
     },
     {
-      "rule": "Nickname ends in S",
+      "rule": "Not an adventure game",
       "test": {
-        "tag": "plural",
+        "tag": "genre",
+        "op": "!=",
+        "value": "adventure"
+      }
+    },
+    {
+      "rule": "Made to play together",
+      "test": {
+        "tag": "together",
         "op": "==",
         "value": true
       }

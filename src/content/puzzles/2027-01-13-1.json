@@ -1,47 +1,47 @@
 {
-  "id": "disneyfilm-pixaroscar",
-  "area": "screen",
-  "prompt": "Name a Disney or Pixar cartoon",
-  "poolId": "disneyfilm",
+  "id": "salad-cooked",
+  "area": "food",
+  "prompt": "Name a salad",
+  "poolId": "salad",
   "difficulty": "easy",
-  "vein": "Original Oscar-winning Pixar films",
+  "vein": "Cheese-free salads of cooked potato, pasta or grains",
   "filters": [
     {
-      "rule": "No princess in the lead",
+      "rule": "No cheese",
       "test": {
-        "tag": "princess",
+        "tag": "cheese",
         "op": "==",
         "value": false
       }
     },
     {
-      "rule": "Not based on a book or tale",
+      "rule": "Not from the Americas",
       "test": {
-        "tag": "based",
+        "tag": "from",
+        "op": "!=",
+        "value": "americas"
+      }
+    },
+    {
+      "rule": "Not mainly fruit",
+      "test": {
+        "tag": "fruit",
         "op": "==",
         "value": false
       }
     },
     {
-      "rule": "Came out before 2015",
+      "rule": "Name is two words or more",
       "test": {
-        "tag": "year",
-        "op": "<",
-        "value": 2015
+        "tag": "words",
+        "op": ">=",
+        "value": 2
       }
     },
     {
-      "rule": "Made by Pixar",
+      "rule": "Main part is cooked",
       "test": {
-        "tag": "studio",
-        "op": "==",
-        "value": "pixar"
-      }
-    },
-    {
-      "rule": "Won an Oscar",
-      "test": {
-        "tag": "oscar",
+        "tag": "cooked",
         "op": "==",
         "value": true
       }

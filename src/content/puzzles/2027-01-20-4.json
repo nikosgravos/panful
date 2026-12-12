@@ -1,49 +1,49 @@
 {
-  "id": "vgchar-armed-nintendo-heroes",
-  "area": "games",
-  "prompt": "Name a video game character",
-  "poolId": "vgchar",
+  "id": "band-girl-groups",
+  "area": "music",
+  "prompt": "Name a band or group",
+  "poolId": "band",
   "difficulty": "medium",
-  "vein": "Armed Nintendo heroes in Smash",
+  "vein": "Girl groups from outside the USA",
   "filters": [
     {
-      "rule": "First appeared before 2000",
+      "rule": "Name doesn't start with \"The\"",
       "test": {
-        "tag": "debut",
-        "op": "<",
-        "value": 2000
+        "tag": "startsThe",
+        "op": "==",
+        "value": false
       }
     },
     {
-      "rule": "A fighter in Smash Bros.",
+      "rule": "Not from the USA",
       "test": {
-        "tag": "smash",
+        "tag": "country",
+        "op": "!=",
+        "value": "usa"
+      }
+    },
+    {
+      "rule": "Not a rock band",
+      "test": {
+        "tag": "genre",
+        "op": "!=",
+        "value": "rock"
+      }
+    },
+    {
+      "rule": "Singers, not a band",
+      "test": {
+        "tag": "vocalGroup",
         "op": "==",
         "value": true
       }
     },
     {
-      "rule": "From a Nintendo series",
+      "rule": "All women",
       "test": {
-        "tag": "nintendo",
+        "tag": "lineup",
         "op": "==",
-        "value": true
-      }
-    },
-    {
-      "rule": "Fights with a weapon",
-      "test": {
-        "tag": "weapon",
-        "op": "==",
-        "value": true
-      }
-    },
-    {
-      "rule": "The series' main hero",
-      "test": {
-        "tag": "hero",
-        "op": "==",
-        "value": true
+        "value": "female"
       }
     }
   ]

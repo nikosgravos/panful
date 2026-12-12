@@ -1,49 +1,49 @@
 {
-  "id": "tree-evergreen-fruit",
-  "area": "nature",
-  "prompt": "Name a tree",
-  "poolId": "tree",
+  "id": "villain-doomed-henchmen",
+  "area": "screen",
+  "prompt": "Name a villain from an animated film",
+  "poolId": "villain",
   "difficulty": "medium",
-  "vein": "Evergreen fruit trees from Asia",
+  "vein": "Doomed men with henchmen",
   "filters": [
     {
-      "rule": "No famous autumn colours",
+      "rule": "Not a king, queen or prince",
       "test": {
-        "tag": "autumn",
+        "tag": "royal",
         "op": "==",
         "value": false
       }
     },
     {
-      "rule": "Not a conifer",
+      "rule": "Dies at the end",
       "test": {
-        "tag": "conifer",
-        "op": "==",
-        "value": false
-      }
-    },
-    {
-      "rule": "Keeps its leaves all year",
-      "test": {
-        "tag": "evergreen",
+        "tag": "dies",
         "op": "==",
         "value": true
       }
     },
     {
-      "rule": "Grows a fruit people eat",
+      "rule": "Human",
       "test": {
-        "tag": "fruit",
+        "tag": "kind",
         "op": "==",
-        "value": true
+        "value": "human"
       }
     },
     {
-      "rule": "First grew wild in Asia",
+      "rule": "Film from before 2002",
       "test": {
-        "tag": "native",
+        "tag": "year",
+        "op": "<",
+        "value": 2002
+      }
+    },
+    {
+      "rule": "Has a sidekick or henchman",
+      "test": {
+        "tag": "sidekick",
         "op": "==",
-        "value": "asia"
+        "value": true
       }
     }
   ]
