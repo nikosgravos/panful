@@ -33,4 +33,11 @@ describe('daily streak', () => {
     expect(streakOn('2026-11-28', ['2026-11-25', '2026-11-27', '2026-11-28'])).toBe(2)
     expect(streakOn('2027-01-01', ['2026-12-30', '2026-12-31', '2027-01-01'])).toBe(3)
   })
+  it('ignores days played before the schedule began', async () => {
+    const { streakOn } = await import('./results')
+    const days = ['2026-12-10', '2026-12-11', '2026-12-12']
+    expect(streakOn('2026-12-12', days, '2026-12-12')).toBe(1)
+    expect(streakOn('2026-12-13', days, '2026-12-12')).toBe(1) // today not played yet
+    expect(streakOn('2026-12-12', days)).toBe(3)
+  })
 })

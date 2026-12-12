@@ -238,10 +238,11 @@ export function usePanWater(pan: RefObject<HTMLElement | null>, ripples: RefObje
     if (!el) return
     start.current ||= performance.now() / 1000
     const layers: Layer[] = [RIPPLE_BOX, SURFACE_BOX].map((box, i) => ({ ref: i ? surface : ripples, box, u: 1, left: 0, top: 0 }))
-    // Match each canvas to its box at the screen's pixel density, on whole device pixels from the
-    // pan's corner: its pixels then fall exactly on the SVG layers' pixels, with no resampling.
+    // Match each canvas to its box at the screen's pixel density (up to 2×), on whole pixels from the
+    // pan's corner: up to 2× its pixels fall exactly on the SVG layers' pixels, with no resampling.
     const fit = () => {
-      const dpr = window.devicePixelRatio || 1, u = (el.getBoundingClientRect().width * dpr) / VIEW_W
+      // At most 2 device pixels per CSS pixel: on 3× phones the soft water looks the same at less than half the work.
+      const dpr = Math.min(2, window.devicePixelRatio || 1), u = (el.getBoundingClientRect().width * dpr) / VIEW_W
       for (const layer of layers) {
         const cv = layer.ref.current
         if (!cv || !(u > 0)) continue

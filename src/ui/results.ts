@@ -80,13 +80,14 @@ const dayBefore = (date: string) => {
 
 /**
  * Days in a row with today's pan played, counting back from `today` (or from yesterday while
- * today's pan is still unplayed, so the streak only breaks once a day is actually missed).
+ * today's pan is still unplayed, so the streak only breaks once a day is actually missed). Days
+ * before `since` (the schedule's first day) don't count: they were played on an older schedule.
  */
-export function streakOn(today: string, days: readonly string[] = loadDays()): number {
+export function streakOn(today: string, days: readonly string[] = loadDays(), since = ''): number {
   const played = new Set(days)
   let day = played.has(today) ? today : dayBefore(today)
   let n = 0
-  while (played.has(day)) {
+  while (day >= since && played.has(day)) {
     n++
     day = dayBefore(day)
   }

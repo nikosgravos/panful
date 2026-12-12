@@ -100,10 +100,10 @@ input:focus-visible { outline-offset: 0 }
 }
 /* Nugs on the result card bobs gently. */
 @keyframes nugs-bob {
-  0%, 100% { transform: translateY(0) rotate(-2deg) }
-  50% { transform: translateY(-4px) rotate(2deg) }
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(-2deg) }
+  50% { transform: translate3d(0, -4px, 0) rotate(2deg) }
 }
-.nugs-badge { animation: nugs-bob 2.4s ease-in-out infinite; transform-origin: 50% 100% }
+.nugs-badge { animation: nugs-bob 2.4s ease-in-out infinite; transform-origin: 50% 100%; will-change: transform }
 /* The glint on your coin in the score curve, once the gold has poured in. */
 @keyframes curve-glint {
   0%, 100% { opacity: 0; transform: scale(0.4) }
@@ -113,7 +113,7 @@ input:focus-visible { outline-offset: 0 }
 .curve-glint { transform-origin: 50% 50%; animation: curve-glint 2.8s ease-out 200ms infinite both }
 @media (prefers-reduced-motion: reduce) {
   .curve-glint { animation: none; opacity: 0.85 }
-  .layout-col, .nugs-badge, .appear, .logo span, .pips li.next svg, .pan-cta, .dock-wash i { animation: none !important }
+  .layout-col, .nugs-badge, .appear, .logo span, .pips li.next svg, .pan-cta, .pan-cta::after, .dock-wash i { animation: none !important }
   .tint.out { display: none }
 }
 /* The title's corner: the speaker (one tap: on or off) and the settings gear. */
@@ -539,8 +539,8 @@ input:focus-visible { outline-offset: 0 }
 .pips li { width: 32px; height: 20px; display: grid; place-items: center; transition: transform 350ms, opacity 350ms }
 .pips li svg { display: block; width: 29px; height: auto; filter: drop-shadow(0 2px 0 #1a0f0bb3) }
 .pips li.used { opacity: 0.55; transform: rotate(-16deg) translateY(2px) scale(0.88) }
-.pips li.next svg { animation: pip-bob 1.8s ease-in-out infinite; filter: drop-shadow(0 2px 0 #1a0f0bb3) drop-shadow(0 0 5px #ffd34dcc) }
-@keyframes pip-bob { 50% { transform: translateY(-3px) } }
+.pips li.next svg { animation: pip-bob 1.8s ease-in-out infinite; will-change: transform; filter: drop-shadow(0 2px 0 #1a0f0bb3) drop-shadow(0 0 5px #ffd34dcc) }
+@keyframes pip-bob { 50% { transform: translate3d(0, -3px, 0) } }
 @media (max-width: 340px) {
   .pips li { width: 30px }
 }
@@ -613,16 +613,25 @@ input:focus-visible { outline-offset: 0 }
 }
 
 /* The title bobs all the time, as on Krillion: a slow wave along its letters. */
-.logo span { display: inline-block; animation: logo-bob 2.6s ease-in-out calc(var(--i) * -0.22s) infinite both }
+.logo span { display: inline-block; animation: logo-bob 2.6s ease-in-out calc(var(--i) * -0.22s) infinite both; will-change: transform }
 @keyframes logo-bob {
-  0%, 100% { transform: translateY(1px) }
-  50% { transform: translateY(-5px) }
+  0%, 100% { transform: translate3d(0, 1px, 0) }
+  50% { transform: translate3d(0, -5px, 0) }
 }
-/* The Pan button bobs gently and glows a little gold. */
-.pan-cta:not(:disabled) { animation: cta-bob 2.8s ease-in-out infinite }
+/* The Pan button bobs gently and glows a little gold. Only a move and a fade are animated (both
+   run on the GPU): an animated filter repaints the button on every frame and stutters on phones. */
+.pan-cta { position: relative }
+.pan-cta::after { content: ''; position: absolute; inset: -2px -2px -6px; pointer-events: none; box-shadow: 0 0 16px 3px #ffd34da6; opacity: 0.3 }
+.pan-cta:not(:disabled) { animation: cta-bob 2.8s ease-in-out infinite; will-change: transform }
+.pan-cta:not(:disabled)::after { animation: cta-glow 2.8s ease-in-out infinite; will-change: opacity }
+.pan-cta:disabled::after { opacity: 0 }
 @keyframes cta-bob {
-  0%, 100% { transform: translateY(0); filter: drop-shadow(0 0 4px #ffd34d40) }
-  50% { transform: translateY(-3px); filter: drop-shadow(0 0 11px #ffd34d8c) }
+  0%, 100% { transform: translate3d(0, 0, 0) }
+  50% { transform: translate3d(0, -3px, 0) }
+}
+@keyframes cta-glow {
+  0%, 100% { opacity: 0.3 }
+  50% { opacity: 1 }
 }
 
 /* All pans: no board. The days float over the scene in outlined lettering, like the title,

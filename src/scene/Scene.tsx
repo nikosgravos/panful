@@ -13,12 +13,17 @@ const FPS_REDUCED = 20
 /** Render at the device's pixel density, capped at this many pixels on very large screens. */
 const MAX_PIXELS = 2_600_000
 /**
+ * And at most 2 device pixels per CSS pixel: a 3× phone (iPhone) otherwise redraws about 2.6 million
+ * pixels a frame for a picture that looks the same at 2×, and its animations stutter.
+ */
+const MAX_DENSITY = 2
+/**
  * On a device that can't keep up, the picture is drawn at this many pixels instead, then half as
  * often (and the gold pan's water with it, on the same frames: ticker.ts `pace`).
  */
 const LEAN_PIXELS = 1_300_000
 /** Stepping down: when more than this many of 150 frames (2.5 s) come late. */
-const LATE_LIMIT = 40
+const LATE_LIMIT = 25
 
 /** A touch counts as a tap (and pokes the scene) only if it moves at most this many CSS px, for at most this long. */
 const TAP_SLOP = 10
@@ -54,7 +59,7 @@ export function Scene({ variant = 'title', outcome = 'gold', nugs = 'golden', la
     if (!cv) return
     const fit = () => {
       const { width, height } = cv.getBoundingClientRect()
-      const dpr = Math.min(window.devicePixelRatio || 1, Math.sqrt((lean ? LEAN_PIXELS : MAX_PIXELS) / Math.max(1, width * height)))
+      const dpr = Math.min(window.devicePixelRatio || 1, MAX_DENSITY, Math.sqrt((lean ? LEAN_PIXELS : MAX_PIXELS) / Math.max(1, width * height)))
       const w = Math.max(4, Math.round(width * dpr)), h = Math.max(4, Math.round(height * dpr))
       // Setting a size clears the canvas, even to the same size.
       if (cv.width !== w) cv.width = w

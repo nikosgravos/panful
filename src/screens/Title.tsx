@@ -1,4 +1,5 @@
 import { useCallback, useState, type CSSProperties } from 'react'
+import { DAYS } from '../content'
 import { TIER_NAME, formatGold, type Day } from '../engine'
 import { dateMs, formatPanDate } from '../ui/format'
 import { FONT, darkButton, drop, goldButton, label, ring, shadow } from '../ui/pixel'
@@ -23,7 +24,7 @@ export interface TitleProps {
 /** The logo, one big button, and how to play behind a toggle. */
 export function Title({ day, isToday, ready, loadError, onStart, onArchive, onToday }: TitleProps) {
   // Read once per visit to the title screen: your best on this pan, and your daily streak.
-  const [{ best, streak }] = useState(() => ({ best: loadResults()[day.id], streak: streakOn(day.date) }))
+  const [{ best, streak }] = useState(() => ({ best: loadResults()[day.id], streak: streakOn(day.date, undefined, DAYS[0].date) }))
   // The picture guide, opened from Settings.
   const [tutorial, setTutorial] = useState(false)
   const closeTutorial = useCallback(() => setTutorial(false), [])

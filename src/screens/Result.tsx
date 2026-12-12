@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import { sound } from '../audio/sound'
-import { loadScores } from '../content'
+import { DAYS, loadScores } from '../content'
 import { FILTER_COUNT, SWEEP_GOLD, TIER_NAME, formatGold, pickShare, shareText, summarizeDay, type Day, type GameState, type PuzzleContext, type ScoreDistribution } from '../engine'
 import { dateMs, formatPanDate, untilMidnight } from '../ui/format'
 import { ScoreCurve } from '../ui/ScoreCurve'
@@ -35,7 +35,7 @@ export function Result({ day, ctxs, games, isToday, onBack }: ResultProps) {
   const [streak] = useState(() => {
     if (sum.tier) saveResult(day.id, { gold: sum.gold, tier: sum.tier })
     if (isToday) recordDay(day.date)
-    return streakOn(day.date)
+    return streakOn(day.date, undefined, DAYS[0].date)
   })
   useEffect(() => {
     sectionRef.current?.focus({ preventScroll: true })
