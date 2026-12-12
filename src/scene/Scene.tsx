@@ -52,6 +52,9 @@ export function Scene({ variant = 'title', outcome = 'gold', nugs = 'golden', la
   const reducedMotion = useReducedMotion()
   // 0 full quality, 1 fewer pixels, 2 also 30 frames a second. Only ever steps down.
   const [lean, setLean] = useState(0)
+  // The canvas's CSS width, kept up to date by the resize observer: reading it every frame would make
+  // the browser recompute the page's layout first, sixty times a second.
+  const cssWidth = useRef(1)
 
   // Match the canvas buffer to its on-screen size at the device's pixel density.
   useEffect(() => {
@@ -59,6 +62,7 @@ export function Scene({ variant = 'title', outcome = 'gold', nugs = 'golden', la
     if (!cv) return
     const fit = () => {
       const { width, height } = cv.getBoundingClientRect()
+      cssWidth.current = Math.max(1, width)
       const dpr = Math.min(window.devicePixelRatio || 1, MAX_DENSITY, Math.sqrt((lean ? LEAN_PIXELS : MAX_PIXELS) / Math.max(1, width * height)))
       const w = Math.max(4, Math.round(width * dpr)), h = Math.max(4, Math.round(height * dpr))
       // Setting a size clears the canvas, even to the same size.
@@ -95,10 +99,10 @@ export function Scene({ variant = 'title', outcome = 'gold', nugs = 'golden', la
         }
       }
       try {
-        const k = cv.width / Math.max(1, cv.clientWidth)
+        const k = cv.width / cssWidth.current
         // Only a round stands the river pan on the dock (the value is kept between rounds, so the scene doesn't redraw its background as one round gives way to the next).
         const floor = sceneAnchor.floor === null || (variant !== 'pan' && variant !== 'shake') ? undefined : sceneAnchor.floor * k
-        renderer.draw(cv, { variant, outcome, nugs, reducedMotion, stage, shakeKey, floor, ...(layout && { shift: layout.shift * (cv.width / Math.max(1, cv.clientWidth)), reserve: layout.reserve * (cv.width / Math.max(1, cv.clientWidth)) }) })
+        renderer.draw(cv, { variant, outcome, nugs, reducedMotion, stage, shakeKey, floor, ...(layout && { shift: layout.shift * k, reserve: layout.reserve * k }) })
       } catch (e) {
         if (import.meta.env.DEV) console.error(e)
       }

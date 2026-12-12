@@ -161,10 +161,7 @@ export function Play({ day, round, games, ctx, game, nextReady, onPan, onTimeout
                   {latest && !latest.timedOut ? (
                     <>
                       <span>Panning</span>
-                      <b>
-                        {ctx.byId.get(latest.answerId)?.name}
-                        <i aria-hidden />
-                      </b>
+                      <WashName name={ctx.byId.get(latest.answerId)?.name ?? ''} />
                     </>
                   ) : (
                     <b>Out of time</b>
@@ -179,6 +176,46 @@ export function Play({ day, round, games, ctx, game, nextReady, onPan, onTimeout
   )
 }
 
+/** Sizes for the answer being panned, in CSS px: one line from the biggest down to the wrap size, then two lines down to the smallest. */
+const WASH_MAX = 22
+const WASH_WRAP = 15
+const WASH_MIN = 10
+/** Its line height (index.css: .dock-wash b), and the 4 px of padding above and below. */
+const WASH_LINE = 1.3
+const WASH_PAD = 4
+
+/**
+ * The answer being panned, in big letters with its trailing dots, always whole: shrunk to fit one
+ * line, and a long title ("Joseph and the Amazing Technicolor Dreamcoat") on two smaller lines.
+ * Both fit the dock's fixed height.
+ */
+function WashName({ name }: { name: string }) {
+  const ref = useRef<HTMLElement>(null)
+  useLayoutEffect(() => {
+    const el = ref.current
+    if (!el) return
+    const set = (size: number, wrap: boolean) => {
+      el.style.fontSize = `${size}px`
+      el.style.whiteSpace = wrap ? 'normal' : ''
+    }
+    let size = WASH_MAX
+    set(size, false)
+    while (size > WASH_WRAP && el.scrollWidth > el.clientWidth) set(--size, false)
+    if (el.scrollWidth <= el.clientWidth) return
+    // Still too long for one line: two lines, as big as they fit.
+    size = WASH_WRAP
+    set(size, true)
+    const fits = () => el.scrollWidth <= el.clientWidth && el.scrollHeight <= size * WASH_LINE * 2 + WASH_PAD + 1
+    while (size > WASH_MIN && !fits()) set(--size, true)
+  }, [name])
+  return (
+    <b ref={ref}>
+      {name}
+      <i aria-hidden />
+    </b>
+  )
+}
+
 /** The fuse turns red for the last this-many seconds. */
 const LOW_SECS = 10
 
@@ -187,13 +224,14 @@ const LOW_SECS = 10
  * It counts while `running` (not while an answer washes down), and keeps counting when you switch tab
  * or app, so the answers can't be looked up meanwhile: the time is read off the clock, not summed
  * from ticks (a hidden page's timers are slowed down), and caught up the moment the page shows again.
- * The clock lives here, not in the round, so its ticks re-render only this: the fuse is moved
- * straight on the page, and the seconds re-render once a second.
+ * The clock lives here, not in the round, so its ticks re-render only this, once a second (the
+ * seconds). The fuse and its spark burn down in one smooth animation per stretch of time, run by
+ * the GPU: no layout or repaint on any frame, so it stays smooth while the scene is drawing.
  */
 function PanTimer({ ms, running, onExpire }: { ms: number; running: boolean; onExpire: () => void }) {
   const [secs, setSecs] = useState(ms / 1000)
   const fuse = useRef<HTMLElement>(null)
-  const spark = useRef<HTMLElement>(null)
+  const run = useRef<HTMLElement>(null)
   // Kept across a pause, so the time carries on rather than starting again.
   const left = useRef(ms)
   useEffect(() => {
@@ -201,25 +239,55 @@ function PanTimer({ ms, running, onExpire }: { ms: number; running: boolean; onE
     let remaining = left.current
     let last = performance.now()
     let id = 0
-    const tick = () => {
+    let burning: Animation[] = []
+    // The fuse (scaled from its left end) and the spark (riding a full-width strip) at a share r of the time.
+    const at = (r: number) => [{ transform: `scaleX(${r})` }, { transform: `translateX(${(r - 1) * 100}%)` }] as const
+    const show = (r: number) => {
+      const [f, s] = at(r)
+      if (fuse.current) fuse.current.style.transform = f.transform
+      if (run.current) run.current.style.transform = s.transform
+    }
+    const count = () => {
       const now = performance.now()
       remaining = Math.max(0, remaining - (now - last))
       last = now
       left.current = remaining
-      if (fuse.current) fuse.current.style.transform = `scaleX(${remaining / ms})`
-      if (spark.current) spark.current.style.left = `${(remaining / ms) * 100}%`
+    }
+    // From the time left now, burn smoothly to the end.
+    const burn = () => {
+      burning.forEach((a) => a.cancel())
+      burning = []
+      show(remaining / ms)
+      if (remaining <= 0) return
+      const [f0, s0] = at(remaining / ms), [f1, s1] = at(0)
+      const timing: KeyframeAnimationOptions = { duration: remaining, easing: 'linear', fill: 'forwards' }
+      for (const [el, frames] of [[fuse.current, [f0, f1]], [run.current, [s0, s1]]] as const) if (el?.animate) burning.push(el.animate([...frames], timing))
+    }
+    const tick = () => {
+      count()
+      if (!burning.length) show(remaining / ms)
       setSecs(Math.ceil(remaining / 1000))
       if (remaining === 0) {
         window.clearInterval(id)
-        document.removeEventListener('visibilitychange', tick)
+        document.removeEventListener('visibilitychange', back)
         onExpire()
       }
     }
+    // Back on the page (or leaving it): catch the clock up and burn on from there.
+    const back = () => {
+      tick()
+      burn()
+    }
+    burn()
     id = window.setInterval(tick, 250)
-    document.addEventListener('visibilitychange', tick)
+    document.addEventListener('visibilitychange', back)
     return () => {
       window.clearInterval(id)
-      document.removeEventListener('visibilitychange', tick)
+      document.removeEventListener('visibilitychange', back)
+      // Paused (or gone): hold the fuse exactly where the time stands.
+      count()
+      burning.forEach((a) => a.cancel())
+      show(remaining / ms)
     }
   }, [ms, running, onExpire])
   const low = secs <= LOW_SECS && running
@@ -227,7 +295,9 @@ function PanTimer({ ms, running, onExpire }: { ms: number; running: boolean; onE
     <div className={`pan-timer${low ? ' low' : ''}${running ? '' : ' paused'}`} role="timer" aria-label={`${secs} seconds left for this pan`}>
       <span className="pan-timer-track" aria-hidden>
         <i ref={fuse} />
-        <b ref={spark} className="pan-timer-spark" />
+        <span ref={run} className="pan-timer-run">
+          <b className="pan-timer-spark" />
+        </span>
       </span>
       <span className="pan-timer-secs" aria-hidden>
         0:{String(secs).padStart(2, '0')}
