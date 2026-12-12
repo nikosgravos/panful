@@ -165,7 +165,7 @@ input:focus-visible { outline-offset: 0 }
   --grain-dark: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='44'><g fill='none' stroke-linecap='round'><path d='M0 6 C50 4 90 9 140 6 S210 3 240 7' stroke='%23000' stroke-opacity='.22'/><path d='M0 15 C40 17 100 13 150 16 S220 18 240 15' stroke='%23fff' stroke-opacity='.035'/><path d='M0 26 C60 24 110 29 170 26 S220 24 240 27' stroke='%23000' stroke-opacity='.2'/><path d='M0 37 C30 39 90 35 140 38 S210 40 240 37' stroke='%23fff' stroke-opacity='.035'/><path d='M60 21 c6 -4 16 -4 22 0 c-6 5 -16 5 -22 0z' stroke='%23000' stroke-opacity='.25'/></g></svg>");
 }
 /* Planks: the sign and the dock are the same weathered wood, bracketed with iron. */
-.sign, .dock, .tut {
+.sign, .dock {
   background:
     var(--iron) left 3px top 3px no-repeat,
     var(--iron-tr) right 3px top 3px no-repeat,
@@ -281,7 +281,7 @@ input:focus-visible { outline-offset: 0 }
 .settings-rows small { font: 13px/1.25 'Special Elite', monospace; color: #e8d3a8b3 }
 .how-row { display: flex; justify-content: center; align-items: flex-start; flex-wrap: wrap; gap: 4px 10px }
 
-/* How to play: four pictures on a wooden board, over the river. */
+/* How to play (Tutorial.tsx): four pictures of the real screen, on the same plain dark panel as Settings. */
 .tut-backdrop {
   position: fixed;
   inset: 0;
@@ -292,97 +292,90 @@ input:focus-visible { outline-offset: 0 }
   background: #06161acc;
   animation: tut-in 200ms ease-out both;
 }
-/* Sized to the screen: the picture shrinks first on a short phone, so the board never needs scrolling. */
+/* Sized to the screen: the picture shrinks first on a short phone, so the panel never needs scrolling. */
 .tut {
   position: relative;
   box-sizing: border-box;
-  width: min(400px, 100%);
+  width: min(380px, 100%);
   max-height: 100%;
   overflow-y: auto;
   display: flex;
   flex-direction: column;
-  gap: clamp(6px, 1.4dvh, 10px);
+  gap: clamp(8px, 1.6dvh, 12px);
   padding: 14px 16px 16px;
   outline: none;
   touch-action: pan-y;
   user-select: none;
+  background: #0f1d20;
+  box-shadow: 0 -2px 0 #e8d3a8, 0 2px 0 #e8d3a8, -2px 0 0 #e8d3a8, 2px 0 0 #e8d3a8, 0 10px 24px #00000080;
 }
-.tut-count { margin: 0; font: 400 15px/1 'VT323', monospace; letter-spacing: 2px; text-transform: uppercase; color: #ffd34d; text-shadow: 1px 1px 0 #2a1408 }
-.tut-close {
-  position: absolute;
-  top: 7px;
-  right: 9px;
-  width: 32px;
-  height: 32px;
-  border: none;
-  background: none;
-  cursor: pointer;
-  font: 400 36px/1 'VT323', monospace;
-  color: #fbe8c0;
-  text-shadow: 1px 1px 0 #2a1408;
-}
-.tut-close:focus-visible, .tut-stage:focus-visible { outline: 2px solid #ffd34d; outline-offset: 2px }
+.tut-head { display: flex; align-items: center; gap: 10px; padding-bottom: 10px; border-bottom: 2px solid #e8d3a826 }
+.tut-heading { margin: 0; font: 400 26px/1 'VT323', monospace; letter-spacing: 3px; text-transform: uppercase; color: #ffd34d }
+.tut-count { margin-left: auto; font: 400 19px/1 'VT323', monospace; letter-spacing: 1px; color: #e8d3a8b3 }
+.tut-close { width: 32px; height: 32px; margin: -6px -6px -6px 0; padding: 0; border: none; background: none; cursor: pointer; font: 400 32px/1 'VT323', monospace; color: #e8d3a8 }
+.tut-close:hover { color: #fbe8c0 }
+.tut-close:focus-visible, .tut-stage:focus-visible, .tut button:focus-visible { outline: 2px solid #ffd34d; outline-offset: 2px }
+/* The picture, over the river's turquoise. */
 .tut-stage {
   display: block;
   width: 100%;
-  padding: 8px;
+  padding: 6px;
   border: none;
   cursor: pointer;
-  background: linear-gradient(180deg, #1f8689, #145a60);
-  box-shadow: inset 0 0 0 2px #1a0f0b, inset 0 4px 10px #00000066;
+  background: linear-gradient(180deg, #2a9a9b, #17646a);
+  box-shadow: inset 0 0 0 1px #e8d3a833;
 }
-.tut-stage svg { display: block; overflow: visible; width: 100%; height: auto; max-height: min(42dvh, 240px); margin: 0 auto }
-.tut-title { margin: 2px 0 0; font: 400 clamp(19px, 5.6vw, 23px)/1.1 'Rye', serif; color: #ffd34d; text-shadow: 2px 2px 0 #2a1408 }
-.tut-text { margin: 0; min-height: 2.7em; font: 16px/1.35 'Special Elite', monospace; color: #fbe8c0; text-shadow: 1px 1px 0 #2a1408 }
-.tut-dots { display: flex; justify-content: center; gap: 4px; margin: 0; padding: 0; list-style: none }
-.tut-dots button { display: block; width: 24px; height: 24px; padding: 0; border: none; cursor: pointer; background: radial-gradient(circle, #2a1408 0 4px, transparent 4.5px) }
-.tut-dots button::before { content: ''; display: block; width: 10px; height: 10px; margin: 7px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px #8a6a3a; transition: background 200ms }
-.tut-dots button.on::before { background: #ffd34d; box-shadow: 0 0 0 1.5px #2a1408 }
-.tut-dots button:focus-visible { outline: 2px solid #ffd34d; outline-offset: -2px }
+.tut-stage svg { display: block; overflow: hidden; width: 100%; height: auto; max-height: min(40dvh, 250px); margin: 0 auto }
+.tut-title { margin: 0; font: 400 24px/1 'VT323', monospace; letter-spacing: 2px; text-transform: uppercase; color: #fbe8c0 }
+.tut-text { margin: 0; min-height: 4.2em; font: 14.5px/1.4 'Special Elite', monospace; color: #e8d3a8 }
+.tut-dots { display: flex; justify-content: center; gap: 2px; margin: 0; padding: 0; list-style: none }
+.tut-dots button { display: block; width: 22px; height: 22px; padding: 0; border: none; cursor: pointer; background: none }
+.tut-dots button::before { content: ''; display: block; width: 8px; height: 8px; margin: 7px; box-shadow: inset 0 0 0 1.5px #e8d3a866; transition: background 200ms }
+.tut-dots button.on::before { background: #ffd34d; box-shadow: none }
 @media (max-height: 600px) {
   .tut { padding: 10px 14px 12px }
-  .tut-count { display: none }
+  .tut-text { min-height: 0 }
 }
-.tut-nav { display: flex; gap: 10px; margin-top: 2px }
+.tut-nav { display: flex; gap: 10px }
 .tut-rye { font-family: 'Rye', serif }
 .tut-elite { font-family: 'Special Elite', monospace }
 .tut-ui { font-family: 'VT323', monospace; font-weight: 400 }
+/* The pan's rules and the answers it caught, lettered as in the game (.rule, .stones). */
+.tut-rule { font-family: 'Special Elite', monospace; stroke: #14110e; stroke-linejoin: round; paint-order: stroke }
+.tut-stone { font-family: 'Oswald', sans-serif; font-weight: 500; fill: #e4e0d6; stroke: #14110e; stroke-linejoin: round; paint-order: stroke }
 
 /* The pictures' motion. Each plays once when its step opens (tapping the picture replays it). */
 .tut-show { animation: tut-in 350ms ease-out both }
 .tut-hide { animation: tut-out 250ms ease-in both }
 .tut-fade { animation: tut-in 400ms ease-out 100ms both }
 .tut-pop { transform-box: fill-box; transform-origin: center; animation: tut-pop 380ms cubic-bezier(0.3, 1.6, 0.5, 1) both }
-.tut-ring-clear { animation: tut-ring-clear 380ms ease-out both }
-.tut-ring-caught { animation: tut-ring-caught 380ms ease-out both }
-.tut-roll { animation: tut-roll 1.6s linear both }
 .tut-typed { transform-box: fill-box; transform-origin: left center; animation: tut-typed 900ms steps(5, end) 250ms both }
 .tut-caret { animation: tut-caret 900ms steps(5, end) 250ms both, tut-blink 800ms step-end 1.15s infinite }
-.tut-finger { animation: tut-finger 700ms ease-out 1.05s both }
 .tut-press { animation: tut-press 260ms ease-in-out 1.6s both }
-.tut-nugget { transform-box: fill-box; transform-origin: center; animation: tut-pop 420ms cubic-bezier(0.3, 1.8, 0.5, 1) both }
-.tut-rise { animation: tut-rise 600ms ease-out 0.75s both }
-.tut-best { animation: tut-in 300ms ease-out 1.1s both }
+.tut-tap { transform-box: fill-box; transform-origin: center; opacity: 0; animation: tut-tap 500ms ease-out 1.6s both }
+.tut-nugget-roll { animation-name: tut-nugget-roll; animation-timing-function: linear; animation-fill-mode: both }
+.tut-bob { animation: tut-bob 1.4s ease-in-out infinite }
+.tut-burn { transform-box: fill-box; transform-origin: left center; animation: tut-burn 6s linear 0.3s both }
+.tut-spark { animation: tut-spark 6s linear 0.3s both }
+.tut-best { animation: tut-in 300ms ease-out 2.2s both }
 @keyframes tut-in { from { opacity: 0 } }
 @keyframes tut-out { to { opacity: 0 } }
 @keyframes tut-pop { from { opacity: 0; transform: scale(0) } }
-@keyframes tut-ring-clear { 0% { stroke: #c2a46a } 45% { stroke: #ffe98a } 100% { stroke: #5fb0ad } }
-@keyframes tut-ring-caught { 0% { stroke: #c2a46a } 45% { stroke: #ff6a52 } 100% { stroke: #c4675a } }
-/* The apple drops onto the pan's rim, then rolls in a ring every 300 ms (in step with the rings' delays). */
-@keyframes tut-roll {
-  0% { opacity: 0; transform: translateY(-96px) }
-  12% { opacity: 1 }
-  44% { transform: translateY(-53.8px) }
-  62.5% { transform: translateY(-45.4px) }
-  81% { transform: translateY(-37px) }
-  100% { opacity: 1; transform: translateY(-28.6px) }
-}
 @keyframes tut-typed { from { transform: scaleX(0) } }
-@keyframes tut-caret { from { transform: translateX(0) } to { transform: translateX(58px) } }
+@keyframes tut-caret { from { transform: translateX(0) } to { transform: translateX(var(--to, 58px)) } }
 @keyframes tut-blink { 50% { opacity: 0 } }
-@keyframes tut-finger { from { opacity: 0; transform: translate(14px, 14px) } to { opacity: 1 } }
-@keyframes tut-press { 50% { transform: translateY(3px); filter: brightness(1.15) } }
-@keyframes tut-rise { from { opacity: 0; transform: translateY(14px) } }
+@keyframes tut-press { 50% { transform: translateY(2px); filter: brightness(1.15) } }
+@keyframes tut-tap { 0% { opacity: 0.9; transform: scale(0.3) } 100% { opacity: 0; transform: scale(1.4) } }
+/* The nugget lands on the rim, then rolls in (it sits where it stops; --from is how far above that it lands). */
+@keyframes tut-nugget-roll {
+  0% { opacity: 0; transform: translateY(var(--from)) }
+  6% { opacity: 1 }
+  88% { opacity: 1; transform: none }
+  100% { opacity: 0; transform: none }
+}
+@keyframes tut-bob { 50% { transform: translateY(-1.5px) } }
+@keyframes tut-burn { to { transform: scaleX(0.55) } }
+@keyframes tut-spark { to { transform: translateX(var(--burn, 0)) } }
 @media (prefers-reduced-motion: reduce) {
   .tut-backdrop, .tut-stage *, .settings { animation-duration: 1ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important }
 }
