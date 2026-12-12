@@ -33,8 +33,8 @@ export function Title({ day, isToday, ready, loadError, onStart, onArchive, onTo
   return (
     <>
       <div className="sound-corner">
-        <SoundButton size={36} />
-        <SettingsButton size={36} onClick={() => setSettings(true)} />
+        <SoundButton size={28} />
+        <SettingsButton size={28} onClick={() => setSettings(true)} />
       </div>
       <div className="layout-col layout-top title-top">
         <h1
@@ -52,7 +52,7 @@ export function Title({ day, isToday, ready, loadError, onStart, onArchive, onTo
             textShadow: '-2px 0 0 #3a1a1e, 2px 0 0 #3a1a1e, 0 -2px 0 #3a1a1e, 0 2px 0 #3a1a1e, 4px 4px 0 #b8650a, 7px 7px 0 #3a1a1e',
           }}
         >
-          {/* Now and then a little wave runs along the letters, with a glint (index.css: .logo). */}
+          {/* The letters bob in a gentle wave, under the screen lines like the scene (index.css: .logo). */}
           {'PANFUL'.split('').map((ch, i) => (
             <span key={i} aria-hidden style={{ '--i': i } as CSSProperties}>
               {ch}
@@ -67,10 +67,7 @@ export function Title({ day, isToday, ready, loadError, onStart, onArchive, onTo
       <div className="layout-gap" />
 
       <div className="layout-col layout-bottom">
-        <section aria-label="Today's pan" style={{ display: 'flex', flexDirection: 'column', alignItems: 'stretch', gap: 6 }}>
-          <span style={{ ...label('#ffd34d', 11), textAlign: 'center', textShadow: '1px 1px 0 #0a2a2f, 0 0 4px #0a2a2f' }}>
-            #{day.number} · {isToday ? 'Today' : formatPanDate(dateMs(day.date))}
-          </span>
+        <section aria-label="How to play" style={{ display: 'flex', flexDirection: 'column', alignItems: 'stretch', gap: 6 }}>
           <div className="how-row">
             <details className="how-menu">
               <summary>
@@ -84,24 +81,31 @@ export function Title({ day, isToday, ready, loadError, onStart, onArchive, onTo
               </ol>
             </details>
           </div>
-          {best && (
-            <span style={{ ...label(TIER_COLOR[best.tier], 11), marginTop: 2, textAlign: 'center', textShadow: '1px 1px 0 #0a2a2f, 0 0 4px #0a2a2f' }}>
-              {formatGold(best.gold)} · {TIER_NAME[best.tier]}
-            </span>
-          )}
         </section>
-        <button type="button" onClick={onStart} disabled={!ready} aria-busy={!ready} style={{ ...goldButton, height: 60, fontSize: 32, letterSpacing: 6, opacity: ready ? 1 : 0.7 }}>
+        {/* The big button bobs gently in a soft gold glow (index.css: .pan-cta). */}
+        <button type="button" className="pan-cta" onClick={onStart} disabled={!ready} aria-busy={!ready} style={{ ...goldButton, height: 60, fontSize: 32, letterSpacing: 6, opacity: ready ? 1 : 0.7 }}>
           {loadError ? "Couldn't load" : ready ? 'Pan' : '…'}
         </button>
-        <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-          {isToday && streak > 0 && (
-            <span aria-label={`${streak}-day streak`} style={{ ...label('#ffd34d', 13), padding: '0 12px', height: 40, display: 'flex', alignItems: 'center', background: '#1a0f0bcc', boxShadow: ring(2, '#7a4c22') }}>
-              {streak}-day streak
-            </span>
-          )}
-          <button type="button" onClick={isToday ? onArchive : onToday} style={{ ...darkButton, flex: 1, height: 40, fontSize: 19 }}>
-            {isToday ? 'Previous pans' : 'Today'}
-          </button>
+        {/* Under it, as on Krillion: the day (and your best on it) on the left, small buttons on the right. */}
+        <div className="title-foot">
+          <span className="title-day" style={label('#ffd34d', 11)}>
+            #{day.number} · {isToday ? 'Today' : formatPanDate(dateMs(day.date))}
+            {best && (
+              <span style={{ display: 'block', marginTop: 3, color: TIER_COLOR[best.tier] }}>
+                {formatGold(best.gold)} · {TIER_NAME[best.tier]}
+              </span>
+            )}
+          </span>
+          <span className="title-actions">
+            {isToday && streak > 0 && (
+              <span className="title-streak" aria-label={`${streak}-day streak`} style={{ ...label('#ffd34d', 11), padding: '0 10px', height: 32, display: 'flex', alignItems: 'center', background: '#1a0f0b', boxShadow: ring(2, '#7a4c22') }}>
+                Streak {streak}
+              </span>
+            )}
+            <button type="button" className="title-prev" onClick={isToday ? onArchive : onToday} style={{ ...darkButton, height: 32, padding: '0 12px', fontSize: 16, letterSpacing: 1.5 }}>
+              {isToday ? 'Previous pans' : 'Today'}
+            </button>
+          </span>
         </div>
       </div>
       {settings && (

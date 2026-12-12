@@ -71,6 +71,22 @@ export const parchment: CSSProperties = { background: 'var(--parchment, #f3dfb4)
 /** Walnut card (prompt, moves, result). */
 export const walnut = (border = '#f2b325'): CSSProperties => ({ background: 'var(--grain-dark) 0 0 / 240px 44px, var(--walnut, #2a1a14)', boxShadow: shadow(ring(2, border), drop()) })
 
+/** `hex` (#rrggbb) mixed toward `to` by `t` (0–1): a colour lit or shaded. */
+export function mix(hex: string, to: string, t: number): string {
+  const rgb = (h: string) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16))
+  const a = rgb(hex)
+  const b = rgb(to)
+  return `#${a.map((v, i) => Math.round(v + (b[i] - v) * t).toString(16).padStart(2, '0')).join('')}`
+}
+
+/** A primary button in another colour than gold (the result's Share, in the tier's colour). */
+export const tintButton = (color: string): CSSProperties => ({
+  ...goldButton,
+  background: color,
+  color: mix(color, '#1a0f0b', 0.82),
+  boxShadow: shadow(ring(2, '#3a1a1e'), key(mix(color, '#3a1a1e', 0.35), 4)),
+})
+
 /** A bare icon button: just the pixel art (SoundButton, SettingsButton). */
 export const iconButton = (size: number): CSSProperties => ({
   ...buttonReset,

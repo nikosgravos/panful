@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import { sound } from '../audio/sound'
 import { loadScores } from '../content'
 import { FILTER_COUNT, SWEEP_GOLD, TIER_NAME, formatGold, pickShare, shareText, summarizeDay, type Day, type GameState, type PuzzleContext, type ScoreDistribution } from '../engine'
@@ -7,7 +7,7 @@ import { ScoreCurve } from '../ui/ScoreCurve'
 import { SoundButton } from '../ui/SoundButton'
 import { useNow } from '../ui/hooks'
 import { NugsBadge } from '../ui/NugsBadge'
-import { FONT, darkButton, goldButton, label, walnut } from '../ui/pixel'
+import { FONT, darkButton, label, ring, tintButton, walnut } from '../ui/pixel'
 import { recordDay, saveResult, streakOn } from '../ui/results'
 import { shareOrCopy } from '../ui/share'
 import { TIER_COLOR } from '../ui/tiers'
@@ -27,6 +27,9 @@ export function Result({ day, ctxs, games, isToday, onBack }: ResultProps) {
   const sectionRef = useRef<HTMLElement>(null)
   const sum = summarizeDay(games)
   const tier = sum.tier ?? 'fool'
+  // Every gold accent on this screen takes the tier's colour (index.css: --accent).
+  const accent = TIER_COLOR[tier]
+  const tinted = { '--accent': accent } as CSSProperties
 
   // Saved before the first render reads the streak, so today counts straight away.
   const [streak] = useState(() => {
@@ -62,19 +65,19 @@ export function Result({ day, ctxs, games, isToday, onBack }: ResultProps) {
 
   return (
     <>
-      <div className="layout-col layout-top">
+      <div className="layout-col layout-top" style={tinted}>
         <section ref={sectionRef} tabIndex={-1} aria-label="Your result" style={{ ...walnut(TIER_COLOR[tier]), background: 'var(--walnut, #2a1a14)', display: 'flex', flexDirection: 'column', gap: 8, padding: '10px 14px 12px', outline: 'none' }}>
           <span style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}>
             <span style={label('#e8d3a8', 11)}>
               #{day.number} · {isToday ? 'Today' : formatPanDate(dateMs(day.date))}
             </span>
-            <SoundButton size={26} />
+            <SoundButton size={24} />
           </span>
           <div style={{ display: 'flex', alignItems: 'center', gap: 9 }}>
             <NugsBadge variant={tier} size={50} label={`Nugs as ${TIER_NAME[tier]}`} />
             <div style={{ display: 'flex', flexDirection: 'column', gap: 3, minWidth: 0 }}>
               <h1 style={{ margin: 0, fontFamily: FONT.rye, fontWeight: 400, fontSize: 'clamp(19px, 5.5vw, 30px)', lineHeight: 1.05, color: TIER_COLOR[tier], textShadow: '2px 2px 0 #1a0f0b' }}>{TIER_NAME[tier]}</h1>
-              <span style={label('#e8d3a8', 12)}>
+              <span style={{ fontFamily: FONT.elite, fontSize: 14, color: '#e8d3a8' }}>
                 <span className="struck-dots" aria-label={`${sum.struck} of ${games.length} struck`}>
                   {games.map((g, i) => (
                     <i key={i} className={g.end === 'struck' ? 'on' : undefined} />
@@ -83,7 +86,7 @@ export function Result({ day, ctxs, games, isToday, onBack }: ResultProps) {
                 {sum.bonus > 0 && ` +${SWEEP_GOLD}`}
               </span>
             </div>
-            <span style={{ marginLeft: 'auto', flex: 'none', fontFamily: FONT.rye, fontSize: 32, lineHeight: 1, color: '#ffd34d' }}>{formatGold(sum.gold)}</span>
+            <span style={{ marginLeft: 'auto', flex: 'none', fontFamily: FONT.rye, fontSize: 32, lineHeight: 1, color: accent }}>{formatGold(sum.gold)}</span>
           </div>
           {/* One line a round: its prompt, a square per pan (how many rules it passed, or ✓ for the vein), its gold. */}
           <ol className="day-rounds" aria-label="Your rounds">
@@ -113,23 +116,24 @@ export function Result({ day, ctxs, games, isToday, onBack }: ResultProps) {
           <p className="day-key" aria-hidden>
             <i>3</i> rules passed <i className="struck"><Check /></i> struck gold <i className="lost">–</i> out of time
           </p>
-          <ScoreCurve dist={scores} gold={sum.gold} />
         </section>
+        {/* Where you stand among today's panners, on a card of its own in the tier's colour. */}
+        <ScoreCurve dist={scores} gold={sum.gold} color={accent} />
       </div>
 
       {/* On phones the pan and Nugs show through here; every accepted answer follows below the fold. */}
       <div className="layout-gap result-gap" />
 
-      <div className="layout-col layout-bottom">
+      <div className="layout-col layout-bottom" style={tinted}>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: 12 }}>
-          <button type="button" onClick={share} aria-live="polite" style={{ ...goldButton, height: 48 }}>
+          <button type="button" onClick={share} aria-live="polite" style={{ ...tintButton(accent), height: 48 }}>
             {copied ?? 'Share'}
           </button>
           <button type="button" onClick={onBack} style={{ ...darkButton, height: 48 }}>
             Camp
           </button>
         </div>
-        <p style={{ ...label('#bff5ea', 11), margin: 0, alignSelf: 'center', padding: '3px 8px', background: '#0a2a2fcc' }}>{isToday ? `Next pan in ${untilMidnight(now)}` : formatPanDate(dateMs(day.date))}</p>
+        <p style={{ ...label(accent, 11), margin: '2px 0', alignSelf: 'center', padding: '4px 10px 3px', background: 'var(--glass)', boxShadow: ring(2, '#1a0f0b') }}>{isToday ? `Next pan in ${untilMidnight(now)}` : formatPanDate(dateMs(day.date))}</p>
         {day.rounds.map((r, i) => {
           const ctx = ctxs[i]
           if (!ctx) return null

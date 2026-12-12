@@ -1,7 +1,7 @@
 import { useEffect, useId, useMemo, useState } from 'react'
 import { MAX_GOLD, curveHeight, formatGold, type ScoreDistribution } from '../engine'
 import { useReducedMotion } from './hooks'
-import { FONT, inset, label } from './pixel'
+import { FONT, drop, mix, ring, shadow } from './pixel'
 import { beatPercent, standingText } from './verdict'
 
 /** The curve's drawing area: its height, the room above the peak and at the sides for the coin, and the scale under it. */
@@ -14,6 +14,10 @@ const CARD_HEIGHT = 110
 /** How long the gold takes to pour along the curve to your score. */
 const SWEEP_MS = 1100
 const TICKS = [500, 1000, 1500, 2000]
+
+/** The curve's small labels, in the typewriter face of the prompts. */
+const small = (color: string, size: number) => ({ fontFamily: FONT.elite, fontSize: size, lineHeight: 1, color })
+
 
 /** The element's width in CSS pixels, kept up to date, so the curve is drawn crisp at its real size. */
 function useWidth(el: HTMLElement | null, fallback: number): number {
@@ -48,9 +52,10 @@ function useSweep(start: boolean, instant: boolean): number {
 /**
  * Where your gold sits among today's panners: how many scored what, as a smooth line over 0–2,500,
  * most of them around the average and fewer toward either end. The share you beat pours in as molten gold up to your coin, staked on the line; the rest
- * stays dark. A scale runs underneath, with your place marked on it.
+ * stays dark. A scale runs underneath, with your place marked on it. A card of its own, outlined,
+ * filled and labelled in `color` (the tier you reached).
  */
-export function ScoreCurve({ dist, gold, animate = true }: { dist: ScoreDistribution | null; gold: number; animate?: boolean }) {
+export function ScoreCurve({ dist, gold, animate = true, color = '#ffd34d' }: { dist: ScoreDistribution | null; gold: number; animate?: boolean; color?: string }) {
   const [box, setBox] = useState<HTMLDivElement | null>(null)
   const w = useWidth(box, 300)
   const reduced = useReducedMotion()
@@ -80,16 +85,16 @@ export function ScoreCurve({ dist, gold, animate = true }: { dist: ScoreDistribu
     <figure
       role="img"
       aria-label={`${standingText(dist, gold)}. Today's average is ${formatGold(Math.round(dist.mean / 10) * 10)} gold; you have ${formatGold(gold)}.${estimate ? ' Estimated.' : ''}`}
-      style={{ margin: 0, height: CARD_HEIGHT, boxSizing: 'border-box', padding: '7px 10px 4px', display: 'flex', flexDirection: 'column', gap: 4, background: 'var(--ink, #1a0f0b)', boxShadow: inset(2, '#7a4c22') }}
+      style={{ margin: 0, height: CARD_HEIGHT, boxSizing: 'border-box', padding: '8px 10px 4px', display: 'flex', flexDirection: 'column', gap: 4, background: 'var(--ink, #2a1a14)', boxShadow: shadow(ring(2, color), drop()) }}
     >
       <div aria-hidden style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: 8, height: 18 }}>
-        <span style={{ ...label('#ffd34d', 10), whiteSpace: 'nowrap' }}>
+        <span style={{ ...small(color, 13), whiteSpace: 'nowrap' }}>
           Today's panners {w >= 320 && <span style={{ color: '#b39a72' }}>· avg {formatGold(Math.round(dist.mean / 10) * 10)}</span>}
         </span>
         <span style={{ display: 'flex', alignItems: 'baseline', gap: 5, whiteSpace: 'nowrap' }}>
-          {percent !== null && <span style={label('#c9b48c', 10)}>Better than</span>}
-          <span style={{ fontFamily: FONT.rye, fontSize: 18, lineHeight: 1, color: '#ffd34d', textShadow: '1px 1px 0 #3a1a1e' }}>{percent === null ? 'Top score' : `${percent}%`}</span>
-          {estimate && <span style={label('#a08a68', 9)}>est.</span>}
+          {percent !== null && <span style={small('#c9b48c', 12)}>Better than</span>}
+          <span style={{ fontFamily: FONT.rye, fontSize: 18, lineHeight: 1, color, textShadow: '1px 1px 0 #3a1a1e' }}>{percent === null ? 'Top score' : `${percent}%`}</span>
+          {estimate && <span style={small('#a08a68', 11)}>est.</span>}
         </span>
       </div>
 
@@ -97,18 +102,18 @@ export function ScoreCurve({ dist, gold, animate = true }: { dist: ScoreDistribu
         <svg width={w} height={H + AXIS} viewBox={`0 0 ${w} ${H + AXIS}`} style={{ display: 'block', overflow: 'visible' }}>
           <defs>
             <linearGradient id={`${id}-gold`} x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stopColor="#ffe98a" />
-              <stop offset="0.5" stopColor="#f2b325" />
-              <stop offset="1" stopColor="#b8650a" stopOpacity="0.75" />
+              <stop offset="0" stopColor={mix(color, '#ffffff', 0.45)} />
+              <stop offset="0.5" stopColor={color} />
+              <stop offset="1" stopColor={mix(color, '#2a1408', 0.45)} stopOpacity="0.75" />
             </linearGradient>
             <linearGradient id={`${id}-rest`} x1="0" y1="0" x2="0" y2="1">
               <stop offset="0" stopColor="#8a5a2a" stopOpacity="0.75" />
               <stop offset="1" stopColor="#5e3a1a" stopOpacity="0.15" />
             </linearGradient>
             <radialGradient id={`${id}-coin`} cx="0.35" cy="0.3" r="0.8">
-              <stop offset="0" stopColor="#fff6c8" />
-              <stop offset="0.5" stopColor="#f2b325" />
-              <stop offset="1" stopColor="#c97a0e" />
+              <stop offset="0" stopColor={mix(color, '#ffffff', 0.75)} />
+              <stop offset="0.5" stopColor={color} />
+              <stop offset="1" stopColor={mix(color, '#2a1408', 0.35)} />
             </radialGradient>
             <clipPath id={`${id}-beat`}>
               <rect x={0} y={0} width={coinX} height={H} />
@@ -126,7 +131,7 @@ export function ScoreCurve({ dist, gold, animate = true }: { dist: ScoreDistribu
           {/* Those you beat: molten gold, with a bright rim. */}
           <g clipPath={`url(#${id}-beat)`}>
             <path d={area} fill={`url(#${id}-gold)`} />
-            <path d={line} fill="none" stroke="#fff1b8" strokeWidth={1.8} strokeLinejoin="round" />
+            <path d={line} fill="none" stroke={mix(color, '#ffffff', 0.7)} strokeWidth={1.8} strokeLinejoin="round" />
           </g>
 
           {/* The day's average. */}
@@ -138,7 +143,7 @@ export function ScoreCurve({ dist, gold, animate = true }: { dist: ScoreDistribu
             <g key={g}>
               <line x1={x(g)} x2={x(g)} y1={H} y2={H + 3.5} stroke="#b39a72" strokeWidth={1} opacity={0.7} />
               {Math.abs(x(g) - youX) > 22 && (
-                <text x={g === 0 ? x(g) - 3 : g === MAX_GOLD ? x(g) + 3 : x(g)} y={H + 13} textAnchor={g === 0 ? 'start' : g === MAX_GOLD ? 'end' : 'middle'} style={{ fontFamily: FONT.ui, fontSize: 9, letterSpacing: 0.5 }} fill="#b39a72">
+                <text x={g === 0 ? x(g) - 3 : g === MAX_GOLD ? x(g) + 3 : x(g)} y={H + 13} textAnchor={g === 0 ? 'start' : g === MAX_GOLD ? 'end' : 'middle'} style={{ fontFamily: FONT.elite, fontSize: 10 }} fill="#b39a72">
                   {formatGold(g)}
                 </text>
               )}
@@ -148,8 +153,8 @@ export function ScoreCurve({ dist, gold, animate = true }: { dist: ScoreDistribu
           {/* Your claim: a stake down to the scale and a gold coin on the line. */}
           <line x1={coinX} x2={coinX} y1={Math.min(coinY, H - 8)} y2={H + 3} stroke="#fbe8c0" strokeWidth={1.5} />
           <circle cx={coinX} cy={Math.min(coinY, H - 6)} r={5.5} fill={`url(#${id}-coin)`} stroke="#3a1a1e" strokeWidth={1.5} />
-          <circle cx={coinX} cy={Math.min(coinY, H - 6)} r={2.6} fill="none" stroke="#c97a0e" strokeWidth={1} opacity={0.9} />
-          <text x={youX} y={H + 13} textAnchor="middle" style={{ fontFamily: FONT.ui, fontSize: 10, fontWeight: 600, letterSpacing: 1.2, opacity: done ? 1 : 0, transition: 'opacity 240ms ease-out' }} fill="#ffd34d">
+          <circle cx={coinX} cy={Math.min(coinY, H - 6)} r={2.6} fill="none" stroke={mix(color, '#2a1408', 0.35)} strokeWidth={1} opacity={0.9} />
+          <text x={youX} y={H + 13} textAnchor="middle" style={{ fontFamily: FONT.elite, fontSize: 11, opacity: done ? 1 : 0, transition: 'opacity 240ms ease-out' }} fill={color}>
             YOU
           </text>
         </svg>

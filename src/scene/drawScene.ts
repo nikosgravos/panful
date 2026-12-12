@@ -274,11 +274,9 @@ export function createSceneRenderer() {
         b.beginPath(); b.moveTo(sunX, sunY); b.arc(sunX, sunY, 60 * u, a - w, a + w); b.closePath(); b.fill()
       }
       b.restore()
-      // Sun disc, a soft rim, and cloud bands across its lower half.
+      // Sun disc and a soft rim.
       ellipse(b, sunX, sunY, 9 * u, 9 * u); b.fillStyle = lin(b, 0, sunY - 9 * u, 0, sunY + 9 * u, ['#fffcec', '#fff3c4', '#ffe08a']); b.fill()
       b.strokeStyle = rgba('#ffe9a8', 0.8); b.lineWidth = 1.4 * u; b.stroke()
-      b.fillStyle = '#f59a58'
-      for (const [dy, h] of [[3, 1.1], [5.8, 1.3], [8.3, 0.9]]) { b.beginPath(); b.roundRect(sunX - 12 * u, sunY + dy * u, 24 * u, h * u, h * u / 2); b.fill() }
 
       // Mesas: three layers tiled across the width, each with soft corners, a lit rim and strata.
       const tile = 130 * u
@@ -501,19 +499,42 @@ export function createSceneRenderer() {
     g.lineWidth = 0.45 * u
     glints.forEach((path, i) => { g.strokeStyle = GLINT_STYLES[i]; g.stroke(path) })
     g.restore()
-    const streaks = [new Path2D(), new Path2D(), new Path2D()]
-    for (let y = hz + 9 * u, row = 0; y < H; y += 2 * u, row++) {
-      const n = 1 + Math.floor(hash(row) * 3 * W / (130 * u))
-      const path = streaks[y < hz + 30 * u ? 0 : y < hz + 70 * u ? 1 : 2]
+    // Wave lines: a few long, gentle swells flowing downstream, rippling like the shoreline's edge
+    // below (the same wave), each fading in and out slowly and evenly (no steps), its ends tapering
+    // to nothing; nearer ones flow a little faster.
+    g.lineWidth = 0.4 * u
+    g.lineCap = 'round'
+    for (let y = hz + 12 * u, row = 0; y < H; y += 8 * u, row++) {
+      const near = Math.min(1, (y - hz) / (100 * u))
+      const [cr, cg, cb, ca] = y < hz + 30 * u ? [190, 250, 238, 0.75] : y < hz + 70 * u ? [140, 232, 220, 0.6] : [80, 190, 186, 0.55]
+      const n = Math.max(1, Math.round(W / (110 * u)))
       for (let k = 0; k < n; k++) {
-        const sp = (0.5 + hash(row * 7 + k)) * (row % 2 ? 6 : -6) * u
-        const L = (2 + hash(row + k * 13) * 6) * u * (0.75 + 0.25 * Math.sin(tw * 1.3 + k + row))
-        const x0 = (((hash(row * 3 + k) * W + tw * sp) % W) + W) % W
-        path.moveTo(x0, y); path.lineTo(x0 + L, y)
+        const seed = row * 11 + k * 5
+        // A 33 s life: a long ease in (13 s), a short hold and a long ease out, squared so the very
+        // start and end are almost nothing and it never seems to blink on or off.
+        const ph = (tw * 0.03 + hash(seed)) % 1
+        const e = smooth(0, 0.4, ph) * (1 - smooth(0.6, 1, ph))
+        const a = ca * e * e
+        if (a < 0.004) continue
+        const L = (14 + hash(seed + 1) * 16) * u
+        const span = W + L
+        const x0 = ((hash(seed + 2) * span + tw * (1.2 + near * 2.2) * u) % span) - L
+        const y0 = y + (hash(seed + 3) - 0.5) * 3 * u
+        g.beginPath()
+        for (let i = 0; i <= L; i += u) {
+          const x = x0 + i
+          // A slow, shallow ripple: a fast one shimmers on a line this thin, like a flicker.
+          g.lineTo(x, y0 + Math.sin(x / (5 * u) + tw * 0.7 + seed) * 0.22 * u)
+        }
+        const grad = g.createLinearGradient(x0, 0, x0 + L, 0)
+        grad.addColorStop(0, `rgba(${cr},${cg},${cb},0)`)
+        grad.addColorStop(0.35, `rgba(${cr},${cg},${cb},${a})`)
+        grad.addColorStop(0.65, `rgba(${cr},${cg},${cb},${a})`)
+        grad.addColorStop(1, `rgba(${cr},${cg},${cb},0)`)
+        g.strokeStyle = grad
+        g.stroke()
       }
     }
-    g.lineWidth = 0.35 * u
-    streaks.forEach((path, i) => { g.strokeStyle = ['rgba(170,245,232,0.7)', 'rgba(127,227,214,0.55)', 'rgba(63,179,176,0.5)'][i]; g.stroke(path) })
     g.beginPath(); for (let x = 0; x <= W; x += u) g.lineTo(x, sand + 0.3 * u + Math.sin(x / (5 * u) + tw * 2) * 0.35 * u)
     g.strokeStyle = 'rgba(223,255,246,0.7)'; g.lineWidth = 0.45 * u; g.stroke()
 

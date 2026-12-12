@@ -116,7 +116,7 @@ export function Play({ day, round, games, ctx, game, nextReady, onPan, onTimeout
           <h1 id="prompt" ref={promptRef} className="sign-prompt">
             {puzzle.prompt}
           </h1>
-          <SoundButton size={28} />
+          <SoundButton size={24} />
         </header>
         <GoldPan ctx={ctx} game={game} revealed={over} />
       </div>
@@ -145,13 +145,32 @@ export function Play({ day, round, games, ctx, game, nextReady, onPan, onTimeout
               inputRef={inputRef}
             />
           ) : (
-            <div className={`dock-next${over ? ' appear' : ''}`} style={{ opacity: over ? 1 : 0, pointerEvents: over ? 'auto' : 'none' }}>
-              <span className="round-gold" aria-label={`${formatGold(game.gold)} gold this round`}>
-                +{formatGold(game.gold)}
-              </span>
-              <button type="button" onClick={onNext} disabled={!over || !nextReady} style={{ ...goldButton, height: 50, flex: 1 }}>
-                {last ? 'See result' : 'Next round'}
-              </button>
+            <div className={`dock-next${over ? ' appear' : ''}`}>
+              {over ? (
+                <>
+                  <span className="round-gold" aria-label={`${formatGold(game.gold)} gold this round`}>
+                    +{formatGold(game.gold)} <small>gold</small>
+                  </span>
+                  <button type="button" onClick={onNext} disabled={!nextReady} style={{ ...goldButton, height: 42, flex: 1 }}>
+                    {last ? 'See result' : 'Next round'}
+                  </button>
+                </>
+              ) : (
+                // While the round's last answer washes down, the answer box's place says so.
+                <p className="dock-wash">
+                  {latest && !latest.timedOut ? (
+                    <>
+                      <span>Panning</span>
+                      <b>
+                        {ctx.byId.get(latest.answerId)?.name}
+                        <i aria-hidden />
+                      </b>
+                    </>
+                  ) : (
+                    <b>Out of time</b>
+                  )}
+                </p>
+              )}
             </div>
           )}
         </section>
@@ -161,44 +180,54 @@ export function Play({ day, round, games, ctx, game, nextReady, onPan, onTimeout
 }
 
 /** The fuse turns red for the last this-many seconds. */
-const LOW_SECS = 8
+const LOW_SECS = 10
 
 /**
  * The pan's time (`ms` long): a fuse burning down, red for the last few seconds. One per pan (keyed by it).
- * It counts while `running` (not while an answer washes down) and the game is in view. The clock
- * lives here, not in the round, so its ticks re-render only this: the fuse is moved straight on
- * the page, and the seconds re-render once a second.
+ * It counts while `running` (not while an answer washes down), and keeps counting when you switch tab
+ * or app, so the answers can't be looked up meanwhile: the time is read off the clock, not summed
+ * from ticks (a hidden page's timers are slowed down), and caught up the moment the page shows again.
+ * The clock lives here, not in the round, so its ticks re-render only this: the fuse is moved
+ * straight on the page, and the seconds re-render once a second.
  */
 function PanTimer({ ms, running, onExpire }: { ms: number; running: boolean; onExpire: () => void }) {
   const [secs, setSecs] = useState(ms / 1000)
   const fuse = useRef<HTMLElement>(null)
+  const spark = useRef<HTMLElement>(null)
   // Kept across a pause, so the time carries on rather than starting again.
   const left = useRef(ms)
   useEffect(() => {
     if (!running) return
     let remaining = left.current
     let last = performance.now()
-    const id = window.setInterval(() => {
+    let id = 0
+    const tick = () => {
       const now = performance.now()
-      const dt = now - last
+      remaining = Math.max(0, remaining - (now - last))
       last = now
-      if (document.hidden) return
-      remaining = Math.max(0, remaining - dt)
       left.current = remaining
       if (fuse.current) fuse.current.style.transform = `scaleX(${remaining / ms})`
+      if (spark.current) spark.current.style.left = `${(remaining / ms) * 100}%`
       setSecs(Math.ceil(remaining / 1000))
       if (remaining === 0) {
         window.clearInterval(id)
+        document.removeEventListener('visibilitychange', tick)
         onExpire()
       }
-    }, 250)
-    return () => window.clearInterval(id)
+    }
+    id = window.setInterval(tick, 250)
+    document.addEventListener('visibilitychange', tick)
+    return () => {
+      window.clearInterval(id)
+      document.removeEventListener('visibilitychange', tick)
+    }
   }, [ms, running, onExpire])
   const low = secs <= LOW_SECS && running
   return (
     <div className={`pan-timer${low ? ' low' : ''}${running ? '' : ' paused'}`} role="timer" aria-label={`${secs} seconds left for this pan`}>
       <span className="pan-timer-track" aria-hidden>
         <i ref={fuse} />
+        <b ref={spark} className="pan-timer-spark" />
       </span>
       <span className="pan-timer-secs" aria-hidden>
         0:{String(secs).padStart(2, '0')}
@@ -236,6 +265,7 @@ function Pips({ used, done }: { used: number; done: boolean }) {
     </ol>
   )
 }
+
 
 // The pan, seen from above, in viewBox units: the same light steel pan as the one in the river, with
 // turquoise water in it. Five rings of sand and gravel (sieve 1 on the outside, sieve 5 inside it)
@@ -453,7 +483,7 @@ export const GoldPan = memo(function GoldPan({ ctx, game, revealed = false }: { 
   const shown = sievesShown(game)
   const name = (id: string) => ctx.byId.get(id)?.name ?? id
   const struck = !!latest && latest.passed >= FILTER_COUNT
-  // A dry round shows what would have struck: the vein's best-known answer.
+  // A dry round shows what would have struck, the vein's best-known answer, written on bare water.
   const example = !struck && revealed ? [...ctx.vein].sort((a, b) => pickShare(ctx, b) - pickShare(ctx, a))[0] : undefined
   const veinName = struck ? name(latest.answerId) : example ? name(example) : ''
   // The nugget starts on the outer ring, at nine o'clock, and rolls in one ring per sieve.
@@ -578,14 +608,16 @@ export const GoldPan = memo(function GoldPan({ ctx, game, revealed = false }: { 
           <g key={k}>{sand(k)}</g>
         ))}
         {/* The vein: the black sand in the middle of the same bed, and a pile of gold once struck. */}
-        {/* Struck, the black sand washes away under the gold, leaving only the gold in the pan. */}
-        <g className={`vein-sand${struck ? ' gone' : ''}`} style={delay(sieveAt(FILTER_COUNT))}>
+        {/* Struck, the black sand washes away under the gold, leaving only the gold in the pan. At the end
+            of a dry round it washes away too, leaving just water: no gold, only the name of what would
+            have struck. */}
+        <g className={`vein-sand${struck || example ? ' gone' : ''}`} style={delay(struck ? sieveAt(FILTER_COUNT) : 300)}>
           <path d={VEIN_EDGE} fill="none" stroke="#2a2420" strokeOpacity={0.55} strokeWidth={2.4} />
           {art ? <image href={art.vein} {...svgBox(VEIN_BOX)} /> : <circle cx={C} cy={C} r={VEIN} fill="#3c342e" />}
         </g>
         {/* (Its gold flecks are drawn with the water's surface, tinted by the water.) */}
-        <g key={`vein-${n}`} className={`vein${struck ? ' struck' : ''}${example ? ' shown' : ''}`} style={delay(sieveAt(FILTER_COUNT))}>
-          {(struck || example) &&
+        <g key={`vein-${n}`} className={`vein${struck ? ' struck' : ''}`} style={delay(sieveAt(FILTER_COUNT))}>
+          {struck &&
             (art ? (
               <g className="vein-gold">
                 <image href={art.gold} x={C - VEIN * GOLD_SPREAD} y={C - VEIN * GOLD_SPREAD} width={VEIN * GOLD_SPREAD * 2} height={VEIN * GOLD_SPREAD * 2} />

@@ -5,6 +5,7 @@ import { dateMs, formatPanDate } from '../ui/format'
 import { useNow } from '../ui/hooks'
 import { loadResults } from '../ui/results'
 import { TIER_COLOR } from '../ui/tiers'
+import { darkButton } from '../ui/pixel'
 import { SoundButton } from '../ui/SoundButton'
 
 export interface ArchiveProps {
@@ -25,7 +26,7 @@ export function Archive({ onChoose, onBack }: ArchiveProps) {
         <section className="archive" aria-labelledby="archive-title">
           <div className="archive-head">
             <h1 id="archive-title">Previous pans</h1>
-            <SoundButton size={34} />
+            <SoundButton size={28} />
           </div>
           <ol className="archive-list">
             {days.map((d, i) => {
@@ -57,7 +58,7 @@ export function Archive({ onChoose, onBack }: ArchiveProps) {
       <div className="layout-gap" />
 
       <div className="layout-col layout-bottom">
-        <button type="button" className="ghost-btn float-text" onClick={onBack}>
+        <button type="button" onClick={onBack} style={{ ...darkButton, height: 40, fontSize: 19 }}>
           Back
         </button>
       </div>
