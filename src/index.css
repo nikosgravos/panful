@@ -620,7 +620,7 @@ input:focus-visible { outline-offset: 0 }
   50% { transform: translateY(-3px); filter: drop-shadow(0 0 11px #ffd34d8c) }
 }
 
-/* Previous pans: no board. The days float over the scene in outlined lettering, like the title,
+/* All pans: no board. The days float over the scene in outlined lettering, like the title,
    split by dashed lines; Back is a bare word. */
 .archive { display: flex; flex-direction: column; gap: 6px }
 .archive-head { display: flex; align-items: center; justify-content: space-between; gap: 8px }
@@ -673,7 +673,7 @@ input:focus-visible { outline-offset: 0 }
 .bare-icon { filter: drop-shadow(1.5px 0 0 #2a1408) drop-shadow(-1.5px 0 0 #2a1408) drop-shadow(0 1.5px 0 #2a1408) drop-shadow(0 -1.5px 0 #2a1408) }
 
 /* Under the title's Pan button, as on Krillion: the day (and your best) on the left, small buttons on the right. */
-/* Under the Pan button: the day on the left, streak and Previous pans on the right, always on one line
+/* Under the Pan button: the day on the left, streak and All pans on the right, always on one line
    (tightened on narrow phones; the inline sizes need !important to give way). */
 .title-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 2px }
 .title-day { min-width: 0; white-space: nowrap; text-shadow: 1px 1px 0 #0a2a2f, 0 0 4px #0a2a2f }

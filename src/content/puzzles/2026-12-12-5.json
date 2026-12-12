@@ -1,0 +1,50 @@
+{
+  "id": "doctor-modern-scientists",
+  "area": "screen",
+  "prompt": "Name a fictional doctor",
+  "poolId": "doctor",
+  "difficulty": "hard",
+  "vein": "Modern TV and manga scientists",
+  "filters": [
+    {
+      "rule": "Doesn't treat patients",
+      "test": {
+        "tag": "medical",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Not from a British writer",
+      "test": {
+        "tag": "british",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Not a villain",
+      "test": {
+        "tag": "villain",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Didn't debut in a film",
+      "test": {
+        "tag": "medium",
+        "op": "!=",
+        "value": "film"
+      }
+    },
+    {
+      "rule": "Debuted in 2000 or later",
+      "test": {
+        "tag": "debut",
+        "op": ">=",
+        "value": 2000
+      }
+    }
+  ]
+}

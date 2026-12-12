@@ -1,5 +1,5 @@
-import { useState } from 'react'
-import { playableDays } from '../content'
+import { useEffect, useRef, useState } from 'react'
+import { DAYS, todaysDay } from '../content'
 import { TIER_NAME, formatGold, type Day } from '../engine'
 import { dateMs, formatPanDate } from '../ui/format'
 import { useNow } from '../ui/hooks'
@@ -13,11 +13,13 @@ export interface ArchiveProps {
   onBack: () => void
 }
 
-/** Every day up to today, newest first, with how each went in this browser. */
+/** Every day, past and future, in order, with how each went in this browser; today's is in view. */
 export function Archive({ onChoose, onBack }: ArchiveProps) {
   const now = useNow()
   const [results] = useState(loadResults)
-  const days = playableDays(now)
+  const today = todaysDay(now)
+  const todayRef = useRef<HTMLButtonElement>(null)
+  useEffect(() => todayRef.current?.scrollIntoView({ block: 'center' }), [])
 
   // No board: the days float over the scene in outlined lettering, like the title.
   return (
@@ -25,17 +27,18 @@ export function Archive({ onChoose, onBack }: ArchiveProps) {
       <div className="layout-col layout-top">
         <section className="archive" aria-labelledby="archive-title">
           <div className="archive-head">
-            <h1 id="archive-title">Previous pans</h1>
+            <h1 id="archive-title">All pans</h1>
             <SoundButton size={28} />
           </div>
           <ol className="archive-list">
-            {days.map((d, i) => {
+            {DAYS.map((d) => {
               const r = results[d.id]
+              const isToday = d.id === today.id
               return (
                 <li key={d.id}>
-                  <button type="button" className={`archive-day${i === 0 ? ' today' : ''}`} onClick={() => onChoose(d)}>
+                  <button type="button" ref={isToday ? todayRef : undefined} className={`archive-day${isToday ? ' today' : ''}`} onClick={() => onChoose(d)}>
                     <span className="archive-date">
-                      <span className="archive-num">#{d.number}</span> {i === 0 ? 'Today' : formatPanDate(dateMs(d.date))}
+                      <span className="archive-num">#{d.number}</span> {isToday ? 'Today' : formatPanDate(dateMs(d.date))}
                     </span>
                     {r ? (
                       <span className="archive-result">

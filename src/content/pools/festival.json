@@ -1,0 +1,2091 @@
+{
+ "id": "festival",
+ "title": "Music festivals",
+ "rules": "A famous music festival or festival-style concert event, by its usual name (Glastonbury, Coachella, Tomorrowland). Song contests, award shows and single-artist tours don't count. from = the country where it is held (or was first held). continent = the continent where it is held: europe, namerica (incl. the Caribbean), samerica, asia, oceania, africa. genre = the music it's known for: mixed (many genres), rock, electronic, metal, jazz, pop, hiphop (incl. R&B), folk, classical, country, world. camping = fans can camp on or next to the site. founded = the year it was first held. summer = held in June, July or August. abroad = has also been held in other countries (spin-off editions abroad). namedPlace = its name includes a real place (town, region, island, river or park). running = still held in recent years (not a one-off or ended). capital = held in a country's capital city. desert = held in a desert.",
+ "source": "Hand-made list: scripts/pools/lists/festival.txt (npm run pool:list festival)",
+ "built": "2026-12-12",
+ "answers": [
+  {
+   "id": "glastonbury",
+   "name": "Glastonbury",
+   "aliases": [
+    "glastonbury festival",
+    "glasto"
+   ],
+   "pop": 100,
+   "tags": {
+    "from": "uk",
+    "continent": "europe",
+    "genre": "mixed",
+    "camping": true,
+    "founded": 1970,
+    "summer": true,
+    "abroad": false,
+    "namedPlace": true,
+    "running": true,
+    "capital": false,
+    "desert": false
+   }
+  },
+  {
+   "id": "coachella",
+   "name": "Coachella",
+   "aliases": [
+    "coachella festival",
+    "coachella valley music and arts festival"
+   ],
+   "pop": 100,
+   "tags": {
+    "from": "us",
+    "continent": "namerica",
+    "genre": "mixed",
+    "camping": true,
+    "founded": 1999,
+    "summer": false,
+    "abroad": false,
+    "namedPlace": true,
+    "running": true,
+    "capital": false,
+    "desert": true
+   }
+  },
+  {
+   "id": "tomorrowland",
+   "name": "Tomorrowland",
+   "pop": 85,
+   "tags": {
+    "from": "belgium",
+    "continent": "europe",
+    "genre": "electronic",
+    "camping": true,
+    "founded": 2005,
+    "summer": true,
+    "abroad": true,
+    "namedPlace": false,
+    "running": true,
+    "capital": false,
+    "desert": false
+   }
+  },
+  {
+   "id": "woodstock",
+   "name": "Woodstock",
+   "aliases": [
+    "woodstock festival"
+   ],
+   "pop": 85,
+   "tags": {
+    "from": "us",
+    "continent": "namerica",
+    "genre": "rock",
+    "camping": true,
+    "founded": 1969,
+    "summer": true,
+    "abroad": false,
+    "namedPlace": true,
+    "running": false,
+    "capital": false,
+    "desert": false
+   }
+  },
+  {
+   "id": "lollapalooza",
+   "name": "Lollapalooza",
+   "aliases": [
+    "lolla"
+   ],
+   "pop": 80,
+   "tags": {
+    "from": "us",
+    "continent": "namerica",
+    "genre": "mixed",
+    "camping": false,
+    "founded": 1991,
+    "summer": true,
+    "abroad": true,
+    "namedPlace": false,
+    "running": true,
+    "capital": false,
+    "desert": false
+   }
+  },
+  {
+   "id": "burning-man",
+   "name": "Burning Man",
+   "pop": 70,
+   "tags": {
+    "from": "us",
+    "continent": "namerica",
+    "genre": "mixed",
+    "camping": true,
+    "founded": 1986,
+    "summer": true,
+    "abroad": false,
+    "namedPlace": false,
+    "running": true,
+    "capital": false,
+    "desert": true
+   }
+  },
+  {
+   "id": "reading-and-leeds",
+   "name": "Reading and Leeds",
+   "aliases": [
+    "reading",
+    "reading festival",
+    "leeds festival",
+    "leeds",
+    "reading & leeds"
+   ],
+   "pop": 65,
+   "tags": {
+    "from": "uk",
+    "continent": "europe",
+    "genre": "rock",
+    "camping": true,
+    "founded": 1971,
+    "summer": true,
+    "abroad": false,
+    "namedPlace": true,
+    "running": true,
+    "capital": false,
+    "desert": false
+   }
+  },
+  {
+   "id": "rock-in-rio",
+   "name": "Rock in Rio",
+   "pop": 65,
+   "tags": {
+    "from": "brazil",
+    "continent": "samerica",
+    "genre": "rock",
+    "camping": false,
+    "founded": 1985,
+    "summer": false,
+    "abroad": true,
+    "namedPlace": true,
+    "running": true,
+    "capital": false,
+    "desert": false
+   }
+  },
+  {
+   "id": "ultra-music-festival",
+   "name": "Ultra Music Festival",
+   "aliases": [
+    "ultra",
+    "ultra miami",
+    "umf"
+   ],
+   "pop": 65,
+   "tags": {
+    "from": "us",
+    "continent": "namerica",
+    "genre": "electronic",
+    "camping": false,
+    "founded": 1999,
+    "summer": false,
+    "abroad": true,
+    "namedPlace": false,
+    "running": true,
+    "capital": false,
+    "desert": false
+   }
+  },
+  {
+   "id": "live-aid",
+   "name": "Live Aid",
+   "pop": 60,
+   "tags": {
+    "from": "uk",
+    "continent": "europe",
+    "genre": "pop",
+    "camping": false,
+    "founded": 1985,
+    "summer": true,
+    "abroad": true,
+    "namedPlace": false,
+    "running": false,
+    "capital": true,
+    "desert": false
+   }
+  },
+  {
+   "id": "bonnaroo",
+   "name": "Bonnaroo",
+   "pop": 60,
+   "tags": {
+    "from": "us",
+    "continent": "namerica",
+    "genre": "mixed",
+    "camping": true,
+    "founded": 2002,
+    "summer": true,
+    "abroad": false,
+    "namedPlace": false,
+    "running": true,
+    "capital": false,
+    "desert": false
+   }
+  },
+  {
+   "id": "download-festival",
+   "name": "Download Festival",
+   "aliases": [
+    "download"
+   ],
+   "pop": 55,
+   "tags": {
+    "from": "uk",
+    "continent": "europe",
+    "genre": "metal",
+    "camping": true,
+    "founded": 2003,
+    "summer": true,
+    "abroad": true,
+    "namedPlace": false,
+    "running": true,
+    "capital": false,
+    "desert": false
+   }
+  },
+  {
+   "id": "wacken-open-air",
+   "name": "Wacken Open Air",
+   "aliases": [
+    "wacken"
+   ],
+   "pop": 55,
+   "tags": {
+    "from": "germany",
+    "continent": "europe",
+    "genre": "metal",
+    "camping": true,
+    "founded": 1990,
+    "summer": true,
+    "abroad": false,
+    "namedPlace": true,
+    "running": true,
+    "capital": false,
+    "desert": false
+   }
+  },
+  {
+   "id": "primavera-sound",
+   "name": "Primavera Sound",
+   "aliases": [
+    "primavera"
+   ],
+   "pop": 55,
+   "tags": {
+    "from": "spain",
+    "continent": "europe",
+    "genre": "mixed",
+    "camping": false,
+    "founded": 2001,
+    "summer": true,
+    "abroad": true,
+    "namedPlace": false,
+    "running": true,
+    "capital": false,
+    "desert": false
+   }
+  },
+  {
+   "id": "sziget",
+   "name": "Sziget",
+   "aliases": [
+    "sziget festival"
+   ],
+   "pop": 55,
+   "tags": {
+    "from": "hungary",
+    "continent": "europe",
+    "genre": "mixed",
+    "camping": true,
+    "founded": 1993,
+    "summer": true,
+    "abroad": false,
+    "namedPlace": false,
+    "running": true,
+    "capital": true,
+    "desert": false
+   }
+  },
+  {
+   "id": "isle-of-wight-festival",
+   "name": "Isle of Wight Festival",
+   "aliases": [
+    "isle of wight"
+   ],
+   "pop": 55,
+   "tags": {
+    "from": "uk",
+    "continent": "europe",
+    "genre": "rock",
+    "camping": true,
+    "founded": 1968,
+    "summer": true,
+    "abroad": false,
+    "namedPlace": true,
+    "running": true,
+    "capital": false,
+    "desert": false
+   }
+  },
+  {
+   "id": "edc",
+   "name": "EDC",
+   "aliases": [
+    "electric daisy carnival",
+    "edc las vegas"
+   ],
+   "pop": 55,
+   "tags": {
+    "from": "us",
+    "continent": "namerica",
+    "genre": "electronic",
+    "camping": true,
+    "founded": 1997,
+    "summer": false,
+    "abroad": true,
+    "namedPlace": false,
+    "running": true,
+    "capital": false,
+    "desert": true
+   }
+  },
+  {
+   "id": "roskilde",
+   "name": "Roskilde",
+   "aliases": [
+    "roskilde festival"
+   ],
+   "pop": 50,
+   "tags": {
+    "from": "denmark",
+    "continent": "europe",
+    "genre": "mixed",
+    "camping": true,
+    "founded": 1971,
+    "summer": true,
+    "abroad": false,
+    "namedPlace": true,
+    "running": true,
+    "capital": false,
+    "desert": false
+   }
+  },
+  {
+   "id": "sxsw",
+   "name": "SXSW",
+   "aliases": [
+    "south by southwest",
+    "south by"
+   ],
+   "pop": 50,
+   "tags": {
+    "from": "us",
+    "continent": "namerica",
+    "genre": "mixed",
+    "camping": false,
+    "founded": 1987,
+    "summer": false,
+    "abroad": true,
+    "namedPlace": false,
+    "running": true,
+    "capital": false,
+    "desert": false
+   }
+  },
+  {
+   "id": "montreux-jazz-festival",
+   "name": "Montreux Jazz Festival",
+   "aliases": [
+    "montreux",
+    "montreux jazz"
+   ],
+   "pop": 50,
+   "tags": {
+    "from": "switzerland",
+    "continent": "europe",
+    "genre": "jazz",
+    "camping": false,
+    "founded": 1967,
+    "summer": true,
+    "abroad": false,
+    "namedPlace": true,
+    "running": true,
+    "capital": false,
+    "desert": false
+   }
+  },
+  {
+   "id": "fyre-festival",
+   "name": "Fyre Festival",
+   "aliases": [
+    "fyre"
+   ],
+   "pop": 50,
+   "tags": {
+    "from": "bahamas",
+    "continent": "namerica",
+    "genre": "mixed",
+    "camping": true,
+    "founded": 2017,
+    "summer": false,
+    "abroad": false,
+    "namedPlace": false,
+    "running": false,
+    "capital": false,
+    "desert": false
+   }
+  },
+  {
+   "id": "austin-city-limits",
+   "name": "Austin City Limits",
+   "aliases": [
+    "acl",
+    "acl fest"
+   ],
+   "pop": 45,
+   "tags": {
+    "from": "us",
+    "continent": "namerica",
+    "genre": "mixed",
+    "camping": false,
+    "founded": 2002,
+    "summer": false,
+    "abroad": false,
+    "namedPlace": true,
+    "running": true,
+    "capital": false,
+    "desert": false
+   }
+  },
+  {
+   "id": "creamfields",
+   "name": "Creamfields",
+   "pop": 40,
+   "tags": {
+    "from": "uk",
+    "continent": "europe",
+    "genre": "electronic",
+    "camping": true,
+    "founded": 1998,
+    "summer": true,
+    "abroad": true,
+    "namedPlace": false,
+    "running": true,
+    "capital": false,
+    "desert": false
+   }
+  },
+  {
+   "id": "rock-am-ring",
+   "name": "Rock am Ring",
+   "pop": 40,
+   "tags": {
+    "from": "germany",
+    "continent": "europe",
+    "genre": "rock",
+    "camping": true,
+    "founded": 1985,
+    "summer": true,
+    "abroad": false,
+    "namedPlace": false,
+    "running": true,
+    "capital": false,
+    "desert": false
+   }
+  },
+  {
+   "id": "warped-tour",
+   "name": "Warped Tour",
+   "aliases": [
+    "vans warped tour",
+    "warped"
+   ],
+   "pop": 40,
+   "tags": {
+    "from": "us",
+    "continent": "namerica",
+    "genre": "rock",
+    "camping": false,
+    "founded": 1995,
+    "summer": true,
+    "abroad": true,
+    "namedPlace": false,
+    "running": true,
+    "capital": false,
+    "desert": false
+   }
+  },
+  {
+   "id": "newport-jazz-festival",
+   "name": "Newport Jazz Festival",
+   "aliases": [
+    "newport jazz"
+   ],
+   "pop": 35,
+   "tags": {
+    "from": "us",
+    "continent": "namerica",
+    "genre": "jazz",
+    "camping": false,
+    "founded": 1954,
+    "summer": true,
+    "abroad": false,
+    "namedPlace": true,
+    "running": true,
+    "capital": false,
+    "desert": false
+   }
+  },
+  {
+   "id": "newport-folk-festival",
+   "name": "Newport Folk Festival",
+   "aliases": [
+    "newport folk"
+   ],
+   "pop": 35,
+   "tags": {
+    "from": "us",
+    "continent": "namerica",
+    "genre": "folk",
+    "camping": false,
+    "founded": 1959,
+    "summer": true,
+    "abroad": false,
+    "namedPlace": true,
+    "running": true,
+    "capital": false,
+    "desert": false
+   }
+  },
+  {
+   "id": "wireless-festival",
+   "name": "Wireless Festival",
+   "aliases": [
+    "wireless"
+   ],
+   "pop": 35,
+   "tags": {
+    "from": "uk",
+    "continent": "europe",
+    "genre": "hiphop",
+    "camping": false,
+    "founded": 2005,
+    "summer": true,
+    "abroad": true,
+    "namedPlace": false,
+    "running": true,
+    "capital": true,
+    "desert": false
+   }
+  },
+  {
+   "id": "rock-werchter",
+   "name": "Rock Werchter",
+   "aliases": [
+    "werchter"
+   ],
+   "pop": 35,
+   "tags": {
+    "from": "belgium",
+    "continent": "europe",
+    "genre": "rock",
+    "camping": true,
+    "founded": 1974,
+    "summer": true,
+    "abroad": false,
+    "namedPlace": true,
+    "running": true,
+    "capital": false,
+    "desert": false
+   }
+  },
+  {
+   "id": "exit-festival",
+   "name": "Exit Festival",
+   "aliases": [
+    "exit"
+   ],
+   "pop": 35,
+   "tags": {
+    "from": "serbia",
+    "continent": "europe",
+    "genre": "mixed",
+    "camping": true,
+    "founded": 2000,
+    "summer": true,
+    "abroad": true,
+    "namedPlace": false,
+    "running": true,
+    "capital": false,
+    "desert": false
+   }
+  },
+  {
+   "id": "hellfest",
+   "name": "Hellfest",
+   "pop": 35,
+   "tags": {
+    "from": "france",
+    "continent": "europe",
+    "genre": "metal",
+    "camping": true,
+    "founded": 2006,
+    "summer": true,
+    "abroad": false,
+    "namedPlace": false,
+    "running": true,
+    "capital": false,
+    "desert": false
+   }
+  },
+  {
+   "id": "sonar",
+   "name": "Sónar",
+   "aliases": [
+    "sonar"
+   ],
+   "pop": 35,
+   "tags": {
+    "from": "spain",
+    "continent": "europe",
+    "genre": "electronic",
+    "camping": false,
+    "founded": 1994,
+    "summer": true,
+    "abroad": true,
+    "namedPlace": false,
+    "running": true,
+    "capital": false,
+    "desert": false
+   }
+  },
+  {
+   "id": "fuji-rock",
+   "name": "Fuji Rock",
+   "aliases": [
+    "fuji rock festival"
+   ],
+   "pop": 35,
+   "tags": {
+    "from": "japan",
+    "continent": "asia",
+    "genre": "mixed",
+    "camping": true,
+    "founded": 1997,
+    "summer": true,
+    "abroad": false,
+    "namedPlace": true,
+    "running": true,
+    "capital": false,
+    "desert": false
+   }
+  },
+  {
+   "id": "ozzfest",
+   "name": "Ozzfest",
+   "pop": 35,
+   "tags": {
+    "from": "us",
+    "continent": "namerica",
+    "genre": "metal",
+    "camping": false,
+    "founded": 1996,
+    "summer": true,
+    "abroad": true,
+    "namedPlace": false,
+    "running": false,
+    "capital": false,
+    "desert": false
+   }
+  },
+  {
+   "id": "rolling-loud",
+   "name": "Rolling Loud",
+   "pop": 35,
+   "tags": {
+    "from": "us",
+    "continent": "namerica",
+    "genre": "hiphop",
+    "camping": false,
+    "founded": 2015,
+    "summer": true,
+    "abroad": true,
+    "namedPlace": false,
+    "running": true,
+    "capital": false,
+    "desert": false
+   }
+  },
+  {
+   "id": "stagecoach",
+   "name": "Stagecoach",
+   "pop": 35,
+   "tags": {
+    "from": "us",
+    "continent": "namerica",
+    "genre": "country",
+    "camping": true,
+    "founded": 2007,
+    "summer": false,
+    "abroad": false,
+    "namedPlace": false,
+    "running": true,
+    "capital": false,
+    "desert": true
+   }
+  },
+  {
+   "id": "new-orleans-jazz-fest",
+   "name": "New Orleans Jazz Fest",
+   "aliases": [
+    "jazz fest",
+    "jazzfest",
+    "new orleans jazz and heritage festival"
+   ],
+   "pop": 35,
+   "tags": {
+    "from": "us",
+    "continent": "namerica",
+    "genre": "jazz",
+    "camping": false,
+    "founded": 1970,
+    "summer": false,
+    "abroad": false,
+    "namedPlace": true,
+    "running": true,
+    "capital": false,
+    "desert": false
+   }
+  },
+  {
+   "id": "monterey-pop",
+   "name": "Monterey Pop",
+   "aliases": [
+    "monterey pop festival"
+   ],
+   "pop": 35,
+   "tags": {
+    "from": "us",
+    "continent": "namerica",
+    "genre": "rock",
+    "camping": false,
+    "founded": 1967,
+    "summer": true,
+    "abroad": false,
+    "namedPlace": true,
+    "running": false,
+    "capital": false,
+    "desert": false
+   }
+  },
+  {
+   "id": "the-proms",
+   "name": "The Proms",
+   "aliases": [
+    "bbc proms",
+    "proms"
+   ],
+   "pop": 35,
+   "tags": {
+    "from": "uk",
+    "continent": "europe",
+    "genre": "classical",
+    "camping": false,
+    "founded": 1895,
+    "summer": true,
+    "abroad": false,
+    "namedPlace": false,
+    "running": true,
+    "capital": true,
+    "desert": false
+   }
+  },
+  {
+   "id": "fete-de-la-musique",
+   "name": "Fête de la Musique",
+   "aliases": [
+    "fete de la musique",
+    "make music day",
+    "world music day"
+   ],
+   "pop": 35,
+   "tags": {
+    "from": "france",
+    "continent": "europe",
+    "genre": "mixed",
+    "camping": false,
+    "founded": 1982,
+    "summer": true,
+    "abroad": true,
+    "namedPlace": false,
+    "running": true,
+    "capital": true,
+    "desert": false
+   }
+  },
+  {
+   "id": "bst-hyde-park",
+   "name": "BST Hyde Park",
+   "aliases": [
+    "british summer time",
+    "bst",
+    "hyde park"
+   ],
+   "pop": 30,
+   "tags": {
+    "from": "uk",
+    "continent": "europe",
+    "genre": "pop",
+    "camping": false,
+    "founded": 2013,
+    "summer": true,
+    "abroad": false,
+    "namedPlace": true,
+    "running": true,
+    "capital": true,
+    "desert": false
+   }
+  },
+  {
+   "id": "parklife",
+   "name": "Parklife",
+   "pop": 30,
+   "tags": {
+    "from": "uk",
+    "continent": "europe",
+    "genre": "electronic",
+    "camping": false,
+    "founded": 2010,
+    "summer": true,
+    "abroad": false,
+    "namedPlace": false,
+    "running": true,
+    "capital": false,
+    "desert": false
+   }
+  },
+  {
+   "id": "boomtown",
+   "name": "Boomtown",
+   "aliases": [
+    "boomtown fair"
+   ],
+   "pop": 30,
+   "tags": {
+    "from": "uk",
+    "continent": "europe",
+    "genre": "mixed",
+    "camping": true,
+    "founded": 2009,
+    "summer": true,
+    "abroad": false,
+    "namedPlace": false,
+    "running": true,
+    "capital": false,
+    "desert": false
+   }
+  },
+  {
+   "id": "latitude",
+   "name": "Latitude",
+   "aliases": [
+    "latitude festival"
+   ],
+   "pop": 30,
+   "tags": {
+    "from": "uk",
+    "continent": "europe",
+    "genre": "mixed",
+    "camping": true,
+    "founded": 2006,
+    "summer": true,
+    "abroad": false,
+    "namedPlace": false,
+    "running": true,
+    "capital": false,
+    "desert": false
+   }
+  },
+  {
+   "id": "t-in-the-park",
+   "name": "T in the Park",
+   "pop": 30,
+   "tags": {
+    "from": "uk",
+    "continent": "europe",
+    "genre": "mixed",
+    "camping": true,
+    "founded": 1994,
+    "summer": true,
+    "abroad": false,
+    "namedPlace": false,
+    "running": false,
+    "capital": false,
+    "desert": false
+   }
+  },
+  {
+   "id": "north-sea-jazz-festival",
+   "name": "North Sea Jazz Festival",
+   "aliases": [
+    "north sea jazz"
+   ],
+   "pop": 30,
+   "tags": {
+    "from": "netherlands",
+    "continent": "europe",
+    "genre": "jazz",
+    "camping": false,
+    "founded": 1976,
+    "summer": true,
+    "abroad": false,
+    "namedPlace": true,
+    "running": true,
+    "capital": false,
+    "desert": false
+   }
+  },
+  {
+   "id": "benicassim",
+   "name": "Benicàssim",
+   "aliases": [
+    "fib",
+    "benicassim",
+    "festival internacional de benicassim"
+   ],
+   "pop": 30,
+   "tags": {
+    "from": "spain",
+    "continent": "europe",
+    "genre": "mixed",
+    "camping": true,
+    "founded": 1995,
+    "summer": true,
+    "abroad": false,
+    "namedPlace": true,
+    "running": true,
+    "capital": false,
+    "desert": false
+   }
+  },
+  {
+   "id": "governors-ball",
+   "name": "Governors Ball",
+   "aliases": [
+    "gov ball"
+   ],
+   "pop": 30,
+   "tags": {
+    "from": "us",
+    "continent": "namerica",
+    "genre": "mixed",
+    "camping": false,
+    "founded": 2011,
+    "summer": true,
+    "abroad": false,
+    "namedPlace": false,
+    "running": true,
+    "capital": false,
+    "desert": false
+   }
+  },
+  {
+   "id": "summerfest",
+   "name": "Summerfest",
+   "pop": 30,
+   "tags": {
+    "from": "us",
+    "continent": "namerica",
+    "genre": "mixed",
+    "camping": false,
+    "founded": 1968,
+    "summer": true,
+    "abroad": false,
+    "namedPlace": false,
+    "running": true,
+    "capital": false,
+    "desert": false
+   }
+  },
+  {
+   "id": "sanremo-music-festival",
+   "name": "Sanremo Music Festival",
+   "aliases": [
+    "sanremo",
+    "festival di sanremo"
+   ],
+   "pop": 30,
+   "tags": {
+    "from": "italy",
+    "continent": "europe",
+    "genre": "pop",
+    "camping": false,
+    "founded": 1951,
+    "summer": false,
+    "abroad": false,
+    "namedPlace": true,
+    "running": true,
+    "capital": false,
+    "desert": false
+   }
+  },
+  {
+   "id": "love-parade",
+   "name": "Love Parade",
+   "aliases": [
+    "loveparade"
+   ],
+   "pop": 30,
+   "tags": {
+    "from": "germany",
+    "continent": "europe",
+    "genre": "electronic",
+    "camping": false,
+    "founded": 1989,
+    "summer": true,
+    "abroad": false,
+    "namedPlace": false,
+    "running": false,
+    "capital": true,
+    "desert": false
+   }
+  },
+  {
+   "id": "pukkelpop",
+   "name": "Pukkelpop",
+   "pop": 25,
+   "tags": {
+    "from": "belgium",
+    "continent": "europe",
+    "genre": "mixed",
+    "camping": true,
+    "founded": 1985,
+    "summer": true,
+    "abroad": false,
+    "namedPlace": false,
+    "running": true,
+    "capital": false,
+    "desert": false
+   }
+  },
+  {
+   "id": "lowlands",
+   "name": "Lowlands",
+   "pop": 25,
+   "tags": {
+    "from": "netherlands",
+    "continent": "europe",
+    "genre": "mixed",
+    "camping": true,
+    "founded": 1993,
+    "summer": true,
+    "abroad": false,
+    "namedPlace": false,
+    "running": true,
+    "capital": false,
+    "desert": false
+   }
+  },
+  {
+   "id": "pinkpop",
+   "name": "Pinkpop",
+   "pop": 25,
+   "tags": {
+    "from": "netherlands",
+    "continent": "europe",
+    "genre": "rock",
+    "camping": true,
+    "founded": 1970,
+    "summer": true,
+    "abroad": false,
+    "namedPlace": false,
+    "running": true,
+    "capital": false,
+    "desert": false
+   }
+  },
+  {
+   "id": "mad-cool",
+   "name": "Mad Cool",
+   "pop": 25,
+   "tags": {
+    "from": "spain",
+    "continent": "europe",
+    "genre": "mixed",
+    "camping": false,
+    "founded": 2016,
+    "summer": true,
+    "abroad": false,
+    "namedPlace": false,
+    "running": true,
+    "capital": true,
+    "desert": false
+   }
+  },
+  {
+   "id": "nos-alive",
+   "name": "NOS Alive",
+   "aliases": [
+    "nos alive",
+    "optimus alive"
+   ],
+   "pop": 25,
+   "tags": {
+    "from": "portugal",
+    "continent": "europe",
+    "genre": "mixed",
+    "camping": false,
+    "founded": 2007,
+    "summer": true,
+    "abroad": false,
+    "namedPlace": false,
+    "running": true,
+    "capital": true,
+    "desert": false
+   }
+  },
+  {
+   "id": "open-er",
+   "name": "Open'er",
+   "aliases": [
+    "opener",
+    "open'er festival"
+   ],
+   "pop": 25,
+   "tags": {
+    "from": "poland",
+    "continent": "europe",
+    "genre": "mixed",
+    "camping": true,
+    "founded": 2002,
+    "summer": true,
+    "abroad": false,
+    "namedPlace": false,
+    "running": true,
+    "capital": false,
+    "desert": false
+   }
+  },
+  {
+   "id": "summer-sonic",
+   "name": "Summer Sonic",
+   "pop": 25,
+   "tags": {
+    "from": "japan",
+    "continent": "asia",
+    "genre": "mixed",
+    "camping": false,
+    "founded": 2000,
+    "summer": true,
+    "abroad": true,
+    "namedPlace": false,
+    "running": true,
+    "capital": true,
+    "desert": false
+   }
+  },
+  {
+   "id": "big-day-out",
+   "name": "Big Day Out",
+   "pop": 25,
+   "tags": {
+    "from": "australia",
+    "continent": "oceania",
+    "genre": "rock",
+    "camping": false,
+    "founded": 1992,
+    "summer": false,
+    "abroad": true,
+    "namedPlace": false,
+    "running": false,
+    "capital": false,
+    "desert": false
+   }
+  },
+  {
+   "id": "afropunk",
+   "name": "Afropunk",
+   "pop": 25,
+   "tags": {
+    "from": "us",
+    "continent": "namerica",
+    "genre": "mixed",
+    "camping": false,
+    "founded": 2005,
+    "summer": true,
+    "abroad": true,
+    "namedPlace": false,
+    "running": true,
+    "capital": false,
+    "desert": false
+   }
+  },
+  {
+   "id": "afro-nation",
+   "name": "Afro Nation",
+   "pop": 25,
+   "tags": {
+    "from": "portugal",
+    "continent": "europe",
+    "genre": "world",
+    "camping": false,
+    "founded": 2019,
+    "summer": true,
+    "abroad": true,
+    "namedPlace": false,
+    "running": true,
+    "capital": false,
+    "desert": false
+   }
+  },
+  {
+   "id": "outside-lands",
+   "name": "Outside Lands",
+   "pop": 25,
+   "tags": {
+    "from": "us",
+    "continent": "namerica",
+    "genre": "mixed",
+    "camping": false,
+    "founded": 2008,
+    "summer": true,
+    "abroad": false,
+    "namedPlace": false,
+    "running": true,
+    "capital": false,
+    "desert": false
+   }
+  },
+  {
+   "id": "cma-fest",
+   "name": "CMA Fest",
+   "aliases": [
+    "cma music festival",
+    "fan fair"
+   ],
+   "pop": 25,
+   "tags": {
+    "from": "us",
+    "continent": "namerica",
+    "genre": "country",
+    "camping": false,
+    "founded": 1972,
+    "summer": true,
+    "abroad": false,
+    "namedPlace": false,
+    "running": true,
+    "capital": false,
+    "desert": false
+   }
+  },
+  {
+   "id": "altamont",
+   "name": "Altamont",
+   "aliases": [
+    "altamont free concert"
+   ],
+   "pop": 25,
+   "tags": {
+    "from": "us",
+    "continent": "namerica",
+    "genre": "rock",
+    "camping": false,
+    "founded": 1969,
+    "summer": false,
+    "abroad": false,
+    "namedPlace": true,
+    "running": false,
+    "capital": false,
+    "desert": false
+   }
+  },
+  {
+   "id": "boardmasters",
+   "name": "Boardmasters",
+   "pop": 25,
+   "tags": {
+    "from": "uk",
+    "continent": "europe",
+    "genre": "mixed",
+    "camping": true,
+    "founded": 1981,
+    "summer": true,
+    "abroad": false,
+    "namedPlace": false,
+    "running": true,
+    "capital": false,
+    "desert": false
+   }
+  },
+  {
+   "id": "womad",
+   "name": "WOMAD",
+   "pop": 25,
+   "tags": {
+    "from": "uk",
+    "continent": "europe",
+    "genre": "world",
+    "camping": true,
+    "founded": 1982,
+    "summer": true,
+    "abroad": true,
+    "namedPlace": false,
+    "running": true,
+    "capital": false,
+    "desert": false
+   }
+  },
+  {
+   "id": "graspop",
+   "name": "Graspop",
+   "aliases": [
+    "graspop metal meeting"
+   ],
+   "pop": 25,
+   "tags": {
+    "from": "belgium",
+    "continent": "europe",
+    "genre": "metal",
+    "camping": true,
+    "founded": 1996,
+    "summer": true,
+    "abroad": false,
+    "namedPlace": false,
+    "running": true,
+    "capital": false,
+    "desert": false
+   }
+  },
+  {
+   "id": "sunburn",
+   "name": "Sunburn",
+   "aliases": [
+    "sunburn festival"
+   ],
+   "pop": 25,
+   "tags": {
+    "from": "india",
+    "continent": "asia",
+    "genre": "electronic",
+    "camping": false,
+    "founded": 2007,
+    "summer": false,
+    "abroad": false,
+    "namedPlace": false,
+    "running": true,
+    "capital": false,
+    "desert": false
+   }
+  },
+  {
+   "id": "defqon-1",
+   "name": "Defqon.1",
+   "aliases": [
+    "defqon",
+    "defqon 1"
+   ],
+   "pop": 25,
+   "tags": {
+    "from": "netherlands",
+    "continent": "europe",
+    "genre": "electronic",
+    "camping": true,
+    "founded": 2003,
+    "summer": true,
+    "abroad": true,
+    "namedPlace": false,
+    "running": true,
+    "capital": false,
+    "desert": false
+   }
+  },
+  {
+   "id": "mysteryland",
+   "name": "Mysteryland",
+   "pop": 25,
+   "tags": {
+    "from": "netherlands",
+    "continent": "europe",
+    "genre": "electronic",
+    "camping": true,
+    "founded": 1993,
+    "summer": true,
+    "abroad": true,
+    "namedPlace": false,
+    "running": true,
+    "capital": false,
+    "desert": false
+   }
+  },
+  {
+   "id": "salzburg-festival",
+   "name": "Salzburg Festival",
+   "aliases": [
+    "salzburger festspiele"
+   ],
+   "pop": 25,
+   "tags": {
+    "from": "austria",
+    "continent": "europe",
+    "genre": "classical",
+    "camping": false,
+    "founded": 1920,
+    "summer": true,
+    "abroad": false,
+    "namedPlace": true,
+    "running": true,
+    "capital": false,
+    "desert": false
+   }
+  },
+  {
+   "id": "untold",
+   "name": "Untold",
+   "aliases": [
+    "untold festival"
+   ],
+   "pop": 25,
+   "tags": {
+    "from": "romania",
+    "continent": "europe",
+    "genre": "electronic",
+    "camping": true,
+    "founded": 2015,
+    "summer": true,
+    "abroad": true,
+    "namedPlace": false,
+    "running": true,
+    "capital": false,
+    "desert": false
+   }
+  },
+  {
+   "id": "bayreuth-festival",
+   "name": "Bayreuth Festival",
+   "aliases": [
+    "bayreuth"
+   ],
+   "pop": 20,
+   "tags": {
+    "from": "germany",
+    "continent": "europe",
+    "genre": "classical",
+    "camping": false,
+    "founded": 1876,
+    "summer": true,
+    "abroad": false,
+    "namedPlace": true,
+    "running": true,
+    "capital": false,
+    "desert": false
+   }
+  },
+  {
+   "id": "monterey-jazz-festival",
+   "name": "Monterey Jazz Festival",
+   "aliases": [
+    "monterey jazz"
+   ],
+   "pop": 20,
+   "tags": {
+    "from": "us",
+    "continent": "namerica",
+    "genre": "jazz",
+    "camping": false,
+    "founded": 1958,
+    "summer": false,
+    "abroad": false,
+    "namedPlace": true,
+    "running": true,
+    "capital": false,
+    "desert": false
+   }
+  },
+  {
+   "id": "electric-forest",
+   "name": "Electric Forest",
+   "pop": 20,
+   "tags": {
+    "from": "us",
+    "continent": "namerica",
+    "genre": "electronic",
+    "camping": true,
+    "founded": 2011,
+    "summer": true,
+    "abroad": false,
+    "namedPlace": false,
+    "running": true,
+    "capital": false,
+    "desert": false
+   }
+  },
+  {
+   "id": "trnsmt",
+   "name": "TRNSMT",
+   "aliases": [
+    "transmit"
+   ],
+   "pop": 20,
+   "tags": {
+    "from": "uk",
+    "continent": "europe",
+    "genre": "mixed",
+    "camping": false,
+    "founded": 2017,
+    "summer": true,
+    "abroad": false,
+    "namedPlace": false,
+    "running": true,
+    "capital": false,
+    "desert": false
+   }
+  },
+  {
+   "id": "green-man",
+   "name": "Green Man",
+   "aliases": [
+    "green man festival"
+   ],
+   "pop": 20,
+   "tags": {
+    "from": "uk",
+    "continent": "europe",
+    "genre": "mixed",
+    "camping": true,
+    "founded": 2003,
+    "summer": true,
+    "abroad": false,
+    "namedPlace": false,
+    "running": true,
+    "capital": false,
+    "desert": false
+   }
+  },
+  {
+   "id": "cambridge-folk-festival",
+   "name": "Cambridge Folk Festival",
+   "aliases": [
+    "cambridge folk"
+   ],
+   "pop": 20,
+   "tags": {
+    "from": "uk",
+    "continent": "europe",
+    "genre": "folk",
+    "camping": true,
+    "founded": 1965,
+    "summer": true,
+    "abroad": false,
+    "namedPlace": true,
+    "running": true,
+    "capital": false,
+    "desert": false
+   }
+  },
+  {
+   "id": "bloodstock",
+   "name": "Bloodstock",
+   "pop": 20,
+   "tags": {
+    "from": "uk",
+    "continent": "europe",
+    "genre": "metal",
+    "camping": true,
+    "founded": 2001,
+    "summer": true,
+    "abroad": false,
+    "namedPlace": false,
+    "running": true,
+    "capital": false,
+    "desert": false
+   }
+  },
+  {
+   "id": "vive-latino",
+   "name": "Vive Latino",
+   "pop": 20,
+   "tags": {
+    "from": "mexico",
+    "continent": "namerica",
+    "genre": "rock",
+    "camping": false,
+    "founded": 1998,
+    "summer": false,
+    "abroad": true,
+    "namedPlace": false,
+    "running": true,
+    "capital": true,
+    "desert": false
+   }
+  },
+  {
+   "id": "boom-festival",
+   "name": "Boom Festival",
+   "aliases": [
+    "boom"
+   ],
+   "pop": 20,
+   "tags": {
+    "from": "portugal",
+    "continent": "europe",
+    "genre": "electronic",
+    "camping": true,
+    "founded": 1997,
+    "summer": true,
+    "abroad": false,
+    "namedPlace": false,
+    "running": true,
+    "capital": false,
+    "desert": false
+   }
+  },
+  {
+   "id": "essence-festival",
+   "name": "Essence Festival",
+   "aliases": [
+    "essence fest"
+   ],
+   "pop": 20,
+   "tags": {
+    "from": "us",
+    "continent": "namerica",
+    "genre": "hiphop",
+    "camping": false,
+    "founded": 1995,
+    "summer": true,
+    "abroad": false,
+    "namedPlace": false,
+    "running": true,
+    "capital": false,
+    "desert": false
+   }
+  },
+  {
+   "id": "rock-en-seine",
+   "name": "Rock en Seine",
+   "pop": 20,
+   "tags": {
+    "from": "france",
+    "continent": "europe",
+    "genre": "rock",
+    "camping": false,
+    "founded": 2003,
+    "summer": true,
+    "abroad": false,
+    "namedPlace": true,
+    "running": true,
+    "capital": false,
+    "desert": false
+   }
+  },
+  {
+   "id": "les-vieilles-charrues",
+   "name": "Les Vieilles Charrues",
+   "aliases": [
+    "vieilles charrues"
+   ],
+   "pop": 20,
+   "tags": {
+    "from": "france",
+    "continent": "europe",
+    "genre": "mixed",
+    "camping": true,
+    "founded": 1992,
+    "summer": true,
+    "abroad": false,
+    "namedPlace": false,
+    "running": true,
+    "capital": false,
+    "desert": false
+   }
+  },
+  {
+   "id": "paleo",
+   "name": "Paléo",
+   "aliases": [
+    "paleo",
+    "paleo festival"
+   ],
+   "pop": 20,
+   "tags": {
+    "from": "switzerland",
+    "continent": "europe",
+    "genre": "mixed",
+    "camping": true,
+    "founded": 1976,
+    "summer": true,
+    "abroad": false,
+    "namedPlace": false,
+    "running": true,
+    "capital": false,
+    "desert": false
+   }
+  },
+  {
+   "id": "laneway-festival",
+   "name": "Laneway Festival",
+   "aliases": [
+    "laneway",
+    "st jerome's laneway festival"
+   ],
+   "pop": 20,
+   "tags": {
+    "from": "australia",
+    "continent": "oceania",
+    "genre": "mixed",
+    "camping": false,
+    "founded": 2005,
+    "summer": false,
+    "abroad": true,
+    "namedPlace": false,
+    "running": true,
+    "capital": false,
+    "desert": false
+   }
+  },
+  {
+   "id": "riot-fest",
+   "name": "Riot Fest",
+   "pop": 20,
+   "tags": {
+    "from": "us",
+    "continent": "namerica",
+    "genre": "rock",
+    "camping": false,
+    "founded": 2005,
+    "summer": false,
+    "abroad": false,
+    "namedPlace": false,
+    "running": true,
+    "capital": false,
+    "desert": false
+   }
+  },
+  {
+   "id": "all-points-east",
+   "name": "All Points East",
+   "pop": 20,
+   "tags": {
+    "from": "uk",
+    "continent": "europe",
+    "genre": "mixed",
+    "camping": false,
+    "founded": 2018,
+    "summer": true,
+    "abroad": false,
+    "namedPlace": false,
+    "running": true,
+    "capital": true,
+    "desert": false
+   }
+  },
+  {
+   "id": "iceland-airwaves",
+   "name": "Iceland Airwaves",
+   "aliases": [
+    "airwaves"
+   ],
+   "pop": 20,
+   "tags": {
+    "from": "iceland",
+    "continent": "europe",
+    "genre": "mixed",
+    "camping": false,
+    "founded": 1999,
+    "summer": false,
+    "abroad": false,
+    "namedPlace": true,
+    "running": true,
+    "capital": true,
+    "desert": false
+   }
+  },
+  {
+   "id": "desert-trip",
+   "name": "Desert Trip",
+   "aliases": [
+    "oldchella"
+   ],
+   "pop": 20,
+   "tags": {
+    "from": "us",
+    "continent": "namerica",
+    "genre": "rock",
+    "camping": false,
+    "founded": 2016,
+    "summer": false,
+    "abroad": false,
+    "namedPlace": false,
+    "running": false,
+    "capital": false,
+    "desert": true
+   }
+  },
+  {
+   "id": "falls-festival",
+   "name": "Falls Festival",
+   "aliases": [
+    "falls"
+   ],
+   "pop": 20,
+   "tags": {
+    "from": "australia",
+    "continent": "oceania",
+    "genre": "mixed",
+    "camping": true,
+    "founded": 1993,
+    "summer": false,
+    "abroad": false,
+    "namedPlace": false,
+    "running": true,
+    "capital": false,
+    "desert": false
+   }
+  },
+  {
+   "id": "kendal-calling",
+   "name": "Kendal Calling",
+   "pop": 15,
+   "tags": {
+    "from": "uk",
+    "continent": "europe",
+    "genre": "mixed",
+    "camping": true,
+    "founded": 2006,
+    "summer": true,
+    "abroad": false,
+    "namedPlace": true,
+    "running": true,
+    "capital": false,
+    "desert": false
+   }
+  },
+  {
+   "id": "bumbershoot",
+   "name": "Bumbershoot",
+   "pop": 15,
+   "tags": {
+    "from": "us",
+    "continent": "namerica",
+    "genre": "mixed",
+    "camping": false,
+    "founded": 1971,
+    "summer": false,
+    "abroad": false,
+    "namedPlace": false,
+    "running": true,
+    "capital": false,
+    "desert": false
+   }
+  },
+  {
+   "id": "estereo-picnic",
+   "name": "Estéreo Picnic",
+   "aliases": [
+    "estereo picnic"
+   ],
+   "pop": 15,
+   "tags": {
+    "from": "colombia",
+    "continent": "samerica",
+    "genre": "mixed",
+    "camping": false,
+    "founded": 2010,
+    "summer": false,
+    "abroad": false,
+    "namedPlace": false,
+    "running": true,
+    "capital": true,
+    "desert": false
+   }
+  },
+  {
+   "id": "rhythm-and-vines",
+   "name": "Rhythm and Vines",
+   "pop": 15,
+   "tags": {
+    "from": "newzealand",
+    "continent": "oceania",
+    "genre": "mixed",
+    "camping": true,
+    "founded": 2003,
+    "summer": false,
+    "abroad": false,
+    "namedPlace": false,
+    "running": true,
+    "capital": false,
+    "desert": false
+   }
+  },
+  {
+   "id": "way-out-west",
+   "name": "Way Out West",
+   "pop": 15,
+   "tags": {
+    "from": "sweden",
+    "continent": "europe",
+    "genre": "mixed",
+    "camping": false,
+    "founded": 2007,
+    "summer": true,
+    "abroad": false,
+    "namedPlace": false,
+    "running": true,
+    "capital": false,
+    "desert": false
+   }
+  },
+  {
+   "id": "flow-festival",
+   "name": "Flow Festival",
+   "aliases": [
+    "flow"
+   ],
+   "pop": 15,
+   "tags": {
+    "from": "finland",
+    "continent": "europe",
+    "genre": "mixed",
+    "camping": false,
+    "founded": 2004,
+    "summer": true,
+    "abroad": false,
+    "namedPlace": false,
+    "running": true,
+    "capital": true,
+    "desert": false
+   }
+  },
+  {
+   "id": "øya",
+   "name": "Øya",
+   "aliases": [
+    "oya",
+    "oyafestivalen"
+   ],
+   "pop": 15,
+   "tags": {
+    "from": "norway",
+    "continent": "europe",
+    "genre": "mixed",
+    "camping": false,
+    "founded": 1999,
+    "summer": true,
+    "abroad": false,
+    "namedPlace": false,
+    "running": true,
+    "capital": true,
+    "desert": false
+   }
+  },
+  {
+   "id": "electric-castle",
+   "name": "Electric Castle",
+   "pop": 15,
+   "tags": {
+    "from": "romania",
+    "continent": "europe",
+    "genre": "mixed",
+    "camping": true,
+    "founded": 2013,
+    "summer": true,
+    "abroad": false,
+    "namedPlace": false,
+    "running": true,
+    "capital": false,
+    "desert": false
+   }
+  },
+  {
+   "id": "wonderfruit",
+   "name": "Wonderfruit",
+   "pop": 15,
+   "tags": {
+    "from": "thailand",
+    "continent": "asia",
+    "genre": "mixed",
+    "camping": true,
+    "founded": 2014,
+    "summer": false,
+    "abroad": false,
+    "namedPlace": false,
+    "running": true,
+    "capital": false,
+    "desert": false
+   }
+  },
+  {
+   "id": "pol-and-rock",
+   "name": "Pol'and'Rock",
+   "aliases": [
+    "polandrock",
+    "przystanek woodstock",
+    "woodstock poland"
+   ],
+   "pop": 15,
+   "tags": {
+    "from": "poland",
+    "continent": "europe",
+    "genre": "rock",
+    "camping": true,
+    "founded": 1995,
+    "summer": true,
+    "abroad": false,
+    "namedPlace": true,
+    "running": true,
+    "capital": false,
+    "desert": false
+   }
+  },
+  {
+   "id": "afrochella",
+   "name": "Afrochella",
+   "aliases": [
+    "afrofuture"
+   ],
+   "pop": 15,
+   "tags": {
+    "from": "ghana",
+    "continent": "africa",
+    "genre": "world",
+    "camping": false,
+    "founded": 2017,
+    "summer": false,
+    "abroad": false,
+    "namedPlace": false,
+    "running": true,
+    "capital": true,
+    "desert": false
+   }
+  },
+  {
+   "id": "festival-au-desert",
+   "name": "Festival au Désert",
+   "aliases": [
+    "festival in the desert",
+    "festival au desert"
+   ],
+   "pop": 15,
+   "tags": {
+    "from": "mali",
+    "continent": "africa",
+    "genre": "world",
+    "camping": true,
+    "founded": 2001,
+    "summer": false,
+    "abroad": false,
+    "namedPlace": false,
+    "running": false,
+    "capital": false,
+    "desert": true
+   }
+  }
+ ]
+}

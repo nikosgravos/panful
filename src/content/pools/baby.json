@@ -1,0 +1,1433 @@
+{
+ "id": "baby",
+ "title": "Things made for babies",
+ "rules": "Something made especially for babies, by its everyday name (a pram, a bib, a rattle). Everyday things anyone uses (a towel, a spoon) don't count unless they come in a baby version that's sold as one. wheels = it has wheels. worn = the baby wears it. feeding = used for feeding the baby. sleep = the baby sleeps in it or on it. electric = needs batteries or a plug. toy = it's a toy, made to play with. soft = mostly soft (cloth, fleece, foam). size = small (fits in one hand), medium (fits in your arms) or large (bigger than the baby). usedUp = used up or thrown away after use (a nappy, wipes, baby food). goingOut = made mainly for taking the baby out of the house. mouth = made to go in the baby's mouth. holdsBaby = the baby sits, lies or stands in it.",
+ "source": "Hand-made list: scripts/pools/lists/baby.txt (npm run pool:list baby)",
+ "built": "2026-12-12",
+ "answers": [
+  {
+   "id": "nappy",
+   "name": "Nappy",
+   "aliases": [
+    "diaper",
+    "nappies",
+    "diapers",
+    "disposable nappy"
+   ],
+   "pop": 100,
+   "tags": {
+    "wheels": false,
+    "worn": true,
+    "feeding": false,
+    "sleep": false,
+    "electric": false,
+    "toy": false,
+    "soft": true,
+    "size": "small",
+    "usedUp": true,
+    "goingOut": false,
+    "mouth": false,
+    "holdsBaby": false
+   }
+  },
+  {
+   "id": "pacifier",
+   "name": "Pacifier",
+   "aliases": [
+    "dummy",
+    "soother",
+    "binky",
+    "dummies"
+   ],
+   "pop": 90,
+   "tags": {
+    "wheels": false,
+    "worn": false,
+    "feeding": false,
+    "sleep": false,
+    "electric": false,
+    "toy": false,
+    "soft": false,
+    "size": "small",
+    "usedUp": false,
+    "goingOut": false,
+    "mouth": true,
+    "holdsBaby": false
+   }
+  },
+  {
+   "id": "baby-bottle",
+   "name": "Baby bottle",
+   "aliases": [
+    "bottle",
+    "feeding bottle",
+    "bottles"
+   ],
+   "pop": 90,
+   "tags": {
+    "wheels": false,
+    "worn": false,
+    "feeding": true,
+    "sleep": false,
+    "electric": false,
+    "toy": false,
+    "soft": false,
+    "size": "small",
+    "usedUp": false,
+    "goingOut": false,
+    "mouth": true,
+    "holdsBaby": false
+   }
+  },
+  {
+   "id": "stroller",
+   "name": "Stroller",
+   "aliases": [
+    "pushchair",
+    "buggy",
+    "strollers",
+    "pushchairs"
+   ],
+   "pop": 85,
+   "tags": {
+    "wheels": true,
+    "worn": false,
+    "feeding": false,
+    "sleep": false,
+    "electric": false,
+    "toy": false,
+    "soft": false,
+    "size": "large",
+    "usedUp": false,
+    "goingOut": true,
+    "mouth": false,
+    "holdsBaby": true
+   }
+  },
+  {
+   "id": "cot",
+   "name": "Cot",
+   "aliases": [
+    "crib",
+    "cots",
+    "cribs"
+   ],
+   "pop": 85,
+   "tags": {
+    "wheels": false,
+    "worn": false,
+    "feeding": false,
+    "sleep": true,
+    "electric": false,
+    "toy": false,
+    "soft": false,
+    "size": "large",
+    "usedUp": false,
+    "goingOut": false,
+    "mouth": false,
+    "holdsBaby": true
+   }
+  },
+  {
+   "id": "bib",
+   "name": "Bib",
+   "aliases": [
+    "bibs"
+   ],
+   "pop": 85,
+   "tags": {
+    "wheels": false,
+    "worn": true,
+    "feeding": true,
+    "sleep": false,
+    "electric": false,
+    "toy": false,
+    "soft": true,
+    "size": "small",
+    "usedUp": false,
+    "goingOut": false,
+    "mouth": false,
+    "holdsBaby": false
+   }
+  },
+  {
+   "id": "pram",
+   "name": "Pram",
+   "aliases": [
+    "baby carriage",
+    "perambulator",
+    "prams"
+   ],
+   "pop": 80,
+   "tags": {
+    "wheels": true,
+    "worn": false,
+    "feeding": false,
+    "sleep": false,
+    "electric": false,
+    "toy": false,
+    "soft": false,
+    "size": "large",
+    "usedUp": false,
+    "goingOut": true,
+    "mouth": false,
+    "holdsBaby": true
+   }
+  },
+  {
+   "id": "rattle",
+   "name": "Rattle",
+   "aliases": [
+    "rattles"
+   ],
+   "pop": 80,
+   "tags": {
+    "wheels": false,
+    "worn": false,
+    "feeding": false,
+    "sleep": false,
+    "electric": false,
+    "toy": true,
+    "soft": false,
+    "size": "small",
+    "usedUp": false,
+    "goingOut": false,
+    "mouth": false,
+    "holdsBaby": false
+   }
+  },
+  {
+   "id": "car-seat",
+   "name": "Car seat",
+   "aliases": [
+    "baby car seat",
+    "infant car seat"
+   ],
+   "pop": 75,
+   "tags": {
+    "wheels": false,
+    "worn": false,
+    "feeding": false,
+    "sleep": false,
+    "electric": false,
+    "toy": false,
+    "soft": false,
+    "size": "large",
+    "usedUp": false,
+    "goingOut": true,
+    "mouth": false,
+    "holdsBaby": true
+   }
+  },
+  {
+   "id": "high-chair",
+   "name": "High chair",
+   "aliases": [
+    "highchair"
+   ],
+   "pop": 75,
+   "tags": {
+    "wheels": false,
+    "worn": false,
+    "feeding": true,
+    "sleep": false,
+    "electric": false,
+    "toy": false,
+    "soft": false,
+    "size": "large",
+    "usedUp": false,
+    "goingOut": false,
+    "mouth": false,
+    "holdsBaby": true
+   }
+  },
+  {
+   "id": "onesie",
+   "name": "Onesie",
+   "aliases": [
+    "babygrow",
+    "romper",
+    "bodysuit",
+    "sleepsuit",
+    "baby grow"
+   ],
+   "pop": 70,
+   "tags": {
+    "wheels": false,
+    "worn": true,
+    "feeding": false,
+    "sleep": false,
+    "electric": false,
+    "toy": false,
+    "soft": true,
+    "size": "medium",
+    "usedUp": false,
+    "goingOut": false,
+    "mouth": false,
+    "holdsBaby": false
+   }
+  },
+  {
+   "id": "baby-monitor",
+   "name": "Baby monitor",
+   "aliases": [
+    "monitor"
+   ],
+   "pop": 70,
+   "tags": {
+    "wheels": false,
+    "worn": false,
+    "feeding": false,
+    "sleep": false,
+    "electric": true,
+    "toy": false,
+    "soft": false,
+    "size": "small",
+    "usedUp": false,
+    "goingOut": false,
+    "mouth": false,
+    "holdsBaby": false
+   }
+  },
+  {
+   "id": "baby-wipes",
+   "name": "Baby wipes",
+   "aliases": [
+    "wipes",
+    "wet wipes"
+   ],
+   "pop": 70,
+   "tags": {
+    "wheels": false,
+    "worn": false,
+    "feeding": false,
+    "sleep": false,
+    "electric": false,
+    "toy": false,
+    "soft": true,
+    "size": "small",
+    "usedUp": true,
+    "goingOut": false,
+    "mouth": false,
+    "holdsBaby": false
+   }
+  },
+  {
+   "id": "sippy-cup",
+   "name": "Sippy cup",
+   "aliases": [
+    "beaker",
+    "sippy cups"
+   ],
+   "pop": 60,
+   "tags": {
+    "wheels": false,
+    "worn": false,
+    "feeding": true,
+    "sleep": false,
+    "electric": false,
+    "toy": false,
+    "soft": false,
+    "size": "small",
+    "usedUp": false,
+    "goingOut": false,
+    "mouth": true,
+    "holdsBaby": false
+   }
+  },
+  {
+   "id": "teether",
+   "name": "Teether",
+   "aliases": [
+    "teething ring",
+    "teething toy"
+   ],
+   "pop": 55,
+   "tags": {
+    "wheels": false,
+    "worn": false,
+    "feeding": false,
+    "sleep": false,
+    "electric": false,
+    "toy": false,
+    "soft": false,
+    "size": "small",
+    "usedUp": false,
+    "goingOut": false,
+    "mouth": true,
+    "holdsBaby": false
+   }
+  },
+  {
+   "id": "baby-carrier",
+   "name": "Baby carrier",
+   "aliases": [
+    "sling",
+    "baby sling",
+    "baby wrap",
+    "papoose"
+   ],
+   "pop": 55,
+   "tags": {
+    "wheels": false,
+    "worn": false,
+    "feeding": false,
+    "sleep": false,
+    "electric": false,
+    "toy": false,
+    "soft": true,
+    "size": "medium",
+    "usedUp": false,
+    "goingOut": true,
+    "mouth": false,
+    "holdsBaby": true
+   }
+  },
+  {
+   "id": "changing-table",
+   "name": "Changing table",
+   "aliases": [
+    "changing station",
+    "changing unit"
+   ],
+   "pop": 50,
+   "tags": {
+    "wheels": false,
+    "worn": false,
+    "feeding": false,
+    "sleep": false,
+    "electric": false,
+    "toy": false,
+    "soft": false,
+    "size": "large",
+    "usedUp": false,
+    "goingOut": false,
+    "mouth": false,
+    "holdsBaby": true
+   }
+  },
+  {
+   "id": "playpen",
+   "name": "Playpen",
+   "aliases": [
+    "play yard",
+    "pack and play"
+   ],
+   "pop": 50,
+   "tags": {
+    "wheels": false,
+    "worn": false,
+    "feeding": false,
+    "sleep": false,
+    "electric": false,
+    "toy": false,
+    "soft": false,
+    "size": "large",
+    "usedUp": false,
+    "goingOut": false,
+    "mouth": false,
+    "holdsBaby": true
+   }
+  },
+  {
+   "id": "baby-blanket",
+   "name": "Baby blanket",
+   "aliases": [
+    "blankie",
+    "cot blanket"
+   ],
+   "pop": 50,
+   "tags": {
+    "wheels": false,
+    "worn": false,
+    "feeding": false,
+    "sleep": true,
+    "electric": false,
+    "toy": false,
+    "soft": true,
+    "size": "medium",
+    "usedUp": false,
+    "goingOut": false,
+    "mouth": false,
+    "holdsBaby": false
+   }
+  },
+  {
+   "id": "formula",
+   "name": "Formula",
+   "aliases": [
+    "baby formula",
+    "baby milk",
+    "infant formula"
+   ],
+   "pop": 50,
+   "tags": {
+    "wheels": false,
+    "worn": false,
+    "feeding": true,
+    "sleep": false,
+    "electric": false,
+    "toy": false,
+    "soft": false,
+    "size": "small",
+    "usedUp": true,
+    "goingOut": false,
+    "mouth": true,
+    "holdsBaby": false
+   }
+  },
+  {
+   "id": "rubber-duck",
+   "name": "Rubber duck",
+   "aliases": [
+    "bath duck",
+    "rubber duckie"
+   ],
+   "pop": 50,
+   "tags": {
+    "wheels": false,
+    "worn": false,
+    "feeding": false,
+    "sleep": false,
+    "electric": false,
+    "toy": true,
+    "soft": false,
+    "size": "small",
+    "usedUp": false,
+    "goingOut": false,
+    "mouth": false,
+    "holdsBaby": false
+   }
+  },
+  {
+   "id": "potty",
+   "name": "Potty",
+   "aliases": [
+    "potty chair",
+    "training potty"
+   ],
+   "pop": 50,
+   "tags": {
+    "wheels": false,
+    "worn": false,
+    "feeding": false,
+    "sleep": false,
+    "electric": false,
+    "toy": false,
+    "soft": false,
+    "size": "medium",
+    "usedUp": false,
+    "goingOut": false,
+    "mouth": false,
+    "holdsBaby": true
+   }
+  },
+  {
+   "id": "bassinet",
+   "name": "Bassinet",
+   "pop": 45,
+   "tags": {
+    "wheels": false,
+    "worn": false,
+    "feeding": false,
+    "sleep": true,
+    "electric": false,
+    "toy": false,
+    "soft": false,
+    "size": "large",
+    "usedUp": false,
+    "goingOut": false,
+    "mouth": false,
+    "holdsBaby": true
+   }
+  },
+  {
+   "id": "cradle",
+   "name": "Cradle",
+   "pop": 45,
+   "tags": {
+    "wheels": false,
+    "worn": false,
+    "feeding": false,
+    "sleep": true,
+    "electric": false,
+    "toy": false,
+    "soft": false,
+    "size": "large",
+    "usedUp": false,
+    "goingOut": false,
+    "mouth": false,
+    "holdsBaby": true
+   }
+  },
+  {
+   "id": "baby-bouncer",
+   "name": "Baby bouncer",
+   "aliases": [
+    "bouncer",
+    "bouncy chair"
+   ],
+   "pop": 45,
+   "tags": {
+    "wheels": false,
+    "worn": false,
+    "feeding": false,
+    "sleep": false,
+    "electric": false,
+    "toy": false,
+    "soft": false,
+    "size": "large",
+    "usedUp": false,
+    "goingOut": false,
+    "mouth": false,
+    "holdsBaby": true
+   }
+  },
+  {
+   "id": "baby-walker",
+   "name": "Baby walker",
+   "aliases": [
+    "walker"
+   ],
+   "pop": 45,
+   "tags": {
+    "wheels": true,
+    "worn": false,
+    "feeding": false,
+    "sleep": false,
+    "electric": false,
+    "toy": false,
+    "soft": false,
+    "size": "large",
+    "usedUp": false,
+    "goingOut": false,
+    "mouth": false,
+    "holdsBaby": true
+   }
+  },
+  {
+   "id": "cot-mobile",
+   "name": "Cot mobile",
+   "aliases": [
+    "mobile",
+    "crib mobile"
+   ],
+   "pop": 45,
+   "tags": {
+    "wheels": false,
+    "worn": false,
+    "feeding": false,
+    "sleep": false,
+    "electric": false,
+    "toy": true,
+    "soft": false,
+    "size": "medium",
+    "usedUp": false,
+    "goingOut": false,
+    "mouth": false,
+    "holdsBaby": false
+   }
+  },
+  {
+   "id": "swaddle",
+   "name": "Swaddle",
+   "aliases": [
+    "swaddle blanket",
+    "swaddling cloth"
+   ],
+   "pop": 45,
+   "tags": {
+    "wheels": false,
+    "worn": true,
+    "feeding": false,
+    "sleep": true,
+    "electric": false,
+    "toy": false,
+    "soft": true,
+    "size": "medium",
+    "usedUp": false,
+    "goingOut": false,
+    "mouth": false,
+    "holdsBaby": false
+   }
+  },
+  {
+   "id": "baby-food",
+   "name": "Baby food",
+   "aliases": [
+    "puree",
+    "jar of baby food"
+   ],
+   "pop": 45,
+   "tags": {
+    "wheels": false,
+    "worn": false,
+    "feeding": true,
+    "sleep": false,
+    "electric": false,
+    "toy": false,
+    "soft": false,
+    "size": "small",
+    "usedUp": true,
+    "goingOut": false,
+    "mouth": true,
+    "holdsBaby": false
+   }
+  },
+  {
+   "id": "booties",
+   "name": "Booties",
+   "aliases": [
+    "baby booties",
+    "bootees"
+   ],
+   "pop": 45,
+   "tags": {
+    "wheels": false,
+    "worn": true,
+    "feeding": false,
+    "sleep": false,
+    "electric": false,
+    "toy": false,
+    "soft": true,
+    "size": "small",
+    "usedUp": false,
+    "goingOut": false,
+    "mouth": false,
+    "holdsBaby": false
+   }
+  },
+  {
+   "id": "teddy-bear",
+   "name": "Teddy bear",
+   "aliases": [
+    "teddy",
+    "soft toy",
+    "stuffed animal",
+    "cuddly toy"
+   ],
+   "pop": 45,
+   "tags": {
+    "wheels": false,
+    "worn": false,
+    "feeding": false,
+    "sleep": false,
+    "electric": false,
+    "toy": true,
+    "soft": true,
+    "size": "medium",
+    "usedUp": false,
+    "goingOut": false,
+    "mouth": false,
+    "holdsBaby": false
+   }
+  },
+  {
+   "id": "changing-mat",
+   "name": "Changing mat",
+   "aliases": [
+    "changing pad"
+   ],
+   "pop": 40,
+   "tags": {
+    "wheels": false,
+    "worn": false,
+    "feeding": false,
+    "sleep": false,
+    "electric": false,
+    "toy": false,
+    "soft": true,
+    "size": "medium",
+    "usedUp": false,
+    "goingOut": false,
+    "mouth": false,
+    "holdsBaby": true
+   }
+  },
+  {
+   "id": "moses-basket",
+   "name": "Moses basket",
+   "pop": 40,
+   "tags": {
+    "wheels": false,
+    "worn": false,
+    "feeding": false,
+    "sleep": true,
+    "electric": false,
+    "toy": false,
+    "soft": false,
+    "size": "large",
+    "usedUp": false,
+    "goingOut": false,
+    "mouth": false,
+    "holdsBaby": true
+   }
+  },
+  {
+   "id": "breast-pump",
+   "name": "Breast pump",
+   "pop": 40,
+   "tags": {
+    "wheels": false,
+    "worn": false,
+    "feeding": true,
+    "sleep": false,
+    "electric": true,
+    "toy": false,
+    "soft": false,
+    "size": "small",
+    "usedUp": false,
+    "goingOut": false,
+    "mouth": false,
+    "holdsBaby": false
+   }
+  },
+  {
+   "id": "baby-bath",
+   "name": "Baby bath",
+   "aliases": [
+    "baby bathtub",
+    "bath seat"
+   ],
+   "pop": 40,
+   "tags": {
+    "wheels": false,
+    "worn": false,
+    "feeding": false,
+    "sleep": false,
+    "electric": false,
+    "toy": false,
+    "soft": false,
+    "size": "large",
+    "usedUp": false,
+    "goingOut": false,
+    "mouth": false,
+    "holdsBaby": true
+   }
+  },
+  {
+   "id": "play-mat",
+   "name": "Play mat",
+   "aliases": [
+    "play gym",
+    "baby gym",
+    "activity mat"
+   ],
+   "pop": 40,
+   "tags": {
+    "wheels": false,
+    "worn": false,
+    "feeding": false,
+    "sleep": false,
+    "electric": false,
+    "toy": true,
+    "soft": true,
+    "size": "large",
+    "usedUp": false,
+    "goingOut": false,
+    "mouth": false,
+    "holdsBaby": true
+   }
+  },
+  {
+   "id": "baby-gate",
+   "name": "Baby gate",
+   "aliases": [
+    "stair gate",
+    "safety gate"
+   ],
+   "pop": 40,
+   "tags": {
+    "wheels": false,
+    "worn": false,
+    "feeding": false,
+    "sleep": false,
+    "electric": false,
+    "toy": false,
+    "soft": false,
+    "size": "large",
+    "usedUp": false,
+    "goingOut": false,
+    "mouth": false,
+    "holdsBaby": false
+   }
+  },
+  {
+   "id": "baby-swing",
+   "name": "Baby swing",
+   "pop": 35,
+   "tags": {
+    "wheels": false,
+    "worn": false,
+    "feeding": false,
+    "sleep": false,
+    "electric": true,
+    "toy": false,
+    "soft": false,
+    "size": "large",
+    "usedUp": false,
+    "goingOut": false,
+    "mouth": false,
+    "holdsBaby": true
+   }
+  },
+  {
+   "id": "baby-sleeping-bag",
+   "name": "Baby sleeping bag",
+   "aliases": [
+    "sleeping bag",
+    "sleep sack",
+    "grobag"
+   ],
+   "pop": 35,
+   "tags": {
+    "wheels": false,
+    "worn": true,
+    "feeding": false,
+    "sleep": true,
+    "electric": false,
+    "toy": false,
+    "soft": true,
+    "size": "medium",
+    "usedUp": false,
+    "goingOut": false,
+    "mouth": false,
+    "holdsBaby": false
+   }
+  },
+  {
+   "id": "nappy-bag",
+   "name": "Nappy bag",
+   "aliases": [
+    "diaper bag",
+    "changing bag"
+   ],
+   "pop": 35,
+   "tags": {
+    "wheels": false,
+    "worn": false,
+    "feeding": false,
+    "sleep": false,
+    "electric": false,
+    "toy": false,
+    "soft": true,
+    "size": "medium",
+    "usedUp": false,
+    "goingOut": true,
+    "mouth": false,
+    "holdsBaby": false
+   }
+  },
+  {
+   "id": "baby-powder",
+   "name": "Baby powder",
+   "aliases": [
+    "talc",
+    "talcum powder"
+   ],
+   "pop": 35,
+   "tags": {
+    "wheels": false,
+    "worn": false,
+    "feeding": false,
+    "sleep": false,
+    "electric": false,
+    "toy": false,
+    "soft": false,
+    "size": "small",
+    "usedUp": true,
+    "goingOut": false,
+    "mouth": false,
+    "holdsBaby": false
+   }
+  },
+  {
+   "id": "bottle-warmer",
+   "name": "Bottle warmer",
+   "pop": 30,
+   "tags": {
+    "wheels": false,
+    "worn": false,
+    "feeding": true,
+    "sleep": false,
+    "electric": true,
+    "toy": false,
+    "soft": false,
+    "size": "small",
+    "usedUp": false,
+    "goingOut": false,
+    "mouth": false,
+    "holdsBaby": false
+   }
+  },
+  {
+   "id": "steriliser",
+   "name": "Steriliser",
+   "aliases": [
+    "sterilizer",
+    "bottle steriliser"
+   ],
+   "pop": 30,
+   "tags": {
+    "wheels": false,
+    "worn": false,
+    "feeding": true,
+    "sleep": false,
+    "electric": true,
+    "toy": false,
+    "soft": false,
+    "size": "medium",
+    "usedUp": false,
+    "goingOut": false,
+    "mouth": false,
+    "holdsBaby": false
+   }
+  },
+  {
+   "id": "baby-spoon",
+   "name": "Baby spoon",
+   "aliases": [
+    "weaning spoon"
+   ],
+   "pop": 30,
+   "tags": {
+    "wheels": false,
+    "worn": false,
+    "feeding": true,
+    "sleep": false,
+    "electric": false,
+    "toy": false,
+    "soft": false,
+    "size": "small",
+    "usedUp": false,
+    "goingOut": false,
+    "mouth": true,
+    "holdsBaby": false
+   }
+  },
+  {
+   "id": "burp-cloth",
+   "name": "Burp cloth",
+   "aliases": [
+    "muslin",
+    "muslin cloth",
+    "burp rag"
+   ],
+   "pop": 30,
+   "tags": {
+    "wheels": false,
+    "worn": false,
+    "feeding": true,
+    "sleep": false,
+    "electric": false,
+    "toy": false,
+    "soft": true,
+    "size": "small",
+    "usedUp": false,
+    "goingOut": false,
+    "mouth": false,
+    "holdsBaby": false
+   }
+  },
+  {
+   "id": "scratch-mittens",
+   "name": "Scratch mittens",
+   "aliases": [
+    "baby mittens",
+    "mittens"
+   ],
+   "pop": 30,
+   "tags": {
+    "wheels": false,
+    "worn": true,
+    "feeding": false,
+    "sleep": false,
+    "electric": false,
+    "toy": false,
+    "soft": true,
+    "size": "small",
+    "usedUp": false,
+    "goingOut": false,
+    "mouth": false,
+    "holdsBaby": false
+   }
+  },
+  {
+   "id": "baby-hat",
+   "name": "Baby hat",
+   "aliases": [
+    "bonnet",
+    "baby bonnet"
+   ],
+   "pop": 30,
+   "tags": {
+    "wheels": false,
+    "worn": true,
+    "feeding": false,
+    "sleep": false,
+    "electric": false,
+    "toy": false,
+    "soft": true,
+    "size": "small",
+    "usedUp": false,
+    "goingOut": false,
+    "mouth": false,
+    "holdsBaby": false
+   }
+  },
+  {
+   "id": "shape-sorter",
+   "name": "Shape sorter",
+   "pop": 30,
+   "tags": {
+    "wheels": false,
+    "worn": false,
+    "feeding": false,
+    "sleep": false,
+    "electric": false,
+    "toy": true,
+    "soft": false,
+    "size": "medium",
+    "usedUp": false,
+    "goingOut": false,
+    "mouth": false,
+    "holdsBaby": false
+   }
+  },
+  {
+   "id": "nappy-cream",
+   "name": "Nappy cream",
+   "aliases": [
+    "nappy rash cream",
+    "diaper cream",
+    "barrier cream"
+   ],
+   "pop": 30,
+   "tags": {
+    "wheels": false,
+    "worn": false,
+    "feeding": false,
+    "sleep": false,
+    "electric": false,
+    "toy": false,
+    "soft": false,
+    "size": "small",
+    "usedUp": true,
+    "goingOut": false,
+    "mouth": false,
+    "holdsBaby": false
+   }
+  },
+  {
+   "id": "baby-shampoo",
+   "name": "Baby shampoo",
+   "pop": 30,
+   "tags": {
+    "wheels": false,
+    "worn": false,
+    "feeding": false,
+    "sleep": false,
+    "electric": false,
+    "toy": false,
+    "soft": false,
+    "size": "small",
+    "usedUp": true,
+    "goingOut": false,
+    "mouth": false,
+    "holdsBaby": false
+   }
+  },
+  {
+   "id": "travel-cot",
+   "name": "Travel cot",
+   "aliases": [
+    "travel crib"
+   ],
+   "pop": 25,
+   "tags": {
+    "wheels": false,
+    "worn": false,
+    "feeding": false,
+    "sleep": true,
+    "electric": false,
+    "toy": false,
+    "soft": false,
+    "size": "large",
+    "usedUp": false,
+    "goingOut": true,
+    "mouth": false,
+    "holdsBaby": true
+   }
+  },
+  {
+   "id": "nursing-pillow",
+   "name": "Nursing pillow",
+   "aliases": [
+    "feeding pillow",
+    "breastfeeding pillow"
+   ],
+   "pop": 25,
+   "tags": {
+    "wheels": false,
+    "worn": false,
+    "feeding": true,
+    "sleep": false,
+    "electric": false,
+    "toy": false,
+    "soft": true,
+    "size": "medium",
+    "usedUp": false,
+    "goingOut": false,
+    "mouth": false,
+    "holdsBaby": true
+   }
+  },
+  {
+   "id": "snowsuit",
+   "name": "Snowsuit",
+   "aliases": [
+    "pramsuit"
+   ],
+   "pop": 25,
+   "tags": {
+    "wheels": false,
+    "worn": true,
+    "feeding": false,
+    "sleep": false,
+    "electric": false,
+    "toy": false,
+    "soft": true,
+    "size": "medium",
+    "usedUp": false,
+    "goingOut": true,
+    "mouth": false,
+    "holdsBaby": false
+   }
+  },
+  {
+   "id": "cloth-nappy",
+   "name": "Cloth nappy",
+   "aliases": [
+    "reusable nappy",
+    "cloth diaper"
+   ],
+   "pop": 25,
+   "tags": {
+    "wheels": false,
+    "worn": true,
+    "feeding": false,
+    "sleep": false,
+    "electric": false,
+    "toy": false,
+    "soft": true,
+    "size": "small",
+    "usedUp": false,
+    "goingOut": false,
+    "mouth": false,
+    "holdsBaby": false
+   }
+  },
+  {
+   "id": "stacking-cups",
+   "name": "Stacking cups",
+   "aliases": [
+    "stacking rings",
+    "stacking toy"
+   ],
+   "pop": 25,
+   "tags": {
+    "wheels": false,
+    "worn": false,
+    "feeding": false,
+    "sleep": false,
+    "electric": false,
+    "toy": true,
+    "soft": false,
+    "size": "small",
+    "usedUp": false,
+    "goingOut": false,
+    "mouth": false,
+    "holdsBaby": false
+   }
+  },
+  {
+   "id": "baby-book",
+   "name": "Baby book",
+   "aliases": [
+    "board book",
+    "cloth book",
+    "bath book"
+   ],
+   "pop": 25,
+   "tags": {
+    "wheels": false,
+    "worn": false,
+    "feeding": false,
+    "sleep": false,
+    "electric": false,
+    "toy": true,
+    "soft": false,
+    "size": "small",
+    "usedUp": false,
+    "goingOut": false,
+    "mouth": false,
+    "holdsBaby": false
+   }
+  },
+  {
+   "id": "baby-oil",
+   "name": "Baby oil",
+   "pop": 25,
+   "tags": {
+    "wheels": false,
+    "worn": false,
+    "feeding": false,
+    "sleep": false,
+    "electric": false,
+    "toy": false,
+    "soft": false,
+    "size": "small",
+    "usedUp": true,
+    "goingOut": false,
+    "mouth": false,
+    "holdsBaby": false
+   }
+  },
+  {
+   "id": "night-light",
+   "name": "Night light",
+   "aliases": [
+    "nightlight"
+   ],
+   "pop": 25,
+   "tags": {
+    "wheels": false,
+    "worn": false,
+    "feeding": false,
+    "sleep": false,
+    "electric": true,
+    "toy": false,
+    "soft": false,
+    "size": "small",
+    "usedUp": false,
+    "goingOut": false,
+    "mouth": false,
+    "holdsBaby": false
+   }
+  },
+  {
+   "id": "jumperoo",
+   "name": "Jumperoo",
+   "aliases": [
+    "door bouncer",
+    "baby jumper"
+   ],
+   "pop": 20,
+   "tags": {
+    "wheels": false,
+    "worn": false,
+    "feeding": false,
+    "sleep": false,
+    "electric": false,
+    "toy": false,
+    "soft": false,
+    "size": "large",
+    "usedUp": false,
+    "goingOut": false,
+    "mouth": false,
+    "holdsBaby": true
+   }
+  },
+  {
+   "id": "socket-cover",
+   "name": "Socket cover",
+   "aliases": [
+    "outlet cover",
+    "plug cover"
+   ],
+   "pop": 15,
+   "tags": {
+    "wheels": false,
+    "worn": false,
+    "feeding": false,
+    "sleep": false,
+    "electric": false,
+    "toy": false,
+    "soft": false,
+    "size": "small",
+    "usedUp": false,
+    "goingOut": false,
+    "mouth": false,
+    "holdsBaby": false
+   }
+  },
+  {
+   "id": "floor-seat",
+   "name": "Floor seat",
+   "aliases": [
+    "bumbo",
+    "baby seat"
+   ],
+   "pop": 15,
+   "tags": {
+    "wheels": false,
+    "worn": false,
+    "feeding": false,
+    "sleep": false,
+    "electric": false,
+    "toy": false,
+    "soft": true,
+    "size": "medium",
+    "usedUp": false,
+    "goingOut": false,
+    "mouth": false,
+    "holdsBaby": true
+   }
+  },
+  {
+   "id": "cot-bumper",
+   "name": "Cot bumper",
+   "aliases": [
+    "crib bumper"
+   ],
+   "pop": 15,
+   "tags": {
+    "wheels": false,
+    "worn": false,
+    "feeding": false,
+    "sleep": false,
+    "electric": false,
+    "toy": false,
+    "soft": true,
+    "size": "medium",
+    "usedUp": false,
+    "goingOut": false,
+    "mouth": false,
+    "holdsBaby": false
+   }
+  },
+  {
+   "id": "nasal-aspirator",
+   "name": "Nasal aspirator",
+   "aliases": [
+    "snot sucker",
+    "nose sucker"
+   ],
+   "pop": 15,
+   "tags": {
+    "wheels": false,
+    "worn": false,
+    "feeding": false,
+    "sleep": false,
+    "electric": false,
+    "toy": false,
+    "soft": false,
+    "size": "small",
+    "usedUp": false,
+    "goingOut": false,
+    "mouth": false,
+    "holdsBaby": false
+   }
+  }
+ ]
+}

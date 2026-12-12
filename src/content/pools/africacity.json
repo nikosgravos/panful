@@ -1,0 +1,1840 @@
+{
+ "id": "africacity",
+ "title": "Cities in Africa",
+ "rules": "A city or large town in Africa, by its usual English name (Cairo, Lagos, Cape Town). Countries, regions and islands don't count. from = the country it's in. region = the part of Africa: north (Mediterranean and Sahara: Egypt to Morocco, plus Sudan and Mauritania), west, central, east (incl. the Horn and Madagascar), south (South Africa up to Angola, Zambia, Malawi and Mozambique). capital = a national capital today (South Africa's three capitals all count). coast = on the sea or ocean. languages = the country's official or working languages: english, french, arabic, portuguese, spanish, swahili, afrikaans, other (local languages such as Amharic, Berber or Zulu). population = people in the city and its suburbs, in millions (roughly). river = on the Nile, Niger, Congo or Zambezi. worldCup = hosted men's World Cup matches in 2010 or is a host city for 2030. renamed = the city itself had a different official name in the last century (Léopoldville → Kinshasa). drivesLeft = traffic drives on the left. highland = higher than 1,000 m above sea level.",
+ "source": "Hand-made list: scripts/pools/lists/africacity.txt (npm run pool:list africacity)",
+ "built": "2026-12-12",
+ "answers": [
+  {
+   "id": "cairo",
+   "name": "Cairo",
+   "aliases": [
+    "al qahira"
+   ],
+   "pop": 100,
+   "tags": {
+    "from": "egypt",
+    "region": "north",
+    "capital": true,
+    "coast": false,
+    "languages": [
+     "arabic"
+    ],
+    "population": 22,
+    "river": true,
+    "worldCup": false,
+    "renamed": false,
+    "drivesLeft": false,
+    "highland": false
+   }
+  },
+  {
+   "id": "lagos",
+   "name": "Lagos",
+   "pop": 85,
+   "tags": {
+    "from": "nigeria",
+    "region": "west",
+    "capital": false,
+    "coast": true,
+    "languages": [
+     "english"
+    ],
+    "population": 16,
+    "river": false,
+    "worldCup": false,
+    "renamed": false,
+    "drivesLeft": false,
+    "highland": false
+   }
+  },
+  {
+   "id": "cape-town",
+   "name": "Cape Town",
+   "aliases": [
+    "capetown"
+   ],
+   "pop": 85,
+   "tags": {
+    "from": "southafrica",
+    "region": "south",
+    "capital": true,
+    "coast": true,
+    "languages": [
+     "english",
+     "afrikaans",
+     "other"
+    ],
+    "population": 5,
+    "river": false,
+    "worldCup": true,
+    "renamed": false,
+    "drivesLeft": true,
+    "highland": false
+   }
+  },
+  {
+   "id": "johannesburg",
+   "name": "Johannesburg",
+   "aliases": [
+    "joburg",
+    "jo'burg",
+    "jozi",
+    "johannesberg"
+   ],
+   "pop": 85,
+   "tags": {
+    "from": "southafrica",
+    "region": "south",
+    "capital": false,
+    "coast": false,
+    "languages": [
+     "english",
+     "afrikaans",
+     "other"
+    ],
+    "population": 6,
+    "river": false,
+    "worldCup": true,
+    "renamed": false,
+    "drivesLeft": true,
+    "highland": true
+   }
+  },
+  {
+   "id": "nairobi",
+   "name": "Nairobi",
+   "pop": 80,
+   "tags": {
+    "from": "kenya",
+    "region": "east",
+    "capital": true,
+    "coast": false,
+    "languages": [
+     "english",
+     "swahili"
+    ],
+    "population": 5,
+    "river": false,
+    "worldCup": false,
+    "renamed": false,
+    "drivesLeft": true,
+    "highland": true
+   }
+  },
+  {
+   "id": "casablanca",
+   "name": "Casablanca",
+   "aliases": [
+    "casa"
+   ],
+   "pop": 75,
+   "tags": {
+    "from": "morocco",
+    "region": "north",
+    "capital": false,
+    "coast": true,
+    "languages": [
+     "arabic",
+     "other"
+    ],
+    "population": 4,
+    "river": false,
+    "worldCup": true,
+    "renamed": false,
+    "drivesLeft": false,
+    "highland": false
+   }
+  },
+  {
+   "id": "marrakesh",
+   "name": "Marrakesh",
+   "aliases": [
+    "marrakech",
+    "marrakesh city"
+   ],
+   "pop": 70,
+   "tags": {
+    "from": "morocco",
+    "region": "north",
+    "capital": false,
+    "coast": false,
+    "languages": [
+     "arabic",
+     "other"
+    ],
+    "population": 1,
+    "river": false,
+    "worldCup": true,
+    "renamed": false,
+    "drivesLeft": false,
+    "highland": false
+   }
+  },
+  {
+   "id": "alexandria",
+   "name": "Alexandria",
+   "pop": 60,
+   "tags": {
+    "from": "egypt",
+    "region": "north",
+    "capital": false,
+    "coast": true,
+    "languages": [
+     "arabic"
+    ],
+    "population": 5.5,
+    "river": false,
+    "worldCup": false,
+    "renamed": false,
+    "drivesLeft": false,
+    "highland": false
+   }
+  },
+  {
+   "id": "kinshasa",
+   "name": "Kinshasa",
+   "aliases": [
+    "leopoldville"
+   ],
+   "pop": 55,
+   "tags": {
+    "from": "drc",
+    "region": "central",
+    "capital": true,
+    "coast": false,
+    "languages": [
+     "french"
+    ],
+    "population": 17,
+    "river": true,
+    "worldCup": false,
+    "renamed": true,
+    "drivesLeft": false,
+    "highland": false
+   }
+  },
+  {
+   "id": "addis-ababa",
+   "name": "Addis Ababa",
+   "aliases": [
+    "addis"
+   ],
+   "pop": 55,
+   "tags": {
+    "from": "ethiopia",
+    "region": "east",
+    "capital": true,
+    "coast": false,
+    "languages": [
+     "other"
+    ],
+    "population": 5,
+    "river": false,
+    "worldCup": false,
+    "renamed": false,
+    "drivesLeft": false,
+    "highland": true
+   }
+  },
+  {
+   "id": "accra",
+   "name": "Accra",
+   "pop": 55,
+   "tags": {
+    "from": "ghana",
+    "region": "west",
+    "capital": true,
+    "coast": true,
+    "languages": [
+     "english"
+    ],
+    "population": 4,
+    "river": false,
+    "worldCup": false,
+    "renamed": false,
+    "drivesLeft": false,
+    "highland": false
+   }
+  },
+  {
+   "id": "durban",
+   "name": "Durban",
+   "pop": 50,
+   "tags": {
+    "from": "southafrica",
+    "region": "south",
+    "capital": false,
+    "coast": true,
+    "languages": [
+     "english",
+     "afrikaans",
+     "other"
+    ],
+    "population": 3.5,
+    "river": false,
+    "worldCup": true,
+    "renamed": false,
+    "drivesLeft": true,
+    "highland": false
+   }
+  },
+  {
+   "id": "pretoria",
+   "name": "Pretoria",
+   "aliases": [
+    "tshwane"
+   ],
+   "pop": 50,
+   "tags": {
+    "from": "southafrica",
+    "region": "south",
+    "capital": true,
+    "coast": false,
+    "languages": [
+     "english",
+     "afrikaans",
+     "other"
+    ],
+    "population": 2.5,
+    "river": false,
+    "worldCup": true,
+    "renamed": false,
+    "drivesLeft": true,
+    "highland": true
+   }
+  },
+  {
+   "id": "timbuktu",
+   "name": "Timbuktu",
+   "aliases": [
+    "tombouctou"
+   ],
+   "pop": 45,
+   "tags": {
+    "from": "mali",
+    "region": "west",
+    "capital": false,
+    "coast": false,
+    "languages": [
+     "french",
+     "other"
+    ],
+    "population": 0.03,
+    "river": false,
+    "worldCup": false,
+    "renamed": false,
+    "drivesLeft": false,
+    "highland": false
+   }
+  },
+  {
+   "id": "tunis",
+   "name": "Tunis",
+   "pop": 45,
+   "tags": {
+    "from": "tunisia",
+    "region": "north",
+    "capital": true,
+    "coast": true,
+    "languages": [
+     "arabic"
+    ],
+    "population": 2.5,
+    "river": false,
+    "worldCup": false,
+    "renamed": false,
+    "drivesLeft": false,
+    "highland": false
+   }
+  },
+  {
+   "id": "dakar",
+   "name": "Dakar",
+   "pop": 45,
+   "tags": {
+    "from": "senegal",
+    "region": "west",
+    "capital": true,
+    "coast": true,
+    "languages": [
+     "french"
+    ],
+    "population": 3.5,
+    "river": false,
+    "worldCup": false,
+    "renamed": false,
+    "drivesLeft": false,
+    "highland": false
+   }
+  },
+  {
+   "id": "algiers",
+   "name": "Algiers",
+   "aliases": [
+    "alger"
+   ],
+   "pop": 45,
+   "tags": {
+    "from": "algeria",
+    "region": "north",
+    "capital": true,
+    "coast": true,
+    "languages": [
+     "arabic",
+     "other"
+    ],
+    "population": 3,
+    "river": false,
+    "worldCup": false,
+    "renamed": false,
+    "drivesLeft": false,
+    "highland": false
+   }
+  },
+  {
+   "id": "khartoum",
+   "name": "Khartoum",
+   "pop": 45,
+   "tags": {
+    "from": "sudan",
+    "region": "north",
+    "capital": true,
+    "coast": false,
+    "languages": [
+     "arabic",
+     "english"
+    ],
+    "population": 6,
+    "river": true,
+    "worldCup": false,
+    "renamed": false,
+    "drivesLeft": false,
+    "highland": false
+   }
+  },
+  {
+   "id": "tripoli",
+   "name": "Tripoli",
+   "pop": 45,
+   "tags": {
+    "from": "libya",
+    "region": "north",
+    "capital": true,
+    "coast": true,
+    "languages": [
+     "arabic"
+    ],
+    "population": 1.2,
+    "river": false,
+    "worldCup": false,
+    "renamed": false,
+    "drivesLeft": false,
+    "highland": false
+   }
+  },
+  {
+   "id": "dar-es-salaam",
+   "name": "Dar es Salaam",
+   "aliases": [
+    "dar"
+   ],
+   "pop": 45,
+   "tags": {
+    "from": "tanzania",
+    "region": "east",
+    "capital": false,
+    "coast": true,
+    "languages": [
+     "english",
+     "swahili"
+    ],
+    "population": 7,
+    "river": false,
+    "worldCup": false,
+    "renamed": false,
+    "drivesLeft": true,
+    "highland": false
+   }
+  },
+  {
+   "id": "rabat",
+   "name": "Rabat",
+   "pop": 40,
+   "tags": {
+    "from": "morocco",
+    "region": "north",
+    "capital": true,
+    "coast": true,
+    "languages": [
+     "arabic",
+     "other"
+    ],
+    "population": 1.9,
+    "river": false,
+    "worldCup": true,
+    "renamed": false,
+    "drivesLeft": false,
+    "highland": false
+   }
+  },
+  {
+   "id": "mogadishu",
+   "name": "Mogadishu",
+   "pop": 40,
+   "tags": {
+    "from": "somalia",
+    "region": "east",
+    "capital": true,
+    "coast": true,
+    "languages": [
+     "arabic",
+     "other"
+    ],
+    "population": 2.6,
+    "river": false,
+    "worldCup": false,
+    "renamed": false,
+    "drivesLeft": false,
+    "highland": false
+   }
+  },
+  {
+   "id": "kampala",
+   "name": "Kampala",
+   "pop": 40,
+   "tags": {
+    "from": "uganda",
+    "region": "east",
+    "capital": true,
+    "coast": false,
+    "languages": [
+     "english",
+     "swahili"
+    ],
+    "population": 3.7,
+    "river": false,
+    "worldCup": false,
+    "renamed": false,
+    "drivesLeft": true,
+    "highland": true
+   }
+  },
+  {
+   "id": "abuja",
+   "name": "Abuja",
+   "pop": 40,
+   "tags": {
+    "from": "nigeria",
+    "region": "west",
+    "capital": true,
+    "coast": false,
+    "languages": [
+     "english"
+    ],
+    "population": 3.8,
+    "river": false,
+    "worldCup": false,
+    "renamed": false,
+    "drivesLeft": false,
+    "highland": false
+   }
+  },
+  {
+   "id": "zanzibar",
+   "name": "Zanzibar",
+   "aliases": [
+    "zanzibar city",
+    "stone town"
+   ],
+   "pop": 40,
+   "tags": {
+    "from": "tanzania",
+    "region": "east",
+    "capital": false,
+    "coast": true,
+    "languages": [
+     "english",
+     "swahili"
+    ],
+    "population": 0.6,
+    "river": false,
+    "worldCup": false,
+    "renamed": false,
+    "drivesLeft": true,
+    "highland": false
+   }
+  },
+  {
+   "id": "harare",
+   "name": "Harare",
+   "aliases": [
+    "salisbury"
+   ],
+   "pop": 40,
+   "tags": {
+    "from": "zimbabwe",
+    "region": "south",
+    "capital": true,
+    "coast": false,
+    "languages": [
+     "english",
+     "other"
+    ],
+    "population": 2.5,
+    "river": false,
+    "worldCup": false,
+    "renamed": true,
+    "drivesLeft": true,
+    "highland": true
+   }
+  },
+  {
+   "id": "giza",
+   "name": "Giza",
+   "pop": 40,
+   "tags": {
+    "from": "egypt",
+    "region": "north",
+    "capital": false,
+    "coast": false,
+    "languages": [
+     "arabic"
+    ],
+    "population": 4,
+    "river": true,
+    "worldCup": false,
+    "renamed": false,
+    "drivesLeft": false,
+    "highland": false
+   }
+  },
+  {
+   "id": "luxor",
+   "name": "Luxor",
+   "pop": 40,
+   "tags": {
+    "from": "egypt",
+    "region": "north",
+    "capital": false,
+    "coast": false,
+    "languages": [
+     "arabic"
+    ],
+    "population": 0.5,
+    "river": true,
+    "worldCup": false,
+    "renamed": false,
+    "drivesLeft": false,
+    "highland": false
+   }
+  },
+  {
+   "id": "mombasa",
+   "name": "Mombasa",
+   "pop": 35,
+   "tags": {
+    "from": "kenya",
+    "region": "east",
+    "capital": false,
+    "coast": true,
+    "languages": [
+     "english",
+     "swahili"
+    ],
+    "population": 1.2,
+    "river": false,
+    "worldCup": false,
+    "renamed": false,
+    "drivesLeft": true,
+    "highland": false
+   }
+  },
+  {
+   "id": "tangier",
+   "name": "Tangier",
+   "aliases": [
+    "tangiers",
+    "tanger"
+   ],
+   "pop": 35,
+   "tags": {
+    "from": "morocco",
+    "region": "north",
+    "capital": false,
+    "coast": true,
+    "languages": [
+     "arabic",
+     "other"
+    ],
+    "population": 1.3,
+    "river": false,
+    "worldCup": true,
+    "renamed": false,
+    "drivesLeft": false,
+    "highland": false
+   }
+  },
+  {
+   "id": "fez",
+   "name": "Fez",
+   "aliases": [
+    "fes",
+    "fès"
+   ],
+   "pop": 35,
+   "tags": {
+    "from": "morocco",
+    "region": "north",
+    "capital": false,
+    "coast": false,
+    "languages": [
+     "arabic",
+     "other"
+    ],
+    "population": 1.2,
+    "river": false,
+    "worldCup": true,
+    "renamed": false,
+    "drivesLeft": false,
+    "highland": false
+   }
+  },
+  {
+   "id": "kigali",
+   "name": "Kigali",
+   "pop": 35,
+   "tags": {
+    "from": "rwanda",
+    "region": "east",
+    "capital": true,
+    "coast": false,
+    "languages": [
+     "english",
+     "french",
+     "swahili",
+     "other"
+    ],
+    "population": 1.7,
+    "river": false,
+    "worldCup": false,
+    "renamed": false,
+    "drivesLeft": false,
+    "highland": true
+   }
+  },
+  {
+   "id": "luanda",
+   "name": "Luanda",
+   "pop": 30,
+   "tags": {
+    "from": "angola",
+    "region": "south",
+    "capital": true,
+    "coast": true,
+    "languages": [
+     "portuguese"
+    ],
+    "population": 9,
+    "river": false,
+    "worldCup": false,
+    "renamed": false,
+    "drivesLeft": false,
+    "highland": false
+   }
+  },
+  {
+   "id": "abidjan",
+   "name": "Abidjan",
+   "pop": 30,
+   "tags": {
+    "from": "ivorycoast",
+    "region": "west",
+    "capital": false,
+    "coast": true,
+    "languages": [
+     "french"
+    ],
+    "population": 5.5,
+    "river": false,
+    "worldCup": false,
+    "renamed": false,
+    "drivesLeft": false,
+    "highland": false
+   }
+  },
+  {
+   "id": "sharm-el-sheikh",
+   "name": "Sharm El Sheikh",
+   "aliases": [
+    "sharm",
+    "sharm el-sheikh"
+   ],
+   "pop": 30,
+   "tags": {
+    "from": "egypt",
+    "region": "north",
+    "capital": false,
+    "coast": true,
+    "languages": [
+     "arabic"
+    ],
+    "population": 0.07,
+    "river": false,
+    "worldCup": false,
+    "renamed": false,
+    "drivesLeft": false,
+    "highland": false
+   }
+  },
+  {
+   "id": "maputo",
+   "name": "Maputo",
+   "aliases": [
+    "lourenco marques"
+   ],
+   "pop": 30,
+   "tags": {
+    "from": "mozambique",
+    "region": "south",
+    "capital": true,
+    "coast": true,
+    "languages": [
+     "portuguese"
+    ],
+    "population": 1.1,
+    "river": false,
+    "worldCup": false,
+    "renamed": true,
+    "drivesLeft": true,
+    "highland": false
+   }
+  },
+  {
+   "id": "lusaka",
+   "name": "Lusaka",
+   "pop": 30,
+   "tags": {
+    "from": "zambia",
+    "region": "south",
+    "capital": true,
+    "coast": false,
+    "languages": [
+     "english"
+    ],
+    "population": 3,
+    "river": false,
+    "worldCup": false,
+    "renamed": false,
+    "drivesLeft": true,
+    "highland": true
+   }
+  },
+  {
+   "id": "agadir",
+   "name": "Agadir",
+   "pop": 25,
+   "tags": {
+    "from": "morocco",
+    "region": "north",
+    "capital": false,
+    "coast": true,
+    "languages": [
+     "arabic",
+     "other"
+    ],
+    "population": 0.9,
+    "river": false,
+    "worldCup": true,
+    "renamed": false,
+    "drivesLeft": false,
+    "highland": false
+   }
+  },
+  {
+   "id": "windhoek",
+   "name": "Windhoek",
+   "pop": 25,
+   "tags": {
+    "from": "namibia",
+    "region": "south",
+    "capital": true,
+    "coast": false,
+    "languages": [
+     "english"
+    ],
+    "population": 0.45,
+    "river": false,
+    "worldCup": false,
+    "renamed": false,
+    "drivesLeft": true,
+    "highland": true
+   }
+  },
+  {
+   "id": "antananarivo",
+   "name": "Antananarivo",
+   "aliases": [
+    "tana",
+    "tananarive"
+   ],
+   "pop": 25,
+   "tags": {
+    "from": "madagascar",
+    "region": "east",
+    "capital": true,
+    "coast": false,
+    "languages": [
+     "french",
+     "other"
+    ],
+    "population": 3.6,
+    "river": false,
+    "worldCup": false,
+    "renamed": false,
+    "drivesLeft": false,
+    "highland": true
+   }
+  },
+  {
+   "id": "freetown",
+   "name": "Freetown",
+   "pop": 25,
+   "tags": {
+    "from": "sierraleone",
+    "region": "west",
+    "capital": true,
+    "coast": true,
+    "languages": [
+     "english"
+    ],
+    "population": 1.2,
+    "river": false,
+    "worldCup": false,
+    "renamed": false,
+    "drivesLeft": false,
+    "highland": false
+   }
+  },
+  {
+   "id": "monrovia",
+   "name": "Monrovia",
+   "pop": 25,
+   "tags": {
+    "from": "liberia",
+    "region": "west",
+    "capital": true,
+    "coast": true,
+    "languages": [
+     "english"
+    ],
+    "population": 1.6,
+    "river": false,
+    "worldCup": false,
+    "renamed": false,
+    "drivesLeft": false,
+    "highland": false
+   }
+  },
+  {
+   "id": "bamako",
+   "name": "Bamako",
+   "pop": 25,
+   "tags": {
+    "from": "mali",
+    "region": "west",
+    "capital": true,
+    "coast": false,
+    "languages": [
+     "french",
+     "other"
+    ],
+    "population": 2.8,
+    "river": true,
+    "worldCup": false,
+    "renamed": false,
+    "drivesLeft": false,
+    "highland": false
+   }
+  },
+  {
+   "id": "ouagadougou",
+   "name": "Ouagadougou",
+   "aliases": [
+    "ouaga"
+   ],
+   "pop": 25,
+   "tags": {
+    "from": "burkinafaso",
+    "region": "west",
+    "capital": true,
+    "coast": false,
+    "languages": [
+     "french",
+     "other"
+    ],
+    "population": 3,
+    "river": false,
+    "worldCup": false,
+    "renamed": false,
+    "drivesLeft": false,
+    "highland": false
+   }
+  },
+  {
+   "id": "gqeberha",
+   "name": "Gqeberha",
+   "aliases": [
+    "port elizabeth",
+    "pe"
+   ],
+   "pop": 25,
+   "tags": {
+    "from": "southafrica",
+    "region": "south",
+    "capital": false,
+    "coast": true,
+    "languages": [
+     "english",
+     "afrikaans",
+     "other"
+    ],
+    "population": 1.2,
+    "river": false,
+    "worldCup": true,
+    "renamed": true,
+    "drivesLeft": true,
+    "highland": false
+   }
+  },
+  {
+   "id": "aswan",
+   "name": "Aswan",
+   "pop": 25,
+   "tags": {
+    "from": "egypt",
+    "region": "north",
+    "capital": false,
+    "coast": false,
+    "languages": [
+     "arabic"
+    ],
+    "population": 0.3,
+    "river": true,
+    "worldCup": false,
+    "renamed": false,
+    "drivesLeft": false,
+    "highland": false
+   }
+  },
+  {
+   "id": "benghazi",
+   "name": "Benghazi",
+   "pop": 25,
+   "tags": {
+    "from": "libya",
+    "region": "north",
+    "capital": false,
+    "coast": true,
+    "languages": [
+     "arabic"
+    ],
+    "population": 0.8,
+    "river": false,
+    "worldCup": false,
+    "renamed": false,
+    "drivesLeft": false,
+    "highland": false
+   }
+  },
+  {
+   "id": "gaborone",
+   "name": "Gaborone",
+   "pop": 20,
+   "tags": {
+    "from": "botswana",
+    "region": "south",
+    "capital": true,
+    "coast": false,
+    "languages": [
+     "english"
+    ],
+    "population": 0.25,
+    "river": false,
+    "worldCup": false,
+    "renamed": false,
+    "drivesLeft": true,
+    "highland": true
+   }
+  },
+  {
+   "id": "kano",
+   "name": "Kano",
+   "pop": 20,
+   "tags": {
+    "from": "nigeria",
+    "region": "west",
+    "capital": false,
+    "coast": false,
+    "languages": [
+     "english"
+    ],
+    "population": 4,
+    "river": false,
+    "worldCup": false,
+    "renamed": false,
+    "drivesLeft": false,
+    "highland": false
+   }
+  },
+  {
+   "id": "oran",
+   "name": "Oran",
+   "pop": 20,
+   "tags": {
+    "from": "algeria",
+    "region": "north",
+    "capital": false,
+    "coast": true,
+    "languages": [
+     "arabic",
+     "other"
+    ],
+    "population": 1.5,
+    "river": false,
+    "worldCup": false,
+    "renamed": false,
+    "drivesLeft": false,
+    "highland": false
+   }
+  },
+  {
+   "id": "port-said",
+   "name": "Port Said",
+   "pop": 20,
+   "tags": {
+    "from": "egypt",
+    "region": "north",
+    "capital": false,
+    "coast": true,
+    "languages": [
+     "arabic"
+    ],
+    "population": 0.75,
+    "river": false,
+    "worldCup": false,
+    "renamed": false,
+    "drivesLeft": false,
+    "highland": false
+   }
+  },
+  {
+   "id": "yaounde",
+   "name": "Yaoundé",
+   "aliases": [
+    "yaounde"
+   ],
+   "pop": 20,
+   "tags": {
+    "from": "cameroon",
+    "region": "central",
+    "capital": true,
+    "coast": false,
+    "languages": [
+     "french",
+     "english"
+    ],
+    "population": 4,
+    "river": false,
+    "worldCup": false,
+    "renamed": false,
+    "drivesLeft": false,
+    "highland": false
+   }
+  },
+  {
+   "id": "brazzaville",
+   "name": "Brazzaville",
+   "pop": 20,
+   "tags": {
+    "from": "congo",
+    "region": "central",
+    "capital": true,
+    "coast": false,
+    "languages": [
+     "french"
+    ],
+    "population": 2.5,
+    "river": true,
+    "worldCup": false,
+    "renamed": false,
+    "drivesLeft": false,
+    "highland": false
+   }
+  },
+  {
+   "id": "bloemfontein",
+   "name": "Bloemfontein",
+   "pop": 20,
+   "tags": {
+    "from": "southafrica",
+    "region": "south",
+    "capital": true,
+    "coast": false,
+    "languages": [
+     "english",
+     "afrikaans",
+     "other"
+    ],
+    "population": 0.6,
+    "river": false,
+    "worldCup": true,
+    "renamed": false,
+    "drivesLeft": true,
+    "highland": true
+   }
+  },
+  {
+   "id": "arusha",
+   "name": "Arusha",
+   "pop": 20,
+   "tags": {
+    "from": "tanzania",
+    "region": "east",
+    "capital": false,
+    "coast": false,
+    "languages": [
+     "english",
+     "swahili"
+    ],
+    "population": 0.6,
+    "river": false,
+    "worldCup": false,
+    "renamed": false,
+    "drivesLeft": true,
+    "highland": true
+   }
+  },
+  {
+   "id": "ibadan",
+   "name": "Ibadan",
+   "pop": 15,
+   "tags": {
+    "from": "nigeria",
+    "region": "west",
+    "capital": false,
+    "coast": false,
+    "languages": [
+     "english"
+    ],
+    "population": 3.6,
+    "river": false,
+    "worldCup": false,
+    "renamed": false,
+    "drivesLeft": false,
+    "highland": false
+   }
+  },
+  {
+   "id": "douala",
+   "name": "Douala",
+   "pop": 15,
+   "tags": {
+    "from": "cameroon",
+    "region": "central",
+    "capital": false,
+    "coast": true,
+    "languages": [
+     "french",
+     "english"
+    ],
+    "population": 4,
+    "river": false,
+    "worldCup": false,
+    "renamed": false,
+    "drivesLeft": false,
+    "highland": false
+   }
+  },
+  {
+   "id": "lilongwe",
+   "name": "Lilongwe",
+   "pop": 15,
+   "tags": {
+    "from": "malawi",
+    "region": "south",
+    "capital": true,
+    "coast": false,
+    "languages": [
+     "english"
+    ],
+    "population": 1.2,
+    "river": false,
+    "worldCup": false,
+    "renamed": false,
+    "drivesLeft": true,
+    "highland": true
+   }
+  },
+  {
+   "id": "bulawayo",
+   "name": "Bulawayo",
+   "pop": 15,
+   "tags": {
+    "from": "zimbabwe",
+    "region": "south",
+    "capital": false,
+    "coast": false,
+    "languages": [
+     "english",
+     "other"
+    ],
+    "population": 0.7,
+    "river": false,
+    "worldCup": false,
+    "renamed": false,
+    "drivesLeft": true,
+    "highland": true
+   }
+  },
+  {
+   "id": "niamey",
+   "name": "Niamey",
+   "pop": 15,
+   "tags": {
+    "from": "niger",
+    "region": "west",
+    "capital": true,
+    "coast": false,
+    "languages": [
+     "french",
+     "other"
+    ],
+    "population": 1.4,
+    "river": true,
+    "worldCup": false,
+    "renamed": false,
+    "drivesLeft": false,
+    "highland": false
+   }
+  },
+  {
+   "id": "conakry",
+   "name": "Conakry",
+   "pop": 15,
+   "tags": {
+    "from": "guinea",
+    "region": "west",
+    "capital": true,
+    "coast": true,
+    "languages": [
+     "french"
+    ],
+    "population": 2,
+    "river": false,
+    "worldCup": false,
+    "renamed": false,
+    "drivesLeft": false,
+    "highland": false
+   }
+  },
+  {
+   "id": "lome",
+   "name": "Lomé",
+   "aliases": [
+    "lome"
+   ],
+   "pop": 15,
+   "tags": {
+    "from": "togo",
+    "region": "west",
+    "capital": true,
+    "coast": true,
+    "languages": [
+     "french"
+    ],
+    "population": 2,
+    "river": false,
+    "worldCup": false,
+    "renamed": false,
+    "drivesLeft": false,
+    "highland": false
+   }
+  },
+  {
+   "id": "kumasi",
+   "name": "Kumasi",
+   "pop": 15,
+   "tags": {
+    "from": "ghana",
+    "region": "west",
+    "capital": false,
+    "coast": false,
+    "languages": [
+     "english"
+    ],
+    "population": 3.5,
+    "river": false,
+    "worldCup": false,
+    "renamed": false,
+    "drivesLeft": false,
+    "highland": false
+   }
+  },
+  {
+   "id": "libreville",
+   "name": "Libreville",
+   "pop": 15,
+   "tags": {
+    "from": "gabon",
+    "region": "central",
+    "capital": true,
+    "coast": true,
+    "languages": [
+     "french"
+    ],
+    "population": 0.8,
+    "river": false,
+    "worldCup": false,
+    "renamed": false,
+    "drivesLeft": false,
+    "highland": false
+   }
+  },
+  {
+   "id": "n-djamena",
+   "name": "N'Djamena",
+   "aliases": [
+    "ndjamena",
+    "fort lamy"
+   ],
+   "pop": 15,
+   "tags": {
+    "from": "chad",
+    "region": "central",
+    "capital": true,
+    "coast": false,
+    "languages": [
+     "french",
+     "arabic"
+    ],
+    "population": 1.5,
+    "river": false,
+    "worldCup": false,
+    "renamed": true,
+    "drivesLeft": false,
+    "highland": false
+   }
+  },
+  {
+   "id": "goma",
+   "name": "Goma",
+   "pop": 15,
+   "tags": {
+    "from": "drc",
+    "region": "central",
+    "capital": false,
+    "coast": false,
+    "languages": [
+     "french"
+    ],
+    "population": 0.7,
+    "river": false,
+    "worldCup": false,
+    "renamed": false,
+    "drivesLeft": false,
+    "highland": true
+   }
+  },
+  {
+   "id": "djibouti",
+   "name": "Djibouti",
+   "aliases": [
+    "djibouti city"
+   ],
+   "pop": 15,
+   "tags": {
+    "from": "djibouti",
+    "region": "east",
+    "capital": true,
+    "coast": true,
+    "languages": [
+     "french",
+     "arabic"
+    ],
+    "population": 0.6,
+    "river": false,
+    "worldCup": false,
+    "renamed": false,
+    "drivesLeft": false,
+    "highland": false
+   }
+  },
+  {
+   "id": "asmara",
+   "name": "Asmara",
+   "pop": 15,
+   "tags": {
+    "from": "eritrea",
+    "region": "east",
+    "capital": true,
+    "coast": false,
+    "languages": [
+     "arabic",
+     "english",
+     "other"
+    ],
+    "population": 0.9,
+    "river": false,
+    "worldCup": false,
+    "renamed": false,
+    "drivesLeft": false,
+    "highland": true
+   }
+  },
+  {
+   "id": "juba",
+   "name": "Juba",
+   "pop": 15,
+   "tags": {
+    "from": "southsudan",
+    "region": "east",
+    "capital": true,
+    "coast": false,
+    "languages": [
+     "english"
+    ],
+    "population": 0.5,
+    "river": true,
+    "worldCup": false,
+    "renamed": false,
+    "drivesLeft": false,
+    "highland": false
+   }
+  },
+  {
+   "id": "omdurman",
+   "name": "Omdurman",
+   "pop": 15,
+   "tags": {
+    "from": "sudan",
+    "region": "north",
+    "capital": false,
+    "coast": false,
+    "languages": [
+     "arabic",
+     "english"
+    ],
+    "population": 2.8,
+    "river": true,
+    "worldCup": false,
+    "renamed": false,
+    "drivesLeft": false,
+    "highland": false
+   }
+  },
+  {
+   "id": "port-harcourt",
+   "name": "Port Harcourt",
+   "pop": 15,
+   "tags": {
+    "from": "nigeria",
+    "region": "west",
+    "capital": false,
+    "coast": false,
+    "languages": [
+     "english"
+    ],
+    "population": 3,
+    "river": false,
+    "worldCup": false,
+    "renamed": false,
+    "drivesLeft": false,
+    "highland": false
+   }
+  },
+  {
+   "id": "dodoma",
+   "name": "Dodoma",
+   "pop": 15,
+   "tags": {
+    "from": "tanzania",
+    "region": "east",
+    "capital": true,
+    "coast": false,
+    "languages": [
+     "english",
+     "swahili"
+    ],
+    "population": 0.8,
+    "river": false,
+    "worldCup": false,
+    "renamed": false,
+    "drivesLeft": true,
+    "highland": true
+   }
+  },
+  {
+   "id": "livingstone",
+   "name": "Livingstone",
+   "pop": 15,
+   "tags": {
+    "from": "zambia",
+    "region": "south",
+    "capital": false,
+    "coast": false,
+    "languages": [
+     "english"
+    ],
+    "population": 0.2,
+    "river": true,
+    "worldCup": false,
+    "renamed": false,
+    "drivesLeft": true,
+    "highland": false
+   }
+  },
+  {
+   "id": "bangui",
+   "name": "Bangui",
+   "pop": 10,
+   "tags": {
+    "from": "car",
+    "region": "central",
+    "capital": true,
+    "coast": false,
+    "languages": [
+     "french",
+     "other"
+    ],
+    "population": 0.9,
+    "river": false,
+    "worldCup": false,
+    "renamed": false,
+    "drivesLeft": false,
+    "highland": false
+   }
+  },
+  {
+   "id": "lubumbashi",
+   "name": "Lubumbashi",
+   "aliases": [
+    "elisabethville"
+   ],
+   "pop": 10,
+   "tags": {
+    "from": "drc",
+    "region": "central",
+    "capital": false,
+    "coast": false,
+    "languages": [
+     "french"
+    ],
+    "population": 2.5,
+    "river": false,
+    "worldCup": false,
+    "renamed": true,
+    "drivesLeft": false,
+    "highland": true
+   }
+  },
+  {
+   "id": "kisangani",
+   "name": "Kisangani",
+   "aliases": [
+    "stanleyville"
+   ],
+   "pop": 10,
+   "tags": {
+    "from": "drc",
+    "region": "central",
+    "capital": false,
+    "coast": false,
+    "languages": [
+     "french"
+    ],
+    "population": 1.3,
+    "river": true,
+    "worldCup": false,
+    "renamed": true,
+    "drivesLeft": false,
+    "highland": false
+   }
+  },
+  {
+   "id": "malabo",
+   "name": "Malabo",
+   "aliases": [
+    "santa isabel"
+   ],
+   "pop": 10,
+   "tags": {
+    "from": "equatorialguinea",
+    "region": "central",
+    "capital": true,
+    "coast": true,
+    "languages": [
+     "spanish",
+     "french",
+     "portuguese"
+    ],
+    "population": 0.3,
+    "river": false,
+    "worldCup": false,
+    "renamed": true,
+    "drivesLeft": false,
+    "highland": false
+   }
+  },
+  {
+   "id": "bujumbura",
+   "name": "Bujumbura",
+   "aliases": [
+    "usumbura"
+   ],
+   "pop": 10,
+   "tags": {
+    "from": "burundi",
+    "region": "east",
+    "capital": false,
+    "coast": false,
+    "languages": [
+     "french",
+     "english",
+     "other"
+    ],
+    "population": 1.1,
+    "river": false,
+    "worldCup": false,
+    "renamed": true,
+    "drivesLeft": false,
+    "highland": false
+   }
+  },
+  {
+   "id": "nouakchott",
+   "name": "Nouakchott",
+   "pop": 10,
+   "tags": {
+    "from": "mauritania",
+    "region": "north",
+    "capital": true,
+    "coast": true,
+    "languages": [
+     "arabic"
+    ],
+    "population": 1.4,
+    "river": false,
+    "worldCup": false,
+    "renamed": false,
+    "drivesLeft": false,
+    "highland": false
+   }
+  },
+  {
+   "id": "cotonou",
+   "name": "Cotonou",
+   "pop": 10,
+   "tags": {
+    "from": "benin",
+    "region": "west",
+    "capital": false,
+    "coast": true,
+    "languages": [
+     "french"
+    ],
+    "population": 0.7,
+    "river": false,
+    "worldCup": false,
+    "renamed": false,
+    "drivesLeft": false,
+    "highland": false
+   }
+  },
+  {
+   "id": "beira",
+   "name": "Beira",
+   "pop": 10,
+   "tags": {
+    "from": "mozambique",
+    "region": "south",
+    "capital": false,
+    "coast": true,
+    "languages": [
+     "portuguese"
+    ],
+    "population": 0.6,
+    "river": false,
+    "worldCup": false,
+    "renamed": false,
+    "drivesLeft": true,
+    "highland": false
+   }
+  },
+  {
+   "id": "mwanza",
+   "name": "Mwanza",
+   "pop": 10,
+   "tags": {
+    "from": "tanzania",
+    "region": "east",
+    "capital": false,
+    "coast": false,
+    "languages": [
+     "english",
+     "swahili"
+    ],
+    "population": 1.2,
+    "river": false,
+    "worldCup": false,
+    "renamed": false,
+    "drivesLeft": true,
+    "highland": true
+   }
+  },
+  {
+   "id": "benin-city",
+   "name": "Benin City",
+   "pop": 10,
+   "tags": {
+    "from": "nigeria",
+    "region": "west",
+    "capital": false,
+    "coast": false,
+    "languages": [
+     "english"
+    ],
+    "population": 1.8,
+    "river": false,
+    "worldCup": false,
+    "renamed": false,
+    "drivesLeft": false,
+    "highland": false
+   }
+  },
+  {
+   "id": "mbuji-mayi",
+   "name": "Mbuji-Mayi",
+   "aliases": [
+    "mbuji mayi",
+    "bakwanga"
+   ],
+   "pop": 5,
+   "tags": {
+    "from": "drc",
+    "region": "central",
+    "capital": false,
+    "coast": false,
+    "languages": [
+     "french"
+    ],
+    "population": 2.5,
+    "river": false,
+    "worldCup": false,
+    "renamed": true,
+    "drivesLeft": false,
+    "highland": false
+   }
+  }
+ ]
+}

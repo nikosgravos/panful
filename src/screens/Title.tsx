@@ -103,7 +103,7 @@ export function Title({ day, isToday, ready, loadError, onStart, onArchive, onTo
               </span>
             )}
             <button type="button" className="title-prev" onClick={isToday ? onArchive : onToday} style={{ ...darkButton, height: 32, padding: '0 12px', fontSize: 16, letterSpacing: 1.5 }}>
-              {isToday ? 'Previous pans' : 'Today'}
+              {isToday ? 'All pans' : 'Today'}
             </button>
           </span>
         </div>

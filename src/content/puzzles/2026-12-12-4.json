@@ -1,0 +1,50 @@
+{
+  "id": "africacity-north-coast",
+  "area": "world",
+  "prompt": "Name a city in Africa",
+  "poolId": "africacity",
+  "difficulty": "medium",
+  "vein": "Seaside capitals of North Africa",
+  "filters": [
+    {
+      "rule": "A national capital",
+      "test": {
+        "tag": "capital",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "Traffic drives on the right",
+      "test": {
+        "tag": "drivesLeft",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Arabic is an official language",
+      "test": {
+        "tag": "languages",
+        "op": "includes",
+        "value": "arabic"
+      }
+    },
+    {
+      "rule": "On the coast",
+      "test": {
+        "tag": "coast",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "In North Africa",
+      "test": {
+        "tag": "region",
+        "op": "==",
+        "value": "north"
+      }
+    }
+  ]
+}

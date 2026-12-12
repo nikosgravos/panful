@@ -54,6 +54,11 @@ describe.each(POOL_IDS)('typing every answer in the %s list', (poolId) => {
 // keyed by the round's permanent id (so moving it to another day doesn't break it). A pool rebuild
 // that changes these fails here.
 const PINS: Record<string, { gold: string[]; out: Record<number, string[]> }> = {
+  'baby-little-lasting': { gold: ['Pacifier', 'Rattle', 'Baby monitor'], out: { 1: ['Stroller', 'Car seat'], 2: ['Baby bottle', 'Bib'], 3: ['Onesie', 'Teddy bear'], 4: ['Nappy', 'Booties'], 5: ['Baby wipes', 'Baby powder'] } },
+  'crisps-tortilla': { gold: ['Doritos', 'Tostitos', 'Santitas'], out: { 1: ['Pringles'], 2: ['Walkers', 'Takis'], 3: ['Cheetos', 'Funyuns'], 4: ["Lay's", 'Ruffles'], 5: ['Fritos', 'Bugles'] } },
+  'festival-old-campouts': { gold: ['Sziget', 'Roskilde', 'Pukkelpop'], out: { 1: ['Tomorrowland', 'Woodstock'], 2: ['Coachella', 'Bonnaroo'], 3: ['Glastonbury'], 4: ['Lollapalooza', 'SXSW'], 5: ['Burning Man'] } },
+  'africacity-north-coast': { gold: ['Tunis', 'Algiers', 'Rabat'], out: { 1: ['Lagos', 'Casablanca'], 2: ['Cape Town', 'Nairobi'], 3: ['Kinshasa', 'Accra'], 4: ['Cairo', 'Khartoum'], 5: ['Mogadishu'] } },
+  'doctor-modern-scientists': { gold: ['Sheldon Cooper', 'Senku', 'Dr. Krieger'], out: { 1: ['Dr. House', 'Doctor Strange'], 2: ['Doctor Who', 'Dr. Frankenstein'], 3: ['Dr. Evil', 'Doctor Doom'], 4: ['Doc Brown', 'Indiana Jones'], 5: ['Bruce Banner', 'Ross Geller'] } },
   'bug-flying-pests': { gold: ['Cockroach', 'Grasshopper', 'Moth'], out: { 1: ['Bee', 'Wasp'], 2: ['Butterfly', 'Fly'], 3: ['Ladybird', 'Spider'], 4: ['Mosquito', 'Flea'], 5: ['Ant', 'Termite'] } },
   'vehicle-open-air': { gold: ['Bicycle', 'Scooter', 'Hot air balloon'], out: { 1: ['Train', 'Bus'], 2: ['Car', 'Truck'], 3: ['Helicopter', 'Submarine'], 4: ['Canoe', 'Kayak'], 5: ['Motorcycle', 'Moped'] } },
   'appliance-hot-handheld': { gold: ['Hair dryer', 'Iron', 'Hair straightener'], out: { 1: ['Microwave', 'Toaster'], 2: ['Fridge', 'Washing machine'], 3: ['TV', 'Vacuum cleaner'], 4: ['Blender', 'Lamp'], 5: ['Kettle', 'Coffee machine'] } },

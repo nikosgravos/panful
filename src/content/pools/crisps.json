@@ -1,0 +1,1142 @@
+{
+ "id": "crisps",
+ "title": "Crisp and chip brands",
+ "rules": "A brand of crisps, chips or a crunchy savoury snack sold in bags (Lay's, Pringles, Doritos, Wotsits). Crackers, pretzels, popcorn and nuts don't count. A brand's flavours and spin-offs (Baked Lay's, Flamin' Hot Cheetos) count as the brand. base = what it's mainly made from: potato, corn (maize) or other (wheat, tapioca, peas, chickpeas, vegetables, grain). shape = flat (a thin slice), ridged (crinkle cut), triangle, puff (a light curly or crunchy puff), ring, or other shapes (sticks, squares, tubes, bear or alien shapes). puffed = a light, airy snack made from puffed dough rather than a slice or chip. from = the country where the brand started: us, uk, ireland, mexico, japan, canada, australia, india, malaysia. pepsico = made by PepsiCo (Frito-Lay, Walkers, Smith's). tube = famously sold in a tube or can. orange = the snack itself is bright orange. cheesy = best known for a cheese flavour. kettle = sold as kettle-cooked or hand-cooked. kids = aimed mainly at children (fun shapes, small bags). mascot = has a famous mascot character.",
+ "source": "Hand-made list: scripts/pools/lists/crisps.txt (npm run pool:list crisps)",
+ "built": "2026-12-12",
+ "answers": [
+  {
+   "id": "lay-s",
+   "name": "Lay's",
+   "aliases": [
+    "lays",
+    "lay's chips",
+    "lays chips",
+    "baked lays",
+    "lay's stax",
+    "stax"
+   ],
+   "pop": 100,
+   "tags": {
+    "base": "potato",
+    "shape": "flat",
+    "puffed": false,
+    "from": "us",
+    "pepsico": true,
+    "tube": false,
+    "orange": false,
+    "cheesy": false,
+    "kettle": false,
+    "kids": false,
+    "mascot": false
+   }
+  },
+  {
+   "id": "pringles",
+   "name": "Pringles",
+   "aliases": [
+    "pringle"
+   ],
+   "pop": 100,
+   "tags": {
+    "base": "potato",
+    "shape": "other",
+    "puffed": false,
+    "from": "us",
+    "pepsico": false,
+    "tube": true,
+    "orange": false,
+    "cheesy": false,
+    "kettle": false,
+    "kids": false,
+    "mascot": true
+   }
+  },
+  {
+   "id": "doritos",
+   "name": "Doritos",
+   "aliases": [
+    "dorito"
+   ],
+   "pop": 95,
+   "tags": {
+    "base": "corn",
+    "shape": "triangle",
+    "puffed": false,
+    "from": "us",
+    "pepsico": true,
+    "tube": false,
+    "orange": true,
+    "cheesy": true,
+    "kettle": false,
+    "kids": false,
+    "mascot": false
+   }
+  },
+  {
+   "id": "cheetos",
+   "name": "Cheetos",
+   "aliases": [
+    "cheeto",
+    "cheetos puffs",
+    "flamin hot cheetos",
+    "hot cheetos"
+   ],
+   "pop": 90,
+   "tags": {
+    "base": "corn",
+    "shape": "puff",
+    "puffed": true,
+    "from": "us",
+    "pepsico": true,
+    "tube": false,
+    "orange": true,
+    "cheesy": true,
+    "kettle": false,
+    "kids": false,
+    "mascot": true
+   }
+  },
+  {
+   "id": "walkers",
+   "name": "Walkers",
+   "aliases": [
+    "walkers crisps",
+    "walkers sensations",
+    "sensations"
+   ],
+   "pop": 85,
+   "tags": {
+    "base": "potato",
+    "shape": "flat",
+    "puffed": false,
+    "from": "uk",
+    "pepsico": true,
+    "tube": false,
+    "orange": false,
+    "cheesy": false,
+    "kettle": false,
+    "kids": false,
+    "mascot": false
+   }
+  },
+  {
+   "id": "ruffles",
+   "name": "Ruffles",
+   "pop": 75,
+   "tags": {
+    "base": "potato",
+    "shape": "ridged",
+    "puffed": false,
+    "from": "us",
+    "pepsico": true,
+    "tube": false,
+    "orange": false,
+    "cheesy": false,
+    "kettle": false,
+    "kids": false,
+    "mascot": false
+   }
+  },
+  {
+   "id": "tostitos",
+   "name": "Tostitos",
+   "pop": 60,
+   "tags": {
+    "base": "corn",
+    "shape": "triangle",
+    "puffed": false,
+    "from": "us",
+    "pepsico": true,
+    "tube": false,
+    "orange": false,
+    "cheesy": false,
+    "kettle": false,
+    "kids": false,
+    "mascot": false
+   }
+  },
+  {
+   "id": "fritos",
+   "name": "Fritos",
+   "aliases": [
+    "frito"
+   ],
+   "pop": 60,
+   "tags": {
+    "base": "corn",
+    "shape": "other",
+    "puffed": false,
+    "from": "us",
+    "pepsico": true,
+    "tube": false,
+    "orange": false,
+    "cheesy": false,
+    "kettle": false,
+    "kids": false,
+    "mascot": false
+   }
+  },
+  {
+   "id": "kettle-chips",
+   "name": "Kettle Chips",
+   "aliases": [
+    "kettle",
+    "kettle brand",
+    "kettle crisps"
+   ],
+   "pop": 60,
+   "tags": {
+    "base": "potato",
+    "shape": "flat",
+    "puffed": false,
+    "from": "us",
+    "pepsico": false,
+    "tube": false,
+    "orange": false,
+    "cheesy": false,
+    "kettle": true,
+    "kids": false,
+    "mascot": false
+   }
+  },
+  {
+   "id": "takis",
+   "name": "Takis",
+   "aliases": [
+    "taki"
+   ],
+   "pop": 60,
+   "tags": {
+    "base": "corn",
+    "shape": "other",
+    "puffed": false,
+    "from": "mexico",
+    "pepsico": false,
+    "tube": false,
+    "orange": false,
+    "cheesy": false,
+    "kettle": false,
+    "kids": false,
+    "mascot": false
+   }
+  },
+  {
+   "id": "wotsits",
+   "name": "Wotsits",
+   "aliases": [
+    "wotsit"
+   ],
+   "pop": 60,
+   "tags": {
+    "base": "corn",
+    "shape": "puff",
+    "puffed": true,
+    "from": "uk",
+    "pepsico": true,
+    "tube": false,
+    "orange": true,
+    "cheesy": true,
+    "kettle": false,
+    "kids": true,
+    "mascot": false
+   }
+  },
+  {
+   "id": "quavers",
+   "name": "Quavers",
+   "aliases": [
+    "quaver"
+   ],
+   "pop": 55,
+   "tags": {
+    "base": "potato",
+    "shape": "puff",
+    "puffed": true,
+    "from": "uk",
+    "pepsico": true,
+    "tube": false,
+    "orange": true,
+    "cheesy": true,
+    "kettle": false,
+    "kids": true,
+    "mascot": false
+   }
+  },
+  {
+   "id": "monster-munch",
+   "name": "Monster Munch",
+   "pop": 55,
+   "tags": {
+    "base": "corn",
+    "shape": "other",
+    "puffed": true,
+    "from": "uk",
+    "pepsico": true,
+    "tube": false,
+    "orange": false,
+    "cheesy": false,
+    "kettle": false,
+    "kids": true,
+    "mascot": true
+   }
+  },
+  {
+   "id": "hula-hoops",
+   "name": "Hula Hoops",
+   "aliases": [
+    "hula hoop"
+   ],
+   "pop": 55,
+   "tags": {
+    "base": "potato",
+    "shape": "ring",
+    "puffed": true,
+    "from": "uk",
+    "pepsico": false,
+    "tube": false,
+    "orange": false,
+    "cheesy": false,
+    "kettle": false,
+    "kids": true,
+    "mascot": false
+   }
+  },
+  {
+   "id": "mccoy-s",
+   "name": "McCoy's",
+   "aliases": [
+    "mccoys"
+   ],
+   "pop": 45,
+   "tags": {
+    "base": "potato",
+    "shape": "ridged",
+    "puffed": false,
+    "from": "uk",
+    "pepsico": false,
+    "tube": false,
+    "orange": false,
+    "cheesy": false,
+    "kettle": false,
+    "kids": false,
+    "mascot": false
+   }
+  },
+  {
+   "id": "sun-chips",
+   "name": "Sun Chips",
+   "aliases": [
+    "sunchips"
+   ],
+   "pop": 40,
+   "tags": {
+    "base": "other",
+    "shape": "ridged",
+    "puffed": false,
+    "from": "us",
+    "pepsico": true,
+    "tube": false,
+    "orange": false,
+    "cheesy": false,
+    "kettle": false,
+    "kids": false,
+    "mascot": false
+   }
+  },
+  {
+   "id": "funyuns",
+   "name": "Funyuns",
+   "aliases": [
+    "funyun"
+   ],
+   "pop": 40,
+   "tags": {
+    "base": "corn",
+    "shape": "ring",
+    "puffed": true,
+    "from": "us",
+    "pepsico": true,
+    "tube": false,
+    "orange": false,
+    "cheesy": false,
+    "kettle": false,
+    "kids": false,
+    "mascot": false
+   }
+  },
+  {
+   "id": "skips",
+   "name": "Skips",
+   "pop": 40,
+   "tags": {
+    "base": "other",
+    "shape": "other",
+    "puffed": true,
+    "from": "uk",
+    "pepsico": false,
+    "tube": false,
+    "orange": false,
+    "cheesy": false,
+    "kettle": false,
+    "kids": true,
+    "mascot": false
+   }
+  },
+  {
+   "id": "bugles",
+   "name": "Bugles",
+   "pop": 35,
+   "tags": {
+    "base": "corn",
+    "shape": "other",
+    "puffed": false,
+    "from": "us",
+    "pepsico": false,
+    "tube": false,
+    "orange": false,
+    "cheesy": false,
+    "kettle": false,
+    "kids": false,
+    "mascot": false
+   }
+  },
+  {
+   "id": "frazzles",
+   "name": "Frazzles",
+   "pop": 35,
+   "tags": {
+    "base": "corn",
+    "shape": "other",
+    "puffed": true,
+    "from": "uk",
+    "pepsico": false,
+    "tube": false,
+    "orange": false,
+    "cheesy": false,
+    "kettle": false,
+    "kids": true,
+    "mascot": false
+   }
+  },
+  {
+   "id": "tyrrells",
+   "name": "Tyrrells",
+   "aliases": [
+    "tyrrell's"
+   ],
+   "pop": 35,
+   "tags": {
+    "base": "potato",
+    "shape": "flat",
+    "puffed": false,
+    "from": "uk",
+    "pepsico": false,
+    "tube": false,
+    "orange": false,
+    "cheesy": false,
+    "kettle": true,
+    "kids": false,
+    "mascot": false
+   }
+  },
+  {
+   "id": "tayto",
+   "name": "Tayto",
+   "pop": 35,
+   "tags": {
+    "base": "potato",
+    "shape": "flat",
+    "puffed": false,
+    "from": "ireland",
+    "pepsico": false,
+    "tube": false,
+    "orange": false,
+    "cheesy": true,
+    "kettle": false,
+    "kids": false,
+    "mascot": true
+   }
+  },
+  {
+   "id": "smiths",
+   "name": "Smiths",
+   "aliases": [
+    "smith's"
+   ],
+   "pop": 30,
+   "tags": {
+    "base": "potato",
+    "shape": "flat",
+    "puffed": false,
+    "from": "uk",
+    "pepsico": true,
+    "tube": false,
+    "orange": false,
+    "cheesy": false,
+    "kettle": false,
+    "kids": false,
+    "mascot": false
+   }
+  },
+  {
+   "id": "golden-wonder",
+   "name": "Golden Wonder",
+   "pop": 30,
+   "tags": {
+    "base": "potato",
+    "shape": "flat",
+    "puffed": false,
+    "from": "uk",
+    "pepsico": false,
+    "tube": false,
+    "orange": false,
+    "cheesy": false,
+    "kettle": false,
+    "kids": false,
+    "mascot": false
+   }
+  },
+  {
+   "id": "space-raiders",
+   "name": "Space Raiders",
+   "pop": 30,
+   "tags": {
+    "base": "corn",
+    "shape": "other",
+    "puffed": true,
+    "from": "uk",
+    "pepsico": false,
+    "tube": false,
+    "orange": false,
+    "cheesy": false,
+    "kettle": false,
+    "kids": true,
+    "mascot": true
+   }
+  },
+  {
+   "id": "nik-naks",
+   "name": "Nik Naks",
+   "aliases": [
+    "nik nak"
+   ],
+   "pop": 30,
+   "tags": {
+    "base": "corn",
+    "shape": "other",
+    "puffed": true,
+    "from": "uk",
+    "pepsico": false,
+    "tube": false,
+    "orange": true,
+    "cheesy": false,
+    "kettle": false,
+    "kids": true,
+    "mascot": false
+   }
+  },
+  {
+   "id": "pom-bears",
+   "name": "Pom-Bears",
+   "aliases": [
+    "pom bears",
+    "pombears"
+   ],
+   "pop": 30,
+   "tags": {
+    "base": "potato",
+    "shape": "other",
+    "puffed": true,
+    "from": "uk",
+    "pepsico": false,
+    "tube": false,
+    "orange": false,
+    "cheesy": false,
+    "kettle": false,
+    "kids": true,
+    "mascot": true
+   }
+  },
+  {
+   "id": "calbee",
+   "name": "Calbee",
+   "pop": 30,
+   "tags": {
+    "base": "potato",
+    "shape": "flat",
+    "puffed": false,
+    "from": "japan",
+    "pepsico": false,
+    "tube": false,
+    "orange": false,
+    "cheesy": false,
+    "kettle": false,
+    "kids": false,
+    "mascot": false
+   }
+  },
+  {
+   "id": "discos",
+   "name": "Discos",
+   "pop": 25,
+   "tags": {
+    "base": "potato",
+    "shape": "other",
+    "puffed": false,
+    "from": "uk",
+    "pepsico": false,
+    "tube": false,
+    "orange": false,
+    "cheesy": false,
+    "kettle": false,
+    "kids": true,
+    "mascot": false
+   }
+  },
+  {
+   "id": "pipers",
+   "name": "Pipers",
+   "aliases": [
+    "pipers crisps"
+   ],
+   "pop": 25,
+   "tags": {
+    "base": "potato",
+    "shape": "flat",
+    "puffed": false,
+    "from": "uk",
+    "pepsico": false,
+    "tube": false,
+    "orange": false,
+    "cheesy": false,
+    "kettle": true,
+    "kids": false,
+    "mascot": false
+   }
+  },
+  {
+   "id": "french-fries",
+   "name": "French Fries",
+   "aliases": [
+    "walkers french fries"
+   ],
+   "pop": 25,
+   "tags": {
+    "base": "potato",
+    "shape": "other",
+    "puffed": true,
+    "from": "uk",
+    "pepsico": true,
+    "tube": false,
+    "orange": false,
+    "cheesy": false,
+    "kettle": false,
+    "kids": true,
+    "mascot": false
+   }
+  },
+  {
+   "id": "seabrook",
+   "name": "Seabrook",
+   "aliases": [
+    "seabrook crisps"
+   ],
+   "pop": 25,
+   "tags": {
+    "base": "potato",
+    "shape": "ridged",
+    "puffed": false,
+    "from": "uk",
+    "pepsico": false,
+    "tube": false,
+    "orange": false,
+    "cheesy": false,
+    "kettle": false,
+    "kids": false,
+    "mascot": false
+   }
+  },
+  {
+   "id": "cape-cod",
+   "name": "Cape Cod",
+   "aliases": [
+    "cape cod chips"
+   ],
+   "pop": 25,
+   "tags": {
+    "base": "potato",
+    "shape": "flat",
+    "puffed": false,
+    "from": "us",
+    "pepsico": false,
+    "tube": false,
+    "orange": false,
+    "cheesy": false,
+    "kettle": true,
+    "kids": false,
+    "mascot": false
+   }
+  },
+  {
+   "id": "utz",
+   "name": "Utz",
+   "pop": 25,
+   "tags": {
+    "base": "potato",
+    "shape": "flat",
+    "puffed": false,
+    "from": "us",
+    "pepsico": false,
+    "tube": false,
+    "orange": false,
+    "cheesy": false,
+    "kettle": false,
+    "kids": false,
+    "mascot": true
+   }
+  },
+  {
+   "id": "miss-vickie-s",
+   "name": "Miss Vickie's",
+   "aliases": [
+    "miss vickies"
+   ],
+   "pop": 25,
+   "tags": {
+    "base": "potato",
+    "shape": "flat",
+    "puffed": false,
+    "from": "canada",
+    "pepsico": true,
+    "tube": false,
+    "orange": false,
+    "cheesy": false,
+    "kettle": true,
+    "kids": false,
+    "mascot": false
+   }
+  },
+  {
+   "id": "twisties",
+   "name": "Twisties",
+   "pop": 25,
+   "tags": {
+    "base": "corn",
+    "shape": "puff",
+    "puffed": true,
+    "from": "australia",
+    "pepsico": true,
+    "tube": false,
+    "orange": true,
+    "cheesy": true,
+    "kettle": false,
+    "kids": true,
+    "mascot": false
+   }
+  },
+  {
+   "id": "squares",
+   "name": "Squares",
+   "aliases": [
+    "walkers squares"
+   ],
+   "pop": 20,
+   "tags": {
+    "base": "potato",
+    "shape": "other",
+    "puffed": true,
+    "from": "uk",
+    "pepsico": true,
+    "tube": false,
+    "orange": false,
+    "cheesy": false,
+    "kettle": false,
+    "kids": false,
+    "mascot": false
+   }
+  },
+  {
+   "id": "burts",
+   "name": "Burts",
+   "aliases": [
+    "burts crisps"
+   ],
+   "pop": 20,
+   "tags": {
+    "base": "potato",
+    "shape": "flat",
+    "puffed": false,
+    "from": "uk",
+    "pepsico": false,
+    "tube": false,
+    "orange": false,
+    "cheesy": false,
+    "kettle": true,
+    "kids": false,
+    "mascot": false
+   }
+  },
+  {
+   "id": "hippeas",
+   "name": "Hippeas",
+   "pop": 20,
+   "tags": {
+    "base": "other",
+    "shape": "puff",
+    "puffed": true,
+    "from": "uk",
+    "pepsico": false,
+    "tube": false,
+    "orange": false,
+    "cheesy": false,
+    "kettle": false,
+    "kids": false,
+    "mascot": false
+   }
+  },
+  {
+   "id": "popchips",
+   "name": "Popchips",
+   "pop": 20,
+   "tags": {
+    "base": "potato",
+    "shape": "flat",
+    "puffed": false,
+    "from": "us",
+    "pepsico": false,
+    "tube": false,
+    "orange": false,
+    "cheesy": false,
+    "kettle": false,
+    "kids": false,
+    "mascot": false
+   }
+  },
+  {
+   "id": "terra",
+   "name": "Terra",
+   "aliases": [
+    "terra chips"
+   ],
+   "pop": 20,
+   "tags": {
+    "base": "other",
+    "shape": "flat",
+    "puffed": false,
+    "from": "us",
+    "pepsico": false,
+    "tube": false,
+    "orange": false,
+    "cheesy": false,
+    "kettle": false,
+    "kids": false,
+    "mascot": false
+   }
+  },
+  {
+   "id": "mission",
+   "name": "Mission",
+   "aliases": [
+    "mission tortilla chips"
+   ],
+   "pop": 20,
+   "tags": {
+    "base": "corn",
+    "shape": "triangle",
+    "puffed": false,
+    "from": "us",
+    "pepsico": false,
+    "tube": false,
+    "orange": false,
+    "cheesy": false,
+    "kettle": false,
+    "kids": false,
+    "mascot": false
+   }
+  },
+  {
+   "id": "stacy-s",
+   "name": "Stacy's",
+   "aliases": [
+    "stacys",
+    "stacy's pita chips"
+   ],
+   "pop": 20,
+   "tags": {
+    "base": "other",
+    "shape": "other",
+    "puffed": false,
+    "from": "us",
+    "pepsico": true,
+    "tube": false,
+    "orange": false,
+    "cheesy": false,
+    "kettle": false,
+    "kids": false,
+    "mascot": false
+   }
+  },
+  {
+   "id": "kurkure",
+   "name": "Kurkure",
+   "pop": 20,
+   "tags": {
+    "base": "other",
+    "shape": "other",
+    "puffed": true,
+    "from": "india",
+    "pepsico": true,
+    "tube": false,
+    "orange": true,
+    "cheesy": false,
+    "kettle": false,
+    "kids": false,
+    "mascot": false
+   }
+  },
+  {
+   "id": "sabritas",
+   "name": "Sabritas",
+   "pop": 20,
+   "tags": {
+    "base": "potato",
+    "shape": "flat",
+    "puffed": false,
+    "from": "mexico",
+    "pepsico": true,
+    "tube": false,
+    "orange": false,
+    "cheesy": false,
+    "kettle": false,
+    "kids": false,
+    "mascot": false
+   }
+  },
+  {
+   "id": "brannigans",
+   "name": "Brannigans",
+   "pop": 15,
+   "tags": {
+    "base": "potato",
+    "shape": "flat",
+    "puffed": false,
+    "from": "uk",
+    "pepsico": false,
+    "tube": false,
+    "orange": false,
+    "cheesy": false,
+    "kettle": false,
+    "kids": false,
+    "mascot": false
+   }
+  },
+  {
+   "id": "hunky-dorys",
+   "name": "Hunky Dorys",
+   "pop": 15,
+   "tags": {
+    "base": "potato",
+    "shape": "ridged",
+    "puffed": false,
+    "from": "ireland",
+    "pepsico": false,
+    "tube": false,
+    "orange": false,
+    "cheesy": false,
+    "kettle": false,
+    "kids": false,
+    "mascot": false
+   }
+  },
+  {
+   "id": "herr-s",
+   "name": "Herr's",
+   "aliases": [
+    "herrs"
+   ],
+   "pop": 15,
+   "tags": {
+    "base": "potato",
+    "shape": "flat",
+    "puffed": false,
+    "from": "us",
+    "pepsico": false,
+    "tube": false,
+    "orange": false,
+    "cheesy": false,
+    "kettle": false,
+    "kids": false,
+    "mascot": false
+   }
+  },
+  {
+   "id": "wise",
+   "name": "Wise",
+   "pop": 15,
+   "tags": {
+    "base": "potato",
+    "shape": "flat",
+    "puffed": false,
+    "from": "us",
+    "pepsico": false,
+    "tube": false,
+    "orange": false,
+    "cheesy": false,
+    "kettle": false,
+    "kids": false,
+    "mascot": true
+   }
+  },
+  {
+   "id": "zapp-s",
+   "name": "Zapp's",
+   "aliases": [
+    "zapps"
+   ],
+   "pop": 15,
+   "tags": {
+    "base": "potato",
+    "shape": "flat",
+    "puffed": false,
+    "from": "us",
+    "pepsico": false,
+    "tube": false,
+    "orange": false,
+    "cheesy": false,
+    "kettle": true,
+    "kids": false,
+    "mascot": false
+   }
+  },
+  {
+   "id": "old-dutch",
+   "name": "Old Dutch",
+   "pop": 15,
+   "tags": {
+    "base": "potato",
+    "shape": "flat",
+    "puffed": false,
+    "from": "us",
+    "pepsico": false,
+    "tube": false,
+    "orange": false,
+    "cheesy": false,
+    "kettle": false,
+    "kids": false,
+    "mascot": false
+   }
+  },
+  {
+   "id": "cheez-doodles",
+   "name": "Cheez Doodles",
+   "pop": 15,
+   "tags": {
+    "base": "corn",
+    "shape": "puff",
+    "puffed": true,
+    "from": "us",
+    "pepsico": false,
+    "tube": false,
+    "orange": true,
+    "cheesy": true,
+    "kettle": false,
+    "kids": false,
+    "mascot": false
+   }
+  },
+  {
+   "id": "on-the-border",
+   "name": "On The Border",
+   "pop": 15,
+   "tags": {
+    "base": "corn",
+    "shape": "triangle",
+    "puffed": false,
+    "from": "us",
+    "pepsico": false,
+    "tube": false,
+    "orange": false,
+    "cheesy": false,
+    "kettle": false,
+    "kids": false,
+    "mascot": false
+   }
+  },
+  {
+   "id": "mister-potato",
+   "name": "Mister Potato",
+   "aliases": [
+    "mr potato"
+   ],
+   "pop": 15,
+   "tags": {
+    "base": "potato",
+    "shape": "other",
+    "puffed": false,
+    "from": "malaysia",
+    "pepsico": false,
+    "tube": true,
+    "orange": false,
+    "cheesy": false,
+    "kettle": false,
+    "kids": false,
+    "mascot": true
+   }
+  },
+  {
+   "id": "grippos",
+   "name": "Grippos",
+   "pop": 10,
+   "tags": {
+    "base": "potato",
+    "shape": "flat",
+    "puffed": false,
+    "from": "us",
+    "pepsico": false,
+    "tube": false,
+    "orange": false,
+    "cheesy": false,
+    "kettle": false,
+    "kids": false,
+    "mascot": false
+   }
+  },
+  {
+   "id": "santitas",
+   "name": "Santitas",
+   "pop": 10,
+   "tags": {
+    "base": "corn",
+    "shape": "triangle",
+    "puffed": false,
+    "from": "us",
+    "pepsico": true,
+    "tube": false,
+    "orange": false,
+    "cheesy": false,
+    "kettle": false,
+    "kids": false,
+    "mascot": false
+   }
+  },
+  {
+   "id": "harvest-snaps",
+   "name": "Harvest Snaps",
+   "pop": 10,
+   "tags": {
+    "base": "other",
+    "shape": "other",
+    "puffed": true,
+    "from": "us",
+    "pepsico": false,
+    "tube": false,
+    "orange": false,
+    "cheesy": false,
+    "kettle": false,
+    "kids": false,
+    "mascot": false
+   }
+  }
+ ]
+}
