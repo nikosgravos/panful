@@ -11,6 +11,8 @@
 :root { color-scheme: dark; background: #1a0f0b; -webkit-text-size-adjust: 100%; text-size-adjust: 100% }
 html, body, #root { height: 100% }
 body { margin: 0; overflow: hidden; overscroll-behavior: none; -webkit-tap-highlight-color: transparent }
+/* Selected text: gold leaf with dark ink, like the gold buttons, instead of the browser's blue. */
+::selection { background: #ffd34d; color: #1a0f0b; text-shadow: none }
 button { cursor: pointer }
 button:disabled { cursor: default }
 input::placeholder { color: #b8a07a; text-overflow: ellipsis }
