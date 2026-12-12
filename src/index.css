@@ -255,10 +255,30 @@ input:focus-visible { outline-offset: 0 }
 .how-menu summary:focus-visible { outline: 2px solid #ffd34d; outline-offset: 2px }
 .how { display: flex; flex-direction: column; gap: 3px; margin: 6px 0 2px; padding: 0 0 0 20px; list-style: decimal }
 .how li { font: 13px/1.35 'Special Elite', monospace; color: #fbe8c0; text-shadow: 1px 1px 0 #0a2a2f, 0 0 4px #0a2a2f }
-/* Settings (Settings.tsx), on the guide's board. */
-.settings { width: min(340px, 100%) }
-.settings .tut-title { margin: 0 40px 0 0 }
-.settings .tut-text { min-height: 0 }
+/* Settings (Settings.tsx): a plain dark panel with a thin cream outline, no wood. */
+.settings {
+  box-sizing: border-box;
+  width: min(340px, 100%);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 14px 16px 16px;
+  outline: none;
+  background: #0f1d20;
+  box-shadow: 0 -2px 0 #e8d3a8, 0 2px 0 #e8d3a8, -2px 0 0 #e8d3a8, 2px 0 0 #e8d3a8, 0 10px 24px #00000080;
+  animation: tut-in 200ms ease-out both;
+}
+.settings-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-bottom: 10px; border-bottom: 2px solid #e8d3a826 }
+.settings-head h2 { margin: 0; font: 400 26px/1 'VT323', monospace; letter-spacing: 3px; text-transform: uppercase; color: #ffd34d }
+.settings-close { width: 32px; height: 32px; margin: -6px -6px -6px 0; padding: 0; border: none; background: none; cursor: pointer; font: 400 32px/1 'VT323', monospace; color: #e8d3a8 }
+.settings-close:hover { color: #fbe8c0 }
+.settings-close:focus-visible, .settings button:focus-visible { outline: 2px solid #ffd34d; outline-offset: 2px }
+.settings-rows { display: flex; flex-direction: column; margin: 0; padding: 0; list-style: none }
+.settings-rows li { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 0 }
+.settings-rows li + li { border-top: 1px solid #e8d3a81a }
+.settings-rows span { display: flex; flex-direction: column; gap: 3px; min-width: 0 }
+.settings-rows b { font: 400 21px/1 'VT323', monospace; letter-spacing: 1.5px; text-transform: uppercase; color: #fbe8c0 }
+.settings-rows small { font: 13px/1.25 'Special Elite', monospace; color: #e8d3a8b3 }
 .how-row { display: flex; justify-content: center; align-items: flex-start; flex-wrap: wrap; gap: 4px 10px }
 
 /* How to play: four pictures on a wooden board, over the river. */
@@ -364,7 +384,7 @@ input:focus-visible { outline-offset: 0 }
 @keyframes tut-press { 50% { transform: translateY(3px); filter: brightness(1.15) } }
 @keyframes tut-rise { from { opacity: 0; transform: translateY(14px) } }
 @media (prefers-reduced-motion: reduce) {
-  .tut-backdrop, .tut-stage * { animation-duration: 1ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important }
+  .tut-backdrop, .tut-stage *, .settings { animation-duration: 1ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important }
 }
 .how li::marker { color: #ffd34d; font-family: 'Rye', serif }
 /* The gold pan, from above (GoldPan in Play.tsx): an SVG, sized to fit the column and the window. */

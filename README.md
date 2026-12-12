@@ -1,9 +1,28 @@
 # PANFUL
 
-A daily trivia pan: **five rounds a day** (easy, easy, medium, medium, hard), each from a different area (food, home & life, nature, world, sport, music, film & TV, games, pop culture). Prompts are everyday, in the spirit of Wonderhop or Krillion ("Name a fruit", "Name a sport"), but instead of the rarest answer winning, your answer has to pass five set rules; a handful of answers (3–10) pass them all. In a round you type an answer and drop it into a gold pan, seen from above, with **five hidden rings** round the vein in the middle: broad on the outside, sharp near the middle. Each ring is under sand until an answer reaches it; then its rule shows along the ring, red with a ✗ while it catches you, and clean steel with a gold ✓ once an answer gets through. The pan matches the one floating in the river: light steel, turquoise water, black sand and gold in the middle. The ring that catches an answer keeps it (its name lies in the ring), and the rings inside it stay under sand. You get **six pans** a round, no answer twice, so each pan is a better guess. An answer that passes all five **strikes the gold vein** and ends the round: 450 on pan 1 or 2, then 400, 350, 300, 250. No strike pays 50 per ring your best pan passed, and the whole pan is rinsed so you see what you missed. Striking all five rounds adds 250 (2,500 a day at most). The title has a short "How to play" toggle; the result lists every accepted answer of each round behind a dropdown.
+A daily trivia pan: **five rounds a day** (easy, easy, medium, medium, hard), each from a different area (food, home & life, nature, world, sport, music, film & TV, games, pop culture). Prompts are everyday, in the spirit of Wonderhop or Krillion ("Name a fruit", "Name a sport"). But the rarest answer doesn't win here: your answer has to pass five set rules, and only a handful of answers (3–10) pass them all.
+
+**A round:**
+- The prompt hangs on a wooden sign. Below it, a gold pan seen from above has **five hidden rings** round the vein in the middle, broad on the outside and sharp near the middle.
+- You type an answer and pan it. It rolls in ring by ring until a rule catches it.
+- Each ring stays under sand until an answer reaches it. Then its rule shows along the ring: red with a ✗ while it catches you, clean steel with a gold ✓ once an answer gets through.
+- The ring that catches an answer keeps it (its name lies in the ring), and the rings inside stay under sand.
+- You get **six pans** a round, no answer twice, so each pan is a better guess. The pans left rest on the dock.
+- **A fuse timer** burns per pan: 40 seconds for the first (you're reading the prompt), 30 for each after. It keeps burning if you switch tab or app, so answers can't be looked up. When it runs out, the round ends, paid for its best pan so far.
+
+**Scoring:**
+- An answer that passes all five **strikes the gold vein** and ends the round: 450 on pan 1 or 2, then 400, 350, 300, 250.
+- No strike pays 50 per ring your best pan passed, and the whole pan is rinsed so you see what you missed.
+- Striking all five rounds adds 250, for 2,500 a day at most.
+
+**Around the game:**
+- The title has a short "How to play" toggle, the speaker (sound on or off) and the gear. The gear opens **Settings**: sound, and a four-picture guide to how to play.
+- **All pans** lists every day, past and future, with how each went in this browser. Any day can be played from there.
+- The **streak** is the unbroken chain of played days running through today. It counts days played ahead of time, as long as they join the chain, and only this schedule's days (day #1 is 2026-12-11).
+- The result is coloured by tier and lists every accepted answer of each round behind a dropdown.
 
 - **Tiers** out of 2,500: Diamond (perfect), Platinum 2,200+, Golden 1,800+, Silver 1,200+, Bronze 800+, Copper 400+, else Fool's Gold. Each has its own Nugs.
-- **Share:** one line per round, a square per pan, warmer the deeper it got: ⬛ 🟫 🟥 🟧 🟨, and 🟩 for the vein. No other emoji anywhere in the game.
+- **Share:** plain text with no answers and no emoji, so it looks the same wherever it's pasted. A header line (`PANFUL #10 · 1,940 gold · Golden Pan`), then one line per round with a mark per pan: a bar taller the deeper it got (▁ caught by the first rule … ▅ caught by the last), ★ for the vein, and · for a pan whose time ran out (`src/engine/share.ts`).
 - **Score curve:** the result screen shows where your gold sits among the day's panners, a smooth line through a histogram of scores, with the share you beat filled in. Until plays are recorded it shows a normal distribution around the difficulty's typical score (`typicalDay` in `src/engine/distribution.ts`, marked "est."); in production one `setScoreSource` call (`src/content/scores.ts`) swaps in `distributionOf` the real scores.
 - **Sound:** everything is synthesised in the browser with Web Audio (`src/audio/`), so there are no files to download or license. It starts on the first tap. `music.ts` holds a few written tunes in G and who plays them in each mood (tests check every melody against its chords); `nature.ts` follows the scene (`soundstage.ts`: the fire crackles from where it is drawn, the wind in `weather.ts` also leans the smoke); `sfx.ts` has every effect, each with one meaning (rising chimes good, falling horn a miss, dry buzz not accepted, rattle danger); `cues.ts` decides, purely, which sounds a move makes. Tapping the scenery answers with sound and a splash, spark or hop. Volumes are saved in `panful:sound`.
 - **Performance:** scenery that doesn't move is painted once and cached; a device that can't keep up gets fewer pixels, then 30 fps (`Scene.tsx`). Builds pack each answer list to the facts its puzzles use (`src/content/slim.ts`), fonts are self-hosted (`public/fonts/`), and the sound engine loads after the first screen.
@@ -25,18 +44,19 @@ src/
               → later shared by the API server, which checks answers so lists never ship to browsers
   content/    puzzles/YYYY-MM-DD-N.json (round N of a day), pools/<id>.json, loader and pan-day clock (New York midnight)
               → later a database (puzzles, plays, picks) plus versioned list files on a CDN
-  screens/    Title, Archive, Play (the sluice), Result          ┐
-  ui/         answer bar, score curve, saved results, share      ├ the client: stays a static app
+  screens/    Title, Archive (All pans), Play (sign, pan, dock), Result ┐
+  ui/         answer bar, settings, picture guide, score curve,  │
+              saved results and streak, share                    ├ the client: stays a static app
   audio/      sound, all synthesised (no files): music, nature, effects, cues│
   scene/      canvas scene: drawScene.ts (sky, river, pan), props.ts (mine, cart, camp),
               life.ts (random events), paint.ts (helpers) and Nugs sprites ┘
   App.tsx     screen state machine: title → play (five rounds, up to six pans each) → result
-  admin/      local admin page (calendar, editor, preview, Claude jobs) → later the internal tool behind a login
+  admin/      local admin page (schedule calendar, round preview) → later the internal tool behind a login
 scripts/      offline jobs (Node, no build step)
   pools/      list.mjs builds the hand-made answer lists in lists/<id>.txt
   refs/       collect.mjs saves the day's Wonderhop and Krillion prompts for inspiration
   puzzles/    try, search, queue (add/list/fresh), freshness, preview, schedule, common
-  admin/      the admin page's API (a Vite dev-server plugin)
+  admin/      the admin page's API (a Vite dev-server plugin): read the schedule, preview, move rounds
 admin/        the admin page's HTML entry (npm run admin)
 docs/         production plan
 .claude/skills/panful-puzzle/   the puzzle-design skill and its references
@@ -61,13 +81,12 @@ The `--` passes flags through npm to the script.
 
 ## Making pans
 
-**With Claude Code:** `/panful-puzzle <theme>, <difficulty>` reuses or builds a list, designs the five sieves, checks them with `puzzle:try` and shows a design card. Ask for changes, then "queue them" and "commit and push". The method is in [.claude/skills/panful-puzzle/SKILL.md](.claude/skills/panful-puzzle/SKILL.md).
+**With Claude Code:** `/panful-puzzle <theme>, <difficulty>` (or "10 new days") reuses or builds a list, designs the five sieves, checks them with `puzzle:try` and shows a design card. Ask for changes, then "queue them" and "commit push". The method is in [.claude/skills/panful-puzzle/SKILL.md](.claude/skills/panful-puzzle/SKILL.md).
 
-**With the admin page** (`npm run admin`, local only, reads and writes the same files):
-- **✦ New pan** runs Claude Code with the skill in the background; double-click a free day to ask for a pan for that date. Jobs show progress.
-- **Calendar:** drag pans between days (dropping on a pan swaps), into Drafts to unschedule, or drafts onto days. Released days ask first. ⚠ shows warnings (off target, stale sieves, same list three days, too many hard pans).
-- **Editor:** live preview (same as `puzzle:try`), answer lookup, hand edits, **✦ Revise** with Claude.
-- **Publish:** runs lint, tests and build, then commits `src/content` and `scripts/pools` and pushes; nothing is committed if a check fails.
+**With the admin page** (`npm run admin`, local only): it shows the schedule and only ever moves rounds.
+- **Calendar:** every day's five rounds. Drag a round to another day, or drop it on a round to swap them. Today's rounds are marked Live, and ⚠ shows warnings (off target, a sieve out of band, a long rule, a repeated question, stale sieves).
+- **Details:** open a round to see how it plays out (the same preview as `puzzle:try`), and look up any answer to see which sieve catches it.
+- It never writes drafts, commits or pushes: make rounds with the skill or by hand, and commit yourself.
 
 **By hand:** write `drafts/<name>.json`, iterate with `puzzle:try`, then `puzzle:add` and `check-puzzles`.
 
@@ -103,7 +122,8 @@ The `--` passes flags through npm to the script.
 
 ## Schedule
 
-- Each round is `src/content/puzzles/<date>-<N>.json` (N = 1–5) with an `area`. The app plays the newest day dated on or before today in New York; days change at New York midnight for everyone. Future files ship but stay locked; numbers follow dates.
+- Each round is `src/content/puzzles/<date>-<N>.json` (N = 1–5) with an `area`. The app plays the newest day dated on or before today in New York; days change at New York midnight for everyone. Day numbers follow dates from day #1, 2026-12-11. Future days ship too and show in All pans.
+- Plan days so that no list or prompt appears on neighbouring days.
 - `puzzle:add` validates every draft first, then writes dated files and moves drafts to `drafts/queued/`. A gap day keeps the previous pan up.
 - Edit, delete or rename queued files directly, then `npm run check-puzzles`. Avoid re-dating released puzzles: it renumbers later ones.
 
@@ -123,7 +143,7 @@ Mango      | 70  | mangoes     | yes      | green; yellow; orange
 
 `pop` (1–100) is how readily people say it (picks follow pop³), `aka` holds other names separated by `;`, `yes`/`no` are true/false, numbers are numbers, a `[]` header holds a list, and a blank means unknown (it fails a positive test, so never write "not X" on a fact with blanks). Every tag needs a `# tag` note saying how it is decided; the notes become the list's rules. Lists need 80+ answers.
 
-The lists: animal, boardgame, carbrand, country, drink, flower, fruit, instrument, kitchen, sport, superhero, vegetable, vgchar (video game characters) and villain (animated-film villains). The tags each one has, and ideas for more, are in [.claude/skills/panful-puzzle/reference/filter-palettes.md](.claude/skills/panful-puzzle/reference/filter-palettes.md). A list uses five facts a round and a fact stays stale for the list's next 3 rounds, so lists want 12+ tags.
+There are about 240 lists, from everyday ones (fruit, animal, sport, country, kitchen) to narrower ones (cured meats, F1 drivers, Mario characters, ABBA songs, monarchs); `ls scripts/pools/lists` shows them all, and each file's header says what counts and how every tag is decided. Sieve ideas for the main themes are in [.claude/skills/panful-puzzle/reference/filter-palettes.md](.claude/skills/panful-puzzle/reference/filter-palettes.md). A list uses five facts a round and a fact stays stale for the list's next 3 rounds, so lists want 12+ tags.
 
 ## Deploy
 
