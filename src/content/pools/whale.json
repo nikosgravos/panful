@@ -1,0 +1,1315 @@
+{
+ "id": "whale",
+ "title": "Whales, dolphins and sharks",
+ "rules": "A kind of whale, dolphin, porpoise or shark, by its usual name (blue whale, orca, hammerhead). Just \"whale\", \"dolphin\" or \"shark\" doesn't count. kind = what it is: whale, dolphin (orcas count), porpoise, shark. filter = feeds by filtering tiny food from the water instead of hunting. size = its usual adult length in metres. dangerous = has been known to kill people. extinct = extinct. river = lives in rivers. polar = lives mainly in Arctic or Antarctic waters. namedafter = its name is another animal or a thing (tiger shark, killer whale, hammerhead). colour = its main colour: grey, blue, black, white, blackwhite, brown, pink, spotted, striped. film = the star of a famous film or book (Jaws, Free Willy, Moby-Dick, Flipper). teeth = has teeth (baleen whales don't). deep = lives mainly in the deep sea.",
+ "source": "Hand-made list: scripts/pools/lists/whale.txt (npm run pool:list whale)",
+ "built": "2026-12-12",
+ "answers": [
+  {
+   "id": "blue-whale",
+   "name": "Blue whale",
+   "pop": 100,
+   "tags": {
+    "kind": "whale",
+    "filter": true,
+    "size": 27,
+    "dangerous": false,
+    "extinct": false,
+    "river": false,
+    "polar": false,
+    "namedafter": false,
+    "colour": "blue",
+    "film": false,
+    "teeth": false,
+    "deep": false
+   }
+  },
+  {
+   "id": "great-white-shark",
+   "name": "Great white shark",
+   "aliases": [
+    "great white",
+    "white shark"
+   ],
+   "pop": 100,
+   "tags": {
+    "kind": "shark",
+    "filter": false,
+    "size": 5,
+    "dangerous": true,
+    "extinct": false,
+    "river": false,
+    "polar": false,
+    "namedafter": false,
+    "colour": "grey",
+    "film": true,
+    "teeth": true,
+    "deep": false
+   }
+  },
+  {
+   "id": "killer-whale",
+   "name": "Killer whale",
+   "aliases": [
+    "orca",
+    "orcas"
+   ],
+   "pop": 95,
+   "tags": {
+    "kind": "dolphin",
+    "filter": false,
+    "size": 7,
+    "dangerous": false,
+    "extinct": false,
+    "river": false,
+    "polar": false,
+    "namedafter": true,
+    "colour": "blackwhite",
+    "film": true,
+    "teeth": true,
+    "deep": false
+   }
+  },
+  {
+   "id": "humpback-whale",
+   "name": "Humpback whale",
+   "aliases": [
+    "humpback"
+   ],
+   "pop": 90,
+   "tags": {
+    "kind": "whale",
+    "filter": true,
+    "size": 15,
+    "dangerous": false,
+    "extinct": false,
+    "river": false,
+    "polar": false,
+    "namedafter": true,
+    "colour": "black",
+    "film": false,
+    "teeth": false,
+    "deep": false
+   }
+  },
+  {
+   "id": "hammerhead-shark",
+   "name": "Hammerhead shark",
+   "aliases": [
+    "hammerhead"
+   ],
+   "pop": 90,
+   "tags": {
+    "kind": "shark",
+    "filter": false,
+    "size": 4,
+    "dangerous": true,
+    "extinct": false,
+    "river": false,
+    "polar": false,
+    "namedafter": true,
+    "colour": "grey",
+    "film": false,
+    "teeth": true,
+    "deep": false
+   }
+  },
+  {
+   "id": "sperm-whale",
+   "name": "Sperm whale",
+   "aliases": [
+    "cachalot"
+   ],
+   "pop": 80,
+   "tags": {
+    "kind": "whale",
+    "filter": false,
+    "size": 16,
+    "dangerous": false,
+    "extinct": false,
+    "river": false,
+    "polar": false,
+    "namedafter": false,
+    "colour": "grey",
+    "film": true,
+    "teeth": true,
+    "deep": true
+   }
+  },
+  {
+   "id": "bottlenose-dolphin",
+   "name": "Bottlenose dolphin",
+   "aliases": [
+    "bottlenose"
+   ],
+   "pop": 80,
+   "tags": {
+    "kind": "dolphin",
+    "filter": false,
+    "size": 3,
+    "dangerous": false,
+    "extinct": false,
+    "river": false,
+    "polar": false,
+    "namedafter": true,
+    "colour": "grey",
+    "film": true,
+    "teeth": true,
+    "deep": false
+   }
+  },
+  {
+   "id": "beluga",
+   "name": "Beluga",
+   "aliases": [
+    "beluga whale",
+    "white whale"
+   ],
+   "pop": 80,
+   "tags": {
+    "kind": "whale",
+    "filter": false,
+    "size": 5,
+    "dangerous": false,
+    "extinct": false,
+    "river": false,
+    "polar": true,
+    "namedafter": false,
+    "colour": "white",
+    "film": false,
+    "teeth": true,
+    "deep": false
+   }
+  },
+  {
+   "id": "narwhal",
+   "name": "Narwhal",
+   "pop": 75,
+   "tags": {
+    "kind": "whale",
+    "filter": false,
+    "size": 5,
+    "dangerous": false,
+    "extinct": false,
+    "river": false,
+    "polar": true,
+    "namedafter": false,
+    "colour": "grey",
+    "film": false,
+    "teeth": true,
+    "deep": false
+   }
+  },
+  {
+   "id": "whale-shark",
+   "name": "Whale shark",
+   "pop": 75,
+   "tags": {
+    "kind": "shark",
+    "filter": true,
+    "size": 12,
+    "dangerous": false,
+    "extinct": false,
+    "river": false,
+    "polar": false,
+    "namedafter": true,
+    "colour": "spotted",
+    "film": false,
+    "teeth": true,
+    "deep": false
+   }
+  },
+  {
+   "id": "tiger-shark",
+   "name": "Tiger shark",
+   "pop": 70,
+   "tags": {
+    "kind": "shark",
+    "filter": false,
+    "size": 4,
+    "dangerous": true,
+    "extinct": false,
+    "river": false,
+    "polar": false,
+    "namedafter": true,
+    "colour": "striped",
+    "film": false,
+    "teeth": true,
+    "deep": false
+   }
+  },
+  {
+   "id": "bull-shark",
+   "name": "Bull shark",
+   "pop": 60,
+   "tags": {
+    "kind": "shark",
+    "filter": false,
+    "size": 3,
+    "dangerous": true,
+    "extinct": false,
+    "river": true,
+    "polar": false,
+    "namedafter": true,
+    "colour": "grey",
+    "film": false,
+    "teeth": true,
+    "deep": false
+   }
+  },
+  {
+   "id": "megalodon",
+   "name": "Megalodon",
+   "aliases": [
+    "meg"
+   ],
+   "pop": 60,
+   "tags": {
+    "kind": "shark",
+    "filter": false,
+    "size": 16,
+    "dangerous": false,
+    "extinct": true,
+    "river": false,
+    "polar": false,
+    "namedafter": false,
+    "colour": "grey",
+    "film": true,
+    "teeth": true,
+    "deep": false
+   }
+  },
+  {
+   "id": "grey-whale",
+   "name": "Grey whale",
+   "aliases": [
+    "gray whale"
+   ],
+   "pop": 50,
+   "tags": {
+    "kind": "whale",
+    "filter": true,
+    "size": 14,
+    "dangerous": false,
+    "extinct": false,
+    "river": false,
+    "polar": false,
+    "namedafter": false,
+    "colour": "grey",
+    "film": false,
+    "teeth": false,
+    "deep": false
+   }
+  },
+  {
+   "id": "basking-shark",
+   "name": "Basking shark",
+   "pop": 45,
+   "tags": {
+    "kind": "shark",
+    "filter": true,
+    "size": 8,
+    "dangerous": false,
+    "extinct": false,
+    "river": false,
+    "polar": false,
+    "namedafter": false,
+    "colour": "grey",
+    "film": false,
+    "teeth": true,
+    "deep": false
+   }
+  },
+  {
+   "id": "mako-shark",
+   "name": "Mako shark",
+   "aliases": [
+    "mako",
+    "shortfin mako"
+   ],
+   "pop": 45,
+   "tags": {
+    "kind": "shark",
+    "filter": false,
+    "size": 3,
+    "dangerous": true,
+    "extinct": false,
+    "river": false,
+    "polar": false,
+    "namedafter": false,
+    "colour": "blue",
+    "film": false,
+    "teeth": true,
+    "deep": false
+   }
+  },
+  {
+   "id": "nurse-shark",
+   "name": "Nurse shark",
+   "pop": 40,
+   "tags": {
+    "kind": "shark",
+    "filter": false,
+    "size": 3,
+    "dangerous": false,
+    "extinct": false,
+    "river": false,
+    "polar": false,
+    "namedafter": true,
+    "colour": "brown",
+    "film": false,
+    "teeth": true,
+    "deep": false
+   }
+  },
+  {
+   "id": "fin-whale",
+   "name": "Fin whale",
+   "aliases": [
+    "finback"
+   ],
+   "pop": 35,
+   "tags": {
+    "kind": "whale",
+    "filter": true,
+    "size": 22,
+    "dangerous": false,
+    "extinct": false,
+    "river": false,
+    "polar": false,
+    "namedafter": false,
+    "colour": "grey",
+    "film": false,
+    "teeth": false,
+    "deep": false
+   }
+  },
+  {
+   "id": "minke-whale",
+   "name": "Minke whale",
+   "aliases": [
+    "minke"
+   ],
+   "pop": 35,
+   "tags": {
+    "kind": "whale",
+    "filter": true,
+    "size": 8,
+    "dangerous": false,
+    "extinct": false,
+    "river": false,
+    "polar": false,
+    "namedafter": false,
+    "colour": "grey",
+    "film": false,
+    "teeth": false,
+    "deep": false
+   }
+  },
+  {
+   "id": "common-dolphin",
+   "name": "Common dolphin",
+   "pop": 35,
+   "tags": {
+    "kind": "dolphin",
+    "filter": false,
+    "size": 2,
+    "dangerous": false,
+    "extinct": false,
+    "river": false,
+    "polar": false,
+    "namedafter": false,
+    "colour": "grey",
+    "film": false,
+    "teeth": true,
+    "deep": false
+   }
+  },
+  {
+   "id": "amazon-river-dolphin",
+   "name": "Amazon river dolphin",
+   "aliases": [
+    "pink river dolphin",
+    "pink dolphin",
+    "boto",
+    "river dolphin"
+   ],
+   "pop": 35,
+   "tags": {
+    "kind": "dolphin",
+    "filter": false,
+    "size": 2,
+    "dangerous": false,
+    "extinct": false,
+    "river": true,
+    "polar": false,
+    "namedafter": false,
+    "colour": "pink",
+    "film": false,
+    "teeth": true,
+    "deep": false
+   }
+  },
+  {
+   "id": "right-whale",
+   "name": "Right whale",
+   "pop": 30,
+   "tags": {
+    "kind": "whale",
+    "filter": true,
+    "size": 15,
+    "dangerous": false,
+    "extinct": false,
+    "river": false,
+    "polar": false,
+    "namedafter": false,
+    "colour": "black",
+    "film": false,
+    "teeth": false,
+    "deep": false
+   }
+  },
+  {
+   "id": "bowhead-whale",
+   "name": "Bowhead whale",
+   "aliases": [
+    "bowhead"
+   ],
+   "pop": 30,
+   "tags": {
+    "kind": "whale",
+    "filter": true,
+    "size": 16,
+    "dangerous": false,
+    "extinct": false,
+    "river": false,
+    "polar": true,
+    "namedafter": true,
+    "colour": "black",
+    "film": false,
+    "teeth": false,
+    "deep": false
+   }
+  },
+  {
+   "id": "pilot-whale",
+   "name": "Pilot whale",
+   "pop": 30,
+   "tags": {
+    "kind": "dolphin",
+    "filter": false,
+    "size": 6,
+    "dangerous": false,
+    "extinct": false,
+    "river": false,
+    "polar": false,
+    "namedafter": true,
+    "colour": "black",
+    "film": false,
+    "teeth": true,
+    "deep": false
+   }
+  },
+  {
+   "id": "harbour-porpoise",
+   "name": "Harbour porpoise",
+   "aliases": [
+    "porpoise",
+    "harbor porpoise"
+   ],
+   "pop": 30,
+   "tags": {
+    "kind": "porpoise",
+    "filter": false,
+    "size": 2,
+    "dangerous": false,
+    "extinct": false,
+    "river": false,
+    "polar": false,
+    "namedafter": false,
+    "colour": "grey",
+    "film": false,
+    "teeth": true,
+    "deep": false
+   }
+  },
+  {
+   "id": "blue-shark",
+   "name": "Blue shark",
+   "pop": 30,
+   "tags": {
+    "kind": "shark",
+    "filter": false,
+    "size": 3,
+    "dangerous": true,
+    "extinct": false,
+    "river": false,
+    "polar": false,
+    "namedafter": false,
+    "colour": "blue",
+    "film": false,
+    "teeth": true,
+    "deep": false
+   }
+  },
+  {
+   "id": "lemon-shark",
+   "name": "Lemon shark",
+   "pop": 30,
+   "tags": {
+    "kind": "shark",
+    "filter": false,
+    "size": 3,
+    "dangerous": false,
+    "extinct": false,
+    "river": false,
+    "polar": false,
+    "namedafter": true,
+    "colour": "brown",
+    "film": false,
+    "teeth": true,
+    "deep": false
+   }
+  },
+  {
+   "id": "goblin-shark",
+   "name": "Goblin shark",
+   "pop": 30,
+   "tags": {
+    "kind": "shark",
+    "filter": false,
+    "size": 4,
+    "dangerous": false,
+    "extinct": false,
+    "river": false,
+    "polar": false,
+    "namedafter": true,
+    "colour": "pink",
+    "film": false,
+    "teeth": true,
+    "deep": true
+   }
+  },
+  {
+   "id": "greenland-shark",
+   "name": "Greenland shark",
+   "pop": 30,
+   "tags": {
+    "kind": "shark",
+    "filter": false,
+    "size": 5,
+    "dangerous": false,
+    "extinct": false,
+    "river": false,
+    "polar": true,
+    "namedafter": false,
+    "colour": "grey",
+    "film": false,
+    "teeth": true,
+    "deep": true
+   }
+  },
+  {
+   "id": "thresher-shark",
+   "name": "Thresher shark",
+   "aliases": [
+    "thresher"
+   ],
+   "pop": 30,
+   "tags": {
+    "kind": "shark",
+    "filter": false,
+    "size": 5,
+    "dangerous": false,
+    "extinct": false,
+    "river": false,
+    "polar": false,
+    "namedafter": true,
+    "colour": "grey",
+    "film": false,
+    "teeth": true,
+    "deep": false
+   }
+  },
+  {
+   "id": "spinner-dolphin",
+   "name": "Spinner dolphin",
+   "pop": 25,
+   "tags": {
+    "kind": "dolphin",
+    "filter": false,
+    "size": 2,
+    "dangerous": false,
+    "extinct": false,
+    "river": false,
+    "polar": false,
+    "namedafter": false,
+    "colour": "grey",
+    "film": false,
+    "teeth": true,
+    "deep": false
+   }
+  },
+  {
+   "id": "blacktip-reef-shark",
+   "name": "Blacktip reef shark",
+   "aliases": [
+    "blacktip shark",
+    "blacktip"
+   ],
+   "pop": 25,
+   "tags": {
+    "kind": "shark",
+    "filter": false,
+    "size": 2,
+    "dangerous": false,
+    "extinct": false,
+    "river": false,
+    "polar": false,
+    "namedafter": false,
+    "colour": "grey",
+    "film": false,
+    "teeth": true,
+    "deep": false
+   }
+  },
+  {
+   "id": "dogfish",
+   "name": "Dogfish",
+   "aliases": [
+    "spiny dogfish",
+    "spurdog"
+   ],
+   "pop": 25,
+   "tags": {
+    "kind": "shark",
+    "filter": false,
+    "size": 1,
+    "dangerous": false,
+    "extinct": false,
+    "river": false,
+    "polar": false,
+    "namedafter": true,
+    "colour": "grey",
+    "film": false,
+    "teeth": true,
+    "deep": false
+   }
+  },
+  {
+   "id": "vaquita",
+   "name": "Vaquita",
+   "pop": 20,
+   "tags": {
+    "kind": "porpoise",
+    "filter": false,
+    "size": 1,
+    "dangerous": false,
+    "extinct": false,
+    "river": false,
+    "polar": false,
+    "namedafter": false,
+    "colour": "grey",
+    "film": false,
+    "teeth": true,
+    "deep": false
+   }
+  },
+  {
+   "id": "angel-shark",
+   "name": "Angel shark",
+   "aliases": [
+    "angelshark"
+   ],
+   "pop": 20,
+   "tags": {
+    "kind": "shark",
+    "filter": false,
+    "size": 2,
+    "dangerous": false,
+    "extinct": false,
+    "river": false,
+    "polar": false,
+    "namedafter": true,
+    "colour": "brown",
+    "film": false,
+    "teeth": true,
+    "deep": false
+   }
+  },
+  {
+   "id": "cookiecutter-shark",
+   "name": "Cookiecutter shark",
+   "aliases": [
+    "cookie cutter shark"
+   ],
+   "pop": 20,
+   "tags": {
+    "kind": "shark",
+    "filter": false,
+    "size": 1,
+    "dangerous": false,
+    "extinct": false,
+    "river": false,
+    "polar": false,
+    "namedafter": true,
+    "colour": "brown",
+    "film": false,
+    "teeth": true,
+    "deep": true
+   }
+  },
+  {
+   "id": "oceanic-whitetip",
+   "name": "Oceanic whitetip",
+   "aliases": [
+    "whitetip shark",
+    "whitetip"
+   ],
+   "pop": 20,
+   "tags": {
+    "kind": "shark",
+    "filter": false,
+    "size": 3,
+    "dangerous": true,
+    "extinct": false,
+    "river": false,
+    "polar": false,
+    "namedafter": false,
+    "colour": "grey",
+    "film": false,
+    "teeth": true,
+    "deep": false
+   }
+  },
+  {
+   "id": "leopard-shark",
+   "name": "Leopard shark",
+   "pop": 20,
+   "tags": {
+    "kind": "shark",
+    "filter": false,
+    "size": 2,
+    "dangerous": false,
+    "extinct": false,
+    "river": false,
+    "polar": false,
+    "namedafter": true,
+    "colour": "spotted",
+    "film": false,
+    "teeth": true,
+    "deep": false
+   }
+  },
+  {
+   "id": "sei-whale",
+   "name": "Sei whale",
+   "pop": 15,
+   "tags": {
+    "kind": "whale",
+    "filter": true,
+    "size": 15,
+    "dangerous": false,
+    "extinct": false,
+    "river": false,
+    "polar": false,
+    "namedafter": false,
+    "colour": "grey",
+    "film": false,
+    "teeth": false,
+    "deep": false
+   }
+  },
+  {
+   "id": "wobbegong",
+   "name": "Wobbegong",
+   "aliases": [
+    "carpet shark"
+   ],
+   "pop": 15,
+   "tags": {
+    "kind": "shark",
+    "filter": false,
+    "size": 2,
+    "dangerous": false,
+    "extinct": false,
+    "river": false,
+    "polar": false,
+    "namedafter": false,
+    "colour": "spotted",
+    "film": false,
+    "teeth": true,
+    "deep": false
+   }
+  },
+  {
+   "id": "megamouth-shark",
+   "name": "Megamouth shark",
+   "aliases": [
+    "megamouth"
+   ],
+   "pop": 15,
+   "tags": {
+    "kind": "shark",
+    "filter": true,
+    "size": 5,
+    "dangerous": false,
+    "extinct": false,
+    "river": false,
+    "polar": false,
+    "namedafter": false,
+    "colour": "brown",
+    "film": false,
+    "teeth": true,
+    "deep": true
+   }
+  },
+  {
+   "id": "sand-tiger-shark",
+   "name": "Sand tiger shark",
+   "aliases": [
+    "sand tiger",
+    "ragged-tooth shark"
+   ],
+   "pop": 15,
+   "tags": {
+    "kind": "shark",
+    "filter": false,
+    "size": 3,
+    "dangerous": false,
+    "extinct": false,
+    "river": false,
+    "polar": false,
+    "namedafter": true,
+    "colour": "brown",
+    "film": false,
+    "teeth": true,
+    "deep": false
+   }
+  },
+  {
+   "id": "zebra-shark",
+   "name": "Zebra shark",
+   "pop": 15,
+   "tags": {
+    "kind": "shark",
+    "filter": false,
+    "size": 3,
+    "dangerous": false,
+    "extinct": false,
+    "river": false,
+    "polar": false,
+    "namedafter": true,
+    "colour": "spotted",
+    "film": false,
+    "teeth": true,
+    "deep": false
+   }
+  },
+  {
+   "id": "frilled-shark",
+   "name": "Frilled shark",
+   "pop": 15,
+   "tags": {
+    "kind": "shark",
+    "filter": false,
+    "size": 2,
+    "dangerous": false,
+    "extinct": false,
+    "river": false,
+    "polar": false,
+    "namedafter": false,
+    "colour": "brown",
+    "film": false,
+    "teeth": true,
+    "deep": true
+   }
+  },
+  {
+   "id": "reef-shark",
+   "name": "Reef shark",
+   "aliases": [
+    "grey reef shark",
+    "whitetip reef shark"
+   ],
+   "pop": 15,
+   "tags": {
+    "kind": "shark",
+    "filter": false,
+    "size": 2,
+    "dangerous": false,
+    "extinct": false,
+    "river": false,
+    "polar": false,
+    "namedafter": false,
+    "colour": "grey",
+    "film": false,
+    "teeth": true,
+    "deep": false
+   }
+  },
+  {
+   "id": "horn-shark",
+   "name": "Horn shark",
+   "pop": 10,
+   "tags": {
+    "kind": "shark",
+    "filter": false,
+    "size": 1,
+    "dangerous": false,
+    "extinct": false,
+    "river": false,
+    "polar": false,
+    "namedafter": true,
+    "colour": "brown",
+    "film": false,
+    "teeth": true,
+    "deep": false
+   }
+  },
+  {
+   "id": "risso-s-dolphin",
+   "name": "Risso's dolphin",
+   "aliases": [
+    "rissos dolphin"
+   ],
+   "pop": 10,
+   "tags": {
+    "kind": "dolphin",
+    "filter": false,
+    "size": 3,
+    "dangerous": false,
+    "extinct": false,
+    "river": false,
+    "polar": false,
+    "namedafter": false,
+    "colour": "grey",
+    "film": false,
+    "teeth": true,
+    "deep": false
+   }
+  },
+  {
+   "id": "hector-s-dolphin",
+   "name": "Hector's dolphin",
+   "aliases": [
+    "maui dolphin"
+   ],
+   "pop": 10,
+   "tags": {
+    "kind": "dolphin",
+    "filter": false,
+    "size": 1,
+    "dangerous": false,
+    "extinct": false,
+    "river": false,
+    "polar": false,
+    "namedafter": false,
+    "colour": "grey",
+    "film": false,
+    "teeth": true,
+    "deep": false
+   }
+  },
+  {
+   "id": "irrawaddy-dolphin",
+   "name": "Irrawaddy dolphin",
+   "pop": 10,
+   "tags": {
+    "kind": "dolphin",
+    "filter": false,
+    "size": 2,
+    "dangerous": false,
+    "extinct": false,
+    "river": true,
+    "polar": false,
+    "namedafter": false,
+    "colour": "grey",
+    "film": false,
+    "teeth": true,
+    "deep": false
+   }
+  },
+  {
+   "id": "dusky-dolphin",
+   "name": "Dusky dolphin",
+   "pop": 10,
+   "tags": {
+    "kind": "dolphin",
+    "filter": false,
+    "size": 2,
+    "dangerous": false,
+    "extinct": false,
+    "river": false,
+    "polar": false,
+    "namedafter": false,
+    "colour": "grey",
+    "film": false,
+    "teeth": true,
+    "deep": false
+   }
+  },
+  {
+   "id": "commerson-s-dolphin",
+   "name": "Commerson's dolphin",
+   "aliases": [
+    "panda dolphin"
+   ],
+   "pop": 10,
+   "tags": {
+    "kind": "dolphin",
+    "filter": false,
+    "size": 1,
+    "dangerous": false,
+    "extinct": false,
+    "river": false,
+    "polar": false,
+    "namedafter": false,
+    "colour": "blackwhite",
+    "film": false,
+    "teeth": true,
+    "deep": false
+   }
+  },
+  {
+   "id": "ganges-river-dolphin",
+   "name": "Ganges river dolphin",
+   "aliases": [
+    "susu"
+   ],
+   "pop": 10,
+   "tags": {
+    "kind": "dolphin",
+    "filter": false,
+    "size": 2,
+    "dangerous": false,
+    "extinct": false,
+    "river": true,
+    "polar": false,
+    "namedafter": false,
+    "colour": "grey",
+    "film": false,
+    "teeth": true,
+    "deep": false
+   }
+  },
+  {
+   "id": "baiji",
+   "name": "Baiji",
+   "aliases": [
+    "yangtze river dolphin"
+   ],
+   "pop": 10,
+   "tags": {
+    "kind": "dolphin",
+    "filter": false,
+    "size": 2,
+    "dangerous": false,
+    "extinct": true,
+    "river": true,
+    "polar": false,
+    "namedafter": false,
+    "colour": "grey",
+    "film": false,
+    "teeth": true,
+    "deep": false
+   }
+  },
+  {
+   "id": "beaked-whale",
+   "name": "Beaked whale",
+   "aliases": [
+    "cuvier's beaked whale"
+   ],
+   "pop": 10,
+   "tags": {
+    "kind": "whale",
+    "filter": false,
+    "size": 6,
+    "dangerous": false,
+    "extinct": false,
+    "river": false,
+    "polar": false,
+    "namedafter": false,
+    "colour": "grey",
+    "film": false,
+    "teeth": true,
+    "deep": true
+   }
+  },
+  {
+   "id": "false-killer-whale",
+   "name": "False killer whale",
+   "pop": 10,
+   "tags": {
+    "kind": "dolphin",
+    "filter": false,
+    "size": 5,
+    "dangerous": false,
+    "extinct": false,
+    "river": false,
+    "polar": false,
+    "namedafter": true,
+    "colour": "black",
+    "film": false,
+    "teeth": true,
+    "deep": false
+   }
+  },
+  {
+   "id": "silky-shark",
+   "name": "Silky shark",
+   "pop": 10,
+   "tags": {
+    "kind": "shark",
+    "filter": false,
+    "size": 3,
+    "dangerous": false,
+    "extinct": false,
+    "river": false,
+    "polar": false,
+    "namedafter": false,
+    "colour": "grey",
+    "film": false,
+    "teeth": true,
+    "deep": false
+   }
+  },
+  {
+   "id": "sawshark",
+   "name": "Sawshark",
+   "aliases": [
+    "saw shark"
+   ],
+   "pop": 10,
+   "tags": {
+    "kind": "shark",
+    "filter": false,
+    "size": 1,
+    "dangerous": false,
+    "extinct": false,
+    "river": false,
+    "polar": false,
+    "namedafter": true,
+    "colour": "brown",
+    "film": false,
+    "teeth": true,
+    "deep": false
+   }
+  },
+  {
+   "id": "dall-s-porpoise",
+   "name": "Dall's porpoise",
+   "pop": 5,
+   "tags": {
+    "kind": "porpoise",
+    "filter": false,
+    "size": 2,
+    "dangerous": false,
+    "extinct": false,
+    "river": false,
+    "polar": false,
+    "namedafter": false,
+    "colour": "blackwhite",
+    "film": false,
+    "teeth": true,
+    "deep": false
+   }
+  },
+  {
+   "id": "pygmy-sperm-whale",
+   "name": "Pygmy sperm whale",
+   "pop": 5,
+   "tags": {
+    "kind": "whale",
+    "filter": false,
+    "size": 3,
+    "dangerous": false,
+    "extinct": false,
+    "river": false,
+    "polar": false,
+    "namedafter": false,
+    "colour": "grey",
+    "film": false,
+    "teeth": true,
+    "deep": true
+   }
+  },
+  {
+   "id": "bryde-s-whale",
+   "name": "Bryde's whale",
+   "pop": 5,
+   "tags": {
+    "kind": "whale",
+    "filter": true,
+    "size": 14,
+    "dangerous": false,
+    "extinct": false,
+    "river": false,
+    "polar": false,
+    "namedafter": false,
+    "colour": "grey",
+    "film": false,
+    "teeth": false,
+    "deep": false
+   }
+  },
+  {
+   "id": "swell-shark",
+   "name": "Swell shark",
+   "pop": 5,
+   "tags": {
+    "kind": "shark",
+    "filter": false,
+    "size": 1,
+    "dangerous": false,
+    "extinct": false,
+    "river": false,
+    "polar": false,
+    "namedafter": false,
+    "colour": "brown",
+    "film": false,
+    "teeth": true,
+    "deep": false
+   }
+  },
+  {
+   "id": "southern-right-whale",
+   "name": "Southern right whale",
+   "pop": 5,
+   "tags": {
+    "kind": "whale",
+    "filter": true,
+    "size": 15,
+    "dangerous": false,
+    "extinct": false,
+    "river": false,
+    "polar": true,
+    "namedafter": false,
+    "colour": "black",
+    "film": false,
+    "teeth": false,
+    "deep": false
+   }
+  },
+  {
+   "id": "bramble-shark",
+   "name": "Bramble shark",
+   "pop": 3,
+   "tags": {
+    "kind": "shark",
+    "filter": false,
+    "size": 3,
+    "dangerous": false,
+    "extinct": false,
+    "river": false,
+    "polar": false,
+    "namedafter": true,
+    "colour": "brown",
+    "film": false,
+    "teeth": true,
+    "deep": true
+   }
+  }
+ ]
+}

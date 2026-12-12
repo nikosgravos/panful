@@ -1,0 +1,50 @@
+{
+  "id": "abba-upbeat",
+  "area": "music",
+  "prompt": "Name an ABBA song",
+  "poolId": "abba",
+  "difficulty": "easy",
+  "vein": "Upbeat English songs with one lead singer",
+  "filters": [
+    {
+      "rule": "Released in 1975 or later",
+      "test": {
+        "tag": "year",
+        "op": ">=",
+        "value": 1975
+      }
+    },
+    {
+      "rule": "No person in the title",
+      "test": {
+        "tag": "person",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "One lead singer, not two",
+      "test": {
+        "tag": "lead",
+        "op": "!=",
+        "value": "both"
+      }
+    },
+    {
+      "rule": "Title in English",
+      "test": {
+        "tag": "foreign",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Not a slow ballad",
+      "test": {
+        "tag": "ballad",
+        "op": "==",
+        "value": false
+      }
+    }
+  ]
+}

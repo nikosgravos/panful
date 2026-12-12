@@ -1,0 +1,1371 @@
+{
+ "id": "oldtech",
+ "title": "Obsolete technology",
+ "rules": "A gadget, format or machine that has mostly gone out of everyday use, by its usual name (VHS, floppy disk, pager, typewriter). Things still in wide everyday use don't count. kind = what it is: media (a tape, disc or card you put in something), phone, computer, audio, video, photo, office, other. debut = the year it first went on sale (roughly). from = the country of the company or inventor best known for it: usa, japan, uk, netherlands, germany, canada, other. portable = small enough to carry in a pocket or bag and use on the go. music = mainly used to play or record music. screen = has its own screen. tape = uses magnetic tape. disc = uses a disc. phoneline = worked over a phone line. comeback = has made a fashionable comeback in recent years. keyboard = has a keyboard. battery = usually ran on batteries.",
+ "source": "Hand-made list: scripts/pools/lists/oldtech.txt (npm run pool:list oldtech)",
+ "built": "2026-12-12",
+ "answers": [
+  {
+   "id": "vhs",
+   "name": "VHS",
+   "aliases": [
+    "vhs tape",
+    "video tape",
+    "videotape",
+    "video cassette"
+   ],
+   "pop": 100,
+   "tags": {
+    "kind": "media",
+    "debut": 1976,
+    "from": "japan",
+    "portable": false,
+    "music": false,
+    "screen": false,
+    "tape": true,
+    "disc": false,
+    "phoneline": false,
+    "comeback": false,
+    "keyboard": false,
+    "battery": false
+   }
+  },
+  {
+   "id": "cassette-tape",
+   "name": "Cassette tape",
+   "aliases": [
+    "cassette",
+    "tape",
+    "audio cassette",
+    "mixtape"
+   ],
+   "pop": 95,
+   "tags": {
+    "kind": "media",
+    "debut": 1963,
+    "from": "netherlands",
+    "portable": false,
+    "music": true,
+    "screen": false,
+    "tape": true,
+    "disc": false,
+    "phoneline": false,
+    "comeback": true,
+    "keyboard": false,
+    "battery": false
+   }
+  },
+  {
+   "id": "floppy-disk",
+   "name": "Floppy disk",
+   "aliases": [
+    "floppy",
+    "diskette",
+    "floppy disc"
+   ],
+   "pop": 90,
+   "tags": {
+    "kind": "media",
+    "debut": 1971,
+    "from": "usa",
+    "portable": false,
+    "music": false,
+    "screen": false,
+    "tape": false,
+    "disc": true,
+    "phoneline": false,
+    "comeback": false,
+    "keyboard": false,
+    "battery": false
+   }
+  },
+  {
+   "id": "pager",
+   "name": "Pager",
+   "aliases": [
+    "beeper",
+    "bleeper"
+   ],
+   "pop": 85,
+   "tags": {
+    "kind": "phone",
+    "debut": 1980,
+    "from": "usa",
+    "portable": true,
+    "music": false,
+    "screen": true,
+    "tape": false,
+    "disc": false,
+    "phoneline": false,
+    "comeback": false,
+    "keyboard": false,
+    "battery": true
+   }
+  },
+  {
+   "id": "fax-machine",
+   "name": "Fax machine",
+   "aliases": [
+    "fax"
+   ],
+   "pop": 80,
+   "tags": {
+    "kind": "office",
+    "debut": 1964,
+    "from": "usa",
+    "portable": false,
+    "music": false,
+    "screen": false,
+    "tape": false,
+    "disc": false,
+    "phoneline": true,
+    "comeback": false,
+    "keyboard": true,
+    "battery": false
+   }
+  },
+  {
+   "id": "typewriter",
+   "name": "Typewriter",
+   "pop": 80,
+   "tags": {
+    "kind": "office",
+    "debut": 1874,
+    "from": "usa",
+    "portable": false,
+    "music": false,
+    "screen": false,
+    "tape": false,
+    "disc": false,
+    "phoneline": false,
+    "comeback": true,
+    "keyboard": true,
+    "battery": false
+   }
+  },
+  {
+   "id": "walkman",
+   "name": "Walkman",
+   "aliases": [
+    "sony walkman",
+    "cassette player"
+   ],
+   "pop": 75,
+   "tags": {
+    "kind": "audio",
+    "debut": 1979,
+    "from": "japan",
+    "portable": true,
+    "music": true,
+    "screen": false,
+    "tape": true,
+    "disc": false,
+    "phoneline": false,
+    "comeback": true,
+    "keyboard": false,
+    "battery": true
+   }
+  },
+  {
+   "id": "vcr",
+   "name": "VCR",
+   "aliases": [
+    "video recorder",
+    "vcr player",
+    "vhs player"
+   ],
+   "pop": 70,
+   "tags": {
+    "kind": "video",
+    "debut": 1971,
+    "from": "japan",
+    "portable": false,
+    "music": false,
+    "screen": false,
+    "tape": true,
+    "disc": false,
+    "phoneline": false,
+    "comeback": false,
+    "keyboard": false,
+    "battery": false
+   }
+  },
+  {
+   "id": "rotary-phone",
+   "name": "Rotary phone",
+   "aliases": [
+    "rotary dial phone",
+    "dial phone"
+   ],
+   "pop": 65,
+   "tags": {
+    "kind": "phone",
+    "debut": 1919,
+    "from": "usa",
+    "portable": false,
+    "music": false,
+    "screen": false,
+    "tape": false,
+    "disc": false,
+    "phoneline": true,
+    "comeback": false,
+    "keyboard": false,
+    "battery": false
+   }
+  },
+  {
+   "id": "payphone",
+   "name": "Payphone",
+   "aliases": [
+    "pay phone",
+    "phone box",
+    "telephone box",
+    "phone booth"
+   ],
+   "pop": 62,
+   "tags": {
+    "kind": "phone",
+    "debut": 1889,
+    "from": "usa",
+    "portable": false,
+    "music": false,
+    "screen": false,
+    "tape": false,
+    "disc": false,
+    "phoneline": true,
+    "comeback": false,
+    "keyboard": false,
+    "battery": false
+   }
+  },
+  {
+   "id": "dial-up-modem",
+   "name": "Dial-up modem",
+   "aliases": [
+    "dial up",
+    "dial-up",
+    "modem",
+    "dial-up internet"
+   ],
+   "pop": 60,
+   "tags": {
+    "kind": "computer",
+    "debut": 1979,
+    "from": "usa",
+    "portable": false,
+    "music": false,
+    "screen": false,
+    "tape": false,
+    "disc": false,
+    "phoneline": true,
+    "comeback": false,
+    "keyboard": false,
+    "battery": false
+   }
+  },
+  {
+   "id": "discman",
+   "name": "Discman",
+   "aliases": [
+    "cd walkman",
+    "portable cd player"
+   ],
+   "pop": 55,
+   "tags": {
+    "kind": "audio",
+    "debut": 1984,
+    "from": "japan",
+    "portable": true,
+    "music": true,
+    "screen": false,
+    "tape": false,
+    "disc": true,
+    "phoneline": false,
+    "comeback": false,
+    "keyboard": false,
+    "battery": true
+   }
+  },
+  {
+   "id": "flip-phone",
+   "name": "Flip phone",
+   "aliases": [
+    "clamshell phone"
+   ],
+   "pop": 55,
+   "tags": {
+    "kind": "phone",
+    "debut": 1996,
+    "from": "usa",
+    "portable": true,
+    "music": false,
+    "screen": true,
+    "tape": false,
+    "disc": false,
+    "phoneline": false,
+    "comeback": true,
+    "keyboard": true,
+    "battery": true
+   }
+  },
+  {
+   "id": "telegraph",
+   "name": "Telegraph",
+   "aliases": [
+    "telegram"
+   ],
+   "pop": 55,
+   "tags": {
+    "kind": "other",
+    "debut": 1844,
+    "from": "usa",
+    "portable": false,
+    "music": false,
+    "screen": false,
+    "tape": false,
+    "disc": false,
+    "phoneline": false,
+    "comeback": false,
+    "keyboard": true,
+    "battery": false
+   }
+  },
+  {
+   "id": "dvd",
+   "name": "DVD",
+   "aliases": [
+    "dvd player"
+   ],
+   "pop": 55,
+   "tags": {
+    "kind": "media",
+    "debut": 1996,
+    "from": "japan",
+    "portable": false,
+    "music": false,
+    "screen": false,
+    "tape": false,
+    "disc": true,
+    "phoneline": false,
+    "comeback": false,
+    "keyboard": false,
+    "battery": false
+   }
+  },
+  {
+   "id": "ipod",
+   "name": "iPod",
+   "aliases": [
+    "ipod classic",
+    "ipod nano"
+   ],
+   "pop": 55,
+   "tags": {
+    "kind": "audio",
+    "debut": 2001,
+    "from": "usa",
+    "portable": true,
+    "music": true,
+    "screen": true,
+    "tape": false,
+    "disc": false,
+    "phoneline": false,
+    "comeback": false,
+    "keyboard": false,
+    "battery": true
+   }
+  },
+  {
+   "id": "polaroid-camera",
+   "name": "Polaroid camera",
+   "aliases": [
+    "polaroid",
+    "instant camera"
+   ],
+   "pop": 50,
+   "tags": {
+    "kind": "photo",
+    "debut": 1948,
+    "from": "usa",
+    "portable": true,
+    "music": false,
+    "screen": false,
+    "tape": false,
+    "disc": false,
+    "phoneline": false,
+    "comeback": true,
+    "keyboard": false,
+    "battery": true
+   }
+  },
+  {
+   "id": "cd",
+   "name": "CD",
+   "aliases": [
+    "compact disc",
+    "cd player"
+   ],
+   "pop": 50,
+   "tags": {
+    "kind": "media",
+    "debut": 1982,
+    "from": "japan",
+    "portable": false,
+    "music": true,
+    "screen": false,
+    "tape": false,
+    "disc": true,
+    "phoneline": false,
+    "comeback": true,
+    "keyboard": false,
+    "battery": false
+   }
+  },
+  {
+   "id": "blackberry",
+   "name": "BlackBerry",
+   "aliases": [
+    "blackberry phone"
+   ],
+   "pop": 50,
+   "tags": {
+    "kind": "phone",
+    "debut": 1999,
+    "from": "canada",
+    "portable": true,
+    "music": false,
+    "screen": true,
+    "tape": false,
+    "disc": false,
+    "phoneline": false,
+    "comeback": false,
+    "keyboard": true,
+    "battery": true
+   }
+  },
+  {
+   "id": "gramophone",
+   "name": "Gramophone",
+   "aliases": [
+    "phonograph"
+   ],
+   "pop": 45,
+   "tags": {
+    "kind": "audio",
+    "debut": 1895,
+    "from": "usa",
+    "portable": false,
+    "music": true,
+    "screen": false,
+    "tape": false,
+    "disc": true,
+    "phoneline": false,
+    "comeback": false,
+    "keyboard": false,
+    "battery": false
+   }
+  },
+  {
+   "id": "film-camera",
+   "name": "Film camera",
+   "aliases": [
+    "35mm camera",
+    "disposable camera"
+   ],
+   "pop": 45,
+   "tags": {
+    "kind": "photo",
+    "debut": 1925,
+    "from": "germany",
+    "portable": true,
+    "music": false,
+    "screen": false,
+    "tape": false,
+    "disc": false,
+    "phoneline": false,
+    "comeback": true,
+    "keyboard": false,
+    "battery": false
+   }
+  },
+  {
+   "id": "cd-rom",
+   "name": "CD-ROM",
+   "aliases": [
+    "cd rom"
+   ],
+   "pop": 40,
+   "tags": {
+    "kind": "media",
+    "debut": 1985,
+    "from": "japan",
+    "portable": false,
+    "music": false,
+    "screen": false,
+    "tape": false,
+    "disc": true,
+    "phoneline": false,
+    "comeback": false,
+    "keyboard": false,
+    "battery": false
+   }
+  },
+  {
+   "id": "betamax",
+   "name": "Betamax",
+   "aliases": [
+    "beta"
+   ],
+   "pop": 40,
+   "tags": {
+    "kind": "media",
+    "debut": 1975,
+    "from": "japan",
+    "portable": false,
+    "music": false,
+    "screen": false,
+    "tape": true,
+    "disc": false,
+    "phoneline": false,
+    "comeback": false,
+    "keyboard": false,
+    "battery": false
+   }
+  },
+  {
+   "id": "crt-tv",
+   "name": "CRT TV",
+   "aliases": [
+    "crt",
+    "tube tv",
+    "cathode ray tube"
+   ],
+   "pop": 40,
+   "tags": {
+    "kind": "video",
+    "debut": 1938,
+    "from": "usa",
+    "portable": false,
+    "music": false,
+    "screen": true,
+    "tape": false,
+    "disc": false,
+    "phoneline": false,
+    "comeback": false,
+    "keyboard": false,
+    "battery": false
+   }
+  },
+  {
+   "id": "mp3-player",
+   "name": "MP3 player",
+   "aliases": [
+    "mp3"
+   ],
+   "pop": 40,
+   "tags": {
+    "kind": "audio",
+    "debut": 1998,
+    "from": "other",
+    "portable": true,
+    "music": true,
+    "screen": true,
+    "tape": false,
+    "disc": false,
+    "phoneline": false,
+    "comeback": false,
+    "keyboard": false,
+    "battery": true
+   }
+  },
+  {
+   "id": "answering-machine",
+   "name": "Answering machine",
+   "aliases": [
+    "answerphone"
+   ],
+   "pop": 40,
+   "tags": {
+    "kind": "phone",
+    "debut": 1971,
+    "from": "usa",
+    "portable": false,
+    "music": false,
+    "screen": false,
+    "tape": true,
+    "disc": false,
+    "phoneline": true,
+    "comeback": false,
+    "keyboard": false,
+    "battery": false
+   }
+  },
+  {
+   "id": "game-boy",
+   "name": "Game Boy",
+   "aliases": [
+    "gameboy"
+   ],
+   "pop": 40,
+   "tags": {
+    "kind": "other",
+    "debut": 1989,
+    "from": "japan",
+    "portable": true,
+    "music": false,
+    "screen": true,
+    "tape": false,
+    "disc": false,
+    "phoneline": false,
+    "comeback": false,
+    "keyboard": false,
+    "battery": true
+   }
+  },
+  {
+   "id": "boombox",
+   "name": "Boombox",
+   "aliases": [
+    "ghetto blaster",
+    "radio cassette player"
+   ],
+   "pop": 35,
+   "tags": {
+    "kind": "audio",
+    "debut": 1976,
+    "from": "japan",
+    "portable": true,
+    "music": true,
+    "screen": false,
+    "tape": true,
+    "disc": false,
+    "phoneline": false,
+    "comeback": true,
+    "keyboard": false,
+    "battery": true
+   }
+  },
+  {
+   "id": "overhead-projector",
+   "name": "Overhead projector",
+   "aliases": [
+    "ohp"
+   ],
+   "pop": 35,
+   "tags": {
+    "kind": "office",
+    "debut": 1945,
+    "from": "usa",
+    "portable": false,
+    "music": false,
+    "screen": false,
+    "tape": false,
+    "disc": false,
+    "phoneline": false,
+    "comeback": false,
+    "keyboard": false,
+    "battery": false
+   }
+  },
+  {
+   "id": "camcorder",
+   "name": "Camcorder",
+   "aliases": [
+    "video camera"
+   ],
+   "pop": 35,
+   "tags": {
+    "kind": "video",
+    "debut": 1983,
+    "from": "japan",
+    "portable": true,
+    "music": false,
+    "screen": true,
+    "tape": true,
+    "disc": false,
+    "phoneline": false,
+    "comeback": false,
+    "keyboard": false,
+    "battery": true
+   }
+  },
+  {
+   "id": "tamagotchi",
+   "name": "Tamagotchi",
+   "aliases": [
+    "virtual pet"
+   ],
+   "pop": 35,
+   "tags": {
+    "kind": "other",
+    "debut": 1996,
+    "from": "japan",
+    "portable": true,
+    "music": false,
+    "screen": true,
+    "tape": false,
+    "disc": false,
+    "phoneline": false,
+    "comeback": true,
+    "keyboard": false,
+    "battery": true
+   }
+  },
+  {
+   "id": "nokia-3310",
+   "name": "Nokia 3310",
+   "aliases": [
+    "nokia"
+   ],
+   "pop": 35,
+   "tags": {
+    "kind": "phone",
+    "debut": 2000,
+    "from": "other",
+    "portable": true,
+    "music": false,
+    "screen": true,
+    "tape": false,
+    "disc": false,
+    "phoneline": false,
+    "comeback": true,
+    "keyboard": false,
+    "battery": true
+   }
+  },
+  {
+   "id": "minidisc",
+   "name": "MiniDisc",
+   "aliases": [
+    "minidisk",
+    "md"
+   ],
+   "pop": 30,
+   "tags": {
+    "kind": "media",
+    "debut": 1992,
+    "from": "japan",
+    "portable": false,
+    "music": true,
+    "screen": false,
+    "tape": false,
+    "disc": true,
+    "phoneline": false,
+    "comeback": false,
+    "keyboard": false,
+    "battery": false
+   }
+  },
+  {
+   "id": "8-track",
+   "name": "8-track",
+   "aliases": [
+    "8 track",
+    "eight-track",
+    "8-track tape"
+   ],
+   "pop": 30,
+   "tags": {
+    "kind": "media",
+    "debut": 1964,
+    "from": "usa",
+    "portable": false,
+    "music": true,
+    "screen": false,
+    "tape": true,
+    "disc": false,
+    "phoneline": false,
+    "comeback": false,
+    "keyboard": false,
+    "battery": false
+   }
+  },
+  {
+   "id": "pda",
+   "name": "PDA",
+   "aliases": [
+    "palm pilot",
+    "palmpilot",
+    "personal digital assistant"
+   ],
+   "pop": 30,
+   "tags": {
+    "kind": "computer",
+    "debut": 1996,
+    "from": "usa",
+    "portable": true,
+    "music": false,
+    "screen": true,
+    "tape": false,
+    "disc": false,
+    "phoneline": false,
+    "comeback": false,
+    "keyboard": false,
+    "battery": true
+   }
+  },
+  {
+   "id": "internet-explorer",
+   "name": "Internet Explorer",
+   "aliases": [
+    "ie"
+   ],
+   "pop": 30,
+   "tags": {
+    "kind": "computer",
+    "debut": 1995,
+    "from": "usa",
+    "portable": false,
+    "music": false,
+    "screen": true,
+    "tape": false,
+    "disc": false,
+    "phoneline": false,
+    "comeback": false,
+    "keyboard": false,
+    "battery": false
+   }
+  },
+  {
+   "id": "slide-projector",
+   "name": "Slide projector",
+   "aliases": [
+    "carousel projector"
+   ],
+   "pop": 25,
+   "tags": {
+    "kind": "photo",
+    "debut": 1950,
+    "from": "usa",
+    "portable": false,
+    "music": false,
+    "screen": false,
+    "tape": false,
+    "disc": false,
+    "phoneline": false,
+    "comeback": false,
+    "keyboard": false,
+    "battery": false
+   }
+  },
+  {
+   "id": "brick-phone",
+   "name": "Brick phone",
+   "aliases": [
+    "motorola dynatac",
+    "mobile brick"
+   ],
+   "pop": 25,
+   "tags": {
+    "kind": "phone",
+    "debut": 1983,
+    "from": "usa",
+    "portable": true,
+    "music": false,
+    "screen": true,
+    "tape": false,
+    "disc": false,
+    "phoneline": false,
+    "comeback": false,
+    "keyboard": false,
+    "battery": true
+   }
+  },
+  {
+   "id": "phonebook",
+   "name": "Phonebook",
+   "aliases": [
+    "phone book",
+    "yellow pages",
+    "telephone directory"
+   ],
+   "pop": 25,
+   "tags": {
+    "kind": "other",
+    "debut": 1878,
+    "from": "usa",
+    "portable": false,
+    "music": false,
+    "screen": false,
+    "tape": false,
+    "disc": false,
+    "phoneline": false,
+    "comeback": false,
+    "keyboard": false,
+    "battery": false
+   }
+  },
+  {
+   "id": "laserdisc",
+   "name": "LaserDisc",
+   "aliases": [
+    "laser disc"
+   ],
+   "pop": 20,
+   "tags": {
+    "kind": "media",
+    "debut": 1978,
+    "from": "usa",
+    "portable": false,
+    "music": false,
+    "screen": false,
+    "tape": false,
+    "disc": true,
+    "phoneline": false,
+    "comeback": false,
+    "keyboard": false,
+    "battery": false
+   }
+  },
+  {
+   "id": "teletext",
+   "name": "Teletext",
+   "aliases": [
+    "ceefax"
+   ],
+   "pop": 20,
+   "tags": {
+    "kind": "video",
+    "debut": 1974,
+    "from": "uk",
+    "portable": false,
+    "music": false,
+    "screen": true,
+    "tape": false,
+    "disc": false,
+    "phoneline": false,
+    "comeback": false,
+    "keyboard": false,
+    "battery": false
+   }
+  },
+  {
+   "id": "punch-card",
+   "name": "Punch card",
+   "aliases": [
+    "punched card",
+    "punch cards"
+   ],
+   "pop": 20,
+   "tags": {
+    "kind": "media",
+    "debut": 1890,
+    "from": "usa",
+    "portable": false,
+    "music": false,
+    "screen": false,
+    "tape": false,
+    "disc": false,
+    "phoneline": false,
+    "comeback": false,
+    "keyboard": false,
+    "battery": false
+   }
+  },
+  {
+   "id": "slide-rule",
+   "name": "Slide rule",
+   "pop": 20,
+   "tags": {
+    "kind": "other",
+    "debut": 1622,
+    "from": "uk",
+    "portable": true,
+    "music": false,
+    "screen": false,
+    "tape": false,
+    "disc": false,
+    "phoneline": false,
+    "comeback": false,
+    "keyboard": false,
+    "battery": false
+   }
+  },
+  {
+   "id": "blu-ray",
+   "name": "Blu-ray",
+   "aliases": [
+    "blu ray",
+    "bluray"
+   ],
+   "pop": 20,
+   "tags": {
+    "kind": "media",
+    "debut": 2006,
+    "from": "japan",
+    "portable": false,
+    "music": false,
+    "screen": false,
+    "tape": false,
+    "disc": true,
+    "phoneline": false,
+    "comeback": false,
+    "keyboard": false,
+    "battery": false
+   }
+  },
+  {
+   "id": "msn-messenger",
+   "name": "MSN Messenger",
+   "aliases": [
+    "msn",
+    "windows live messenger"
+   ],
+   "pop": 20,
+   "tags": {
+    "kind": "computer",
+    "debut": 1999,
+    "from": "usa",
+    "portable": false,
+    "music": false,
+    "screen": true,
+    "tape": false,
+    "disc": false,
+    "phoneline": false,
+    "comeback": false,
+    "keyboard": false,
+    "battery": false
+   }
+  },
+  {
+   "id": "morse-code",
+   "name": "Morse code",
+   "pop": 20,
+   "tags": {
+    "kind": "other",
+    "debut": 1844,
+    "from": "usa",
+    "portable": false,
+    "music": false,
+    "screen": false,
+    "tape": false,
+    "disc": false,
+    "phoneline": false,
+    "comeback": false,
+    "keyboard": false,
+    "battery": false
+   }
+  },
+  {
+   "id": "dot-matrix-printer",
+   "name": "Dot matrix printer",
+   "aliases": [
+    "dot matrix"
+   ],
+   "pop": 15,
+   "tags": {
+    "kind": "computer",
+    "debut": 1970,
+    "from": "japan",
+    "portable": false,
+    "music": false,
+    "screen": false,
+    "tape": false,
+    "disc": false,
+    "phoneline": false,
+    "comeback": false,
+    "keyboard": false,
+    "battery": false
+   }
+  },
+  {
+   "id": "car-phone",
+   "name": "Car phone",
+   "pop": 15,
+   "tags": {
+    "kind": "phone",
+    "debut": 1946,
+    "from": "usa",
+    "portable": false,
+    "music": false,
+    "screen": false,
+    "tape": false,
+    "disc": false,
+    "phoneline": false,
+    "comeback": false,
+    "keyboard": false,
+    "battery": false
+   }
+  },
+  {
+   "id": "flash-player",
+   "name": "Flash Player",
+   "aliases": [
+    "adobe flash",
+    "flash"
+   ],
+   "pop": 15,
+   "tags": {
+    "kind": "computer",
+    "debut": 1996,
+    "from": "usa",
+    "portable": false,
+    "music": false,
+    "screen": true,
+    "tape": false,
+    "disc": false,
+    "phoneline": false,
+    "comeback": false,
+    "keyboard": false,
+    "battery": false
+   }
+  },
+  {
+   "id": "abacus",
+   "name": "Abacus",
+   "pop": 15,
+   "tags": {
+    "kind": "other",
+    "debut": 1200,
+    "from": "other",
+    "portable": true,
+    "music": false,
+    "screen": false,
+    "tape": false,
+    "disc": false,
+    "phoneline": false,
+    "comeback": false,
+    "keyboard": false,
+    "battery": false
+   }
+  },
+  {
+   "id": "reel-to-reel-tape",
+   "name": "Reel-to-reel tape",
+   "aliases": [
+    "reel to reel",
+    "tape recorder"
+   ],
+   "pop": 15,
+   "tags": {
+    "kind": "audio",
+    "debut": 1935,
+    "from": "germany",
+    "portable": false,
+    "music": true,
+    "screen": false,
+    "tape": true,
+    "disc": false,
+    "phoneline": false,
+    "comeback": true,
+    "keyboard": false,
+    "battery": false
+   }
+  },
+  {
+   "id": "zip-drive",
+   "name": "Zip drive",
+   "aliases": [
+    "zip disk"
+   ],
+   "pop": 10,
+   "tags": {
+    "kind": "computer",
+    "debut": 1994,
+    "from": "usa",
+    "portable": false,
+    "music": false,
+    "screen": false,
+    "tape": false,
+    "disc": true,
+    "phoneline": false,
+    "comeback": false,
+    "keyboard": false,
+    "battery": false
+   }
+  },
+  {
+   "id": "carbon-paper",
+   "name": "Carbon paper",
+   "pop": 10,
+   "tags": {
+    "kind": "office",
+    "debut": 1806,
+    "from": "uk",
+    "portable": false,
+    "music": false,
+    "screen": false,
+    "tape": false,
+    "disc": false,
+    "phoneline": false,
+    "comeback": false,
+    "keyboard": false,
+    "battery": false
+   }
+  },
+  {
+   "id": "microfiche",
+   "name": "Microfiche",
+   "aliases": [
+    "microfilm"
+   ],
+   "pop": 10,
+   "tags": {
+    "kind": "office",
+    "debut": 1961,
+    "from": "usa",
+    "portable": false,
+    "music": false,
+    "screen": false,
+    "tape": false,
+    "disc": false,
+    "phoneline": false,
+    "comeback": false,
+    "keyboard": false,
+    "battery": false
+   }
+  },
+  {
+   "id": "hd-dvd",
+   "name": "HD DVD",
+   "aliases": [
+    "hd-dvd"
+   ],
+   "pop": 10,
+   "tags": {
+    "kind": "media",
+    "debut": 2006,
+    "from": "japan",
+    "portable": false,
+    "music": false,
+    "screen": false,
+    "tape": false,
+    "disc": true,
+    "phoneline": false,
+    "comeback": false,
+    "keyboard": false,
+    "battery": false
+   }
+  },
+  {
+   "id": "telex",
+   "name": "Telex",
+   "aliases": [
+    "teleprinter"
+   ],
+   "pop": 10,
+   "tags": {
+    "kind": "office",
+    "debut": 1933,
+    "from": "germany",
+    "portable": false,
+    "music": false,
+    "screen": false,
+    "tape": false,
+    "disc": false,
+    "phoneline": false,
+    "comeback": false,
+    "keyboard": true,
+    "battery": false
+   }
+  },
+  {
+   "id": "projector-film-reel",
+   "name": "Projector film reel",
+   "aliases": [
+    "film reel",
+    "film projector",
+    "cine projector"
+   ],
+   "pop": 10,
+   "tags": {
+    "kind": "video",
+    "debut": 1895,
+    "from": "other",
+    "portable": false,
+    "music": false,
+    "screen": false,
+    "tape": false,
+    "disc": false,
+    "phoneline": false,
+    "comeback": false,
+    "keyboard": false,
+    "battery": false
+   }
+  },
+  {
+   "id": "encyclopedia-set",
+   "name": "Encyclopedia set",
+   "aliases": [
+    "encyclopaedia",
+    "encyclopedia britannica"
+   ],
+   "pop": 10,
+   "tags": {
+    "kind": "other",
+    "debut": 1768,
+    "from": "uk",
+    "portable": false,
+    "music": false,
+    "screen": false,
+    "tape": false,
+    "disc": false,
+    "phoneline": false,
+    "comeback": false,
+    "keyboard": false,
+    "battery": false
+   }
+  },
+  {
+   "id": "etch-a-sketch",
+   "name": "Etch A Sketch",
+   "pop": 10,
+   "tags": {
+    "kind": "other",
+    "debut": 1960,
+    "from": "other",
+    "portable": true,
+    "music": false,
+    "screen": true,
+    "tape": false,
+    "disc": false,
+    "phoneline": false,
+    "comeback": false,
+    "keyboard": false,
+    "battery": false
+   }
+  },
+  {
+   "id": "pocket-calculator",
+   "name": "Pocket calculator",
+   "pop": 10,
+   "tags": {
+    "kind": "office",
+    "debut": 1970,
+    "from": "japan",
+    "portable": true,
+    "music": false,
+    "screen": true,
+    "tape": false,
+    "disc": false,
+    "phoneline": false,
+    "comeback": false,
+    "keyboard": true,
+    "battery": true
+   }
+  },
+  {
+   "id": "gas-lamp",
+   "name": "Gas lamp",
+   "aliases": [
+    "gas light",
+    "gaslight"
+   ],
+   "pop": 10,
+   "tags": {
+    "kind": "other",
+    "debut": 1807,
+    "from": "uk",
+    "portable": false,
+    "music": false,
+    "screen": false,
+    "tape": false,
+    "disc": false,
+    "phoneline": false,
+    "comeback": false,
+    "keyboard": false,
+    "battery": false
+   }
+  }
+ ]
+}

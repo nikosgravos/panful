@@ -1,0 +1,50 @@
+{
+  "id": "mariochar-heroes",
+  "area": "games",
+  "prompt": "Name a Mario character",
+  "poolId": "mariochar",
+  "difficulty": "medium",
+  "vein": "Later good guys who fight in Smash",
+  "filters": [
+    {
+      "rule": "Not mainly red",
+      "test": {
+        "tag": "colour",
+        "op": "!=",
+        "value": "red"
+      }
+    },
+    {
+      "rule": "Not in the first Mario Kart",
+      "test": {
+        "tag": "kart",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "First seen 1985 or later",
+      "test": {
+        "tag": "debut",
+        "op": ">=",
+        "value": 1985
+      }
+    },
+    {
+      "rule": "A fighter in Smash Ultimate",
+      "test": {
+        "tag": "smash",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "Not a villain",
+      "test": {
+        "tag": "villain",
+        "op": "==",
+        "value": false
+      }
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "id": "whale-sharks",
+  "area": "nature",
+  "prompt": "Name a whale, dolphin or shark",
+  "poolId": "whale",
+  "difficulty": "easy",
+  "vein": "Dangerous sharks besides the great white",
+  "filters": [
+    {
+      "rule": "Under 9 metres long",
+      "test": {
+        "tag": "size",
+        "op": "<",
+        "value": 9
+      }
+    },
+    {
+      "rule": "Not a dolphin",
+      "test": {
+        "tag": "kind",
+        "op": "!=",
+        "value": "dolphin"
+      }
+    },
+    {
+      "rule": "Not the star of a film or book",
+      "test": {
+        "tag": "film",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Not found in polar waters",
+      "test": {
+        "tag": "polar",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Has killed people",
+      "test": {
+        "tag": "dangerous",
+        "op": "==",
+        "value": true
+      }
+    }
+  ]
+}

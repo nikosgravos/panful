@@ -1,0 +1,50 @@
+{
+  "id": "ancient-violent",
+  "area": "culture",
+  "prompt": "Name an ancient Greek or Roman",
+  "poolId": "ancient",
+  "difficulty": "medium",
+  "vein": "Late BC men who died violently",
+  "filters": [
+    {
+      "rule": "Born 300 BC or later",
+      "test": {
+        "tag": "born",
+        "op": ">=",
+        "value": -300
+      }
+    },
+    {
+      "rule": "No month named after them",
+      "test": {
+        "tag": "month",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "A man",
+      "test": {
+        "tag": "woman",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Died a violent death",
+      "test": {
+        "tag": "violentdeath",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "Lived mostly before AD 1",
+      "test": {
+        "tag": "bc",
+        "op": "==",
+        "value": true
+      }
+    }
+  ]
+}

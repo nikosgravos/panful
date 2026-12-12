@@ -1,0 +1,50 @@
+{
+  "id": "queen-ballads",
+  "area": "music",
+  "prompt": "Name a Queen song",
+  "poolId": "queen",
+  "difficulty": "hard",
+  "vein": "Eighties ballads",
+  "filters": [
+    {
+      "rule": "Never a UK number one",
+      "test": {
+        "tag": "number1",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Not played at Live Aid",
+      "test": {
+        "tag": "liveaid",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Released in the 1980s",
+      "test": {
+        "tag": "decade",
+        "op": "==",
+        "value": "1980s"
+      }
+    },
+    {
+      "rule": "Not written by John Deacon",
+      "test": {
+        "tag": "writer",
+        "op": "!=",
+        "value": "john"
+      }
+    },
+    {
+      "rule": "A slow ballad",
+      "test": {
+        "tag": "ballad",
+        "op": "==",
+        "value": true
+      }
+    }
+  ]
+}

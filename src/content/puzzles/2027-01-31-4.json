@@ -1,0 +1,50 @@
+{
+  "id": "openworld-shooters",
+  "area": "games",
+  "prompt": "Name an open-world game",
+  "poolId": "openworld",
+  "difficulty": "medium",
+  "vein": "Wild-land gun games, not Rockstar",
+  "filters": [
+    {
+      "rule": "First game before 2015",
+      "test": {
+        "tag": "year",
+        "op": "<",
+        "value": 2015
+      }
+    },
+    {
+      "rule": "Not set in a city",
+      "test": {
+        "tag": "setting",
+        "op": "!=",
+        "value": "city"
+      }
+    },
+    {
+      "rule": "No survival crafting",
+      "test": {
+        "tag": "crafting",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "You fight mainly with guns",
+      "test": {
+        "tag": "guns",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "Not published by Rockstar",
+      "test": {
+        "tag": "publisher",
+        "op": "!=",
+        "value": "rockstar"
+      }
+    }
+  ]
+}

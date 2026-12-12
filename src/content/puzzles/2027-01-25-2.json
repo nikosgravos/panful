@@ -1,0 +1,50 @@
+{
+  "id": "painting-modern",
+  "area": "culture",
+  "prompt": "Name a famous painting",
+  "poolId": "painting",
+  "difficulty": "easy",
+  "vein": "Modern outdoor scenes, no Italians or van Gogh",
+  "filters": [
+    {
+      "rule": "Not by an Italian",
+      "test": {
+        "tag": "from",
+        "op": "!=",
+        "value": "italy"
+      }
+    },
+    {
+      "rule": "Not mainly one person",
+      "test": {
+        "tag": "oneperson",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "An outdoor scene",
+      "test": {
+        "tag": "outdoors",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "Not by van Gogh",
+      "test": {
+        "tag": "artist",
+        "op": "!=",
+        "value": "vangogh"
+      }
+    },
+    {
+      "rule": "Painted 1905 or later",
+      "test": {
+        "tag": "year",
+        "op": ">=",
+        "value": 1905
+      }
+    }
+  ]
+}

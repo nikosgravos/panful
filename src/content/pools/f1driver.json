@@ -1,0 +1,1382 @@
+{
+ "id": "f1driver",
+ "title": "Formula 1 drivers",
+ "rules": "A Formula 1 driver, past or present (Lewis Hamilton, Michael Schumacher, Ayrton Senna, Max Verstappen). from = their nationality: uk, germany, brazil, france, finland, australia, italy, austria, spain, canada, usa, newzealand, other. titlecount = how many world championships they won (up to the end of 2025). ferrari = drove for Ferrari in a Grand Prix. active = on the 2026 grid. debut = the year of their first Grand Prix. diedracing = died in a racing or testing crash. parentdrove = a parent also drove in Formula 1. knighted = knighted (Sir). wincount = roughly how many Grand Prix wins they have (up to the end of 2025). team = the team they're best known for: ferrari, mclaren, williams, redbull, mercedes, lotus, other.",
+ "source": "Hand-made list: scripts/pools/lists/f1driver.txt (npm run pool:list f1driver)",
+ "built": "2026-12-12",
+ "answers": [
+  {
+   "id": "lewis-hamilton",
+   "name": "Lewis Hamilton",
+   "aliases": [
+    "hamilton"
+   ],
+   "pop": 100,
+   "tags": {
+    "from": "uk",
+    "titlecount": 7,
+    "ferrari": true,
+    "active": true,
+    "debut": 2007,
+    "diedracing": false,
+    "parentdrove": false,
+    "knighted": true,
+    "wincount": 105,
+    "team": "mercedes"
+   }
+  },
+  {
+   "id": "michael-schumacher",
+   "name": "Michael Schumacher",
+   "aliases": [
+    "schumacher",
+    "schumi"
+   ],
+   "pop": 95,
+   "tags": {
+    "from": "germany",
+    "titlecount": 7,
+    "ferrari": true,
+    "active": false,
+    "debut": 1991,
+    "diedracing": false,
+    "parentdrove": false,
+    "knighted": false,
+    "wincount": 91,
+    "team": "ferrari"
+   }
+  },
+  {
+   "id": "ayrton-senna",
+   "name": "Ayrton Senna",
+   "aliases": [
+    "senna"
+   ],
+   "pop": 90,
+   "tags": {
+    "from": "brazil",
+    "titlecount": 3,
+    "ferrari": false,
+    "active": false,
+    "debut": 1984,
+    "diedracing": true,
+    "parentdrove": false,
+    "knighted": false,
+    "wincount": 41,
+    "team": "mclaren"
+   }
+  },
+  {
+   "id": "max-verstappen",
+   "name": "Max Verstappen",
+   "aliases": [
+    "verstappen"
+   ],
+   "pop": 90,
+   "tags": {
+    "from": "other",
+    "titlecount": 4,
+    "ferrari": false,
+    "active": true,
+    "debut": 2015,
+    "diedracing": false,
+    "parentdrove": true,
+    "knighted": false,
+    "wincount": 71,
+    "team": "redbull"
+   }
+  },
+  {
+   "id": "fernando-alonso",
+   "name": "Fernando Alonso",
+   "aliases": [
+    "alonso"
+   ],
+   "pop": 75,
+   "tags": {
+    "from": "spain",
+    "titlecount": 2,
+    "ferrari": true,
+    "active": true,
+    "debut": 2001,
+    "diedracing": false,
+    "parentdrove": false,
+    "knighted": false,
+    "wincount": 32,
+    "team": "other"
+   }
+  },
+  {
+   "id": "sebastian-vettel",
+   "name": "Sebastian Vettel",
+   "aliases": [
+    "vettel"
+   ],
+   "pop": 70,
+   "tags": {
+    "from": "germany",
+    "titlecount": 4,
+    "ferrari": true,
+    "active": false,
+    "debut": 2007,
+    "diedracing": false,
+    "parentdrove": false,
+    "knighted": false,
+    "wincount": 53,
+    "team": "redbull"
+   }
+  },
+  {
+   "id": "alain-prost",
+   "name": "Alain Prost",
+   "aliases": [
+    "prost"
+   ],
+   "pop": 60,
+   "tags": {
+    "from": "france",
+    "titlecount": 4,
+    "ferrari": true,
+    "active": false,
+    "debut": 1980,
+    "diedracing": false,
+    "parentdrove": false,
+    "knighted": false,
+    "wincount": 51,
+    "team": "mclaren"
+   }
+  },
+  {
+   "id": "niki-lauda",
+   "name": "Niki Lauda",
+   "aliases": [
+    "lauda"
+   ],
+   "pop": 60,
+   "tags": {
+    "from": "austria",
+    "titlecount": 3,
+    "ferrari": true,
+    "active": false,
+    "debut": 1971,
+    "diedracing": false,
+    "parentdrove": false,
+    "knighted": false,
+    "wincount": 25,
+    "team": "ferrari"
+   }
+  },
+  {
+   "id": "kimi-raikkonen",
+   "name": "Kimi Räikkönen",
+   "aliases": [
+    "raikkonen",
+    "kimi raikkonen",
+    "kimi"
+   ],
+   "pop": 55,
+   "tags": {
+    "from": "finland",
+    "titlecount": 1,
+    "ferrari": true,
+    "active": false,
+    "debut": 2001,
+    "diedracing": false,
+    "parentdrove": false,
+    "knighted": false,
+    "wincount": 21,
+    "team": "ferrari"
+   }
+  },
+  {
+   "id": "charles-leclerc",
+   "name": "Charles Leclerc",
+   "aliases": [
+    "leclerc"
+   ],
+   "pop": 55,
+   "tags": {
+    "from": "other",
+    "titlecount": 0,
+    "ferrari": true,
+    "active": true,
+    "debut": 2018,
+    "diedracing": false,
+    "parentdrove": false,
+    "knighted": false,
+    "wincount": 8,
+    "team": "ferrari"
+   }
+  },
+  {
+   "id": "lando-norris",
+   "name": "Lando Norris",
+   "aliases": [
+    "norris",
+    "lando"
+   ],
+   "pop": 55,
+   "tags": {
+    "from": "uk",
+    "titlecount": 1,
+    "ferrari": false,
+    "active": true,
+    "debut": 2019,
+    "diedracing": false,
+    "parentdrove": false,
+    "knighted": false,
+    "wincount": 11,
+    "team": "mclaren"
+   }
+  },
+  {
+   "id": "jenson-button",
+   "name": "Jenson Button",
+   "aliases": [
+    "button"
+   ],
+   "pop": 50,
+   "tags": {
+    "from": "uk",
+    "titlecount": 1,
+    "ferrari": false,
+    "active": false,
+    "debut": 2000,
+    "diedracing": false,
+    "parentdrove": false,
+    "knighted": false,
+    "wincount": 15,
+    "team": "mclaren"
+   }
+  },
+  {
+   "id": "nigel-mansell",
+   "name": "Nigel Mansell",
+   "aliases": [
+    "mansell"
+   ],
+   "pop": 50,
+   "tags": {
+    "from": "uk",
+    "titlecount": 1,
+    "ferrari": true,
+    "active": false,
+    "debut": 1980,
+    "diedracing": false,
+    "parentdrove": false,
+    "knighted": false,
+    "wincount": 31,
+    "team": "williams"
+   }
+  },
+  {
+   "id": "daniel-ricciardo",
+   "name": "Daniel Ricciardo",
+   "aliases": [
+    "ricciardo"
+   ],
+   "pop": 45,
+   "tags": {
+    "from": "australia",
+    "titlecount": 0,
+    "ferrari": false,
+    "active": false,
+    "debut": 2011,
+    "diedracing": false,
+    "parentdrove": false,
+    "knighted": false,
+    "wincount": 8,
+    "team": "redbull"
+   }
+  },
+  {
+   "id": "nico-rosberg",
+   "name": "Nico Rosberg",
+   "pop": 40,
+   "tags": {
+    "from": "germany",
+    "titlecount": 1,
+    "ferrari": false,
+    "active": false,
+    "debut": 2006,
+    "diedracing": false,
+    "parentdrove": true,
+    "knighted": false,
+    "wincount": 23,
+    "team": "mercedes"
+   }
+  },
+  {
+   "id": "damon-hill",
+   "name": "Damon Hill",
+   "pop": 40,
+   "tags": {
+    "from": "uk",
+    "titlecount": 1,
+    "ferrari": false,
+    "active": false,
+    "debut": 1992,
+    "diedracing": false,
+    "parentdrove": true,
+    "knighted": false,
+    "wincount": 22,
+    "team": "williams"
+   }
+  },
+  {
+   "id": "james-hunt",
+   "name": "James Hunt",
+   "aliases": [
+    "hunt"
+   ],
+   "pop": 40,
+   "tags": {
+    "from": "uk",
+    "titlecount": 1,
+    "ferrari": false,
+    "active": false,
+    "debut": 1973,
+    "diedracing": false,
+    "parentdrove": false,
+    "knighted": false,
+    "wincount": 10,
+    "team": "mclaren"
+   }
+  },
+  {
+   "id": "jackie-stewart",
+   "name": "Jackie Stewart",
+   "pop": 40,
+   "tags": {
+    "from": "uk",
+    "titlecount": 3,
+    "ferrari": false,
+    "active": false,
+    "debut": 1965,
+    "diedracing": false,
+    "parentdrove": false,
+    "knighted": true,
+    "wincount": 27,
+    "team": "other"
+   }
+  },
+  {
+   "id": "juan-manuel-fangio",
+   "name": "Juan Manuel Fangio",
+   "aliases": [
+    "fangio"
+   ],
+   "pop": 40,
+   "tags": {
+    "from": "other",
+    "titlecount": 5,
+    "ferrari": true,
+    "active": false,
+    "debut": 1950,
+    "diedracing": false,
+    "parentdrove": false,
+    "knighted": false,
+    "wincount": 24,
+    "team": "other"
+   }
+  },
+  {
+   "id": "george-russell",
+   "name": "George Russell",
+   "aliases": [
+    "russell"
+   ],
+   "pop": 40,
+   "tags": {
+    "from": "uk",
+    "titlecount": 0,
+    "ferrari": false,
+    "active": true,
+    "debut": 2019,
+    "diedracing": false,
+    "parentdrove": false,
+    "knighted": false,
+    "wincount": 5,
+    "team": "mercedes"
+   }
+  },
+  {
+   "id": "carlos-sainz",
+   "name": "Carlos Sainz",
+   "aliases": [
+    "sainz"
+   ],
+   "pop": 40,
+   "tags": {
+    "from": "spain",
+    "titlecount": 0,
+    "ferrari": true,
+    "active": true,
+    "debut": 2015,
+    "diedracing": false,
+    "parentdrove": false,
+    "knighted": false,
+    "wincount": 4,
+    "team": "ferrari"
+   }
+  },
+  {
+   "id": "sergio-perez",
+   "name": "Sergio Pérez",
+   "aliases": [
+    "perez",
+    "checo",
+    "sergio perez"
+   ],
+   "pop": 40,
+   "tags": {
+    "from": "other",
+    "titlecount": 0,
+    "ferrari": false,
+    "active": true,
+    "debut": 2011,
+    "diedracing": false,
+    "parentdrove": false,
+    "knighted": false,
+    "wincount": 6,
+    "team": "redbull"
+   }
+  },
+  {
+   "id": "oscar-piastri",
+   "name": "Oscar Piastri",
+   "aliases": [
+    "piastri"
+   ],
+   "pop": 40,
+   "tags": {
+    "from": "australia",
+    "titlecount": 0,
+    "ferrari": false,
+    "active": true,
+    "debut": 2023,
+    "diedracing": false,
+    "parentdrove": false,
+    "knighted": false,
+    "wincount": 9,
+    "team": "mclaren"
+   }
+  },
+  {
+   "id": "stirling-moss",
+   "name": "Stirling Moss",
+   "pop": 35,
+   "tags": {
+    "from": "uk",
+    "titlecount": 0,
+    "ferrari": false,
+    "active": false,
+    "debut": 1951,
+    "diedracing": false,
+    "parentdrove": false,
+    "knighted": true,
+    "wincount": 16,
+    "team": "other"
+   }
+  },
+  {
+   "id": "mika-hakkinen",
+   "name": "Mika Häkkinen",
+   "aliases": [
+    "hakkinen",
+    "mika hakkinen"
+   ],
+   "pop": 35,
+   "tags": {
+    "from": "finland",
+    "titlecount": 2,
+    "ferrari": false,
+    "active": false,
+    "debut": 1991,
+    "diedracing": false,
+    "parentdrove": false,
+    "knighted": false,
+    "wincount": 20,
+    "team": "mclaren"
+   }
+  },
+  {
+   "id": "jim-clark",
+   "name": "Jim Clark",
+   "pop": 30,
+   "tags": {
+    "from": "uk",
+    "titlecount": 2,
+    "ferrari": false,
+    "active": false,
+    "debut": 1960,
+    "diedracing": true,
+    "parentdrove": false,
+    "knighted": false,
+    "wincount": 25,
+    "team": "lotus"
+   }
+  },
+  {
+   "id": "valtteri-bottas",
+   "name": "Valtteri Bottas",
+   "aliases": [
+    "bottas"
+   ],
+   "pop": 30,
+   "tags": {
+    "from": "finland",
+    "titlecount": 0,
+    "ferrari": false,
+    "active": true,
+    "debut": 2013,
+    "diedracing": false,
+    "parentdrove": false,
+    "knighted": false,
+    "wincount": 10,
+    "team": "mercedes"
+   }
+  },
+  {
+   "id": "jacques-villeneuve",
+   "name": "Jacques Villeneuve",
+   "pop": 25,
+   "tags": {
+    "from": "canada",
+    "titlecount": 1,
+    "ferrari": false,
+    "active": false,
+    "debut": 1996,
+    "diedracing": false,
+    "parentdrove": true,
+    "knighted": false,
+    "wincount": 11,
+    "team": "williams"
+   }
+  },
+  {
+   "id": "gilles-villeneuve",
+   "name": "Gilles Villeneuve",
+   "pop": 25,
+   "tags": {
+    "from": "canada",
+    "titlecount": 0,
+    "ferrari": true,
+    "active": false,
+    "debut": 1977,
+    "diedracing": true,
+    "parentdrove": false,
+    "knighted": false,
+    "wincount": 6,
+    "team": "ferrari"
+   }
+  },
+  {
+   "id": "graham-hill",
+   "name": "Graham Hill",
+   "pop": 25,
+   "tags": {
+    "from": "uk",
+    "titlecount": 2,
+    "ferrari": false,
+    "active": false,
+    "debut": 1958,
+    "diedracing": false,
+    "parentdrove": false,
+    "knighted": false,
+    "wincount": 14,
+    "team": "lotus"
+   }
+  },
+  {
+   "id": "nelson-piquet",
+   "name": "Nelson Piquet",
+   "aliases": [
+    "piquet"
+   ],
+   "pop": 25,
+   "tags": {
+    "from": "brazil",
+    "titlecount": 3,
+    "ferrari": false,
+    "active": false,
+    "debut": 1978,
+    "diedracing": false,
+    "parentdrove": false,
+    "knighted": false,
+    "wincount": 23,
+    "team": "other"
+   }
+  },
+  {
+   "id": "mario-andretti",
+   "name": "Mario Andretti",
+   "aliases": [
+    "andretti"
+   ],
+   "pop": 25,
+   "tags": {
+    "from": "usa",
+    "titlecount": 1,
+    "ferrari": true,
+    "active": false,
+    "debut": 1968,
+    "diedracing": false,
+    "parentdrove": false,
+    "knighted": false,
+    "wincount": 12,
+    "team": "lotus"
+   }
+  },
+  {
+   "id": "mark-webber",
+   "name": "Mark Webber",
+   "aliases": [
+    "webber"
+   ],
+   "pop": 25,
+   "tags": {
+    "from": "australia",
+    "titlecount": 0,
+    "ferrari": false,
+    "active": false,
+    "debut": 2002,
+    "diedracing": false,
+    "parentdrove": false,
+    "knighted": false,
+    "wincount": 9,
+    "team": "redbull"
+   }
+  },
+  {
+   "id": "rubens-barrichello",
+   "name": "Rubens Barrichello",
+   "aliases": [
+    "barrichello"
+   ],
+   "pop": 25,
+   "tags": {
+    "from": "brazil",
+    "titlecount": 0,
+    "ferrari": true,
+    "active": false,
+    "debut": 1993,
+    "diedracing": false,
+    "parentdrove": false,
+    "knighted": false,
+    "wincount": 11,
+    "team": "ferrari"
+   }
+  },
+  {
+   "id": "david-coulthard",
+   "name": "David Coulthard",
+   "aliases": [
+    "coulthard"
+   ],
+   "pop": 25,
+   "tags": {
+    "from": "uk",
+    "titlecount": 0,
+    "ferrari": false,
+    "active": false,
+    "debut": 1994,
+    "diedracing": false,
+    "parentdrove": false,
+    "knighted": false,
+    "wincount": 13,
+    "team": "mclaren"
+   }
+  },
+  {
+   "id": "felipe-massa",
+   "name": "Felipe Massa",
+   "aliases": [
+    "massa"
+   ],
+   "pop": 25,
+   "tags": {
+    "from": "brazil",
+    "titlecount": 0,
+    "ferrari": true,
+    "active": false,
+    "debut": 2002,
+    "diedracing": false,
+    "parentdrove": false,
+    "knighted": false,
+    "wincount": 11,
+    "team": "ferrari"
+   }
+  },
+  {
+   "id": "emerson-fittipaldi",
+   "name": "Emerson Fittipaldi",
+   "aliases": [
+    "fittipaldi"
+   ],
+   "pop": 20,
+   "tags": {
+    "from": "brazil",
+    "titlecount": 2,
+    "ferrari": false,
+    "active": false,
+    "debut": 1970,
+    "diedracing": false,
+    "parentdrove": false,
+    "knighted": false,
+    "wincount": 14,
+    "team": "lotus"
+   }
+  },
+  {
+   "id": "jack-brabham",
+   "name": "Jack Brabham",
+   "aliases": [
+    "brabham"
+   ],
+   "pop": 20,
+   "tags": {
+    "from": "australia",
+    "titlecount": 3,
+    "ferrari": false,
+    "active": false,
+    "debut": 1955,
+    "diedracing": false,
+    "parentdrove": false,
+    "knighted": true,
+    "wincount": 14,
+    "team": "other"
+   }
+  },
+  {
+   "id": "pierre-gasly",
+   "name": "Pierre Gasly",
+   "aliases": [
+    "gasly"
+   ],
+   "pop": 20,
+   "tags": {
+    "from": "france",
+    "titlecount": 0,
+    "ferrari": false,
+    "active": true,
+    "debut": 2017,
+    "diedracing": false,
+    "parentdrove": false,
+    "knighted": false,
+    "wincount": 1,
+    "team": "other"
+   }
+  },
+  {
+   "id": "yuki-tsunoda",
+   "name": "Yuki Tsunoda",
+   "aliases": [
+    "tsunoda"
+   ],
+   "pop": 20,
+   "tags": {
+    "from": "other",
+    "titlecount": 0,
+    "ferrari": false,
+    "active": false,
+    "debut": 2021,
+    "diedracing": false,
+    "parentdrove": false,
+    "knighted": false,
+    "wincount": 0,
+    "team": "redbull"
+   }
+  },
+  {
+   "id": "kimi-antonelli",
+   "name": "Kimi Antonelli",
+   "aliases": [
+    "antonelli",
+    "andrea kimi antonelli"
+   ],
+   "pop": 20,
+   "tags": {
+    "from": "italy",
+    "titlecount": 0,
+    "ferrari": false,
+    "active": true,
+    "debut": 2025,
+    "diedracing": false,
+    "parentdrove": false,
+    "knighted": false,
+    "wincount": 0,
+    "team": "mercedes"
+   }
+  },
+  {
+   "id": "mick-schumacher",
+   "name": "Mick Schumacher",
+   "pop": 20,
+   "tags": {
+    "from": "germany",
+    "titlecount": 0,
+    "ferrari": false,
+    "active": false,
+    "debut": 2021,
+    "diedracing": false,
+    "parentdrove": true,
+    "knighted": false,
+    "wincount": 0,
+    "team": "other"
+   }
+  },
+  {
+   "id": "esteban-ocon",
+   "name": "Esteban Ocon",
+   "aliases": [
+    "ocon"
+   ],
+   "pop": 15,
+   "tags": {
+    "from": "france",
+    "titlecount": 0,
+    "ferrari": false,
+    "active": true,
+    "debut": 2016,
+    "diedracing": false,
+    "parentdrove": false,
+    "knighted": false,
+    "wincount": 1,
+    "team": "other"
+   }
+  },
+  {
+   "id": "lance-stroll",
+   "name": "Lance Stroll",
+   "aliases": [
+    "stroll"
+   ],
+   "pop": 15,
+   "tags": {
+    "from": "canada",
+    "titlecount": 0,
+    "ferrari": false,
+    "active": true,
+    "debut": 2017,
+    "diedracing": false,
+    "parentdrove": false,
+    "knighted": false,
+    "wincount": 0,
+    "team": "other"
+   }
+  },
+  {
+   "id": "ralf-schumacher",
+   "name": "Ralf Schumacher",
+   "pop": 15,
+   "tags": {
+    "from": "germany",
+    "titlecount": 0,
+    "ferrari": false,
+    "active": false,
+    "debut": 1997,
+    "diedracing": false,
+    "parentdrove": false,
+    "knighted": false,
+    "wincount": 6,
+    "team": "williams"
+   }
+  },
+  {
+   "id": "nico-hulkenberg",
+   "name": "Nico Hülkenberg",
+   "aliases": [
+    "hulkenberg",
+    "nico hulkenberg"
+   ],
+   "pop": 15,
+   "tags": {
+    "from": "germany",
+    "titlecount": 0,
+    "ferrari": false,
+    "active": true,
+    "debut": 2010,
+    "diedracing": false,
+    "parentdrove": false,
+    "knighted": false,
+    "wincount": 0,
+    "team": "other"
+   }
+  },
+  {
+   "id": "alex-albon",
+   "name": "Alex Albon",
+   "aliases": [
+    "albon",
+    "alexander albon"
+   ],
+   "pop": 15,
+   "tags": {
+    "from": "other",
+    "titlecount": 0,
+    "ferrari": false,
+    "active": true,
+    "debut": 2019,
+    "diedracing": false,
+    "parentdrove": false,
+    "knighted": false,
+    "wincount": 0,
+    "team": "williams"
+   }
+  },
+  {
+   "id": "romain-grosjean",
+   "name": "Romain Grosjean",
+   "aliases": [
+    "grosjean"
+   ],
+   "pop": 15,
+   "tags": {
+    "from": "france",
+    "titlecount": 0,
+    "ferrari": false,
+    "active": false,
+    "debut": 2009,
+    "diedracing": false,
+    "parentdrove": false,
+    "knighted": false,
+    "wincount": 0,
+    "team": "other"
+   }
+  },
+  {
+   "id": "juan-pablo-montoya",
+   "name": "Juan Pablo Montoya",
+   "aliases": [
+    "montoya"
+   ],
+   "pop": 15,
+   "tags": {
+    "from": "other",
+    "titlecount": 0,
+    "ferrari": false,
+    "active": false,
+    "debut": 2001,
+    "diedracing": false,
+    "parentdrove": false,
+    "knighted": false,
+    "wincount": 7,
+    "team": "williams"
+   }
+  },
+  {
+   "id": "eddie-irvine",
+   "name": "Eddie Irvine",
+   "aliases": [
+    "irvine"
+   ],
+   "pop": 15,
+   "tags": {
+    "from": "uk",
+    "titlecount": 0,
+    "ferrari": true,
+    "active": false,
+    "debut": 1993,
+    "diedracing": false,
+    "parentdrove": false,
+    "knighted": false,
+    "wincount": 4,
+    "team": "ferrari"
+   }
+  },
+  {
+   "id": "oliver-bearman",
+   "name": "Oliver Bearman",
+   "aliases": [
+    "bearman",
+    "ollie bearman"
+   ],
+   "pop": 10,
+   "tags": {
+    "from": "uk",
+    "titlecount": 0,
+    "ferrari": true,
+    "active": true,
+    "debut": 2024,
+    "diedracing": false,
+    "parentdrove": false,
+    "knighted": false,
+    "wincount": 0,
+    "team": "other"
+   }
+  },
+  {
+   "id": "jochen-rindt",
+   "name": "Jochen Rindt",
+   "aliases": [
+    "rindt"
+   ],
+   "pop": 10,
+   "tags": {
+    "from": "austria",
+    "titlecount": 1,
+    "ferrari": false,
+    "active": false,
+    "debut": 1964,
+    "diedracing": true,
+    "parentdrove": false,
+    "knighted": false,
+    "wincount": 6,
+    "team": "lotus"
+   }
+  },
+  {
+   "id": "alberto-ascari",
+   "name": "Alberto Ascari",
+   "aliases": [
+    "ascari"
+   ],
+   "pop": 10,
+   "tags": {
+    "from": "italy",
+    "titlecount": 2,
+    "ferrari": true,
+    "active": false,
+    "debut": 1950,
+    "diedracing": true,
+    "parentdrove": false,
+    "knighted": false,
+    "wincount": 13,
+    "team": "ferrari"
+   }
+  },
+  {
+   "id": "jean-alesi",
+   "name": "Jean Alesi",
+   "aliases": [
+    "alesi"
+   ],
+   "pop": 10,
+   "tags": {
+    "from": "france",
+    "titlecount": 0,
+    "ferrari": true,
+    "active": false,
+    "debut": 1989,
+    "diedracing": false,
+    "parentdrove": false,
+    "knighted": false,
+    "wincount": 1,
+    "team": "ferrari"
+   }
+  },
+  {
+   "id": "gerhard-berger",
+   "name": "Gerhard Berger",
+   "aliases": [
+    "berger"
+   ],
+   "pop": 10,
+   "tags": {
+    "from": "austria",
+    "titlecount": 0,
+    "ferrari": true,
+    "active": false,
+    "debut": 1984,
+    "diedracing": false,
+    "parentdrove": false,
+    "knighted": false,
+    "wincount": 10,
+    "team": "ferrari"
+   }
+  },
+  {
+   "id": "keke-rosberg",
+   "name": "Keke Rosberg",
+   "pop": 10,
+   "tags": {
+    "from": "finland",
+    "titlecount": 1,
+    "ferrari": false,
+    "active": false,
+    "debut": 1978,
+    "diedracing": false,
+    "parentdrove": false,
+    "knighted": false,
+    "wincount": 5,
+    "team": "williams"
+   }
+  },
+  {
+   "id": "jody-scheckter",
+   "name": "Jody Scheckter",
+   "aliases": [
+    "scheckter"
+   ],
+   "pop": 10,
+   "tags": {
+    "from": "other",
+    "titlecount": 1,
+    "ferrari": true,
+    "active": false,
+    "debut": 1972,
+    "diedracing": false,
+    "parentdrove": false,
+    "knighted": false,
+    "wincount": 10,
+    "team": "ferrari"
+   }
+  },
+  {
+   "id": "john-surtees",
+   "name": "John Surtees",
+   "aliases": [
+    "surtees"
+   ],
+   "pop": 10,
+   "tags": {
+    "from": "uk",
+    "titlecount": 1,
+    "ferrari": true,
+    "active": false,
+    "debut": 1960,
+    "diedracing": false,
+    "parentdrove": false,
+    "knighted": false,
+    "wincount": 6,
+    "team": "ferrari"
+   }
+  },
+  {
+   "id": "robert-kubica",
+   "name": "Robert Kubica",
+   "aliases": [
+    "kubica"
+   ],
+   "pop": 10,
+   "tags": {
+    "from": "other",
+    "titlecount": 0,
+    "ferrari": false,
+    "active": false,
+    "debut": 2006,
+    "diedracing": false,
+    "parentdrove": false,
+    "knighted": false,
+    "wincount": 1,
+    "team": "other"
+   }
+  },
+  {
+   "id": "zhou-guanyu",
+   "name": "Zhou Guanyu",
+   "aliases": [
+    "guanyu zhou",
+    "zhou"
+   ],
+   "pop": 10,
+   "tags": {
+    "from": "other",
+    "titlecount": 0,
+    "ferrari": false,
+    "active": false,
+    "debut": 2022,
+    "diedracing": false,
+    "parentdrove": false,
+    "knighted": false,
+    "wincount": 0,
+    "team": "other"
+   }
+  },
+  {
+   "id": "liam-lawson",
+   "name": "Liam Lawson",
+   "aliases": [
+    "lawson"
+   ],
+   "pop": 10,
+   "tags": {
+    "from": "newzealand",
+    "titlecount": 0,
+    "ferrari": false,
+    "active": true,
+    "debut": 2023,
+    "diedracing": false,
+    "parentdrove": false,
+    "knighted": false,
+    "wincount": 0,
+    "team": "redbull"
+   }
+  },
+  {
+   "id": "isack-hadjar",
+   "name": "Isack Hadjar",
+   "aliases": [
+    "hadjar"
+   ],
+   "pop": 10,
+   "tags": {
+    "from": "france",
+    "titlecount": 0,
+    "ferrari": false,
+    "active": true,
+    "debut": 2025,
+    "diedracing": false,
+    "parentdrove": false,
+    "knighted": false,
+    "wincount": 0,
+    "team": "redbull"
+   }
+  },
+  {
+   "id": "franco-colapinto",
+   "name": "Franco Colapinto",
+   "aliases": [
+    "colapinto"
+   ],
+   "pop": 10,
+   "tags": {
+    "from": "other",
+    "titlecount": 0,
+    "ferrari": false,
+    "active": true,
+    "debut": 2024,
+    "diedracing": false,
+    "parentdrove": false,
+    "knighted": false,
+    "wincount": 0,
+    "team": "other"
+   }
+  },
+  {
+   "id": "kevin-magnussen",
+   "name": "Kevin Magnussen",
+   "aliases": [
+    "magnussen"
+   ],
+   "pop": 10,
+   "tags": {
+    "from": "other",
+    "titlecount": 0,
+    "ferrari": false,
+    "active": false,
+    "debut": 2014,
+    "diedracing": false,
+    "parentdrove": true,
+    "knighted": false,
+    "wincount": 0,
+    "team": "other"
+   }
+  },
+  {
+   "id": "bruce-mclaren",
+   "name": "Bruce McLaren",
+   "pop": 10,
+   "tags": {
+    "from": "newzealand",
+    "titlecount": 0,
+    "ferrari": false,
+    "active": false,
+    "debut": 1959,
+    "diedracing": true,
+    "parentdrove": false,
+    "knighted": false,
+    "wincount": 4,
+    "team": "mclaren"
+   }
+  },
+  {
+   "id": "denny-hulme",
+   "name": "Denny Hulme",
+   "aliases": [
+    "hulme"
+   ],
+   "pop": 5,
+   "tags": {
+    "from": "newzealand",
+    "titlecount": 1,
+    "ferrari": false,
+    "active": false,
+    "debut": 1965,
+    "diedracing": false,
+    "parentdrove": false,
+    "knighted": false,
+    "wincount": 8,
+    "team": "mclaren"
+   }
+  },
+  {
+   "id": "phil-hill",
+   "name": "Phil Hill",
+   "pop": 5,
+   "tags": {
+    "from": "usa",
+    "titlecount": 1,
+    "ferrari": true,
+    "active": false,
+    "debut": 1958,
+    "diedracing": false,
+    "parentdrove": false,
+    "knighted": false,
+    "wincount": 3,
+    "team": "ferrari"
+   }
+  },
+  {
+   "id": "mike-hawthorn",
+   "name": "Mike Hawthorn",
+   "aliases": [
+    "hawthorn"
+   ],
+   "pop": 5,
+   "tags": {
+    "from": "uk",
+    "titlecount": 1,
+    "ferrari": true,
+    "active": false,
+    "debut": 1952,
+    "diedracing": false,
+    "parentdrove": false,
+    "knighted": false,
+    "wincount": 3,
+    "team": "ferrari"
+   }
+  },
+  {
+   "id": "riccardo-patrese",
+   "name": "Riccardo Patrese",
+   "aliases": [
+    "patrese"
+   ],
+   "pop": 5,
+   "tags": {
+    "from": "italy",
+    "titlecount": 0,
+    "ferrari": false,
+    "active": false,
+    "debut": 1977,
+    "diedracing": false,
+    "parentdrove": false,
+    "knighted": false,
+    "wincount": 6,
+    "team": "williams"
+   }
+  },
+  {
+   "id": "gabriel-bortoleto",
+   "name": "Gabriel Bortoleto",
+   "aliases": [
+    "bortoleto"
+   ],
+   "pop": 5,
+   "tags": {
+    "from": "brazil",
+    "titlecount": 0,
+    "ferrari": false,
+    "active": true,
+    "debut": 2025,
+    "diedracing": false,
+    "parentdrove": false,
+    "knighted": false,
+    "wincount": 0,
+    "team": "other"
+   }
+  }
+ ]
+}

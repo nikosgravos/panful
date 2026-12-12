@@ -1,0 +1,50 @@
+{
+  "id": "racinggame-japan",
+  "area": "games",
+  "prompt": "Name a racing game",
+  "poolId": "racinggame",
+  "difficulty": "medium",
+  "vein": "Japanese racers from the 90s on, not Sega",
+  "filters": [
+    {
+      "rule": "No real licensed cars",
+      "test": {
+        "tag": "realcars",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "No stars from other games",
+      "test": {
+        "tag": "mascot",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Made in Japan",
+      "test": {
+        "tag": "from",
+        "op": "==",
+        "value": "japan"
+      }
+    },
+    {
+      "rule": "Not published by Sega",
+      "test": {
+        "tag": "publisher",
+        "op": "!=",
+        "value": "sega"
+      }
+    },
+    {
+      "rule": "First game 1990 or later",
+      "test": {
+        "tag": "year",
+        "op": ">=",
+        "value": 1990
+      }
+    }
+  ]
+}

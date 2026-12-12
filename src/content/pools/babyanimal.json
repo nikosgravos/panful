@@ -1,0 +1,1167 @@
+{
+ "id": "babyanimal",
+ "title": "Baby animal names",
+ "rules": "The word for a baby or young animal (kitten, foal, joey, tadpole). Just \"baby\" doesn't count; a young human counts only as \"infant\" or \"toddler\". group = what kind of animal it's mainly used for: mammal, bird, fish, amphibian, insect, reptile, mixed. farm = used for a farm animal's young. many = used for the young of several quite different animals (a calf can be a cow, an elephant or a whale). ending = how the word ends: ling (duckling), let (piglet), et (cygnet), other. likeadult = looks like a small version of the adult (a tadpole doesn't). water = lives in water when young. pet = used for the young of a common pet. adultsize = how big the main adult animal is: small (smaller than a cat), medium, large (bigger than a person). syllablecount = how many syllables it has. letters = how many letters it has. feathers = the young usually has down or feathers. fourlegs = the young walks on four legs.",
+ "source": "Hand-made list: scripts/pools/lists/babyanimal.txt (npm run pool:list babyanimal)",
+ "built": "2026-12-12",
+ "answers": [
+  {
+   "id": "kitten",
+   "name": "Kitten",
+   "aliases": [
+    "kittens",
+    "kitty"
+   ],
+   "pop": 100,
+   "tags": {
+    "group": "mammal",
+    "farm": false,
+    "many": false,
+    "ending": "other",
+    "likeadult": true,
+    "water": false,
+    "pet": true,
+    "adultsize": "small",
+    "syllablecount": 2,
+    "letters": 6,
+    "feathers": false,
+    "fourlegs": true
+   }
+  },
+  {
+   "id": "puppy",
+   "name": "Puppy",
+   "aliases": [
+    "puppies",
+    "pup"
+   ],
+   "pop": 100,
+   "tags": {
+    "group": "mammal",
+    "farm": false,
+    "many": true,
+    "ending": "other",
+    "likeadult": true,
+    "water": false,
+    "pet": true,
+    "adultsize": "medium",
+    "syllablecount": 2,
+    "letters": 5,
+    "feathers": false,
+    "fourlegs": true
+   }
+  },
+  {
+   "id": "calf",
+   "name": "Calf",
+   "aliases": [
+    "calves"
+   ],
+   "pop": 90,
+   "tags": {
+    "group": "mammal",
+    "farm": true,
+    "many": true,
+    "ending": "other",
+    "likeadult": true,
+    "water": false,
+    "pet": false,
+    "adultsize": "large",
+    "syllablecount": 1,
+    "letters": 4,
+    "feathers": false,
+    "fourlegs": true
+   }
+  },
+  {
+   "id": "foal",
+   "name": "Foal",
+   "aliases": [
+    "foals"
+   ],
+   "pop": 85,
+   "tags": {
+    "group": "mammal",
+    "farm": true,
+    "many": false,
+    "ending": "other",
+    "likeadult": true,
+    "water": false,
+    "pet": false,
+    "adultsize": "large",
+    "syllablecount": 1,
+    "letters": 4,
+    "feathers": false,
+    "fourlegs": true
+   }
+  },
+  {
+   "id": "cub",
+   "name": "Cub",
+   "aliases": [
+    "cubs"
+   ],
+   "pop": 85,
+   "tags": {
+    "group": "mammal",
+    "farm": false,
+    "many": true,
+    "ending": "other",
+    "likeadult": true,
+    "water": false,
+    "pet": false,
+    "adultsize": "large",
+    "syllablecount": 1,
+    "letters": 3,
+    "feathers": false,
+    "fourlegs": true
+   }
+  },
+  {
+   "id": "joey",
+   "name": "Joey",
+   "aliases": [
+    "joeys"
+   ],
+   "pop": 85,
+   "tags": {
+    "group": "mammal",
+    "farm": false,
+    "many": true,
+    "ending": "other",
+    "likeadult": true,
+    "water": false,
+    "pet": false,
+    "adultsize": "large",
+    "syllablecount": 2,
+    "letters": 4,
+    "feathers": false,
+    "fourlegs": false
+   }
+  },
+  {
+   "id": "chick",
+   "name": "Chick",
+   "aliases": [
+    "chicks"
+   ],
+   "pop": 85,
+   "tags": {
+    "group": "bird",
+    "farm": true,
+    "many": true,
+    "ending": "other",
+    "likeadult": false,
+    "water": false,
+    "pet": false,
+    "adultsize": "small",
+    "syllablecount": 1,
+    "letters": 5,
+    "feathers": true,
+    "fourlegs": false
+   }
+  },
+  {
+   "id": "lamb",
+   "name": "Lamb",
+   "aliases": [
+    "lambs"
+   ],
+   "pop": 85,
+   "tags": {
+    "group": "mammal",
+    "farm": true,
+    "many": false,
+    "ending": "other",
+    "likeadult": true,
+    "water": false,
+    "pet": false,
+    "adultsize": "medium",
+    "syllablecount": 1,
+    "letters": 4,
+    "feathers": false,
+    "fourlegs": true
+   }
+  },
+  {
+   "id": "duckling",
+   "name": "Duckling",
+   "aliases": [
+    "ducklings"
+   ],
+   "pop": 80,
+   "tags": {
+    "group": "bird",
+    "farm": true,
+    "many": false,
+    "ending": "ling",
+    "likeadult": true,
+    "water": true,
+    "pet": false,
+    "adultsize": "small",
+    "syllablecount": 2,
+    "letters": 8,
+    "feathers": true,
+    "fourlegs": false
+   }
+  },
+  {
+   "id": "piglet",
+   "name": "Piglet",
+   "aliases": [
+    "piglets"
+   ],
+   "pop": 80,
+   "tags": {
+    "group": "mammal",
+    "farm": true,
+    "many": false,
+    "ending": "let",
+    "likeadult": true,
+    "water": false,
+    "pet": false,
+    "adultsize": "large",
+    "syllablecount": 2,
+    "letters": 6,
+    "feathers": false,
+    "fourlegs": true
+   }
+  },
+  {
+   "id": "tadpole",
+   "name": "Tadpole",
+   "aliases": [
+    "tadpoles",
+    "polliwog"
+   ],
+   "pop": 75,
+   "tags": {
+    "group": "amphibian",
+    "farm": false,
+    "many": false,
+    "ending": "other",
+    "likeadult": false,
+    "water": true,
+    "pet": false,
+    "adultsize": "small",
+    "syllablecount": 2,
+    "letters": 7,
+    "feathers": false,
+    "fourlegs": false
+   }
+  },
+  {
+   "id": "fawn",
+   "name": "Fawn",
+   "aliases": [
+    "fawns"
+   ],
+   "pop": 70,
+   "tags": {
+    "group": "mammal",
+    "farm": false,
+    "many": false,
+    "ending": "other",
+    "likeadult": true,
+    "water": false,
+    "pet": false,
+    "adultsize": "large",
+    "syllablecount": 1,
+    "letters": 4,
+    "feathers": false,
+    "fourlegs": true
+   }
+  },
+  {
+   "id": "kid",
+   "name": "Kid",
+   "aliases": [
+    "kids"
+   ],
+   "pop": 60,
+   "tags": {
+    "group": "mammal",
+    "farm": true,
+    "many": false,
+    "ending": "other",
+    "likeadult": true,
+    "water": false,
+    "pet": false,
+    "adultsize": "medium",
+    "syllablecount": 1,
+    "letters": 3,
+    "feathers": false,
+    "fourlegs": true
+   }
+  },
+  {
+   "id": "caterpillar",
+   "name": "Caterpillar",
+   "aliases": [
+    "caterpillars"
+   ],
+   "pop": 60,
+   "tags": {
+    "group": "insect",
+    "farm": false,
+    "many": false,
+    "ending": "other",
+    "likeadult": false,
+    "water": false,
+    "pet": false,
+    "adultsize": "small",
+    "syllablecount": 4,
+    "letters": 11,
+    "feathers": false,
+    "fourlegs": false
+   }
+  },
+  {
+   "id": "gosling",
+   "name": "Gosling",
+   "aliases": [
+    "goslings"
+   ],
+   "pop": 55,
+   "tags": {
+    "group": "bird",
+    "farm": true,
+    "many": false,
+    "ending": "ling",
+    "likeadult": true,
+    "water": true,
+    "pet": false,
+    "adultsize": "medium",
+    "syllablecount": 2,
+    "letters": 7,
+    "feathers": true,
+    "fourlegs": false
+   }
+  },
+  {
+   "id": "cygnet",
+   "name": "Cygnet",
+   "aliases": [
+    "cygnets"
+   ],
+   "pop": 50,
+   "tags": {
+    "group": "bird",
+    "farm": false,
+    "many": false,
+    "ending": "et",
+    "likeadult": true,
+    "water": true,
+    "pet": false,
+    "adultsize": "large",
+    "syllablecount": 2,
+    "letters": 6,
+    "feathers": true,
+    "fourlegs": false
+   }
+  },
+  {
+   "id": "bunny",
+   "name": "Bunny",
+   "aliases": [
+    "bunnies"
+   ],
+   "pop": 50,
+   "tags": {
+    "group": "mammal",
+    "farm": false,
+    "many": false,
+    "ending": "other",
+    "likeadult": true,
+    "water": false,
+    "pet": true,
+    "adultsize": "small",
+    "syllablecount": 2,
+    "letters": 5,
+    "feathers": false,
+    "fourlegs": true
+   }
+  },
+  {
+   "id": "colt",
+   "name": "Colt",
+   "aliases": [
+    "colts"
+   ],
+   "pop": 45,
+   "tags": {
+    "group": "mammal",
+    "farm": true,
+    "many": false,
+    "ending": "other",
+    "likeadult": true,
+    "water": false,
+    "pet": false,
+    "adultsize": "large",
+    "syllablecount": 1,
+    "letters": 4,
+    "feathers": false,
+    "fourlegs": true
+   }
+  },
+  {
+   "id": "kit",
+   "name": "Kit",
+   "aliases": [
+    "kits"
+   ],
+   "pop": 40,
+   "tags": {
+    "group": "mammal",
+    "farm": false,
+    "many": true,
+    "ending": "other",
+    "likeadult": true,
+    "water": false,
+    "pet": false,
+    "adultsize": "small",
+    "syllablecount": 1,
+    "letters": 3,
+    "feathers": false,
+    "fourlegs": true
+   }
+  },
+  {
+   "id": "filly",
+   "name": "Filly",
+   "aliases": [
+    "fillies"
+   ],
+   "pop": 40,
+   "tags": {
+    "group": "mammal",
+    "farm": true,
+    "many": false,
+    "ending": "other",
+    "likeadult": true,
+    "water": false,
+    "pet": false,
+    "adultsize": "large",
+    "syllablecount": 2,
+    "letters": 5,
+    "feathers": false,
+    "fourlegs": true
+   }
+  },
+  {
+   "id": "seal-pup",
+   "name": "Seal pup",
+   "pop": 40,
+   "tags": {
+    "group": "mammal",
+    "farm": false,
+    "many": false,
+    "ending": "other",
+    "likeadult": true,
+    "water": true,
+    "pet": false,
+    "adultsize": "large",
+    "syllablecount": 2,
+    "letters": 7,
+    "feathers": false,
+    "fourlegs": false
+   }
+  },
+  {
+   "id": "owlet",
+   "name": "Owlet",
+   "aliases": [
+    "owlets"
+   ],
+   "pop": 35,
+   "tags": {
+    "group": "bird",
+    "farm": false,
+    "many": false,
+    "ending": "let",
+    "likeadult": true,
+    "water": false,
+    "pet": false,
+    "adultsize": "small",
+    "syllablecount": 2,
+    "letters": 5,
+    "feathers": true,
+    "fourlegs": false
+   }
+  },
+  {
+   "id": "eaglet",
+   "name": "Eaglet",
+   "aliases": [
+    "eaglets"
+   ],
+   "pop": 30,
+   "tags": {
+    "group": "bird",
+    "farm": false,
+    "many": false,
+    "ending": "let",
+    "likeadult": true,
+    "water": false,
+    "pet": false,
+    "adultsize": "medium",
+    "syllablecount": 2,
+    "letters": 6,
+    "feathers": true,
+    "fourlegs": false
+   }
+  },
+  {
+   "id": "hatchling",
+   "name": "Hatchling",
+   "aliases": [
+    "hatchlings"
+   ],
+   "pop": 30,
+   "tags": {
+    "group": "reptile",
+    "farm": false,
+    "many": true,
+    "ending": "ling",
+    "likeadult": true,
+    "water": false,
+    "pet": false,
+    "adultsize": "small",
+    "syllablecount": 2,
+    "letters": 9,
+    "feathers": false,
+    "fourlegs": true
+   }
+  },
+  {
+   "id": "fry",
+   "name": "Fry",
+   "pop": 30,
+   "tags": {
+    "group": "fish",
+    "farm": false,
+    "many": true,
+    "ending": "other",
+    "likeadult": true,
+    "water": true,
+    "pet": false,
+    "adultsize": "small",
+    "syllablecount": 1,
+    "letters": 3,
+    "feathers": false,
+    "fourlegs": false
+   }
+  },
+  {
+   "id": "larva",
+   "name": "Larva",
+   "aliases": [
+    "larvae"
+   ],
+   "pop": 30,
+   "tags": {
+    "group": "insect",
+    "farm": false,
+    "many": true,
+    "ending": "other",
+    "likeadult": false,
+    "water": false,
+    "pet": false,
+    "adultsize": "small",
+    "syllablecount": 2,
+    "letters": 5,
+    "feathers": false,
+    "fourlegs": false
+   }
+  },
+  {
+   "id": "maggot",
+   "name": "Maggot",
+   "aliases": [
+    "maggots"
+   ],
+   "pop": 30,
+   "tags": {
+    "group": "insect",
+    "farm": false,
+    "many": false,
+    "ending": "other",
+    "likeadult": false,
+    "water": false,
+    "pet": false,
+    "adultsize": "small",
+    "syllablecount": 2,
+    "letters": 6,
+    "feathers": false,
+    "fourlegs": false
+   }
+  },
+  {
+   "id": "fledgling",
+   "name": "Fledgling",
+   "aliases": [
+    "fledglings"
+   ],
+   "pop": 30,
+   "tags": {
+    "group": "bird",
+    "farm": false,
+    "many": true,
+    "ending": "ling",
+    "likeadult": true,
+    "water": false,
+    "pet": false,
+    "adultsize": "small",
+    "syllablecount": 2,
+    "letters": 9,
+    "feathers": true,
+    "fourlegs": false
+   }
+  },
+  {
+   "id": "leveret",
+   "name": "Leveret",
+   "aliases": [
+    "leverets"
+   ],
+   "pop": 25,
+   "tags": {
+    "group": "mammal",
+    "farm": false,
+    "many": false,
+    "ending": "et",
+    "likeadult": true,
+    "water": false,
+    "pet": false,
+    "adultsize": "small",
+    "syllablecount": 3,
+    "letters": 7,
+    "feathers": false,
+    "fourlegs": true
+   }
+  },
+  {
+   "id": "heifer",
+   "name": "Heifer",
+   "aliases": [
+    "heifers"
+   ],
+   "pop": 25,
+   "tags": {
+    "group": "mammal",
+    "farm": true,
+    "many": false,
+    "ending": "other",
+    "likeadult": true,
+    "water": false,
+    "pet": false,
+    "adultsize": "large",
+    "syllablecount": 2,
+    "letters": 6,
+    "feathers": false,
+    "fourlegs": true
+   }
+  },
+  {
+   "id": "cockerel",
+   "name": "Cockerel",
+   "aliases": [
+    "cockerels"
+   ],
+   "pop": 25,
+   "tags": {
+    "group": "bird",
+    "farm": true,
+    "many": false,
+    "ending": "other",
+    "likeadult": true,
+    "water": false,
+    "pet": false,
+    "adultsize": "small",
+    "syllablecount": 3,
+    "letters": 8,
+    "feathers": true,
+    "fourlegs": false
+   }
+  },
+  {
+   "id": "grub",
+   "name": "Grub",
+   "aliases": [
+    "grubs"
+   ],
+   "pop": 20,
+   "tags": {
+    "group": "insect",
+    "farm": false,
+    "many": true,
+    "ending": "other",
+    "likeadult": false,
+    "water": false,
+    "pet": false,
+    "adultsize": "small",
+    "syllablecount": 1,
+    "letters": 4,
+    "feathers": false,
+    "fourlegs": false
+   }
+  },
+  {
+   "id": "infant",
+   "name": "Infant",
+   "pop": 20,
+   "tags": {
+    "group": "mammal",
+    "farm": false,
+    "many": false,
+    "ending": "other",
+    "likeadult": true,
+    "water": false,
+    "pet": false,
+    "adultsize": "medium",
+    "syllablecount": 2,
+    "letters": 6,
+    "feathers": false,
+    "fourlegs": false
+   }
+  },
+  {
+   "id": "yearling",
+   "name": "Yearling",
+   "aliases": [
+    "yearlings"
+   ],
+   "pop": 20,
+   "tags": {
+    "group": "mammal",
+    "farm": true,
+    "many": true,
+    "ending": "ling",
+    "likeadult": true,
+    "water": false,
+    "pet": false,
+    "adultsize": "large",
+    "syllablecount": 2,
+    "letters": 8,
+    "feathers": false,
+    "fourlegs": true
+   }
+  },
+  {
+   "id": "elver",
+   "name": "Elver",
+   "aliases": [
+    "elvers"
+   ],
+   "pop": 15,
+   "tags": {
+    "group": "fish",
+    "farm": false,
+    "many": false,
+    "ending": "other",
+    "likeadult": true,
+    "water": true,
+    "pet": false,
+    "adultsize": "small",
+    "syllablecount": 2,
+    "letters": 5,
+    "feathers": false,
+    "fourlegs": false
+   }
+  },
+  {
+   "id": "spiderling",
+   "name": "Spiderling",
+   "aliases": [
+    "spiderlings"
+   ],
+   "pop": 15,
+   "tags": {
+    "group": "insect",
+    "farm": false,
+    "many": false,
+    "ending": "ling",
+    "likeadult": true,
+    "water": false,
+    "pet": false,
+    "adultsize": "small",
+    "syllablecount": 3,
+    "letters": 10,
+    "feathers": false,
+    "fourlegs": false
+   }
+  },
+  {
+   "id": "nymph",
+   "name": "Nymph",
+   "aliases": [
+    "nymphs"
+   ],
+   "pop": 15,
+   "tags": {
+    "group": "insect",
+    "farm": false,
+    "many": true,
+    "ending": "other",
+    "likeadult": true,
+    "water": true,
+    "pet": false,
+    "adultsize": "small",
+    "syllablecount": 1,
+    "letters": 5,
+    "feathers": false,
+    "fourlegs": false
+   }
+  },
+  {
+   "id": "hoglet",
+   "name": "Hoglet",
+   "aliases": [
+    "hoglets"
+   ],
+   "pop": 15,
+   "tags": {
+    "group": "mammal",
+    "farm": false,
+    "many": false,
+    "ending": "let",
+    "likeadult": true,
+    "water": false,
+    "pet": false,
+    "adultsize": "small",
+    "syllablecount": 2,
+    "letters": 6,
+    "feathers": false,
+    "fourlegs": true
+   }
+  },
+  {
+   "id": "puggle",
+   "name": "Puggle",
+   "aliases": [
+    "puggles"
+   ],
+   "pop": 15,
+   "tags": {
+    "group": "mammal",
+    "farm": false,
+    "many": true,
+    "ending": "other",
+    "likeadult": false,
+    "water": false,
+    "pet": false,
+    "adultsize": "medium",
+    "syllablecount": 2,
+    "letters": 6,
+    "feathers": false,
+    "fourlegs": true
+   }
+  },
+  {
+   "id": "nestling",
+   "name": "Nestling",
+   "aliases": [
+    "nestlings"
+   ],
+   "pop": 15,
+   "tags": {
+    "group": "bird",
+    "farm": false,
+    "many": true,
+    "ending": "ling",
+    "likeadult": true,
+    "water": false,
+    "pet": false,
+    "adultsize": "small",
+    "syllablecount": 2,
+    "letters": 8,
+    "feathers": true,
+    "fourlegs": false
+   }
+  },
+  {
+   "id": "toddler",
+   "name": "Toddler",
+   "pop": 15,
+   "tags": {
+    "group": "mammal",
+    "farm": false,
+    "many": false,
+    "ending": "other",
+    "likeadult": true,
+    "water": false,
+    "pet": false,
+    "adultsize": "medium",
+    "syllablecount": 2,
+    "letters": 7,
+    "feathers": false,
+    "fourlegs": false
+   }
+  },
+  {
+   "id": "whelp",
+   "name": "Whelp",
+   "aliases": [
+    "whelps"
+   ],
+   "pop": 15,
+   "tags": {
+    "group": "mammal",
+    "farm": false,
+    "many": true,
+    "ending": "other",
+    "likeadult": true,
+    "water": false,
+    "pet": true,
+    "adultsize": "medium",
+    "syllablecount": 1,
+    "letters": 5,
+    "feathers": false,
+    "fourlegs": true
+   }
+  },
+  {
+   "id": "froglet",
+   "name": "Froglet",
+   "aliases": [
+    "froglets"
+   ],
+   "pop": 15,
+   "tags": {
+    "group": "amphibian",
+    "farm": false,
+    "many": false,
+    "ending": "let",
+    "likeadult": true,
+    "water": true,
+    "pet": false,
+    "adultsize": "small",
+    "syllablecount": 2,
+    "letters": 7,
+    "feathers": false,
+    "fourlegs": true
+   }
+  },
+  {
+   "id": "squab",
+   "name": "Squab",
+   "pop": 10,
+   "tags": {
+    "group": "bird",
+    "farm": false,
+    "many": false,
+    "ending": "other",
+    "likeadult": true,
+    "water": false,
+    "pet": false,
+    "adultsize": "small",
+    "syllablecount": 1,
+    "letters": 5,
+    "feathers": true,
+    "fourlegs": false
+   }
+  },
+  {
+   "id": "poult",
+   "name": "Poult",
+   "aliases": [
+    "poults"
+   ],
+   "pop": 10,
+   "tags": {
+    "group": "bird",
+    "farm": true,
+    "many": false,
+    "ending": "other",
+    "likeadult": true,
+    "water": false,
+    "pet": false,
+    "adultsize": "medium",
+    "syllablecount": 1,
+    "letters": 5,
+    "feathers": true,
+    "fourlegs": false
+   }
+  },
+  {
+   "id": "cria",
+   "name": "Cria",
+   "pop": 10,
+   "tags": {
+    "group": "mammal",
+    "farm": true,
+    "many": false,
+    "ending": "other",
+    "likeadult": true,
+    "water": false,
+    "pet": false,
+    "adultsize": "large",
+    "syllablecount": 2,
+    "letters": 4,
+    "feathers": false,
+    "fourlegs": true
+   }
+  },
+  {
+   "id": "pullet",
+   "name": "Pullet",
+   "aliases": [
+    "pullets"
+   ],
+   "pop": 10,
+   "tags": {
+    "group": "bird",
+    "farm": true,
+    "many": false,
+    "ending": "let",
+    "likeadult": true,
+    "water": false,
+    "pet": false,
+    "adultsize": "small",
+    "syllablecount": 2,
+    "letters": 6,
+    "feathers": true,
+    "fourlegs": false
+   }
+  },
+  {
+   "id": "pinkie",
+   "name": "Pinkie",
+   "aliases": [
+    "pinky"
+   ],
+   "pop": 10,
+   "tags": {
+    "group": "mammal",
+    "farm": false,
+    "many": true,
+    "ending": "other",
+    "likeadult": false,
+    "water": false,
+    "pet": true,
+    "adultsize": "small",
+    "syllablecount": 2,
+    "letters": 6,
+    "feathers": false,
+    "fourlegs": true
+   }
+  },
+  {
+   "id": "eyas",
+   "name": "Eyas",
+   "pop": 5,
+   "tags": {
+    "group": "bird",
+    "farm": false,
+    "many": false,
+    "ending": "other",
+    "likeadult": true,
+    "water": false,
+    "pet": false,
+    "adultsize": "medium",
+    "syllablecount": 2,
+    "letters": 4,
+    "feathers": true,
+    "fourlegs": false
+   }
+  },
+  {
+   "id": "parr",
+   "name": "Parr",
+   "aliases": [
+    "smolt"
+   ],
+   "pop": 5,
+   "tags": {
+    "group": "fish",
+    "farm": false,
+    "many": false,
+    "ending": "other",
+    "likeadult": true,
+    "water": true,
+    "pet": false,
+    "adultsize": "medium",
+    "syllablecount": 1,
+    "letters": 4,
+    "feathers": false,
+    "fourlegs": false
+   }
+  },
+  {
+   "id": "alevin",
+   "name": "Alevin",
+   "pop": 5,
+   "tags": {
+    "group": "fish",
+    "farm": false,
+    "many": false,
+    "ending": "other",
+    "likeadult": false,
+    "water": true,
+    "pet": false,
+    "adultsize": "medium",
+    "syllablecount": 3,
+    "letters": 6,
+    "feathers": false,
+    "fourlegs": false
+   }
+  },
+  {
+   "id": "spat",
+   "name": "Spat",
+   "pop": 5,
+   "tags": {
+    "group": "other",
+    "farm": false,
+    "many": true,
+    "ending": "other",
+    "likeadult": false,
+    "water": true,
+    "pet": false,
+    "adultsize": "small",
+    "syllablecount": 1,
+    "letters": 4,
+    "feathers": false,
+    "fourlegs": false
+   }
+  },
+  {
+   "id": "shoat",
+   "name": "Shoat",
+   "pop": 5,
+   "tags": {
+    "group": "mammal",
+    "farm": true,
+    "many": false,
+    "ending": "other",
+    "likeadult": true,
+    "water": false,
+    "pet": false,
+    "adultsize": "large",
+    "syllablecount": 1,
+    "letters": 5,
+    "feathers": false,
+    "fourlegs": true
+   }
+  },
+  {
+   "id": "keet",
+   "name": "Keet",
+   "pop": 3,
+   "tags": {
+    "group": "bird",
+    "farm": true,
+    "many": false,
+    "ending": "other",
+    "likeadult": true,
+    "water": false,
+    "pet": false,
+    "adultsize": "medium",
+    "syllablecount": 1,
+    "letters": 4,
+    "feathers": true,
+    "fourlegs": false
+   }
+  }
+ ]
+}

@@ -1,0 +1,50 @@
+{
+  "id": "sacity-high",
+  "area": "world",
+  "prompt": "Name a city in South America",
+  "poolId": "sacity",
+  "difficulty": "medium",
+  "vein": "Small cities high in the Andes",
+  "filters": [
+    {
+      "rule": "Spanish-speaking",
+      "test": {
+        "tag": "language",
+        "op": "==",
+        "value": "spanish"
+      }
+    },
+    {
+      "rule": "Never hosted World Cup games",
+      "test": {
+        "tag": "worldcup",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Over 2,500 m above sea level",
+      "test": {
+        "tag": "elevation",
+        "op": ">=",
+        "value": 2500
+      }
+    },
+    {
+      "rule": "Not in Colombia",
+      "test": {
+        "tag": "country",
+        "op": "!=",
+        "value": "colombia"
+      }
+    },
+    {
+      "rule": "Fewer than a million people",
+      "test": {
+        "tag": "population",
+        "op": "<",
+        "value": 1000
+      }
+    }
+  ]
+}

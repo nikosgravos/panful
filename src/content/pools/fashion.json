@@ -1,0 +1,1236 @@
+{
+ "id": "fashion",
+ "title": "Fashion and clothing brands",
+ "rules": "A fashion, clothing or shoe brand (Gucci, Nike, Zara). Jewellery and watch brands don't count. from = the country it was founded in: italy, france, usa, uk, spain, germany, japan, other. founded = the year it was founded. kind = what it's best known for: luxury, sportswear, highstreet (cheap everyday fashion), denim, streetwear, outdoor, shoes. namedperson = named after a real person (usually its founder). animallogo = its logo shows an animal. initials = its logo is the brand's initials or letters (CC, GG, LV). parent = who owns it: lvmh, kering, independent, other. designerwoman = founded by a woman (or co-founded). shoes = best known for its shoes or trainers.",
+ "source": "Hand-made list: scripts/pools/lists/fashion.txt (npm run pool:list fashion)",
+ "built": "2026-12-12",
+ "answers": [
+  {
+   "id": "gucci",
+   "name": "Gucci",
+   "pop": 100,
+   "tags": {
+    "from": "italy",
+    "founded": 1921,
+    "kind": "luxury",
+    "namedperson": true,
+    "animallogo": false,
+    "initials": true,
+    "parent": "kering",
+    "designerwoman": false,
+    "shoes": false
+   }
+  },
+  {
+   "id": "nike",
+   "name": "Nike",
+   "pop": 95,
+   "tags": {
+    "from": "usa",
+    "founded": 1964,
+    "kind": "sportswear",
+    "namedperson": false,
+    "animallogo": false,
+    "initials": false,
+    "parent": "independent",
+    "designerwoman": false,
+    "shoes": true
+   }
+  },
+  {
+   "id": "louis-vuitton",
+   "name": "Louis Vuitton",
+   "aliases": [
+    "lv"
+   ],
+   "pop": 90,
+   "tags": {
+    "from": "france",
+    "founded": 1854,
+    "kind": "luxury",
+    "namedperson": true,
+    "animallogo": false,
+    "initials": true,
+    "parent": "lvmh",
+    "designerwoman": false,
+    "shoes": false
+   }
+  },
+  {
+   "id": "chanel",
+   "name": "Chanel",
+   "aliases": [
+    "coco chanel"
+   ],
+   "pop": 90,
+   "tags": {
+    "from": "france",
+    "founded": 1910,
+    "kind": "luxury",
+    "namedperson": true,
+    "animallogo": false,
+    "initials": true,
+    "parent": "independent",
+    "designerwoman": true,
+    "shoes": false
+   }
+  },
+  {
+   "id": "prada",
+   "name": "Prada",
+   "pop": 85,
+   "tags": {
+    "from": "italy",
+    "founded": 1913,
+    "kind": "luxury",
+    "namedperson": true,
+    "animallogo": false,
+    "initials": false,
+    "parent": "independent",
+    "designerwoman": false,
+    "shoes": false
+   }
+  },
+  {
+   "id": "adidas",
+   "name": "Adidas",
+   "pop": 85,
+   "tags": {
+    "from": "germany",
+    "founded": 1949,
+    "kind": "sportswear",
+    "namedperson": true,
+    "animallogo": false,
+    "initials": false,
+    "parent": "independent",
+    "designerwoman": false,
+    "shoes": true
+   }
+  },
+  {
+   "id": "zara",
+   "name": "Zara",
+   "pop": 75,
+   "tags": {
+    "from": "spain",
+    "founded": 1975,
+    "kind": "highstreet",
+    "namedperson": false,
+    "animallogo": false,
+    "initials": false,
+    "parent": "other",
+    "designerwoman": false,
+    "shoes": false
+   }
+  },
+  {
+   "id": "dior",
+   "name": "Dior",
+   "aliases": [
+    "christian dior"
+   ],
+   "pop": 75,
+   "tags": {
+    "from": "france",
+    "founded": 1946,
+    "kind": "luxury",
+    "namedperson": true,
+    "animallogo": false,
+    "initials": true,
+    "parent": "lvmh",
+    "designerwoman": false,
+    "shoes": false
+   }
+  },
+  {
+   "id": "versace",
+   "name": "Versace",
+   "pop": 70,
+   "tags": {
+    "from": "italy",
+    "founded": 1978,
+    "kind": "luxury",
+    "namedperson": true,
+    "animallogo": false,
+    "initials": false,
+    "parent": "other",
+    "designerwoman": false,
+    "shoes": false
+   }
+  },
+  {
+   "id": "armani",
+   "name": "Armani",
+   "aliases": [
+    "giorgio armani",
+    "emporio armani"
+   ],
+   "pop": 65,
+   "tags": {
+    "from": "italy",
+    "founded": 1975,
+    "kind": "luxury",
+    "namedperson": true,
+    "animallogo": true,
+    "initials": true,
+    "parent": "independent",
+    "designerwoman": false,
+    "shoes": false
+   }
+  },
+  {
+   "id": "h-m",
+   "name": "H&M",
+   "aliases": [
+    "h and m",
+    "hennes & mauritz"
+   ],
+   "pop": 65,
+   "tags": {
+    "from": "other",
+    "founded": 1947,
+    "kind": "highstreet",
+    "namedperson": true,
+    "animallogo": false,
+    "initials": true,
+    "parent": "independent",
+    "designerwoman": false,
+    "shoes": false
+   }
+  },
+  {
+   "id": "burberry",
+   "name": "Burberry",
+   "pop": 60,
+   "tags": {
+    "from": "uk",
+    "founded": 1856,
+    "kind": "luxury",
+    "namedperson": true,
+    "animallogo": true,
+    "initials": false,
+    "parent": "independent",
+    "designerwoman": false,
+    "shoes": false
+   }
+  },
+  {
+   "id": "levi-s",
+   "name": "Levi's",
+   "aliases": [
+    "levis",
+    "levi strauss"
+   ],
+   "pop": 60,
+   "tags": {
+    "from": "usa",
+    "founded": 1853,
+    "kind": "denim",
+    "namedperson": true,
+    "animallogo": false,
+    "initials": false,
+    "parent": "independent",
+    "designerwoman": false,
+    "shoes": false
+   }
+  },
+  {
+   "id": "puma",
+   "name": "Puma",
+   "pop": 60,
+   "tags": {
+    "from": "germany",
+    "founded": 1948,
+    "kind": "sportswear",
+    "namedperson": false,
+    "animallogo": true,
+    "initials": false,
+    "parent": "other",
+    "designerwoman": false,
+    "shoes": true
+   }
+  },
+  {
+   "id": "calvin-klein",
+   "name": "Calvin Klein",
+   "aliases": [
+    "ck"
+   ],
+   "pop": 55,
+   "tags": {
+    "from": "usa",
+    "founded": 1968,
+    "kind": "luxury",
+    "namedperson": true,
+    "animallogo": false,
+    "initials": true,
+    "parent": "other",
+    "designerwoman": false,
+    "shoes": false
+   }
+  },
+  {
+   "id": "ralph-lauren",
+   "name": "Ralph Lauren",
+   "aliases": [
+    "polo ralph lauren",
+    "polo"
+   ],
+   "pop": 55,
+   "tags": {
+    "from": "usa",
+    "founded": 1967,
+    "kind": "luxury",
+    "namedperson": true,
+    "animallogo": true,
+    "initials": false,
+    "parent": "independent",
+    "designerwoman": false,
+    "shoes": false
+   }
+  },
+  {
+   "id": "hermes",
+   "name": "Hermès",
+   "aliases": [
+    "hermes"
+   ],
+   "pop": 55,
+   "tags": {
+    "from": "france",
+    "founded": 1837,
+    "kind": "luxury",
+    "namedperson": true,
+    "animallogo": true,
+    "initials": false,
+    "parent": "independent",
+    "designerwoman": false,
+    "shoes": false
+   }
+  },
+  {
+   "id": "dolce-gabbana",
+   "name": "Dolce & Gabbana",
+   "aliases": [
+    "dolce and gabbana",
+    "d&g"
+   ],
+   "pop": 50,
+   "tags": {
+    "from": "italy",
+    "founded": 1985,
+    "kind": "luxury",
+    "namedperson": true,
+    "animallogo": false,
+    "initials": true,
+    "parent": "independent",
+    "designerwoman": false,
+    "shoes": false
+   }
+  },
+  {
+   "id": "balenciaga",
+   "name": "Balenciaga",
+   "pop": 50,
+   "tags": {
+    "from": "other",
+    "founded": 1917,
+    "kind": "luxury",
+    "namedperson": true,
+    "animallogo": false,
+    "initials": false,
+    "parent": "kering",
+    "designerwoman": false,
+    "shoes": false
+   }
+  },
+  {
+   "id": "tommy-hilfiger",
+   "name": "Tommy Hilfiger",
+   "pop": 50,
+   "tags": {
+    "from": "usa",
+    "founded": 1985,
+    "kind": "luxury",
+    "namedperson": true,
+    "animallogo": false,
+    "initials": false,
+    "parent": "other",
+    "designerwoman": false,
+    "shoes": false
+   }
+  },
+  {
+   "id": "lacoste",
+   "name": "Lacoste",
+   "pop": 50,
+   "tags": {
+    "from": "france",
+    "founded": 1933,
+    "kind": "sportswear",
+    "namedperson": true,
+    "animallogo": true,
+    "initials": false,
+    "parent": "other",
+    "designerwoman": false,
+    "shoes": false
+   }
+  },
+  {
+   "id": "converse",
+   "name": "Converse",
+   "pop": 50,
+   "tags": {
+    "from": "usa",
+    "founded": 1908,
+    "kind": "shoes",
+    "namedperson": true,
+    "animallogo": false,
+    "initials": false,
+    "parent": "other",
+    "designerwoman": false,
+    "shoes": true
+   }
+  },
+  {
+   "id": "fendi",
+   "name": "Fendi",
+   "pop": 45,
+   "tags": {
+    "from": "italy",
+    "founded": 1925,
+    "kind": "luxury",
+    "namedperson": true,
+    "animallogo": false,
+    "initials": true,
+    "parent": "lvmh",
+    "designerwoman": true,
+    "shoes": false
+   }
+  },
+  {
+   "id": "yves-saint-laurent",
+   "name": "Yves Saint Laurent",
+   "aliases": [
+    "ysl",
+    "saint laurent"
+   ],
+   "pop": 45,
+   "tags": {
+    "from": "france",
+    "founded": 1961,
+    "kind": "luxury",
+    "namedperson": true,
+    "animallogo": false,
+    "initials": true,
+    "parent": "kering",
+    "designerwoman": false,
+    "shoes": false
+   }
+  },
+  {
+   "id": "uniqlo",
+   "name": "Uniqlo",
+   "pop": 45,
+   "tags": {
+    "from": "japan",
+    "founded": 1984,
+    "kind": "highstreet",
+    "namedperson": false,
+    "animallogo": false,
+    "initials": false,
+    "parent": "other",
+    "designerwoman": false,
+    "shoes": false
+   }
+  },
+  {
+   "id": "gap",
+   "name": "Gap",
+   "pop": 45,
+   "tags": {
+    "from": "usa",
+    "founded": 1969,
+    "kind": "highstreet",
+    "namedperson": false,
+    "animallogo": false,
+    "initials": false,
+    "parent": "other",
+    "designerwoman": false,
+    "shoes": false
+   }
+  },
+  {
+   "id": "primark",
+   "name": "Primark",
+   "aliases": [
+    "penneys"
+   ],
+   "pop": 45,
+   "tags": {
+    "from": "other",
+    "founded": 1969,
+    "kind": "highstreet",
+    "namedperson": false,
+    "animallogo": false,
+    "initials": false,
+    "parent": "other",
+    "designerwoman": false,
+    "shoes": false
+   }
+  },
+  {
+   "id": "vans",
+   "name": "Vans",
+   "pop": 45,
+   "tags": {
+    "from": "usa",
+    "founded": 1966,
+    "kind": "shoes",
+    "namedperson": false,
+    "animallogo": false,
+    "initials": false,
+    "parent": "other",
+    "designerwoman": false,
+    "shoes": true
+   }
+  },
+  {
+   "id": "the-north-face",
+   "name": "The North Face",
+   "aliases": [
+    "north face"
+   ],
+   "pop": 45,
+   "tags": {
+    "from": "usa",
+    "founded": 1966,
+    "kind": "outdoor",
+    "namedperson": false,
+    "animallogo": false,
+    "initials": false,
+    "parent": "other",
+    "designerwoman": true,
+    "shoes": false
+   }
+  },
+  {
+   "id": "givenchy",
+   "name": "Givenchy",
+   "pop": 40,
+   "tags": {
+    "from": "france",
+    "founded": 1952,
+    "kind": "luxury",
+    "namedperson": true,
+    "animallogo": false,
+    "initials": true,
+    "parent": "lvmh",
+    "designerwoman": false,
+    "shoes": false
+   }
+  },
+  {
+   "id": "reebok",
+   "name": "Reebok",
+   "pop": 40,
+   "tags": {
+    "from": "uk",
+    "founded": 1958,
+    "kind": "sportswear",
+    "namedperson": false,
+    "animallogo": false,
+    "initials": false,
+    "parent": "other",
+    "designerwoman": false,
+    "shoes": true
+   }
+  },
+  {
+   "id": "dr-martens",
+   "name": "Dr. Martens",
+   "aliases": [
+    "doc martens",
+    "dr martens",
+    "docs"
+   ],
+   "pop": 40,
+   "tags": {
+    "from": "uk",
+    "founded": 1960,
+    "kind": "shoes",
+    "namedperson": true,
+    "animallogo": false,
+    "initials": false,
+    "parent": "independent",
+    "designerwoman": false,
+    "shoes": true
+   }
+  },
+  {
+   "id": "supreme",
+   "name": "Supreme",
+   "pop": 40,
+   "tags": {
+    "from": "usa",
+    "founded": 1994,
+    "kind": "streetwear",
+    "namedperson": false,
+    "animallogo": false,
+    "initials": false,
+    "parent": "other",
+    "designerwoman": false,
+    "shoes": false
+   }
+  },
+  {
+   "id": "valentino",
+   "name": "Valentino",
+   "pop": 35,
+   "tags": {
+    "from": "italy",
+    "founded": 1960,
+    "kind": "luxury",
+    "namedperson": true,
+    "animallogo": false,
+    "initials": true,
+    "parent": "other",
+    "designerwoman": false,
+    "shoes": false
+   }
+  },
+  {
+   "id": "under-armour",
+   "name": "Under Armour",
+   "pop": 35,
+   "tags": {
+    "from": "usa",
+    "founded": 1996,
+    "kind": "sportswear",
+    "namedperson": false,
+    "animallogo": false,
+    "initials": true,
+    "parent": "independent",
+    "designerwoman": false,
+    "shoes": false
+   }
+  },
+  {
+   "id": "timberland",
+   "name": "Timberland",
+   "pop": 35,
+   "tags": {
+    "from": "usa",
+    "founded": 1952,
+    "kind": "shoes",
+    "namedperson": false,
+    "animallogo": false,
+    "initials": false,
+    "parent": "other",
+    "designerwoman": false,
+    "shoes": true
+   }
+  },
+  {
+   "id": "crocs",
+   "name": "Crocs",
+   "pop": 35,
+   "tags": {
+    "from": "usa",
+    "founded": 2002,
+    "kind": "shoes",
+    "namedperson": false,
+    "animallogo": true,
+    "initials": false,
+    "parent": "independent",
+    "designerwoman": false,
+    "shoes": true
+   }
+  },
+  {
+   "id": "abercrombie-fitch",
+   "name": "Abercrombie & Fitch",
+   "aliases": [
+    "abercrombie",
+    "a&f"
+   ],
+   "pop": 35,
+   "tags": {
+    "from": "usa",
+    "founded": 1892,
+    "kind": "highstreet",
+    "namedperson": true,
+    "animallogo": true,
+    "initials": false,
+    "parent": "independent",
+    "designerwoman": false,
+    "shoes": false
+   }
+  },
+  {
+   "id": "hugo-boss",
+   "name": "Hugo Boss",
+   "aliases": [
+    "boss"
+   ],
+   "pop": 35,
+   "tags": {
+    "from": "germany",
+    "founded": 1924,
+    "kind": "luxury",
+    "namedperson": true,
+    "animallogo": false,
+    "initials": false,
+    "parent": "independent",
+    "designerwoman": false,
+    "shoes": false
+   }
+  },
+  {
+   "id": "shein",
+   "name": "Shein",
+   "pop": 35,
+   "tags": {
+    "from": "other",
+    "founded": 2008,
+    "kind": "highstreet",
+    "namedperson": false,
+    "animallogo": false,
+    "initials": false,
+    "parent": "independent",
+    "designerwoman": false,
+    "shoes": false
+   }
+  },
+  {
+   "id": "new-balance",
+   "name": "New Balance",
+   "pop": 35,
+   "tags": {
+    "from": "usa",
+    "founded": 1906,
+    "kind": "shoes",
+    "namedperson": false,
+    "animallogo": false,
+    "initials": true,
+    "parent": "independent",
+    "designerwoman": false,
+    "shoes": true
+   }
+  },
+  {
+   "id": "jordan",
+   "name": "Jordan",
+   "aliases": [
+    "air jordan"
+   ],
+   "pop": 35,
+   "tags": {
+    "from": "usa",
+    "founded": 1984,
+    "kind": "shoes",
+    "namedperson": true,
+    "animallogo": false,
+    "initials": false,
+    "parent": "other",
+    "designerwoman": false,
+    "shoes": true
+   }
+  },
+  {
+   "id": "victoria-s-secret",
+   "name": "Victoria's Secret",
+   "aliases": [
+    "victorias secret"
+   ],
+   "pop": 35,
+   "tags": {
+    "from": "usa",
+    "founded": 1977,
+    "kind": "highstreet",
+    "namedperson": true,
+    "animallogo": false,
+    "initials": false,
+    "parent": "independent",
+    "designerwoman": false,
+    "shoes": false
+   }
+  },
+  {
+   "id": "patagonia",
+   "name": "Patagonia",
+   "pop": 30,
+   "tags": {
+    "from": "usa",
+    "founded": 1973,
+    "kind": "outdoor",
+    "namedperson": false,
+    "animallogo": false,
+    "initials": false,
+    "parent": "independent",
+    "designerwoman": false,
+    "shoes": false
+   }
+  },
+  {
+   "id": "ugg",
+   "name": "Ugg",
+   "aliases": [
+    "uggs"
+   ],
+   "pop": 30,
+   "tags": {
+    "from": "other",
+    "founded": 1978,
+    "kind": "shoes",
+    "namedperson": false,
+    "animallogo": false,
+    "initials": false,
+    "parent": "other",
+    "designerwoman": false,
+    "shoes": true
+   }
+  },
+  {
+   "id": "diesel",
+   "name": "Diesel",
+   "pop": 30,
+   "tags": {
+    "from": "italy",
+    "founded": 1978,
+    "kind": "denim",
+    "namedperson": false,
+    "animallogo": false,
+    "initials": false,
+    "parent": "other",
+    "designerwoman": false,
+    "shoes": false
+   }
+  },
+  {
+   "id": "michael-kors",
+   "name": "Michael Kors",
+   "pop": 30,
+   "tags": {
+    "from": "usa",
+    "founded": 1981,
+    "kind": "luxury",
+    "namedperson": true,
+    "animallogo": false,
+    "initials": true,
+    "parent": "other",
+    "designerwoman": false,
+    "shoes": false
+   }
+  },
+  {
+   "id": "lululemon",
+   "name": "Lululemon",
+   "pop": 30,
+   "tags": {
+    "from": "other",
+    "founded": 1998,
+    "kind": "sportswear",
+    "namedperson": false,
+    "animallogo": false,
+    "initials": false,
+    "parent": "independent",
+    "designerwoman": false,
+    "shoes": false
+   }
+  },
+  {
+   "id": "jimmy-choo",
+   "name": "Jimmy Choo",
+   "pop": 30,
+   "tags": {
+    "from": "uk",
+    "founded": 1996,
+    "kind": "shoes",
+    "namedperson": true,
+    "animallogo": false,
+    "initials": false,
+    "parent": "other",
+    "designerwoman": true,
+    "shoes": true
+   }
+  },
+  {
+   "id": "christian-louboutin",
+   "name": "Christian Louboutin",
+   "aliases": [
+    "louboutin"
+   ],
+   "pop": 30,
+   "tags": {
+    "from": "france",
+    "founded": 1991,
+    "kind": "shoes",
+    "namedperson": true,
+    "animallogo": false,
+    "initials": false,
+    "parent": "independent",
+    "designerwoman": false,
+    "shoes": true
+   }
+  },
+  {
+   "id": "off-white",
+   "name": "Off-White",
+   "aliases": [
+    "off white"
+   ],
+   "pop": 25,
+   "tags": {
+    "from": "italy",
+    "founded": 2012,
+    "kind": "streetwear",
+    "namedperson": false,
+    "animallogo": false,
+    "initials": false,
+    "parent": "other",
+    "designerwoman": false,
+    "shoes": false
+   }
+  },
+  {
+   "id": "stone-island",
+   "name": "Stone Island",
+   "pop": 25,
+   "tags": {
+    "from": "italy",
+    "founded": 1982,
+    "kind": "streetwear",
+    "namedperson": false,
+    "animallogo": false,
+    "initials": false,
+    "parent": "other",
+    "designerwoman": false,
+    "shoes": false
+   }
+  },
+  {
+   "id": "moncler",
+   "name": "Moncler",
+   "pop": 25,
+   "tags": {
+    "from": "france",
+    "founded": 1952,
+    "kind": "outdoor",
+    "namedperson": false,
+    "animallogo": false,
+    "initials": false,
+    "parent": "independent",
+    "designerwoman": false,
+    "shoes": false
+   }
+  },
+  {
+   "id": "guess",
+   "name": "Guess",
+   "pop": 25,
+   "tags": {
+    "from": "usa",
+    "founded": 1981,
+    "kind": "denim",
+    "namedperson": false,
+    "animallogo": false,
+    "initials": false,
+    "parent": "independent",
+    "designerwoman": false,
+    "shoes": false
+   }
+  },
+  {
+   "id": "mango",
+   "name": "Mango",
+   "pop": 25,
+   "tags": {
+    "from": "spain",
+    "founded": 1984,
+    "kind": "highstreet",
+    "namedperson": false,
+    "animallogo": false,
+    "initials": false,
+    "parent": "independent",
+    "designerwoman": false,
+    "shoes": false
+   }
+  },
+  {
+   "id": "hollister",
+   "name": "Hollister",
+   "pop": 25,
+   "tags": {
+    "from": "usa",
+    "founded": 2000,
+    "kind": "highstreet",
+    "namedperson": false,
+    "animallogo": true,
+    "initials": false,
+    "parent": "other",
+    "designerwoman": false,
+    "shoes": false
+   }
+  },
+  {
+   "id": "coach",
+   "name": "Coach",
+   "pop": 25,
+   "tags": {
+    "from": "usa",
+    "founded": 1941,
+    "kind": "luxury",
+    "namedperson": false,
+    "animallogo": true,
+    "initials": false,
+    "parent": "other",
+    "designerwoman": false,
+    "shoes": false
+   }
+  },
+  {
+   "id": "vivienne-westwood",
+   "name": "Vivienne Westwood",
+   "pop": 25,
+   "tags": {
+    "from": "uk",
+    "founded": 1971,
+    "kind": "luxury",
+    "namedperson": true,
+    "animallogo": false,
+    "initials": false,
+    "parent": "independent",
+    "designerwoman": true,
+    "shoes": false
+   }
+  },
+  {
+   "id": "alexander-mcqueen",
+   "name": "Alexander McQueen",
+   "aliases": [
+    "mcqueen"
+   ],
+   "pop": 25,
+   "tags": {
+    "from": "uk",
+    "founded": 1992,
+    "kind": "luxury",
+    "namedperson": true,
+    "animallogo": false,
+    "initials": false,
+    "parent": "kering",
+    "designerwoman": false,
+    "shoes": false
+   }
+  },
+  {
+   "id": "superdry",
+   "name": "Superdry",
+   "pop": 25,
+   "tags": {
+    "from": "uk",
+    "founded": 2003,
+    "kind": "highstreet",
+    "namedperson": false,
+    "animallogo": false,
+    "initials": false,
+    "parent": "independent",
+    "designerwoman": false,
+    "shoes": false
+   }
+  },
+  {
+   "id": "fila",
+   "name": "Fila",
+   "pop": 25,
+   "tags": {
+    "from": "italy",
+    "founded": 1911,
+    "kind": "sportswear",
+    "namedperson": true,
+    "animallogo": false,
+    "initials": true,
+    "parent": "other",
+    "designerwoman": false,
+    "shoes": true
+   }
+  },
+  {
+   "id": "topshop",
+   "name": "Topshop",
+   "pop": 25,
+   "tags": {
+    "from": "uk",
+    "founded": 1964,
+    "kind": "highstreet",
+    "namedperson": false,
+    "animallogo": false,
+    "initials": false,
+    "parent": "other",
+    "designerwoman": false,
+    "shoes": false
+   }
+  },
+  {
+   "id": "asics",
+   "name": "Asics",
+   "pop": 25,
+   "tags": {
+    "from": "japan",
+    "founded": 1949,
+    "kind": "shoes",
+    "namedperson": false,
+    "animallogo": false,
+    "initials": false,
+    "parent": "independent",
+    "designerwoman": false,
+    "shoes": true
+   }
+  },
+  {
+   "id": "stella-mccartney",
+   "name": "Stella McCartney",
+   "pop": 20,
+   "tags": {
+    "from": "uk",
+    "founded": 2001,
+    "kind": "luxury",
+    "namedperson": true,
+    "animallogo": false,
+    "initials": false,
+    "parent": "independent",
+    "designerwoman": true,
+    "shoes": false
+   }
+  },
+  {
+   "id": "paul-smith",
+   "name": "Paul Smith",
+   "pop": 20,
+   "tags": {
+    "from": "uk",
+    "founded": 1970,
+    "kind": "luxury",
+    "namedperson": true,
+    "animallogo": false,
+    "initials": false,
+    "parent": "independent",
+    "designerwoman": false,
+    "shoes": false
+   }
+  },
+  {
+   "id": "champion",
+   "name": "Champion",
+   "pop": 20,
+   "tags": {
+    "from": "usa",
+    "founded": 1919,
+    "kind": "sportswear",
+    "namedperson": false,
+    "animallogo": false,
+    "initials": true,
+    "parent": "other",
+    "designerwoman": false,
+    "shoes": false
+   }
+  },
+  {
+   "id": "marc-jacobs",
+   "name": "Marc Jacobs",
+   "pop": 20,
+   "tags": {
+    "from": "usa",
+    "founded": 1984,
+    "kind": "luxury",
+    "namedperson": true,
+    "animallogo": false,
+    "initials": true,
+    "parent": "other",
+    "designerwoman": false,
+    "shoes": false
+   }
+  },
+  {
+   "id": "tom-ford",
+   "name": "Tom Ford",
+   "pop": 20,
+   "tags": {
+    "from": "usa",
+    "founded": 2005,
+    "kind": "luxury",
+    "namedperson": true,
+    "animallogo": false,
+    "initials": false,
+    "parent": "other",
+    "designerwoman": false,
+    "shoes": false
+   }
+  },
+  {
+   "id": "kappa",
+   "name": "Kappa",
+   "pop": 15,
+   "tags": {
+    "from": "italy",
+    "founded": 1967,
+    "kind": "sportswear",
+    "namedperson": false,
+    "animallogo": false,
+    "initials": false,
+    "parent": "other",
+    "designerwoman": false,
+    "shoes": false
+   }
+  },
+  {
+   "id": "miu-miu",
+   "name": "Miu Miu",
+   "pop": 15,
+   "tags": {
+    "from": "italy",
+    "founded": 1993,
+    "kind": "luxury",
+    "namedperson": true,
+    "animallogo": false,
+    "initials": false,
+    "parent": "other",
+    "designerwoman": true,
+    "shoes": false
+   }
+  },
+  {
+   "id": "bottega-veneta",
+   "name": "Bottega Veneta",
+   "pop": 15,
+   "tags": {
+    "from": "italy",
+    "founded": 1966,
+    "kind": "luxury",
+    "namedperson": false,
+    "animallogo": false,
+    "initials": false,
+    "parent": "kering",
+    "designerwoman": false,
+    "shoes": false
+   }
+  },
+  {
+   "id": "le-coq-sportif",
+   "name": "Le Coq Sportif",
+   "pop": 10,
+   "tags": {
+    "from": "france",
+    "founded": 1882,
+    "kind": "sportswear",
+    "namedperson": false,
+    "animallogo": true,
+    "initials": false,
+    "parent": "other",
+    "designerwoman": false,
+    "shoes": false
+   }
+  }
+ ]
+}

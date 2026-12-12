@@ -1,0 +1,50 @@
+{
+  "id": "babyanimal-water",
+  "area": "nature",
+  "prompt": "Name a baby animal",
+  "poolId": "babyanimal",
+  "difficulty": "hard",
+  "vein": "Water babies unlike their parents",
+  "filters": [
+    {
+      "rule": "Not a farm animal's baby",
+      "test": {
+        "tag": "farm",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Not a pet's baby",
+      "test": {
+        "tag": "pet",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Doesn't walk on four legs",
+      "test": {
+        "tag": "fourlegs",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Looks nothing like its parents",
+      "test": {
+        "tag": "likeadult",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Grows up in water",
+      "test": {
+        "tag": "water",
+        "op": "==",
+        "value": true
+      }
+    }
+  ]
+}

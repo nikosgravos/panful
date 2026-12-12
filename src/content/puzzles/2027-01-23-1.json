@@ -1,0 +1,50 @@
+{
+  "id": "fabric-sporty",
+  "area": "home",
+  "prompt": "Name a fabric",
+  "poolId": "fabric",
+  "difficulty": "easy",
+  "vein": "Synthetic sportswear fabrics",
+  "filters": [
+    {
+      "rule": "Not used for wedding dresses",
+      "test": {
+        "tag": "wedding",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Doesn't come from an animal",
+      "test": {
+        "tag": "source",
+        "op": "!=",
+        "value": "animal"
+      }
+    },
+    {
+      "rule": "Not named after a place",
+      "test": {
+        "tag": "namedplace",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Used for sportswear",
+      "test": {
+        "tag": "sport",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "Man-made, not natural",
+      "test": {
+        "tag": "natural",
+        "op": "==",
+        "value": false
+      }
+    }
+  ]
+}

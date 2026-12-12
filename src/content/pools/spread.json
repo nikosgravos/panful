@@ -1,0 +1,1288 @@
+{
+ "id": "spread",
+ "title": "Dips and spreads",
+ "rules": "A dip or spread, by its usual name (hummus, jam, peanut butter, guacamole). Pouring sauces (ketchup, gravy) and drizzles (honey counts) are judged by everyday use: you dip into it or spread it. sweet = sweet rather than savoury. base = what it's mainly made of: dairy, fruit, nut, veg, bean, meat, fish, sugar, egg, yeast, oil. dip = mainly used as a dip (not spread on bread). from = where it comes from: mideast, greece, mexico, uk, usa, france, italy, australia, other. colour = its colour: white, brown, red, green, yellow, orange, black, pink, purple. toast = commonly spread on toast. vegan = usually contains no animal products. chunky = has visible chunks or pieces. spicy = usually spicy hot. fridge = kept in the fridge once opened. jar = usually bought in a jar.",
+ "source": "Hand-made list: scripts/pools/lists/spread.txt (npm run pool:list spread)",
+ "built": "2026-12-12",
+ "answers": [
+  {
+   "id": "peanut-butter",
+   "name": "Peanut butter",
+   "aliases": [
+    "pb"
+   ],
+   "pop": 95,
+   "tags": {
+    "sweet": false,
+    "base": "nut",
+    "dip": false,
+    "from": "usa",
+    "colour": "brown",
+    "toast": true,
+    "vegan": true,
+    "chunky": false,
+    "spicy": false,
+    "fridge": false,
+    "jar": true
+   }
+  },
+  {
+   "id": "hummus",
+   "name": "Hummus",
+   "aliases": [
+    "houmous",
+    "hummous"
+   ],
+   "pop": 90,
+   "tags": {
+    "sweet": false,
+    "base": "bean",
+    "dip": true,
+    "from": "mideast",
+    "colour": "yellow",
+    "toast": false,
+    "vegan": true,
+    "chunky": false,
+    "spicy": false,
+    "fridge": true,
+    "jar": false
+   }
+  },
+  {
+   "id": "guacamole",
+   "name": "Guacamole",
+   "aliases": [
+    "guac"
+   ],
+   "pop": 85,
+   "tags": {
+    "sweet": false,
+    "base": "veg",
+    "dip": true,
+    "from": "mexico",
+    "colour": "green",
+    "toast": false,
+    "vegan": true,
+    "chunky": true,
+    "spicy": false,
+    "fridge": true,
+    "jar": false
+   }
+  },
+  {
+   "id": "jam",
+   "name": "Jam",
+   "aliases": [
+    "jelly",
+    "preserves",
+    "strawberry jam"
+   ],
+   "pop": 85,
+   "tags": {
+    "sweet": true,
+    "base": "fruit",
+    "dip": false,
+    "from": "other",
+    "colour": "red",
+    "toast": true,
+    "vegan": true,
+    "chunky": false,
+    "spicy": false,
+    "fridge": true,
+    "jar": true
+   }
+  },
+  {
+   "id": "butter",
+   "name": "Butter",
+   "pop": 85,
+   "tags": {
+    "sweet": false,
+    "base": "dairy",
+    "dip": false,
+    "from": "other",
+    "colour": "yellow",
+    "toast": true,
+    "vegan": false,
+    "chunky": false,
+    "spicy": false,
+    "fridge": true,
+    "jar": false
+   }
+  },
+  {
+   "id": "nutella",
+   "name": "Nutella",
+   "aliases": [
+    "hazelnut spread"
+   ],
+   "pop": 80,
+   "tags": {
+    "sweet": true,
+    "base": "nut",
+    "dip": false,
+    "from": "italy",
+    "colour": "brown",
+    "toast": true,
+    "vegan": false,
+    "chunky": false,
+    "spicy": false,
+    "fridge": false,
+    "jar": true
+   }
+  },
+  {
+   "id": "salsa",
+   "name": "Salsa",
+   "aliases": [
+    "salsa dip",
+    "pico de gallo"
+   ],
+   "pop": 80,
+   "tags": {
+    "sweet": false,
+    "base": "veg",
+    "dip": true,
+    "from": "mexico",
+    "colour": "red",
+    "toast": false,
+    "vegan": true,
+    "chunky": true,
+    "spicy": true,
+    "fridge": true,
+    "jar": true
+   }
+  },
+  {
+   "id": "honey",
+   "name": "Honey",
+   "pop": 75,
+   "tags": {
+    "sweet": true,
+    "base": "sugar",
+    "dip": false,
+    "from": "other",
+    "colour": "yellow",
+    "toast": true,
+    "vegan": false,
+    "chunky": false,
+    "spicy": false,
+    "fridge": false,
+    "jar": true
+   }
+  },
+  {
+   "id": "cream-cheese",
+   "name": "Cream cheese",
+   "aliases": [
+    "philadelphia",
+    "philly"
+   ],
+   "pop": 65,
+   "tags": {
+    "sweet": false,
+    "base": "dairy",
+    "dip": false,
+    "from": "usa",
+    "colour": "white",
+    "toast": true,
+    "vegan": false,
+    "chunky": false,
+    "spicy": false,
+    "fridge": true,
+    "jar": false
+   }
+  },
+  {
+   "id": "marmite",
+   "name": "Marmite",
+   "pop": 65,
+   "tags": {
+    "sweet": false,
+    "base": "yeast",
+    "dip": false,
+    "from": "uk",
+    "colour": "black",
+    "toast": true,
+    "vegan": true,
+    "chunky": false,
+    "spicy": false,
+    "fridge": false,
+    "jar": true
+   }
+  },
+  {
+   "id": "mayonnaise",
+   "name": "Mayonnaise",
+   "aliases": [
+    "mayo"
+   ],
+   "pop": 65,
+   "tags": {
+    "sweet": false,
+    "base": "egg",
+    "dip": false,
+    "from": "france",
+    "colour": "white",
+    "toast": false,
+    "vegan": false,
+    "chunky": false,
+    "spicy": false,
+    "fridge": true,
+    "jar": true
+   }
+  },
+  {
+   "id": "tzatziki",
+   "name": "Tzatziki",
+   "aliases": [
+    "tsatsiki"
+   ],
+   "pop": 60,
+   "tags": {
+    "sweet": false,
+    "base": "dairy",
+    "dip": true,
+    "from": "greece",
+    "colour": "white",
+    "toast": false,
+    "vegan": false,
+    "chunky": true,
+    "spicy": false,
+    "fridge": true,
+    "jar": false
+   }
+  },
+  {
+   "id": "vegemite",
+   "name": "Vegemite",
+   "pop": 55,
+   "tags": {
+    "sweet": false,
+    "base": "yeast",
+    "dip": false,
+    "from": "australia",
+    "colour": "black",
+    "toast": true,
+    "vegan": true,
+    "chunky": false,
+    "spicy": false,
+    "fridge": false,
+    "jar": true
+   }
+  },
+  {
+   "id": "marmalade",
+   "name": "Marmalade",
+   "aliases": [
+    "orange marmalade"
+   ],
+   "pop": 55,
+   "tags": {
+    "sweet": true,
+    "base": "fruit",
+    "dip": false,
+    "from": "uk",
+    "colour": "orange",
+    "toast": true,
+    "vegan": true,
+    "chunky": true,
+    "spicy": false,
+    "fridge": true,
+    "jar": true
+   }
+  },
+  {
+   "id": "pesto",
+   "name": "Pesto",
+   "aliases": [
+    "basil pesto"
+   ],
+   "pop": 50,
+   "tags": {
+    "sweet": false,
+    "base": "veg",
+    "dip": false,
+    "from": "italy",
+    "colour": "green",
+    "toast": false,
+    "vegan": false,
+    "chunky": true,
+    "spicy": false,
+    "fridge": true,
+    "jar": true
+   }
+  },
+  {
+   "id": "baba-ganoush",
+   "name": "Baba ganoush",
+   "aliases": [
+    "baba ghanoush",
+    "baba ghanouj"
+   ],
+   "pop": 45,
+   "tags": {
+    "sweet": false,
+    "base": "veg",
+    "dip": true,
+    "from": "mideast",
+    "colour": "brown",
+    "toast": false,
+    "vegan": true,
+    "chunky": false,
+    "spicy": false,
+    "fridge": true,
+    "jar": false
+   }
+  },
+  {
+   "id": "ranch",
+   "name": "Ranch",
+   "aliases": [
+    "ranch dip",
+    "ranch dressing"
+   ],
+   "pop": 45,
+   "tags": {
+    "sweet": false,
+    "base": "dairy",
+    "dip": true,
+    "from": "usa",
+    "colour": "white",
+    "toast": false,
+    "vegan": false,
+    "chunky": false,
+    "spicy": false,
+    "fridge": true,
+    "jar": false
+   }
+  },
+  {
+   "id": "queso",
+   "name": "Queso",
+   "aliases": [
+    "queso dip",
+    "cheese dip"
+   ],
+   "pop": 45,
+   "tags": {
+    "sweet": false,
+    "base": "dairy",
+    "dip": true,
+    "from": "mexico",
+    "colour": "yellow",
+    "toast": false,
+    "vegan": false,
+    "chunky": false,
+    "spicy": true,
+    "fridge": true,
+    "jar": true
+   }
+  },
+  {
+   "id": "pate",
+   "name": "Pâté",
+   "aliases": [
+    "pate",
+    "liver pate"
+   ],
+   "pop": 45,
+   "tags": {
+    "sweet": false,
+    "base": "meat",
+    "dip": false,
+    "from": "france",
+    "colour": "brown",
+    "toast": true,
+    "vegan": false,
+    "chunky": false,
+    "spicy": false,
+    "fridge": true,
+    "jar": false
+   }
+  },
+  {
+   "id": "lemon-curd",
+   "name": "Lemon curd",
+   "pop": 40,
+   "tags": {
+    "sweet": true,
+    "base": "egg",
+    "dip": false,
+    "from": "uk",
+    "colour": "yellow",
+    "toast": true,
+    "vegan": false,
+    "chunky": false,
+    "spicy": false,
+    "fridge": true,
+    "jar": true
+   }
+  },
+  {
+   "id": "margarine",
+   "name": "Margarine",
+   "aliases": [
+    "marge"
+   ],
+   "pop": 40,
+   "tags": {
+    "sweet": false,
+    "base": "oil",
+    "dip": false,
+    "from": "france",
+    "colour": "yellow",
+    "toast": true,
+    "vegan": true,
+    "chunky": false,
+    "spicy": false,
+    "fridge": true,
+    "jar": false
+   }
+  },
+  {
+   "id": "tahini",
+   "name": "Tahini",
+   "aliases": [
+    "tahina"
+   ],
+   "pop": 40,
+   "tags": {
+    "sweet": false,
+    "base": "nut",
+    "dip": false,
+    "from": "mideast",
+    "colour": "brown",
+    "toast": false,
+    "vegan": true,
+    "chunky": false,
+    "spicy": false,
+    "fridge": false,
+    "jar": true
+   }
+  },
+  {
+   "id": "sour-cream",
+   "name": "Sour cream",
+   "aliases": [
+    "soured cream"
+   ],
+   "pop": 40,
+   "tags": {
+    "sweet": false,
+    "base": "dairy",
+    "dip": true,
+    "from": "other",
+    "colour": "white",
+    "toast": false,
+    "vegan": false,
+    "chunky": false,
+    "spicy": false,
+    "fridge": true,
+    "jar": false
+   }
+  },
+  {
+   "id": "chutney",
+   "name": "Chutney",
+   "aliases": [
+    "mango chutney"
+   ],
+   "pop": 40,
+   "tags": {
+    "sweet": true,
+    "base": "fruit",
+    "dip": true,
+    "from": "other",
+    "colour": "orange",
+    "toast": false,
+    "vegan": true,
+    "chunky": true,
+    "spicy": false,
+    "fridge": true,
+    "jar": true
+   }
+  },
+  {
+   "id": "ketchup",
+   "name": "Ketchup",
+   "aliases": [
+    "tomato ketchup",
+    "tomato sauce"
+   ],
+   "pop": 40,
+   "tags": {
+    "sweet": true,
+    "base": "veg",
+    "dip": true,
+    "from": "usa",
+    "colour": "red",
+    "toast": false,
+    "vegan": true,
+    "chunky": false,
+    "spicy": false,
+    "fridge": true,
+    "jar": false
+   }
+  },
+  {
+   "id": "aioli",
+   "name": "Aioli",
+   "aliases": [
+    "garlic mayo"
+   ],
+   "pop": 35,
+   "tags": {
+    "sweet": false,
+    "base": "egg",
+    "dip": true,
+    "from": "france",
+    "colour": "white",
+    "toast": false,
+    "vegan": false,
+    "chunky": false,
+    "spicy": false,
+    "fridge": true,
+    "jar": true
+   }
+  },
+  {
+   "id": "almond-butter",
+   "name": "Almond butter",
+   "pop": 35,
+   "tags": {
+    "sweet": false,
+    "base": "nut",
+    "dip": false,
+    "from": "usa",
+    "colour": "brown",
+    "toast": true,
+    "vegan": true,
+    "chunky": false,
+    "spicy": false,
+    "fridge": false,
+    "jar": true
+   }
+  },
+  {
+   "id": "biscoff-spread",
+   "name": "Biscoff spread",
+   "aliases": [
+    "cookie butter",
+    "speculoos spread",
+    "lotus spread"
+   ],
+   "pop": 35,
+   "tags": {
+    "sweet": true,
+    "base": "sugar",
+    "dip": false,
+    "from": "other",
+    "colour": "brown",
+    "toast": true,
+    "vegan": true,
+    "chunky": false,
+    "spicy": false,
+    "fridge": false,
+    "jar": true
+   }
+  },
+  {
+   "id": "dulce-de-leche",
+   "name": "Dulce de leche",
+   "aliases": [
+    "cajeta"
+   ],
+   "pop": 35,
+   "tags": {
+    "sweet": true,
+    "base": "dairy",
+    "dip": false,
+    "from": "other",
+    "colour": "brown",
+    "toast": true,
+    "vegan": false,
+    "chunky": false,
+    "spicy": false,
+    "fridge": true,
+    "jar": true
+   }
+  },
+  {
+   "id": "mustard",
+   "name": "Mustard",
+   "aliases": [
+    "dijon",
+    "english mustard"
+   ],
+   "pop": 35,
+   "tags": {
+    "sweet": false,
+    "base": "veg",
+    "dip": true,
+    "from": "france",
+    "colour": "yellow",
+    "toast": false,
+    "vegan": true,
+    "chunky": false,
+    "spicy": true,
+    "fridge": true,
+    "jar": true
+   }
+  },
+  {
+   "id": "tapenade",
+   "name": "Tapenade",
+   "aliases": [
+    "olive tapenade"
+   ],
+   "pop": 30,
+   "tags": {
+    "sweet": false,
+    "base": "veg",
+    "dip": false,
+    "from": "france",
+    "colour": "black",
+    "toast": false,
+    "vegan": true,
+    "chunky": true,
+    "spicy": false,
+    "fridge": true,
+    "jar": true
+   }
+  },
+  {
+   "id": "taramasalata",
+   "name": "Taramasalata",
+   "aliases": [
+    "tarama"
+   ],
+   "pop": 30,
+   "tags": {
+    "sweet": false,
+    "base": "fish",
+    "dip": true,
+    "from": "greece",
+    "colour": "pink",
+    "toast": false,
+    "vegan": false,
+    "chunky": false,
+    "spicy": false,
+    "fridge": true,
+    "jar": false
+   }
+  },
+  {
+   "id": "french-onion-dip",
+   "name": "French onion dip",
+   "aliases": [
+    "onion dip"
+   ],
+   "pop": 30,
+   "tags": {
+    "sweet": false,
+    "base": "dairy",
+    "dip": true,
+    "from": "usa",
+    "colour": "white",
+    "toast": false,
+    "vegan": false,
+    "chunky": true,
+    "spicy": false,
+    "fridge": true,
+    "jar": true
+   }
+  },
+  {
+   "id": "raita",
+   "name": "Raita",
+   "pop": 30,
+   "tags": {
+    "sweet": false,
+    "base": "dairy",
+    "dip": true,
+    "from": "other",
+    "colour": "white",
+    "toast": false,
+    "vegan": false,
+    "chunky": true,
+    "spicy": false,
+    "fridge": true,
+    "jar": false
+   }
+  },
+  {
+   "id": "clotted-cream",
+   "name": "Clotted cream",
+   "pop": 30,
+   "tags": {
+    "sweet": true,
+    "base": "dairy",
+    "dip": false,
+    "from": "uk",
+    "colour": "yellow",
+    "toast": false,
+    "vegan": false,
+    "chunky": false,
+    "spicy": false,
+    "fridge": true,
+    "jar": true
+   }
+  },
+  {
+   "id": "chocolate-spread",
+   "name": "Chocolate spread",
+   "pop": 30,
+   "tags": {
+    "sweet": true,
+    "base": "sugar",
+    "dip": false,
+    "from": "other",
+    "colour": "brown",
+    "toast": true,
+    "vegan": false,
+    "chunky": false,
+    "spicy": false,
+    "fridge": false,
+    "jar": true
+   }
+  },
+  {
+   "id": "spinach-artichoke-dip",
+   "name": "Spinach artichoke dip",
+   "aliases": [
+    "spinach dip"
+   ],
+   "pop": 25,
+   "tags": {
+    "sweet": false,
+    "base": "dairy",
+    "dip": true,
+    "from": "usa",
+    "colour": "green",
+    "toast": false,
+    "vegan": false,
+    "chunky": true,
+    "spicy": false,
+    "fridge": true,
+    "jar": false
+   }
+  },
+  {
+   "id": "marshmallow-fluff",
+   "name": "Marshmallow fluff",
+   "aliases": [
+    "fluff",
+    "marshmallow creme"
+   ],
+   "pop": 25,
+   "tags": {
+    "sweet": true,
+    "base": "sugar",
+    "dip": false,
+    "from": "usa",
+    "colour": "white",
+    "toast": true,
+    "vegan": false,
+    "chunky": false,
+    "spicy": false,
+    "fridge": false,
+    "jar": true
+   }
+  },
+  {
+   "id": "sweet-chilli-sauce",
+   "name": "Sweet chilli sauce",
+   "aliases": [
+    "sweet chili sauce"
+   ],
+   "pop": 25,
+   "tags": {
+    "sweet": true,
+    "base": "veg",
+    "dip": true,
+    "from": "other",
+    "colour": "red",
+    "toast": false,
+    "vegan": true,
+    "chunky": true,
+    "spicy": true,
+    "fridge": true,
+    "jar": false
+   }
+  },
+  {
+   "id": "labneh",
+   "name": "Labneh",
+   "aliases": [
+    "labne"
+   ],
+   "pop": 20,
+   "tags": {
+    "sweet": false,
+    "base": "dairy",
+    "dip": true,
+    "from": "mideast",
+    "colour": "white",
+    "toast": false,
+    "vegan": false,
+    "chunky": false,
+    "spicy": false,
+    "fridge": true,
+    "jar": false
+   }
+  },
+  {
+   "id": "bean-dip",
+   "name": "Bean dip",
+   "aliases": [
+    "refried beans"
+   ],
+   "pop": 20,
+   "tags": {
+    "sweet": false,
+    "base": "bean",
+    "dip": true,
+    "from": "mexico",
+    "colour": "brown",
+    "toast": false,
+    "vegan": true,
+    "chunky": false,
+    "spicy": false,
+    "fridge": true,
+    "jar": true
+   }
+  },
+  {
+   "id": "blue-cheese-dip",
+   "name": "Blue cheese dip",
+   "aliases": [
+    "blue cheese dressing"
+   ],
+   "pop": 20,
+   "tags": {
+    "sweet": false,
+    "base": "dairy",
+    "dip": true,
+    "from": "usa",
+    "colour": "white",
+    "toast": false,
+    "vegan": false,
+    "chunky": true,
+    "spicy": false,
+    "fridge": true,
+    "jar": false
+   }
+  },
+  {
+   "id": "ghee",
+   "name": "Ghee",
+   "pop": 20,
+   "tags": {
+    "sweet": false,
+    "base": "dairy",
+    "dip": false,
+    "from": "other",
+    "colour": "yellow",
+    "toast": false,
+    "vegan": false,
+    "chunky": false,
+    "spicy": false,
+    "fridge": false,
+    "jar": true
+   }
+  },
+  {
+   "id": "cheez-whiz",
+   "name": "Cheez Whiz",
+   "aliases": [
+    "cheese spread",
+    "spray cheese"
+   ],
+   "pop": 20,
+   "tags": {
+    "sweet": false,
+    "base": "dairy",
+    "dip": true,
+    "from": "usa",
+    "colour": "orange",
+    "toast": false,
+    "vegan": false,
+    "chunky": false,
+    "spicy": false,
+    "fridge": false,
+    "jar": true
+   }
+  },
+  {
+   "id": "laughing-cow",
+   "name": "Laughing Cow",
+   "aliases": [
+    "cheese triangles"
+   ],
+   "pop": 20,
+   "tags": {
+    "sweet": false,
+    "base": "dairy",
+    "dip": false,
+    "from": "france",
+    "colour": "white",
+    "toast": true,
+    "vegan": false,
+    "chunky": false,
+    "spicy": false,
+    "fridge": true,
+    "jar": false
+   }
+  },
+  {
+   "id": "harissa",
+   "name": "Harissa",
+   "pop": 20,
+   "tags": {
+    "sweet": false,
+    "base": "veg",
+    "dip": false,
+    "from": "other",
+    "colour": "red",
+    "toast": false,
+    "vegan": true,
+    "chunky": false,
+    "spicy": true,
+    "fridge": true,
+    "jar": true
+   }
+  },
+  {
+   "id": "apple-butter",
+   "name": "Apple butter",
+   "pop": 15,
+   "tags": {
+    "sweet": true,
+    "base": "fruit",
+    "dip": false,
+    "from": "usa",
+    "colour": "brown",
+    "toast": true,
+    "vegan": true,
+    "chunky": false,
+    "spicy": false,
+    "fridge": true,
+    "jar": true
+   }
+  },
+  {
+   "id": "muhammara",
+   "name": "Muhammara",
+   "pop": 15,
+   "tags": {
+    "sweet": false,
+    "base": "veg",
+    "dip": true,
+    "from": "mideast",
+    "colour": "red",
+    "toast": false,
+    "vegan": true,
+    "chunky": false,
+    "spicy": true,
+    "fridge": true,
+    "jar": false
+   }
+  },
+  {
+   "id": "bovril",
+   "name": "Bovril",
+   "pop": 15,
+   "tags": {
+    "sweet": false,
+    "base": "meat",
+    "dip": false,
+    "from": "uk",
+    "colour": "black",
+    "toast": true,
+    "vegan": false,
+    "chunky": false,
+    "spicy": false,
+    "fridge": false,
+    "jar": true
+   }
+  },
+  {
+   "id": "pimento-cheese",
+   "name": "Pimento cheese",
+   "aliases": [
+    "pimiento cheese"
+   ],
+   "pop": 15,
+   "tags": {
+    "sweet": false,
+    "base": "dairy",
+    "dip": false,
+    "from": "usa",
+    "colour": "orange",
+    "toast": false,
+    "vegan": false,
+    "chunky": true,
+    "spicy": false,
+    "fridge": true,
+    "jar": false
+   }
+  },
+  {
+   "id": "ajvar",
+   "name": "Ajvar",
+   "pop": 15,
+   "tags": {
+    "sweet": false,
+    "base": "veg",
+    "dip": false,
+    "from": "other",
+    "colour": "red",
+    "toast": true,
+    "vegan": true,
+    "chunky": false,
+    "spicy": true,
+    "fridge": true,
+    "jar": true
+   }
+  },
+  {
+   "id": "nduja",
+   "name": "Nduja",
+   "aliases": [
+    "'nduja"
+   ],
+   "pop": 15,
+   "tags": {
+    "sweet": false,
+    "base": "meat",
+    "dip": false,
+    "from": "italy",
+    "colour": "red",
+    "toast": true,
+    "vegan": false,
+    "chunky": false,
+    "spicy": true,
+    "fridge": true,
+    "jar": false
+   }
+  },
+  {
+   "id": "liverwurst",
+   "name": "Liverwurst",
+   "aliases": [
+    "liver sausage"
+   ],
+   "pop": 15,
+   "tags": {
+    "sweet": false,
+    "base": "meat",
+    "dip": false,
+    "from": "other",
+    "colour": "pink",
+    "toast": true,
+    "vegan": false,
+    "chunky": false,
+    "spicy": false,
+    "fridge": true,
+    "jar": false
+   }
+  },
+  {
+   "id": "salsa-verde",
+   "name": "Salsa verde",
+   "pop": 15,
+   "tags": {
+    "sweet": false,
+    "base": "veg",
+    "dip": true,
+    "from": "mexico",
+    "colour": "green",
+    "toast": false,
+    "vegan": true,
+    "chunky": true,
+    "spicy": true,
+    "fridge": true,
+    "jar": true
+   }
+  },
+  {
+   "id": "skordalia",
+   "name": "Skordalia",
+   "pop": 10,
+   "tags": {
+    "sweet": false,
+    "base": "veg",
+    "dip": true,
+    "from": "greece",
+    "colour": "white",
+    "toast": false,
+    "vegan": true,
+    "chunky": false,
+    "spicy": false,
+    "fridge": true,
+    "jar": false
+   }
+  },
+  {
+   "id": "rillettes",
+   "name": "Rillettes",
+   "pop": 10,
+   "tags": {
+    "sweet": false,
+    "base": "meat",
+    "dip": false,
+    "from": "france",
+    "colour": "brown",
+    "toast": true,
+    "vegan": false,
+    "chunky": true,
+    "spicy": false,
+    "fridge": true,
+    "jar": true
+   }
+  },
+  {
+   "id": "fish-paste",
+   "name": "Fish paste",
+   "aliases": [
+    "salmon paste",
+    "crab paste"
+   ],
+   "pop": 10,
+   "tags": {
+    "sweet": false,
+    "base": "fish",
+    "dip": false,
+    "from": "uk",
+    "colour": "pink",
+    "toast": true,
+    "vegan": false,
+    "chunky": false,
+    "spicy": false,
+    "fridge": true,
+    "jar": true
+   }
+  },
+  {
+   "id": "lime-pickle",
+   "name": "Lime pickle",
+   "aliases": [
+    "mango pickle"
+   ],
+   "pop": 10,
+   "tags": {
+    "sweet": false,
+    "base": "fruit",
+    "dip": false,
+    "from": "other",
+    "colour": "green",
+    "toast": false,
+    "vegan": true,
+    "chunky": true,
+    "spicy": true,
+    "fridge": false,
+    "jar": true
+   }
+  },
+  {
+   "id": "melitzanosalata",
+   "name": "Melitzanosalata",
+   "pop": 5,
+   "tags": {
+    "sweet": false,
+    "base": "veg",
+    "dip": true,
+    "from": "greece",
+    "colour": "brown",
+    "toast": false,
+    "vegan": true,
+    "chunky": true,
+    "spicy": false,
+    "fridge": true,
+    "jar": false
+   }
+  },
+  {
+   "id": "maple-butter",
+   "name": "Maple butter",
+   "aliases": [
+    "maple cream"
+   ],
+   "pop": 5,
+   "tags": {
+    "sweet": true,
+    "base": "sugar",
+    "dip": false,
+    "from": "other",
+    "colour": "brown",
+    "toast": true,
+    "vegan": true,
+    "chunky": false,
+    "spicy": false,
+    "fridge": true,
+    "jar": true
+   }
+  },
+  {
+   "id": "cashew-cheese",
+   "name": "Cashew cheese",
+   "aliases": [
+    "vegan cheese spread"
+   ],
+   "pop": 5,
+   "tags": {
+    "sweet": false,
+    "base": "nut",
+    "dip": false,
+    "from": "usa",
+    "colour": "white",
+    "toast": false,
+    "vegan": true,
+    "chunky": false,
+    "spicy": false,
+    "fridge": true,
+    "jar": false
+   }
+  },
+  {
+   "id": "hazelnut-butter",
+   "name": "Hazelnut butter",
+   "pop": 5,
+   "tags": {
+    "sweet": false,
+    "base": "nut",
+    "dip": false,
+    "from": "other",
+    "colour": "brown",
+    "toast": true,
+    "vegan": true,
+    "chunky": false,
+    "spicy": false,
+    "fridge": false,
+    "jar": true
+   }
+  },
+  {
+   "id": "sunflower-butter",
+   "name": "Sunflower butter",
+   "aliases": [
+    "sunbutter"
+   ],
+   "pop": 5,
+   "tags": {
+    "sweet": false,
+    "base": "nut",
+    "dip": false,
+    "from": "usa",
+    "colour": "brown",
+    "toast": true,
+    "vegan": true,
+    "chunky": false,
+    "spicy": false,
+    "fridge": false,
+    "jar": true
+   }
+  }
+ ]
+}

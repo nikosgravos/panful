@@ -1,0 +1,50 @@
+{
+  "id": "spread-cupboard",
+  "area": "food",
+  "prompt": "Name a dip or spread",
+  "poolId": "spread",
+  "difficulty": "medium",
+  "vein": "Savoury cupboard spreads for toast",
+  "filters": [
+    {
+      "rule": "Spread, not mainly a dip",
+      "test": {
+        "tag": "dip",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Savoury, not sweet",
+      "test": {
+        "tag": "sweet",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Not from the USA",
+      "test": {
+        "tag": "from",
+        "op": "!=",
+        "value": "usa"
+      }
+    },
+    {
+      "rule": "Often spread on toast",
+      "test": {
+        "tag": "toast",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "Not kept in the fridge",
+      "test": {
+        "tag": "fridge",
+        "op": "==",
+        "value": false
+      }
+    }
+  ]
+}

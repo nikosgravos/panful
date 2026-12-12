@@ -1,0 +1,1211 @@
+{
+ "id": "polar",
+ "title": "Polar animals",
+ "rules": "An animal that lives in the Arctic or the Antarctic, by its usual name (polar bear, penguin, walrus, arctic fox). Animals that only pass through on migration count only if they're famous for it (arctic tern). pole = where it lives: arctic, antarctic, both. group = what it is: mammal, bird, fish, other. swims = spends much of its life in the water. white = white, at least in winter. flies = can fly. diet = what it mostly eats: meat (other animals on land), fish (fish and sea creatures), plants, tiny (krill or plankton). size = small (no bigger than a fox), medium (up to the size of a person), large (bigger than a person). horns = has tusks, horns or antlers. namedcold = its name has Arctic, polar, snow or ice in it. penguin = a penguin. land = lives mainly on land or ice, not in the sea. herd = lives in herds, flocks or colonies.",
+ "source": "Hand-made list: scripts/pools/lists/polar.txt (npm run pool:list polar)",
+ "built": "2026-12-12",
+ "answers": [
+  {
+   "id": "polar-bear",
+   "name": "Polar bear",
+   "pop": 100,
+   "tags": {
+    "pole": "arctic",
+    "group": "mammal",
+    "swims": true,
+    "white": true,
+    "flies": false,
+    "diet": "meat",
+    "size": "large",
+    "horns": false,
+    "namedcold": true,
+    "penguin": false,
+    "land": true,
+    "herd": false
+   }
+  },
+  {
+   "id": "penguin",
+   "name": "Penguin",
+   "aliases": [
+    "penguins"
+   ],
+   "pop": 95,
+   "tags": {
+    "pole": "antarctic",
+    "group": "bird",
+    "swims": true,
+    "white": false,
+    "flies": false,
+    "diet": "fish",
+    "size": "medium",
+    "horns": false,
+    "namedcold": false,
+    "penguin": true,
+    "land": false,
+    "herd": true
+   }
+  },
+  {
+   "id": "walrus",
+   "name": "Walrus",
+   "pop": 85,
+   "tags": {
+    "pole": "arctic",
+    "group": "mammal",
+    "swims": true,
+    "white": false,
+    "flies": false,
+    "diet": "fish",
+    "size": "large",
+    "horns": true,
+    "namedcold": false,
+    "penguin": false,
+    "land": false,
+    "herd": true
+   }
+  },
+  {
+   "id": "seal",
+   "name": "Seal",
+   "aliases": [
+    "seals"
+   ],
+   "pop": 85,
+   "tags": {
+    "pole": "both",
+    "group": "mammal",
+    "swims": true,
+    "white": false,
+    "flies": false,
+    "diet": "fish",
+    "size": "large",
+    "horns": false,
+    "namedcold": false,
+    "penguin": false,
+    "land": false,
+    "herd": true
+   }
+  },
+  {
+   "id": "arctic-fox",
+   "name": "Arctic fox",
+   "aliases": [
+    "snow fox",
+    "white fox"
+   ],
+   "pop": 80,
+   "tags": {
+    "pole": "arctic",
+    "group": "mammal",
+    "swims": false,
+    "white": true,
+    "flies": false,
+    "diet": "meat",
+    "size": "small",
+    "horns": false,
+    "namedcold": true,
+    "penguin": false,
+    "land": true,
+    "herd": false
+   }
+  },
+  {
+   "id": "emperor-penguin",
+   "name": "Emperor penguin",
+   "pop": 75,
+   "tags": {
+    "pole": "antarctic",
+    "group": "bird",
+    "swims": true,
+    "white": false,
+    "flies": false,
+    "diet": "fish",
+    "size": "medium",
+    "horns": false,
+    "namedcold": false,
+    "penguin": true,
+    "land": false,
+    "herd": true
+   }
+  },
+  {
+   "id": "snowy-owl",
+   "name": "Snowy owl",
+   "pop": 70,
+   "tags": {
+    "pole": "arctic",
+    "group": "bird",
+    "swims": false,
+    "white": true,
+    "flies": true,
+    "diet": "meat",
+    "size": "small",
+    "horns": false,
+    "namedcold": true,
+    "penguin": false,
+    "land": true,
+    "herd": false
+   }
+  },
+  {
+   "id": "reindeer",
+   "name": "Reindeer",
+   "aliases": [
+    "caribou"
+   ],
+   "pop": 70,
+   "tags": {
+    "pole": "arctic",
+    "group": "mammal",
+    "swims": false,
+    "white": false,
+    "flies": false,
+    "diet": "plants",
+    "size": "large",
+    "horns": true,
+    "namedcold": false,
+    "penguin": false,
+    "land": true,
+    "herd": true
+   }
+  },
+  {
+   "id": "orca",
+   "name": "Orca",
+   "aliases": [
+    "killer whale"
+   ],
+   "pop": 70,
+   "tags": {
+    "pole": "both",
+    "group": "mammal",
+    "swims": true,
+    "white": false,
+    "flies": false,
+    "diet": "fish",
+    "size": "large",
+    "horns": false,
+    "namedcold": false,
+    "penguin": false,
+    "land": false,
+    "herd": true
+   }
+  },
+  {
+   "id": "narwhal",
+   "name": "Narwhal",
+   "pop": 65,
+   "tags": {
+    "pole": "arctic",
+    "group": "mammal",
+    "swims": true,
+    "white": false,
+    "flies": false,
+    "diet": "fish",
+    "size": "large",
+    "horns": true,
+    "namedcold": false,
+    "penguin": false,
+    "land": false,
+    "herd": true
+   }
+  },
+  {
+   "id": "beluga",
+   "name": "Beluga",
+   "aliases": [
+    "beluga whale",
+    "white whale"
+   ],
+   "pop": 60,
+   "tags": {
+    "pole": "arctic",
+    "group": "mammal",
+    "swims": true,
+    "white": true,
+    "flies": false,
+    "diet": "fish",
+    "size": "large",
+    "horns": false,
+    "namedcold": false,
+    "penguin": false,
+    "land": false,
+    "herd": true
+   }
+  },
+  {
+   "id": "arctic-hare",
+   "name": "Arctic hare",
+   "pop": 50,
+   "tags": {
+    "pole": "arctic",
+    "group": "mammal",
+    "swims": false,
+    "white": true,
+    "flies": false,
+    "diet": "plants",
+    "size": "small",
+    "horns": false,
+    "namedcold": true,
+    "penguin": false,
+    "land": true,
+    "herd": false
+   }
+  },
+  {
+   "id": "musk-ox",
+   "name": "Musk ox",
+   "aliases": [
+    "muskox"
+   ],
+   "pop": 50,
+   "tags": {
+    "pole": "arctic",
+    "group": "mammal",
+    "swims": false,
+    "white": false,
+    "flies": false,
+    "diet": "plants",
+    "size": "large",
+    "horns": true,
+    "namedcold": false,
+    "penguin": false,
+    "land": true,
+    "herd": true
+   }
+  },
+  {
+   "id": "arctic-wolf",
+   "name": "Arctic wolf",
+   "aliases": [
+    "white wolf"
+   ],
+   "pop": 50,
+   "tags": {
+    "pole": "arctic",
+    "group": "mammal",
+    "swims": false,
+    "white": true,
+    "flies": false,
+    "diet": "meat",
+    "size": "medium",
+    "horns": false,
+    "namedcold": true,
+    "penguin": false,
+    "land": true,
+    "herd": true
+   }
+  },
+  {
+   "id": "puffin",
+   "name": "Puffin",
+   "aliases": [
+    "atlantic puffin"
+   ],
+   "pop": 50,
+   "tags": {
+    "pole": "arctic",
+    "group": "bird",
+    "swims": true,
+    "white": false,
+    "flies": true,
+    "diet": "fish",
+    "size": "small",
+    "horns": false,
+    "namedcold": false,
+    "penguin": false,
+    "land": false,
+    "herd": true
+   }
+  },
+  {
+   "id": "albatross",
+   "name": "Albatross",
+   "pop": 45,
+   "tags": {
+    "pole": "antarctic",
+    "group": "bird",
+    "swims": false,
+    "white": true,
+    "flies": true,
+    "diet": "fish",
+    "size": "medium",
+    "horns": false,
+    "namedcold": false,
+    "penguin": false,
+    "land": false,
+    "herd": false
+   }
+  },
+  {
+   "id": "krill",
+   "name": "Krill",
+   "pop": 45,
+   "tags": {
+    "pole": "antarctic",
+    "group": "other",
+    "swims": true,
+    "white": false,
+    "flies": false,
+    "diet": "tiny",
+    "size": "small",
+    "horns": false,
+    "namedcold": false,
+    "penguin": false,
+    "land": false,
+    "herd": true
+   }
+  },
+  {
+   "id": "leopard-seal",
+   "name": "Leopard seal",
+   "pop": 45,
+   "tags": {
+    "pole": "antarctic",
+    "group": "mammal",
+    "swims": true,
+    "white": false,
+    "flies": false,
+    "diet": "meat",
+    "size": "large",
+    "horns": false,
+    "namedcold": false,
+    "penguin": false,
+    "land": false,
+    "herd": false
+   }
+  },
+  {
+   "id": "lemming",
+   "name": "Lemming",
+   "aliases": [
+    "lemmings"
+   ],
+   "pop": 40,
+   "tags": {
+    "pole": "arctic",
+    "group": "mammal",
+    "swims": false,
+    "white": false,
+    "flies": false,
+    "diet": "plants",
+    "size": "small",
+    "horns": false,
+    "namedcold": false,
+    "penguin": false,
+    "land": true,
+    "herd": false
+   }
+  },
+  {
+   "id": "arctic-tern",
+   "name": "Arctic tern",
+   "aliases": [
+    "tern"
+   ],
+   "pop": 40,
+   "tags": {
+    "pole": "both",
+    "group": "bird",
+    "swims": false,
+    "white": true,
+    "flies": true,
+    "diet": "fish",
+    "size": "small",
+    "horns": false,
+    "namedcold": true,
+    "penguin": false,
+    "land": false,
+    "herd": true
+   }
+  },
+  {
+   "id": "elephant-seal",
+   "name": "Elephant seal",
+   "pop": 40,
+   "tags": {
+    "pole": "antarctic",
+    "group": "mammal",
+    "swims": true,
+    "white": false,
+    "flies": false,
+    "diet": "fish",
+    "size": "large",
+    "horns": false,
+    "namedcold": false,
+    "penguin": false,
+    "land": false,
+    "herd": true
+   }
+  },
+  {
+   "id": "king-penguin",
+   "name": "King penguin",
+   "pop": 40,
+   "tags": {
+    "pole": "antarctic",
+    "group": "bird",
+    "swims": true,
+    "white": false,
+    "flies": false,
+    "diet": "fish",
+    "size": "medium",
+    "horns": false,
+    "namedcold": false,
+    "penguin": true,
+    "land": false,
+    "herd": true
+   }
+  },
+  {
+   "id": "harp-seal",
+   "name": "Harp seal",
+   "pop": 35,
+   "tags": {
+    "pole": "arctic",
+    "group": "mammal",
+    "swims": true,
+    "white": true,
+    "flies": false,
+    "diet": "fish",
+    "size": "large",
+    "horns": false,
+    "namedcold": false,
+    "penguin": false,
+    "land": false,
+    "herd": true
+   }
+  },
+  {
+   "id": "wolverine",
+   "name": "Wolverine",
+   "pop": 30,
+   "tags": {
+    "pole": "arctic",
+    "group": "mammal",
+    "swims": false,
+    "white": false,
+    "flies": false,
+    "diet": "meat",
+    "size": "medium",
+    "horns": false,
+    "namedcold": false,
+    "penguin": false,
+    "land": true,
+    "herd": false
+   }
+  },
+  {
+   "id": "blue-whale",
+   "name": "Blue whale",
+   "pop": 30,
+   "tags": {
+    "pole": "antarctic",
+    "group": "mammal",
+    "swims": true,
+    "white": false,
+    "flies": false,
+    "diet": "tiny",
+    "size": "large",
+    "horns": false,
+    "namedcold": false,
+    "penguin": false,
+    "land": false,
+    "herd": false
+   }
+  },
+  {
+   "id": "humpback-whale",
+   "name": "Humpback whale",
+   "aliases": [
+    "humpback"
+   ],
+   "pop": 30,
+   "tags": {
+    "pole": "both",
+    "group": "mammal",
+    "swims": true,
+    "white": false,
+    "flies": false,
+    "diet": "tiny",
+    "size": "large",
+    "horns": false,
+    "namedcold": false,
+    "penguin": false,
+    "land": false,
+    "herd": true
+   }
+  },
+  {
+   "id": "husky",
+   "name": "Husky",
+   "aliases": [
+    "sled dog",
+    "siberian husky"
+   ],
+   "pop": 30,
+   "tags": {
+    "pole": "arctic",
+    "group": "mammal",
+    "swims": false,
+    "white": false,
+    "flies": false,
+    "diet": "meat",
+    "size": "medium",
+    "horns": false,
+    "namedcold": false,
+    "penguin": false,
+    "land": true,
+    "herd": true
+   }
+  },
+  {
+   "id": "adelie-penguin",
+   "name": "Adelie penguin",
+   "aliases": [
+    "adélie penguin"
+   ],
+   "pop": 25,
+   "tags": {
+    "pole": "antarctic",
+    "group": "bird",
+    "swims": true,
+    "white": false,
+    "flies": false,
+    "diet": "fish",
+    "size": "small",
+    "horns": false,
+    "namedcold": false,
+    "penguin": true,
+    "land": false,
+    "herd": true
+   }
+  },
+  {
+   "id": "stoat",
+   "name": "Stoat",
+   "aliases": [
+    "ermine"
+   ],
+   "pop": 25,
+   "tags": {
+    "pole": "arctic",
+    "group": "mammal",
+    "swims": false,
+    "white": true,
+    "flies": false,
+    "diet": "meat",
+    "size": "small",
+    "horns": false,
+    "namedcold": false,
+    "penguin": false,
+    "land": true,
+    "herd": false
+   }
+  },
+  {
+   "id": "moose",
+   "name": "Moose",
+   "aliases": [
+    "elk"
+   ],
+   "pop": 25,
+   "tags": {
+    "pole": "arctic",
+    "group": "mammal",
+    "swims": false,
+    "white": false,
+    "flies": false,
+    "diet": "plants",
+    "size": "large",
+    "horns": true,
+    "namedcold": false,
+    "penguin": false,
+    "land": true,
+    "herd": false
+   }
+  },
+  {
+   "id": "chinstrap-penguin",
+   "name": "Chinstrap penguin",
+   "pop": 20,
+   "tags": {
+    "pole": "antarctic",
+    "group": "bird",
+    "swims": true,
+    "white": false,
+    "flies": false,
+    "diet": "fish",
+    "size": "small",
+    "horns": false,
+    "namedcold": false,
+    "penguin": true,
+    "land": false,
+    "herd": true
+   }
+  },
+  {
+   "id": "gentoo-penguin",
+   "name": "Gentoo penguin",
+   "pop": 20,
+   "tags": {
+    "pole": "antarctic",
+    "group": "bird",
+    "swims": true,
+    "white": false,
+    "flies": false,
+    "diet": "fish",
+    "size": "small",
+    "horns": false,
+    "namedcold": false,
+    "penguin": true,
+    "land": false,
+    "herd": true
+   }
+  },
+  {
+   "id": "rockhopper-penguin",
+   "name": "Rockhopper penguin",
+   "pop": 20,
+   "tags": {
+    "pole": "antarctic",
+    "group": "bird",
+    "swims": true,
+    "white": false,
+    "flies": false,
+    "diet": "fish",
+    "size": "small",
+    "horns": false,
+    "namedcold": false,
+    "penguin": true,
+    "land": false,
+    "herd": true
+   }
+  },
+  {
+   "id": "snow-goose",
+   "name": "Snow goose",
+   "pop": 20,
+   "tags": {
+    "pole": "arctic",
+    "group": "bird",
+    "swims": true,
+    "white": true,
+    "flies": true,
+    "diet": "plants",
+    "size": "medium",
+    "horns": false,
+    "namedcold": true,
+    "penguin": false,
+    "land": true,
+    "herd": true
+   }
+  },
+  {
+   "id": "ptarmigan",
+   "name": "Ptarmigan",
+   "pop": 20,
+   "tags": {
+    "pole": "arctic",
+    "group": "bird",
+    "swims": false,
+    "white": true,
+    "flies": true,
+    "diet": "plants",
+    "size": "small",
+    "horns": false,
+    "namedcold": false,
+    "penguin": false,
+    "land": true,
+    "herd": true
+   }
+  },
+  {
+   "id": "greenland-shark",
+   "name": "Greenland shark",
+   "pop": 20,
+   "tags": {
+    "pole": "arctic",
+    "group": "fish",
+    "swims": true,
+    "white": false,
+    "flies": false,
+    "diet": "fish",
+    "size": "large",
+    "horns": false,
+    "namedcold": false,
+    "penguin": false,
+    "land": false,
+    "herd": false
+   }
+  },
+  {
+   "id": "bowhead-whale",
+   "name": "Bowhead whale",
+   "aliases": [
+    "bowhead"
+   ],
+   "pop": 20,
+   "tags": {
+    "pole": "arctic",
+    "group": "mammal",
+    "swims": true,
+    "white": false,
+    "flies": false,
+    "diet": "tiny",
+    "size": "large",
+    "horns": false,
+    "namedcold": false,
+    "penguin": false,
+    "land": false,
+    "herd": true
+   }
+  },
+  {
+   "id": "sea-lion",
+   "name": "Sea lion",
+   "pop": 20,
+   "tags": {
+    "pole": "both",
+    "group": "mammal",
+    "swims": true,
+    "white": false,
+    "flies": false,
+    "diet": "fish",
+    "size": "large",
+    "horns": false,
+    "namedcold": false,
+    "penguin": false,
+    "land": false,
+    "herd": true
+   }
+  },
+  {
+   "id": "macaroni-penguin",
+   "name": "Macaroni penguin",
+   "pop": 15,
+   "tags": {
+    "pole": "antarctic",
+    "group": "bird",
+    "swims": true,
+    "white": false,
+    "flies": false,
+    "diet": "fish",
+    "size": "small",
+    "horns": false,
+    "namedcold": false,
+    "penguin": true,
+    "land": false,
+    "herd": true
+   }
+  },
+  {
+   "id": "skua",
+   "name": "Skua",
+   "pop": 15,
+   "tags": {
+    "pole": "both",
+    "group": "bird",
+    "swims": false,
+    "white": false,
+    "flies": true,
+    "diet": "meat",
+    "size": "small",
+    "horns": false,
+    "namedcold": false,
+    "penguin": false,
+    "land": false,
+    "herd": false
+   }
+  },
+  {
+   "id": "weddell-seal",
+   "name": "Weddell seal",
+   "pop": 15,
+   "tags": {
+    "pole": "antarctic",
+    "group": "mammal",
+    "swims": true,
+    "white": false,
+    "flies": false,
+    "diet": "fish",
+    "size": "large",
+    "horns": false,
+    "namedcold": false,
+    "penguin": false,
+    "land": false,
+    "herd": true
+   }
+  },
+  {
+   "id": "eider-duck",
+   "name": "Eider duck",
+   "aliases": [
+    "eider"
+   ],
+   "pop": 15,
+   "tags": {
+    "pole": "arctic",
+    "group": "bird",
+    "swims": true,
+    "white": false,
+    "flies": true,
+    "diet": "fish",
+    "size": "medium",
+    "horns": false,
+    "namedcold": false,
+    "penguin": false,
+    "land": false,
+    "herd": true
+   }
+  },
+  {
+   "id": "lynx",
+   "name": "Lynx",
+   "aliases": [
+    "canada lynx"
+   ],
+   "pop": 15,
+   "tags": {
+    "pole": "arctic",
+    "group": "mammal",
+    "swims": false,
+    "white": false,
+    "flies": false,
+    "diet": "meat",
+    "size": "medium",
+    "horns": false,
+    "namedcold": false,
+    "penguin": false,
+    "land": true,
+    "herd": false
+   }
+  },
+  {
+   "id": "gyrfalcon",
+   "name": "Gyrfalcon",
+   "pop": 10,
+   "tags": {
+    "pole": "arctic",
+    "group": "bird",
+    "swims": false,
+    "white": true,
+    "flies": true,
+    "diet": "meat",
+    "size": "small",
+    "horns": false,
+    "namedcold": false,
+    "penguin": false,
+    "land": true,
+    "herd": false
+   }
+  },
+  {
+   "id": "arctic-char",
+   "name": "Arctic char",
+   "aliases": [
+    "char"
+   ],
+   "pop": 10,
+   "tags": {
+    "pole": "arctic",
+    "group": "fish",
+    "swims": true,
+    "white": false,
+    "flies": false,
+    "diet": "fish",
+    "size": "small",
+    "horns": false,
+    "namedcold": true,
+    "penguin": false,
+    "land": false,
+    "herd": true
+   }
+  },
+  {
+   "id": "snow-petrel",
+   "name": "Snow petrel",
+   "aliases": [
+    "petrel"
+   ],
+   "pop": 10,
+   "tags": {
+    "pole": "antarctic",
+    "group": "bird",
+    "swims": false,
+    "white": true,
+    "flies": true,
+    "diet": "fish",
+    "size": "small",
+    "horns": false,
+    "namedcold": true,
+    "penguin": false,
+    "land": false,
+    "herd": true
+   }
+  },
+  {
+   "id": "icefish",
+   "name": "Icefish",
+   "aliases": [
+    "ice fish"
+   ],
+   "pop": 10,
+   "tags": {
+    "pole": "antarctic",
+    "group": "fish",
+    "swims": true,
+    "white": true,
+    "flies": false,
+    "diet": "fish",
+    "size": "small",
+    "horns": false,
+    "namedcold": true,
+    "penguin": false,
+    "land": false,
+    "herd": false
+   }
+  },
+  {
+   "id": "arctic-ground-squirrel",
+   "name": "Arctic ground squirrel",
+   "pop": 10,
+   "tags": {
+    "pole": "arctic",
+    "group": "mammal",
+    "swims": false,
+    "white": false,
+    "flies": false,
+    "diet": "plants",
+    "size": "small",
+    "horns": false,
+    "namedcold": true,
+    "penguin": false,
+    "land": true,
+    "herd": false
+   }
+  },
+  {
+   "id": "minke-whale",
+   "name": "Minke whale",
+   "aliases": [
+    "minke"
+   ],
+   "pop": 10,
+   "tags": {
+    "pole": "antarctic",
+    "group": "mammal",
+    "swims": true,
+    "white": false,
+    "flies": false,
+    "diet": "tiny",
+    "size": "large",
+    "horns": false,
+    "namedcold": false,
+    "penguin": false,
+    "land": false,
+    "herd": false
+   }
+  },
+  {
+   "id": "arctic-cod",
+   "name": "Arctic cod",
+   "aliases": [
+    "polar cod"
+   ],
+   "pop": 10,
+   "tags": {
+    "pole": "arctic",
+    "group": "fish",
+    "swims": true,
+    "white": false,
+    "flies": false,
+    "diet": "tiny",
+    "size": "small",
+    "horns": false,
+    "namedcold": true,
+    "penguin": false,
+    "land": false,
+    "herd": true
+   }
+  },
+  {
+   "id": "snow-bunting",
+   "name": "Snow bunting",
+   "pop": 10,
+   "tags": {
+    "pole": "arctic",
+    "group": "bird",
+    "swims": false,
+    "white": true,
+    "flies": true,
+    "diet": "plants",
+    "size": "small",
+    "horns": false,
+    "namedcold": true,
+    "penguin": false,
+    "land": true,
+    "herd": true
+   }
+  },
+  {
+   "id": "ringed-seal",
+   "name": "Ringed seal",
+   "pop": 10,
+   "tags": {
+    "pole": "arctic",
+    "group": "mammal",
+    "swims": true,
+    "white": false,
+    "flies": false,
+    "diet": "fish",
+    "size": "large",
+    "horns": false,
+    "namedcold": false,
+    "penguin": false,
+    "land": false,
+    "herd": false
+   }
+  },
+  {
+   "id": "bearded-seal",
+   "name": "Bearded seal",
+   "pop": 10,
+   "tags": {
+    "pole": "arctic",
+    "group": "mammal",
+    "swims": true,
+    "white": false,
+    "flies": false,
+    "diet": "fish",
+    "size": "large",
+    "horns": false,
+    "namedcold": false,
+    "penguin": false,
+    "land": false,
+    "herd": false
+   }
+  },
+  {
+   "id": "raven",
+   "name": "Raven",
+   "pop": 10,
+   "tags": {
+    "pole": "arctic",
+    "group": "bird",
+    "swims": false,
+    "white": false,
+    "flies": true,
+    "diet": "meat",
+    "size": "small",
+    "horns": false,
+    "namedcold": false,
+    "penguin": false,
+    "land": true,
+    "herd": false
+   }
+  },
+  {
+   "id": "snow-crab",
+   "name": "Snow crab",
+   "pop": 10,
+   "tags": {
+    "pole": "arctic",
+    "group": "other",
+    "swims": true,
+    "white": false,
+    "flies": false,
+    "diet": "fish",
+    "size": "small",
+    "horns": false,
+    "namedcold": true,
+    "penguin": false,
+    "land": false,
+    "herd": true
+   }
+  },
+  {
+   "id": "wandering-albatross",
+   "name": "Wandering albatross",
+   "pop": 10,
+   "tags": {
+    "pole": "antarctic",
+    "group": "bird",
+    "swims": false,
+    "white": true,
+    "flies": true,
+    "diet": "fish",
+    "size": "medium",
+    "horns": false,
+    "namedcold": false,
+    "penguin": false,
+    "land": false,
+    "herd": false
+   }
+  },
+  {
+   "id": "antarctic-toothfish",
+   "name": "Antarctic toothfish",
+   "aliases": [
+    "toothfish"
+   ],
+   "pop": 5,
+   "tags": {
+    "pole": "antarctic",
+    "group": "fish",
+    "swims": true,
+    "white": false,
+    "flies": false,
+    "diet": "fish",
+    "size": "medium",
+    "horns": false,
+    "namedcold": false,
+    "penguin": false,
+    "land": false,
+    "herd": false
+   }
+  },
+  {
+   "id": "sea-angel",
+   "name": "Sea angel",
+   "pop": 5,
+   "tags": {
+    "pole": "both",
+    "group": "other",
+    "swims": true,
+    "white": false,
+    "flies": false,
+    "diet": "tiny",
+    "size": "small",
+    "horns": false,
+    "namedcold": false,
+    "penguin": false,
+    "land": false,
+    "herd": true
+   }
+  },
+  {
+   "id": "little-auk",
+   "name": "Little auk",
+   "aliases": [
+    "dovekie"
+   ],
+   "pop": 5,
+   "tags": {
+    "pole": "arctic",
+    "group": "bird",
+    "swims": true,
+    "white": false,
+    "flies": true,
+    "diet": "tiny",
+    "size": "small",
+    "horns": false,
+    "namedcold": false,
+    "penguin": false,
+    "land": false,
+    "herd": true
+   }
+  }
+ ]
+}

@@ -1,0 +1,2021 @@
+{
+ "id": "bodypart",
+ "title": "Body parts",
+ "rules": "A part of the human body, by its everyday name (arm, heart, elbow, eyebrow). Fluids (blood) count; whole systems don't. inside = inside the body, not visible from outside. organ = an organ (heart, liver, skin, eye). count = how many a person usually has (10 for fingers and toes, 32 for teeth, 99 for \"lots\", like hairs or bones). face = on the face. where = where it is: head, neck, torso, arm, leg, all (all over the body). bone = is a bone, or made of bones (skull, spine). joint = a joint that bends. sense = used for one of the five senses. transplant = commonly transplanted from a donor. vital = you can't live without it. hair = hair grows on it, or it is hair. letters = how many letters it has, spaces not counted. latin = usually called by a Latin or Greek medical name in everyday speech (femur, pelvis, tonsils).",
+ "source": "Hand-made list: scripts/pools/lists/bodypart.txt (npm run pool:list bodypart)",
+ "built": "2026-12-12",
+ "answers": [
+  {
+   "id": "arm",
+   "name": "Arm",
+   "aliases": [
+    "arms"
+   ],
+   "pop": 100,
+   "tags": {
+    "inside": false,
+    "organ": false,
+    "count": 2,
+    "face": false,
+    "where": "arm",
+    "bone": false,
+    "joint": false,
+    "sense": false,
+    "transplant": false,
+    "vital": false,
+    "hair": true,
+    "letters": 3,
+    "latin": false
+   }
+  },
+  {
+   "id": "leg",
+   "name": "Leg",
+   "aliases": [
+    "legs"
+   ],
+   "pop": 100,
+   "tags": {
+    "inside": false,
+    "organ": false,
+    "count": 2,
+    "face": false,
+    "where": "leg",
+    "bone": false,
+    "joint": false,
+    "sense": false,
+    "transplant": false,
+    "vital": false,
+    "hair": true,
+    "letters": 3,
+    "latin": false
+   }
+  },
+  {
+   "id": "hand",
+   "name": "Hand",
+   "aliases": [
+    "hands"
+   ],
+   "pop": 95,
+   "tags": {
+    "inside": false,
+    "organ": false,
+    "count": 2,
+    "face": false,
+    "where": "arm",
+    "bone": false,
+    "joint": false,
+    "sense": true,
+    "transplant": false,
+    "vital": false,
+    "hair": false,
+    "letters": 4,
+    "latin": false
+   }
+  },
+  {
+   "id": "head",
+   "name": "Head",
+   "pop": 95,
+   "tags": {
+    "inside": false,
+    "organ": false,
+    "count": 1,
+    "face": false,
+    "where": "head",
+    "bone": false,
+    "joint": false,
+    "sense": false,
+    "transplant": false,
+    "vital": true,
+    "hair": true,
+    "letters": 4,
+    "latin": false
+   }
+  },
+  {
+   "id": "foot",
+   "name": "Foot",
+   "aliases": [
+    "feet"
+   ],
+   "pop": 90,
+   "tags": {
+    "inside": false,
+    "organ": false,
+    "count": 2,
+    "face": false,
+    "where": "leg",
+    "bone": false,
+    "joint": false,
+    "sense": false,
+    "transplant": false,
+    "vital": false,
+    "hair": false,
+    "letters": 4,
+    "latin": false
+   }
+  },
+  {
+   "id": "eye",
+   "name": "Eye",
+   "aliases": [
+    "eyes",
+    "eyeball"
+   ],
+   "pop": 90,
+   "tags": {
+    "inside": false,
+    "organ": true,
+    "count": 2,
+    "face": true,
+    "where": "head",
+    "bone": false,
+    "joint": false,
+    "sense": true,
+    "transplant": false,
+    "vital": false,
+    "hair": false,
+    "letters": 3,
+    "latin": false
+   }
+  },
+  {
+   "id": "heart",
+   "name": "Heart",
+   "pop": 90,
+   "tags": {
+    "inside": true,
+    "organ": true,
+    "count": 1,
+    "face": false,
+    "where": "torso",
+    "bone": false,
+    "joint": false,
+    "sense": false,
+    "transplant": true,
+    "vital": true,
+    "hair": false,
+    "letters": 5,
+    "latin": false
+   }
+  },
+  {
+   "id": "nose",
+   "name": "Nose",
+   "pop": 85,
+   "tags": {
+    "inside": false,
+    "organ": true,
+    "count": 1,
+    "face": true,
+    "where": "head",
+    "bone": false,
+    "joint": false,
+    "sense": true,
+    "transplant": false,
+    "vital": false,
+    "hair": true,
+    "letters": 4,
+    "latin": false
+   }
+  },
+  {
+   "id": "ear",
+   "name": "Ear",
+   "aliases": [
+    "ears"
+   ],
+   "pop": 85,
+   "tags": {
+    "inside": false,
+    "organ": true,
+    "count": 2,
+    "face": false,
+    "where": "head",
+    "bone": false,
+    "joint": false,
+    "sense": true,
+    "transplant": false,
+    "vital": false,
+    "hair": true,
+    "letters": 3,
+    "latin": false
+   }
+  },
+  {
+   "id": "finger",
+   "name": "Finger",
+   "aliases": [
+    "fingers"
+   ],
+   "pop": 85,
+   "tags": {
+    "inside": false,
+    "organ": false,
+    "count": 10,
+    "face": false,
+    "where": "arm",
+    "bone": false,
+    "joint": true,
+    "sense": true,
+    "transplant": false,
+    "vital": false,
+    "hair": true,
+    "letters": 6,
+    "latin": false
+   }
+  },
+  {
+   "id": "mouth",
+   "name": "Mouth",
+   "pop": 80,
+   "tags": {
+    "inside": false,
+    "organ": false,
+    "count": 1,
+    "face": true,
+    "where": "head",
+    "bone": false,
+    "joint": false,
+    "sense": false,
+    "transplant": false,
+    "vital": false,
+    "hair": false,
+    "letters": 5,
+    "latin": false
+   }
+  },
+  {
+   "id": "brain",
+   "name": "Brain",
+   "pop": 80,
+   "tags": {
+    "inside": true,
+    "organ": true,
+    "count": 1,
+    "face": false,
+    "where": "head",
+    "bone": false,
+    "joint": false,
+    "sense": false,
+    "transplant": false,
+    "vital": true,
+    "hair": false,
+    "letters": 5,
+    "latin": false
+   }
+  },
+  {
+   "id": "toe",
+   "name": "Toe",
+   "aliases": [
+    "toes"
+   ],
+   "pop": 75,
+   "tags": {
+    "inside": false,
+    "organ": false,
+    "count": 10,
+    "face": false,
+    "where": "leg",
+    "bone": false,
+    "joint": true,
+    "sense": false,
+    "transplant": false,
+    "vital": false,
+    "hair": true,
+    "letters": 3,
+    "latin": false
+   }
+  },
+  {
+   "id": "knee",
+   "name": "Knee",
+   "aliases": [
+    "knees"
+   ],
+   "pop": 75,
+   "tags": {
+    "inside": false,
+    "organ": false,
+    "count": 2,
+    "face": false,
+    "where": "leg",
+    "bone": false,
+    "joint": true,
+    "sense": false,
+    "transplant": false,
+    "vital": false,
+    "hair": false,
+    "letters": 4,
+    "latin": false
+   }
+  },
+  {
+   "id": "elbow",
+   "name": "Elbow",
+   "aliases": [
+    "elbows"
+   ],
+   "pop": 70,
+   "tags": {
+    "inside": false,
+    "organ": false,
+    "count": 2,
+    "face": false,
+    "where": "arm",
+    "bone": false,
+    "joint": true,
+    "sense": false,
+    "transplant": false,
+    "vital": false,
+    "hair": false,
+    "letters": 5,
+    "latin": false
+   }
+  },
+  {
+   "id": "stomach",
+   "name": "Stomach",
+   "aliases": [
+    "tummy",
+    "belly"
+   ],
+   "pop": 70,
+   "tags": {
+    "inside": true,
+    "organ": true,
+    "count": 1,
+    "face": false,
+    "where": "torso",
+    "bone": false,
+    "joint": false,
+    "sense": false,
+    "transplant": false,
+    "vital": false,
+    "hair": false,
+    "letters": 7,
+    "latin": false
+   }
+  },
+  {
+   "id": "shoulder",
+   "name": "Shoulder",
+   "aliases": [
+    "shoulders"
+   ],
+   "pop": 65,
+   "tags": {
+    "inside": false,
+    "organ": false,
+    "count": 2,
+    "face": false,
+    "where": "torso",
+    "bone": false,
+    "joint": true,
+    "sense": false,
+    "transplant": false,
+    "vital": false,
+    "hair": false,
+    "letters": 8,
+    "latin": false
+   }
+  },
+  {
+   "id": "neck",
+   "name": "Neck",
+   "pop": 65,
+   "tags": {
+    "inside": false,
+    "organ": false,
+    "count": 1,
+    "face": false,
+    "where": "neck",
+    "bone": false,
+    "joint": true,
+    "sense": false,
+    "transplant": false,
+    "vital": true,
+    "hair": false,
+    "letters": 4,
+    "latin": false
+   }
+  },
+  {
+   "id": "lung",
+   "name": "Lung",
+   "aliases": [
+    "lungs"
+   ],
+   "pop": 65,
+   "tags": {
+    "inside": true,
+    "organ": true,
+    "count": 2,
+    "face": false,
+    "where": "torso",
+    "bone": false,
+    "joint": false,
+    "sense": false,
+    "transplant": true,
+    "vital": true,
+    "hair": false,
+    "letters": 4,
+    "latin": false
+   }
+  },
+  {
+   "id": "liver",
+   "name": "Liver",
+   "pop": 60,
+   "tags": {
+    "inside": true,
+    "organ": true,
+    "count": 1,
+    "face": false,
+    "where": "torso",
+    "bone": false,
+    "joint": false,
+    "sense": false,
+    "transplant": true,
+    "vital": true,
+    "hair": false,
+    "letters": 5,
+    "latin": false
+   }
+  },
+  {
+   "id": "skin",
+   "name": "Skin",
+   "pop": 60,
+   "tags": {
+    "inside": false,
+    "organ": true,
+    "count": 1,
+    "face": false,
+    "where": "all",
+    "bone": false,
+    "joint": false,
+    "sense": true,
+    "transplant": true,
+    "vital": true,
+    "hair": true,
+    "letters": 4,
+    "latin": false
+   }
+  },
+  {
+   "id": "tooth",
+   "name": "Tooth",
+   "aliases": [
+    "teeth"
+   ],
+   "pop": 60,
+   "tags": {
+    "inside": false,
+    "organ": false,
+    "count": 32,
+    "face": true,
+    "where": "head",
+    "bone": true,
+    "joint": false,
+    "sense": false,
+    "transplant": false,
+    "vital": false,
+    "hair": false,
+    "letters": 5,
+    "latin": false
+   }
+  },
+  {
+   "id": "kidney",
+   "name": "Kidney",
+   "aliases": [
+    "kidneys"
+   ],
+   "pop": 55,
+   "tags": {
+    "inside": true,
+    "organ": true,
+    "count": 2,
+    "face": false,
+    "where": "torso",
+    "bone": false,
+    "joint": false,
+    "sense": false,
+    "transplant": true,
+    "vital": false,
+    "hair": false,
+    "letters": 6,
+    "latin": false
+   }
+  },
+  {
+   "id": "hair",
+   "name": "Hair",
+   "pop": 55,
+   "tags": {
+    "inside": false,
+    "organ": false,
+    "count": 99,
+    "face": false,
+    "where": "all",
+    "bone": false,
+    "joint": false,
+    "sense": false,
+    "transplant": false,
+    "vital": false,
+    "hair": true,
+    "letters": 4,
+    "latin": false
+   }
+  },
+  {
+   "id": "tongue",
+   "name": "Tongue",
+   "pop": 55,
+   "tags": {
+    "inside": false,
+    "organ": true,
+    "count": 1,
+    "face": true,
+    "where": "head",
+    "bone": false,
+    "joint": false,
+    "sense": true,
+    "transplant": false,
+    "vital": false,
+    "hair": false,
+    "letters": 6,
+    "latin": false
+   }
+  },
+  {
+   "id": "lip",
+   "name": "Lip",
+   "aliases": [
+    "lips"
+   ],
+   "pop": 45,
+   "tags": {
+    "inside": false,
+    "organ": false,
+    "count": 2,
+    "face": true,
+    "where": "head",
+    "bone": false,
+    "joint": false,
+    "sense": false,
+    "transplant": false,
+    "vital": false,
+    "hair": false,
+    "letters": 3,
+    "latin": false
+   }
+  },
+  {
+   "id": "thumb",
+   "name": "Thumb",
+   "aliases": [
+    "thumbs"
+   ],
+   "pop": 45,
+   "tags": {
+    "inside": false,
+    "organ": false,
+    "count": 2,
+    "face": false,
+    "where": "arm",
+    "bone": false,
+    "joint": true,
+    "sense": false,
+    "transplant": false,
+    "vital": false,
+    "hair": false,
+    "letters": 5,
+    "latin": false
+   }
+  },
+  {
+   "id": "back",
+   "name": "Back",
+   "pop": 45,
+   "tags": {
+    "inside": false,
+    "organ": false,
+    "count": 1,
+    "face": false,
+    "where": "torso",
+    "bone": false,
+    "joint": false,
+    "sense": false,
+    "transplant": false,
+    "vital": false,
+    "hair": true,
+    "letters": 4,
+    "latin": false
+   }
+  },
+  {
+   "id": "chin",
+   "name": "Chin",
+   "pop": 40,
+   "tags": {
+    "inside": false,
+    "organ": false,
+    "count": 1,
+    "face": true,
+    "where": "head",
+    "bone": false,
+    "joint": false,
+    "sense": false,
+    "transplant": false,
+    "vital": false,
+    "hair": true,
+    "letters": 4,
+    "latin": false
+   }
+  },
+  {
+   "id": "cheek",
+   "name": "Cheek",
+   "aliases": [
+    "cheeks"
+   ],
+   "pop": 40,
+   "tags": {
+    "inside": false,
+    "organ": false,
+    "count": 2,
+    "face": true,
+    "where": "head",
+    "bone": false,
+    "joint": false,
+    "sense": false,
+    "transplant": false,
+    "vital": false,
+    "hair": true,
+    "letters": 5,
+    "latin": false
+   }
+  },
+  {
+   "id": "eyebrow",
+   "name": "Eyebrow",
+   "aliases": [
+    "eyebrows"
+   ],
+   "pop": 40,
+   "tags": {
+    "inside": false,
+    "organ": false,
+    "count": 2,
+    "face": true,
+    "where": "head",
+    "bone": false,
+    "joint": false,
+    "sense": false,
+    "transplant": false,
+    "vital": false,
+    "hair": true,
+    "letters": 7,
+    "latin": false
+   }
+  },
+  {
+   "id": "wrist",
+   "name": "Wrist",
+   "aliases": [
+    "wrists"
+   ],
+   "pop": 40,
+   "tags": {
+    "inside": false,
+    "organ": false,
+    "count": 2,
+    "face": false,
+    "where": "arm",
+    "bone": false,
+    "joint": true,
+    "sense": false,
+    "transplant": false,
+    "vital": false,
+    "hair": false,
+    "letters": 5,
+    "latin": false
+   }
+  },
+  {
+   "id": "ankle",
+   "name": "Ankle",
+   "aliases": [
+    "ankles"
+   ],
+   "pop": 40,
+   "tags": {
+    "inside": false,
+    "organ": false,
+    "count": 2,
+    "face": false,
+    "where": "leg",
+    "bone": false,
+    "joint": true,
+    "sense": false,
+    "transplant": false,
+    "vital": false,
+    "hair": false,
+    "letters": 5,
+    "latin": false
+   }
+  },
+  {
+   "id": "chest",
+   "name": "Chest",
+   "pop": 40,
+   "tags": {
+    "inside": false,
+    "organ": false,
+    "count": 1,
+    "face": false,
+    "where": "torso",
+    "bone": false,
+    "joint": false,
+    "sense": false,
+    "transplant": false,
+    "vital": false,
+    "hair": true,
+    "letters": 5,
+    "latin": false
+   }
+  },
+  {
+   "id": "skull",
+   "name": "Skull",
+   "aliases": [
+    "cranium"
+   ],
+   "pop": 40,
+   "tags": {
+    "inside": true,
+    "organ": false,
+    "count": 1,
+    "face": false,
+    "where": "head",
+    "bone": true,
+    "joint": false,
+    "sense": false,
+    "transplant": false,
+    "vital": true,
+    "hair": false,
+    "letters": 5,
+    "latin": false
+   }
+  },
+  {
+   "id": "bottom",
+   "name": "Bottom",
+   "aliases": [
+    "bum",
+    "butt",
+    "buttocks",
+    "backside",
+    "behind"
+   ],
+   "pop": 40,
+   "tags": {
+    "inside": false,
+    "organ": false,
+    "count": 1,
+    "face": false,
+    "where": "torso",
+    "bone": false,
+    "joint": false,
+    "sense": false,
+    "transplant": false,
+    "vital": false,
+    "hair": false,
+    "letters": 6,
+    "latin": false
+   }
+  },
+  {
+   "id": "forehead",
+   "name": "Forehead",
+   "aliases": [
+    "brow"
+   ],
+   "pop": 35,
+   "tags": {
+    "inside": false,
+    "organ": false,
+    "count": 1,
+    "face": true,
+    "where": "head",
+    "bone": false,
+    "joint": false,
+    "sense": false,
+    "transplant": false,
+    "vital": false,
+    "hair": false,
+    "letters": 8,
+    "latin": false
+   }
+  },
+  {
+   "id": "hip",
+   "name": "Hip",
+   "aliases": [
+    "hips"
+   ],
+   "pop": 35,
+   "tags": {
+    "inside": false,
+    "organ": false,
+    "count": 2,
+    "face": false,
+    "where": "torso",
+    "bone": false,
+    "joint": true,
+    "sense": false,
+    "transplant": false,
+    "vital": false,
+    "hair": false,
+    "letters": 3,
+    "latin": false
+   }
+  },
+  {
+   "id": "belly-button",
+   "name": "Belly button",
+   "aliases": [
+    "navel",
+    "tummy button",
+    "belly-button"
+   ],
+   "pop": 35,
+   "tags": {
+    "inside": false,
+    "organ": false,
+    "count": 1,
+    "face": false,
+    "where": "torso",
+    "bone": false,
+    "joint": false,
+    "sense": false,
+    "transplant": false,
+    "vital": false,
+    "hair": false,
+    "letters": 11,
+    "latin": false
+   }
+  },
+  {
+   "id": "bone",
+   "name": "Bone",
+   "aliases": [
+    "bones"
+   ],
+   "pop": 35,
+   "tags": {
+    "inside": true,
+    "organ": false,
+    "count": 99,
+    "face": false,
+    "where": "all",
+    "bone": true,
+    "joint": false,
+    "sense": false,
+    "transplant": true,
+    "vital": false,
+    "hair": false,
+    "letters": 4,
+    "latin": false
+   }
+  },
+  {
+   "id": "spine",
+   "name": "Spine",
+   "aliases": [
+    "backbone",
+    "spinal cord",
+    "vertebrae"
+   ],
+   "pop": 35,
+   "tags": {
+    "inside": true,
+    "organ": false,
+    "count": 1,
+    "face": false,
+    "where": "torso",
+    "bone": true,
+    "joint": true,
+    "sense": false,
+    "transplant": false,
+    "vital": true,
+    "hair": false,
+    "letters": 5,
+    "latin": false
+   }
+  },
+  {
+   "id": "blood",
+   "name": "Blood",
+   "pop": 35,
+   "tags": {
+    "inside": true,
+    "organ": false,
+    "count": 1,
+    "face": false,
+    "where": "all",
+    "bone": false,
+    "joint": false,
+    "sense": false,
+    "transplant": true,
+    "vital": true,
+    "hair": false,
+    "letters": 5,
+    "latin": false
+   }
+  },
+  {
+   "id": "eyelash",
+   "name": "Eyelash",
+   "aliases": [
+    "eyelashes",
+    "lashes"
+   ],
+   "pop": 30,
+   "tags": {
+    "inside": false,
+    "organ": false,
+    "count": 99,
+    "face": true,
+    "where": "head",
+    "bone": false,
+    "joint": false,
+    "sense": false,
+    "transplant": false,
+    "vital": false,
+    "hair": true,
+    "letters": 7,
+    "latin": false
+   }
+  },
+  {
+   "id": "rib",
+   "name": "Rib",
+   "aliases": [
+    "ribs",
+    "ribcage",
+    "rib cage"
+   ],
+   "pop": 30,
+   "tags": {
+    "inside": true,
+    "organ": false,
+    "count": 24,
+    "face": false,
+    "where": "torso",
+    "bone": true,
+    "joint": false,
+    "sense": false,
+    "transplant": false,
+    "vital": false,
+    "hair": false,
+    "letters": 3,
+    "latin": false
+   }
+  },
+  {
+   "id": "muscle",
+   "name": "Muscle",
+   "aliases": [
+    "muscles"
+   ],
+   "pop": 30,
+   "tags": {
+    "inside": true,
+    "organ": false,
+    "count": 99,
+    "face": false,
+    "where": "all",
+    "bone": false,
+    "joint": false,
+    "sense": false,
+    "transplant": false,
+    "vital": false,
+    "hair": false,
+    "letters": 6,
+    "latin": false
+   }
+  },
+  {
+   "id": "intestine",
+   "name": "Intestine",
+   "aliases": [
+    "intestines",
+    "bowel",
+    "gut",
+    "small intestine",
+    "large intestine",
+    "colon"
+   ],
+   "pop": 30,
+   "tags": {
+    "inside": true,
+    "organ": true,
+    "count": 1,
+    "face": false,
+    "where": "torso",
+    "bone": false,
+    "joint": false,
+    "sense": false,
+    "transplant": true,
+    "vital": true,
+    "hair": false,
+    "letters": 9,
+    "latin": true
+   }
+  },
+  {
+   "id": "appendix",
+   "name": "Appendix",
+   "pop": 30,
+   "tags": {
+    "inside": true,
+    "organ": true,
+    "count": 1,
+    "face": false,
+    "where": "torso",
+    "bone": false,
+    "joint": false,
+    "sense": false,
+    "transplant": false,
+    "vital": false,
+    "hair": false,
+    "letters": 8,
+    "latin": true
+   }
+  },
+  {
+   "id": "throat",
+   "name": "Throat",
+   "pop": 30,
+   "tags": {
+    "inside": true,
+    "organ": false,
+    "count": 1,
+    "face": false,
+    "where": "neck",
+    "bone": false,
+    "joint": false,
+    "sense": false,
+    "transplant": false,
+    "vital": true,
+    "hair": false,
+    "letters": 6,
+    "latin": false
+   }
+  },
+  {
+   "id": "thigh",
+   "name": "Thigh",
+   "aliases": [
+    "thighs"
+   ],
+   "pop": 30,
+   "tags": {
+    "inside": false,
+    "organ": false,
+    "count": 2,
+    "face": false,
+    "where": "leg",
+    "bone": false,
+    "joint": false,
+    "sense": false,
+    "transplant": false,
+    "vital": false,
+    "hair": true,
+    "letters": 5,
+    "latin": false
+   }
+  },
+  {
+   "id": "nail",
+   "name": "Nail",
+   "aliases": [
+    "nails",
+    "fingernail",
+    "toenail"
+   ],
+   "pop": 30,
+   "tags": {
+    "inside": false,
+    "organ": false,
+    "count": 20,
+    "face": false,
+    "where": "all",
+    "bone": false,
+    "joint": false,
+    "sense": false,
+    "transplant": false,
+    "vital": false,
+    "hair": false,
+    "letters": 4,
+    "latin": false
+   }
+  },
+  {
+   "id": "jaw",
+   "name": "Jaw",
+   "aliases": [
+    "jawbone"
+   ],
+   "pop": 30,
+   "tags": {
+    "inside": false,
+    "organ": false,
+    "count": 1,
+    "face": true,
+    "where": "head",
+    "bone": true,
+    "joint": true,
+    "sense": false,
+    "transplant": false,
+    "vital": false,
+    "hair": false,
+    "letters": 3,
+    "latin": false
+   }
+  },
+  {
+   "id": "heel",
+   "name": "Heel",
+   "aliases": [
+    "heels"
+   ],
+   "pop": 25,
+   "tags": {
+    "inside": false,
+    "organ": false,
+    "count": 2,
+    "face": false,
+    "where": "leg",
+    "bone": false,
+    "joint": false,
+    "sense": false,
+    "transplant": false,
+    "vital": false,
+    "hair": false,
+    "letters": 4,
+    "latin": false
+   }
+  },
+  {
+   "id": "vein",
+   "name": "Vein",
+   "aliases": [
+    "veins"
+   ],
+   "pop": 25,
+   "tags": {
+    "inside": true,
+    "organ": false,
+    "count": 99,
+    "face": false,
+    "where": "all",
+    "bone": false,
+    "joint": false,
+    "sense": false,
+    "transplant": false,
+    "vital": false,
+    "hair": false,
+    "letters": 4,
+    "latin": false
+   }
+  },
+  {
+   "id": "bladder",
+   "name": "Bladder",
+   "pop": 25,
+   "tags": {
+    "inside": true,
+    "organ": true,
+    "count": 1,
+    "face": false,
+    "where": "torso",
+    "bone": false,
+    "joint": false,
+    "sense": false,
+    "transplant": false,
+    "vital": false,
+    "hair": false,
+    "letters": 7,
+    "latin": false
+   }
+  },
+  {
+   "id": "pancreas",
+   "name": "Pancreas",
+   "pop": 25,
+   "tags": {
+    "inside": true,
+    "organ": true,
+    "count": 1,
+    "face": false,
+    "where": "torso",
+    "bone": false,
+    "joint": false,
+    "sense": false,
+    "transplant": true,
+    "vital": false,
+    "hair": false,
+    "letters": 8,
+    "latin": true
+   }
+  },
+  {
+   "id": "armpit",
+   "name": "Armpit",
+   "aliases": [
+    "armpits"
+   ],
+   "pop": 25,
+   "tags": {
+    "inside": false,
+    "organ": false,
+    "count": 2,
+    "face": false,
+    "where": "arm",
+    "bone": false,
+    "joint": false,
+    "sense": false,
+    "transplant": false,
+    "vital": false,
+    "hair": true,
+    "letters": 6,
+    "latin": false
+   }
+  },
+  {
+   "id": "eyelid",
+   "name": "Eyelid",
+   "aliases": [
+    "eyelids"
+   ],
+   "pop": 20,
+   "tags": {
+    "inside": false,
+    "organ": false,
+    "count": 4,
+    "face": true,
+    "where": "head",
+    "bone": false,
+    "joint": false,
+    "sense": false,
+    "transplant": false,
+    "vital": false,
+    "hair": false,
+    "letters": 6,
+    "latin": false
+   }
+  },
+  {
+   "id": "waist",
+   "name": "Waist",
+   "pop": 20,
+   "tags": {
+    "inside": false,
+    "organ": false,
+    "count": 1,
+    "face": false,
+    "where": "torso",
+    "bone": false,
+    "joint": false,
+    "sense": false,
+    "transplant": false,
+    "vital": false,
+    "hair": false,
+    "letters": 5,
+    "latin": false
+   }
+  },
+  {
+   "id": "spleen",
+   "name": "Spleen",
+   "pop": 20,
+   "tags": {
+    "inside": true,
+    "organ": true,
+    "count": 1,
+    "face": false,
+    "where": "torso",
+    "bone": false,
+    "joint": false,
+    "sense": false,
+    "transplant": false,
+    "vital": false,
+    "hair": false,
+    "letters": 6,
+    "latin": false
+   }
+  },
+  {
+   "id": "calf",
+   "name": "Calf",
+   "aliases": [
+    "calves"
+   ],
+   "pop": 20,
+   "tags": {
+    "inside": false,
+    "organ": false,
+    "count": 2,
+    "face": false,
+    "where": "leg",
+    "bone": false,
+    "joint": false,
+    "sense": false,
+    "transplant": false,
+    "vital": false,
+    "hair": true,
+    "letters": 4,
+    "latin": false
+   }
+  },
+  {
+   "id": "shin",
+   "name": "Shin",
+   "aliases": [
+    "shins"
+   ],
+   "pop": 20,
+   "tags": {
+    "inside": false,
+    "organ": false,
+    "count": 2,
+    "face": false,
+    "where": "leg",
+    "bone": false,
+    "joint": false,
+    "sense": false,
+    "transplant": false,
+    "vital": false,
+    "hair": true,
+    "letters": 4,
+    "latin": false
+   }
+  },
+  {
+   "id": "palm",
+   "name": "Palm",
+   "aliases": [
+    "palms"
+   ],
+   "pop": 20,
+   "tags": {
+    "inside": false,
+    "organ": false,
+    "count": 2,
+    "face": false,
+    "where": "arm",
+    "bone": false,
+    "joint": false,
+    "sense": false,
+    "transplant": false,
+    "vital": false,
+    "hair": false,
+    "letters": 4,
+    "latin": false
+   }
+  },
+  {
+   "id": "knuckle",
+   "name": "Knuckle",
+   "aliases": [
+    "knuckles"
+   ],
+   "pop": 20,
+   "tags": {
+    "inside": false,
+    "organ": false,
+    "count": 99,
+    "face": false,
+    "where": "arm",
+    "bone": false,
+    "joint": true,
+    "sense": false,
+    "transplant": false,
+    "vital": false,
+    "hair": false,
+    "letters": 7,
+    "latin": false
+   }
+  },
+  {
+   "id": "tonsils",
+   "name": "Tonsils",
+   "aliases": [
+    "tonsil"
+   ],
+   "pop": 20,
+   "tags": {
+    "inside": true,
+    "organ": true,
+    "count": 2,
+    "face": false,
+    "where": "neck",
+    "bone": false,
+    "joint": false,
+    "sense": false,
+    "transplant": false,
+    "vital": false,
+    "hair": false,
+    "letters": 7,
+    "latin": true
+   }
+  },
+  {
+   "id": "nostril",
+   "name": "Nostril",
+   "aliases": [
+    "nostrils"
+   ],
+   "pop": 20,
+   "tags": {
+    "inside": false,
+    "organ": false,
+    "count": 2,
+    "face": true,
+    "where": "head",
+    "bone": false,
+    "joint": false,
+    "sense": false,
+    "transplant": false,
+    "vital": false,
+    "hair": true,
+    "letters": 7,
+    "latin": false
+   }
+  },
+  {
+   "id": "collarbone",
+   "name": "Collarbone",
+   "aliases": [
+    "clavicle"
+   ],
+   "pop": 20,
+   "tags": {
+    "inside": true,
+    "organ": false,
+    "count": 2,
+    "face": false,
+    "where": "torso",
+    "bone": true,
+    "joint": false,
+    "sense": false,
+    "transplant": false,
+    "vital": false,
+    "hair": false,
+    "letters": 10,
+    "latin": false
+   }
+  },
+  {
+   "id": "kneecap",
+   "name": "Kneecap",
+   "aliases": [
+    "patella"
+   ],
+   "pop": 20,
+   "tags": {
+    "inside": true,
+    "organ": false,
+    "count": 2,
+    "face": false,
+    "where": "leg",
+    "bone": true,
+    "joint": false,
+    "sense": false,
+    "transplant": false,
+    "vital": false,
+    "hair": false,
+    "letters": 7,
+    "latin": false
+   }
+  },
+  {
+   "id": "pelvis",
+   "name": "Pelvis",
+   "pop": 15,
+   "tags": {
+    "inside": true,
+    "organ": false,
+    "count": 1,
+    "face": false,
+    "where": "torso",
+    "bone": true,
+    "joint": false,
+    "sense": false,
+    "transplant": false,
+    "vital": false,
+    "hair": false,
+    "letters": 6,
+    "latin": true
+   }
+  },
+  {
+   "id": "artery",
+   "name": "Artery",
+   "aliases": [
+    "arteries"
+   ],
+   "pop": 15,
+   "tags": {
+    "inside": true,
+    "organ": false,
+    "count": 99,
+    "face": false,
+    "where": "all",
+    "bone": false,
+    "joint": false,
+    "sense": false,
+    "transplant": false,
+    "vital": false,
+    "hair": false,
+    "letters": 6,
+    "latin": false
+   }
+  },
+  {
+   "id": "gallbladder",
+   "name": "Gallbladder",
+   "aliases": [
+    "gall bladder"
+   ],
+   "pop": 15,
+   "tags": {
+    "inside": true,
+    "organ": true,
+    "count": 1,
+    "face": false,
+    "where": "torso",
+    "bone": false,
+    "joint": false,
+    "sense": false,
+    "transplant": false,
+    "vital": false,
+    "hair": false,
+    "letters": 11,
+    "latin": false
+   }
+  },
+  {
+   "id": "gums",
+   "name": "Gums",
+   "aliases": [
+    "gum"
+   ],
+   "pop": 15,
+   "tags": {
+    "inside": false,
+    "organ": false,
+    "count": 1,
+    "face": true,
+    "where": "head",
+    "bone": false,
+    "joint": false,
+    "sense": false,
+    "transplant": false,
+    "vital": false,
+    "hair": false,
+    "letters": 4,
+    "latin": false
+   }
+  },
+  {
+   "id": "earlobe",
+   "name": "Earlobe",
+   "aliases": [
+    "earlobes",
+    "ear lobe"
+   ],
+   "pop": 15,
+   "tags": {
+    "inside": false,
+    "organ": false,
+    "count": 2,
+    "face": false,
+    "where": "head",
+    "bone": false,
+    "joint": false,
+    "sense": false,
+    "transplant": false,
+    "vital": false,
+    "hair": false,
+    "letters": 7,
+    "latin": false
+   }
+  },
+  {
+   "id": "femur",
+   "name": "Femur",
+   "aliases": [
+    "thigh bone"
+   ],
+   "pop": 15,
+   "tags": {
+    "inside": true,
+    "organ": false,
+    "count": 2,
+    "face": false,
+    "where": "leg",
+    "bone": true,
+    "joint": false,
+    "sense": false,
+    "transplant": false,
+    "vital": false,
+    "hair": false,
+    "letters": 5,
+    "latin": true
+   }
+  },
+  {
+   "id": "bicep",
+   "name": "Bicep",
+   "aliases": [
+    "biceps"
+   ],
+   "pop": 15,
+   "tags": {
+    "inside": false,
+    "organ": false,
+    "count": 2,
+    "face": false,
+    "where": "arm",
+    "bone": false,
+    "joint": false,
+    "sense": false,
+    "transplant": false,
+    "vital": false,
+    "hair": false,
+    "letters": 5,
+    "latin": true
+   }
+  },
+  {
+   "id": "abs",
+   "name": "Abs",
+   "aliases": [
+    "six pack",
+    "abdomen"
+   ],
+   "pop": 15,
+   "tags": {
+    "inside": false,
+    "organ": false,
+    "count": 1,
+    "face": false,
+    "where": "torso",
+    "bone": false,
+    "joint": false,
+    "sense": false,
+    "transplant": false,
+    "vital": false,
+    "hair": false,
+    "letters": 3,
+    "latin": false
+   }
+  },
+  {
+   "id": "uvula",
+   "name": "Uvula",
+   "aliases": [
+    "dangly thing"
+   ],
+   "pop": 10,
+   "tags": {
+    "inside": true,
+    "organ": false,
+    "count": 1,
+    "face": false,
+    "where": "head",
+    "bone": false,
+    "joint": false,
+    "sense": false,
+    "transplant": false,
+    "vital": false,
+    "hair": false,
+    "letters": 5,
+    "latin": true
+   }
+  },
+  {
+   "id": "achilles-tendon",
+   "name": "Achilles tendon",
+   "aliases": [
+    "achilles"
+   ],
+   "pop": 10,
+   "tags": {
+    "inside": true,
+    "organ": false,
+    "count": 2,
+    "face": false,
+    "where": "leg",
+    "bone": false,
+    "joint": false,
+    "sense": false,
+    "transplant": false,
+    "vital": false,
+    "hair": false,
+    "letters": 14,
+    "latin": false
+   }
+  },
+  {
+   "id": "diaphragm",
+   "name": "Diaphragm",
+   "pop": 10,
+   "tags": {
+    "inside": true,
+    "organ": false,
+    "count": 1,
+    "face": false,
+    "where": "torso",
+    "bone": false,
+    "joint": false,
+    "sense": false,
+    "transplant": false,
+    "vital": true,
+    "hair": false,
+    "letters": 9,
+    "latin": true
+   }
+  },
+  {
+   "id": "thyroid",
+   "name": "Thyroid",
+   "pop": 10,
+   "tags": {
+    "inside": true,
+    "organ": true,
+    "count": 1,
+    "face": false,
+    "where": "neck",
+    "bone": false,
+    "joint": false,
+    "sense": false,
+    "transplant": false,
+    "vital": false,
+    "hair": false,
+    "letters": 7,
+    "latin": true
+   }
+  },
+  {
+   "id": "voice-box",
+   "name": "Voice box",
+   "aliases": [
+    "larynx",
+    "adam's apple"
+   ],
+   "pop": 10,
+   "tags": {
+    "inside": true,
+    "organ": true,
+    "count": 1,
+    "face": false,
+    "where": "neck",
+    "bone": false,
+    "joint": false,
+    "sense": false,
+    "transplant": false,
+    "vital": false,
+    "hair": false,
+    "letters": 8,
+    "latin": false
+   }
+  },
+  {
+   "id": "oesophagus",
+   "name": "Oesophagus",
+   "aliases": [
+    "esophagus",
+    "gullet",
+    "food pipe"
+   ],
+   "pop": 10,
+   "tags": {
+    "inside": true,
+    "organ": true,
+    "count": 1,
+    "face": false,
+    "where": "neck",
+    "bone": false,
+    "joint": false,
+    "sense": false,
+    "transplant": false,
+    "vital": true,
+    "hair": false,
+    "letters": 10,
+    "latin": true
+   }
+  },
+  {
+   "id": "pupil",
+   "name": "Pupil",
+   "aliases": [
+    "pupils",
+    "iris"
+   ],
+   "pop": 10,
+   "tags": {
+    "inside": false,
+    "organ": false,
+    "count": 2,
+    "face": true,
+    "where": "head",
+    "bone": false,
+    "joint": false,
+    "sense": true,
+    "transplant": false,
+    "vital": false,
+    "hair": false,
+    "letters": 5,
+    "latin": false
+   }
+  },
+  {
+   "id": "temple",
+   "name": "Temple",
+   "aliases": [
+    "temples"
+   ],
+   "pop": 10,
+   "tags": {
+    "inside": false,
+    "organ": false,
+    "count": 2,
+    "face": true,
+    "where": "head",
+    "bone": false,
+    "joint": false,
+    "sense": false,
+    "transplant": false,
+    "vital": false,
+    "hair": false,
+    "letters": 6,
+    "latin": false
+   }
+  },
+  {
+   "id": "scalp",
+   "name": "Scalp",
+   "pop": 10,
+   "tags": {
+    "inside": false,
+    "organ": false,
+    "count": 1,
+    "face": false,
+    "where": "head",
+    "bone": false,
+    "joint": false,
+    "sense": false,
+    "transplant": false,
+    "vital": false,
+    "hair": true,
+    "letters": 5,
+    "latin": false
+   }
+  },
+  {
+   "id": "sole",
+   "name": "Sole",
+   "pop": 10,
+   "tags": {
+    "inside": false,
+    "organ": false,
+    "count": 2,
+    "face": false,
+    "where": "leg",
+    "bone": false,
+    "joint": false,
+    "sense": false,
+    "transplant": false,
+    "vital": false,
+    "hair": false,
+    "letters": 4,
+    "latin": false
+   }
+  },
+  {
+   "id": "fist",
+   "name": "Fist",
+   "pop": 10,
+   "tags": {
+    "inside": false,
+    "organ": false,
+    "count": 2,
+    "face": false,
+    "where": "arm",
+    "bone": false,
+    "joint": false,
+    "sense": false,
+    "transplant": false,
+    "vital": false,
+    "hair": false,
+    "letters": 4,
+    "latin": false
+   }
+  },
+  {
+   "id": "hamstring",
+   "name": "Hamstring",
+   "aliases": [
+    "hamstrings"
+   ],
+   "pop": 10,
+   "tags": {
+    "inside": true,
+    "organ": false,
+    "count": 2,
+    "face": false,
+    "where": "leg",
+    "bone": false,
+    "joint": false,
+    "sense": false,
+    "transplant": false,
+    "vital": false,
+    "hair": false,
+    "letters": 9,
+    "latin": false
+   }
+  },
+  {
+   "id": "nerve",
+   "name": "Nerve",
+   "aliases": [
+    "nerves"
+   ],
+   "pop": 10,
+   "tags": {
+    "inside": true,
+    "organ": false,
+    "count": 99,
+    "face": false,
+    "where": "all",
+    "bone": false,
+    "joint": false,
+    "sense": false,
+    "transplant": false,
+    "vital": false,
+    "hair": false,
+    "letters": 5,
+    "latin": false
+   }
+  },
+  {
+   "id": "cornea",
+   "name": "Cornea",
+   "pop": 5,
+   "tags": {
+    "inside": false,
+    "organ": false,
+    "count": 2,
+    "face": true,
+    "where": "head",
+    "bone": false,
+    "joint": false,
+    "sense": true,
+    "transplant": true,
+    "vital": false,
+    "hair": false,
+    "letters": 6,
+    "latin": true
+   }
+  },
+  {
+   "id": "lap",
+   "name": "Lap",
+   "pop": 5,
+   "tags": {
+    "inside": false,
+    "organ": false,
+    "count": 1,
+    "face": false,
+    "where": "leg",
+    "bone": false,
+    "joint": false,
+    "sense": false,
+    "transplant": false,
+    "vital": false,
+    "hair": false,
+    "letters": 3,
+    "latin": false
+   }
+  }
+ ]
+}

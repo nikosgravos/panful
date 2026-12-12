@@ -1,0 +1,50 @@
+{
+  "id": "corndish-cornmeal",
+  "area": "food",
+  "prompt": "Name a dish or snack made from corn",
+  "poolId": "corndish",
+  "difficulty": "easy",
+  "vein": "Hot American cornmeal dishes",
+  "filters": [
+    {
+      "rule": "Not made with a tortilla",
+      "test": {
+        "tag": "tortilla",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Not eaten as a side dish",
+      "test": {
+        "tag": "kind",
+        "op": "!=",
+        "value": "side"
+      }
+    },
+    {
+      "rule": "Eaten hot",
+      "test": {
+        "tag": "hot",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "From the USA",
+      "test": {
+        "tag": "from",
+        "op": "==",
+        "value": "usa"
+      }
+    },
+    {
+      "rule": "Made from ground corn",
+      "test": {
+        "tag": "whole",
+        "op": "==",
+        "value": false
+      }
+    }
+  ]
+}

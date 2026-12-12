@@ -1,0 +1,50 @@
+{
+  "id": "nut-american",
+  "area": "food",
+  "prompt": "Name a nut or seed",
+  "poolId": "nut",
+  "difficulty": "hard",
+  "vein": "American nuts for baking, not snacking",
+  "filters": [
+    {
+      "rule": "Famous in a sweet or dessert",
+      "test": {
+        "tag": "dessert",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "Not made into a nut butter",
+      "test": {
+        "tag": "butter",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Not native to Asia",
+      "test": {
+        "tag": "native",
+        "op": "!=",
+        "value": "asia"
+      }
+    },
+    {
+      "rule": "About the size of a grape",
+      "test": {
+        "tag": "size",
+        "op": "==",
+        "value": "medium"
+      }
+    },
+    {
+      "rule": "Not sold salted as a snack",
+      "test": {
+        "tag": "salted",
+        "op": "==",
+        "value": false
+      }
+    }
+  ]
+}

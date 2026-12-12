@@ -1,0 +1,1258 @@
+{
+ "id": "corndish",
+ "title": "Dishes and snacks made from corn",
+ "rules": "A dish or snack made mainly from corn (maize), by its usual name (popcorn, tortilla, polenta, nachos). Drinks don't count. kind = snack, meal (a main dish), side, breakfast, bread. from = where it comes from: mexico, usa, latam (elsewhere in Latin America), italy, africa, other. whole = made from whole kernels (popcorn, corn on the cob), not ground into flour, meal or dough. fried = cooked in hot oil. cheese = usually has cheese in or on it. sweet = usually eaten sweet. hot = usually eaten hot. handheld = eaten with your hands. tortilla = made from or with a corn tortilla. meat = usually has meat in it. crunchy = crunchy rather than soft. yellow = bright yellow when served.",
+ "source": "Hand-made list: scripts/pools/lists/corndish.txt (npm run pool:list corndish)",
+ "built": "2026-12-12",
+ "answers": [
+  {
+   "id": "popcorn",
+   "name": "Popcorn",
+   "aliases": [
+    "pop corn",
+    "kettle corn"
+   ],
+   "pop": 100,
+   "tags": {
+    "kind": "snack",
+    "from": "usa",
+    "whole": true,
+    "fried": false,
+    "cheese": false,
+    "sweet": false,
+    "hot": true,
+    "handheld": true,
+    "tortilla": false,
+    "meat": false,
+    "crunchy": true,
+    "yellow": false
+   }
+  },
+  {
+   "id": "corn-on-the-cob",
+   "name": "Corn on the cob",
+   "aliases": [
+    "corn cob",
+    "cob",
+    "sweetcorn on the cob"
+   ],
+   "pop": 85,
+   "tags": {
+    "kind": "side",
+    "from": "usa",
+    "whole": true,
+    "fried": false,
+    "cheese": false,
+    "sweet": false,
+    "hot": true,
+    "handheld": true,
+    "tortilla": false,
+    "meat": false,
+    "crunchy": false,
+    "yellow": true
+   }
+  },
+  {
+   "id": "tortilla",
+   "name": "Tortilla",
+   "aliases": [
+    "corn tortilla",
+    "tortillas"
+   ],
+   "pop": 80,
+   "tags": {
+    "kind": "bread",
+    "from": "mexico",
+    "whole": false,
+    "fried": false,
+    "cheese": false,
+    "sweet": false,
+    "hot": true,
+    "handheld": true,
+    "tortilla": true,
+    "meat": false,
+    "crunchy": false,
+    "yellow": false
+   }
+  },
+  {
+   "id": "nachos",
+   "name": "Nachos",
+   "aliases": [
+    "nacho"
+   ],
+   "pop": 80,
+   "tags": {
+    "kind": "snack",
+    "from": "mexico",
+    "whole": false,
+    "fried": true,
+    "cheese": true,
+    "sweet": false,
+    "hot": true,
+    "handheld": true,
+    "tortilla": true,
+    "meat": false,
+    "crunchy": true,
+    "yellow": false
+   }
+  },
+  {
+   "id": "taco",
+   "name": "Taco",
+   "aliases": [
+    "tacos"
+   ],
+   "pop": 80,
+   "tags": {
+    "kind": "meal",
+    "from": "mexico",
+    "whole": false,
+    "fried": false,
+    "cheese": true,
+    "sweet": false,
+    "hot": true,
+    "handheld": true,
+    "tortilla": true,
+    "meat": true,
+    "crunchy": false,
+    "yellow": false
+   }
+  },
+  {
+   "id": "tortilla-chips",
+   "name": "Tortilla chips",
+   "aliases": [
+    "totopos",
+    "corn chips"
+   ],
+   "pop": 75,
+   "tags": {
+    "kind": "snack",
+    "from": "mexico",
+    "whole": false,
+    "fried": true,
+    "cheese": false,
+    "sweet": false,
+    "hot": false,
+    "handheld": true,
+    "tortilla": true,
+    "meat": false,
+    "crunchy": true,
+    "yellow": false
+   }
+  },
+  {
+   "id": "cornbread",
+   "name": "Cornbread",
+   "aliases": [
+    "corn bread"
+   ],
+   "pop": 70,
+   "tags": {
+    "kind": "bread",
+    "from": "usa",
+    "whole": false,
+    "fried": false,
+    "cheese": false,
+    "sweet": true,
+    "hot": true,
+    "handheld": true,
+    "tortilla": false,
+    "meat": false,
+    "crunchy": false,
+    "yellow": true
+   }
+  },
+  {
+   "id": "cornflakes",
+   "name": "Cornflakes",
+   "aliases": [
+    "corn flakes"
+   ],
+   "pop": 70,
+   "tags": {
+    "kind": "breakfast",
+    "from": "usa",
+    "whole": false,
+    "fried": false,
+    "cheese": false,
+    "sweet": false,
+    "hot": false,
+    "handheld": false,
+    "tortilla": false,
+    "meat": false,
+    "crunchy": true,
+    "yellow": true
+   }
+  },
+  {
+   "id": "polenta",
+   "name": "Polenta",
+   "aliases": [
+    "mamaliga"
+   ],
+   "pop": 65,
+   "tags": {
+    "kind": "side",
+    "from": "italy",
+    "whole": false,
+    "fried": false,
+    "cheese": true,
+    "sweet": false,
+    "hot": true,
+    "handheld": false,
+    "tortilla": false,
+    "meat": false,
+    "crunchy": false,
+    "yellow": true
+   }
+  },
+  {
+   "id": "grits",
+   "name": "Grits",
+   "aliases": [
+    "shrimp and grits",
+    "hominy grits"
+   ],
+   "pop": 55,
+   "tags": {
+    "kind": "breakfast",
+    "from": "usa",
+    "whole": false,
+    "fried": false,
+    "cheese": true,
+    "sweet": false,
+    "hot": true,
+    "handheld": false,
+    "tortilla": false,
+    "meat": false,
+    "crunchy": false,
+    "yellow": false
+   }
+  },
+  {
+   "id": "tamale",
+   "name": "Tamale",
+   "aliases": [
+    "tamales"
+   ],
+   "pop": 55,
+   "tags": {
+    "kind": "meal",
+    "from": "mexico",
+    "whole": false,
+    "fried": false,
+    "cheese": false,
+    "sweet": false,
+    "hot": true,
+    "handheld": true,
+    "tortilla": false,
+    "meat": true,
+    "crunchy": false,
+    "yellow": false
+   }
+  },
+  {
+   "id": "corn-dog",
+   "name": "Corn dog",
+   "aliases": [
+    "corndog",
+    "corn dogs"
+   ],
+   "pop": 55,
+   "tags": {
+    "kind": "snack",
+    "from": "usa",
+    "whole": false,
+    "fried": true,
+    "cheese": false,
+    "sweet": false,
+    "hot": true,
+    "handheld": true,
+    "tortilla": false,
+    "meat": true,
+    "crunchy": true,
+    "yellow": false
+   }
+  },
+  {
+   "id": "enchilada",
+   "name": "Enchilada",
+   "aliases": [
+    "enchiladas"
+   ],
+   "pop": 55,
+   "tags": {
+    "kind": "meal",
+    "from": "mexico",
+    "whole": false,
+    "fried": false,
+    "cheese": true,
+    "sweet": false,
+    "hot": true,
+    "handheld": false,
+    "tortilla": true,
+    "meat": true,
+    "crunchy": false,
+    "yellow": false
+   }
+  },
+  {
+   "id": "quesadilla",
+   "name": "Quesadilla",
+   "aliases": [
+    "quesadillas"
+   ],
+   "pop": 50,
+   "tags": {
+    "kind": "meal",
+    "from": "mexico",
+    "whole": false,
+    "fried": false,
+    "cheese": true,
+    "sweet": false,
+    "hot": true,
+    "handheld": true,
+    "tortilla": true,
+    "meat": false,
+    "crunchy": false,
+    "yellow": false
+   }
+  },
+  {
+   "id": "arepa",
+   "name": "Arepa",
+   "aliases": [
+    "arepas"
+   ],
+   "pop": 45,
+   "tags": {
+    "kind": "bread",
+    "from": "latam",
+    "whole": false,
+    "fried": false,
+    "cheese": true,
+    "sweet": false,
+    "hot": true,
+    "handheld": true,
+    "tortilla": false,
+    "meat": false,
+    "crunchy": false,
+    "yellow": false
+   }
+  },
+  {
+   "id": "elote",
+   "name": "Elote",
+   "aliases": [
+    "mexican street corn",
+    "esquites"
+   ],
+   "pop": 45,
+   "tags": {
+    "kind": "snack",
+    "from": "mexico",
+    "whole": true,
+    "fried": false,
+    "cheese": true,
+    "sweet": false,
+    "hot": true,
+    "handheld": true,
+    "tortilla": false,
+    "meat": false,
+    "crunchy": false,
+    "yellow": true
+   }
+  },
+  {
+   "id": "doritos",
+   "name": "Doritos",
+   "pop": 45,
+   "tags": {
+    "kind": "snack",
+    "from": "usa",
+    "whole": false,
+    "fried": true,
+    "cheese": true,
+    "sweet": false,
+    "hot": false,
+    "handheld": true,
+    "tortilla": true,
+    "meat": false,
+    "crunchy": true,
+    "yellow": false
+   }
+  },
+  {
+   "id": "sweetcorn",
+   "name": "Sweetcorn",
+   "aliases": [
+    "corn kernels",
+    "sweet corn"
+   ],
+   "pop": 45,
+   "tags": {
+    "kind": "side",
+    "from": "usa",
+    "whole": true,
+    "fried": false,
+    "cheese": false,
+    "sweet": true,
+    "hot": true,
+    "handheld": false,
+    "tortilla": false,
+    "meat": false,
+    "crunchy": false,
+    "yellow": true
+   }
+  },
+  {
+   "id": "tostada",
+   "name": "Tostada",
+   "aliases": [
+    "tostadas"
+   ],
+   "pop": 40,
+   "tags": {
+    "kind": "meal",
+    "from": "mexico",
+    "whole": false,
+    "fried": true,
+    "cheese": true,
+    "sweet": false,
+    "hot": false,
+    "handheld": true,
+    "tortilla": true,
+    "meat": true,
+    "crunchy": true,
+    "yellow": false
+   }
+  },
+  {
+   "id": "cheetos",
+   "name": "Cheetos",
+   "aliases": [
+    "cheese puffs"
+   ],
+   "pop": 40,
+   "tags": {
+    "kind": "snack",
+    "from": "usa",
+    "whole": false,
+    "fried": false,
+    "cheese": true,
+    "sweet": false,
+    "hot": false,
+    "handheld": true,
+    "tortilla": false,
+    "meat": false,
+    "crunchy": true,
+    "yellow": false
+   }
+  },
+  {
+   "id": "corn-chowder",
+   "name": "Corn chowder",
+   "aliases": [
+    "corn soup"
+   ],
+   "pop": 30,
+   "tags": {
+    "kind": "meal",
+    "from": "usa",
+    "whole": true,
+    "fried": false,
+    "cheese": false,
+    "sweet": false,
+    "hot": true,
+    "handheld": false,
+    "tortilla": false,
+    "meat": false,
+    "crunchy": false,
+    "yellow": true
+   }
+  },
+  {
+   "id": "creamed-corn",
+   "name": "Creamed corn",
+   "pop": 30,
+   "tags": {
+    "kind": "side",
+    "from": "usa",
+    "whole": true,
+    "fried": false,
+    "cheese": false,
+    "sweet": true,
+    "hot": true,
+    "handheld": false,
+    "tortilla": false,
+    "meat": false,
+    "crunchy": false,
+    "yellow": true
+   }
+  },
+  {
+   "id": "corn-fritters",
+   "name": "Corn fritters",
+   "aliases": [
+    "corn fritter"
+   ],
+   "pop": 30,
+   "tags": {
+    "kind": "snack",
+    "from": "usa",
+    "whole": true,
+    "fried": true,
+    "cheese": false,
+    "sweet": false,
+    "hot": true,
+    "handheld": true,
+    "tortilla": false,
+    "meat": false,
+    "crunchy": true,
+    "yellow": true
+   }
+  },
+  {
+   "id": "hush-puppies",
+   "name": "Hush puppies",
+   "aliases": [
+    "hushpuppies"
+   ],
+   "pop": 30,
+   "tags": {
+    "kind": "side",
+    "from": "usa",
+    "whole": false,
+    "fried": true,
+    "cheese": false,
+    "sweet": false,
+    "hot": true,
+    "handheld": true,
+    "tortilla": false,
+    "meat": false,
+    "crunchy": true,
+    "yellow": false
+   }
+  },
+  {
+   "id": "ugali",
+   "name": "Ugali",
+   "aliases": [
+    "sadza",
+    "nshima",
+    "pap",
+    "mieliepap"
+   ],
+   "pop": 30,
+   "tags": {
+    "kind": "side",
+    "from": "africa",
+    "whole": false,
+    "fried": false,
+    "cheese": false,
+    "sweet": false,
+    "hot": true,
+    "handheld": true,
+    "tortilla": false,
+    "meat": false,
+    "crunchy": false,
+    "yellow": false
+   }
+  },
+  {
+   "id": "caramel-corn",
+   "name": "Caramel corn",
+   "aliases": [
+    "cracker jack",
+    "toffee popcorn"
+   ],
+   "pop": 30,
+   "tags": {
+    "kind": "snack",
+    "from": "usa",
+    "whole": true,
+    "fried": false,
+    "cheese": false,
+    "sweet": true,
+    "hot": false,
+    "handheld": true,
+    "tortilla": false,
+    "meat": false,
+    "crunchy": true,
+    "yellow": false
+   }
+  },
+  {
+   "id": "taco-shell",
+   "name": "Taco shell",
+   "aliases": [
+    "hard taco",
+    "taco shells"
+   ],
+   "pop": 30,
+   "tags": {
+    "kind": "snack",
+    "from": "usa",
+    "whole": false,
+    "fried": true,
+    "cheese": false,
+    "sweet": false,
+    "hot": false,
+    "handheld": true,
+    "tortilla": true,
+    "meat": false,
+    "crunchy": true,
+    "yellow": true
+   }
+  },
+  {
+   "id": "fritos",
+   "name": "Fritos",
+   "aliases": [
+    "frito pie"
+   ],
+   "pop": 30,
+   "tags": {
+    "kind": "snack",
+    "from": "usa",
+    "whole": false,
+    "fried": true,
+    "cheese": false,
+    "sweet": false,
+    "hot": false,
+    "handheld": true,
+    "tortilla": false,
+    "meat": false,
+    "crunchy": true,
+    "yellow": true
+   }
+  },
+  {
+   "id": "pupusa",
+   "name": "Pupusa",
+   "aliases": [
+    "pupusas"
+   ],
+   "pop": 25,
+   "tags": {
+    "kind": "meal",
+    "from": "latam",
+    "whole": false,
+    "fried": false,
+    "cheese": true,
+    "sweet": false,
+    "hot": true,
+    "handheld": true,
+    "tortilla": false,
+    "meat": true,
+    "crunchy": false,
+    "yellow": false
+   }
+  },
+  {
+   "id": "chilaquiles",
+   "name": "Chilaquiles",
+   "pop": 25,
+   "tags": {
+    "kind": "breakfast",
+    "from": "mexico",
+    "whole": false,
+    "fried": true,
+    "cheese": true,
+    "sweet": false,
+    "hot": true,
+    "handheld": false,
+    "tortilla": true,
+    "meat": false,
+    "crunchy": false,
+    "yellow": false
+   }
+  },
+  {
+   "id": "taquito",
+   "name": "Taquito",
+   "aliases": [
+    "taquitos",
+    "flautas"
+   ],
+   "pop": 25,
+   "tags": {
+    "kind": "snack",
+    "from": "mexico",
+    "whole": false,
+    "fried": true,
+    "cheese": false,
+    "sweet": false,
+    "hot": true,
+    "handheld": true,
+    "tortilla": true,
+    "meat": true,
+    "crunchy": true,
+    "yellow": false
+   }
+  },
+  {
+   "id": "pozole",
+   "name": "Pozole",
+   "aliases": [
+    "posole"
+   ],
+   "pop": 20,
+   "tags": {
+    "kind": "meal",
+    "from": "mexico",
+    "whole": true,
+    "fried": false,
+    "cheese": false,
+    "sweet": false,
+    "hot": true,
+    "handheld": false,
+    "tortilla": false,
+    "meat": true,
+    "crunchy": false,
+    "yellow": false
+   }
+  },
+  {
+   "id": "hominy",
+   "name": "Hominy",
+   "pop": 20,
+   "tags": {
+    "kind": "side",
+    "from": "usa",
+    "whole": true,
+    "fried": false,
+    "cheese": false,
+    "sweet": false,
+    "hot": true,
+    "handheld": false,
+    "tortilla": false,
+    "meat": false,
+    "crunchy": false,
+    "yellow": false
+   }
+  },
+  {
+   "id": "corn-nuts",
+   "name": "Corn nuts",
+   "aliases": [
+    "cornnuts"
+   ],
+   "pop": 20,
+   "tags": {
+    "kind": "snack",
+    "from": "usa",
+    "whole": true,
+    "fried": true,
+    "cheese": false,
+    "sweet": false,
+    "hot": false,
+    "handheld": true,
+    "tortilla": false,
+    "meat": false,
+    "crunchy": true,
+    "yellow": true
+   }
+  },
+  {
+   "id": "gordita",
+   "name": "Gordita",
+   "aliases": [
+    "gorditas"
+   ],
+   "pop": 20,
+   "tags": {
+    "kind": "meal",
+    "from": "mexico",
+    "whole": false,
+    "fried": true,
+    "cheese": true,
+    "sweet": false,
+    "hot": true,
+    "handheld": true,
+    "tortilla": false,
+    "meat": true,
+    "crunchy": false,
+    "yellow": false
+   }
+  },
+  {
+   "id": "succotash",
+   "name": "Succotash",
+   "pop": 20,
+   "tags": {
+    "kind": "side",
+    "from": "usa",
+    "whole": true,
+    "fried": false,
+    "cheese": false,
+    "sweet": false,
+    "hot": true,
+    "handheld": false,
+    "tortilla": false,
+    "meat": false,
+    "crunchy": false,
+    "yellow": true
+   }
+  },
+  {
+   "id": "tostitos",
+   "name": "Tostitos",
+   "pop": 20,
+   "tags": {
+    "kind": "snack",
+    "from": "usa",
+    "whole": false,
+    "fried": true,
+    "cheese": false,
+    "sweet": false,
+    "hot": false,
+    "handheld": true,
+    "tortilla": true,
+    "meat": false,
+    "crunchy": true,
+    "yellow": false
+   }
+  },
+  {
+   "id": "corn-salsa",
+   "name": "Corn salsa",
+   "aliases": [
+    "corn salad"
+   ],
+   "pop": 20,
+   "tags": {
+    "kind": "side",
+    "from": "mexico",
+    "whole": true,
+    "fried": false,
+    "cheese": false,
+    "sweet": false,
+    "hot": false,
+    "handheld": false,
+    "tortilla": false,
+    "meat": false,
+    "crunchy": false,
+    "yellow": true
+   }
+  },
+  {
+   "id": "corn-muffin",
+   "name": "Corn muffin",
+   "pop": 20,
+   "tags": {
+    "kind": "breakfast",
+    "from": "usa",
+    "whole": false,
+    "fried": false,
+    "cheese": false,
+    "sweet": true,
+    "hot": true,
+    "handheld": true,
+    "tortilla": false,
+    "meat": false,
+    "crunchy": false,
+    "yellow": true
+   }
+  },
+  {
+   "id": "johnnycake",
+   "name": "Johnnycake",
+   "aliases": [
+    "johnny cake",
+    "hoecake"
+   ],
+   "pop": 15,
+   "tags": {
+    "kind": "bread",
+    "from": "usa",
+    "whole": false,
+    "fried": true,
+    "cheese": false,
+    "sweet": true,
+    "hot": true,
+    "handheld": true,
+    "tortilla": false,
+    "meat": false,
+    "crunchy": false,
+    "yellow": true
+   }
+  },
+  {
+   "id": "sope",
+   "name": "Sope",
+   "aliases": [
+    "sopes"
+   ],
+   "pop": 15,
+   "tags": {
+    "kind": "meal",
+    "from": "mexico",
+    "whole": false,
+    "fried": true,
+    "cheese": true,
+    "sweet": false,
+    "hot": true,
+    "handheld": true,
+    "tortilla": false,
+    "meat": true,
+    "crunchy": false,
+    "yellow": false
+   }
+  },
+  {
+   "id": "corn-pudding",
+   "name": "Corn pudding",
+   "aliases": [
+    "spoonbread"
+   ],
+   "pop": 15,
+   "tags": {
+    "kind": "side",
+    "from": "usa",
+    "whole": true,
+    "fried": false,
+    "cheese": false,
+    "sweet": true,
+    "hot": true,
+    "handheld": false,
+    "tortilla": false,
+    "meat": false,
+    "crunchy": false,
+    "yellow": true
+   }
+  },
+  {
+   "id": "cornmeal-porridge",
+   "name": "Cornmeal porridge",
+   "aliases": [
+    "cornmeal mush",
+    "mush"
+   ],
+   "pop": 15,
+   "tags": {
+    "kind": "breakfast",
+    "from": "other",
+    "whole": false,
+    "fried": false,
+    "cheese": false,
+    "sweet": true,
+    "hot": true,
+    "handheld": false,
+    "tortilla": false,
+    "meat": false,
+    "crunchy": false,
+    "yellow": true
+   }
+  },
+  {
+   "id": "bugles",
+   "name": "Bugles",
+   "pop": 15,
+   "tags": {
+    "kind": "snack",
+    "from": "usa",
+    "whole": false,
+    "fried": true,
+    "cheese": false,
+    "sweet": false,
+    "hot": false,
+    "handheld": true,
+    "tortilla": false,
+    "meat": false,
+    "crunchy": true,
+    "yellow": false
+   }
+  },
+  {
+   "id": "tlayuda",
+   "name": "Tlayuda",
+   "pop": 10,
+   "tags": {
+    "kind": "meal",
+    "from": "mexico",
+    "whole": false,
+    "fried": false,
+    "cheese": true,
+    "sweet": false,
+    "hot": true,
+    "handheld": true,
+    "tortilla": true,
+    "meat": true,
+    "crunchy": true,
+    "yellow": false
+   }
+  },
+  {
+   "id": "cachapa",
+   "name": "Cachapa",
+   "aliases": [
+    "cachapas"
+   ],
+   "pop": 10,
+   "tags": {
+    "kind": "breakfast",
+    "from": "latam",
+    "whole": true,
+    "fried": false,
+    "cheese": true,
+    "sweet": true,
+    "hot": true,
+    "handheld": true,
+    "tortilla": false,
+    "meat": false,
+    "crunchy": false,
+    "yellow": true
+   }
+  },
+  {
+   "id": "humita",
+   "name": "Humita",
+   "aliases": [
+    "humitas"
+   ],
+   "pop": 10,
+   "tags": {
+    "kind": "meal",
+    "from": "latam",
+    "whole": true,
+    "fried": false,
+    "cheese": true,
+    "sweet": false,
+    "hot": true,
+    "handheld": true,
+    "tortilla": false,
+    "meat": false,
+    "crunchy": false,
+    "yellow": true
+   }
+  },
+  {
+   "id": "makki-di-roti",
+   "name": "Makki di roti",
+   "aliases": [
+    "makki ki roti"
+   ],
+   "pop": 10,
+   "tags": {
+    "kind": "bread",
+    "from": "other",
+    "whole": false,
+    "fried": false,
+    "cheese": false,
+    "sweet": false,
+    "hot": true,
+    "handheld": true,
+    "tortilla": false,
+    "meat": false,
+    "crunchy": false,
+    "yellow": true
+   }
+  },
+  {
+   "id": "banku",
+   "name": "Banku",
+   "aliases": [
+    "kenkey"
+   ],
+   "pop": 10,
+   "tags": {
+    "kind": "side",
+    "from": "africa",
+    "whole": false,
+    "fried": false,
+    "cheese": false,
+    "sweet": false,
+    "hot": true,
+    "handheld": true,
+    "tortilla": false,
+    "meat": false,
+    "crunchy": false,
+    "yellow": false
+   }
+  },
+  {
+   "id": "polenta-fries",
+   "name": "Polenta fries",
+   "aliases": [
+    "polenta chips"
+   ],
+   "pop": 10,
+   "tags": {
+    "kind": "side",
+    "from": "italy",
+    "whole": false,
+    "fried": true,
+    "cheese": false,
+    "sweet": false,
+    "hot": true,
+    "handheld": true,
+    "tortilla": false,
+    "meat": false,
+    "crunchy": true,
+    "yellow": true
+   }
+  },
+  {
+   "id": "corn-tortilla-soup",
+   "name": "Corn tortilla soup",
+   "aliases": [
+    "tortilla soup",
+    "sopa de tortilla"
+   ],
+   "pop": 10,
+   "tags": {
+    "kind": "meal",
+    "from": "mexico",
+    "whole": false,
+    "fried": true,
+    "cheese": true,
+    "sweet": false,
+    "hot": true,
+    "handheld": false,
+    "tortilla": true,
+    "meat": true,
+    "crunchy": false,
+    "yellow": false
+   }
+  },
+  {
+   "id": "atole",
+   "name": "Atole",
+   "pop": 10,
+   "tags": {
+    "kind": "breakfast",
+    "from": "mexico",
+    "whole": false,
+    "fried": false,
+    "cheese": false,
+    "sweet": true,
+    "hot": true,
+    "handheld": false,
+    "tortilla": false,
+    "meat": false,
+    "crunchy": false,
+    "yellow": false
+   }
+  },
+  {
+   "id": "burrito-bowl",
+   "name": "Burrito bowl",
+   "pop": 5,
+   "tags": {
+    "kind": "meal",
+    "from": "usa",
+    "whole": true,
+    "fried": false,
+    "cheese": true,
+    "sweet": false,
+    "hot": true,
+    "handheld": false,
+    "tortilla": false,
+    "meat": true,
+    "crunchy": false,
+    "yellow": false
+   }
+  },
+  {
+   "id": "cou-cou",
+   "name": "Cou-cou",
+   "aliases": [
+    "coo-coo"
+   ],
+   "pop": 5,
+   "tags": {
+    "kind": "side",
+    "from": "latam",
+    "whole": false,
+    "fried": false,
+    "cheese": false,
+    "sweet": false,
+    "hot": true,
+    "handheld": false,
+    "tortilla": false,
+    "meat": false,
+    "crunchy": false,
+    "yellow": true
+   }
+  },
+  {
+   "id": "gofio",
+   "name": "Gofio",
+   "pop": 5,
+   "tags": {
+    "kind": "breakfast",
+    "from": "other",
+    "whole": false,
+    "fried": false,
+    "cheese": false,
+    "sweet": false,
+    "hot": false,
+    "handheld": false,
+    "tortilla": false,
+    "meat": false,
+    "crunchy": false,
+    "yellow": false
+   }
+  },
+  {
+   "id": "tamale-pie",
+   "name": "Tamale pie",
+   "pop": 5,
+   "tags": {
+    "kind": "meal",
+    "from": "usa",
+    "whole": false,
+    "fried": false,
+    "cheese": true,
+    "sweet": false,
+    "hot": true,
+    "handheld": false,
+    "tortilla": false,
+    "meat": true,
+    "crunchy": false,
+    "yellow": true
+   }
+  },
+  {
+   "id": "pastel-de-choclo",
+   "name": "Pastel de choclo",
+   "pop": 5,
+   "tags": {
+    "kind": "meal",
+    "from": "latam",
+    "whole": true,
+    "fried": false,
+    "cheese": false,
+    "sweet": true,
+    "hot": true,
+    "handheld": false,
+    "tortilla": false,
+    "meat": true,
+    "crunchy": false,
+    "yellow": true
+   }
+  },
+  {
+   "id": "elote-pancakes",
+   "name": "Elote pancakes",
+   "pop": 3,
+   "tags": {
+    "kind": "breakfast",
+    "from": "mexico",
+    "whole": true,
+    "fried": true,
+    "cheese": false,
+    "sweet": true,
+    "hot": true,
+    "handheld": true,
+    "tortilla": false,
+    "meat": false,
+    "crunchy": false,
+    "yellow": true
+   }
+  }
+ ]
+}

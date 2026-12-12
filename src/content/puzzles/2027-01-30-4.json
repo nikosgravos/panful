@@ -1,0 +1,50 @@
+{
+  "id": "elvis-films",
+  "area": "music",
+  "prompt": "Name an Elvis Presley song",
+  "poolId": "elvis",
+  "difficulty": "medium",
+  "vein": "Upbeat early songs from his films",
+  "filters": [
+    {
+      "rule": "Elvis recorded it first",
+      "test": {
+        "tag": "cover",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "From one of his films",
+      "test": {
+        "tag": "fromfilm",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "Never a US number one",
+      "test": {
+        "tag": "usnumber1",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Not a slow ballad",
+      "test": {
+        "tag": "ballad",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Released before 1965",
+      "test": {
+        "tag": "year",
+        "op": "<",
+        "value": 1965
+      }
+    }
+  ]
+}

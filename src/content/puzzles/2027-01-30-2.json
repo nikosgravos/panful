@@ -1,0 +1,50 @@
+{
+  "id": "explorer-namesakes",
+  "area": "culture",
+  "prompt": "Name a famous explorer",
+  "poolId": "explorer",
+  "difficulty": "easy",
+  "vein": "Sailors who left their names on the map",
+  "filters": [
+    {
+      "rule": "Famous journey 1495 or later",
+      "test": {
+        "tag": "year",
+        "op": ">=",
+        "value": 1495
+      }
+    },
+    {
+      "rule": "Travelled mainly by sea",
+      "test": {
+        "tag": "bysea",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "Not Portuguese",
+      "test": {
+        "tag": "from",
+        "op": "!=",
+        "value": "portugal"
+      }
+    },
+    {
+      "rule": "Not a polar explorer",
+      "test": {
+        "tag": "polar",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "A place is named after them",
+      "test": {
+        "tag": "namedplace",
+        "op": "==",
+        "value": true
+      }
+    }
+  ]
+}

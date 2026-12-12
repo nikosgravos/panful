@@ -1,0 +1,1260 @@
+{
+ "id": "desert",
+ "title": "Deserts",
+ "rules": "A named desert on Earth (Sahara, Gobi, Atacama, Mojave). The polar deserts (Antarctic, Arctic) count. continent = the continent it's on: africa, asia, northamerica, southamerica, oceania, europe, antarctica. cold = a cold desert, with freezing winters (or ice all year). sandy = mostly sand dunes, not rock, gravel or ice. area = roughly how big it is, in thousand square kilometres. multinational = spreads across more than one country. coast = reaches the sea. namedperson = named after a person. film = a famous film location (Star Wars, Lawrence of Arabia, Mad Max, Dune). salt = famous for its salt flats or salt lakes. high = mostly high up, on a plateau over 1,000 m. usa = at least partly in the USA.",
+ "source": "Hand-made list: scripts/pools/lists/desert.txt (npm run pool:list desert)",
+ "built": "2026-12-12",
+ "answers": [
+  {
+   "id": "sahara",
+   "name": "Sahara",
+   "aliases": [
+    "sahara desert"
+   ],
+   "pop": 100,
+   "tags": {
+    "continent": "africa",
+    "cold": false,
+    "sandy": true,
+    "area": 9200,
+    "multinational": true,
+    "coast": true,
+    "namedperson": false,
+    "film": true,
+    "salt": true,
+    "high": false,
+    "usa": false
+   }
+  },
+  {
+   "id": "gobi",
+   "name": "Gobi",
+   "aliases": [
+    "gobi desert"
+   ],
+   "pop": 85,
+   "tags": {
+    "continent": "asia",
+    "cold": true,
+    "sandy": false,
+    "area": 1295,
+    "multinational": true,
+    "coast": false,
+    "namedperson": false,
+    "film": false,
+    "salt": false,
+    "high": true,
+    "usa": false
+   }
+  },
+  {
+   "id": "kalahari",
+   "name": "Kalahari",
+   "aliases": [
+    "kalahari desert"
+   ],
+   "pop": 70,
+   "tags": {
+    "continent": "africa",
+    "cold": false,
+    "sandy": true,
+    "area": 900,
+    "multinational": true,
+    "coast": false,
+    "namedperson": false,
+    "film": false,
+    "salt": true,
+    "high": true,
+    "usa": false
+   }
+  },
+  {
+   "id": "atacama",
+   "name": "Atacama",
+   "aliases": [
+    "atacama desert"
+   ],
+   "pop": 70,
+   "tags": {
+    "continent": "southamerica",
+    "cold": false,
+    "sandy": false,
+    "area": 105,
+    "multinational": false,
+    "coast": true,
+    "namedperson": false,
+    "film": false,
+    "salt": true,
+    "high": true,
+    "usa": false
+   }
+  },
+  {
+   "id": "mojave",
+   "name": "Mojave",
+   "aliases": [
+    "mojave desert"
+   ],
+   "pop": 65,
+   "tags": {
+    "continent": "northamerica",
+    "cold": false,
+    "sandy": false,
+    "area": 124,
+    "multinational": false,
+    "coast": false,
+    "namedperson": false,
+    "film": true,
+    "salt": true,
+    "high": false,
+    "usa": true
+   }
+  },
+  {
+   "id": "arabian-desert",
+   "name": "Arabian Desert",
+   "aliases": [
+    "arabian"
+   ],
+   "pop": 60,
+   "tags": {
+    "continent": "asia",
+    "cold": false,
+    "sandy": true,
+    "area": 2330,
+    "multinational": true,
+    "coast": true,
+    "namedperson": false,
+    "film": false,
+    "salt": false,
+    "high": false,
+    "usa": false
+   }
+  },
+  {
+   "id": "antarctic-desert",
+   "name": "Antarctic Desert",
+   "aliases": [
+    "antarctica",
+    "antarctic"
+   ],
+   "pop": 50,
+   "tags": {
+    "continent": "antarctica",
+    "cold": true,
+    "sandy": false,
+    "area": 14000,
+    "multinational": false,
+    "coast": true,
+    "namedperson": false,
+    "film": false,
+    "salt": false,
+    "high": true,
+    "usa": false
+   }
+  },
+  {
+   "id": "namib",
+   "name": "Namib",
+   "aliases": [
+    "namib desert"
+   ],
+   "pop": 50,
+   "tags": {
+    "continent": "africa",
+    "cold": false,
+    "sandy": true,
+    "area": 81,
+    "multinational": true,
+    "coast": true,
+    "namedperson": false,
+    "film": true,
+    "salt": false,
+    "high": false,
+    "usa": false
+   }
+  },
+  {
+   "id": "death-valley",
+   "name": "Death Valley",
+   "pop": 50,
+   "tags": {
+    "continent": "northamerica",
+    "cold": false,
+    "sandy": false,
+    "area": 8,
+    "multinational": false,
+    "coast": false,
+    "namedperson": false,
+    "film": true,
+    "salt": true,
+    "high": false,
+    "usa": true
+   }
+  },
+  {
+   "id": "sonoran",
+   "name": "Sonoran",
+   "aliases": [
+    "sonoran desert"
+   ],
+   "pop": 45,
+   "tags": {
+    "continent": "northamerica",
+    "cold": false,
+    "sandy": false,
+    "area": 260,
+    "multinational": true,
+    "coast": true,
+    "namedperson": false,
+    "film": false,
+    "salt": false,
+    "high": false,
+    "usa": true
+   }
+  },
+  {
+   "id": "thar",
+   "name": "Thar",
+   "aliases": [
+    "thar desert",
+    "great indian desert"
+   ],
+   "pop": 35,
+   "tags": {
+    "continent": "asia",
+    "cold": false,
+    "sandy": true,
+    "area": 200,
+    "multinational": true,
+    "coast": false,
+    "namedperson": false,
+    "film": false,
+    "salt": true,
+    "high": false,
+    "usa": false
+   }
+  },
+  {
+   "id": "great-victoria-desert",
+   "name": "Great Victoria Desert",
+   "aliases": [
+    "great victoria"
+   ],
+   "pop": 30,
+   "tags": {
+    "continent": "oceania",
+    "cold": false,
+    "sandy": true,
+    "area": 348,
+    "multinational": false,
+    "coast": false,
+    "namedperson": true,
+    "film": false,
+    "salt": false,
+    "high": false,
+    "usa": false
+   }
+  },
+  {
+   "id": "arctic-desert",
+   "name": "Arctic Desert",
+   "aliases": [
+    "arctic"
+   ],
+   "pop": 30,
+   "tags": {
+    "continent": "europe",
+    "cold": true,
+    "sandy": false,
+    "area": 13700,
+    "multinational": true,
+    "coast": true,
+    "namedperson": false,
+    "film": false,
+    "salt": false,
+    "high": false,
+    "usa": true
+   }
+  },
+  {
+   "id": "chihuahuan",
+   "name": "Chihuahuan",
+   "aliases": [
+    "chihuahuan desert"
+   ],
+   "pop": 30,
+   "tags": {
+    "continent": "northamerica",
+    "cold": false,
+    "sandy": false,
+    "area": 362,
+    "multinational": true,
+    "coast": false,
+    "namedperson": false,
+    "film": false,
+    "salt": true,
+    "high": true,
+    "usa": true
+   }
+  },
+  {
+   "id": "taklamakan",
+   "name": "Taklamakan",
+   "aliases": [
+    "taklimakan"
+   ],
+   "pop": 30,
+   "tags": {
+    "continent": "asia",
+    "cold": true,
+    "sandy": true,
+    "area": 337,
+    "multinational": false,
+    "coast": false,
+    "namedperson": false,
+    "film": false,
+    "salt": false,
+    "high": true,
+    "usa": false
+   }
+  },
+  {
+   "id": "rub-al-khali",
+   "name": "Rub' al Khali",
+   "aliases": [
+    "empty quarter",
+    "rub al khali"
+   ],
+   "pop": 30,
+   "tags": {
+    "continent": "asia",
+    "cold": false,
+    "sandy": true,
+    "area": 650,
+    "multinational": true,
+    "coast": false,
+    "namedperson": false,
+    "film": true,
+    "salt": false,
+    "high": false,
+    "usa": false
+   }
+  },
+  {
+   "id": "great-basin",
+   "name": "Great Basin",
+   "aliases": [
+    "great basin desert"
+   ],
+   "pop": 25,
+   "tags": {
+    "continent": "northamerica",
+    "cold": true,
+    "sandy": false,
+    "area": 492,
+    "multinational": false,
+    "coast": false,
+    "namedperson": false,
+    "film": false,
+    "salt": true,
+    "high": true,
+    "usa": true
+   }
+  },
+  {
+   "id": "patagonian-desert",
+   "name": "Patagonian Desert",
+   "aliases": [
+    "patagonian",
+    "patagonia"
+   ],
+   "pop": 25,
+   "tags": {
+    "continent": "southamerica",
+    "cold": true,
+    "sandy": false,
+    "area": 673,
+    "multinational": true,
+    "coast": true,
+    "namedperson": false,
+    "film": false,
+    "salt": false,
+    "high": false,
+    "usa": false
+   }
+  },
+  {
+   "id": "negev",
+   "name": "Negev",
+   "aliases": [
+    "negev desert"
+   ],
+   "pop": 25,
+   "tags": {
+    "continent": "asia",
+    "cold": false,
+    "sandy": false,
+    "area": 13,
+    "multinational": false,
+    "coast": true,
+    "namedperson": false,
+    "film": false,
+    "salt": false,
+    "high": false,
+    "usa": false
+   }
+  },
+  {
+   "id": "wadi-rum",
+   "name": "Wadi Rum",
+   "aliases": [
+    "valley of the moon"
+   ],
+   "pop": 25,
+   "tags": {
+    "continent": "asia",
+    "cold": false,
+    "sandy": true,
+    "area": 1,
+    "multinational": false,
+    "coast": false,
+    "namedperson": false,
+    "film": true,
+    "salt": false,
+    "high": true,
+    "usa": false
+   }
+  },
+  {
+   "id": "syrian-desert",
+   "name": "Syrian Desert",
+   "pop": 20,
+   "tags": {
+    "continent": "asia",
+    "cold": false,
+    "sandy": false,
+    "area": 500,
+    "multinational": true,
+    "coast": false,
+    "namedperson": false,
+    "film": false,
+    "salt": false,
+    "high": true,
+    "usa": false
+   }
+  },
+  {
+   "id": "great-sandy-desert",
+   "name": "Great Sandy Desert",
+   "aliases": [
+    "great sandy"
+   ],
+   "pop": 20,
+   "tags": {
+    "continent": "oceania",
+    "cold": false,
+    "sandy": true,
+    "area": 285,
+    "multinational": false,
+    "coast": true,
+    "namedperson": false,
+    "film": false,
+    "salt": false,
+    "high": false,
+    "usa": false
+   }
+  },
+  {
+   "id": "sinai",
+   "name": "Sinai",
+   "aliases": [
+    "sinai desert"
+   ],
+   "pop": 20,
+   "tags": {
+    "continent": "asia",
+    "cold": false,
+    "sandy": false,
+    "area": 60,
+    "multinational": false,
+    "coast": true,
+    "namedperson": false,
+    "film": false,
+    "salt": false,
+    "high": true,
+    "usa": false
+   }
+  },
+  {
+   "id": "painted-desert",
+   "name": "Painted Desert",
+   "pop": 20,
+   "tags": {
+    "continent": "northamerica",
+    "cold": false,
+    "sandy": false,
+    "area": 19,
+    "multinational": false,
+    "coast": false,
+    "namedperson": false,
+    "film": false,
+    "salt": false,
+    "high": true,
+    "usa": true
+   }
+  },
+  {
+   "id": "white-sands",
+   "name": "White Sands",
+   "aliases": [
+    "white sands desert"
+   ],
+   "pop": 20,
+   "tags": {
+    "continent": "northamerica",
+    "cold": false,
+    "sandy": true,
+    "area": 0.7,
+    "multinational": false,
+    "coast": false,
+    "namedperson": false,
+    "film": true,
+    "salt": false,
+    "high": true,
+    "usa": true
+   }
+  },
+  {
+   "id": "salar-de-uyuni",
+   "name": "Salar de Uyuni",
+   "aliases": [
+    "uyuni",
+    "uyuni salt flats"
+   ],
+   "pop": 20,
+   "tags": {
+    "continent": "southamerica",
+    "cold": true,
+    "sandy": false,
+    "area": 11,
+    "multinational": false,
+    "coast": false,
+    "namedperson": false,
+    "film": true,
+    "salt": true,
+    "high": true,
+    "usa": false
+   }
+  },
+  {
+   "id": "simpson-desert",
+   "name": "Simpson Desert",
+   "aliases": [
+    "simpson"
+   ],
+   "pop": 15,
+   "tags": {
+    "continent": "oceania",
+    "cold": false,
+    "sandy": true,
+    "area": 176,
+    "multinational": false,
+    "coast": false,
+    "namedperson": true,
+    "film": false,
+    "salt": true,
+    "high": false,
+    "usa": false
+   }
+  },
+  {
+   "id": "karakum",
+   "name": "Karakum",
+   "aliases": [
+    "kara kum"
+   ],
+   "pop": 15,
+   "tags": {
+    "continent": "asia",
+    "cold": true,
+    "sandy": true,
+    "area": 350,
+    "multinational": false,
+    "coast": false,
+    "namedperson": false,
+    "film": false,
+    "salt": false,
+    "high": false,
+    "usa": false
+   }
+  },
+  {
+   "id": "danakil",
+   "name": "Danakil",
+   "aliases": [
+    "danakil desert"
+   ],
+   "pop": 15,
+   "tags": {
+    "continent": "africa",
+    "cold": false,
+    "sandy": false,
+    "area": 100,
+    "multinational": true,
+    "coast": true,
+    "namedperson": false,
+    "film": false,
+    "salt": true,
+    "high": false,
+    "usa": false
+   }
+  },
+  {
+   "id": "libyan-desert",
+   "name": "Libyan Desert",
+   "aliases": [
+    "western desert"
+   ],
+   "pop": 15,
+   "tags": {
+    "continent": "africa",
+    "cold": false,
+    "sandy": true,
+    "area": 1100,
+    "multinational": true,
+    "coast": true,
+    "namedperson": false,
+    "film": false,
+    "salt": false,
+    "high": false,
+    "usa": false
+   }
+  },
+  {
+   "id": "black-rock-desert",
+   "name": "Black Rock Desert",
+   "aliases": [
+    "black rock",
+    "burning man"
+   ],
+   "pop": 15,
+   "tags": {
+    "continent": "northamerica",
+    "cold": false,
+    "sandy": false,
+    "area": 3,
+    "multinational": false,
+    "coast": false,
+    "namedperson": false,
+    "film": false,
+    "salt": true,
+    "high": true,
+    "usa": true
+   }
+  },
+  {
+   "id": "karoo",
+   "name": "Karoo",
+   "aliases": [
+    "great karoo"
+   ],
+   "pop": 15,
+   "tags": {
+    "continent": "africa",
+    "cold": false,
+    "sandy": false,
+    "area": 400,
+    "multinational": false,
+    "coast": false,
+    "namedperson": false,
+    "film": false,
+    "salt": false,
+    "high": true,
+    "usa": false
+   }
+  },
+  {
+   "id": "lencois-maranhenses",
+   "name": "Lençóis Maranhenses",
+   "aliases": [
+    "lencois maranhenses"
+   ],
+   "pop": 15,
+   "tags": {
+    "continent": "southamerica",
+    "cold": false,
+    "sandy": true,
+    "area": 1.5,
+    "multinational": false,
+    "coast": true,
+    "namedperson": false,
+    "film": false,
+    "salt": false,
+    "high": false,
+    "usa": false
+   }
+  },
+  {
+   "id": "kyzylkum",
+   "name": "Kyzylkum",
+   "aliases": [
+    "kyzyl kum"
+   ],
+   "pop": 10,
+   "tags": {
+    "continent": "asia",
+    "cold": true,
+    "sandy": true,
+    "area": 300,
+    "multinational": true,
+    "coast": false,
+    "namedperson": false,
+    "film": false,
+    "salt": false,
+    "high": false,
+    "usa": false
+   }
+  },
+  {
+   "id": "dasht-e-kavir",
+   "name": "Dasht-e Kavir",
+   "aliases": [
+    "great salt desert"
+   ],
+   "pop": 10,
+   "tags": {
+    "continent": "asia",
+    "cold": false,
+    "sandy": false,
+    "area": 77,
+    "multinational": false,
+    "coast": false,
+    "namedperson": false,
+    "film": false,
+    "salt": true,
+    "high": false,
+    "usa": false
+   }
+  },
+  {
+   "id": "dasht-e-lut",
+   "name": "Dasht-e Lut",
+   "aliases": [
+    "lut desert"
+   ],
+   "pop": 10,
+   "tags": {
+    "continent": "asia",
+    "cold": false,
+    "sandy": true,
+    "area": 52,
+    "multinational": false,
+    "coast": false,
+    "namedperson": false,
+    "film": false,
+    "salt": false,
+    "high": false,
+    "usa": false
+   }
+  },
+  {
+   "id": "nubian-desert",
+   "name": "Nubian Desert",
+   "pop": 10,
+   "tags": {
+    "continent": "africa",
+    "cold": false,
+    "sandy": false,
+    "area": 400,
+    "multinational": false,
+    "coast": false,
+    "namedperson": false,
+    "film": false,
+    "salt": false,
+    "high": false,
+    "usa": false
+   }
+  },
+  {
+   "id": "colorado-desert",
+   "name": "Colorado Desert",
+   "pop": 10,
+   "tags": {
+    "continent": "northamerica",
+    "cold": false,
+    "sandy": false,
+    "area": 7,
+    "multinational": true,
+    "coast": false,
+    "namedperson": false,
+    "film": false,
+    "salt": true,
+    "high": false,
+    "usa": true
+   }
+  },
+  {
+   "id": "tanami",
+   "name": "Tanami",
+   "aliases": [
+    "tanami desert"
+   ],
+   "pop": 10,
+   "tags": {
+    "continent": "oceania",
+    "cold": false,
+    "sandy": true,
+    "area": 184,
+    "multinational": false,
+    "coast": false,
+    "namedperson": false,
+    "film": false,
+    "salt": false,
+    "high": false,
+    "usa": false
+   }
+  },
+  {
+   "id": "gibson-desert",
+   "name": "Gibson Desert",
+   "aliases": [
+    "gibson"
+   ],
+   "pop": 10,
+   "tags": {
+    "continent": "oceania",
+    "cold": false,
+    "sandy": true,
+    "area": 156,
+    "multinational": false,
+    "coast": false,
+    "namedperson": true,
+    "film": false,
+    "salt": false,
+    "high": false,
+    "usa": false
+   }
+  },
+  {
+   "id": "judean-desert",
+   "name": "Judean Desert",
+   "aliases": [
+    "judaean desert"
+   ],
+   "pop": 10,
+   "tags": {
+    "continent": "asia",
+    "cold": false,
+    "sandy": false,
+    "area": 2,
+    "multinational": false,
+    "coast": false,
+    "namedperson": false,
+    "film": false,
+    "salt": true,
+    "high": false,
+    "usa": false
+   }
+  },
+  {
+   "id": "tabernas",
+   "name": "Tabernas",
+   "aliases": [
+    "tabernas desert"
+   ],
+   "pop": 10,
+   "tags": {
+    "continent": "europe",
+    "cold": false,
+    "sandy": false,
+    "area": 0.3,
+    "multinational": false,
+    "coast": false,
+    "namedperson": false,
+    "film": true,
+    "salt": false,
+    "high": false,
+    "usa": false
+   }
+  },
+  {
+   "id": "great-salt-lake-desert",
+   "name": "Great Salt Lake Desert",
+   "aliases": [
+    "bonneville salt flats"
+   ],
+   "pop": 10,
+   "tags": {
+    "continent": "northamerica",
+    "cold": true,
+    "sandy": false,
+    "area": 10,
+    "multinational": false,
+    "coast": false,
+    "namedperson": false,
+    "film": false,
+    "salt": true,
+    "high": true,
+    "usa": true
+   }
+  },
+  {
+   "id": "strzelecki-desert",
+   "name": "Strzelecki Desert",
+   "aliases": [
+    "strzelecki"
+   ],
+   "pop": 5,
+   "tags": {
+    "continent": "oceania",
+    "cold": false,
+    "sandy": true,
+    "area": 80,
+    "multinational": false,
+    "coast": false,
+    "namedperson": true,
+    "film": false,
+    "salt": false,
+    "high": false,
+    "usa": false
+   }
+  },
+  {
+   "id": "sturt-stony-desert",
+   "name": "Sturt Stony Desert",
+   "aliases": [
+    "sturt"
+   ],
+   "pop": 5,
+   "tags": {
+    "continent": "oceania",
+    "cold": false,
+    "sandy": false,
+    "area": 30,
+    "multinational": false,
+    "coast": false,
+    "namedperson": true,
+    "film": false,
+    "salt": false,
+    "high": false,
+    "usa": false
+   }
+  },
+  {
+   "id": "little-sandy-desert",
+   "name": "Little Sandy Desert",
+   "pop": 5,
+   "tags": {
+    "continent": "oceania",
+    "cold": false,
+    "sandy": true,
+    "area": 111,
+    "multinational": false,
+    "coast": false,
+    "namedperson": false,
+    "film": false,
+    "salt": false,
+    "high": false,
+    "usa": false
+   }
+  },
+  {
+   "id": "badain-jaran",
+   "name": "Badain Jaran",
+   "pop": 5,
+   "tags": {
+    "continent": "asia",
+    "cold": true,
+    "sandy": true,
+    "area": 49,
+    "multinational": false,
+    "coast": false,
+    "namedperson": false,
+    "film": false,
+    "salt": true,
+    "high": true,
+    "usa": false
+   }
+  },
+  {
+   "id": "tengger-desert",
+   "name": "Tengger Desert",
+   "pop": 5,
+   "tags": {
+    "continent": "asia",
+    "cold": true,
+    "sandy": true,
+    "area": 43,
+    "multinational": false,
+    "coast": false,
+    "namedperson": false,
+    "film": false,
+    "salt": false,
+    "high": true,
+    "usa": false
+   }
+  },
+  {
+   "id": "ordos-desert",
+   "name": "Ordos Desert",
+   "aliases": [
+    "ordos"
+   ],
+   "pop": 5,
+   "tags": {
+    "continent": "asia",
+    "cold": true,
+    "sandy": true,
+    "area": 90,
+    "multinational": false,
+    "coast": false,
+    "namedperson": false,
+    "film": false,
+    "salt": false,
+    "high": true,
+    "usa": false
+   }
+  },
+  {
+   "id": "monte-desert",
+   "name": "Monte Desert",
+   "pop": 5,
+   "tags": {
+    "continent": "southamerica",
+    "cold": false,
+    "sandy": false,
+    "area": 460,
+    "multinational": false,
+    "coast": false,
+    "namedperson": false,
+    "film": false,
+    "salt": true,
+    "high": true,
+    "usa": false
+   }
+  },
+  {
+   "id": "sechura",
+   "name": "Sechura",
+   "aliases": [
+    "sechura desert"
+   ],
+   "pop": 5,
+   "tags": {
+    "continent": "southamerica",
+    "cold": false,
+    "sandy": true,
+    "area": 190,
+    "multinational": false,
+    "coast": true,
+    "namedperson": false,
+    "film": false,
+    "salt": false,
+    "high": false,
+    "usa": false
+   }
+  },
+  {
+   "id": "la-guajira",
+   "name": "La Guajira",
+   "aliases": [
+    "guajira desert"
+   ],
+   "pop": 5,
+   "tags": {
+    "continent": "southamerica",
+    "cold": false,
+    "sandy": true,
+    "area": 15,
+    "multinational": true,
+    "coast": true,
+    "namedperson": false,
+    "film": false,
+    "salt": true,
+    "high": false,
+    "usa": false
+   }
+  },
+  {
+   "id": "bardenas-reales",
+   "name": "Bardenas Reales",
+   "pop": 5,
+   "tags": {
+    "continent": "europe",
+    "cold": false,
+    "sandy": false,
+    "area": 0.4,
+    "multinational": false,
+    "coast": false,
+    "namedperson": false,
+    "film": true,
+    "salt": false,
+    "high": false,
+    "usa": false
+   }
+  },
+  {
+   "id": "red-desert",
+   "name": "Red Desert",
+   "aliases": [
+    "great divide basin"
+   ],
+   "pop": 5,
+   "tags": {
+    "continent": "northamerica",
+    "cold": true,
+    "sandy": false,
+    "area": 24,
+    "multinational": false,
+    "coast": false,
+    "namedperson": false,
+    "film": false,
+    "salt": false,
+    "high": true,
+    "usa": true
+   }
+  },
+  {
+   "id": "owyhee-desert",
+   "name": "Owyhee Desert",
+   "pop": 3,
+   "tags": {
+    "continent": "northamerica",
+    "cold": true,
+    "sandy": false,
+    "area": 30,
+    "multinational": false,
+    "coast": false,
+    "namedperson": false,
+    "film": false,
+    "salt": false,
+    "high": true,
+    "usa": true
+   }
+  },
+  {
+   "id": "cholistan",
+   "name": "Cholistan",
+   "aliases": [
+    "cholistan desert"
+   ],
+   "pop": 3,
+   "tags": {
+    "continent": "asia",
+    "cold": false,
+    "sandy": true,
+    "area": 26,
+    "multinational": true,
+    "coast": false,
+    "namedperson": false,
+    "film": false,
+    "salt": false,
+    "high": false,
+    "usa": false
+   }
+  },
+  {
+   "id": "registan",
+   "name": "Registan",
+   "aliases": [
+    "registan desert"
+   ],
+   "pop": 3,
+   "tags": {
+    "continent": "asia",
+    "cold": false,
+    "sandy": true,
+    "area": 40,
+    "multinational": true,
+    "coast": false,
+    "namedperson": false,
+    "film": false,
+    "salt": false,
+    "high": true,
+    "usa": false
+   }
+  },
+  {
+   "id": "ogaden",
+   "name": "Ogaden",
+   "pop": 3,
+   "tags": {
+    "continent": "africa",
+    "cold": false,
+    "sandy": false,
+    "area": 200,
+    "multinational": true,
+    "coast": false,
+    "namedperson": false,
+    "film": false,
+    "salt": false,
+    "high": false,
+    "usa": false
+   }
+  },
+  {
+   "id": "accona",
+   "name": "Accona",
+   "aliases": [
+    "deserto di accona"
+   ],
+   "pop": 3,
+   "tags": {
+    "continent": "europe",
+    "cold": false,
+    "sandy": false,
+    "area": 0.2,
+    "multinational": false,
+    "coast": false,
+    "namedperson": false,
+    "film": false,
+    "salt": false,
+    "high": false,
+    "usa": false
+   }
+  },
+  {
+   "id": "oleshky-sands",
+   "name": "Oleshky Sands",
+   "aliases": [
+    "oleshky"
+   ],
+   "pop": 3,
+   "tags": {
+    "continent": "europe",
+    "cold": false,
+    "sandy": true,
+    "area": 0.2,
+    "multinational": false,
+    "coast": false,
+    "namedperson": false,
+    "film": false,
+    "salt": false,
+    "high": false,
+    "usa": false
+   }
+  },
+  {
+   "id": "deliblato-sands",
+   "name": "Deliblato Sands",
+   "aliases": [
+    "deliblato"
+   ],
+   "pop": 3,
+   "tags": {
+    "continent": "europe",
+    "cold": false,
+    "sandy": true,
+    "area": 0.3,
+    "multinational": false,
+    "coast": false,
+    "namedperson": false,
+    "film": false,
+    "salt": false,
+    "high": false,
+    "usa": false
+   }
+  }
+ ]
+}

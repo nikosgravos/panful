@@ -1,0 +1,50 @@
+{
+  "id": "swing-heavy",
+  "area": "home",
+  "prompt": "Name something you swing",
+  "poolId": "swing",
+  "difficulty": "easy",
+  "vein": "Big two-handed axes and hammers",
+  "filters": [
+    {
+      "rule": "Longer than your arm",
+      "test": {
+        "tag": "long",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "Not sports equipment",
+      "test": {
+        "tag": "use",
+        "op": "!=",
+        "value": "sport"
+      }
+    },
+    {
+      "rule": "Not used at the Olympics",
+      "test": {
+        "tag": "olympic",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Swung with both hands",
+      "test": {
+        "tag": "twohands",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "Heavy head on a handle",
+      "test": {
+        "tag": "head",
+        "op": "==",
+        "value": true
+      }
+    }
+  ]
+}

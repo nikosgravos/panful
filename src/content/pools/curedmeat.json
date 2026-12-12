@@ -1,0 +1,1324 @@
+{
+ "id": "curedmeat",
+ "title": "Sausages and cured meats",
+ "rules": "A sausage, ham, bacon or other cured or preserved meat, by its usual name (salami, chorizo, prosciutto, hot dog). Fresh cuts of meat don't count. animal = what it's made from: pork, beef, mixed, lamb, poultry. from = where it comes from: italy, spain, germany, uk, usa, france, poland, china, southafrica, other. ready = eaten as it is, without cooking (cured, dried or pre-cooked). smoked = usually smoked. sliced = usually eaten in thin slices. spicy = usually spicy hot. pizza = a common pizza topping. breakfast = a common breakfast meat. sausage = shaped as a sausage in a casing (not a whole cut or slab). colour = its inside colour: red, pink, brown, dark, white. dried = air-dried or dried until firm. grilled = usually cooked on a grill or barbecue.",
+ "source": "Hand-made list: scripts/pools/lists/curedmeat.txt (npm run pool:list curedmeat)",
+ "built": "2026-12-12",
+ "answers": [
+  {
+   "id": "bacon",
+   "name": "Bacon",
+   "aliases": [
+    "streaky bacon",
+    "back bacon",
+    "rashers"
+   ],
+   "pop": 100,
+   "tags": {
+    "animal": "pork",
+    "from": "uk",
+    "ready": false,
+    "smoked": true,
+    "sliced": true,
+    "spicy": false,
+    "pizza": true,
+    "breakfast": true,
+    "sausage": false,
+    "colour": "pink",
+    "dried": false,
+    "grilled": false
+   }
+  },
+  {
+   "id": "ham",
+   "name": "Ham",
+   "pop": 95,
+   "tags": {
+    "animal": "pork",
+    "from": "other",
+    "ready": true,
+    "smoked": true,
+    "sliced": true,
+    "spicy": false,
+    "pizza": true,
+    "breakfast": true,
+    "sausage": false,
+    "colour": "pink",
+    "dried": false,
+    "grilled": false
+   }
+  },
+  {
+   "id": "salami",
+   "name": "Salami",
+   "aliases": [
+    "salame"
+   ],
+   "pop": 90,
+   "tags": {
+    "animal": "mixed",
+    "from": "italy",
+    "ready": true,
+    "smoked": false,
+    "sliced": true,
+    "spicy": false,
+    "pizza": true,
+    "breakfast": false,
+    "sausage": true,
+    "colour": "red",
+    "dried": true,
+    "grilled": false
+   }
+  },
+  {
+   "id": "pepperoni",
+   "name": "Pepperoni",
+   "pop": 85,
+   "tags": {
+    "animal": "mixed",
+    "from": "usa",
+    "ready": true,
+    "smoked": true,
+    "sliced": true,
+    "spicy": true,
+    "pizza": true,
+    "breakfast": false,
+    "sausage": true,
+    "colour": "red",
+    "dried": true,
+    "grilled": false
+   }
+  },
+  {
+   "id": "hot-dog",
+   "name": "Hot dog",
+   "aliases": [
+    "frankfurter",
+    "frank",
+    "wiener",
+    "hot dogs"
+   ],
+   "pop": 85,
+   "tags": {
+    "animal": "mixed",
+    "from": "germany",
+    "ready": true,
+    "smoked": true,
+    "sliced": false,
+    "spicy": false,
+    "pizza": false,
+    "breakfast": false,
+    "sausage": true,
+    "colour": "pink",
+    "dried": false,
+    "grilled": true
+   }
+  },
+  {
+   "id": "chorizo",
+   "name": "Chorizo",
+   "pop": 80,
+   "tags": {
+    "animal": "pork",
+    "from": "spain",
+    "ready": true,
+    "smoked": true,
+    "sliced": true,
+    "spicy": true,
+    "pizza": true,
+    "breakfast": true,
+    "sausage": true,
+    "colour": "red",
+    "dried": true,
+    "grilled": false
+   }
+  },
+  {
+   "id": "prosciutto",
+   "name": "Prosciutto",
+   "aliases": [
+    "parma ham",
+    "prosciutto crudo"
+   ],
+   "pop": 75,
+   "tags": {
+    "animal": "pork",
+    "from": "italy",
+    "ready": true,
+    "smoked": false,
+    "sliced": true,
+    "spicy": false,
+    "pizza": true,
+    "breakfast": false,
+    "sausage": false,
+    "colour": "red",
+    "dried": true,
+    "grilled": false
+   }
+  },
+  {
+   "id": "bratwurst",
+   "name": "Bratwurst",
+   "aliases": [
+    "brat",
+    "brats"
+   ],
+   "pop": 65,
+   "tags": {
+    "animal": "pork",
+    "from": "germany",
+    "ready": false,
+    "smoked": false,
+    "sliced": false,
+    "spicy": false,
+    "pizza": false,
+    "breakfast": false,
+    "sausage": true,
+    "colour": "white",
+    "dried": false,
+    "grilled": true
+   }
+  },
+  {
+   "id": "jerky",
+   "name": "Jerky",
+   "aliases": [
+    "beef jerky"
+   ],
+   "pop": 65,
+   "tags": {
+    "animal": "beef",
+    "from": "usa",
+    "ready": true,
+    "smoked": true,
+    "sliced": false,
+    "spicy": false,
+    "pizza": false,
+    "breakfast": false,
+    "sausage": false,
+    "colour": "dark",
+    "dried": true,
+    "grilled": false
+   }
+  },
+  {
+   "id": "pastrami",
+   "name": "Pastrami",
+   "pop": 60,
+   "tags": {
+    "animal": "beef",
+    "from": "other",
+    "ready": true,
+    "smoked": true,
+    "sliced": true,
+    "spicy": false,
+    "pizza": false,
+    "breakfast": false,
+    "sausage": false,
+    "colour": "red",
+    "dried": false,
+    "grilled": false
+   }
+  },
+  {
+   "id": "corned-beef",
+   "name": "Corned beef",
+   "aliases": [
+    "salt beef"
+   ],
+   "pop": 60,
+   "tags": {
+    "animal": "beef",
+    "from": "other",
+    "ready": true,
+    "smoked": false,
+    "sliced": true,
+    "spicy": false,
+    "pizza": false,
+    "breakfast": true,
+    "sausage": false,
+    "colour": "pink",
+    "dried": false,
+    "grilled": false
+   }
+  },
+  {
+   "id": "pancetta",
+   "name": "Pancetta",
+   "pop": 50,
+   "tags": {
+    "animal": "pork",
+    "from": "italy",
+    "ready": false,
+    "smoked": false,
+    "sliced": true,
+    "spicy": false,
+    "pizza": true,
+    "breakfast": false,
+    "sausage": false,
+    "colour": "pink",
+    "dried": true,
+    "grilled": false
+   }
+  },
+  {
+   "id": "kielbasa",
+   "name": "Kielbasa",
+   "aliases": [
+    "polish sausage"
+   ],
+   "pop": 45,
+   "tags": {
+    "animal": "pork",
+    "from": "poland",
+    "ready": true,
+    "smoked": true,
+    "sliced": false,
+    "spicy": false,
+    "pizza": false,
+    "breakfast": false,
+    "sausage": true,
+    "colour": "pink",
+    "dried": false,
+    "grilled": true
+   }
+  },
+  {
+   "id": "mortadella",
+   "name": "Mortadella",
+   "pop": 45,
+   "tags": {
+    "animal": "pork",
+    "from": "italy",
+    "ready": true,
+    "smoked": false,
+    "sliced": true,
+    "spicy": false,
+    "pizza": false,
+    "breakfast": false,
+    "sausage": true,
+    "colour": "pink",
+    "dried": false,
+    "grilled": false
+   }
+  },
+  {
+   "id": "bologna",
+   "name": "Bologna",
+   "aliases": [
+    "baloney",
+    "polony"
+   ],
+   "pop": 45,
+   "tags": {
+    "animal": "mixed",
+    "from": "usa",
+    "ready": true,
+    "smoked": false,
+    "sliced": true,
+    "spicy": false,
+    "pizza": false,
+    "breakfast": false,
+    "sausage": true,
+    "colour": "pink",
+    "dried": false,
+    "grilled": false
+   }
+  },
+  {
+   "id": "black-pudding",
+   "name": "Black pudding",
+   "aliases": [
+    "blood sausage",
+    "morcilla",
+    "boudin noir"
+   ],
+   "pop": 45,
+   "tags": {
+    "animal": "pork",
+    "from": "uk",
+    "ready": false,
+    "smoked": false,
+    "sliced": true,
+    "spicy": false,
+    "pizza": false,
+    "breakfast": true,
+    "sausage": true,
+    "colour": "dark",
+    "dried": false,
+    "grilled": false
+   }
+  },
+  {
+   "id": "spam",
+   "name": "Spam",
+   "aliases": [
+    "luncheon meat"
+   ],
+   "pop": 45,
+   "tags": {
+    "animal": "pork",
+    "from": "usa",
+    "ready": true,
+    "smoked": false,
+    "sliced": true,
+    "spicy": false,
+    "pizza": false,
+    "breakfast": true,
+    "sausage": false,
+    "colour": "pink",
+    "dried": false,
+    "grilled": false
+   }
+  },
+  {
+   "id": "biltong",
+   "name": "Biltong",
+   "pop": 40,
+   "tags": {
+    "animal": "beef",
+    "from": "southafrica",
+    "ready": true,
+    "smoked": false,
+    "sliced": true,
+    "spicy": false,
+    "pizza": false,
+    "breakfast": false,
+    "sausage": false,
+    "colour": "dark",
+    "dried": true,
+    "grilled": false
+   }
+  },
+  {
+   "id": "serrano-ham",
+   "name": "Serrano ham",
+   "aliases": [
+    "jamon serrano",
+    "serrano"
+   ],
+   "pop": 35,
+   "tags": {
+    "animal": "pork",
+    "from": "spain",
+    "ready": true,
+    "smoked": false,
+    "sliced": true,
+    "spicy": false,
+    "pizza": false,
+    "breakfast": false,
+    "sausage": false,
+    "colour": "red",
+    "dried": true,
+    "grilled": false
+   }
+  },
+  {
+   "id": "merguez",
+   "name": "Merguez",
+   "pop": 30,
+   "tags": {
+    "animal": "lamb",
+    "from": "other",
+    "ready": false,
+    "smoked": false,
+    "sliced": false,
+    "spicy": true,
+    "pizza": false,
+    "breakfast": false,
+    "sausage": true,
+    "colour": "red",
+    "dried": false,
+    "grilled": true
+   }
+  },
+  {
+   "id": "cumberland-sausage",
+   "name": "Cumberland sausage",
+   "aliases": [
+    "cumberland"
+   ],
+   "pop": 30,
+   "tags": {
+    "animal": "pork",
+    "from": "uk",
+    "ready": false,
+    "smoked": false,
+    "sliced": false,
+    "spicy": false,
+    "pizza": false,
+    "breakfast": true,
+    "sausage": true,
+    "colour": "white",
+    "dried": false,
+    "grilled": true
+   }
+  },
+  {
+   "id": "jamon-iberico",
+   "name": "Jamón ibérico",
+   "aliases": [
+    "jamon iberico",
+    "iberico ham",
+    "pata negra"
+   ],
+   "pop": 30,
+   "tags": {
+    "animal": "pork",
+    "from": "spain",
+    "ready": true,
+    "smoked": false,
+    "sliced": true,
+    "spicy": false,
+    "pizza": false,
+    "breakfast": false,
+    "sausage": false,
+    "colour": "red",
+    "dried": true,
+    "grilled": false
+   }
+  },
+  {
+   "id": "breakfast-sausage",
+   "name": "Breakfast sausage",
+   "aliases": [
+    "sausage patty",
+    "link sausage"
+   ],
+   "pop": 30,
+   "tags": {
+    "animal": "pork",
+    "from": "usa",
+    "ready": false,
+    "smoked": false,
+    "sliced": false,
+    "spicy": false,
+    "pizza": false,
+    "breakfast": true,
+    "sausage": true,
+    "colour": "white",
+    "dried": false,
+    "grilled": false
+   }
+  },
+  {
+   "id": "italian-sausage",
+   "name": "Italian sausage",
+   "aliases": [
+    "salsiccia"
+   ],
+   "pop": 30,
+   "tags": {
+    "animal": "pork",
+    "from": "italy",
+    "ready": false,
+    "smoked": false,
+    "sliced": false,
+    "spicy": false,
+    "pizza": true,
+    "breakfast": false,
+    "sausage": true,
+    "colour": "pink",
+    "dried": false,
+    "grilled": true
+   }
+  },
+  {
+   "id": "gammon",
+   "name": "Gammon",
+   "aliases": [
+    "gammon steak"
+   ],
+   "pop": 30,
+   "tags": {
+    "animal": "pork",
+    "from": "uk",
+    "ready": false,
+    "smoked": true,
+    "sliced": false,
+    "spicy": false,
+    "pizza": false,
+    "breakfast": false,
+    "sausage": false,
+    "colour": "pink",
+    "dried": false,
+    "grilled": true
+   }
+  },
+  {
+   "id": "andouille",
+   "name": "Andouille",
+   "aliases": [
+    "andouille sausage"
+   ],
+   "pop": 25,
+   "tags": {
+    "animal": "pork",
+    "from": "france",
+    "ready": false,
+    "smoked": true,
+    "sliced": false,
+    "spicy": true,
+    "pizza": false,
+    "breakfast": false,
+    "sausage": true,
+    "colour": "pink",
+    "dried": false,
+    "grilled": true
+   }
+  },
+  {
+   "id": "chipolata",
+   "name": "Chipolata",
+   "aliases": [
+    "chipolatas",
+    "pigs in blankets"
+   ],
+   "pop": 25,
+   "tags": {
+    "animal": "pork",
+    "from": "uk",
+    "ready": false,
+    "smoked": false,
+    "sliced": false,
+    "spicy": false,
+    "pizza": false,
+    "breakfast": true,
+    "sausage": true,
+    "colour": "white",
+    "dried": false,
+    "grilled": true
+   }
+  },
+  {
+   "id": "haggis",
+   "name": "Haggis",
+   "pop": 25,
+   "tags": {
+    "animal": "lamb",
+    "from": "uk",
+    "ready": false,
+    "smoked": false,
+    "sliced": false,
+    "spicy": false,
+    "pizza": false,
+    "breakfast": false,
+    "sausage": false,
+    "colour": "dark",
+    "dried": false,
+    "grilled": false
+   }
+  },
+  {
+   "id": "liverwurst",
+   "name": "Liverwurst",
+   "aliases": [
+    "liver sausage"
+   ],
+   "pop": 20,
+   "tags": {
+    "animal": "pork",
+    "from": "germany",
+    "ready": true,
+    "smoked": true,
+    "sliced": true,
+    "spicy": false,
+    "pizza": false,
+    "breakfast": false,
+    "sausage": true,
+    "colour": "pink",
+    "dried": false,
+    "grilled": false
+   }
+  },
+  {
+   "id": "speck",
+   "name": "Speck",
+   "pop": 20,
+   "tags": {
+    "animal": "pork",
+    "from": "italy",
+    "ready": true,
+    "smoked": true,
+    "sliced": true,
+    "spicy": false,
+    "pizza": true,
+    "breakfast": false,
+    "sausage": false,
+    "colour": "red",
+    "dried": true,
+    "grilled": false
+   }
+  },
+  {
+   "id": "capicola",
+   "name": "Capicola",
+   "aliases": [
+    "coppa",
+    "capocollo",
+    "gabagool"
+   ],
+   "pop": 20,
+   "tags": {
+    "animal": "pork",
+    "from": "italy",
+    "ready": true,
+    "smoked": false,
+    "sliced": true,
+    "spicy": false,
+    "pizza": false,
+    "breakfast": false,
+    "sausage": false,
+    "colour": "red",
+    "dried": true,
+    "grilled": false
+   }
+  },
+  {
+   "id": "boerewors",
+   "name": "Boerewors",
+   "pop": 20,
+   "tags": {
+    "animal": "mixed",
+    "from": "southafrica",
+    "ready": false,
+    "smoked": false,
+    "sliced": false,
+    "spicy": false,
+    "pizza": false,
+    "breakfast": false,
+    "sausage": true,
+    "colour": "red",
+    "dried": false,
+    "grilled": true
+   }
+  },
+  {
+   "id": "canadian-bacon",
+   "name": "Canadian bacon",
+   "aliases": [
+    "peameal bacon"
+   ],
+   "pop": 20,
+   "tags": {
+    "animal": "pork",
+    "from": "other",
+    "ready": true,
+    "smoked": true,
+    "sliced": true,
+    "spicy": false,
+    "pizza": true,
+    "breakfast": true,
+    "sausage": false,
+    "colour": "pink",
+    "dried": false,
+    "grilled": false
+   }
+  },
+  {
+   "id": "saveloy",
+   "name": "Saveloy",
+   "pop": 15,
+   "tags": {
+    "animal": "pork",
+    "from": "uk",
+    "ready": true,
+    "smoked": true,
+    "sliced": false,
+    "spicy": false,
+    "pizza": false,
+    "breakfast": false,
+    "sausage": true,
+    "colour": "red",
+    "dried": false,
+    "grilled": false
+   }
+  },
+  {
+   "id": "weisswurst",
+   "name": "Weisswurst",
+   "aliases": [
+    "weißwurst",
+    "white sausage"
+   ],
+   "pop": 15,
+   "tags": {
+    "animal": "pork",
+    "from": "germany",
+    "ready": false,
+    "smoked": false,
+    "sliced": false,
+    "spicy": false,
+    "pizza": false,
+    "breakfast": true,
+    "sausage": true,
+    "colour": "white",
+    "dried": false,
+    "grilled": false
+   }
+  },
+  {
+   "id": "bockwurst",
+   "name": "Bockwurst",
+   "pop": 15,
+   "tags": {
+    "animal": "pork",
+    "from": "germany",
+    "ready": true,
+    "smoked": true,
+    "sliced": false,
+    "spicy": false,
+    "pizza": false,
+    "breakfast": false,
+    "sausage": true,
+    "colour": "pink",
+    "dried": false,
+    "grilled": false
+   }
+  },
+  {
+   "id": "bresaola",
+   "name": "Bresaola",
+   "pop": 15,
+   "tags": {
+    "animal": "beef",
+    "from": "italy",
+    "ready": true,
+    "smoked": false,
+    "sliced": true,
+    "spicy": false,
+    "pizza": false,
+    "breakfast": false,
+    "sausage": false,
+    "colour": "red",
+    "dried": true,
+    "grilled": false
+   }
+  },
+  {
+   "id": "guanciale",
+   "name": "Guanciale",
+   "pop": 15,
+   "tags": {
+    "animal": "pork",
+    "from": "italy",
+    "ready": false,
+    "smoked": false,
+    "sliced": true,
+    "spicy": false,
+    "pizza": false,
+    "breakfast": false,
+    "sausage": false,
+    "colour": "pink",
+    "dried": true,
+    "grilled": false
+   }
+  },
+  {
+   "id": "nduja",
+   "name": "Nduja",
+   "aliases": [
+    "'nduja"
+   ],
+   "pop": 15,
+   "tags": {
+    "animal": "pork",
+    "from": "italy",
+    "ready": true,
+    "smoked": false,
+    "sliced": false,
+    "spicy": true,
+    "pizza": true,
+    "breakfast": false,
+    "sausage": true,
+    "colour": "red",
+    "dried": false,
+    "grilled": false
+   }
+  },
+  {
+   "id": "soppressata",
+   "name": "Soppressata",
+   "aliases": [
+    "sopressata"
+   ],
+   "pop": 15,
+   "tags": {
+    "animal": "pork",
+    "from": "italy",
+    "ready": true,
+    "smoked": false,
+    "sliced": true,
+    "spicy": true,
+    "pizza": true,
+    "breakfast": false,
+    "sausage": true,
+    "colour": "red",
+    "dried": true,
+    "grilled": false
+   }
+  },
+  {
+   "id": "chinese-sausage",
+   "name": "Chinese sausage",
+   "aliases": [
+    "lap cheong",
+    "lap chong"
+   ],
+   "pop": 15,
+   "tags": {
+    "animal": "pork",
+    "from": "china",
+    "ready": false,
+    "smoked": false,
+    "sliced": true,
+    "spicy": false,
+    "pizza": false,
+    "breakfast": false,
+    "sausage": true,
+    "colour": "red",
+    "dried": true,
+    "grilled": false
+   }
+  },
+  {
+   "id": "vienna-sausage",
+   "name": "Vienna sausage",
+   "aliases": [
+    "vienna sausages"
+   ],
+   "pop": 15,
+   "tags": {
+    "animal": "mixed",
+    "from": "usa",
+    "ready": true,
+    "smoked": false,
+    "sliced": false,
+    "spicy": false,
+    "pizza": false,
+    "breakfast": false,
+    "sausage": true,
+    "colour": "pink",
+    "dried": false,
+    "grilled": false
+   }
+  },
+  {
+   "id": "saucisson",
+   "name": "Saucisson",
+   "aliases": [
+    "saucisson sec"
+   ],
+   "pop": 15,
+   "tags": {
+    "animal": "pork",
+    "from": "france",
+    "ready": true,
+    "smoked": false,
+    "sliced": true,
+    "spicy": false,
+    "pizza": false,
+    "breakfast": false,
+    "sausage": true,
+    "colour": "red",
+    "dried": true,
+    "grilled": false
+   }
+  },
+  {
+   "id": "sucuk",
+   "name": "Sucuk",
+   "aliases": [
+    "sujuk"
+   ],
+   "pop": 15,
+   "tags": {
+    "animal": "beef",
+    "from": "other",
+    "ready": true,
+    "smoked": false,
+    "sliced": true,
+    "spicy": true,
+    "pizza": false,
+    "breakfast": true,
+    "sausage": true,
+    "colour": "red",
+    "dried": true,
+    "grilled": false
+   }
+  },
+  {
+   "id": "kabanos",
+   "name": "Kabanos",
+   "aliases": [
+    "kabanosy"
+   ],
+   "pop": 15,
+   "tags": {
+    "animal": "pork",
+    "from": "poland",
+    "ready": true,
+    "smoked": true,
+    "sliced": false,
+    "spicy": false,
+    "pizza": false,
+    "breakfast": false,
+    "sausage": true,
+    "colour": "dark",
+    "dried": true,
+    "grilled": false
+   }
+  },
+  {
+   "id": "turkey-bacon",
+   "name": "Turkey bacon",
+   "pop": 15,
+   "tags": {
+    "animal": "poultry",
+    "from": "usa",
+    "ready": false,
+    "smoked": true,
+    "sliced": true,
+    "spicy": false,
+    "pizza": false,
+    "breakfast": true,
+    "sausage": false,
+    "colour": "pink",
+    "dried": false,
+    "grilled": false
+   }
+  },
+  {
+   "id": "smoked-turkey",
+   "name": "Smoked turkey",
+   "aliases": [
+    "turkey slices",
+    "turkey ham"
+   ],
+   "pop": 15,
+   "tags": {
+    "animal": "poultry",
+    "from": "usa",
+    "ready": true,
+    "smoked": true,
+    "sliced": true,
+    "spicy": false,
+    "pizza": false,
+    "breakfast": false,
+    "sausage": false,
+    "colour": "white",
+    "dried": false,
+    "grilled": false
+   }
+  },
+  {
+   "id": "knackwurst",
+   "name": "Knackwurst",
+   "aliases": [
+    "knockwurst"
+   ],
+   "pop": 10,
+   "tags": {
+    "animal": "pork",
+    "from": "germany",
+    "ready": true,
+    "smoked": true,
+    "sliced": false,
+    "spicy": false,
+    "pizza": false,
+    "breakfast": false,
+    "sausage": true,
+    "colour": "pink",
+    "dried": false,
+    "grilled": true
+   }
+  },
+  {
+   "id": "summer-sausage",
+   "name": "Summer sausage",
+   "pop": 10,
+   "tags": {
+    "animal": "mixed",
+    "from": "usa",
+    "ready": true,
+    "smoked": true,
+    "sliced": true,
+    "spicy": false,
+    "pizza": false,
+    "breakfast": false,
+    "sausage": true,
+    "colour": "red",
+    "dried": true,
+    "grilled": false
+   }
+  },
+  {
+   "id": "toulouse-sausage",
+   "name": "Toulouse sausage",
+   "aliases": [
+    "saucisse de toulouse"
+   ],
+   "pop": 10,
+   "tags": {
+    "animal": "pork",
+    "from": "france",
+    "ready": false,
+    "smoked": false,
+    "sliced": false,
+    "spicy": false,
+    "pizza": false,
+    "breakfast": false,
+    "sausage": true,
+    "colour": "pink",
+    "dried": false,
+    "grilled": true
+   }
+  },
+  {
+   "id": "chicken-sausage",
+   "name": "Chicken sausage",
+   "pop": 10,
+   "tags": {
+    "animal": "poultry",
+    "from": "usa",
+    "ready": false,
+    "smoked": false,
+    "sliced": false,
+    "spicy": false,
+    "pizza": false,
+    "breakfast": true,
+    "sausage": true,
+    "colour": "white",
+    "dried": false,
+    "grilled": true
+   }
+  },
+  {
+   "id": "landjager",
+   "name": "Landjäger",
+   "aliases": [
+    "landjager"
+   ],
+   "pop": 5,
+   "tags": {
+    "animal": "mixed",
+    "from": "germany",
+    "ready": true,
+    "smoked": true,
+    "sliced": false,
+    "spicy": false,
+    "pizza": false,
+    "breakfast": false,
+    "sausage": true,
+    "colour": "dark",
+    "dried": true,
+    "grilled": false
+   }
+  },
+  {
+   "id": "lardo",
+   "name": "Lardo",
+   "pop": 5,
+   "tags": {
+    "animal": "pork",
+    "from": "italy",
+    "ready": true,
+    "smoked": false,
+    "sliced": true,
+    "spicy": false,
+    "pizza": false,
+    "breakfast": false,
+    "sausage": false,
+    "colour": "white",
+    "dried": true,
+    "grilled": false
+   }
+  },
+  {
+   "id": "longganisa",
+   "name": "Longganisa",
+   "aliases": [
+    "longaniza"
+   ],
+   "pop": 5,
+   "tags": {
+    "animal": "pork",
+    "from": "other",
+    "ready": false,
+    "smoked": false,
+    "sliced": false,
+    "spicy": false,
+    "pizza": false,
+    "breakfast": true,
+    "sausage": true,
+    "colour": "red",
+    "dried": false,
+    "grilled": false
+   }
+  },
+  {
+   "id": "cervelat",
+   "name": "Cervelat",
+   "pop": 5,
+   "tags": {
+    "animal": "mixed",
+    "from": "other",
+    "ready": true,
+    "smoked": true,
+    "sliced": true,
+    "spicy": false,
+    "pizza": false,
+    "breakfast": false,
+    "sausage": true,
+    "colour": "pink",
+    "dried": false,
+    "grilled": true
+   }
+  },
+  {
+   "id": "pastirma",
+   "name": "Pastirma",
+   "aliases": [
+    "basturma"
+   ],
+   "pop": 5,
+   "tags": {
+    "animal": "beef",
+    "from": "other",
+    "ready": true,
+    "smoked": false,
+    "sliced": true,
+    "spicy": true,
+    "pizza": false,
+    "breakfast": true,
+    "sausage": false,
+    "colour": "red",
+    "dried": true,
+    "grilled": false
+   }
+  },
+  {
+   "id": "lamb-sausage",
+   "name": "Lamb sausage",
+   "pop": 5,
+   "tags": {
+    "animal": "lamb",
+    "from": "uk",
+    "ready": false,
+    "smoked": false,
+    "sliced": false,
+    "spicy": false,
+    "pizza": false,
+    "breakfast": false,
+    "sausage": true,
+    "colour": "red",
+    "dried": false,
+    "grilled": true
+   }
+  },
+  {
+   "id": "pemmican",
+   "name": "Pemmican",
+   "pop": 5,
+   "tags": {
+    "animal": "beef",
+    "from": "usa",
+    "ready": true,
+    "smoked": false,
+    "sliced": false,
+    "spicy": false,
+    "pizza": false,
+    "breakfast": false,
+    "sausage": false,
+    "colour": "dark",
+    "dried": true,
+    "grilled": false
+   }
+  },
+  {
+   "id": "csabai",
+   "name": "Csabai",
+   "aliases": [
+    "csabai kolbász"
+   ],
+   "pop": 5,
+   "tags": {
+    "animal": "pork",
+    "from": "other",
+    "ready": true,
+    "smoked": true,
+    "sliced": true,
+    "spicy": true,
+    "pizza": false,
+    "breakfast": false,
+    "sausage": true,
+    "colour": "red",
+    "dried": true,
+    "grilled": false
+   }
+  },
+  {
+   "id": "chistorra",
+   "name": "Chistorra",
+   "pop": 5,
+   "tags": {
+    "animal": "pork",
+    "from": "spain",
+    "ready": false,
+    "smoked": false,
+    "sliced": false,
+    "spicy": false,
+    "pizza": false,
+    "breakfast": true,
+    "sausage": true,
+    "colour": "red",
+    "dried": false,
+    "grilled": true
+   }
+  },
+  {
+   "id": "butifarra",
+   "name": "Butifarra",
+   "aliases": [
+    "botifarra"
+   ],
+   "pop": 5,
+   "tags": {
+    "animal": "pork",
+    "from": "spain",
+    "ready": false,
+    "smoked": false,
+    "sliced": false,
+    "spicy": false,
+    "pizza": false,
+    "breakfast": false,
+    "sausage": true,
+    "colour": "white",
+    "dried": false,
+    "grilled": true
+   }
+  },
+  {
+   "id": "morteau-sausage",
+   "name": "Morteau sausage",
+   "aliases": [
+    "morteau"
+   ],
+   "pop": 3,
+   "tags": {
+    "animal": "pork",
+    "from": "france",
+    "ready": false,
+    "smoked": true,
+    "sliced": false,
+    "spicy": false,
+    "pizza": false,
+    "breakfast": false,
+    "sausage": true,
+    "colour": "pink",
+    "dried": false,
+    "grilled": false
+   }
+  }
+ ]
+}

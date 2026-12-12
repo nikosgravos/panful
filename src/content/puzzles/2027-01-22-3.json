@@ -1,0 +1,50 @@
+{
+  "id": "seat-wheels",
+  "area": "home",
+  "prompt": "Name a type of chair or seat",
+  "poolId": "seat",
+  "difficulty": "medium",
+  "vein": "Padded seats on wheels",
+  "filters": [
+    {
+      "rule": "Seats one person",
+      "test": {
+        "tag": "people",
+        "op": "==",
+        "value": "one"
+      }
+    },
+    {
+      "rule": "Not named after anyone",
+      "test": {
+        "tag": "named",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Padded",
+      "test": {
+        "tag": "padded",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "Not used outdoors",
+      "test": {
+        "tag": "outdoor",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Has wheels",
+      "test": {
+        "tag": "wheels",
+        "op": "==",
+        "value": true
+      }
+    }
+  ]
+}

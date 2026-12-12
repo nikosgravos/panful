@@ -1,0 +1,50 @@
+{
+  "id": "boxer-heavies",
+  "area": "sport",
+  "prompt": "Name a boxer",
+  "poolId": "boxer",
+  "difficulty": "medium",
+  "vein": "Olympic heavyweights of the 80s and 90s",
+  "filters": [
+    {
+      "rule": "Won an Olympic medal",
+      "test": {
+        "tag": "olympicmedal",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "No famous film of their life",
+      "test": {
+        "tag": "film",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "A heavyweight",
+      "test": {
+        "tag": "heavy",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "Turned pro before 1995",
+      "test": {
+        "tag": "debut",
+        "op": "<",
+        "value": 1995
+      }
+    },
+    {
+      "rule": "Never fought Muhammad Ali",
+      "test": {
+        "tag": "foughtali",
+        "op": "==",
+        "value": false
+      }
+    }
+  ]
+}

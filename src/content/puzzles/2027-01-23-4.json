@@ -1,0 +1,50 @@
+{
+  "id": "ship-navy",
+  "area": "culture",
+  "prompt": "Name a famous ship",
+  "poolId": "ship",
+  "difficulty": "medium",
+  "vein": "Lost Royal Navy sailing ships",
+  "filters": [
+    {
+      "rule": "Not a passenger liner",
+      "test": {
+        "tag": "kind",
+        "op": "!=",
+        "value": "liner"
+      }
+    },
+    {
+      "rule": "Launched 1640 or later",
+      "test": {
+        "tag": "year",
+        "op": ">=",
+        "value": 1640
+      }
+    },
+    {
+      "rule": "Sank or was wrecked",
+      "test": {
+        "tag": "sank",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "Powered by sails",
+      "test": {
+        "tag": "sails",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "A Royal Navy ship",
+      "test": {
+        "tag": "hms",
+        "op": "==",
+        "value": true
+      }
+    }
+  ]
+}

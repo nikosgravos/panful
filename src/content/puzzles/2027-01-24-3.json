@@ -1,0 +1,50 @@
+{
+  "id": "pastry-british",
+  "area": "food",
+  "prompt": "Name a pastry",
+  "poolId": "pastry",
+  "difficulty": "medium",
+  "vein": "British savoury pastries",
+  "filters": [
+    {
+      "rule": "No cream or custard in it",
+      "test": {
+        "tag": "cream",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Not made from a yeast dough",
+      "test": {
+        "tag": "dough",
+        "op": "!=",
+        "value": "yeast"
+      }
+    },
+    {
+      "rule": "Not round",
+      "test": {
+        "tag": "shape",
+        "op": "!=",
+        "value": "round"
+      }
+    },
+    {
+      "rule": "Savoury, not sweet",
+      "test": {
+        "tag": "sweet",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "From the UK",
+      "test": {
+        "tag": "from",
+        "op": "==",
+        "value": "uk"
+      }
+    }
+  ]
+}

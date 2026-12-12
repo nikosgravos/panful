@@ -1,0 +1,1357 @@
+{
+ "id": "disaster",
+ "title": "Natural disasters",
+ "rules": "A kind of natural disaster or extreme natural event, by its usual name (earthquake, hurricane, flood, wildfire). Man-made disasters (war, oil spill) don't count. cause = what drives it: weather, earth (the ground or volcanoes), space, life (disease or animals), fire. water = mainly involves water (rain, sea, snow or ice). wind = mainly involves strong wind. ground = the ground itself moves, shakes, opens or slides. hot = comes with great heat. cold = comes with cold, snow or ice. warning = can usually be forecast days ahead. fast = usually over within hours. named = individual ones get given human names (Hurricane Katrina). sea = starts at sea. scale = has its own well-known strength scale (Richter, Saffir-Simpson, Fujita). from = the language its name comes from: english, japanese, spanish, french, greek, latin, other. spins = a spinning storm.",
+ "source": "Hand-made list: scripts/pools/lists/disaster.txt (npm run pool:list disaster)",
+ "built": "2026-12-12",
+ "answers": [
+  {
+   "id": "earthquake",
+   "name": "Earthquake",
+   "aliases": [
+    "quake",
+    "earth quake"
+   ],
+   "pop": 100,
+   "tags": {
+    "cause": "earth",
+    "water": false,
+    "wind": false,
+    "ground": true,
+    "hot": false,
+    "cold": false,
+    "warning": false,
+    "fast": true,
+    "named": false,
+    "sea": false,
+    "scale": true,
+    "from": "english",
+    "spins": false
+   }
+  },
+  {
+   "id": "tsunami",
+   "name": "Tsunami",
+   "aliases": [
+    "tidal wave"
+   ],
+   "pop": 95,
+   "tags": {
+    "cause": "earth",
+    "water": true,
+    "wind": false,
+    "ground": false,
+    "hot": false,
+    "cold": false,
+    "warning": false,
+    "fast": true,
+    "named": false,
+    "sea": true,
+    "scale": false,
+    "from": "japanese",
+    "spins": false
+   }
+  },
+  {
+   "id": "hurricane",
+   "name": "Hurricane",
+   "pop": 95,
+   "tags": {
+    "cause": "weather",
+    "water": true,
+    "wind": true,
+    "ground": false,
+    "hot": false,
+    "cold": false,
+    "warning": true,
+    "fast": false,
+    "named": true,
+    "sea": true,
+    "scale": true,
+    "from": "other",
+    "spins": true
+   }
+  },
+  {
+   "id": "tornado",
+   "name": "Tornado",
+   "aliases": [
+    "twister"
+   ],
+   "pop": 95,
+   "tags": {
+    "cause": "weather",
+    "water": false,
+    "wind": true,
+    "ground": false,
+    "hot": false,
+    "cold": false,
+    "warning": false,
+    "fast": true,
+    "named": false,
+    "sea": false,
+    "scale": true,
+    "from": "spanish",
+    "spins": true
+   }
+  },
+  {
+   "id": "flood",
+   "name": "Flood",
+   "aliases": [
+    "flooding"
+   ],
+   "pop": 90,
+   "tags": {
+    "cause": "weather",
+    "water": true,
+    "wind": false,
+    "ground": false,
+    "hot": false,
+    "cold": false,
+    "warning": true,
+    "fast": false,
+    "named": false,
+    "sea": false,
+    "scale": false,
+    "from": "english",
+    "spins": false
+   }
+  },
+  {
+   "id": "volcanic-eruption",
+   "name": "Volcanic eruption",
+   "aliases": [
+    "volcano",
+    "eruption"
+   ],
+   "pop": 90,
+   "tags": {
+    "cause": "earth",
+    "water": false,
+    "wind": false,
+    "ground": true,
+    "hot": true,
+    "cold": false,
+    "warning": false,
+    "fast": true,
+    "named": false,
+    "sea": false,
+    "scale": true,
+    "from": "latin",
+    "spins": false
+   }
+  },
+  {
+   "id": "wildfire",
+   "name": "Wildfire",
+   "aliases": [
+    "forest fire",
+    "bushfire",
+    "bush fire",
+    "fire"
+   ],
+   "pop": 85,
+   "tags": {
+    "cause": "fire",
+    "water": false,
+    "wind": false,
+    "ground": false,
+    "hot": true,
+    "cold": false,
+    "warning": false,
+    "fast": false,
+    "named": false,
+    "sea": false,
+    "scale": false,
+    "from": "english",
+    "spins": false
+   }
+  },
+  {
+   "id": "drought",
+   "name": "Drought",
+   "pop": 80,
+   "tags": {
+    "cause": "weather",
+    "water": false,
+    "wind": false,
+    "ground": false,
+    "hot": true,
+    "cold": false,
+    "warning": true,
+    "fast": false,
+    "named": false,
+    "sea": false,
+    "scale": false,
+    "from": "english",
+    "spins": false
+   }
+  },
+  {
+   "id": "avalanche",
+   "name": "Avalanche",
+   "pop": 75,
+   "tags": {
+    "cause": "weather",
+    "water": true,
+    "wind": false,
+    "ground": true,
+    "hot": false,
+    "cold": true,
+    "warning": false,
+    "fast": true,
+    "named": false,
+    "sea": false,
+    "scale": false,
+    "from": "french",
+    "spins": false
+   }
+  },
+  {
+   "id": "landslide",
+   "name": "Landslide",
+   "aliases": [
+    "landslip"
+   ],
+   "pop": 70,
+   "tags": {
+    "cause": "earth",
+    "water": false,
+    "wind": false,
+    "ground": true,
+    "hot": false,
+    "cold": false,
+    "warning": false,
+    "fast": true,
+    "named": false,
+    "sea": false,
+    "scale": false,
+    "from": "english",
+    "spins": false
+   }
+  },
+  {
+   "id": "mudslide",
+   "name": "Mudslide",
+   "aliases": [
+    "mudflow"
+   ],
+   "pop": 66,
+   "tags": {
+    "cause": "earth",
+    "water": true,
+    "wind": false,
+    "ground": true,
+    "hot": false,
+    "cold": false,
+    "warning": false,
+    "fast": true,
+    "named": false,
+    "sea": false,
+    "scale": false,
+    "from": "english",
+    "spins": false
+   }
+  },
+  {
+   "id": "blizzard",
+   "name": "Blizzard",
+   "aliases": [
+    "snowstorm",
+    "snow storm"
+   ],
+   "pop": 65,
+   "tags": {
+    "cause": "weather",
+    "water": true,
+    "wind": true,
+    "ground": false,
+    "hot": false,
+    "cold": true,
+    "warning": true,
+    "fast": false,
+    "named": false,
+    "sea": false,
+    "scale": false,
+    "from": "english",
+    "spins": false
+   }
+  },
+  {
+   "id": "cyclone",
+   "name": "Cyclone",
+   "pop": 60,
+   "tags": {
+    "cause": "weather",
+    "water": true,
+    "wind": true,
+    "ground": false,
+    "hot": false,
+    "cold": false,
+    "warning": true,
+    "fast": false,
+    "named": true,
+    "sea": true,
+    "scale": true,
+    "from": "greek",
+    "spins": true
+   }
+  },
+  {
+   "id": "typhoon",
+   "name": "Typhoon",
+   "pop": 60,
+   "tags": {
+    "cause": "weather",
+    "water": true,
+    "wind": true,
+    "ground": false,
+    "hot": false,
+    "cold": false,
+    "warning": true,
+    "fast": false,
+    "named": true,
+    "sea": true,
+    "scale": true,
+    "from": "other",
+    "spins": true
+   }
+  },
+  {
+   "id": "heatwave",
+   "name": "Heatwave",
+   "aliases": [
+    "heat wave"
+   ],
+   "pop": 60,
+   "tags": {
+    "cause": "weather",
+    "water": false,
+    "wind": false,
+    "ground": false,
+    "hot": true,
+    "cold": false,
+    "warning": true,
+    "fast": false,
+    "named": false,
+    "sea": false,
+    "scale": false,
+    "from": "english",
+    "spins": false
+   }
+  },
+  {
+   "id": "sinkhole",
+   "name": "Sinkhole",
+   "pop": 55,
+   "tags": {
+    "cause": "earth",
+    "water": false,
+    "wind": false,
+    "ground": true,
+    "hot": false,
+    "cold": false,
+    "warning": false,
+    "fast": true,
+    "named": false,
+    "sea": false,
+    "scale": false,
+    "from": "english",
+    "spins": false
+   }
+  },
+  {
+   "id": "thunderstorm",
+   "name": "Thunderstorm",
+   "aliases": [
+    "storm",
+    "thunder"
+   ],
+   "pop": 50,
+   "tags": {
+    "cause": "weather",
+    "water": true,
+    "wind": true,
+    "ground": false,
+    "hot": false,
+    "cold": false,
+    "warning": true,
+    "fast": true,
+    "named": false,
+    "sea": false,
+    "scale": false,
+    "from": "english",
+    "spins": false
+   }
+  },
+  {
+   "id": "hailstorm",
+   "name": "Hailstorm",
+   "aliases": [
+    "hail"
+   ],
+   "pop": 45,
+   "tags": {
+    "cause": "weather",
+    "water": true,
+    "wind": false,
+    "ground": false,
+    "hot": false,
+    "cold": true,
+    "warning": false,
+    "fast": true,
+    "named": false,
+    "sea": false,
+    "scale": false,
+    "from": "english",
+    "spins": false
+   }
+  },
+  {
+   "id": "pandemic",
+   "name": "Pandemic",
+   "aliases": [
+    "epidemic",
+    "plague"
+   ],
+   "pop": 45,
+   "tags": {
+    "cause": "life",
+    "water": false,
+    "wind": false,
+    "ground": false,
+    "hot": false,
+    "cold": false,
+    "warning": false,
+    "fast": false,
+    "named": false,
+    "sea": false,
+    "scale": false,
+    "from": "greek",
+    "spins": false
+   }
+  },
+  {
+   "id": "famine",
+   "name": "Famine",
+   "pop": 40,
+   "tags": {
+    "cause": "life",
+    "water": false,
+    "wind": false,
+    "ground": false,
+    "hot": false,
+    "cold": false,
+    "warning": true,
+    "fast": false,
+    "named": false,
+    "sea": false,
+    "scale": false,
+    "from": "latin",
+    "spins": false
+   }
+  },
+  {
+   "id": "sandstorm",
+   "name": "Sandstorm",
+   "aliases": [
+    "dust storm",
+    "haboob"
+   ],
+   "pop": 40,
+   "tags": {
+    "cause": "weather",
+    "water": false,
+    "wind": true,
+    "ground": false,
+    "hot": true,
+    "cold": false,
+    "warning": false,
+    "fast": true,
+    "named": false,
+    "sea": false,
+    "scale": false,
+    "from": "english",
+    "spins": false
+   }
+  },
+  {
+   "id": "flash-flood",
+   "name": "Flash flood",
+   "pop": 40,
+   "tags": {
+    "cause": "weather",
+    "water": true,
+    "wind": false,
+    "ground": false,
+    "hot": false,
+    "cold": false,
+    "warning": false,
+    "fast": true,
+    "named": false,
+    "sea": false,
+    "scale": false,
+    "from": "english",
+    "spins": false
+   }
+  },
+  {
+   "id": "lightning-strike",
+   "name": "Lightning strike",
+   "aliases": [
+    "lightning"
+   ],
+   "pop": 35,
+   "tags": {
+    "cause": "weather",
+    "water": false,
+    "wind": false,
+    "ground": false,
+    "hot": true,
+    "cold": false,
+    "warning": false,
+    "fast": true,
+    "named": false,
+    "sea": false,
+    "scale": false,
+    "from": "english",
+    "spins": false
+   }
+  },
+  {
+   "id": "meteor-strike",
+   "name": "Meteor strike",
+   "aliases": [
+    "asteroid impact",
+    "meteorite",
+    "asteroid"
+   ],
+   "pop": 35,
+   "tags": {
+    "cause": "space",
+    "water": false,
+    "wind": false,
+    "ground": true,
+    "hot": true,
+    "cold": false,
+    "warning": false,
+    "fast": true,
+    "named": false,
+    "sea": false,
+    "scale": false,
+    "from": "greek",
+    "spins": false
+   }
+  },
+  {
+   "id": "monsoon",
+   "name": "Monsoon",
+   "pop": 35,
+   "tags": {
+    "cause": "weather",
+    "water": true,
+    "wind": true,
+    "ground": false,
+    "hot": false,
+    "cold": false,
+    "warning": true,
+    "fast": false,
+    "named": false,
+    "sea": true,
+    "scale": false,
+    "from": "other",
+    "spins": false
+   }
+  },
+  {
+   "id": "locust-swarm",
+   "name": "Locust swarm",
+   "aliases": [
+    "locusts",
+    "plague of locusts"
+   ],
+   "pop": 30,
+   "tags": {
+    "cause": "life",
+    "water": false,
+    "wind": false,
+    "ground": false,
+    "hot": false,
+    "cold": false,
+    "warning": true,
+    "fast": false,
+    "named": false,
+    "sea": false,
+    "scale": false,
+    "from": "latin",
+    "spins": false
+   }
+  },
+  {
+   "id": "ice-storm",
+   "name": "Ice storm",
+   "aliases": [
+    "freezing rain"
+   ],
+   "pop": 25,
+   "tags": {
+    "cause": "weather",
+    "water": true,
+    "wind": false,
+    "ground": false,
+    "hot": false,
+    "cold": true,
+    "warning": true,
+    "fast": false,
+    "named": false,
+    "sea": false,
+    "scale": false,
+    "from": "english",
+    "spins": false
+   }
+  },
+  {
+   "id": "storm-surge",
+   "name": "Storm surge",
+   "pop": 25,
+   "tags": {
+    "cause": "weather",
+    "water": true,
+    "wind": true,
+    "ground": false,
+    "hot": false,
+    "cold": false,
+    "warning": true,
+    "fast": true,
+    "named": false,
+    "sea": true,
+    "scale": false,
+    "from": "english",
+    "spins": false
+   }
+  },
+  {
+   "id": "solar-flare",
+   "name": "Solar flare",
+   "aliases": [
+    "solar storm",
+    "geomagnetic storm"
+   ],
+   "pop": 20,
+   "tags": {
+    "cause": "space",
+    "water": false,
+    "wind": false,
+    "ground": false,
+    "hot": false,
+    "cold": false,
+    "warning": false,
+    "fast": true,
+    "named": false,
+    "sea": false,
+    "scale": false,
+    "from": "latin",
+    "spins": false
+   }
+  },
+  {
+   "id": "cold-wave",
+   "name": "Cold wave",
+   "aliases": [
+    "cold snap",
+    "big freeze",
+    "polar vortex"
+   ],
+   "pop": 20,
+   "tags": {
+    "cause": "weather",
+    "water": false,
+    "wind": false,
+    "ground": false,
+    "hot": false,
+    "cold": true,
+    "warning": true,
+    "fast": false,
+    "named": false,
+    "sea": false,
+    "scale": false,
+    "from": "english",
+    "spins": false
+   }
+  },
+  {
+   "id": "el-nino",
+   "name": "El Niño",
+   "aliases": [
+    "el nino"
+   ],
+   "pop": 20,
+   "tags": {
+    "cause": "weather",
+    "water": true,
+    "wind": false,
+    "ground": false,
+    "hot": true,
+    "cold": false,
+    "warning": true,
+    "fast": false,
+    "named": false,
+    "sea": true,
+    "scale": false,
+    "from": "spanish",
+    "spins": false
+   }
+  },
+  {
+   "id": "gale",
+   "name": "Gale",
+   "aliases": [
+    "windstorm",
+    "storm wind"
+   ],
+   "pop": 20,
+   "tags": {
+    "cause": "weather",
+    "water": false,
+    "wind": true,
+    "ground": false,
+    "hot": false,
+    "cold": false,
+    "warning": true,
+    "fast": true,
+    "named": false,
+    "sea": true,
+    "scale": true,
+    "from": "english",
+    "spins": false
+   }
+  },
+  {
+   "id": "tropical-storm",
+   "name": "Tropical storm",
+   "pop": 20,
+   "tags": {
+    "cause": "weather",
+    "water": true,
+    "wind": true,
+    "ground": false,
+    "hot": false,
+    "cold": false,
+    "warning": true,
+    "fast": false,
+    "named": true,
+    "sea": true,
+    "scale": true,
+    "from": "english",
+    "spins": true
+   }
+  },
+  {
+   "id": "rockfall",
+   "name": "Rockfall",
+   "aliases": [
+    "rock slide",
+    "rockslide"
+   ],
+   "pop": 15,
+   "tags": {
+    "cause": "earth",
+    "water": false,
+    "wind": false,
+    "ground": true,
+    "hot": false,
+    "cold": false,
+    "warning": false,
+    "fast": true,
+    "named": false,
+    "sea": false,
+    "scale": false,
+    "from": "english",
+    "spins": false
+   }
+  },
+  {
+   "id": "waterspout",
+   "name": "Waterspout",
+   "pop": 15,
+   "tags": {
+    "cause": "weather",
+    "water": true,
+    "wind": true,
+    "ground": false,
+    "hot": false,
+    "cold": false,
+    "warning": false,
+    "fast": true,
+    "named": false,
+    "sea": true,
+    "scale": false,
+    "from": "english",
+    "spins": true
+   }
+  },
+  {
+   "id": "pyroclastic-flow",
+   "name": "Pyroclastic flow",
+   "pop": 15,
+   "tags": {
+    "cause": "earth",
+    "water": false,
+    "wind": false,
+    "ground": true,
+    "hot": true,
+    "cold": false,
+    "warning": false,
+    "fast": true,
+    "named": false,
+    "sea": false,
+    "scale": false,
+    "from": "greek",
+    "spins": false
+   }
+  },
+  {
+   "id": "erosion",
+   "name": "Erosion",
+   "aliases": [
+    "coastal erosion"
+   ],
+   "pop": 15,
+   "tags": {
+    "cause": "earth",
+    "water": true,
+    "wind": false,
+    "ground": true,
+    "hot": false,
+    "cold": false,
+    "warning": false,
+    "fast": false,
+    "named": false,
+    "sea": false,
+    "scale": false,
+    "from": "latin",
+    "spins": false
+   }
+  },
+  {
+   "id": "aftershock",
+   "name": "Aftershock",
+   "pop": 15,
+   "tags": {
+    "cause": "earth",
+    "water": false,
+    "wind": false,
+    "ground": true,
+    "hot": false,
+    "cold": false,
+    "warning": false,
+    "fast": true,
+    "named": false,
+    "sea": false,
+    "scale": true,
+    "from": "english",
+    "spins": false
+   }
+  },
+  {
+   "id": "frost",
+   "name": "Frost",
+   "aliases": [
+    "hard frost"
+   ],
+   "pop": 15,
+   "tags": {
+    "cause": "weather",
+    "water": false,
+    "wind": false,
+    "ground": false,
+    "hot": false,
+    "cold": true,
+    "warning": true,
+    "fast": false,
+    "named": false,
+    "sea": false,
+    "scale": false,
+    "from": "english",
+    "spins": false
+   }
+  },
+  {
+   "id": "ice-age",
+   "name": "Ice age",
+   "pop": 15,
+   "tags": {
+    "cause": "weather",
+    "water": false,
+    "wind": false,
+    "ground": false,
+    "hot": false,
+    "cold": true,
+    "warning": false,
+    "fast": false,
+    "named": false,
+    "sea": false,
+    "scale": false,
+    "from": "english",
+    "spins": false
+   }
+  },
+  {
+   "id": "derecho",
+   "name": "Derecho",
+   "pop": 10,
+   "tags": {
+    "cause": "weather",
+    "water": false,
+    "wind": true,
+    "ground": false,
+    "hot": false,
+    "cold": false,
+    "warning": false,
+    "fast": true,
+    "named": false,
+    "sea": false,
+    "scale": false,
+    "from": "spanish",
+    "spins": false
+   }
+  },
+  {
+   "id": "whiteout",
+   "name": "Whiteout",
+   "pop": 10,
+   "tags": {
+    "cause": "weather",
+    "water": true,
+    "wind": true,
+    "ground": false,
+    "hot": false,
+    "cold": true,
+    "warning": false,
+    "fast": true,
+    "named": false,
+    "sea": false,
+    "scale": false,
+    "from": "english",
+    "spins": false
+   }
+  },
+  {
+   "id": "dust-devil",
+   "name": "Dust devil",
+   "pop": 10,
+   "tags": {
+    "cause": "weather",
+    "water": false,
+    "wind": true,
+    "ground": false,
+    "hot": true,
+    "cold": false,
+    "warning": false,
+    "fast": true,
+    "named": false,
+    "sea": false,
+    "scale": false,
+    "from": "english",
+    "spins": true
+   }
+  },
+  {
+   "id": "rip-current",
+   "name": "Rip current",
+   "aliases": [
+    "riptide",
+    "rip tide"
+   ],
+   "pop": 10,
+   "tags": {
+    "cause": "weather",
+    "water": true,
+    "wind": false,
+    "ground": false,
+    "hot": false,
+    "cold": false,
+    "warning": false,
+    "fast": true,
+    "named": false,
+    "sea": true,
+    "scale": false,
+    "from": "english",
+    "spins": false
+   }
+  },
+  {
+   "id": "volcanic-ash-cloud",
+   "name": "Volcanic ash cloud",
+   "aliases": [
+    "ash cloud"
+   ],
+   "pop": 10,
+   "tags": {
+    "cause": "earth",
+    "water": false,
+    "wind": false,
+    "ground": false,
+    "hot": false,
+    "cold": false,
+    "warning": false,
+    "fast": false,
+    "named": false,
+    "sea": false,
+    "scale": false,
+    "from": "latin",
+    "spins": false
+   }
+  },
+  {
+   "id": "smog",
+   "name": "Smog",
+   "aliases": [
+    "haze"
+   ],
+   "pop": 10,
+   "tags": {
+    "cause": "weather",
+    "water": false,
+    "wind": false,
+    "ground": false,
+    "hot": false,
+    "cold": false,
+    "warning": true,
+    "fast": false,
+    "named": false,
+    "sea": false,
+    "scale": false,
+    "from": "english",
+    "spins": false
+   }
+  },
+  {
+   "id": "superstorm",
+   "name": "Superstorm",
+   "aliases": [
+    "bomb cyclone"
+   ],
+   "pop": 10,
+   "tags": {
+    "cause": "weather",
+    "water": true,
+    "wind": true,
+    "ground": false,
+    "hot": false,
+    "cold": false,
+    "warning": true,
+    "fast": false,
+    "named": true,
+    "sea": true,
+    "scale": false,
+    "from": "english",
+    "spins": true
+   }
+  },
+  {
+   "id": "quicksand",
+   "name": "Quicksand",
+   "pop": 10,
+   "tags": {
+    "cause": "earth",
+    "water": true,
+    "wind": false,
+    "ground": true,
+    "hot": false,
+    "cold": false,
+    "warning": false,
+    "fast": true,
+    "named": false,
+    "sea": false,
+    "scale": false,
+    "from": "english",
+    "spins": false
+   }
+  },
+  {
+   "id": "squall",
+   "name": "Squall",
+   "pop": 10,
+   "tags": {
+    "cause": "weather",
+    "water": true,
+    "wind": true,
+    "ground": false,
+    "hot": false,
+    "cold": false,
+    "warning": false,
+    "fast": true,
+    "named": false,
+    "sea": true,
+    "scale": false,
+    "from": "other",
+    "spins": false
+   }
+  },
+  {
+   "id": "supercell",
+   "name": "Supercell",
+   "pop": 10,
+   "tags": {
+    "cause": "weather",
+    "water": true,
+    "wind": true,
+    "ground": false,
+    "hot": false,
+    "cold": false,
+    "warning": true,
+    "fast": true,
+    "named": false,
+    "sea": false,
+    "scale": false,
+    "from": "latin",
+    "spins": true
+   }
+  },
+  {
+   "id": "heat-dome",
+   "name": "Heat dome",
+   "pop": 10,
+   "tags": {
+    "cause": "weather",
+    "water": false,
+    "wind": false,
+    "ground": false,
+    "hot": true,
+    "cold": false,
+    "warning": true,
+    "fast": false,
+    "named": false,
+    "sea": false,
+    "scale": false,
+    "from": "english",
+    "spins": false
+   }
+  },
+  {
+   "id": "firestorm",
+   "name": "Firestorm",
+   "aliases": [
+    "firenado",
+    "fire tornado"
+   ],
+   "pop": 10,
+   "tags": {
+    "cause": "fire",
+    "water": false,
+    "wind": true,
+    "ground": false,
+    "hot": true,
+    "cold": false,
+    "warning": false,
+    "fast": true,
+    "named": false,
+    "sea": false,
+    "scale": false,
+    "from": "english",
+    "spins": true
+   }
+  },
+  {
+   "id": "limnic-eruption",
+   "name": "Limnic eruption",
+   "pop": 5,
+   "tags": {
+    "cause": "earth",
+    "water": true,
+    "wind": false,
+    "ground": false,
+    "hot": false,
+    "cold": false,
+    "warning": false,
+    "fast": true,
+    "named": false,
+    "sea": false,
+    "scale": false,
+    "from": "greek",
+    "spins": false
+   }
+  },
+  {
+   "id": "lahar",
+   "name": "Lahar",
+   "pop": 5,
+   "tags": {
+    "cause": "earth",
+    "water": true,
+    "wind": false,
+    "ground": true,
+    "hot": false,
+    "cold": false,
+    "warning": false,
+    "fast": true,
+    "named": false,
+    "sea": false,
+    "scale": false,
+    "from": "other",
+    "spins": false
+   }
+  },
+  {
+   "id": "glacier-collapse",
+   "name": "Glacier collapse",
+   "aliases": [
+    "ice shelf collapse",
+    "calving"
+   ],
+   "pop": 5,
+   "tags": {
+    "cause": "weather",
+    "water": true,
+    "wind": false,
+    "ground": false,
+    "hot": false,
+    "cold": true,
+    "warning": false,
+    "fast": true,
+    "named": false,
+    "sea": false,
+    "scale": false,
+    "from": "french",
+    "spins": false
+   }
+  },
+  {
+   "id": "tidal-surge",
+   "name": "Tidal surge",
+   "aliases": [
+    "king tide"
+   ],
+   "pop": 5,
+   "tags": {
+    "cause": "weather",
+    "water": true,
+    "wind": false,
+    "ground": false,
+    "hot": false,
+    "cold": false,
+    "warning": true,
+    "fast": true,
+    "named": false,
+    "sea": true,
+    "scale": false,
+    "from": "english",
+    "spins": false
+   }
+  },
+  {
+   "id": "microburst",
+   "name": "Microburst",
+   "aliases": [
+    "downburst"
+   ],
+   "pop": 5,
+   "tags": {
+    "cause": "weather",
+    "water": true,
+    "wind": true,
+    "ground": false,
+    "hot": false,
+    "cold": false,
+    "warning": false,
+    "fast": true,
+    "named": false,
+    "sea": false,
+    "scale": false,
+    "from": "greek",
+    "spins": false
+   }
+  },
+  {
+   "id": "ice-jam",
+   "name": "Ice jam",
+   "aliases": [
+    "ice dam"
+   ],
+   "pop": 5,
+   "tags": {
+    "cause": "weather",
+    "water": true,
+    "wind": false,
+    "ground": false,
+    "hot": false,
+    "cold": true,
+    "warning": false,
+    "fast": false,
+    "named": false,
+    "sea": false,
+    "scale": false,
+    "from": "english",
+    "spins": false
+   }
+  },
+  {
+   "id": "gamma-ray-burst",
+   "name": "Gamma-ray burst",
+   "aliases": [
+    "supernova"
+   ],
+   "pop": 3,
+   "tags": {
+    "cause": "space",
+    "water": false,
+    "wind": false,
+    "ground": false,
+    "hot": false,
+    "cold": false,
+    "warning": false,
+    "fast": true,
+    "named": false,
+    "sea": false,
+    "scale": false,
+    "from": "greek",
+    "spins": false
+   }
+  },
+  {
+   "id": "seiche",
+   "name": "Seiche",
+   "pop": 3,
+   "tags": {
+    "cause": "weather",
+    "water": true,
+    "wind": true,
+    "ground": false,
+    "hot": false,
+    "cold": false,
+    "warning": false,
+    "fast": true,
+    "named": false,
+    "sea": false,
+    "scale": false,
+    "from": "french",
+    "spins": false
+   }
+  },
+  {
+   "id": "frost-quake",
+   "name": "Frost quake",
+   "aliases": [
+    "cryoseism"
+   ],
+   "pop": 3,
+   "tags": {
+    "cause": "weather",
+    "water": false,
+    "wind": false,
+    "ground": true,
+    "hot": false,
+    "cold": true,
+    "warning": false,
+    "fast": true,
+    "named": false,
+    "sea": false,
+    "scale": false,
+    "from": "english",
+    "spins": false
+   }
+  }
+ ]
+}

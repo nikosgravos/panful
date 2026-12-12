@@ -1,0 +1,1333 @@
+{
+ "id": "sacity",
+ "title": "Cities in South America",
+ "rules": "A city in South America (Buenos Aires, Rio de Janeiro, Lima, Bogotá). Central America, Mexico and the Caribbean don't count. country = brazil, argentina, colombia, peru, chile, venezuela, ecuador, bolivia, uruguay, paraguay, guyana, suriname, frenchguiana. capital = a national capital (Bolivia's capitals La Paz and Sucre both count). coast = on the sea coast. language = the main language: spanish, portuguese, english, dutch, french. elevation = roughly how high it is, in metres above sea level. population = roughly how many people live in the city itself, in thousands. worldcup = hosted matches at a men's football World Cup. saint = its name starts with a saint's title (San, Santa, Santo, São) or is a saint's name (Santiago). founded = the year it was founded as a city (by Europeans, or by the Incas for Cusco). andes = in the Andes mountains. amazon = on the Amazon or one of its big rivers. olympics = hosted the Olympic Games.",
+ "source": "Hand-made list: scripts/pools/lists/sacity.txt (npm run pool:list sacity)",
+ "built": "2026-12-12",
+ "answers": [
+  {
+   "id": "buenos-aires",
+   "name": "Buenos Aires",
+   "pop": 100,
+   "tags": {
+    "country": "argentina",
+    "capital": true,
+    "coast": false,
+    "language": "spanish",
+    "elevation": 25,
+    "population": 3100,
+    "worldcup": true,
+    "saint": false,
+    "founded": 1580,
+    "andes": false,
+    "amazon": false,
+    "olympics": false
+   }
+  },
+  {
+   "id": "rio-de-janeiro",
+   "name": "Rio de Janeiro",
+   "aliases": [
+    "rio"
+   ],
+   "pop": 100,
+   "tags": {
+    "country": "brazil",
+    "capital": false,
+    "coast": true,
+    "language": "portuguese",
+    "elevation": 5,
+    "population": 6700,
+    "worldcup": true,
+    "saint": false,
+    "founded": 1565,
+    "andes": false,
+    "amazon": false,
+    "olympics": true
+   }
+  },
+  {
+   "id": "sao-paulo",
+   "name": "São Paulo",
+   "aliases": [
+    "sao paulo"
+   ],
+   "pop": 90,
+   "tags": {
+    "country": "brazil",
+    "capital": false,
+    "coast": false,
+    "language": "portuguese",
+    "elevation": 760,
+    "population": 12300,
+    "worldcup": true,
+    "saint": true,
+    "founded": 1554,
+    "andes": false,
+    "amazon": false,
+    "olympics": false
+   }
+  },
+  {
+   "id": "lima",
+   "name": "Lima",
+   "pop": 85,
+   "tags": {
+    "country": "peru",
+    "capital": true,
+    "coast": true,
+    "language": "spanish",
+    "elevation": 150,
+    "population": 10000,
+    "worldcup": false,
+    "saint": false,
+    "founded": 1535,
+    "andes": false,
+    "amazon": false,
+    "olympics": false
+   }
+  },
+  {
+   "id": "bogota",
+   "name": "Bogotá",
+   "aliases": [
+    "bogota"
+   ],
+   "pop": 80,
+   "tags": {
+    "country": "colombia",
+    "capital": true,
+    "coast": false,
+    "language": "spanish",
+    "elevation": 2640,
+    "population": 7900,
+    "worldcup": false,
+    "saint": false,
+    "founded": 1538,
+    "andes": true,
+    "amazon": false,
+    "olympics": false
+   }
+  },
+  {
+   "id": "santiago",
+   "name": "Santiago",
+   "aliases": [
+    "santiago de chile"
+   ],
+   "pop": 80,
+   "tags": {
+    "country": "chile",
+    "capital": true,
+    "coast": false,
+    "language": "spanish",
+    "elevation": 570,
+    "population": 6300,
+    "worldcup": true,
+    "saint": true,
+    "founded": 1541,
+    "andes": true,
+    "amazon": false,
+    "olympics": false
+   }
+  },
+  {
+   "id": "caracas",
+   "name": "Caracas",
+   "pop": 70,
+   "tags": {
+    "country": "venezuela",
+    "capital": true,
+    "coast": false,
+    "language": "spanish",
+    "elevation": 900,
+    "population": 2000,
+    "worldcup": false,
+    "saint": false,
+    "founded": 1567,
+    "andes": false,
+    "amazon": false,
+    "olympics": false
+   }
+  },
+  {
+   "id": "quito",
+   "name": "Quito",
+   "pop": 70,
+   "tags": {
+    "country": "ecuador",
+    "capital": true,
+    "coast": false,
+    "language": "spanish",
+    "elevation": 2850,
+    "population": 2000,
+    "worldcup": false,
+    "saint": false,
+    "founded": 1534,
+    "andes": true,
+    "amazon": false,
+    "olympics": false
+   }
+  },
+  {
+   "id": "montevideo",
+   "name": "Montevideo",
+   "pop": 65,
+   "tags": {
+    "country": "uruguay",
+    "capital": true,
+    "coast": true,
+    "language": "spanish",
+    "elevation": 40,
+    "population": 1300,
+    "worldcup": true,
+    "saint": false,
+    "founded": 1724,
+    "andes": false,
+    "amazon": false,
+    "olympics": false
+   }
+  },
+  {
+   "id": "la-paz",
+   "name": "La Paz",
+   "pop": 65,
+   "tags": {
+    "country": "bolivia",
+    "capital": true,
+    "coast": false,
+    "language": "spanish",
+    "elevation": 3640,
+    "population": 800,
+    "worldcup": false,
+    "saint": false,
+    "founded": 1548,
+    "andes": true,
+    "amazon": false,
+    "olympics": false
+   }
+  },
+  {
+   "id": "brasilia",
+   "name": "Brasília",
+   "aliases": [
+    "brasilia"
+   ],
+   "pop": 65,
+   "tags": {
+    "country": "brazil",
+    "capital": true,
+    "coast": false,
+    "language": "portuguese",
+    "elevation": 1170,
+    "population": 2900,
+    "worldcup": true,
+    "saint": false,
+    "founded": 1960,
+    "andes": false,
+    "amazon": false,
+    "olympics": false
+   }
+  },
+  {
+   "id": "medellin",
+   "name": "Medellín",
+   "aliases": [
+    "medellin"
+   ],
+   "pop": 60,
+   "tags": {
+    "country": "colombia",
+    "capital": false,
+    "coast": false,
+    "language": "spanish",
+    "elevation": 1500,
+    "population": 2500,
+    "worldcup": false,
+    "saint": false,
+    "founded": 1616,
+    "andes": true,
+    "amazon": false,
+    "olympics": false
+   }
+  },
+  {
+   "id": "cusco",
+   "name": "Cusco",
+   "aliases": [
+    "cuzco"
+   ],
+   "pop": 55,
+   "tags": {
+    "country": "peru",
+    "capital": false,
+    "coast": false,
+    "language": "spanish",
+    "elevation": 3400,
+    "population": 430,
+    "worldcup": false,
+    "saint": false,
+    "founded": 1100,
+    "andes": true,
+    "amazon": false,
+    "olympics": false
+   }
+  },
+  {
+   "id": "cartagena",
+   "name": "Cartagena",
+   "aliases": [
+    "cartagena de indias"
+   ],
+   "pop": 50,
+   "tags": {
+    "country": "colombia",
+    "capital": false,
+    "coast": true,
+    "language": "spanish",
+    "elevation": 5,
+    "population": 1000,
+    "worldcup": false,
+    "saint": false,
+    "founded": 1533,
+    "andes": false,
+    "amazon": false,
+    "olympics": false
+   }
+  },
+  {
+   "id": "asuncion",
+   "name": "Asunción",
+   "aliases": [
+    "asuncion"
+   ],
+   "pop": 45,
+   "tags": {
+    "country": "paraguay",
+    "capital": true,
+    "coast": false,
+    "language": "spanish",
+    "elevation": 50,
+    "population": 520,
+    "worldcup": false,
+    "saint": false,
+    "founded": 1537,
+    "andes": false,
+    "amazon": false,
+    "olympics": false
+   }
+  },
+  {
+   "id": "salvador",
+   "name": "Salvador",
+   "aliases": [
+    "salvador da bahia"
+   ],
+   "pop": 40,
+   "tags": {
+    "country": "brazil",
+    "capital": false,
+    "coast": true,
+    "language": "portuguese",
+    "elevation": 10,
+    "population": 2400,
+    "worldcup": true,
+    "saint": false,
+    "founded": 1549,
+    "andes": false,
+    "amazon": false,
+    "olympics": false
+   }
+  },
+  {
+   "id": "manaus",
+   "name": "Manaus",
+   "pop": 40,
+   "tags": {
+    "country": "brazil",
+    "capital": false,
+    "coast": false,
+    "language": "portuguese",
+    "elevation": 90,
+    "population": 2100,
+    "worldcup": true,
+    "saint": false,
+    "founded": 1669,
+    "andes": false,
+    "amazon": true,
+    "olympics": false
+   }
+  },
+  {
+   "id": "recife",
+   "name": "Recife",
+   "pop": 35,
+   "tags": {
+    "country": "brazil",
+    "capital": false,
+    "coast": true,
+    "language": "portuguese",
+    "elevation": 5,
+    "population": 1500,
+    "worldcup": true,
+    "saint": false,
+    "founded": 1537,
+    "andes": false,
+    "amazon": false,
+    "olympics": false
+   }
+  },
+  {
+   "id": "cordoba",
+   "name": "Córdoba",
+   "aliases": [
+    "cordoba"
+   ],
+   "pop": 35,
+   "tags": {
+    "country": "argentina",
+    "capital": false,
+    "coast": false,
+    "language": "spanish",
+    "elevation": 390,
+    "population": 1400,
+    "worldcup": true,
+    "saint": false,
+    "founded": 1573,
+    "andes": false,
+    "amazon": false,
+    "olympics": false
+   }
+  },
+  {
+   "id": "fortaleza",
+   "name": "Fortaleza",
+   "pop": 30,
+   "tags": {
+    "country": "brazil",
+    "capital": false,
+    "coast": true,
+    "language": "portuguese",
+    "elevation": 20,
+    "population": 2400,
+    "worldcup": true,
+    "saint": false,
+    "founded": 1726,
+    "andes": false,
+    "amazon": false,
+    "olympics": false
+   }
+  },
+  {
+   "id": "belo-horizonte",
+   "name": "Belo Horizonte",
+   "pop": 30,
+   "tags": {
+    "country": "brazil",
+    "capital": false,
+    "coast": false,
+    "language": "portuguese",
+    "elevation": 850,
+    "population": 2300,
+    "worldcup": true,
+    "saint": false,
+    "founded": 1897,
+    "andes": false,
+    "amazon": false,
+    "olympics": false
+   }
+  },
+  {
+   "id": "rosario",
+   "name": "Rosario",
+   "pop": 30,
+   "tags": {
+    "country": "argentina",
+    "capital": false,
+    "coast": false,
+    "language": "spanish",
+    "elevation": 25,
+    "population": 950,
+    "worldcup": true,
+    "saint": false,
+    "founded": 1793,
+    "andes": false,
+    "amazon": false,
+    "olympics": false
+   }
+  },
+  {
+   "id": "mendoza",
+   "name": "Mendoza",
+   "pop": 30,
+   "tags": {
+    "country": "argentina",
+    "capital": false,
+    "coast": false,
+    "language": "spanish",
+    "elevation": 750,
+    "population": 115,
+    "worldcup": true,
+    "saint": false,
+    "founded": 1561,
+    "andes": true,
+    "amazon": false,
+    "olympics": false
+   }
+  },
+  {
+   "id": "valparaiso",
+   "name": "Valparaíso",
+   "aliases": [
+    "valparaiso"
+   ],
+   "pop": 30,
+   "tags": {
+    "country": "chile",
+    "capital": false,
+    "coast": true,
+    "language": "spanish",
+    "elevation": 10,
+    "population": 300,
+    "worldcup": false,
+    "saint": false,
+    "founded": 1536,
+    "andes": false,
+    "amazon": false,
+    "olympics": false
+   }
+  },
+  {
+   "id": "guayaquil",
+   "name": "Guayaquil",
+   "pop": 30,
+   "tags": {
+    "country": "ecuador",
+    "capital": false,
+    "coast": true,
+    "language": "spanish",
+    "elevation": 5,
+    "population": 2700,
+    "worldcup": false,
+    "saint": false,
+    "founded": 1538,
+    "andes": false,
+    "amazon": false,
+    "olympics": false
+   }
+  },
+  {
+   "id": "cali",
+   "name": "Cali",
+   "aliases": [
+    "santiago de cali"
+   ],
+   "pop": 30,
+   "tags": {
+    "country": "colombia",
+    "capital": false,
+    "coast": false,
+    "language": "spanish",
+    "elevation": 1000,
+    "population": 2200,
+    "worldcup": false,
+    "saint": false,
+    "founded": 1536,
+    "andes": true,
+    "amazon": false,
+    "olympics": false
+   }
+  },
+  {
+   "id": "ushuaia",
+   "name": "Ushuaia",
+   "pop": 30,
+   "tags": {
+    "country": "argentina",
+    "capital": false,
+    "coast": true,
+    "language": "spanish",
+    "elevation": 20,
+    "population": 80,
+    "worldcup": false,
+    "saint": false,
+    "founded": 1884,
+    "andes": true,
+    "amazon": false,
+    "olympics": false
+   }
+  },
+  {
+   "id": "porto-alegre",
+   "name": "Porto Alegre",
+   "pop": 25,
+   "tags": {
+    "country": "brazil",
+    "capital": false,
+    "coast": false,
+    "language": "portuguese",
+    "elevation": 10,
+    "population": 1300,
+    "worldcup": true,
+    "saint": false,
+    "founded": 1772,
+    "andes": false,
+    "amazon": false,
+    "olympics": false
+   }
+  },
+  {
+   "id": "curitiba",
+   "name": "Curitiba",
+   "pop": 25,
+   "tags": {
+    "country": "brazil",
+    "capital": false,
+    "coast": false,
+    "language": "portuguese",
+    "elevation": 935,
+    "population": 1800,
+    "worldcup": true,
+    "saint": false,
+    "founded": 1693,
+    "andes": false,
+    "amazon": false,
+    "olympics": false
+   }
+  },
+  {
+   "id": "georgetown",
+   "name": "Georgetown",
+   "pop": 25,
+   "tags": {
+    "country": "guyana",
+    "capital": true,
+    "coast": true,
+    "language": "english",
+    "elevation": 0,
+    "population": 120,
+    "worldcup": false,
+    "saint": false,
+    "founded": 1781,
+    "andes": false,
+    "amazon": false,
+    "olympics": false
+   }
+  },
+  {
+   "id": "barranquilla",
+   "name": "Barranquilla",
+   "pop": 20,
+   "tags": {
+    "country": "colombia",
+    "capital": false,
+    "coast": true,
+    "language": "spanish",
+    "elevation": 20,
+    "population": 1300,
+    "worldcup": false,
+    "saint": false,
+    "founded": 1813,
+    "andes": false,
+    "amazon": false,
+    "olympics": false
+   }
+  },
+  {
+   "id": "maracaibo",
+   "name": "Maracaibo",
+   "pop": 20,
+   "tags": {
+    "country": "venezuela",
+    "capital": false,
+    "coast": false,
+    "language": "spanish",
+    "elevation": 5,
+    "population": 1600,
+    "worldcup": false,
+    "saint": false,
+    "founded": 1574,
+    "andes": false,
+    "amazon": false,
+    "olympics": false
+   }
+  },
+  {
+   "id": "sucre",
+   "name": "Sucre",
+   "pop": 20,
+   "tags": {
+    "country": "bolivia",
+    "capital": true,
+    "coast": false,
+    "language": "spanish",
+    "elevation": 2810,
+    "population": 300,
+    "worldcup": false,
+    "saint": false,
+    "founded": 1538,
+    "andes": true,
+    "amazon": false,
+    "olympics": false
+   }
+  },
+  {
+   "id": "santa-cruz",
+   "name": "Santa Cruz",
+   "aliases": [
+    "santa cruz de la sierra"
+   ],
+   "pop": 20,
+   "tags": {
+    "country": "bolivia",
+    "capital": false,
+    "coast": false,
+    "language": "spanish",
+    "elevation": 415,
+    "population": 1600,
+    "worldcup": false,
+    "saint": true,
+    "founded": 1561,
+    "andes": false,
+    "amazon": false,
+    "olympics": false
+   }
+  },
+  {
+   "id": "arequipa",
+   "name": "Arequipa",
+   "pop": 20,
+   "tags": {
+    "country": "peru",
+    "capital": false,
+    "coast": false,
+    "language": "spanish",
+    "elevation": 2335,
+    "population": 1100,
+    "worldcup": false,
+    "saint": false,
+    "founded": 1540,
+    "andes": true,
+    "amazon": false,
+    "olympics": false
+   }
+  },
+  {
+   "id": "paramaribo",
+   "name": "Paramaribo",
+   "pop": 20,
+   "tags": {
+    "country": "suriname",
+    "capital": true,
+    "coast": true,
+    "language": "dutch",
+    "elevation": 3,
+    "population": 240,
+    "worldcup": false,
+    "saint": false,
+    "founded": 1613,
+    "andes": false,
+    "amazon": false,
+    "olympics": false
+   }
+  },
+  {
+   "id": "cayenne",
+   "name": "Cayenne",
+   "pop": 20,
+   "tags": {
+    "country": "frenchguiana",
+    "capital": false,
+    "coast": true,
+    "language": "french",
+    "elevation": 8,
+    "population": 63,
+    "worldcup": false,
+    "saint": false,
+    "founded": 1643,
+    "andes": false,
+    "amazon": false,
+    "olympics": false
+   }
+  },
+  {
+   "id": "mar-del-plata",
+   "name": "Mar del Plata",
+   "pop": 20,
+   "tags": {
+    "country": "argentina",
+    "capital": false,
+    "coast": true,
+    "language": "spanish",
+    "elevation": 20,
+    "population": 620,
+    "worldcup": true,
+    "saint": false,
+    "founded": 1874,
+    "andes": false,
+    "amazon": false,
+    "olympics": false
+   }
+  },
+  {
+   "id": "florianopolis",
+   "name": "Florianópolis",
+   "aliases": [
+    "florianopolis"
+   ],
+   "pop": 15,
+   "tags": {
+    "country": "brazil",
+    "capital": false,
+    "coast": true,
+    "language": "portuguese",
+    "elevation": 3,
+    "population": 540,
+    "worldcup": false,
+    "saint": false,
+    "founded": 1673,
+    "andes": false,
+    "amazon": false,
+    "olympics": false
+   }
+  },
+  {
+   "id": "belem",
+   "name": "Belém",
+   "aliases": [
+    "belem"
+   ],
+   "pop": 15,
+   "tags": {
+    "country": "brazil",
+    "capital": false,
+    "coast": false,
+    "language": "portuguese",
+    "elevation": 10,
+    "population": 1500,
+    "worldcup": false,
+    "saint": false,
+    "founded": 1616,
+    "andes": false,
+    "amazon": true,
+    "olympics": false
+   }
+  },
+  {
+   "id": "natal",
+   "name": "Natal",
+   "pop": 15,
+   "tags": {
+    "country": "brazil",
+    "capital": false,
+    "coast": true,
+    "language": "portuguese",
+    "elevation": 30,
+    "population": 900,
+    "worldcup": true,
+    "saint": false,
+    "founded": 1599,
+    "andes": false,
+    "amazon": false,
+    "olympics": false
+   }
+  },
+  {
+   "id": "punta-arenas",
+   "name": "Punta Arenas",
+   "pop": 15,
+   "tags": {
+    "country": "chile",
+    "capital": false,
+    "coast": true,
+    "language": "spanish",
+    "elevation": 30,
+    "population": 130,
+    "worldcup": false,
+    "saint": false,
+    "founded": 1848,
+    "andes": false,
+    "amazon": false,
+    "olympics": false
+   }
+  },
+  {
+   "id": "iquitos",
+   "name": "Iquitos",
+   "pop": 15,
+   "tags": {
+    "country": "peru",
+    "capital": false,
+    "coast": false,
+    "language": "spanish",
+    "elevation": 105,
+    "population": 440,
+    "worldcup": false,
+    "saint": false,
+    "founded": 1757,
+    "andes": false,
+    "amazon": true,
+    "olympics": false
+   }
+  },
+  {
+   "id": "bariloche",
+   "name": "Bariloche",
+   "aliases": [
+    "san carlos de bariloche"
+   ],
+   "pop": 15,
+   "tags": {
+    "country": "argentina",
+    "capital": false,
+    "coast": false,
+    "language": "spanish",
+    "elevation": 890,
+    "population": 130,
+    "worldcup": false,
+    "saint": false,
+    "founded": 1902,
+    "andes": true,
+    "amazon": false,
+    "olympics": false
+   }
+  },
+  {
+   "id": "punta-del-este",
+   "name": "Punta del Este",
+   "pop": 15,
+   "tags": {
+    "country": "uruguay",
+    "capital": false,
+    "coast": true,
+    "language": "spanish",
+    "elevation": 5,
+    "population": 10,
+    "worldcup": false,
+    "saint": false,
+    "founded": 1907,
+    "andes": false,
+    "amazon": false,
+    "olympics": false
+   }
+  },
+  {
+   "id": "valencia",
+   "name": "Valencia",
+   "pop": 10,
+   "tags": {
+    "country": "venezuela",
+    "capital": false,
+    "coast": false,
+    "language": "spanish",
+    "elevation": 480,
+    "population": 1500,
+    "worldcup": false,
+    "saint": false,
+    "founded": 1555,
+    "andes": false,
+    "amazon": false,
+    "olympics": false
+   }
+  },
+  {
+   "id": "antofagasta",
+   "name": "Antofagasta",
+   "pop": 10,
+   "tags": {
+    "country": "chile",
+    "capital": false,
+    "coast": true,
+    "language": "spanish",
+    "elevation": 10,
+    "population": 400,
+    "worldcup": false,
+    "saint": false,
+    "founded": 1868,
+    "andes": false,
+    "amazon": false,
+    "olympics": false
+   }
+  },
+  {
+   "id": "trujillo",
+   "name": "Trujillo",
+   "pop": 10,
+   "tags": {
+    "country": "peru",
+    "capital": false,
+    "coast": true,
+    "language": "spanish",
+    "elevation": 35,
+    "population": 900,
+    "worldcup": false,
+    "saint": false,
+    "founded": 1534,
+    "andes": false,
+    "amazon": false,
+    "olympics": false
+   }
+  },
+  {
+   "id": "cuenca",
+   "name": "Cuenca",
+   "pop": 10,
+   "tags": {
+    "country": "ecuador",
+    "capital": false,
+    "coast": false,
+    "language": "spanish",
+    "elevation": 2560,
+    "population": 330,
+    "worldcup": false,
+    "saint": false,
+    "founded": 1557,
+    "andes": true,
+    "amazon": false,
+    "olympics": false
+   }
+  },
+  {
+   "id": "salta",
+   "name": "Salta",
+   "pop": 10,
+   "tags": {
+    "country": "argentina",
+    "capital": false,
+    "coast": false,
+    "language": "spanish",
+    "elevation": 1150,
+    "population": 620,
+    "worldcup": false,
+    "saint": false,
+    "founded": 1582,
+    "andes": true,
+    "amazon": false,
+    "olympics": false
+   }
+  },
+  {
+   "id": "concepcion",
+   "name": "Concepción",
+   "aliases": [
+    "concepcion"
+   ],
+   "pop": 10,
+   "tags": {
+    "country": "chile",
+    "capital": false,
+    "coast": true,
+    "language": "spanish",
+    "elevation": 10,
+    "population": 230,
+    "worldcup": false,
+    "saint": false,
+    "founded": 1550,
+    "andes": false,
+    "amazon": false,
+    "olympics": false
+   }
+  },
+  {
+   "id": "ciudad-del-este",
+   "name": "Ciudad del Este",
+   "pop": 10,
+   "tags": {
+    "country": "paraguay",
+    "capital": false,
+    "coast": false,
+    "language": "spanish",
+    "elevation": 175,
+    "population": 300,
+    "worldcup": false,
+    "saint": false,
+    "founded": 1957,
+    "andes": false,
+    "amazon": false,
+    "olympics": false
+   }
+  },
+  {
+   "id": "cochabamba",
+   "name": "Cochabamba",
+   "pop": 10,
+   "tags": {
+    "country": "bolivia",
+    "capital": false,
+    "coast": false,
+    "language": "spanish",
+    "elevation": 2560,
+    "population": 630,
+    "worldcup": false,
+    "saint": false,
+    "founded": 1571,
+    "andes": true,
+    "amazon": false,
+    "olympics": false
+   }
+  },
+  {
+   "id": "potosi",
+   "name": "Potosí",
+   "aliases": [
+    "potosi"
+   ],
+   "pop": 10,
+   "tags": {
+    "country": "bolivia",
+    "capital": false,
+    "coast": false,
+    "language": "spanish",
+    "elevation": 4090,
+    "population": 190,
+    "worldcup": false,
+    "saint": false,
+    "founded": 1545,
+    "andes": true,
+    "amazon": false,
+    "olympics": false
+   }
+  },
+  {
+   "id": "foz-do-iguacu",
+   "name": "Foz do Iguaçu",
+   "aliases": [
+    "foz do iguacu",
+    "iguazu"
+   ],
+   "pop": 10,
+   "tags": {
+    "country": "brazil",
+    "capital": false,
+    "coast": false,
+    "language": "portuguese",
+    "elevation": 165,
+    "population": 260,
+    "worldcup": false,
+    "saint": false,
+    "founded": 1914,
+    "andes": false,
+    "amazon": false,
+    "olympics": false
+   }
+  },
+  {
+   "id": "vina-del-mar",
+   "name": "Viña del Mar",
+   "aliases": [
+    "vina del mar"
+   ],
+   "pop": 10,
+   "tags": {
+    "country": "chile",
+    "capital": false,
+    "coast": true,
+    "language": "spanish",
+    "elevation": 5,
+    "population": 330,
+    "worldcup": true,
+    "saint": false,
+    "founded": 1878,
+    "andes": false,
+    "amazon": false,
+    "olympics": false
+   }
+  },
+  {
+   "id": "santa-marta",
+   "name": "Santa Marta",
+   "pop": 10,
+   "tags": {
+    "country": "colombia",
+    "capital": false,
+    "coast": true,
+    "language": "spanish",
+    "elevation": 5,
+    "population": 500,
+    "worldcup": false,
+    "saint": true,
+    "founded": 1525,
+    "andes": false,
+    "amazon": false,
+    "olympics": false
+   }
+  },
+  {
+   "id": "la-plata",
+   "name": "La Plata",
+   "pop": 10,
+   "tags": {
+    "country": "argentina",
+    "capital": false,
+    "coast": false,
+    "language": "spanish",
+    "elevation": 25,
+    "population": 650,
+    "worldcup": false,
+    "saint": false,
+    "founded": 1882,
+    "andes": false,
+    "amazon": false,
+    "olympics": false
+   }
+  },
+  {
+   "id": "ouro-preto",
+   "name": "Ouro Preto",
+   "pop": 5,
+   "tags": {
+    "country": "brazil",
+    "capital": false,
+    "coast": false,
+    "language": "portuguese",
+    "elevation": 1150,
+    "population": 75,
+    "worldcup": false,
+    "saint": false,
+    "founded": 1711,
+    "andes": false,
+    "amazon": false,
+    "olympics": false
+   }
+  },
+  {
+   "id": "cuiaba",
+   "name": "Cuiabá",
+   "aliases": [
+    "cuiaba"
+   ],
+   "pop": 5,
+   "tags": {
+    "country": "brazil",
+    "capital": false,
+    "coast": false,
+    "language": "portuguese",
+    "elevation": 165,
+    "population": 650,
+    "worldcup": true,
+    "saint": false,
+    "founded": 1719,
+    "andes": false,
+    "amazon": false,
+    "olympics": false
+   }
+  },
+  {
+   "id": "arica",
+   "name": "Arica",
+   "pop": 5,
+   "tags": {
+    "country": "chile",
+    "capital": false,
+    "coast": true,
+    "language": "spanish",
+    "elevation": 2,
+    "population": 220,
+    "worldcup": true,
+    "saint": false,
+    "founded": 1541,
+    "andes": false,
+    "amazon": false,
+    "olympics": false
+   }
+  },
+  {
+   "id": "el-alto",
+   "name": "El Alto",
+   "pop": 5,
+   "tags": {
+    "country": "bolivia",
+    "capital": false,
+    "coast": false,
+    "language": "spanish",
+    "elevation": 4150,
+    "population": 940,
+    "worldcup": false,
+    "saint": false,
+    "founded": 1985,
+    "andes": true,
+    "amazon": false,
+    "olympics": false
+   }
+  },
+  {
+   "id": "merida",
+   "name": "Mérida",
+   "aliases": [
+    "merida"
+   ],
+   "pop": 5,
+   "tags": {
+    "country": "venezuela",
+    "capital": false,
+    "coast": false,
+    "language": "spanish",
+    "elevation": 1600,
+    "population": 300,
+    "worldcup": false,
+    "saint": false,
+    "founded": 1558,
+    "andes": true,
+    "amazon": false,
+    "olympics": false
+   }
+  },
+  {
+   "id": "puerto-montt",
+   "name": "Puerto Montt",
+   "pop": 5,
+   "tags": {
+    "country": "chile",
+    "capital": false,
+    "coast": true,
+    "language": "spanish",
+    "elevation": 10,
+    "population": 250,
+    "worldcup": false,
+    "saint": false,
+    "founded": 1853,
+    "andes": false,
+    "amazon": false,
+    "olympics": false
+   }
+  },
+  {
+   "id": "rancagua",
+   "name": "Rancagua",
+   "pop": 3,
+   "tags": {
+    "country": "chile",
+    "capital": false,
+    "coast": false,
+    "language": "spanish",
+    "elevation": 500,
+    "population": 250,
+    "worldcup": true,
+    "saint": false,
+    "founded": 1743,
+    "andes": true,
+    "amazon": false,
+    "olympics": false
+   }
+  },
+  {
+   "id": "huaraz",
+   "name": "Huaraz",
+   "pop": 3,
+   "tags": {
+    "country": "peru",
+    "capital": false,
+    "coast": false,
+    "language": "spanish",
+    "elevation": 3050,
+    "population": 120,
+    "worldcup": false,
+    "saint": false,
+    "founded": 1574,
+    "andes": true,
+    "amazon": false,
+    "olympics": false
+   }
+  }
+ ]
+}

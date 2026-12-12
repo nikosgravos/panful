@@ -1,0 +1,50 @@
+{
+  "id": "fashion-heritage",
+  "area": "culture",
+  "prompt": "Name a fashion brand",
+  "poolId": "fashion",
+  "difficulty": "medium",
+  "vein": "Old independent brands, not Italian",
+  "filters": [
+    {
+      "rule": "Founded before 1950",
+      "test": {
+        "tag": "founded",
+        "op": "<",
+        "value": 1950
+      }
+    },
+    {
+      "rule": "Not owned by a big group",
+      "test": {
+        "tag": "parent",
+        "op": "==",
+        "value": "independent"
+      }
+    },
+    {
+      "rule": "Logo isn't initials",
+      "test": {
+        "tag": "initials",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Not mainly known for shoes",
+      "test": {
+        "tag": "shoes",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Not Italian",
+      "test": {
+        "tag": "from",
+        "op": "!=",
+        "value": "italy"
+      }
+    }
+  ]
+}

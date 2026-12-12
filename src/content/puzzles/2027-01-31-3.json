@@ -1,0 +1,50 @@
+{
+  "id": "robot-tv",
+  "area": "screen",
+  "prompt": "Name a fictional robot",
+  "poolId": "robot",
+  "difficulty": "medium",
+  "vein": "Talking TV robots from before 1990",
+  "filters": [
+    {
+      "rule": "First seen before 1990",
+      "test": {
+        "tag": "debut",
+        "op": "<",
+        "value": 1990
+      }
+    },
+    {
+      "rule": "Talks in full sentences",
+      "test": {
+        "tag": "talks",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "Not a giant",
+      "test": {
+        "tag": "giant",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Not from Star Wars",
+      "test": {
+        "tag": "starwars",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Started on TV",
+      "test": {
+        "tag": "medium",
+        "op": "==",
+        "value": "tv"
+      }
+    }
+  ]
+}

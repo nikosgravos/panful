@@ -1,0 +1,50 @@
+{
+  "id": "oldtech-phoneline",
+  "area": "home",
+  "prompt": "Name an obsolete technology",
+  "poolId": "oldtech",
+  "difficulty": "easy",
+  "vein": "Old gadgets that used a phone line",
+  "filters": [
+    {
+      "rule": "Not a tape, disc or card",
+      "test": {
+        "tag": "kind",
+        "op": "!=",
+        "value": "media"
+      }
+    },
+    {
+      "rule": "Came out before 1980",
+      "test": {
+        "tag": "debut",
+        "op": "<",
+        "value": 1980
+      }
+    },
+    {
+      "rule": "Has no keyboard",
+      "test": {
+        "tag": "keyboard",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Not carried around",
+      "test": {
+        "tag": "portable",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Worked over a phone line",
+      "test": {
+        "tag": "phoneline",
+        "op": "==",
+        "value": true
+      }
+    }
+  ]
+}

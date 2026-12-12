@@ -1,0 +1,1025 @@
+{
+ "id": "mariochar",
+ "title": "Mario characters",
+ "rules": "A character from Nintendo's Mario games, including the Donkey Kong and Wario spin-offs (Mario, Bowser, Yoshi, a Goomba). species = what it is: human, koopa (turtle family, including Bowser), toad, ape, ghost, plant, other. colour = its main colour: red, green, pink, yellow, orange, purple, blue, white, brown, black, grey. debut = the year it first appeared in a game. villain = mainly a villain or enemy. female = female. kart = a driver in the first Super Mario Kart (1992). smash = a playable fighter in Super Smash Bros. Ultimate (costumes don't count). flies = flies or floats in the air. series = the series it comes from: mario, donkeykong, wario.",
+ "source": "Hand-made list: scripts/pools/lists/mariochar.txt (npm run pool:list mariochar)",
+ "built": "2026-12-12",
+ "answers": [
+  {
+   "id": "mario",
+   "name": "Mario",
+   "aliases": [
+    "super mario"
+   ],
+   "pop": 100,
+   "tags": {
+    "species": "human",
+    "colour": "red",
+    "debut": 1981,
+    "villain": false,
+    "female": false,
+    "kart": true,
+    "smash": true,
+    "flies": false,
+    "series": "mario"
+   }
+  },
+  {
+   "id": "luigi",
+   "name": "Luigi",
+   "pop": 90,
+   "tags": {
+    "species": "human",
+    "colour": "green",
+    "debut": 1983,
+    "villain": false,
+    "female": false,
+    "kart": true,
+    "smash": true,
+    "flies": false,
+    "series": "mario"
+   }
+  },
+  {
+   "id": "princess-peach",
+   "name": "Princess Peach",
+   "aliases": [
+    "peach",
+    "princess toadstool"
+   ],
+   "pop": 85,
+   "tags": {
+    "species": "human",
+    "colour": "pink",
+    "debut": 1985,
+    "villain": false,
+    "female": true,
+    "kart": true,
+    "smash": true,
+    "flies": false,
+    "series": "mario"
+   }
+  },
+  {
+   "id": "bowser",
+   "name": "Bowser",
+   "aliases": [
+    "king koopa"
+   ],
+   "pop": 85,
+   "tags": {
+    "species": "koopa",
+    "colour": "green",
+    "debut": 1985,
+    "villain": true,
+    "female": false,
+    "kart": true,
+    "smash": true,
+    "flies": false,
+    "series": "mario"
+   }
+  },
+  {
+   "id": "yoshi",
+   "name": "Yoshi",
+   "pop": 80,
+   "tags": {
+    "species": "other",
+    "colour": "green",
+    "debut": 1990,
+    "villain": false,
+    "female": false,
+    "kart": true,
+    "smash": true,
+    "flies": false,
+    "series": "mario"
+   }
+  },
+  {
+   "id": "toad",
+   "name": "Toad",
+   "pop": 75,
+   "tags": {
+    "species": "toad",
+    "colour": "white",
+    "debut": 1985,
+    "villain": false,
+    "female": false,
+    "kart": true,
+    "smash": false,
+    "flies": false,
+    "series": "mario"
+   }
+  },
+  {
+   "id": "donkey-kong",
+   "name": "Donkey Kong",
+   "aliases": [
+    "dk"
+   ],
+   "pop": 75,
+   "tags": {
+    "species": "ape",
+    "colour": "brown",
+    "debut": 1981,
+    "villain": false,
+    "female": false,
+    "kart": false,
+    "smash": true,
+    "flies": false,
+    "series": "donkeykong"
+   }
+  },
+  {
+   "id": "wario",
+   "name": "Wario",
+   "pop": 65,
+   "tags": {
+    "species": "human",
+    "colour": "yellow",
+    "debut": 1992,
+    "villain": true,
+    "female": false,
+    "kart": false,
+    "smash": true,
+    "flies": false,
+    "series": "wario"
+   }
+  },
+  {
+   "id": "waluigi",
+   "name": "Waluigi",
+   "pop": 60,
+   "tags": {
+    "species": "human",
+    "colour": "purple",
+    "debut": 2000,
+    "villain": true,
+    "female": false,
+    "kart": false,
+    "smash": false,
+    "flies": false,
+    "series": "mario"
+   }
+  },
+  {
+   "id": "princess-daisy",
+   "name": "Princess Daisy",
+   "aliases": [
+    "daisy"
+   ],
+   "pop": 55,
+   "tags": {
+    "species": "human",
+    "colour": "orange",
+    "debut": 1989,
+    "villain": false,
+    "female": true,
+    "kart": false,
+    "smash": true,
+    "flies": false,
+    "series": "mario"
+   }
+  },
+  {
+   "id": "rosalina",
+   "name": "Rosalina",
+   "pop": 50,
+   "tags": {
+    "species": "human",
+    "colour": "blue",
+    "debut": 2007,
+    "villain": false,
+    "female": true,
+    "kart": false,
+    "smash": true,
+    "flies": true,
+    "series": "mario"
+   }
+  },
+  {
+   "id": "bowser-jr",
+   "name": "Bowser Jr.",
+   "aliases": [
+    "bowser jr",
+    "bowser junior"
+   ],
+   "pop": 50,
+   "tags": {
+    "species": "koopa",
+    "colour": "green",
+    "debut": 2002,
+    "villain": true,
+    "female": false,
+    "kart": false,
+    "smash": true,
+    "flies": false,
+    "series": "mario"
+   }
+  },
+  {
+   "id": "diddy-kong",
+   "name": "Diddy Kong",
+   "aliases": [
+    "diddy"
+   ],
+   "pop": 50,
+   "tags": {
+    "species": "ape",
+    "colour": "red",
+    "debut": 1994,
+    "villain": false,
+    "female": false,
+    "kart": false,
+    "smash": true,
+    "flies": false,
+    "series": "donkeykong"
+   }
+  },
+  {
+   "id": "goomba",
+   "name": "Goomba",
+   "aliases": [
+    "goombas"
+   ],
+   "pop": 50,
+   "tags": {
+    "species": "other",
+    "colour": "brown",
+    "debut": 1985,
+    "villain": true,
+    "female": false,
+    "kart": false,
+    "smash": false,
+    "flies": false,
+    "series": "mario"
+   }
+  },
+  {
+   "id": "koopa-troopa",
+   "name": "Koopa Troopa",
+   "aliases": [
+    "koopa"
+   ],
+   "pop": 45,
+   "tags": {
+    "species": "koopa",
+    "colour": "green",
+    "debut": 1985,
+    "villain": true,
+    "female": false,
+    "kart": true,
+    "smash": false,
+    "flies": false,
+    "series": "mario"
+   }
+  },
+  {
+   "id": "boo",
+   "name": "Boo",
+   "aliases": [
+    "boos"
+   ],
+   "pop": 45,
+   "tags": {
+    "species": "ghost",
+    "colour": "white",
+    "debut": 1988,
+    "villain": true,
+    "female": false,
+    "kart": false,
+    "smash": false,
+    "flies": true,
+    "series": "mario"
+   }
+  },
+  {
+   "id": "shy-guy",
+   "name": "Shy Guy",
+   "pop": 40,
+   "tags": {
+    "species": "other",
+    "colour": "red",
+    "debut": 1987,
+    "villain": true,
+    "female": false,
+    "kart": false,
+    "smash": false,
+    "flies": false,
+    "series": "mario"
+   }
+  },
+  {
+   "id": "piranha-plant",
+   "name": "Piranha Plant",
+   "pop": 40,
+   "tags": {
+    "species": "plant",
+    "colour": "red",
+    "debut": 1985,
+    "villain": true,
+    "female": false,
+    "kart": false,
+    "smash": true,
+    "flies": false,
+    "series": "mario"
+   }
+  },
+  {
+   "id": "pauline",
+   "name": "Pauline",
+   "pop": 35,
+   "tags": {
+    "species": "human",
+    "colour": "red",
+    "debut": 1981,
+    "villain": false,
+    "female": true,
+    "kart": false,
+    "smash": false,
+    "flies": false,
+    "series": "mario"
+   }
+  },
+  {
+   "id": "toadette",
+   "name": "Toadette",
+   "pop": 35,
+   "tags": {
+    "species": "toad",
+    "colour": "pink",
+    "debut": 2003,
+    "villain": false,
+    "female": true,
+    "kart": false,
+    "smash": false,
+    "flies": false,
+    "series": "mario"
+   }
+  },
+  {
+   "id": "lakitu",
+   "name": "Lakitu",
+   "pop": 30,
+   "tags": {
+    "species": "koopa",
+    "colour": "green",
+    "debut": 1985,
+    "villain": true,
+    "female": false,
+    "kart": false,
+    "smash": false,
+    "flies": true,
+    "series": "mario"
+   }
+  },
+  {
+   "id": "bullet-bill",
+   "name": "Bullet Bill",
+   "pop": 30,
+   "tags": {
+    "species": "other",
+    "colour": "black",
+    "debut": 1985,
+    "villain": true,
+    "female": false,
+    "kart": false,
+    "smash": false,
+    "flies": true,
+    "series": "mario"
+   }
+  },
+  {
+   "id": "chain-chomp",
+   "name": "Chain Chomp",
+   "pop": 30,
+   "tags": {
+    "species": "other",
+    "colour": "black",
+    "debut": 1988,
+    "villain": true,
+    "female": false,
+    "kart": false,
+    "smash": false,
+    "flies": false,
+    "series": "mario"
+   }
+  },
+  {
+   "id": "dry-bones",
+   "name": "Dry Bones",
+   "pop": 30,
+   "tags": {
+    "species": "koopa",
+    "colour": "white",
+    "debut": 1988,
+    "villain": true,
+    "female": false,
+    "kart": false,
+    "smash": false,
+    "flies": false,
+    "series": "mario"
+   }
+  },
+  {
+   "id": "king-boo",
+   "name": "King Boo",
+   "pop": 30,
+   "tags": {
+    "species": "ghost",
+    "colour": "white",
+    "debut": 2001,
+    "villain": true,
+    "female": false,
+    "kart": false,
+    "smash": false,
+    "flies": true,
+    "series": "mario"
+   }
+  },
+  {
+   "id": "birdo",
+   "name": "Birdo",
+   "pop": 30,
+   "tags": {
+    "species": "other",
+    "colour": "pink",
+    "debut": 1987,
+    "villain": false,
+    "female": true,
+    "kart": false,
+    "smash": false,
+    "flies": false,
+    "series": "mario"
+   }
+  },
+  {
+   "id": "captain-toad",
+   "name": "Captain Toad",
+   "pop": 30,
+   "tags": {
+    "species": "toad",
+    "colour": "white",
+    "debut": 2007,
+    "villain": false,
+    "female": false,
+    "kart": false,
+    "smash": false,
+    "flies": false,
+    "series": "mario"
+   }
+  },
+  {
+   "id": "bob-omb",
+   "name": "Bob-omb",
+   "aliases": [
+    "bob omb",
+    "bobomb"
+   ],
+   "pop": 30,
+   "tags": {
+    "species": "other",
+    "colour": "black",
+    "debut": 1988,
+    "villain": true,
+    "female": false,
+    "kart": false,
+    "smash": false,
+    "flies": false,
+    "series": "mario"
+   }
+  },
+  {
+   "id": "hammer-bro",
+   "name": "Hammer Bro",
+   "aliases": [
+    "hammer bros",
+    "hammer brother"
+   ],
+   "pop": 25,
+   "tags": {
+    "species": "koopa",
+    "colour": "green",
+    "debut": 1985,
+    "villain": true,
+    "female": false,
+    "kart": false,
+    "smash": false,
+    "flies": false,
+    "series": "mario"
+   }
+  },
+  {
+   "id": "thwomp",
+   "name": "Thwomp",
+   "pop": 25,
+   "tags": {
+    "species": "other",
+    "colour": "grey",
+    "debut": 1988,
+    "villain": true,
+    "female": false,
+    "kart": false,
+    "smash": false,
+    "flies": false,
+    "series": "mario"
+   }
+  },
+  {
+   "id": "kamek",
+   "name": "Kamek",
+   "aliases": [
+    "magikoopa"
+   ],
+   "pop": 25,
+   "tags": {
+    "species": "koopa",
+    "colour": "blue",
+    "debut": 1995,
+    "villain": true,
+    "female": false,
+    "kart": false,
+    "smash": false,
+    "flies": true,
+    "series": "mario"
+   }
+  },
+  {
+   "id": "dr-mario",
+   "name": "Dr. Mario",
+   "aliases": [
+    "dr mario",
+    "doctor mario"
+   ],
+   "pop": 25,
+   "tags": {
+    "species": "human",
+    "colour": "white",
+    "debut": 1990,
+    "villain": false,
+    "female": false,
+    "kart": false,
+    "smash": true,
+    "flies": false,
+    "series": "mario"
+   }
+  },
+  {
+   "id": "koopalings",
+   "name": "Koopalings",
+   "aliases": [
+    "larry koopa",
+    "morton koopa",
+    "wendy o. koopa",
+    "iggy koopa",
+    "roy koopa",
+    "lemmy koopa",
+    "ludwig von koopa"
+   ],
+   "pop": 25,
+   "tags": {
+    "species": "koopa",
+    "colour": "green",
+    "debut": 1988,
+    "villain": true,
+    "female": false,
+    "kart": false,
+    "smash": false,
+    "flies": false,
+    "series": "mario"
+   }
+  },
+  {
+   "id": "king-k-rool",
+   "name": "King K. Rool",
+   "aliases": [
+    "king k rool",
+    "k rool"
+   ],
+   "pop": 25,
+   "tags": {
+    "species": "other",
+    "colour": "green",
+    "debut": 1994,
+    "villain": true,
+    "female": false,
+    "kart": false,
+    "smash": true,
+    "flies": false,
+    "series": "donkeykong"
+   }
+  },
+  {
+   "id": "cappy",
+   "name": "Cappy",
+   "pop": 25,
+   "tags": {
+    "species": "other",
+    "colour": "white",
+    "debut": 2017,
+    "villain": false,
+    "female": false,
+    "kart": false,
+    "smash": false,
+    "flies": true,
+    "series": "mario"
+   }
+  },
+  {
+   "id": "cheep-cheep",
+   "name": "Cheep Cheep",
+   "pop": 20,
+   "tags": {
+    "species": "other",
+    "colour": "red",
+    "debut": 1985,
+    "villain": true,
+    "female": false,
+    "kart": false,
+    "smash": false,
+    "flies": false,
+    "series": "mario"
+   }
+  },
+  {
+   "id": "blooper",
+   "name": "Blooper",
+   "pop": 20,
+   "tags": {
+    "species": "other",
+    "colour": "white",
+    "debut": 1985,
+    "villain": true,
+    "female": false,
+    "kart": false,
+    "smash": false,
+    "flies": false,
+    "series": "mario"
+   }
+  },
+  {
+   "id": "wiggler",
+   "name": "Wiggler",
+   "pop": 20,
+   "tags": {
+    "species": "other",
+    "colour": "yellow",
+    "debut": 1990,
+    "villain": true,
+    "female": false,
+    "kart": false,
+    "smash": false,
+    "flies": false,
+    "series": "mario"
+   }
+  },
+  {
+   "id": "spiny",
+   "name": "Spiny",
+   "pop": 20,
+   "tags": {
+    "species": "other",
+    "colour": "red",
+    "debut": 1985,
+    "villain": true,
+    "female": false,
+    "kart": false,
+    "smash": false,
+    "flies": false,
+    "series": "mario"
+   }
+  },
+  {
+   "id": "professor-e-gadd",
+   "name": "Professor E. Gadd",
+   "aliases": [
+    "e gadd",
+    "e. gadd",
+    "professor gadd"
+   ],
+   "pop": 20,
+   "tags": {
+    "species": "human",
+    "colour": "white",
+    "debut": 2001,
+    "villain": false,
+    "female": false,
+    "kart": false,
+    "smash": false,
+    "flies": false,
+    "series": "mario"
+   }
+  },
+  {
+   "id": "petey-piranha",
+   "name": "Petey Piranha",
+   "pop": 20,
+   "tags": {
+    "species": "plant",
+    "colour": "green",
+    "debut": 2002,
+    "villain": true,
+    "female": false,
+    "kart": false,
+    "smash": false,
+    "flies": false,
+    "series": "mario"
+   }
+  },
+  {
+   "id": "baby-mario",
+   "name": "Baby Mario",
+   "pop": 20,
+   "tags": {
+    "species": "human",
+    "colour": "red",
+    "debut": 1995,
+    "villain": false,
+    "female": false,
+    "kart": false,
+    "smash": false,
+    "flies": false,
+    "series": "mario"
+   }
+  },
+  {
+   "id": "funky-kong",
+   "name": "Funky Kong",
+   "pop": 20,
+   "tags": {
+    "species": "ape",
+    "colour": "brown",
+    "debut": 1994,
+    "villain": false,
+    "female": false,
+    "kart": false,
+    "smash": false,
+    "flies": false,
+    "series": "donkeykong"
+   }
+  },
+  {
+   "id": "cranky-kong",
+   "name": "Cranky Kong",
+   "pop": 20,
+   "tags": {
+    "species": "ape",
+    "colour": "brown",
+    "debut": 1994,
+    "villain": false,
+    "female": false,
+    "kart": false,
+    "smash": false,
+    "flies": false,
+    "series": "donkeykong"
+   }
+  },
+  {
+   "id": "dixie-kong",
+   "name": "Dixie Kong",
+   "aliases": [
+    "dixie"
+   ],
+   "pop": 20,
+   "tags": {
+    "species": "ape",
+    "colour": "pink",
+    "debut": 1995,
+    "villain": false,
+    "female": true,
+    "kart": false,
+    "smash": false,
+    "flies": false,
+    "series": "donkeykong"
+   }
+  },
+  {
+   "id": "luma",
+   "name": "Luma",
+   "pop": 15,
+   "tags": {
+    "species": "other",
+    "colour": "yellow",
+    "debut": 2007,
+    "villain": false,
+    "female": false,
+    "kart": false,
+    "smash": false,
+    "flies": true,
+    "series": "mario"
+   }
+  },
+  {
+   "id": "toadsworth",
+   "name": "Toadsworth",
+   "pop": 15,
+   "tags": {
+    "species": "toad",
+    "colour": "brown",
+    "debut": 2002,
+    "villain": false,
+    "female": false,
+    "kart": false,
+    "smash": false,
+    "flies": false,
+    "series": "mario"
+   }
+  },
+  {
+   "id": "donkey-kong-jr",
+   "name": "Donkey Kong Jr.",
+   "aliases": [
+    "dk jr",
+    "donkey kong junior"
+   ],
+   "pop": 15,
+   "tags": {
+    "species": "ape",
+    "colour": "brown",
+    "debut": 1982,
+    "villain": false,
+    "female": false,
+    "kart": true,
+    "smash": false,
+    "flies": false,
+    "series": "donkeykong"
+   }
+  },
+  {
+   "id": "nabbit",
+   "name": "Nabbit",
+   "pop": 15,
+   "tags": {
+    "species": "other",
+    "colour": "purple",
+    "debut": 2012,
+    "villain": false,
+    "female": false,
+    "kart": false,
+    "smash": false,
+    "flies": false,
+    "series": "mario"
+   }
+  },
+  {
+   "id": "baby-luigi",
+   "name": "Baby Luigi",
+   "pop": 15,
+   "tags": {
+    "species": "human",
+    "colour": "green",
+    "debut": 2005,
+    "villain": false,
+    "female": false,
+    "kart": false,
+    "smash": false,
+    "flies": false,
+    "series": "mario"
+   }
+  },
+  {
+   "id": "metal-mario",
+   "name": "Metal Mario",
+   "pop": 15,
+   "tags": {
+    "species": "human",
+    "colour": "grey",
+    "debut": 1996,
+    "villain": false,
+    "female": false,
+    "kart": false,
+    "smash": false,
+    "flies": false,
+    "series": "mario"
+   }
+  },
+  {
+   "id": "fawful",
+   "name": "Fawful",
+   "pop": 15,
+   "tags": {
+    "species": "other",
+    "colour": "green",
+    "debut": 2003,
+    "villain": true,
+    "female": false,
+    "kart": false,
+    "smash": false,
+    "flies": false,
+    "series": "mario"
+   }
+  },
+  {
+   "id": "buzzy-beetle",
+   "name": "Buzzy Beetle",
+   "pop": 15,
+   "tags": {
+    "species": "other",
+    "colour": "blue",
+    "debut": 1985,
+    "villain": true,
+    "female": false,
+    "kart": false,
+    "smash": false,
+    "flies": false,
+    "series": "mario"
+   }
+  },
+  {
+   "id": "monty-mole",
+   "name": "Monty Mole",
+   "pop": 15,
+   "tags": {
+    "species": "other",
+    "colour": "brown",
+    "debut": 1990,
+    "villain": true,
+    "female": false,
+    "kart": false,
+    "smash": false,
+    "flies": false,
+    "series": "mario"
+   }
+  },
+  {
+   "id": "pokey",
+   "name": "Pokey",
+   "pop": 15,
+   "tags": {
+    "species": "plant",
+    "colour": "yellow",
+    "debut": 1988,
+    "villain": true,
+    "female": false,
+    "kart": false,
+    "smash": false,
+    "flies": false,
+    "series": "mario"
+   }
+  },
+  {
+   "id": "mallow",
+   "name": "Mallow",
+   "pop": 15,
+   "tags": {
+    "species": "other",
+    "colour": "white",
+    "debut": 1996,
+    "villain": false,
+    "female": false,
+    "kart": false,
+    "smash": false,
+    "flies": false,
+    "series": "mario"
+   }
+  },
+  {
+   "id": "geno",
+   "name": "Geno",
+   "pop": 15,
+   "tags": {
+    "species": "other",
+    "colour": "blue",
+    "debut": 1996,
+    "villain": false,
+    "female": false,
+    "kart": false,
+    "smash": false,
+    "flies": false,
+    "series": "mario"
+   }
+  },
+  {
+   "id": "wart",
+   "name": "Wart",
+   "pop": 10,
+   "tags": {
+    "species": "other",
+    "colour": "green",
+    "debut": 1988,
+    "villain": true,
+    "female": false,
+    "kart": false,
+    "smash": false,
+    "flies": false,
+    "series": "mario"
+   }
+  },
+  {
+   "id": "tatanga",
+   "name": "Tatanga",
+   "pop": 10,
+   "tags": {
+    "species": "other",
+    "colour": "purple",
+    "debut": 1989,
+    "villain": true,
+    "female": false,
+    "kart": false,
+    "smash": false,
+    "flies": true,
+    "series": "mario"
+   }
+  }
+ ]
+}

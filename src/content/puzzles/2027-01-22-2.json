@@ -1,0 +1,50 @@
+{
+  "id": "bodypart-joints",
+  "area": "nature",
+  "prompt": "Name a body part",
+  "poolId": "bodypart",
+  "difficulty": "easy",
+  "vein": "Joints above the legs",
+  "filters": [
+    {
+      "rule": "Not an organ",
+      "test": {
+        "tag": "organ",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Not on the leg or foot",
+      "test": {
+        "tag": "where",
+        "op": "!=",
+        "value": "leg"
+      }
+    },
+    {
+      "rule": "You have three or fewer",
+      "test": {
+        "tag": "count",
+        "op": "<",
+        "value": 4
+      }
+    },
+    {
+      "rule": "Not used for a sense",
+      "test": {
+        "tag": "sense",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "A joint that bends",
+      "test": {
+        "tag": "joint",
+        "op": "==",
+        "value": true
+      }
+    }
+  ]
+}

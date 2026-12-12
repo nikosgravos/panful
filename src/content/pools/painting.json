@@ -1,0 +1,1268 @@
+{
+ "id": "painting",
+ "title": "Famous paintings",
+ "rules": "A famous painting or wall painting, by its usual English title (Mona Lisa, The Starry Night). Prints and sculptures don't count. artist = who painted it: vangogh, davinci, picasso, monet, other. year = the year it was finished (roughly, for old works). from = the country the artist came from: italy, netherlands (includes Belgium and Flanders), france, spain, usa, uk, other. hangs = the city where it hangs today: paris, london, newyork, madrid, florence, amsterdam, other. style = renaissance, baroque, romantic, impressionist, postimpressionist, surrealist, modern, other. oneperson = mainly shows one person. outdoors = an outdoor scene or landscape. religious = shows a religious or mythological story. namedperson = its title names a real person or character. selfportrait = a self-portrait.",
+ "source": "Hand-made list: scripts/pools/lists/painting.txt (npm run pool:list painting)",
+ "built": "2026-12-12",
+ "answers": [
+  {
+   "id": "mona-lisa",
+   "name": "Mona Lisa",
+   "aliases": [
+    "la gioconda",
+    "la joconde"
+   ],
+   "pop": 100,
+   "tags": {
+    "artist": "davinci",
+    "year": 1506,
+    "from": "italy",
+    "hangs": "paris",
+    "style": "renaissance",
+    "oneperson": true,
+    "outdoors": false,
+    "religious": false,
+    "namedperson": true,
+    "selfportrait": false
+   }
+  },
+  {
+   "id": "the-starry-night",
+   "name": "The Starry Night",
+   "aliases": [
+    "starry night"
+   ],
+   "pop": 90,
+   "tags": {
+    "artist": "vangogh",
+    "year": 1889,
+    "from": "netherlands",
+    "hangs": "newyork",
+    "style": "postimpressionist",
+    "oneperson": false,
+    "outdoors": true,
+    "religious": false,
+    "namedperson": false,
+    "selfportrait": false
+   }
+  },
+  {
+   "id": "the-scream",
+   "name": "The Scream",
+   "aliases": [
+    "scream"
+   ],
+   "pop": 85,
+   "tags": {
+    "artist": "other",
+    "year": 1893,
+    "from": "other",
+    "hangs": "other",
+    "style": "other",
+    "oneperson": true,
+    "outdoors": true,
+    "religious": false,
+    "namedperson": false,
+    "selfportrait": false
+   }
+  },
+  {
+   "id": "the-last-supper",
+   "name": "The Last Supper",
+   "aliases": [
+    "last supper"
+   ],
+   "pop": 85,
+   "tags": {
+    "artist": "davinci",
+    "year": 1498,
+    "from": "italy",
+    "hangs": "other",
+    "style": "renaissance",
+    "oneperson": false,
+    "outdoors": false,
+    "religious": true,
+    "namedperson": false,
+    "selfportrait": false
+   }
+  },
+  {
+   "id": "girl-with-a-pearl-earring",
+   "name": "Girl with a Pearl Earring",
+   "pop": 75,
+   "tags": {
+    "artist": "other",
+    "year": 1665,
+    "from": "netherlands",
+    "hangs": "other",
+    "style": "baroque",
+    "oneperson": true,
+    "outdoors": false,
+    "religious": false,
+    "namedperson": false,
+    "selfportrait": false
+   }
+  },
+  {
+   "id": "the-birth-of-venus",
+   "name": "The Birth of Venus",
+   "aliases": [
+    "birth of venus"
+   ],
+   "pop": 70,
+   "tags": {
+    "artist": "other",
+    "year": 1485,
+    "from": "italy",
+    "hangs": "florence",
+    "style": "renaissance",
+    "oneperson": true,
+    "outdoors": true,
+    "religious": true,
+    "namedperson": true,
+    "selfportrait": false
+   }
+  },
+  {
+   "id": "guernica",
+   "name": "Guernica",
+   "pop": 70,
+   "tags": {
+    "artist": "picasso",
+    "year": 1937,
+    "from": "spain",
+    "hangs": "madrid",
+    "style": "modern",
+    "oneperson": false,
+    "outdoors": false,
+    "religious": false,
+    "namedperson": false,
+    "selfportrait": false
+   }
+  },
+  {
+   "id": "the-persistence-of-memory",
+   "name": "The Persistence of Memory",
+   "aliases": [
+    "persistence of memory",
+    "melting clocks"
+   ],
+   "pop": 65,
+   "tags": {
+    "artist": "other",
+    "year": 1931,
+    "from": "spain",
+    "hangs": "newyork",
+    "style": "surrealist",
+    "oneperson": false,
+    "outdoors": true,
+    "religious": false,
+    "namedperson": false,
+    "selfportrait": false
+   }
+  },
+  {
+   "id": "sunflowers",
+   "name": "Sunflowers",
+   "aliases": [
+    "the sunflowers"
+   ],
+   "pop": 65,
+   "tags": {
+    "artist": "vangogh",
+    "year": 1888,
+    "from": "netherlands",
+    "hangs": "london",
+    "style": "postimpressionist",
+    "oneperson": false,
+    "outdoors": false,
+    "religious": false,
+    "namedperson": false,
+    "selfportrait": false
+   }
+  },
+  {
+   "id": "american-gothic",
+   "name": "American Gothic",
+   "pop": 60,
+   "tags": {
+    "artist": "other",
+    "year": 1930,
+    "from": "usa",
+    "hangs": "other",
+    "style": "other",
+    "oneperson": false,
+    "outdoors": true,
+    "religious": false,
+    "namedperson": false,
+    "selfportrait": false
+   }
+  },
+  {
+   "id": "water-lilies",
+   "name": "Water Lilies",
+   "pop": 60,
+   "tags": {
+    "artist": "monet",
+    "year": 1919,
+    "from": "france",
+    "hangs": "paris",
+    "style": "impressionist",
+    "oneperson": false,
+    "outdoors": true,
+    "religious": false,
+    "namedperson": false,
+    "selfportrait": false
+   }
+  },
+  {
+   "id": "the-creation-of-adam",
+   "name": "The Creation of Adam",
+   "aliases": [
+    "creation of adam",
+    "sistine chapel"
+   ],
+   "pop": 60,
+   "tags": {
+    "artist": "other",
+    "year": 1512,
+    "from": "italy",
+    "hangs": "other",
+    "style": "renaissance",
+    "oneperson": false,
+    "outdoors": false,
+    "religious": true,
+    "namedperson": true,
+    "selfportrait": false
+   }
+  },
+  {
+   "id": "the-night-watch",
+   "name": "The Night Watch",
+   "aliases": [
+    "night watch"
+   ],
+   "pop": 55,
+   "tags": {
+    "artist": "other",
+    "year": 1642,
+    "from": "netherlands",
+    "hangs": "amsterdam",
+    "style": "baroque",
+    "oneperson": false,
+    "outdoors": false,
+    "religious": false,
+    "namedperson": false,
+    "selfportrait": false
+   }
+  },
+  {
+   "id": "the-kiss",
+   "name": "The Kiss",
+   "aliases": [
+    "kiss"
+   ],
+   "pop": 55,
+   "tags": {
+    "artist": "other",
+    "year": 1908,
+    "from": "other",
+    "hangs": "other",
+    "style": "other",
+    "oneperson": false,
+    "outdoors": false,
+    "religious": false,
+    "namedperson": false,
+    "selfportrait": false
+   }
+  },
+  {
+   "id": "nighthawks",
+   "name": "Nighthawks",
+   "pop": 45,
+   "tags": {
+    "artist": "other",
+    "year": 1942,
+    "from": "usa",
+    "hangs": "other",
+    "style": "other",
+    "oneperson": false,
+    "outdoors": true,
+    "religious": false,
+    "namedperson": false,
+    "selfportrait": false
+   }
+  },
+  {
+   "id": "las-meninas",
+   "name": "Las Meninas",
+   "pop": 40,
+   "tags": {
+    "artist": "other",
+    "year": 1656,
+    "from": "spain",
+    "hangs": "madrid",
+    "style": "baroque",
+    "oneperson": false,
+    "outdoors": false,
+    "religious": false,
+    "namedperson": false,
+    "selfportrait": false
+   }
+  },
+  {
+   "id": "impression-sunrise",
+   "name": "Impression, Sunrise",
+   "aliases": [
+    "impression sunrise"
+   ],
+   "pop": 40,
+   "tags": {
+    "artist": "monet",
+    "year": 1872,
+    "from": "france",
+    "hangs": "paris",
+    "style": "impressionist",
+    "oneperson": false,
+    "outdoors": true,
+    "religious": false,
+    "namedperson": false,
+    "selfportrait": false
+   }
+  },
+  {
+   "id": "the-garden-of-earthly-delights",
+   "name": "The Garden of Earthly Delights",
+   "aliases": [
+    "garden of earthly delights"
+   ],
+   "pop": 40,
+   "tags": {
+    "artist": "other",
+    "year": 1505,
+    "from": "netherlands",
+    "hangs": "madrid",
+    "style": "renaissance",
+    "oneperson": false,
+    "outdoors": true,
+    "religious": true,
+    "namedperson": false,
+    "selfportrait": false
+   }
+  },
+  {
+   "id": "liberty-leading-the-people",
+   "name": "Liberty Leading the People",
+   "pop": 40,
+   "tags": {
+    "artist": "other",
+    "year": 1830,
+    "from": "france",
+    "hangs": "paris",
+    "style": "romantic",
+    "oneperson": false,
+    "outdoors": true,
+    "religious": false,
+    "namedperson": false,
+    "selfportrait": false
+   }
+  },
+  {
+   "id": "campbell-s-soup-cans",
+   "name": "Campbell's Soup Cans",
+   "aliases": [
+    "campbells soup cans",
+    "campbell's soup"
+   ],
+   "pop": 40,
+   "tags": {
+    "artist": "other",
+    "year": 1962,
+    "from": "usa",
+    "hangs": "newyork",
+    "style": "modern",
+    "oneperson": false,
+    "outdoors": false,
+    "religious": false,
+    "namedperson": false,
+    "selfportrait": false
+   }
+  },
+  {
+   "id": "the-hay-wain",
+   "name": "The Hay Wain",
+   "aliases": [
+    "hay wain"
+   ],
+   "pop": 35,
+   "tags": {
+    "artist": "other",
+    "year": 1821,
+    "from": "uk",
+    "hangs": "london",
+    "style": "romantic",
+    "oneperson": false,
+    "outdoors": true,
+    "religious": false,
+    "namedperson": false,
+    "selfportrait": false
+   }
+  },
+  {
+   "id": "whistler-s-mother",
+   "name": "Whistler's Mother",
+   "aliases": [
+    "whistlers mother"
+   ],
+   "pop": 35,
+   "tags": {
+    "artist": "other",
+    "year": 1871,
+    "from": "usa",
+    "hangs": "paris",
+    "style": "other",
+    "oneperson": true,
+    "outdoors": false,
+    "religious": false,
+    "namedperson": false,
+    "selfportrait": false
+   }
+  },
+  {
+   "id": "the-son-of-man",
+   "name": "The Son of Man",
+   "aliases": [
+    "son of man"
+   ],
+   "pop": 35,
+   "tags": {
+    "artist": "other",
+    "year": 1964,
+    "from": "netherlands",
+    "hangs": "other",
+    "style": "surrealist",
+    "oneperson": true,
+    "outdoors": true,
+    "religious": false,
+    "namedperson": false,
+    "selfportrait": true
+   }
+  },
+  {
+   "id": "the-school-of-athens",
+   "name": "The School of Athens",
+   "aliases": [
+    "school of athens"
+   ],
+   "pop": 35,
+   "tags": {
+    "artist": "other",
+    "year": 1511,
+    "from": "italy",
+    "hangs": "other",
+    "style": "renaissance",
+    "oneperson": false,
+    "outdoors": false,
+    "religious": false,
+    "namedperson": false,
+    "selfportrait": false
+   }
+  },
+  {
+   "id": "the-arnolfini-portrait",
+   "name": "The Arnolfini Portrait",
+   "aliases": [
+    "arnolfini portrait",
+    "arnolfini wedding"
+   ],
+   "pop": 30,
+   "tags": {
+    "artist": "other",
+    "year": 1434,
+    "from": "netherlands",
+    "hangs": "london",
+    "style": "renaissance",
+    "oneperson": false,
+    "outdoors": false,
+    "religious": false,
+    "namedperson": true,
+    "selfportrait": false
+   }
+  },
+  {
+   "id": "marilyn-diptych",
+   "name": "Marilyn Diptych",
+   "aliases": [
+    "marilyn monroe"
+   ],
+   "pop": 30,
+   "tags": {
+    "artist": "other",
+    "year": 1962,
+    "from": "usa",
+    "hangs": "london",
+    "style": "modern",
+    "oneperson": true,
+    "outdoors": false,
+    "religious": false,
+    "namedperson": true,
+    "selfportrait": false
+   }
+  },
+  {
+   "id": "wanderer-above-the-sea-of-fog",
+   "name": "Wanderer above the Sea of Fog",
+   "pop": 30,
+   "tags": {
+    "artist": "other",
+    "year": 1818,
+    "from": "other",
+    "hangs": "other",
+    "style": "romantic",
+    "oneperson": true,
+    "outdoors": true,
+    "religious": false,
+    "namedperson": false,
+    "selfportrait": false
+   }
+  },
+  {
+   "id": "les-demoiselles-d-avignon",
+   "name": "Les Demoiselles d'Avignon",
+   "aliases": [
+    "les demoiselles d'avignon"
+   ],
+   "pop": 30,
+   "tags": {
+    "artist": "picasso",
+    "year": 1907,
+    "from": "spain",
+    "hangs": "newyork",
+    "style": "modern",
+    "oneperson": false,
+    "outdoors": false,
+    "religious": false,
+    "namedperson": false,
+    "selfportrait": false
+   }
+  },
+  {
+   "id": "cafe-terrace-at-night",
+   "name": "Café Terrace at Night",
+   "aliases": [
+    "cafe terrace at night"
+   ],
+   "pop": 30,
+   "tags": {
+    "artist": "vangogh",
+    "year": 1888,
+    "from": "netherlands",
+    "hangs": "other",
+    "style": "postimpressionist",
+    "oneperson": false,
+    "outdoors": true,
+    "religious": false,
+    "namedperson": false,
+    "selfportrait": false
+   }
+  },
+  {
+   "id": "self-portrait-with-bandaged-ear",
+   "name": "Self-Portrait with Bandaged Ear",
+   "aliases": [
+    "self portrait with bandaged ear"
+   ],
+   "pop": 30,
+   "tags": {
+    "artist": "vangogh",
+    "year": 1889,
+    "from": "netherlands",
+    "hangs": "london",
+    "style": "postimpressionist",
+    "oneperson": true,
+    "outdoors": false,
+    "religious": false,
+    "namedperson": false,
+    "selfportrait": true
+   }
+  },
+  {
+   "id": "christina-s-world",
+   "name": "Christina's World",
+   "aliases": [
+    "christinas world"
+   ],
+   "pop": 25,
+   "tags": {
+    "artist": "other",
+    "year": 1948,
+    "from": "usa",
+    "hangs": "newyork",
+    "style": "other",
+    "oneperson": true,
+    "outdoors": true,
+    "religious": false,
+    "namedperson": true,
+    "selfportrait": false
+   }
+  },
+  {
+   "id": "the-fighting-temeraire",
+   "name": "The Fighting Temeraire",
+   "aliases": [
+    "fighting temeraire"
+   ],
+   "pop": 25,
+   "tags": {
+    "artist": "other",
+    "year": 1839,
+    "from": "uk",
+    "hangs": "london",
+    "style": "romantic",
+    "oneperson": false,
+    "outdoors": true,
+    "religious": false,
+    "namedperson": true,
+    "selfportrait": false
+   }
+  },
+  {
+   "id": "primavera",
+   "name": "Primavera",
+   "pop": 25,
+   "tags": {
+    "artist": "other",
+    "year": 1482,
+    "from": "italy",
+    "hangs": "florence",
+    "style": "renaissance",
+    "oneperson": false,
+    "outdoors": true,
+    "religious": true,
+    "namedperson": false,
+    "selfportrait": false
+   }
+  },
+  {
+   "id": "the-raft-of-the-medusa",
+   "name": "The Raft of the Medusa",
+   "aliases": [
+    "raft of the medusa"
+   ],
+   "pop": 25,
+   "tags": {
+    "artist": "other",
+    "year": 1819,
+    "from": "france",
+    "hangs": "paris",
+    "style": "romantic",
+    "oneperson": false,
+    "outdoors": true,
+    "religious": false,
+    "namedperson": false,
+    "selfportrait": false
+   }
+  },
+  {
+   "id": "saturn-devouring-his-son",
+   "name": "Saturn Devouring His Son",
+   "pop": 25,
+   "tags": {
+    "artist": "other",
+    "year": 1823,
+    "from": "spain",
+    "hangs": "madrid",
+    "style": "romantic",
+    "oneperson": true,
+    "outdoors": false,
+    "religious": true,
+    "namedperson": true,
+    "selfportrait": false
+   }
+  },
+  {
+   "id": "the-bedroom",
+   "name": "The Bedroom",
+   "aliases": [
+    "bedroom in arles"
+   ],
+   "pop": 25,
+   "tags": {
+    "artist": "vangogh",
+    "year": 1888,
+    "from": "netherlands",
+    "hangs": "amsterdam",
+    "style": "postimpressionist",
+    "oneperson": false,
+    "outdoors": false,
+    "religious": false,
+    "namedperson": false,
+    "selfportrait": false
+   }
+  },
+  {
+   "id": "a-sunday-afternoon-on-the-island-of-la-grande-jatte",
+   "name": "A Sunday Afternoon on the Island of La Grande Jatte",
+   "aliases": [
+    "a sunday on la grande jatte",
+    "sunday afternoon"
+   ],
+   "pop": 25,
+   "tags": {
+    "artist": "other",
+    "year": 1886,
+    "from": "france",
+    "hangs": "other",
+    "style": "postimpressionist",
+    "oneperson": false,
+    "outdoors": true,
+    "religious": false,
+    "namedperson": false,
+    "selfportrait": false
+   }
+  },
+  {
+   "id": "luncheon-of-the-boating-party",
+   "name": "Luncheon of the Boating Party",
+   "pop": 25,
+   "tags": {
+    "artist": "other",
+    "year": 1881,
+    "from": "france",
+    "hangs": "other",
+    "style": "impressionist",
+    "oneperson": false,
+    "outdoors": true,
+    "religious": false,
+    "namedperson": false,
+    "selfportrait": false
+   }
+  },
+  {
+   "id": "olympia",
+   "name": "Olympia",
+   "pop": 25,
+   "tags": {
+    "artist": "other",
+    "year": 1863,
+    "from": "france",
+    "hangs": "paris",
+    "style": "other",
+    "oneperson": true,
+    "outdoors": false,
+    "religious": false,
+    "namedperson": true,
+    "selfportrait": false
+   }
+  },
+  {
+   "id": "ophelia",
+   "name": "Ophelia",
+   "pop": 25,
+   "tags": {
+    "artist": "other",
+    "year": 1852,
+    "from": "uk",
+    "hangs": "london",
+    "style": "other",
+    "oneperson": true,
+    "outdoors": true,
+    "religious": false,
+    "namedperson": true,
+    "selfportrait": false
+   }
+  },
+  {
+   "id": "composition-with-red-blue-and-yellow",
+   "name": "Composition with Red, Blue and Yellow",
+   "aliases": [
+    "composition with red blue and yellow",
+    "mondrian"
+   ],
+   "pop": 25,
+   "tags": {
+    "artist": "other",
+    "year": 1930,
+    "from": "netherlands",
+    "hangs": "other",
+    "style": "modern",
+    "oneperson": false,
+    "outdoors": false,
+    "religious": false,
+    "namedperson": false,
+    "selfportrait": false
+   }
+  },
+  {
+   "id": "the-treachery-of-images",
+   "name": "The Treachery of Images",
+   "aliases": [
+    "this is not a pipe",
+    "treachery of images"
+   ],
+   "pop": 25,
+   "tags": {
+    "artist": "other",
+    "year": 1929,
+    "from": "netherlands",
+    "hangs": "other",
+    "style": "surrealist",
+    "oneperson": false,
+    "outdoors": false,
+    "religious": false,
+    "namedperson": false,
+    "selfportrait": false
+   }
+  },
+  {
+   "id": "washington-crossing-the-delaware",
+   "name": "Washington Crossing the Delaware",
+   "pop": 25,
+   "tags": {
+    "artist": "other",
+    "year": 1851,
+    "from": "other",
+    "hangs": "newyork",
+    "style": "romantic",
+    "oneperson": false,
+    "outdoors": true,
+    "religious": false,
+    "namedperson": true,
+    "selfportrait": false
+   }
+  },
+  {
+   "id": "napoleon-crossing-the-alps",
+   "name": "Napoleon Crossing the Alps",
+   "pop": 25,
+   "tags": {
+    "artist": "other",
+    "year": 1801,
+    "from": "france",
+    "hangs": "other",
+    "style": "other",
+    "oneperson": true,
+    "outdoors": true,
+    "religious": false,
+    "namedperson": true,
+    "selfportrait": false
+   }
+  },
+  {
+   "id": "the-two-fridas",
+   "name": "The Two Fridas",
+   "aliases": [
+    "two fridas"
+   ],
+   "pop": 25,
+   "tags": {
+    "artist": "other",
+    "year": 1939,
+    "from": "other",
+    "hangs": "other",
+    "style": "surrealist",
+    "oneperson": false,
+    "outdoors": false,
+    "religious": false,
+    "namedperson": true,
+    "selfportrait": true
+   }
+  },
+  {
+   "id": "salvator-mundi",
+   "name": "Salvator Mundi",
+   "pop": 25,
+   "tags": {
+    "artist": "davinci",
+    "year": 1500,
+    "from": "italy",
+    "hangs": "other",
+    "style": "renaissance",
+    "oneperson": true,
+    "outdoors": false,
+    "religious": true,
+    "namedperson": true,
+    "selfportrait": false
+   }
+  },
+  {
+   "id": "the-third-of-may-1808",
+   "name": "The Third of May 1808",
+   "aliases": [
+    "the third of may"
+   ],
+   "pop": 20,
+   "tags": {
+    "artist": "other",
+    "year": 1814,
+    "from": "spain",
+    "hangs": "madrid",
+    "style": "romantic",
+    "oneperson": false,
+    "outdoors": true,
+    "religious": false,
+    "namedperson": false,
+    "selfportrait": false
+   }
+  },
+  {
+   "id": "the-potato-eaters",
+   "name": "The Potato Eaters",
+   "aliases": [
+    "potato eaters"
+   ],
+   "pop": 20,
+   "tags": {
+    "artist": "vangogh",
+    "year": 1885,
+    "from": "netherlands",
+    "hangs": "amsterdam",
+    "style": "other",
+    "oneperson": false,
+    "outdoors": false,
+    "religious": false,
+    "namedperson": false,
+    "selfportrait": false
+   }
+  },
+  {
+   "id": "the-luncheon-on-the-grass",
+   "name": "The Luncheon on the Grass",
+   "aliases": [
+    "le déjeuner sur l'herbe",
+    "dejeuner sur l'herbe"
+   ],
+   "pop": 20,
+   "tags": {
+    "artist": "other",
+    "year": 1863,
+    "from": "france",
+    "hangs": "paris",
+    "style": "other",
+    "oneperson": false,
+    "outdoors": true,
+    "religious": false,
+    "namedperson": false,
+    "selfportrait": false
+   }
+  },
+  {
+   "id": "the-swing",
+   "name": "The Swing",
+   "pop": 20,
+   "tags": {
+    "artist": "other",
+    "year": 1767,
+    "from": "france",
+    "hangs": "london",
+    "style": "other",
+    "oneperson": true,
+    "outdoors": true,
+    "religious": false,
+    "namedperson": false,
+    "selfportrait": false
+   }
+  },
+  {
+   "id": "the-gleaners",
+   "name": "The Gleaners",
+   "pop": 20,
+   "tags": {
+    "artist": "other",
+    "year": 1857,
+    "from": "france",
+    "hangs": "paris",
+    "style": "other",
+    "oneperson": false,
+    "outdoors": true,
+    "religious": false,
+    "namedperson": false,
+    "selfportrait": false
+   }
+  },
+  {
+   "id": "the-ambassadors",
+   "name": "The Ambassadors",
+   "pop": 20,
+   "tags": {
+    "artist": "other",
+    "year": 1533,
+    "from": "other",
+    "hangs": "london",
+    "style": "renaissance",
+    "oneperson": false,
+    "outdoors": false,
+    "religious": false,
+    "namedperson": false,
+    "selfportrait": false
+   }
+  },
+  {
+   "id": "the-lady-of-shalott",
+   "name": "The Lady of Shalott",
+   "aliases": [
+    "lady of shalott"
+   ],
+   "pop": 20,
+   "tags": {
+    "artist": "other",
+    "year": 1888,
+    "from": "uk",
+    "hangs": "london",
+    "style": "other",
+    "oneperson": true,
+    "outdoors": true,
+    "religious": false,
+    "namedperson": true,
+    "selfportrait": false
+   }
+  },
+  {
+   "id": "the-death-of-marat",
+   "name": "The Death of Marat",
+   "aliases": [
+    "death of marat"
+   ],
+   "pop": 20,
+   "tags": {
+    "artist": "other",
+    "year": 1793,
+    "from": "france",
+    "hangs": "other",
+    "style": "other",
+    "oneperson": true,
+    "outdoors": false,
+    "religious": false,
+    "namedperson": true,
+    "selfportrait": false
+   }
+  },
+  {
+   "id": "lady-with-an-ermine",
+   "name": "Lady with an Ermine",
+   "pop": 20,
+   "tags": {
+    "artist": "davinci",
+    "year": 1490,
+    "from": "italy",
+    "hangs": "other",
+    "style": "renaissance",
+    "oneperson": true,
+    "outdoors": false,
+    "religious": false,
+    "namedperson": false,
+    "selfportrait": false
+   }
+  },
+  {
+   "id": "dogs-playing-poker",
+   "name": "Dogs Playing Poker",
+   "pop": 20,
+   "tags": {
+    "artist": "other",
+    "year": 1903,
+    "from": "usa",
+    "hangs": "other",
+    "style": "other",
+    "oneperson": false,
+    "outdoors": false,
+    "religious": false,
+    "namedperson": false,
+    "selfportrait": false
+   }
+  },
+  {
+   "id": "the-weeping-woman",
+   "name": "The Weeping Woman",
+   "aliases": [
+    "weeping woman"
+   ],
+   "pop": 20,
+   "tags": {
+    "artist": "picasso",
+    "year": 1937,
+    "from": "spain",
+    "hangs": "london",
+    "style": "modern",
+    "oneperson": true,
+    "outdoors": false,
+    "religious": false,
+    "namedperson": false,
+    "selfportrait": false
+   }
+  },
+  {
+   "id": "woman-with-a-parasol",
+   "name": "Woman with a Parasol",
+   "pop": 20,
+   "tags": {
+    "artist": "monet",
+    "year": 1875,
+    "from": "france",
+    "hangs": "other",
+    "style": "impressionist",
+    "oneperson": true,
+    "outdoors": true,
+    "religious": false,
+    "namedperson": false,
+    "selfportrait": false
+   }
+  },
+  {
+   "id": "wheatfield-with-crows",
+   "name": "Wheatfield with Crows",
+   "pop": 20,
+   "tags": {
+    "artist": "vangogh",
+    "year": 1890,
+    "from": "netherlands",
+    "hangs": "amsterdam",
+    "style": "postimpressionist",
+    "oneperson": false,
+    "outdoors": true,
+    "religious": false,
+    "namedperson": false,
+    "selfportrait": false
+   }
+  },
+  {
+   "id": "the-milkmaid",
+   "name": "The Milkmaid",
+   "pop": 20,
+   "tags": {
+    "artist": "other",
+    "year": 1658,
+    "from": "netherlands",
+    "hangs": "amsterdam",
+    "style": "baroque",
+    "oneperson": true,
+    "outdoors": false,
+    "religious": false,
+    "namedperson": false,
+    "selfportrait": false
+   }
+  },
+  {
+   "id": "black-square",
+   "name": "Black Square",
+   "pop": 15,
+   "tags": {
+    "artist": "other",
+    "year": 1915,
+    "from": "other",
+    "hangs": "other",
+    "style": "modern",
+    "oneperson": false,
+    "outdoors": false,
+    "religious": false,
+    "namedperson": false,
+    "selfportrait": false
+   }
+  },
+  {
+   "id": "the-old-guitarist",
+   "name": "The Old Guitarist",
+   "pop": 15,
+   "tags": {
+    "artist": "picasso",
+    "year": 1904,
+    "from": "spain",
+    "hangs": "other",
+    "style": "modern",
+    "oneperson": true,
+    "outdoors": false,
+    "religious": false,
+    "namedperson": false,
+    "selfportrait": false
+   }
+  },
+  {
+   "id": "haystacks",
+   "name": "Haystacks",
+   "pop": 15,
+   "tags": {
+    "artist": "monet",
+    "year": 1891,
+    "from": "france",
+    "hangs": "other",
+    "style": "impressionist",
+    "oneperson": false,
+    "outdoors": true,
+    "religious": false,
+    "namedperson": false,
+    "selfportrait": false
+   }
+  },
+  {
+   "id": "the-japanese-footbridge",
+   "name": "The Japanese Footbridge",
+   "aliases": [
+    "japanese bridge"
+   ],
+   "pop": 15,
+   "tags": {
+    "artist": "monet",
+    "year": 1899,
+    "from": "france",
+    "hangs": "other",
+    "style": "impressionist",
+    "oneperson": false,
+    "outdoors": true,
+    "religious": false,
+    "namedperson": false,
+    "selfportrait": false
+   }
+  },
+  {
+   "id": "irises",
+   "name": "Irises",
+   "pop": 15,
+   "tags": {
+    "artist": "vangogh",
+    "year": 1889,
+    "from": "netherlands",
+    "hangs": "other",
+    "style": "postimpressionist",
+    "oneperson": false,
+    "outdoors": true,
+    "religious": false,
+    "namedperson": false,
+    "selfportrait": false
+   }
+  },
+  {
+   "id": "the-laughing-cavalier",
+   "name": "The Laughing Cavalier",
+   "pop": 15,
+   "tags": {
+    "artist": "other",
+    "year": 1624,
+    "from": "netherlands",
+    "hangs": "london",
+    "style": "baroque",
+    "oneperson": true,
+    "outdoors": false,
+    "religious": false,
+    "namedperson": false,
+    "selfportrait": false
+   }
+  },
+  {
+   "id": "girl-before-a-mirror",
+   "name": "Girl Before a Mirror",
+   "pop": 10,
+   "tags": {
+    "artist": "picasso",
+    "year": 1932,
+    "from": "spain",
+    "hangs": "newyork",
+    "style": "modern",
+    "oneperson": true,
+    "outdoors": false,
+    "religious": false,
+    "namedperson": false,
+    "selfportrait": false
+   }
+  }
+ ]
+}

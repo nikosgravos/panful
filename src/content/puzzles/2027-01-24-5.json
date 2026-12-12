@@ -1,0 +1,50 @@
+{
+  "id": "desert-salt",
+  "area": "world",
+  "prompt": "Name a desert",
+  "poolId": "desert",
+  "difficulty": "hard",
+  "vein": "Salty lowland deserts outside the US",
+  "filters": [
+    {
+      "rule": "Mostly low-lying",
+      "test": {
+        "tag": "high",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Under 500,000 km²",
+      "test": {
+        "tag": "area",
+        "op": "<",
+        "value": 500
+      }
+    },
+    {
+      "rule": "Not in the USA",
+      "test": {
+        "tag": "usa",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Not a famous film location",
+      "test": {
+        "tag": "film",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Famous for salt flats or lakes",
+      "test": {
+        "tag": "salt",
+        "op": "==",
+        "value": true
+      }
+    }
+  ]
+}

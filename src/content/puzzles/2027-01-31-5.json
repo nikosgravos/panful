@@ -1,0 +1,50 @@
+{
+  "id": "monarch-slain",
+  "area": "culture",
+  "prompt": "Name a king or queen",
+  "poolId": "monarch",
+  "difficulty": "hard",
+  "vein": "Early rulers with short, violent ends",
+  "filters": [
+    {
+      "rule": "Not an emperor",
+      "test": {
+        "tag": "emperor",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Reigned under 40 years",
+      "test": {
+        "tag": "longreign",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Didn't rule Egypt",
+      "test": {
+        "tag": "from",
+        "op": "!=",
+        "value": "egypt"
+      }
+    },
+    {
+      "rule": "Reign began before 1220",
+      "test": {
+        "tag": "reignyear",
+        "op": "<",
+        "value": 1220
+      }
+    },
+    {
+      "rule": "Died a violent death",
+      "test": {
+        "tag": "violentdeath",
+        "op": "==",
+        "value": true
+      }
+    }
+  ]
+}

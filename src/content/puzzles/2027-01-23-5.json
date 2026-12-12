@@ -1,0 +1,50 @@
+{
+  "id": "arcade-shooters",
+  "area": "games",
+  "prompt": "Name an arcade game",
+  "poolId": "arcade",
+  "difficulty": "hard",
+  "vein": "Eighties one-player shooters, not Atari",
+  "filters": [
+    {
+      "rule": "One player at a time",
+      "test": {
+        "tag": "players",
+        "op": "<",
+        "value": 2
+      }
+    },
+    {
+      "rule": "A shooting game",
+      "test": {
+        "tag": "genre",
+        "op": "==",
+        "value": "shooter"
+      }
+    },
+    {
+      "rule": "Came out 1980 or later",
+      "test": {
+        "tag": "year",
+        "op": ">=",
+        "value": 1980
+      }
+    },
+    {
+      "rule": "Not made in Japan",
+      "test": {
+        "tag": "from",
+        "op": "!=",
+        "value": "japan"
+      }
+    },
+    {
+      "rule": "Not made by Atari",
+      "test": {
+        "tag": "company",
+        "op": "!=",
+        "value": "atari"
+      }
+    }
+  ]
+}

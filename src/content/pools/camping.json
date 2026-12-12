@@ -1,0 +1,1730 @@
+{
+ "id": "camping",
+ "title": "Things you take camping",
+ "rules": "An item people pack for a camping trip, by its usual name (tent, sleeping bag, torch, marshmallows). use = what it's mainly for: sleep, cook, light, safety, navigation, fun, clothing, food, hygiene, tool. fire = makes, needs or holds a flame. power = needs batteries or charging. food = you eat or drink it. rolls = rolls or folds up small to pack. sharp = has a blade or point. wear = you wear it. fabric = mainly made of fabric. size = small (fits in a pocket), medium, or large (carried on its own or strapped on). metal = mainly made of metal. night = mainly used at night. waterproof = built to keep water out or hold water. letters = the number of letters in its name, spaces not counted.",
+ "source": "Hand-made list: scripts/pools/lists/camping.txt (npm run pool:list camping)",
+ "built": "2026-12-12",
+ "answers": [
+  {
+   "id": "tent",
+   "name": "Tent",
+   "pop": 100,
+   "tags": {
+    "use": "sleep",
+    "fire": false,
+    "power": false,
+    "food": false,
+    "rolls": true,
+    "sharp": false,
+    "wear": false,
+    "fabric": true,
+    "size": "large",
+    "metal": false,
+    "night": true,
+    "waterproof": true,
+    "letters": 4
+   }
+  },
+  {
+   "id": "sleeping-bag",
+   "name": "Sleeping bag",
+   "pop": 95,
+   "tags": {
+    "use": "sleep",
+    "fire": false,
+    "power": false,
+    "food": false,
+    "rolls": true,
+    "sharp": false,
+    "wear": false,
+    "fabric": true,
+    "size": "large",
+    "metal": false,
+    "night": true,
+    "waterproof": false,
+    "letters": 11
+   }
+  },
+  {
+   "id": "torch",
+   "name": "Torch",
+   "aliases": [
+    "flashlight"
+   ],
+   "pop": 90,
+   "tags": {
+    "use": "light",
+    "fire": false,
+    "power": true,
+    "food": false,
+    "rolls": false,
+    "sharp": false,
+    "wear": false,
+    "fabric": false,
+    "size": "small",
+    "metal": true,
+    "night": true,
+    "waterproof": false,
+    "letters": 5
+   }
+  },
+  {
+   "id": "lantern",
+   "name": "Lantern",
+   "aliases": [
+    "camping lantern"
+   ],
+   "pop": 75,
+   "tags": {
+    "use": "light",
+    "fire": false,
+    "power": true,
+    "food": false,
+    "rolls": false,
+    "sharp": false,
+    "wear": false,
+    "fabric": false,
+    "size": "medium",
+    "metal": true,
+    "night": true,
+    "waterproof": false,
+    "letters": 7
+   }
+  },
+  {
+   "id": "matches",
+   "name": "Matches",
+   "aliases": [
+    "match",
+    "matchbox"
+   ],
+   "pop": 75,
+   "tags": {
+    "use": "tool",
+    "fire": true,
+    "power": false,
+    "food": false,
+    "rolls": false,
+    "sharp": false,
+    "wear": false,
+    "fabric": false,
+    "size": "small",
+    "metal": false,
+    "night": false,
+    "waterproof": false,
+    "letters": 7
+   }
+  },
+  {
+   "id": "camping-stove",
+   "name": "Camping stove",
+   "aliases": [
+    "stove",
+    "camp stove",
+    "gas stove"
+   ],
+   "pop": 70,
+   "tags": {
+    "use": "cook",
+    "fire": true,
+    "power": false,
+    "food": false,
+    "rolls": false,
+    "sharp": false,
+    "wear": false,
+    "fabric": false,
+    "size": "medium",
+    "metal": true,
+    "night": false,
+    "waterproof": false,
+    "letters": 12
+   }
+  },
+  {
+   "id": "marshmallows",
+   "name": "Marshmallows",
+   "aliases": [
+    "marshmallow",
+    "smores",
+    "s'mores"
+   ],
+   "pop": 70,
+   "tags": {
+    "use": "food",
+    "fire": false,
+    "power": false,
+    "food": true,
+    "rolls": false,
+    "sharp": false,
+    "wear": false,
+    "fabric": false,
+    "size": "small",
+    "metal": false,
+    "night": true,
+    "waterproof": false,
+    "letters": 12
+   }
+  },
+  {
+   "id": "first-aid-kit",
+   "name": "First aid kit",
+   "aliases": [
+    "first aid",
+    "medical kit"
+   ],
+   "pop": 65,
+   "tags": {
+    "use": "safety",
+    "fire": false,
+    "power": false,
+    "food": false,
+    "rolls": false,
+    "sharp": false,
+    "wear": false,
+    "fabric": true,
+    "size": "medium",
+    "metal": false,
+    "night": false,
+    "waterproof": false,
+    "letters": 11
+   }
+  },
+  {
+   "id": "lighter",
+   "name": "Lighter",
+   "pop": 60,
+   "tags": {
+    "use": "tool",
+    "fire": true,
+    "power": false,
+    "food": false,
+    "rolls": false,
+    "sharp": false,
+    "wear": false,
+    "fabric": false,
+    "size": "small",
+    "metal": false,
+    "night": false,
+    "waterproof": false,
+    "letters": 7
+   }
+  },
+  {
+   "id": "compass",
+   "name": "Compass",
+   "pop": 60,
+   "tags": {
+    "use": "navigation",
+    "fire": false,
+    "power": false,
+    "food": false,
+    "rolls": false,
+    "sharp": false,
+    "wear": false,
+    "fabric": false,
+    "size": "small",
+    "metal": true,
+    "night": false,
+    "waterproof": false,
+    "letters": 7
+   }
+  },
+  {
+   "id": "pocket-knife",
+   "name": "Pocket knife",
+   "aliases": [
+    "penknife",
+    "swiss army knife",
+    "knife"
+   ],
+   "pop": 60,
+   "tags": {
+    "use": "tool",
+    "fire": false,
+    "power": false,
+    "food": false,
+    "rolls": true,
+    "sharp": true,
+    "wear": false,
+    "fabric": false,
+    "size": "small",
+    "metal": true,
+    "night": false,
+    "waterproof": false,
+    "letters": 11
+   }
+  },
+  {
+   "id": "map",
+   "name": "Map",
+   "pop": 55,
+   "tags": {
+    "use": "navigation",
+    "fire": false,
+    "power": false,
+    "food": false,
+    "rolls": true,
+    "sharp": false,
+    "wear": false,
+    "fabric": false,
+    "size": "small",
+    "metal": false,
+    "night": false,
+    "waterproof": false,
+    "letters": 3
+   }
+  },
+  {
+   "id": "water-bottle",
+   "name": "Water bottle",
+   "aliases": [
+    "canteen",
+    "flask",
+    "bottle of water",
+    "water"
+   ],
+   "pop": 55,
+   "tags": {
+    "use": "food",
+    "fire": false,
+    "power": false,
+    "food": false,
+    "rolls": false,
+    "sharp": false,
+    "wear": false,
+    "fabric": false,
+    "size": "medium",
+    "metal": true,
+    "night": false,
+    "waterproof": true,
+    "letters": 11
+   }
+  },
+  {
+   "id": "backpack",
+   "name": "Backpack",
+   "aliases": [
+    "rucksack",
+    "bag",
+    "daypack"
+   ],
+   "pop": 55,
+   "tags": {
+    "use": "tool",
+    "fire": false,
+    "power": false,
+    "food": false,
+    "rolls": false,
+    "sharp": false,
+    "wear": true,
+    "fabric": true,
+    "size": "large",
+    "metal": false,
+    "night": false,
+    "waterproof": false,
+    "letters": 8
+   }
+  },
+  {
+   "id": "bug-spray",
+   "name": "Bug spray",
+   "aliases": [
+    "insect repellent",
+    "mosquito repellent",
+    "repellent",
+    "deet"
+   ],
+   "pop": 55,
+   "tags": {
+    "use": "hygiene",
+    "fire": false,
+    "power": false,
+    "food": false,
+    "rolls": false,
+    "sharp": false,
+    "wear": false,
+    "fabric": false,
+    "size": "small",
+    "metal": false,
+    "night": false,
+    "waterproof": false,
+    "letters": 8
+   }
+  },
+  {
+   "id": "rope",
+   "name": "Rope",
+   "aliases": [
+    "cord",
+    "paracord"
+   ],
+   "pop": 50,
+   "tags": {
+    "use": "tool",
+    "fire": false,
+    "power": false,
+    "food": false,
+    "rolls": true,
+    "sharp": false,
+    "wear": false,
+    "fabric": true,
+    "size": "medium",
+    "metal": false,
+    "night": false,
+    "waterproof": false,
+    "letters": 4
+   }
+  },
+  {
+   "id": "cool-box",
+   "name": "Cool box",
+   "aliases": [
+    "cooler",
+    "ice box",
+    "esky",
+    "cool bag"
+   ],
+   "pop": 50,
+   "tags": {
+    "use": "food",
+    "fire": false,
+    "power": false,
+    "food": false,
+    "rolls": false,
+    "sharp": false,
+    "wear": false,
+    "fabric": false,
+    "size": "large",
+    "metal": false,
+    "night": false,
+    "waterproof": true,
+    "letters": 7
+   }
+  },
+  {
+   "id": "hiking-boots",
+   "name": "Hiking boots",
+   "aliases": [
+    "boots",
+    "walking boots"
+   ],
+   "pop": 45,
+   "tags": {
+    "use": "clothing",
+    "fire": false,
+    "power": false,
+    "food": false,
+    "rolls": false,
+    "sharp": false,
+    "wear": true,
+    "fabric": false,
+    "size": "medium",
+    "metal": false,
+    "night": false,
+    "waterproof": true,
+    "letters": 11
+   }
+  },
+  {
+   "id": "sleeping-mat",
+   "name": "Sleeping mat",
+   "aliases": [
+    "roll mat",
+    "camping mat",
+    "foam mat"
+   ],
+   "pop": 45,
+   "tags": {
+    "use": "sleep",
+    "fire": false,
+    "power": false,
+    "food": false,
+    "rolls": true,
+    "sharp": false,
+    "wear": false,
+    "fabric": false,
+    "size": "large",
+    "metal": false,
+    "night": true,
+    "waterproof": false,
+    "letters": 11
+   }
+  },
+  {
+   "id": "air-mattress",
+   "name": "Air mattress",
+   "aliases": [
+    "air bed",
+    "airbed",
+    "blow-up mattress",
+    "lilo"
+   ],
+   "pop": 45,
+   "tags": {
+    "use": "sleep",
+    "fire": false,
+    "power": false,
+    "food": false,
+    "rolls": true,
+    "sharp": false,
+    "wear": false,
+    "fabric": false,
+    "size": "large",
+    "metal": false,
+    "night": true,
+    "waterproof": true,
+    "letters": 11
+   }
+  },
+  {
+   "id": "sunscreen",
+   "name": "Sunscreen",
+   "aliases": [
+    "suncream",
+    "sun cream",
+    "sunblock"
+   ],
+   "pop": 45,
+   "tags": {
+    "use": "hygiene",
+    "fire": false,
+    "power": false,
+    "food": false,
+    "rolls": false,
+    "sharp": false,
+    "wear": false,
+    "fabric": false,
+    "size": "small",
+    "metal": false,
+    "night": false,
+    "waterproof": false,
+    "letters": 9
+   }
+  },
+  {
+   "id": "toilet-paper",
+   "name": "Toilet paper",
+   "aliases": [
+    "loo roll",
+    "toilet roll"
+   ],
+   "pop": 45,
+   "tags": {
+    "use": "hygiene",
+    "fire": false,
+    "power": false,
+    "food": false,
+    "rolls": true,
+    "sharp": false,
+    "wear": false,
+    "fabric": false,
+    "size": "medium",
+    "metal": false,
+    "night": false,
+    "waterproof": false,
+    "letters": 11
+   }
+  },
+  {
+   "id": "tarp",
+   "name": "Tarp",
+   "aliases": [
+    "tarpaulin"
+   ],
+   "pop": 40,
+   "tags": {
+    "use": "sleep",
+    "fire": false,
+    "power": false,
+    "food": false,
+    "rolls": true,
+    "sharp": false,
+    "wear": false,
+    "fabric": true,
+    "size": "large",
+    "metal": false,
+    "night": false,
+    "waterproof": true,
+    "letters": 4
+   }
+  },
+  {
+   "id": "hatchet",
+   "name": "Hatchet",
+   "aliases": [
+    "axe"
+   ],
+   "pop": 40,
+   "tags": {
+    "use": "tool",
+    "fire": false,
+    "power": false,
+    "food": false,
+    "rolls": false,
+    "sharp": true,
+    "wear": false,
+    "fabric": false,
+    "size": "medium",
+    "metal": true,
+    "night": false,
+    "waterproof": false,
+    "letters": 7
+   }
+  },
+  {
+   "id": "pillow",
+   "name": "Pillow",
+   "aliases": [
+    "camping pillow"
+   ],
+   "pop": 40,
+   "tags": {
+    "use": "sleep",
+    "fire": false,
+    "power": false,
+    "food": false,
+    "rolls": true,
+    "sharp": false,
+    "wear": false,
+    "fabric": true,
+    "size": "medium",
+    "metal": false,
+    "night": true,
+    "waterproof": false,
+    "letters": 6
+   }
+  },
+  {
+   "id": "camping-chair",
+   "name": "Camping chair",
+   "aliases": [
+    "folding chair",
+    "camp chair"
+   ],
+   "pop": 40,
+   "tags": {
+    "use": "fun",
+    "fire": false,
+    "power": false,
+    "food": false,
+    "rolls": true,
+    "sharp": false,
+    "wear": false,
+    "fabric": true,
+    "size": "large",
+    "metal": true,
+    "night": false,
+    "waterproof": false,
+    "letters": 12
+   }
+  },
+  {
+   "id": "raincoat",
+   "name": "Raincoat",
+   "aliases": [
+    "rain jacket",
+    "waterproof jacket",
+    "poncho",
+    "cagoule"
+   ],
+   "pop": 40,
+   "tags": {
+    "use": "clothing",
+    "fire": false,
+    "power": false,
+    "food": false,
+    "rolls": true,
+    "sharp": false,
+    "wear": true,
+    "fabric": true,
+    "size": "medium",
+    "metal": false,
+    "night": false,
+    "waterproof": true,
+    "letters": 8
+   }
+  },
+  {
+   "id": "firewood",
+   "name": "Firewood",
+   "aliases": [
+    "wood",
+    "logs",
+    "kindling"
+   ],
+   "pop": 40,
+   "tags": {
+    "use": "cook",
+    "fire": true,
+    "power": false,
+    "food": false,
+    "rolls": false,
+    "sharp": false,
+    "wear": false,
+    "fabric": false,
+    "size": "large",
+    "metal": false,
+    "night": true,
+    "waterproof": false,
+    "letters": 8
+   }
+  },
+  {
+   "id": "headlamp",
+   "name": "Headlamp",
+   "aliases": [
+    "head torch",
+    "headtorch",
+    "head lamp"
+   ],
+   "pop": 40,
+   "tags": {
+    "use": "light",
+    "fire": false,
+    "power": true,
+    "food": false,
+    "rolls": false,
+    "sharp": false,
+    "wear": true,
+    "fabric": false,
+    "size": "small",
+    "metal": false,
+    "night": true,
+    "waterproof": false,
+    "letters": 8
+   }
+  },
+  {
+   "id": "blanket",
+   "name": "Blanket",
+   "pop": 40,
+   "tags": {
+    "use": "sleep",
+    "fire": false,
+    "power": false,
+    "food": false,
+    "rolls": true,
+    "sharp": false,
+    "wear": false,
+    "fabric": true,
+    "size": "large",
+    "metal": false,
+    "night": true,
+    "waterproof": false,
+    "letters": 7
+   }
+  },
+  {
+   "id": "hammock",
+   "name": "Hammock",
+   "pop": 35,
+   "tags": {
+    "use": "sleep",
+    "fire": false,
+    "power": false,
+    "food": false,
+    "rolls": true,
+    "sharp": false,
+    "wear": false,
+    "fabric": true,
+    "size": "medium",
+    "metal": false,
+    "night": false,
+    "waterproof": false,
+    "letters": 7
+   }
+  },
+  {
+   "id": "cooking-pot",
+   "name": "Cooking pot",
+   "aliases": [
+    "pot",
+    "saucepan",
+    "billy can"
+   ],
+   "pop": 35,
+   "tags": {
+    "use": "cook",
+    "fire": false,
+    "power": false,
+    "food": false,
+    "rolls": false,
+    "sharp": false,
+    "wear": false,
+    "fabric": false,
+    "size": "medium",
+    "metal": true,
+    "night": false,
+    "waterproof": true,
+    "letters": 10
+   }
+  },
+  {
+   "id": "binoculars",
+   "name": "Binoculars",
+   "pop": 35,
+   "tags": {
+    "use": "fun",
+    "fire": false,
+    "power": false,
+    "food": false,
+    "rolls": false,
+    "sharp": false,
+    "wear": false,
+    "fabric": false,
+    "size": "medium",
+    "metal": true,
+    "night": false,
+    "waterproof": false,
+    "letters": 10
+   }
+  },
+  {
+   "id": "playing-cards",
+   "name": "Playing cards",
+   "aliases": [
+    "cards",
+    "deck of cards"
+   ],
+   "pop": 35,
+   "tags": {
+    "use": "fun",
+    "fire": false,
+    "power": false,
+    "food": false,
+    "rolls": false,
+    "sharp": false,
+    "wear": false,
+    "fabric": false,
+    "size": "small",
+    "metal": false,
+    "night": true,
+    "waterproof": false,
+    "letters": 12
+   }
+  },
+  {
+   "id": "multitool",
+   "name": "Multitool",
+   "aliases": [
+    "multi-tool",
+    "leatherman"
+   ],
+   "pop": 30,
+   "tags": {
+    "use": "tool",
+    "fire": false,
+    "power": false,
+    "food": false,
+    "rolls": true,
+    "sharp": true,
+    "wear": false,
+    "fabric": false,
+    "size": "small",
+    "metal": true,
+    "night": false,
+    "waterproof": false,
+    "letters": 9
+   }
+  },
+  {
+   "id": "kettle",
+   "name": "Kettle",
+   "aliases": [
+    "camping kettle"
+   ],
+   "pop": 30,
+   "tags": {
+    "use": "cook",
+    "fire": false,
+    "power": false,
+    "food": false,
+    "rolls": false,
+    "sharp": false,
+    "wear": false,
+    "fabric": false,
+    "size": "medium",
+    "metal": true,
+    "night": false,
+    "waterproof": true,
+    "letters": 6
+   }
+  },
+  {
+   "id": "frying-pan",
+   "name": "Frying pan",
+   "aliases": [
+    "skillet",
+    "pan"
+   ],
+   "pop": 30,
+   "tags": {
+    "use": "cook",
+    "fire": false,
+    "power": false,
+    "food": false,
+    "rolls": false,
+    "sharp": false,
+    "wear": false,
+    "fabric": false,
+    "size": "medium",
+    "metal": true,
+    "night": false,
+    "waterproof": false,
+    "letters": 9
+   }
+  },
+  {
+   "id": "guitar",
+   "name": "Guitar",
+   "aliases": [
+    "acoustic guitar"
+   ],
+   "pop": 30,
+   "tags": {
+    "use": "fun",
+    "fire": false,
+    "power": false,
+    "food": false,
+    "rolls": false,
+    "sharp": false,
+    "wear": false,
+    "fabric": false,
+    "size": "large",
+    "metal": false,
+    "night": true,
+    "waterproof": false,
+    "letters": 6
+   }
+  },
+  {
+   "id": "tent-pegs",
+   "name": "Tent pegs",
+   "aliases": [
+    "pegs",
+    "stakes",
+    "tent stakes"
+   ],
+   "pop": 30,
+   "tags": {
+    "use": "sleep",
+    "fire": false,
+    "power": false,
+    "food": false,
+    "rolls": false,
+    "sharp": true,
+    "wear": false,
+    "fabric": false,
+    "size": "small",
+    "metal": true,
+    "night": false,
+    "waterproof": false,
+    "letters": 8
+   }
+  },
+  {
+   "id": "batteries",
+   "name": "Batteries",
+   "aliases": [
+    "battery",
+    "spare batteries"
+   ],
+   "pop": 30,
+   "tags": {
+    "use": "tool",
+    "fire": false,
+    "power": false,
+    "food": false,
+    "rolls": false,
+    "sharp": false,
+    "wear": false,
+    "fabric": false,
+    "size": "small",
+    "metal": true,
+    "night": false,
+    "waterproof": false,
+    "letters": 9
+   }
+  },
+  {
+   "id": "sunglasses",
+   "name": "Sunglasses",
+   "aliases": [
+    "shades"
+   ],
+   "pop": 30,
+   "tags": {
+    "use": "clothing",
+    "fire": false,
+    "power": false,
+    "food": false,
+    "rolls": false,
+    "sharp": false,
+    "wear": true,
+    "fabric": false,
+    "size": "small",
+    "metal": false,
+    "night": false,
+    "waterproof": false,
+    "letters": 10
+   }
+  },
+  {
+   "id": "hat",
+   "name": "Hat",
+   "aliases": [
+    "sun hat",
+    "beanie",
+    "cap"
+   ],
+   "pop": 30,
+   "tags": {
+    "use": "clothing",
+    "fire": false,
+    "power": false,
+    "food": false,
+    "rolls": true,
+    "sharp": false,
+    "wear": true,
+    "fabric": true,
+    "size": "small",
+    "metal": false,
+    "night": false,
+    "waterproof": false,
+    "letters": 3
+   }
+  },
+  {
+   "id": "sausages",
+   "name": "Sausages",
+   "aliases": [
+    "hot dogs",
+    "bangers"
+   ],
+   "pop": 30,
+   "tags": {
+    "use": "food",
+    "fire": false,
+    "power": false,
+    "food": true,
+    "rolls": false,
+    "sharp": false,
+    "wear": false,
+    "fabric": false,
+    "size": "small",
+    "metal": false,
+    "night": false,
+    "waterproof": false,
+    "letters": 8
+   }
+  },
+  {
+   "id": "towel",
+   "name": "Towel",
+   "pop": 30,
+   "tags": {
+    "use": "hygiene",
+    "fire": false,
+    "power": false,
+    "food": false,
+    "rolls": true,
+    "sharp": false,
+    "wear": false,
+    "fabric": true,
+    "size": "medium",
+    "metal": false,
+    "night": false,
+    "waterproof": false,
+    "letters": 5
+   }
+  },
+  {
+   "id": "barbecue",
+   "name": "Barbecue",
+   "aliases": [
+    "bbq",
+    "grill",
+    "portable bbq"
+   ],
+   "pop": 30,
+   "tags": {
+    "use": "cook",
+    "fire": true,
+    "power": false,
+    "food": false,
+    "rolls": false,
+    "sharp": false,
+    "wear": false,
+    "fabric": false,
+    "size": "large",
+    "metal": true,
+    "night": false,
+    "waterproof": false,
+    "letters": 8
+   }
+  },
+  {
+   "id": "mug",
+   "name": "Mug",
+   "aliases": [
+    "tin mug",
+    "enamel mug",
+    "cup"
+   ],
+   "pop": 25,
+   "tags": {
+    "use": "cook",
+    "fire": false,
+    "power": false,
+    "food": false,
+    "rolls": false,
+    "sharp": false,
+    "wear": false,
+    "fabric": false,
+    "size": "small",
+    "metal": true,
+    "night": false,
+    "waterproof": true,
+    "letters": 3
+   }
+  },
+  {
+   "id": "radio",
+   "name": "Radio",
+   "pop": 25,
+   "tags": {
+    "use": "fun",
+    "fire": false,
+    "power": true,
+    "food": false,
+    "rolls": false,
+    "sharp": false,
+    "wear": false,
+    "fabric": false,
+    "size": "medium",
+    "metal": false,
+    "night": false,
+    "waterproof": false,
+    "letters": 5
+   }
+  },
+  {
+   "id": "mallet",
+   "name": "Mallet",
+   "pop": 25,
+   "tags": {
+    "use": "tool",
+    "fire": false,
+    "power": false,
+    "food": false,
+    "rolls": false,
+    "sharp": false,
+    "wear": false,
+    "fabric": false,
+    "size": "medium",
+    "metal": false,
+    "night": false,
+    "waterproof": false,
+    "letters": 6
+   }
+  },
+  {
+   "id": "water-filter",
+   "name": "Water filter",
+   "aliases": [
+    "water purifier",
+    "purification tablets"
+   ],
+   "pop": 25,
+   "tags": {
+    "use": "safety",
+    "fire": false,
+    "power": false,
+    "food": false,
+    "rolls": false,
+    "sharp": false,
+    "wear": false,
+    "fabric": false,
+    "size": "small",
+    "metal": false,
+    "night": false,
+    "waterproof": true,
+    "letters": 11
+   }
+  },
+  {
+   "id": "power-bank",
+   "name": "Power bank",
+   "aliases": [
+    "portable charger"
+   ],
+   "pop": 25,
+   "tags": {
+    "use": "tool",
+    "fire": false,
+    "power": true,
+    "food": false,
+    "rolls": false,
+    "sharp": false,
+    "wear": false,
+    "fabric": false,
+    "size": "small",
+    "metal": false,
+    "night": false,
+    "waterproof": false,
+    "letters": 9
+   }
+  },
+  {
+   "id": "whistle",
+   "name": "Whistle",
+   "pop": 25,
+   "tags": {
+    "use": "safety",
+    "fire": false,
+    "power": false,
+    "food": false,
+    "rolls": false,
+    "sharp": false,
+    "wear": false,
+    "fabric": false,
+    "size": "small",
+    "metal": true,
+    "night": false,
+    "waterproof": false,
+    "letters": 7
+   }
+  },
+  {
+   "id": "baked-beans",
+   "name": "Baked beans",
+   "aliases": [
+    "beans",
+    "tin of beans"
+   ],
+   "pop": 25,
+   "tags": {
+    "use": "food",
+    "fire": false,
+    "power": false,
+    "food": true,
+    "rolls": false,
+    "sharp": false,
+    "wear": false,
+    "fabric": false,
+    "size": "small",
+    "metal": true,
+    "night": false,
+    "waterproof": false,
+    "letters": 10
+   }
+  },
+  {
+   "id": "fishing-rod",
+   "name": "Fishing rod",
+   "aliases": [
+    "fishing pole",
+    "rod"
+   ],
+   "pop": 25,
+   "tags": {
+    "use": "fun",
+    "fire": false,
+    "power": false,
+    "food": false,
+    "rolls": false,
+    "sharp": true,
+    "wear": false,
+    "fabric": false,
+    "size": "large",
+    "metal": false,
+    "night": false,
+    "waterproof": false,
+    "letters": 10
+   }
+  },
+  {
+   "id": "toothbrush",
+   "name": "Toothbrush",
+   "pop": 25,
+   "tags": {
+    "use": "hygiene",
+    "fire": false,
+    "power": false,
+    "food": false,
+    "rolls": false,
+    "sharp": false,
+    "wear": false,
+    "fabric": false,
+    "size": "small",
+    "metal": false,
+    "night": false,
+    "waterproof": false,
+    "letters": 10
+   }
+  },
+  {
+   "id": "wet-wipes",
+   "name": "Wet wipes",
+   "aliases": [
+    "baby wipes",
+    "wipes"
+   ],
+   "pop": 25,
+   "tags": {
+    "use": "hygiene",
+    "fire": false,
+    "power": false,
+    "food": false,
+    "rolls": false,
+    "sharp": false,
+    "wear": false,
+    "fabric": false,
+    "size": "small",
+    "metal": false,
+    "night": false,
+    "waterproof": false,
+    "letters": 8
+   }
+  },
+  {
+   "id": "camera",
+   "name": "Camera",
+   "pop": 25,
+   "tags": {
+    "use": "fun",
+    "fire": false,
+    "power": true,
+    "food": false,
+    "rolls": false,
+    "sharp": false,
+    "wear": false,
+    "fabric": false,
+    "size": "small",
+    "metal": false,
+    "night": false,
+    "waterproof": false,
+    "letters": 6
+   }
+  },
+  {
+   "id": "thermos",
+   "name": "Thermos",
+   "aliases": [
+    "vacuum flask"
+   ],
+   "pop": 25,
+   "tags": {
+    "use": "food",
+    "fire": false,
+    "power": false,
+    "food": false,
+    "rolls": false,
+    "sharp": false,
+    "wear": false,
+    "fabric": false,
+    "size": "medium",
+    "metal": true,
+    "night": false,
+    "waterproof": true,
+    "letters": 7
+   }
+  },
+  {
+   "id": "coffee",
+   "name": "Coffee",
+   "aliases": [
+    "instant coffee"
+   ],
+   "pop": 25,
+   "tags": {
+    "use": "food",
+    "fire": false,
+    "power": false,
+    "food": true,
+    "rolls": false,
+    "sharp": false,
+    "wear": false,
+    "fabric": false,
+    "size": "small",
+    "metal": false,
+    "night": false,
+    "waterproof": false,
+    "letters": 6
+   }
+  },
+  {
+   "id": "fleece",
+   "name": "Fleece",
+   "aliases": [
+    "jumper",
+    "hoodie",
+    "sweater"
+   ],
+   "pop": 25,
+   "tags": {
+    "use": "clothing",
+    "fire": false,
+    "power": false,
+    "food": false,
+    "rolls": true,
+    "sharp": false,
+    "wear": true,
+    "fabric": true,
+    "size": "medium",
+    "metal": false,
+    "night": true,
+    "waterproof": false,
+    "letters": 6
+   }
+  },
+  {
+   "id": "bear-spray",
+   "name": "Bear spray",
+   "pop": 20,
+   "tags": {
+    "use": "safety",
+    "fire": false,
+    "power": false,
+    "food": false,
+    "rolls": false,
+    "sharp": false,
+    "wear": false,
+    "fabric": false,
+    "size": "small",
+    "metal": true,
+    "night": false,
+    "waterproof": false,
+    "letters": 9
+   }
+  },
+  {
+   "id": "gps",
+   "name": "GPS",
+   "aliases": [
+    "sat nav"
+   ],
+   "pop": 20,
+   "tags": {
+    "use": "navigation",
+    "fire": false,
+    "power": true,
+    "food": false,
+    "rolls": false,
+    "sharp": false,
+    "wear": false,
+    "fabric": false,
+    "size": "small",
+    "metal": false,
+    "night": false,
+    "waterproof": false,
+    "letters": 3
+   }
+  },
+  {
+   "id": "gas-canister",
+   "name": "Gas canister",
+   "aliases": [
+    "gas bottle",
+    "propane"
+   ],
+   "pop": 20,
+   "tags": {
+    "use": "cook",
+    "fire": true,
+    "power": false,
+    "food": false,
+    "rolls": false,
+    "sharp": false,
+    "wear": false,
+    "fabric": false,
+    "size": "medium",
+    "metal": true,
+    "night": false,
+    "waterproof": false,
+    "letters": 11
+   }
+  },
+  {
+   "id": "tin-opener",
+   "name": "Tin opener",
+   "aliases": [
+    "can opener"
+   ],
+   "pop": 20,
+   "tags": {
+    "use": "cook",
+    "fire": false,
+    "power": false,
+    "food": false,
+    "rolls": false,
+    "sharp": true,
+    "wear": false,
+    "fabric": false,
+    "size": "small",
+    "metal": true,
+    "night": false,
+    "waterproof": false,
+    "letters": 9
+   }
+  },
+  {
+   "id": "duct-tape",
+   "name": "Duct tape",
+   "aliases": [
+    "gaffer tape"
+   ],
+   "pop": 20,
+   "tags": {
+    "use": "tool",
+    "fire": false,
+    "power": false,
+    "food": false,
+    "rolls": true,
+    "sharp": false,
+    "wear": false,
+    "fabric": false,
+    "size": "small",
+    "metal": false,
+    "night": false,
+    "waterproof": true,
+    "letters": 8
+   }
+  },
+  {
+   "id": "bucket",
+   "name": "Bucket",
+   "aliases": [
+    "water carrier",
+    "jerrycan"
+   ],
+   "pop": 20,
+   "tags": {
+    "use": "cook",
+    "fire": false,
+    "power": false,
+    "food": false,
+    "rolls": false,
+    "sharp": false,
+    "wear": false,
+    "fabric": false,
+    "size": "large",
+    "metal": false,
+    "night": false,
+    "waterproof": true,
+    "letters": 6
+   }
+  },
+  {
+   "id": "snacks",
+   "name": "Snacks",
+   "aliases": [
+    "trail mix",
+    "granola bar"
+   ],
+   "pop": 20,
+   "tags": {
+    "use": "food",
+    "fire": false,
+    "power": false,
+    "food": true,
+    "rolls": false,
+    "sharp": false,
+    "wear": false,
+    "fabric": false,
+    "size": "small",
+    "metal": false,
+    "night": false,
+    "waterproof": false,
+    "letters": 6
+   }
+  },
+  {
+   "id": "wellies",
+   "name": "Wellies",
+   "aliases": [
+    "wellington boots",
+    "rain boots",
+    "gumboots"
+   ],
+   "pop": 20,
+   "tags": {
+    "use": "clothing",
+    "fire": false,
+    "power": false,
+    "food": false,
+    "rolls": false,
+    "sharp": false,
+    "wear": true,
+    "fabric": false,
+    "size": "medium",
+    "metal": false,
+    "night": false,
+    "waterproof": true,
+    "letters": 7
+   }
+  },
+  {
+   "id": "trowel",
+   "name": "Trowel",
+   "aliases": [
+    "shovel",
+    "spade"
+   ],
+   "pop": 15,
+   "tags": {
+    "use": "hygiene",
+    "fire": false,
+    "power": false,
+    "food": false,
+    "rolls": false,
+    "sharp": true,
+    "wear": false,
+    "fabric": false,
+    "size": "medium",
+    "metal": true,
+    "night": false,
+    "waterproof": false,
+    "letters": 6
+   }
+  },
+  {
+   "id": "bin-bags",
+   "name": "Bin bags",
+   "aliases": [
+    "rubbish bags",
+    "trash bags"
+   ],
+   "pop": 15,
+   "tags": {
+    "use": "hygiene",
+    "fire": false,
+    "power": false,
+    "food": false,
+    "rolls": true,
+    "sharp": false,
+    "wear": false,
+    "fabric": false,
+    "size": "small",
+    "metal": false,
+    "night": false,
+    "waterproof": true,
+    "letters": 7
+   }
+  },
+  {
+   "id": "mosquito-net",
+   "name": "Mosquito net",
+   "pop": 15,
+   "tags": {
+    "use": "sleep",
+    "fire": false,
+    "power": false,
+    "food": false,
+    "rolls": true,
+    "sharp": false,
+    "wear": false,
+    "fabric": true,
+    "size": "medium",
+    "metal": false,
+    "night": true,
+    "waterproof": false,
+    "letters": 11
+   }
+  },
+  {
+   "id": "candles",
+   "name": "Candles",
+   "aliases": [
+    "candle",
+    "citronella candle"
+   ],
+   "pop": 15,
+   "tags": {
+    "use": "light",
+    "fire": true,
+    "power": false,
+    "food": false,
+    "rolls": false,
+    "sharp": false,
+    "wear": false,
+    "fabric": false,
+    "size": "small",
+    "metal": false,
+    "night": true,
+    "waterproof": false,
+    "letters": 7
+   }
+  },
+  {
+   "id": "walkie-talkie",
+   "name": "Walkie-talkie",
+   "aliases": [
+    "walkie talkies",
+    "two-way radio"
+   ],
+   "pop": 15,
+   "tags": {
+    "use": "safety",
+    "fire": false,
+    "power": true,
+    "food": false,
+    "rolls": false,
+    "sharp": false,
+    "wear": false,
+    "fabric": false,
+    "size": "small",
+    "metal": false,
+    "night": false,
+    "waterproof": false,
+    "letters": 12
+   }
+  },
+  {
+   "id": "glow-sticks",
+   "name": "Glow sticks",
+   "aliases": [
+    "glow stick"
+   ],
+   "pop": 10,
+   "tags": {
+    "use": "light",
+    "fire": false,
+    "power": false,
+    "food": false,
+    "rolls": false,
+    "sharp": false,
+    "wear": false,
+    "fabric": false,
+    "size": "small",
+    "metal": false,
+    "night": true,
+    "waterproof": false,
+    "letters": 10
+   }
+  },
+  {
+   "id": "solar-charger",
+   "name": "Solar charger",
+   "aliases": [
+    "solar panel"
+   ],
+   "pop": 10,
+   "tags": {
+    "use": "tool",
+    "fire": false,
+    "power": false,
+    "food": false,
+    "rolls": true,
+    "sharp": false,
+    "wear": false,
+    "fabric": false,
+    "size": "medium",
+    "metal": false,
+    "night": false,
+    "waterproof": false,
+    "letters": 12
+   }
+  }
+ ]
+}

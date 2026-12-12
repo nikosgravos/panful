@@ -1,0 +1,1459 @@
+{
+ "id": "tower",
+ "title": "Famous towers and skyscrapers",
+ "rules": "A famous tower or skyscraper, by its usual name (Eiffel Tower, Burj Khalifa, Big Ben, Empire State Building). continent = the continent it's in: europe, asia, northamerica, oceania, africa, southamerica. height = roughly how tall it is to the tip, in metres. built = the year it was finished. use = what it's mainly for: office, observation (a viewing or TV tower), clock (a clock or bell tower), hotel, mixed (offices, homes and hotels together), other. tallest = was once the tallest building or structure in the world. lean = noticeably leans. spire = topped by a spire, mast or needle. twin = one of a pair of twin towers. nickname = best known by a nickname rather than its official name (Big Ben, the Gherkin). stone = built mainly of stone or brick, not steel, glass or concrete. named = named after a person or company. capital = in a national capital. deck = has a public viewing deck.",
+ "source": "Hand-made list: scripts/pools/lists/tower.txt (npm run pool:list tower)",
+ "built": "2026-12-12",
+ "answers": [
+  {
+   "id": "eiffel-tower",
+   "name": "Eiffel Tower",
+   "aliases": [
+    "tour eiffel",
+    "eiffel"
+   ],
+   "pop": 100,
+   "tags": {
+    "continent": "europe",
+    "height": 330,
+    "built": 1889,
+    "use": "observation",
+    "tallest": true,
+    "lean": false,
+    "spire": true,
+    "twin": false,
+    "nickname": false,
+    "stone": false,
+    "named": true,
+    "capital": true,
+    "deck": true
+   }
+  },
+  {
+   "id": "burj-khalifa",
+   "name": "Burj Khalifa",
+   "aliases": [
+    "burj dubai"
+   ],
+   "pop": 95,
+   "tags": {
+    "continent": "asia",
+    "height": 828,
+    "built": 2010,
+    "use": "mixed",
+    "tallest": true,
+    "lean": false,
+    "spire": true,
+    "twin": false,
+    "nickname": false,
+    "stone": false,
+    "named": true,
+    "capital": false,
+    "deck": true
+   }
+  },
+  {
+   "id": "empire-state-building",
+   "name": "Empire State Building",
+   "aliases": [
+    "empire state"
+   ],
+   "pop": 95,
+   "tags": {
+    "continent": "northamerica",
+    "height": 443,
+    "built": 1931,
+    "use": "office",
+    "tallest": true,
+    "lean": false,
+    "spire": true,
+    "twin": false,
+    "nickname": false,
+    "stone": false,
+    "named": false,
+    "capital": false,
+    "deck": true
+   }
+  },
+  {
+   "id": "leaning-tower-of-pisa",
+   "name": "Leaning Tower of Pisa",
+   "aliases": [
+    "tower of pisa",
+    "pisa tower",
+    "leaning tower"
+   ],
+   "pop": 90,
+   "tags": {
+    "continent": "europe",
+    "height": 57,
+    "built": 1372,
+    "use": "clock",
+    "tallest": false,
+    "lean": true,
+    "spire": false,
+    "twin": false,
+    "nickname": false,
+    "stone": true,
+    "named": false,
+    "capital": false,
+    "deck": true
+   }
+  },
+  {
+   "id": "big-ben",
+   "name": "Big Ben",
+   "aliases": [
+    "elizabeth tower",
+    "clock tower"
+   ],
+   "pop": 90,
+   "tags": {
+    "continent": "europe",
+    "height": 96,
+    "built": 1859,
+    "use": "clock",
+    "tallest": false,
+    "lean": false,
+    "spire": true,
+    "twin": false,
+    "nickname": true,
+    "stone": true,
+    "named": false,
+    "capital": true,
+    "deck": false
+   }
+  },
+  {
+   "id": "cn-tower",
+   "name": "CN Tower",
+   "pop": 75,
+   "tags": {
+    "continent": "northamerica",
+    "height": 553,
+    "built": 1976,
+    "use": "observation",
+    "tallest": true,
+    "lean": false,
+    "spire": true,
+    "twin": false,
+    "nickname": false,
+    "stone": false,
+    "named": true,
+    "capital": false,
+    "deck": true
+   }
+  },
+  {
+   "id": "the-shard",
+   "name": "The Shard",
+   "aliases": [
+    "shard",
+    "shard of glass"
+   ],
+   "pop": 75,
+   "tags": {
+    "continent": "europe",
+    "height": 310,
+    "built": 2012,
+    "use": "mixed",
+    "tallest": false,
+    "lean": false,
+    "spire": true,
+    "twin": false,
+    "nickname": false,
+    "stone": false,
+    "named": false,
+    "capital": true,
+    "deck": true
+   }
+  },
+  {
+   "id": "petronas-towers",
+   "name": "Petronas Towers",
+   "aliases": [
+    "petronas twin towers",
+    "petronas"
+   ],
+   "pop": 70,
+   "tags": {
+    "continent": "asia",
+    "height": 452,
+    "built": 1998,
+    "use": "office",
+    "tallest": true,
+    "lean": false,
+    "spire": true,
+    "twin": true,
+    "nickname": false,
+    "stone": false,
+    "named": true,
+    "capital": true,
+    "deck": true
+   }
+  },
+  {
+   "id": "taipei-101",
+   "name": "Taipei 101",
+   "pop": 65,
+   "tags": {
+    "continent": "asia",
+    "height": 508,
+    "built": 2004,
+    "use": "office",
+    "tallest": true,
+    "lean": false,
+    "spire": true,
+    "twin": false,
+    "nickname": false,
+    "stone": false,
+    "named": false,
+    "capital": true,
+    "deck": true
+   }
+  },
+  {
+   "id": "one-world-trade-center",
+   "name": "One World Trade Center",
+   "aliases": [
+    "freedom tower",
+    "one world trade",
+    "1 wtc"
+   ],
+   "pop": 65,
+   "tags": {
+    "continent": "northamerica",
+    "height": 541,
+    "built": 2014,
+    "use": "office",
+    "tallest": false,
+    "lean": false,
+    "spire": true,
+    "twin": false,
+    "nickname": false,
+    "stone": false,
+    "named": false,
+    "capital": false,
+    "deck": true
+   }
+  },
+  {
+   "id": "chrysler-building",
+   "name": "Chrysler Building",
+   "aliases": [
+    "chrysler"
+   ],
+   "pop": 60,
+   "tags": {
+    "continent": "northamerica",
+    "height": 319,
+    "built": 1930,
+    "use": "office",
+    "tallest": true,
+    "lean": false,
+    "spire": true,
+    "twin": false,
+    "nickname": false,
+    "stone": false,
+    "named": true,
+    "capital": false,
+    "deck": false
+   }
+  },
+  {
+   "id": "space-needle",
+   "name": "Space Needle",
+   "pop": 60,
+   "tags": {
+    "continent": "northamerica",
+    "height": 184,
+    "built": 1962,
+    "use": "observation",
+    "tallest": false,
+    "lean": false,
+    "spire": true,
+    "twin": false,
+    "nickname": false,
+    "stone": false,
+    "named": false,
+    "capital": false,
+    "deck": true
+   }
+  },
+  {
+   "id": "twin-towers",
+   "name": "Twin Towers",
+   "aliases": [
+    "world trade center"
+   ],
+   "pop": 55,
+   "tags": {
+    "continent": "northamerica",
+    "height": 417,
+    "built": 1973,
+    "use": "office",
+    "tallest": true,
+    "lean": false,
+    "spire": false,
+    "twin": true,
+    "nickname": true,
+    "stone": false,
+    "named": false,
+    "capital": false,
+    "deck": true
+   }
+  },
+  {
+   "id": "tokyo-skytree",
+   "name": "Tokyo Skytree",
+   "aliases": [
+    "skytree"
+   ],
+   "pop": 55,
+   "tags": {
+    "continent": "asia",
+    "height": 634,
+    "built": 2012,
+    "use": "observation",
+    "tallest": false,
+    "lean": false,
+    "spire": true,
+    "twin": false,
+    "nickname": false,
+    "stone": false,
+    "named": false,
+    "capital": true,
+    "deck": true
+   }
+  },
+  {
+   "id": "willis-tower",
+   "name": "Willis Tower",
+   "aliases": [
+    "sears tower"
+   ],
+   "pop": 50,
+   "tags": {
+    "continent": "northamerica",
+    "height": 527,
+    "built": 1974,
+    "use": "office",
+    "tallest": true,
+    "lean": false,
+    "spire": true,
+    "twin": false,
+    "nickname": false,
+    "stone": false,
+    "named": true,
+    "capital": false,
+    "deck": true
+   }
+  },
+  {
+   "id": "tokyo-tower",
+   "name": "Tokyo Tower",
+   "pop": 45,
+   "tags": {
+    "continent": "asia",
+    "height": 333,
+    "built": 1958,
+    "use": "observation",
+    "tallest": false,
+    "lean": false,
+    "spire": true,
+    "twin": false,
+    "nickname": false,
+    "stone": false,
+    "named": false,
+    "capital": true,
+    "deck": true
+   }
+  },
+  {
+   "id": "shanghai-tower",
+   "name": "Shanghai Tower",
+   "pop": 45,
+   "tags": {
+    "continent": "asia",
+    "height": 632,
+    "built": 2015,
+    "use": "mixed",
+    "tallest": false,
+    "lean": false,
+    "spire": false,
+    "twin": false,
+    "nickname": false,
+    "stone": false,
+    "named": false,
+    "capital": false,
+    "deck": true
+   }
+  },
+  {
+   "id": "burj-al-arab",
+   "name": "Burj Al Arab",
+   "pop": 45,
+   "tags": {
+    "continent": "asia",
+    "height": 321,
+    "built": 1999,
+    "use": "hotel",
+    "tallest": false,
+    "lean": false,
+    "spire": true,
+    "twin": false,
+    "nickname": false,
+    "stone": false,
+    "named": false,
+    "capital": false,
+    "deck": false
+   }
+  },
+  {
+   "id": "the-gherkin",
+   "name": "The Gherkin",
+   "aliases": [
+    "gherkin",
+    "30 st mary axe"
+   ],
+   "pop": 45,
+   "tags": {
+    "continent": "europe",
+    "height": 180,
+    "built": 2003,
+    "use": "office",
+    "tallest": false,
+    "lean": false,
+    "spire": false,
+    "twin": false,
+    "nickname": true,
+    "stone": false,
+    "named": false,
+    "capital": true,
+    "deck": false
+   }
+  },
+  {
+   "id": "flatiron-building",
+   "name": "Flatiron Building",
+   "aliases": [
+    "flatiron"
+   ],
+   "pop": 40,
+   "tags": {
+    "continent": "northamerica",
+    "height": 87,
+    "built": 1902,
+    "use": "office",
+    "tallest": false,
+    "lean": false,
+    "spire": false,
+    "twin": false,
+    "nickname": true,
+    "stone": true,
+    "named": false,
+    "capital": false,
+    "deck": false
+   }
+  },
+  {
+   "id": "tower-of-london",
+   "name": "Tower of London",
+   "aliases": [
+    "white tower"
+   ],
+   "pop": 40,
+   "tags": {
+    "continent": "europe",
+    "height": 27,
+    "built": 1078,
+    "use": "other",
+    "tallest": false,
+    "lean": false,
+    "spire": false,
+    "twin": false,
+    "nickname": false,
+    "stone": true,
+    "named": false,
+    "capital": true,
+    "deck": false
+   }
+  },
+  {
+   "id": "blackpool-tower",
+   "name": "Blackpool Tower",
+   "pop": 35,
+   "tags": {
+    "continent": "europe",
+    "height": 158,
+    "built": 1894,
+    "use": "observation",
+    "tallest": false,
+    "lean": false,
+    "spire": true,
+    "twin": false,
+    "nickname": false,
+    "stone": false,
+    "named": false,
+    "capital": false,
+    "deck": true
+   }
+  },
+  {
+   "id": "marina-bay-sands",
+   "name": "Marina Bay Sands",
+   "pop": 35,
+   "tags": {
+    "continent": "asia",
+    "height": 194,
+    "built": 2010,
+    "use": "hotel",
+    "tallest": false,
+    "lean": false,
+    "spire": false,
+    "twin": false,
+    "nickname": false,
+    "stone": false,
+    "named": false,
+    "capital": true,
+    "deck": true
+   }
+  },
+  {
+   "id": "washington-monument",
+   "name": "Washington Monument",
+   "pop": 35,
+   "tags": {
+    "continent": "northamerica",
+    "height": 169,
+    "built": 1884,
+    "use": "other",
+    "tallest": true,
+    "lean": false,
+    "spire": false,
+    "twin": false,
+    "nickname": false,
+    "stone": true,
+    "named": true,
+    "capital": true,
+    "deck": true
+   }
+  },
+  {
+   "id": "oriental-pearl-tower",
+   "name": "Oriental Pearl Tower",
+   "aliases": [
+    "oriental pearl"
+   ],
+   "pop": 30,
+   "tags": {
+    "continent": "asia",
+    "height": 468,
+    "built": 1994,
+    "use": "observation",
+    "tallest": false,
+    "lean": false,
+    "spire": true,
+    "twin": false,
+    "nickname": false,
+    "stone": false,
+    "named": false,
+    "capital": false,
+    "deck": true
+   }
+  },
+  {
+   "id": "berlin-tv-tower",
+   "name": "Berlin TV Tower",
+   "aliases": [
+    "fernsehturm",
+    "berliner fernsehturm"
+   ],
+   "pop": 30,
+   "tags": {
+    "continent": "europe",
+    "height": 368,
+    "built": 1969,
+    "use": "observation",
+    "tallest": false,
+    "lean": false,
+    "spire": true,
+    "twin": false,
+    "nickname": false,
+    "stone": false,
+    "named": false,
+    "capital": true,
+    "deck": true
+   }
+  },
+  {
+   "id": "trump-tower",
+   "name": "Trump Tower",
+   "pop": 30,
+   "tags": {
+    "continent": "northamerica",
+    "height": 202,
+    "built": 1983,
+    "use": "mixed",
+    "tallest": false,
+    "lean": false,
+    "spire": false,
+    "twin": false,
+    "nickname": false,
+    "stone": false,
+    "named": true,
+    "capital": false,
+    "deck": false
+   }
+  },
+  {
+   "id": "sky-tower",
+   "name": "Sky Tower",
+   "aliases": [
+    "auckland sky tower"
+   ],
+   "pop": 25,
+   "tags": {
+    "continent": "oceania",
+    "height": 328,
+    "built": 1997,
+    "use": "observation",
+    "tallest": false,
+    "lean": false,
+    "spire": true,
+    "twin": false,
+    "nickname": false,
+    "stone": false,
+    "named": false,
+    "capital": false,
+    "deck": true
+   }
+  },
+  {
+   "id": "sydney-tower",
+   "name": "Sydney Tower",
+   "aliases": [
+    "sydney tower eye",
+    "centrepoint tower"
+   ],
+   "pop": 25,
+   "tags": {
+    "continent": "oceania",
+    "height": 309,
+    "built": 1981,
+    "use": "observation",
+    "tallest": false,
+    "lean": false,
+    "spire": true,
+    "twin": false,
+    "nickname": false,
+    "stone": false,
+    "named": false,
+    "capital": false,
+    "deck": true
+   }
+  },
+  {
+   "id": "transamerica-pyramid",
+   "name": "Transamerica Pyramid",
+   "pop": 25,
+   "tags": {
+    "continent": "northamerica",
+    "height": 260,
+    "built": 1972,
+    "use": "office",
+    "tallest": false,
+    "lean": false,
+    "spire": true,
+    "twin": false,
+    "nickname": false,
+    "stone": false,
+    "named": true,
+    "capital": false,
+    "deck": false
+   }
+  },
+  {
+   "id": "walkie-talkie",
+   "name": "Walkie-Talkie",
+   "aliases": [
+    "walkie talkie",
+    "20 fenchurch street"
+   ],
+   "pop": 25,
+   "tags": {
+    "continent": "europe",
+    "height": 160,
+    "built": 2014,
+    "use": "office",
+    "tallest": false,
+    "lean": false,
+    "spire": false,
+    "twin": false,
+    "nickname": true,
+    "stone": false,
+    "named": false,
+    "capital": true,
+    "deck": true
+   }
+  },
+  {
+   "id": "bt-tower",
+   "name": "BT Tower",
+   "aliases": [
+    "post office tower",
+    "telecom tower"
+   ],
+   "pop": 20,
+   "tags": {
+    "continent": "europe",
+    "height": 177,
+    "built": 1964,
+    "use": "observation",
+    "tallest": false,
+    "lean": false,
+    "spire": true,
+    "twin": false,
+    "nickname": false,
+    "stone": false,
+    "named": true,
+    "capital": true,
+    "deck": false
+   }
+  },
+  {
+   "id": "lotte-world-tower",
+   "name": "Lotte World Tower",
+   "pop": 20,
+   "tags": {
+    "continent": "asia",
+    "height": 555,
+    "built": 2017,
+    "use": "mixed",
+    "tallest": false,
+    "lean": false,
+    "spire": true,
+    "twin": false,
+    "nickname": false,
+    "stone": false,
+    "named": true,
+    "capital": true,
+    "deck": true
+   }
+  },
+  {
+   "id": "merdeka-118",
+   "name": "Merdeka 118",
+   "pop": 20,
+   "tags": {
+    "continent": "asia",
+    "height": 679,
+    "built": 2023,
+    "use": "mixed",
+    "tallest": false,
+    "lean": false,
+    "spire": true,
+    "twin": false,
+    "nickname": false,
+    "stone": false,
+    "named": false,
+    "capital": true,
+    "deck": true
+   }
+  },
+  {
+   "id": "30-rockefeller-plaza",
+   "name": "30 Rockefeller Plaza",
+   "aliases": [
+    "30 rock",
+    "rockefeller center",
+    "comcast building"
+   ],
+   "pop": 20,
+   "tags": {
+    "continent": "northamerica",
+    "height": 259,
+    "built": 1933,
+    "use": "office",
+    "tallest": false,
+    "lean": false,
+    "spire": false,
+    "twin": false,
+    "nickname": true,
+    "stone": true,
+    "named": true,
+    "capital": false,
+    "deck": true
+   }
+  },
+  {
+   "id": "galata-tower",
+   "name": "Galata Tower",
+   "pop": 20,
+   "tags": {
+    "continent": "europe",
+    "height": 63,
+    "built": 1348,
+    "use": "observation",
+    "tallest": false,
+    "lean": false,
+    "spire": false,
+    "twin": false,
+    "nickname": false,
+    "stone": true,
+    "named": false,
+    "capital": false,
+    "deck": true
+   }
+  },
+  {
+   "id": "atomium",
+   "name": "Atomium",
+   "pop": 20,
+   "tags": {
+    "continent": "europe",
+    "height": 102,
+    "built": 1958,
+    "use": "other",
+    "tallest": false,
+    "lean": false,
+    "spire": false,
+    "twin": false,
+    "nickname": false,
+    "stone": false,
+    "named": false,
+    "capital": true,
+    "deck": true
+   }
+  },
+  {
+   "id": "gateway-arch",
+   "name": "Gateway Arch",
+   "pop": 20,
+   "tags": {
+    "continent": "northamerica",
+    "height": 192,
+    "built": 1965,
+    "use": "other",
+    "tallest": false,
+    "lean": false,
+    "spire": false,
+    "twin": false,
+    "nickname": false,
+    "stone": false,
+    "named": false,
+    "capital": false,
+    "deck": true
+   }
+  },
+  {
+   "id": "jin-mao-tower",
+   "name": "Jin Mao Tower",
+   "aliases": [
+    "jin mao"
+   ],
+   "pop": 15,
+   "tags": {
+    "continent": "asia",
+    "height": 421,
+    "built": 1999,
+    "use": "mixed",
+    "tallest": false,
+    "lean": false,
+    "spire": true,
+    "twin": false,
+    "nickname": false,
+    "stone": false,
+    "named": false,
+    "capital": false,
+    "deck": true
+   }
+  },
+  {
+   "id": "canton-tower",
+   "name": "Canton Tower",
+   "aliases": [
+    "guangzhou tower"
+   ],
+   "pop": 15,
+   "tags": {
+    "continent": "asia",
+    "height": 604,
+    "built": 2010,
+    "use": "observation",
+    "tallest": false,
+    "lean": false,
+    "spire": true,
+    "twin": false,
+    "nickname": false,
+    "stone": false,
+    "named": false,
+    "capital": false,
+    "deck": true
+   }
+  },
+  {
+   "id": "ostankino-tower",
+   "name": "Ostankino Tower",
+   "aliases": [
+    "ostankino"
+   ],
+   "pop": 15,
+   "tags": {
+    "continent": "europe",
+    "height": 540,
+    "built": 1967,
+    "use": "observation",
+    "tallest": true,
+    "lean": false,
+    "spire": true,
+    "twin": false,
+    "nickname": false,
+    "stone": false,
+    "named": false,
+    "capital": true,
+    "deck": true
+   }
+  },
+  {
+   "id": "john-hancock-center",
+   "name": "John Hancock Center",
+   "aliases": [
+    "875 north michigan avenue"
+   ],
+   "pop": 15,
+   "tags": {
+    "continent": "northamerica",
+    "height": 457,
+    "built": 1969,
+    "use": "mixed",
+    "tallest": false,
+    "lean": false,
+    "spire": true,
+    "twin": false,
+    "nickname": false,
+    "stone": false,
+    "named": true,
+    "capital": false,
+    "deck": true
+   }
+  },
+  {
+   "id": "woolworth-building",
+   "name": "Woolworth Building",
+   "pop": 15,
+   "tags": {
+    "continent": "northamerica",
+    "height": 241,
+    "built": 1913,
+    "use": "office",
+    "tallest": true,
+    "lean": false,
+    "spire": true,
+    "twin": false,
+    "nickname": false,
+    "stone": true,
+    "named": true,
+    "capital": false,
+    "deck": false
+   }
+  },
+  {
+   "id": "bank-of-china-tower",
+   "name": "Bank of China Tower",
+   "pop": 15,
+   "tags": {
+    "continent": "asia",
+    "height": 367,
+    "built": 1990,
+    "use": "office",
+    "tallest": false,
+    "lean": false,
+    "spire": true,
+    "twin": false,
+    "nickname": false,
+    "stone": false,
+    "named": true,
+    "capital": false,
+    "deck": false
+   }
+  },
+  {
+   "id": "turning-torso",
+   "name": "Turning Torso",
+   "pop": 15,
+   "tags": {
+    "continent": "europe",
+    "height": 190,
+    "built": 2005,
+    "use": "mixed",
+    "tallest": false,
+    "lean": false,
+    "spire": false,
+    "twin": false,
+    "nickname": false,
+    "stone": false,
+    "named": false,
+    "capital": false,
+    "deck": false
+   }
+  },
+  {
+   "id": "montparnasse-tower",
+   "name": "Montparnasse Tower",
+   "aliases": [
+    "tour montparnasse"
+   ],
+   "pop": 15,
+   "tags": {
+    "continent": "europe",
+    "height": 210,
+    "built": 1973,
+    "use": "office",
+    "tallest": false,
+    "lean": false,
+    "spire": false,
+    "twin": false,
+    "nickname": false,
+    "stone": false,
+    "named": false,
+    "capital": true,
+    "deck": true
+   }
+  },
+  {
+   "id": "jeddah-tower",
+   "name": "Jeddah Tower",
+   "pop": 15,
+   "tags": {
+    "continent": "asia",
+    "height": 1000,
+    "built": 2028,
+    "use": "mixed",
+    "tallest": false,
+    "lean": false,
+    "spire": true,
+    "twin": false,
+    "nickname": false,
+    "stone": false,
+    "named": false,
+    "capital": false,
+    "deck": true
+   }
+  },
+  {
+   "id": "belem-tower",
+   "name": "Belém Tower",
+   "aliases": [
+    "belem tower",
+    "torre de belém"
+   ],
+   "pop": 15,
+   "tags": {
+    "continent": "europe",
+    "height": 30,
+    "built": 1519,
+    "use": "other",
+    "tallest": false,
+    "lean": false,
+    "spire": false,
+    "twin": false,
+    "nickname": false,
+    "stone": true,
+    "named": false,
+    "capital": true,
+    "deck": true
+   }
+  },
+  {
+   "id": "campanile-di-san-marco",
+   "name": "Campanile di San Marco",
+   "aliases": [
+    "st mark's campanile"
+   ],
+   "pop": 15,
+   "tags": {
+    "continent": "europe",
+    "height": 99,
+    "built": 1912,
+    "use": "clock",
+    "tallest": false,
+    "lean": false,
+    "spire": true,
+    "twin": false,
+    "nickname": false,
+    "stone": true,
+    "named": false,
+    "capital": false,
+    "deck": true
+   }
+  },
+  {
+   "id": "milad-tower",
+   "name": "Milad Tower",
+   "pop": 10,
+   "tags": {
+    "continent": "asia",
+    "height": 435,
+    "built": 2007,
+    "use": "observation",
+    "tallest": false,
+    "lean": false,
+    "spire": true,
+    "twin": false,
+    "nickname": false,
+    "stone": false,
+    "named": false,
+    "capital": true,
+    "deck": true
+   }
+  },
+  {
+   "id": "kuala-lumpur-tower",
+   "name": "Kuala Lumpur Tower",
+   "aliases": [
+    "kl tower",
+    "menara kl"
+   ],
+   "pop": 10,
+   "tags": {
+    "continent": "asia",
+    "height": 421,
+    "built": 1995,
+    "use": "observation",
+    "tallest": false,
+    "lean": false,
+    "spire": true,
+    "twin": false,
+    "nickname": false,
+    "stone": false,
+    "named": false,
+    "capital": true,
+    "deck": true
+   }
+  },
+  {
+   "id": "international-commerce-centre",
+   "name": "International Commerce Centre",
+   "aliases": [
+    "icc"
+   ],
+   "pop": 10,
+   "tags": {
+    "continent": "asia",
+    "height": 484,
+    "built": 2010,
+    "use": "mixed",
+    "tallest": false,
+    "lean": false,
+    "spire": false,
+    "twin": false,
+    "nickname": false,
+    "stone": false,
+    "named": false,
+    "capital": false,
+    "deck": true
+   }
+  },
+  {
+   "id": "torre-agbar",
+   "name": "Torre Agbar",
+   "aliases": [
+    "torre glòries",
+    "torre glories"
+   ],
+   "pop": 10,
+   "tags": {
+    "continent": "europe",
+    "height": 144,
+    "built": 2005,
+    "use": "office",
+    "tallest": false,
+    "lean": false,
+    "spire": false,
+    "twin": false,
+    "nickname": false,
+    "stone": false,
+    "named": true,
+    "capital": false,
+    "deck": false
+   }
+  },
+  {
+   "id": "cheesegrater",
+   "name": "Cheesegrater",
+   "aliases": [
+    "leadenhall building"
+   ],
+   "pop": 10,
+   "tags": {
+    "continent": "europe",
+    "height": 225,
+    "built": 2014,
+    "use": "office",
+    "tallest": false,
+    "lean": false,
+    "spire": false,
+    "twin": false,
+    "nickname": true,
+    "stone": false,
+    "named": false,
+    "capital": true,
+    "deck": false
+   }
+  },
+  {
+   "id": "salesforce-tower",
+   "name": "Salesforce Tower",
+   "pop": 10,
+   "tags": {
+    "continent": "northamerica",
+    "height": 326,
+    "built": 2018,
+    "use": "office",
+    "tallest": false,
+    "lean": false,
+    "spire": false,
+    "twin": false,
+    "nickname": false,
+    "stone": false,
+    "named": true,
+    "capital": false,
+    "deck": false
+   }
+  },
+  {
+   "id": "432-park-avenue",
+   "name": "432 Park Avenue",
+   "pop": 10,
+   "tags": {
+    "continent": "northamerica",
+    "height": 426,
+    "built": 2015,
+    "use": "mixed",
+    "tallest": false,
+    "lean": false,
+    "spire": false,
+    "twin": false,
+    "nickname": false,
+    "stone": false,
+    "named": false,
+    "capital": false,
+    "deck": false
+   }
+  },
+  {
+   "id": "kingdom-centre",
+   "name": "Kingdom Centre",
+   "aliases": [
+    "kingdom tower"
+   ],
+   "pop": 10,
+   "tags": {
+    "continent": "asia",
+    "height": 302,
+    "built": 2002,
+    "use": "mixed",
+    "tallest": false,
+    "lean": false,
+    "spire": false,
+    "twin": false,
+    "nickname": false,
+    "stone": false,
+    "named": false,
+    "capital": true,
+    "deck": true
+   }
+  },
+  {
+   "id": "lakhta-center",
+   "name": "Lakhta Center",
+   "pop": 10,
+   "tags": {
+    "continent": "europe",
+    "height": 462,
+    "built": 2019,
+    "use": "office",
+    "tallest": false,
+    "lean": false,
+    "spire": true,
+    "twin": false,
+    "nickname": false,
+    "stone": false,
+    "named": false,
+    "capital": false,
+    "deck": true
+   }
+  },
+  {
+   "id": "ryugyong-hotel",
+   "name": "Ryugyong Hotel",
+   "pop": 10,
+   "tags": {
+    "continent": "asia",
+    "height": 330,
+    "built": 2012,
+    "use": "hotel",
+    "tallest": false,
+    "lean": false,
+    "spire": false,
+    "twin": false,
+    "nickname": false,
+    "stone": false,
+    "named": false,
+    "capital": true,
+    "deck": false
+   }
+  },
+  {
+   "id": "spasskaya-tower",
+   "name": "Spasskaya Tower",
+   "aliases": [
+    "spasskaya"
+   ],
+   "pop": 10,
+   "tags": {
+    "continent": "europe",
+    "height": 71,
+    "built": 1491,
+    "use": "clock",
+    "tallest": false,
+    "lean": false,
+    "spire": true,
+    "twin": false,
+    "nickname": false,
+    "stone": true,
+    "named": false,
+    "capital": true,
+    "deck": false
+   }
+  },
+  {
+   "id": "giralda",
+   "name": "Giralda",
+   "aliases": [
+    "la giralda"
+   ],
+   "pop": 10,
+   "tags": {
+    "continent": "europe",
+    "height": 104,
+    "built": 1198,
+    "use": "clock",
+    "tallest": false,
+    "lean": false,
+    "spire": true,
+    "twin": false,
+    "nickname": false,
+    "stone": true,
+    "named": false,
+    "capital": false,
+    "deck": true
+   }
+  },
+  {
+   "id": "seoul-tower",
+   "name": "Seoul Tower",
+   "aliases": [
+    "n seoul tower",
+    "namsan tower"
+   ],
+   "pop": 10,
+   "tags": {
+    "continent": "asia",
+    "height": 236,
+    "built": 1971,
+    "use": "observation",
+    "tallest": false,
+    "lean": false,
+    "spire": true,
+    "twin": false,
+    "nickname": false,
+    "stone": false,
+    "named": false,
+    "capital": true,
+    "deck": true
+   }
+  },
+  {
+   "id": "central-park-tower",
+   "name": "Central Park Tower",
+   "pop": 5,
+   "tags": {
+    "continent": "northamerica",
+    "height": 472,
+    "built": 2020,
+    "use": "mixed",
+    "tallest": false,
+    "lean": false,
+    "spire": false,
+    "twin": false,
+    "nickname": false,
+    "stone": false,
+    "named": false,
+    "capital": false,
+    "deck": false
+   }
+  },
+  {
+   "id": "torre-del-mangia",
+   "name": "Torre del Mangia",
+   "pop": 5,
+   "tags": {
+    "continent": "europe",
+    "height": 102,
+    "built": 1348,
+    "use": "clock",
+    "tallest": false,
+    "lean": false,
+    "spire": false,
+    "twin": false,
+    "nickname": false,
+    "stone": true,
+    "named": false,
+    "capital": false,
+    "deck": true
+   }
+  },
+  {
+   "id": "euromast",
+   "name": "Euromast",
+   "pop": 5,
+   "tags": {
+    "continent": "europe",
+    "height": 185,
+    "built": 1960,
+    "use": "observation",
+    "tallest": false,
+    "lean": false,
+    "spire": true,
+    "twin": false,
+    "nickname": false,
+    "stone": false,
+    "named": false,
+    "capital": false,
+    "deck": true
+   }
+  },
+  {
+   "id": "hearst-tower",
+   "name": "Hearst Tower",
+   "pop": 5,
+   "tags": {
+    "continent": "northamerica",
+    "height": 182,
+    "built": 2006,
+    "use": "office",
+    "tallest": false,
+    "lean": false,
+    "spire": false,
+    "twin": false,
+    "nickname": false,
+    "stone": false,
+    "named": true,
+    "capital": false,
+    "deck": false
+   }
+  }
+ ]
+}

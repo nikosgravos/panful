@@ -1,0 +1,50 @@
+{
+  "id": "detective-amateur",
+  "area": "screen",
+  "prompt": "Name a fictional detective",
+  "poolId": "detective",
+  "difficulty": "medium",
+  "vein": "Old American amateurs from the screen",
+  "filters": [
+    {
+      "rule": "Not British",
+      "test": {
+        "tag": "from",
+        "op": "!=",
+        "value": "uk"
+      }
+    },
+    {
+      "rule": "First seen before 1975",
+      "test": {
+        "tag": "debut",
+        "op": "<",
+        "value": 1975
+      }
+    },
+    {
+      "rule": "Not in the police",
+      "test": {
+        "tag": "police",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Didn't start in a book",
+      "test": {
+        "tag": "medium",
+        "op": "!=",
+        "value": "book"
+      }
+    },
+    {
+      "rule": "A human",
+      "test": {
+        "tag": "human",
+        "op": "==",
+        "value": true
+      }
+    }
+  ]
+}

@@ -1,0 +1,1120 @@
+{
+ "id": "ancient",
+ "title": "Ancient Greeks and Romans",
+ "rules": "A real person from ancient Greece or Rome (Julius Caesar, Socrates, Cleopatra). Gods and myths don't count. civ = greek or roman (Cleopatra counts as Greek: her family was Macedonian Greek). role = what they're famous for: ruler, general, philosopher, writer (includes poets and historians), scientist (includes maths and medicine), other. bc = lived mostly before AD 1. violentdeath = was killed, executed or took their own life. emperor = a Roman emperor. woman = a woman. wrote = their own writings survive today. athens = lived and worked mainly in Athens. month = a month of the year is named after them. born = the year they were born (negative for BC, roughly).",
+ "source": "Hand-made list: scripts/pools/lists/ancient.txt (npm run pool:list ancient)",
+ "built": "2026-12-12",
+ "answers": [
+  {
+   "id": "julius-caesar",
+   "name": "Julius Caesar",
+   "aliases": [
+    "caesar"
+   ],
+   "pop": 100,
+   "tags": {
+    "civ": "roman",
+    "role": "ruler",
+    "bc": true,
+    "violentdeath": true,
+    "emperor": false,
+    "woman": false,
+    "wrote": true,
+    "athens": false,
+    "month": true,
+    "born": -100
+   }
+  },
+  {
+   "id": "alexander-the-great",
+   "name": "Alexander the Great",
+   "aliases": [
+    "alexander"
+   ],
+   "pop": 90,
+   "tags": {
+    "civ": "greek",
+    "role": "ruler",
+    "bc": true,
+    "violentdeath": false,
+    "emperor": false,
+    "woman": false,
+    "wrote": false,
+    "athens": false,
+    "month": false,
+    "born": -356
+   }
+  },
+  {
+   "id": "socrates",
+   "name": "Socrates",
+   "pop": 85,
+   "tags": {
+    "civ": "greek",
+    "role": "philosopher",
+    "bc": true,
+    "violentdeath": true,
+    "emperor": false,
+    "woman": false,
+    "wrote": false,
+    "athens": true,
+    "month": false,
+    "born": -470
+   }
+  },
+  {
+   "id": "cleopatra",
+   "name": "Cleopatra",
+   "pop": 85,
+   "tags": {
+    "civ": "greek",
+    "role": "ruler",
+    "bc": true,
+    "violentdeath": true,
+    "emperor": false,
+    "woman": true,
+    "wrote": false,
+    "athens": false,
+    "month": false,
+    "born": -69
+   }
+  },
+  {
+   "id": "plato",
+   "name": "Plato",
+   "pop": 80,
+   "tags": {
+    "civ": "greek",
+    "role": "philosopher",
+    "bc": true,
+    "violentdeath": false,
+    "emperor": false,
+    "woman": false,
+    "wrote": true,
+    "athens": true,
+    "month": false,
+    "born": -428
+   }
+  },
+  {
+   "id": "aristotle",
+   "name": "Aristotle",
+   "pop": 80,
+   "tags": {
+    "civ": "greek",
+    "role": "philosopher",
+    "bc": true,
+    "violentdeath": false,
+    "emperor": false,
+    "woman": false,
+    "wrote": true,
+    "athens": true,
+    "month": false,
+    "born": -384
+   }
+  },
+  {
+   "id": "nero",
+   "name": "Nero",
+   "pop": 75,
+   "tags": {
+    "civ": "roman",
+    "role": "ruler",
+    "bc": false,
+    "violentdeath": true,
+    "emperor": true,
+    "woman": false,
+    "wrote": false,
+    "athens": false,
+    "month": false,
+    "born": 37
+   }
+  },
+  {
+   "id": "augustus",
+   "name": "Augustus",
+   "aliases": [
+    "octavian",
+    "caesar augustus"
+   ],
+   "pop": 70,
+   "tags": {
+    "civ": "roman",
+    "role": "ruler",
+    "bc": true,
+    "violentdeath": false,
+    "emperor": true,
+    "woman": false,
+    "wrote": true,
+    "athens": false,
+    "month": true,
+    "born": -63
+   }
+  },
+  {
+   "id": "pythagoras",
+   "name": "Pythagoras",
+   "pop": 65,
+   "tags": {
+    "civ": "greek",
+    "role": "scientist",
+    "bc": true,
+    "violentdeath": false,
+    "emperor": false,
+    "woman": false,
+    "wrote": false,
+    "athens": false,
+    "month": false,
+    "born": -570
+   }
+  },
+  {
+   "id": "archimedes",
+   "name": "Archimedes",
+   "pop": 60,
+   "tags": {
+    "civ": "greek",
+    "role": "scientist",
+    "bc": true,
+    "violentdeath": true,
+    "emperor": false,
+    "woman": false,
+    "wrote": true,
+    "athens": false,
+    "month": false,
+    "born": -287
+   }
+  },
+  {
+   "id": "homer",
+   "name": "Homer",
+   "pop": 60,
+   "tags": {
+    "civ": "greek",
+    "role": "writer",
+    "bc": true,
+    "violentdeath": false,
+    "emperor": false,
+    "woman": false,
+    "wrote": true,
+    "athens": false,
+    "month": false,
+    "born": -750
+   }
+  },
+  {
+   "id": "mark-antony",
+   "name": "Mark Antony",
+   "aliases": [
+    "marc antony",
+    "marcus antonius"
+   ],
+   "pop": 55,
+   "tags": {
+    "civ": "roman",
+    "role": "general",
+    "bc": true,
+    "violentdeath": true,
+    "emperor": false,
+    "woman": false,
+    "wrote": false,
+    "athens": false,
+    "month": false,
+    "born": -83
+   }
+  },
+  {
+   "id": "caligula",
+   "name": "Caligula",
+   "pop": 55,
+   "tags": {
+    "civ": "roman",
+    "role": "ruler",
+    "bc": false,
+    "violentdeath": true,
+    "emperor": true,
+    "woman": false,
+    "wrote": false,
+    "athens": false,
+    "month": false,
+    "born": 12
+   }
+  },
+  {
+   "id": "spartacus",
+   "name": "Spartacus",
+   "pop": 55,
+   "tags": {
+    "civ": "roman",
+    "role": "other",
+    "bc": true,
+    "violentdeath": true,
+    "emperor": false,
+    "woman": false,
+    "wrote": false,
+    "athens": false,
+    "month": false,
+    "born": -103
+   }
+  },
+  {
+   "id": "leonidas",
+   "name": "Leonidas",
+   "aliases": [
+    "leonidas i"
+   ],
+   "pop": 50,
+   "tags": {
+    "civ": "greek",
+    "role": "ruler",
+    "bc": true,
+    "violentdeath": true,
+    "emperor": false,
+    "woman": false,
+    "wrote": false,
+    "athens": false,
+    "month": false,
+    "born": -540
+   }
+  },
+  {
+   "id": "marcus-aurelius",
+   "name": "Marcus Aurelius",
+   "pop": 50,
+   "tags": {
+    "civ": "roman",
+    "role": "ruler",
+    "bc": false,
+    "violentdeath": false,
+    "emperor": true,
+    "woman": false,
+    "wrote": true,
+    "athens": false,
+    "month": false,
+    "born": 121
+   }
+  },
+  {
+   "id": "hippocrates",
+   "name": "Hippocrates",
+   "pop": 45,
+   "tags": {
+    "civ": "greek",
+    "role": "scientist",
+    "bc": true,
+    "violentdeath": false,
+    "emperor": false,
+    "woman": false,
+    "wrote": true,
+    "athens": false,
+    "month": false,
+    "born": -460
+   }
+  },
+  {
+   "id": "brutus",
+   "name": "Brutus",
+   "aliases": [
+    "marcus brutus"
+   ],
+   "pop": 40,
+   "tags": {
+    "civ": "roman",
+    "role": "other",
+    "bc": true,
+    "violentdeath": true,
+    "emperor": false,
+    "woman": false,
+    "wrote": false,
+    "athens": false,
+    "month": false,
+    "born": -85
+   }
+  },
+  {
+   "id": "euclid",
+   "name": "Euclid",
+   "pop": 40,
+   "tags": {
+    "civ": "greek",
+    "role": "scientist",
+    "bc": true,
+    "violentdeath": false,
+    "emperor": false,
+    "woman": false,
+    "wrote": true,
+    "athens": false,
+    "month": false,
+    "born": -325
+   }
+  },
+  {
+   "id": "hadrian",
+   "name": "Hadrian",
+   "pop": 40,
+   "tags": {
+    "civ": "roman",
+    "role": "ruler",
+    "bc": false,
+    "violentdeath": false,
+    "emperor": true,
+    "woman": false,
+    "wrote": false,
+    "athens": false,
+    "month": false,
+    "born": 76
+   }
+  },
+  {
+   "id": "constantine",
+   "name": "Constantine",
+   "aliases": [
+    "constantine the great"
+   ],
+   "pop": 40,
+   "tags": {
+    "civ": "roman",
+    "role": "ruler",
+    "bc": false,
+    "violentdeath": false,
+    "emperor": true,
+    "woman": false,
+    "wrote": false,
+    "athens": false,
+    "month": false,
+    "born": 272
+   }
+  },
+  {
+   "id": "pericles",
+   "name": "Pericles",
+   "pop": 35,
+   "tags": {
+    "civ": "greek",
+    "role": "ruler",
+    "bc": true,
+    "violentdeath": false,
+    "emperor": false,
+    "woman": false,
+    "wrote": false,
+    "athens": true,
+    "month": false,
+    "born": -495
+   }
+  },
+  {
+   "id": "aesop",
+   "name": "Aesop",
+   "pop": 35,
+   "tags": {
+    "civ": "greek",
+    "role": "writer",
+    "bc": true,
+    "violentdeath": true,
+    "emperor": false,
+    "woman": false,
+    "wrote": false,
+    "athens": false,
+    "month": false,
+    "born": -620
+   }
+  },
+  {
+   "id": "cicero",
+   "name": "Cicero",
+   "pop": 35,
+   "tags": {
+    "civ": "roman",
+    "role": "writer",
+    "bc": true,
+    "violentdeath": true,
+    "emperor": false,
+    "woman": false,
+    "wrote": true,
+    "athens": false,
+    "month": false,
+    "born": -106
+   }
+  },
+  {
+   "id": "herodotus",
+   "name": "Herodotus",
+   "pop": 30,
+   "tags": {
+    "civ": "greek",
+    "role": "writer",
+    "bc": true,
+    "violentdeath": false,
+    "emperor": false,
+    "woman": false,
+    "wrote": true,
+    "athens": false,
+    "month": false,
+    "born": -484
+   }
+  },
+  {
+   "id": "sophocles",
+   "name": "Sophocles",
+   "pop": 30,
+   "tags": {
+    "civ": "greek",
+    "role": "writer",
+    "bc": true,
+    "violentdeath": false,
+    "emperor": false,
+    "woman": false,
+    "wrote": true,
+    "athens": true,
+    "month": false,
+    "born": -497
+   }
+  },
+  {
+   "id": "diogenes",
+   "name": "Diogenes",
+   "pop": 30,
+   "tags": {
+    "civ": "greek",
+    "role": "philosopher",
+    "bc": true,
+    "violentdeath": false,
+    "emperor": false,
+    "woman": false,
+    "wrote": false,
+    "athens": true,
+    "month": false,
+    "born": -412
+   }
+  },
+  {
+   "id": "claudius",
+   "name": "Claudius",
+   "pop": 30,
+   "tags": {
+    "civ": "roman",
+    "role": "ruler",
+    "bc": false,
+    "violentdeath": true,
+    "emperor": true,
+    "woman": false,
+    "wrote": false,
+    "athens": false,
+    "month": false,
+    "born": -10
+   }
+  },
+  {
+   "id": "commodus",
+   "name": "Commodus",
+   "pop": 30,
+   "tags": {
+    "civ": "roman",
+    "role": "ruler",
+    "bc": false,
+    "violentdeath": true,
+    "emperor": true,
+    "woman": false,
+    "wrote": false,
+    "athens": false,
+    "month": false,
+    "born": 161
+   }
+  },
+  {
+   "id": "virgil",
+   "name": "Virgil",
+   "aliases": [
+    "vergil"
+   ],
+   "pop": 30,
+   "tags": {
+    "civ": "roman",
+    "role": "writer",
+    "bc": true,
+    "violentdeath": false,
+    "emperor": false,
+    "woman": false,
+    "wrote": true,
+    "athens": false,
+    "month": false,
+    "born": -70
+   }
+  },
+  {
+   "id": "pompey",
+   "name": "Pompey",
+   "aliases": [
+    "pompey the great"
+   ],
+   "pop": 30,
+   "tags": {
+    "civ": "roman",
+    "role": "general",
+    "bc": true,
+    "violentdeath": true,
+    "emperor": false,
+    "woman": false,
+    "wrote": false,
+    "athens": false,
+    "month": false,
+    "born": -106
+   }
+  },
+  {
+   "id": "sappho",
+   "name": "Sappho",
+   "pop": 25,
+   "tags": {
+    "civ": "greek",
+    "role": "writer",
+    "bc": true,
+    "violentdeath": false,
+    "emperor": false,
+    "woman": true,
+    "wrote": true,
+    "athens": false,
+    "month": false,
+    "born": -630
+   }
+  },
+  {
+   "id": "tiberius",
+   "name": "Tiberius",
+   "pop": 25,
+   "tags": {
+    "civ": "roman",
+    "role": "ruler",
+    "bc": false,
+    "violentdeath": false,
+    "emperor": true,
+    "woman": false,
+    "wrote": false,
+    "athens": false,
+    "month": false,
+    "born": -42
+   }
+  },
+  {
+   "id": "trajan",
+   "name": "Trajan",
+   "pop": 25,
+   "tags": {
+    "civ": "roman",
+    "role": "ruler",
+    "bc": false,
+    "violentdeath": false,
+    "emperor": true,
+    "woman": false,
+    "wrote": false,
+    "athens": false,
+    "month": false,
+    "born": 53
+   }
+  },
+  {
+   "id": "ovid",
+   "name": "Ovid",
+   "pop": 25,
+   "tags": {
+    "civ": "roman",
+    "role": "writer",
+    "bc": true,
+    "violentdeath": false,
+    "emperor": false,
+    "woman": false,
+    "wrote": true,
+    "athens": false,
+    "month": false,
+    "born": -43
+   }
+  },
+  {
+   "id": "seneca",
+   "name": "Seneca",
+   "pop": 25,
+   "tags": {
+    "civ": "roman",
+    "role": "philosopher",
+    "bc": false,
+    "violentdeath": true,
+    "emperor": false,
+    "woman": false,
+    "wrote": true,
+    "athens": false,
+    "month": false,
+    "born": -4
+   }
+  },
+  {
+   "id": "vespasian",
+   "name": "Vespasian",
+   "pop": 20,
+   "tags": {
+    "civ": "roman",
+    "role": "ruler",
+    "bc": false,
+    "violentdeath": false,
+    "emperor": true,
+    "woman": false,
+    "wrote": false,
+    "athens": false,
+    "month": false,
+    "born": 9
+   }
+  },
+  {
+   "id": "pliny-the-elder",
+   "name": "Pliny the Elder",
+   "aliases": [
+    "pliny"
+   ],
+   "pop": 20,
+   "tags": {
+    "civ": "roman",
+    "role": "writer",
+    "bc": false,
+    "violentdeath": false,
+    "emperor": false,
+    "woman": false,
+    "wrote": true,
+    "athens": false,
+    "month": false,
+    "born": 23
+   }
+  },
+  {
+   "id": "crassus",
+   "name": "Crassus",
+   "pop": 20,
+   "tags": {
+    "civ": "roman",
+    "role": "general",
+    "bc": true,
+    "violentdeath": true,
+    "emperor": false,
+    "woman": false,
+    "wrote": false,
+    "athens": false,
+    "month": false,
+    "born": -115
+   }
+  },
+  {
+   "id": "epicurus",
+   "name": "Epicurus",
+   "pop": 20,
+   "tags": {
+    "civ": "greek",
+    "role": "philosopher",
+    "bc": true,
+    "violentdeath": false,
+    "emperor": false,
+    "woman": false,
+    "wrote": true,
+    "athens": true,
+    "month": false,
+    "born": -341
+   }
+  },
+  {
+   "id": "thales",
+   "name": "Thales",
+   "aliases": [
+    "thales of miletus"
+   ],
+   "pop": 20,
+   "tags": {
+    "civ": "greek",
+    "role": "scientist",
+    "bc": true,
+    "violentdeath": false,
+    "emperor": false,
+    "woman": false,
+    "wrote": false,
+    "athens": false,
+    "month": false,
+    "born": -626
+   }
+  },
+  {
+   "id": "philip-ii-of-macedon",
+   "name": "Philip II of Macedon",
+   "aliases": [
+    "philip of macedon",
+    "philip ii"
+   ],
+   "pop": 20,
+   "tags": {
+    "civ": "greek",
+    "role": "ruler",
+    "bc": true,
+    "violentdeath": true,
+    "emperor": false,
+    "woman": false,
+    "wrote": false,
+    "athens": false,
+    "month": false,
+    "born": -382
+   }
+  },
+  {
+   "id": "ptolemy",
+   "name": "Ptolemy",
+   "aliases": [
+    "claudius ptolemy"
+   ],
+   "pop": 20,
+   "tags": {
+    "civ": "greek",
+    "role": "scientist",
+    "bc": false,
+    "violentdeath": false,
+    "emperor": false,
+    "woman": false,
+    "wrote": true,
+    "athens": false,
+    "month": false,
+    "born": 100
+   }
+  },
+  {
+   "id": "hypatia",
+   "name": "Hypatia",
+   "pop": 20,
+   "tags": {
+    "civ": "greek",
+    "role": "scientist",
+    "bc": false,
+    "violentdeath": true,
+    "emperor": false,
+    "woman": true,
+    "wrote": false,
+    "athens": false,
+    "month": false,
+    "born": 360
+   }
+  },
+  {
+   "id": "democritus",
+   "name": "Democritus",
+   "pop": 15,
+   "tags": {
+    "civ": "greek",
+    "role": "philosopher",
+    "bc": true,
+    "violentdeath": false,
+    "emperor": false,
+    "woman": false,
+    "wrote": false,
+    "athens": false,
+    "month": false,
+    "born": -460
+   }
+  },
+  {
+   "id": "demosthenes",
+   "name": "Demosthenes",
+   "pop": 15,
+   "tags": {
+    "civ": "greek",
+    "role": "other",
+    "bc": true,
+    "violentdeath": true,
+    "emperor": false,
+    "woman": false,
+    "wrote": true,
+    "athens": true,
+    "month": false,
+    "born": -384
+   }
+  },
+  {
+   "id": "solon",
+   "name": "Solon",
+   "pop": 15,
+   "tags": {
+    "civ": "greek",
+    "role": "ruler",
+    "bc": true,
+    "violentdeath": false,
+    "emperor": false,
+    "woman": false,
+    "wrote": false,
+    "athens": true,
+    "month": false,
+    "born": -630
+   }
+  },
+  {
+   "id": "aeschylus",
+   "name": "Aeschylus",
+   "pop": 15,
+   "tags": {
+    "civ": "greek",
+    "role": "writer",
+    "bc": true,
+    "violentdeath": false,
+    "emperor": false,
+    "woman": false,
+    "wrote": true,
+    "athens": true,
+    "month": false,
+    "born": -525
+   }
+  },
+  {
+   "id": "euripides",
+   "name": "Euripides",
+   "pop": 15,
+   "tags": {
+    "civ": "greek",
+    "role": "writer",
+    "bc": true,
+    "violentdeath": false,
+    "emperor": false,
+    "woman": false,
+    "wrote": true,
+    "athens": true,
+    "month": false,
+    "born": -480
+   }
+  },
+  {
+   "id": "aristophanes",
+   "name": "Aristophanes",
+   "pop": 15,
+   "tags": {
+    "civ": "greek",
+    "role": "writer",
+    "bc": true,
+    "violentdeath": false,
+    "emperor": false,
+    "woman": false,
+    "wrote": true,
+    "athens": true,
+    "month": false,
+    "born": -446
+   }
+  },
+  {
+   "id": "livy",
+   "name": "Livy",
+   "pop": 15,
+   "tags": {
+    "civ": "roman",
+    "role": "writer",
+    "bc": true,
+    "violentdeath": false,
+    "emperor": false,
+    "woman": false,
+    "wrote": true,
+    "athens": false,
+    "month": false,
+    "born": -59
+   }
+  },
+  {
+   "id": "tacitus",
+   "name": "Tacitus",
+   "pop": 15,
+   "tags": {
+    "civ": "roman",
+    "role": "writer",
+    "bc": false,
+    "violentdeath": false,
+    "emperor": false,
+    "woman": false,
+    "wrote": true,
+    "athens": false,
+    "month": false,
+    "born": 56
+   }
+  },
+  {
+   "id": "galen",
+   "name": "Galen",
+   "pop": 15,
+   "tags": {
+    "civ": "greek",
+    "role": "scientist",
+    "bc": false,
+    "violentdeath": false,
+    "emperor": false,
+    "woman": false,
+    "wrote": true,
+    "athens": false,
+    "month": false,
+    "born": 129
+   }
+  },
+  {
+   "id": "agrippina",
+   "name": "Agrippina",
+   "aliases": [
+    "agrippina the younger"
+   ],
+   "pop": 15,
+   "tags": {
+    "civ": "roman",
+    "role": "other",
+    "bc": false,
+    "violentdeath": true,
+    "emperor": false,
+    "woman": true,
+    "wrote": false,
+    "athens": false,
+    "month": false,
+    "born": 15
+   }
+  },
+  {
+   "id": "scipio-africanus",
+   "name": "Scipio Africanus",
+   "aliases": [
+    "scipio"
+   ],
+   "pop": 15,
+   "tags": {
+    "civ": "roman",
+    "role": "general",
+    "bc": true,
+    "violentdeath": false,
+    "emperor": false,
+    "woman": false,
+    "wrote": false,
+    "athens": false,
+    "month": false,
+    "born": -236
+   }
+  },
+  {
+   "id": "diocletian",
+   "name": "Diocletian",
+   "pop": 15,
+   "tags": {
+    "civ": "roman",
+    "role": "ruler",
+    "bc": false,
+    "violentdeath": false,
+    "emperor": true,
+    "woman": false,
+    "wrote": false,
+    "athens": false,
+    "month": false,
+    "born": 244
+   }
+  },
+  {
+   "id": "themistocles",
+   "name": "Themistocles",
+   "pop": 15,
+   "tags": {
+    "civ": "greek",
+    "role": "general",
+    "bc": true,
+    "violentdeath": false,
+    "emperor": false,
+    "woman": false,
+    "wrote": false,
+    "athens": true,
+    "month": false,
+    "born": -524
+   }
+  },
+  {
+   "id": "livia",
+   "name": "Livia",
+   "aliases": [
+    "livia drusilla"
+   ],
+   "pop": 10,
+   "tags": {
+    "civ": "roman",
+    "role": "other",
+    "bc": true,
+    "violentdeath": false,
+    "emperor": false,
+    "woman": true,
+    "wrote": false,
+    "athens": false,
+    "month": false,
+    "born": -58
+   }
+  },
+  {
+   "id": "cato-the-elder",
+   "name": "Cato the Elder",
+   "aliases": [
+    "cato"
+   ],
+   "pop": 10,
+   "tags": {
+    "civ": "roman",
+    "role": "other",
+    "bc": true,
+    "violentdeath": false,
+    "emperor": false,
+    "woman": false,
+    "wrote": true,
+    "athens": false,
+    "month": false,
+    "born": -234
+   }
+  },
+  {
+   "id": "septimius-severus",
+   "name": "Septimius Severus",
+   "pop": 10,
+   "tags": {
+    "civ": "roman",
+    "role": "ruler",
+    "bc": false,
+    "violentdeath": false,
+    "emperor": true,
+    "woman": false,
+    "wrote": false,
+    "athens": false,
+    "month": false,
+    "born": 145
+   }
+  },
+  {
+   "id": "zeno",
+   "name": "Zeno",
+   "aliases": [
+    "zeno of citium"
+   ],
+   "pop": 10,
+   "tags": {
+    "civ": "greek",
+    "role": "philosopher",
+    "bc": true,
+    "violentdeath": false,
+    "emperor": false,
+    "woman": false,
+    "wrote": false,
+    "athens": true,
+    "month": false,
+    "born": -334
+   }
+  },
+  {
+   "id": "romulus-augustulus",
+   "name": "Romulus Augustulus",
+   "pop": 5,
+   "tags": {
+    "civ": "roman",
+    "role": "ruler",
+    "bc": false,
+    "violentdeath": false,
+    "emperor": true,
+    "woman": false,
+    "wrote": false,
+    "athens": false,
+    "month": false,
+    "born": 461
+   }
+  }
+ ]
+}

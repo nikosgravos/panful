@@ -1,0 +1,1644 @@
+{
+ "id": "natpark",
+ "title": "National parks",
+ "rules": "A national park or famous nature reserve, by its usual name (Yellowstone, Serengeti, Kruger, Lake District). continent = northamerica, southamerica, europe, africa, asia, oceania. founded = the year it became a national park or reserve. area = roughly how big it is, in thousand square kilometres. mountains = mainly mountains. safari = famous for safaris to see big animals. volcano = has a volcano or volcanic features (geysers, hot springs). waterfall = famous for a waterfall. coast = reaches the sea coast. desert = mostly desert. glacier = has glaciers. heritage = a UNESCO World Heritage site. namedperson = named after a person. usa = in the USA. canyon = famous for a canyon or gorge.",
+ "source": "Hand-made list: scripts/pools/lists/natpark.txt (npm run pool:list natpark)",
+ "built": "2026-12-12",
+ "answers": [
+  {
+   "id": "yellowstone",
+   "name": "Yellowstone",
+   "aliases": [
+    "yellowstone national park"
+   ],
+   "pop": 100,
+   "tags": {
+    "continent": "northamerica",
+    "founded": 1872,
+    "area": 9,
+    "mountains": true,
+    "safari": false,
+    "volcano": true,
+    "waterfall": true,
+    "coast": false,
+    "desert": false,
+    "glacier": false,
+    "heritage": true,
+    "namedperson": false,
+    "usa": true,
+    "canyon": true
+   }
+  },
+  {
+   "id": "yosemite",
+   "name": "Yosemite",
+   "aliases": [
+    "yosemite national park"
+   ],
+   "pop": 95,
+   "tags": {
+    "continent": "northamerica",
+    "founded": 1890,
+    "area": 3,
+    "mountains": true,
+    "safari": false,
+    "volcano": false,
+    "waterfall": true,
+    "coast": false,
+    "desert": false,
+    "glacier": false,
+    "heritage": true,
+    "namedperson": false,
+    "usa": true,
+    "canyon": false
+   }
+  },
+  {
+   "id": "grand-canyon",
+   "name": "Grand Canyon",
+   "aliases": [
+    "grand canyon national park"
+   ],
+   "pop": 95,
+   "tags": {
+    "continent": "northamerica",
+    "founded": 1919,
+    "area": 4.9,
+    "mountains": false,
+    "safari": false,
+    "volcano": false,
+    "waterfall": false,
+    "coast": false,
+    "desert": true,
+    "glacier": false,
+    "heritage": true,
+    "namedperson": false,
+    "usa": true,
+    "canyon": true
+   }
+  },
+  {
+   "id": "serengeti",
+   "name": "Serengeti",
+   "aliases": [
+    "serengeti national park"
+   ],
+   "pop": 85,
+   "tags": {
+    "continent": "africa",
+    "founded": 1951,
+    "area": 14.8,
+    "mountains": false,
+    "safari": true,
+    "volcano": false,
+    "waterfall": false,
+    "coast": false,
+    "desert": false,
+    "glacier": false,
+    "heritage": true,
+    "namedperson": false,
+    "usa": false,
+    "canyon": false
+   }
+  },
+  {
+   "id": "kruger",
+   "name": "Kruger",
+   "aliases": [
+    "kruger national park",
+    "kruger park"
+   ],
+   "pop": 80,
+   "tags": {
+    "continent": "africa",
+    "founded": 1926,
+    "area": 19.5,
+    "mountains": false,
+    "safari": true,
+    "volcano": false,
+    "waterfall": false,
+    "coast": false,
+    "desert": false,
+    "glacier": false,
+    "heritage": false,
+    "namedperson": true,
+    "usa": false,
+    "canyon": false
+   }
+  },
+  {
+   "id": "banff",
+   "name": "Banff",
+   "aliases": [
+    "banff national park"
+   ],
+   "pop": 70,
+   "tags": {
+    "continent": "northamerica",
+    "founded": 1885,
+    "area": 6.6,
+    "mountains": true,
+    "safari": false,
+    "volcano": true,
+    "waterfall": false,
+    "coast": false,
+    "desert": false,
+    "glacier": true,
+    "heritage": true,
+    "namedperson": false,
+    "usa": false,
+    "canyon": false
+   }
+  },
+  {
+   "id": "masai-mara",
+   "name": "Masai Mara",
+   "aliases": [
+    "maasai mara"
+   ],
+   "pop": 70,
+   "tags": {
+    "continent": "africa",
+    "founded": 1961,
+    "area": 1.5,
+    "mountains": false,
+    "safari": true,
+    "volcano": false,
+    "waterfall": false,
+    "coast": false,
+    "desert": false,
+    "glacier": false,
+    "heritage": false,
+    "namedperson": false,
+    "usa": false,
+    "canyon": false
+   }
+  },
+  {
+   "id": "zion",
+   "name": "Zion",
+   "aliases": [
+    "zion national park"
+   ],
+   "pop": 60,
+   "tags": {
+    "continent": "northamerica",
+    "founded": 1919,
+    "area": 0.6,
+    "mountains": false,
+    "safari": false,
+    "volcano": false,
+    "waterfall": false,
+    "coast": false,
+    "desert": true,
+    "glacier": false,
+    "heritage": false,
+    "namedperson": false,
+    "usa": true,
+    "canyon": true
+   }
+  },
+  {
+   "id": "everglades",
+   "name": "Everglades",
+   "aliases": [
+    "everglades national park"
+   ],
+   "pop": 60,
+   "tags": {
+    "continent": "northamerica",
+    "founded": 1947,
+    "area": 6.1,
+    "mountains": false,
+    "safari": false,
+    "volcano": false,
+    "waterfall": false,
+    "coast": true,
+    "desert": false,
+    "glacier": false,
+    "heritage": true,
+    "namedperson": false,
+    "usa": true,
+    "canyon": false
+   }
+  },
+  {
+   "id": "glacier-national-park",
+   "name": "Glacier National Park",
+   "aliases": [
+    "glacier"
+   ],
+   "pop": 45,
+   "tags": {
+    "continent": "northamerica",
+    "founded": 1910,
+    "area": 4.1,
+    "mountains": true,
+    "safari": false,
+    "volcano": false,
+    "waterfall": false,
+    "coast": false,
+    "desert": false,
+    "glacier": true,
+    "heritage": true,
+    "namedperson": false,
+    "usa": true,
+    "canyon": false
+   }
+  },
+  {
+   "id": "death-valley",
+   "name": "Death Valley",
+   "aliases": [
+    "death valley national park"
+   ],
+   "pop": 45,
+   "tags": {
+    "continent": "northamerica",
+    "founded": 1994,
+    "area": 13.8,
+    "mountains": false,
+    "safari": false,
+    "volcano": false,
+    "waterfall": false,
+    "coast": false,
+    "desert": true,
+    "glacier": false,
+    "heritage": false,
+    "namedperson": false,
+    "usa": true,
+    "canyon": true
+   }
+  },
+  {
+   "id": "lake-district",
+   "name": "Lake District",
+   "aliases": [
+    "the lakes"
+   ],
+   "pop": 45,
+   "tags": {
+    "continent": "europe",
+    "founded": 1951,
+    "area": 2.4,
+    "mountains": true,
+    "safari": false,
+    "volcano": false,
+    "waterfall": false,
+    "coast": true,
+    "desert": false,
+    "glacier": false,
+    "heritage": true,
+    "namedperson": false,
+    "usa": false,
+    "canyon": false
+   }
+  },
+  {
+   "id": "arches",
+   "name": "Arches",
+   "aliases": [
+    "arches national park"
+   ],
+   "pop": 40,
+   "tags": {
+    "continent": "northamerica",
+    "founded": 1971,
+    "area": 0.3,
+    "mountains": false,
+    "safari": false,
+    "volcano": false,
+    "waterfall": false,
+    "coast": false,
+    "desert": true,
+    "glacier": false,
+    "heritage": false,
+    "namedperson": false,
+    "usa": true,
+    "canyon": false
+   }
+  },
+  {
+   "id": "great-smoky-mountains",
+   "name": "Great Smoky Mountains",
+   "aliases": [
+    "smoky mountains",
+    "smokies"
+   ],
+   "pop": 40,
+   "tags": {
+    "continent": "northamerica",
+    "founded": 1934,
+    "area": 2.1,
+    "mountains": true,
+    "safari": false,
+    "volcano": false,
+    "waterfall": true,
+    "coast": false,
+    "desert": false,
+    "glacier": false,
+    "heritage": true,
+    "namedperson": false,
+    "usa": true,
+    "canyon": false
+   }
+  },
+  {
+   "id": "joshua-tree",
+   "name": "Joshua Tree",
+   "aliases": [
+    "joshua tree national park"
+   ],
+   "pop": 40,
+   "tags": {
+    "continent": "northamerica",
+    "founded": 1994,
+    "area": 3.2,
+    "mountains": false,
+    "safari": false,
+    "volcano": false,
+    "waterfall": false,
+    "coast": false,
+    "desert": true,
+    "glacier": false,
+    "heritage": false,
+    "namedperson": false,
+    "usa": true,
+    "canyon": false
+   }
+  },
+  {
+   "id": "galapagos",
+   "name": "Galápagos",
+   "aliases": [
+    "galapagos",
+    "galapagos islands"
+   ],
+   "pop": 40,
+   "tags": {
+    "continent": "southamerica",
+    "founded": 1959,
+    "area": 8,
+    "mountains": false,
+    "safari": false,
+    "volcano": true,
+    "waterfall": false,
+    "coast": true,
+    "desert": false,
+    "glacier": false,
+    "heritage": true,
+    "namedperson": false,
+    "usa": false,
+    "canyon": false
+   }
+  },
+  {
+   "id": "bryce-canyon",
+   "name": "Bryce Canyon",
+   "pop": 35,
+   "tags": {
+    "continent": "northamerica",
+    "founded": 1928,
+    "area": 0.1,
+    "mountains": false,
+    "safari": false,
+    "volcano": false,
+    "waterfall": false,
+    "coast": false,
+    "desert": true,
+    "glacier": false,
+    "heritage": false,
+    "namedperson": true,
+    "usa": true,
+    "canyon": true
+   }
+  },
+  {
+   "id": "rocky-mountain-national-park",
+   "name": "Rocky Mountain National Park",
+   "aliases": [
+    "rocky mountain"
+   ],
+   "pop": 35,
+   "tags": {
+    "continent": "northamerica",
+    "founded": 1915,
+    "area": 1.1,
+    "mountains": true,
+    "safari": false,
+    "volcano": false,
+    "waterfall": false,
+    "coast": false,
+    "desert": false,
+    "glacier": true,
+    "heritage": false,
+    "namedperson": false,
+    "usa": true,
+    "canyon": false
+   }
+  },
+  {
+   "id": "denali",
+   "name": "Denali",
+   "aliases": [
+    "denali national park"
+   ],
+   "pop": 35,
+   "tags": {
+    "continent": "northamerica",
+    "founded": 1917,
+    "area": 24.6,
+    "mountains": true,
+    "safari": false,
+    "volcano": false,
+    "waterfall": false,
+    "coast": false,
+    "desert": false,
+    "glacier": true,
+    "heritage": false,
+    "namedperson": false,
+    "usa": true,
+    "canyon": false
+   }
+  },
+  {
+   "id": "snowdonia",
+   "name": "Snowdonia",
+   "aliases": [
+    "eryri",
+    "snowdon"
+   ],
+   "pop": 35,
+   "tags": {
+    "continent": "europe",
+    "founded": 1951,
+    "area": 2.1,
+    "mountains": true,
+    "safari": false,
+    "volcano": false,
+    "waterfall": false,
+    "coast": true,
+    "desert": false,
+    "glacier": false,
+    "heritage": false,
+    "namedperson": false,
+    "usa": false,
+    "canyon": false
+   }
+  },
+  {
+   "id": "peak-district",
+   "name": "Peak District",
+   "aliases": [
+    "the peaks"
+   ],
+   "pop": 35,
+   "tags": {
+    "continent": "europe",
+    "founded": 1951,
+    "area": 1.4,
+    "mountains": false,
+    "safari": false,
+    "volcano": false,
+    "waterfall": false,
+    "coast": false,
+    "desert": false,
+    "glacier": false,
+    "heritage": false,
+    "namedperson": false,
+    "usa": false,
+    "canyon": false
+   }
+  },
+  {
+   "id": "kilimanjaro",
+   "name": "Kilimanjaro",
+   "aliases": [
+    "mount kilimanjaro"
+   ],
+   "pop": 35,
+   "tags": {
+    "continent": "africa",
+    "founded": 1973,
+    "area": 1.7,
+    "mountains": true,
+    "safari": false,
+    "volcano": true,
+    "waterfall": false,
+    "coast": false,
+    "desert": false,
+    "glacier": true,
+    "heritage": true,
+    "namedperson": false,
+    "usa": false,
+    "canyon": false
+   }
+  },
+  {
+   "id": "sequoia",
+   "name": "Sequoia",
+   "aliases": [
+    "sequoia national park"
+   ],
+   "pop": 30,
+   "tags": {
+    "continent": "northamerica",
+    "founded": 1890,
+    "area": 1.6,
+    "mountains": true,
+    "safari": false,
+    "volcano": false,
+    "waterfall": false,
+    "coast": false,
+    "desert": false,
+    "glacier": false,
+    "heritage": false,
+    "namedperson": false,
+    "usa": true,
+    "canyon": false
+   }
+  },
+  {
+   "id": "redwood",
+   "name": "Redwood",
+   "aliases": [
+    "redwood national park"
+   ],
+   "pop": 30,
+   "tags": {
+    "continent": "northamerica",
+    "founded": 1968,
+    "area": 0.5,
+    "mountains": false,
+    "safari": false,
+    "volcano": false,
+    "waterfall": false,
+    "coast": true,
+    "desert": false,
+    "glacier": false,
+    "heritage": true,
+    "namedperson": false,
+    "usa": true,
+    "canyon": false
+   }
+  },
+  {
+   "id": "kakadu",
+   "name": "Kakadu",
+   "aliases": [
+    "kakadu national park"
+   ],
+   "pop": 30,
+   "tags": {
+    "continent": "oceania",
+    "founded": 1979,
+    "area": 19.8,
+    "mountains": false,
+    "safari": false,
+    "volcano": false,
+    "waterfall": true,
+    "coast": true,
+    "desert": false,
+    "glacier": false,
+    "heritage": true,
+    "namedperson": false,
+    "usa": false,
+    "canyon": false
+   }
+  },
+  {
+   "id": "uluru-kata-tjuta",
+   "name": "Uluru-Kata Tjuta",
+   "aliases": [
+    "uluru",
+    "ayers rock"
+   ],
+   "pop": 30,
+   "tags": {
+    "continent": "oceania",
+    "founded": 1958,
+    "area": 1.3,
+    "mountains": false,
+    "safari": false,
+    "volcano": false,
+    "waterfall": false,
+    "coast": false,
+    "desert": true,
+    "glacier": false,
+    "heritage": true,
+    "namedperson": false,
+    "usa": false,
+    "canyon": false
+   }
+  },
+  {
+   "id": "torres-del-paine",
+   "name": "Torres del Paine",
+   "pop": 30,
+   "tags": {
+    "continent": "southamerica",
+    "founded": 1959,
+    "area": 1.8,
+    "mountains": true,
+    "safari": false,
+    "volcano": false,
+    "waterfall": false,
+    "coast": false,
+    "desert": false,
+    "glacier": true,
+    "heritage": false,
+    "namedperson": false,
+    "usa": false,
+    "canyon": false
+   }
+  },
+  {
+   "id": "iguazu",
+   "name": "Iguazú",
+   "aliases": [
+    "iguazu",
+    "iguacu",
+    "iguazu falls"
+   ],
+   "pop": 30,
+   "tags": {
+    "continent": "southamerica",
+    "founded": 1934,
+    "area": 0.7,
+    "mountains": false,
+    "safari": false,
+    "volcano": false,
+    "waterfall": true,
+    "coast": false,
+    "desert": false,
+    "glacier": false,
+    "heritage": true,
+    "namedperson": false,
+    "usa": false,
+    "canyon": false
+   }
+  },
+  {
+   "id": "plitvice-lakes",
+   "name": "Plitvice Lakes",
+   "aliases": [
+    "plitvice"
+   ],
+   "pop": 30,
+   "tags": {
+    "continent": "europe",
+    "founded": 1949,
+    "area": 0.3,
+    "mountains": false,
+    "safari": false,
+    "volcano": false,
+    "waterfall": true,
+    "coast": false,
+    "desert": false,
+    "glacier": false,
+    "heritage": true,
+    "namedperson": false,
+    "usa": false,
+    "canyon": false
+   }
+  },
+  {
+   "id": "ngorongoro",
+   "name": "Ngorongoro",
+   "aliases": [
+    "ngorongoro crater"
+   ],
+   "pop": 30,
+   "tags": {
+    "continent": "africa",
+    "founded": 1959,
+    "area": 8.3,
+    "mountains": false,
+    "safari": true,
+    "volcano": true,
+    "waterfall": false,
+    "coast": false,
+    "desert": false,
+    "glacier": false,
+    "heritage": true,
+    "namedperson": false,
+    "usa": false,
+    "canyon": false
+   }
+  },
+  {
+   "id": "victoria-falls",
+   "name": "Victoria Falls",
+   "aliases": [
+    "mosi-oa-tunya"
+   ],
+   "pop": 30,
+   "tags": {
+    "continent": "africa",
+    "founded": 1972,
+    "area": 0.1,
+    "mountains": false,
+    "safari": false,
+    "volcano": false,
+    "waterfall": true,
+    "coast": false,
+    "desert": false,
+    "glacier": false,
+    "heritage": true,
+    "namedperson": true,
+    "usa": false,
+    "canyon": true
+   }
+  },
+  {
+   "id": "jasper",
+   "name": "Jasper",
+   "aliases": [
+    "jasper national park"
+   ],
+   "pop": 30,
+   "tags": {
+    "continent": "northamerica",
+    "founded": 1907,
+    "area": 10.9,
+    "mountains": true,
+    "safari": false,
+    "volcano": false,
+    "waterfall": true,
+    "coast": false,
+    "desert": false,
+    "glacier": true,
+    "heritage": true,
+    "namedperson": true,
+    "usa": false,
+    "canyon": true
+   }
+  },
+  {
+   "id": "olympic-national-park",
+   "name": "Olympic National Park",
+   "aliases": [
+    "olympic"
+   ],
+   "pop": 25,
+   "tags": {
+    "continent": "northamerica",
+    "founded": 1938,
+    "area": 3.7,
+    "mountains": true,
+    "safari": false,
+    "volcano": false,
+    "waterfall": false,
+    "coast": true,
+    "desert": false,
+    "glacier": true,
+    "heritage": true,
+    "namedperson": false,
+    "usa": true,
+    "canyon": false
+   }
+  },
+  {
+   "id": "acadia",
+   "name": "Acadia",
+   "aliases": [
+    "acadia national park"
+   ],
+   "pop": 25,
+   "tags": {
+    "continent": "northamerica",
+    "founded": 1919,
+    "area": 0.2,
+    "mountains": false,
+    "safari": false,
+    "volcano": false,
+    "waterfall": false,
+    "coast": true,
+    "desert": false,
+    "glacier": false,
+    "heritage": false,
+    "namedperson": false,
+    "usa": true,
+    "canyon": false
+   }
+  },
+  {
+   "id": "grand-teton",
+   "name": "Grand Teton",
+   "aliases": [
+    "tetons"
+   ],
+   "pop": 25,
+   "tags": {
+    "continent": "northamerica",
+    "founded": 1929,
+    "area": 1.3,
+    "mountains": true,
+    "safari": false,
+    "volcano": false,
+    "waterfall": false,
+    "coast": false,
+    "desert": false,
+    "glacier": true,
+    "heritage": false,
+    "namedperson": false,
+    "usa": true,
+    "canyon": false
+   }
+  },
+  {
+   "id": "fiordland",
+   "name": "Fiordland",
+   "aliases": [
+    "milford sound"
+   ],
+   "pop": 25,
+   "tags": {
+    "continent": "oceania",
+    "founded": 1952,
+    "area": 12.6,
+    "mountains": true,
+    "safari": false,
+    "volcano": false,
+    "waterfall": true,
+    "coast": true,
+    "desert": false,
+    "glacier": true,
+    "heritage": true,
+    "namedperson": false,
+    "usa": false,
+    "canyon": false
+   }
+  },
+  {
+   "id": "dartmoor",
+   "name": "Dartmoor",
+   "pop": 25,
+   "tags": {
+    "continent": "europe",
+    "founded": 1951,
+    "area": 1,
+    "mountains": false,
+    "safari": false,
+    "volcano": false,
+    "waterfall": false,
+    "coast": false,
+    "desert": false,
+    "glacier": false,
+    "heritage": false,
+    "namedperson": false,
+    "usa": false,
+    "canyon": false
+   }
+  },
+  {
+   "id": "komodo",
+   "name": "Komodo",
+   "aliases": [
+    "komodo national park"
+   ],
+   "pop": 25,
+   "tags": {
+    "continent": "asia",
+    "founded": 1980,
+    "area": 1.8,
+    "mountains": false,
+    "safari": false,
+    "volcano": true,
+    "waterfall": false,
+    "coast": true,
+    "desert": false,
+    "glacier": false,
+    "heritage": true,
+    "namedperson": false,
+    "usa": false,
+    "canyon": false
+   }
+  },
+  {
+   "id": "table-mountain",
+   "name": "Table Mountain",
+   "pop": 25,
+   "tags": {
+    "continent": "africa",
+    "founded": 1998,
+    "area": 0.2,
+    "mountains": true,
+    "safari": false,
+    "volcano": false,
+    "waterfall": false,
+    "coast": true,
+    "desert": false,
+    "glacier": false,
+    "heritage": true,
+    "namedperson": false,
+    "usa": false,
+    "canyon": false
+   }
+  },
+  {
+   "id": "mount-rainier",
+   "name": "Mount Rainier",
+   "pop": 20,
+   "tags": {
+    "continent": "northamerica",
+    "founded": 1899,
+    "area": 1,
+    "mountains": true,
+    "safari": false,
+    "volcano": true,
+    "waterfall": false,
+    "coast": false,
+    "desert": false,
+    "glacier": true,
+    "heritage": false,
+    "namedperson": true,
+    "usa": true,
+    "canyon": false
+   }
+  },
+  {
+   "id": "hawaii-volcanoes",
+   "name": "Hawaii Volcanoes",
+   "aliases": [
+    "volcanoes national park"
+   ],
+   "pop": 20,
+   "tags": {
+    "continent": "oceania",
+    "founded": 1916,
+    "area": 1.3,
+    "mountains": false,
+    "safari": false,
+    "volcano": true,
+    "waterfall": false,
+    "coast": true,
+    "desert": false,
+    "glacier": false,
+    "heritage": true,
+    "namedperson": false,
+    "usa": true,
+    "canyon": false
+   }
+  },
+  {
+   "id": "cairngorms",
+   "name": "Cairngorms",
+   "aliases": [
+    "cairngorm"
+   ],
+   "pop": 20,
+   "tags": {
+    "continent": "europe",
+    "founded": 2003,
+    "area": 4.5,
+    "mountains": true,
+    "safari": false,
+    "volcano": false,
+    "waterfall": false,
+    "coast": false,
+    "desert": false,
+    "glacier": false,
+    "heritage": false,
+    "namedperson": false,
+    "usa": false,
+    "canyon": false
+   }
+  },
+  {
+   "id": "loch-lomond",
+   "name": "Loch Lomond",
+   "aliases": [
+    "loch lomond and the trossachs"
+   ],
+   "pop": 20,
+   "tags": {
+    "continent": "europe",
+    "founded": 2002,
+    "area": 1.9,
+    "mountains": true,
+    "safari": false,
+    "volcano": false,
+    "waterfall": false,
+    "coast": false,
+    "desert": false,
+    "glacier": false,
+    "heritage": false,
+    "namedperson": false,
+    "usa": false,
+    "canyon": false
+   }
+  },
+  {
+   "id": "cinque-terre",
+   "name": "Cinque Terre",
+   "pop": 20,
+   "tags": {
+    "continent": "europe",
+    "founded": 1999,
+    "area": 0.04,
+    "mountains": false,
+    "safari": false,
+    "volcano": false,
+    "waterfall": false,
+    "coast": true,
+    "desert": false,
+    "glacier": false,
+    "heritage": true,
+    "namedperson": false,
+    "usa": false,
+    "canyon": false
+   }
+  },
+  {
+   "id": "etosha",
+   "name": "Etosha",
+   "pop": 20,
+   "tags": {
+    "continent": "africa",
+    "founded": 1907,
+    "area": 22.3,
+    "mountains": false,
+    "safari": true,
+    "volcano": false,
+    "waterfall": false,
+    "coast": false,
+    "desert": true,
+    "glacier": false,
+    "heritage": false,
+    "namedperson": false,
+    "usa": false,
+    "canyon": false
+   }
+  },
+  {
+   "id": "blue-mountains",
+   "name": "Blue Mountains",
+   "pop": 20,
+   "tags": {
+    "continent": "oceania",
+    "founded": 1959,
+    "area": 2.7,
+    "mountains": true,
+    "safari": false,
+    "volcano": false,
+    "waterfall": true,
+    "coast": false,
+    "desert": false,
+    "glacier": false,
+    "heritage": true,
+    "namedperson": false,
+    "usa": false,
+    "canyon": true
+   }
+  },
+  {
+   "id": "zhangjiajie",
+   "name": "Zhangjiajie",
+   "aliases": [
+    "avatar mountains"
+   ],
+   "pop": 20,
+   "tags": {
+    "continent": "asia",
+    "founded": 1982,
+    "area": 0.05,
+    "mountains": true,
+    "safari": false,
+    "volcano": false,
+    "waterfall": false,
+    "coast": false,
+    "desert": false,
+    "glacier": false,
+    "heritage": true,
+    "namedperson": false,
+    "usa": false,
+    "canyon": false
+   }
+  },
+  {
+   "id": "okavango-delta",
+   "name": "Okavango Delta",
+   "aliases": [
+    "okavango",
+    "moremi"
+   ],
+   "pop": 20,
+   "tags": {
+    "continent": "africa",
+    "founded": 1963,
+    "area": 4.9,
+    "mountains": false,
+    "safari": true,
+    "volcano": false,
+    "waterfall": false,
+    "coast": false,
+    "desert": false,
+    "glacier": false,
+    "heritage": true,
+    "namedperson": false,
+    "usa": false,
+    "canyon": false
+   }
+  },
+  {
+   "id": "sagarmatha",
+   "name": "Sagarmatha",
+   "aliases": [
+    "everest national park"
+   ],
+   "pop": 15,
+   "tags": {
+    "continent": "asia",
+    "founded": 1976,
+    "area": 1.1,
+    "mountains": true,
+    "safari": false,
+    "volcano": false,
+    "waterfall": false,
+    "coast": false,
+    "desert": false,
+    "glacier": true,
+    "heritage": true,
+    "namedperson": false,
+    "usa": false,
+    "canyon": false
+   }
+  },
+  {
+   "id": "jim-corbett",
+   "name": "Jim Corbett",
+   "aliases": [
+    "corbett"
+   ],
+   "pop": 15,
+   "tags": {
+    "continent": "asia",
+    "founded": 1936,
+    "area": 0.5,
+    "mountains": false,
+    "safari": true,
+    "volcano": false,
+    "waterfall": false,
+    "coast": false,
+    "desert": false,
+    "glacier": false,
+    "heritage": false,
+    "namedperson": true,
+    "usa": false,
+    "canyon": false
+   }
+  },
+  {
+   "id": "ranthambore",
+   "name": "Ranthambore",
+   "pop": 15,
+   "tags": {
+    "continent": "asia",
+    "founded": 1980,
+    "area": 0.4,
+    "mountains": false,
+    "safari": true,
+    "volcano": false,
+    "waterfall": false,
+    "coast": false,
+    "desert": false,
+    "glacier": false,
+    "heritage": false,
+    "namedperson": false,
+    "usa": false,
+    "canyon": false
+   }
+  },
+  {
+   "id": "chobe",
+   "name": "Chobe",
+   "pop": 15,
+   "tags": {
+    "continent": "africa",
+    "founded": 1968,
+    "area": 11.7,
+    "mountains": false,
+    "safari": true,
+    "volcano": false,
+    "waterfall": false,
+    "coast": false,
+    "desert": false,
+    "glacier": false,
+    "heritage": false,
+    "namedperson": false,
+    "usa": false,
+    "canyon": false
+   }
+  },
+  {
+   "id": "virunga",
+   "name": "Virunga",
+   "pop": 15,
+   "tags": {
+    "continent": "africa",
+    "founded": 1925,
+    "area": 7.8,
+    "mountains": true,
+    "safari": false,
+    "volcano": true,
+    "waterfall": false,
+    "coast": false,
+    "desert": false,
+    "glacier": true,
+    "heritage": true,
+    "namedperson": false,
+    "usa": false,
+    "canyon": false
+   }
+  },
+  {
+   "id": "tsavo",
+   "name": "Tsavo",
+   "pop": 15,
+   "tags": {
+    "continent": "africa",
+    "founded": 1948,
+    "area": 22,
+    "mountains": false,
+    "safari": true,
+    "volcano": true,
+    "waterfall": false,
+    "coast": false,
+    "desert": false,
+    "glacier": false,
+    "heritage": false,
+    "namedperson": false,
+    "usa": false,
+    "canyon": false
+   }
+  },
+  {
+   "id": "amboseli",
+   "name": "Amboseli",
+   "pop": 15,
+   "tags": {
+    "continent": "africa",
+    "founded": 1974,
+    "area": 0.4,
+    "mountains": false,
+    "safari": true,
+    "volcano": false,
+    "waterfall": false,
+    "coast": false,
+    "desert": false,
+    "glacier": false,
+    "heritage": false,
+    "namedperson": false,
+    "usa": false,
+    "canyon": false
+   }
+  },
+  {
+   "id": "daintree",
+   "name": "Daintree",
+   "aliases": [
+    "daintree rainforest"
+   ],
+   "pop": 15,
+   "tags": {
+    "continent": "oceania",
+    "founded": 1981,
+    "area": 1.2,
+    "mountains": false,
+    "safari": false,
+    "volcano": false,
+    "waterfall": false,
+    "coast": true,
+    "desert": false,
+    "glacier": false,
+    "heritage": true,
+    "namedperson": false,
+    "usa": false,
+    "canyon": false
+   }
+  },
+  {
+   "id": "tongariro",
+   "name": "Tongariro",
+   "pop": 15,
+   "tags": {
+    "continent": "oceania",
+    "founded": 1887,
+    "area": 0.8,
+    "mountains": true,
+    "safari": false,
+    "volcano": true,
+    "waterfall": false,
+    "coast": false,
+    "desert": false,
+    "glacier": false,
+    "heritage": true,
+    "namedperson": false,
+    "usa": false,
+    "canyon": false
+   }
+  },
+  {
+   "id": "aoraki-mount-cook",
+   "name": "Aoraki/Mount Cook",
+   "aliases": [
+    "mount cook",
+    "aoraki"
+   ],
+   "pop": 15,
+   "tags": {
+    "continent": "oceania",
+    "founded": 1953,
+    "area": 0.7,
+    "mountains": true,
+    "safari": false,
+    "volcano": false,
+    "waterfall": false,
+    "coast": false,
+    "desert": false,
+    "glacier": true,
+    "heritage": true,
+    "namedperson": true,
+    "usa": false,
+    "canyon": false
+   }
+  },
+  {
+   "id": "abel-tasman",
+   "name": "Abel Tasman",
+   "pop": 15,
+   "tags": {
+    "continent": "oceania",
+    "founded": 1942,
+    "area": 0.2,
+    "mountains": false,
+    "safari": false,
+    "volcano": false,
+    "waterfall": false,
+    "coast": true,
+    "desert": false,
+    "glacier": false,
+    "heritage": false,
+    "namedperson": true,
+    "usa": false,
+    "canyon": false
+   }
+  },
+  {
+   "id": "vatnajokull",
+   "name": "Vatnajökull",
+   "aliases": [
+    "vatnajokull"
+   ],
+   "pop": 15,
+   "tags": {
+    "continent": "europe",
+    "founded": 2008,
+    "area": 14.9,
+    "mountains": true,
+    "safari": false,
+    "volcano": true,
+    "waterfall": true,
+    "coast": false,
+    "desert": false,
+    "glacier": true,
+    "heritage": true,
+    "namedperson": false,
+    "usa": false,
+    "canyon": false
+   }
+  },
+  {
+   "id": "thingvellir",
+   "name": "Thingvellir",
+   "aliases": [
+    "þingvellir"
+   ],
+   "pop": 15,
+   "tags": {
+    "continent": "europe",
+    "founded": 1930,
+    "area": 0.2,
+    "mountains": false,
+    "safari": false,
+    "volcano": true,
+    "waterfall": false,
+    "coast": false,
+    "desert": false,
+    "glacier": false,
+    "heritage": true,
+    "namedperson": false,
+    "usa": false,
+    "canyon": true
+   }
+  },
+  {
+   "id": "teide",
+   "name": "Teide",
+   "aliases": [
+    "mount teide"
+   ],
+   "pop": 15,
+   "tags": {
+    "continent": "europe",
+    "founded": 1954,
+    "area": 0.2,
+    "mountains": true,
+    "safari": false,
+    "volcano": true,
+    "waterfall": false,
+    "coast": false,
+    "desert": false,
+    "glacier": false,
+    "heritage": true,
+    "namedperson": false,
+    "usa": false,
+    "canyon": false
+   }
+  },
+  {
+   "id": "gran-paradiso",
+   "name": "Gran Paradiso",
+   "pop": 10,
+   "tags": {
+    "continent": "europe",
+    "founded": 1922,
+    "area": 0.7,
+    "mountains": true,
+    "safari": false,
+    "volcano": false,
+    "waterfall": false,
+    "coast": false,
+    "desert": false,
+    "glacier": true,
+    "heritage": false,
+    "namedperson": false,
+    "usa": false,
+    "canyon": false
+   }
+  },
+  {
+   "id": "bwindi",
+   "name": "Bwindi",
+   "aliases": [
+    "bwindi impenetrable forest"
+   ],
+   "pop": 10,
+   "tags": {
+    "continent": "africa",
+    "founded": 1991,
+    "area": 0.3,
+    "mountains": true,
+    "safari": false,
+    "volcano": false,
+    "waterfall": false,
+    "coast": false,
+    "desert": false,
+    "glacier": false,
+    "heritage": true,
+    "namedperson": false,
+    "usa": false,
+    "canyon": false
+   }
+  },
+  {
+   "id": "jiuzhaigou",
+   "name": "Jiuzhaigou",
+   "pop": 10,
+   "tags": {
+    "continent": "asia",
+    "founded": 1978,
+    "area": 0.7,
+    "mountains": true,
+    "safari": false,
+    "volcano": false,
+    "waterfall": true,
+    "coast": false,
+    "desert": false,
+    "glacier": false,
+    "heritage": true,
+    "namedperson": false,
+    "usa": false,
+    "canyon": false
+   }
+  },
+  {
+   "id": "fuji-hakone-izu",
+   "name": "Fuji-Hakone-Izu",
+   "aliases": [
+    "mount fuji"
+   ],
+   "pop": 10,
+   "tags": {
+    "continent": "asia",
+    "founded": 1936,
+    "area": 1.2,
+    "mountains": true,
+    "safari": false,
+    "volcano": true,
+    "waterfall": false,
+    "coast": true,
+    "desert": false,
+    "glacier": false,
+    "heritage": true,
+    "namedperson": false,
+    "usa": false,
+    "canyon": false
+   }
+  },
+  {
+   "id": "białowieza-forest",
+   "name": "Białowieża Forest",
+   "aliases": [
+    "bialowieza"
+   ],
+   "pop": 10,
+   "tags": {
+    "continent": "europe",
+    "founded": 1932,
+    "area": 0.1,
+    "mountains": false,
+    "safari": false,
+    "volcano": false,
+    "waterfall": false,
+    "coast": false,
+    "desert": false,
+    "glacier": false,
+    "heritage": true,
+    "namedperson": false,
+    "usa": false,
+    "canyon": false
+   }
+  },
+  {
+   "id": "donana",
+   "name": "Doñana",
+   "aliases": [
+    "donana"
+   ],
+   "pop": 10,
+   "tags": {
+    "continent": "europe",
+    "founded": 1969,
+    "area": 0.5,
+    "mountains": false,
+    "safari": false,
+    "volcano": false,
+    "waterfall": false,
+    "coast": true,
+    "desert": false,
+    "glacier": false,
+    "heritage": true,
+    "namedperson": false,
+    "usa": false,
+    "canyon": false
+   }
+  },
+  {
+   "id": "canaima",
+   "name": "Canaima",
+   "aliases": [
+    "angel falls"
+   ],
+   "pop": 10,
+   "tags": {
+    "continent": "southamerica",
+    "founded": 1962,
+    "area": 30,
+    "mountains": false,
+    "safari": false,
+    "volcano": false,
+    "waterfall": true,
+    "coast": false,
+    "desert": false,
+    "glacier": false,
+    "heritage": true,
+    "namedperson": false,
+    "usa": false,
+    "canyon": false
+   }
+  },
+  {
+   "id": "sundarbans",
+   "name": "Sundarbans",
+   "pop": 10,
+   "tags": {
+    "continent": "asia",
+    "founded": 1984,
+    "area": 1.3,
+    "mountains": false,
+    "safari": true,
+    "volcano": false,
+    "waterfall": false,
+    "coast": true,
+    "desert": false,
+    "glacier": false,
+    "heritage": true,
+    "namedperson": false,
+    "usa": false,
+    "canyon": false
+   }
+  }
+ ]
+}

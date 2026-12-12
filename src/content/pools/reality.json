@@ -1,0 +1,1308 @@
+{
+ "id": "reality",
+ "title": "Reality TV shows",
+ "rules": "A reality TV show or contest with real people, not actors (Big Brother, Love Island, The Great British Bake Off). Quiz shows don't count. origin = the country the show first started in: uk, usa, netherlands, other. year = the year the original version first aired. vote = viewers vote by phone or app. cash = the winner gets a cash prize. together = the contestants live together in a house, villa or camp. celebrities = the contestants are celebrities. judges = a panel of judges scores the contestants. kind = what it's about: talent (singing, dancing, acts), cooking, dating, business, survival, lifestyle (following people's lives), makeover, game (challenges and strategy). weekly = someone is sent home every week. cowell = Simon Cowell created it or judges on it.",
+ "source": "Hand-made list: scripts/pools/lists/reality.txt (npm run pool:list reality)",
+ "built": "2026-12-12",
+ "answers": [
+  {
+   "id": "big-brother",
+   "name": "Big Brother",
+   "pop": 100,
+   "tags": {
+    "origin": "netherlands",
+    "year": 1999,
+    "vote": true,
+    "cash": true,
+    "together": true,
+    "celebrities": false,
+    "judges": false,
+    "kind": "game",
+    "weekly": true,
+    "cowell": false
+   }
+  },
+  {
+   "id": "love-island",
+   "name": "Love Island",
+   "pop": 90,
+   "tags": {
+    "origin": "uk",
+    "year": 2015,
+    "vote": true,
+    "cash": true,
+    "together": true,
+    "celebrities": false,
+    "judges": false,
+    "kind": "dating",
+    "weekly": true,
+    "cowell": false
+   }
+  },
+  {
+   "id": "survivor",
+   "name": "Survivor",
+   "pop": 90,
+   "tags": {
+    "origin": "other",
+    "year": 1997,
+    "vote": false,
+    "cash": true,
+    "together": true,
+    "celebrities": false,
+    "judges": false,
+    "kind": "survival",
+    "weekly": true,
+    "cowell": false
+   }
+  },
+  {
+   "id": "the-x-factor",
+   "name": "The X Factor",
+   "aliases": [
+    "x factor"
+   ],
+   "pop": 85,
+   "tags": {
+    "origin": "uk",
+    "year": 2004,
+    "vote": true,
+    "cash": false,
+    "together": false,
+    "celebrities": false,
+    "judges": true,
+    "kind": "talent",
+    "weekly": true,
+    "cowell": true
+   }
+  },
+  {
+   "id": "the-great-british-bake-off",
+   "name": "The Great British Bake Off",
+   "aliases": [
+    "bake off",
+    "great british bake off",
+    "gbbo",
+    "the great british baking show"
+   ],
+   "pop": 85,
+   "tags": {
+    "origin": "uk",
+    "year": 2010,
+    "vote": false,
+    "cash": false,
+    "together": false,
+    "celebrities": false,
+    "judges": true,
+    "kind": "cooking",
+    "weekly": true,
+    "cowell": false
+   }
+  },
+  {
+   "id": "keeping-up-with-the-kardashians",
+   "name": "Keeping Up with the Kardashians",
+   "aliases": [
+    "the kardashians",
+    "kardashians",
+    "keeping up with the kardashians"
+   ],
+   "pop": 85,
+   "tags": {
+    "origin": "usa",
+    "year": 2007,
+    "vote": false,
+    "cash": false,
+    "together": false,
+    "celebrities": true,
+    "judges": false,
+    "kind": "lifestyle",
+    "weekly": false,
+    "cowell": false
+   }
+  },
+  {
+   "id": "american-idol",
+   "name": "American Idol",
+   "aliases": [
+    "pop idol",
+    "idol"
+   ],
+   "pop": 80,
+   "tags": {
+    "origin": "uk",
+    "year": 2001,
+    "vote": true,
+    "cash": false,
+    "together": false,
+    "celebrities": false,
+    "judges": true,
+    "kind": "talent",
+    "weekly": true,
+    "cowell": true
+   }
+  },
+  {
+   "id": "britain-s-got-talent",
+   "name": "Britain's Got Talent",
+   "aliases": [
+    "got talent",
+    "america's got talent",
+    "britains got talent",
+    "americas got talent"
+   ],
+   "pop": 80,
+   "tags": {
+    "origin": "usa",
+    "year": 2006,
+    "vote": true,
+    "cash": true,
+    "together": false,
+    "celebrities": false,
+    "judges": true,
+    "kind": "talent",
+    "weekly": false,
+    "cowell": true
+   }
+  },
+  {
+   "id": "the-apprentice",
+   "name": "The Apprentice",
+   "aliases": [
+    "apprentice"
+   ],
+   "pop": 80,
+   "tags": {
+    "origin": "usa",
+    "year": 2004,
+    "vote": false,
+    "cash": false,
+    "together": true,
+    "celebrities": false,
+    "judges": false,
+    "kind": "business",
+    "weekly": true,
+    "cowell": false
+   }
+  },
+  {
+   "id": "the-bachelor",
+   "name": "The Bachelor",
+   "aliases": [
+    "bachelor"
+   ],
+   "pop": 80,
+   "tags": {
+    "origin": "usa",
+    "year": 2002,
+    "vote": false,
+    "cash": false,
+    "together": true,
+    "celebrities": false,
+    "judges": false,
+    "kind": "dating",
+    "weekly": true,
+    "cowell": false
+   }
+  },
+  {
+   "id": "the-voice",
+   "name": "The Voice",
+   "aliases": [
+    "voice"
+   ],
+   "pop": 75,
+   "tags": {
+    "origin": "netherlands",
+    "year": 2010,
+    "vote": true,
+    "cash": false,
+    "together": false,
+    "celebrities": false,
+    "judges": true,
+    "kind": "talent",
+    "weekly": true,
+    "cowell": false
+   }
+  },
+  {
+   "id": "strictly-come-dancing",
+   "name": "Strictly Come Dancing",
+   "aliases": [
+    "strictly",
+    "dancing with the stars"
+   ],
+   "pop": 75,
+   "tags": {
+    "origin": "uk",
+    "year": 2004,
+    "vote": true,
+    "cash": false,
+    "together": false,
+    "celebrities": true,
+    "judges": true,
+    "kind": "talent",
+    "weekly": true,
+    "cowell": false
+   }
+  },
+  {
+   "id": "masterchef",
+   "name": "MasterChef",
+   "aliases": [
+    "master chef"
+   ],
+   "pop": 75,
+   "tags": {
+    "origin": "uk",
+    "year": 1990,
+    "vote": false,
+    "cash": false,
+    "together": false,
+    "celebrities": false,
+    "judges": true,
+    "kind": "cooking",
+    "weekly": true,
+    "cowell": false
+   }
+  },
+  {
+   "id": "i-m-a-celebrity-get-me-out-of-here",
+   "name": "I'm a Celebrity... Get Me Out of Here!",
+   "aliases": [
+    "i'm a celebrity",
+    "im a celebrity",
+    "i'm a celeb",
+    "im a celeb"
+   ],
+   "pop": 70,
+   "tags": {
+    "origin": "uk",
+    "year": 2002,
+    "vote": true,
+    "cash": false,
+    "together": true,
+    "celebrities": true,
+    "judges": false,
+    "kind": "survival",
+    "weekly": false,
+    "cowell": false
+   }
+  },
+  {
+   "id": "hell-s-kitchen",
+   "name": "Hell's Kitchen",
+   "aliases": [
+    "hells kitchen"
+   ],
+   "pop": 65,
+   "tags": {
+    "origin": "uk",
+    "year": 2004,
+    "vote": false,
+    "cash": false,
+    "together": true,
+    "celebrities": false,
+    "judges": false,
+    "kind": "cooking",
+    "weekly": true,
+    "cowell": false
+   }
+  },
+  {
+   "id": "rupaul-s-drag-race",
+   "name": "RuPaul's Drag Race",
+   "aliases": [
+    "drag race",
+    "rupauls drag race"
+   ],
+   "pop": 65,
+   "tags": {
+    "origin": "usa",
+    "year": 2009,
+    "vote": false,
+    "cash": true,
+    "together": false,
+    "celebrities": false,
+    "judges": true,
+    "kind": "talent",
+    "weekly": true,
+    "cowell": false
+   }
+  },
+  {
+   "id": "the-traitors",
+   "name": "The Traitors",
+   "aliases": [
+    "traitors"
+   ],
+   "pop": 60,
+   "tags": {
+    "origin": "netherlands",
+    "year": 2021,
+    "vote": false,
+    "cash": true,
+    "together": false,
+    "celebrities": false,
+    "judges": false,
+    "kind": "game",
+    "weekly": false,
+    "cowell": false
+   }
+  },
+  {
+   "id": "the-bachelorette",
+   "name": "The Bachelorette",
+   "aliases": [
+    "bachelorette"
+   ],
+   "pop": 55,
+   "tags": {
+    "origin": "usa",
+    "year": 2003,
+    "vote": false,
+    "cash": false,
+    "together": true,
+    "celebrities": false,
+    "judges": false,
+    "kind": "dating",
+    "weekly": true,
+    "cowell": false
+   }
+  },
+  {
+   "id": "jersey-shore",
+   "name": "Jersey Shore",
+   "pop": 55,
+   "tags": {
+    "origin": "usa",
+    "year": 2009,
+    "vote": false,
+    "cash": false,
+    "together": true,
+    "celebrities": false,
+    "judges": false,
+    "kind": "lifestyle",
+    "weekly": false,
+    "cowell": false
+   }
+  },
+  {
+   "id": "dragons-den",
+   "name": "Dragons' Den",
+   "aliases": [
+    "shark tank",
+    "dragons den"
+   ],
+   "pop": 55,
+   "tags": {
+    "origin": "other",
+    "year": 2001,
+    "vote": false,
+    "cash": false,
+    "together": false,
+    "celebrities": false,
+    "judges": false,
+    "kind": "business",
+    "weekly": false,
+    "cowell": false
+   }
+  },
+  {
+   "id": "queer-eye",
+   "name": "Queer Eye",
+   "aliases": [
+    "queer eye for the straight guy"
+   ],
+   "pop": 50,
+   "tags": {
+    "origin": "usa",
+    "year": 2003,
+    "vote": false,
+    "cash": false,
+    "together": false,
+    "celebrities": false,
+    "judges": false,
+    "kind": "makeover",
+    "weekly": false,
+    "cowell": false
+   }
+  },
+  {
+   "id": "love-is-blind",
+   "name": "Love Is Blind",
+   "pop": 50,
+   "tags": {
+    "origin": "usa",
+    "year": 2020,
+    "vote": false,
+    "cash": false,
+    "together": true,
+    "celebrities": false,
+    "judges": false,
+    "kind": "dating",
+    "weekly": false,
+    "cowell": false
+   }
+  },
+  {
+   "id": "married-at-first-sight",
+   "name": "Married at First Sight",
+   "aliases": [
+    "mafs"
+   ],
+   "pop": 50,
+   "tags": {
+    "origin": "other",
+    "year": 2013,
+    "vote": false,
+    "cash": false,
+    "together": false,
+    "celebrities": false,
+    "judges": false,
+    "kind": "dating",
+    "weekly": false,
+    "cowell": false
+   }
+  },
+  {
+   "id": "the-amazing-race",
+   "name": "The Amazing Race",
+   "aliases": [
+    "amazing race"
+   ],
+   "pop": 50,
+   "tags": {
+    "origin": "usa",
+    "year": 2001,
+    "vote": false,
+    "cash": true,
+    "together": false,
+    "celebrities": false,
+    "judges": false,
+    "kind": "game",
+    "weekly": true,
+    "cowell": false
+   }
+  },
+  {
+   "id": "the-real-housewives",
+   "name": "The Real Housewives",
+   "aliases": [
+    "real housewives",
+    "real housewives of beverly hills",
+    "real housewives of atlanta"
+   ],
+   "pop": 50,
+   "tags": {
+    "origin": "usa",
+    "year": 2006,
+    "vote": false,
+    "cash": false,
+    "together": false,
+    "celebrities": false,
+    "judges": false,
+    "kind": "lifestyle",
+    "weekly": false,
+    "cowell": false
+   }
+  },
+  {
+   "id": "too-hot-to-handle",
+   "name": "Too Hot to Handle",
+   "pop": 45,
+   "tags": {
+    "origin": "usa",
+    "year": 2020,
+    "vote": false,
+    "cash": true,
+    "together": true,
+    "celebrities": false,
+    "judges": false,
+    "kind": "dating",
+    "weekly": false,
+    "cowell": false
+   }
+  },
+  {
+   "id": "selling-sunset",
+   "name": "Selling Sunset",
+   "pop": 45,
+   "tags": {
+    "origin": "usa",
+    "year": 2019,
+    "vote": false,
+    "cash": false,
+    "together": false,
+    "celebrities": false,
+    "judges": false,
+    "kind": "lifestyle",
+    "weekly": false,
+    "cowell": false
+   }
+  },
+  {
+   "id": "gogglebox",
+   "name": "Gogglebox",
+   "pop": 45,
+   "tags": {
+    "origin": "uk",
+    "year": 2013,
+    "vote": false,
+    "cash": false,
+    "together": false,
+    "celebrities": false,
+    "judges": false,
+    "kind": "lifestyle",
+    "weekly": false,
+    "cowell": false
+   }
+  },
+  {
+   "id": "the-only-way-is-essex",
+   "name": "The Only Way Is Essex",
+   "aliases": [
+    "towie"
+   ],
+   "pop": 45,
+   "tags": {
+    "origin": "uk",
+    "year": 2010,
+    "vote": false,
+    "cash": false,
+    "together": false,
+    "celebrities": false,
+    "judges": false,
+    "kind": "lifestyle",
+    "weekly": false,
+    "cowell": false
+   }
+  },
+  {
+   "id": "america-s-next-top-model",
+   "name": "America's Next Top Model",
+   "aliases": [
+    "americas next top model",
+    "next top model",
+    "antm"
+   ],
+   "pop": 45,
+   "tags": {
+    "origin": "usa",
+    "year": 2003,
+    "vote": false,
+    "cash": false,
+    "together": true,
+    "celebrities": false,
+    "judges": true,
+    "kind": "talent",
+    "weekly": true,
+    "cowell": false
+   }
+  },
+  {
+   "id": "kitchen-nightmares",
+   "name": "Kitchen Nightmares",
+   "aliases": [
+    "ramsay's kitchen nightmares",
+    "ramsays kitchen nightmares"
+   ],
+   "pop": 45,
+   "tags": {
+    "origin": "uk",
+    "year": 2004,
+    "vote": false,
+    "cash": false,
+    "together": false,
+    "celebrities": false,
+    "judges": false,
+    "kind": "makeover",
+    "weekly": false,
+    "cowell": false
+   }
+  },
+  {
+   "id": "made-in-chelsea",
+   "name": "Made in Chelsea",
+   "pop": 40,
+   "tags": {
+    "origin": "uk",
+    "year": 2011,
+    "vote": false,
+    "cash": false,
+    "together": false,
+    "celebrities": false,
+    "judges": false,
+    "kind": "lifestyle",
+    "weekly": false,
+    "cowell": false
+   }
+  },
+  {
+   "id": "geordie-shore",
+   "name": "Geordie Shore",
+   "pop": 40,
+   "tags": {
+    "origin": "uk",
+    "year": 2011,
+    "vote": false,
+    "cash": false,
+    "together": true,
+    "celebrities": false,
+    "judges": false,
+    "kind": "lifestyle",
+    "weekly": false,
+    "cowell": false
+   }
+  },
+  {
+   "id": "project-runway",
+   "name": "Project Runway",
+   "pop": 40,
+   "tags": {
+    "origin": "usa",
+    "year": 2004,
+    "vote": false,
+    "cash": true,
+    "together": false,
+    "celebrities": false,
+    "judges": true,
+    "kind": "talent",
+    "weekly": true,
+    "cowell": false
+   }
+  },
+  {
+   "id": "come-dine-with-me",
+   "name": "Come Dine with Me",
+   "pop": 40,
+   "tags": {
+    "origin": "uk",
+    "year": 2005,
+    "vote": false,
+    "cash": true,
+    "together": false,
+    "celebrities": false,
+    "judges": false,
+    "kind": "cooking",
+    "weekly": false,
+    "cowell": false
+   }
+  },
+  {
+   "id": "top-chef",
+   "name": "Top Chef",
+   "pop": 35,
+   "tags": {
+    "origin": "usa",
+    "year": 2006,
+    "vote": false,
+    "cash": true,
+    "together": true,
+    "celebrities": false,
+    "judges": true,
+    "kind": "cooking",
+    "weekly": true,
+    "cowell": false
+   }
+  },
+  {
+   "id": "fear-factor",
+   "name": "Fear Factor",
+   "pop": 35,
+   "tags": {
+    "origin": "netherlands",
+    "year": 1998,
+    "vote": false,
+    "cash": true,
+    "together": false,
+    "celebrities": false,
+    "judges": false,
+    "kind": "game",
+    "weekly": false,
+    "cowell": false
+   }
+  },
+  {
+   "id": "pawn-stars",
+   "name": "Pawn Stars",
+   "pop": 35,
+   "tags": {
+    "origin": "usa",
+    "year": 2009,
+    "vote": false,
+    "cash": false,
+    "together": false,
+    "celebrities": false,
+    "judges": false,
+    "kind": "lifestyle",
+    "weekly": false,
+    "cowell": false
+   }
+  },
+  {
+   "id": "pimp-my-ride",
+   "name": "Pimp My Ride",
+   "pop": 35,
+   "tags": {
+    "origin": "usa",
+    "year": 2004,
+    "vote": false,
+    "cash": false,
+    "together": false,
+    "celebrities": false,
+    "judges": false,
+    "kind": "makeover",
+    "weekly": false,
+    "cowell": false
+   }
+  },
+  {
+   "id": "ninja-warrior",
+   "name": "Ninja Warrior",
+   "aliases": [
+    "american ninja warrior",
+    "sasuke"
+   ],
+   "pop": 35,
+   "tags": {
+    "origin": "other",
+    "year": 1997,
+    "vote": false,
+    "cash": true,
+    "together": false,
+    "celebrities": false,
+    "judges": false,
+    "kind": "game",
+    "weekly": false,
+    "cowell": false
+   }
+  },
+  {
+   "id": "dancing-on-ice",
+   "name": "Dancing on Ice",
+   "pop": 35,
+   "tags": {
+    "origin": "uk",
+    "year": 2006,
+    "vote": true,
+    "cash": false,
+    "together": false,
+    "celebrities": true,
+    "judges": true,
+    "kind": "talent",
+    "weekly": true,
+    "cowell": false
+   }
+  },
+  {
+   "id": "celebrity-big-brother",
+   "name": "Celebrity Big Brother",
+   "pop": 35,
+   "tags": {
+    "origin": "uk",
+    "year": 2001,
+    "vote": true,
+    "cash": false,
+    "together": true,
+    "celebrities": true,
+    "judges": false,
+    "kind": "game",
+    "weekly": true,
+    "cowell": false
+   }
+  },
+  {
+   "id": "deadliest-catch",
+   "name": "Deadliest Catch",
+   "pop": 30,
+   "tags": {
+    "origin": "usa",
+    "year": 2005,
+    "vote": false,
+    "cash": false,
+    "together": false,
+    "celebrities": false,
+    "judges": false,
+    "kind": "lifestyle",
+    "weekly": false,
+    "cowell": false
+   }
+  },
+  {
+   "id": "wife-swap",
+   "name": "Wife Swap",
+   "pop": 30,
+   "tags": {
+    "origin": "uk",
+    "year": 2003,
+    "vote": false,
+    "cash": false,
+    "together": false,
+    "celebrities": false,
+    "judges": false,
+    "kind": "lifestyle",
+    "weekly": false,
+    "cowell": false
+   }
+  },
+  {
+   "id": "supernanny",
+   "name": "Supernanny",
+   "pop": 30,
+   "tags": {
+    "origin": "uk",
+    "year": 2004,
+    "vote": false,
+    "cash": false,
+    "together": false,
+    "celebrities": false,
+    "judges": false,
+    "kind": "makeover",
+    "weekly": false,
+    "cowell": false
+   }
+  },
+  {
+   "id": "extreme-makeover-home-edition",
+   "name": "Extreme Makeover: Home Edition",
+   "aliases": [
+    "extreme makeover"
+   ],
+   "pop": 30,
+   "tags": {
+    "origin": "usa",
+    "year": 2003,
+    "vote": false,
+    "cash": false,
+    "together": false,
+    "celebrities": false,
+    "judges": false,
+    "kind": "makeover",
+    "weekly": false,
+    "cowell": false
+   }
+  },
+  {
+   "id": "the-osbournes",
+   "name": "The Osbournes",
+   "aliases": [
+    "osbournes"
+   ],
+   "pop": 30,
+   "tags": {
+    "origin": "usa",
+    "year": 2002,
+    "vote": false,
+    "cash": false,
+    "together": false,
+    "celebrities": true,
+    "judges": false,
+    "kind": "lifestyle",
+    "weekly": false,
+    "cowell": false
+   }
+  },
+  {
+   "id": "catfish",
+   "name": "Catfish",
+   "aliases": [
+    "catfish: the tv show"
+   ],
+   "pop": 30,
+   "tags": {
+    "origin": "usa",
+    "year": 2012,
+    "vote": false,
+    "cash": false,
+    "together": false,
+    "celebrities": false,
+    "judges": false,
+    "kind": "dating",
+    "weekly": false,
+    "cowell": false
+   }
+  },
+  {
+   "id": "squid-game-the-challenge",
+   "name": "Squid Game: The Challenge",
+   "aliases": [
+    "squid game the challenge"
+   ],
+   "pop": 30,
+   "tags": {
+    "origin": "usa",
+    "year": 2023,
+    "vote": false,
+    "cash": true,
+    "together": true,
+    "celebrities": false,
+    "judges": false,
+    "kind": "game",
+    "weekly": false,
+    "cowell": false
+   }
+  },
+  {
+   "id": "the-circle",
+   "name": "The Circle",
+   "aliases": [
+    "circle"
+   ],
+   "pop": 30,
+   "tags": {
+    "origin": "uk",
+    "year": 2018,
+    "vote": false,
+    "cash": true,
+    "together": false,
+    "celebrities": false,
+    "judges": false,
+    "kind": "game",
+    "weekly": false,
+    "cowell": false
+   }
+  },
+  {
+   "id": "first-dates",
+   "name": "First Dates",
+   "pop": 30,
+   "tags": {
+    "origin": "uk",
+    "year": 2013,
+    "vote": false,
+    "cash": false,
+    "together": false,
+    "celebrities": false,
+    "judges": false,
+    "kind": "dating",
+    "weekly": false,
+    "cowell": false
+   }
+  },
+  {
+   "id": "blind-date",
+   "name": "Blind Date",
+   "pop": 30,
+   "tags": {
+    "origin": "usa",
+    "year": 1965,
+    "vote": false,
+    "cash": false,
+    "together": false,
+    "celebrities": false,
+    "judges": false,
+    "kind": "dating",
+    "weekly": false,
+    "cowell": false
+   }
+  },
+  {
+   "id": "naked-and-afraid",
+   "name": "Naked and Afraid",
+   "pop": 25,
+   "tags": {
+    "origin": "usa",
+    "year": 2013,
+    "vote": false,
+    "cash": false,
+    "together": false,
+    "celebrities": false,
+    "judges": false,
+    "kind": "survival",
+    "weekly": false,
+    "cowell": false
+   }
+  },
+  {
+   "id": "storage-wars",
+   "name": "Storage Wars",
+   "pop": 25,
+   "tags": {
+    "origin": "usa",
+    "year": 2010,
+    "vote": false,
+    "cash": false,
+    "together": false,
+    "celebrities": false,
+    "judges": false,
+    "kind": "lifestyle",
+    "weekly": false,
+    "cowell": false
+   }
+  },
+  {
+   "id": "the-simple-life",
+   "name": "The Simple Life",
+   "aliases": [
+    "simple life"
+   ],
+   "pop": 25,
+   "tags": {
+    "origin": "usa",
+    "year": 2003,
+    "vote": false,
+    "cash": false,
+    "together": true,
+    "celebrities": true,
+    "judges": false,
+    "kind": "lifestyle",
+    "weekly": false,
+    "cowell": false
+   }
+  },
+  {
+   "id": "below-deck",
+   "name": "Below Deck",
+   "pop": 25,
+   "tags": {
+    "origin": "usa",
+    "year": 2013,
+    "vote": false,
+    "cash": false,
+    "together": false,
+    "celebrities": false,
+    "judges": false,
+    "kind": "lifestyle",
+    "weekly": false,
+    "cowell": false
+   }
+  },
+  {
+   "id": "the-hills",
+   "name": "The Hills",
+   "aliases": [
+    "hills"
+   ],
+   "pop": 25,
+   "tags": {
+    "origin": "usa",
+    "year": 2006,
+    "vote": false,
+    "cash": false,
+    "together": false,
+    "celebrities": false,
+    "judges": false,
+    "kind": "lifestyle",
+    "weekly": false,
+    "cowell": false
+   }
+  },
+  {
+   "id": "beast-games",
+   "name": "Beast Games",
+   "pop": 25,
+   "tags": {
+    "origin": "usa",
+    "year": 2024,
+    "vote": false,
+    "cash": true,
+    "together": true,
+    "celebrities": false,
+    "judges": false,
+    "kind": "game",
+    "weekly": false,
+    "cowell": false
+   }
+  },
+  {
+   "id": "ex-on-the-beach",
+   "name": "Ex on the Beach",
+   "pop": 25,
+   "tags": {
+    "origin": "uk",
+    "year": 2014,
+    "vote": false,
+    "cash": false,
+    "together": true,
+    "celebrities": false,
+    "judges": false,
+    "kind": "dating",
+    "weekly": false,
+    "cowell": false
+   }
+  },
+  {
+   "id": "sas-who-dares-wins",
+   "name": "SAS: Who Dares Wins",
+   "aliases": [
+    "sas who dares wins"
+   ],
+   "pop": 25,
+   "tags": {
+    "origin": "uk",
+    "year": 2015,
+    "vote": false,
+    "cash": false,
+    "together": true,
+    "celebrities": false,
+    "judges": false,
+    "kind": "survival",
+    "weekly": true,
+    "cowell": false
+   }
+  },
+  {
+   "id": "duck-dynasty",
+   "name": "Duck Dynasty",
+   "pop": 20,
+   "tags": {
+    "origin": "usa",
+    "year": 2012,
+    "vote": false,
+    "cash": false,
+    "together": false,
+    "celebrities": false,
+    "judges": false,
+    "kind": "lifestyle",
+    "weekly": false,
+    "cowell": false
+   }
+  },
+  {
+   "id": "vanderpump-rules",
+   "name": "Vanderpump Rules",
+   "pop": 20,
+   "tags": {
+    "origin": "usa",
+    "year": 2013,
+    "vote": false,
+    "cash": false,
+    "together": false,
+    "celebrities": false,
+    "judges": false,
+    "kind": "lifestyle",
+    "weekly": false,
+    "cowell": false
+   }
+  },
+  {
+   "id": "16-and-pregnant",
+   "name": "16 and Pregnant",
+   "aliases": [
+    "teen mom"
+   ],
+   "pop": 20,
+   "tags": {
+    "origin": "usa",
+    "year": 2009,
+    "vote": false,
+    "cash": false,
+    "together": false,
+    "celebrities": false,
+    "judges": false,
+    "kind": "lifestyle",
+    "weekly": false,
+    "cowell": false
+   }
+  },
+  {
+   "id": "farmer-wants-a-wife",
+   "name": "Farmer Wants a Wife",
+   "pop": 20,
+   "tags": {
+    "origin": "uk",
+    "year": 2001,
+    "vote": false,
+    "cash": false,
+    "together": false,
+    "celebrities": false,
+    "judges": false,
+    "kind": "dating",
+    "weekly": false,
+    "cowell": false
+   }
+  },
+  {
+   "id": "alone",
+   "name": "Alone",
+   "pop": 20,
+   "tags": {
+    "origin": "usa",
+    "year": 2015,
+    "vote": false,
+    "cash": true,
+    "together": false,
+    "celebrities": false,
+    "judges": false,
+    "kind": "survival",
+    "weekly": false,
+    "cowell": false
+   }
+  },
+  {
+   "id": "nailed-it",
+   "name": "Nailed It!",
+   "aliases": [
+    "nailed it"
+   ],
+   "pop": 20,
+   "tags": {
+    "origin": "usa",
+    "year": 2018,
+    "vote": false,
+    "cash": true,
+    "together": false,
+    "celebrities": false,
+    "judges": true,
+    "kind": "cooking",
+    "weekly": false,
+    "cowell": false
+   }
+  },
+  {
+   "id": "the-great-pottery-throw-down",
+   "name": "The Great Pottery Throw Down",
+   "aliases": [
+    "pottery throw down"
+   ],
+   "pop": 15,
+   "tags": {
+    "origin": "uk",
+    "year": 2015,
+    "vote": false,
+    "cash": false,
+    "together": false,
+    "celebrities": false,
+    "judges": true,
+    "kind": "talent",
+    "weekly": true,
+    "cowell": false
+   }
+  },
+  {
+   "id": "bake-off-the-professionals",
+   "name": "Bake Off: The Professionals",
+   "pop": 10,
+   "tags": {
+    "origin": "uk",
+    "year": 2016,
+    "vote": false,
+    "cash": false,
+    "together": false,
+    "celebrities": false,
+    "judges": true,
+    "kind": "cooking",
+    "weekly": true,
+    "cowell": false
+   }
+  },
+  {
+   "id": "interior-design-masters",
+   "name": "Interior Design Masters",
+   "pop": 10,
+   "tags": {
+    "origin": "uk",
+    "year": 2019,
+    "vote": false,
+    "cash": false,
+    "together": false,
+    "celebrities": false,
+    "judges": true,
+    "kind": "talent",
+    "weekly": true,
+    "cowell": false
+   }
+  }
+ ]
+}

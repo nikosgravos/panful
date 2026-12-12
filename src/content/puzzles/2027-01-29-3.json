@@ -1,0 +1,50 @@
+{
+  "id": "tower-tallest",
+  "area": "world",
+  "prompt": "Name a famous tower or skyscraper",
+  "poolId": "tower",
+  "difficulty": "medium",
+  "vein": "Skyscrapers that were once the world's tallest",
+  "filters": [
+    {
+      "rule": "Under 420 metres tall",
+      "test": {
+        "tag": "height",
+        "op": "<",
+        "value": 420
+      }
+    },
+    {
+      "rule": "Finished in 1880 or later",
+      "test": {
+        "tag": "built",
+        "op": ">=",
+        "value": 1880
+      }
+    },
+    {
+      "rule": "Not a viewing or TV tower",
+      "test": {
+        "tag": "use",
+        "op": "!=",
+        "value": "observation"
+      }
+    },
+    {
+      "rule": "Not in a national capital",
+      "test": {
+        "tag": "capital",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Once the world's tallest",
+      "test": {
+        "tag": "tallest",
+        "op": "==",
+        "value": true
+      }
+    }
+  ]
+}

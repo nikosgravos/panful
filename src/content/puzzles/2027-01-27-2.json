@@ -1,0 +1,50 @@
+{
+  "id": "dj-usa",
+  "area": "music",
+  "prompt": "Name a famous DJ",
+  "poolId": "dj",
+  "difficulty": "easy",
+  "vein": "American solo DJs with stage names",
+  "filters": [
+    {
+      "rule": "Not their real name",
+      "test": {
+        "tag": "stagename",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "Still alive",
+      "test": {
+        "tag": "alive",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "A solo act",
+      "test": {
+        "tag": "group",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Not a hip-hop DJ",
+      "test": {
+        "tag": "genre",
+        "op": "!=",
+        "value": "hiphop"
+      }
+    },
+    {
+      "rule": "From the USA",
+      "test": {
+        "tag": "from",
+        "op": "==",
+        "value": "usa"
+      }
+    }
+  ]
+}

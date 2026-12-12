@@ -1,0 +1,955 @@
+{
+ "id": "nut",
+ "title": "Nuts and seeds",
+ "rules": "A nut or seed people eat, by its everyday name (peanuts, almonds, sunflower seeds). Spices count only when eaten as a seed (poppy, sesame). tree = grows on a tree (not on a low plant, vine or underground). seed = called a seed in everyday speech (sunflower seed), not a nut. shell = usually sold or eaten from a hard shell you crack open. colour = the colour of the part you eat: cream, brown, green, white, black, yellow. size = about pea-sized or smaller (small), grape-sized (medium), or bigger (large). native = the continent it first grew on: americas, europe, asia, africa, oceania. butter = made into a well-known butter or spread (peanut butter, tahini). milk = made into a well-known plant milk. salted = commonly sold roasted and salted as a snack. dessert = famous in a sweet or dessert (pecan pie, pistachio ice cream, marzipan). bread = commonly sprinkled on or baked into bread.",
+ "source": "Hand-made list: scripts/pools/lists/nut.txt (npm run pool:list nut)",
+ "built": "2026-12-12",
+ "answers": [
+  {
+   "id": "peanut",
+   "name": "Peanut",
+   "aliases": [
+    "peanuts",
+    "groundnut",
+    "monkey nut"
+   ],
+   "pop": 100,
+   "tags": {
+    "tree": false,
+    "seed": false,
+    "shell": true,
+    "colour": "cream",
+    "size": "medium",
+    "native": "americas",
+    "butter": true,
+    "milk": false,
+    "salted": true,
+    "dessert": false,
+    "bread": false
+   }
+  },
+  {
+   "id": "almond",
+   "name": "Almond",
+   "aliases": [
+    "almonds"
+   ],
+   "pop": 95,
+   "tags": {
+    "tree": true,
+    "seed": false,
+    "shell": false,
+    "colour": "cream",
+    "size": "medium",
+    "native": "asia",
+    "butter": true,
+    "milk": true,
+    "salted": true,
+    "dessert": true,
+    "bread": false
+   }
+  },
+  {
+   "id": "cashew",
+   "name": "Cashew",
+   "aliases": [
+    "cashews",
+    "cashew nut"
+   ],
+   "pop": 85,
+   "tags": {
+    "tree": true,
+    "seed": false,
+    "shell": false,
+    "colour": "cream",
+    "size": "medium",
+    "native": "americas",
+    "butter": true,
+    "milk": true,
+    "salted": true,
+    "dessert": false,
+    "bread": false
+   }
+  },
+  {
+   "id": "walnut",
+   "name": "Walnut",
+   "aliases": [
+    "walnuts"
+   ],
+   "pop": 85,
+   "tags": {
+    "tree": true,
+    "seed": false,
+    "shell": true,
+    "colour": "brown",
+    "size": "medium",
+    "native": "asia",
+    "butter": false,
+    "milk": false,
+    "salted": false,
+    "dessert": true,
+    "bread": true
+   }
+  },
+  {
+   "id": "pistachio",
+   "name": "Pistachio",
+   "aliases": [
+    "pistachios"
+   ],
+   "pop": 80,
+   "tags": {
+    "tree": true,
+    "seed": false,
+    "shell": true,
+    "colour": "green",
+    "size": "medium",
+    "native": "asia",
+    "butter": true,
+    "milk": false,
+    "salted": true,
+    "dessert": true,
+    "bread": false
+   }
+  },
+  {
+   "id": "hazelnut",
+   "name": "Hazelnut",
+   "aliases": [
+    "hazelnuts",
+    "filbert",
+    "cobnut"
+   ],
+   "pop": 80,
+   "tags": {
+    "tree": true,
+    "seed": false,
+    "shell": true,
+    "colour": "cream",
+    "size": "medium",
+    "native": "europe",
+    "butter": true,
+    "milk": true,
+    "salted": false,
+    "dessert": true,
+    "bread": false
+   }
+  },
+  {
+   "id": "pecan",
+   "name": "Pecan",
+   "aliases": [
+    "pecans"
+   ],
+   "pop": 70,
+   "tags": {
+    "tree": true,
+    "seed": false,
+    "shell": true,
+    "colour": "brown",
+    "size": "medium",
+    "native": "americas",
+    "butter": false,
+    "milk": false,
+    "salted": false,
+    "dessert": true,
+    "bread": false
+   }
+  },
+  {
+   "id": "macadamia",
+   "name": "Macadamia",
+   "aliases": [
+    "macadamias",
+    "macadamia nut"
+   ],
+   "pop": 70,
+   "tags": {
+    "tree": true,
+    "seed": false,
+    "shell": true,
+    "colour": "cream",
+    "size": "medium",
+    "native": "oceania",
+    "butter": false,
+    "milk": true,
+    "salted": true,
+    "dessert": true,
+    "bread": false
+   }
+  },
+  {
+   "id": "sunflower-seed",
+   "name": "Sunflower seed",
+   "aliases": [
+    "sunflower seeds"
+   ],
+   "pop": 70,
+   "tags": {
+    "tree": false,
+    "seed": true,
+    "shell": true,
+    "colour": "cream",
+    "size": "small",
+    "native": "americas",
+    "butter": true,
+    "milk": false,
+    "salted": true,
+    "dessert": false,
+    "bread": true
+   }
+  },
+  {
+   "id": "brazil-nut",
+   "name": "Brazil nut",
+   "aliases": [
+    "brazil nuts"
+   ],
+   "pop": 65,
+   "tags": {
+    "tree": true,
+    "seed": false,
+    "shell": true,
+    "colour": "cream",
+    "size": "large",
+    "native": "americas",
+    "butter": false,
+    "milk": false,
+    "salted": false,
+    "dessert": false,
+    "bread": false
+   }
+  },
+  {
+   "id": "coconut",
+   "name": "Coconut",
+   "aliases": [
+    "coconuts"
+   ],
+   "pop": 65,
+   "tags": {
+    "tree": true,
+    "seed": false,
+    "shell": true,
+    "colour": "white",
+    "size": "large",
+    "native": "asia",
+    "butter": false,
+    "milk": true,
+    "salted": false,
+    "dessert": true,
+    "bread": false
+   }
+  },
+  {
+   "id": "chestnut",
+   "name": "Chestnut",
+   "aliases": [
+    "chestnuts",
+    "sweet chestnut"
+   ],
+   "pop": 65,
+   "tags": {
+    "tree": true,
+    "seed": false,
+    "shell": true,
+    "colour": "cream",
+    "size": "large",
+    "native": "europe",
+    "butter": false,
+    "milk": false,
+    "salted": false,
+    "dessert": true,
+    "bread": false
+   }
+  },
+  {
+   "id": "pumpkin-seed",
+   "name": "Pumpkin seed",
+   "aliases": [
+    "pumpkin seeds",
+    "pepita",
+    "pepitas"
+   ],
+   "pop": 60,
+   "tags": {
+    "tree": false,
+    "seed": true,
+    "shell": true,
+    "colour": "green",
+    "size": "small",
+    "native": "americas",
+    "butter": false,
+    "milk": false,
+    "salted": true,
+    "dessert": false,
+    "bread": true
+   }
+  },
+  {
+   "id": "sesame-seed",
+   "name": "Sesame seed",
+   "aliases": [
+    "sesame",
+    "sesame seeds"
+   ],
+   "pop": 60,
+   "tags": {
+    "tree": false,
+    "seed": true,
+    "shell": false,
+    "colour": "cream",
+    "size": "small",
+    "native": "asia",
+    "butter": true,
+    "milk": false,
+    "salted": false,
+    "dessert": true,
+    "bread": true
+   }
+  },
+  {
+   "id": "pine-nut",
+   "name": "Pine nut",
+   "aliases": [
+    "pine nuts",
+    "pignoli"
+   ],
+   "pop": 55,
+   "tags": {
+    "tree": true,
+    "seed": false,
+    "shell": false,
+    "colour": "cream",
+    "size": "small",
+    "native": "europe",
+    "butter": false,
+    "milk": false,
+    "salted": false,
+    "dessert": false,
+    "bread": false
+   }
+  },
+  {
+   "id": "chia-seed",
+   "name": "Chia seed",
+   "aliases": [
+    "chia",
+    "chia seeds"
+   ],
+   "pop": 55,
+   "tags": {
+    "tree": false,
+    "seed": true,
+    "shell": false,
+    "colour": "black",
+    "size": "small",
+    "native": "americas",
+    "butter": false,
+    "milk": false,
+    "salted": false,
+    "dessert": true,
+    "bread": false
+   }
+  },
+  {
+   "id": "flaxseed",
+   "name": "Flaxseed",
+   "aliases": [
+    "flax",
+    "linseed",
+    "flax seeds"
+   ],
+   "pop": 45,
+   "tags": {
+    "tree": false,
+    "seed": true,
+    "shell": false,
+    "colour": "brown",
+    "size": "small",
+    "native": "asia",
+    "butter": false,
+    "milk": true,
+    "salted": false,
+    "dessert": false,
+    "bread": true
+   }
+  },
+  {
+   "id": "poppy-seed",
+   "name": "Poppy seed",
+   "aliases": [
+    "poppy seeds"
+   ],
+   "pop": 45,
+   "tags": {
+    "tree": false,
+    "seed": true,
+    "shell": false,
+    "colour": "black",
+    "size": "small",
+    "native": "europe",
+    "butter": false,
+    "milk": false,
+    "salted": false,
+    "dessert": true,
+    "bread": true
+   }
+  },
+  {
+   "id": "acorn",
+   "name": "Acorn",
+   "aliases": [
+    "acorns"
+   ],
+   "pop": 40,
+   "tags": {
+    "tree": true,
+    "seed": false,
+    "shell": true,
+    "colour": "brown",
+    "size": "medium",
+    "native": "europe",
+    "butter": false,
+    "milk": false,
+    "salted": false,
+    "dessert": false,
+    "bread": false
+   }
+  },
+  {
+   "id": "hemp-seed",
+   "name": "Hemp seed",
+   "aliases": [
+    "hemp seeds",
+    "hemp hearts"
+   ],
+   "pop": 30,
+   "tags": {
+    "tree": false,
+    "seed": true,
+    "shell": false,
+    "colour": "green",
+    "size": "small",
+    "native": "asia",
+    "butter": false,
+    "milk": true,
+    "salted": false,
+    "dessert": false,
+    "bread": false
+   }
+  },
+  {
+   "id": "nutmeg",
+   "name": "Nutmeg",
+   "pop": 30,
+   "tags": {
+    "tree": true,
+    "seed": true,
+    "shell": true,
+    "colour": "brown",
+    "size": "medium",
+    "native": "asia",
+    "butter": false,
+    "milk": false,
+    "salted": false,
+    "dessert": true,
+    "bread": false
+   }
+  },
+  {
+   "id": "mustard-seed",
+   "name": "Mustard seed",
+   "aliases": [
+    "mustard seeds"
+   ],
+   "pop": 25,
+   "tags": {
+    "tree": false,
+    "seed": true,
+    "shell": false,
+    "colour": "yellow",
+    "size": "small",
+    "native": "europe",
+    "butter": false,
+    "milk": false,
+    "salted": false,
+    "dessert": false,
+    "bread": false
+   }
+  },
+  {
+   "id": "cacao-bean",
+   "name": "Cacao bean",
+   "aliases": [
+    "cocoa bean",
+    "cacao",
+    "cocoa nibs"
+   ],
+   "pop": 25,
+   "tags": {
+    "tree": true,
+    "seed": true,
+    "shell": true,
+    "colour": "brown",
+    "size": "medium",
+    "native": "americas",
+    "butter": true,
+    "milk": false,
+    "salted": false,
+    "dessert": true,
+    "bread": false
+   }
+  },
+  {
+   "id": "quinoa",
+   "name": "Quinoa",
+   "pop": 25,
+   "tags": {
+    "tree": false,
+    "seed": true,
+    "shell": false,
+    "colour": "cream",
+    "size": "small",
+    "native": "americas",
+    "butter": false,
+    "milk": false,
+    "salted": false,
+    "dessert": false,
+    "bread": true
+   }
+  },
+  {
+   "id": "tiger-nut",
+   "name": "Tiger nut",
+   "aliases": [
+    "tiger nuts",
+    "chufa"
+   ],
+   "pop": 20,
+   "tags": {
+    "tree": false,
+    "seed": false,
+    "shell": false,
+    "colour": "brown",
+    "size": "small",
+    "native": "africa",
+    "butter": false,
+    "milk": true,
+    "salted": false,
+    "dessert": false,
+    "bread": false
+   }
+  },
+  {
+   "id": "kola-nut",
+   "name": "Kola nut",
+   "aliases": [
+    "cola nut"
+   ],
+   "pop": 20,
+   "tags": {
+    "tree": true,
+    "seed": false,
+    "shell": false,
+    "colour": "brown",
+    "size": "large",
+    "native": "africa",
+    "butter": false,
+    "milk": false,
+    "salted": false,
+    "dessert": false,
+    "bread": false
+   }
+  },
+  {
+   "id": "watermelon-seed",
+   "name": "Watermelon seed",
+   "aliases": [
+    "watermelon seeds"
+   ],
+   "pop": 20,
+   "tags": {
+    "tree": false,
+    "seed": true,
+    "shell": true,
+    "colour": "black",
+    "size": "small",
+    "native": "africa",
+    "butter": false,
+    "milk": false,
+    "salted": true,
+    "dessert": false,
+    "bread": false
+   }
+  },
+  {
+   "id": "water-chestnut",
+   "name": "Water chestnut",
+   "aliases": [
+    "water chestnuts"
+   ],
+   "pop": 20,
+   "tags": {
+    "tree": false,
+    "seed": false,
+    "shell": false,
+    "colour": "white",
+    "size": "medium",
+    "native": "asia",
+    "butter": false,
+    "milk": false,
+    "salted": false,
+    "dessert": false,
+    "bread": false
+   }
+  },
+  {
+   "id": "betel-nut",
+   "name": "Betel nut",
+   "aliases": [
+    "areca nut"
+   ],
+   "pop": 15,
+   "tags": {
+    "tree": true,
+    "seed": false,
+    "shell": false,
+    "colour": "brown",
+    "size": "medium",
+    "native": "asia",
+    "butter": false,
+    "milk": false,
+    "salted": false,
+    "dessert": false,
+    "bread": false
+   }
+  },
+  {
+   "id": "hickory-nut",
+   "name": "Hickory nut",
+   "aliases": [
+    "hickory"
+   ],
+   "pop": 15,
+   "tags": {
+    "tree": true,
+    "seed": false,
+    "shell": true,
+    "colour": "cream",
+    "size": "medium",
+    "native": "americas",
+    "butter": false,
+    "milk": false,
+    "salted": false,
+    "dessert": true,
+    "bread": false
+   }
+  },
+  {
+   "id": "black-walnut",
+   "name": "Black walnut",
+   "pop": 15,
+   "tags": {
+    "tree": true,
+    "seed": false,
+    "shell": true,
+    "colour": "brown",
+    "size": "medium",
+    "native": "americas",
+    "butter": false,
+    "milk": false,
+    "salted": false,
+    "dessert": true,
+    "bread": false
+   }
+  },
+  {
+   "id": "lotus-seed",
+   "name": "Lotus seed",
+   "aliases": [
+    "lotus seeds"
+   ],
+   "pop": 15,
+   "tags": {
+    "tree": false,
+    "seed": true,
+    "shell": false,
+    "colour": "white",
+    "size": "medium",
+    "native": "asia",
+    "butter": true,
+    "milk": false,
+    "salted": false,
+    "dessert": true,
+    "bread": false
+   }
+  },
+  {
+   "id": "caraway-seed",
+   "name": "Caraway seed",
+   "aliases": [
+    "caraway"
+   ],
+   "pop": 15,
+   "tags": {
+    "tree": false,
+    "seed": true,
+    "shell": false,
+    "colour": "brown",
+    "size": "small",
+    "native": "europe",
+    "butter": false,
+    "milk": false,
+    "salted": false,
+    "dessert": false,
+    "bread": true
+   }
+  },
+  {
+   "id": "fennel-seed",
+   "name": "Fennel seed",
+   "aliases": [
+    "fennel seeds"
+   ],
+   "pop": 15,
+   "tags": {
+    "tree": false,
+    "seed": true,
+    "shell": false,
+    "colour": "green",
+    "size": "small",
+    "native": "europe",
+    "butter": false,
+    "milk": false,
+    "salted": false,
+    "dessert": false,
+    "bread": true
+   }
+  },
+  {
+   "id": "candlenut",
+   "name": "Candlenut",
+   "aliases": [
+    "kukui nut"
+   ],
+   "pop": 10,
+   "tags": {
+    "tree": true,
+    "seed": false,
+    "shell": true,
+    "colour": "cream",
+    "size": "medium",
+    "native": "asia",
+    "butter": false,
+    "milk": false,
+    "salted": false,
+    "dessert": false,
+    "bread": false
+   }
+  },
+  {
+   "id": "beechnut",
+   "name": "Beechnut",
+   "aliases": [
+    "beech nut",
+    "beechnuts"
+   ],
+   "pop": 10,
+   "tags": {
+    "tree": true,
+    "seed": false,
+    "shell": true,
+    "colour": "cream",
+    "size": "small",
+    "native": "europe",
+    "butter": false,
+    "milk": false,
+    "salted": false,
+    "dessert": false,
+    "bread": false
+   }
+  },
+  {
+   "id": "ginkgo-nut",
+   "name": "Ginkgo nut",
+   "aliases": [
+    "ginkgo"
+   ],
+   "pop": 10,
+   "tags": {
+    "tree": true,
+    "seed": false,
+    "shell": true,
+    "colour": "yellow",
+    "size": "small",
+    "native": "asia",
+    "butter": false,
+    "milk": false,
+    "salted": false,
+    "dessert": true,
+    "bread": false
+   }
+  },
+  {
+   "id": "pili-nut",
+   "name": "Pili nut",
+   "aliases": [
+    "pili"
+   ],
+   "pop": 10,
+   "tags": {
+    "tree": true,
+    "seed": false,
+    "shell": true,
+    "colour": "cream",
+    "size": "medium",
+    "native": "asia",
+    "butter": false,
+    "milk": false,
+    "salted": true,
+    "dessert": false,
+    "bread": false
+   }
+  },
+  {
+   "id": "shea-nut",
+   "name": "Shea nut",
+   "aliases": [
+    "shea"
+   ],
+   "pop": 10,
+   "tags": {
+    "tree": true,
+    "seed": false,
+    "shell": true,
+    "colour": "brown",
+    "size": "large",
+    "native": "africa",
+    "butter": true,
+    "milk": false,
+    "salted": false,
+    "dessert": false,
+    "bread": false
+   }
+  },
+  {
+   "id": "bunya-nut",
+   "name": "Bunya nut",
+   "aliases": [
+    "bunya"
+   ],
+   "pop": 5,
+   "tags": {
+    "tree": true,
+    "seed": false,
+    "shell": true,
+    "colour": "cream",
+    "size": "large",
+    "native": "oceania",
+    "butter": false,
+    "milk": false,
+    "salted": false,
+    "dessert": false,
+    "bread": false
+   }
+  },
+  {
+   "id": "sacha-inchi",
+   "name": "Sacha inchi",
+   "pop": 5,
+   "tags": {
+    "tree": false,
+    "seed": true,
+    "shell": true,
+    "colour": "cream",
+    "size": "medium",
+    "native": "americas",
+    "butter": false,
+    "milk": false,
+    "salted": true,
+    "dessert": false,
+    "bread": false
+   }
+  },
+  {
+   "id": "butternut",
+   "name": "Butternut",
+   "aliases": [
+    "white walnut"
+   ],
+   "pop": 5,
+   "tags": {
+    "tree": true,
+    "seed": false,
+    "shell": true,
+    "colour": "cream",
+    "size": "medium",
+    "native": "americas",
+    "butter": false,
+    "milk": false,
+    "salted": false,
+    "dessert": false,
+    "bread": false
+   }
+  },
+  {
+   "id": "jackfruit-seed",
+   "name": "Jackfruit seed",
+   "pop": 5,
+   "tags": {
+    "tree": true,
+    "seed": true,
+    "shell": false,
+    "colour": "cream",
+    "size": "medium",
+    "native": "asia",
+    "butter": false,
+    "milk": false,
+    "salted": false,
+    "dessert": false,
+    "bread": false
+   }
+  },
+  {
+   "id": "breadnut",
+   "name": "Breadnut",
+   "pop": 5,
+   "tags": {
+    "tree": true,
+    "seed": true,
+    "shell": false,
+    "colour": "brown",
+    "size": "medium",
+    "native": "americas",
+    "butter": false,
+    "milk": false,
+    "salted": false,
+    "dessert": false,
+    "bread": false
+   }
+  },
+  {
+   "id": "baru-nut",
+   "name": "Baru nut",
+   "aliases": [
+    "baru"
+   ],
+   "pop": 5,
+   "tags": {
+    "tree": true,
+    "seed": false,
+    "shell": true,
+    "colour": "brown",
+    "size": "medium",
+    "native": "americas",
+    "butter": false,
+    "milk": false,
+    "salted": true,
+    "dessert": false,
+    "bread": false
+   }
+  }
+ ]
+}

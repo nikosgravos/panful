@@ -1,0 +1,50 @@
+{
+  "id": "polar-arctic",
+  "area": "nature",
+  "prompt": "Name a polar animal",
+  "poolId": "polar",
+  "difficulty": "medium",
+  "vein": "Small Arctic land mammals",
+  "filters": [
+    {
+      "rule": "Lives in the Arctic only",
+      "test": {
+        "tag": "pole",
+        "op": "==",
+        "value": "arctic"
+      }
+    },
+    {
+      "rule": "Name of two or more words",
+      "test": {
+        "tag": "words",
+        "op": ">=",
+        "value": 2
+      }
+    },
+    {
+      "rule": "Doesn't swim much",
+      "test": {
+        "tag": "swims",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "A mammal",
+      "test": {
+        "tag": "group",
+        "op": "==",
+        "value": "mammal"
+      }
+    },
+    {
+      "rule": "No bigger than a fox",
+      "test": {
+        "tag": "size",
+        "op": "==",
+        "value": "small"
+      }
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "id": "reality-judged",
+  "area": "screen",
+  "prompt": "Name a reality TV show",
+  "poolId": "reality",
+  "difficulty": "easy",
+  "vein": "Judged contests for ordinary people, made outside the USA",
+  "filters": [
+    {
+      "rule": "Didn't start in the USA",
+      "test": {
+        "tag": "origin",
+        "op": "!=",
+        "value": "usa"
+      }
+    },
+    {
+      "rule": "They don't live together",
+      "test": {
+        "tag": "together",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "No Simon Cowell",
+      "test": {
+        "tag": "cowell",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Judges score the contestants",
+      "test": {
+        "tag": "judges",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "No celebrities taking part",
+      "test": {
+        "tag": "celebrities",
+        "op": "==",
+        "value": false
+      }
+    }
+  ]
+}

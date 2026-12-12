@@ -1,0 +1,50 @@
+{
+  "id": "natpark-usa",
+  "area": "world",
+  "prompt": "Name a national park",
+  "poolId": "natpark",
+  "difficulty": "easy",
+  "vein": "World Heritage parks in the USA",
+  "filters": [
+    {
+      "rule": "Under 8,000 km²",
+      "test": {
+        "tag": "area",
+        "op": "<",
+        "value": 8
+      }
+    },
+    {
+      "rule": "Not mostly desert",
+      "test": {
+        "tag": "desert",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Made a park in 1910 or later",
+      "test": {
+        "tag": "founded",
+        "op": ">=",
+        "value": 1910
+      }
+    },
+    {
+      "rule": "A UNESCO World Heritage site",
+      "test": {
+        "tag": "heritage",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "In the USA",
+      "test": {
+        "tag": "usa",
+        "op": "==",
+        "value": true
+      }
+    }
+  ]
+}

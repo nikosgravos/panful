@@ -1,0 +1,1425 @@
+{
+ "id": "boxer",
+ "title": "Boxers",
+ "rules": "A professional boxer, past or present (Muhammad Ali, Mike Tyson, Floyd Mayweather, Katie Taylor). Fictional boxers don't count. from = their nationality: usa, uk, mexico, ukraine, philippines, ireland, other. heavy = fought mainly as a heavyweight. active = still fighting in 2026. unbeaten = never lost a professional fight. olympicmedal = won an Olympic medal. debut = the year of their first professional fight. film = the subject of a famous film about their life. foughtali = fought Muhammad Ali. woman = a woman. alive = alive today. nickname = best known by a nickname (Canelo, Prince Naseem).",
+ "source": "Hand-made list: scripts/pools/lists/boxer.txt (npm run pool:list boxer)",
+ "built": "2026-12-12",
+ "answers": [
+  {
+   "id": "muhammad-ali",
+   "name": "Muhammad Ali",
+   "aliases": [
+    "ali",
+    "cassius clay"
+   ],
+   "pop": 100,
+   "tags": {
+    "from": "usa",
+    "heavy": true,
+    "active": false,
+    "unbeaten": false,
+    "olympicmedal": true,
+    "debut": 1960,
+    "film": true,
+    "foughtali": false,
+    "woman": false,
+    "alive": false,
+    "nickname": false
+   }
+  },
+  {
+   "id": "mike-tyson",
+   "name": "Mike Tyson",
+   "aliases": [
+    "tyson",
+    "iron mike"
+   ],
+   "pop": 100,
+   "tags": {
+    "from": "usa",
+    "heavy": true,
+    "active": false,
+    "unbeaten": false,
+    "olympicmedal": false,
+    "debut": 1985,
+    "film": false,
+    "foughtali": false,
+    "woman": false,
+    "alive": true,
+    "nickname": false
+   }
+  },
+  {
+   "id": "floyd-mayweather",
+   "name": "Floyd Mayweather",
+   "aliases": [
+    "mayweather",
+    "floyd mayweather jr"
+   ],
+   "pop": 90,
+   "tags": {
+    "from": "usa",
+    "heavy": false,
+    "active": false,
+    "unbeaten": true,
+    "olympicmedal": true,
+    "debut": 1996,
+    "film": false,
+    "foughtali": false,
+    "woman": false,
+    "alive": true,
+    "nickname": false
+   }
+  },
+  {
+   "id": "manny-pacquiao",
+   "name": "Manny Pacquiao",
+   "aliases": [
+    "pacquiao",
+    "pacman"
+   ],
+   "pop": 75,
+   "tags": {
+    "from": "philippines",
+    "heavy": false,
+    "active": true,
+    "unbeaten": false,
+    "olympicmedal": false,
+    "debut": 1995,
+    "film": false,
+    "foughtali": false,
+    "woman": false,
+    "alive": true,
+    "nickname": false
+   }
+  },
+  {
+   "id": "tyson-fury",
+   "name": "Tyson Fury",
+   "aliases": [
+    "fury",
+    "gypsy king"
+   ],
+   "pop": 75,
+   "tags": {
+    "from": "uk",
+    "heavy": true,
+    "active": false,
+    "unbeaten": false,
+    "olympicmedal": false,
+    "debut": 2008,
+    "film": false,
+    "foughtali": false,
+    "woman": false,
+    "alive": true,
+    "nickname": false
+   }
+  },
+  {
+   "id": "anthony-joshua",
+   "name": "Anthony Joshua",
+   "aliases": [
+    "joshua",
+    "aj"
+   ],
+   "pop": 70,
+   "tags": {
+    "from": "uk",
+    "heavy": true,
+    "active": true,
+    "unbeaten": false,
+    "olympicmedal": true,
+    "debut": 2013,
+    "film": false,
+    "foughtali": false,
+    "woman": false,
+    "alive": true,
+    "nickname": false
+   }
+  },
+  {
+   "id": "george-foreman",
+   "name": "George Foreman",
+   "aliases": [
+    "foreman"
+   ],
+   "pop": 65,
+   "tags": {
+    "from": "usa",
+    "heavy": true,
+    "active": false,
+    "unbeaten": false,
+    "olympicmedal": true,
+    "debut": 1969,
+    "film": true,
+    "foughtali": true,
+    "woman": false,
+    "alive": false,
+    "nickname": false
+   }
+  },
+  {
+   "id": "canelo-alvarez",
+   "name": "Canelo Álvarez",
+   "aliases": [
+    "canelo",
+    "canelo alvarez",
+    "saul alvarez"
+   ],
+   "pop": 65,
+   "tags": {
+    "from": "mexico",
+    "heavy": false,
+    "active": true,
+    "unbeaten": false,
+    "olympicmedal": false,
+    "debut": 2005,
+    "film": false,
+    "foughtali": false,
+    "woman": false,
+    "alive": true,
+    "nickname": true
+   }
+  },
+  {
+   "id": "rocky-marciano",
+   "name": "Rocky Marciano",
+   "aliases": [
+    "marciano"
+   ],
+   "pop": 60,
+   "tags": {
+    "from": "usa",
+    "heavy": true,
+    "active": false,
+    "unbeaten": true,
+    "olympicmedal": false,
+    "debut": 1947,
+    "film": false,
+    "foughtali": false,
+    "woman": false,
+    "alive": false,
+    "nickname": false
+   }
+  },
+  {
+   "id": "joe-frazier",
+   "name": "Joe Frazier",
+   "aliases": [
+    "frazier",
+    "smokin joe"
+   ],
+   "pop": 60,
+   "tags": {
+    "from": "usa",
+    "heavy": true,
+    "active": false,
+    "unbeaten": false,
+    "olympicmedal": true,
+    "debut": 1965,
+    "film": false,
+    "foughtali": true,
+    "woman": false,
+    "alive": false,
+    "nickname": false
+   }
+  },
+  {
+   "id": "sugar-ray-leonard",
+   "name": "Sugar Ray Leonard",
+   "pop": 55,
+   "tags": {
+    "from": "usa",
+    "heavy": false,
+    "active": false,
+    "unbeaten": false,
+    "olympicmedal": true,
+    "debut": 1977,
+    "film": false,
+    "foughtali": false,
+    "woman": false,
+    "alive": true,
+    "nickname": true
+   }
+  },
+  {
+   "id": "evander-holyfield",
+   "name": "Evander Holyfield",
+   "aliases": [
+    "holyfield"
+   ],
+   "pop": 55,
+   "tags": {
+    "from": "usa",
+    "heavy": true,
+    "active": false,
+    "unbeaten": false,
+    "olympicmedal": true,
+    "debut": 1984,
+    "film": false,
+    "foughtali": false,
+    "woman": false,
+    "alive": true,
+    "nickname": false
+   }
+  },
+  {
+   "id": "lennox-lewis",
+   "name": "Lennox Lewis",
+   "pop": 50,
+   "tags": {
+    "from": "uk",
+    "heavy": true,
+    "active": false,
+    "unbeaten": false,
+    "olympicmedal": true,
+    "debut": 1989,
+    "film": false,
+    "foughtali": false,
+    "woman": false,
+    "alive": true,
+    "nickname": false
+   }
+  },
+  {
+   "id": "oleksandr-usyk",
+   "name": "Oleksandr Usyk",
+   "aliases": [
+    "usyk"
+   ],
+   "pop": 50,
+   "tags": {
+    "from": "ukraine",
+    "heavy": true,
+    "active": true,
+    "unbeaten": true,
+    "olympicmedal": true,
+    "debut": 2013,
+    "film": false,
+    "foughtali": false,
+    "woman": false,
+    "alive": true,
+    "nickname": false
+   }
+  },
+  {
+   "id": "sugar-ray-robinson",
+   "name": "Sugar Ray Robinson",
+   "pop": 45,
+   "tags": {
+    "from": "usa",
+    "heavy": false,
+    "active": false,
+    "unbeaten": false,
+    "olympicmedal": false,
+    "debut": 1940,
+    "film": false,
+    "foughtali": false,
+    "woman": false,
+    "alive": false,
+    "nickname": true
+   }
+  },
+  {
+   "id": "joe-louis",
+   "name": "Joe Louis",
+   "pop": 45,
+   "tags": {
+    "from": "usa",
+    "heavy": true,
+    "active": false,
+    "unbeaten": false,
+    "olympicmedal": false,
+    "debut": 1934,
+    "film": false,
+    "foughtali": false,
+    "woman": false,
+    "alive": false,
+    "nickname": false
+   }
+  },
+  {
+   "id": "wladimir-klitschko",
+   "name": "Wladimir Klitschko",
+   "aliases": [
+    "wladimir"
+   ],
+   "pop": 40,
+   "tags": {
+    "from": "ukraine",
+    "heavy": true,
+    "active": false,
+    "unbeaten": false,
+    "olympicmedal": true,
+    "debut": 1996,
+    "film": false,
+    "foughtali": false,
+    "woman": false,
+    "alive": true,
+    "nickname": false
+   }
+  },
+  {
+   "id": "oscar-de-la-hoya",
+   "name": "Oscar De La Hoya",
+   "aliases": [
+    "de la hoya",
+    "golden boy"
+   ],
+   "pop": 40,
+   "tags": {
+    "from": "usa",
+    "heavy": false,
+    "active": false,
+    "unbeaten": false,
+    "olympicmedal": true,
+    "debut": 1992,
+    "film": false,
+    "foughtali": false,
+    "woman": false,
+    "alive": true,
+    "nickname": false
+   }
+  },
+  {
+   "id": "jake-paul",
+   "name": "Jake Paul",
+   "pop": 40,
+   "tags": {
+    "from": "usa",
+    "heavy": false,
+    "active": true,
+    "unbeaten": false,
+    "olympicmedal": false,
+    "debut": 2020,
+    "film": false,
+    "foughtali": false,
+    "woman": false,
+    "alive": true,
+    "nickname": false
+   }
+  },
+  {
+   "id": "jack-dempsey",
+   "name": "Jack Dempsey",
+   "aliases": [
+    "dempsey"
+   ],
+   "pop": 35,
+   "tags": {
+    "from": "usa",
+    "heavy": true,
+    "active": false,
+    "unbeaten": false,
+    "olympicmedal": false,
+    "debut": 1914,
+    "film": false,
+    "foughtali": false,
+    "woman": false,
+    "alive": false,
+    "nickname": false
+   }
+  },
+  {
+   "id": "vitali-klitschko",
+   "name": "Vitali Klitschko",
+   "aliases": [
+    "vitali"
+   ],
+   "pop": 35,
+   "tags": {
+    "from": "ukraine",
+    "heavy": true,
+    "active": false,
+    "unbeaten": false,
+    "olympicmedal": false,
+    "debut": 1996,
+    "film": false,
+    "foughtali": false,
+    "woman": false,
+    "alive": true,
+    "nickname": false
+   }
+  },
+  {
+   "id": "prince-naseem",
+   "name": "Prince Naseem",
+   "aliases": [
+    "naseem hamed",
+    "prince naseem hamed",
+    "naz"
+   ],
+   "pop": 35,
+   "tags": {
+    "from": "uk",
+    "heavy": false,
+    "active": false,
+    "unbeaten": false,
+    "olympicmedal": false,
+    "debut": 1992,
+    "film": true,
+    "foughtali": false,
+    "woman": false,
+    "alive": true,
+    "nickname": true
+   }
+  },
+  {
+   "id": "frank-bruno",
+   "name": "Frank Bruno",
+   "aliases": [
+    "bruno"
+   ],
+   "pop": 35,
+   "tags": {
+    "from": "uk",
+    "heavy": true,
+    "active": false,
+    "unbeaten": false,
+    "olympicmedal": false,
+    "debut": 1982,
+    "film": false,
+    "foughtali": false,
+    "woman": false,
+    "alive": true,
+    "nickname": false
+   }
+  },
+  {
+   "id": "ricky-hatton",
+   "name": "Ricky Hatton",
+   "aliases": [
+    "hatton",
+    "hitman"
+   ],
+   "pop": 35,
+   "tags": {
+    "from": "uk",
+    "heavy": false,
+    "active": false,
+    "unbeaten": false,
+    "olympicmedal": false,
+    "debut": 1997,
+    "film": false,
+    "foughtali": false,
+    "woman": false,
+    "alive": false,
+    "nickname": false
+   }
+  },
+  {
+   "id": "deontay-wilder",
+   "name": "Deontay Wilder",
+   "aliases": [
+    "wilder",
+    "bronze bomber"
+   ],
+   "pop": 35,
+   "tags": {
+    "from": "usa",
+    "heavy": true,
+    "active": true,
+    "unbeaten": false,
+    "olympicmedal": true,
+    "debut": 2008,
+    "film": false,
+    "foughtali": false,
+    "woman": false,
+    "alive": true,
+    "nickname": false
+   }
+  },
+  {
+   "id": "larry-holmes",
+   "name": "Larry Holmes",
+   "pop": 30,
+   "tags": {
+    "from": "usa",
+    "heavy": true,
+    "active": false,
+    "unbeaten": false,
+    "olympicmedal": false,
+    "debut": 1973,
+    "film": false,
+    "foughtali": true,
+    "woman": false,
+    "alive": true,
+    "nickname": false
+   }
+  },
+  {
+   "id": "marvin-hagler",
+   "name": "Marvin Hagler",
+   "aliases": [
+    "marvelous marvin hagler",
+    "hagler"
+   ],
+   "pop": 30,
+   "tags": {
+    "from": "usa",
+    "heavy": false,
+    "active": false,
+    "unbeaten": false,
+    "olympicmedal": false,
+    "debut": 1973,
+    "film": false,
+    "foughtali": false,
+    "woman": false,
+    "alive": false,
+    "nickname": false
+   }
+  },
+  {
+   "id": "roberto-duran",
+   "name": "Roberto Durán",
+   "aliases": [
+    "duran",
+    "roberto duran",
+    "hands of stone"
+   ],
+   "pop": 30,
+   "tags": {
+    "from": "other",
+    "heavy": false,
+    "active": false,
+    "unbeaten": false,
+    "olympicmedal": false,
+    "debut": 1968,
+    "film": true,
+    "foughtali": false,
+    "woman": false,
+    "alive": true,
+    "nickname": false
+   }
+  },
+  {
+   "id": "amir-khan",
+   "name": "Amir Khan",
+   "pop": 30,
+   "tags": {
+    "from": "uk",
+    "heavy": false,
+    "active": false,
+    "unbeaten": false,
+    "olympicmedal": true,
+    "debut": 2005,
+    "film": false,
+    "foughtali": false,
+    "woman": false,
+    "alive": true,
+    "nickname": false
+   }
+  },
+  {
+   "id": "chris-eubank",
+   "name": "Chris Eubank",
+   "aliases": [
+    "eubank"
+   ],
+   "pop": 30,
+   "tags": {
+    "from": "uk",
+    "heavy": false,
+    "active": false,
+    "unbeaten": false,
+    "olympicmedal": false,
+    "debut": 1985,
+    "film": false,
+    "foughtali": false,
+    "woman": false,
+    "alive": true,
+    "nickname": false
+   }
+  },
+  {
+   "id": "gennady-golovkin",
+   "name": "Gennady Golovkin",
+   "aliases": [
+    "ggg",
+    "golovkin"
+   ],
+   "pop": 30,
+   "tags": {
+    "from": "other",
+    "heavy": false,
+    "active": false,
+    "unbeaten": false,
+    "olympicmedal": true,
+    "debut": 2006,
+    "film": false,
+    "foughtali": false,
+    "woman": false,
+    "alive": true,
+    "nickname": true
+   }
+  },
+  {
+   "id": "katie-taylor",
+   "name": "Katie Taylor",
+   "pop": 30,
+   "tags": {
+    "from": "ireland",
+    "heavy": false,
+    "active": true,
+    "unbeaten": false,
+    "olympicmedal": true,
+    "debut": 2016,
+    "film": false,
+    "foughtali": false,
+    "woman": true,
+    "alive": true,
+    "nickname": false
+   }
+  },
+  {
+   "id": "sonny-liston",
+   "name": "Sonny Liston",
+   "aliases": [
+    "liston"
+   ],
+   "pop": 30,
+   "tags": {
+    "from": "usa",
+    "heavy": true,
+    "active": false,
+    "unbeaten": false,
+    "olympicmedal": false,
+    "debut": 1953,
+    "film": false,
+    "foughtali": true,
+    "woman": false,
+    "alive": false,
+    "nickname": false
+   }
+  },
+  {
+   "id": "thomas-hearns",
+   "name": "Thomas Hearns",
+   "aliases": [
+    "hitman hearns",
+    "hearns"
+   ],
+   "pop": 25,
+   "tags": {
+    "from": "usa",
+    "heavy": false,
+    "active": false,
+    "unbeaten": false,
+    "olympicmedal": false,
+    "debut": 1977,
+    "film": false,
+    "foughtali": false,
+    "woman": false,
+    "alive": true,
+    "nickname": false
+   }
+  },
+  {
+   "id": "julio-cesar-chavez",
+   "name": "Julio César Chávez",
+   "aliases": [
+    "julio cesar chavez",
+    "chavez"
+   ],
+   "pop": 25,
+   "tags": {
+    "from": "mexico",
+    "heavy": false,
+    "active": false,
+    "unbeaten": false,
+    "olympicmedal": false,
+    "debut": 1980,
+    "film": false,
+    "foughtali": false,
+    "woman": false,
+    "alive": true,
+    "nickname": false
+   }
+  },
+  {
+   "id": "joe-calzaghe",
+   "name": "Joe Calzaghe",
+   "aliases": [
+    "calzaghe"
+   ],
+   "pop": 25,
+   "tags": {
+    "from": "uk",
+    "heavy": false,
+    "active": false,
+    "unbeaten": true,
+    "olympicmedal": false,
+    "debut": 1993,
+    "film": false,
+    "foughtali": false,
+    "woman": false,
+    "alive": true,
+    "nickname": false
+   }
+  },
+  {
+   "id": "vasyl-lomachenko",
+   "name": "Vasyl Lomachenko",
+   "aliases": [
+    "lomachenko",
+    "loma"
+   ],
+   "pop": 25,
+   "tags": {
+    "from": "ukraine",
+    "heavy": false,
+    "active": false,
+    "unbeaten": false,
+    "olympicmedal": true,
+    "debut": 2013,
+    "film": false,
+    "foughtali": false,
+    "woman": false,
+    "alive": true,
+    "nickname": false
+   }
+  },
+  {
+   "id": "naoya-inoue",
+   "name": "Naoya Inoue",
+   "aliases": [
+    "inoue",
+    "the monster"
+   ],
+   "pop": 25,
+   "tags": {
+    "from": "other",
+    "heavy": false,
+    "active": true,
+    "unbeaten": true,
+    "olympicmedal": false,
+    "debut": 2012,
+    "film": false,
+    "foughtali": false,
+    "woman": false,
+    "alive": true,
+    "nickname": false
+   }
+  },
+  {
+   "id": "terence-crawford",
+   "name": "Terence Crawford",
+   "aliases": [
+    "crawford",
+    "bud crawford"
+   ],
+   "pop": 25,
+   "tags": {
+    "from": "usa",
+    "heavy": false,
+    "active": false,
+    "unbeaten": true,
+    "olympicmedal": false,
+    "debut": 2008,
+    "film": false,
+    "foughtali": false,
+    "woman": false,
+    "alive": true,
+    "nickname": false
+   }
+  },
+  {
+   "id": "jack-johnson",
+   "name": "Jack Johnson",
+   "pop": 25,
+   "tags": {
+    "from": "usa",
+    "heavy": true,
+    "active": false,
+    "unbeaten": false,
+    "olympicmedal": false,
+    "debut": 1898,
+    "film": true,
+    "foughtali": false,
+    "woman": false,
+    "alive": false,
+    "nickname": false
+   }
+  },
+  {
+   "id": "henry-cooper",
+   "name": "Henry Cooper",
+   "aliases": [
+    "our enery"
+   ],
+   "pop": 25,
+   "tags": {
+    "from": "uk",
+    "heavy": true,
+    "active": false,
+    "unbeaten": false,
+    "olympicmedal": false,
+    "debut": 1954,
+    "film": false,
+    "foughtali": true,
+    "woman": false,
+    "alive": false,
+    "nickname": false
+   }
+  },
+  {
+   "id": "roy-jones-jr",
+   "name": "Roy Jones Jr",
+   "aliases": [
+    "roy jones",
+    "roy jones jr."
+   ],
+   "pop": 25,
+   "tags": {
+    "from": "usa",
+    "heavy": false,
+    "active": false,
+    "unbeaten": false,
+    "olympicmedal": true,
+    "debut": 1989,
+    "film": false,
+    "foughtali": false,
+    "woman": false,
+    "alive": true,
+    "nickname": false
+   }
+  },
+  {
+   "id": "jake-lamotta",
+   "name": "Jake LaMotta",
+   "aliases": [
+    "raging bull",
+    "lamotta"
+   ],
+   "pop": 25,
+   "tags": {
+    "from": "usa",
+    "heavy": false,
+    "active": false,
+    "unbeaten": false,
+    "olympicmedal": false,
+    "debut": 1941,
+    "film": true,
+    "foughtali": false,
+    "woman": false,
+    "alive": false,
+    "nickname": false
+   }
+  },
+  {
+   "id": "nigel-benn",
+   "name": "Nigel Benn",
+   "aliases": [
+    "the dark destroyer"
+   ],
+   "pop": 20,
+   "tags": {
+    "from": "uk",
+    "heavy": false,
+    "active": false,
+    "unbeaten": false,
+    "olympicmedal": false,
+    "debut": 1987,
+    "film": false,
+    "foughtali": false,
+    "woman": false,
+    "alive": true,
+    "nickname": false
+   }
+  },
+  {
+   "id": "claressa-shields",
+   "name": "Claressa Shields",
+   "pop": 20,
+   "tags": {
+    "from": "usa",
+    "heavy": false,
+    "active": true,
+    "unbeaten": true,
+    "olympicmedal": true,
+    "debut": 2016,
+    "film": false,
+    "foughtali": false,
+    "woman": true,
+    "alive": true,
+    "nickname": false
+   }
+  },
+  {
+   "id": "nicola-adams",
+   "name": "Nicola Adams",
+   "pop": 20,
+   "tags": {
+    "from": "uk",
+    "heavy": false,
+    "active": false,
+    "unbeaten": true,
+    "olympicmedal": true,
+    "debut": 2017,
+    "film": false,
+    "foughtali": false,
+    "woman": true,
+    "alive": true,
+    "nickname": false
+   }
+  },
+  {
+   "id": "laila-ali",
+   "name": "Laila Ali",
+   "pop": 20,
+   "tags": {
+    "from": "usa",
+    "heavy": false,
+    "active": false,
+    "unbeaten": true,
+    "olympicmedal": false,
+    "debut": 1999,
+    "film": false,
+    "foughtali": false,
+    "woman": true,
+    "alive": true,
+    "nickname": false
+   }
+  },
+  {
+   "id": "bernard-hopkins",
+   "name": "Bernard Hopkins",
+   "aliases": [
+    "the executioner"
+   ],
+   "pop": 20,
+   "tags": {
+    "from": "usa",
+    "heavy": false,
+    "active": false,
+    "unbeaten": false,
+    "olympicmedal": false,
+    "debut": 1988,
+    "film": false,
+    "foughtali": false,
+    "woman": false,
+    "alive": true,
+    "nickname": false
+   }
+  },
+  {
+   "id": "gervonta-davis",
+   "name": "Gervonta Davis",
+   "aliases": [
+    "tank davis"
+   ],
+   "pop": 20,
+   "tags": {
+    "from": "usa",
+    "heavy": false,
+    "active": true,
+    "unbeaten": true,
+    "olympicmedal": false,
+    "debut": 2013,
+    "film": false,
+    "foughtali": false,
+    "woman": false,
+    "alive": true,
+    "nickname": true
+   }
+  },
+  {
+   "id": "carl-froch",
+   "name": "Carl Froch",
+   "aliases": [
+    "froch"
+   ],
+   "pop": 20,
+   "tags": {
+    "from": "uk",
+    "heavy": false,
+    "active": false,
+    "unbeaten": false,
+    "olympicmedal": false,
+    "debut": 2002,
+    "film": false,
+    "foughtali": false,
+    "woman": false,
+    "alive": true,
+    "nickname": false
+   }
+  },
+  {
+   "id": "james-j-braddock",
+   "name": "James J. Braddock",
+   "aliases": [
+    "cinderella man",
+    "braddock"
+   ],
+   "pop": 20,
+   "tags": {
+    "from": "usa",
+    "heavy": true,
+    "active": false,
+    "unbeaten": false,
+    "olympicmedal": false,
+    "debut": 1926,
+    "film": true,
+    "foughtali": false,
+    "woman": false,
+    "alive": false,
+    "nickname": false
+   }
+  },
+  {
+   "id": "ken-norton",
+   "name": "Ken Norton",
+   "aliases": [
+    "norton"
+   ],
+   "pop": 20,
+   "tags": {
+    "from": "usa",
+    "heavy": true,
+    "active": false,
+    "unbeaten": false,
+    "olympicmedal": false,
+    "debut": 1967,
+    "film": false,
+    "foughtali": true,
+    "woman": false,
+    "alive": false,
+    "nickname": false
+   }
+  },
+  {
+   "id": "rubin-carter",
+   "name": "Rubin Carter",
+   "aliases": [
+    "hurricane carter",
+    "the hurricane"
+   ],
+   "pop": 20,
+   "tags": {
+    "from": "usa",
+    "heavy": false,
+    "active": false,
+    "unbeaten": false,
+    "olympicmedal": false,
+    "debut": 1961,
+    "film": true,
+    "foughtali": false,
+    "woman": false,
+    "alive": false,
+    "nickname": true
+   }
+  },
+  {
+   "id": "max-schmeling",
+   "name": "Max Schmeling",
+   "aliases": [
+    "schmeling"
+   ],
+   "pop": 15,
+   "tags": {
+    "from": "other",
+    "heavy": true,
+    "active": false,
+    "unbeaten": false,
+    "olympicmedal": false,
+    "debut": 1924,
+    "film": false,
+    "foughtali": false,
+    "woman": false,
+    "alive": false,
+    "nickname": false
+   }
+  },
+  {
+   "id": "pernell-whitaker",
+   "name": "Pernell Whitaker",
+   "aliases": [
+    "sweet pea"
+   ],
+   "pop": 15,
+   "tags": {
+    "from": "usa",
+    "heavy": false,
+    "active": false,
+    "unbeaten": false,
+    "olympicmedal": true,
+    "debut": 1984,
+    "film": false,
+    "foughtali": false,
+    "woman": false,
+    "alive": false,
+    "nickname": false
+   }
+  },
+  {
+   "id": "dmitry-bivol",
+   "name": "Dmitry Bivol",
+   "aliases": [
+    "bivol"
+   ],
+   "pop": 15,
+   "tags": {
+    "from": "other",
+    "heavy": false,
+    "active": true,
+    "unbeaten": false,
+    "olympicmedal": false,
+    "debut": 2014,
+    "film": false,
+    "foughtali": false,
+    "woman": false,
+    "alive": true,
+    "nickname": false
+   }
+  },
+  {
+   "id": "barry-mcguigan",
+   "name": "Barry McGuigan",
+   "pop": 15,
+   "tags": {
+    "from": "ireland",
+    "heavy": false,
+    "active": false,
+    "unbeaten": false,
+    "olympicmedal": false,
+    "debut": 1981,
+    "film": false,
+    "foughtali": false,
+    "woman": false,
+    "alive": true,
+    "nickname": false
+   }
+  },
+  {
+   "id": "riddick-bowe",
+   "name": "Riddick Bowe",
+   "pop": 15,
+   "tags": {
+    "from": "usa",
+    "heavy": true,
+    "active": false,
+    "unbeaten": false,
+    "olympicmedal": true,
+    "debut": 1989,
+    "film": false,
+    "foughtali": false,
+    "woman": false,
+    "alive": true,
+    "nickname": false
+   }
+  },
+  {
+   "id": "buster-douglas",
+   "name": "Buster Douglas",
+   "aliases": [
+    "james douglas"
+   ],
+   "pop": 15,
+   "tags": {
+    "from": "usa",
+    "heavy": true,
+    "active": false,
+    "unbeaten": false,
+    "olympicmedal": false,
+    "debut": 1981,
+    "film": false,
+    "foughtali": false,
+    "woman": false,
+    "alive": true,
+    "nickname": true
+   }
+  },
+  {
+   "id": "floyd-patterson",
+   "name": "Floyd Patterson",
+   "aliases": [
+    "patterson"
+   ],
+   "pop": 15,
+   "tags": {
+    "from": "usa",
+    "heavy": true,
+    "active": false,
+    "unbeaten": false,
+    "olympicmedal": true,
+    "debut": 1952,
+    "film": false,
+    "foughtali": true,
+    "woman": false,
+    "alive": false,
+    "nickname": false
+   }
+  },
+  {
+   "id": "micky-ward",
+   "name": "Micky Ward",
+   "aliases": [
+    "irish micky ward"
+   ],
+   "pop": 15,
+   "tags": {
+    "from": "usa",
+    "heavy": false,
+    "active": false,
+    "unbeaten": false,
+    "olympicmedal": false,
+    "debut": 1985,
+    "film": true,
+    "foughtali": false,
+    "woman": false,
+    "alive": true,
+    "nickname": false
+   }
+  },
+  {
+   "id": "daniel-dubois",
+   "name": "Daniel Dubois",
+   "aliases": [
+    "dubois"
+   ],
+   "pop": 15,
+   "tags": {
+    "from": "uk",
+    "heavy": true,
+    "active": true,
+    "unbeaten": false,
+    "olympicmedal": false,
+    "debut": 2017,
+    "film": false,
+    "foughtali": false,
+    "woman": false,
+    "alive": true,
+    "nickname": false
+   }
+  },
+  {
+   "id": "chris-eubank-jr",
+   "name": "Chris Eubank Jr",
+   "pop": 15,
+   "tags": {
+    "from": "uk",
+    "heavy": false,
+    "active": true,
+    "unbeaten": false,
+    "olympicmedal": false,
+    "debut": 2011,
+    "film": false,
+    "foughtali": false,
+    "woman": false,
+    "alive": true,
+    "nickname": false
+   }
+  },
+  {
+   "id": "ryan-garcia",
+   "name": "Ryan Garcia",
+   "pop": 15,
+   "tags": {
+    "from": "usa",
+    "heavy": false,
+    "active": true,
+    "unbeaten": false,
+    "olympicmedal": false,
+    "debut": 2016,
+    "film": false,
+    "foughtali": false,
+    "woman": false,
+    "alive": true,
+    "nickname": false
+   }
+  },
+  {
+   "id": "leon-spinks",
+   "name": "Leon Spinks",
+   "pop": 15,
+   "tags": {
+    "from": "usa",
+    "heavy": true,
+    "active": false,
+    "unbeaten": false,
+    "olympicmedal": true,
+    "debut": 1977,
+    "film": false,
+    "foughtali": true,
+    "woman": false,
+    "alive": false,
+    "nickname": false
+   }
+  },
+  {
+   "id": "artur-beterbiev",
+   "name": "Artur Beterbiev",
+   "aliases": [
+    "beterbiev"
+   ],
+   "pop": 10,
+   "tags": {
+    "from": "other",
+    "heavy": false,
+    "active": true,
+    "unbeaten": false,
+    "olympicmedal": false,
+    "debut": 2013,
+    "film": false,
+    "foughtali": false,
+    "woman": false,
+    "alive": true,
+    "nickname": false
+   }
+  },
+  {
+   "id": "conor-benn",
+   "name": "Conor Benn",
+   "pop": 10,
+   "tags": {
+    "from": "uk",
+    "heavy": false,
+    "active": true,
+    "unbeaten": false,
+    "olympicmedal": false,
+    "debut": 2016,
+    "film": false,
+    "foughtali": false,
+    "woman": false,
+    "alive": true,
+    "nickname": false
+   }
+  },
+  {
+   "id": "shakur-stevenson",
+   "name": "Shakur Stevenson",
+   "pop": 10,
+   "tags": {
+    "from": "usa",
+    "heavy": false,
+    "active": true,
+    "unbeaten": true,
+    "olympicmedal": true,
+    "debut": 2017,
+    "film": false,
+    "foughtali": false,
+    "woman": false,
+    "alive": true,
+    "nickname": false
+   }
+  },
+  {
+   "id": "jimmy-ellis",
+   "name": "Jimmy Ellis",
+   "pop": 3,
+   "tags": {
+    "from": "usa",
+    "heavy": true,
+    "active": false,
+    "unbeaten": false,
+    "olympicmedal": false,
+    "debut": 1961,
+    "film": false,
+    "foughtali": true,
+    "woman": false,
+    "alive": false,
+    "nickname": false
+   }
+  }
+ ]
+}

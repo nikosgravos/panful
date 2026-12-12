@@ -1,0 +1,1380 @@
+{
+ "id": "position",
+ "title": "Positions in team sports",
+ "rules": "A playing position in a team sport, by its usual name (goalkeeper, striker, quarterback, pitcher). Names shared by several sports (center, wing) count once. sport = the sport it belongs to: soccer, basketball, baseball, americanfootball, cricket, rugby, icehockey, volleyball, netball, many. role = its main job: attack, defence, both, keeper (guards the goal or wicket), specialist (one set job, like kicking or pitching). hands = mainly uses the hands on the ball. scores = its main job is to score. glove = wears a special glove or big gloves. tall = usually the tallest player in the team. throws = its main job involves throwing the ball. american = mainly from American sports (baseball, basketball, American football, ice hockey). players = how many players a side has on the field in its sport (for shared names, the most common sport). back = its name has \"back\" in it. tackles = tackles or blocks opponents as a big part of the job. one = only one player in the team plays it at a time.",
+ "source": "Hand-made list: scripts/pools/lists/position.txt (npm run pool:list position)",
+ "built": "2026-12-12",
+ "answers": [
+  {
+   "id": "goalkeeper",
+   "name": "Goalkeeper",
+   "aliases": [
+    "goalie",
+    "keeper",
+    "goaltender",
+    "netminder",
+    "gk"
+   ],
+   "pop": 100,
+   "tags": {
+    "sport": "many",
+    "role": "keeper",
+    "hands": true,
+    "scores": false,
+    "glove": true,
+    "tall": false,
+    "throws": true,
+    "american": false,
+    "players": 11,
+    "back": false,
+    "tackles": false,
+    "one": true
+   }
+  },
+  {
+   "id": "striker",
+   "name": "Striker",
+   "aliases": [
+    "forward",
+    "centre forward",
+    "center forward"
+   ],
+   "pop": 90,
+   "tags": {
+    "sport": "soccer",
+    "role": "attack",
+    "hands": false,
+    "scores": true,
+    "glove": false,
+    "tall": false,
+    "throws": false,
+    "american": false,
+    "players": 11,
+    "back": false,
+    "tackles": false,
+    "one": false
+   }
+  },
+  {
+   "id": "quarterback",
+   "name": "Quarterback",
+   "aliases": [
+    "qb"
+   ],
+   "pop": 85,
+   "tags": {
+    "sport": "americanfootball",
+    "role": "attack",
+    "hands": true,
+    "scores": false,
+    "glove": false,
+    "tall": false,
+    "throws": true,
+    "american": true,
+    "players": 11,
+    "back": true,
+    "tackles": false,
+    "one": true
+   }
+  },
+  {
+   "id": "pitcher",
+   "name": "Pitcher",
+   "pop": 80,
+   "tags": {
+    "sport": "baseball",
+    "role": "specialist",
+    "hands": true,
+    "scores": false,
+    "glove": true,
+    "tall": false,
+    "throws": true,
+    "american": true,
+    "players": 9,
+    "back": false,
+    "tackles": false,
+    "one": true
+   }
+  },
+  {
+   "id": "defender",
+   "name": "Defender",
+   "pop": 80,
+   "tags": {
+    "sport": "soccer",
+    "role": "defence",
+    "hands": false,
+    "scores": false,
+    "glove": false,
+    "tall": false,
+    "throws": false,
+    "american": false,
+    "players": 11,
+    "back": false,
+    "tackles": true,
+    "one": false
+   }
+  },
+  {
+   "id": "midfielder",
+   "name": "Midfielder",
+   "aliases": [
+    "midfield",
+    "central midfielder"
+   ],
+   "pop": 75,
+   "tags": {
+    "sport": "soccer",
+    "role": "both",
+    "hands": false,
+    "scores": false,
+    "glove": false,
+    "tall": false,
+    "throws": false,
+    "american": false,
+    "players": 11,
+    "back": false,
+    "tackles": false,
+    "one": false
+   }
+  },
+  {
+   "id": "winger",
+   "name": "Winger",
+   "aliases": [
+    "wing",
+    "left wing",
+    "right wing"
+   ],
+   "pop": 60,
+   "tags": {
+    "sport": "many",
+    "role": "attack",
+    "hands": false,
+    "scores": true,
+    "glove": false,
+    "tall": false,
+    "throws": false,
+    "american": false,
+    "players": 11,
+    "back": false,
+    "tackles": false,
+    "one": false
+   }
+  },
+  {
+   "id": "catcher",
+   "name": "Catcher",
+   "pop": 60,
+   "tags": {
+    "sport": "baseball",
+    "role": "keeper",
+    "hands": true,
+    "scores": false,
+    "glove": true,
+    "tall": false,
+    "throws": true,
+    "american": true,
+    "players": 9,
+    "back": false,
+    "tackles": false,
+    "one": true
+   }
+  },
+  {
+   "id": "center",
+   "name": "Center",
+   "aliases": [
+    "centre"
+   ],
+   "pop": 55,
+   "tags": {
+    "sport": "many",
+    "role": "both",
+    "hands": true,
+    "scores": true,
+    "glove": false,
+    "tall": true,
+    "throws": false,
+    "american": true,
+    "players": 5,
+    "back": false,
+    "tackles": false,
+    "one": true
+   }
+  },
+  {
+   "id": "point-guard",
+   "name": "Point guard",
+   "pop": 50,
+   "tags": {
+    "sport": "basketball",
+    "role": "attack",
+    "hands": true,
+    "scores": false,
+    "glove": false,
+    "tall": false,
+    "throws": true,
+    "american": true,
+    "players": 5,
+    "back": false,
+    "tackles": false,
+    "one": true
+   }
+  },
+  {
+   "id": "bowler",
+   "name": "Bowler",
+   "pop": 50,
+   "tags": {
+    "sport": "cricket",
+    "role": "specialist",
+    "hands": true,
+    "scores": false,
+    "glove": false,
+    "tall": false,
+    "throws": true,
+    "american": false,
+    "players": 11,
+    "back": false,
+    "tackles": false,
+    "one": false
+   }
+  },
+  {
+   "id": "batsman",
+   "name": "Batsman",
+   "aliases": [
+    "batter",
+    "batswoman"
+   ],
+   "pop": 50,
+   "tags": {
+    "sport": "cricket",
+    "role": "attack",
+    "hands": true,
+    "scores": true,
+    "glove": true,
+    "tall": false,
+    "throws": false,
+    "american": false,
+    "players": 11,
+    "back": false,
+    "tackles": false,
+    "one": false
+   }
+  },
+  {
+   "id": "centre-back",
+   "name": "Centre-back",
+   "aliases": [
+    "center back",
+    "centre back",
+    "cb"
+   ],
+   "pop": 45,
+   "tags": {
+    "sport": "soccer",
+    "role": "defence",
+    "hands": false,
+    "scores": false,
+    "glove": false,
+    "tall": true,
+    "throws": false,
+    "american": false,
+    "players": 11,
+    "back": true,
+    "tackles": true,
+    "one": false
+   }
+  },
+  {
+   "id": "full-back",
+   "name": "Full-back",
+   "aliases": [
+    "fullback",
+    "full back",
+    "left back",
+    "right back"
+   ],
+   "pop": 45,
+   "tags": {
+    "sport": "many",
+    "role": "defence",
+    "hands": false,
+    "scores": false,
+    "glove": false,
+    "tall": false,
+    "throws": false,
+    "american": false,
+    "players": 11,
+    "back": true,
+    "tackles": true,
+    "one": false
+   }
+  },
+  {
+   "id": "shortstop",
+   "name": "Shortstop",
+   "aliases": [
+    "short stop"
+   ],
+   "pop": 45,
+   "tags": {
+    "sport": "baseball",
+    "role": "defence",
+    "hands": true,
+    "scores": false,
+    "glove": true,
+    "tall": false,
+    "throws": true,
+    "american": true,
+    "players": 9,
+    "back": false,
+    "tackles": false,
+    "one": true
+   }
+  },
+  {
+   "id": "running-back",
+   "name": "Running back",
+   "aliases": [
+    "rb",
+    "halfback"
+   ],
+   "pop": 45,
+   "tags": {
+    "sport": "americanfootball",
+    "role": "attack",
+    "hands": true,
+    "scores": true,
+    "glove": false,
+    "tall": false,
+    "throws": false,
+    "american": true,
+    "players": 11,
+    "back": true,
+    "tackles": false,
+    "one": false
+   }
+  },
+  {
+   "id": "wide-receiver",
+   "name": "Wide receiver",
+   "aliases": [
+    "receiver",
+    "wr"
+   ],
+   "pop": 45,
+   "tags": {
+    "sport": "americanfootball",
+    "role": "attack",
+    "hands": true,
+    "scores": true,
+    "glove": true,
+    "tall": false,
+    "throws": false,
+    "american": true,
+    "players": 11,
+    "back": false,
+    "tackles": false,
+    "one": false
+   }
+  },
+  {
+   "id": "shooting-guard",
+   "name": "Shooting guard",
+   "pop": 40,
+   "tags": {
+    "sport": "basketball",
+    "role": "attack",
+    "hands": true,
+    "scores": true,
+    "glove": false,
+    "tall": false,
+    "throws": true,
+    "american": true,
+    "players": 5,
+    "back": false,
+    "tackles": false,
+    "one": true
+   }
+  },
+  {
+   "id": "linebacker",
+   "name": "Linebacker",
+   "aliases": [
+    "lb"
+   ],
+   "pop": 40,
+   "tags": {
+    "sport": "americanfootball",
+    "role": "defence",
+    "hands": false,
+    "scores": false,
+    "glove": false,
+    "tall": false,
+    "throws": false,
+    "american": true,
+    "players": 11,
+    "back": true,
+    "tackles": true,
+    "one": false
+   }
+  },
+  {
+   "id": "kicker",
+   "name": "Kicker",
+   "aliases": [
+    "placekicker"
+   ],
+   "pop": 40,
+   "tags": {
+    "sport": "americanfootball",
+    "role": "specialist",
+    "hands": false,
+    "scores": true,
+    "glove": false,
+    "tall": false,
+    "throws": false,
+    "american": true,
+    "players": 11,
+    "back": false,
+    "tackles": false,
+    "one": true
+   }
+  },
+  {
+   "id": "wicketkeeper",
+   "name": "Wicketkeeper",
+   "aliases": [
+    "wicket keeper",
+    "wicket-keeper"
+   ],
+   "pop": 40,
+   "tags": {
+    "sport": "cricket",
+    "role": "keeper",
+    "hands": true,
+    "scores": false,
+    "glove": true,
+    "tall": false,
+    "throws": true,
+    "american": false,
+    "players": 11,
+    "back": false,
+    "tackles": false,
+    "one": true
+   }
+  },
+  {
+   "id": "small-forward",
+   "name": "Small forward",
+   "pop": 35,
+   "tags": {
+    "sport": "basketball",
+    "role": "both",
+    "hands": true,
+    "scores": true,
+    "glove": false,
+    "tall": false,
+    "throws": true,
+    "american": true,
+    "players": 5,
+    "back": false,
+    "tackles": false,
+    "one": true
+   }
+  },
+  {
+   "id": "power-forward",
+   "name": "Power forward",
+   "pop": 35,
+   "tags": {
+    "sport": "basketball",
+    "role": "both",
+    "hands": true,
+    "scores": true,
+    "glove": false,
+    "tall": true,
+    "throws": true,
+    "american": true,
+    "players": 5,
+    "back": false,
+    "tackles": false,
+    "one": true
+   }
+  },
+  {
+   "id": "first-baseman",
+   "name": "First baseman",
+   "aliases": [
+    "first base"
+   ],
+   "pop": 35,
+   "tags": {
+    "sport": "baseball",
+    "role": "defence",
+    "hands": true,
+    "scores": false,
+    "glove": true,
+    "tall": true,
+    "throws": false,
+    "american": true,
+    "players": 9,
+    "back": false,
+    "tackles": false,
+    "one": true
+   }
+  },
+  {
+   "id": "outfielder",
+   "name": "Outfielder",
+   "aliases": [
+    "left fielder",
+    "center fielder",
+    "right fielder",
+    "outfield"
+   ],
+   "pop": 35,
+   "tags": {
+    "sport": "baseball",
+    "role": "defence",
+    "hands": true,
+    "scores": false,
+    "glove": true,
+    "tall": false,
+    "throws": true,
+    "american": true,
+    "players": 9,
+    "back": false,
+    "tackles": false,
+    "one": false
+   }
+  },
+  {
+   "id": "wing-back",
+   "name": "Wing-back",
+   "aliases": [
+    "wingback",
+    "wing back"
+   ],
+   "pop": 30,
+   "tags": {
+    "sport": "soccer",
+    "role": "both",
+    "hands": false,
+    "scores": false,
+    "glove": false,
+    "tall": false,
+    "throws": false,
+    "american": false,
+    "players": 11,
+    "back": true,
+    "tackles": false,
+    "one": false
+   }
+  },
+  {
+   "id": "tight-end",
+   "name": "Tight end",
+   "aliases": [
+    "te"
+   ],
+   "pop": 30,
+   "tags": {
+    "sport": "americanfootball",
+    "role": "attack",
+    "hands": true,
+    "scores": true,
+    "glove": false,
+    "tall": true,
+    "throws": false,
+    "american": true,
+    "players": 11,
+    "back": false,
+    "tackles": true,
+    "one": false
+   }
+  },
+  {
+   "id": "cornerback",
+   "name": "Cornerback",
+   "aliases": [
+    "corner"
+   ],
+   "pop": 30,
+   "tags": {
+    "sport": "americanfootball",
+    "role": "defence",
+    "hands": false,
+    "scores": false,
+    "glove": false,
+    "tall": false,
+    "throws": false,
+    "american": true,
+    "players": 11,
+    "back": true,
+    "tackles": true,
+    "one": false
+   }
+  },
+  {
+   "id": "sweeper",
+   "name": "Sweeper",
+   "pop": 25,
+   "tags": {
+    "sport": "soccer",
+    "role": "defence",
+    "hands": false,
+    "scores": false,
+    "glove": false,
+    "tall": false,
+    "throws": false,
+    "american": false,
+    "players": 11,
+    "back": false,
+    "tackles": true,
+    "one": true
+   }
+  },
+  {
+   "id": "playmaker",
+   "name": "Playmaker",
+   "aliases": [
+    "number 10",
+    "attacking midfielder"
+   ],
+   "pop": 25,
+   "tags": {
+    "sport": "soccer",
+    "role": "attack",
+    "hands": false,
+    "scores": false,
+    "glove": false,
+    "tall": false,
+    "throws": false,
+    "american": false,
+    "players": 11,
+    "back": false,
+    "tackles": false,
+    "one": true
+   }
+  },
+  {
+   "id": "second-baseman",
+   "name": "Second baseman",
+   "aliases": [
+    "second base"
+   ],
+   "pop": 25,
+   "tags": {
+    "sport": "baseball",
+    "role": "defence",
+    "hands": true,
+    "scores": false,
+    "glove": true,
+    "tall": false,
+    "throws": true,
+    "american": true,
+    "players": 9,
+    "back": false,
+    "tackles": false,
+    "one": true
+   }
+  },
+  {
+   "id": "third-baseman",
+   "name": "Third baseman",
+   "aliases": [
+    "third base"
+   ],
+   "pop": 25,
+   "tags": {
+    "sport": "baseball",
+    "role": "defence",
+    "hands": true,
+    "scores": false,
+    "glove": true,
+    "tall": false,
+    "throws": true,
+    "american": true,
+    "players": 9,
+    "back": false,
+    "tackles": false,
+    "one": true
+   }
+  },
+  {
+   "id": "safety",
+   "name": "Safety",
+   "aliases": [
+    "free safety",
+    "strong safety"
+   ],
+   "pop": 25,
+   "tags": {
+    "sport": "americanfootball",
+    "role": "defence",
+    "hands": false,
+    "scores": false,
+    "glove": false,
+    "tall": false,
+    "throws": false,
+    "american": true,
+    "players": 11,
+    "back": false,
+    "tackles": true,
+    "one": false
+   }
+  },
+  {
+   "id": "punter",
+   "name": "Punter",
+   "pop": 25,
+   "tags": {
+    "sport": "americanfootball",
+    "role": "specialist",
+    "hands": false,
+    "scores": false,
+    "glove": false,
+    "tall": false,
+    "throws": false,
+    "american": true,
+    "players": 11,
+    "back": false,
+    "tackles": false,
+    "one": true
+   }
+  },
+  {
+   "id": "offensive-lineman",
+   "name": "Offensive lineman",
+   "aliases": [
+    "lineman",
+    "guard",
+    "tackle"
+   ],
+   "pop": 25,
+   "tags": {
+    "sport": "americanfootball",
+    "role": "defence",
+    "hands": false,
+    "scores": false,
+    "glove": false,
+    "tall": true,
+    "throws": false,
+    "american": true,
+    "players": 11,
+    "back": false,
+    "tackles": true,
+    "one": false
+   }
+  },
+  {
+   "id": "all-rounder",
+   "name": "All-rounder",
+   "aliases": [
+    "all rounder"
+   ],
+   "pop": 25,
+   "tags": {
+    "sport": "cricket",
+    "role": "both",
+    "hands": true,
+    "scores": true,
+    "glove": false,
+    "tall": false,
+    "throws": true,
+    "american": false,
+    "players": 11,
+    "back": false,
+    "tackles": false,
+    "one": false
+   }
+  },
+  {
+   "id": "fielder",
+   "name": "Fielder",
+   "aliases": [
+    "fielders"
+   ],
+   "pop": 25,
+   "tags": {
+    "sport": "cricket",
+    "role": "defence",
+    "hands": true,
+    "scores": false,
+    "glove": false,
+    "tall": false,
+    "throws": true,
+    "american": false,
+    "players": 11,
+    "back": false,
+    "tackles": false,
+    "one": false
+   }
+  },
+  {
+   "id": "hooker",
+   "name": "Hooker",
+   "pop": 25,
+   "tags": {
+    "sport": "rugby",
+    "role": "both",
+    "hands": true,
+    "scores": false,
+    "glove": false,
+    "tall": false,
+    "throws": true,
+    "american": false,
+    "players": 15,
+    "back": false,
+    "tackles": true,
+    "one": true
+   }
+  },
+  {
+   "id": "prop",
+   "name": "Prop",
+   "aliases": [
+    "loosehead",
+    "tighthead"
+   ],
+   "pop": 25,
+   "tags": {
+    "sport": "rugby",
+    "role": "defence",
+    "hands": false,
+    "scores": false,
+    "glove": false,
+    "tall": false,
+    "throws": false,
+    "american": false,
+    "players": 15,
+    "back": false,
+    "tackles": true,
+    "one": false
+   }
+  },
+  {
+   "id": "scrum-half",
+   "name": "Scrum-half",
+   "aliases": [
+    "scrum half"
+   ],
+   "pop": 25,
+   "tags": {
+    "sport": "rugby",
+    "role": "attack",
+    "hands": true,
+    "scores": false,
+    "glove": false,
+    "tall": false,
+    "throws": true,
+    "american": false,
+    "players": 15,
+    "back": false,
+    "tackles": false,
+    "one": true
+   }
+  },
+  {
+   "id": "fly-half",
+   "name": "Fly-half",
+   "aliases": [
+    "fly half",
+    "outside half",
+    "stand-off"
+   ],
+   "pop": 25,
+   "tags": {
+    "sport": "rugby",
+    "role": "attack",
+    "hands": true,
+    "scores": true,
+    "glove": false,
+    "tall": false,
+    "throws": true,
+    "american": false,
+    "players": 15,
+    "back": false,
+    "tackles": false,
+    "one": true
+   }
+  },
+  {
+   "id": "designated-hitter",
+   "name": "Designated hitter",
+   "aliases": [
+    "dh"
+   ],
+   "pop": 20,
+   "tags": {
+    "sport": "baseball",
+    "role": "specialist",
+    "hands": true,
+    "scores": true,
+    "glove": false,
+    "tall": false,
+    "throws": false,
+    "american": true,
+    "players": 9,
+    "back": false,
+    "tackles": false,
+    "one": true
+   }
+  },
+  {
+   "id": "defensive-end",
+   "name": "Defensive end",
+   "pop": 20,
+   "tags": {
+    "sport": "americanfootball",
+    "role": "defence",
+    "hands": false,
+    "scores": false,
+    "glove": false,
+    "tall": true,
+    "throws": false,
+    "american": true,
+    "players": 11,
+    "back": false,
+    "tackles": true,
+    "one": false
+   }
+  },
+  {
+   "id": "setter",
+   "name": "Setter",
+   "pop": 20,
+   "tags": {
+    "sport": "volleyball",
+    "role": "attack",
+    "hands": true,
+    "scores": false,
+    "glove": false,
+    "tall": false,
+    "throws": false,
+    "american": false,
+    "players": 6,
+    "back": false,
+    "tackles": false,
+    "one": true
+   }
+  },
+  {
+   "id": "lock",
+   "name": "Lock",
+   "aliases": [
+    "second row"
+   ],
+   "pop": 15,
+   "tags": {
+    "sport": "rugby",
+    "role": "defence",
+    "hands": true,
+    "scores": false,
+    "glove": false,
+    "tall": true,
+    "throws": false,
+    "american": false,
+    "players": 15,
+    "back": false,
+    "tackles": true,
+    "one": false
+   }
+  },
+  {
+   "id": "flanker",
+   "name": "Flanker",
+   "aliases": [
+    "wing forward"
+   ],
+   "pop": 15,
+   "tags": {
+    "sport": "rugby",
+    "role": "defence",
+    "hands": false,
+    "scores": false,
+    "glove": false,
+    "tall": false,
+    "throws": false,
+    "american": false,
+    "players": 15,
+    "back": false,
+    "tackles": true,
+    "one": false
+   }
+  },
+  {
+   "id": "number-8",
+   "name": "Number 8",
+   "aliases": [
+    "number eight"
+   ],
+   "pop": 15,
+   "tags": {
+    "sport": "rugby",
+    "role": "both",
+    "hands": false,
+    "scores": false,
+    "glove": false,
+    "tall": false,
+    "throws": false,
+    "american": false,
+    "players": 15,
+    "back": false,
+    "tackles": true,
+    "one": true
+   }
+  },
+  {
+   "id": "defenseman",
+   "name": "Defenseman",
+   "aliases": [
+    "defenceman"
+   ],
+   "pop": 15,
+   "tags": {
+    "sport": "icehockey",
+    "role": "defence",
+    "hands": false,
+    "scores": false,
+    "glove": false,
+    "tall": false,
+    "throws": false,
+    "american": true,
+    "players": 6,
+    "back": false,
+    "tackles": true,
+    "one": false
+   }
+  },
+  {
+   "id": "outside-hitter",
+   "name": "Outside hitter",
+   "aliases": [
+    "spiker",
+    "wing spiker"
+   ],
+   "pop": 15,
+   "tags": {
+    "sport": "volleyball",
+    "role": "attack",
+    "hands": true,
+    "scores": true,
+    "glove": false,
+    "tall": false,
+    "throws": false,
+    "american": false,
+    "players": 6,
+    "back": false,
+    "tackles": false,
+    "one": false
+   }
+  },
+  {
+   "id": "goal-shooter",
+   "name": "Goal shooter",
+   "aliases": [
+    "gs"
+   ],
+   "pop": 15,
+   "tags": {
+    "sport": "netball",
+    "role": "attack",
+    "hands": true,
+    "scores": true,
+    "glove": false,
+    "tall": true,
+    "throws": true,
+    "american": false,
+    "players": 7,
+    "back": false,
+    "tackles": false,
+    "one": true
+   }
+  },
+  {
+   "id": "defensive-midfielder",
+   "name": "Defensive midfielder",
+   "aliases": [
+    "holding midfielder",
+    "number 6"
+   ],
+   "pop": 15,
+   "tags": {
+    "sport": "soccer",
+    "role": "defence",
+    "hands": false,
+    "scores": false,
+    "glove": false,
+    "tall": false,
+    "throws": false,
+    "american": false,
+    "players": 11,
+    "back": false,
+    "tackles": true,
+    "one": false
+   }
+  },
+  {
+   "id": "relief-pitcher",
+   "name": "Relief pitcher",
+   "aliases": [
+    "reliever",
+    "closer"
+   ],
+   "pop": 15,
+   "tags": {
+    "sport": "baseball",
+    "role": "specialist",
+    "hands": true,
+    "scores": false,
+    "glove": true,
+    "tall": false,
+    "throws": true,
+    "american": true,
+    "players": 9,
+    "back": false,
+    "tackles": false,
+    "one": true
+   }
+  },
+  {
+   "id": "long-snapper",
+   "name": "Long snapper",
+   "aliases": [
+    "snapper"
+   ],
+   "pop": 10,
+   "tags": {
+    "sport": "americanfootball",
+    "role": "specialist",
+    "hands": true,
+    "scores": false,
+    "glove": false,
+    "tall": false,
+    "throws": true,
+    "american": true,
+    "players": 11,
+    "back": false,
+    "tackles": false,
+    "one": true
+   }
+  },
+  {
+   "id": "slip",
+   "name": "Slip",
+   "aliases": [
+    "slips",
+    "first slip"
+   ],
+   "pop": 10,
+   "tags": {
+    "sport": "cricket",
+    "role": "defence",
+    "hands": true,
+    "scores": false,
+    "glove": false,
+    "tall": false,
+    "throws": false,
+    "american": false,
+    "players": 11,
+    "back": false,
+    "tackles": false,
+    "one": false
+   }
+  },
+  {
+   "id": "libero",
+   "name": "Libero",
+   "pop": 10,
+   "tags": {
+    "sport": "volleyball",
+    "role": "defence",
+    "hands": true,
+    "scores": false,
+    "glove": false,
+    "tall": false,
+    "throws": false,
+    "american": false,
+    "players": 6,
+    "back": false,
+    "tackles": false,
+    "one": true
+   }
+  },
+  {
+   "id": "middle-blocker",
+   "name": "Middle blocker",
+   "pop": 10,
+   "tags": {
+    "sport": "volleyball",
+    "role": "defence",
+    "hands": true,
+    "scores": false,
+    "glove": false,
+    "tall": true,
+    "throws": false,
+    "american": false,
+    "players": 6,
+    "back": false,
+    "tackles": true,
+    "one": false
+   }
+  },
+  {
+   "id": "goal-attack",
+   "name": "Goal attack",
+   "aliases": [
+    "ga"
+   ],
+   "pop": 10,
+   "tags": {
+    "sport": "netball",
+    "role": "attack",
+    "hands": true,
+    "scores": true,
+    "glove": false,
+    "tall": false,
+    "throws": true,
+    "american": false,
+    "players": 7,
+    "back": false,
+    "tackles": false,
+    "one": true
+   }
+  },
+  {
+   "id": "wing-attack",
+   "name": "Wing attack",
+   "aliases": [
+    "wa"
+   ],
+   "pop": 10,
+   "tags": {
+    "sport": "netball",
+    "role": "attack",
+    "hands": true,
+    "scores": false,
+    "glove": false,
+    "tall": false,
+    "throws": true,
+    "american": false,
+    "players": 7,
+    "back": false,
+    "tackles": false,
+    "one": true
+   }
+  },
+  {
+   "id": "goal-defence",
+   "name": "Goal defence",
+   "aliases": [
+    "gd"
+   ],
+   "pop": 10,
+   "tags": {
+    "sport": "netball",
+    "role": "defence",
+    "hands": true,
+    "scores": false,
+    "glove": false,
+    "tall": false,
+    "throws": true,
+    "american": false,
+    "players": 7,
+    "back": false,
+    "tackles": false,
+    "one": true
+   }
+  },
+  {
+   "id": "false-nine",
+   "name": "False nine",
+   "aliases": [
+    "false 9"
+   ],
+   "pop": 10,
+   "tags": {
+    "sport": "soccer",
+    "role": "attack",
+    "hands": false,
+    "scores": true,
+    "glove": false,
+    "tall": false,
+    "throws": false,
+    "american": false,
+    "players": 11,
+    "back": false,
+    "tackles": false,
+    "one": true
+   }
+  },
+  {
+   "id": "utility-player",
+   "name": "Utility player",
+   "aliases": [
+    "utility"
+   ],
+   "pop": 10,
+   "tags": {
+    "sport": "many",
+    "role": "both",
+    "hands": false,
+    "scores": false,
+    "glove": false,
+    "tall": false,
+    "throws": false,
+    "american": false,
+    "players": 11,
+    "back": false,
+    "tackles": false,
+    "one": false
+   }
+  },
+  {
+   "id": "nose-tackle",
+   "name": "Nose tackle",
+   "pop": 10,
+   "tags": {
+    "sport": "americanfootball",
+    "role": "defence",
+    "hands": false,
+    "scores": false,
+    "glove": false,
+    "tall": true,
+    "throws": false,
+    "american": true,
+    "players": 11,
+    "back": false,
+    "tackles": true,
+    "one": true
+   }
+  },
+  {
+   "id": "wing-defence",
+   "name": "Wing defence",
+   "aliases": [
+    "wd"
+   ],
+   "pop": 5,
+   "tags": {
+    "sport": "netball",
+    "role": "defence",
+    "hands": true,
+    "scores": false,
+    "glove": false,
+    "tall": false,
+    "throws": true,
+    "american": false,
+    "players": 7,
+    "back": false,
+    "tackles": false,
+    "one": true
+   }
+  }
+ ]
+}

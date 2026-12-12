@@ -1,0 +1,1488 @@
+{
+ "id": "seat",
+ "title": "Chairs and seats",
+ "rules": "A kind of chair, sofa, stool, bench or other seat, by its usual name (armchair, beanbag, rocking chair, throne). Beds don't count. people = how many it seats: one, two, many. arms = has armrests. back = has a backrest. wheels = has wheels. folds = folds up flat to store. moves = rocks, swings, swivels or reclines as part of what it is. padded = padded or upholstered as standard. outdoor = mainly used outdoors. room = where it's usually found: home (living room, dining room or bedroom), office, outdoor, vehicle, public (church, park, stadium, bar), medical. material = what it's usually made of: wood, metal, fabric, plastic, leather. named = named after a person, place or brand (Chesterfield, Windsor, Eames). kids = made for children. legs = how many legs it usually stands on (0 for none, such as a beanbag or hammock).",
+ "source": "Hand-made list: scripts/pools/lists/seat.txt (npm run pool:list seat)",
+ "built": "2026-12-12",
+ "answers": [
+  {
+   "id": "armchair",
+   "name": "Armchair",
+   "aliases": [
+    "arm chair"
+   ],
+   "pop": 100,
+   "tags": {
+    "people": "one",
+    "arms": true,
+    "back": true,
+    "wheels": false,
+    "folds": false,
+    "moves": false,
+    "padded": true,
+    "outdoor": false,
+    "room": "home",
+    "material": "fabric",
+    "named": false,
+    "kids": false,
+    "legs": 4
+   }
+  },
+  {
+   "id": "sofa",
+   "name": "Sofa",
+   "aliases": [
+    "couch",
+    "settee"
+   ],
+   "pop": 95,
+   "tags": {
+    "people": "many",
+    "arms": true,
+    "back": true,
+    "wheels": false,
+    "folds": false,
+    "moves": false,
+    "padded": true,
+    "outdoor": false,
+    "room": "home",
+    "material": "fabric",
+    "named": false,
+    "kids": false,
+    "legs": 4
+   }
+  },
+  {
+   "id": "stool",
+   "name": "Stool",
+   "pop": 90,
+   "tags": {
+    "people": "one",
+    "arms": false,
+    "back": false,
+    "wheels": false,
+    "folds": false,
+    "moves": false,
+    "padded": false,
+    "outdoor": false,
+    "room": "home",
+    "material": "wood",
+    "named": false,
+    "kids": false,
+    "legs": 3
+   }
+  },
+  {
+   "id": "bench",
+   "name": "Bench",
+   "pop": 85,
+   "tags": {
+    "people": "many",
+    "arms": false,
+    "back": false,
+    "wheels": false,
+    "folds": false,
+    "moves": false,
+    "padded": false,
+    "outdoor": true,
+    "room": "outdoor",
+    "material": "wood",
+    "named": false,
+    "kids": false,
+    "legs": 4
+   }
+  },
+  {
+   "id": "rocking-chair",
+   "name": "Rocking chair",
+   "aliases": [
+    "rocker"
+   ],
+   "pop": 80,
+   "tags": {
+    "people": "one",
+    "arms": true,
+    "back": true,
+    "wheels": false,
+    "folds": false,
+    "moves": true,
+    "padded": false,
+    "outdoor": false,
+    "room": "home",
+    "material": "wood",
+    "named": false,
+    "kids": false,
+    "legs": 4
+   }
+  },
+  {
+   "id": "recliner",
+   "name": "Recliner",
+   "aliases": [
+    "reclining chair",
+    "la-z-boy",
+    "lazy boy"
+   ],
+   "pop": 75,
+   "tags": {
+    "people": "one",
+    "arms": true,
+    "back": true,
+    "wheels": false,
+    "folds": false,
+    "moves": true,
+    "padded": true,
+    "outdoor": false,
+    "room": "home",
+    "material": "leather",
+    "named": false,
+    "kids": false,
+    "legs": 0
+   }
+  },
+  {
+   "id": "beanbag",
+   "name": "Beanbag",
+   "aliases": [
+    "bean bag"
+   ],
+   "pop": 75,
+   "tags": {
+    "people": "one",
+    "arms": false,
+    "back": false,
+    "wheels": false,
+    "folds": false,
+    "moves": false,
+    "padded": true,
+    "outdoor": false,
+    "room": "home",
+    "material": "fabric",
+    "named": false,
+    "kids": false,
+    "legs": 0
+   }
+  },
+  {
+   "id": "deckchair",
+   "name": "Deckchair",
+   "aliases": [
+    "deck chair"
+   ],
+   "pop": 70,
+   "tags": {
+    "people": "one",
+    "arms": false,
+    "back": true,
+    "wheels": false,
+    "folds": true,
+    "moves": false,
+    "padded": false,
+    "outdoor": true,
+    "room": "outdoor",
+    "material": "fabric",
+    "named": false,
+    "kids": false,
+    "legs": 4
+   }
+  },
+  {
+   "id": "office-chair",
+   "name": "Office chair",
+   "aliases": [
+    "desk chair",
+    "computer chair"
+   ],
+   "pop": 68,
+   "tags": {
+    "people": "one",
+    "arms": true,
+    "back": true,
+    "wheels": true,
+    "folds": false,
+    "moves": true,
+    "padded": true,
+    "outdoor": false,
+    "room": "office",
+    "material": "fabric",
+    "named": false,
+    "kids": false,
+    "legs": 1
+   }
+  },
+  {
+   "id": "high-chair",
+   "name": "High chair",
+   "aliases": [
+    "highchair"
+   ],
+   "pop": 65,
+   "tags": {
+    "people": "one",
+    "arms": false,
+    "back": true,
+    "wheels": false,
+    "folds": true,
+    "moves": false,
+    "padded": false,
+    "outdoor": false,
+    "room": "home",
+    "material": "plastic",
+    "named": false,
+    "kids": true,
+    "legs": 4
+   }
+  },
+  {
+   "id": "wheelchair",
+   "name": "Wheelchair",
+   "pop": 65,
+   "tags": {
+    "people": "one",
+    "arms": true,
+    "back": true,
+    "wheels": true,
+    "folds": true,
+    "moves": false,
+    "padded": true,
+    "outdoor": false,
+    "room": "medical",
+    "material": "metal",
+    "named": false,
+    "kids": false,
+    "legs": 0
+   }
+  },
+  {
+   "id": "throne",
+   "name": "Throne",
+   "pop": 65,
+   "tags": {
+    "people": "one",
+    "arms": true,
+    "back": true,
+    "wheels": false,
+    "folds": false,
+    "moves": false,
+    "padded": true,
+    "outdoor": false,
+    "room": "public",
+    "material": "wood",
+    "named": false,
+    "kids": false,
+    "legs": 4
+   }
+  },
+  {
+   "id": "bar-stool",
+   "name": "Bar stool",
+   "aliases": [
+    "barstool"
+   ],
+   "pop": 55,
+   "tags": {
+    "people": "one",
+    "arms": false,
+    "back": false,
+    "wheels": false,
+    "folds": false,
+    "moves": true,
+    "padded": false,
+    "outdoor": false,
+    "room": "public",
+    "material": "metal",
+    "named": false,
+    "kids": false,
+    "legs": 4
+   }
+  },
+  {
+   "id": "pew",
+   "name": "Pew",
+   "aliases": [
+    "church pew"
+   ],
+   "pop": 50,
+   "tags": {
+    "people": "many",
+    "arms": false,
+    "back": true,
+    "wheels": false,
+    "folds": false,
+    "moves": false,
+    "padded": false,
+    "outdoor": false,
+    "room": "public",
+    "material": "wood",
+    "named": false,
+    "kids": false,
+    "legs": 0
+   }
+  },
+  {
+   "id": "folding-chair",
+   "name": "Folding chair",
+   "pop": 50,
+   "tags": {
+    "people": "one",
+    "arms": false,
+    "back": true,
+    "wheels": false,
+    "folds": true,
+    "moves": false,
+    "padded": false,
+    "outdoor": false,
+    "room": "public",
+    "material": "metal",
+    "named": false,
+    "kids": false,
+    "legs": 4
+   }
+  },
+  {
+   "id": "dining-chair",
+   "name": "Dining chair",
+   "aliases": [
+    "kitchen chair"
+   ],
+   "pop": 50,
+   "tags": {
+    "people": "one",
+    "arms": false,
+    "back": true,
+    "wheels": false,
+    "folds": false,
+    "moves": false,
+    "padded": false,
+    "outdoor": false,
+    "room": "home",
+    "material": "wood",
+    "named": false,
+    "kids": false,
+    "legs": 4
+   }
+  },
+  {
+   "id": "swivel-chair",
+   "name": "Swivel chair",
+   "pop": 45,
+   "tags": {
+    "people": "one",
+    "arms": true,
+    "back": true,
+    "wheels": true,
+    "folds": false,
+    "moves": true,
+    "padded": true,
+    "outdoor": false,
+    "room": "office",
+    "material": "fabric",
+    "named": false,
+    "kids": false,
+    "legs": 1
+   }
+  },
+  {
+   "id": "camping-chair",
+   "name": "Camping chair",
+   "aliases": [
+    "camp chair"
+   ],
+   "pop": 45,
+   "tags": {
+    "people": "one",
+    "arms": true,
+    "back": true,
+    "wheels": false,
+    "folds": true,
+    "moves": false,
+    "padded": false,
+    "outdoor": true,
+    "room": "outdoor",
+    "material": "fabric",
+    "named": false,
+    "kids": false,
+    "legs": 4
+   }
+  },
+  {
+   "id": "hammock",
+   "name": "Hammock",
+   "pop": 45,
+   "tags": {
+    "people": "one",
+    "arms": false,
+    "back": false,
+    "wheels": false,
+    "folds": false,
+    "moves": true,
+    "padded": false,
+    "outdoor": true,
+    "room": "outdoor",
+    "material": "fabric",
+    "named": false,
+    "kids": false,
+    "legs": 0
+   }
+  },
+  {
+   "id": "director-s-chair",
+   "name": "Director's chair",
+   "aliases": [
+    "directors chair"
+   ],
+   "pop": 40,
+   "tags": {
+    "people": "one",
+    "arms": true,
+    "back": true,
+    "wheels": false,
+    "folds": true,
+    "moves": false,
+    "padded": false,
+    "outdoor": false,
+    "room": "public",
+    "material": "wood",
+    "named": false,
+    "kids": false,
+    "legs": 4
+   }
+  },
+  {
+   "id": "sofa-bed",
+   "name": "Sofa bed",
+   "aliases": [
+    "sofabed",
+    "pull-out couch"
+   ],
+   "pop": 40,
+   "tags": {
+    "people": "many",
+    "arms": true,
+    "back": true,
+    "wheels": false,
+    "folds": true,
+    "moves": false,
+    "padded": true,
+    "outdoor": false,
+    "room": "home",
+    "material": "fabric",
+    "named": false,
+    "kids": false,
+    "legs": 4
+   }
+  },
+  {
+   "id": "loveseat",
+   "name": "Loveseat",
+   "aliases": [
+    "love seat"
+   ],
+   "pop": 40,
+   "tags": {
+    "people": "two",
+    "arms": true,
+    "back": true,
+    "wheels": false,
+    "folds": false,
+    "moves": false,
+    "padded": true,
+    "outdoor": false,
+    "room": "home",
+    "material": "fabric",
+    "named": false,
+    "kids": false,
+    "legs": 4
+   }
+  },
+  {
+   "id": "chaise-longue",
+   "name": "Chaise longue",
+   "aliases": [
+    "chaise lounge",
+    "chaise",
+    "daybed"
+   ],
+   "pop": 40,
+   "tags": {
+    "people": "one",
+    "arms": false,
+    "back": true,
+    "wheels": false,
+    "folds": false,
+    "moves": false,
+    "padded": true,
+    "outdoor": false,
+    "room": "home",
+    "material": "fabric",
+    "named": false,
+    "kids": false,
+    "legs": 4
+   }
+  },
+  {
+   "id": "ottoman",
+   "name": "Ottoman",
+   "pop": 40,
+   "tags": {
+    "people": "one",
+    "arms": false,
+    "back": false,
+    "wheels": false,
+    "folds": false,
+    "moves": false,
+    "padded": true,
+    "outdoor": false,
+    "room": "home",
+    "material": "fabric",
+    "named": true,
+    "kids": false,
+    "legs": 4
+   }
+  },
+  {
+   "id": "park-bench",
+   "name": "Park bench",
+   "pop": 40,
+   "tags": {
+    "people": "many",
+    "arms": true,
+    "back": true,
+    "wheels": false,
+    "folds": false,
+    "moves": false,
+    "padded": false,
+    "outdoor": true,
+    "room": "outdoor",
+    "material": "wood",
+    "named": false,
+    "kids": false,
+    "legs": 4
+   }
+  },
+  {
+   "id": "sun-lounger",
+   "name": "Sun lounger",
+   "aliases": [
+    "lounger",
+    "sunbed",
+    "sun bed",
+    "pool lounger"
+   ],
+   "pop": 40,
+   "tags": {
+    "people": "one",
+    "arms": false,
+    "back": true,
+    "wheels": false,
+    "folds": true,
+    "moves": true,
+    "padded": false,
+    "outdoor": true,
+    "room": "outdoor",
+    "material": "plastic",
+    "named": false,
+    "kids": false,
+    "legs": 4
+   }
+  },
+  {
+   "id": "gaming-chair",
+   "name": "Gaming chair",
+   "pop": 40,
+   "tags": {
+    "people": "one",
+    "arms": true,
+    "back": true,
+    "wheels": true,
+    "folds": false,
+    "moves": true,
+    "padded": true,
+    "outdoor": false,
+    "room": "home",
+    "material": "leather",
+    "named": false,
+    "kids": false,
+    "legs": 1
+   }
+  },
+  {
+   "id": "car-seat",
+   "name": "Car seat",
+   "aliases": [
+    "baby car seat"
+   ],
+   "pop": 40,
+   "tags": {
+    "people": "one",
+    "arms": false,
+    "back": true,
+    "wheels": false,
+    "folds": false,
+    "moves": false,
+    "padded": true,
+    "outdoor": false,
+    "room": "vehicle",
+    "material": "plastic",
+    "named": false,
+    "kids": true,
+    "legs": 0
+   }
+  },
+  {
+   "id": "swing",
+   "name": "Swing",
+   "aliases": [
+    "playground swing"
+   ],
+   "pop": 40,
+   "tags": {
+    "people": "one",
+    "arms": false,
+    "back": false,
+    "wheels": false,
+    "folds": false,
+    "moves": true,
+    "padded": false,
+    "outdoor": true,
+    "room": "outdoor",
+    "material": "plastic",
+    "named": false,
+    "kids": true,
+    "legs": 0
+   }
+  },
+  {
+   "id": "futon",
+   "name": "Futon",
+   "pop": 35,
+   "tags": {
+    "people": "many",
+    "arms": false,
+    "back": true,
+    "wheels": false,
+    "folds": true,
+    "moves": false,
+    "padded": true,
+    "outdoor": false,
+    "room": "home",
+    "material": "fabric",
+    "named": false,
+    "kids": false,
+    "legs": 0
+   }
+  },
+  {
+   "id": "pouffe",
+   "name": "Pouffe",
+   "aliases": [
+    "pouf",
+    "footstool",
+    "hassock"
+   ],
+   "pop": 35,
+   "tags": {
+    "people": "one",
+    "arms": false,
+    "back": false,
+    "wheels": false,
+    "folds": false,
+    "moves": false,
+    "padded": true,
+    "outdoor": false,
+    "room": "home",
+    "material": "fabric",
+    "named": false,
+    "kids": false,
+    "legs": 0
+   }
+  },
+  {
+   "id": "saddle",
+   "name": "Saddle",
+   "pop": 35,
+   "tags": {
+    "people": "one",
+    "arms": false,
+    "back": false,
+    "wheels": false,
+    "folds": false,
+    "moves": false,
+    "padded": true,
+    "outdoor": true,
+    "room": "outdoor",
+    "material": "leather",
+    "named": false,
+    "kids": false,
+    "legs": 0
+   }
+  },
+  {
+   "id": "wingback-chair",
+   "name": "Wingback chair",
+   "aliases": [
+    "wingback",
+    "wing chair"
+   ],
+   "pop": 30,
+   "tags": {
+    "people": "one",
+    "arms": true,
+    "back": true,
+    "wheels": false,
+    "folds": false,
+    "moves": false,
+    "padded": true,
+    "outdoor": false,
+    "room": "home",
+    "material": "fabric",
+    "named": false,
+    "kids": false,
+    "legs": 4
+   }
+  },
+  {
+   "id": "chesterfield",
+   "name": "Chesterfield",
+   "aliases": [
+    "chesterfield sofa"
+   ],
+   "pop": 30,
+   "tags": {
+    "people": "many",
+    "arms": true,
+    "back": true,
+    "wheels": false,
+    "folds": false,
+    "moves": false,
+    "padded": true,
+    "outdoor": false,
+    "room": "home",
+    "material": "leather",
+    "named": true,
+    "kids": false,
+    "legs": 4
+   }
+  },
+  {
+   "id": "massage-chair",
+   "name": "Massage chair",
+   "pop": 30,
+   "tags": {
+    "people": "one",
+    "arms": true,
+    "back": true,
+    "wheels": false,
+    "folds": false,
+    "moves": true,
+    "padded": true,
+    "outdoor": false,
+    "room": "home",
+    "material": "leather",
+    "named": false,
+    "kids": false,
+    "legs": 0
+   }
+  },
+  {
+   "id": "electric-chair",
+   "name": "Electric chair",
+   "pop": 30,
+   "tags": {
+    "people": "one",
+    "arms": true,
+    "back": true,
+    "wheels": false,
+    "folds": false,
+    "moves": false,
+    "padded": false,
+    "outdoor": false,
+    "room": "public",
+    "material": "wood",
+    "named": false,
+    "kids": false,
+    "legs": 4
+   }
+  },
+  {
+   "id": "dentist-chair",
+   "name": "Dentist chair",
+   "aliases": [
+    "dental chair"
+   ],
+   "pop": 30,
+   "tags": {
+    "people": "one",
+    "arms": true,
+    "back": true,
+    "wheels": false,
+    "folds": false,
+    "moves": true,
+    "padded": true,
+    "outdoor": false,
+    "room": "medical",
+    "material": "leather",
+    "named": false,
+    "kids": false,
+    "legs": 1
+   }
+  },
+  {
+   "id": "barber-chair",
+   "name": "Barber chair",
+   "aliases": [
+    "barbers chair",
+    "salon chair"
+   ],
+   "pop": 30,
+   "tags": {
+    "people": "one",
+    "arms": true,
+    "back": true,
+    "wheels": false,
+    "folds": false,
+    "moves": true,
+    "padded": true,
+    "outdoor": false,
+    "room": "public",
+    "material": "leather",
+    "named": false,
+    "kids": false,
+    "legs": 1
+   }
+  },
+  {
+   "id": "porch-swing",
+   "name": "Porch swing",
+   "aliases": [
+    "swing seat",
+    "garden swing"
+   ],
+   "pop": 30,
+   "tags": {
+    "people": "many",
+    "arms": true,
+    "back": true,
+    "wheels": false,
+    "folds": false,
+    "moves": true,
+    "padded": false,
+    "outdoor": true,
+    "room": "outdoor",
+    "material": "wood",
+    "named": false,
+    "kids": false,
+    "legs": 0
+   }
+  },
+  {
+   "id": "booth",
+   "name": "Booth",
+   "aliases": [
+    "diner booth"
+   ],
+   "pop": 30,
+   "tags": {
+    "people": "many",
+    "arms": false,
+    "back": true,
+    "wheels": false,
+    "folds": false,
+    "moves": false,
+    "padded": true,
+    "outdoor": false,
+    "room": "public",
+    "material": "leather",
+    "named": false,
+    "kids": false,
+    "legs": 0
+   }
+  },
+  {
+   "id": "plastic-chair",
+   "name": "Plastic chair",
+   "aliases": [
+    "patio chair",
+    "garden chair",
+    "monobloc"
+   ],
+   "pop": 30,
+   "tags": {
+    "people": "one",
+    "arms": true,
+    "back": true,
+    "wheels": false,
+    "folds": false,
+    "moves": false,
+    "padded": false,
+    "outdoor": true,
+    "room": "outdoor",
+    "material": "plastic",
+    "named": false,
+    "kids": false,
+    "legs": 4
+   }
+  },
+  {
+   "id": "egg-chair",
+   "name": "Egg chair",
+   "pop": 25,
+   "tags": {
+    "people": "one",
+    "arms": false,
+    "back": true,
+    "wheels": false,
+    "folds": false,
+    "moves": true,
+    "padded": true,
+    "outdoor": false,
+    "room": "home",
+    "material": "plastic",
+    "named": false,
+    "kids": false,
+    "legs": 1
+   }
+  },
+  {
+   "id": "booster-seat",
+   "name": "Booster seat",
+   "aliases": [
+    "booster"
+   ],
+   "pop": 25,
+   "tags": {
+    "people": "one",
+    "arms": false,
+    "back": false,
+    "wheels": false,
+    "folds": false,
+    "moves": false,
+    "padded": true,
+    "outdoor": false,
+    "room": "vehicle",
+    "material": "plastic",
+    "named": false,
+    "kids": true,
+    "legs": 0
+   }
+  },
+  {
+   "id": "piano-stool",
+   "name": "Piano stool",
+   "aliases": [
+    "piano bench"
+   ],
+   "pop": 25,
+   "tags": {
+    "people": "one",
+    "arms": false,
+    "back": false,
+    "wheels": false,
+    "folds": false,
+    "moves": false,
+    "padded": true,
+    "outdoor": false,
+    "room": "home",
+    "material": "wood",
+    "named": false,
+    "kids": false,
+    "legs": 4
+   }
+  },
+  {
+   "id": "bleachers",
+   "name": "Bleachers",
+   "aliases": [
+    "grandstand",
+    "stands"
+   ],
+   "pop": 25,
+   "tags": {
+    "people": "many",
+    "arms": false,
+    "back": false,
+    "wheels": false,
+    "folds": false,
+    "moves": false,
+    "padded": false,
+    "outdoor": true,
+    "room": "public",
+    "material": "metal",
+    "named": false,
+    "kids": false,
+    "legs": 0
+   }
+  },
+  {
+   "id": "corner-sofa",
+   "name": "Corner sofa",
+   "aliases": [
+    "sectional",
+    "l-shaped sofa"
+   ],
+   "pop": 25,
+   "tags": {
+    "people": "many",
+    "arms": true,
+    "back": true,
+    "wheels": false,
+    "folds": false,
+    "moves": false,
+    "padded": true,
+    "outdoor": false,
+    "room": "home",
+    "material": "fabric",
+    "named": false,
+    "kids": false,
+    "legs": 0
+   }
+  },
+  {
+   "id": "picnic-bench",
+   "name": "Picnic bench",
+   "aliases": [
+    "picnic table"
+   ],
+   "pop": 25,
+   "tags": {
+    "people": "many",
+    "arms": false,
+    "back": false,
+    "wheels": false,
+    "folds": false,
+    "moves": false,
+    "padded": false,
+    "outdoor": true,
+    "room": "outdoor",
+    "material": "wood",
+    "named": false,
+    "kids": false,
+    "legs": 4
+   }
+  },
+  {
+   "id": "ejector-seat",
+   "name": "Ejector seat",
+   "aliases": [
+    "ejection seat"
+   ],
+   "pop": 20,
+   "tags": {
+    "people": "one",
+    "arms": true,
+    "back": true,
+    "wheels": false,
+    "folds": false,
+    "moves": false,
+    "padded": true,
+    "outdoor": false,
+    "room": "vehicle",
+    "material": "metal",
+    "named": false,
+    "kids": false,
+    "legs": 0
+   }
+  },
+  {
+   "id": "window-seat",
+   "name": "Window seat",
+   "pop": 20,
+   "tags": {
+    "people": "many",
+    "arms": false,
+    "back": false,
+    "wheels": false,
+    "folds": false,
+    "moves": false,
+    "padded": true,
+    "outdoor": false,
+    "room": "home",
+    "material": "wood",
+    "named": false,
+    "kids": false,
+    "legs": 0
+   }
+  },
+  {
+   "id": "adirondack-chair",
+   "name": "Adirondack chair",
+   "aliases": [
+    "adirondack"
+   ],
+   "pop": 20,
+   "tags": {
+    "people": "one",
+    "arms": true,
+    "back": true,
+    "wheels": false,
+    "folds": false,
+    "moves": false,
+    "padded": false,
+    "outdoor": true,
+    "room": "outdoor",
+    "material": "wood",
+    "named": true,
+    "kids": false,
+    "legs": 4
+   }
+  },
+  {
+   "id": "eames-chair",
+   "name": "Eames chair",
+   "aliases": [
+    "eames lounge chair"
+   ],
+   "pop": 20,
+   "tags": {
+    "people": "one",
+    "arms": true,
+    "back": true,
+    "wheels": false,
+    "folds": false,
+    "moves": true,
+    "padded": true,
+    "outdoor": false,
+    "room": "home",
+    "material": "leather",
+    "named": true,
+    "kids": false,
+    "legs": 1
+   }
+  },
+  {
+   "id": "hanging-chair",
+   "name": "Hanging chair",
+   "aliases": [
+    "hanging egg chair",
+    "swing chair"
+   ],
+   "pop": 20,
+   "tags": {
+    "people": "one",
+    "arms": false,
+    "back": true,
+    "wheels": false,
+    "folds": false,
+    "moves": true,
+    "padded": true,
+    "outdoor": false,
+    "room": "home",
+    "material": "fabric",
+    "named": false,
+    "kids": false,
+    "legs": 0
+   }
+  },
+  {
+   "id": "stadium-seat",
+   "name": "Stadium seat",
+   "aliases": [
+    "flip seat"
+   ],
+   "pop": 20,
+   "tags": {
+    "people": "one",
+    "arms": false,
+    "back": true,
+    "wheels": false,
+    "folds": true,
+    "moves": false,
+    "padded": false,
+    "outdoor": true,
+    "room": "public",
+    "material": "plastic",
+    "named": false,
+    "kids": false,
+    "legs": 0
+   }
+  },
+  {
+   "id": "toilet",
+   "name": "Toilet",
+   "aliases": [
+    "toilet seat"
+   ],
+   "pop": 20,
+   "tags": {
+    "people": "one",
+    "arms": false,
+    "back": false,
+    "wheels": false,
+    "folds": false,
+    "moves": false,
+    "padded": false,
+    "outdoor": false,
+    "room": "home",
+    "material": "plastic",
+    "named": false,
+    "kids": false,
+    "legs": 0
+   }
+  },
+  {
+   "id": "windsor-chair",
+   "name": "Windsor chair",
+   "aliases": [
+    "windsor"
+   ],
+   "pop": 15,
+   "tags": {
+    "people": "one",
+    "arms": false,
+    "back": true,
+    "wheels": false,
+    "folds": false,
+    "moves": false,
+    "padded": false,
+    "outdoor": false,
+    "room": "home",
+    "material": "wood",
+    "named": true,
+    "kids": false,
+    "legs": 4
+   }
+  },
+  {
+   "id": "papasan-chair",
+   "name": "Papasan chair",
+   "aliases": [
+    "papasan"
+   ],
+   "pop": 15,
+   "tags": {
+    "people": "one",
+    "arms": false,
+    "back": true,
+    "wheels": false,
+    "folds": false,
+    "moves": false,
+    "padded": true,
+    "outdoor": false,
+    "room": "home",
+    "material": "wood",
+    "named": false,
+    "kids": false,
+    "legs": 1
+   }
+  },
+  {
+   "id": "bouncer",
+   "name": "Bouncer",
+   "aliases": [
+    "baby bouncer"
+   ],
+   "pop": 15,
+   "tags": {
+    "people": "one",
+    "arms": false,
+    "back": true,
+    "wheels": false,
+    "folds": false,
+    "moves": true,
+    "padded": true,
+    "outdoor": false,
+    "room": "home",
+    "material": "fabric",
+    "named": false,
+    "kids": true,
+    "legs": 0
+   }
+  },
+  {
+   "id": "rocking-horse",
+   "name": "Rocking horse",
+   "pop": 15,
+   "tags": {
+    "people": "one",
+    "arms": false,
+    "back": false,
+    "wheels": false,
+    "folds": false,
+    "moves": true,
+    "padded": false,
+    "outdoor": false,
+    "room": "home",
+    "material": "wood",
+    "named": false,
+    "kids": true,
+    "legs": 0
+   }
+  },
+  {
+   "id": "pram",
+   "name": "Pram",
+   "aliases": [
+    "stroller",
+    "pushchair",
+    "buggy"
+   ],
+   "pop": 15,
+   "tags": {
+    "people": "one",
+    "arms": false,
+    "back": true,
+    "wheels": true,
+    "folds": true,
+    "moves": false,
+    "padded": true,
+    "outdoor": true,
+    "room": "outdoor",
+    "material": "fabric",
+    "named": false,
+    "kids": true,
+    "legs": 0
+   }
+  },
+  {
+   "id": "milking-stool",
+   "name": "Milking stool",
+   "pop": 10,
+   "tags": {
+    "people": "one",
+    "arms": false,
+    "back": false,
+    "wheels": false,
+    "folds": false,
+    "moves": false,
+    "padded": false,
+    "outdoor": false,
+    "room": "outdoor",
+    "material": "wood",
+    "named": false,
+    "kids": false,
+    "legs": 3
+   }
+  },
+  {
+   "id": "kneeling-chair",
+   "name": "Kneeling chair",
+   "pop": 10,
+   "tags": {
+    "people": "one",
+    "arms": false,
+    "back": false,
+    "wheels": false,
+    "folds": false,
+    "moves": true,
+    "padded": true,
+    "outdoor": false,
+    "room": "office",
+    "material": "wood",
+    "named": false,
+    "kids": false,
+    "legs": 0
+   }
+  },
+  {
+   "id": "sedan-chair",
+   "name": "Sedan chair",
+   "aliases": [
+    "litter",
+    "palanquin"
+   ],
+   "pop": 10,
+   "tags": {
+    "people": "one",
+    "arms": true,
+    "back": true,
+    "wheels": false,
+    "folds": false,
+    "moves": false,
+    "padded": true,
+    "outdoor": false,
+    "room": "outdoor",
+    "material": "wood",
+    "named": false,
+    "kids": false,
+    "legs": 0
+   }
+  },
+  {
+   "id": "toddler-chair",
+   "name": "Toddler chair",
+   "aliases": [
+    "kids chair",
+    "child's chair"
+   ],
+   "pop": 10,
+   "tags": {
+    "people": "one",
+    "arms": false,
+    "back": true,
+    "wheels": false,
+    "folds": false,
+    "moves": false,
+    "padded": false,
+    "outdoor": false,
+    "room": "home",
+    "material": "plastic",
+    "named": false,
+    "kids": true,
+    "legs": 4
+   }
+  },
+  {
+   "id": "tractor-seat",
+   "name": "Tractor seat",
+   "pop": 5,
+   "tags": {
+    "people": "one",
+    "arms": false,
+    "back": true,
+    "wheels": false,
+    "folds": false,
+    "moves": false,
+    "padded": true,
+    "outdoor": true,
+    "room": "vehicle",
+    "material": "metal",
+    "named": false,
+    "kids": false,
+    "legs": 0
+   }
+  },
+  {
+   "id": "sidecar",
+   "name": "Sidecar",
+   "pop": 5,
+   "tags": {
+    "people": "one",
+    "arms": false,
+    "back": true,
+    "wheels": true,
+    "folds": false,
+    "moves": false,
+    "padded": true,
+    "outdoor": true,
+    "room": "vehicle",
+    "material": "metal",
+    "named": false,
+    "kids": false,
+    "legs": 0
+   }
+  },
+  {
+   "id": "bench-press-bench",
+   "name": "Bench press bench",
+   "aliases": [
+    "weight bench"
+   ],
+   "pop": 3,
+   "tags": {
+    "people": "one",
+    "arms": false,
+    "back": true,
+    "wheels": false,
+    "folds": false,
+    "moves": false,
+    "padded": true,
+    "outdoor": false,
+    "room": "public",
+    "material": "metal",
+    "named": false,
+    "kids": false,
+    "legs": 4
+   }
+  }
+ ]
+}

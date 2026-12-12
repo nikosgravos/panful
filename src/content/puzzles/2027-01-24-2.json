@@ -1,0 +1,50 @@
+{
+  "id": "action-sequels",
+  "area": "screen",
+  "prompt": "Name an action film",
+  "poolId": "action",
+  "difficulty": "easy",
+  "vein": "Original pre-2000 solo-hero films with sequels",
+  "filters": [
+    {
+      "rule": "Never won an Oscar",
+      "test": {
+        "tag": "oscar",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Not adapted or remade",
+      "test": {
+        "tag": "based",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Released before 2000",
+      "test": {
+        "tag": "year",
+        "op": "<",
+        "value": 2000
+      }
+    },
+    {
+      "rule": "Has a sequel",
+      "test": {
+        "tag": "series",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "Not a buddy film",
+      "test": {
+        "tag": "buddy",
+        "op": "==",
+        "value": false
+      }
+    }
+  ]
+}

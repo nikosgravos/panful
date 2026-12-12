@@ -1,0 +1,50 @@
+{
+  "id": "curedmeat-notpork",
+  "area": "food",
+  "prompt": "Name a sausage or cured meat",
+  "poolId": "curedmeat",
+  "difficulty": "easy",
+  "vein": "Ready-to-eat meats, no pork, no casing",
+  "filters": [
+    {
+      "rule": "Eaten without cooking",
+      "test": {
+        "tag": "ready",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "Not made from pork",
+      "test": {
+        "tag": "animal",
+        "op": "!=",
+        "value": "pork"
+      }
+    },
+    {
+      "rule": "Not from Italy",
+      "test": {
+        "tag": "from",
+        "op": "!=",
+        "value": "italy"
+      }
+    },
+    {
+      "rule": "Not spicy",
+      "test": {
+        "tag": "spicy",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Not shaped like a sausage",
+      "test": {
+        "tag": "sausage",
+        "op": "==",
+        "value": false
+      }
+    }
+  ]
+}

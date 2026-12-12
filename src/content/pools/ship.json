@@ -1,0 +1,1193 @@
+{
+ "id": "ship",
+ "title": "Famous ships",
+ "rules": "A famous real ship or boat, by its name (Titanic, Mayflower, HMS Victory). Made-up ships don't count. from = the country it sailed for: uk, usa, spain, germany, other. year = the year it was launched or first sailed (roughly, for old ships). sank = sank, was sunk or was wrecked. kind = what it was: warship, liner (passenger ship), explorer (exploration or science), trade (cargo or merchant), pirate, submarine, other. sails = powered mainly by sails. museum = you can visit the original ship today. film = a famous film tells its story. namedperson = named after a real person. hms = a Royal Navy ship (HMS). uss = a US Navy ship (USS).",
+ "source": "Hand-made list: scripts/pools/lists/ship.txt (npm run pool:list ship)",
+ "built": "2026-12-12",
+ "answers": [
+  {
+   "id": "titanic",
+   "name": "Titanic",
+   "aliases": [
+    "rms titanic"
+   ],
+   "pop": 100,
+   "tags": {
+    "from": "uk",
+    "year": 1911,
+    "sank": true,
+    "kind": "liner",
+    "sails": false,
+    "museum": false,
+    "film": true,
+    "namedperson": false,
+    "hms": false,
+    "uss": false
+   }
+  },
+  {
+   "id": "mayflower",
+   "name": "Mayflower",
+   "aliases": [
+    "the mayflower"
+   ],
+   "pop": 75,
+   "tags": {
+    "from": "uk",
+    "year": 1609,
+    "sank": false,
+    "kind": "trade",
+    "sails": true,
+    "museum": false,
+    "film": false,
+    "namedperson": false,
+    "hms": false,
+    "uss": false
+   }
+  },
+  {
+   "id": "santa-maria",
+   "name": "Santa María",
+   "aliases": [
+    "santa maria"
+   ],
+   "pop": 65,
+   "tags": {
+    "from": "spain",
+    "year": 1460,
+    "sank": true,
+    "kind": "explorer",
+    "sails": true,
+    "museum": false,
+    "film": false,
+    "namedperson": false,
+    "hms": false,
+    "uss": false
+   }
+  },
+  {
+   "id": "hms-victory",
+   "name": "HMS Victory",
+   "aliases": [
+    "victory"
+   ],
+   "pop": 60,
+   "tags": {
+    "from": "uk",
+    "year": 1765,
+    "sank": false,
+    "kind": "warship",
+    "sails": true,
+    "museum": true,
+    "film": false,
+    "namedperson": false,
+    "hms": true,
+    "uss": false
+   }
+  },
+  {
+   "id": "bismarck",
+   "name": "Bismarck",
+   "pop": 50,
+   "tags": {
+    "from": "germany",
+    "year": 1939,
+    "sank": true,
+    "kind": "warship",
+    "sails": false,
+    "museum": false,
+    "film": true,
+    "namedperson": true,
+    "hms": false,
+    "uss": false
+   }
+  },
+  {
+   "id": "lusitania",
+   "name": "Lusitania",
+   "aliases": [
+    "rms lusitania"
+   ],
+   "pop": 50,
+   "tags": {
+    "from": "uk",
+    "year": 1906,
+    "sank": true,
+    "kind": "liner",
+    "sails": false,
+    "museum": false,
+    "film": false,
+    "namedperson": false,
+    "hms": false,
+    "uss": false
+   }
+  },
+  {
+   "id": "mary-rose",
+   "name": "Mary Rose",
+   "pop": 50,
+   "tags": {
+    "from": "uk",
+    "year": 1511,
+    "sank": true,
+    "kind": "warship",
+    "sails": true,
+    "museum": true,
+    "film": false,
+    "namedperson": false,
+    "hms": false,
+    "uss": false
+   }
+  },
+  {
+   "id": "cutty-sark",
+   "name": "Cutty Sark",
+   "pop": 50,
+   "tags": {
+    "from": "uk",
+    "year": 1869,
+    "sank": false,
+    "kind": "trade",
+    "sails": true,
+    "museum": true,
+    "film": false,
+    "namedperson": false,
+    "hms": false,
+    "uss": false
+   }
+  },
+  {
+   "id": "hms-beagle",
+   "name": "HMS Beagle",
+   "aliases": [
+    "beagle"
+   ],
+   "pop": 45,
+   "tags": {
+    "from": "uk",
+    "year": 1820,
+    "sank": false,
+    "kind": "explorer",
+    "sails": true,
+    "museum": false,
+    "film": false,
+    "namedperson": false,
+    "hms": true,
+    "uss": false
+   }
+  },
+  {
+   "id": "queen-mary",
+   "name": "Queen Mary",
+   "aliases": [
+    "rms queen mary"
+   ],
+   "pop": 40,
+   "tags": {
+    "from": "uk",
+    "year": 1934,
+    "sank": false,
+    "kind": "liner",
+    "sails": false,
+    "museum": true,
+    "film": false,
+    "namedperson": true,
+    "hms": false,
+    "uss": false
+   }
+  },
+  {
+   "id": "hms-bounty",
+   "name": "HMS Bounty",
+   "aliases": [
+    "bounty"
+   ],
+   "pop": 40,
+   "tags": {
+    "from": "uk",
+    "year": 1784,
+    "sank": true,
+    "kind": "other",
+    "sails": true,
+    "museum": false,
+    "film": true,
+    "namedperson": false,
+    "hms": true,
+    "uss": false
+   }
+  },
+  {
+   "id": "endeavour",
+   "name": "Endeavour",
+   "aliases": [
+    "hms endeavour"
+   ],
+   "pop": 40,
+   "tags": {
+    "from": "uk",
+    "year": 1764,
+    "sank": true,
+    "kind": "explorer",
+    "sails": true,
+    "museum": false,
+    "film": false,
+    "namedperson": false,
+    "hms": true,
+    "uss": false
+   }
+  },
+  {
+   "id": "endurance",
+   "name": "Endurance",
+   "pop": 40,
+   "tags": {
+    "from": "uk",
+    "year": 1912,
+    "sank": true,
+    "kind": "explorer",
+    "sails": true,
+    "museum": false,
+    "film": false,
+    "namedperson": false,
+    "hms": false,
+    "uss": false
+   }
+  },
+  {
+   "id": "queen-elizabeth-2",
+   "name": "Queen Elizabeth 2",
+   "aliases": [
+    "qe2"
+   ],
+   "pop": 35,
+   "tags": {
+    "from": "uk",
+    "year": 1967,
+    "sank": false,
+    "kind": "liner",
+    "sails": false,
+    "museum": true,
+    "film": false,
+    "namedperson": true,
+    "hms": false,
+    "uss": false
+   }
+  },
+  {
+   "id": "golden-hind",
+   "name": "Golden Hind",
+   "aliases": [
+    "golden hinde"
+   ],
+   "pop": 35,
+   "tags": {
+    "from": "uk",
+    "year": 1577,
+    "sank": false,
+    "kind": "explorer",
+    "sails": true,
+    "museum": false,
+    "film": false,
+    "namedperson": false,
+    "hms": false,
+    "uss": false
+   }
+  },
+  {
+   "id": "uss-arizona",
+   "name": "USS Arizona",
+   "aliases": [
+    "arizona"
+   ],
+   "pop": 35,
+   "tags": {
+    "from": "usa",
+    "year": 1915,
+    "sank": true,
+    "kind": "warship",
+    "sails": false,
+    "museum": false,
+    "film": false,
+    "namedperson": false,
+    "hms": false,
+    "uss": true
+   }
+  },
+  {
+   "id": "uss-enterprise",
+   "name": "USS Enterprise",
+   "aliases": [
+    "enterprise"
+   ],
+   "pop": 35,
+   "tags": {
+    "from": "usa",
+    "year": 1936,
+    "sank": false,
+    "kind": "warship",
+    "sails": false,
+    "museum": false,
+    "film": false,
+    "namedperson": false,
+    "hms": false,
+    "uss": true
+   }
+  },
+  {
+   "id": "mary-celeste",
+   "name": "Mary Celeste",
+   "aliases": [
+    "marie celeste"
+   ],
+   "pop": 35,
+   "tags": {
+    "from": "other",
+    "year": 1861,
+    "sank": true,
+    "kind": "trade",
+    "sails": true,
+    "museum": false,
+    "film": false,
+    "namedperson": false,
+    "hms": false,
+    "uss": false
+   }
+  },
+  {
+   "id": "kon-tiki",
+   "name": "Kon-Tiki",
+   "aliases": [
+    "kon tiki"
+   ],
+   "pop": 35,
+   "tags": {
+    "from": "other",
+    "year": 1947,
+    "sank": false,
+    "kind": "explorer",
+    "sails": true,
+    "museum": true,
+    "film": true,
+    "namedperson": false,
+    "hms": false,
+    "uss": false
+   }
+  },
+  {
+   "id": "yamato",
+   "name": "Yamato",
+   "pop": 30,
+   "tags": {
+    "from": "other",
+    "year": 1940,
+    "sank": true,
+    "kind": "warship",
+    "sails": false,
+    "museum": false,
+    "film": false,
+    "namedperson": false,
+    "hms": false,
+    "uss": false
+   }
+  },
+  {
+   "id": "vasa",
+   "name": "Vasa",
+   "pop": 30,
+   "tags": {
+    "from": "other",
+    "year": 1627,
+    "sank": true,
+    "kind": "warship",
+    "sails": true,
+    "museum": true,
+    "film": false,
+    "namedperson": false,
+    "hms": false,
+    "uss": false
+   }
+  },
+  {
+   "id": "costa-concordia",
+   "name": "Costa Concordia",
+   "pop": 30,
+   "tags": {
+    "from": "other",
+    "year": 2005,
+    "sank": true,
+    "kind": "liner",
+    "sails": false,
+    "museum": false,
+    "film": false,
+    "namedperson": false,
+    "hms": false,
+    "uss": false
+   }
+  },
+  {
+   "id": "uss-constitution",
+   "name": "USS Constitution",
+   "aliases": [
+    "old ironsides"
+   ],
+   "pop": 25,
+   "tags": {
+    "from": "usa",
+    "year": 1797,
+    "sank": false,
+    "kind": "warship",
+    "sails": true,
+    "museum": true,
+    "film": false,
+    "namedperson": false,
+    "hms": false,
+    "uss": true
+   }
+  },
+  {
+   "id": "uss-missouri",
+   "name": "USS Missouri",
+   "aliases": [
+    "mighty mo"
+   ],
+   "pop": 25,
+   "tags": {
+    "from": "usa",
+    "year": 1944,
+    "sank": false,
+    "kind": "warship",
+    "sails": false,
+    "museum": true,
+    "film": false,
+    "namedperson": false,
+    "hms": false,
+    "uss": true
+   }
+  },
+  {
+   "id": "ss-great-britain",
+   "name": "SS Great Britain",
+   "aliases": [
+    "great britain"
+   ],
+   "pop": 25,
+   "tags": {
+    "from": "uk",
+    "year": 1843,
+    "sank": false,
+    "kind": "liner",
+    "sails": false,
+    "museum": true,
+    "film": false,
+    "namedperson": false,
+    "hms": false,
+    "uss": false
+   }
+  },
+  {
+   "id": "battleship-potemkin",
+   "name": "Battleship Potemkin",
+   "aliases": [
+    "potemkin"
+   ],
+   "pop": 25,
+   "tags": {
+    "from": "other",
+    "year": 1900,
+    "sank": false,
+    "kind": "warship",
+    "sails": false,
+    "museum": false,
+    "film": true,
+    "namedperson": true,
+    "hms": false,
+    "uss": false
+   }
+  },
+  {
+   "id": "nina",
+   "name": "Niña",
+   "aliases": [
+    "nina"
+   ],
+   "pop": 25,
+   "tags": {
+    "from": "spain",
+    "year": 1488,
+    "sank": false,
+    "kind": "explorer",
+    "sails": true,
+    "museum": false,
+    "film": false,
+    "namedperson": false,
+    "hms": false,
+    "uss": false
+   }
+  },
+  {
+   "id": "queen-anne-s-revenge",
+   "name": "Queen Anne's Revenge",
+   "aliases": [
+    "queen annes revenge"
+   ],
+   "pop": 25,
+   "tags": {
+    "from": "uk",
+    "year": 1710,
+    "sank": true,
+    "kind": "pirate",
+    "sails": true,
+    "museum": false,
+    "film": false,
+    "namedperson": true,
+    "hms": false,
+    "uss": false
+   }
+  },
+  {
+   "id": "royal-yacht-britannia",
+   "name": "Royal Yacht Britannia",
+   "aliases": [
+    "britannia",
+    "hmy britannia"
+   ],
+   "pop": 25,
+   "tags": {
+    "from": "uk",
+    "year": 1953,
+    "sank": false,
+    "kind": "other",
+    "sails": false,
+    "museum": true,
+    "film": false,
+    "namedperson": false,
+    "hms": false,
+    "uss": false
+   }
+  },
+  {
+   "id": "fram",
+   "name": "Fram",
+   "pop": 20,
+   "tags": {
+    "from": "other",
+    "year": 1892,
+    "sank": false,
+    "kind": "explorer",
+    "sails": true,
+    "museum": true,
+    "film": false,
+    "namedperson": false,
+    "hms": false,
+    "uss": false
+   }
+  },
+  {
+   "id": "carpathia",
+   "name": "Carpathia",
+   "aliases": [
+    "rms carpathia"
+   ],
+   "pop": 20,
+   "tags": {
+    "from": "uk",
+    "year": 1902,
+    "sank": true,
+    "kind": "liner",
+    "sails": false,
+    "museum": false,
+    "film": false,
+    "namedperson": false,
+    "hms": false,
+    "uss": false
+   }
+  },
+  {
+   "id": "britannic",
+   "name": "Britannic",
+   "aliases": [
+    "hmhs britannic"
+   ],
+   "pop": 20,
+   "tags": {
+    "from": "uk",
+    "year": 1914,
+    "sank": true,
+    "kind": "liner",
+    "sails": false,
+    "museum": false,
+    "film": false,
+    "namedperson": false,
+    "hms": false,
+    "uss": false
+   }
+  },
+  {
+   "id": "andrea-doria",
+   "name": "Andrea Doria",
+   "pop": 20,
+   "tags": {
+    "from": "other",
+    "year": 1951,
+    "sank": true,
+    "kind": "liner",
+    "sails": false,
+    "museum": false,
+    "film": false,
+    "namedperson": true,
+    "hms": false,
+    "uss": false
+   }
+  },
+  {
+   "id": "exxon-valdez",
+   "name": "Exxon Valdez",
+   "pop": 20,
+   "tags": {
+    "from": "usa",
+    "year": 1986,
+    "sank": false,
+    "kind": "trade",
+    "sails": false,
+    "museum": false,
+    "film": false,
+    "namedperson": false,
+    "hms": false,
+    "uss": false
+   }
+  },
+  {
+   "id": "edmund-fitzgerald",
+   "name": "Edmund Fitzgerald",
+   "aliases": [
+    "ss edmund fitzgerald"
+   ],
+   "pop": 20,
+   "tags": {
+    "from": "usa",
+    "year": 1958,
+    "sank": true,
+    "kind": "trade",
+    "sails": false,
+    "museum": false,
+    "film": false,
+    "namedperson": true,
+    "hms": false,
+    "uss": false
+   }
+  },
+  {
+   "id": "hms-hood",
+   "name": "HMS Hood",
+   "aliases": [
+    "hood"
+   ],
+   "pop": 20,
+   "tags": {
+    "from": "uk",
+    "year": 1918,
+    "sank": true,
+    "kind": "warship",
+    "sails": false,
+    "museum": false,
+    "film": false,
+    "namedperson": true,
+    "hms": true,
+    "uss": false
+   }
+  },
+  {
+   "id": "hms-belfast",
+   "name": "HMS Belfast",
+   "aliases": [
+    "belfast"
+   ],
+   "pop": 20,
+   "tags": {
+    "from": "uk",
+    "year": 1938,
+    "sank": false,
+    "kind": "warship",
+    "sails": false,
+    "museum": true,
+    "film": false,
+    "namedperson": false,
+    "hms": true,
+    "uss": false
+   }
+  },
+  {
+   "id": "ark-royal",
+   "name": "Ark Royal",
+   "aliases": [
+    "hms ark royal"
+   ],
+   "pop": 20,
+   "tags": {
+    "from": "uk",
+    "year": 1937,
+    "sank": true,
+    "kind": "warship",
+    "sails": false,
+    "museum": false,
+    "film": false,
+    "namedperson": false,
+    "hms": true,
+    "uss": false
+   }
+  },
+  {
+   "id": "pinta",
+   "name": "Pinta",
+   "pop": 20,
+   "tags": {
+    "from": "spain",
+    "year": 1490,
+    "sank": false,
+    "kind": "explorer",
+    "sails": true,
+    "museum": false,
+    "film": false,
+    "namedperson": false,
+    "hms": false,
+    "uss": false
+   }
+  },
+  {
+   "id": "amistad",
+   "name": "Amistad",
+   "aliases": [
+    "la amistad"
+   ],
+   "pop": 20,
+   "tags": {
+    "from": "spain",
+    "year": 1830,
+    "sank": false,
+    "kind": "trade",
+    "sails": true,
+    "museum": false,
+    "film": true,
+    "namedperson": false,
+    "hms": false,
+    "uss": false
+   }
+  },
+  {
+   "id": "calypso",
+   "name": "Calypso",
+   "pop": 20,
+   "tags": {
+    "from": "other",
+    "year": 1942,
+    "sank": true,
+    "kind": "explorer",
+    "sails": false,
+    "museum": false,
+    "film": false,
+    "namedperson": false,
+    "hms": false,
+    "uss": false
+   }
+  },
+  {
+   "id": "rainbow-warrior",
+   "name": "Rainbow Warrior",
+   "pop": 20,
+   "tags": {
+    "from": "other",
+    "year": 1955,
+    "sank": true,
+    "kind": "other",
+    "sails": false,
+    "museum": false,
+    "film": false,
+    "namedperson": false,
+    "hms": false,
+    "uss": false
+   }
+  },
+  {
+   "id": "queen-mary-2",
+   "name": "Queen Mary 2",
+   "aliases": [
+    "qm2"
+   ],
+   "pop": 20,
+   "tags": {
+    "from": "uk",
+    "year": 2003,
+    "sank": false,
+    "kind": "liner",
+    "sails": false,
+    "museum": false,
+    "film": false,
+    "namedperson": true,
+    "hms": false,
+    "uss": false
+   }
+  },
+  {
+   "id": "great-eastern",
+   "name": "Great Eastern",
+   "aliases": [
+    "ss great eastern"
+   ],
+   "pop": 15,
+   "tags": {
+    "from": "uk",
+    "year": 1858,
+    "sank": false,
+    "kind": "liner",
+    "sails": false,
+    "museum": false,
+    "film": false,
+    "namedperson": false,
+    "hms": false,
+    "uss": false
+   }
+  },
+  {
+   "id": "hms-dreadnought",
+   "name": "HMS Dreadnought",
+   "aliases": [
+    "dreadnought"
+   ],
+   "pop": 15,
+   "tags": {
+    "from": "uk",
+    "year": 1906,
+    "sank": false,
+    "kind": "warship",
+    "sails": false,
+    "museum": false,
+    "film": false,
+    "namedperson": false,
+    "hms": true,
+    "uss": false
+   }
+  },
+  {
+   "id": "graf-spee",
+   "name": "Graf Spee",
+   "aliases": [
+    "admiral graf spee"
+   ],
+   "pop": 15,
+   "tags": {
+    "from": "germany",
+    "year": 1934,
+    "sank": true,
+    "kind": "warship",
+    "sails": false,
+    "museum": false,
+    "film": true,
+    "namedperson": true,
+    "hms": false,
+    "uss": false
+   }
+  },
+  {
+   "id": "tirpitz",
+   "name": "Tirpitz",
+   "pop": 15,
+   "tags": {
+    "from": "germany",
+    "year": 1939,
+    "sank": true,
+    "kind": "warship",
+    "sails": false,
+    "museum": false,
+    "film": false,
+    "namedperson": true,
+    "hms": false,
+    "uss": false
+   }
+  },
+  {
+   "id": "kursk",
+   "name": "Kursk",
+   "pop": 15,
+   "tags": {
+    "from": "other",
+    "year": 1994,
+    "sank": true,
+    "kind": "submarine",
+    "sails": false,
+    "museum": false,
+    "film": true,
+    "namedperson": false,
+    "hms": false,
+    "uss": false
+   }
+  },
+  {
+   "id": "uss-nautilus",
+   "name": "USS Nautilus",
+   "aliases": [
+    "nautilus"
+   ],
+   "pop": 15,
+   "tags": {
+    "from": "usa",
+    "year": 1954,
+    "sank": false,
+    "kind": "submarine",
+    "sails": false,
+    "museum": true,
+    "film": false,
+    "namedperson": false,
+    "hms": false,
+    "uss": true
+   }
+  },
+  {
+   "id": "hms-terror",
+   "name": "HMS Terror",
+   "aliases": [
+    "terror"
+   ],
+   "pop": 15,
+   "tags": {
+    "from": "uk",
+    "year": 1813,
+    "sank": true,
+    "kind": "explorer",
+    "sails": true,
+    "museum": false,
+    "film": false,
+    "namedperson": false,
+    "hms": true,
+    "uss": false
+   }
+  },
+  {
+   "id": "hms-erebus",
+   "name": "HMS Erebus",
+   "aliases": [
+    "erebus"
+   ],
+   "pop": 15,
+   "tags": {
+    "from": "uk",
+    "year": 1826,
+    "sank": true,
+    "kind": "explorer",
+    "sails": true,
+    "museum": false,
+    "film": false,
+    "namedperson": false,
+    "hms": true,
+    "uss": false
+   }
+  },
+  {
+   "id": "discovery",
+   "name": "Discovery",
+   "aliases": [
+    "rrs discovery"
+   ],
+   "pop": 15,
+   "tags": {
+    "from": "uk",
+    "year": 1901,
+    "sank": false,
+    "kind": "explorer",
+    "sails": true,
+    "museum": true,
+    "film": false,
+    "namedperson": false,
+    "hms": false,
+    "uss": false
+   }
+  },
+  {
+   "id": "olympic",
+   "name": "Olympic",
+   "aliases": [
+    "rms olympic"
+   ],
+   "pop": 15,
+   "tags": {
+    "from": "uk",
+    "year": 1910,
+    "sank": false,
+    "kind": "liner",
+    "sails": false,
+    "museum": false,
+    "film": false,
+    "namedperson": false,
+    "hms": false,
+    "uss": false
+   }
+  },
+  {
+   "id": "aurora",
+   "name": "Aurora",
+   "aliases": [
+    "cruiser aurora"
+   ],
+   "pop": 10,
+   "tags": {
+    "from": "other",
+    "year": 1900,
+    "sank": false,
+    "kind": "warship",
+    "sails": false,
+    "museum": true,
+    "film": false,
+    "namedperson": false,
+    "hms": false,
+    "uss": false
+   }
+  },
+  {
+   "id": "victoria",
+   "name": "Victoria",
+   "aliases": [
+    "nao victoria"
+   ],
+   "pop": 10,
+   "tags": {
+    "from": "spain",
+    "year": 1519,
+    "sank": false,
+    "kind": "explorer",
+    "sails": true,
+    "museum": false,
+    "film": false,
+    "namedperson": false,
+    "hms": false,
+    "uss": false
+   }
+  },
+  {
+   "id": "whydah",
+   "name": "Whydah",
+   "aliases": [
+    "whydah gally"
+   ],
+   "pop": 10,
+   "tags": {
+    "from": "uk",
+    "year": 1715,
+    "sank": true,
+    "kind": "pirate",
+    "sails": true,
+    "museum": false,
+    "film": false,
+    "namedperson": false,
+    "hms": false,
+    "uss": false
+   }
+  },
+  {
+   "id": "uss-monitor",
+   "name": "USS Monitor",
+   "aliases": [
+    "monitor"
+   ],
+   "pop": 10,
+   "tags": {
+    "from": "usa",
+    "year": 1862,
+    "sank": true,
+    "kind": "warship",
+    "sails": false,
+    "museum": false,
+    "film": false,
+    "namedperson": false,
+    "hms": false,
+    "uss": true
+   }
+  },
+  {
+   "id": "terra-nova",
+   "name": "Terra Nova",
+   "pop": 10,
+   "tags": {
+    "from": "uk",
+    "year": 1884,
+    "sank": true,
+    "kind": "explorer",
+    "sails": true,
+    "museum": false,
+    "film": false,
+    "namedperson": false,
+    "hms": false,
+    "uss": false
+   }
+  },
+  {
+   "id": "batavia",
+   "name": "Batavia",
+   "pop": 10,
+   "tags": {
+    "from": "other",
+    "year": 1628,
+    "sank": true,
+    "kind": "trade",
+    "sails": true,
+    "museum": false,
+    "film": false,
+    "namedperson": false,
+    "hms": false,
+    "uss": false
+   }
+  },
+  {
+   "id": "bluenose",
+   "name": "Bluenose",
+   "pop": 10,
+   "tags": {
+    "from": "other",
+    "year": 1921,
+    "sank": true,
+    "kind": "other",
+    "sails": true,
+    "museum": false,
+    "film": false,
+    "namedperson": false,
+    "hms": false,
+    "uss": false
+   }
+  },
+  {
+   "id": "symphony-of-the-seas",
+   "name": "Symphony of the Seas",
+   "pop": 10,
+   "tags": {
+    "from": "usa",
+    "year": 2018,
+    "sank": false,
+    "kind": "liner",
+    "sails": false,
+    "museum": false,
+    "film": false,
+    "namedperson": false,
+    "hms": false,
+    "uss": false
+   }
+  },
+  {
+   "id": "ss-united-states",
+   "name": "SS United States",
+   "aliases": [
+    "united states"
+   ],
+   "pop": 10,
+   "tags": {
+    "from": "usa",
+    "year": 1951,
+    "sank": false,
+    "kind": "liner",
+    "sails": false,
+    "museum": false,
+    "film": false,
+    "namedperson": false,
+    "hms": false,
+    "uss": false
+   }
+  }
+ ]
+}

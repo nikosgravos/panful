@@ -1,0 +1,1337 @@
+{
+ "id": "berry",
+ "title": "Berries",
+ "rules": "A fruit people call a berry or currant, by its everyday name (strawberry, blueberry, blackcurrant, juniper berry). Cherries and grapes don't count. colour = its colour when ripe: red, blue, black, purple, white, orange, yellow, green. edible = safe and pleasant to eat raw. bubbles = made of many little round bubbles, like a raspberry. grows = what it grows on: bush, cane (long thorny stems like brambles), tree, ground (a low plant), vine. thorns = the plant has thorns or prickles. jam = commonly made into jam. drink = famous in a drink (cranberry juice, sloe gin, Ribena). superfood = sold as a superfood. native = the continent it first grew on: europe, americas, asia, africa, oceania, worldwide. endsberry = its name ends in \"berry\". christmas = linked to Christmas. cultivated = grown on farms on a large scale. letters = how many letters in its name, spaces not counted.",
+ "source": "Hand-made list: scripts/pools/lists/berry.txt (npm run pool:list berry)",
+ "built": "2026-12-12",
+ "answers": [
+  {
+   "id": "strawberry",
+   "name": "Strawberry",
+   "aliases": [
+    "strawberries"
+   ],
+   "pop": 100,
+   "tags": {
+    "colour": "red",
+    "edible": true,
+    "bubbles": false,
+    "grows": "ground",
+    "thorns": false,
+    "jam": true,
+    "drink": false,
+    "superfood": false,
+    "native": "europe",
+    "endsberry": true,
+    "christmas": false,
+    "cultivated": true,
+    "letters": 10
+   }
+  },
+  {
+   "id": "blueberry",
+   "name": "Blueberry",
+   "aliases": [
+    "blueberries"
+   ],
+   "pop": 95,
+   "tags": {
+    "colour": "blue",
+    "edible": true,
+    "bubbles": false,
+    "grows": "bush",
+    "thorns": false,
+    "jam": true,
+    "drink": false,
+    "superfood": true,
+    "native": "americas",
+    "endsberry": true,
+    "christmas": false,
+    "cultivated": true,
+    "letters": 9
+   }
+  },
+  {
+   "id": "raspberry",
+   "name": "Raspberry",
+   "aliases": [
+    "raspberries"
+   ],
+   "pop": 95,
+   "tags": {
+    "colour": "red",
+    "edible": true,
+    "bubbles": true,
+    "grows": "cane",
+    "thorns": true,
+    "jam": true,
+    "drink": false,
+    "superfood": false,
+    "native": "europe",
+    "endsberry": true,
+    "christmas": false,
+    "cultivated": true,
+    "letters": 9
+   }
+  },
+  {
+   "id": "blackberry",
+   "name": "Blackberry",
+   "aliases": [
+    "blackberries",
+    "bramble"
+   ],
+   "pop": 90,
+   "tags": {
+    "colour": "black",
+    "edible": true,
+    "bubbles": true,
+    "grows": "cane",
+    "thorns": true,
+    "jam": true,
+    "drink": false,
+    "superfood": false,
+    "native": "europe",
+    "endsberry": true,
+    "christmas": false,
+    "cultivated": true,
+    "letters": 10
+   }
+  },
+  {
+   "id": "cranberry",
+   "name": "Cranberry",
+   "aliases": [
+    "cranberries"
+   ],
+   "pop": 80,
+   "tags": {
+    "colour": "red",
+    "edible": false,
+    "bubbles": false,
+    "grows": "ground",
+    "thorns": false,
+    "jam": false,
+    "drink": true,
+    "superfood": false,
+    "native": "americas",
+    "endsberry": true,
+    "christmas": true,
+    "cultivated": true,
+    "letters": 9
+   }
+  },
+  {
+   "id": "gooseberry",
+   "name": "Gooseberry",
+   "aliases": [
+    "gooseberries"
+   ],
+   "pop": 65,
+   "tags": {
+    "colour": "green",
+    "edible": true,
+    "bubbles": false,
+    "grows": "bush",
+    "thorns": true,
+    "jam": true,
+    "drink": false,
+    "superfood": false,
+    "native": "europe",
+    "endsberry": true,
+    "christmas": false,
+    "cultivated": true,
+    "letters": 10
+   }
+  },
+  {
+   "id": "blackcurrant",
+   "name": "Blackcurrant",
+   "aliases": [
+    "blackcurrants",
+    "black currant"
+   ],
+   "pop": 55,
+   "tags": {
+    "colour": "black",
+    "edible": false,
+    "bubbles": false,
+    "grows": "bush",
+    "thorns": false,
+    "jam": true,
+    "drink": true,
+    "superfood": false,
+    "native": "europe",
+    "endsberry": false,
+    "christmas": false,
+    "cultivated": true,
+    "letters": 12
+   }
+  },
+  {
+   "id": "goji-berry",
+   "name": "Goji berry",
+   "aliases": [
+    "goji",
+    "wolfberry"
+   ],
+   "pop": 52,
+   "tags": {
+    "colour": "red",
+    "edible": true,
+    "bubbles": false,
+    "grows": "bush",
+    "thorns": true,
+    "jam": false,
+    "drink": false,
+    "superfood": true,
+    "native": "asia",
+    "endsberry": true,
+    "christmas": false,
+    "cultivated": true,
+    "letters": 9
+   }
+  },
+  {
+   "id": "acai-berry",
+   "name": "Acai berry",
+   "aliases": [
+    "acai",
+    "açaí"
+   ],
+   "pop": 52,
+   "tags": {
+    "colour": "purple",
+    "edible": true,
+    "bubbles": false,
+    "grows": "tree",
+    "thorns": false,
+    "jam": false,
+    "drink": true,
+    "superfood": true,
+    "native": "americas",
+    "endsberry": true,
+    "christmas": false,
+    "cultivated": true,
+    "letters": 9
+   }
+  },
+  {
+   "id": "elderberry",
+   "name": "Elderberry",
+   "aliases": [
+    "elderberries"
+   ],
+   "pop": 50,
+   "tags": {
+    "colour": "black",
+    "edible": false,
+    "bubbles": false,
+    "grows": "tree",
+    "thorns": false,
+    "jam": true,
+    "drink": true,
+    "superfood": true,
+    "native": "europe",
+    "endsberry": true,
+    "christmas": false,
+    "cultivated": false,
+    "letters": 10
+   }
+  },
+  {
+   "id": "mulberry",
+   "name": "Mulberry",
+   "aliases": [
+    "mulberries"
+   ],
+   "pop": 48,
+   "tags": {
+    "colour": "black",
+    "edible": true,
+    "bubbles": true,
+    "grows": "tree",
+    "thorns": false,
+    "jam": true,
+    "drink": false,
+    "superfood": false,
+    "native": "asia",
+    "endsberry": true,
+    "christmas": false,
+    "cultivated": false,
+    "letters": 8
+   }
+  },
+  {
+   "id": "redcurrant",
+   "name": "Redcurrant",
+   "aliases": [
+    "redcurrants",
+    "red currant"
+   ],
+   "pop": 45,
+   "tags": {
+    "colour": "red",
+    "edible": false,
+    "bubbles": false,
+    "grows": "bush",
+    "thorns": false,
+    "jam": true,
+    "drink": false,
+    "superfood": false,
+    "native": "europe",
+    "endsberry": false,
+    "christmas": false,
+    "cultivated": true,
+    "letters": 10
+   }
+  },
+  {
+   "id": "huckleberry",
+   "name": "Huckleberry",
+   "aliases": [
+    "huckleberries"
+   ],
+   "pop": 35,
+   "tags": {
+    "colour": "blue",
+    "edible": true,
+    "bubbles": false,
+    "grows": "bush",
+    "thorns": false,
+    "jam": true,
+    "drink": false,
+    "superfood": false,
+    "native": "americas",
+    "endsberry": true,
+    "christmas": false,
+    "cultivated": false,
+    "letters": 11
+   }
+  },
+  {
+   "id": "holly-berry",
+   "name": "Holly berry",
+   "aliases": [
+    "holly"
+   ],
+   "pop": 35,
+   "tags": {
+    "colour": "red",
+    "edible": false,
+    "bubbles": false,
+    "grows": "tree",
+    "thorns": true,
+    "jam": false,
+    "drink": false,
+    "superfood": false,
+    "native": "europe",
+    "endsberry": true,
+    "christmas": true,
+    "cultivated": false,
+    "letters": 10
+   }
+  },
+  {
+   "id": "boysenberry",
+   "name": "Boysenberry",
+   "aliases": [
+    "boysenberries"
+   ],
+   "pop": 30,
+   "tags": {
+    "colour": "purple",
+    "edible": true,
+    "bubbles": true,
+    "grows": "cane",
+    "thorns": true,
+    "jam": true,
+    "drink": false,
+    "superfood": false,
+    "native": "americas",
+    "endsberry": true,
+    "christmas": false,
+    "cultivated": false,
+    "letters": 11
+   }
+  },
+  {
+   "id": "juniper-berry",
+   "name": "Juniper berry",
+   "aliases": [
+    "juniper"
+   ],
+   "pop": 30,
+   "tags": {
+    "colour": "blue",
+    "edible": false,
+    "bubbles": false,
+    "grows": "bush",
+    "thorns": false,
+    "jam": false,
+    "drink": true,
+    "superfood": false,
+    "native": "worldwide",
+    "endsberry": true,
+    "christmas": false,
+    "cultivated": false,
+    "letters": 12
+   }
+  },
+  {
+   "id": "loganberry",
+   "name": "Loganberry",
+   "aliases": [
+    "loganberries"
+   ],
+   "pop": 25,
+   "tags": {
+    "colour": "red",
+    "edible": true,
+    "bubbles": true,
+    "grows": "cane",
+    "thorns": true,
+    "jam": true,
+    "drink": false,
+    "superfood": false,
+    "native": "americas",
+    "endsberry": true,
+    "christmas": false,
+    "cultivated": false,
+    "letters": 10
+   }
+  },
+  {
+   "id": "lingonberry",
+   "name": "Lingonberry",
+   "aliases": [
+    "lingonberries",
+    "cowberry"
+   ],
+   "pop": 25,
+   "tags": {
+    "colour": "red",
+    "edible": false,
+    "bubbles": false,
+    "grows": "ground",
+    "thorns": false,
+    "jam": true,
+    "drink": false,
+    "superfood": false,
+    "native": "europe",
+    "endsberry": true,
+    "christmas": false,
+    "cultivated": false,
+    "letters": 11
+   }
+  },
+  {
+   "id": "mistletoe-berry",
+   "name": "Mistletoe berry",
+   "aliases": [
+    "mistletoe"
+   ],
+   "pop": 25,
+   "tags": {
+    "colour": "white",
+    "edible": false,
+    "bubbles": false,
+    "grows": "tree",
+    "thorns": false,
+    "jam": false,
+    "drink": false,
+    "superfood": false,
+    "native": "europe",
+    "endsberry": true,
+    "christmas": true,
+    "cultivated": false,
+    "letters": 14
+   }
+  },
+  {
+   "id": "sloe",
+   "name": "Sloe",
+   "aliases": [
+    "sloes",
+    "blackthorn"
+   ],
+   "pop": 25,
+   "tags": {
+    "colour": "blue",
+    "edible": false,
+    "bubbles": false,
+    "grows": "bush",
+    "thorns": true,
+    "jam": false,
+    "drink": true,
+    "superfood": false,
+    "native": "europe",
+    "endsberry": false,
+    "christmas": false,
+    "cultivated": false,
+    "letters": 4
+   }
+  },
+  {
+   "id": "bilberry",
+   "name": "Bilberry",
+   "aliases": [
+    "bilberries",
+    "whortleberry"
+   ],
+   "pop": 20,
+   "tags": {
+    "colour": "blue",
+    "edible": true,
+    "bubbles": false,
+    "grows": "bush",
+    "thorns": false,
+    "jam": true,
+    "drink": false,
+    "superfood": false,
+    "native": "europe",
+    "endsberry": true,
+    "christmas": false,
+    "cultivated": false,
+    "letters": 8
+   }
+  },
+  {
+   "id": "cape-gooseberry",
+   "name": "Cape gooseberry",
+   "aliases": [
+    "physalis",
+    "goldenberry",
+    "golden berry"
+   ],
+   "pop": 20,
+   "tags": {
+    "colour": "orange",
+    "edible": true,
+    "bubbles": false,
+    "grows": "ground",
+    "thorns": false,
+    "jam": true,
+    "drink": false,
+    "superfood": false,
+    "native": "americas",
+    "endsberry": true,
+    "christmas": false,
+    "cultivated": false,
+    "letters": 14
+   }
+  },
+  {
+   "id": "deadly-nightshade",
+   "name": "Deadly nightshade",
+   "aliases": [
+    "belladonna",
+    "nightshade"
+   ],
+   "pop": 20,
+   "tags": {
+    "colour": "black",
+    "edible": false,
+    "bubbles": false,
+    "grows": "ground",
+    "thorns": false,
+    "jam": false,
+    "drink": false,
+    "superfood": false,
+    "native": "europe",
+    "endsberry": false,
+    "christmas": false,
+    "cultivated": false,
+    "letters": 16
+   }
+  },
+  {
+   "id": "rosehip",
+   "name": "Rosehip",
+   "aliases": [
+    "rose hip",
+    "rosehips"
+   ],
+   "pop": 20,
+   "tags": {
+    "colour": "red",
+    "edible": false,
+    "bubbles": false,
+    "grows": "bush",
+    "thorns": true,
+    "jam": true,
+    "drink": true,
+    "superfood": false,
+    "native": "europe",
+    "endsberry": false,
+    "christmas": false,
+    "cultivated": false,
+    "letters": 7
+   }
+  },
+  {
+   "id": "whitecurrant",
+   "name": "Whitecurrant",
+   "aliases": [
+    "white currant"
+   ],
+   "pop": 15,
+   "tags": {
+    "colour": "white",
+    "edible": true,
+    "bubbles": false,
+    "grows": "bush",
+    "thorns": false,
+    "jam": true,
+    "drink": false,
+    "superfood": false,
+    "native": "europe",
+    "endsberry": false,
+    "christmas": false,
+    "cultivated": false,
+    "letters": 12
+   }
+  },
+  {
+   "id": "cloudberry",
+   "name": "Cloudberry",
+   "aliases": [
+    "cloudberries"
+   ],
+   "pop": 15,
+   "tags": {
+    "colour": "orange",
+    "edible": true,
+    "bubbles": true,
+    "grows": "ground",
+    "thorns": false,
+    "jam": true,
+    "drink": false,
+    "superfood": false,
+    "native": "europe",
+    "endsberry": true,
+    "christmas": false,
+    "cultivated": false,
+    "letters": 10
+   }
+  },
+  {
+   "id": "rowan-berry",
+   "name": "Rowan berry",
+   "aliases": [
+    "rowan",
+    "rowanberry"
+   ],
+   "pop": 15,
+   "tags": {
+    "colour": "orange",
+    "edible": false,
+    "bubbles": false,
+    "grows": "tree",
+    "thorns": false,
+    "jam": true,
+    "drink": false,
+    "superfood": false,
+    "native": "europe",
+    "endsberry": true,
+    "christmas": false,
+    "cultivated": false,
+    "letters": 10
+   }
+  },
+  {
+   "id": "sea-buckthorn",
+   "name": "Sea buckthorn",
+   "aliases": [
+    "seaberry"
+   ],
+   "pop": 15,
+   "tags": {
+    "colour": "orange",
+    "edible": false,
+    "bubbles": false,
+    "grows": "bush",
+    "thorns": true,
+    "jam": false,
+    "drink": true,
+    "superfood": true,
+    "native": "europe",
+    "endsberry": false,
+    "christmas": false,
+    "cultivated": false,
+    "letters": 12
+   }
+  },
+  {
+   "id": "barberry",
+   "name": "Barberry",
+   "aliases": [
+    "barberries"
+   ],
+   "pop": 15,
+   "tags": {
+    "colour": "red",
+    "edible": false,
+    "bubbles": false,
+    "grows": "bush",
+    "thorns": true,
+    "jam": false,
+    "drink": false,
+    "superfood": false,
+    "native": "europe",
+    "endsberry": true,
+    "christmas": false,
+    "cultivated": false,
+    "letters": 8
+   }
+  },
+  {
+   "id": "wild-strawberry",
+   "name": "Wild strawberry",
+   "aliases": [
+    "alpine strawberry",
+    "woodland strawberry"
+   ],
+   "pop": 15,
+   "tags": {
+    "colour": "red",
+    "edible": true,
+    "bubbles": false,
+    "grows": "ground",
+    "thorns": false,
+    "jam": true,
+    "drink": false,
+    "superfood": false,
+    "native": "europe",
+    "endsberry": true,
+    "christmas": false,
+    "cultivated": false,
+    "letters": 14
+   }
+  },
+  {
+   "id": "salmonberry",
+   "name": "Salmonberry",
+   "pop": 10,
+   "tags": {
+    "colour": "orange",
+    "edible": true,
+    "bubbles": true,
+    "grows": "cane",
+    "thorns": true,
+    "jam": false,
+    "drink": false,
+    "superfood": false,
+    "native": "americas",
+    "endsberry": true,
+    "christmas": false,
+    "cultivated": false,
+    "letters": 11
+   }
+  },
+  {
+   "id": "dewberry",
+   "name": "Dewberry",
+   "pop": 10,
+   "tags": {
+    "colour": "black",
+    "edible": true,
+    "bubbles": true,
+    "grows": "cane",
+    "thorns": true,
+    "jam": true,
+    "drink": false,
+    "superfood": false,
+    "native": "americas",
+    "endsberry": true,
+    "christmas": false,
+    "cultivated": false,
+    "letters": 8
+   }
+  },
+  {
+   "id": "tayberry",
+   "name": "Tayberry",
+   "pop": 10,
+   "tags": {
+    "colour": "red",
+    "edible": true,
+    "bubbles": true,
+    "grows": "cane",
+    "thorns": true,
+    "jam": true,
+    "drink": false,
+    "superfood": false,
+    "native": "europe",
+    "endsberry": true,
+    "christmas": false,
+    "cultivated": false,
+    "letters": 8
+   }
+  },
+  {
+   "id": "marionberry",
+   "name": "Marionberry",
+   "pop": 10,
+   "tags": {
+    "colour": "black",
+    "edible": true,
+    "bubbles": true,
+    "grows": "cane",
+    "thorns": true,
+    "jam": true,
+    "drink": false,
+    "superfood": false,
+    "native": "americas",
+    "endsberry": true,
+    "christmas": false,
+    "cultivated": false,
+    "letters": 11
+   }
+  },
+  {
+   "id": "chokeberry",
+   "name": "Chokeberry",
+   "aliases": [
+    "aronia",
+    "aronia berry"
+   ],
+   "pop": 10,
+   "tags": {
+    "colour": "black",
+    "edible": false,
+    "bubbles": false,
+    "grows": "bush",
+    "thorns": false,
+    "jam": true,
+    "drink": true,
+    "superfood": true,
+    "native": "americas",
+    "endsberry": true,
+    "christmas": false,
+    "cultivated": false,
+    "letters": 10
+   }
+  },
+  {
+   "id": "serviceberry",
+   "name": "Serviceberry",
+   "aliases": [
+    "saskatoon",
+    "juneberry"
+   ],
+   "pop": 10,
+   "tags": {
+    "colour": "purple",
+    "edible": true,
+    "bubbles": false,
+    "grows": "tree",
+    "thorns": false,
+    "jam": true,
+    "drink": false,
+    "superfood": false,
+    "native": "americas",
+    "endsberry": true,
+    "christmas": false,
+    "cultivated": false,
+    "letters": 12
+   }
+  },
+  {
+   "id": "kiwiberry",
+   "name": "Kiwiberry",
+   "aliases": [
+    "kiwi berry",
+    "baby kiwi"
+   ],
+   "pop": 10,
+   "tags": {
+    "colour": "green",
+    "edible": true,
+    "bubbles": false,
+    "grows": "vine",
+    "thorns": false,
+    "jam": false,
+    "drink": false,
+    "superfood": false,
+    "native": "asia",
+    "endsberry": true,
+    "christmas": false,
+    "cultivated": false,
+    "letters": 9
+   }
+  },
+  {
+   "id": "miracle-berry",
+   "name": "Miracle berry",
+   "aliases": [
+    "miracle fruit"
+   ],
+   "pop": 10,
+   "tags": {
+    "colour": "red",
+    "edible": true,
+    "bubbles": false,
+    "grows": "bush",
+    "thorns": false,
+    "jam": false,
+    "drink": false,
+    "superfood": false,
+    "native": "africa",
+    "endsberry": true,
+    "christmas": false,
+    "cultivated": false,
+    "letters": 12
+   }
+  },
+  {
+   "id": "snowberry",
+   "name": "Snowberry",
+   "pop": 10,
+   "tags": {
+    "colour": "white",
+    "edible": false,
+    "bubbles": false,
+    "grows": "bush",
+    "thorns": false,
+    "jam": false,
+    "drink": false,
+    "superfood": false,
+    "native": "americas",
+    "endsberry": true,
+    "christmas": false,
+    "cultivated": false,
+    "letters": 9
+   }
+  },
+  {
+   "id": "yew-berry",
+   "name": "Yew berry",
+   "aliases": [
+    "yew"
+   ],
+   "pop": 10,
+   "tags": {
+    "colour": "red",
+    "edible": false,
+    "bubbles": false,
+    "grows": "tree",
+    "thorns": false,
+    "jam": false,
+    "drink": false,
+    "superfood": false,
+    "native": "europe",
+    "endsberry": true,
+    "christmas": false,
+    "cultivated": false,
+    "letters": 8
+   }
+  },
+  {
+   "id": "hawthorn-berry",
+   "name": "Hawthorn berry",
+   "aliases": [
+    "haw",
+    "haws",
+    "hawthorn"
+   ],
+   "pop": 10,
+   "tags": {
+    "colour": "red",
+    "edible": false,
+    "bubbles": false,
+    "grows": "tree",
+    "thorns": true,
+    "jam": true,
+    "drink": false,
+    "superfood": false,
+    "native": "europe",
+    "endsberry": true,
+    "christmas": false,
+    "cultivated": false,
+    "letters": 13
+   }
+  },
+  {
+   "id": "coffee-berry",
+   "name": "Coffee berry",
+   "aliases": [
+    "coffee cherry"
+   ],
+   "pop": 10,
+   "tags": {
+    "colour": "red",
+    "edible": false,
+    "bubbles": false,
+    "grows": "bush",
+    "thorns": false,
+    "jam": false,
+    "drink": true,
+    "superfood": false,
+    "native": "africa",
+    "endsberry": true,
+    "christmas": false,
+    "cultivated": true,
+    "letters": 11
+   }
+  },
+  {
+   "id": "wineberry",
+   "name": "Wineberry",
+   "pop": 5,
+   "tags": {
+    "colour": "red",
+    "edible": true,
+    "bubbles": true,
+    "grows": "cane",
+    "thorns": true,
+    "jam": false,
+    "drink": false,
+    "superfood": false,
+    "native": "asia",
+    "endsberry": true,
+    "christmas": false,
+    "cultivated": false,
+    "letters": 9
+   }
+  },
+  {
+   "id": "honeyberry",
+   "name": "Honeyberry",
+   "aliases": [
+    "haskap"
+   ],
+   "pop": 5,
+   "tags": {
+    "colour": "blue",
+    "edible": true,
+    "bubbles": false,
+    "grows": "bush",
+    "thorns": false,
+    "jam": true,
+    "drink": false,
+    "superfood": true,
+    "native": "asia",
+    "endsberry": true,
+    "christmas": false,
+    "cultivated": false,
+    "letters": 10
+   }
+  },
+  {
+   "id": "jostaberry",
+   "name": "Jostaberry",
+   "pop": 5,
+   "tags": {
+    "colour": "black",
+    "edible": true,
+    "bubbles": false,
+    "grows": "bush",
+    "thorns": false,
+    "jam": true,
+    "drink": false,
+    "superfood": false,
+    "native": "europe",
+    "endsberry": true,
+    "christmas": false,
+    "cultivated": false,
+    "letters": 10
+   }
+  },
+  {
+   "id": "bearberry",
+   "name": "Bearberry",
+   "pop": 5,
+   "tags": {
+    "colour": "red",
+    "edible": false,
+    "bubbles": false,
+    "grows": "ground",
+    "thorns": false,
+    "jam": false,
+    "drink": false,
+    "superfood": false,
+    "native": "worldwide",
+    "endsberry": true,
+    "christmas": false,
+    "cultivated": false,
+    "letters": 9
+   }
+  },
+  {
+   "id": "crowberry",
+   "name": "Crowberry",
+   "pop": 5,
+   "tags": {
+    "colour": "black",
+    "edible": false,
+    "bubbles": false,
+    "grows": "ground",
+    "thorns": false,
+    "jam": false,
+    "drink": false,
+    "superfood": false,
+    "native": "worldwide",
+    "endsberry": true,
+    "christmas": false,
+    "cultivated": false,
+    "letters": 9
+   }
+  },
+  {
+   "id": "pokeberry",
+   "name": "Pokeberry",
+   "aliases": [
+    "pokeweed"
+   ],
+   "pop": 5,
+   "tags": {
+    "colour": "purple",
+    "edible": false,
+    "bubbles": false,
+    "grows": "ground",
+    "thorns": false,
+    "jam": false,
+    "drink": false,
+    "superfood": false,
+    "native": "americas",
+    "endsberry": true,
+    "christmas": false,
+    "cultivated": false,
+    "letters": 9
+   }
+  },
+  {
+   "id": "maqui-berry",
+   "name": "Maqui berry",
+   "aliases": [
+    "maqui"
+   ],
+   "pop": 5,
+   "tags": {
+    "colour": "purple",
+    "edible": true,
+    "bubbles": false,
+    "grows": "tree",
+    "thorns": false,
+    "jam": false,
+    "drink": true,
+    "superfood": true,
+    "native": "americas",
+    "endsberry": true,
+    "christmas": false,
+    "cultivated": false,
+    "letters": 10
+   }
+  },
+  {
+   "id": "golden-raspberry",
+   "name": "Golden raspberry",
+   "aliases": [
+    "yellow raspberry"
+   ],
+   "pop": 5,
+   "tags": {
+    "colour": "yellow",
+    "edible": true,
+    "bubbles": true,
+    "grows": "cane",
+    "thorns": true,
+    "jam": true,
+    "drink": false,
+    "superfood": false,
+    "native": "europe",
+    "endsberry": true,
+    "christmas": false,
+    "cultivated": false,
+    "letters": 15
+   }
+  },
+  {
+   "id": "thimbleberry",
+   "name": "Thimbleberry",
+   "pop": 5,
+   "tags": {
+    "colour": "red",
+    "edible": true,
+    "bubbles": true,
+    "grows": "cane",
+    "thorns": false,
+    "jam": true,
+    "drink": false,
+    "superfood": false,
+    "native": "americas",
+    "endsberry": true,
+    "christmas": false,
+    "cultivated": false,
+    "letters": 12
+   }
+  },
+  {
+   "id": "strawberry-tree",
+   "name": "Strawberry tree",
+   "aliases": [
+    "arbutus"
+   ],
+   "pop": 5,
+   "tags": {
+    "colour": "red",
+    "edible": true,
+    "bubbles": false,
+    "grows": "tree",
+    "thorns": false,
+    "jam": true,
+    "drink": true,
+    "superfood": false,
+    "native": "europe",
+    "endsberry": false,
+    "christmas": false,
+    "cultivated": false,
+    "letters": 14
+   }
+  },
+  {
+   "id": "blue-honeysuckle",
+   "name": "Blue honeysuckle",
+   "pop": 3,
+   "tags": {
+    "colour": "blue",
+    "edible": true,
+    "bubbles": false,
+    "grows": "bush",
+    "thorns": false,
+    "jam": true,
+    "drink": false,
+    "superfood": false,
+    "native": "asia",
+    "endsberry": false,
+    "christmas": false,
+    "cultivated": false,
+    "letters": 15
+   }
+  },
+  {
+   "id": "ivy-berry",
+   "name": "Ivy berry",
+   "pop": 3,
+   "tags": {
+    "colour": "black",
+    "edible": false,
+    "bubbles": false,
+    "grows": "vine",
+    "thorns": false,
+    "jam": false,
+    "drink": false,
+    "superfood": false,
+    "native": "europe",
+    "endsberry": true,
+    "christmas": false,
+    "cultivated": false,
+    "letters": 8
+   }
+  },
+  {
+   "id": "oregon-grape",
+   "name": "Oregon grape",
+   "pop": 3,
+   "tags": {
+    "colour": "blue",
+    "edible": false,
+    "bubbles": false,
+    "grows": "bush",
+    "thorns": true,
+    "jam": true,
+    "drink": false,
+    "superfood": false,
+    "native": "americas",
+    "endsberry": false,
+    "christmas": false,
+    "cultivated": false,
+    "letters": 11
+   }
+  },
+  {
+   "id": "partridgeberry",
+   "name": "Partridgeberry",
+   "pop": 3,
+   "tags": {
+    "colour": "red",
+    "edible": false,
+    "bubbles": false,
+    "grows": "ground",
+    "thorns": false,
+    "jam": true,
+    "drink": false,
+    "superfood": false,
+    "native": "americas",
+    "endsberry": true,
+    "christmas": false,
+    "cultivated": false,
+    "letters": 14
+   }
+  },
+  {
+   "id": "buffaloberry",
+   "name": "Buffaloberry",
+   "pop": 3,
+   "tags": {
+    "colour": "red",
+    "edible": false,
+    "bubbles": false,
+    "grows": "bush",
+    "thorns": true,
+    "jam": true,
+    "drink": false,
+    "superfood": false,
+    "native": "americas",
+    "endsberry": true,
+    "christmas": false,
+    "cultivated": false,
+    "letters": 12
+   }
+  },
+  {
+   "id": "hackberry",
+   "name": "Hackberry",
+   "aliases": [
+    "sugarberry"
+   ],
+   "pop": 3,
+   "tags": {
+    "colour": "orange",
+    "edible": true,
+    "bubbles": false,
+    "grows": "tree",
+    "thorns": false,
+    "jam": false,
+    "drink": false,
+    "superfood": false,
+    "native": "americas",
+    "endsberry": true,
+    "christmas": false,
+    "cultivated": false,
+    "letters": 9
+   }
+  },
+  {
+   "id": "nannyberry",
+   "name": "Nannyberry",
+   "pop": 3,
+   "tags": {
+    "colour": "black",
+    "edible": true,
+    "bubbles": false,
+    "grows": "tree",
+    "thorns": false,
+    "jam": true,
+    "drink": false,
+    "superfood": false,
+    "native": "americas",
+    "endsberry": true,
+    "christmas": false,
+    "cultivated": false,
+    "letters": 10
+   }
+  }
+ ]
+}

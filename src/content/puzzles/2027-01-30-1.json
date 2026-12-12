@@ -1,0 +1,50 @@
+{
+  "id": "disaster-ground",
+  "area": "nature",
+  "prompt": "Name a natural disaster",
+  "poolId": "disaster",
+  "difficulty": "easy",
+  "vein": "The ground giving way",
+  "filters": [
+    {
+      "rule": "Doesn't come with heat",
+      "test": {
+        "tag": "hot",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Never given a human name",
+      "test": {
+        "tag": "named",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "No famous strength scale",
+      "test": {
+        "tag": "scale",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Doesn't start at sea",
+      "test": {
+        "tag": "sea",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "The ground itself moves",
+      "test": {
+        "tag": "ground",
+        "op": "==",
+        "value": true
+      }
+    }
+  ]
+}

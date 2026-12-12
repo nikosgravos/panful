@@ -1,0 +1,50 @@
+{
+  "id": "position-scorers",
+  "area": "sport",
+  "prompt": "Name a position in a team sport",
+  "poolId": "position",
+  "difficulty": "easy",
+  "vein": "Scorers outside American sports",
+  "filters": [
+    {
+      "rule": "Ten or more players a side",
+      "test": {
+        "tag": "players",
+        "op": ">=",
+        "value": 10
+      }
+    },
+    {
+      "rule": "Doesn't throw the ball",
+      "test": {
+        "tag": "throws",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Not a defensive role",
+      "test": {
+        "tag": "role",
+        "op": "!=",
+        "value": "defence"
+      }
+    },
+    {
+      "rule": "Main job is scoring",
+      "test": {
+        "tag": "scores",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "Not from an American sport",
+      "test": {
+        "tag": "american",
+        "op": "==",
+        "value": false
+      }
+    }
+  ]
+}

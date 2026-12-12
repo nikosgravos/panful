@@ -1,0 +1,1568 @@
+{
+ "id": "ukcity",
+ "title": "UK cities and big towns",
+ "rules": "A city or large town in the United Kingdom (London, Manchester, Edinburgh, Cardiff, Belfast). Villages and districts of a city don't count. nation = england, scotland, wales, ni (Northern Ireland). region = where in the UK: south, midlands, north (of England), scotland, wales, ni. coast = on the sea coast. capital = capital of one of the UK's four nations. roman = founded as a Roman town or fort. champions = has a football club that has won its country's top league. population = roughly how many people live in the city itself, in thousands. olduni = has a university founded before 1600. city = officially has city status. ending = how its name ends: chester (or -cester), ham, ford, pool, mouth, ton, borough (or -brough), other. cathedral = has a medieval cathedral. river = on a big river (Thames, Severn, Tyne, Clyde, Mersey, Tay, Trent, Ouse, Taff, Avon, Wear, Lagan, Dee, Tees, Humber, Exe, Tamar).",
+ "source": "Hand-made list: scripts/pools/lists/ukcity.txt (npm run pool:list ukcity)",
+ "built": "2026-12-12",
+ "answers": [
+  {
+   "id": "london",
+   "name": "London",
+   "pop": 100,
+   "tags": {
+    "nation": "england",
+    "region": "south",
+    "coast": false,
+    "capital": true,
+    "roman": true,
+    "champions": true,
+    "population": 8900,
+    "olduni": false,
+    "city": true,
+    "ending": "other",
+    "cathedral": true,
+    "river": true
+   }
+  },
+  {
+   "id": "manchester",
+   "name": "Manchester",
+   "pop": 90,
+   "tags": {
+    "nation": "england",
+    "region": "north",
+    "coast": false,
+    "capital": false,
+    "roman": true,
+    "champions": true,
+    "population": 550,
+    "olduni": false,
+    "city": true,
+    "ending": "chester",
+    "cathedral": true,
+    "river": false
+   }
+  },
+  {
+   "id": "birmingham",
+   "name": "Birmingham",
+   "aliases": [
+    "brum"
+   ],
+   "pop": 85,
+   "tags": {
+    "nation": "england",
+    "region": "midlands",
+    "coast": false,
+    "capital": false,
+    "roman": false,
+    "champions": true,
+    "population": 1140,
+    "olduni": false,
+    "city": true,
+    "ending": "ham",
+    "cathedral": false,
+    "river": false
+   }
+  },
+  {
+   "id": "liverpool",
+   "name": "Liverpool",
+   "pop": 85,
+   "tags": {
+    "nation": "england",
+    "region": "north",
+    "coast": true,
+    "capital": false,
+    "roman": false,
+    "champions": true,
+    "population": 490,
+    "olduni": false,
+    "city": true,
+    "ending": "pool",
+    "cathedral": false,
+    "river": true
+   }
+  },
+  {
+   "id": "edinburgh",
+   "name": "Edinburgh",
+   "pop": 85,
+   "tags": {
+    "nation": "scotland",
+    "region": "scotland",
+    "coast": true,
+    "capital": true,
+    "roman": false,
+    "champions": true,
+    "population": 510,
+    "olduni": true,
+    "city": true,
+    "ending": "other",
+    "cathedral": true,
+    "river": false
+   }
+  },
+  {
+   "id": "glasgow",
+   "name": "Glasgow",
+   "pop": 80,
+   "tags": {
+    "nation": "scotland",
+    "region": "scotland",
+    "coast": false,
+    "capital": false,
+    "roman": false,
+    "champions": true,
+    "population": 630,
+    "olduni": true,
+    "city": true,
+    "ending": "other",
+    "cathedral": true,
+    "river": true
+   }
+  },
+  {
+   "id": "cardiff",
+   "name": "Cardiff",
+   "pop": 75,
+   "tags": {
+    "nation": "wales",
+    "region": "wales",
+    "coast": true,
+    "capital": true,
+    "roman": true,
+    "champions": false,
+    "population": 370,
+    "olduni": false,
+    "city": true,
+    "ending": "other",
+    "cathedral": false,
+    "river": true
+   }
+  },
+  {
+   "id": "belfast",
+   "name": "Belfast",
+   "pop": 75,
+   "tags": {
+    "nation": "ni",
+    "region": "ni",
+    "coast": true,
+    "capital": true,
+    "roman": false,
+    "champions": true,
+    "population": 345,
+    "olduni": false,
+    "city": true,
+    "ending": "other",
+    "cathedral": false,
+    "river": true
+   }
+  },
+  {
+   "id": "leeds",
+   "name": "Leeds",
+   "pop": 70,
+   "tags": {
+    "nation": "england",
+    "region": "north",
+    "coast": false,
+    "capital": false,
+    "roman": false,
+    "champions": true,
+    "population": 810,
+    "olduni": false,
+    "city": true,
+    "ending": "other",
+    "cathedral": false,
+    "river": false
+   }
+  },
+  {
+   "id": "bristol",
+   "name": "Bristol",
+   "pop": 70,
+   "tags": {
+    "nation": "england",
+    "region": "south",
+    "coast": false,
+    "capital": false,
+    "roman": false,
+    "champions": false,
+    "population": 470,
+    "olduni": false,
+    "city": true,
+    "ending": "other",
+    "cathedral": true,
+    "river": true
+   }
+  },
+  {
+   "id": "newcastle",
+   "name": "Newcastle",
+   "aliases": [
+    "newcastle upon tyne"
+   ],
+   "pop": 65,
+   "tags": {
+    "nation": "england",
+    "region": "north",
+    "coast": false,
+    "capital": false,
+    "roman": true,
+    "champions": true,
+    "population": 300,
+    "olduni": false,
+    "city": true,
+    "ending": "other",
+    "cathedral": false,
+    "river": true
+   }
+  },
+  {
+   "id": "sheffield",
+   "name": "Sheffield",
+   "pop": 60,
+   "tags": {
+    "nation": "england",
+    "region": "north",
+    "coast": false,
+    "capital": false,
+    "roman": false,
+    "champions": true,
+    "population": 560,
+    "olduni": false,
+    "city": true,
+    "ending": "other",
+    "cathedral": false,
+    "river": false
+   }
+  },
+  {
+   "id": "nottingham",
+   "name": "Nottingham",
+   "pop": 60,
+   "tags": {
+    "nation": "england",
+    "region": "midlands",
+    "coast": false,
+    "capital": false,
+    "roman": false,
+    "champions": true,
+    "population": 330,
+    "olduni": false,
+    "city": true,
+    "ending": "ham",
+    "cathedral": false,
+    "river": true
+   }
+  },
+  {
+   "id": "oxford",
+   "name": "Oxford",
+   "pop": 60,
+   "tags": {
+    "nation": "england",
+    "region": "south",
+    "coast": false,
+    "capital": false,
+    "roman": false,
+    "champions": false,
+    "population": 160,
+    "olduni": true,
+    "city": true,
+    "ending": "ford",
+    "cathedral": true,
+    "river": true
+   }
+  },
+  {
+   "id": "cambridge",
+   "name": "Cambridge",
+   "pop": 55,
+   "tags": {
+    "nation": "england",
+    "region": "south",
+    "coast": false,
+    "capital": false,
+    "roman": true,
+    "champions": false,
+    "population": 145,
+    "olduni": true,
+    "city": true,
+    "ending": "other",
+    "cathedral": false,
+    "river": false
+   }
+  },
+  {
+   "id": "york",
+   "name": "York",
+   "pop": 55,
+   "tags": {
+    "nation": "england",
+    "region": "north",
+    "coast": false,
+    "capital": false,
+    "roman": true,
+    "champions": false,
+    "population": 210,
+    "olduni": false,
+    "city": true,
+    "ending": "other",
+    "cathedral": true,
+    "river": true
+   }
+  },
+  {
+   "id": "bath",
+   "name": "Bath",
+   "pop": 45,
+   "tags": {
+    "nation": "england",
+    "region": "south",
+    "coast": false,
+    "capital": false,
+    "roman": true,
+    "champions": false,
+    "population": 95,
+    "olduni": false,
+    "city": true,
+    "ending": "other",
+    "cathedral": false,
+    "river": true
+   }
+  },
+  {
+   "id": "brighton",
+   "name": "Brighton",
+   "aliases": [
+    "brighton and hove"
+   ],
+   "pop": 45,
+   "tags": {
+    "nation": "england",
+    "region": "south",
+    "coast": true,
+    "capital": false,
+    "roman": false,
+    "champions": false,
+    "population": 280,
+    "olduni": false,
+    "city": true,
+    "ending": "ton",
+    "cathedral": false,
+    "river": false
+   }
+  },
+  {
+   "id": "aberdeen",
+   "name": "Aberdeen",
+   "pop": 45,
+   "tags": {
+    "nation": "scotland",
+    "region": "scotland",
+    "coast": true,
+    "capital": false,
+    "roman": false,
+    "champions": true,
+    "population": 200,
+    "olduni": true,
+    "city": true,
+    "ending": "other",
+    "cathedral": true,
+    "river": true
+   }
+  },
+  {
+   "id": "leicester",
+   "name": "Leicester",
+   "pop": 40,
+   "tags": {
+    "nation": "england",
+    "region": "midlands",
+    "coast": false,
+    "capital": false,
+    "roman": true,
+    "champions": true,
+    "population": 370,
+    "olduni": false,
+    "city": true,
+    "ending": "chester",
+    "cathedral": false,
+    "river": false
+   }
+  },
+  {
+   "id": "southampton",
+   "name": "Southampton",
+   "pop": 40,
+   "tags": {
+    "nation": "england",
+    "region": "south",
+    "coast": true,
+    "capital": false,
+    "roman": false,
+    "champions": false,
+    "population": 250,
+    "olduni": false,
+    "city": true,
+    "ending": "ton",
+    "cathedral": false,
+    "river": false
+   }
+  },
+  {
+   "id": "dundee",
+   "name": "Dundee",
+   "pop": 35,
+   "tags": {
+    "nation": "scotland",
+    "region": "scotland",
+    "coast": true,
+    "capital": false,
+    "roman": false,
+    "champions": true,
+    "population": 150,
+    "olduni": false,
+    "city": true,
+    "ending": "other",
+    "cathedral": false,
+    "river": true
+   }
+  },
+  {
+   "id": "swansea",
+   "name": "Swansea",
+   "pop": 35,
+   "tags": {
+    "nation": "wales",
+    "region": "wales",
+    "coast": true,
+    "capital": false,
+    "roman": false,
+    "champions": false,
+    "population": 245,
+    "olduni": false,
+    "city": true,
+    "ending": "other",
+    "cathedral": false,
+    "river": false
+   }
+  },
+  {
+   "id": "coventry",
+   "name": "Coventry",
+   "pop": 35,
+   "tags": {
+    "nation": "england",
+    "region": "midlands",
+    "coast": false,
+    "capital": false,
+    "roman": false,
+    "champions": false,
+    "population": 345,
+    "olduni": false,
+    "city": true,
+    "ending": "other",
+    "cathedral": false,
+    "river": false
+   }
+  },
+  {
+   "id": "portsmouth",
+   "name": "Portsmouth",
+   "aliases": [
+    "pompey"
+   ],
+   "pop": 35,
+   "tags": {
+    "nation": "england",
+    "region": "south",
+    "coast": true,
+    "capital": false,
+    "roman": false,
+    "champions": true,
+    "population": 210,
+    "olduni": false,
+    "city": true,
+    "ending": "mouth",
+    "cathedral": false,
+    "river": false
+   }
+  },
+  {
+   "id": "plymouth",
+   "name": "Plymouth",
+   "pop": 35,
+   "tags": {
+    "nation": "england",
+    "region": "south",
+    "coast": true,
+    "capital": false,
+    "roman": false,
+    "champions": false,
+    "population": 265,
+    "olduni": false,
+    "city": true,
+    "ending": "mouth",
+    "cathedral": false,
+    "river": true
+   }
+  },
+  {
+   "id": "norwich",
+   "name": "Norwich",
+   "pop": 30,
+   "tags": {
+    "nation": "england",
+    "region": "south",
+    "coast": false,
+    "capital": false,
+    "roman": false,
+    "champions": false,
+    "population": 145,
+    "olduni": false,
+    "city": true,
+    "ending": "other",
+    "cathedral": true,
+    "river": false
+   }
+  },
+  {
+   "id": "exeter",
+   "name": "Exeter",
+   "pop": 30,
+   "tags": {
+    "nation": "england",
+    "region": "south",
+    "coast": false,
+    "capital": false,
+    "roman": true,
+    "champions": false,
+    "population": 130,
+    "olduni": false,
+    "city": true,
+    "ending": "other",
+    "cathedral": true,
+    "river": true
+   }
+  },
+  {
+   "id": "canterbury",
+   "name": "Canterbury",
+   "pop": 30,
+   "tags": {
+    "nation": "england",
+    "region": "south",
+    "coast": false,
+    "capital": false,
+    "roman": true,
+    "champions": false,
+    "population": 55,
+    "olduni": false,
+    "city": true,
+    "ending": "other",
+    "cathedral": true,
+    "river": false
+   }
+  },
+  {
+   "id": "hull",
+   "name": "Hull",
+   "aliases": [
+    "kingston upon hull"
+   ],
+   "pop": 30,
+   "tags": {
+    "nation": "england",
+    "region": "north",
+    "coast": true,
+    "capital": false,
+    "roman": false,
+    "champions": false,
+    "population": 270,
+    "olduni": false,
+    "city": true,
+    "ending": "other",
+    "cathedral": false,
+    "river": true
+   }
+  },
+  {
+   "id": "bradford",
+   "name": "Bradford",
+   "pop": 30,
+   "tags": {
+    "nation": "england",
+    "region": "north",
+    "coast": false,
+    "capital": false,
+    "roman": false,
+    "champions": false,
+    "population": 360,
+    "olduni": false,
+    "city": true,
+    "ending": "ford",
+    "cathedral": false,
+    "river": false
+   }
+  },
+  {
+   "id": "inverness",
+   "name": "Inverness",
+   "pop": 25,
+   "tags": {
+    "nation": "scotland",
+    "region": "scotland",
+    "coast": true,
+    "capital": false,
+    "roman": false,
+    "champions": false,
+    "population": 47,
+    "olduni": false,
+    "city": true,
+    "ending": "other",
+    "cathedral": false,
+    "river": false
+   }
+  },
+  {
+   "id": "derry",
+   "name": "Derry",
+   "aliases": [
+    "londonderry"
+   ],
+   "pop": 25,
+   "tags": {
+    "nation": "ni",
+    "region": "ni",
+    "coast": false,
+    "capital": false,
+    "roman": false,
+    "champions": false,
+    "population": 85,
+    "olduni": false,
+    "city": true,
+    "ending": "other",
+    "cathedral": false,
+    "river": false
+   }
+  },
+  {
+   "id": "stoke-on-trent",
+   "name": "Stoke-on-Trent",
+   "aliases": [
+    "stoke"
+   ],
+   "pop": 25,
+   "tags": {
+    "nation": "england",
+    "region": "midlands",
+    "coast": false,
+    "capital": false,
+    "roman": false,
+    "champions": false,
+    "population": 260,
+    "olduni": false,
+    "city": true,
+    "ending": "other",
+    "cathedral": false,
+    "river": true
+   }
+  },
+  {
+   "id": "wolverhampton",
+   "name": "Wolverhampton",
+   "aliases": [
+    "wolves"
+   ],
+   "pop": 25,
+   "tags": {
+    "nation": "england",
+    "region": "midlands",
+    "coast": false,
+    "capital": false,
+    "roman": false,
+    "champions": true,
+    "population": 265,
+    "olduni": false,
+    "city": true,
+    "ending": "ton",
+    "cathedral": false,
+    "river": false
+   }
+  },
+  {
+   "id": "sunderland",
+   "name": "Sunderland",
+   "pop": 25,
+   "tags": {
+    "nation": "england",
+    "region": "north",
+    "coast": true,
+    "capital": false,
+    "roman": false,
+    "champions": true,
+    "population": 175,
+    "olduni": false,
+    "city": true,
+    "ending": "other",
+    "cathedral": false,
+    "river": true
+   }
+  },
+  {
+   "id": "reading",
+   "name": "Reading",
+   "pop": 25,
+   "tags": {
+    "nation": "england",
+    "region": "south",
+    "coast": false,
+    "capital": false,
+    "roman": false,
+    "champions": false,
+    "population": 175,
+    "olduni": false,
+    "city": false,
+    "ending": "other",
+    "cathedral": false,
+    "river": true
+   }
+  },
+  {
+   "id": "milton-keynes",
+   "name": "Milton Keynes",
+   "aliases": [
+    "mk"
+   ],
+   "pop": 25,
+   "tags": {
+    "nation": "england",
+    "region": "south",
+    "coast": false,
+    "capital": false,
+    "roman": false,
+    "champions": false,
+    "population": 230,
+    "olduni": false,
+    "city": true,
+    "ending": "other",
+    "cathedral": false,
+    "river": false
+   }
+  },
+  {
+   "id": "chester",
+   "name": "Chester",
+   "pop": 25,
+   "tags": {
+    "nation": "england",
+    "region": "north",
+    "coast": false,
+    "capital": false,
+    "roman": true,
+    "champions": false,
+    "population": 80,
+    "olduni": false,
+    "city": true,
+    "ending": "chester",
+    "cathedral": true,
+    "river": true
+   }
+  },
+  {
+   "id": "durham",
+   "name": "Durham",
+   "pop": 25,
+   "tags": {
+    "nation": "england",
+    "region": "north",
+    "coast": false,
+    "capital": false,
+    "roman": false,
+    "champions": false,
+    "population": 50,
+    "olduni": false,
+    "city": true,
+    "ending": "ham",
+    "cathedral": true,
+    "river": true
+   }
+  },
+  {
+   "id": "blackpool",
+   "name": "Blackpool",
+   "pop": 25,
+   "tags": {
+    "nation": "england",
+    "region": "north",
+    "coast": true,
+    "capital": false,
+    "roman": false,
+    "champions": false,
+    "population": 140,
+    "olduni": false,
+    "city": false,
+    "ending": "pool",
+    "cathedral": false,
+    "river": false
+   }
+  },
+  {
+   "id": "preston",
+   "name": "Preston",
+   "pop": 20,
+   "tags": {
+    "nation": "england",
+    "region": "north",
+    "coast": false,
+    "capital": false,
+    "roman": false,
+    "champions": true,
+    "population": 145,
+    "olduni": false,
+    "city": true,
+    "ending": "ton",
+    "cathedral": false,
+    "river": false
+   }
+  },
+  {
+   "id": "lincoln",
+   "name": "Lincoln",
+   "pop": 20,
+   "tags": {
+    "nation": "england",
+    "region": "midlands",
+    "coast": false,
+    "capital": false,
+    "roman": true,
+    "champions": false,
+    "population": 100,
+    "olduni": false,
+    "city": true,
+    "ending": "other",
+    "cathedral": true,
+    "river": false
+   }
+  },
+  {
+   "id": "bournemouth",
+   "name": "Bournemouth",
+   "pop": 20,
+   "tags": {
+    "nation": "england",
+    "region": "south",
+    "coast": true,
+    "capital": false,
+    "roman": false,
+    "champions": false,
+    "population": 190,
+    "olduni": false,
+    "city": false,
+    "ending": "mouth",
+    "cathedral": false,
+    "river": false
+   }
+  },
+  {
+   "id": "derby",
+   "name": "Derby",
+   "pop": 20,
+   "tags": {
+    "nation": "england",
+    "region": "midlands",
+    "coast": false,
+    "capital": false,
+    "roman": false,
+    "champions": true,
+    "population": 260,
+    "olduni": false,
+    "city": true,
+    "ending": "other",
+    "cathedral": false,
+    "river": false
+   }
+  },
+  {
+   "id": "lancaster",
+   "name": "Lancaster",
+   "pop": 15,
+   "tags": {
+    "nation": "england",
+    "region": "north",
+    "coast": false,
+    "capital": false,
+    "roman": true,
+    "champions": false,
+    "population": 52,
+    "olduni": false,
+    "city": true,
+    "ending": "other",
+    "cathedral": false,
+    "river": false
+   }
+  },
+  {
+   "id": "salford",
+   "name": "Salford",
+   "pop": 15,
+   "tags": {
+    "nation": "england",
+    "region": "north",
+    "coast": false,
+    "capital": false,
+    "roman": false,
+    "champions": false,
+    "population": 105,
+    "olduni": false,
+    "city": true,
+    "ending": "ford",
+    "cathedral": false,
+    "river": false
+   }
+  },
+  {
+   "id": "carlisle",
+   "name": "Carlisle",
+   "pop": 15,
+   "tags": {
+    "nation": "england",
+    "region": "north",
+    "coast": false,
+    "capital": false,
+    "roman": true,
+    "champions": false,
+    "population": 75,
+    "olduni": false,
+    "city": true,
+    "ending": "other",
+    "cathedral": true,
+    "river": false
+   }
+  },
+  {
+   "id": "worcester",
+   "name": "Worcester",
+   "pop": 15,
+   "tags": {
+    "nation": "england",
+    "region": "midlands",
+    "coast": false,
+    "capital": false,
+    "roman": true,
+    "champions": false,
+    "population": 100,
+    "olduni": false,
+    "city": true,
+    "ending": "chester",
+    "cathedral": true,
+    "river": true
+   }
+  },
+  {
+   "id": "gloucester",
+   "name": "Gloucester",
+   "pop": 15,
+   "tags": {
+    "nation": "england",
+    "region": "south",
+    "coast": false,
+    "capital": false,
+    "roman": true,
+    "champions": false,
+    "population": 130,
+    "olduni": false,
+    "city": true,
+    "ending": "chester",
+    "cathedral": true,
+    "river": true
+   }
+  },
+  {
+   "id": "winchester",
+   "name": "Winchester",
+   "pop": 15,
+   "tags": {
+    "nation": "england",
+    "region": "south",
+    "coast": false,
+    "capital": false,
+    "roman": true,
+    "champions": false,
+    "population": 45,
+    "olduni": false,
+    "city": true,
+    "ending": "chester",
+    "cathedral": true,
+    "river": false
+   }
+  },
+  {
+   "id": "salisbury",
+   "name": "Salisbury",
+   "pop": 15,
+   "tags": {
+    "nation": "england",
+    "region": "south",
+    "coast": false,
+    "capital": false,
+    "roman": false,
+    "champions": false,
+    "population": 41,
+    "olduni": false,
+    "city": true,
+    "ending": "other",
+    "cathedral": true,
+    "river": true
+   }
+  },
+  {
+   "id": "st-albans",
+   "name": "St Albans",
+   "aliases": [
+    "saint albans"
+   ],
+   "pop": 15,
+   "tags": {
+    "nation": "england",
+    "region": "south",
+    "coast": false,
+    "capital": false,
+    "roman": true,
+    "champions": false,
+    "population": 80,
+    "olduni": false,
+    "city": true,
+    "ending": "other",
+    "cathedral": true,
+    "river": false
+   }
+  },
+  {
+   "id": "peterborough",
+   "name": "Peterborough",
+   "pop": 15,
+   "tags": {
+    "nation": "england",
+    "region": "midlands",
+    "coast": false,
+    "capital": false,
+    "roman": false,
+    "champions": false,
+    "population": 200,
+    "olduni": false,
+    "city": true,
+    "ending": "borough",
+    "cathedral": true,
+    "river": false
+   }
+  },
+  {
+   "id": "newport",
+   "name": "Newport",
+   "pop": 15,
+   "tags": {
+    "nation": "wales",
+    "region": "wales",
+    "coast": false,
+    "capital": false,
+    "roman": false,
+    "champions": false,
+    "population": 160,
+    "olduni": false,
+    "city": true,
+    "ending": "other",
+    "cathedral": false,
+    "river": false
+   }
+  },
+  {
+   "id": "perth",
+   "name": "Perth",
+   "pop": 15,
+   "tags": {
+    "nation": "scotland",
+    "region": "scotland",
+    "coast": false,
+    "capital": false,
+    "roman": false,
+    "champions": false,
+    "population": 47,
+    "olduni": false,
+    "city": true,
+    "ending": "other",
+    "cathedral": false,
+    "river": true
+   }
+  },
+  {
+   "id": "stirling",
+   "name": "Stirling",
+   "pop": 15,
+   "tags": {
+    "nation": "scotland",
+    "region": "scotland",
+    "coast": false,
+    "capital": false,
+    "roman": false,
+    "champions": false,
+    "population": 37,
+    "olduni": false,
+    "city": true,
+    "ending": "other",
+    "cathedral": false,
+    "river": false
+   }
+  },
+  {
+   "id": "wrexham",
+   "name": "Wrexham",
+   "pop": 15,
+   "tags": {
+    "nation": "wales",
+    "region": "wales",
+    "coast": false,
+    "capital": false,
+    "roman": false,
+    "champions": false,
+    "population": 45,
+    "olduni": false,
+    "city": true,
+    "ending": "other",
+    "cathedral": false,
+    "river": false
+   }
+  },
+  {
+   "id": "st-andrews",
+   "name": "St Andrews",
+   "aliases": [
+    "saint andrews"
+   ],
+   "pop": 15,
+   "tags": {
+    "nation": "scotland",
+    "region": "scotland",
+    "coast": true,
+    "capital": false,
+    "roman": false,
+    "champions": false,
+    "population": 18,
+    "olduni": true,
+    "city": false,
+    "ending": "other",
+    "cathedral": true,
+    "river": false
+   }
+  },
+  {
+   "id": "luton",
+   "name": "Luton",
+   "pop": 15,
+   "tags": {
+    "nation": "england",
+    "region": "south",
+    "coast": false,
+    "capital": false,
+    "roman": false,
+    "champions": false,
+    "population": 225,
+    "olduni": false,
+    "city": false,
+    "ending": "ton",
+    "cathedral": false,
+    "river": false
+   }
+  },
+  {
+   "id": "ipswich",
+   "name": "Ipswich",
+   "pop": 15,
+   "tags": {
+    "nation": "england",
+    "region": "south",
+    "coast": false,
+    "capital": false,
+    "roman": false,
+    "champions": true,
+    "population": 140,
+    "olduni": false,
+    "city": false,
+    "ending": "other",
+    "cathedral": false,
+    "river": false
+   }
+  },
+  {
+   "id": "middlesbrough",
+   "name": "Middlesbrough",
+   "aliases": [
+    "boro"
+   ],
+   "pop": 15,
+   "tags": {
+    "nation": "england",
+    "region": "north",
+    "coast": false,
+    "capital": false,
+    "roman": false,
+    "champions": false,
+    "population": 145,
+    "olduni": false,
+    "city": false,
+    "ending": "borough",
+    "cathedral": false,
+    "river": true
+   }
+  },
+  {
+   "id": "colchester",
+   "name": "Colchester",
+   "pop": 15,
+   "tags": {
+    "nation": "england",
+    "region": "south",
+    "coast": false,
+    "capital": false,
+    "roman": true,
+    "champions": false,
+    "population": 130,
+    "olduni": false,
+    "city": true,
+    "ending": "chester",
+    "cathedral": false,
+    "river": false
+   }
+  },
+  {
+   "id": "wakefield",
+   "name": "Wakefield",
+   "pop": 10,
+   "tags": {
+    "nation": "england",
+    "region": "north",
+    "coast": false,
+    "capital": false,
+    "roman": false,
+    "champions": false,
+    "population": 100,
+    "olduni": false,
+    "city": true,
+    "ending": "other",
+    "cathedral": false,
+    "river": false
+   }
+  },
+  {
+   "id": "hereford",
+   "name": "Hereford",
+   "pop": 10,
+   "tags": {
+    "nation": "england",
+    "region": "midlands",
+    "coast": false,
+    "capital": false,
+    "roman": false,
+    "champions": false,
+    "population": 60,
+    "olduni": false,
+    "city": true,
+    "ending": "ford",
+    "cathedral": true,
+    "river": false
+   }
+  },
+  {
+   "id": "wells",
+   "name": "Wells",
+   "pop": 10,
+   "tags": {
+    "nation": "england",
+    "region": "south",
+    "coast": false,
+    "capital": false,
+    "roman": false,
+    "champions": false,
+    "population": 12,
+    "olduni": false,
+    "city": true,
+    "ending": "other",
+    "cathedral": true,
+    "river": false
+   }
+  },
+  {
+   "id": "ely",
+   "name": "Ely",
+   "pop": 10,
+   "tags": {
+    "nation": "england",
+    "region": "south",
+    "coast": false,
+    "capital": false,
+    "roman": false,
+    "champions": false,
+    "population": 20,
+    "olduni": false,
+    "city": true,
+    "ending": "other",
+    "cathedral": true,
+    "river": false
+   }
+  },
+  {
+   "id": "blackburn",
+   "name": "Blackburn",
+   "pop": 10,
+   "tags": {
+    "nation": "england",
+    "region": "north",
+    "coast": false,
+    "capital": false,
+    "roman": false,
+    "champions": true,
+    "population": 120,
+    "olduni": false,
+    "city": false,
+    "ending": "other",
+    "cathedral": false,
+    "river": false
+   }
+  },
+  {
+   "id": "burnley",
+   "name": "Burnley",
+   "pop": 10,
+   "tags": {
+    "nation": "england",
+    "region": "north",
+    "coast": false,
+    "capital": false,
+    "roman": false,
+    "champions": true,
+    "population": 75,
+    "olduni": false,
+    "city": false,
+    "ending": "other",
+    "cathedral": false,
+    "river": false
+   }
+  },
+  {
+   "id": "huddersfield",
+   "name": "Huddersfield",
+   "pop": 10,
+   "tags": {
+    "nation": "england",
+    "region": "north",
+    "coast": false,
+    "capital": false,
+    "roman": false,
+    "champions": true,
+    "population": 140,
+    "olduni": false,
+    "city": false,
+    "ending": "other",
+    "cathedral": false,
+    "river": false
+   }
+  },
+  {
+   "id": "cheltenham",
+   "name": "Cheltenham",
+   "pop": 10,
+   "tags": {
+    "nation": "england",
+    "region": "south",
+    "coast": false,
+    "capital": false,
+    "roman": false,
+    "champions": false,
+    "population": 120,
+    "olduni": false,
+    "city": false,
+    "ending": "ham",
+    "cathedral": false,
+    "river": false
+   }
+  },
+  {
+   "id": "northampton",
+   "name": "Northampton",
+   "pop": 10,
+   "tags": {
+    "nation": "england",
+    "region": "midlands",
+    "coast": false,
+    "capital": false,
+    "roman": false,
+    "champions": false,
+    "population": 230,
+    "olduni": false,
+    "city": false,
+    "ending": "ton",
+    "cathedral": false,
+    "river": false
+   }
+  },
+  {
+   "id": "dover",
+   "name": "Dover",
+   "pop": 10,
+   "tags": {
+    "nation": "england",
+    "region": "south",
+    "coast": true,
+    "capital": false,
+    "roman": true,
+    "champions": false,
+    "population": 30,
+    "olduni": false,
+    "city": false,
+    "ending": "other",
+    "cathedral": false,
+    "river": false
+   }
+  },
+  {
+   "id": "lichfield",
+   "name": "Lichfield",
+   "pop": 5,
+   "tags": {
+    "nation": "england",
+    "region": "midlands",
+    "coast": false,
+    "capital": false,
+    "roman": false,
+    "champions": false,
+    "population": 33,
+    "olduni": false,
+    "city": true,
+    "ending": "other",
+    "cathedral": true,
+    "river": false
+   }
+  },
+  {
+   "id": "truro",
+   "name": "Truro",
+   "pop": 5,
+   "tags": {
+    "nation": "england",
+    "region": "south",
+    "coast": false,
+    "capital": false,
+    "roman": false,
+    "champions": false,
+    "population": 20,
+    "olduni": false,
+    "city": true,
+    "ending": "other",
+    "cathedral": false,
+    "river": false
+   }
+  },
+  {
+   "id": "st-davids",
+   "name": "St Davids",
+   "aliases": [
+    "st david's"
+   ],
+   "pop": 5,
+   "tags": {
+    "nation": "wales",
+    "region": "wales",
+    "coast": true,
+    "capital": false,
+    "roman": false,
+    "champions": false,
+    "population": 2,
+    "olduni": false,
+    "city": true,
+    "ending": "other",
+    "cathedral": true,
+    "river": false
+   }
+  },
+  {
+   "id": "lisburn",
+   "name": "Lisburn",
+   "pop": 5,
+   "tags": {
+    "nation": "ni",
+    "region": "ni",
+    "coast": false,
+    "capital": false,
+    "roman": false,
+    "champions": false,
+    "population": 50,
+    "olduni": false,
+    "city": true,
+    "ending": "other",
+    "cathedral": false,
+    "river": true
+   }
+  },
+  {
+   "id": "armagh",
+   "name": "Armagh",
+   "pop": 5,
+   "tags": {
+    "nation": "ni",
+    "region": "ni",
+    "coast": false,
+    "capital": false,
+    "roman": false,
+    "champions": false,
+    "population": 15,
+    "olduni": false,
+    "city": true,
+    "ending": "other",
+    "cathedral": false,
+    "river": false
+   }
+  },
+  {
+   "id": "newry",
+   "name": "Newry",
+   "pop": 5,
+   "tags": {
+    "nation": "ni",
+    "region": "ni",
+    "coast": false,
+    "capital": false,
+    "roman": false,
+    "champions": false,
+    "population": 28,
+    "olduni": false,
+    "city": true,
+    "ending": "other",
+    "cathedral": false,
+    "river": false
+   }
+  },
+  {
+   "id": "bangor",
+   "name": "Bangor",
+   "pop": 5,
+   "tags": {
+    "nation": "wales",
+    "region": "wales",
+    "coast": true,
+    "capital": false,
+    "roman": false,
+    "champions": false,
+    "population": 18,
+    "olduni": false,
+    "city": true,
+    "ending": "other",
+    "cathedral": true,
+    "river": false
+   }
+  }
+ ]
+}

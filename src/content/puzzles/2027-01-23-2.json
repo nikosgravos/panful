@@ -1,0 +1,50 @@
+{
+  "id": "basketball-olympians",
+  "area": "sport",
+  "prompt": "Name a basketball player",
+  "poolId": "basketball",
+  "difficulty": "easy",
+  "vein": "Old-school Olympic champions, not guards",
+  "filters": [
+    {
+      "rule": "Not a guard",
+      "test": {
+        "tag": "position",
+        "op": "!=",
+        "value": "guard"
+      }
+    },
+    {
+      "rule": "Started before 2000",
+      "test": {
+        "tag": "debut",
+        "op": "<",
+        "value": 2000
+      }
+    },
+    {
+      "rule": "Won Olympic gold",
+      "test": {
+        "tag": "olympicgold",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "Shorter than 2.12 m",
+      "test": {
+        "tag": "height",
+        "op": "<",
+        "value": 212
+      }
+    },
+    {
+      "rule": "Won two or more titles",
+      "test": {
+        "tag": "ringcount",
+        "op": ">=",
+        "value": 2
+      }
+    }
+  ]
+}

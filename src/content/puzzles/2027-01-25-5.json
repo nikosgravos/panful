@@ -1,0 +1,50 @@
+{
+  "id": "golfer-number1",
+  "area": "sport",
+  "prompt": "Name a golfer",
+  "poolId": "golfer",
+  "difficulty": "hard",
+  "vein": "Retired world No. 1s without a Masters",
+  "filters": [
+    {
+      "rule": "Born in 1965 or later",
+      "test": {
+        "tag": "born",
+        "op": ">=",
+        "value": 1965
+      }
+    },
+    {
+      "rule": "Fewer than five majors",
+      "test": {
+        "tag": "majorcount",
+        "op": "<",
+        "value": 5
+      }
+    },
+    {
+      "rule": "Never won the Masters",
+      "test": {
+        "tag": "masters",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Reached world number one",
+      "test": {
+        "tag": "reachedno1",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "Retired from the main tours",
+      "test": {
+        "tag": "active",
+        "op": "==",
+        "value": false
+      }
+    }
+  ]
+}

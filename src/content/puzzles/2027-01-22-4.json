@@ -1,0 +1,50 @@
+{
+  "id": "ukcity-olduni",
+  "area": "world",
+  "prompt": "Name a city in the UK",
+  "poolId": "ukcity",
+  "difficulty": "medium",
+  "vein": "Small towns with ancient universities",
+  "filters": [
+    {
+      "rule": "Not in the north of England",
+      "test": {
+        "tag": "region",
+        "op": "!=",
+        "value": "north"
+      }
+    },
+    {
+      "rule": "Not a national capital",
+      "test": {
+        "tag": "capital",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "No league-winning club",
+      "test": {
+        "tag": "champions",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Fewer than 230,000 people",
+      "test": {
+        "tag": "population",
+        "op": "<",
+        "value": 230
+      }
+    },
+    {
+      "rule": "University from before 1600",
+      "test": {
+        "tag": "olduni",
+        "op": "==",
+        "value": true
+      }
+    }
+  ]
+}

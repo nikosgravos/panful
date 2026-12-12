@@ -1,0 +1,50 @@
+{
+  "id": "tvdog-golden",
+  "area": "screen",
+  "prompt": "Name a famous film or TV dog",
+  "poolId": "tvdog",
+  "difficulty": "hard",
+  "vein": "Golden dogs without their own title",
+  "filters": [
+    {
+      "rule": "First seen 1965 or later",
+      "test": {
+        "tag": "debut",
+        "op": ">=",
+        "value": 1965
+      }
+    },
+    {
+      "rule": "Not a Great Dane",
+      "test": {
+        "tag": "breed",
+        "op": "!=",
+        "value": "greatdane"
+      }
+    },
+    {
+      "rule": "No title with its name",
+      "test": {
+        "tag": "namedtitle",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Didn't start on TV",
+      "test": {
+        "tag": "medium",
+        "op": "!=",
+        "value": "tv"
+      }
+    },
+    {
+      "rule": "A golden or yellow coat",
+      "test": {
+        "tag": "colour",
+        "op": "==",
+        "value": "golden"
+      }
+    }
+  ]
+}

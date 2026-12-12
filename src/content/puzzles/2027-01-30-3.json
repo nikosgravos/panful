@@ -1,0 +1,50 @@
+{
+  "id": "bridge-footbridge",
+  "area": "world",
+  "prompt": "Name a famous bridge",
+  "poolId": "bridge",
+  "difficulty": "medium",
+  "vein": "Long old footbridges with no shops",
+  "filters": [
+    {
+      "rule": "Not a suspension bridge",
+      "test": {
+        "tag": "design",
+        "op": "!=",
+        "value": "suspension"
+      }
+    },
+    {
+      "rule": "Built before 1910",
+      "test": {
+        "tag": "built",
+        "op": "<",
+        "value": 1910
+      }
+    },
+    {
+      "rule": "For people on foot only",
+      "test": {
+        "tag": "walk",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "No shops or houses on it",
+      "test": {
+        "tag": "shops",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "At least 100 metres long",
+      "test": {
+        "tag": "length",
+        "op": ">=",
+        "value": 100
+      }
+    }
+  ]
+}

@@ -1,0 +1,1302 @@
+{
+ "id": "fabric",
+ "title": "Fabrics",
+ "rules": "A fabric or material clothes and furnishings are made of, by its usual name (cotton, denim, silk, leather). Patterns only count when they're also the cloth (tartan, gingham). natural = made from a plant or animal (fibre, skin or fur) rather than made in a factory from chemicals or wood pulp. source = where it comes from: plant, animal, manmade. stretchy = stretches noticeably and springs back. shiny = has a shiny or glossy surface. sheer = thin enough to see through. fuzzy = has a soft raised pile or fuzz you can stroke (velvet, fleece, corduroy). wedding = commonly used for wedding dresses or veils. namedplace = named after a place (denim after Nîmes, jersey after Jersey). sport = commonly used for sportswear or swimwear. heavy = a thick, heavy fabric (denim, canvas, tweed). pattern = always comes with the same pattern woven or printed in (tartan, gingham). warm = mainly worn to keep warm in winter.",
+ "source": "Hand-made list: scripts/pools/lists/fabric.txt (npm run pool:list fabric)",
+ "built": "2026-12-12",
+ "answers": [
+  {
+   "id": "cotton",
+   "name": "Cotton",
+   "pop": 100,
+   "tags": {
+    "natural": true,
+    "source": "plant",
+    "stretchy": false,
+    "shiny": false,
+    "sheer": false,
+    "fuzzy": false,
+    "wedding": false,
+    "namedplace": false,
+    "sport": true,
+    "heavy": false,
+    "pattern": false,
+    "warm": false
+   }
+  },
+  {
+   "id": "silk",
+   "name": "Silk",
+   "pop": 90,
+   "tags": {
+    "natural": true,
+    "source": "animal",
+    "stretchy": false,
+    "shiny": true,
+    "sheer": false,
+    "fuzzy": false,
+    "wedding": true,
+    "namedplace": false,
+    "sport": false,
+    "heavy": false,
+    "pattern": false,
+    "warm": false
+   }
+  },
+  {
+   "id": "wool",
+   "name": "Wool",
+   "aliases": [
+    "woollen",
+    "woolen"
+   ],
+   "pop": 90,
+   "tags": {
+    "natural": true,
+    "source": "animal",
+    "stretchy": false,
+    "shiny": false,
+    "sheer": false,
+    "fuzzy": true,
+    "wedding": false,
+    "namedplace": false,
+    "sport": false,
+    "heavy": true,
+    "pattern": false,
+    "warm": true
+   }
+  },
+  {
+   "id": "denim",
+   "name": "Denim",
+   "aliases": [
+    "jean",
+    "jeans"
+   ],
+   "pop": 85,
+   "tags": {
+    "natural": true,
+    "source": "plant",
+    "stretchy": false,
+    "shiny": false,
+    "sheer": false,
+    "fuzzy": false,
+    "wedding": false,
+    "namedplace": true,
+    "sport": false,
+    "heavy": true,
+    "pattern": false,
+    "warm": false
+   }
+  },
+  {
+   "id": "leather",
+   "name": "Leather",
+   "pop": 80,
+   "tags": {
+    "natural": true,
+    "source": "animal",
+    "stretchy": false,
+    "shiny": false,
+    "sheer": false,
+    "fuzzy": false,
+    "wedding": false,
+    "namedplace": false,
+    "sport": false,
+    "heavy": true,
+    "pattern": false,
+    "warm": false
+   }
+  },
+  {
+   "id": "polyester",
+   "name": "Polyester",
+   "aliases": [
+    "poly"
+   ],
+   "pop": 80,
+   "tags": {
+    "natural": false,
+    "source": "manmade",
+    "stretchy": false,
+    "shiny": false,
+    "sheer": false,
+    "fuzzy": false,
+    "wedding": false,
+    "namedplace": false,
+    "sport": true,
+    "heavy": false,
+    "pattern": false,
+    "warm": false
+   }
+  },
+  {
+   "id": "linen",
+   "name": "Linen",
+   "pop": 70,
+   "tags": {
+    "natural": true,
+    "source": "plant",
+    "stretchy": false,
+    "shiny": false,
+    "sheer": false,
+    "fuzzy": false,
+    "wedding": false,
+    "namedplace": false,
+    "sport": false,
+    "heavy": false,
+    "pattern": false,
+    "warm": false
+   }
+  },
+  {
+   "id": "velvet",
+   "name": "Velvet",
+   "pop": 70,
+   "tags": {
+    "natural": false,
+    "source": "manmade",
+    "stretchy": false,
+    "shiny": true,
+    "sheer": false,
+    "fuzzy": true,
+    "wedding": false,
+    "namedplace": false,
+    "sport": false,
+    "heavy": true,
+    "pattern": false,
+    "warm": false
+   }
+  },
+  {
+   "id": "nylon",
+   "name": "Nylon",
+   "pop": 65,
+   "tags": {
+    "natural": false,
+    "source": "manmade",
+    "stretchy": true,
+    "shiny": true,
+    "sheer": false,
+    "fuzzy": false,
+    "wedding": false,
+    "namedplace": false,
+    "sport": true,
+    "heavy": false,
+    "pattern": false,
+    "warm": false
+   }
+  },
+  {
+   "id": "satin",
+   "name": "Satin",
+   "pop": 65,
+   "tags": {
+    "natural": false,
+    "source": "manmade",
+    "stretchy": false,
+    "shiny": true,
+    "sheer": false,
+    "fuzzy": false,
+    "wedding": true,
+    "namedplace": false,
+    "sport": false,
+    "heavy": false,
+    "pattern": false,
+    "warm": false
+   }
+  },
+  {
+   "id": "lace",
+   "name": "Lace",
+   "pop": 60,
+   "tags": {
+    "natural": false,
+    "source": "manmade",
+    "stretchy": false,
+    "shiny": false,
+    "sheer": true,
+    "fuzzy": false,
+    "wedding": true,
+    "namedplace": false,
+    "sport": false,
+    "heavy": false,
+    "pattern": false,
+    "warm": false
+   }
+  },
+  {
+   "id": "cashmere",
+   "name": "Cashmere",
+   "pop": 55,
+   "tags": {
+    "natural": true,
+    "source": "animal",
+    "stretchy": false,
+    "shiny": false,
+    "sheer": false,
+    "fuzzy": true,
+    "wedding": false,
+    "namedplace": true,
+    "sport": false,
+    "heavy": false,
+    "pattern": false,
+    "warm": true
+   }
+  },
+  {
+   "id": "fleece",
+   "name": "Fleece",
+   "aliases": [
+    "polar fleece"
+   ],
+   "pop": 55,
+   "tags": {
+    "natural": false,
+    "source": "manmade",
+    "stretchy": false,
+    "shiny": false,
+    "sheer": false,
+    "fuzzy": true,
+    "wedding": false,
+    "namedplace": false,
+    "sport": true,
+    "heavy": false,
+    "pattern": false,
+    "warm": true
+   }
+  },
+  {
+   "id": "lycra",
+   "name": "Lycra",
+   "aliases": [
+    "spandex",
+    "elastane"
+   ],
+   "pop": 50,
+   "tags": {
+    "natural": false,
+    "source": "manmade",
+    "stretchy": true,
+    "shiny": true,
+    "sheer": false,
+    "fuzzy": false,
+    "wedding": false,
+    "namedplace": false,
+    "sport": true,
+    "heavy": false,
+    "pattern": false,
+    "warm": false
+   }
+  },
+  {
+   "id": "tweed",
+   "name": "Tweed",
+   "aliases": [
+    "harris tweed"
+   ],
+   "pop": 45,
+   "tags": {
+    "natural": true,
+    "source": "animal",
+    "stretchy": false,
+    "shiny": false,
+    "sheer": false,
+    "fuzzy": false,
+    "wedding": false,
+    "namedplace": true,
+    "sport": false,
+    "heavy": true,
+    "pattern": false,
+    "warm": true
+   }
+  },
+  {
+   "id": "corduroy",
+   "name": "Corduroy",
+   "aliases": [
+    "cord",
+    "cords"
+   ],
+   "pop": 45,
+   "tags": {
+    "natural": true,
+    "source": "plant",
+    "stretchy": false,
+    "shiny": false,
+    "sheer": false,
+    "fuzzy": true,
+    "wedding": false,
+    "namedplace": false,
+    "sport": false,
+    "heavy": true,
+    "pattern": false,
+    "warm": true
+   }
+  },
+  {
+   "id": "suede",
+   "name": "Suede",
+   "pop": 45,
+   "tags": {
+    "natural": true,
+    "source": "animal",
+    "stretchy": false,
+    "shiny": false,
+    "sheer": false,
+    "fuzzy": true,
+    "wedding": false,
+    "namedplace": false,
+    "sport": false,
+    "heavy": true,
+    "pattern": false,
+    "warm": false
+   }
+  },
+  {
+   "id": "chiffon",
+   "name": "Chiffon",
+   "pop": 40,
+   "tags": {
+    "natural": false,
+    "source": "manmade",
+    "stretchy": false,
+    "shiny": false,
+    "sheer": true,
+    "fuzzy": false,
+    "wedding": true,
+    "namedplace": false,
+    "sport": false,
+    "heavy": false,
+    "pattern": false,
+    "warm": false
+   }
+  },
+  {
+   "id": "flannel",
+   "name": "Flannel",
+   "pop": 40,
+   "tags": {
+    "natural": true,
+    "source": "plant",
+    "stretchy": false,
+    "shiny": false,
+    "sheer": false,
+    "fuzzy": true,
+    "wedding": false,
+    "namedplace": false,
+    "sport": false,
+    "heavy": true,
+    "pattern": false,
+    "warm": true
+   }
+  },
+  {
+   "id": "jersey",
+   "name": "Jersey",
+   "pop": 40,
+   "tags": {
+    "natural": true,
+    "source": "plant",
+    "stretchy": true,
+    "shiny": false,
+    "sheer": false,
+    "fuzzy": false,
+    "wedding": false,
+    "namedplace": true,
+    "sport": true,
+    "heavy": false,
+    "pattern": false,
+    "warm": false
+   }
+  },
+  {
+   "id": "canvas",
+   "name": "Canvas",
+   "pop": 40,
+   "tags": {
+    "natural": true,
+    "source": "plant",
+    "stretchy": false,
+    "shiny": false,
+    "sheer": false,
+    "fuzzy": false,
+    "wedding": false,
+    "namedplace": false,
+    "sport": false,
+    "heavy": true,
+    "pattern": false,
+    "warm": false
+   }
+  },
+  {
+   "id": "felt",
+   "name": "Felt",
+   "pop": 35,
+   "tags": {
+    "natural": true,
+    "source": "animal",
+    "stretchy": false,
+    "shiny": false,
+    "sheer": false,
+    "fuzzy": true,
+    "wedding": false,
+    "namedplace": false,
+    "sport": false,
+    "heavy": true,
+    "pattern": false,
+    "warm": false
+   }
+  },
+  {
+   "id": "tulle",
+   "name": "Tulle",
+   "pop": 35,
+   "tags": {
+    "natural": false,
+    "source": "manmade",
+    "stretchy": false,
+    "shiny": false,
+    "sheer": true,
+    "fuzzy": false,
+    "wedding": true,
+    "namedplace": true,
+    "sport": false,
+    "heavy": false,
+    "pattern": false,
+    "warm": false
+   }
+  },
+  {
+   "id": "rayon",
+   "name": "Rayon",
+   "aliases": [
+    "viscose"
+   ],
+   "pop": 30,
+   "tags": {
+    "natural": false,
+    "source": "manmade",
+    "stretchy": false,
+    "shiny": true,
+    "sheer": false,
+    "fuzzy": false,
+    "wedding": false,
+    "namedplace": false,
+    "sport": false,
+    "heavy": false,
+    "pattern": false,
+    "warm": false
+   }
+  },
+  {
+   "id": "tartan",
+   "name": "Tartan",
+   "aliases": [
+    "plaid"
+   ],
+   "pop": 30,
+   "tags": {
+    "natural": true,
+    "source": "animal",
+    "stretchy": false,
+    "shiny": false,
+    "sheer": false,
+    "fuzzy": false,
+    "wedding": false,
+    "namedplace": false,
+    "sport": false,
+    "heavy": true,
+    "pattern": true,
+    "warm": true
+   }
+  },
+  {
+   "id": "fur",
+   "name": "Fur",
+   "pop": 30,
+   "tags": {
+    "natural": true,
+    "source": "animal",
+    "stretchy": false,
+    "shiny": true,
+    "sheer": false,
+    "fuzzy": true,
+    "wedding": false,
+    "namedplace": false,
+    "sport": false,
+    "heavy": true,
+    "pattern": false,
+    "warm": true
+   }
+  },
+  {
+   "id": "acrylic",
+   "name": "Acrylic",
+   "pop": 25,
+   "tags": {
+    "natural": false,
+    "source": "manmade",
+    "stretchy": false,
+    "shiny": false,
+    "sheer": false,
+    "fuzzy": true,
+    "wedding": false,
+    "namedplace": false,
+    "sport": false,
+    "heavy": false,
+    "pattern": false,
+    "warm": true
+   }
+  },
+  {
+   "id": "merino",
+   "name": "Merino",
+   "aliases": [
+    "merino wool"
+   ],
+   "pop": 25,
+   "tags": {
+    "natural": true,
+    "source": "animal",
+    "stretchy": false,
+    "shiny": false,
+    "sheer": false,
+    "fuzzy": false,
+    "wedding": false,
+    "namedplace": true,
+    "sport": true,
+    "heavy": false,
+    "pattern": false,
+    "warm": true
+   }
+  },
+  {
+   "id": "muslin",
+   "name": "Muslin",
+   "pop": 25,
+   "tags": {
+    "natural": true,
+    "source": "plant",
+    "stretchy": false,
+    "shiny": false,
+    "sheer": true,
+    "fuzzy": false,
+    "wedding": false,
+    "namedplace": true,
+    "sport": false,
+    "heavy": false,
+    "pattern": false,
+    "warm": false
+   }
+  },
+  {
+   "id": "mohair",
+   "name": "Mohair",
+   "pop": 20,
+   "tags": {
+    "natural": true,
+    "source": "animal",
+    "stretchy": false,
+    "shiny": false,
+    "sheer": false,
+    "fuzzy": true,
+    "wedding": false,
+    "namedplace": false,
+    "sport": false,
+    "heavy": false,
+    "pattern": false,
+    "warm": true
+   }
+  },
+  {
+   "id": "angora",
+   "name": "Angora",
+   "pop": 20,
+   "tags": {
+    "natural": true,
+    "source": "animal",
+    "stretchy": false,
+    "shiny": false,
+    "sheer": false,
+    "fuzzy": true,
+    "wedding": false,
+    "namedplace": true,
+    "sport": false,
+    "heavy": false,
+    "pattern": false,
+    "warm": true
+   }
+  },
+  {
+   "id": "alpaca",
+   "name": "Alpaca",
+   "aliases": [
+    "alpaca wool"
+   ],
+   "pop": 20,
+   "tags": {
+    "natural": true,
+    "source": "animal",
+    "stretchy": false,
+    "shiny": false,
+    "sheer": false,
+    "fuzzy": true,
+    "wedding": false,
+    "namedplace": false,
+    "sport": false,
+    "heavy": false,
+    "pattern": false,
+    "warm": true
+   }
+  },
+  {
+   "id": "gore-tex",
+   "name": "Gore-Tex",
+   "aliases": [
+    "goretex"
+   ],
+   "pop": 20,
+   "tags": {
+    "natural": false,
+    "source": "manmade",
+    "stretchy": false,
+    "shiny": false,
+    "sheer": false,
+    "fuzzy": false,
+    "wedding": false,
+    "namedplace": false,
+    "sport": true,
+    "heavy": false,
+    "pattern": false,
+    "warm": false
+   }
+  },
+  {
+   "id": "taffeta",
+   "name": "Taffeta",
+   "pop": 20,
+   "tags": {
+    "natural": false,
+    "source": "manmade",
+    "stretchy": false,
+    "shiny": true,
+    "sheer": false,
+    "fuzzy": false,
+    "wedding": true,
+    "namedplace": false,
+    "sport": false,
+    "heavy": false,
+    "pattern": false,
+    "warm": false
+   }
+  },
+  {
+   "id": "organza",
+   "name": "Organza",
+   "pop": 20,
+   "tags": {
+    "natural": false,
+    "source": "manmade",
+    "stretchy": false,
+    "shiny": true,
+    "sheer": true,
+    "fuzzy": false,
+    "wedding": true,
+    "namedplace": false,
+    "sport": false,
+    "heavy": false,
+    "pattern": false,
+    "warm": false
+   }
+  },
+  {
+   "id": "gingham",
+   "name": "Gingham",
+   "pop": 20,
+   "tags": {
+    "natural": true,
+    "source": "plant",
+    "stretchy": false,
+    "shiny": false,
+    "sheer": false,
+    "fuzzy": false,
+    "wedding": false,
+    "namedplace": false,
+    "sport": false,
+    "heavy": false,
+    "pattern": true,
+    "warm": false
+   }
+  },
+  {
+   "id": "hemp",
+   "name": "Hemp",
+   "pop": 20,
+   "tags": {
+    "natural": true,
+    "source": "plant",
+    "stretchy": false,
+    "shiny": false,
+    "sheer": false,
+    "fuzzy": false,
+    "wedding": false,
+    "namedplace": false,
+    "sport": false,
+    "heavy": true,
+    "pattern": false,
+    "warm": false
+   }
+  },
+  {
+   "id": "chenille",
+   "name": "Chenille",
+   "pop": 15,
+   "tags": {
+    "natural": false,
+    "source": "manmade",
+    "stretchy": false,
+    "shiny": false,
+    "sheer": false,
+    "fuzzy": true,
+    "wedding": false,
+    "namedplace": false,
+    "sport": false,
+    "heavy": true,
+    "pattern": false,
+    "warm": true
+   }
+  },
+  {
+   "id": "calico",
+   "name": "Calico",
+   "pop": 15,
+   "tags": {
+    "natural": true,
+    "source": "plant",
+    "stretchy": false,
+    "shiny": false,
+    "sheer": false,
+    "fuzzy": false,
+    "wedding": false,
+    "namedplace": true,
+    "sport": false,
+    "heavy": false,
+    "pattern": false,
+    "warm": false
+   }
+  },
+  {
+   "id": "seersucker",
+   "name": "Seersucker",
+   "pop": 15,
+   "tags": {
+    "natural": true,
+    "source": "plant",
+    "stretchy": false,
+    "shiny": false,
+    "sheer": false,
+    "fuzzy": false,
+    "wedding": false,
+    "namedplace": false,
+    "sport": false,
+    "heavy": false,
+    "pattern": true,
+    "warm": false
+   }
+  },
+  {
+   "id": "jute",
+   "name": "Jute",
+   "pop": 15,
+   "tags": {
+    "natural": true,
+    "source": "plant",
+    "stretchy": false,
+    "shiny": false,
+    "sheer": false,
+    "fuzzy": false,
+    "wedding": false,
+    "namedplace": false,
+    "sport": false,
+    "heavy": true,
+    "pattern": false,
+    "warm": false
+   }
+  },
+  {
+   "id": "burlap",
+   "name": "Burlap",
+   "aliases": [
+    "hessian",
+    "sackcloth"
+   ],
+   "pop": 15,
+   "tags": {
+    "natural": true,
+    "source": "plant",
+    "stretchy": false,
+    "shiny": false,
+    "sheer": false,
+    "fuzzy": false,
+    "wedding": false,
+    "namedplace": false,
+    "sport": false,
+    "heavy": true,
+    "pattern": false,
+    "warm": false
+   }
+  },
+  {
+   "id": "terry-cloth",
+   "name": "Terry cloth",
+   "aliases": [
+    "towelling",
+    "terry",
+    "terrycloth"
+   ],
+   "pop": 15,
+   "tags": {
+    "natural": true,
+    "source": "plant",
+    "stretchy": false,
+    "shiny": false,
+    "sheer": false,
+    "fuzzy": true,
+    "wedding": false,
+    "namedplace": false,
+    "sport": false,
+    "heavy": true,
+    "pattern": false,
+    "warm": false
+   }
+  },
+  {
+   "id": "crepe",
+   "name": "Crepe",
+   "aliases": [
+    "crêpe"
+   ],
+   "pop": 15,
+   "tags": {
+    "natural": false,
+    "source": "manmade",
+    "stretchy": false,
+    "shiny": false,
+    "sheer": false,
+    "fuzzy": false,
+    "wedding": true,
+    "namedplace": false,
+    "sport": false,
+    "heavy": false,
+    "pattern": false,
+    "warm": false
+   }
+  },
+  {
+   "id": "velour",
+   "name": "Velour",
+   "pop": 15,
+   "tags": {
+    "natural": false,
+    "source": "manmade",
+    "stretchy": true,
+    "shiny": true,
+    "sheer": false,
+    "fuzzy": true,
+    "wedding": false,
+    "namedplace": false,
+    "sport": false,
+    "heavy": false,
+    "pattern": false,
+    "warm": true
+   }
+  },
+  {
+   "id": "microfibre",
+   "name": "Microfibre",
+   "aliases": [
+    "microfiber"
+   ],
+   "pop": 15,
+   "tags": {
+    "natural": false,
+    "source": "manmade",
+    "stretchy": false,
+    "shiny": false,
+    "sheer": false,
+    "fuzzy": true,
+    "wedding": false,
+    "namedplace": false,
+    "sport": true,
+    "heavy": false,
+    "pattern": false,
+    "warm": false
+   }
+  },
+  {
+   "id": "neoprene",
+   "name": "Neoprene",
+   "aliases": [
+    "wetsuit material"
+   ],
+   "pop": 15,
+   "tags": {
+    "natural": false,
+    "source": "manmade",
+    "stretchy": true,
+    "shiny": false,
+    "sheer": false,
+    "fuzzy": false,
+    "wedding": false,
+    "namedplace": false,
+    "sport": true,
+    "heavy": true,
+    "pattern": false,
+    "warm": true
+   }
+  },
+  {
+   "id": "faux-fur",
+   "name": "Faux fur",
+   "aliases": [
+    "fake fur"
+   ],
+   "pop": 15,
+   "tags": {
+    "natural": false,
+    "source": "manmade",
+    "stretchy": false,
+    "shiny": false,
+    "sheer": false,
+    "fuzzy": true,
+    "wedding": false,
+    "namedplace": false,
+    "sport": false,
+    "heavy": true,
+    "pattern": false,
+    "warm": true
+   }
+  },
+  {
+   "id": "sheepskin",
+   "name": "Sheepskin",
+   "aliases": [
+    "shearling"
+   ],
+   "pop": 15,
+   "tags": {
+    "natural": true,
+    "source": "animal",
+    "stretchy": false,
+    "shiny": false,
+    "sheer": false,
+    "fuzzy": true,
+    "wedding": false,
+    "namedplace": false,
+    "sport": false,
+    "heavy": true,
+    "pattern": false,
+    "warm": true
+   }
+  },
+  {
+   "id": "vinyl",
+   "name": "Vinyl",
+   "aliases": [
+    "pvc",
+    "plastic"
+   ],
+   "pop": 15,
+   "tags": {
+    "natural": false,
+    "source": "manmade",
+    "stretchy": false,
+    "shiny": true,
+    "sheer": false,
+    "fuzzy": false,
+    "wedding": false,
+    "namedplace": false,
+    "sport": false,
+    "heavy": false,
+    "pattern": false,
+    "warm": false
+   }
+  },
+  {
+   "id": "sequins",
+   "name": "Sequins",
+   "aliases": [
+    "sequin"
+   ],
+   "pop": 15,
+   "tags": {
+    "natural": false,
+    "source": "manmade",
+    "stretchy": false,
+    "shiny": true,
+    "sheer": false,
+    "fuzzy": false,
+    "wedding": false,
+    "namedplace": false,
+    "sport": false,
+    "heavy": false,
+    "pattern": false,
+    "warm": false
+   }
+  },
+  {
+   "id": "mesh",
+   "name": "Mesh",
+   "pop": 15,
+   "tags": {
+    "natural": false,
+    "source": "manmade",
+    "stretchy": true,
+    "shiny": false,
+    "sheer": true,
+    "fuzzy": false,
+    "wedding": false,
+    "namedplace": false,
+    "sport": true,
+    "heavy": false,
+    "pattern": false,
+    "warm": false
+   }
+  },
+  {
+   "id": "chambray",
+   "name": "Chambray",
+   "pop": 10,
+   "tags": {
+    "natural": true,
+    "source": "plant",
+    "stretchy": false,
+    "shiny": false,
+    "sheer": false,
+    "fuzzy": false,
+    "wedding": false,
+    "namedplace": true,
+    "sport": false,
+    "heavy": false,
+    "pattern": false,
+    "warm": false
+   }
+  },
+  {
+   "id": "damask",
+   "name": "Damask",
+   "pop": 10,
+   "tags": {
+    "natural": true,
+    "source": "plant",
+    "stretchy": false,
+    "shiny": true,
+    "sheer": false,
+    "fuzzy": false,
+    "wedding": false,
+    "namedplace": true,
+    "sport": false,
+    "heavy": true,
+    "pattern": true,
+    "warm": false
+   }
+  },
+  {
+   "id": "brocade",
+   "name": "Brocade",
+   "pop": 10,
+   "tags": {
+    "natural": false,
+    "source": "manmade",
+    "stretchy": false,
+    "shiny": true,
+    "sheer": false,
+    "fuzzy": false,
+    "wedding": false,
+    "namedplace": false,
+    "sport": false,
+    "heavy": true,
+    "pattern": true,
+    "warm": false
+   }
+  },
+  {
+   "id": "georgette",
+   "name": "Georgette",
+   "pop": 10,
+   "tags": {
+    "natural": false,
+    "source": "manmade",
+    "stretchy": false,
+    "shiny": false,
+    "sheer": true,
+    "fuzzy": false,
+    "wedding": true,
+    "namedplace": false,
+    "sport": false,
+    "heavy": false,
+    "pattern": false,
+    "warm": false
+   }
+  },
+  {
+   "id": "poplin",
+   "name": "Poplin",
+   "pop": 10,
+   "tags": {
+    "natural": true,
+    "source": "plant",
+    "stretchy": false,
+    "shiny": false,
+    "sheer": false,
+    "fuzzy": false,
+    "wedding": false,
+    "namedplace": false,
+    "sport": false,
+    "heavy": false,
+    "pattern": false,
+    "warm": false
+   }
+  },
+  {
+   "id": "twill",
+   "name": "Twill",
+   "pop": 10,
+   "tags": {
+    "natural": true,
+    "source": "plant",
+    "stretchy": false,
+    "shiny": false,
+    "sheer": false,
+    "fuzzy": false,
+    "wedding": false,
+    "namedplace": false,
+    "sport": false,
+    "heavy": true,
+    "pattern": false,
+    "warm": false
+   }
+  },
+  {
+   "id": "gabardine",
+   "name": "Gabardine",
+   "pop": 10,
+   "tags": {
+    "natural": true,
+    "source": "animal",
+    "stretchy": false,
+    "shiny": false,
+    "sheer": false,
+    "fuzzy": false,
+    "wedding": false,
+    "namedplace": false,
+    "sport": false,
+    "heavy": true,
+    "pattern": false,
+    "warm": false
+   }
+  },
+  {
+   "id": "bamboo",
+   "name": "Bamboo",
+   "aliases": [
+    "bamboo fabric"
+   ],
+   "pop": 10,
+   "tags": {
+    "natural": false,
+    "source": "manmade",
+    "stretchy": false,
+    "shiny": false,
+    "sheer": false,
+    "fuzzy": false,
+    "wedding": false,
+    "namedplace": false,
+    "sport": false,
+    "heavy": false,
+    "pattern": false,
+    "warm": false
+   }
+  },
+  {
+   "id": "gauze",
+   "name": "Gauze",
+   "pop": 10,
+   "tags": {
+    "natural": true,
+    "source": "plant",
+    "stretchy": false,
+    "shiny": false,
+    "sheer": true,
+    "fuzzy": false,
+    "wedding": false,
+    "namedplace": true,
+    "sport": false,
+    "heavy": false,
+    "pattern": false,
+    "warm": false
+   }
+  },
+  {
+   "id": "batik",
+   "name": "Batik",
+   "pop": 5,
+   "tags": {
+    "natural": true,
+    "source": "plant",
+    "stretchy": false,
+    "shiny": false,
+    "sheer": false,
+    "fuzzy": false,
+    "wedding": false,
+    "namedplace": false,
+    "sport": false,
+    "heavy": false,
+    "pattern": true,
+    "warm": false
+   }
+  },
+  {
+   "id": "voile",
+   "name": "Voile",
+   "pop": 5,
+   "tags": {
+    "natural": true,
+    "source": "plant",
+    "stretchy": false,
+    "shiny": false,
+    "sheer": true,
+    "fuzzy": false,
+    "wedding": true,
+    "namedplace": false,
+    "sport": false,
+    "heavy": false,
+    "pattern": false,
+    "warm": false
+   }
+  },
+  {
+   "id": "lame",
+   "name": "Lamé",
+   "aliases": [
+    "lame"
+   ],
+   "pop": 5,
+   "tags": {
+    "natural": false,
+    "source": "manmade",
+    "stretchy": false,
+    "shiny": true,
+    "sheer": false,
+    "fuzzy": false,
+    "wedding": false,
+    "namedplace": false,
+    "sport": false,
+    "heavy": false,
+    "pattern": false,
+    "warm": false
+   }
+  }
+ ]
+}

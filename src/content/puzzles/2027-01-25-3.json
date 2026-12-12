@@ -1,0 +1,50 @@
+{
+  "id": "guitarist-singers",
+  "area": "music",
+  "prompt": "Name a famous guitarist",
+  "poolId": "guitarist",
+  "difficulty": "medium",
+  "vein": "Late singing guitarists, not rock",
+  "filters": [
+    {
+      "rule": "Also the lead singer",
+      "test": {
+        "tag": "singer",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "No longer alive",
+      "test": {
+        "tag": "alive",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Didn't die at 27",
+      "test": {
+        "tag": "died27",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Uses their real name",
+      "test": {
+        "tag": "stagename",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Not mainly a rock player",
+      "test": {
+        "tag": "genre",
+        "op": "!=",
+        "value": "rock"
+      }
+    }
+  ]
+}

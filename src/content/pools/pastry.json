@@ -1,0 +1,1475 @@
+{
+ "id": "pastry",
+ "title": "Pastries",
+ "rules": "A pastry or pie, sweet or savoury, by its usual name (croissant, éclair, samosa, apple pie). Breads, cakes and biscuits don't count. sweet = eaten as a sweet treat (not savoury). dough = the pastry it's made of: puff, choux, shortcrust, filo, yeast (laminated or sweet yeast dough), fried (a fried dough). from = the country it comes from: france, italy, uk, usa, austria, greece, turkey, spain, portugal, india, mexico, denmark, other. fried = cooked in hot oil, not baked. chocolate = usually has chocolate in or on it. fruit = usually has fruit in it. cream = usually filled or topped with cream or custard. meat = usually has meat in it. shape = round, long, triangle, square, spiral, crescent, other. handheld = eaten from the hand, without a plate or fork. breakfast = commonly eaten at breakfast. nuts = usually made with nuts.",
+ "source": "Hand-made list: scripts/pools/lists/pastry.txt (npm run pool:list pastry)",
+ "built": "2026-12-12",
+ "answers": [
+  {
+   "id": "croissant",
+   "name": "Croissant",
+   "aliases": [
+    "croissants"
+   ],
+   "pop": 100,
+   "tags": {
+    "sweet": true,
+    "dough": "yeast",
+    "from": "france",
+    "fried": false,
+    "chocolate": false,
+    "fruit": false,
+    "cream": false,
+    "meat": false,
+    "shape": "crescent",
+    "handheld": true,
+    "breakfast": true,
+    "nuts": false
+   }
+  },
+  {
+   "id": "doughnut",
+   "name": "Doughnut",
+   "aliases": [
+    "donut",
+    "doughnuts",
+    "donuts",
+    "jam doughnut"
+   ],
+   "pop": 80,
+   "tags": {
+    "sweet": true,
+    "dough": "fried",
+    "from": "usa",
+    "fried": true,
+    "chocolate": false,
+    "fruit": false,
+    "cream": false,
+    "meat": false,
+    "shape": "round",
+    "handheld": true,
+    "breakfast": true,
+    "nuts": false
+   }
+  },
+  {
+   "id": "pain-au-chocolat",
+   "name": "Pain au chocolat",
+   "aliases": [
+    "chocolate croissant",
+    "chocolatine"
+   ],
+   "pop": 75,
+   "tags": {
+    "sweet": true,
+    "dough": "yeast",
+    "from": "france",
+    "fried": false,
+    "chocolate": true,
+    "fruit": false,
+    "cream": false,
+    "meat": false,
+    "shape": "square",
+    "handheld": true,
+    "breakfast": true,
+    "nuts": false
+   }
+  },
+  {
+   "id": "eclair",
+   "name": "Eclair",
+   "aliases": [
+    "éclair",
+    "eclairs",
+    "chocolate eclair"
+   ],
+   "pop": 75,
+   "tags": {
+    "sweet": true,
+    "dough": "choux",
+    "from": "france",
+    "fried": false,
+    "chocolate": true,
+    "fruit": false,
+    "cream": true,
+    "meat": false,
+    "shape": "long",
+    "handheld": true,
+    "breakfast": false,
+    "nuts": false
+   }
+  },
+  {
+   "id": "apple-pie",
+   "name": "Apple pie",
+   "pop": 75,
+   "tags": {
+    "sweet": true,
+    "dough": "shortcrust",
+    "from": "usa",
+    "fried": false,
+    "chocolate": false,
+    "fruit": true,
+    "cream": false,
+    "meat": false,
+    "shape": "round",
+    "handheld": false,
+    "breakfast": false,
+    "nuts": false
+   }
+  },
+  {
+   "id": "danish",
+   "name": "Danish",
+   "aliases": [
+    "danish pastry",
+    "danishes"
+   ],
+   "pop": 70,
+   "tags": {
+    "sweet": true,
+    "dough": "yeast",
+    "from": "denmark",
+    "fried": false,
+    "chocolate": false,
+    "fruit": true,
+    "cream": true,
+    "meat": false,
+    "shape": "round",
+    "handheld": true,
+    "breakfast": true,
+    "nuts": false
+   }
+  },
+  {
+   "id": "cinnamon-roll",
+   "name": "Cinnamon roll",
+   "aliases": [
+    "cinnamon bun",
+    "cinnamon rolls",
+    "cinnabon"
+   ],
+   "pop": 70,
+   "tags": {
+    "sweet": true,
+    "dough": "yeast",
+    "from": "other",
+    "fried": false,
+    "chocolate": false,
+    "fruit": false,
+    "cream": false,
+    "meat": false,
+    "shape": "spiral",
+    "handheld": true,
+    "breakfast": true,
+    "nuts": false
+   }
+  },
+  {
+   "id": "baklava",
+   "name": "Baklava",
+   "pop": 70,
+   "tags": {
+    "sweet": true,
+    "dough": "filo",
+    "from": "turkey",
+    "fried": false,
+    "chocolate": false,
+    "fruit": false,
+    "cream": false,
+    "meat": false,
+    "shape": "square",
+    "handheld": true,
+    "breakfast": false,
+    "nuts": true
+   }
+  },
+  {
+   "id": "churro",
+   "name": "Churro",
+   "aliases": [
+    "churros"
+   ],
+   "pop": 65,
+   "tags": {
+    "sweet": true,
+    "dough": "fried",
+    "from": "spain",
+    "fried": true,
+    "chocolate": false,
+    "fruit": false,
+    "cream": false,
+    "meat": false,
+    "shape": "long",
+    "handheld": true,
+    "breakfast": true,
+    "nuts": false
+   }
+  },
+  {
+   "id": "samosa",
+   "name": "Samosa",
+   "aliases": [
+    "samosas"
+   ],
+   "pop": 65,
+   "tags": {
+    "sweet": false,
+    "dough": "shortcrust",
+    "from": "india",
+    "fried": true,
+    "chocolate": false,
+    "fruit": false,
+    "cream": false,
+    "meat": false,
+    "shape": "triangle",
+    "handheld": true,
+    "breakfast": false,
+    "nuts": false
+   }
+  },
+  {
+   "id": "strudel",
+   "name": "Strudel",
+   "aliases": [
+    "apple strudel",
+    "apfelstrudel"
+   ],
+   "pop": 60,
+   "tags": {
+    "sweet": true,
+    "dough": "filo",
+    "from": "austria",
+    "fried": false,
+    "chocolate": false,
+    "fruit": true,
+    "cream": false,
+    "meat": false,
+    "shape": "long",
+    "handheld": false,
+    "breakfast": false,
+    "nuts": true
+   }
+  },
+  {
+   "id": "profiterole",
+   "name": "Profiterole",
+   "aliases": [
+    "profiteroles",
+    "cream puff",
+    "cream puffs"
+   ],
+   "pop": 60,
+   "tags": {
+    "sweet": true,
+    "dough": "choux",
+    "from": "france",
+    "fried": false,
+    "chocolate": true,
+    "fruit": false,
+    "cream": true,
+    "meat": false,
+    "shape": "round",
+    "handheld": true,
+    "breakfast": false,
+    "nuts": false
+   }
+  },
+  {
+   "id": "sausage-roll",
+   "name": "Sausage roll",
+   "aliases": [
+    "sausage rolls"
+   ],
+   "pop": 60,
+   "tags": {
+    "sweet": false,
+    "dough": "puff",
+    "from": "uk",
+    "fried": false,
+    "chocolate": false,
+    "fruit": false,
+    "cream": false,
+    "meat": true,
+    "shape": "long",
+    "handheld": true,
+    "breakfast": false,
+    "nuts": false
+   }
+  },
+  {
+   "id": "pasty",
+   "name": "Pasty",
+   "aliases": [
+    "cornish pasty",
+    "pasties"
+   ],
+   "pop": 55,
+   "tags": {
+    "sweet": false,
+    "dough": "shortcrust",
+    "from": "uk",
+    "fried": false,
+    "chocolate": false,
+    "fruit": false,
+    "cream": false,
+    "meat": true,
+    "shape": "crescent",
+    "handheld": true,
+    "breakfast": false,
+    "nuts": false
+   }
+  },
+  {
+   "id": "empanada",
+   "name": "Empanada",
+   "aliases": [
+    "empanadas"
+   ],
+   "pop": 55,
+   "tags": {
+    "sweet": false,
+    "dough": "shortcrust",
+    "from": "spain",
+    "fried": false,
+    "chocolate": false,
+    "fruit": false,
+    "cream": false,
+    "meat": true,
+    "shape": "crescent",
+    "handheld": true,
+    "breakfast": false,
+    "nuts": false
+   }
+  },
+  {
+   "id": "mille-feuille",
+   "name": "Mille-feuille",
+   "aliases": [
+    "millefeuille",
+    "napoleon",
+    "vanilla slice"
+   ],
+   "pop": 50,
+   "tags": {
+    "sweet": true,
+    "dough": "puff",
+    "from": "france",
+    "fried": false,
+    "chocolate": false,
+    "fruit": false,
+    "cream": true,
+    "meat": false,
+    "shape": "square",
+    "handheld": false,
+    "breakfast": false,
+    "nuts": false
+   }
+  },
+  {
+   "id": "cannoli",
+   "name": "Cannoli",
+   "aliases": [
+    "cannolo"
+   ],
+   "pop": 50,
+   "tags": {
+    "sweet": true,
+    "dough": "fried",
+    "from": "italy",
+    "fried": true,
+    "chocolate": false,
+    "fruit": false,
+    "cream": true,
+    "meat": false,
+    "shape": "long",
+    "handheld": true,
+    "breakfast": false,
+    "nuts": false
+   }
+  },
+  {
+   "id": "pastel-de-nata",
+   "name": "Pastel de nata",
+   "aliases": [
+    "pasteis de nata",
+    "custard tart",
+    "portuguese tart",
+    "egg tart"
+   ],
+   "pop": 50,
+   "tags": {
+    "sweet": true,
+    "dough": "puff",
+    "from": "portugal",
+    "fried": false,
+    "chocolate": false,
+    "fruit": false,
+    "cream": true,
+    "meat": false,
+    "shape": "round",
+    "handheld": true,
+    "breakfast": true,
+    "nuts": false
+   }
+  },
+  {
+   "id": "quiche",
+   "name": "Quiche",
+   "aliases": [
+    "quiche lorraine"
+   ],
+   "pop": 45,
+   "tags": {
+    "sweet": false,
+    "dough": "shortcrust",
+    "from": "france",
+    "fried": false,
+    "chocolate": false,
+    "fruit": false,
+    "cream": true,
+    "meat": true,
+    "shape": "round",
+    "handheld": false,
+    "breakfast": false,
+    "nuts": false
+   }
+  },
+  {
+   "id": "turnover",
+   "name": "Turnover",
+   "aliases": [
+    "apple turnover",
+    "turnovers"
+   ],
+   "pop": 40,
+   "tags": {
+    "sweet": true,
+    "dough": "puff",
+    "from": "uk",
+    "fried": false,
+    "chocolate": false,
+    "fruit": true,
+    "cream": false,
+    "meat": false,
+    "shape": "triangle",
+    "handheld": true,
+    "breakfast": true,
+    "nuts": false
+   }
+  },
+  {
+   "id": "pumpkin-pie",
+   "name": "Pumpkin pie",
+   "pop": 40,
+   "tags": {
+    "sweet": true,
+    "dough": "shortcrust",
+    "from": "usa",
+    "fried": false,
+    "chocolate": false,
+    "fruit": false,
+    "cream": true,
+    "meat": false,
+    "shape": "round",
+    "handheld": false,
+    "breakfast": false,
+    "nuts": false
+   }
+  },
+  {
+   "id": "beignet",
+   "name": "Beignet",
+   "aliases": [
+    "beignets"
+   ],
+   "pop": 35,
+   "tags": {
+    "sweet": true,
+    "dough": "fried",
+    "from": "france",
+    "fried": true,
+    "chocolate": false,
+    "fruit": false,
+    "cream": false,
+    "meat": false,
+    "shape": "square",
+    "handheld": true,
+    "breakfast": true,
+    "nuts": false
+   }
+  },
+  {
+   "id": "mince-pie",
+   "name": "Mince pie",
+   "aliases": [
+    "mince pies"
+   ],
+   "pop": 35,
+   "tags": {
+    "sweet": true,
+    "dough": "shortcrust",
+    "from": "uk",
+    "fried": false,
+    "chocolate": false,
+    "fruit": true,
+    "cream": false,
+    "meat": false,
+    "shape": "round",
+    "handheld": true,
+    "breakfast": false,
+    "nuts": false
+   }
+  },
+  {
+   "id": "pecan-pie",
+   "name": "Pecan pie",
+   "pop": 35,
+   "tags": {
+    "sweet": true,
+    "dough": "shortcrust",
+    "from": "usa",
+    "fried": false,
+    "chocolate": false,
+    "fruit": false,
+    "cream": false,
+    "meat": false,
+    "shape": "round",
+    "handheld": false,
+    "breakfast": false,
+    "nuts": true
+   }
+  },
+  {
+   "id": "palmier",
+   "name": "Palmier",
+   "aliases": [
+    "palmiers",
+    "elephant ear"
+   ],
+   "pop": 30,
+   "tags": {
+    "sweet": true,
+    "dough": "puff",
+    "from": "france",
+    "fried": false,
+    "chocolate": false,
+    "fruit": false,
+    "cream": false,
+    "meat": false,
+    "shape": "other",
+    "handheld": true,
+    "breakfast": false,
+    "nuts": false
+   }
+  },
+  {
+   "id": "vol-au-vent",
+   "name": "Vol-au-vent",
+   "aliases": [
+    "vol au vent"
+   ],
+   "pop": 30,
+   "tags": {
+    "sweet": false,
+    "dough": "puff",
+    "from": "france",
+    "fried": false,
+    "chocolate": false,
+    "fruit": false,
+    "cream": true,
+    "meat": true,
+    "shape": "round",
+    "handheld": true,
+    "breakfast": false,
+    "nuts": false
+   }
+  },
+  {
+   "id": "spanakopita",
+   "name": "Spanakopita",
+   "pop": 30,
+   "tags": {
+    "sweet": false,
+    "dough": "filo",
+    "from": "greece",
+    "fried": false,
+    "chocolate": false,
+    "fruit": false,
+    "cream": false,
+    "meat": false,
+    "shape": "triangle",
+    "handheld": true,
+    "breakfast": false,
+    "nuts": false
+   }
+  },
+  {
+   "id": "bakewell-tart",
+   "name": "Bakewell tart",
+   "aliases": [
+    "bakewell"
+   ],
+   "pop": 30,
+   "tags": {
+    "sweet": true,
+    "dough": "shortcrust",
+    "from": "uk",
+    "fried": false,
+    "chocolate": false,
+    "fruit": true,
+    "cream": false,
+    "meat": false,
+    "shape": "round",
+    "handheld": false,
+    "breakfast": false,
+    "nuts": true
+   }
+  },
+  {
+   "id": "pork-pie",
+   "name": "Pork pie",
+   "aliases": [
+    "pork pies"
+   ],
+   "pop": 30,
+   "tags": {
+    "sweet": false,
+    "dough": "shortcrust",
+    "from": "uk",
+    "fried": false,
+    "chocolate": false,
+    "fruit": false,
+    "cream": false,
+    "meat": true,
+    "shape": "round",
+    "handheld": true,
+    "breakfast": false,
+    "nuts": false
+   }
+  },
+  {
+   "id": "cherry-pie",
+   "name": "Cherry pie",
+   "pop": 30,
+   "tags": {
+    "sweet": true,
+    "dough": "shortcrust",
+    "from": "usa",
+    "fried": false,
+    "chocolate": false,
+    "fruit": true,
+    "cream": false,
+    "meat": false,
+    "shape": "round",
+    "handheld": false,
+    "breakfast": false,
+    "nuts": false
+   }
+  },
+  {
+   "id": "pot-pie",
+   "name": "Pot pie",
+   "aliases": [
+    "chicken pot pie",
+    "chicken pie"
+   ],
+   "pop": 30,
+   "tags": {
+    "sweet": false,
+    "dough": "shortcrust",
+    "from": "usa",
+    "fried": false,
+    "chocolate": false,
+    "fruit": false,
+    "cream": true,
+    "meat": true,
+    "shape": "round",
+    "handheld": false,
+    "breakfast": false,
+    "nuts": false
+   }
+  },
+  {
+   "id": "lemon-tart",
+   "name": "Lemon tart",
+   "aliases": [
+    "tarte au citron",
+    "lemon meringue pie"
+   ],
+   "pop": 30,
+   "tags": {
+    "sweet": true,
+    "dough": "shortcrust",
+    "from": "france",
+    "fried": false,
+    "chocolate": false,
+    "fruit": true,
+    "cream": true,
+    "meat": false,
+    "shape": "round",
+    "handheld": false,
+    "breakfast": false,
+    "nuts": false
+   }
+  },
+  {
+   "id": "fruit-tart",
+   "name": "Fruit tart",
+   "aliases": [
+    "tarte aux fruits"
+   ],
+   "pop": 30,
+   "tags": {
+    "sweet": true,
+    "dough": "shortcrust",
+    "from": "france",
+    "fried": false,
+    "chocolate": false,
+    "fruit": true,
+    "cream": true,
+    "meat": false,
+    "shape": "round",
+    "handheld": false,
+    "breakfast": false,
+    "nuts": false
+   }
+  },
+  {
+   "id": "almond-croissant",
+   "name": "Almond croissant",
+   "aliases": [
+    "croissant aux amandes"
+   ],
+   "pop": 30,
+   "tags": {
+    "sweet": true,
+    "dough": "yeast",
+    "from": "france",
+    "fried": false,
+    "chocolate": false,
+    "fruit": false,
+    "cream": false,
+    "meat": false,
+    "shape": "crescent",
+    "handheld": true,
+    "breakfast": true,
+    "nuts": true
+   }
+  },
+  {
+   "id": "borek",
+   "name": "Börek",
+   "aliases": [
+    "borek",
+    "burek"
+   ],
+   "pop": 25,
+   "tags": {
+    "sweet": false,
+    "dough": "filo",
+    "from": "turkey",
+    "fried": false,
+    "chocolate": false,
+    "fruit": false,
+    "cream": false,
+    "meat": true,
+    "shape": "spiral",
+    "handheld": true,
+    "breakfast": true,
+    "nuts": false
+   }
+  },
+  {
+   "id": "cronut",
+   "name": "Cronut",
+   "pop": 25,
+   "tags": {
+    "sweet": true,
+    "dough": "fried",
+    "from": "usa",
+    "fried": true,
+    "chocolate": false,
+    "fruit": false,
+    "cream": true,
+    "meat": false,
+    "shape": "round",
+    "handheld": true,
+    "breakfast": true,
+    "nuts": false
+   }
+  },
+  {
+   "id": "tarte-tatin",
+   "name": "Tarte Tatin",
+   "aliases": [
+    "tatin"
+   ],
+   "pop": 25,
+   "tags": {
+    "sweet": true,
+    "dough": "shortcrust",
+    "from": "france",
+    "fried": false,
+    "chocolate": false,
+    "fruit": true,
+    "cream": false,
+    "meat": false,
+    "shape": "round",
+    "handheld": false,
+    "breakfast": false,
+    "nuts": false
+   }
+  },
+  {
+   "id": "steak-pie",
+   "name": "Steak pie",
+   "aliases": [
+    "steak and kidney pie",
+    "meat pie"
+   ],
+   "pop": 25,
+   "tags": {
+    "sweet": false,
+    "dough": "puff",
+    "from": "uk",
+    "fried": false,
+    "chocolate": false,
+    "fruit": false,
+    "cream": false,
+    "meat": true,
+    "shape": "round",
+    "handheld": false,
+    "breakfast": false,
+    "nuts": false
+   }
+  },
+  {
+   "id": "pain-aux-raisins",
+   "name": "Pain aux raisins",
+   "aliases": [
+    "escargot",
+    "raisin swirl"
+   ],
+   "pop": 25,
+   "tags": {
+    "sweet": true,
+    "dough": "yeast",
+    "from": "france",
+    "fried": false,
+    "chocolate": false,
+    "fruit": true,
+    "cream": true,
+    "meat": false,
+    "shape": "spiral",
+    "handheld": true,
+    "breakfast": true,
+    "nuts": false
+   }
+  },
+  {
+   "id": "pop-tart",
+   "name": "Pop-Tart",
+   "aliases": [
+    "pop tart",
+    "pop tarts"
+   ],
+   "pop": 25,
+   "tags": {
+    "sweet": true,
+    "dough": "shortcrust",
+    "from": "usa",
+    "fried": false,
+    "chocolate": false,
+    "fruit": true,
+    "cream": false,
+    "meat": false,
+    "shape": "square",
+    "handheld": true,
+    "breakfast": true,
+    "nuts": false
+   }
+  },
+  {
+   "id": "beef-wellington",
+   "name": "Beef Wellington",
+   "aliases": [
+    "wellington"
+   ],
+   "pop": 25,
+   "tags": {
+    "sweet": false,
+    "dough": "puff",
+    "from": "uk",
+    "fried": false,
+    "chocolate": false,
+    "fruit": false,
+    "cream": false,
+    "meat": true,
+    "shape": "long",
+    "handheld": false,
+    "breakfast": false,
+    "nuts": false
+   }
+  },
+  {
+   "id": "eccles-cake",
+   "name": "Eccles cake",
+   "aliases": [
+    "eccles cakes"
+   ],
+   "pop": 20,
+   "tags": {
+    "sweet": true,
+    "dough": "puff",
+    "from": "uk",
+    "fried": false,
+    "chocolate": false,
+    "fruit": true,
+    "cream": false,
+    "meat": false,
+    "shape": "round",
+    "handheld": true,
+    "breakfast": false,
+    "nuts": false
+   }
+  },
+  {
+   "id": "chocolate-tart",
+   "name": "Chocolate tart",
+   "pop": 20,
+   "tags": {
+    "sweet": true,
+    "dough": "shortcrust",
+    "from": "france",
+    "fried": false,
+    "chocolate": true,
+    "fruit": false,
+    "cream": false,
+    "meat": false,
+    "shape": "round",
+    "handheld": false,
+    "breakfast": false,
+    "nuts": false
+   }
+  },
+  {
+   "id": "choux-bun",
+   "name": "Choux bun",
+   "aliases": [
+    "chouquette",
+    "chouquettes"
+   ],
+   "pop": 20,
+   "tags": {
+    "sweet": true,
+    "dough": "choux",
+    "from": "france",
+    "fried": false,
+    "chocolate": false,
+    "fruit": false,
+    "cream": false,
+    "meat": false,
+    "shape": "round",
+    "handheld": true,
+    "breakfast": false,
+    "nuts": false
+   }
+  },
+  {
+   "id": "jalebi",
+   "name": "Jalebi",
+   "pop": 20,
+   "tags": {
+    "sweet": true,
+    "dough": "fried",
+    "from": "india",
+    "fried": true,
+    "chocolate": false,
+    "fruit": false,
+    "cream": false,
+    "meat": false,
+    "shape": "spiral",
+    "handheld": true,
+    "breakfast": false,
+    "nuts": false
+   }
+  },
+  {
+   "id": "jam-tart",
+   "name": "Jam tart",
+   "aliases": [
+    "jam tarts"
+   ],
+   "pop": 20,
+   "tags": {
+    "sweet": true,
+    "dough": "shortcrust",
+    "from": "uk",
+    "fried": false,
+    "chocolate": false,
+    "fruit": true,
+    "cream": false,
+    "meat": false,
+    "shape": "round",
+    "handheld": true,
+    "breakfast": false,
+    "nuts": false
+   }
+  },
+  {
+   "id": "kouign-amann",
+   "name": "Kouign-amann",
+   "aliases": [
+    "kouign amann"
+   ],
+   "pop": 15,
+   "tags": {
+    "sweet": true,
+    "dough": "yeast",
+    "from": "france",
+    "fried": false,
+    "chocolate": false,
+    "fruit": false,
+    "cream": false,
+    "meat": false,
+    "shape": "round",
+    "handheld": true,
+    "breakfast": true,
+    "nuts": false
+   }
+  },
+  {
+   "id": "bear-claw",
+   "name": "Bear claw",
+   "pop": 15,
+   "tags": {
+    "sweet": true,
+    "dough": "yeast",
+    "from": "usa",
+    "fried": false,
+    "chocolate": false,
+    "fruit": false,
+    "cream": false,
+    "meat": false,
+    "shape": "other",
+    "handheld": true,
+    "breakfast": true,
+    "nuts": true
+   }
+  },
+  {
+   "id": "knish",
+   "name": "Knish",
+   "aliases": [
+    "knishes"
+   ],
+   "pop": 15,
+   "tags": {
+    "sweet": false,
+    "dough": "shortcrust",
+    "from": "other",
+    "fried": false,
+    "chocolate": false,
+    "fruit": false,
+    "cream": false,
+    "meat": false,
+    "shape": "round",
+    "handheld": true,
+    "breakfast": false,
+    "nuts": false
+   }
+  },
+  {
+   "id": "rugelach",
+   "name": "Rugelach",
+   "pop": 15,
+   "tags": {
+    "sweet": true,
+    "dough": "shortcrust",
+    "from": "other",
+    "fried": false,
+    "chocolate": true,
+    "fruit": true,
+    "cream": false,
+    "meat": false,
+    "shape": "crescent",
+    "handheld": true,
+    "breakfast": false,
+    "nuts": true
+   }
+  },
+  {
+   "id": "sfogliatella",
+   "name": "Sfogliatella",
+   "aliases": [
+    "sfogliatelle",
+    "lobster tail"
+   ],
+   "pop": 15,
+   "tags": {
+    "sweet": true,
+    "dough": "puff",
+    "from": "italy",
+    "fried": false,
+    "chocolate": false,
+    "fruit": false,
+    "cream": true,
+    "meat": false,
+    "shape": "other",
+    "handheld": true,
+    "breakfast": true,
+    "nuts": false
+   }
+  },
+  {
+   "id": "paris-brest",
+   "name": "Paris-Brest",
+   "aliases": [
+    "paris brest"
+   ],
+   "pop": 15,
+   "tags": {
+    "sweet": true,
+    "dough": "choux",
+    "from": "france",
+    "fried": false,
+    "chocolate": false,
+    "fruit": false,
+    "cream": true,
+    "meat": false,
+    "shape": "round",
+    "handheld": false,
+    "breakfast": false,
+    "nuts": true
+   }
+  },
+  {
+   "id": "galette-des-rois",
+   "name": "Galette des rois",
+   "aliases": [
+    "king cake",
+    "galette"
+   ],
+   "pop": 15,
+   "tags": {
+    "sweet": true,
+    "dough": "puff",
+    "from": "france",
+    "fried": false,
+    "chocolate": false,
+    "fruit": false,
+    "cream": false,
+    "meat": false,
+    "shape": "round",
+    "handheld": false,
+    "breakfast": false,
+    "nuts": true
+   }
+  },
+  {
+   "id": "zeppole",
+   "name": "Zeppole",
+   "aliases": [
+    "zeppola"
+   ],
+   "pop": 15,
+   "tags": {
+    "sweet": true,
+    "dough": "fried",
+    "from": "italy",
+    "fried": true,
+    "chocolate": false,
+    "fruit": false,
+    "cream": true,
+    "meat": false,
+    "shape": "round",
+    "handheld": true,
+    "breakfast": false,
+    "nuts": false
+   }
+  },
+  {
+   "id": "gulab-jamun",
+   "name": "Gulab jamun",
+   "pop": 15,
+   "tags": {
+    "sweet": true,
+    "dough": "fried",
+    "from": "india",
+    "fried": true,
+    "chocolate": false,
+    "fruit": false,
+    "cream": false,
+    "meat": false,
+    "shape": "round",
+    "handheld": true,
+    "breakfast": false,
+    "nuts": false
+   }
+  },
+  {
+   "id": "chimichanga",
+   "name": "Chimichanga",
+   "pop": 15,
+   "tags": {
+    "sweet": false,
+    "dough": "fried",
+    "from": "mexico",
+    "fried": true,
+    "chocolate": false,
+    "fruit": false,
+    "cream": false,
+    "meat": true,
+    "shape": "long",
+    "handheld": true,
+    "breakfast": false,
+    "nuts": false
+   }
+  },
+  {
+   "id": "cream-horn",
+   "name": "Cream horn",
+   "aliases": [
+    "cream horns"
+   ],
+   "pop": 15,
+   "tags": {
+    "sweet": true,
+    "dough": "puff",
+    "from": "uk",
+    "fried": false,
+    "chocolate": false,
+    "fruit": false,
+    "cream": true,
+    "meat": false,
+    "shape": "long",
+    "handheld": true,
+    "breakfast": false,
+    "nuts": false
+   }
+  },
+  {
+   "id": "strawberry-tart",
+   "name": "Strawberry tart",
+   "pop": 15,
+   "tags": {
+    "sweet": true,
+    "dough": "shortcrust",
+    "from": "france",
+    "fried": false,
+    "chocolate": false,
+    "fruit": true,
+    "cream": true,
+    "meat": false,
+    "shape": "round",
+    "handheld": false,
+    "breakfast": false,
+    "nuts": false
+   }
+  },
+  {
+   "id": "kolache",
+   "name": "Kolache",
+   "aliases": [
+    "kolaches",
+    "kolacky"
+   ],
+   "pop": 10,
+   "tags": {
+    "sweet": true,
+    "dough": "yeast",
+    "from": "other",
+    "fried": false,
+    "chocolate": false,
+    "fruit": true,
+    "cream": false,
+    "meat": false,
+    "shape": "round",
+    "handheld": true,
+    "breakfast": true,
+    "nuts": false
+   }
+  },
+  {
+   "id": "bougatsa",
+   "name": "Bougatsa",
+   "pop": 10,
+   "tags": {
+    "sweet": true,
+    "dough": "filo",
+    "from": "greece",
+    "fried": false,
+    "chocolate": false,
+    "fruit": false,
+    "cream": true,
+    "meat": false,
+    "shape": "square",
+    "handheld": false,
+    "breakfast": true,
+    "nuts": false
+   }
+  },
+  {
+   "id": "toaster-strudel",
+   "name": "Toaster strudel",
+   "pop": 10,
+   "tags": {
+    "sweet": true,
+    "dough": "puff",
+    "from": "usa",
+    "fried": false,
+    "chocolate": false,
+    "fruit": true,
+    "cream": false,
+    "meat": false,
+    "shape": "square",
+    "handheld": true,
+    "breakfast": true,
+    "nuts": false
+   }
+  },
+  {
+   "id": "sopapilla",
+   "name": "Sopapilla",
+   "aliases": [
+    "sopaipilla"
+   ],
+   "pop": 10,
+   "tags": {
+    "sweet": true,
+    "dough": "fried",
+    "from": "mexico",
+    "fried": true,
+    "chocolate": false,
+    "fruit": false,
+    "cream": false,
+    "meat": false,
+    "shape": "square",
+    "handheld": true,
+    "breakfast": false,
+    "nuts": false
+   }
+  },
+  {
+   "id": "custard-slice",
+   "name": "Custard slice",
+   "pop": 10,
+   "tags": {
+    "sweet": true,
+    "dough": "puff",
+    "from": "uk",
+    "fried": false,
+    "chocolate": false,
+    "fruit": false,
+    "cream": true,
+    "meat": false,
+    "shape": "square",
+    "handheld": true,
+    "breakfast": false,
+    "nuts": false
+   }
+  },
+  {
+   "id": "puff-puff",
+   "name": "Puff puff",
+   "aliases": [
+    "puff-puff"
+   ],
+   "pop": 10,
+   "tags": {
+    "sweet": true,
+    "dough": "fried",
+    "from": "other",
+    "fried": true,
+    "chocolate": false,
+    "fruit": false,
+    "cream": false,
+    "meat": false,
+    "shape": "round",
+    "handheld": true,
+    "breakfast": false,
+    "nuts": false
+   }
+  },
+  {
+   "id": "gougere",
+   "name": "Gougère",
+   "aliases": [
+    "gougeres"
+   ],
+   "pop": 5,
+   "tags": {
+    "sweet": false,
+    "dough": "choux",
+    "from": "france",
+    "fried": false,
+    "chocolate": false,
+    "fruit": false,
+    "cream": false,
+    "meat": false,
+    "shape": "round",
+    "handheld": true,
+    "breakfast": false,
+    "nuts": false
+   }
+  },
+  {
+   "id": "struffoli",
+   "name": "Struffoli",
+   "pop": 5,
+   "tags": {
+    "sweet": true,
+    "dough": "fried",
+    "from": "italy",
+    "fried": true,
+    "chocolate": false,
+    "fruit": false,
+    "cream": false,
+    "meat": false,
+    "shape": "round",
+    "handheld": false,
+    "breakfast": false,
+    "nuts": false
+   }
+  },
+  {
+   "id": "maple-bar",
+   "name": "Maple bar",
+   "pop": 5,
+   "tags": {
+    "sweet": true,
+    "dough": "fried",
+    "from": "usa",
+    "fried": true,
+    "chocolate": false,
+    "fruit": false,
+    "cream": false,
+    "meat": false,
+    "shape": "long",
+    "handheld": true,
+    "breakfast": true,
+    "nuts": false
+   }
+  },
+  {
+   "id": "sfincione",
+   "name": "Sfincione",
+   "pop": 3,
+   "tags": {
+    "sweet": false,
+    "dough": "yeast",
+    "from": "italy",
+    "fried": false,
+    "chocolate": false,
+    "fruit": false,
+    "cream": false,
+    "meat": false,
+    "shape": "square",
+    "handheld": true,
+    "breakfast": false,
+    "nuts": false
+   }
+  }
+ ]
+}

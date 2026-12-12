@@ -1,0 +1,50 @@
+{
+  "id": "f1driver-ferrari",
+  "area": "sport",
+  "prompt": "Name a Formula 1 driver",
+  "poolId": "f1driver",
+  "difficulty": "easy",
+  "vein": "Old greats who drove for Ferrari",
+  "filters": [
+    {
+      "rule": "Won 24 or more races",
+      "test": {
+        "tag": "wincount",
+        "op": ">=",
+        "value": 24
+      }
+    },
+    {
+      "rule": "Not best known for Red Bull",
+      "test": {
+        "tag": "team",
+        "op": "!=",
+        "value": "redbull"
+      }
+    },
+    {
+      "rule": "Retired",
+      "test": {
+        "tag": "active",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Debuted before 1990",
+      "test": {
+        "tag": "debut",
+        "op": "<",
+        "value": 1990
+      }
+    },
+    {
+      "rule": "Drove for Ferrari",
+      "test": {
+        "tag": "ferrari",
+        "op": "==",
+        "value": true
+      }
+    }
+  ]
+}

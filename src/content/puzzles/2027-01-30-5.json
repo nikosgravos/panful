@@ -1,0 +1,50 @@
+{
+  "id": "horrorgame-british",
+  "area": "games",
+  "prompt": "Name a horror video game",
+  "poolId": "horrorgame",
+  "difficulty": "hard",
+  "vein": "Recent British horror on Earth, no zombies",
+  "filters": [
+    {
+      "rule": "No zombies",
+      "test": {
+        "tag": "zombies",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Not an indie game",
+      "test": {
+        "tag": "indie",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "First game 2010 or later",
+      "test": {
+        "tag": "year",
+        "op": ">=",
+        "value": 2010
+      }
+    },
+    {
+      "rule": "Made in the UK",
+      "test": {
+        "tag": "from",
+        "op": "==",
+        "value": "uk"
+      }
+    },
+    {
+      "rule": "Not set in space",
+      "test": {
+        "tag": "space",
+        "op": "==",
+        "value": false
+      }
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "id": "camping-navigation",
+  "area": "home",
+  "prompt": "Name something you take camping",
+  "poolId": "camping",
+  "difficulty": "medium",
+  "vein": "Things that help you find your way",
+  "filters": [
+    {
+      "rule": "Not mainly used at night",
+      "test": {
+        "tag": "night",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Doesn't make a flame",
+      "test": {
+        "tag": "fire",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Fits in a pocket",
+      "test": {
+        "tag": "size",
+        "op": "==",
+        "value": "small"
+      }
+    },
+    {
+      "rule": "Not sharp",
+      "test": {
+        "tag": "sharp",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Helps you find your way",
+      "test": {
+        "tag": "use",
+        "op": "==",
+        "value": "navigation"
+      }
+    }
+  ]
+}

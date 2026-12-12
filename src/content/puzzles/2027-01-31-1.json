@@ -1,0 +1,50 @@
+{
+  "id": "berry-black",
+  "area": "nature",
+  "prompt": "Name a berry",
+  "poolId": "berry",
+  "difficulty": "easy",
+  "vein": "Thornless black berries from the Old World",
+  "filters": [
+    {
+      "rule": "Often made into jam",
+      "test": {
+        "tag": "jam",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "Doesn't grow on a low plant",
+      "test": {
+        "tag": "grows",
+        "op": "!=",
+        "value": "ground"
+      }
+    },
+    {
+      "rule": "Not native to the Americas",
+      "test": {
+        "tag": "native",
+        "op": "!=",
+        "value": "americas"
+      }
+    },
+    {
+      "rule": "Black when ripe",
+      "test": {
+        "tag": "colour",
+        "op": "==",
+        "value": "black"
+      }
+    },
+    {
+      "rule": "The plant has no thorns",
+      "test": {
+        "tag": "thorns",
+        "op": "==",
+        "value": false
+      }
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "id": "opera-tragic",
+  "area": "music",
+  "prompt": "Name an opera",
+  "poolId": "opera",
+  "difficulty": "hard",
+  "vein": "Later tragedies not titled after a hero",
+  "filters": [
+    {
+      "rule": "Composer not Italian",
+      "test": {
+        "tag": "composerfrom",
+        "op": "!=",
+        "value": "italy"
+      }
+    },
+    {
+      "rule": "First staged 1855 or later",
+      "test": {
+        "tag": "year",
+        "op": ">=",
+        "value": 1855
+      }
+    },
+    {
+      "rule": "Not set in Spain",
+      "test": {
+        "tag": "setin",
+        "op": "!=",
+        "value": "spain"
+      }
+    },
+    {
+      "rule": "A main character dies",
+      "test": {
+        "tag": "tragic",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "Not named after a character",
+      "test": {
+        "tag": "named",
+        "op": "==",
+        "value": false
+      }
+    }
+  ]
+}

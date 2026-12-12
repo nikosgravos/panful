@@ -1,0 +1,50 @@
+{
+  "id": "sportsgame-classics",
+  "area": "games",
+  "prompt": "Name a sports video game",
+  "poolId": "sportsgame",
+  "difficulty": "easy",
+  "vein": "Pre-2000 games with real stars, no NFL",
+  "filters": [
+    {
+      "rule": "Features real athletes",
+      "test": {
+        "tag": "realplayers",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "Title of two or more words",
+      "test": {
+        "tag": "words",
+        "op": ">=",
+        "value": 2
+      }
+    },
+    {
+      "rule": "Not published by 2K",
+      "test": {
+        "tag": "publisher",
+        "op": "!=",
+        "value": "2k"
+      }
+    },
+    {
+      "rule": "Not American football",
+      "test": {
+        "tag": "sport",
+        "op": "!=",
+        "value": "americanfootball"
+      }
+    },
+    {
+      "rule": "First game before 2000",
+      "test": {
+        "tag": "year",
+        "op": "<",
+        "value": 2000
+      }
+    }
+  ]
+}
