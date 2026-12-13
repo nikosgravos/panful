@@ -1,0 +1,1643 @@
+{
+ "id": "italiandish",
+ "title": "Italian dishes",
+ "rules": "A dish from Italian cooking, including Italian-American dishes (Lasagne, Risotto, Tiramisu). Plain ingredients (Mozzarella, Prosciutto) and pasta shapes on their own don't count. course = how it's usually eaten: starter, main, side, dessert. pasta = made with pasta. meat = contains meat (not fish). seafood = contains fish or seafood. cheese = cheese is a main ingredient (ricotta and mascarpone count). tomato = tomato is a main ingredient. baked = cooked in the oven. fried = fried. region = where in Italy it comes from: north, centre, south (Sicily and Sardinia count), all (all over Italy), abroad (Italian-American). namedplace = its name is a place (Bolognese, Milanese, Napoletana). egg = egg is a main ingredient. rice = made with rice. served = hot or cold, as usually served.",
+ "source": "Hand-made list: scripts/pools/lists/italiandish.txt (npm run pool:list italiandish)",
+ "built": "2026-12-13",
+ "answers": [
+  {
+   "id": "pizza-margherita",
+   "name": "Pizza margherita",
+   "aliases": [
+    "margherita",
+    "pizza",
+    "margherita pizza"
+   ],
+   "pop": 95,
+   "tags": {
+    "course": "main",
+    "pasta": false,
+    "meat": false,
+    "seafood": false,
+    "cheese": true,
+    "tomato": true,
+    "baked": true,
+    "fried": false,
+    "region": "south",
+    "namedplace": false,
+    "egg": false,
+    "rice": false,
+    "served": "hot"
+   }
+  },
+  {
+   "id": "lasagne",
+   "name": "Lasagne",
+   "aliases": [
+    "lasagna"
+   ],
+   "pop": 95,
+   "tags": {
+    "course": "main",
+    "pasta": true,
+    "meat": true,
+    "seafood": false,
+    "cheese": true,
+    "tomato": true,
+    "baked": true,
+    "fried": false,
+    "region": "north",
+    "namedplace": false,
+    "egg": false,
+    "rice": false,
+    "served": "hot"
+   }
+  },
+  {
+   "id": "spaghetti-bolognese",
+   "name": "Spaghetti bolognese",
+   "aliases": [
+    "spag bol",
+    "bolognese",
+    "spaghetti"
+   ],
+   "pop": 95,
+   "tags": {
+    "course": "main",
+    "pasta": true,
+    "meat": true,
+    "seafood": false,
+    "cheese": false,
+    "tomato": true,
+    "baked": false,
+    "fried": false,
+    "region": "north",
+    "namedplace": true,
+    "egg": false,
+    "rice": false,
+    "served": "hot"
+   }
+  },
+  {
+   "id": "tiramisu",
+   "name": "Tiramisu",
+   "aliases": [
+    "tiramisù"
+   ],
+   "pop": 90,
+   "tags": {
+    "course": "dessert",
+    "pasta": false,
+    "meat": false,
+    "seafood": false,
+    "cheese": true,
+    "tomato": false,
+    "baked": false,
+    "fried": false,
+    "region": "north",
+    "namedplace": false,
+    "egg": true,
+    "rice": false,
+    "served": "cold"
+   }
+  },
+  {
+   "id": "carbonara",
+   "name": "Carbonara",
+   "aliases": [
+    "spaghetti carbonara",
+    "pasta carbonara"
+   ],
+   "pop": 85,
+   "tags": {
+    "course": "main",
+    "pasta": true,
+    "meat": true,
+    "seafood": false,
+    "cheese": true,
+    "tomato": false,
+    "baked": false,
+    "fried": false,
+    "region": "centre",
+    "namedplace": false,
+    "egg": true,
+    "rice": false,
+    "served": "hot"
+   }
+  },
+  {
+   "id": "risotto",
+   "name": "Risotto",
+   "pop": 80,
+   "tags": {
+    "course": "main",
+    "pasta": false,
+    "meat": false,
+    "seafood": false,
+    "cheese": true,
+    "tomato": false,
+    "baked": false,
+    "fried": false,
+    "region": "north",
+    "namedplace": false,
+    "egg": false,
+    "rice": true,
+    "served": "hot"
+   }
+  },
+  {
+   "id": "gelato",
+   "name": "Gelato",
+   "aliases": [
+    "italian ice cream"
+   ],
+   "pop": 75,
+   "tags": {
+    "course": "dessert",
+    "pasta": false,
+    "meat": false,
+    "seafood": false,
+    "cheese": false,
+    "tomato": false,
+    "baked": false,
+    "fried": false,
+    "region": "centre",
+    "namedplace": false,
+    "egg": false,
+    "rice": false,
+    "served": "cold"
+   }
+  },
+  {
+   "id": "panna-cotta",
+   "name": "Panna cotta",
+   "aliases": [
+    "pannacotta"
+   ],
+   "pop": 70,
+   "tags": {
+    "course": "dessert",
+    "pasta": false,
+    "meat": false,
+    "seafood": false,
+    "cheese": false,
+    "tomato": false,
+    "baked": false,
+    "fried": false,
+    "region": "north",
+    "namedplace": false,
+    "egg": false,
+    "rice": false,
+    "served": "cold"
+   }
+  },
+  {
+   "id": "ravioli",
+   "name": "Ravioli",
+   "pop": 70,
+   "tags": {
+    "course": "main",
+    "pasta": true,
+    "meat": false,
+    "seafood": false,
+    "cheese": true,
+    "tomato": false,
+    "baked": false,
+    "fried": false,
+    "region": "north",
+    "namedplace": false,
+    "egg": false,
+    "rice": false,
+    "served": "hot"
+   }
+  },
+  {
+   "id": "bruschetta",
+   "name": "Bruschetta",
+   "pop": 70,
+   "tags": {
+    "course": "starter",
+    "pasta": false,
+    "meat": false,
+    "seafood": false,
+    "cheese": false,
+    "tomato": true,
+    "baked": false,
+    "fried": false,
+    "region": "centre",
+    "namedplace": false,
+    "egg": false,
+    "rice": false,
+    "served": "cold"
+   }
+  },
+  {
+   "id": "pepperoni-pizza",
+   "name": "Pepperoni pizza",
+   "aliases": [
+    "pepperoni"
+   ],
+   "pop": 70,
+   "tags": {
+    "course": "main",
+    "pasta": false,
+    "meat": true,
+    "seafood": false,
+    "cheese": true,
+    "tomato": true,
+    "baked": true,
+    "fried": false,
+    "region": "abroad",
+    "namedplace": false,
+    "egg": false,
+    "rice": false,
+    "served": "hot"
+   }
+  },
+  {
+   "id": "minestrone",
+   "name": "Minestrone",
+   "aliases": [
+    "minestrone soup"
+   ],
+   "pop": 65,
+   "tags": {
+    "course": "starter",
+    "pasta": false,
+    "meat": false,
+    "seafood": false,
+    "cheese": false,
+    "tomato": true,
+    "baked": false,
+    "fried": false,
+    "region": "all",
+    "namedplace": false,
+    "egg": false,
+    "rice": false,
+    "served": "hot"
+   }
+  },
+  {
+   "id": "gnocchi",
+   "name": "Gnocchi",
+   "pop": 65,
+   "tags": {
+    "course": "main",
+    "pasta": false,
+    "meat": false,
+    "seafood": false,
+    "cheese": false,
+    "tomato": false,
+    "baked": false,
+    "fried": false,
+    "region": "north",
+    "namedplace": false,
+    "egg": false,
+    "rice": false,
+    "served": "hot"
+   }
+  },
+  {
+   "id": "cannoli",
+   "name": "Cannoli",
+   "aliases": [
+    "cannolo"
+   ],
+   "pop": 65,
+   "tags": {
+    "course": "dessert",
+    "pasta": false,
+    "meat": false,
+    "seafood": false,
+    "cheese": true,
+    "tomato": false,
+    "baked": false,
+    "fried": true,
+    "region": "south",
+    "namedplace": false,
+    "egg": false,
+    "rice": false,
+    "served": "cold"
+   }
+  },
+  {
+   "id": "penne-arrabbiata",
+   "name": "Penne arrabbiata",
+   "aliases": [
+    "arrabbiata",
+    "pasta arrabbiata"
+   ],
+   "pop": 60,
+   "tags": {
+    "course": "main",
+    "pasta": true,
+    "meat": false,
+    "seafood": false,
+    "cheese": false,
+    "tomato": true,
+    "baked": false,
+    "fried": false,
+    "region": "centre",
+    "namedplace": false,
+    "egg": false,
+    "rice": false,
+    "served": "hot"
+   }
+  },
+  {
+   "id": "pesto-pasta",
+   "name": "Pesto pasta",
+   "aliases": [
+    "pesto",
+    "pasta al pesto",
+    "trofie al pesto"
+   ],
+   "pop": 60,
+   "tags": {
+    "course": "main",
+    "pasta": true,
+    "meat": false,
+    "seafood": false,
+    "cheese": true,
+    "tomato": false,
+    "baked": false,
+    "fried": false,
+    "region": "north",
+    "namedplace": false,
+    "egg": false,
+    "rice": false,
+    "served": "hot"
+   }
+  },
+  {
+   "id": "fettuccine-alfredo",
+   "name": "Fettuccine Alfredo",
+   "aliases": [
+    "alfredo",
+    "fettuccine"
+   ],
+   "pop": 60,
+   "tags": {
+    "course": "main",
+    "pasta": true,
+    "meat": false,
+    "seafood": false,
+    "cheese": true,
+    "tomato": false,
+    "baked": false,
+    "fried": false,
+    "region": "centre",
+    "namedplace": false,
+    "egg": false,
+    "rice": false,
+    "served": "hot"
+   }
+  },
+  {
+   "id": "calzone",
+   "name": "Calzone",
+   "pop": 55,
+   "tags": {
+    "course": "main",
+    "pasta": false,
+    "meat": true,
+    "seafood": false,
+    "cheese": true,
+    "tomato": true,
+    "baked": true,
+    "fried": false,
+    "region": "south",
+    "namedplace": false,
+    "egg": false,
+    "rice": false,
+    "served": "hot"
+   }
+  },
+  {
+   "id": "spaghetti-and-meatballs",
+   "name": "Spaghetti and meatballs",
+   "aliases": [
+    "meatballs"
+   ],
+   "pop": 55,
+   "tags": {
+    "course": "main",
+    "pasta": true,
+    "meat": true,
+    "seafood": false,
+    "cheese": false,
+    "tomato": true,
+    "baked": false,
+    "fried": false,
+    "region": "abroad",
+    "namedplace": false,
+    "egg": false,
+    "rice": false,
+    "served": "hot"
+   }
+  },
+  {
+   "id": "focaccia",
+   "name": "Focaccia",
+   "pop": 55,
+   "tags": {
+    "course": "side",
+    "pasta": false,
+    "meat": false,
+    "seafood": false,
+    "cheese": false,
+    "tomato": false,
+    "baked": true,
+    "fried": false,
+    "region": "north",
+    "namedplace": false,
+    "egg": false,
+    "rice": false,
+    "served": "cold"
+   }
+  },
+  {
+   "id": "arancini",
+   "name": "Arancini",
+   "aliases": [
+    "arancine",
+    "rice balls"
+   ],
+   "pop": 55,
+   "tags": {
+    "course": "starter",
+    "pasta": false,
+    "meat": true,
+    "seafood": false,
+    "cheese": true,
+    "tomato": false,
+    "baked": false,
+    "fried": true,
+    "region": "south",
+    "namedplace": false,
+    "egg": false,
+    "rice": true,
+    "served": "hot"
+   }
+  },
+  {
+   "id": "caprese-salad",
+   "name": "Caprese salad",
+   "aliases": [
+    "caprese",
+    "insalata caprese"
+   ],
+   "pop": 55,
+   "tags": {
+    "course": "starter",
+    "pasta": false,
+    "meat": false,
+    "seafood": false,
+    "cheese": true,
+    "tomato": true,
+    "baked": false,
+    "fried": false,
+    "region": "south",
+    "namedplace": true,
+    "egg": false,
+    "rice": false,
+    "served": "cold"
+   }
+  },
+  {
+   "id": "tortellini",
+   "name": "Tortellini",
+   "pop": 55,
+   "tags": {
+    "course": "main",
+    "pasta": true,
+    "meat": true,
+    "seafood": false,
+    "cheese": false,
+    "tomato": false,
+    "baked": false,
+    "fried": false,
+    "region": "north",
+    "namedplace": false,
+    "egg": false,
+    "rice": false,
+    "served": "hot"
+   }
+  },
+  {
+   "id": "panettone",
+   "name": "Panettone",
+   "pop": 55,
+   "tags": {
+    "course": "dessert",
+    "pasta": false,
+    "meat": false,
+    "seafood": false,
+    "cheese": false,
+    "tomato": false,
+    "baked": true,
+    "fried": false,
+    "region": "north",
+    "namedplace": false,
+    "egg": true,
+    "rice": false,
+    "served": "cold"
+   }
+  },
+  {
+   "id": "chicken-parmesan",
+   "name": "Chicken parmesan",
+   "aliases": [
+    "chicken parm",
+    "chicken parmigiana"
+   ],
+   "pop": 50,
+   "tags": {
+    "course": "main",
+    "pasta": false,
+    "meat": true,
+    "seafood": false,
+    "cheese": true,
+    "tomato": true,
+    "baked": true,
+    "fried": true,
+    "region": "abroad",
+    "namedplace": false,
+    "egg": false,
+    "rice": false,
+    "served": "hot"
+   }
+  },
+  {
+   "id": "biscotti",
+   "name": "Biscotti",
+   "aliases": [
+    "cantucci"
+   ],
+   "pop": 50,
+   "tags": {
+    "course": "dessert",
+    "pasta": false,
+    "meat": false,
+    "seafood": false,
+    "cheese": false,
+    "tomato": false,
+    "baked": true,
+    "fried": false,
+    "region": "centre",
+    "namedplace": false,
+    "egg": true,
+    "rice": false,
+    "served": "cold"
+   }
+  },
+  {
+   "id": "spaghetti-with-tomato-sauce",
+   "name": "Spaghetti with tomato sauce",
+   "aliases": [
+    "pasta al pomodoro",
+    "spaghetti al pomodoro",
+    "spaghetti pomodoro"
+   ],
+   "pop": 50,
+   "tags": {
+    "course": "main",
+    "pasta": true,
+    "meat": false,
+    "seafood": false,
+    "cheese": false,
+    "tomato": true,
+    "baked": false,
+    "fried": false,
+    "region": "all",
+    "namedplace": false,
+    "egg": false,
+    "rice": false,
+    "served": "hot"
+   }
+  },
+  {
+   "id": "ciabatta",
+   "name": "Ciabatta",
+   "pop": 45,
+   "tags": {
+    "course": "side",
+    "pasta": false,
+    "meat": false,
+    "seafood": false,
+    "cheese": false,
+    "tomato": false,
+    "baked": true,
+    "fried": false,
+    "region": "north",
+    "namedplace": false,
+    "egg": false,
+    "rice": false,
+    "served": "cold"
+   }
+  },
+  {
+   "id": "spaghetti-alle-vongole",
+   "name": "Spaghetti alle vongole",
+   "aliases": [
+    "vongole",
+    "spaghetti with clams"
+   ],
+   "pop": 45,
+   "tags": {
+    "course": "main",
+    "pasta": true,
+    "meat": false,
+    "seafood": true,
+    "cheese": false,
+    "tomato": false,
+    "baked": false,
+    "fried": false,
+    "region": "south",
+    "namedplace": false,
+    "egg": false,
+    "rice": false,
+    "served": "hot"
+   }
+  },
+  {
+   "id": "melanzane-alla-parmigiana",
+   "name": "Melanzane alla parmigiana",
+   "aliases": [
+    "aubergine parmigiana",
+    "eggplant parmesan",
+    "parmigiana"
+   ],
+   "pop": 45,
+   "tags": {
+    "course": "main",
+    "pasta": false,
+    "meat": false,
+    "seafood": false,
+    "cheese": true,
+    "tomato": true,
+    "baked": true,
+    "fried": true,
+    "region": "south",
+    "namedplace": false,
+    "egg": false,
+    "rice": false,
+    "served": "hot"
+   }
+  },
+  {
+   "id": "cacio-e-pepe",
+   "name": "Cacio e pepe",
+   "pop": 45,
+   "tags": {
+    "course": "main",
+    "pasta": true,
+    "meat": false,
+    "seafood": false,
+    "cheese": true,
+    "tomato": false,
+    "baked": false,
+    "fried": false,
+    "region": "centre",
+    "namedplace": false,
+    "egg": false,
+    "rice": false,
+    "served": "hot"
+   }
+  },
+  {
+   "id": "carpaccio",
+   "name": "Carpaccio",
+   "pop": 45,
+   "tags": {
+    "course": "starter",
+    "pasta": false,
+    "meat": true,
+    "seafood": false,
+    "cheese": true,
+    "tomato": false,
+    "baked": false,
+    "fried": false,
+    "region": "north",
+    "namedplace": false,
+    "egg": false,
+    "rice": false,
+    "served": "cold"
+   }
+  },
+  {
+   "id": "osso-buco",
+   "name": "Osso buco",
+   "aliases": [
+    "ossobuco"
+   ],
+   "pop": 45,
+   "tags": {
+    "course": "main",
+    "pasta": false,
+    "meat": true,
+    "seafood": false,
+    "cheese": false,
+    "tomato": false,
+    "baked": false,
+    "fried": false,
+    "region": "north",
+    "namedplace": false,
+    "egg": false,
+    "rice": false,
+    "served": "hot"
+   }
+  },
+  {
+   "id": "polenta",
+   "name": "Polenta",
+   "pop": 45,
+   "tags": {
+    "course": "side",
+    "pasta": false,
+    "meat": false,
+    "seafood": false,
+    "cheese": false,
+    "tomato": false,
+    "baked": false,
+    "fried": false,
+    "region": "north",
+    "namedplace": false,
+    "egg": false,
+    "rice": false,
+    "served": "hot"
+   }
+  },
+  {
+   "id": "cannelloni",
+   "name": "Cannelloni",
+   "pop": 45,
+   "tags": {
+    "course": "main",
+    "pasta": true,
+    "meat": true,
+    "seafood": false,
+    "cheese": true,
+    "tomato": true,
+    "baked": true,
+    "fried": false,
+    "region": "south",
+    "namedplace": false,
+    "egg": false,
+    "rice": false,
+    "served": "hot"
+   }
+  },
+  {
+   "id": "frittata",
+   "name": "Frittata",
+   "pop": 45,
+   "tags": {
+    "course": "main",
+    "pasta": false,
+    "meat": false,
+    "seafood": false,
+    "cheese": true,
+    "tomato": false,
+    "baked": false,
+    "fried": true,
+    "region": "all",
+    "namedplace": false,
+    "egg": true,
+    "rice": false,
+    "served": "hot"
+   }
+  },
+  {
+   "id": "antipasto",
+   "name": "Antipasto",
+   "aliases": [
+    "antipasti"
+   ],
+   "pop": 45,
+   "tags": {
+    "course": "starter",
+    "pasta": false,
+    "meat": true,
+    "seafood": false,
+    "cheese": true,
+    "tomato": false,
+    "baked": false,
+    "fried": false,
+    "region": "all",
+    "namedplace": false,
+    "egg": false,
+    "rice": false,
+    "served": "cold"
+   }
+  },
+  {
+   "id": "amatriciana",
+   "name": "Amatriciana",
+   "aliases": [
+    "bucatini all'amatriciana",
+    "pasta amatriciana"
+   ],
+   "pop": 40,
+   "tags": {
+    "course": "main",
+    "pasta": true,
+    "meat": true,
+    "seafood": false,
+    "cheese": true,
+    "tomato": true,
+    "baked": false,
+    "fried": false,
+    "region": "centre",
+    "namedplace": true,
+    "egg": false,
+    "rice": false,
+    "served": "hot"
+   }
+  },
+  {
+   "id": "puttanesca",
+   "name": "Puttanesca",
+   "aliases": [
+    "spaghetti puttanesca"
+   ],
+   "pop": 40,
+   "tags": {
+    "course": "main",
+    "pasta": true,
+    "meat": false,
+    "seafood": true,
+    "cheese": false,
+    "tomato": true,
+    "baked": false,
+    "fried": false,
+    "region": "south",
+    "namedplace": false,
+    "egg": false,
+    "rice": false,
+    "served": "hot"
+   }
+  },
+  {
+   "id": "aglio-e-olio",
+   "name": "Aglio e olio",
+   "aliases": [
+    "spaghetti aglio e olio"
+   ],
+   "pop": 40,
+   "tags": {
+    "course": "main",
+    "pasta": true,
+    "meat": false,
+    "seafood": false,
+    "cheese": false,
+    "tomato": false,
+    "baked": false,
+    "fried": false,
+    "region": "south",
+    "namedplace": false,
+    "egg": false,
+    "rice": false,
+    "served": "hot"
+   }
+  },
+  {
+   "id": "saltimbocca",
+   "name": "Saltimbocca",
+   "pop": 40,
+   "tags": {
+    "course": "main",
+    "pasta": false,
+    "meat": true,
+    "seafood": false,
+    "cheese": false,
+    "tomato": false,
+    "baked": false,
+    "fried": true,
+    "region": "centre",
+    "namedplace": false,
+    "egg": false,
+    "rice": false,
+    "served": "hot"
+   }
+  },
+  {
+   "id": "bistecca-alla-fiorentina",
+   "name": "Bistecca alla fiorentina",
+   "aliases": [
+    "florentine steak",
+    "fiorentina"
+   ],
+   "pop": 40,
+   "tags": {
+    "course": "main",
+    "pasta": false,
+    "meat": true,
+    "seafood": false,
+    "cheese": false,
+    "tomato": false,
+    "baked": false,
+    "fried": false,
+    "region": "centre",
+    "namedplace": true,
+    "egg": false,
+    "rice": false,
+    "served": "hot"
+   }
+  },
+  {
+   "id": "porchetta",
+   "name": "Porchetta",
+   "pop": 40,
+   "tags": {
+    "course": "main",
+    "pasta": false,
+    "meat": true,
+    "seafood": false,
+    "cheese": false,
+    "tomato": false,
+    "baked": true,
+    "fried": false,
+    "region": "centre",
+    "namedplace": false,
+    "egg": false,
+    "rice": false,
+    "served": "hot"
+   }
+  },
+  {
+   "id": "tagliatelle-al-ragu",
+   "name": "Tagliatelle al ragù",
+   "aliases": [
+    "tagliatelle bolognese",
+    "tagliatelle al ragu"
+   ],
+   "pop": 40,
+   "tags": {
+    "course": "main",
+    "pasta": true,
+    "meat": true,
+    "seafood": false,
+    "cheese": false,
+    "tomato": true,
+    "baked": false,
+    "fried": false,
+    "region": "north",
+    "namedplace": false,
+    "egg": false,
+    "rice": false,
+    "served": "hot"
+   }
+  },
+  {
+   "id": "pizza-quattro-formaggi",
+   "name": "Pizza quattro formaggi",
+   "aliases": [
+    "four cheese pizza",
+    "quattro formaggi"
+   ],
+   "pop": 40,
+   "tags": {
+    "course": "main",
+    "pasta": false,
+    "meat": false,
+    "seafood": false,
+    "cheese": true,
+    "tomato": false,
+    "baked": true,
+    "fried": false,
+    "region": "all",
+    "namedplace": false,
+    "egg": false,
+    "rice": false,
+    "served": "hot"
+   }
+  },
+  {
+   "id": "pizza-napoletana",
+   "name": "Pizza napoletana",
+   "aliases": [
+    "neapolitan pizza"
+   ],
+   "pop": 40,
+   "tags": {
+    "course": "main",
+    "pasta": false,
+    "meat": false,
+    "seafood": false,
+    "cheese": true,
+    "tomato": true,
+    "baked": true,
+    "fried": false,
+    "region": "south",
+    "namedplace": true,
+    "egg": false,
+    "rice": false,
+    "served": "hot"
+   }
+  },
+  {
+   "id": "affogato",
+   "name": "Affogato",
+   "pop": 40,
+   "tags": {
+    "course": "dessert",
+    "pasta": false,
+    "meat": false,
+    "seafood": false,
+    "cheese": false,
+    "tomato": false,
+    "baked": false,
+    "fried": false,
+    "region": "all",
+    "namedplace": false,
+    "egg": false,
+    "rice": false,
+    "served": "cold"
+   }
+  },
+  {
+   "id": "garlic-bread",
+   "name": "Garlic bread",
+   "pop": 40,
+   "tags": {
+    "course": "side",
+    "pasta": false,
+    "meat": false,
+    "seafood": false,
+    "cheese": false,
+    "tomato": false,
+    "baked": true,
+    "fried": false,
+    "region": "abroad",
+    "namedplace": false,
+    "egg": false,
+    "rice": false,
+    "served": "hot"
+   }
+  },
+  {
+   "id": "risotto-alla-milanese",
+   "name": "Risotto alla milanese",
+   "aliases": [
+    "saffron risotto"
+   ],
+   "pop": 35,
+   "tags": {
+    "course": "main",
+    "pasta": false,
+    "meat": false,
+    "seafood": false,
+    "cheese": true,
+    "tomato": false,
+    "baked": false,
+    "fried": false,
+    "region": "north",
+    "namedplace": true,
+    "egg": false,
+    "rice": true,
+    "served": "hot"
+   }
+  },
+  {
+   "id": "cotoletta-alla-milanese",
+   "name": "Cotoletta alla milanese",
+   "aliases": [
+    "veal milanese",
+    "milanese"
+   ],
+   "pop": 35,
+   "tags": {
+    "course": "main",
+    "pasta": false,
+    "meat": true,
+    "seafood": false,
+    "cheese": false,
+    "tomato": false,
+    "baked": false,
+    "fried": true,
+    "region": "north",
+    "namedplace": true,
+    "egg": false,
+    "rice": false,
+    "served": "hot"
+   }
+  },
+  {
+   "id": "pasta-alla-norma",
+   "name": "Pasta alla norma",
+   "aliases": [
+    "norma"
+   ],
+   "pop": 35,
+   "tags": {
+    "course": "main",
+    "pasta": true,
+    "meat": false,
+    "seafood": false,
+    "cheese": true,
+    "tomato": true,
+    "baked": false,
+    "fried": true,
+    "region": "south",
+    "namedplace": false,
+    "egg": false,
+    "rice": false,
+    "served": "hot"
+   }
+  },
+  {
+   "id": "fritto-misto",
+   "name": "Fritto misto",
+   "pop": 35,
+   "tags": {
+    "course": "main",
+    "pasta": false,
+    "meat": false,
+    "seafood": true,
+    "cheese": false,
+    "tomato": false,
+    "baked": false,
+    "fried": true,
+    "region": "south",
+    "namedplace": false,
+    "egg": false,
+    "rice": false,
+    "served": "hot"
+   }
+  },
+  {
+   "id": "baked-ziti",
+   "name": "Baked ziti",
+   "aliases": [
+    "ziti"
+   ],
+   "pop": 35,
+   "tags": {
+    "course": "main",
+    "pasta": true,
+    "meat": true,
+    "seafood": false,
+    "cheese": true,
+    "tomato": true,
+    "baked": true,
+    "fried": false,
+    "region": "abroad",
+    "namedplace": false,
+    "egg": false,
+    "rice": false,
+    "served": "hot"
+   }
+  },
+  {
+   "id": "shrimp-scampi",
+   "name": "Shrimp scampi",
+   "aliases": [
+    "scampi"
+   ],
+   "pop": 35,
+   "tags": {
+    "course": "main",
+    "pasta": true,
+    "meat": false,
+    "seafood": true,
+    "cheese": false,
+    "tomato": false,
+    "baked": false,
+    "fried": false,
+    "region": "abroad",
+    "namedplace": false,
+    "egg": false,
+    "rice": false,
+    "served": "hot"
+   }
+  },
+  {
+   "id": "grissini",
+   "name": "Grissini",
+   "aliases": [
+    "breadsticks"
+   ],
+   "pop": 35,
+   "tags": {
+    "course": "side",
+    "pasta": false,
+    "meat": false,
+    "seafood": false,
+    "cheese": false,
+    "tomato": false,
+    "baked": true,
+    "fried": false,
+    "region": "north",
+    "namedplace": false,
+    "egg": false,
+    "rice": false,
+    "served": "cold"
+   }
+  },
+  {
+   "id": "granita",
+   "name": "Granita",
+   "pop": 35,
+   "tags": {
+    "course": "dessert",
+    "pasta": false,
+    "meat": false,
+    "seafood": false,
+    "cheese": false,
+    "tomato": false,
+    "baked": false,
+    "fried": false,
+    "region": "south",
+    "namedplace": false,
+    "egg": false,
+    "rice": false,
+    "served": "cold"
+   }
+  },
+  {
+   "id": "vitello-tonnato",
+   "name": "Vitello tonnato",
+   "pop": 30,
+   "tags": {
+    "course": "starter",
+    "pasta": false,
+    "meat": true,
+    "seafood": true,
+    "cheese": false,
+    "tomato": false,
+    "baked": false,
+    "fried": false,
+    "region": "north",
+    "namedplace": false,
+    "egg": true,
+    "rice": false,
+    "served": "cold"
+   }
+  },
+  {
+   "id": "pasta-e-fagioli",
+   "name": "Pasta e fagioli",
+   "aliases": [
+    "pasta fazool"
+   ],
+   "pop": 30,
+   "tags": {
+    "course": "starter",
+    "pasta": true,
+    "meat": false,
+    "seafood": false,
+    "cheese": false,
+    "tomato": true,
+    "baked": false,
+    "fried": false,
+    "region": "all",
+    "namedplace": false,
+    "egg": false,
+    "rice": false,
+    "served": "hot"
+   }
+  },
+  {
+   "id": "ribollita",
+   "name": "Ribollita",
+   "pop": 30,
+   "tags": {
+    "course": "starter",
+    "pasta": false,
+    "meat": false,
+    "seafood": false,
+    "cheese": false,
+    "tomato": true,
+    "baked": false,
+    "fried": false,
+    "region": "centre",
+    "namedplace": false,
+    "egg": false,
+    "rice": false,
+    "served": "hot"
+   }
+  },
+  {
+   "id": "panzanella",
+   "name": "Panzanella",
+   "pop": 30,
+   "tags": {
+    "course": "starter",
+    "pasta": false,
+    "meat": false,
+    "seafood": false,
+    "cheese": false,
+    "tomato": true,
+    "baked": false,
+    "fried": false,
+    "region": "centre",
+    "namedplace": false,
+    "egg": false,
+    "rice": false,
+    "served": "cold"
+   }
+  },
+  {
+   "id": "pandoro",
+   "name": "Pandoro",
+   "pop": 30,
+   "tags": {
+    "course": "dessert",
+    "pasta": false,
+    "meat": false,
+    "seafood": false,
+    "cheese": false,
+    "tomato": false,
+    "baked": true,
+    "fried": false,
+    "region": "north",
+    "namedplace": false,
+    "egg": true,
+    "rice": false,
+    "served": "cold"
+   }
+  },
+  {
+   "id": "zabaglione",
+   "name": "Zabaglione",
+   "aliases": [
+    "zabaione"
+   ],
+   "pop": 30,
+   "tags": {
+    "course": "dessert",
+    "pasta": false,
+    "meat": false,
+    "seafood": false,
+    "cheese": false,
+    "tomato": false,
+    "baked": false,
+    "fried": false,
+    "region": "north",
+    "namedplace": false,
+    "egg": true,
+    "rice": false,
+    "served": "hot"
+   }
+  },
+  {
+   "id": "cassata",
+   "name": "Cassata",
+   "aliases": [
+    "cassata siciliana"
+   ],
+   "pop": 30,
+   "tags": {
+    "course": "dessert",
+    "pasta": false,
+    "meat": false,
+    "seafood": false,
+    "cheese": true,
+    "tomato": false,
+    "baked": false,
+    "fried": false,
+    "region": "south",
+    "namedplace": false,
+    "egg": false,
+    "rice": false,
+    "served": "cold"
+   }
+  },
+  {
+   "id": "pasta-primavera",
+   "name": "Pasta primavera",
+   "aliases": [
+    "primavera"
+   ],
+   "pop": 30,
+   "tags": {
+    "course": "main",
+    "pasta": true,
+    "meat": false,
+    "seafood": false,
+    "cheese": true,
+    "tomato": false,
+    "baked": false,
+    "fried": false,
+    "region": "abroad",
+    "namedplace": false,
+    "egg": false,
+    "rice": false,
+    "served": "hot"
+   }
+  },
+  {
+   "id": "crostini",
+   "name": "Crostini",
+   "pop": 30,
+   "tags": {
+    "course": "starter",
+    "pasta": false,
+    "meat": false,
+    "seafood": false,
+    "cheese": false,
+    "tomato": false,
+    "baked": true,
+    "fried": false,
+    "region": "centre",
+    "namedplace": false,
+    "egg": false,
+    "rice": false,
+    "served": "cold"
+   }
+  },
+  {
+   "id": "pizza-marinara",
+   "name": "Pizza marinara",
+   "pop": 30,
+   "tags": {
+    "course": "main",
+    "pasta": false,
+    "meat": false,
+    "seafood": false,
+    "cheese": false,
+    "tomato": true,
+    "baked": true,
+    "fried": false,
+    "region": "south",
+    "namedplace": false,
+    "egg": false,
+    "rice": false,
+    "served": "hot"
+   }
+  },
+  {
+   "id": "caponata",
+   "name": "Caponata",
+   "pop": 30,
+   "tags": {
+    "course": "side",
+    "pasta": false,
+    "meat": false,
+    "seafood": false,
+    "cheese": false,
+    "tomato": true,
+    "baked": false,
+    "fried": true,
+    "region": "south",
+    "namedplace": false,
+    "egg": false,
+    "rice": false,
+    "served": "cold"
+   }
+  },
+  {
+   "id": "semifreddo",
+   "name": "Semifreddo",
+   "pop": 30,
+   "tags": {
+    "course": "dessert",
+    "pasta": false,
+    "meat": false,
+    "seafood": false,
+    "cheese": false,
+    "tomato": false,
+    "baked": false,
+    "fried": false,
+    "region": "all",
+    "namedplace": false,
+    "egg": true,
+    "rice": false,
+    "served": "cold"
+   }
+  },
+  {
+   "id": "seafood-risotto",
+   "name": "Seafood risotto",
+   "aliases": [
+    "risotto ai frutti di mare"
+   ],
+   "pop": 30,
+   "tags": {
+    "course": "main",
+    "pasta": false,
+    "meat": false,
+    "seafood": true,
+    "cheese": false,
+    "tomato": false,
+    "baked": false,
+    "fried": false,
+    "region": "all",
+    "namedplace": false,
+    "egg": false,
+    "rice": true,
+    "served": "hot"
+   }
+  },
+  {
+   "id": "sfogliatella",
+   "name": "Sfogliatella",
+   "aliases": [
+    "sfogliatelle"
+   ],
+   "pop": 25,
+   "tags": {
+    "course": "dessert",
+    "pasta": false,
+    "meat": false,
+    "seafood": false,
+    "cheese": true,
+    "tomato": false,
+    "baked": true,
+    "fried": false,
+    "region": "south",
+    "namedplace": false,
+    "egg": false,
+    "rice": false,
+    "served": "cold"
+   }
+  },
+  {
+   "id": "zeppole",
+   "name": "Zeppole",
+   "pop": 25,
+   "tags": {
+    "course": "dessert",
+    "pasta": false,
+    "meat": false,
+    "seafood": false,
+    "cheese": false,
+    "tomato": false,
+    "baked": false,
+    "fried": true,
+    "region": "south",
+    "namedplace": false,
+    "egg": true,
+    "rice": false,
+    "served": "hot"
+   }
+  },
+  {
+   "id": "stromboli",
+   "name": "Stromboli",
+   "pop": 25,
+   "tags": {
+    "course": "main",
+    "pasta": false,
+    "meat": true,
+    "seafood": false,
+    "cheese": true,
+    "tomato": false,
+    "baked": true,
+    "fried": false,
+    "region": "abroad",
+    "namedplace": false,
+    "egg": false,
+    "rice": false,
+    "served": "hot"
+   }
+  },
+  {
+   "id": "suppli",
+   "name": "Supplì",
+   "aliases": [
+    "suppli"
+   ],
+   "pop": 20,
+   "tags": {
+    "course": "starter",
+    "pasta": false,
+    "meat": true,
+    "seafood": false,
+    "cheese": true,
+    "tomato": true,
+    "baked": false,
+    "fried": true,
+    "region": "centre",
+    "namedplace": false,
+    "egg": false,
+    "rice": true,
+    "served": "hot"
+   }
+  },
+  {
+   "id": "lasagne-verde",
+   "name": "Lasagne verde",
+   "aliases": [
+    "green lasagne"
+   ],
+   "pop": 20,
+   "tags": {
+    "course": "main",
+    "pasta": true,
+    "meat": true,
+    "seafood": false,
+    "cheese": true,
+    "tomato": false,
+    "baked": true,
+    "fried": false,
+    "region": "north",
+    "namedplace": false,
+    "egg": false,
+    "rice": false,
+    "served": "hot"
+   }
+  }
+ ]
+}

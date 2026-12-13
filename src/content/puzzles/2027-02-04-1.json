@@ -1,0 +1,50 @@
+{
+  "id": "seat-plain",
+  "area": "home",
+  "prompt": "Name a type of chair or seat",
+  "poolId": "seat",
+  "difficulty": "easy",
+  "vein": "Bare armless seats not made of wood",
+  "filters": [
+    {
+      "rule": "Stands on two or more legs",
+      "test": {
+        "tag": "legs",
+        "op": ">=",
+        "value": 2
+      }
+    },
+    {
+      "rule": "Seats one or two people",
+      "test": {
+        "tag": "people",
+        "op": "!=",
+        "value": "many"
+      }
+    },
+    {
+      "rule": "Not padded",
+      "test": {
+        "tag": "padded",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "No armrests",
+      "test": {
+        "tag": "arms",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Not made of wood",
+      "test": {
+        "tag": "material",
+        "op": "!=",
+        "value": "wood"
+      }
+    }
+  ]
+}

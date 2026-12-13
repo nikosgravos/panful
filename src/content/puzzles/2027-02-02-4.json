@@ -1,0 +1,50 @@
+{
+  "id": "f2p-finland",
+  "area": "games",
+  "prompt": "Name a free video game",
+  "poolId": "f2p",
+  "difficulty": "medium",
+  "vein": "Newer Finnish phone games you play online",
+  "filters": [
+    {
+      "rule": "Out in 2015 or later",
+      "test": {
+        "tag": "year",
+        "op": ">=",
+        "value": 2015
+      }
+    },
+    {
+      "rule": "Not a battle royale",
+      "test": {
+        "tag": "genre",
+        "op": "!=",
+        "value": "battleroyale"
+      }
+    },
+    {
+      "rule": "Playable on phones",
+      "test": {
+        "tag": "phone",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "Played with or against others",
+      "test": {
+        "tag": "online",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "Made in Finland",
+      "test": {
+        "tag": "fromcountry",
+        "op": "==",
+        "value": "finland"
+      }
+    }
+  ]
+}

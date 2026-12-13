@@ -1,0 +1,50 @@
+{
+  "id": "novel-narrators",
+  "area": "culture",
+  "prompt": "Name a novel",
+  "poolId": "novel",
+  "difficulty": "medium",
+  "vein": "Women's first-person novels named for the hero",
+  "filters": [
+    {
+      "rule": "Not by an American author",
+      "test": {
+        "tag": "fromcountry",
+        "op": "!=",
+        "value": "usa"
+      }
+    },
+    {
+      "rule": "Published before 1920",
+      "test": {
+        "tag": "year",
+        "op": "<",
+        "value": 1920
+      }
+    },
+    {
+      "rule": "Title names the main character",
+      "test": {
+        "tag": "herotitle",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "Told by an \"I\" narrator",
+      "test": {
+        "tag": "firstperson",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "Written by a woman",
+      "test": {
+        "tag": "womanauthor",
+        "op": "==",
+        "value": true
+      }
+    }
+  ]
+}

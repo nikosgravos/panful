@@ -1,0 +1,1419 @@
+{
+ "id": "dynasty",
+ "title": "Royal and imperial dynasties",
+ "rules": "A ruling family or dynasty of kings, emperors, sultans or caliphs (Tudor, Ming, Romanov, Ottoman). Single rulers and empires named only by country don't count. region = where it ruled: europe, middleeast (with Persia and Turkey), africa (Egypt counts), southasia, centralasia, china, eastasia (Japan, Korea and Southeast Asia). founded = the year it came to power (negative for BC). reigning = still reigns somewhere today. emperor = its rulers' main title was emperor (or the same rank: Roman emperors, Chinese emperors, Mughals, Ottoman padishahs). namedperson = named after a person, usually its founder or ancestor. england = ruled England or Britain. muslim = its rulers were Muslim. duration = about how many years it ruled. overthrown = its rule ended by revolution, conquest, defeat or being deposed (dying out or still reigning doesn't count).",
+ "source": "Hand-made list: scripts/pools/lists/dynasty.txt (npm run pool:list dynasty)",
+ "built": "2026-12-13",
+ "answers": [
+  {
+   "id": "tudor",
+   "name": "Tudor",
+   "aliases": [
+    "tudors",
+    "house of tudor"
+   ],
+   "pop": 95,
+   "tags": {
+    "region": "europe",
+    "founded": 1485,
+    "reigning": false,
+    "emperor": false,
+    "namedperson": true,
+    "england": true,
+    "muslim": false,
+    "duration": 118,
+    "overthrown": false
+   }
+  },
+  {
+   "id": "ming",
+   "name": "Ming",
+   "aliases": [
+    "ming dynasty"
+   ],
+   "pop": 90,
+   "tags": {
+    "region": "china",
+    "founded": 1368,
+    "reigning": false,
+    "emperor": true,
+    "namedperson": false,
+    "england": false,
+    "muslim": false,
+    "duration": 276,
+    "overthrown": true
+   }
+  },
+  {
+   "id": "windsor",
+   "name": "Windsor",
+   "aliases": [
+    "house of windsor"
+   ],
+   "pop": 80,
+   "tags": {
+    "region": "europe",
+    "founded": 1917,
+    "reigning": true,
+    "emperor": false,
+    "namedperson": false,
+    "england": true,
+    "muslim": false,
+    "duration": 109,
+    "overthrown": false
+   }
+  },
+  {
+   "id": "romanov",
+   "name": "Romanov",
+   "aliases": [
+    "romanovs",
+    "house of romanov"
+   ],
+   "pop": 80,
+   "tags": {
+    "region": "europe",
+    "founded": 1613,
+    "reigning": false,
+    "emperor": true,
+    "namedperson": true,
+    "england": false,
+    "muslim": false,
+    "duration": 304,
+    "overthrown": true
+   }
+  },
+  {
+   "id": "ottoman",
+   "name": "Ottoman",
+   "aliases": [
+    "ottomans",
+    "house of osman"
+   ],
+   "pop": 75,
+   "tags": {
+    "region": "middleeast",
+    "founded": 1299,
+    "reigning": false,
+    "emperor": true,
+    "namedperson": true,
+    "england": false,
+    "muslim": true,
+    "duration": 623,
+    "overthrown": true
+   }
+  },
+  {
+   "id": "qing",
+   "name": "Qing",
+   "aliases": [
+    "qing dynasty",
+    "manchu"
+   ],
+   "pop": 70,
+   "tags": {
+    "region": "china",
+    "founded": 1644,
+    "reigning": false,
+    "emperor": true,
+    "namedperson": false,
+    "england": false,
+    "muslim": false,
+    "duration": 268,
+    "overthrown": true
+   }
+  },
+  {
+   "id": "habsburg",
+   "name": "Habsburg",
+   "aliases": [
+    "hapsburg",
+    "house of habsburg"
+   ],
+   "pop": 70,
+   "tags": {
+    "region": "europe",
+    "founded": 1273,
+    "reigning": false,
+    "emperor": true,
+    "namedperson": false,
+    "england": false,
+    "muslim": false,
+    "duration": 645,
+    "overthrown": true
+   }
+  },
+  {
+   "id": "han",
+   "name": "Han",
+   "aliases": [
+    "han dynasty"
+   ],
+   "pop": 65,
+   "tags": {
+    "region": "china",
+    "founded": -202,
+    "reigning": false,
+    "emperor": true,
+    "namedperson": false,
+    "england": false,
+    "muslim": false,
+    "duration": 422,
+    "overthrown": true
+   }
+  },
+  {
+   "id": "stuart",
+   "name": "Stuart",
+   "aliases": [
+    "stuarts",
+    "house of stuart",
+    "stewart"
+   ],
+   "pop": 60,
+   "tags": {
+    "region": "europe",
+    "founded": 1371,
+    "reigning": false,
+    "emperor": false,
+    "namedperson": false,
+    "england": true,
+    "muslim": false,
+    "duration": 343,
+    "overthrown": false
+   }
+  },
+  {
+   "id": "tang",
+   "name": "Tang",
+   "aliases": [
+    "tang dynasty"
+   ],
+   "pop": 60,
+   "tags": {
+    "region": "china",
+    "founded": 618,
+    "reigning": false,
+    "emperor": true,
+    "namedperson": false,
+    "england": false,
+    "muslim": false,
+    "duration": 289,
+    "overthrown": true
+   }
+  },
+  {
+   "id": "medici",
+   "name": "Medici",
+   "aliases": [
+    "the medici",
+    "house of medici"
+   ],
+   "pop": 60,
+   "tags": {
+    "region": "europe",
+    "founded": 1434,
+    "reigning": false,
+    "emperor": false,
+    "namedperson": false,
+    "england": false,
+    "muslim": false,
+    "duration": 303,
+    "overthrown": false
+   }
+  },
+  {
+   "id": "mughal",
+   "name": "Mughal",
+   "aliases": [
+    "mughals",
+    "moghul"
+   ],
+   "pop": 55,
+   "tags": {
+    "region": "southasia",
+    "founded": 1526,
+    "reigning": false,
+    "emperor": true,
+    "namedperson": false,
+    "england": false,
+    "muslim": true,
+    "duration": 331,
+    "overthrown": true
+   }
+  },
+  {
+   "id": "plantagenet",
+   "name": "Plantagenet",
+   "aliases": [
+    "plantagenets",
+    "house of plantagenet",
+    "angevin"
+   ],
+   "pop": 50,
+   "tags": {
+    "region": "europe",
+    "founded": 1154,
+    "reigning": false,
+    "emperor": false,
+    "namedperson": true,
+    "england": true,
+    "muslim": false,
+    "duration": 331,
+    "overthrown": true
+   }
+  },
+  {
+   "id": "bourbon",
+   "name": "Bourbon",
+   "aliases": [
+    "house of bourbon"
+   ],
+   "pop": 50,
+   "tags": {
+    "region": "europe",
+    "founded": 1589,
+    "reigning": true,
+    "emperor": false,
+    "namedperson": false,
+    "england": false,
+    "muslim": false,
+    "duration": 436,
+    "overthrown": false
+   }
+  },
+  {
+   "id": "song",
+   "name": "Song",
+   "aliases": [
+    "song dynasty"
+   ],
+   "pop": 50,
+   "tags": {
+    "region": "china",
+    "founded": 960,
+    "reigning": false,
+    "emperor": true,
+    "namedperson": false,
+    "england": false,
+    "muslim": false,
+    "duration": 319,
+    "overthrown": true
+   }
+  },
+  {
+   "id": "bonaparte",
+   "name": "Bonaparte",
+   "aliases": [
+    "house of bonaparte"
+   ],
+   "pop": 50,
+   "tags": {
+    "region": "europe",
+    "founded": 1804,
+    "reigning": false,
+    "emperor": true,
+    "namedperson": true,
+    "england": false,
+    "muslim": false,
+    "duration": 66,
+    "overthrown": true
+   }
+  },
+  {
+   "id": "qin",
+   "name": "Qin",
+   "aliases": [
+    "qin dynasty"
+   ],
+   "pop": 45,
+   "tags": {
+    "region": "china",
+    "founded": -221,
+    "reigning": false,
+    "emperor": true,
+    "namedperson": false,
+    "england": false,
+    "muslim": false,
+    "duration": 15,
+    "overthrown": true
+   }
+  },
+  {
+   "id": "tokugawa",
+   "name": "Tokugawa",
+   "aliases": [
+    "tokugawa shogunate",
+    "tokugawa clan"
+   ],
+   "pop": 45,
+   "tags": {
+    "region": "eastasia",
+    "founded": 1603,
+    "reigning": false,
+    "emperor": false,
+    "namedperson": false,
+    "england": false,
+    "muslim": false,
+    "duration": 265,
+    "overthrown": true
+   }
+  },
+  {
+   "id": "hanover",
+   "name": "Hanover",
+   "aliases": [
+    "house of hanover",
+    "hanoverians"
+   ],
+   "pop": 40,
+   "tags": {
+    "region": "europe",
+    "founded": 1714,
+    "reigning": false,
+    "emperor": false,
+    "namedperson": false,
+    "england": true,
+    "muslim": false,
+    "duration": 187,
+    "overthrown": false
+   }
+  },
+  {
+   "id": "yuan",
+   "name": "Yuan",
+   "aliases": [
+    "yuan dynasty"
+   ],
+   "pop": 40,
+   "tags": {
+    "region": "china",
+    "founded": 1271,
+    "reigning": false,
+    "emperor": true,
+    "namedperson": false,
+    "england": false,
+    "muslim": false,
+    "duration": 97,
+    "overthrown": true
+   }
+  },
+  {
+   "id": "ptolemaic",
+   "name": "Ptolemaic",
+   "aliases": [
+    "ptolemies",
+    "ptolemy"
+   ],
+   "pop": 40,
+   "tags": {
+    "region": "africa",
+    "founded": -305,
+    "reigning": false,
+    "emperor": false,
+    "namedperson": true,
+    "england": false,
+    "muslim": false,
+    "duration": 275,
+    "overthrown": true
+   }
+  },
+  {
+   "id": "saud",
+   "name": "Saud",
+   "aliases": [
+    "house of saud",
+    "al saud"
+   ],
+   "pop": 40,
+   "tags": {
+    "region": "middleeast",
+    "founded": 1727,
+    "reigning": true,
+    "emperor": false,
+    "namedperson": true,
+    "england": false,
+    "muslim": true,
+    "duration": 299,
+    "overthrown": false
+   }
+  },
+  {
+   "id": "york",
+   "name": "York",
+   "aliases": [
+    "house of york"
+   ],
+   "pop": 35,
+   "tags": {
+    "region": "europe",
+    "founded": 1461,
+    "reigning": false,
+    "emperor": false,
+    "namedperson": false,
+    "england": true,
+    "muslim": false,
+    "duration": 24,
+    "overthrown": true
+   }
+  },
+  {
+   "id": "lancaster",
+   "name": "Lancaster",
+   "aliases": [
+    "house of lancaster"
+   ],
+   "pop": 35,
+   "tags": {
+    "region": "europe",
+    "founded": 1399,
+    "reigning": false,
+    "emperor": false,
+    "namedperson": false,
+    "england": true,
+    "muslim": false,
+    "duration": 62,
+    "overthrown": true
+   }
+  },
+  {
+   "id": "normans",
+   "name": "Normans",
+   "aliases": [
+    "norman dynasty",
+    "house of normandy"
+   ],
+   "pop": 35,
+   "tags": {
+    "region": "europe",
+    "founded": 1066,
+    "reigning": false,
+    "emperor": false,
+    "namedperson": false,
+    "england": true,
+    "muslim": false,
+    "duration": 88,
+    "overthrown": false
+   }
+  },
+  {
+   "id": "zhou",
+   "name": "Zhou",
+   "aliases": [
+    "zhou dynasty"
+   ],
+   "pop": 35,
+   "tags": {
+    "region": "china",
+    "founded": -1046,
+    "reigning": false,
+    "emperor": false,
+    "namedperson": false,
+    "england": false,
+    "muslim": false,
+    "duration": 790,
+    "overthrown": true
+   }
+  },
+  {
+   "id": "carolingian",
+   "name": "Carolingian",
+   "aliases": [
+    "carolingians"
+   ],
+   "pop": 35,
+   "tags": {
+    "region": "europe",
+    "founded": 751,
+    "reigning": false,
+    "emperor": true,
+    "namedperson": true,
+    "england": false,
+    "muslim": false,
+    "duration": 236,
+    "overthrown": false
+   }
+  },
+  {
+   "id": "hohenzollern",
+   "name": "Hohenzollern",
+   "aliases": [
+    "house of hohenzollern"
+   ],
+   "pop": 35,
+   "tags": {
+    "region": "europe",
+    "founded": 1415,
+    "reigning": false,
+    "emperor": false,
+    "namedperson": false,
+    "england": false,
+    "muslim": false,
+    "duration": 503,
+    "overthrown": true
+   }
+  },
+  {
+   "id": "yamato",
+   "name": "Yamato",
+   "aliases": [
+    "imperial house of japan",
+    "chrysanthemum throne"
+   ],
+   "pop": 35,
+   "tags": {
+    "region": "eastasia",
+    "founded": -660,
+    "reigning": true,
+    "emperor": true,
+    "namedperson": false,
+    "england": false,
+    "muslim": false,
+    "duration": 2686,
+    "overthrown": false
+   }
+  },
+  {
+   "id": "joseon",
+   "name": "Joseon",
+   "aliases": [
+    "joseon dynasty",
+    "yi dynasty"
+   ],
+   "pop": 35,
+   "tags": {
+    "region": "eastasia",
+    "founded": 1392,
+    "reigning": false,
+    "emperor": false,
+    "namedperson": false,
+    "england": false,
+    "muslim": false,
+    "duration": 518,
+    "overthrown": true
+   }
+  },
+  {
+   "id": "julio-claudian",
+   "name": "Julio-Claudian",
+   "aliases": [
+    "julio-claudians"
+   ],
+   "pop": 35,
+   "tags": {
+    "region": "europe",
+    "founded": -27,
+    "reigning": false,
+    "emperor": true,
+    "namedperson": true,
+    "england": false,
+    "muslim": false,
+    "duration": 95,
+    "overthrown": true
+   }
+  },
+  {
+   "id": "shang",
+   "name": "Shang",
+   "aliases": [
+    "shang dynasty"
+   ],
+   "pop": 30,
+   "tags": {
+    "region": "china",
+    "founded": -1600,
+    "reigning": false,
+    "emperor": false,
+    "namedperson": false,
+    "england": false,
+    "muslim": false,
+    "duration": 554,
+    "overthrown": true
+   }
+  },
+  {
+   "id": "valois",
+   "name": "Valois",
+   "aliases": [
+    "house of valois"
+   ],
+   "pop": 30,
+   "tags": {
+    "region": "europe",
+    "founded": 1328,
+    "reigning": false,
+    "emperor": false,
+    "namedperson": false,
+    "england": false,
+    "muslim": false,
+    "duration": 261,
+    "overthrown": false
+   }
+  },
+  {
+   "id": "abbasid",
+   "name": "Abbasid",
+   "aliases": [
+    "abbasids"
+   ],
+   "pop": 30,
+   "tags": {
+    "region": "middleeast",
+    "founded": 750,
+    "reigning": false,
+    "emperor": false,
+    "namedperson": true,
+    "england": false,
+    "muslim": true,
+    "duration": 508,
+    "overthrown": true
+   }
+  },
+  {
+   "id": "umayyad",
+   "name": "Umayyad",
+   "aliases": [
+    "umayyads"
+   ],
+   "pop": 30,
+   "tags": {
+    "region": "middleeast",
+    "founded": 661,
+    "reigning": false,
+    "emperor": false,
+    "namedperson": true,
+    "england": false,
+    "muslim": true,
+    "duration": 89,
+    "overthrown": true
+   }
+  },
+  {
+   "id": "pahlavi",
+   "name": "Pahlavi",
+   "aliases": [
+    "pahlavis"
+   ],
+   "pop": 30,
+   "tags": {
+    "region": "middleeast",
+    "founded": 1925,
+    "reigning": false,
+    "emperor": false,
+    "namedperson": false,
+    "england": false,
+    "muslim": true,
+    "duration": 54,
+    "overthrown": true
+   }
+  },
+  {
+   "id": "grimaldi",
+   "name": "Grimaldi",
+   "aliases": [
+    "house of grimaldi"
+   ],
+   "pop": 30,
+   "tags": {
+    "region": "europe",
+    "founded": 1297,
+    "reigning": true,
+    "emperor": false,
+    "namedperson": true,
+    "england": false,
+    "muslim": false,
+    "duration": 729,
+    "overthrown": false
+   }
+  },
+  {
+   "id": "capetian",
+   "name": "Capetian",
+   "aliases": [
+    "capetians"
+   ],
+   "pop": 25,
+   "tags": {
+    "region": "europe",
+    "founded": 987,
+    "reigning": false,
+    "emperor": false,
+    "namedperson": true,
+    "england": false,
+    "muslim": false,
+    "duration": 341,
+    "overthrown": false
+   }
+  },
+  {
+   "id": "merovingian",
+   "name": "Merovingian",
+   "aliases": [
+    "merovingians"
+   ],
+   "pop": 25,
+   "tags": {
+    "region": "europe",
+    "founded": 457,
+    "reigning": false,
+    "emperor": false,
+    "namedperson": true,
+    "england": false,
+    "muslim": false,
+    "duration": 294,
+    "overthrown": true
+   }
+  },
+  {
+   "id": "maurya",
+   "name": "Maurya",
+   "aliases": [
+    "mauryan"
+   ],
+   "pop": 25,
+   "tags": {
+    "region": "southasia",
+    "founded": -322,
+    "reigning": false,
+    "emperor": true,
+    "namedperson": false,
+    "england": false,
+    "muslim": false,
+    "duration": 137,
+    "overthrown": true
+   }
+  },
+  {
+   "id": "achaemenid",
+   "name": "Achaemenid",
+   "aliases": [
+    "achaemenids"
+   ],
+   "pop": 25,
+   "tags": {
+    "region": "middleeast",
+    "founded": -550,
+    "reigning": false,
+    "emperor": true,
+    "namedperson": true,
+    "england": false,
+    "muslim": false,
+    "duration": 220,
+    "overthrown": true
+   }
+  },
+  {
+   "id": "orange-nassau",
+   "name": "Orange-Nassau",
+   "aliases": [
+    "house of orange",
+    "house of orange-nassau"
+   ],
+   "pop": 25,
+   "tags": {
+    "region": "europe",
+    "founded": 1544,
+    "reigning": true,
+    "emperor": false,
+    "namedperson": false,
+    "england": false,
+    "muslim": false,
+    "duration": 482,
+    "overthrown": false
+   }
+  },
+  {
+   "id": "saxe-coburg-and-gotha",
+   "name": "Saxe-Coburg and Gotha",
+   "aliases": [
+    "saxe-coburg"
+   ],
+   "pop": 25,
+   "tags": {
+    "region": "europe",
+    "founded": 1831,
+    "reigning": true,
+    "emperor": false,
+    "namedperson": false,
+    "england": false,
+    "muslim": false,
+    "duration": 195,
+    "overthrown": false
+   }
+  },
+  {
+   "id": "rurik",
+   "name": "Rurik",
+   "aliases": [
+    "rurikids"
+   ],
+   "pop": 20,
+   "tags": {
+    "region": "europe",
+    "founded": 862,
+    "reigning": false,
+    "emperor": false,
+    "namedperson": true,
+    "england": false,
+    "muslim": false,
+    "duration": 736,
+    "overthrown": false
+   }
+  },
+  {
+   "id": "sui",
+   "name": "Sui",
+   "aliases": [
+    "sui dynasty"
+   ],
+   "pop": 20,
+   "tags": {
+    "region": "china",
+    "founded": 581,
+    "reigning": false,
+    "emperor": true,
+    "namedperson": false,
+    "england": false,
+    "muslim": false,
+    "duration": 37,
+    "overthrown": true
+   }
+  },
+  {
+   "id": "gupta",
+   "name": "Gupta",
+   "aliases": [
+    "gupta empire"
+   ],
+   "pop": 20,
+   "tags": {
+    "region": "southasia",
+    "founded": 320,
+    "reigning": false,
+    "emperor": true,
+    "namedperson": true,
+    "england": false,
+    "muslim": false,
+    "duration": 230,
+    "overthrown": false
+   }
+  },
+  {
+   "id": "savoy",
+   "name": "Savoy",
+   "aliases": [
+    "house of savoy"
+   ],
+   "pop": 20,
+   "tags": {
+    "region": "europe",
+    "founded": 1003,
+    "reigning": false,
+    "emperor": false,
+    "namedperson": false,
+    "england": false,
+    "muslim": false,
+    "duration": 943,
+    "overthrown": true
+   }
+  },
+  {
+   "id": "sassanid",
+   "name": "Sassanid",
+   "aliases": [
+    "sasanian",
+    "sassanids"
+   ],
+   "pop": 20,
+   "tags": {
+    "region": "middleeast",
+    "founded": 224,
+    "reigning": false,
+    "emperor": true,
+    "namedperson": true,
+    "england": false,
+    "muslim": false,
+    "duration": 427,
+    "overthrown": true
+   }
+  },
+  {
+   "id": "seleucid",
+   "name": "Seleucid",
+   "aliases": [
+    "seleucids"
+   ],
+   "pop": 20,
+   "tags": {
+    "region": "middleeast",
+    "founded": -312,
+    "reigning": false,
+    "emperor": false,
+    "namedperson": true,
+    "england": false,
+    "muslim": false,
+    "duration": 249,
+    "overthrown": true
+   }
+  },
+  {
+   "id": "safavid",
+   "name": "Safavid",
+   "aliases": [
+    "safavids"
+   ],
+   "pop": 20,
+   "tags": {
+    "region": "middleeast",
+    "founded": 1501,
+    "reigning": false,
+    "emperor": false,
+    "namedperson": true,
+    "england": false,
+    "muslim": true,
+    "duration": 235,
+    "overthrown": true
+   }
+  },
+  {
+   "id": "hashemite",
+   "name": "Hashemite",
+   "aliases": [
+    "hashemites"
+   ],
+   "pop": 20,
+   "tags": {
+    "region": "middleeast",
+    "founded": 1916,
+    "reigning": true,
+    "emperor": false,
+    "namedperson": true,
+    "england": false,
+    "muslim": true,
+    "duration": 110,
+    "overthrown": false
+   }
+  },
+  {
+   "id": "goryeo",
+   "name": "Goryeo",
+   "aliases": [
+    "koryo"
+   ],
+   "pop": 20,
+   "tags": {
+    "region": "eastasia",
+    "founded": 918,
+    "reigning": false,
+    "emperor": false,
+    "namedperson": false,
+    "england": false,
+    "muslim": false,
+    "duration": 474,
+    "overthrown": true
+   }
+  },
+  {
+   "id": "bernadotte",
+   "name": "Bernadotte",
+   "aliases": [
+    "house of bernadotte"
+   ],
+   "pop": 20,
+   "tags": {
+    "region": "europe",
+    "founded": 1818,
+    "reigning": true,
+    "emperor": false,
+    "namedperson": true,
+    "england": false,
+    "muslim": false,
+    "duration": 208,
+    "overthrown": false
+   }
+  },
+  {
+   "id": "mamluk",
+   "name": "Mamluk",
+   "aliases": [
+    "mamluks"
+   ],
+   "pop": 20,
+   "tags": {
+    "region": "africa",
+    "founded": 1250,
+    "reigning": false,
+    "emperor": false,
+    "namedperson": false,
+    "england": false,
+    "muslim": true,
+    "duration": 267,
+    "overthrown": true
+   }
+  },
+  {
+   "id": "chola",
+   "name": "Chola",
+   "aliases": [
+    "chola dynasty"
+   ],
+   "pop": 15,
+   "tags": {
+    "region": "southasia",
+    "founded": 848,
+    "reigning": false,
+    "emperor": false,
+    "namedperson": false,
+    "england": false,
+    "muslim": false,
+    "duration": 431,
+    "overthrown": true
+   }
+  },
+  {
+   "id": "fatimid",
+   "name": "Fatimid",
+   "aliases": [
+    "fatimids"
+   ],
+   "pop": 15,
+   "tags": {
+    "region": "africa",
+    "founded": 909,
+    "reigning": false,
+    "emperor": false,
+    "namedperson": true,
+    "england": false,
+    "muslim": true,
+    "duration": 262,
+    "overthrown": true
+   }
+  },
+  {
+   "id": "qajar",
+   "name": "Qajar",
+   "aliases": [
+    "qajars"
+   ],
+   "pop": 15,
+   "tags": {
+    "region": "middleeast",
+    "founded": 1789,
+    "reigning": false,
+    "emperor": false,
+    "namedperson": false,
+    "england": false,
+    "muslim": true,
+    "duration": 136,
+    "overthrown": true
+   }
+  },
+  {
+   "id": "nguyen",
+   "name": "Nguyen",
+   "aliases": [
+    "nguyen dynasty"
+   ],
+   "pop": 15,
+   "tags": {
+    "region": "eastasia",
+    "founded": 1802,
+    "reigning": false,
+    "emperor": true,
+    "namedperson": false,
+    "england": false,
+    "muslim": false,
+    "duration": 143,
+    "overthrown": true
+   }
+  },
+  {
+   "id": "chakri",
+   "name": "Chakri",
+   "aliases": [
+    "chakri dynasty"
+   ],
+   "pop": 15,
+   "tags": {
+    "region": "eastasia",
+    "founded": 1782,
+    "reigning": true,
+    "emperor": false,
+    "namedperson": false,
+    "england": false,
+    "muslim": false,
+    "duration": 244,
+    "overthrown": false
+   }
+  },
+  {
+   "id": "wittelsbach",
+   "name": "Wittelsbach",
+   "aliases": [
+    "house of wittelsbach"
+   ],
+   "pop": 15,
+   "tags": {
+    "region": "europe",
+    "founded": 1180,
+    "reigning": false,
+    "emperor": false,
+    "namedperson": false,
+    "england": false,
+    "muslim": false,
+    "duration": 738,
+    "overthrown": true
+   }
+  },
+  {
+   "id": "jagiellon",
+   "name": "Jagiellon",
+   "aliases": [
+    "jagiellonian",
+    "jagiellonians"
+   ],
+   "pop": 15,
+   "tags": {
+    "region": "europe",
+    "founded": 1386,
+    "reigning": false,
+    "emperor": false,
+    "namedperson": true,
+    "england": false,
+    "muslim": false,
+    "duration": 186,
+    "overthrown": false
+   }
+  },
+  {
+   "id": "flavian",
+   "name": "Flavian",
+   "aliases": [
+    "flavians"
+   ],
+   "pop": 15,
+   "tags": {
+    "region": "europe",
+    "founded": 69,
+    "reigning": false,
+    "emperor": true,
+    "namedperson": true,
+    "england": false,
+    "muslim": false,
+    "duration": 27,
+    "overthrown": true
+   }
+  },
+  {
+   "id": "solomonic",
+   "name": "Solomonic",
+   "aliases": [
+    "solomonic dynasty"
+   ],
+   "pop": 15,
+   "tags": {
+    "region": "africa",
+    "founded": 1270,
+    "reigning": false,
+    "emperor": true,
+    "namedperson": true,
+    "england": false,
+    "muslim": false,
+    "duration": 704,
+    "overthrown": true
+   }
+  },
+  {
+   "id": "alaouite",
+   "name": "Alaouite",
+   "aliases": [
+    "alaouite dynasty"
+   ],
+   "pop": 15,
+   "tags": {
+    "region": "africa",
+    "founded": 1631,
+    "reigning": true,
+    "emperor": false,
+    "namedperson": false,
+    "england": false,
+    "muslim": true,
+    "duration": 395,
+    "overthrown": false
+   }
+  },
+  {
+   "id": "timurid",
+   "name": "Timurid",
+   "aliases": [
+    "timurids"
+   ],
+   "pop": 15,
+   "tags": {
+    "region": "centralasia",
+    "founded": 1370,
+    "reigning": false,
+    "emperor": false,
+    "namedperson": true,
+    "england": false,
+    "muslim": true,
+    "duration": 137,
+    "overthrown": true
+   }
+  },
+  {
+   "id": "seljuk",
+   "name": "Seljuk",
+   "aliases": [
+    "seljuks"
+   ],
+   "pop": 15,
+   "tags": {
+    "region": "middleeast",
+    "founded": 1037,
+    "reigning": false,
+    "emperor": false,
+    "namedperson": true,
+    "england": false,
+    "muslim": true,
+    "duration": 157,
+    "overthrown": true
+   }
+  },
+  {
+   "id": "ayyubid",
+   "name": "Ayyubid",
+   "aliases": [
+    "ayyubids"
+   ],
+   "pop": 15,
+   "tags": {
+    "region": "middleeast",
+    "founded": 1171,
+    "reigning": false,
+    "emperor": false,
+    "namedperson": true,
+    "england": false,
+    "muslim": true,
+    "duration": 89,
+    "overthrown": true
+   }
+  },
+  {
+   "id": "severan",
+   "name": "Severan",
+   "aliases": [
+    "severans"
+   ],
+   "pop": 10,
+   "tags": {
+    "region": "europe",
+    "founded": 193,
+    "reigning": false,
+    "emperor": true,
+    "namedperson": true,
+    "england": false,
+    "muslim": false,
+    "duration": 42,
+    "overthrown": true
+   }
+  },
+  {
+   "id": "komnenos",
+   "name": "Komnenos",
+   "aliases": [
+    "comnenus",
+    "komnenian"
+   ],
+   "pop": 10,
+   "tags": {
+    "region": "europe",
+    "founded": 1081,
+    "reigning": false,
+    "emperor": true,
+    "namedperson": false,
+    "england": false,
+    "muslim": false,
+    "duration": 104,
+    "overthrown": true
+   }
+  },
+  {
+   "id": "palaiologos",
+   "name": "Palaiologos",
+   "aliases": [
+    "palaeologus"
+   ],
+   "pop": 10,
+   "tags": {
+    "region": "europe",
+    "founded": 1259,
+    "reigning": false,
+    "emperor": true,
+    "namedperson": false,
+    "england": false,
+    "muslim": false,
+    "duration": 194,
+    "overthrown": true
+   }
+  },
+  {
+   "id": "glucksburg",
+   "name": "Glücksburg",
+   "aliases": [
+    "house of glucksburg",
+    "glucksburg"
+   ],
+   "pop": 10,
+   "tags": {
+    "region": "europe",
+    "founded": 1863,
+    "reigning": true,
+    "emperor": false,
+    "namedperson": false,
+    "england": false,
+    "muslim": false,
+    "duration": 163,
+    "overthrown": false
+   }
+  },
+  {
+   "id": "trastamara",
+   "name": "Trastámara",
+   "aliases": [
+    "trastamara"
+   ],
+   "pop": 10,
+   "tags": {
+    "region": "europe",
+    "founded": 1369,
+    "reigning": false,
+    "emperor": false,
+    "namedperson": false,
+    "england": false,
+    "muslim": false,
+    "duration": 186,
+    "overthrown": false
+   }
+  },
+  {
+   "id": "sforza",
+   "name": "Sforza",
+   "aliases": [
+    "house of sforza"
+   ],
+   "pop": 10,
+   "tags": {
+    "region": "europe",
+    "founded": 1450,
+    "reigning": false,
+    "emperor": false,
+    "namedperson": false,
+    "england": false,
+    "muslim": false,
+    "duration": 85,
+    "overthrown": true
+   }
+  }
+ ]
+}

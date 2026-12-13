@@ -1,0 +1,50 @@
+{
+  "id": "capital-southern",
+  "area": "world",
+  "prompt": "Name a capital city",
+  "poolId": "capital",
+  "difficulty": "medium",
+  "vein": "Southern capitals that aren't the biggest city",
+  "filters": [
+    {
+      "rule": "Never hosted the Olympics",
+      "test": {
+        "tag": "olympic",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Not in Europe",
+      "test": {
+        "tag": "continent",
+        "op": "!=",
+        "value": "europe"
+      }
+    },
+    {
+      "rule": "Not its country's biggest city",
+      "test": {
+        "tag": "biggest",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "130 m or more above sea level",
+      "test": {
+        "tag": "elevation",
+        "op": ">=",
+        "value": 130
+      }
+    },
+    {
+      "rule": "In the Southern Hemisphere",
+      "test": {
+        "tag": "southern",
+        "op": "==",
+        "value": true
+      }
+    }
+  ]
+}

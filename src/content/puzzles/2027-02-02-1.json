@@ -1,0 +1,50 @@
+{
+  "id": "pet-rodents",
+  "area": "home",
+  "prompt": "Name a pet",
+  "poolId": "pet",
+  "difficulty": "easy",
+  "vein": "Small furry rodents that die young",
+  "filters": [
+    {
+      "rule": "Has four or more legs",
+      "test": {
+        "tag": "legs",
+        "op": ">=",
+        "value": 4
+      }
+    },
+    {
+      "rule": "Lives under 14 years",
+      "test": {
+        "tag": "lifespan",
+        "op": "<",
+        "value": 14
+      }
+    },
+    {
+      "rule": "Not cat-to-big-dog size",
+      "test": {
+        "tag": "size",
+        "op": "!=",
+        "value": "medium"
+      }
+    },
+    {
+      "rule": "Has fur",
+      "test": {
+        "tag": "fur",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "A rodent",
+      "test": {
+        "tag": "rodent",
+        "op": "==",
+        "value": true
+      }
+    }
+  ]
+}

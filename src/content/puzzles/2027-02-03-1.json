@@ -1,0 +1,50 @@
+{
+  "id": "italiandish-tomato",
+  "area": "food",
+  "prompt": "Name an Italian dish",
+  "poolId": "italiandish",
+  "difficulty": "easy",
+  "vein": "Meat-free tomato dishes without cheese",
+  "filters": [
+    {
+      "rule": "Not from southern Italy",
+      "test": {
+        "tag": "region",
+        "op": "!=",
+        "value": "south"
+      }
+    },
+    {
+      "rule": "No meat in it",
+      "test": {
+        "tag": "meat",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Cheese isn't a main part",
+      "test": {
+        "tag": "cheese",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Not a dessert",
+      "test": {
+        "tag": "course",
+        "op": "!=",
+        "value": "dessert"
+      }
+    },
+    {
+      "rule": "Tomato is a main part",
+      "test": {
+        "tag": "tomato",
+        "op": "==",
+        "value": true
+      }
+    }
+  ]
+}

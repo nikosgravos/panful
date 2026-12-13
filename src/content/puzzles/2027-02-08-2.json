@@ -1,0 +1,50 @@
+{
+  "id": "themepark-disneyusa",
+  "area": "world",
+  "prompt": "Name a theme park",
+  "poolId": "themepark",
+  "difficulty": "easy",
+  "vein": "US Disney resort parks without a castle",
+  "filters": [
+    {
+      "rule": "In the USA",
+      "test": {
+        "tag": "country",
+        "op": "==",
+        "value": "usa"
+      }
+    },
+    {
+      "rule": "Opened in 1960 or later",
+      "test": {
+        "tag": "opened",
+        "op": ">=",
+        "value": 1960
+      }
+    },
+    {
+      "rule": "Not run by Universal",
+      "test": {
+        "tag": "owner",
+        "op": "!=",
+        "value": "universal"
+      }
+    },
+    {
+      "rule": "No castle centrepiece",
+      "test": {
+        "tag": "castle",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Part of a multi-park resort",
+      "test": {
+        "tag": "resortpark",
+        "op": "==",
+        "value": true
+      }
+    }
+  ]
+}

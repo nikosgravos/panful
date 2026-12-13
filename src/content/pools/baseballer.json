@@ -1,0 +1,1633 @@
+{
+ "id": "baseballer",
+ "title": "Baseball players",
+ "rules": "A famous Major League Baseball player, past or present, by name. position = pitcher, catcher, infield (first, second, third base or shortstop), outfield, or two-way (pitched and hit as a regular). country = the country they were born in. era = when they played most: early (before 1950), mid (1950 to 1979), late (1980 to 2004), modern (2005 on). yankee = played for the New York Yankees. hof = in the Baseball Hall of Fame. active = still playing in 2026. mvp = has won a league MVP award (the 1920s League Award counts, the 1910s Chalmers Award does not). hr500 = hit 500 or more career home runs. nickname = best known by a nickname (Babe, Yogi, A-Rod). oneclub = spent his whole career with one club. lefty = bats left-handed (switch hitters count as no).",
+ "source": "Hand-made list: scripts/pools/lists/baseballer.txt (npm run pool:list baseballer)",
+ "built": "2026-12-13",
+ "answers": [
+  {
+   "id": "babe-ruth",
+   "name": "Babe Ruth",
+   "aliases": [
+    "ruth",
+    "the babe"
+   ],
+   "pop": 98,
+   "tags": {
+    "position": "outfield",
+    "country": "usa",
+    "era": "early",
+    "yankee": true,
+    "hof": true,
+    "active": false,
+    "mvp": true,
+    "hr500": true,
+    "nickname": true,
+    "oneclub": false,
+    "lefty": true
+   }
+  },
+  {
+   "id": "derek-jeter",
+   "name": "Derek Jeter",
+   "aliases": [
+    "jeter"
+   ],
+   "pop": 85,
+   "tags": {
+    "position": "infield",
+    "country": "usa",
+    "era": "late",
+    "yankee": true,
+    "hof": true,
+    "active": false,
+    "mvp": false,
+    "hr500": false,
+    "nickname": false,
+    "oneclub": true,
+    "lefty": false
+   }
+  },
+  {
+   "id": "jackie-robinson",
+   "name": "Jackie Robinson",
+   "aliases": [
+    "robinson"
+   ],
+   "pop": 85,
+   "tags": {
+    "position": "infield",
+    "country": "usa",
+    "era": "mid",
+    "yankee": false,
+    "hof": true,
+    "active": false,
+    "mvp": true,
+    "hr500": false,
+    "nickname": false,
+    "oneclub": true,
+    "lefty": false
+   }
+  },
+  {
+   "id": "shohei-ohtani",
+   "name": "Shohei Ohtani",
+   "aliases": [
+    "ohtani"
+   ],
+   "pop": 80,
+   "tags": {
+    "position": "two-way",
+    "country": "japan",
+    "era": "modern",
+    "yankee": false,
+    "hof": false,
+    "active": true,
+    "mvp": true,
+    "hr500": false,
+    "nickname": false,
+    "oneclub": false,
+    "lefty": true
+   }
+  },
+  {
+   "id": "mickey-mantle",
+   "name": "Mickey Mantle",
+   "aliases": [
+    "mantle"
+   ],
+   "pop": 75,
+   "tags": {
+    "position": "outfield",
+    "country": "usa",
+    "era": "mid",
+    "yankee": true,
+    "hof": true,
+    "active": false,
+    "mvp": true,
+    "hr500": true,
+    "nickname": false,
+    "oneclub": true,
+    "lefty": false
+   }
+  },
+  {
+   "id": "lou-gehrig",
+   "name": "Lou Gehrig",
+   "aliases": [
+    "gehrig"
+   ],
+   "pop": 75,
+   "tags": {
+    "position": "infield",
+    "country": "usa",
+    "era": "early",
+    "yankee": true,
+    "hof": true,
+    "active": false,
+    "mvp": true,
+    "hr500": false,
+    "nickname": false,
+    "oneclub": true,
+    "lefty": true
+   }
+  },
+  {
+   "id": "hank-aaron",
+   "name": "Hank Aaron",
+   "aliases": [
+    "aaron",
+    "hammerin' hank"
+   ],
+   "pop": 70,
+   "tags": {
+    "position": "outfield",
+    "country": "usa",
+    "era": "mid",
+    "yankee": false,
+    "hof": true,
+    "active": false,
+    "mvp": true,
+    "hr500": true,
+    "nickname": false,
+    "oneclub": false,
+    "lefty": false
+   }
+  },
+  {
+   "id": "joe-dimaggio",
+   "name": "Joe DiMaggio",
+   "aliases": [
+    "dimaggio",
+    "joltin' joe"
+   ],
+   "pop": 70,
+   "tags": {
+    "position": "outfield",
+    "country": "usa",
+    "era": "early",
+    "yankee": true,
+    "hof": true,
+    "active": false,
+    "mvp": true,
+    "hr500": false,
+    "nickname": false,
+    "oneclub": true,
+    "lefty": false
+   }
+  },
+  {
+   "id": "willie-mays",
+   "name": "Willie Mays",
+   "aliases": [
+    "mays"
+   ],
+   "pop": 65,
+   "tags": {
+    "position": "outfield",
+    "country": "usa",
+    "era": "mid",
+    "yankee": false,
+    "hof": true,
+    "active": false,
+    "mvp": true,
+    "hr500": true,
+    "nickname": false,
+    "oneclub": false,
+    "lefty": false
+   }
+  },
+  {
+   "id": "barry-bonds",
+   "name": "Barry Bonds",
+   "aliases": [
+    "bonds"
+   ],
+   "pop": 65,
+   "tags": {
+    "position": "outfield",
+    "country": "usa",
+    "era": "late",
+    "yankee": false,
+    "hof": false,
+    "active": false,
+    "mvp": true,
+    "hr500": true,
+    "nickname": false,
+    "oneclub": false,
+    "lefty": true
+   }
+  },
+  {
+   "id": "aaron-judge",
+   "name": "Aaron Judge",
+   "aliases": [
+    "judge"
+   ],
+   "pop": 65,
+   "tags": {
+    "position": "outfield",
+    "country": "usa",
+    "era": "modern",
+    "yankee": true,
+    "hof": false,
+    "active": true,
+    "mvp": true,
+    "hr500": false,
+    "nickname": false,
+    "oneclub": true,
+    "lefty": false
+   }
+  },
+  {
+   "id": "ty-cobb",
+   "name": "Ty Cobb",
+   "aliases": [
+    "cobb"
+   ],
+   "pop": 60,
+   "tags": {
+    "position": "outfield",
+    "country": "usa",
+    "era": "early",
+    "yankee": false,
+    "hof": true,
+    "active": false,
+    "mvp": true,
+    "hr500": false,
+    "nickname": false,
+    "oneclub": false,
+    "lefty": true
+   }
+  },
+  {
+   "id": "ted-williams",
+   "name": "Ted Williams",
+   "pop": 60,
+   "tags": {
+    "position": "outfield",
+    "country": "usa",
+    "era": "early",
+    "yankee": false,
+    "hof": true,
+    "active": false,
+    "mvp": true,
+    "hr500": true,
+    "nickname": false,
+    "oneclub": true,
+    "lefty": true
+   }
+  },
+  {
+   "id": "pete-rose",
+   "name": "Pete Rose",
+   "aliases": [
+    "rose",
+    "charlie hustle"
+   ],
+   "pop": 60,
+   "tags": {
+    "position": "infield",
+    "country": "usa",
+    "era": "mid",
+    "yankee": false,
+    "hof": false,
+    "active": false,
+    "mvp": true,
+    "hr500": false,
+    "nickname": false,
+    "oneclub": false,
+    "lefty": false
+   }
+  },
+  {
+   "id": "yogi-berra",
+   "name": "Yogi Berra",
+   "aliases": [
+    "yogi",
+    "berra"
+   ],
+   "pop": 60,
+   "tags": {
+    "position": "catcher",
+    "country": "usa",
+    "era": "mid",
+    "yankee": true,
+    "hof": true,
+    "active": false,
+    "mvp": true,
+    "hr500": false,
+    "nickname": true,
+    "oneclub": false,
+    "lefty": true
+   }
+  },
+  {
+   "id": "alex-rodriguez",
+   "name": "Alex Rodriguez",
+   "aliases": [
+    "a-rod",
+    "arod"
+   ],
+   "pop": 55,
+   "tags": {
+    "position": "infield",
+    "country": "usa",
+    "era": "late",
+    "yankee": true,
+    "hof": false,
+    "active": false,
+    "mvp": true,
+    "hr500": true,
+    "nickname": true,
+    "oneclub": false,
+    "lefty": false
+   }
+  },
+  {
+   "id": "ken-griffey-jr",
+   "name": "Ken Griffey Jr.",
+   "aliases": [
+    "ken griffey",
+    "griffey",
+    "junior"
+   ],
+   "pop": 55,
+   "tags": {
+    "position": "outfield",
+    "country": "usa",
+    "era": "late",
+    "yankee": false,
+    "hof": true,
+    "active": false,
+    "mvp": true,
+    "hr500": true,
+    "nickname": false,
+    "oneclub": false,
+    "lefty": true
+   }
+  },
+  {
+   "id": "mike-trout",
+   "name": "Mike Trout",
+   "aliases": [
+    "trout"
+   ],
+   "pop": 55,
+   "tags": {
+    "position": "outfield",
+    "country": "usa",
+    "era": "modern",
+    "yankee": false,
+    "hof": false,
+    "active": true,
+    "mvp": true,
+    "hr500": false,
+    "nickname": false,
+    "oneclub": true,
+    "lefty": false
+   }
+  },
+  {
+   "id": "roberto-clemente",
+   "name": "Roberto Clemente",
+   "aliases": [
+    "clemente"
+   ],
+   "pop": 55,
+   "tags": {
+    "position": "outfield",
+    "country": "puerto rico",
+    "era": "mid",
+    "yankee": false,
+    "hof": true,
+    "active": false,
+    "mvp": true,
+    "hr500": false,
+    "nickname": false,
+    "oneclub": true,
+    "lefty": false
+   }
+  },
+  {
+   "id": "cy-young",
+   "name": "Cy Young",
+   "pop": 55,
+   "tags": {
+    "position": "pitcher",
+    "country": "usa",
+    "era": "early",
+    "yankee": false,
+    "hof": true,
+    "active": false,
+    "mvp": false,
+    "hr500": false,
+    "nickname": true,
+    "oneclub": false,
+    "lefty": false
+   }
+  },
+  {
+   "id": "nolan-ryan",
+   "name": "Nolan Ryan",
+   "aliases": [
+    "ryan"
+   ],
+   "pop": 55,
+   "tags": {
+    "position": "pitcher",
+    "country": "usa",
+    "era": "late",
+    "yankee": false,
+    "hof": true,
+    "active": false,
+    "mvp": false,
+    "hr500": false,
+    "nickname": false,
+    "oneclub": false,
+    "lefty": false
+   }
+  },
+  {
+   "id": "ichiro-suzuki",
+   "name": "Ichiro Suzuki",
+   "aliases": [
+    "ichiro"
+   ],
+   "pop": 55,
+   "tags": {
+    "position": "outfield",
+    "country": "japan",
+    "era": "late",
+    "yankee": true,
+    "hof": true,
+    "active": false,
+    "mvp": true,
+    "hr500": false,
+    "nickname": false,
+    "oneclub": false,
+    "lefty": true
+   }
+  },
+  {
+   "id": "cal-ripken-jr",
+   "name": "Cal Ripken Jr.",
+   "aliases": [
+    "cal ripken",
+    "ripken"
+   ],
+   "pop": 50,
+   "tags": {
+    "position": "infield",
+    "country": "usa",
+    "era": "late",
+    "yankee": false,
+    "hof": true,
+    "active": false,
+    "mvp": true,
+    "hr500": false,
+    "nickname": false,
+    "oneclub": true,
+    "lefty": false
+   }
+  },
+  {
+   "id": "sandy-koufax",
+   "name": "Sandy Koufax",
+   "aliases": [
+    "koufax"
+   ],
+   "pop": 50,
+   "tags": {
+    "position": "pitcher",
+    "country": "usa",
+    "era": "mid",
+    "yankee": false,
+    "hof": true,
+    "active": false,
+    "mvp": true,
+    "hr500": false,
+    "nickname": false,
+    "oneclub": true,
+    "lefty": false
+   }
+  },
+  {
+   "id": "mariano-rivera",
+   "name": "Mariano Rivera",
+   "aliases": [
+    "rivera",
+    "mo"
+   ],
+   "pop": 50,
+   "tags": {
+    "position": "pitcher",
+    "country": "panama",
+    "era": "late",
+    "yankee": true,
+    "hof": true,
+    "active": false,
+    "mvp": false,
+    "hr500": false,
+    "nickname": false,
+    "oneclub": true,
+    "lefty": false
+   }
+  },
+  {
+   "id": "david-ortiz",
+   "name": "David Ortiz",
+   "aliases": [
+    "big papi",
+    "ortiz"
+   ],
+   "pop": 50,
+   "tags": {
+    "position": "infield",
+    "country": "dominican republic",
+    "era": "late",
+    "yankee": false,
+    "hof": true,
+    "active": false,
+    "mvp": false,
+    "hr500": true,
+    "nickname": true,
+    "oneclub": false,
+    "lefty": true
+   }
+  },
+  {
+   "id": "albert-pujols",
+   "name": "Albert Pujols",
+   "aliases": [
+    "pujols"
+   ],
+   "pop": 45,
+   "tags": {
+    "position": "infield",
+    "country": "dominican republic",
+    "era": "late",
+    "yankee": false,
+    "hof": false,
+    "active": false,
+    "mvp": true,
+    "hr500": true,
+    "nickname": false,
+    "oneclub": false,
+    "lefty": false
+   }
+  },
+  {
+   "id": "mark-mcgwire",
+   "name": "Mark McGwire",
+   "aliases": [
+    "mcgwire",
+    "big mac"
+   ],
+   "pop": 45,
+   "tags": {
+    "position": "infield",
+    "country": "usa",
+    "era": "late",
+    "yankee": false,
+    "hof": false,
+    "active": false,
+    "mvp": false,
+    "hr500": true,
+    "nickname": false,
+    "oneclub": false,
+    "lefty": false
+   }
+  },
+  {
+   "id": "sammy-sosa",
+   "name": "Sammy Sosa",
+   "aliases": [
+    "sosa"
+   ],
+   "pop": 45,
+   "tags": {
+    "position": "outfield",
+    "country": "dominican republic",
+    "era": "late",
+    "yankee": false,
+    "hof": false,
+    "active": false,
+    "mvp": true,
+    "hr500": true,
+    "nickname": false,
+    "oneclub": false,
+    "lefty": false
+   }
+  },
+  {
+   "id": "roger-clemens",
+   "name": "Roger Clemens",
+   "aliases": [
+    "clemens",
+    "the rocket"
+   ],
+   "pop": 45,
+   "tags": {
+    "position": "pitcher",
+    "country": "usa",
+    "era": "late",
+    "yankee": true,
+    "hof": false,
+    "active": false,
+    "mvp": true,
+    "hr500": false,
+    "nickname": false,
+    "oneclub": false,
+    "lefty": false
+   }
+  },
+  {
+   "id": "clayton-kershaw",
+   "name": "Clayton Kershaw",
+   "aliases": [
+    "kershaw"
+   ],
+   "pop": 45,
+   "tags": {
+    "position": "pitcher",
+    "country": "usa",
+    "era": "modern",
+    "yankee": false,
+    "hof": false,
+    "active": false,
+    "mvp": true,
+    "hr500": false,
+    "nickname": false,
+    "oneclub": true,
+    "lefty": true
+   }
+  },
+  {
+   "id": "bryce-harper",
+   "name": "Bryce Harper",
+   "aliases": [
+    "harper"
+   ],
+   "pop": 45,
+   "tags": {
+    "position": "outfield",
+    "country": "usa",
+    "era": "modern",
+    "yankee": false,
+    "hof": false,
+    "active": true,
+    "mvp": true,
+    "hr500": false,
+    "nickname": false,
+    "oneclub": false,
+    "lefty": true
+   }
+  },
+  {
+   "id": "mookie-betts",
+   "name": "Mookie Betts",
+   "aliases": [
+    "betts",
+    "mookie"
+   ],
+   "pop": 45,
+   "tags": {
+    "position": "outfield",
+    "country": "usa",
+    "era": "modern",
+    "yankee": false,
+    "hof": false,
+    "active": true,
+    "mvp": true,
+    "hr500": false,
+    "nickname": true,
+    "oneclub": false,
+    "lefty": false
+   }
+  },
+  {
+   "id": "reggie-jackson",
+   "name": "Reggie Jackson",
+   "aliases": [
+    "mr october"
+   ],
+   "pop": 45,
+   "tags": {
+    "position": "outfield",
+    "country": "usa",
+    "era": "mid",
+    "yankee": true,
+    "hof": true,
+    "active": false,
+    "mvp": true,
+    "hr500": true,
+    "nickname": false,
+    "oneclub": false,
+    "lefty": true
+   }
+  },
+  {
+   "id": "randy-johnson",
+   "name": "Randy Johnson",
+   "aliases": [
+    "the big unit"
+   ],
+   "pop": 40,
+   "tags": {
+    "position": "pitcher",
+    "country": "usa",
+    "era": "late",
+    "yankee": true,
+    "hof": true,
+    "active": false,
+    "mvp": false,
+    "hr500": false,
+    "nickname": false,
+    "oneclub": false,
+    "lefty": false
+   }
+  },
+  {
+   "id": "pedro-martinez",
+   "name": "Pedro Martinez",
+   "aliases": [
+    "pedro"
+   ],
+   "pop": 40,
+   "tags": {
+    "position": "pitcher",
+    "country": "dominican republic",
+    "era": "late",
+    "yankee": false,
+    "hof": true,
+    "active": false,
+    "mvp": false,
+    "hr500": false,
+    "nickname": false,
+    "oneclub": false,
+    "lefty": false
+   }
+  },
+  {
+   "id": "miguel-cabrera",
+   "name": "Miguel Cabrera",
+   "aliases": [
+    "miggy",
+    "cabrera"
+   ],
+   "pop": 40,
+   "tags": {
+    "position": "infield",
+    "country": "venezuela",
+    "era": "modern",
+    "yankee": false,
+    "hof": false,
+    "active": false,
+    "mvp": true,
+    "hr500": true,
+    "nickname": false,
+    "oneclub": false,
+    "lefty": false
+   }
+  },
+  {
+   "id": "juan-soto",
+   "name": "Juan Soto",
+   "aliases": [
+    "soto"
+   ],
+   "pop": 40,
+   "tags": {
+    "position": "outfield",
+    "country": "dominican republic",
+    "era": "modern",
+    "yankee": true,
+    "hof": false,
+    "active": true,
+    "mvp": false,
+    "hr500": false,
+    "nickname": false,
+    "oneclub": false,
+    "lefty": true
+   }
+  },
+  {
+   "id": "johnny-bench",
+   "name": "Johnny Bench",
+   "aliases": [
+    "bench"
+   ],
+   "pop": 40,
+   "tags": {
+    "position": "catcher",
+    "country": "usa",
+    "era": "mid",
+    "yankee": false,
+    "hof": true,
+    "active": false,
+    "mvp": true,
+    "hr500": false,
+    "nickname": false,
+    "oneclub": true,
+    "lefty": false
+   }
+  },
+  {
+   "id": "mike-piazza",
+   "name": "Mike Piazza",
+   "aliases": [
+    "piazza"
+   ],
+   "pop": 40,
+   "tags": {
+    "position": "catcher",
+    "country": "usa",
+    "era": "late",
+    "yankee": false,
+    "hof": true,
+    "active": false,
+    "mvp": false,
+    "hr500": false,
+    "nickname": false,
+    "oneclub": false,
+    "lefty": false
+   }
+  },
+  {
+   "id": "tony-gwynn",
+   "name": "Tony Gwynn",
+   "aliases": [
+    "gwynn"
+   ],
+   "pop": 40,
+   "tags": {
+    "position": "outfield",
+    "country": "usa",
+    "era": "late",
+    "yankee": false,
+    "hof": true,
+    "active": false,
+    "mvp": false,
+    "hr500": false,
+    "nickname": false,
+    "oneclub": true,
+    "lefty": true
+   }
+  },
+  {
+   "id": "rickey-henderson",
+   "name": "Rickey Henderson",
+   "aliases": [
+    "rickey"
+   ],
+   "pop": 40,
+   "tags": {
+    "position": "outfield",
+    "country": "usa",
+    "era": "late",
+    "yankee": true,
+    "hof": true,
+    "active": false,
+    "mvp": true,
+    "hr500": false,
+    "nickname": false,
+    "oneclub": false,
+    "lefty": false
+   }
+  },
+  {
+   "id": "stan-musial",
+   "name": "Stan Musial",
+   "aliases": [
+    "stan the man",
+    "musial"
+   ],
+   "pop": 40,
+   "tags": {
+    "position": "outfield",
+    "country": "usa",
+    "era": "mid",
+    "yankee": false,
+    "hof": true,
+    "active": false,
+    "mvp": true,
+    "hr500": false,
+    "nickname": false,
+    "oneclub": true,
+    "lefty": true
+   }
+  },
+  {
+   "id": "shoeless-joe-jackson",
+   "name": "Shoeless Joe Jackson",
+   "aliases": [
+    "joe jackson"
+   ],
+   "pop": 40,
+   "tags": {
+    "position": "outfield",
+    "country": "usa",
+    "era": "early",
+    "yankee": false,
+    "hof": false,
+    "active": false,
+    "mvp": false,
+    "hr500": false,
+    "nickname": true,
+    "oneclub": false,
+    "lefty": true
+   }
+  },
+  {
+   "id": "satchel-paige",
+   "name": "Satchel Paige",
+   "aliases": [
+    "satchel"
+   ],
+   "pop": 40,
+   "tags": {
+    "position": "pitcher",
+    "country": "usa",
+    "era": "early",
+    "yankee": false,
+    "hof": true,
+    "active": false,
+    "mvp": false,
+    "hr500": false,
+    "nickname": true,
+    "oneclub": false,
+    "lefty": false
+   }
+  },
+  {
+   "id": "greg-maddux",
+   "name": "Greg Maddux",
+   "aliases": [
+    "maddux"
+   ],
+   "pop": 35,
+   "tags": {
+    "position": "pitcher",
+    "country": "usa",
+    "era": "late",
+    "yankee": false,
+    "hof": true,
+    "active": false,
+    "mvp": false,
+    "hr500": false,
+    "nickname": false,
+    "oneclub": false,
+    "lefty": false
+   }
+  },
+  {
+   "id": "jose-altuve",
+   "name": "Jose Altuve",
+   "aliases": [
+    "altuve"
+   ],
+   "pop": 35,
+   "tags": {
+    "position": "infield",
+    "country": "venezuela",
+    "era": "modern",
+    "yankee": false,
+    "hof": false,
+    "active": true,
+    "mvp": true,
+    "hr500": false,
+    "nickname": false,
+    "oneclub": true,
+    "lefty": false
+   }
+  },
+  {
+   "id": "vladimir-guerrero-jr",
+   "name": "Vladimir Guerrero Jr.",
+   "aliases": [
+    "vlad jr"
+   ],
+   "pop": 35,
+   "tags": {
+    "position": "infield",
+    "country": "canada",
+    "era": "modern",
+    "yankee": false,
+    "hof": false,
+    "active": true,
+    "mvp": false,
+    "hr500": false,
+    "nickname": false,
+    "oneclub": true,
+    "lefty": false
+   }
+  },
+  {
+   "id": "jacob-degrom",
+   "name": "Jacob deGrom",
+   "aliases": [
+    "degrom"
+   ],
+   "pop": 35,
+   "tags": {
+    "position": "pitcher",
+    "country": "usa",
+    "era": "modern",
+    "yankee": false,
+    "hof": false,
+    "active": true,
+    "mvp": false,
+    "hr500": false,
+    "nickname": false,
+    "oneclub": false,
+    "lefty": true
+   }
+  },
+  {
+   "id": "justin-verlander",
+   "name": "Justin Verlander",
+   "aliases": [
+    "verlander"
+   ],
+   "pop": 35,
+   "tags": {
+    "position": "pitcher",
+    "country": "usa",
+    "era": "modern",
+    "yankee": false,
+    "hof": false,
+    "active": true,
+    "mvp": true,
+    "hr500": false,
+    "nickname": false,
+    "oneclub": false,
+    "lefty": false
+   }
+  },
+  {
+   "id": "buster-posey",
+   "name": "Buster Posey",
+   "aliases": [
+    "posey"
+   ],
+   "pop": 35,
+   "tags": {
+    "position": "catcher",
+    "country": "usa",
+    "era": "modern",
+    "yankee": false,
+    "hof": false,
+    "active": false,
+    "mvp": true,
+    "hr500": false,
+    "nickname": false,
+    "oneclub": true,
+    "lefty": false
+   }
+  },
+  {
+   "id": "ozzie-smith",
+   "name": "Ozzie Smith",
+   "aliases": [
+    "the wizard"
+   ],
+   "pop": 35,
+   "tags": {
+    "position": "infield",
+    "country": "usa",
+    "era": "late",
+    "yankee": false,
+    "hof": true,
+    "active": false,
+    "mvp": false,
+    "hr500": false,
+    "nickname": false,
+    "oneclub": false,
+    "lefty": false
+   }
+  },
+  {
+   "id": "george-brett",
+   "name": "George Brett",
+   "aliases": [
+    "brett"
+   ],
+   "pop": 35,
+   "tags": {
+    "position": "infield",
+    "country": "usa",
+    "era": "late",
+    "yankee": false,
+    "hof": true,
+    "active": false,
+    "mvp": true,
+    "hr500": false,
+    "nickname": false,
+    "oneclub": true,
+    "lefty": true
+   }
+  },
+  {
+   "id": "honus-wagner",
+   "name": "Honus Wagner",
+   "aliases": [
+    "wagner"
+   ],
+   "pop": 35,
+   "tags": {
+    "position": "infield",
+    "country": "usa",
+    "era": "early",
+    "yankee": false,
+    "hof": true,
+    "active": false,
+    "mvp": false,
+    "hr500": false,
+    "nickname": false,
+    "oneclub": false,
+    "lefty": false
+   }
+  },
+  {
+   "id": "hideki-matsui",
+   "name": "Hideki Matsui",
+   "aliases": [
+    "godzilla",
+    "matsui"
+   ],
+   "pop": 35,
+   "tags": {
+    "position": "outfield",
+    "country": "japan",
+    "era": "late",
+    "yankee": true,
+    "hof": false,
+    "active": false,
+    "mvp": false,
+    "hr500": false,
+    "nickname": false,
+    "oneclub": false,
+    "lefty": true
+   }
+  },
+  {
+   "id": "fernando-valenzuela",
+   "name": "Fernando Valenzuela",
+   "aliases": [
+    "fernando"
+   ],
+   "pop": 35,
+   "tags": {
+    "position": "pitcher",
+    "country": "mexico",
+    "era": "late",
+    "yankee": false,
+    "hof": false,
+    "active": false,
+    "mvp": false,
+    "hr500": false,
+    "nickname": false,
+    "oneclub": false,
+    "lefty": true
+   }
+  },
+  {
+   "id": "chipper-jones",
+   "name": "Chipper Jones",
+   "aliases": [
+    "chipper"
+   ],
+   "pop": 35,
+   "tags": {
+    "position": "infield",
+    "country": "usa",
+    "era": "late",
+    "yankee": false,
+    "hof": true,
+    "active": false,
+    "mvp": true,
+    "hr500": false,
+    "nickname": true,
+    "oneclub": true,
+    "lefty": false
+   }
+  },
+  {
+   "id": "manny-ramirez",
+   "name": "Manny Ramirez",
+   "aliases": [
+    "manny"
+   ],
+   "pop": 35,
+   "tags": {
+    "position": "outfield",
+    "country": "dominican republic",
+    "era": "late",
+    "yankee": false,
+    "hof": false,
+    "active": false,
+    "mvp": false,
+    "hr500": true,
+    "nickname": false,
+    "oneclub": false,
+    "lefty": false
+   }
+  },
+  {
+   "id": "fernando-tatis-jr",
+   "name": "Fernando Tatis Jr.",
+   "aliases": [
+    "tatis"
+   ],
+   "pop": 30,
+   "tags": {
+    "position": "infield",
+    "country": "dominican republic",
+    "era": "modern",
+    "yankee": false,
+    "hof": false,
+    "active": true,
+    "mvp": false,
+    "hr500": false,
+    "nickname": false,
+    "oneclub": true,
+    "lefty": false
+   }
+  },
+  {
+   "id": "gerrit-cole",
+   "name": "Gerrit Cole",
+   "aliases": [
+    "cole"
+   ],
+   "pop": 30,
+   "tags": {
+    "position": "pitcher",
+    "country": "usa",
+    "era": "modern",
+    "yankee": true,
+    "hof": false,
+    "active": true,
+    "mvp": false,
+    "hr500": false,
+    "nickname": false,
+    "oneclub": false,
+    "lefty": false
+   }
+  },
+  {
+   "id": "joe-mauer",
+   "name": "Joe Mauer",
+   "aliases": [
+    "mauer"
+   ],
+   "pop": 30,
+   "tags": {
+    "position": "catcher",
+    "country": "usa",
+    "era": "modern",
+    "yankee": false,
+    "hof": true,
+    "active": false,
+    "mvp": true,
+    "hr500": false,
+    "nickname": false,
+    "oneclub": true,
+    "lefty": true
+   }
+  },
+  {
+   "id": "ivan-rodriguez",
+   "name": "Ivan Rodriguez",
+   "aliases": [
+    "pudge"
+   ],
+   "pop": 30,
+   "tags": {
+    "position": "catcher",
+    "country": "puerto rico",
+    "era": "late",
+    "yankee": true,
+    "hof": true,
+    "active": false,
+    "mvp": true,
+    "hr500": false,
+    "nickname": true,
+    "oneclub": false,
+    "lefty": false
+   }
+  },
+  {
+   "id": "yadier-molina",
+   "name": "Yadier Molina",
+   "aliases": [
+    "yadi"
+   ],
+   "pop": 30,
+   "tags": {
+    "position": "catcher",
+    "country": "puerto rico",
+    "era": "modern",
+    "yankee": false,
+    "hof": false,
+    "active": false,
+    "mvp": false,
+    "hr500": false,
+    "nickname": false,
+    "oneclub": true,
+    "lefty": false
+   }
+  },
+  {
+   "id": "walter-johnson",
+   "name": "Walter Johnson",
+   "aliases": [
+    "big train"
+   ],
+   "pop": 30,
+   "tags": {
+    "position": "pitcher",
+    "country": "usa",
+    "era": "early",
+    "yankee": false,
+    "hof": true,
+    "active": false,
+    "mvp": true,
+    "hr500": false,
+    "nickname": false,
+    "oneclub": true,
+    "lefty": false
+   }
+  },
+  {
+   "id": "bob-gibson",
+   "name": "Bob Gibson",
+   "aliases": [
+    "gibson"
+   ],
+   "pop": 30,
+   "tags": {
+    "position": "pitcher",
+    "country": "usa",
+    "era": "mid",
+    "yankee": false,
+    "hof": true,
+    "active": false,
+    "mvp": true,
+    "hr500": false,
+    "nickname": false,
+    "oneclub": true,
+    "lefty": false
+   }
+  },
+  {
+   "id": "yu-darvish",
+   "name": "Yu Darvish",
+   "aliases": [
+    "darvish"
+   ],
+   "pop": 30,
+   "tags": {
+    "position": "pitcher",
+    "country": "japan",
+    "era": "modern",
+    "yankee": false,
+    "hof": false,
+    "active": true,
+    "mvp": false,
+    "hr500": false,
+    "nickname": false,
+    "oneclub": false,
+    "lefty": false
+   }
+  },
+  {
+   "id": "frank-thomas",
+   "name": "Frank Thomas",
+   "aliases": [
+    "the big hurt"
+   ],
+   "pop": 30,
+   "tags": {
+    "position": "infield",
+    "country": "usa",
+    "era": "late",
+    "yankee": false,
+    "hof": true,
+    "active": false,
+    "mvp": true,
+    "hr500": true,
+    "nickname": false,
+    "oneclub": false,
+    "lefty": false
+   }
+  },
+  {
+   "id": "ernie-banks",
+   "name": "Ernie Banks",
+   "aliases": [
+    "mr cub",
+    "banks"
+   ],
+   "pop": 30,
+   "tags": {
+    "position": "infield",
+    "country": "usa",
+    "era": "mid",
+    "yankee": false,
+    "hof": true,
+    "active": false,
+    "mvp": true,
+    "hr500": true,
+    "nickname": false,
+    "oneclub": true,
+    "lefty": false
+   }
+  },
+  {
+   "id": "frank-robinson",
+   "name": "Frank Robinson",
+   "pop": 30,
+   "tags": {
+    "position": "outfield",
+    "country": "usa",
+    "era": "mid",
+    "yankee": false,
+    "hof": true,
+    "active": false,
+    "mvp": true,
+    "hr500": true,
+    "nickname": false,
+    "oneclub": false,
+    "lefty": false
+   }
+  },
+  {
+   "id": "mike-schmidt",
+   "name": "Mike Schmidt",
+   "aliases": [
+    "schmidt"
+   ],
+   "pop": 30,
+   "tags": {
+    "position": "infield",
+    "country": "usa",
+    "era": "late",
+    "yankee": false,
+    "hof": true,
+    "active": false,
+    "mvp": true,
+    "hr500": true,
+    "nickname": false,
+    "oneclub": true,
+    "lefty": false
+   }
+  },
+  {
+   "id": "pete-alonso",
+   "name": "Pete Alonso",
+   "aliases": [
+    "the polar bear",
+    "alonso"
+   ],
+   "pop": 30,
+   "tags": {
+    "position": "infield",
+    "country": "usa",
+    "era": "modern",
+    "yankee": false,
+    "hof": false,
+    "active": true,
+    "mvp": false,
+    "hr500": false,
+    "nickname": false,
+    "oneclub": false,
+    "lefty": false
+   }
+  },
+  {
+   "id": "paul-skenes",
+   "name": "Paul Skenes",
+   "aliases": [
+    "skenes"
+   ],
+   "pop": 30,
+   "tags": {
+    "position": "pitcher",
+    "country": "usa",
+    "era": "modern",
+    "yankee": false,
+    "hof": false,
+    "active": true,
+    "mvp": false,
+    "hr500": false,
+    "nickname": false,
+    "oneclub": true,
+    "lefty": false
+   }
+  },
+  {
+   "id": "jim-thome",
+   "name": "Jim Thome",
+   "aliases": [
+    "thome"
+   ],
+   "pop": 25,
+   "tags": {
+    "position": "infield",
+    "country": "usa",
+    "era": "late",
+    "yankee": false,
+    "hof": true,
+    "active": false,
+    "mvp": false,
+    "hr500": true,
+    "nickname": false,
+    "oneclub": false,
+    "lefty": true
+   }
+  },
+  {
+   "id": "willie-mccovey",
+   "name": "Willie McCovey",
+   "aliases": [
+    "mccovey"
+   ],
+   "pop": 25,
+   "tags": {
+    "position": "infield",
+    "country": "usa",
+    "era": "mid",
+    "yankee": false,
+    "hof": true,
+    "active": false,
+    "mvp": true,
+    "hr500": true,
+    "nickname": false,
+    "oneclub": false,
+    "lefty": true
+   }
+  },
+  {
+   "id": "harmon-killebrew",
+   "name": "Harmon Killebrew",
+   "aliases": [
+    "killebrew"
+   ],
+   "pop": 25,
+   "tags": {
+    "position": "infield",
+    "country": "usa",
+    "era": "mid",
+    "yankee": false,
+    "hof": true,
+    "active": false,
+    "mvp": true,
+    "hr500": true,
+    "nickname": false,
+    "oneclub": false,
+    "lefty": false
+   }
+  },
+  {
+   "id": "eddie-murray",
+   "name": "Eddie Murray",
+   "pop": 20,
+   "tags": {
+    "position": "infield",
+    "country": "usa",
+    "era": "late",
+    "yankee": false,
+    "hof": true,
+    "active": false,
+    "mvp": false,
+    "hr500": true,
+    "nickname": false,
+    "oneclub": false,
+    "lefty": false
+   }
+  },
+  {
+   "id": "ryne-sandberg",
+   "name": "Ryne Sandberg",
+   "aliases": [
+    "sandberg"
+   ],
+   "pop": 20,
+   "tags": {
+    "position": "infield",
+    "country": "usa",
+    "era": "late",
+    "yankee": false,
+    "hof": true,
+    "active": false,
+    "mvp": true,
+    "hr500": false,
+    "nickname": false,
+    "oneclub": false,
+    "lefty": false
+   }
+  }
+ ]
+}

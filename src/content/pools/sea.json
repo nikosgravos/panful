@@ -1,0 +1,1277 @@
+{
+ "id": "sea",
+ "title": "Seas and oceans",
+ "rules": "A named ocean, sea, gulf, bay or channel of salt water (Pacific Ocean, Red Sea, Gulf of Mexico). Salt lakes called seas count. Rivers and freshwater lakes don't. kind = ocean, sea, gulf, bay, channel. continents = the continents its coasts touch: europe, asia, africa, namerica, samerica, oceania, antarctica; none for a sea with no coast (Sargasso). colourname = its name has a colour in it (Red, Black, Yellow, White). landlocked = closed in by land, with no way out to the ocean. areakm2 = its area in square kilometres. namedperson = named after a person, real or legendary (Bering, Tasman, Aegeus). freezes = at least partly frozen over every winter. tropical = mostly in the tropics. ocean = the ocean it belongs to: pacific, atlantic (the Mediterranean counts), indian, arctic, southern, none (landlocked), itself (an ocean). inmed = part of the Mediterranean Sea.",
+ "source": "Hand-made list: scripts/pools/lists/sea.txt (npm run pool:list sea)",
+ "built": "2026-12-13",
+ "answers": [
+  {
+   "id": "pacific-ocean",
+   "name": "Pacific Ocean",
+   "aliases": [
+    "pacific"
+   ],
+   "pop": 90,
+   "tags": {
+    "kind": "ocean",
+    "continents": [
+     "asia",
+     "oceania",
+     "namerica",
+     "samerica",
+     "antarctica"
+    ],
+    "colourname": false,
+    "landlocked": false,
+    "areakm2": 165250000,
+    "namedperson": false,
+    "freezes": false,
+    "tropical": false,
+    "ocean": "itself",
+    "inmed": false
+   }
+  },
+  {
+   "id": "atlantic-ocean",
+   "name": "Atlantic Ocean",
+   "aliases": [
+    "atlantic"
+   ],
+   "pop": 90,
+   "tags": {
+    "kind": "ocean",
+    "continents": [
+     "europe",
+     "africa",
+     "namerica",
+     "samerica",
+     "antarctica"
+    ],
+    "colourname": false,
+    "landlocked": false,
+    "areakm2": 106460000,
+    "namedperson": false,
+    "freezes": false,
+    "tropical": false,
+    "ocean": "itself",
+    "inmed": false
+   }
+  },
+  {
+   "id": "mediterranean-sea",
+   "name": "Mediterranean Sea",
+   "aliases": [
+    "mediterranean",
+    "the med"
+   ],
+   "pop": 85,
+   "tags": {
+    "kind": "sea",
+    "continents": [
+     "europe",
+     "asia",
+     "africa"
+    ],
+    "colourname": false,
+    "landlocked": false,
+    "areakm2": 2500000,
+    "namedperson": false,
+    "freezes": false,
+    "tropical": false,
+    "ocean": "atlantic",
+    "inmed": false
+   }
+  },
+  {
+   "id": "indian-ocean",
+   "name": "Indian Ocean",
+   "aliases": [
+    "indian"
+   ],
+   "pop": 80,
+   "tags": {
+    "kind": "ocean",
+    "continents": [
+     "asia",
+     "africa",
+     "oceania",
+     "antarctica"
+    ],
+    "colourname": false,
+    "landlocked": false,
+    "areakm2": 70560000,
+    "namedperson": false,
+    "freezes": false,
+    "tropical": true,
+    "ocean": "itself",
+    "inmed": false
+   }
+  },
+  {
+   "id": "arctic-ocean",
+   "name": "Arctic Ocean",
+   "aliases": [
+    "arctic"
+   ],
+   "pop": 75,
+   "tags": {
+    "kind": "ocean",
+    "continents": [
+     "europe",
+     "asia",
+     "namerica"
+    ],
+    "colourname": false,
+    "landlocked": false,
+    "areakm2": 15558000,
+    "namedperson": false,
+    "freezes": true,
+    "tropical": false,
+    "ocean": "itself",
+    "inmed": false
+   }
+  },
+  {
+   "id": "caribbean-sea",
+   "name": "Caribbean Sea",
+   "aliases": [
+    "caribbean"
+   ],
+   "pop": 75,
+   "tags": {
+    "kind": "sea",
+    "continents": [
+     "namerica",
+     "samerica"
+    ],
+    "colourname": false,
+    "landlocked": false,
+    "areakm2": 2754000,
+    "namedperson": false,
+    "freezes": false,
+    "tropical": true,
+    "ocean": "atlantic",
+    "inmed": false
+   }
+  },
+  {
+   "id": "red-sea",
+   "name": "Red Sea",
+   "pop": 70,
+   "tags": {
+    "kind": "sea",
+    "continents": [
+     "africa",
+     "asia"
+    ],
+    "colourname": true,
+    "landlocked": false,
+    "areakm2": 438000,
+    "namedperson": false,
+    "freezes": false,
+    "tropical": true,
+    "ocean": "indian",
+    "inmed": false
+   }
+  },
+  {
+   "id": "black-sea",
+   "name": "Black Sea",
+   "pop": 70,
+   "tags": {
+    "kind": "sea",
+    "continents": [
+     "europe",
+     "asia"
+    ],
+    "colourname": true,
+    "landlocked": false,
+    "areakm2": 436400,
+    "namedperson": false,
+    "freezes": false,
+    "tropical": false,
+    "ocean": "atlantic",
+    "inmed": false
+   }
+  },
+  {
+   "id": "dead-sea",
+   "name": "Dead Sea",
+   "pop": 65,
+   "tags": {
+    "kind": "sea",
+    "continents": [
+     "asia"
+    ],
+    "colourname": false,
+    "landlocked": true,
+    "areakm2": 605,
+    "namedperson": false,
+    "freezes": false,
+    "tropical": false,
+    "ocean": "none",
+    "inmed": false
+   }
+  },
+  {
+   "id": "north-sea",
+   "name": "North Sea",
+   "pop": 65,
+   "tags": {
+    "kind": "sea",
+    "continents": [
+     "europe"
+    ],
+    "colourname": false,
+    "landlocked": false,
+    "areakm2": 570000,
+    "namedperson": false,
+    "freezes": false,
+    "tropical": false,
+    "ocean": "atlantic",
+    "inmed": false
+   }
+  },
+  {
+   "id": "caspian-sea",
+   "name": "Caspian Sea",
+   "aliases": [
+    "caspian"
+   ],
+   "pop": 60,
+   "tags": {
+    "kind": "sea",
+    "continents": [
+     "europe",
+     "asia"
+    ],
+    "colourname": false,
+    "landlocked": true,
+    "areakm2": 371000,
+    "namedperson": false,
+    "freezes": true,
+    "tropical": false,
+    "ocean": "none",
+    "inmed": false
+   }
+  },
+  {
+   "id": "baltic-sea",
+   "name": "Baltic Sea",
+   "aliases": [
+    "baltic"
+   ],
+   "pop": 60,
+   "tags": {
+    "kind": "sea",
+    "continents": [
+     "europe"
+    ],
+    "colourname": false,
+    "landlocked": false,
+    "areakm2": 377000,
+    "namedperson": false,
+    "freezes": true,
+    "tropical": false,
+    "ocean": "atlantic",
+    "inmed": false
+   }
+  },
+  {
+   "id": "southern-ocean",
+   "name": "Southern Ocean",
+   "aliases": [
+    "antarctic ocean",
+    "southern"
+   ],
+   "pop": 55,
+   "tags": {
+    "kind": "ocean",
+    "continents": [
+     "antarctica"
+    ],
+    "colourname": false,
+    "landlocked": false,
+    "areakm2": 21960000,
+    "namedperson": false,
+    "freezes": true,
+    "tropical": false,
+    "ocean": "itself",
+    "inmed": false
+   }
+  },
+  {
+   "id": "gulf-of-mexico",
+   "name": "Gulf of Mexico",
+   "aliases": [
+    "gulf of america"
+   ],
+   "pop": 55,
+   "tags": {
+    "kind": "gulf",
+    "continents": [
+     "namerica"
+    ],
+    "colourname": false,
+    "landlocked": false,
+    "areakm2": 1550000,
+    "namedperson": false,
+    "freezes": false,
+    "tropical": false,
+    "ocean": "atlantic",
+    "inmed": false
+   }
+  },
+  {
+   "id": "aegean-sea",
+   "name": "Aegean Sea",
+   "aliases": [
+    "aegean"
+   ],
+   "pop": 50,
+   "tags": {
+    "kind": "sea",
+    "continents": [
+     "europe",
+     "asia"
+    ],
+    "colourname": false,
+    "landlocked": false,
+    "areakm2": 214000,
+    "namedperson": true,
+    "freezes": false,
+    "tropical": false,
+    "ocean": "atlantic",
+    "inmed": true
+   }
+  },
+  {
+   "id": "adriatic-sea",
+   "name": "Adriatic Sea",
+   "aliases": [
+    "adriatic"
+   ],
+   "pop": 50,
+   "tags": {
+    "kind": "sea",
+    "continents": [
+     "europe"
+    ],
+    "colourname": false,
+    "landlocked": false,
+    "areakm2": 138600,
+    "namedperson": false,
+    "freezes": false,
+    "tropical": false,
+    "ocean": "atlantic",
+    "inmed": true
+   }
+  },
+  {
+   "id": "south-china-sea",
+   "name": "South China Sea",
+   "pop": 50,
+   "tags": {
+    "kind": "sea",
+    "continents": [
+     "asia"
+    ],
+    "colourname": false,
+    "landlocked": false,
+    "areakm2": 3500000,
+    "namedperson": false,
+    "freezes": false,
+    "tropical": true,
+    "ocean": "pacific",
+    "inmed": false
+   }
+  },
+  {
+   "id": "english-channel",
+   "name": "English Channel",
+   "aliases": [
+    "the channel",
+    "la manche"
+   ],
+   "pop": 50,
+   "tags": {
+    "kind": "channel",
+    "continents": [
+     "europe"
+    ],
+    "colourname": false,
+    "landlocked": false,
+    "areakm2": 75000,
+    "namedperson": false,
+    "freezes": false,
+    "tropical": false,
+    "ocean": "atlantic",
+    "inmed": false
+   }
+  },
+  {
+   "id": "irish-sea",
+   "name": "Irish Sea",
+   "pop": 45,
+   "tags": {
+    "kind": "sea",
+    "continents": [
+     "europe"
+    ],
+    "colourname": false,
+    "landlocked": false,
+    "areakm2": 46000,
+    "namedperson": false,
+    "freezes": false,
+    "tropical": false,
+    "ocean": "atlantic",
+    "inmed": false
+   }
+  },
+  {
+   "id": "arabian-sea",
+   "name": "Arabian Sea",
+   "aliases": [
+    "arabian"
+   ],
+   "pop": 40,
+   "tags": {
+    "kind": "sea",
+    "continents": [
+     "asia"
+    ],
+    "colourname": false,
+    "landlocked": false,
+    "areakm2": 3862000,
+    "namedperson": false,
+    "freezes": false,
+    "tropical": true,
+    "ocean": "indian",
+    "inmed": false
+   }
+  },
+  {
+   "id": "bering-sea",
+   "name": "Bering Sea",
+   "aliases": [
+    "bering"
+   ],
+   "pop": 40,
+   "tags": {
+    "kind": "sea",
+    "continents": [
+     "asia",
+     "namerica"
+    ],
+    "colourname": false,
+    "landlocked": false,
+    "areakm2": 2000000,
+    "namedperson": true,
+    "freezes": true,
+    "tropical": false,
+    "ocean": "pacific",
+    "inmed": false
+   }
+  },
+  {
+   "id": "persian-gulf",
+   "name": "Persian Gulf",
+   "aliases": [
+    "arabian gulf",
+    "the gulf"
+   ],
+   "pop": 40,
+   "tags": {
+    "kind": "gulf",
+    "continents": [
+     "asia"
+    ],
+    "colourname": false,
+    "landlocked": false,
+    "areakm2": 251000,
+    "namedperson": false,
+    "freezes": false,
+    "tropical": false,
+    "ocean": "indian",
+    "inmed": false
+   }
+  },
+  {
+   "id": "yellow-sea",
+   "name": "Yellow Sea",
+   "pop": 35,
+   "tags": {
+    "kind": "sea",
+    "continents": [
+     "asia"
+    ],
+    "colourname": true,
+    "landlocked": false,
+    "areakm2": 380000,
+    "namedperson": false,
+    "freezes": true,
+    "tropical": false,
+    "ocean": "pacific",
+    "inmed": false
+   }
+  },
+  {
+   "id": "sea-of-japan",
+   "name": "Sea of Japan",
+   "aliases": [
+    "east sea"
+   ],
+   "pop": 35,
+   "tags": {
+    "kind": "sea",
+    "continents": [
+     "asia"
+    ],
+    "colourname": false,
+    "landlocked": false,
+    "areakm2": 978000,
+    "namedperson": false,
+    "freezes": true,
+    "tropical": false,
+    "ocean": "pacific",
+    "inmed": false
+   }
+  },
+  {
+   "id": "coral-sea",
+   "name": "Coral Sea",
+   "pop": 35,
+   "tags": {
+    "kind": "sea",
+    "continents": [
+     "oceania"
+    ],
+    "colourname": false,
+    "landlocked": false,
+    "areakm2": 4791000,
+    "namedperson": false,
+    "freezes": false,
+    "tropical": true,
+    "ocean": "pacific",
+    "inmed": false
+   }
+  },
+  {
+   "id": "tasman-sea",
+   "name": "Tasman Sea",
+   "aliases": [
+    "tasman"
+   ],
+   "pop": 35,
+   "tags": {
+    "kind": "sea",
+    "continents": [
+     "oceania"
+    ],
+    "colourname": false,
+    "landlocked": false,
+    "areakm2": 2300000,
+    "namedperson": true,
+    "freezes": false,
+    "tropical": false,
+    "ocean": "pacific",
+    "inmed": false
+   }
+  },
+  {
+   "id": "sargasso-sea",
+   "name": "Sargasso Sea",
+   "aliases": [
+    "sargasso"
+   ],
+   "pop": 35,
+   "tags": {
+    "kind": "sea",
+    "continents": [
+     "none"
+    ],
+    "colourname": false,
+    "landlocked": false,
+    "areakm2": 4160000,
+    "namedperson": false,
+    "freezes": false,
+    "tropical": false,
+    "ocean": "atlantic",
+    "inmed": false
+   }
+  },
+  {
+   "id": "bay-of-bengal",
+   "name": "Bay of Bengal",
+   "pop": 35,
+   "tags": {
+    "kind": "bay",
+    "continents": [
+     "asia"
+    ],
+    "colourname": false,
+    "landlocked": false,
+    "areakm2": 2172000,
+    "namedperson": false,
+    "freezes": false,
+    "tropical": true,
+    "ocean": "indian",
+    "inmed": false
+   }
+  },
+  {
+   "id": "bay-of-biscay",
+   "name": "Bay of Biscay",
+   "aliases": [
+    "biscay"
+   ],
+   "pop": 35,
+   "tags": {
+    "kind": "bay",
+    "continents": [
+     "europe"
+    ],
+    "colourname": false,
+    "landlocked": false,
+    "areakm2": 223000,
+    "namedperson": false,
+    "freezes": false,
+    "tropical": false,
+    "ocean": "atlantic",
+    "inmed": false
+   }
+  },
+  {
+   "id": "hudson-bay",
+   "name": "Hudson Bay",
+   "pop": 35,
+   "tags": {
+    "kind": "bay",
+    "continents": [
+     "namerica"
+    ],
+    "colourname": false,
+    "landlocked": false,
+    "areakm2": 1230000,
+    "namedperson": true,
+    "freezes": true,
+    "tropical": false,
+    "ocean": "arctic",
+    "inmed": false
+   }
+  },
+  {
+   "id": "ionian-sea",
+   "name": "Ionian Sea",
+   "aliases": [
+    "ionian"
+   ],
+   "pop": 30,
+   "tags": {
+    "kind": "sea",
+    "continents": [
+     "europe"
+    ],
+    "colourname": false,
+    "landlocked": false,
+    "areakm2": 169000,
+    "namedperson": false,
+    "freezes": false,
+    "tropical": false,
+    "ocean": "atlantic",
+    "inmed": true
+   }
+  },
+  {
+   "id": "tyrrhenian-sea",
+   "name": "Tyrrhenian Sea",
+   "aliases": [
+    "tyrrhenian"
+   ],
+   "pop": 25,
+   "tags": {
+    "kind": "sea",
+    "continents": [
+     "europe"
+    ],
+    "colourname": false,
+    "landlocked": false,
+    "areakm2": 275000,
+    "namedperson": false,
+    "freezes": false,
+    "tropical": false,
+    "ocean": "atlantic",
+    "inmed": true
+   }
+  },
+  {
+   "id": "east-china-sea",
+   "name": "East China Sea",
+   "pop": 25,
+   "tags": {
+    "kind": "sea",
+    "continents": [
+     "asia"
+    ],
+    "colourname": false,
+    "landlocked": false,
+    "areakm2": 1249000,
+    "namedperson": false,
+    "freezes": false,
+    "tropical": false,
+    "ocean": "pacific",
+    "inmed": false
+   }
+  },
+  {
+   "id": "barents-sea",
+   "name": "Barents Sea",
+   "aliases": [
+    "barents"
+   ],
+   "pop": 25,
+   "tags": {
+    "kind": "sea",
+    "continents": [
+     "europe"
+    ],
+    "colourname": false,
+    "landlocked": false,
+    "areakm2": 1400000,
+    "namedperson": true,
+    "freezes": true,
+    "tropical": false,
+    "ocean": "arctic",
+    "inmed": false
+   }
+  },
+  {
+   "id": "sea-of-galilee",
+   "name": "Sea of Galilee",
+   "aliases": [
+    "lake tiberias"
+   ],
+   "pop": 25,
+   "tags": {
+    "kind": "sea",
+    "continents": [
+     "asia"
+    ],
+    "colourname": false,
+    "landlocked": true,
+    "areakm2": 166,
+    "namedperson": false,
+    "freezes": false,
+    "tropical": false,
+    "ocean": "none",
+    "inmed": false
+   }
+  },
+  {
+   "id": "philippine-sea",
+   "name": "Philippine Sea",
+   "pop": 20,
+   "tags": {
+    "kind": "sea",
+    "continents": [
+     "asia"
+    ],
+    "colourname": false,
+    "landlocked": false,
+    "areakm2": 5695000,
+    "namedperson": false,
+    "freezes": false,
+    "tropical": true,
+    "ocean": "pacific",
+    "inmed": false
+   }
+  },
+  {
+   "id": "weddell-sea",
+   "name": "Weddell Sea",
+   "aliases": [
+    "weddell"
+   ],
+   "pop": 20,
+   "tags": {
+    "kind": "sea",
+    "continents": [
+     "antarctica"
+    ],
+    "colourname": false,
+    "landlocked": false,
+    "areakm2": 2800000,
+    "namedperson": true,
+    "freezes": true,
+    "tropical": false,
+    "ocean": "southern",
+    "inmed": false
+   }
+  },
+  {
+   "id": "ross-sea",
+   "name": "Ross Sea",
+   "pop": 20,
+   "tags": {
+    "kind": "sea",
+    "continents": [
+     "antarctica"
+    ],
+    "colourname": false,
+    "landlocked": false,
+    "areakm2": 637000,
+    "namedperson": true,
+    "freezes": true,
+    "tropical": false,
+    "ocean": "southern",
+    "inmed": false
+   }
+  },
+  {
+   "id": "white-sea",
+   "name": "White Sea",
+   "pop": 20,
+   "tags": {
+    "kind": "sea",
+    "continents": [
+     "europe"
+    ],
+    "colourname": true,
+    "landlocked": false,
+    "areakm2": 90000,
+    "namedperson": false,
+    "freezes": true,
+    "tropical": false,
+    "ocean": "arctic",
+    "inmed": false
+   }
+  },
+  {
+   "id": "andaman-sea",
+   "name": "Andaman Sea",
+   "aliases": [
+    "andaman"
+   ],
+   "pop": 20,
+   "tags": {
+    "kind": "sea",
+    "continents": [
+     "asia"
+    ],
+    "colourname": false,
+    "landlocked": false,
+    "areakm2": 797700,
+    "namedperson": false,
+    "freezes": false,
+    "tropical": true,
+    "ocean": "indian",
+    "inmed": false
+   }
+  },
+  {
+   "id": "sea-of-okhotsk",
+   "name": "Sea of Okhotsk",
+   "aliases": [
+    "okhotsk"
+   ],
+   "pop": 20,
+   "tags": {
+    "kind": "sea",
+    "continents": [
+     "asia"
+    ],
+    "colourname": false,
+    "landlocked": false,
+    "areakm2": 1583000,
+    "namedperson": false,
+    "freezes": true,
+    "tropical": false,
+    "ocean": "pacific",
+    "inmed": false
+   }
+  },
+  {
+   "id": "aral-sea",
+   "name": "Aral Sea",
+   "aliases": [
+    "aral"
+   ],
+   "pop": 20,
+   "tags": {
+    "kind": "sea",
+    "continents": [
+     "asia"
+    ],
+    "colourname": false,
+    "landlocked": true,
+    "areakm2": 3300,
+    "namedperson": false,
+    "freezes": true,
+    "tropical": false,
+    "ocean": "none",
+    "inmed": false
+   }
+  },
+  {
+   "id": "ligurian-sea",
+   "name": "Ligurian Sea",
+   "aliases": [
+    "ligurian"
+   ],
+   "pop": 15,
+   "tags": {
+    "kind": "sea",
+    "continents": [
+     "europe"
+    ],
+    "colourname": false,
+    "landlocked": false,
+    "areakm2": 80000,
+    "namedperson": false,
+    "freezes": false,
+    "tropical": false,
+    "ocean": "atlantic",
+    "inmed": true
+   }
+  },
+  {
+   "id": "kara-sea",
+   "name": "Kara Sea",
+   "pop": 15,
+   "tags": {
+    "kind": "sea",
+    "continents": [
+     "asia"
+    ],
+    "colourname": false,
+    "landlocked": false,
+    "areakm2": 880000,
+    "namedperson": false,
+    "freezes": true,
+    "tropical": false,
+    "ocean": "arctic",
+    "inmed": false
+   }
+  },
+  {
+   "id": "beaufort-sea",
+   "name": "Beaufort Sea",
+   "aliases": [
+    "beaufort"
+   ],
+   "pop": 15,
+   "tags": {
+    "kind": "sea",
+    "continents": [
+     "namerica"
+    ],
+    "colourname": false,
+    "landlocked": false,
+    "areakm2": 476000,
+    "namedperson": true,
+    "freezes": true,
+    "tropical": false,
+    "ocean": "arctic",
+    "inmed": false
+   }
+  },
+  {
+   "id": "labrador-sea",
+   "name": "Labrador Sea",
+   "aliases": [
+    "labrador"
+   ],
+   "pop": 15,
+   "tags": {
+    "kind": "sea",
+    "continents": [
+     "namerica"
+    ],
+    "colourname": false,
+    "landlocked": false,
+    "areakm2": 841000,
+    "namedperson": false,
+    "freezes": true,
+    "tropical": false,
+    "ocean": "atlantic",
+    "inmed": false
+   }
+  },
+  {
+   "id": "celtic-sea",
+   "name": "Celtic Sea",
+   "pop": 15,
+   "tags": {
+    "kind": "sea",
+    "continents": [
+     "europe"
+    ],
+    "colourname": false,
+    "landlocked": false,
+    "areakm2": 300000,
+    "namedperson": false,
+    "freezes": false,
+    "tropical": false,
+    "ocean": "atlantic",
+    "inmed": false
+   }
+  },
+  {
+   "id": "sea-of-azov",
+   "name": "Sea of Azov",
+   "aliases": [
+    "azov"
+   ],
+   "pop": 15,
+   "tags": {
+    "kind": "sea",
+    "continents": [
+     "europe"
+    ],
+    "colourname": false,
+    "landlocked": false,
+    "areakm2": 39000,
+    "namedperson": false,
+    "freezes": true,
+    "tropical": false,
+    "ocean": "atlantic",
+    "inmed": false
+   }
+  },
+  {
+   "id": "sea-of-marmara",
+   "name": "Sea of Marmara",
+   "aliases": [
+    "marmara"
+   ],
+   "pop": 15,
+   "tags": {
+    "kind": "sea",
+    "continents": [
+     "europe",
+     "asia"
+    ],
+    "colourname": false,
+    "landlocked": false,
+    "areakm2": 11350,
+    "namedperson": false,
+    "freezes": false,
+    "tropical": false,
+    "ocean": "atlantic",
+    "inmed": false
+   }
+  },
+  {
+   "id": "java-sea",
+   "name": "Java Sea",
+   "pop": 15,
+   "tags": {
+    "kind": "sea",
+    "continents": [
+     "asia"
+    ],
+    "colourname": false,
+    "landlocked": false,
+    "areakm2": 320000,
+    "namedperson": false,
+    "freezes": false,
+    "tropical": true,
+    "ocean": "pacific",
+    "inmed": false
+   }
+  },
+  {
+   "id": "gulf-of-aden",
+   "name": "Gulf of Aden",
+   "pop": 15,
+   "tags": {
+    "kind": "gulf",
+    "continents": [
+     "africa",
+     "asia"
+    ],
+    "colourname": false,
+    "landlocked": false,
+    "areakm2": 410000,
+    "namedperson": false,
+    "freezes": false,
+    "tropical": true,
+    "ocean": "indian",
+    "inmed": false
+   }
+  },
+  {
+   "id": "baffin-bay",
+   "name": "Baffin Bay",
+   "pop": 15,
+   "tags": {
+    "kind": "bay",
+    "continents": [
+     "namerica"
+    ],
+    "colourname": false,
+    "landlocked": false,
+    "areakm2": 689000,
+    "namedperson": true,
+    "freezes": true,
+    "tropical": false,
+    "ocean": "arctic",
+    "inmed": false
+   }
+  },
+  {
+   "id": "gulf-of-california",
+   "name": "Gulf of California",
+   "aliases": [
+    "sea of cortez"
+   ],
+   "pop": 15,
+   "tags": {
+    "kind": "gulf",
+    "continents": [
+     "namerica"
+    ],
+    "colourname": false,
+    "landlocked": false,
+    "areakm2": 160000,
+    "namedperson": false,
+    "freezes": false,
+    "tropical": false,
+    "ocean": "pacific",
+    "inmed": false
+   }
+  },
+  {
+   "id": "timor-sea",
+   "name": "Timor Sea",
+   "pop": 10,
+   "tags": {
+    "kind": "sea",
+    "continents": [
+     "asia",
+     "oceania"
+    ],
+    "colourname": false,
+    "landlocked": false,
+    "areakm2": 610000,
+    "namedperson": false,
+    "freezes": false,
+    "tropical": true,
+    "ocean": "indian",
+    "inmed": false
+   }
+  },
+  {
+   "id": "gulf-of-bothnia",
+   "name": "Gulf of Bothnia",
+   "aliases": [
+    "bothnia"
+   ],
+   "pop": 10,
+   "tags": {
+    "kind": "gulf",
+    "continents": [
+     "europe"
+    ],
+    "colourname": false,
+    "landlocked": false,
+    "areakm2": 117000,
+    "namedperson": false,
+    "freezes": true,
+    "tropical": false,
+    "ocean": "atlantic",
+    "inmed": false
+   }
+  },
+  {
+   "id": "alboran-sea",
+   "name": "Alboran Sea",
+   "aliases": [
+    "alboran"
+   ],
+   "pop": 10,
+   "tags": {
+    "kind": "sea",
+    "continents": [
+     "europe",
+     "africa"
+    ],
+    "colourname": false,
+    "landlocked": false,
+    "areakm2": 53000,
+    "namedperson": false,
+    "freezes": false,
+    "tropical": false,
+    "ocean": "atlantic",
+    "inmed": true
+   }
+  },
+  {
+   "id": "balearic-sea",
+   "name": "Balearic Sea",
+   "aliases": [
+    "balearic"
+   ],
+   "pop": 10,
+   "tags": {
+    "kind": "sea",
+    "continents": [
+     "europe"
+    ],
+    "colourname": false,
+    "landlocked": false,
+    "areakm2": 86000,
+    "namedperson": false,
+    "freezes": false,
+    "tropical": false,
+    "ocean": "atlantic",
+    "inmed": true
+   }
+  },
+  {
+   "id": "levantine-sea",
+   "name": "Levantine Sea",
+   "aliases": [
+    "levantine"
+   ],
+   "pop": 10,
+   "tags": {
+    "kind": "sea",
+    "continents": [
+     "asia",
+     "africa"
+    ],
+    "colourname": false,
+    "landlocked": false,
+    "areakm2": 320000,
+    "namedperson": false,
+    "freezes": false,
+    "tropical": false,
+    "ocean": "atlantic",
+    "inmed": true
+   }
+  },
+  {
+   "id": "amundsen-sea",
+   "name": "Amundsen Sea",
+   "aliases": [
+    "amundsen"
+   ],
+   "pop": 10,
+   "tags": {
+    "kind": "sea",
+    "continents": [
+     "antarctica"
+    ],
+    "colourname": false,
+    "landlocked": false,
+    "areakm2": 98000,
+    "namedperson": true,
+    "freezes": true,
+    "tropical": false,
+    "ocean": "southern",
+    "inmed": false
+   }
+  }
+ ]
+}

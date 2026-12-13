@@ -1,0 +1,50 @@
+{
+  "id": "soup-clear",
+  "area": "food",
+  "prompt": "Name a soup",
+  "poolId": "soup",
+  "difficulty": "easy",
+  "vein": "Clear meat-free soups not named for an ingredient",
+  "filters": [
+    {
+      "rule": "Not made with cream or milk",
+      "test": {
+        "tag": "creamy",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Not named after its main bit",
+      "test": {
+        "tag": "namedIngredient",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Not from Asia",
+      "test": {
+        "tag": "origin",
+        "op": "!=",
+        "value": "asia"
+      }
+    },
+    {
+      "rule": "No meat or chicken",
+      "test": {
+        "tag": "meat",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "No noodles, pasta or rice",
+      "test": {
+        "tag": "noodles",
+        "op": "==",
+        "value": false
+      }
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "id": "castle-hilltop",
+  "area": "world",
+  "prompt": "Name a castle or palace",
+  "poolId": "castle",
+  "difficulty": "medium",
+  "vein": "Hilltop castles begun after 1360",
+  "filters": [
+    {
+      "rule": "Not in a capital city",
+      "test": {
+        "tag": "capital",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Stands on a hill or rock",
+      "test": {
+        "tag": "hill",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "A castle built for defence",
+      "test": {
+        "tag": "kind",
+        "op": "==",
+        "value": "castle"
+      }
+    },
+    {
+      "rule": "Begun in 1360 or later",
+      "test": {
+        "tag": "builtyear",
+        "op": ">=",
+        "value": 1360
+      }
+    },
+    {
+      "rule": "Not in Germany",
+      "test": {
+        "tag": "country",
+        "op": "!=",
+        "value": "germany"
+      }
+    }
+  ]
+}

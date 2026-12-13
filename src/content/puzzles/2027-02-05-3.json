@@ -1,0 +1,50 @@
+{
+  "id": "mexicanfood-drinks",
+  "area": "food",
+  "prompt": "Name a Mexican food or drink",
+  "poolId": "mexicanfood",
+  "difficulty": "medium",
+  "vein": "Mexican drinks without chilli heat",
+  "filters": [
+    {
+      "rule": "Not spicy hot",
+      "test": {
+        "tag": "spicy",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Not served in a tortilla",
+      "test": {
+        "tag": "tortilla",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "First made in Mexico",
+      "test": {
+        "tag": "origin",
+        "op": "==",
+        "value": "mexico"
+      }
+    },
+    {
+      "rule": "Not eaten with your hands",
+      "test": {
+        "tag": "hands",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "A drink",
+      "test": {
+        "tag": "course",
+        "op": "==",
+        "value": "drink"
+      }
+    }
+  ]
+}

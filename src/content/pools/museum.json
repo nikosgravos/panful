@@ -1,0 +1,1160 @@
+{
+ "id": "museum",
+ "title": "Museums and galleries",
+ "rules": "A real, famous museum or gallery (Louvre, British Museum, MoMA). Zoos and aquariums don't count. country = the country it's in. kind = art, history (history and archaeology), natural (natural history), science (science, space and technology), other (wax figures, halls of fame and the like). founded = the year it opened to the public. capital = in a capital city (Edinburgh, Cardiff and Belfast count). free = free to enter for its main collection. palace = housed in a former royal palace or noble residence. namedperson = named after a person.",
+ "source": "Hand-made list: scripts/pools/lists/museum.txt (npm run pool:list museum)",
+ "built": "2026-12-13",
+ "answers": [
+  {
+   "id": "louvre",
+   "name": "Louvre",
+   "aliases": [
+    "the louvre",
+    "musee du louvre"
+   ],
+   "pop": 100,
+   "tags": {
+    "country": "france",
+    "kind": "art",
+    "founded": 1793,
+    "capital": true,
+    "free": false,
+    "palace": true,
+    "namedperson": false
+   }
+  },
+  {
+   "id": "british-museum",
+   "name": "British Museum",
+   "pop": 85,
+   "tags": {
+    "country": "uk",
+    "kind": "history",
+    "founded": 1759,
+    "capital": true,
+    "free": true,
+    "palace": false,
+    "namedperson": false
+   }
+  },
+  {
+   "id": "metropolitan-museum-of-art",
+   "name": "Metropolitan Museum of Art",
+   "aliases": [
+    "the met",
+    "met museum"
+   ],
+   "pop": 75,
+   "tags": {
+    "country": "usa",
+    "kind": "art",
+    "founded": 1870,
+    "capital": false,
+    "free": false,
+    "palace": false,
+    "namedperson": false
+   }
+  },
+  {
+   "id": "natural-history-museum",
+   "name": "Natural History Museum",
+   "aliases": [
+    "nhm",
+    "natural history museum london"
+   ],
+   "pop": 75,
+   "tags": {
+    "country": "uk",
+    "kind": "natural",
+    "founded": 1881,
+    "capital": true,
+    "free": true,
+    "palace": false,
+    "namedperson": false
+   }
+  },
+  {
+   "id": "smithsonian",
+   "name": "Smithsonian",
+   "aliases": [
+    "smithsonian institution"
+   ],
+   "pop": 70,
+   "tags": {
+    "country": "usa",
+    "kind": "history",
+    "founded": 1846,
+    "capital": true,
+    "free": true,
+    "palace": false,
+    "namedperson": true
+   }
+  },
+  {
+   "id": "moma",
+   "name": "MoMA",
+   "aliases": [
+    "museum of modern art"
+   ],
+   "pop": 65,
+   "tags": {
+    "country": "usa",
+    "kind": "art",
+    "founded": 1929,
+    "capital": false,
+    "free": false,
+    "palace": false,
+    "namedperson": false
+   }
+  },
+  {
+   "id": "madame-tussauds",
+   "name": "Madame Tussauds",
+   "aliases": [
+    "tussauds",
+    "wax museum"
+   ],
+   "pop": 65,
+   "tags": {
+    "country": "uk",
+    "kind": "other",
+    "founded": 1835,
+    "capital": true,
+    "free": false,
+    "palace": false,
+    "namedperson": true
+   }
+  },
+  {
+   "id": "science-museum",
+   "name": "Science Museum",
+   "aliases": [
+    "science museum london"
+   ],
+   "pop": 60,
+   "tags": {
+    "country": "uk",
+    "kind": "science",
+    "founded": 1857,
+    "capital": true,
+    "free": true,
+    "palace": false,
+    "namedperson": false
+   }
+  },
+  {
+   "id": "tate-modern",
+   "name": "Tate Modern",
+   "aliases": [
+    "tate"
+   ],
+   "pop": 60,
+   "tags": {
+    "country": "uk",
+    "kind": "art",
+    "founded": 2000,
+    "capital": true,
+    "free": true,
+    "palace": false,
+    "namedperson": true
+   }
+  },
+  {
+   "id": "vatican-museums",
+   "name": "Vatican Museums",
+   "aliases": [
+    "vatican museum",
+    "sistine chapel"
+   ],
+   "pop": 60,
+   "tags": {
+    "country": "vatican",
+    "kind": "art",
+    "founded": 1771,
+    "capital": true,
+    "free": false,
+    "palace": true,
+    "namedperson": false
+   }
+  },
+  {
+   "id": "victoria-and-albert-museum",
+   "name": "Victoria and Albert Museum",
+   "aliases": [
+    "v&a",
+    "v and a",
+    "victoria & albert"
+   ],
+   "pop": 55,
+   "tags": {
+    "country": "uk",
+    "kind": "art",
+    "founded": 1852,
+    "capital": true,
+    "free": true,
+    "palace": false,
+    "namedperson": true
+   }
+  },
+  {
+   "id": "uffizi",
+   "name": "Uffizi",
+   "aliases": [
+    "uffizi gallery",
+    "galleria degli uffizi"
+   ],
+   "pop": 55,
+   "tags": {
+    "country": "italy",
+    "kind": "art",
+    "founded": 1769,
+    "capital": false,
+    "free": false,
+    "palace": false,
+    "namedperson": false
+   }
+  },
+  {
+   "id": "prado",
+   "name": "Prado",
+   "aliases": [
+    "museo del prado",
+    "prado museum"
+   ],
+   "pop": 55,
+   "tags": {
+    "country": "spain",
+    "kind": "art",
+    "founded": 1819,
+    "capital": true,
+    "free": false,
+    "palace": false,
+    "namedperson": false
+   }
+  },
+  {
+   "id": "van-gogh-museum",
+   "name": "Van Gogh Museum",
+   "pop": 55,
+   "tags": {
+    "country": "netherlands",
+    "kind": "art",
+    "founded": 1973,
+    "capital": true,
+    "free": false,
+    "palace": false,
+    "namedperson": true
+   }
+  },
+  {
+   "id": "guggenheim",
+   "name": "Guggenheim",
+   "aliases": [
+    "guggenheim museum",
+    "solomon r guggenheim museum"
+   ],
+   "pop": 55,
+   "tags": {
+    "country": "usa",
+    "kind": "art",
+    "founded": 1939,
+    "capital": false,
+    "free": false,
+    "palace": false,
+    "namedperson": true
+   }
+  },
+  {
+   "id": "anne-frank-house",
+   "name": "Anne Frank House",
+   "aliases": [
+    "anne frank huis"
+   ],
+   "pop": 55,
+   "tags": {
+    "country": "netherlands",
+    "kind": "history",
+    "founded": 1960,
+    "capital": true,
+    "free": false,
+    "palace": false,
+    "namedperson": true
+   }
+  },
+  {
+   "id": "national-gallery",
+   "name": "National Gallery",
+   "aliases": [
+    "national gallery london"
+   ],
+   "pop": 50,
+   "tags": {
+    "country": "uk",
+    "kind": "art",
+    "founded": 1824,
+    "capital": true,
+    "free": true,
+    "palace": false,
+    "namedperson": false
+   }
+  },
+  {
+   "id": "rijksmuseum",
+   "name": "Rijksmuseum",
+   "pop": 50,
+   "tags": {
+    "country": "netherlands",
+    "kind": "art",
+    "founded": 1800,
+    "capital": true,
+    "free": false,
+    "palace": false,
+    "namedperson": false
+   }
+  },
+  {
+   "id": "musee-d-orsay",
+   "name": "Musée d'Orsay",
+   "aliases": [
+    "orsay",
+    "musee d'orsay"
+   ],
+   "pop": 50,
+   "tags": {
+    "country": "france",
+    "kind": "art",
+    "founded": 1986,
+    "capital": true,
+    "free": false,
+    "palace": false,
+    "namedperson": false
+   }
+  },
+  {
+   "id": "hermitage",
+   "name": "Hermitage",
+   "aliases": [
+    "state hermitage",
+    "hermitage museum"
+   ],
+   "pop": 50,
+   "tags": {
+    "country": "russia",
+    "kind": "art",
+    "founded": 1852,
+    "capital": false,
+    "free": false,
+    "palace": true,
+    "namedperson": false
+   }
+  },
+  {
+   "id": "american-museum-of-natural-history",
+   "name": "American Museum of Natural History",
+   "aliases": [
+    "amnh",
+    "natural history museum new york"
+   ],
+   "pop": 50,
+   "tags": {
+    "country": "usa",
+    "kind": "natural",
+    "founded": 1869,
+    "capital": false,
+    "free": false,
+    "palace": false,
+    "namedperson": false
+   }
+  },
+  {
+   "id": "egyptian-museum",
+   "name": "Egyptian Museum",
+   "aliases": [
+    "egyptian museum cairo",
+    "cairo museum"
+   ],
+   "pop": 45,
+   "tags": {
+    "country": "egypt",
+    "kind": "history",
+    "founded": 1902,
+    "capital": true,
+    "free": false,
+    "palace": false,
+    "namedperson": false
+   }
+  },
+  {
+   "id": "national-air-and-space-museum",
+   "name": "National Air and Space Museum",
+   "aliases": [
+    "air and space museum"
+   ],
+   "pop": 45,
+   "tags": {
+    "country": "usa",
+    "kind": "science",
+    "founded": 1976,
+    "capital": true,
+    "free": true,
+    "palace": false,
+    "namedperson": false
+   }
+  },
+  {
+   "id": "centre-pompidou",
+   "name": "Centre Pompidou",
+   "aliases": [
+    "pompidou centre",
+    "pompidou"
+   ],
+   "pop": 40,
+   "tags": {
+    "country": "france",
+    "kind": "art",
+    "founded": 1977,
+    "capital": true,
+    "free": false,
+    "palace": false,
+    "namedperson": true
+   }
+  },
+  {
+   "id": "guggenheim-bilbao",
+   "name": "Guggenheim Bilbao",
+   "aliases": [
+    "guggenheim museum bilbao"
+   ],
+   "pop": 40,
+   "tags": {
+    "country": "spain",
+    "kind": "art",
+    "founded": 1997,
+    "capital": false,
+    "free": false,
+    "palace": false,
+    "namedperson": true
+   }
+  },
+  {
+   "id": "acropolis-museum",
+   "name": "Acropolis Museum",
+   "pop": 40,
+   "tags": {
+    "country": "greece",
+    "kind": "history",
+    "founded": 2009,
+    "capital": true,
+    "free": false,
+    "palace": false,
+    "namedperson": false
+   }
+  },
+  {
+   "id": "pergamon-museum",
+   "name": "Pergamon Museum",
+   "aliases": [
+    "pergamon"
+   ],
+   "pop": 35,
+   "tags": {
+    "country": "germany",
+    "kind": "history",
+    "founded": 1930,
+    "capital": true,
+    "free": false,
+    "palace": false,
+    "namedperson": false
+   }
+  },
+  {
+   "id": "grand-egyptian-museum",
+   "name": "Grand Egyptian Museum",
+   "aliases": [
+    "gem"
+   ],
+   "pop": 35,
+   "tags": {
+    "country": "egypt",
+    "kind": "history",
+    "founded": 2025,
+    "capital": false,
+    "free": false,
+    "palace": false,
+    "namedperson": false
+   }
+  },
+  {
+   "id": "getty-center",
+   "name": "Getty Center",
+   "aliases": [
+    "getty",
+    "getty museum"
+   ],
+   "pop": 35,
+   "tags": {
+    "country": "usa",
+    "kind": "art",
+    "founded": 1997,
+    "capital": false,
+    "free": true,
+    "palace": false,
+    "namedperson": true
+   }
+  },
+  {
+   "id": "art-institute-of-chicago",
+   "name": "Art Institute of Chicago",
+   "pop": 35,
+   "tags": {
+    "country": "usa",
+    "kind": "art",
+    "founded": 1879,
+    "capital": false,
+    "free": false,
+    "palace": false,
+    "namedperson": false
+   }
+  },
+  {
+   "id": "imperial-war-museum",
+   "name": "Imperial War Museum",
+   "aliases": [
+    "iwm"
+   ],
+   "pop": 35,
+   "tags": {
+    "country": "uk",
+    "kind": "history",
+    "founded": 1920,
+    "capital": true,
+    "free": true,
+    "palace": false,
+    "namedperson": false
+   }
+  },
+  {
+   "id": "rock-and-roll-hall-of-fame",
+   "name": "Rock and Roll Hall of Fame",
+   "aliases": [
+    "rock hall"
+   ],
+   "pop": 35,
+   "tags": {
+    "country": "usa",
+    "kind": "other",
+    "founded": 1995,
+    "capital": false,
+    "free": false,
+    "palace": false,
+    "namedperson": false
+   }
+  },
+  {
+   "id": "louvre-abu-dhabi",
+   "name": "Louvre Abu Dhabi",
+   "pop": 30,
+   "tags": {
+    "country": "uae",
+    "kind": "art",
+    "founded": 2017,
+    "capital": true,
+    "free": false,
+    "palace": false,
+    "namedperson": false
+   }
+  },
+  {
+   "id": "tate-britain",
+   "name": "Tate Britain",
+   "pop": 30,
+   "tags": {
+    "country": "uk",
+    "kind": "art",
+    "founded": 1897,
+    "capital": true,
+    "free": true,
+    "palace": false,
+    "namedperson": true
+   }
+  },
+  {
+   "id": "national-portrait-gallery",
+   "name": "National Portrait Gallery",
+   "pop": 30,
+   "tags": {
+    "country": "uk",
+    "kind": "art",
+    "founded": 1856,
+    "capital": true,
+    "free": true,
+    "palace": false,
+    "namedperson": false
+   }
+  },
+  {
+   "id": "picasso-museum",
+   "name": "Picasso Museum",
+   "aliases": [
+    "museu picasso",
+    "musee picasso"
+   ],
+   "pop": 30,
+   "tags": {
+    "country": "spain",
+    "kind": "art",
+    "founded": 1963,
+    "capital": false,
+    "free": false,
+    "palace": false,
+    "namedperson": true
+   }
+  },
+  {
+   "id": "deutsches-museum",
+   "name": "Deutsches Museum",
+   "pop": 30,
+   "tags": {
+    "country": "germany",
+    "kind": "science",
+    "founded": 1906,
+    "capital": false,
+    "free": false,
+    "palace": false,
+    "namedperson": false
+   }
+  },
+  {
+   "id": "9-11-memorial-museum",
+   "name": "9/11 Memorial Museum",
+   "aliases": [
+    "911 museum",
+    "national september 11 memorial museum"
+   ],
+   "pop": 30,
+   "tags": {
+    "country": "usa",
+    "kind": "history",
+    "founded": 2014,
+    "capital": false,
+    "free": false,
+    "palace": false,
+    "namedperson": false
+   }
+  },
+  {
+   "id": "musee-rodin",
+   "name": "Musée Rodin",
+   "aliases": [
+    "rodin museum"
+   ],
+   "pop": 25,
+   "tags": {
+    "country": "france",
+    "kind": "art",
+    "founded": 1919,
+    "capital": true,
+    "free": false,
+    "palace": false,
+    "namedperson": true
+   }
+  },
+  {
+   "id": "reina-sofia",
+   "name": "Reina Sofía",
+   "aliases": [
+    "museo reina sofia",
+    "reina sofia"
+   ],
+   "pop": 25,
+   "tags": {
+    "country": "spain",
+    "kind": "art",
+    "founded": 1992,
+    "capital": true,
+    "free": false,
+    "palace": false,
+    "namedperson": true
+   }
+  },
+  {
+   "id": "vasa-museum",
+   "name": "Vasa Museum",
+   "aliases": [
+    "vasamuseet"
+   ],
+   "pop": 25,
+   "tags": {
+    "country": "sweden",
+    "kind": "history",
+    "founded": 1990,
+    "capital": true,
+    "free": false,
+    "palace": false,
+    "namedperson": false
+   }
+  },
+  {
+   "id": "philadelphia-museum-of-art",
+   "name": "Philadelphia Museum of Art",
+   "aliases": [
+    "rocky steps"
+   ],
+   "pop": 25,
+   "tags": {
+    "country": "usa",
+    "kind": "art",
+    "founded": 1876,
+    "capital": false,
+    "free": false,
+    "palace": false,
+    "namedperson": false
+   }
+  },
+  {
+   "id": "holocaust-memorial-museum",
+   "name": "Holocaust Memorial Museum",
+   "aliases": [
+    "united states holocaust memorial museum",
+    "ushmm"
+   ],
+   "pop": 25,
+   "tags": {
+    "country": "usa",
+    "kind": "history",
+    "founded": 1993,
+    "capital": true,
+    "free": true,
+    "palace": false,
+    "namedperson": false
+   }
+  },
+  {
+   "id": "titanic-belfast",
+   "name": "Titanic Belfast",
+   "pop": 25,
+   "tags": {
+    "country": "uk",
+    "kind": "history",
+    "founded": 2012,
+    "capital": true,
+    "free": false,
+    "palace": false,
+    "namedperson": false
+   }
+  },
+  {
+   "id": "field-museum",
+   "name": "Field Museum",
+   "pop": 25,
+   "tags": {
+    "country": "usa",
+    "kind": "natural",
+    "founded": 1893,
+    "capital": false,
+    "free": false,
+    "palace": false,
+    "namedperson": true
+   }
+  },
+  {
+   "id": "dali-theatre-museum",
+   "name": "Dalí Theatre-Museum",
+   "aliases": [
+    "dali museum",
+    "dali theatre museum"
+   ],
+   "pop": 20,
+   "tags": {
+    "country": "spain",
+    "kind": "art",
+    "founded": 1974,
+    "capital": false,
+    "free": false,
+    "palace": false,
+    "namedperson": true
+   }
+  },
+  {
+   "id": "musee-de-l-orangerie",
+   "name": "Musée de l'Orangerie",
+   "aliases": [
+    "orangerie"
+   ],
+   "pop": 20,
+   "tags": {
+    "country": "france",
+    "kind": "art",
+    "founded": 1927,
+    "capital": true,
+    "free": false,
+    "palace": false,
+    "namedperson": false
+   }
+  },
+  {
+   "id": "mauritshuis",
+   "name": "Mauritshuis",
+   "pop": 20,
+   "tags": {
+    "country": "netherlands",
+    "kind": "art",
+    "founded": 1822,
+    "capital": false,
+    "free": false,
+    "palace": true,
+    "namedperson": true
+   }
+  },
+  {
+   "id": "kunsthistorisches-museum",
+   "name": "Kunsthistorisches Museum",
+   "aliases": [
+    "kunsthistorisches",
+    "khm"
+   ],
+   "pop": 20,
+   "tags": {
+    "country": "austria",
+    "kind": "art",
+    "founded": 1891,
+    "capital": true,
+    "free": false,
+    "palace": false,
+    "namedperson": false
+   }
+  },
+  {
+   "id": "munch-museum",
+   "name": "Munch Museum",
+   "aliases": [
+    "munch"
+   ],
+   "pop": 20,
+   "tags": {
+    "country": "norway",
+    "kind": "art",
+    "founded": 1963,
+    "capital": true,
+    "free": false,
+    "palace": false,
+    "namedperson": true
+   }
+  },
+  {
+   "id": "national-museum-of-anthropology",
+   "name": "National Museum of Anthropology",
+   "aliases": [
+    "museo nacional de antropologia"
+   ],
+   "pop": 20,
+   "tags": {
+    "country": "mexico",
+    "kind": "history",
+    "founded": 1964,
+    "capital": true,
+    "free": false,
+    "palace": false,
+    "namedperson": false
+   }
+  },
+  {
+   "id": "national-palace-museum",
+   "name": "National Palace Museum",
+   "pop": 20,
+   "tags": {
+    "country": "taiwan",
+    "kind": "history",
+    "founded": 1925,
+    "capital": true,
+    "free": false,
+    "palace": false,
+    "namedperson": false
+   }
+  },
+  {
+   "id": "tokyo-national-museum",
+   "name": "Tokyo National Museum",
+   "pop": 20,
+   "tags": {
+    "country": "japan",
+    "kind": "history",
+    "founded": 1872,
+    "capital": true,
+    "free": false,
+    "palace": false,
+    "namedperson": false
+   }
+  },
+  {
+   "id": "whitney-museum",
+   "name": "Whitney Museum",
+   "aliases": [
+    "whitney"
+   ],
+   "pop": 20,
+   "tags": {
+    "country": "usa",
+    "kind": "art",
+    "founded": 1931,
+    "capital": false,
+    "free": false,
+    "palace": false,
+    "namedperson": true
+   }
+  },
+  {
+   "id": "baseball-hall-of-fame",
+   "name": "Baseball Hall of Fame",
+   "aliases": [
+    "national baseball hall of fame"
+   ],
+   "pop": 20,
+   "tags": {
+    "country": "usa",
+    "kind": "other",
+    "founded": 1939,
+    "capital": false,
+    "free": false,
+    "palace": false,
+    "namedperson": false
+   }
+  },
+  {
+   "id": "national-museum-of-scotland",
+   "name": "National Museum of Scotland",
+   "pop": 20,
+   "tags": {
+    "country": "uk",
+    "kind": "history",
+    "founded": 1866,
+    "capital": true,
+    "free": true,
+    "palace": false,
+    "namedperson": false
+   }
+  },
+  {
+   "id": "thyssen-bornemisza",
+   "name": "Thyssen-Bornemisza",
+   "aliases": [
+    "thyssen museum",
+    "thyssen"
+   ],
+   "pop": 15,
+   "tags": {
+    "country": "spain",
+    "kind": "art",
+    "founded": 1992,
+    "capital": true,
+    "free": false,
+    "palace": true,
+    "namedperson": true
+   }
+  },
+  {
+   "id": "albertina",
+   "name": "Albertina",
+   "pop": 15,
+   "tags": {
+    "country": "austria",
+    "kind": "art",
+    "founded": 1805,
+    "capital": true,
+    "free": false,
+    "palace": true,
+    "namedperson": true
+   }
+  },
+  {
+   "id": "mercedes-benz-museum",
+   "name": "Mercedes-Benz Museum",
+   "pop": 15,
+   "tags": {
+    "country": "germany",
+    "kind": "other",
+    "founded": 2006,
+    "capital": false,
+    "free": false,
+    "palace": false,
+    "namedperson": true
+   }
+  },
+  {
+   "id": "tretyakov-gallery",
+   "name": "Tretyakov Gallery",
+   "aliases": [
+    "tretyakov"
+   ],
+   "pop": 15,
+   "tags": {
+    "country": "russia",
+    "kind": "art",
+    "founded": 1856,
+    "capital": true,
+    "free": false,
+    "palace": false,
+    "namedperson": true
+   }
+  },
+  {
+   "id": "pushkin-museum",
+   "name": "Pushkin Museum",
+   "pop": 15,
+   "tags": {
+    "country": "russia",
+    "kind": "art",
+    "founded": 1912,
+    "capital": true,
+    "free": false,
+    "palace": false,
+    "namedperson": true
+   }
+  },
+  {
+   "id": "frick-collection",
+   "name": "Frick Collection",
+   "aliases": [
+    "frick"
+   ],
+   "pop": 15,
+   "tags": {
+    "country": "usa",
+    "kind": "art",
+    "founded": 1935,
+    "capital": false,
+    "free": false,
+    "palace": false,
+    "namedperson": true
+   }
+  },
+  {
+   "id": "kelvingrove",
+   "name": "Kelvingrove",
+   "aliases": [
+    "kelvingrove art gallery"
+   ],
+   "pop": 15,
+   "tags": {
+    "country": "uk",
+    "kind": "art",
+    "founded": 1901,
+    "capital": false,
+    "free": true,
+    "palace": false,
+    "namedperson": false
+   }
+  },
+  {
+   "id": "ashmolean",
+   "name": "Ashmolean",
+   "aliases": [
+    "ashmolean museum"
+   ],
+   "pop": 15,
+   "tags": {
+    "country": "uk",
+    "kind": "history",
+    "founded": 1683,
+    "capital": false,
+    "free": true,
+    "palace": false,
+    "namedperson": true
+   }
+  },
+  {
+   "id": "royal-ontario-museum",
+   "name": "Royal Ontario Museum",
+   "aliases": [
+    "rom"
+   ],
+   "pop": 15,
+   "tags": {
+    "country": "canada",
+    "kind": "history",
+    "founded": 1914,
+    "capital": false,
+    "free": false,
+    "palace": false,
+    "namedperson": false
+   }
+  },
+  {
+   "id": "museum-of-science-and-industry",
+   "name": "Museum of Science and Industry",
+   "pop": 15,
+   "tags": {
+    "country": "usa",
+    "kind": "science",
+    "founded": 1933,
+    "capital": false,
+    "free": false,
+    "palace": false,
+    "namedperson": false
+   }
+  },
+  {
+   "id": "museum-of-ice-cream",
+   "name": "Museum of Ice Cream",
+   "pop": 15,
+   "tags": {
+    "country": "usa",
+    "kind": "other",
+    "founded": 2016,
+    "capital": false,
+    "free": false,
+    "palace": false,
+    "namedperson": false
+   }
+  },
+  {
+   "id": "natural-history-museum-vienna",
+   "name": "Natural History Museum Vienna",
+   "aliases": [
+    "naturhistorisches museum"
+   ],
+   "pop": 15,
+   "tags": {
+    "country": "austria",
+    "kind": "natural",
+    "founded": 1889,
+    "capital": true,
+    "free": false,
+    "palace": false,
+    "namedperson": false
+   }
+  },
+  {
+   "id": "musee-de-l-armee",
+   "name": "Musée de l'Armée",
+   "aliases": [
+    "army museum",
+    "les invalides"
+   ],
+   "pop": 15,
+   "tags": {
+    "country": "france",
+    "kind": "history",
+    "founded": 1905,
+    "capital": true,
+    "free": false,
+    "palace": false,
+    "namedperson": false
+   }
+  },
+  {
+   "id": "exploratorium",
+   "name": "Exploratorium",
+   "pop": 10,
+   "tags": {
+    "country": "usa",
+    "kind": "science",
+    "founded": 1969,
+    "capital": false,
+    "free": false,
+    "palace": false,
+    "namedperson": false
+   }
+  }
+ ]
+}

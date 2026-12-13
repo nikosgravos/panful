@@ -1,0 +1,50 @@
+{
+  "id": "hatchar-red",
+  "area": "culture",
+  "prompt": "Name a character who wears a hat",
+  "poolId": "hatchar",
+  "difficulty": "medium",
+  "vein": "Clean-shaven red hats from outside the USA",
+  "filters": [
+    {
+      "rule": "Not created in the USA",
+      "test": {
+        "tag": "fromcountry",
+        "op": "!=",
+        "value": "usa"
+      }
+    },
+    {
+      "rule": "First seen in 1945 or later",
+      "test": {
+        "tag": "debut",
+        "op": ">=",
+        "value": 1945
+      }
+    },
+    {
+      "rule": "No beard or moustache",
+      "test": {
+        "tag": "beard",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "No top hat or bowler",
+      "test": {
+        "tag": "hattype",
+        "op": "!=",
+        "value": "tophat"
+      }
+    },
+    {
+      "rule": "Wears a red hat",
+      "test": {
+        "tag": "hatcolour",
+        "op": "==",
+        "value": "red"
+      }
+    }
+  ]
+}

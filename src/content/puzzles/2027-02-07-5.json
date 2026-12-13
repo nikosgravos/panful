@@ -1,0 +1,50 @@
+{
+  "id": "indiandish-pulses",
+  "area": "food",
+  "prompt": "Name an Indian dish",
+  "poolId": "indiandish",
+  "difficulty": "hard",
+  "vein": "Medium-hot northern dishes of lentils or beans",
+  "filters": [
+    {
+      "rule": "Medium hot",
+      "test": {
+        "tag": "heat",
+        "op": "==",
+        "value": "medium"
+      }
+    },
+    {
+      "rule": "No chicken in it",
+      "test": {
+        "tag": "chicken",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Not deep-fried",
+      "test": {
+        "tag": "fried",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Lentils, chickpeas or beans",
+      "test": {
+        "tag": "lentils",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "From northern India",
+      "test": {
+        "tag": "region",
+        "op": "==",
+        "value": "north"
+      }
+    }
+  ]
+}

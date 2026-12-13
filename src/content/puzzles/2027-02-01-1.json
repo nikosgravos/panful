@@ -1,0 +1,50 @@
+{
+  "id": "cartoon-disneyone",
+  "area": "screen",
+  "prompt": "Name a cartoon character",
+  "poolId": "cartoon",
+  "difficulty": "easy",
+  "vein": "Black-bodied talkers in clothes",
+  "filters": [
+    {
+      "rule": "Not a human",
+      "test": {
+        "tag": "species",
+        "op": "!=",
+        "value": "human"
+      }
+    },
+    {
+      "rule": "Talks in words",
+      "test": {
+        "tag": "talks",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "Wears clothes",
+      "test": {
+        "tag": "clothes",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "Not first seen in the 1990s",
+      "test": {
+        "tag": "debut",
+        "op": "!=",
+        "value": "1990s"
+      }
+    },
+    {
+      "rule": "Black fur or body",
+      "test": {
+        "tag": "colour",
+        "op": "==",
+        "value": "black"
+      }
+    }
+  ]
+}

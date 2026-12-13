@@ -1,0 +1,50 @@
+{
+  "id": "wrestler-families",
+  "area": "sport",
+  "prompt": "Name a pro wrestler",
+  "poolId": "wrestler",
+  "difficulty": "hard",
+  "vein": "Hall of Fame champions from wrestling families",
+  "filters": [
+    {
+      "rule": "Not a film star",
+      "test": {
+        "tag": "actor",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Held the WWE Championship",
+      "test": {
+        "tag": "champion",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "Not a 1980s star",
+      "test": {
+        "tag": "era",
+        "op": "!=",
+        "value": "80s"
+      }
+    },
+    {
+      "rule": "From a wrestling family",
+      "test": {
+        "tag": "family",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "In the WWE Hall of Fame",
+      "test": {
+        "tag": "hof",
+        "op": "==",
+        "value": true
+      }
+    }
+  ]
+}

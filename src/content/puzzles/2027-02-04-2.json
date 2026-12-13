@@ -1,0 +1,50 @@
+{
+  "id": "disneyfilm-princess",
+  "area": "screen",
+  "prompt": "Name a Disney or Pixar cartoon",
+  "poolId": "disneyfilm",
+  "difficulty": "easy",
+  "vein": "Early princess musicals set outside Europe",
+  "filters": [
+    {
+      "rule": "Out before 2005",
+      "test": {
+        "tag": "year",
+        "op": "<",
+        "value": 2005
+      }
+    },
+    {
+      "rule": "Characters burst into song",
+      "test": {
+        "tag": "musical",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "Not set in Europe",
+      "test": {
+        "tag": "setting",
+        "op": "!=",
+        "value": "europe"
+      }
+    },
+    {
+      "rule": "The hero isn't an animal",
+      "test": {
+        "tag": "animalHero",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Has a Disney princess",
+      "test": {
+        "tag": "princess",
+        "op": "==",
+        "value": true
+      }
+    }
+  ]
+}

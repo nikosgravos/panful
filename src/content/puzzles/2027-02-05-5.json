@@ -1,0 +1,50 @@
+{
+  "id": "volcano-quiet",
+  "area": "nature",
+  "prompt": "Name a volcano",
+  "poolId": "volcano",
+  "difficulty": "hard",
+  "vein": "Low Ring of Fire volcanoes, quiet since 2000",
+  "filters": [
+    {
+      "rule": "No eruption since 2000",
+      "test": {
+        "tag": "erupted",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Not its country's highest",
+      "test": {
+        "tag": "highest",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Never killed 1,000+ people",
+      "test": {
+        "tag": "deadly",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "On the Pacific Ring of Fire",
+      "test": {
+        "tag": "ringoffire",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "Under 1,700 m high",
+      "test": {
+        "tag": "heightm",
+        "op": "<",
+        "value": 1700
+      }
+    }
+  ]
+}

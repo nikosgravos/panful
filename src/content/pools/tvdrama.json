@@ -1,0 +1,1475 @@
+{
+ "id": "tvdrama",
+ "title": "TV dramas",
+ "rules": "A famous TV drama series, by its title (Breaking Bad, Game of Thrones, Grey's Anatomy). Comedies, soaps and reality shows don't count. channel = where it first aired: hbo, netflix, otherstreaming (Prime, Disney+, Apple TV, Hulu), usnetwork (ABC, CBS, NBC, Fox, The CW), uscable (AMC, FX, Showtime, USA and others), uk (BBC, ITV, Channel 4). year = the year it began. country = the country it was made in. genre = crime (crime, cops and gangsters), medical, legal, fantasy, scifi, period (history and costume), political, teen, thriller (spies and mystery), other. seasons = how many seasons (or series) it ran or has run so far. ended = has finished for good. book = based on a book or comic. emmy = won the Emmy for Outstanding Drama Series. supernatural = has magic, monsters or the supernatural. words = how many words in the title. family = centred on one family.",
+ "source": "Hand-made list: scripts/pools/lists/tvdrama.txt (npm run pool:list tvdrama)",
+ "built": "2026-12-13",
+ "answers": [
+  {
+   "id": "breaking-bad",
+   "name": "Breaking Bad",
+   "pop": 95,
+   "tags": {
+    "channel": "uscable",
+    "year": 2008,
+    "country": "usa",
+    "genre": "crime",
+    "seasons": 5,
+    "ended": true,
+    "book": false,
+    "emmy": true,
+    "supernatural": false,
+    "words": 2,
+    "family": false
+   }
+  },
+  {
+   "id": "game-of-thrones",
+   "name": "Game of Thrones",
+   "aliases": [
+    "got"
+   ],
+   "pop": 95,
+   "tags": {
+    "channel": "hbo",
+    "year": 2011,
+    "country": "usa",
+    "genre": "fantasy",
+    "seasons": 8,
+    "ended": true,
+    "book": true,
+    "emmy": true,
+    "supernatural": true,
+    "words": 3,
+    "family": false
+   }
+  },
+  {
+   "id": "stranger-things",
+   "name": "Stranger Things",
+   "pop": 85,
+   "tags": {
+    "channel": "netflix",
+    "year": 2016,
+    "country": "usa",
+    "genre": "scifi",
+    "seasons": 5,
+    "ended": true,
+    "book": false,
+    "emmy": false,
+    "supernatural": true,
+    "words": 2,
+    "family": false
+   }
+  },
+  {
+   "id": "the-sopranos",
+   "name": "The Sopranos",
+   "aliases": [
+    "sopranos"
+   ],
+   "pop": 80,
+   "tags": {
+    "channel": "hbo",
+    "year": 1999,
+    "country": "usa",
+    "genre": "crime",
+    "seasons": 6,
+    "ended": true,
+    "book": false,
+    "emmy": true,
+    "supernatural": false,
+    "words": 2,
+    "family": true
+   }
+  },
+  {
+   "id": "grey-s-anatomy",
+   "name": "Grey's Anatomy",
+   "aliases": [
+    "greys anatomy"
+   ],
+   "pop": 80,
+   "tags": {
+    "channel": "usnetwork",
+    "year": 2005,
+    "country": "usa",
+    "genre": "medical",
+    "seasons": 22,
+    "ended": false,
+    "book": false,
+    "emmy": false,
+    "supernatural": false,
+    "words": 2,
+    "family": false
+   }
+  },
+  {
+   "id": "the-walking-dead",
+   "name": "The Walking Dead",
+   "aliases": [
+    "walking dead"
+   ],
+   "pop": 75,
+   "tags": {
+    "channel": "uscable",
+    "year": 2010,
+    "country": "usa",
+    "genre": "other",
+    "seasons": 11,
+    "ended": true,
+    "book": true,
+    "emmy": false,
+    "supernatural": true,
+    "words": 3,
+    "family": false
+   }
+  },
+  {
+   "id": "the-crown",
+   "name": "The Crown",
+   "pop": 70,
+   "tags": {
+    "channel": "netflix",
+    "year": 2016,
+    "country": "uk",
+    "genre": "period",
+    "seasons": 6,
+    "ended": true,
+    "book": false,
+    "emmy": true,
+    "supernatural": false,
+    "words": 2,
+    "family": true
+   }
+  },
+  {
+   "id": "succession",
+   "name": "Succession",
+   "pop": 70,
+   "tags": {
+    "channel": "hbo",
+    "year": 2018,
+    "country": "usa",
+    "genre": "other",
+    "seasons": 4,
+    "ended": true,
+    "book": false,
+    "emmy": true,
+    "supernatural": false,
+    "words": 1,
+    "family": true
+   }
+  },
+  {
+   "id": "peaky-blinders",
+   "name": "Peaky Blinders",
+   "pop": 70,
+   "tags": {
+    "channel": "uk",
+    "year": 2013,
+    "country": "uk",
+    "genre": "crime",
+    "seasons": 6,
+    "ended": true,
+    "book": false,
+    "emmy": false,
+    "supernatural": false,
+    "words": 2,
+    "family": true
+   }
+  },
+  {
+   "id": "the-wire",
+   "name": "The Wire",
+   "aliases": [
+    "wire"
+   ],
+   "pop": 65,
+   "tags": {
+    "channel": "hbo",
+    "year": 2002,
+    "country": "usa",
+    "genre": "crime",
+    "seasons": 5,
+    "ended": true,
+    "book": false,
+    "emmy": false,
+    "supernatural": false,
+    "words": 2,
+    "family": false
+   }
+  },
+  {
+   "id": "lost",
+   "name": "Lost",
+   "pop": 65,
+   "tags": {
+    "channel": "usnetwork",
+    "year": 2004,
+    "country": "usa",
+    "genre": "scifi",
+    "seasons": 6,
+    "ended": true,
+    "book": false,
+    "emmy": true,
+    "supernatural": true,
+    "words": 1,
+    "family": false
+   }
+  },
+  {
+   "id": "doctor-who",
+   "name": "Doctor Who",
+   "pop": 65,
+   "tags": {
+    "channel": "uk",
+    "year": 1963,
+    "country": "uk",
+    "genre": "scifi",
+    "seasons": 40,
+    "ended": false,
+    "book": false,
+    "emmy": false,
+    "supernatural": true,
+    "words": 2,
+    "family": false
+   }
+  },
+  {
+   "id": "mad-men",
+   "name": "Mad Men",
+   "pop": 60,
+   "tags": {
+    "channel": "uscable",
+    "year": 2007,
+    "country": "usa",
+    "genre": "period",
+    "seasons": 7,
+    "ended": true,
+    "book": false,
+    "emmy": true,
+    "supernatural": false,
+    "words": 2,
+    "family": false
+   }
+  },
+  {
+   "id": "house",
+   "name": "House",
+   "aliases": [
+    "house md",
+    "house m.d."
+   ],
+   "pop": 60,
+   "tags": {
+    "channel": "usnetwork",
+    "year": 2004,
+    "country": "usa",
+    "genre": "medical",
+    "seasons": 8,
+    "ended": true,
+    "book": false,
+    "emmy": false,
+    "supernatural": false,
+    "words": 1,
+    "family": false
+   }
+  },
+  {
+   "id": "downton-abbey",
+   "name": "Downton Abbey",
+   "pop": 60,
+   "tags": {
+    "channel": "uk",
+    "year": 2010,
+    "country": "uk",
+    "genre": "period",
+    "seasons": 6,
+    "ended": true,
+    "book": false,
+    "emmy": false,
+    "supernatural": false,
+    "words": 2,
+    "family": true
+   }
+  },
+  {
+   "id": "sherlock",
+   "name": "Sherlock",
+   "pop": 60,
+   "tags": {
+    "channel": "uk",
+    "year": 2010,
+    "country": "uk",
+    "genre": "crime",
+    "seasons": 4,
+    "ended": true,
+    "book": true,
+    "emmy": false,
+    "supernatural": false,
+    "words": 1,
+    "family": false
+   }
+  },
+  {
+   "id": "the-last-of-us",
+   "name": "The Last of Us",
+   "pop": 60,
+   "tags": {
+    "channel": "hbo",
+    "year": 2023,
+    "country": "usa",
+    "genre": "other",
+    "seasons": 2,
+    "ended": false,
+    "book": false,
+    "emmy": false,
+    "supernatural": true,
+    "words": 4,
+    "family": false
+   }
+  },
+  {
+   "id": "squid-game",
+   "name": "Squid Game",
+   "pop": 60,
+   "tags": {
+    "channel": "netflix",
+    "year": 2021,
+    "country": "south korea",
+    "genre": "thriller",
+    "seasons": 3,
+    "ended": true,
+    "book": false,
+    "emmy": false,
+    "supernatural": false,
+    "words": 2,
+    "family": false
+   }
+  },
+  {
+   "id": "er",
+   "name": "ER",
+   "pop": 55,
+   "tags": {
+    "channel": "usnetwork",
+    "year": 1994,
+    "country": "usa",
+    "genre": "medical",
+    "seasons": 15,
+    "ended": true,
+    "book": false,
+    "emmy": true,
+    "supernatural": false,
+    "words": 1,
+    "family": false
+   }
+  },
+  {
+   "id": "the-west-wing",
+   "name": "The West Wing",
+   "aliases": [
+    "west wing"
+   ],
+   "pop": 55,
+   "tags": {
+    "channel": "usnetwork",
+    "year": 1999,
+    "country": "usa",
+    "genre": "political",
+    "seasons": 7,
+    "ended": true,
+    "book": false,
+    "emmy": true,
+    "supernatural": false,
+    "words": 3,
+    "family": false
+   }
+  },
+  {
+   "id": "bridgerton",
+   "name": "Bridgerton",
+   "pop": 55,
+   "tags": {
+    "channel": "netflix",
+    "year": 2020,
+    "country": "usa",
+    "genre": "period",
+    "seasons": 4,
+    "ended": false,
+    "book": true,
+    "emmy": false,
+    "supernatural": false,
+    "words": 1,
+    "family": true
+   }
+  },
+  {
+   "id": "yellowstone",
+   "name": "Yellowstone",
+   "pop": 55,
+   "tags": {
+    "channel": "uscable",
+    "year": 2018,
+    "country": "usa",
+    "genre": "other",
+    "seasons": 5,
+    "ended": true,
+    "book": false,
+    "emmy": false,
+    "supernatural": false,
+    "words": 1,
+    "family": true
+   }
+  },
+  {
+   "id": "house-of-the-dragon",
+   "name": "House of the Dragon",
+   "pop": 50,
+   "tags": {
+    "channel": "hbo",
+    "year": 2022,
+    "country": "usa",
+    "genre": "fantasy",
+    "seasons": 3,
+    "ended": false,
+    "book": true,
+    "emmy": false,
+    "supernatural": true,
+    "words": 4,
+    "family": true
+   }
+  },
+  {
+   "id": "the-mandalorian",
+   "name": "The Mandalorian",
+   "aliases": [
+    "mandalorian"
+   ],
+   "pop": 50,
+   "tags": {
+    "channel": "otherstreaming",
+    "year": 2019,
+    "country": "usa",
+    "genre": "scifi",
+    "seasons": 3,
+    "ended": false,
+    "book": false,
+    "emmy": false,
+    "supernatural": false,
+    "words": 2,
+    "family": false
+   }
+  },
+  {
+   "id": "the-boys",
+   "name": "The Boys",
+   "pop": 50,
+   "tags": {
+    "channel": "otherstreaming",
+    "year": 2019,
+    "country": "usa",
+    "genre": "other",
+    "seasons": 5,
+    "ended": true,
+    "book": true,
+    "emmy": false,
+    "supernatural": false,
+    "words": 2,
+    "family": false
+   }
+  },
+  {
+   "id": "money-heist",
+   "name": "Money Heist",
+   "aliases": [
+    "la casa de papel"
+   ],
+   "pop": 50,
+   "tags": {
+    "channel": "netflix",
+    "year": 2017,
+    "country": "spain",
+    "genre": "crime",
+    "seasons": 5,
+    "ended": true,
+    "book": false,
+    "emmy": false,
+    "supernatural": false,
+    "words": 2,
+    "family": false
+   }
+  },
+  {
+   "id": "ozark",
+   "name": "Ozark",
+   "pop": 50,
+   "tags": {
+    "channel": "netflix",
+    "year": 2017,
+    "country": "usa",
+    "genre": "crime",
+    "seasons": 4,
+    "ended": true,
+    "book": false,
+    "emmy": false,
+    "supernatural": false,
+    "words": 1,
+    "family": true
+   }
+  },
+  {
+   "id": "wednesday",
+   "name": "Wednesday",
+   "pop": 50,
+   "tags": {
+    "channel": "netflix",
+    "year": 2022,
+    "country": "usa",
+    "genre": "teen",
+    "seasons": 2,
+    "ended": false,
+    "book": true,
+    "emmy": false,
+    "supernatural": true,
+    "words": 1,
+    "family": false
+   }
+  },
+  {
+   "id": "black-mirror",
+   "name": "Black Mirror",
+   "pop": 50,
+   "tags": {
+    "channel": "uk",
+    "year": 2011,
+    "country": "uk",
+    "genre": "scifi",
+    "seasons": 7,
+    "ended": false,
+    "book": false,
+    "emmy": false,
+    "supernatural": false,
+    "words": 2,
+    "family": false
+   }
+  },
+  {
+   "id": "better-call-saul",
+   "name": "Better Call Saul",
+   "pop": 50,
+   "tags": {
+    "channel": "uscable",
+    "year": 2015,
+    "country": "usa",
+    "genre": "crime",
+    "seasons": 6,
+    "ended": true,
+    "book": false,
+    "emmy": false,
+    "supernatural": false,
+    "words": 3,
+    "family": false
+   }
+  },
+  {
+   "id": "dexter",
+   "name": "Dexter",
+   "pop": 50,
+   "tags": {
+    "channel": "uscable",
+    "year": 2006,
+    "country": "usa",
+    "genre": "crime",
+    "seasons": 8,
+    "ended": true,
+    "book": true,
+    "emmy": false,
+    "supernatural": false,
+    "words": 1,
+    "family": false
+   }
+  },
+  {
+   "id": "suits",
+   "name": "Suits",
+   "pop": 50,
+   "tags": {
+    "channel": "uscable",
+    "year": 2011,
+    "country": "usa",
+    "genre": "legal",
+    "seasons": 9,
+    "ended": true,
+    "book": false,
+    "emmy": false,
+    "supernatural": false,
+    "words": 1,
+    "family": false
+   }
+  },
+  {
+   "id": "the-x-files",
+   "name": "The X-Files",
+   "aliases": [
+    "x-files",
+    "x files"
+   ],
+   "pop": 50,
+   "tags": {
+    "channel": "usnetwork",
+    "year": 1993,
+    "country": "usa",
+    "genre": "scifi",
+    "seasons": 11,
+    "ended": true,
+    "book": false,
+    "emmy": false,
+    "supernatural": true,
+    "words": 2,
+    "family": false
+   }
+  },
+  {
+   "id": "euphoria",
+   "name": "Euphoria",
+   "pop": 50,
+   "tags": {
+    "channel": "hbo",
+    "year": 2019,
+    "country": "usa",
+    "genre": "teen",
+    "seasons": 3,
+    "ended": false,
+    "book": false,
+    "emmy": false,
+    "supernatural": false,
+    "words": 1,
+    "family": false
+   }
+  },
+  {
+   "id": "narcos",
+   "name": "Narcos",
+   "pop": 45,
+   "tags": {
+    "channel": "netflix",
+    "year": 2015,
+    "country": "usa",
+    "genre": "crime",
+    "seasons": 3,
+    "ended": true,
+    "book": false,
+    "emmy": false,
+    "supernatural": false,
+    "words": 1,
+    "family": false
+   }
+  },
+  {
+   "id": "the-witcher",
+   "name": "The Witcher",
+   "aliases": [
+    "witcher"
+   ],
+   "pop": 45,
+   "tags": {
+    "channel": "netflix",
+    "year": 2019,
+    "country": "usa",
+    "genre": "fantasy",
+    "seasons": 4,
+    "ended": false,
+    "book": true,
+    "emmy": false,
+    "supernatural": true,
+    "words": 2,
+    "family": false
+   }
+  },
+  {
+   "id": "homeland",
+   "name": "Homeland",
+   "pop": 45,
+   "tags": {
+    "channel": "uscable",
+    "year": 2011,
+    "country": "usa",
+    "genre": "thriller",
+    "seasons": 8,
+    "ended": true,
+    "book": false,
+    "emmy": true,
+    "supernatural": false,
+    "words": 1,
+    "family": false
+   }
+  },
+  {
+   "id": "24",
+   "name": "24",
+   "aliases": [
+    "twenty four"
+   ],
+   "pop": 45,
+   "tags": {
+    "channel": "usnetwork",
+    "year": 2001,
+    "country": "usa",
+    "genre": "thriller",
+    "seasons": 9,
+    "ended": true,
+    "book": false,
+    "emmy": true,
+    "supernatural": false,
+    "words": 1,
+    "family": false
+   }
+  },
+  {
+   "id": "prison-break",
+   "name": "Prison Break",
+   "pop": 45,
+   "tags": {
+    "channel": "usnetwork",
+    "year": 2005,
+    "country": "usa",
+    "genre": "crime",
+    "seasons": 5,
+    "ended": true,
+    "book": false,
+    "emmy": false,
+    "supernatural": false,
+    "words": 2,
+    "family": false
+   }
+  },
+  {
+   "id": "law-order",
+   "name": "Law & Order",
+   "aliases": [
+    "law and order"
+   ],
+   "pop": 45,
+   "tags": {
+    "channel": "usnetwork",
+    "year": 1990,
+    "country": "usa",
+    "genre": "legal",
+    "seasons": 25,
+    "ended": false,
+    "book": false,
+    "emmy": true,
+    "supernatural": false,
+    "words": 3,
+    "family": false
+   }
+  },
+  {
+   "id": "ncis",
+   "name": "NCIS",
+   "pop": 45,
+   "tags": {
+    "channel": "usnetwork",
+    "year": 2003,
+    "country": "usa",
+    "genre": "crime",
+    "seasons": 23,
+    "ended": false,
+    "book": false,
+    "emmy": false,
+    "supernatural": false,
+    "words": 1,
+    "family": false
+   }
+  },
+  {
+   "id": "buffy-the-vampire-slayer",
+   "name": "Buffy the Vampire Slayer",
+   "aliases": [
+    "buffy"
+   ],
+   "pop": 45,
+   "tags": {
+    "channel": "usnetwork",
+    "year": 1997,
+    "country": "usa",
+    "genre": "teen",
+    "seasons": 7,
+    "ended": true,
+    "book": false,
+    "emmy": false,
+    "supernatural": true,
+    "words": 4,
+    "family": false
+   }
+  },
+  {
+   "id": "gossip-girl",
+   "name": "Gossip Girl",
+   "pop": 45,
+   "tags": {
+    "channel": "usnetwork",
+    "year": 2007,
+    "country": "usa",
+    "genre": "teen",
+    "seasons": 6,
+    "ended": true,
+    "book": true,
+    "emmy": false,
+    "supernatural": false,
+    "words": 2,
+    "family": false
+   }
+  },
+  {
+   "id": "gilmore-girls",
+   "name": "Gilmore Girls",
+   "pop": 45,
+   "tags": {
+    "channel": "usnetwork",
+    "year": 2000,
+    "country": "usa",
+    "genre": "other",
+    "seasons": 7,
+    "ended": true,
+    "book": false,
+    "emmy": false,
+    "supernatural": false,
+    "words": 2,
+    "family": true
+   }
+  },
+  {
+   "id": "this-is-us",
+   "name": "This Is Us",
+   "pop": 45,
+   "tags": {
+    "channel": "usnetwork",
+    "year": 2016,
+    "country": "usa",
+    "genre": "other",
+    "seasons": 6,
+    "ended": true,
+    "book": false,
+    "emmy": false,
+    "supernatural": false,
+    "words": 3,
+    "family": true
+   }
+  },
+  {
+   "id": "true-detective",
+   "name": "True Detective",
+   "pop": 45,
+   "tags": {
+    "channel": "hbo",
+    "year": 2014,
+    "country": "usa",
+    "genre": "crime",
+    "seasons": 4,
+    "ended": false,
+    "book": false,
+    "emmy": false,
+    "supernatural": false,
+    "words": 2,
+    "family": false
+   }
+  },
+  {
+   "id": "severance",
+   "name": "Severance",
+   "pop": 45,
+   "tags": {
+    "channel": "otherstreaming",
+    "year": 2022,
+    "country": "usa",
+    "genre": "scifi",
+    "seasons": 2,
+    "ended": false,
+    "book": false,
+    "emmy": false,
+    "supernatural": false,
+    "words": 1,
+    "family": false
+   }
+  },
+  {
+   "id": "csi",
+   "name": "CSI",
+   "aliases": [
+    "csi crime scene investigation"
+   ],
+   "pop": 40,
+   "tags": {
+    "channel": "usnetwork",
+    "year": 2000,
+    "country": "usa",
+    "genre": "crime",
+    "seasons": 15,
+    "ended": true,
+    "book": false,
+    "emmy": false,
+    "supernatural": false,
+    "words": 1,
+    "family": false
+   }
+  },
+  {
+   "id": "twin-peaks",
+   "name": "Twin Peaks",
+   "pop": 40,
+   "tags": {
+    "channel": "usnetwork",
+    "year": 1990,
+    "country": "usa",
+    "genre": "thriller",
+    "seasons": 3,
+    "ended": true,
+    "book": false,
+    "emmy": false,
+    "supernatural": true,
+    "words": 2,
+    "family": false
+   }
+  },
+  {
+   "id": "riverdale",
+   "name": "Riverdale",
+   "pop": 40,
+   "tags": {
+    "channel": "usnetwork",
+    "year": 2017,
+    "country": "usa",
+    "genre": "teen",
+    "seasons": 7,
+    "ended": true,
+    "book": true,
+    "emmy": false,
+    "supernatural": true,
+    "words": 1,
+    "family": false
+   }
+  },
+  {
+   "id": "westworld",
+   "name": "Westworld",
+   "pop": 40,
+   "tags": {
+    "channel": "hbo",
+    "year": 2016,
+    "country": "usa",
+    "genre": "scifi",
+    "seasons": 4,
+    "ended": true,
+    "book": false,
+    "emmy": false,
+    "supernatural": false,
+    "words": 1,
+    "family": false
+   }
+  },
+  {
+   "id": "the-handmaid-s-tale",
+   "name": "The Handmaid's Tale",
+   "aliases": [
+    "handmaids tale"
+   ],
+   "pop": 40,
+   "tags": {
+    "channel": "otherstreaming",
+    "year": 2017,
+    "country": "usa",
+    "genre": "scifi",
+    "seasons": 6,
+    "ended": true,
+    "book": true,
+    "emmy": true,
+    "supernatural": false,
+    "words": 3,
+    "family": false
+   }
+  },
+  {
+   "id": "shogun",
+   "name": "Shōgun",
+   "aliases": [
+    "shogun"
+   ],
+   "pop": 40,
+   "tags": {
+    "channel": "otherstreaming",
+    "year": 2024,
+    "country": "usa",
+    "genre": "period",
+    "seasons": 1,
+    "ended": false,
+    "book": true,
+    "emmy": true,
+    "supernatural": false,
+    "words": 1,
+    "family": false
+   }
+  },
+  {
+   "id": "vikings",
+   "name": "Vikings",
+   "pop": 40,
+   "tags": {
+    "channel": "uscable",
+    "year": 2013,
+    "country": "canada",
+    "genre": "period",
+    "seasons": 6,
+    "ended": true,
+    "book": false,
+    "emmy": false,
+    "supernatural": false,
+    "words": 1,
+    "family": false
+   }
+  },
+  {
+   "id": "outlander",
+   "name": "Outlander",
+   "pop": 40,
+   "tags": {
+    "channel": "uscable",
+    "year": 2014,
+    "country": "usa",
+    "genre": "period",
+    "seasons": 8,
+    "ended": true,
+    "book": true,
+    "emmy": false,
+    "supernatural": true,
+    "words": 1,
+    "family": false
+   }
+  },
+  {
+   "id": "line-of-duty",
+   "name": "Line of Duty",
+   "pop": 40,
+   "tags": {
+    "channel": "uk",
+    "year": 2012,
+    "country": "uk",
+    "genre": "crime",
+    "seasons": 6,
+    "ended": false,
+    "book": false,
+    "emmy": false,
+    "supernatural": false,
+    "words": 3,
+    "family": false
+   }
+  },
+  {
+   "id": "chernobyl",
+   "name": "Chernobyl",
+   "pop": 40,
+   "tags": {
+    "channel": "hbo",
+    "year": 2019,
+    "country": "usa",
+    "genre": "period",
+    "seasons": 1,
+    "ended": true,
+    "book": false,
+    "emmy": false,
+    "supernatural": false,
+    "words": 1,
+    "family": false
+   }
+  },
+  {
+   "id": "the-queen-s-gambit",
+   "name": "The Queen's Gambit",
+   "aliases": [
+    "queens gambit"
+   ],
+   "pop": 40,
+   "tags": {
+    "channel": "netflix",
+    "year": 2020,
+    "country": "usa",
+    "genre": "period",
+    "seasons": 1,
+    "ended": true,
+    "book": true,
+    "emmy": false,
+    "supernatural": false,
+    "words": 3,
+    "family": false
+   }
+  },
+  {
+   "id": "adolescence",
+   "name": "Adolescence",
+   "pop": 40,
+   "tags": {
+    "channel": "netflix",
+    "year": 2025,
+    "country": "uk",
+    "genre": "crime",
+    "seasons": 1,
+    "ended": true,
+    "book": false,
+    "emmy": false,
+    "supernatural": false,
+    "words": 1,
+    "family": true
+   }
+  },
+  {
+   "id": "dark",
+   "name": "Dark",
+   "pop": 35,
+   "tags": {
+    "channel": "netflix",
+    "year": 2017,
+    "country": "germany",
+    "genre": "scifi",
+    "seasons": 3,
+    "ended": true,
+    "book": false,
+    "emmy": false,
+    "supernatural": true,
+    "words": 1,
+    "family": false
+   }
+  },
+  {
+   "id": "the-good-wife",
+   "name": "The Good Wife",
+   "aliases": [
+    "good wife"
+   ],
+   "pop": 35,
+   "tags": {
+    "channel": "usnetwork",
+    "year": 2009,
+    "country": "usa",
+    "genre": "legal",
+    "seasons": 7,
+    "ended": true,
+    "book": false,
+    "emmy": false,
+    "supernatural": false,
+    "words": 3,
+    "family": false
+   }
+  },
+  {
+   "id": "the-o-c",
+   "name": "The O.C.",
+   "aliases": [
+    "the oc"
+   ],
+   "pop": 35,
+   "tags": {
+    "channel": "usnetwork",
+    "year": 2003,
+    "country": "usa",
+    "genre": "teen",
+    "seasons": 4,
+    "ended": true,
+    "book": false,
+    "emmy": false,
+    "supernatural": false,
+    "words": 2,
+    "family": false
+   }
+  },
+  {
+   "id": "friday-night-lights",
+   "name": "Friday Night Lights",
+   "pop": 35,
+   "tags": {
+    "channel": "usnetwork",
+    "year": 2006,
+    "country": "usa",
+    "genre": "other",
+    "seasons": 5,
+    "ended": true,
+    "book": true,
+    "emmy": false,
+    "supernatural": false,
+    "words": 3,
+    "family": false
+   }
+  },
+  {
+   "id": "six-feet-under",
+   "name": "Six Feet Under",
+   "pop": 35,
+   "tags": {
+    "channel": "hbo",
+    "year": 2001,
+    "country": "usa",
+    "genre": "other",
+    "seasons": 5,
+    "ended": true,
+    "book": false,
+    "emmy": false,
+    "supernatural": false,
+    "words": 3,
+    "family": true
+   }
+  },
+  {
+   "id": "boardwalk-empire",
+   "name": "Boardwalk Empire",
+   "pop": 35,
+   "tags": {
+    "channel": "hbo",
+    "year": 2010,
+    "country": "usa",
+    "genre": "crime",
+    "seasons": 5,
+    "ended": true,
+    "book": true,
+    "emmy": false,
+    "supernatural": false,
+    "words": 2,
+    "family": false
+   }
+  },
+  {
+   "id": "the-pitt",
+   "name": "The Pitt",
+   "pop": 35,
+   "tags": {
+    "channel": "hbo",
+    "year": 2025,
+    "country": "usa",
+    "genre": "medical",
+    "seasons": 2,
+    "ended": false,
+    "book": false,
+    "emmy": true,
+    "supernatural": false,
+    "words": 2,
+    "family": false
+   }
+  },
+  {
+   "id": "luther",
+   "name": "Luther",
+   "pop": 35,
+   "tags": {
+    "channel": "uk",
+    "year": 2010,
+    "country": "uk",
+    "genre": "crime",
+    "seasons": 5,
+    "ended": true,
+    "book": false,
+    "emmy": false,
+    "supernatural": false,
+    "words": 1,
+    "family": false
+   }
+  },
+  {
+   "id": "call-the-midwife",
+   "name": "Call the Midwife",
+   "pop": 35,
+   "tags": {
+    "channel": "uk",
+    "year": 2012,
+    "country": "uk",
+    "genre": "period",
+    "seasons": 15,
+    "ended": false,
+    "book": true,
+    "emmy": false,
+    "supernatural": false,
+    "words": 3,
+    "family": false
+   }
+  },
+  {
+   "id": "killing-eve",
+   "name": "Killing Eve",
+   "pop": 35,
+   "tags": {
+    "channel": "uk",
+    "year": 2018,
+    "country": "uk",
+    "genre": "thriller",
+    "seasons": 4,
+    "ended": true,
+    "book": true,
+    "emmy": false,
+    "supernatural": false,
+    "words": 2,
+    "family": false
+   }
+  },
+  {
+   "id": "band-of-brothers",
+   "name": "Band of Brothers",
+   "pop": 35,
+   "tags": {
+    "channel": "hbo",
+    "year": 2001,
+    "country": "usa",
+    "genre": "period",
+    "seasons": 1,
+    "ended": true,
+    "book": true,
+    "emmy": false,
+    "supernatural": false,
+    "words": 3,
+    "family": false
+   }
+  },
+  {
+   "id": "fargo",
+   "name": "Fargo",
+   "pop": 35,
+   "tags": {
+    "channel": "uscable",
+    "year": 2014,
+    "country": "usa",
+    "genre": "crime",
+    "seasons": 5,
+    "ended": false,
+    "book": false,
+    "emmy": false,
+    "supernatural": false,
+    "words": 1,
+    "family": false
+   }
+  },
+  {
+   "id": "broadchurch",
+   "name": "Broadchurch",
+   "pop": 30,
+   "tags": {
+    "channel": "uk",
+    "year": 2013,
+    "country": "uk",
+    "genre": "crime",
+    "seasons": 3,
+    "ended": true,
+    "book": false,
+    "emmy": false,
+    "supernatural": false,
+    "words": 1,
+    "family": false
+   }
+  },
+  {
+   "id": "happy-valley",
+   "name": "Happy Valley",
+   "pop": 30,
+   "tags": {
+    "channel": "uk",
+    "year": 2014,
+    "country": "uk",
+    "genre": "crime",
+    "seasons": 3,
+    "ended": true,
+    "book": false,
+    "emmy": false,
+    "supernatural": false,
+    "words": 2,
+    "family": false
+   }
+  },
+  {
+   "id": "bodyguard",
+   "name": "Bodyguard",
+   "pop": 30,
+   "tags": {
+    "channel": "uk",
+    "year": 2018,
+    "country": "uk",
+    "genre": "thriller",
+    "seasons": 1,
+    "ended": true,
+    "book": false,
+    "emmy": false,
+    "supernatural": false,
+    "words": 1,
+    "family": false
+   }
+  },
+  {
+   "id": "normal-people",
+   "name": "Normal People",
+   "pop": 30,
+   "tags": {
+    "channel": "uk",
+    "year": 2020,
+    "country": "ireland",
+    "genre": "other",
+    "seasons": 1,
+    "ended": true,
+    "book": true,
+    "emmy": false,
+    "supernatural": false,
+    "words": 2,
+    "family": false
+   }
+  },
+  {
+   "id": "skins",
+   "name": "Skins",
+   "pop": 30,
+   "tags": {
+    "channel": "uk",
+    "year": 2007,
+    "country": "uk",
+    "genre": "teen",
+    "seasons": 7,
+    "ended": true,
+    "book": false,
+    "emmy": false,
+    "supernatural": false,
+    "words": 1,
+    "family": false
+   }
+  },
+  {
+   "id": "mindhunter",
+   "name": "Mindhunter",
+   "pop": 30,
+   "tags": {
+    "channel": "netflix",
+    "year": 2017,
+    "country": "usa",
+    "genre": "crime",
+    "seasons": 2,
+    "ended": true,
+    "book": true,
+    "emmy": false,
+    "supernatural": false,
+    "words": 1,
+    "family": false
+   }
+  },
+  {
+   "id": "baby-reindeer",
+   "name": "Baby Reindeer",
+   "pop": 30,
+   "tags": {
+    "channel": "netflix",
+    "year": 2024,
+    "country": "uk",
+    "genre": "other",
+    "seasons": 1,
+    "ended": true,
+    "book": false,
+    "emmy": false,
+    "supernatural": false,
+    "words": 2,
+    "family": false
+   }
+  }
+ ]
+}

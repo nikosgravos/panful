@@ -1,0 +1,50 @@
+{
+  "id": "musical-filmed",
+  "area": "music",
+  "prompt": "Name a musical",
+  "poolId": "musical",
+  "difficulty": "easy",
+  "vein": "One-word modern hits with famous films",
+  "filters": [
+    {
+      "rule": "Opened in 1980 or later",
+      "test": {
+        "tag": "opened",
+        "op": ">=",
+        "value": 1980
+      }
+    },
+    {
+      "rule": "Not based on a film",
+      "test": {
+        "tag": "basedOn",
+        "op": "!=",
+        "value": "film"
+      }
+    },
+    {
+      "rule": "A one-word title",
+      "test": {
+        "tag": "words",
+        "op": "==",
+        "value": 1
+      }
+    },
+    {
+      "rule": "Has a famous film version",
+      "test": {
+        "tag": "famousFilm",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "Not by Andrew Lloyd Webber",
+      "test": {
+        "tag": "lloydWebber",
+        "op": "==",
+        "value": false
+      }
+    }
+  ]
+}

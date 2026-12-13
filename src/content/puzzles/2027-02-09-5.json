@@ -1,0 +1,50 @@
+{
+  "id": "basketball-forwards",
+  "area": "sport",
+  "prompt": "Name a basketball player",
+  "poolId": "basketball",
+  "difficulty": "hard",
+  "vein": "Retired non-MVP forwards who never played for LA",
+  "filters": [
+    {
+      "rule": "Not a guard",
+      "test": {
+        "tag": "position",
+        "op": "!=",
+        "value": "guard"
+      }
+    },
+    {
+      "rule": "Under 209 cm tall",
+      "test": {
+        "tag": "height",
+        "op": "<",
+        "value": 209
+      }
+    },
+    {
+      "rule": "Retired",
+      "test": {
+        "tag": "active",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Never a regular-season MVP",
+      "test": {
+        "tag": "mvpaward",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Never played for the Lakers",
+      "test": {
+        "tag": "lakers",
+        "op": "==",
+        "value": false
+      }
+    }
+  ]
+}

@@ -1,0 +1,1556 @@
+{
+ "id": "battle",
+ "title": "Battles",
+ "rules": "A real, named battle, siege or landing (Waterloo, Hastings, Gettysburg, D-Day). Whole wars don't count. war = when or in which war: ancient (before 500), medieval (500 to 1500), early (1500 to 1790, other wars), revolution (American Revolution), napoleonic, civilwar (American Civil War), ww1, ww2, other (any other war after 1790). year = the year it began (negative for BC). country = the country where it was fought today (sea battles: the nearest coast). naval = fought mainly between ships. siege = a siege. oneday = over in a single day. britain = Britain or England fought in it. usa = the United States (or American colonists) fought in it.",
+ "source": "Hand-made list: scripts/pools/lists/battle.txt (npm run pool:list battle)",
+ "built": "2026-12-13",
+ "answers": [
+  {
+   "id": "waterloo",
+   "name": "Waterloo",
+   "aliases": [
+    "battle of waterloo"
+   ],
+   "pop": 95,
+   "tags": {
+    "war": "napoleonic",
+    "year": 1815,
+    "country": "belgium",
+    "naval": false,
+    "siege": false,
+    "oneday": true,
+    "britain": true,
+    "usa": false
+   }
+  },
+  {
+   "id": "hastings",
+   "name": "Hastings",
+   "aliases": [
+    "battle of hastings"
+   ],
+   "pop": 90,
+   "tags": {
+    "war": "medieval",
+    "year": 1066,
+    "country": "uk",
+    "naval": false,
+    "siege": false,
+    "oneday": true,
+    "britain": true,
+    "usa": false
+   }
+  },
+  {
+   "id": "gettysburg",
+   "name": "Gettysburg",
+   "aliases": [
+    "battle of gettysburg"
+   ],
+   "pop": 80,
+   "tags": {
+    "war": "civilwar",
+    "year": 1863,
+    "country": "usa",
+    "naval": false,
+    "siege": false,
+    "oneday": false,
+    "britain": false,
+    "usa": true
+   }
+  },
+  {
+   "id": "d-day",
+   "name": "D-Day",
+   "aliases": [
+    "normandy landings",
+    "normandy",
+    "operation overlord"
+   ],
+   "pop": 80,
+   "tags": {
+    "war": "ww2",
+    "year": 1944,
+    "country": "france",
+    "naval": false,
+    "siege": false,
+    "oneday": true,
+    "britain": true,
+    "usa": true
+   }
+  },
+  {
+   "id": "stalingrad",
+   "name": "Stalingrad",
+   "aliases": [
+    "battle of stalingrad"
+   ],
+   "pop": 75,
+   "tags": {
+    "war": "ww2",
+    "year": 1942,
+    "country": "russia",
+    "naval": false,
+    "siege": false,
+    "oneday": false,
+    "britain": false,
+    "usa": false
+   }
+  },
+  {
+   "id": "somme",
+   "name": "Somme",
+   "aliases": [
+    "battle of the somme"
+   ],
+   "pop": 70,
+   "tags": {
+    "war": "ww1",
+    "year": 1916,
+    "country": "france",
+    "naval": false,
+    "siege": false,
+    "oneday": false,
+    "britain": true,
+    "usa": false
+   }
+  },
+  {
+   "id": "trafalgar",
+   "name": "Trafalgar",
+   "aliases": [
+    "battle of trafalgar"
+   ],
+   "pop": 70,
+   "tags": {
+    "war": "napoleonic",
+    "year": 1805,
+    "country": "spain",
+    "naval": true,
+    "siege": false,
+    "oneday": true,
+    "britain": true,
+    "usa": false
+   }
+  },
+  {
+   "id": "pearl-harbor",
+   "name": "Pearl Harbor",
+   "aliases": [
+    "attack on pearl harbor",
+    "pearl harbour"
+   ],
+   "pop": 65,
+   "tags": {
+    "war": "ww2",
+    "year": 1941,
+    "country": "usa",
+    "naval": false,
+    "siege": false,
+    "oneday": true,
+    "britain": false,
+    "usa": true
+   }
+  },
+  {
+   "id": "dunkirk",
+   "name": "Dunkirk",
+   "aliases": [
+    "dunkirk evacuation"
+   ],
+   "pop": 65,
+   "tags": {
+    "war": "ww2",
+    "year": 1940,
+    "country": "france",
+    "naval": false,
+    "siege": false,
+    "oneday": false,
+    "britain": true,
+    "usa": false
+   }
+  },
+  {
+   "id": "battle-of-britain",
+   "name": "Battle of Britain",
+   "pop": 60,
+   "tags": {
+    "war": "ww2",
+    "year": 1940,
+    "country": "uk",
+    "naval": false,
+    "siege": false,
+    "oneday": false,
+    "britain": true,
+    "usa": false
+   }
+  },
+  {
+   "id": "verdun",
+   "name": "Verdun",
+   "aliases": [
+    "battle of verdun"
+   ],
+   "pop": 55,
+   "tags": {
+    "war": "ww1",
+    "year": 1916,
+    "country": "france",
+    "naval": false,
+    "siege": false,
+    "oneday": false,
+    "britain": false,
+    "usa": false
+   }
+  },
+  {
+   "id": "agincourt",
+   "name": "Agincourt",
+   "aliases": [
+    "azincourt"
+   ],
+   "pop": 55,
+   "tags": {
+    "war": "medieval",
+    "year": 1415,
+    "country": "france",
+    "naval": false,
+    "siege": false,
+    "oneday": true,
+    "britain": true,
+    "usa": false
+   }
+  },
+  {
+   "id": "thermopylae",
+   "name": "Thermopylae",
+   "aliases": [
+    "300"
+   ],
+   "pop": 55,
+   "tags": {
+    "war": "ancient",
+    "year": -480,
+    "country": "greece",
+    "naval": false,
+    "siege": false,
+    "oneday": false,
+    "britain": false,
+    "usa": false
+   }
+  },
+  {
+   "id": "midway",
+   "name": "Midway",
+   "aliases": [
+    "battle of midway"
+   ],
+   "pop": 55,
+   "tags": {
+    "war": "ww2",
+    "year": 1942,
+    "country": "usa",
+    "naval": true,
+    "siege": false,
+    "oneday": false,
+    "britain": false,
+    "usa": true
+   }
+  },
+  {
+   "id": "the-alamo",
+   "name": "The Alamo",
+   "aliases": [
+    "alamo",
+    "battle of the alamo"
+   ],
+   "pop": 55,
+   "tags": {
+    "war": "other",
+    "year": 1836,
+    "country": "usa",
+    "naval": false,
+    "siege": true,
+    "oneday": false,
+    "britain": false,
+    "usa": false
+   }
+  },
+  {
+   "id": "marathon",
+   "name": "Marathon",
+   "aliases": [
+    "battle of marathon"
+   ],
+   "pop": 50,
+   "tags": {
+    "war": "ancient",
+    "year": -490,
+    "country": "greece",
+    "naval": false,
+    "siege": false,
+    "oneday": true,
+    "britain": false,
+    "usa": false
+   }
+  },
+  {
+   "id": "battle-of-the-bulge",
+   "name": "Battle of the Bulge",
+   "aliases": [
+    "the bulge",
+    "ardennes offensive"
+   ],
+   "pop": 50,
+   "tags": {
+    "war": "ww2",
+    "year": 1944,
+    "country": "belgium",
+    "naval": false,
+    "siege": false,
+    "oneday": false,
+    "britain": true,
+    "usa": true
+   }
+  },
+  {
+   "id": "gallipoli",
+   "name": "Gallipoli",
+   "aliases": [
+    "dardanelles"
+   ],
+   "pop": 50,
+   "tags": {
+    "war": "ww1",
+    "year": 1915,
+    "country": "turkey",
+    "naval": false,
+    "siege": false,
+    "oneday": false,
+    "britain": true,
+    "usa": false
+   }
+  },
+  {
+   "id": "spanish-armada",
+   "name": "Spanish Armada",
+   "aliases": [
+    "armada"
+   ],
+   "pop": 50,
+   "tags": {
+    "war": "early",
+    "year": 1588,
+    "country": "uk",
+    "naval": true,
+    "siege": false,
+    "oneday": false,
+    "britain": true,
+    "usa": false
+   }
+  },
+  {
+   "id": "bosworth",
+   "name": "Bosworth",
+   "aliases": [
+    "bosworth field"
+   ],
+   "pop": 45,
+   "tags": {
+    "war": "medieval",
+    "year": 1485,
+    "country": "uk",
+    "naval": false,
+    "siege": false,
+    "oneday": true,
+    "britain": true,
+    "usa": false
+   }
+  },
+  {
+   "id": "little-bighorn",
+   "name": "Little Bighorn",
+   "aliases": [
+    "custer's last stand"
+   ],
+   "pop": 45,
+   "tags": {
+    "war": "other",
+    "year": 1876,
+    "country": "usa",
+    "naval": false,
+    "siege": false,
+    "oneday": false,
+    "britain": false,
+    "usa": true
+   }
+  },
+  {
+   "id": "culloden",
+   "name": "Culloden",
+   "pop": 45,
+   "tags": {
+    "war": "early",
+    "year": 1746,
+    "country": "uk",
+    "naval": false,
+    "siege": false,
+    "oneday": true,
+    "britain": true,
+    "usa": false
+   }
+  },
+  {
+   "id": "iwo-jima",
+   "name": "Iwo Jima",
+   "pop": 45,
+   "tags": {
+    "war": "ww2",
+    "year": 1945,
+    "country": "japan",
+    "naval": false,
+    "siege": false,
+    "oneday": false,
+    "britain": false,
+    "usa": true
+   }
+  },
+  {
+   "id": "yorktown",
+   "name": "Yorktown",
+   "aliases": [
+    "siege of yorktown"
+   ],
+   "pop": 40,
+   "tags": {
+    "war": "revolution",
+    "year": 1781,
+    "country": "usa",
+    "naval": false,
+    "siege": true,
+    "oneday": false,
+    "britain": true,
+    "usa": true
+   }
+  },
+  {
+   "id": "bannockburn",
+   "name": "Bannockburn",
+   "pop": 40,
+   "tags": {
+    "war": "medieval",
+    "year": 1314,
+    "country": "uk",
+    "naval": false,
+    "siege": false,
+    "oneday": false,
+    "britain": true,
+    "usa": false
+   }
+  },
+  {
+   "id": "el-alamein",
+   "name": "El Alamein",
+   "aliases": [
+    "alamein"
+   ],
+   "pop": 40,
+   "tags": {
+    "war": "ww2",
+    "year": 1942,
+    "country": "egypt",
+    "naval": false,
+    "siege": false,
+    "oneday": false,
+    "britain": true,
+    "usa": false
+   }
+  },
+  {
+   "id": "austerlitz",
+   "name": "Austerlitz",
+   "pop": 40,
+   "tags": {
+    "war": "napoleonic",
+    "year": 1805,
+    "country": "czechia",
+    "naval": false,
+    "siege": false,
+    "oneday": true,
+    "britain": false,
+    "usa": false
+   }
+  },
+  {
+   "id": "bunker-hill",
+   "name": "Bunker Hill",
+   "pop": 35,
+   "tags": {
+    "war": "revolution",
+    "year": 1775,
+    "country": "usa",
+    "naval": false,
+    "siege": false,
+    "oneday": true,
+    "britain": true,
+    "usa": true
+   }
+  },
+  {
+   "id": "ypres",
+   "name": "Ypres",
+   "aliases": [
+    "first ypres"
+   ],
+   "pop": 35,
+   "tags": {
+    "war": "ww1",
+    "year": 1914,
+    "country": "belgium",
+    "naval": false,
+    "siege": false,
+    "oneday": false,
+    "britain": true,
+    "usa": false
+   }
+  },
+  {
+   "id": "passchendaele",
+   "name": "Passchendaele",
+   "aliases": [
+    "third ypres"
+   ],
+   "pop": 35,
+   "tags": {
+    "war": "ww1",
+    "year": 1917,
+    "country": "belgium",
+    "naval": false,
+    "siege": false,
+    "oneday": false,
+    "britain": true,
+    "usa": false
+   }
+  },
+  {
+   "id": "lexington-and-concord",
+   "name": "Lexington and Concord",
+   "aliases": [
+    "lexington"
+   ],
+   "pop": 30,
+   "tags": {
+    "war": "revolution",
+    "year": 1775,
+    "country": "usa",
+    "naval": false,
+    "siege": false,
+    "oneday": true,
+    "britain": true,
+    "usa": true
+   }
+  },
+  {
+   "id": "antietam",
+   "name": "Antietam",
+   "aliases": [
+    "sharpsburg"
+   ],
+   "pop": 30,
+   "tags": {
+    "war": "civilwar",
+    "year": 1862,
+    "country": "usa",
+    "naval": false,
+    "siege": false,
+    "oneday": true,
+    "britain": false,
+    "usa": true
+   }
+  },
+  {
+   "id": "bull-run",
+   "name": "Bull Run",
+   "aliases": [
+    "manassas",
+    "first bull run"
+   ],
+   "pop": 30,
+   "tags": {
+    "war": "civilwar",
+    "year": 1861,
+    "country": "usa",
+    "naval": false,
+    "siege": false,
+    "oneday": true,
+    "britain": false,
+    "usa": true
+   }
+  },
+  {
+   "id": "fort-sumter",
+   "name": "Fort Sumter",
+   "pop": 30,
+   "tags": {
+    "war": "civilwar",
+    "year": 1861,
+    "country": "usa",
+    "naval": false,
+    "siege": false,
+    "oneday": false,
+    "britain": false,
+    "usa": true
+   }
+  },
+  {
+   "id": "okinawa",
+   "name": "Okinawa",
+   "pop": 30,
+   "tags": {
+    "war": "ww2",
+    "year": 1945,
+    "country": "japan",
+    "naval": false,
+    "siege": false,
+    "oneday": false,
+    "britain": true,
+    "usa": true
+   }
+  },
+  {
+   "id": "kursk",
+   "name": "Kursk",
+   "pop": 30,
+   "tags": {
+    "war": "ww2",
+    "year": 1943,
+    "country": "russia",
+    "naval": false,
+    "siege": false,
+    "oneday": false,
+    "britain": false,
+    "usa": false
+   }
+  },
+  {
+   "id": "battle-of-berlin",
+   "name": "Battle of Berlin",
+   "aliases": [
+    "fall of berlin"
+   ],
+   "pop": 30,
+   "tags": {
+    "war": "ww2",
+    "year": 1945,
+    "country": "germany",
+    "naval": false,
+    "siege": false,
+    "oneday": false,
+    "britain": false,
+    "usa": false
+   }
+  },
+  {
+   "id": "jutland",
+   "name": "Jutland",
+   "pop": 30,
+   "tags": {
+    "war": "ww1",
+    "year": 1916,
+    "country": "denmark",
+    "naval": true,
+    "siege": false,
+    "oneday": false,
+    "britain": true,
+    "usa": false
+   }
+  },
+  {
+   "id": "marne",
+   "name": "Marne",
+   "aliases": [
+    "first battle of the marne"
+   ],
+   "pop": 30,
+   "tags": {
+    "war": "ww1",
+    "year": 1914,
+    "country": "france",
+    "naval": false,
+    "siege": false,
+    "oneday": false,
+    "britain": true,
+    "usa": false
+   }
+  },
+  {
+   "id": "siege-of-leningrad",
+   "name": "Siege of Leningrad",
+   "aliases": [
+    "leningrad"
+   ],
+   "pop": 30,
+   "tags": {
+    "war": "ww2",
+    "year": 1941,
+    "country": "russia",
+    "naval": false,
+    "siege": true,
+    "oneday": false,
+    "britain": false,
+    "usa": false
+   }
+  },
+  {
+   "id": "saratoga",
+   "name": "Saratoga",
+   "pop": 25,
+   "tags": {
+    "war": "revolution",
+    "year": 1777,
+    "country": "usa",
+    "naval": false,
+    "siege": false,
+    "oneday": false,
+    "britain": true,
+    "usa": true
+   }
+  },
+  {
+   "id": "vicksburg",
+   "name": "Vicksburg",
+   "aliases": [
+    "siege of vicksburg"
+   ],
+   "pop": 25,
+   "tags": {
+    "war": "civilwar",
+    "year": 1863,
+    "country": "usa",
+    "naval": false,
+    "siege": true,
+    "oneday": false,
+    "britain": false,
+    "usa": true
+   }
+  },
+  {
+   "id": "stirling-bridge",
+   "name": "Stirling Bridge",
+   "pop": 25,
+   "tags": {
+    "war": "medieval",
+    "year": 1297,
+    "country": "uk",
+    "naval": false,
+    "siege": false,
+    "oneday": true,
+    "britain": true,
+    "usa": false
+   }
+  },
+  {
+   "id": "borodino",
+   "name": "Borodino",
+   "pop": 25,
+   "tags": {
+    "war": "napoleonic",
+    "year": 1812,
+    "country": "russia",
+    "naval": false,
+    "siege": false,
+    "oneday": true,
+    "britain": false,
+    "usa": false
+   }
+  },
+  {
+   "id": "blenheim",
+   "name": "Blenheim",
+   "pop": 25,
+   "tags": {
+    "war": "early",
+    "year": 1704,
+    "country": "germany",
+    "naval": false,
+    "siege": false,
+    "oneday": true,
+    "britain": true,
+    "usa": false
+   }
+  },
+  {
+   "id": "lepanto",
+   "name": "Lepanto",
+   "pop": 25,
+   "tags": {
+    "war": "early",
+    "year": 1571,
+    "country": "greece",
+    "naval": true,
+    "siege": false,
+    "oneday": true,
+    "britain": false,
+    "usa": false
+   }
+  },
+  {
+   "id": "rorke-s-drift",
+   "name": "Rorke's Drift",
+   "aliases": [
+    "rorkes drift"
+   ],
+   "pop": 25,
+   "tags": {
+    "war": "other",
+    "year": 1879,
+    "country": "south africa",
+    "naval": false,
+    "siege": false,
+    "oneday": false,
+    "britain": true,
+    "usa": false
+   }
+  },
+  {
+   "id": "balaclava",
+   "name": "Balaclava",
+   "aliases": [
+    "charge of the light brigade"
+   ],
+   "pop": 25,
+   "tags": {
+    "war": "other",
+    "year": 1854,
+    "country": "ukraine",
+    "naval": false,
+    "siege": false,
+    "oneday": true,
+    "britain": true,
+    "usa": false
+   }
+  },
+  {
+   "id": "salamis",
+   "name": "Salamis",
+   "pop": 25,
+   "tags": {
+    "war": "ancient",
+    "year": -480,
+    "country": "greece",
+    "naval": true,
+    "siege": false,
+    "oneday": true,
+    "britain": false,
+    "usa": false
+   }
+  },
+  {
+   "id": "cannae",
+   "name": "Cannae",
+   "pop": 25,
+   "tags": {
+    "war": "ancient",
+    "year": -216,
+    "country": "italy",
+    "naval": false,
+    "siege": false,
+    "oneday": true,
+    "britain": false,
+    "usa": false
+   }
+  },
+  {
+   "id": "tet-offensive",
+   "name": "Tet Offensive",
+   "aliases": [
+    "tet"
+   ],
+   "pop": 25,
+   "tags": {
+    "war": "other",
+    "year": 1968,
+    "country": "vietnam",
+    "naval": false,
+    "siege": false,
+    "oneday": false,
+    "britain": false,
+    "usa": true
+   }
+  },
+  {
+   "id": "siege-of-constantinople",
+   "name": "Siege of Constantinople",
+   "aliases": [
+    "fall of constantinople"
+   ],
+   "pop": 25,
+   "tags": {
+    "war": "medieval",
+    "year": 1453,
+    "country": "turkey",
+    "naval": false,
+    "siege": true,
+    "oneday": false,
+    "britain": false,
+    "usa": false
+   }
+  },
+  {
+   "id": "crecy",
+   "name": "Crécy",
+   "aliases": [
+    "crecy"
+   ],
+   "pop": 25,
+   "tags": {
+    "war": "medieval",
+    "year": 1346,
+    "country": "france",
+    "naval": false,
+    "siege": false,
+    "oneday": true,
+    "britain": true,
+    "usa": false
+   }
+  },
+  {
+   "id": "arnhem",
+   "name": "Arnhem",
+   "aliases": [
+    "operation market garden",
+    "a bridge too far"
+   ],
+   "pop": 25,
+   "tags": {
+    "war": "ww2",
+    "year": 1944,
+    "country": "netherlands",
+    "naval": false,
+    "siege": false,
+    "oneday": false,
+    "britain": true,
+    "usa": true
+   }
+  },
+  {
+   "id": "trenton",
+   "name": "Trenton",
+   "pop": 20,
+   "tags": {
+    "war": "revolution",
+    "year": 1776,
+    "country": "usa",
+    "naval": false,
+    "siege": false,
+    "oneday": true,
+    "britain": true,
+    "usa": true
+   }
+  },
+  {
+   "id": "shiloh",
+   "name": "Shiloh",
+   "pop": 20,
+   "tags": {
+    "war": "civilwar",
+    "year": 1862,
+    "country": "usa",
+    "naval": false,
+    "siege": false,
+    "oneday": false,
+    "britain": false,
+    "usa": true
+   }
+  },
+  {
+   "id": "leyte-gulf",
+   "name": "Leyte Gulf",
+   "pop": 20,
+   "tags": {
+    "war": "ww2",
+    "year": 1944,
+    "country": "philippines",
+    "naval": true,
+    "siege": false,
+    "oneday": false,
+    "britain": false,
+    "usa": true
+   }
+  },
+  {
+   "id": "leipzig",
+   "name": "Leipzig",
+   "aliases": [
+    "battle of the nations"
+   ],
+   "pop": 20,
+   "tags": {
+    "war": "napoleonic",
+    "year": 1813,
+    "country": "germany",
+    "naval": false,
+    "siege": false,
+    "oneday": false,
+    "britain": true,
+    "usa": false
+   }
+  },
+  {
+   "id": "tours",
+   "name": "Tours",
+   "aliases": [
+    "poitiers 732"
+   ],
+   "pop": 20,
+   "tags": {
+    "war": "medieval",
+    "year": 732,
+    "country": "france",
+    "naval": false,
+    "siege": false,
+    "oneday": false,
+    "britain": false,
+    "usa": false
+   }
+  },
+  {
+   "id": "isandlwana",
+   "name": "Isandlwana",
+   "pop": 20,
+   "tags": {
+    "war": "other",
+    "year": 1879,
+    "country": "south africa",
+    "naval": false,
+    "siege": false,
+    "oneday": true,
+    "britain": true,
+    "usa": false
+   }
+  },
+  {
+   "id": "actium",
+   "name": "Actium",
+   "pop": 20,
+   "tags": {
+    "war": "ancient",
+    "year": -31,
+    "country": "greece",
+    "naval": true,
+    "siege": false,
+    "oneday": true,
+    "britain": false,
+    "usa": false
+   }
+  },
+  {
+   "id": "sekigahara",
+   "name": "Sekigahara",
+   "pop": 20,
+   "tags": {
+    "war": "early",
+    "year": 1600,
+    "country": "japan",
+    "naval": false,
+    "siege": false,
+    "oneday": true,
+    "britain": false,
+    "usa": false
+   }
+  },
+  {
+   "id": "dien-bien-phu",
+   "name": "Dien Bien Phu",
+   "pop": 20,
+   "tags": {
+    "war": "other",
+    "year": 1954,
+    "country": "vietnam",
+    "naval": false,
+    "siege": true,
+    "oneday": false,
+    "britain": false,
+    "usa": false
+   }
+  },
+  {
+   "id": "siege-of-vienna",
+   "name": "Siege of Vienna",
+   "aliases": [
+    "battle of vienna"
+   ],
+   "pop": 20,
+   "tags": {
+    "war": "early",
+    "year": 1683,
+    "country": "austria",
+    "naval": false,
+    "siege": true,
+    "oneday": false,
+    "britain": false,
+    "usa": false
+   }
+  },
+  {
+   "id": "naseby",
+   "name": "Naseby",
+   "pop": 20,
+   "tags": {
+    "war": "early",
+    "year": 1645,
+    "country": "uk",
+    "naval": false,
+    "siege": false,
+    "oneday": true,
+    "britain": true,
+    "usa": false
+   }
+  },
+  {
+   "id": "boyne",
+   "name": "Boyne",
+   "aliases": [
+    "battle of the boyne"
+   ],
+   "pop": 20,
+   "tags": {
+    "war": "early",
+    "year": 1690,
+    "country": "ireland",
+    "naval": false,
+    "siege": false,
+    "oneday": true,
+    "britain": true,
+    "usa": false
+   }
+  },
+  {
+   "id": "new-orleans",
+   "name": "New Orleans",
+   "aliases": [
+    "battle of new orleans"
+   ],
+   "pop": 20,
+   "tags": {
+    "war": "other",
+    "year": 1815,
+    "country": "usa",
+    "naval": false,
+    "siege": false,
+    "oneday": true,
+    "britain": true,
+    "usa": true
+   }
+  },
+  {
+   "id": "mogadishu",
+   "name": "Mogadishu",
+   "aliases": [
+    "black hawk down"
+   ],
+   "pop": 20,
+   "tags": {
+    "war": "other",
+    "year": 1993,
+    "country": "somalia",
+    "naval": false,
+    "siege": false,
+    "oneday": false,
+    "britain": false,
+    "usa": true
+   }
+  },
+  {
+   "id": "monte-cassino",
+   "name": "Monte Cassino",
+   "aliases": [
+    "cassino"
+   ],
+   "pop": 20,
+   "tags": {
+    "war": "ww2",
+    "year": 1944,
+    "country": "italy",
+    "naval": false,
+    "siege": false,
+    "oneday": false,
+    "britain": true,
+    "usa": true
+   }
+  },
+  {
+   "id": "guadalcanal",
+   "name": "Guadalcanal",
+   "pop": 20,
+   "tags": {
+    "war": "ww2",
+    "year": 1942,
+    "country": "solomon islands",
+    "naval": false,
+    "siege": false,
+    "oneday": false,
+    "britain": false,
+    "usa": true
+   }
+  },
+  {
+   "id": "tannenberg",
+   "name": "Tannenberg",
+   "pop": 15,
+   "tags": {
+    "war": "ww1",
+    "year": 1914,
+    "country": "poland",
+    "naval": false,
+    "siege": false,
+    "oneday": false,
+    "britain": false,
+    "usa": false
+   }
+  },
+  {
+   "id": "hattin",
+   "name": "Hattin",
+   "pop": 15,
+   "tags": {
+    "war": "medieval",
+    "year": 1187,
+    "country": "israel",
+    "naval": false,
+    "siege": false,
+    "oneday": false,
+    "britain": false,
+    "usa": false
+   }
+  },
+  {
+   "id": "plassey",
+   "name": "Plassey",
+   "pop": 15,
+   "tags": {
+    "war": "early",
+    "year": 1757,
+    "country": "india",
+    "naval": false,
+    "siege": false,
+    "oneday": true,
+    "britain": true,
+    "usa": false
+   }
+  },
+  {
+   "id": "gaugamela",
+   "name": "Gaugamela",
+   "pop": 15,
+   "tags": {
+    "war": "ancient",
+    "year": -331,
+    "country": "iraq",
+    "naval": false,
+    "siege": false,
+    "oneday": true,
+    "britain": false,
+    "usa": false
+   }
+  },
+  {
+   "id": "zama",
+   "name": "Zama",
+   "pop": 15,
+   "tags": {
+    "war": "ancient",
+    "year": -202,
+    "country": "tunisia",
+    "naval": false,
+    "siege": false,
+    "oneday": true,
+    "britain": false,
+    "usa": false
+   }
+  },
+  {
+   "id": "alesia",
+   "name": "Alesia",
+   "aliases": [
+    "siege of alesia"
+   ],
+   "pop": 15,
+   "tags": {
+    "war": "ancient",
+    "year": -52,
+    "country": "france",
+    "naval": false,
+    "siege": true,
+    "oneday": false,
+    "britain": false,
+    "usa": false
+   }
+  },
+  {
+   "id": "teutoburg-forest",
+   "name": "Teutoburg Forest",
+   "aliases": [
+    "teutoburg"
+   ],
+   "pop": 15,
+   "tags": {
+    "war": "ancient",
+    "year": 9,
+    "country": "germany",
+    "naval": false,
+    "siege": false,
+    "oneday": false,
+    "britain": false,
+    "usa": false
+   }
+  },
+  {
+   "id": "red-cliffs",
+   "name": "Red Cliffs",
+   "aliases": [
+    "chibi"
+   ],
+   "pop": 15,
+   "tags": {
+    "war": "ancient",
+    "year": 208,
+    "country": "china",
+    "naval": true,
+    "siege": false,
+    "oneday": false,
+    "britain": false,
+    "usa": false
+   }
+  },
+  {
+   "id": "inchon",
+   "name": "Inchon",
+   "aliases": [
+    "incheon landing"
+   ],
+   "pop": 15,
+   "tags": {
+    "war": "other",
+    "year": 1950,
+    "country": "south korea",
+    "naval": false,
+    "siege": false,
+    "oneday": false,
+    "britain": true,
+    "usa": true
+   }
+  },
+  {
+   "id": "siege-of-orleans",
+   "name": "Siege of Orléans",
+   "aliases": [
+    "orleans",
+    "siege of orleans"
+   ],
+   "pop": 15,
+   "tags": {
+    "war": "medieval",
+    "year": 1428,
+    "country": "france",
+    "naval": false,
+    "siege": true,
+    "oneday": false,
+    "britain": true,
+    "usa": false
+   }
+  },
+  {
+   "id": "poitiers",
+   "name": "Poitiers",
+   "pop": 15,
+   "tags": {
+    "war": "medieval",
+    "year": 1356,
+    "country": "france",
+    "naval": false,
+    "siege": false,
+    "oneday": true,
+    "britain": true,
+    "usa": false
+   }
+  },
+  {
+   "id": "flodden",
+   "name": "Flodden",
+   "pop": 15,
+   "tags": {
+    "war": "early",
+    "year": 1513,
+    "country": "uk",
+    "naval": false,
+    "siege": false,
+    "oneday": true,
+    "britain": true,
+    "usa": false
+   }
+  },
+  {
+   "id": "grunwald",
+   "name": "Grunwald",
+   "pop": 15,
+   "tags": {
+    "war": "medieval",
+    "year": 1410,
+    "country": "poland",
+    "naval": false,
+    "siege": false,
+    "oneday": true,
+    "britain": false,
+    "usa": false
+   }
+  },
+  {
+   "id": "poltava",
+   "name": "Poltava",
+   "pop": 15,
+   "tags": {
+    "war": "early",
+    "year": 1709,
+    "country": "ukraine",
+    "naval": false,
+    "siege": false,
+    "oneday": true,
+    "britain": false,
+    "usa": false
+   }
+  },
+  {
+   "id": "fredericksburg",
+   "name": "Fredericksburg",
+   "pop": 15,
+   "tags": {
+    "war": "civilwar",
+    "year": 1862,
+    "country": "usa",
+    "naval": false,
+    "siege": false,
+    "oneday": false,
+    "britain": false,
+    "usa": true
+   }
+  },
+  {
+   "id": "chancellorsville",
+   "name": "Chancellorsville",
+   "pop": 15,
+   "tags": {
+    "war": "civilwar",
+    "year": 1863,
+    "country": "usa",
+    "naval": false,
+    "siege": false,
+    "oneday": false,
+    "britain": false,
+    "usa": true
+   }
+  },
+  {
+   "id": "fallujah",
+   "name": "Fallujah",
+   "pop": 15,
+   "tags": {
+    "war": "other",
+    "year": 2004,
+    "country": "iraq",
+    "naval": false,
+    "siege": false,
+    "oneday": false,
+    "britain": true,
+    "usa": true
+   }
+  },
+  {
+   "id": "coral-sea",
+   "name": "Coral Sea",
+   "aliases": [
+    "battle of the coral sea"
+   ],
+   "pop": 15,
+   "tags": {
+    "war": "ww2",
+    "year": 1942,
+    "country": "australia",
+    "naval": true,
+    "siege": false,
+    "oneday": false,
+    "britain": false,
+    "usa": true
+   }
+  },
+  {
+   "id": "edgehill",
+   "name": "Edgehill",
+   "pop": 10,
+   "tags": {
+    "war": "early",
+    "year": 1642,
+    "country": "uk",
+    "naval": false,
+    "siege": false,
+    "oneday": true,
+    "britain": true,
+    "usa": false
+   }
+  },
+  {
+   "id": "mohacs",
+   "name": "Mohács",
+   "aliases": [
+    "mohacs"
+   ],
+   "pop": 10,
+   "tags": {
+    "war": "early",
+    "year": 1526,
+    "country": "hungary",
+    "naval": false,
+    "siege": false,
+    "oneday": true,
+    "britain": false,
+    "usa": false
+   }
+  },
+  {
+   "id": "kosovo",
+   "name": "Kosovo",
+   "aliases": [
+    "battle of kosovo"
+   ],
+   "pop": 10,
+   "tags": {
+    "war": "medieval",
+    "year": 1389,
+    "country": "kosovo",
+    "naval": false,
+    "siege": false,
+    "oneday": true,
+    "britain": false,
+    "usa": false
+   }
+  },
+  {
+   "id": "river-plate",
+   "name": "River Plate",
+   "aliases": [
+    "battle of the river plate"
+   ],
+   "pop": 10,
+   "tags": {
+    "war": "ww2",
+    "year": 1939,
+    "country": "uruguay",
+    "naval": true,
+    "siege": false,
+    "oneday": true,
+    "britain": true,
+    "usa": false
+   }
+  }
+ ]
+}

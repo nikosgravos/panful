@@ -1,0 +1,50 @@
+{
+  "id": "battle-long",
+  "area": "world",
+  "prompt": "Name a famous battle",
+  "poolId": "battle",
+  "difficulty": "medium",
+  "vein": "Long modern battles without Britain or the USA",
+  "filters": [
+    {
+      "rule": "The USA didn't fight in it",
+      "test": {
+        "tag": "usa",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Fought in 1710 or later",
+      "test": {
+        "tag": "year",
+        "op": ">=",
+        "value": 1710
+      }
+    },
+    {
+      "rule": "Lasted more than a day",
+      "test": {
+        "tag": "oneday",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Britain didn't fight in it",
+      "test": {
+        "tag": "britain",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Not in the Second World War",
+      "test": {
+        "tag": "war",
+        "op": "!=",
+        "value": "ww2"
+      }
+    }
+  ]
+}

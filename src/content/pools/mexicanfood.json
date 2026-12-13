@@ -1,0 +1,1421 @@
+{
+ "id": "mexicanfood",
+ "title": "Mexican food and drink",
+ "rules": "A dish, snack, sauce, sweet or drink from Mexican cooking, Tex-Mex included (Tacos, Guacamole, Churros, Margarita). Plain ingredients (Avocado, Jalapeño) don't count. course = what it is: main, side, snack, sauce (salsas and dips), dessert, drink. tortilla = served in or on a tortilla, a taco shell or tortilla chips. corn = made mainly from corn (corn tortillas, masa, hominy and corn cobs count). fried = fried as it's made (deep-fried shells and chips count). meat = contains meat, as usually made (fish doesn't count). beans = beans are a main ingredient. cheese = cheese is a main ingredient. spicy = usually spicy hot. origin = where it was first made: mexico, usa (Tex-Mex and other American inventions), spain. rolled = rolled or folded right round its filling. hands = usually eaten with your hands.",
+ "source": "Hand-made list: scripts/pools/lists/mexicanfood.txt (npm run pool:list mexicanfood)",
+ "built": "2026-12-13",
+ "answers": [
+  {
+   "id": "tacos",
+   "name": "Tacos",
+   "aliases": [
+    "taco"
+   ],
+   "pop": 100,
+   "tags": {
+    "course": "main",
+    "tortilla": true,
+    "corn": true,
+    "fried": false,
+    "meat": true,
+    "beans": false,
+    "cheese": false,
+    "spicy": true,
+    "origin": "mexico",
+    "rolled": false,
+    "hands": true
+   }
+  },
+  {
+   "id": "burrito",
+   "name": "Burrito",
+   "aliases": [
+    "burritos"
+   ],
+   "pop": 95,
+   "tags": {
+    "course": "main",
+    "tortilla": true,
+    "corn": false,
+    "fried": false,
+    "meat": true,
+    "beans": true,
+    "cheese": true,
+    "spicy": false,
+    "origin": "mexico",
+    "rolled": true,
+    "hands": true
+   }
+  },
+  {
+   "id": "nachos",
+   "name": "Nachos",
+   "pop": 90,
+   "tags": {
+    "course": "snack",
+    "tortilla": true,
+    "corn": true,
+    "fried": true,
+    "meat": false,
+    "beans": false,
+    "cheese": true,
+    "spicy": true,
+    "origin": "mexico",
+    "rolled": false,
+    "hands": true
+   }
+  },
+  {
+   "id": "guacamole",
+   "name": "Guacamole",
+   "aliases": [
+    "guac"
+   ],
+   "pop": 85,
+   "tags": {
+    "course": "sauce",
+    "tortilla": false,
+    "corn": false,
+    "fried": false,
+    "meat": false,
+    "beans": false,
+    "cheese": false,
+    "spicy": false,
+    "origin": "mexico",
+    "rolled": false,
+    "hands": true
+   }
+  },
+  {
+   "id": "quesadilla",
+   "name": "Quesadilla",
+   "aliases": [
+    "quesadillas"
+   ],
+   "pop": 85,
+   "tags": {
+    "course": "main",
+    "tortilla": true,
+    "corn": false,
+    "fried": false,
+    "meat": false,
+    "beans": false,
+    "cheese": true,
+    "spicy": false,
+    "origin": "mexico",
+    "rolled": true,
+    "hands": true
+   }
+  },
+  {
+   "id": "churros",
+   "name": "Churros",
+   "aliases": [
+    "churro"
+   ],
+   "pop": 85,
+   "tags": {
+    "course": "dessert",
+    "tortilla": false,
+    "corn": false,
+    "fried": true,
+    "meat": false,
+    "beans": false,
+    "cheese": false,
+    "spicy": false,
+    "origin": "spain",
+    "rolled": false,
+    "hands": true
+   }
+  },
+  {
+   "id": "enchiladas",
+   "name": "Enchiladas",
+   "aliases": [
+    "enchilada"
+   ],
+   "pop": 80,
+   "tags": {
+    "course": "main",
+    "tortilla": true,
+    "corn": true,
+    "fried": false,
+    "meat": true,
+    "beans": false,
+    "cheese": true,
+    "spicy": true,
+    "origin": "mexico",
+    "rolled": true,
+    "hands": false
+   }
+  },
+  {
+   "id": "fajitas",
+   "name": "Fajitas",
+   "aliases": [
+    "fajita"
+   ],
+   "pop": 80,
+   "tags": {
+    "course": "main",
+    "tortilla": true,
+    "corn": false,
+    "fried": false,
+    "meat": true,
+    "beans": false,
+    "cheese": false,
+    "spicy": false,
+    "origin": "usa",
+    "rolled": true,
+    "hands": true
+   }
+  },
+  {
+   "id": "salsa",
+   "name": "Salsa",
+   "aliases": [
+    "salsa roja"
+   ],
+   "pop": 80,
+   "tags": {
+    "course": "sauce",
+    "tortilla": false,
+    "corn": false,
+    "fried": false,
+    "meat": false,
+    "beans": false,
+    "cheese": false,
+    "spicy": true,
+    "origin": "mexico",
+    "rolled": false,
+    "hands": false
+   }
+  },
+  {
+   "id": "chili-con-carne",
+   "name": "Chili con carne",
+   "aliases": [
+    "chili",
+    "chilli",
+    "chilli con carne"
+   ],
+   "pop": 75,
+   "tags": {
+    "course": "main",
+    "tortilla": false,
+    "corn": false,
+    "fried": false,
+    "meat": true,
+    "beans": true,
+    "cheese": false,
+    "spicy": true,
+    "origin": "usa",
+    "rolled": false,
+    "hands": false
+   }
+  },
+  {
+   "id": "tortilla-chips",
+   "name": "Tortilla chips",
+   "aliases": [
+    "chips",
+    "totopos"
+   ],
+   "pop": 75,
+   "tags": {
+    "course": "snack",
+    "tortilla": true,
+    "corn": true,
+    "fried": true,
+    "meat": false,
+    "beans": false,
+    "cheese": false,
+    "spicy": false,
+    "origin": "mexico",
+    "rolled": false,
+    "hands": true
+   }
+  },
+  {
+   "id": "tamales",
+   "name": "Tamales",
+   "aliases": [
+    "tamale",
+    "tamal"
+   ],
+   "pop": 70,
+   "tags": {
+    "course": "main",
+    "tortilla": false,
+    "corn": true,
+    "fried": false,
+    "meat": true,
+    "beans": false,
+    "cheese": false,
+    "spicy": false,
+    "origin": "mexico",
+    "rolled": true,
+    "hands": true
+   }
+  },
+  {
+   "id": "margarita",
+   "name": "Margarita",
+   "aliases": [
+    "margaritas"
+   ],
+   "pop": 60,
+   "tags": {
+    "course": "drink",
+    "tortilla": false,
+    "corn": false,
+    "fried": false,
+    "meat": false,
+    "beans": false,
+    "cheese": false,
+    "spicy": false,
+    "origin": "mexico",
+    "rolled": false,
+    "hands": false
+   }
+  },
+  {
+   "id": "tequila",
+   "name": "Tequila",
+   "pop": 60,
+   "tags": {
+    "course": "drink",
+    "tortilla": false,
+    "corn": false,
+    "fried": false,
+    "meat": false,
+    "beans": false,
+    "cheese": false,
+    "spicy": false,
+    "origin": "mexico",
+    "rolled": false,
+    "hands": false
+   }
+  },
+  {
+   "id": "mole",
+   "name": "Mole",
+   "aliases": [
+    "mole poblano"
+   ],
+   "pop": 55,
+   "tags": {
+    "course": "sauce",
+    "tortilla": false,
+    "corn": false,
+    "fried": false,
+    "meat": false,
+    "beans": false,
+    "cheese": false,
+    "spicy": false,
+    "origin": "mexico",
+    "rolled": false,
+    "hands": false
+   }
+  },
+  {
+   "id": "elote",
+   "name": "Elote",
+   "aliases": [
+    "mexican street corn",
+    "corn on the cob"
+   ],
+   "pop": 50,
+   "tags": {
+    "course": "snack",
+    "tortilla": false,
+    "corn": true,
+    "fried": false,
+    "meat": false,
+    "beans": false,
+    "cheese": true,
+    "spicy": false,
+    "origin": "mexico",
+    "rolled": false,
+    "hands": true
+   }
+  },
+  {
+   "id": "tostadas",
+   "name": "Tostadas",
+   "aliases": [
+    "tostada"
+   ],
+   "pop": 50,
+   "tags": {
+    "course": "main",
+    "tortilla": true,
+    "corn": true,
+    "fried": true,
+    "meat": true,
+    "beans": true,
+    "cheese": true,
+    "spicy": false,
+    "origin": "mexico",
+    "rolled": false,
+    "hands": true
+   }
+  },
+  {
+   "id": "huevos-rancheros",
+   "name": "Huevos rancheros",
+   "pop": 50,
+   "tags": {
+    "course": "main",
+    "tortilla": true,
+    "corn": true,
+    "fried": true,
+    "meat": false,
+    "beans": true,
+    "cheese": false,
+    "spicy": true,
+    "origin": "mexico",
+    "rolled": false,
+    "hands": false
+   }
+  },
+  {
+   "id": "tacos-al-pastor",
+   "name": "Tacos al pastor",
+   "aliases": [
+    "al pastor"
+   ],
+   "pop": 50,
+   "tags": {
+    "course": "main",
+    "tortilla": true,
+    "corn": true,
+    "fried": false,
+    "meat": true,
+    "beans": false,
+    "cheese": false,
+    "spicy": true,
+    "origin": "mexico",
+    "rolled": false,
+    "hands": true
+   }
+  },
+  {
+   "id": "fish-tacos",
+   "name": "Fish tacos",
+   "aliases": [
+    "fish taco"
+   ],
+   "pop": 50,
+   "tags": {
+    "course": "main",
+    "tortilla": true,
+    "corn": true,
+    "fried": true,
+    "meat": false,
+    "beans": false,
+    "cheese": false,
+    "spicy": false,
+    "origin": "mexico",
+    "rolled": false,
+    "hands": true
+   }
+  },
+  {
+   "id": "refried-beans",
+   "name": "Refried beans",
+   "aliases": [
+    "frijoles refritos",
+    "frijoles"
+   ],
+   "pop": 50,
+   "tags": {
+    "course": "side",
+    "tortilla": false,
+    "corn": false,
+    "fried": true,
+    "meat": false,
+    "beans": true,
+    "cheese": false,
+    "spicy": false,
+    "origin": "mexico",
+    "rolled": false,
+    "hands": false
+   }
+  },
+  {
+   "id": "empanadas",
+   "name": "Empanadas",
+   "aliases": [
+    "empanada"
+   ],
+   "pop": 50,
+   "tags": {
+    "course": "snack",
+    "tortilla": false,
+    "corn": false,
+    "fried": true,
+    "meat": true,
+    "beans": false,
+    "cheese": false,
+    "spicy": false,
+    "origin": "spain",
+    "rolled": true,
+    "hands": true
+   }
+  },
+  {
+   "id": "tortillas",
+   "name": "Tortillas",
+   "aliases": [
+    "tortilla",
+    "corn tortillas"
+   ],
+   "pop": 50,
+   "tags": {
+    "course": "side",
+    "tortilla": true,
+    "corn": true,
+    "fried": false,
+    "meat": false,
+    "beans": false,
+    "cheese": false,
+    "spicy": false,
+    "origin": "mexico",
+    "rolled": false,
+    "hands": true
+   }
+  },
+  {
+   "id": "pozole",
+   "name": "Pozole",
+   "aliases": [
+    "posole"
+   ],
+   "pop": 45,
+   "tags": {
+    "course": "main",
+    "tortilla": false,
+    "corn": true,
+    "fried": false,
+    "meat": true,
+    "beans": false,
+    "cheese": false,
+    "spicy": false,
+    "origin": "mexico",
+    "rolled": false,
+    "hands": false
+   }
+  },
+  {
+   "id": "carne-asada",
+   "name": "Carne asada",
+   "pop": 45,
+   "tags": {
+    "course": "main",
+    "tortilla": false,
+    "corn": false,
+    "fried": false,
+    "meat": true,
+    "beans": false,
+    "cheese": false,
+    "spicy": false,
+    "origin": "mexico",
+    "rolled": false,
+    "hands": false
+   }
+  },
+  {
+   "id": "taquitos",
+   "name": "Taquitos",
+   "aliases": [
+    "taquito"
+   ],
+   "pop": 45,
+   "tags": {
+    "course": "snack",
+    "tortilla": true,
+    "corn": true,
+    "fried": true,
+    "meat": true,
+    "beans": false,
+    "cheese": false,
+    "spicy": false,
+    "origin": "mexico",
+    "rolled": true,
+    "hands": true
+   }
+  },
+  {
+   "id": "chimichanga",
+   "name": "Chimichanga",
+   "aliases": [
+    "chimichangas"
+   ],
+   "pop": 45,
+   "tags": {
+    "course": "main",
+    "tortilla": true,
+    "corn": false,
+    "fried": true,
+    "meat": true,
+    "beans": true,
+    "cheese": true,
+    "spicy": false,
+    "origin": "usa",
+    "rolled": true,
+    "hands": true
+   }
+  },
+  {
+   "id": "mexican-rice",
+   "name": "Mexican rice",
+   "aliases": [
+    "arroz rojo",
+    "spanish rice"
+   ],
+   "pop": 45,
+   "tags": {
+    "course": "side",
+    "tortilla": false,
+    "corn": false,
+    "fried": false,
+    "meat": false,
+    "beans": false,
+    "cheese": false,
+    "spicy": false,
+    "origin": "mexico",
+    "rolled": false,
+    "hands": false
+   }
+  },
+  {
+   "id": "flan",
+   "name": "Flan",
+   "pop": 45,
+   "tags": {
+    "course": "dessert",
+    "tortilla": false,
+    "corn": false,
+    "fried": false,
+    "meat": false,
+    "beans": false,
+    "cheese": false,
+    "spicy": false,
+    "origin": "spain",
+    "rolled": false,
+    "hands": false
+   }
+  },
+  {
+   "id": "carnitas",
+   "name": "Carnitas",
+   "pop": 40,
+   "tags": {
+    "course": "main",
+    "tortilla": false,
+    "corn": false,
+    "fried": true,
+    "meat": true,
+    "beans": false,
+    "cheese": false,
+    "spicy": false,
+    "origin": "mexico",
+    "rolled": false,
+    "hands": false
+   }
+  },
+  {
+   "id": "torta",
+   "name": "Torta",
+   "aliases": [
+    "tortas"
+   ],
+   "pop": 40,
+   "tags": {
+    "course": "main",
+    "tortilla": false,
+    "corn": false,
+    "fried": false,
+    "meat": true,
+    "beans": true,
+    "cheese": true,
+    "spicy": false,
+    "origin": "mexico",
+    "rolled": false,
+    "hands": true
+   }
+  },
+  {
+   "id": "pico-de-gallo",
+   "name": "Pico de gallo",
+   "aliases": [
+    "salsa fresca"
+   ],
+   "pop": 40,
+   "tags": {
+    "course": "sauce",
+    "tortilla": false,
+    "corn": false,
+    "fried": false,
+    "meat": false,
+    "beans": false,
+    "cheese": false,
+    "spicy": false,
+    "origin": "mexico",
+    "rolled": false,
+    "hands": false
+   }
+  },
+  {
+   "id": "queso-dip",
+   "name": "Queso dip",
+   "aliases": [
+    "queso",
+    "chile con queso"
+   ],
+   "pop": 40,
+   "tags": {
+    "course": "sauce",
+    "tortilla": false,
+    "corn": false,
+    "fried": false,
+    "meat": false,
+    "beans": false,
+    "cheese": true,
+    "spicy": false,
+    "origin": "usa",
+    "rolled": false,
+    "hands": false
+   }
+  },
+  {
+   "id": "tres-leches-cake",
+   "name": "Tres leches cake",
+   "aliases": [
+    "tres leches"
+   ],
+   "pop": 40,
+   "tags": {
+    "course": "dessert",
+    "tortilla": false,
+    "corn": false,
+    "fried": false,
+    "meat": false,
+    "beans": false,
+    "cheese": false,
+    "spicy": false,
+    "origin": "mexico",
+    "rolled": false,
+    "hands": false
+   }
+  },
+  {
+   "id": "horchata",
+   "name": "Horchata",
+   "pop": 40,
+   "tags": {
+    "course": "drink",
+    "tortilla": false,
+    "corn": false,
+    "fried": false,
+    "meat": false,
+    "beans": false,
+    "cheese": false,
+    "spicy": false,
+    "origin": "spain",
+    "rolled": false,
+    "hands": false
+   }
+  },
+  {
+   "id": "birria",
+   "name": "Birria",
+   "aliases": [
+    "quesabirria",
+    "birria tacos"
+   ],
+   "pop": 40,
+   "tags": {
+    "course": "main",
+    "tortilla": true,
+    "corn": true,
+    "fried": false,
+    "meat": true,
+    "beans": false,
+    "cheese": true,
+    "spicy": true,
+    "origin": "mexico",
+    "rolled": false,
+    "hands": true
+   }
+  },
+  {
+   "id": "breakfast-burrito",
+   "name": "Breakfast burrito",
+   "pop": 40,
+   "tags": {
+    "course": "main",
+    "tortilla": true,
+    "corn": false,
+    "fried": false,
+    "meat": true,
+    "beans": false,
+    "cheese": true,
+    "spicy": false,
+    "origin": "usa",
+    "rolled": true,
+    "hands": true
+   }
+  },
+  {
+   "id": "burrito-bowl",
+   "name": "Burrito bowl",
+   "pop": 40,
+   "tags": {
+    "course": "main",
+    "tortilla": false,
+    "corn": false,
+    "fried": false,
+    "meat": true,
+    "beans": true,
+    "cheese": true,
+    "spicy": false,
+    "origin": "usa",
+    "rolled": false,
+    "hands": false
+   }
+  },
+  {
+   "id": "hard-shell-tacos",
+   "name": "Hard-shell tacos",
+   "aliases": [
+    "hard tacos",
+    "crunchy tacos",
+    "taco shells"
+   ],
+   "pop": 40,
+   "tags": {
+    "course": "main",
+    "tortilla": true,
+    "corn": true,
+    "fried": true,
+    "meat": true,
+    "beans": false,
+    "cheese": true,
+    "spicy": false,
+    "origin": "usa",
+    "rolled": false,
+    "hands": true
+   }
+  },
+  {
+   "id": "barbacoa",
+   "name": "Barbacoa",
+   "pop": 35,
+   "tags": {
+    "course": "main",
+    "tortilla": false,
+    "corn": false,
+    "fried": false,
+    "meat": true,
+    "beans": false,
+    "cheese": false,
+    "spicy": false,
+    "origin": "mexico",
+    "rolled": false,
+    "hands": false
+   }
+  },
+  {
+   "id": "salsa-verde",
+   "name": "Salsa verde",
+   "aliases": [
+    "green salsa"
+   ],
+   "pop": 35,
+   "tags": {
+    "course": "sauce",
+    "tortilla": false,
+    "corn": false,
+    "fried": false,
+    "meat": false,
+    "beans": false,
+    "cheese": false,
+    "spicy": true,
+    "origin": "mexico",
+    "rolled": false,
+    "hands": false
+   }
+  },
+  {
+   "id": "chilaquiles",
+   "name": "Chilaquiles",
+   "pop": 35,
+   "tags": {
+    "course": "main",
+    "tortilla": true,
+    "corn": true,
+    "fried": true,
+    "meat": false,
+    "beans": false,
+    "cheese": true,
+    "spicy": true,
+    "origin": "mexico",
+    "rolled": false,
+    "hands": false
+   }
+  },
+  {
+   "id": "tortilla-soup",
+   "name": "Tortilla soup",
+   "aliases": [
+    "sopa de tortilla"
+   ],
+   "pop": 35,
+   "tags": {
+    "course": "main",
+    "tortilla": true,
+    "corn": true,
+    "fried": true,
+    "meat": false,
+    "beans": false,
+    "cheese": true,
+    "spicy": false,
+    "origin": "mexico",
+    "rolled": false,
+    "hands": false
+   }
+  },
+  {
+   "id": "chiles-rellenos",
+   "name": "Chiles rellenos",
+   "aliases": [
+    "chile relleno"
+   ],
+   "pop": 35,
+   "tags": {
+    "course": "main",
+    "tortilla": false,
+    "corn": false,
+    "fried": true,
+    "meat": false,
+    "beans": false,
+    "cheese": true,
+    "spicy": false,
+    "origin": "mexico",
+    "rolled": false,
+    "hands": false
+   }
+  },
+  {
+   "id": "chalupa",
+   "name": "Chalupa",
+   "aliases": [
+    "chalupas"
+   ],
+   "pop": 35,
+   "tags": {
+    "course": "snack",
+    "tortilla": true,
+    "corn": true,
+    "fried": true,
+    "meat": true,
+    "beans": false,
+    "cheese": true,
+    "spicy": false,
+    "origin": "mexico",
+    "rolled": false,
+    "hands": true
+   }
+  },
+  {
+   "id": "taco-salad",
+   "name": "Taco salad",
+   "pop": 35,
+   "tags": {
+    "course": "main",
+    "tortilla": true,
+    "corn": true,
+    "fried": true,
+    "meat": true,
+    "beans": true,
+    "cheese": true,
+    "spicy": false,
+    "origin": "usa",
+    "rolled": false,
+    "hands": false
+   }
+  },
+  {
+   "id": "flautas",
+   "name": "Flautas",
+   "aliases": [
+    "flauta"
+   ],
+   "pop": 30,
+   "tags": {
+    "course": "snack",
+    "tortilla": true,
+    "corn": true,
+    "fried": true,
+    "meat": true,
+    "beans": false,
+    "cheese": true,
+    "spicy": false,
+    "origin": "mexico",
+    "rolled": true,
+    "hands": true
+   }
+  },
+  {
+   "id": "mezcal",
+   "name": "Mezcal",
+   "pop": 30,
+   "tags": {
+    "course": "drink",
+    "tortilla": false,
+    "corn": false,
+    "fried": false,
+    "meat": false,
+    "beans": false,
+    "cheese": false,
+    "spicy": false,
+    "origin": "mexico",
+    "rolled": false,
+    "hands": false
+   }
+  },
+  {
+   "id": "mexican-hot-chocolate",
+   "name": "Mexican hot chocolate",
+   "aliases": [
+    "chocolate caliente"
+   ],
+   "pop": 30,
+   "tags": {
+    "course": "drink",
+    "tortilla": false,
+    "corn": false,
+    "fried": false,
+    "meat": false,
+    "beans": false,
+    "cheese": false,
+    "spicy": false,
+    "origin": "mexico",
+    "rolled": false,
+    "hands": false
+   }
+  },
+  {
+   "id": "sopes",
+   "name": "Sopes",
+   "aliases": [
+    "sope"
+   ],
+   "pop": 25,
+   "tags": {
+    "course": "snack",
+    "tortilla": false,
+    "corn": true,
+    "fried": true,
+    "meat": true,
+    "beans": true,
+    "cheese": true,
+    "spicy": false,
+    "origin": "mexico",
+    "rolled": false,
+    "hands": true
+   }
+  },
+  {
+   "id": "gorditas",
+   "name": "Gorditas",
+   "aliases": [
+    "gordita"
+   ],
+   "pop": 25,
+   "tags": {
+    "course": "snack",
+    "tortilla": false,
+    "corn": true,
+    "fried": true,
+    "meat": true,
+    "beans": false,
+    "cheese": true,
+    "spicy": false,
+    "origin": "mexico",
+    "rolled": false,
+    "hands": true
+   }
+  },
+  {
+   "id": "esquites",
+   "name": "Esquites",
+   "pop": 25,
+   "tags": {
+    "course": "snack",
+    "tortilla": false,
+    "corn": true,
+    "fried": false,
+    "meat": false,
+    "beans": false,
+    "cheese": true,
+    "spicy": false,
+    "origin": "mexico",
+    "rolled": false,
+    "hands": false
+   }
+  },
+  {
+   "id": "agua-fresca",
+   "name": "Agua fresca",
+   "aliases": [
+    "aguas frescas"
+   ],
+   "pop": 25,
+   "tags": {
+    "course": "drink",
+    "tortilla": false,
+    "corn": false,
+    "fried": false,
+    "meat": false,
+    "beans": false,
+    "cheese": false,
+    "spicy": false,
+    "origin": "mexico",
+    "rolled": false,
+    "hands": false
+   }
+  },
+  {
+   "id": "michelada",
+   "name": "Michelada",
+   "pop": 25,
+   "tags": {
+    "course": "drink",
+    "tortilla": false,
+    "corn": false,
+    "fried": false,
+    "meat": false,
+    "beans": false,
+    "cheese": false,
+    "spicy": true,
+    "origin": "mexico",
+    "rolled": false,
+    "hands": false
+   }
+  },
+  {
+   "id": "arroz-con-leche",
+   "name": "Arroz con leche",
+   "aliases": [
+    "rice pudding"
+   ],
+   "pop": 25,
+   "tags": {
+    "course": "dessert",
+    "tortilla": false,
+    "corn": false,
+    "fried": false,
+    "meat": false,
+    "beans": false,
+    "cheese": false,
+    "spicy": false,
+    "origin": "spain",
+    "rolled": false,
+    "hands": false
+   }
+  },
+  {
+   "id": "cochinita-pibil",
+   "name": "Cochinita pibil",
+   "pop": 25,
+   "tags": {
+    "course": "main",
+    "tortilla": false,
+    "corn": false,
+    "fried": false,
+    "meat": true,
+    "beans": false,
+    "cheese": false,
+    "spicy": false,
+    "origin": "mexico",
+    "rolled": false,
+    "hands": false
+   }
+  },
+  {
+   "id": "pan-dulce",
+   "name": "Pan dulce",
+   "aliases": [
+    "conchas",
+    "concha"
+   ],
+   "pop": 25,
+   "tags": {
+    "course": "dessert",
+    "tortilla": false,
+    "corn": false,
+    "fried": false,
+    "meat": false,
+    "beans": false,
+    "cheese": false,
+    "spicy": false,
+    "origin": "mexico",
+    "rolled": false,
+    "hands": true
+   }
+  },
+  {
+   "id": "sopapillas",
+   "name": "Sopapillas",
+   "aliases": [
+    "sopaipillas"
+   ],
+   "pop": 25,
+   "tags": {
+    "course": "dessert",
+    "tortilla": false,
+    "corn": false,
+    "fried": true,
+    "meat": false,
+    "beans": false,
+    "cheese": false,
+    "spicy": false,
+    "origin": "usa",
+    "rolled": false,
+    "hands": true
+   }
+  },
+  {
+   "id": "paletas",
+   "name": "Paletas",
+   "aliases": [
+    "paleta",
+    "mexican ice pops"
+   ],
+   "pop": 25,
+   "tags": {
+    "course": "dessert",
+    "tortilla": false,
+    "corn": false,
+    "fried": false,
+    "meat": false,
+    "beans": false,
+    "cheese": false,
+    "spicy": false,
+    "origin": "mexico",
+    "rolled": false,
+    "hands": true
+   }
+  },
+  {
+   "id": "seven-layer-dip",
+   "name": "Seven-layer dip",
+   "aliases": [
+    "7 layer dip"
+   ],
+   "pop": 25,
+   "tags": {
+    "course": "sauce",
+    "tortilla": false,
+    "corn": false,
+    "fried": false,
+    "meat": false,
+    "beans": true,
+    "cheese": true,
+    "spicy": false,
+    "origin": "usa",
+    "rolled": false,
+    "hands": false
+   }
+  },
+  {
+   "id": "paloma",
+   "name": "Paloma",
+   "pop": 20,
+   "tags": {
+    "course": "drink",
+    "tortilla": false,
+    "corn": false,
+    "fried": false,
+    "meat": false,
+    "beans": false,
+    "cheese": false,
+    "spicy": false,
+    "origin": "mexico",
+    "rolled": false,
+    "hands": false
+   }
+  },
+  {
+   "id": "menudo",
+   "name": "Menudo",
+   "pop": 20,
+   "tags": {
+    "course": "main",
+    "tortilla": false,
+    "corn": false,
+    "fried": false,
+    "meat": true,
+    "beans": false,
+    "cheese": false,
+    "spicy": true,
+    "origin": "mexico",
+    "rolled": false,
+    "hands": false
+   }
+  },
+  {
+   "id": "chile-en-nogada",
+   "name": "Chile en nogada",
+   "pop": 20,
+   "tags": {
+    "course": "main",
+    "tortilla": false,
+    "corn": false,
+    "fried": false,
+    "meat": true,
+    "beans": false,
+    "cheese": false,
+    "spicy": false,
+    "origin": "mexico",
+    "rolled": false,
+    "hands": false
+   }
+  },
+  {
+   "id": "queso-fundido",
+   "name": "Queso fundido",
+   "pop": 20,
+   "tags": {
+    "course": "sauce",
+    "tortilla": false,
+    "corn": false,
+    "fried": false,
+    "meat": true,
+    "beans": false,
+    "cheese": true,
+    "spicy": false,
+    "origin": "mexico",
+    "rolled": false,
+    "hands": false
+   }
+  },
+  {
+   "id": "champurrado",
+   "name": "Champurrado",
+   "pop": 15,
+   "tags": {
+    "course": "drink",
+    "tortilla": false,
+    "corn": true,
+    "fried": false,
+    "meat": false,
+    "beans": false,
+    "cheese": false,
+    "spicy": false,
+    "origin": "mexico",
+    "rolled": false,
+    "hands": false
+   }
+  },
+  {
+   "id": "huaraches",
+   "name": "Huaraches",
+   "aliases": [
+    "huarache"
+   ],
+   "pop": 15,
+   "tags": {
+    "course": "main",
+    "tortilla": false,
+    "corn": true,
+    "fried": true,
+    "meat": true,
+    "beans": true,
+    "cheese": true,
+    "spicy": false,
+    "origin": "mexico",
+    "rolled": false,
+    "hands": true
+   }
+  },
+  {
+   "id": "pambazo",
+   "name": "Pambazo",
+   "pop": 15,
+   "tags": {
+    "course": "main",
+    "tortilla": false,
+    "corn": false,
+    "fried": true,
+    "meat": true,
+    "beans": false,
+    "cheese": true,
+    "spicy": true,
+    "origin": "mexico",
+    "rolled": false,
+    "hands": true
+   }
+  },
+  {
+   "id": "tlayuda",
+   "name": "Tlayuda",
+   "aliases": [
+    "tlayudas"
+   ],
+   "pop": 15,
+   "tags": {
+    "course": "main",
+    "tortilla": true,
+    "corn": true,
+    "fried": false,
+    "meat": true,
+    "beans": true,
+    "cheese": true,
+    "spicy": false,
+    "origin": "mexico",
+    "rolled": false,
+    "hands": true
+   }
+  },
+  {
+   "id": "molletes",
+   "name": "Molletes",
+   "pop": 15,
+   "tags": {
+    "course": "snack",
+    "tortilla": false,
+    "corn": false,
+    "fried": false,
+    "meat": false,
+    "beans": true,
+    "cheese": true,
+    "spicy": false,
+    "origin": "mexico",
+    "rolled": false,
+    "hands": true
+   }
+  },
+  {
+   "id": "cajeta",
+   "name": "Cajeta",
+   "pop": 15,
+   "tags": {
+    "course": "sauce",
+    "tortilla": false,
+    "corn": false,
+    "fried": false,
+    "meat": false,
+    "beans": false,
+    "cheese": false,
+    "spicy": false,
+    "origin": "mexico",
+    "rolled": false,
+    "hands": false
+   }
+  }
+ ]
+}

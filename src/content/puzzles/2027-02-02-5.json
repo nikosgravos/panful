@@ -1,0 +1,50 @@
+{
+  "id": "album-notitle",
+  "area": "music",
+  "prompt": "Name a famous album",
+  "poolId": "album",
+  "difficulty": "hard",
+  "vein": "Older solo albums with no face on the cover",
+  "filters": [
+    {
+      "rule": "By a solo singer or rapper",
+      "test": {
+        "tag": "act",
+        "op": "==",
+        "value": "solo"
+      }
+    },
+    {
+      "rule": "No Album of the Year Grammy",
+      "test": {
+        "tag": "grammy",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Out before 1995",
+      "test": {
+        "tag": "year",
+        "op": "<",
+        "value": 1995
+      }
+    },
+    {
+      "rule": "Not a pop album",
+      "test": {
+        "tag": "genre",
+        "op": "!=",
+        "value": "pop"
+      }
+    },
+    {
+      "rule": "Their face isn't on the cover",
+      "test": {
+        "tag": "faceoncover",
+        "op": "==",
+        "value": false
+      }
+    }
+  ]
+}

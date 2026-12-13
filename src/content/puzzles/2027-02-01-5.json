@@ -1,0 +1,50 @@
+{
+  "id": "mathematician-philosophers",
+  "area": "culture",
+  "prompt": "Name a mathematician",
+  "poolId": "mathematician",
+  "difficulty": "hard",
+  "vein": "Philosopher-mathematicians with no unit",
+  "filters": [
+    {
+      "rule": "Not known by one name",
+      "test": {
+        "tag": "onename",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "No unit or number after them",
+      "test": {
+        "tag": "unit",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Born before 1900",
+      "test": {
+        "tag": "born",
+        "op": "<",
+        "value": 1900
+      }
+    },
+    {
+      "rule": "Not a computing pioneer",
+      "test": {
+        "tag": "computing",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Also a famous philosopher",
+      "test": {
+        "tag": "philosopher",
+        "op": "==",
+        "value": true
+      }
+    }
+  ]
+}

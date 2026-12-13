@@ -1,0 +1,50 @@
+{
+  "id": "material-grey",
+  "area": "home",
+  "prompt": "Name a material",
+  "poolId": "material",
+  "difficulty": "medium",
+  "vein": "Grey building stuff that won't burn",
+  "filters": [
+    {
+      "rule": "Doesn't burn easily",
+      "test": {
+        "tag": "flammable",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Doesn't conduct electricity",
+      "test": {
+        "tag": "conducts",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Used to build walls or roofs",
+      "test": {
+        "tag": "building",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "You can't see through it",
+      "test": {
+        "tag": "transparent",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Usually grey",
+      "test": {
+        "tag": "colour",
+        "op": "==",
+        "value": "grey"
+      }
+    }
+  ]
+}

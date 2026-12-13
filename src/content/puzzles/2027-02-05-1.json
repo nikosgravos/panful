@@ -1,0 +1,50 @@
+{
+  "id": "f1driver-champs",
+  "area": "sport",
+  "prompt": "Name a Formula 1 driver",
+  "poolId": "f1driver",
+  "difficulty": "easy",
+  "vein": "Modern world champions outside Red Bull and Spain",
+  "filters": [
+    {
+      "rule": "First F1 race in 2000 or later",
+      "test": {
+        "tag": "debut",
+        "op": ">=",
+        "value": 2000
+      }
+    },
+    {
+      "rule": "Not best known for Red Bull",
+      "test": {
+        "tag": "team",
+        "op": "!=",
+        "value": "redbull"
+      }
+    },
+    {
+      "rule": "Not knighted",
+      "test": {
+        "tag": "knighted",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Not from Spain",
+      "test": {
+        "tag": "from",
+        "op": "!=",
+        "value": "spain"
+      }
+    },
+    {
+      "rule": "Won the world title",
+      "test": {
+        "tag": "titlecount",
+        "op": ">=",
+        "value": 1
+      }
+    }
+  ]
+}

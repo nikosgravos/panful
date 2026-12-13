@@ -1,0 +1,50 @@
+{
+  "id": "cheese-fresh",
+  "area": "food",
+  "prompt": "Name a cheese",
+  "poolId": "cheese",
+  "difficulty": "easy",
+  "vein": "Fresh soft cheeses with two-word names",
+  "filters": [
+    {
+      "rule": "Not hard enough to grate",
+      "test": {
+        "tag": "texture",
+        "op": "!=",
+        "value": "hard"
+      }
+    },
+    {
+      "rule": "Eaten fresh, not aged",
+      "test": {
+        "tag": "fresh",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "Not from Italy",
+      "test": {
+        "tag": "from",
+        "op": "!=",
+        "value": "italy"
+      }
+    },
+    {
+      "rule": "Melts when you heat it",
+      "test": {
+        "tag": "noMelt",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Two or more words",
+      "test": {
+        "tag": "words",
+        "op": ">=",
+        "value": 2
+      }
+    }
+  ]
+}

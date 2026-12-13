@@ -1,0 +1,50 @@
+{
+  "id": "sitcom-noemmy",
+  "area": "screen",
+  "prompt": "Name a sitcom",
+  "poolId": "sitcom",
+  "difficulty": "easy",
+  "vein": "Long-running sitcoms the Emmys passed over",
+  "filters": [
+    {
+      "rule": "Didn't begin in the 2000s",
+      "test": {
+        "tag": "debut",
+        "op": "!=",
+        "value": "2000s"
+      }
+    },
+    {
+      "rule": "No person's name in the title",
+      "test": {
+        "tag": "personName",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Ran for ten seasons or more",
+      "test": {
+        "tag": "tenSeasons",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "No Emmy for best comedy",
+      "test": {
+        "tag": "emmyWon",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Not a spin-off",
+      "test": {
+        "tag": "spinoff",
+        "op": "==",
+        "value": false
+      }
+    }
+  ]
+}

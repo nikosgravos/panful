@@ -1,0 +1,50 @@
+{
+  "id": "singer-canada",
+  "area": "music",
+  "prompt": "Name a solo singer",
+  "poolId": "singer",
+  "difficulty": "medium",
+  "vein": "Living Canadian men who don't play",
+  "filters": [
+    {
+      "rule": "A man",
+      "test": {
+        "tag": "gender",
+        "op": "==",
+        "value": "male"
+      }
+    },
+    {
+      "rule": "Alive today",
+      "test": {
+        "tag": "alive",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "Plays no instrument on stage",
+      "test": {
+        "tag": "instrument",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Not first famous in a group",
+      "test": {
+        "tag": "memberGroup",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "From Canada",
+      "test": {
+        "tag": "fromCountry",
+        "op": "==",
+        "value": "canada"
+      }
+    }
+  ]
+}

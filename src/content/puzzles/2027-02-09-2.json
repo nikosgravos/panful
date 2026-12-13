@@ -1,0 +1,50 @@
+{
+  "id": "filmanimal-classic",
+  "area": "screen",
+  "prompt": "Name an animal from a film",
+  "poolId": "filmanimal",
+  "difficulty": "easy",
+  "vein": "Old Disney stars with two-word names",
+  "filters": [
+    {
+      "rule": "From a Walt Disney cartoon",
+      "test": {
+        "tag": "studio",
+        "op": "==",
+        "value": "disney"
+      }
+    },
+    {
+      "rule": "First seen before 1990",
+      "test": {
+        "tag": "year",
+        "op": "<",
+        "value": 1990
+      }
+    },
+    {
+      "rule": "Not the hero's sidekick",
+      "test": {
+        "tag": "sidekick",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Talks in the film",
+      "test": {
+        "tag": "talks",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "Two or more words",
+      "test": {
+        "tag": "words",
+        "op": ">=",
+        "value": 2
+      }
+    }
+  ]
+}

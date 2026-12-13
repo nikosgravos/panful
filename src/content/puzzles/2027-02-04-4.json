@@ -1,0 +1,50 @@
+{
+  "id": "rpg-japanaction",
+  "area": "games",
+  "prompt": "Name a role-playing game",
+  "poolId": "rpg",
+  "difficulty": "medium",
+  "vein": "Real-time Japanese fantasy, no open world",
+  "filters": [
+    {
+      "rule": "Out before 2015",
+      "test": {
+        "tag": "year",
+        "op": "<",
+        "value": 2015
+      }
+    },
+    {
+      "rule": "No big open world",
+      "test": {
+        "tag": "openworld",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Set in a fantasy world",
+      "test": {
+        "tag": "setting",
+        "op": "==",
+        "value": "fantasy"
+      }
+    },
+    {
+      "rule": "Real-time fights, not turns",
+      "test": {
+        "tag": "turnbased",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Made in Japan",
+      "test": {
+        "tag": "fromcountry",
+        "op": "==",
+        "value": "japan"
+      }
+    }
+  ]
+}

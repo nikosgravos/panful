@@ -1,0 +1,50 @@
+{
+  "id": "sportsfilm-oscar",
+  "area": "screen",
+  "prompt": "Name a sports movie",
+  "poolId": "sportsfilm",
+  "difficulty": "medium",
+  "vein": "Recent Oscar winners about solo sports",
+  "filters": [
+    {
+      "rule": "Not about a team sport",
+      "test": {
+        "tag": "teamsport",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "No sequel",
+      "test": {
+        "tag": "series",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Won at least one Oscar",
+      "test": {
+        "tag": "oscarwin",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "Out in 2000 or later",
+      "test": {
+        "tag": "year",
+        "op": ">=",
+        "value": 2000
+      }
+    },
+    {
+      "rule": "The lead isn't a woman",
+      "test": {
+        "tag": "womanlead",
+        "op": "==",
+        "value": false
+      }
+    }
+  ]
+}

@@ -1,0 +1,1648 @@
+{
+ "id": "material",
+ "title": "Materials",
+ "rules": "A material things are made from (Wood, Glass, Cotton, Steel). Finished objects (Bottle) and food don't count. source = where it comes from: plant, animal, rock (stone, earth, metals, sand), oil (plastics and man-made fibres). manmade = made by people from other substances: alloys, plastics, man-made fibres, glass, paper, concrete, brick, ceramics (pure metals, stone, wood, wool and leather count as natural). metal = a metal. magnetic = a magnet sticks to it. transparent = you can see clearly through it. conducts = conducts electricity. flammable = catches fire and burns easily. flexible = a sheet or strand of it bends easily by hand. clothes = commonly used to make clothes. floats = a solid piece floats on water. building = a main material of walls, floors or roofs. jewellery = commonly used to make jewellery. colour = its usual colour: brown, grey, white, yellow, orange, red, green, blue, black, clear, various.",
+ "source": "Hand-made list: scripts/pools/lists/material.txt (npm run pool:list material)",
+ "built": "2026-12-13",
+ "answers": [
+  {
+   "id": "wood",
+   "name": "Wood",
+   "aliases": [
+    "timber"
+   ],
+   "pop": 100,
+   "tags": {
+    "source": "plant",
+    "manmade": false,
+    "metal": false,
+    "magnetic": false,
+    "transparent": false,
+    "conducts": false,
+    "flammable": true,
+    "flexible": false,
+    "clothes": false,
+    "floats": true,
+    "building": true,
+    "jewellery": false,
+    "colour": "brown"
+   }
+  },
+  {
+   "id": "glass",
+   "name": "Glass",
+   "pop": 95,
+   "tags": {
+    "source": "rock",
+    "manmade": true,
+    "metal": false,
+    "magnetic": false,
+    "transparent": true,
+    "conducts": false,
+    "flammable": false,
+    "flexible": false,
+    "clothes": false,
+    "floats": false,
+    "building": true,
+    "jewellery": false,
+    "colour": "clear"
+   }
+  },
+  {
+   "id": "plastic",
+   "name": "Plastic",
+   "aliases": [
+    "plastics"
+   ],
+   "pop": 95,
+   "tags": {
+    "source": "oil",
+    "manmade": true,
+    "metal": false,
+    "magnetic": false,
+    "transparent": false,
+    "conducts": false,
+    "flammable": true,
+    "flexible": true,
+    "clothes": false,
+    "floats": true,
+    "building": false,
+    "jewellery": false,
+    "colour": "various"
+   }
+  },
+  {
+   "id": "steel",
+   "name": "Steel",
+   "aliases": [
+    "stainless steel"
+   ],
+   "pop": 90,
+   "tags": {
+    "source": "rock",
+    "manmade": true,
+    "metal": true,
+    "magnetic": true,
+    "transparent": false,
+    "conducts": true,
+    "flammable": false,
+    "flexible": false,
+    "clothes": false,
+    "floats": false,
+    "building": true,
+    "jewellery": false,
+    "colour": "grey"
+   }
+  },
+  {
+   "id": "cotton",
+   "name": "Cotton",
+   "pop": 85,
+   "tags": {
+    "source": "plant",
+    "manmade": false,
+    "metal": false,
+    "magnetic": false,
+    "transparent": false,
+    "conducts": false,
+    "flammable": true,
+    "flexible": true,
+    "clothes": true,
+    "floats": false,
+    "building": false,
+    "jewellery": false,
+    "colour": "white"
+   }
+  },
+  {
+   "id": "paper",
+   "name": "Paper",
+   "pop": 85,
+   "tags": {
+    "source": "plant",
+    "manmade": true,
+    "metal": false,
+    "magnetic": false,
+    "transparent": false,
+    "conducts": false,
+    "flammable": true,
+    "flexible": true,
+    "clothes": false,
+    "floats": true,
+    "building": false,
+    "jewellery": false,
+    "colour": "white"
+   }
+  },
+  {
+   "id": "iron",
+   "name": "Iron",
+   "pop": 80,
+   "tags": {
+    "source": "rock",
+    "manmade": false,
+    "metal": true,
+    "magnetic": true,
+    "transparent": false,
+    "conducts": true,
+    "flammable": false,
+    "flexible": false,
+    "clothes": false,
+    "floats": false,
+    "building": false,
+    "jewellery": false,
+    "colour": "grey"
+   }
+  },
+  {
+   "id": "gold",
+   "name": "Gold",
+   "pop": 80,
+   "tags": {
+    "source": "rock",
+    "manmade": false,
+    "metal": true,
+    "magnetic": false,
+    "transparent": false,
+    "conducts": true,
+    "flammable": false,
+    "flexible": false,
+    "clothes": false,
+    "floats": false,
+    "building": false,
+    "jewellery": true,
+    "colour": "yellow"
+   }
+  },
+  {
+   "id": "silver",
+   "name": "Silver",
+   "pop": 75,
+   "tags": {
+    "source": "rock",
+    "manmade": false,
+    "metal": true,
+    "magnetic": false,
+    "transparent": false,
+    "conducts": true,
+    "flammable": false,
+    "flexible": false,
+    "clothes": false,
+    "floats": false,
+    "building": false,
+    "jewellery": true,
+    "colour": "grey"
+   }
+  },
+  {
+   "id": "wool",
+   "name": "Wool",
+   "pop": 75,
+   "tags": {
+    "source": "animal",
+    "manmade": false,
+    "metal": false,
+    "magnetic": false,
+    "transparent": false,
+    "conducts": false,
+    "flammable": false,
+    "flexible": true,
+    "clothes": true,
+    "floats": false,
+    "building": false,
+    "jewellery": false,
+    "colour": "white"
+   }
+  },
+  {
+   "id": "leather",
+   "name": "Leather",
+   "pop": 75,
+   "tags": {
+    "source": "animal",
+    "manmade": false,
+    "metal": false,
+    "magnetic": false,
+    "transparent": false,
+    "conducts": false,
+    "flammable": false,
+    "flexible": true,
+    "clothes": true,
+    "floats": false,
+    "building": false,
+    "jewellery": false,
+    "colour": "brown"
+   }
+  },
+  {
+   "id": "copper",
+   "name": "Copper",
+   "pop": 70,
+   "tags": {
+    "source": "rock",
+    "manmade": false,
+    "metal": true,
+    "magnetic": false,
+    "transparent": false,
+    "conducts": true,
+    "flammable": false,
+    "flexible": false,
+    "clothes": false,
+    "floats": false,
+    "building": false,
+    "jewellery": false,
+    "colour": "orange"
+   }
+  },
+  {
+   "id": "aluminium",
+   "name": "Aluminium",
+   "aliases": [
+    "aluminum",
+    "aluminium foil"
+   ],
+   "pop": 70,
+   "tags": {
+    "source": "rock",
+    "manmade": false,
+    "metal": true,
+    "magnetic": false,
+    "transparent": false,
+    "conducts": true,
+    "flammable": false,
+    "flexible": false,
+    "clothes": false,
+    "floats": false,
+    "building": false,
+    "jewellery": false,
+    "colour": "grey"
+   }
+  },
+  {
+   "id": "rubber",
+   "name": "Rubber",
+   "pop": 70,
+   "tags": {
+    "source": "plant",
+    "manmade": false,
+    "metal": false,
+    "magnetic": false,
+    "transparent": false,
+    "conducts": false,
+    "flammable": true,
+    "flexible": true,
+    "clothes": false,
+    "floats": false,
+    "building": false,
+    "jewellery": false,
+    "colour": "black"
+   }
+  },
+  {
+   "id": "stone",
+   "name": "Stone",
+   "aliases": [
+    "rock"
+   ],
+   "pop": 70,
+   "tags": {
+    "source": "rock",
+    "manmade": false,
+    "metal": false,
+    "magnetic": false,
+    "transparent": false,
+    "conducts": false,
+    "flammable": false,
+    "flexible": false,
+    "clothes": false,
+    "floats": false,
+    "building": true,
+    "jewellery": false,
+    "colour": "grey"
+   }
+  },
+  {
+   "id": "concrete",
+   "name": "Concrete",
+   "pop": 70,
+   "tags": {
+    "source": "rock",
+    "manmade": true,
+    "metal": false,
+    "magnetic": false,
+    "transparent": false,
+    "conducts": false,
+    "flammable": false,
+    "flexible": false,
+    "clothes": false,
+    "floats": false,
+    "building": true,
+    "jewellery": false,
+    "colour": "grey"
+   }
+  },
+  {
+   "id": "silk",
+   "name": "Silk",
+   "pop": 65,
+   "tags": {
+    "source": "animal",
+    "manmade": false,
+    "metal": false,
+    "magnetic": false,
+    "transparent": false,
+    "conducts": false,
+    "flammable": false,
+    "flexible": true,
+    "clothes": true,
+    "floats": false,
+    "building": false,
+    "jewellery": false,
+    "colour": "white"
+   }
+  },
+  {
+   "id": "brick",
+   "name": "Brick",
+   "aliases": [
+    "bricks"
+   ],
+   "pop": 65,
+   "tags": {
+    "source": "rock",
+    "manmade": true,
+    "metal": false,
+    "magnetic": false,
+    "transparent": false,
+    "conducts": false,
+    "flammable": false,
+    "flexible": false,
+    "clothes": false,
+    "floats": false,
+    "building": true,
+    "jewellery": false,
+    "colour": "red"
+   }
+  },
+  {
+   "id": "clay",
+   "name": "Clay",
+   "pop": 55,
+   "tags": {
+    "source": "rock",
+    "manmade": false,
+    "metal": false,
+    "magnetic": false,
+    "transparent": false,
+    "conducts": false,
+    "flammable": false,
+    "flexible": false,
+    "clothes": false,
+    "floats": false,
+    "building": true,
+    "jewellery": false,
+    "colour": "brown"
+   }
+  },
+  {
+   "id": "cardboard",
+   "name": "Cardboard",
+   "pop": 55,
+   "tags": {
+    "source": "plant",
+    "manmade": true,
+    "metal": false,
+    "magnetic": false,
+    "transparent": false,
+    "conducts": false,
+    "flammable": true,
+    "flexible": true,
+    "clothes": false,
+    "floats": true,
+    "building": false,
+    "jewellery": false,
+    "colour": "brown"
+   }
+  },
+  {
+   "id": "polyester",
+   "name": "Polyester",
+   "pop": 55,
+   "tags": {
+    "source": "oil",
+    "manmade": true,
+    "metal": false,
+    "magnetic": false,
+    "transparent": false,
+    "conducts": false,
+    "flammable": true,
+    "flexible": true,
+    "clothes": true,
+    "floats": false,
+    "building": false,
+    "jewellery": false,
+    "colour": "various"
+   }
+  },
+  {
+   "id": "nylon",
+   "name": "Nylon",
+   "pop": 55,
+   "tags": {
+    "source": "oil",
+    "manmade": true,
+    "metal": false,
+    "magnetic": false,
+    "transparent": false,
+    "conducts": false,
+    "flammable": true,
+    "flexible": true,
+    "clothes": true,
+    "floats": false,
+    "building": false,
+    "jewellery": false,
+    "colour": "various"
+   }
+  },
+  {
+   "id": "marble",
+   "name": "Marble",
+   "pop": 55,
+   "tags": {
+    "source": "rock",
+    "manmade": false,
+    "metal": false,
+    "magnetic": false,
+    "transparent": false,
+    "conducts": false,
+    "flammable": false,
+    "flexible": false,
+    "clothes": false,
+    "floats": false,
+    "building": true,
+    "jewellery": false,
+    "colour": "white"
+   }
+  },
+  {
+   "id": "denim",
+   "name": "Denim",
+   "aliases": [
+    "jean"
+   ],
+   "pop": 50,
+   "tags": {
+    "source": "plant",
+    "manmade": false,
+    "metal": false,
+    "magnetic": false,
+    "transparent": false,
+    "conducts": false,
+    "flammable": true,
+    "flexible": true,
+    "clothes": true,
+    "floats": false,
+    "building": false,
+    "jewellery": false,
+    "colour": "blue"
+   }
+  },
+  {
+   "id": "ceramic",
+   "name": "Ceramic",
+   "aliases": [
+    "ceramics"
+   ],
+   "pop": 50,
+   "tags": {
+    "source": "rock",
+    "manmade": true,
+    "metal": false,
+    "magnetic": false,
+    "transparent": false,
+    "conducts": false,
+    "flammable": false,
+    "flexible": false,
+    "clothes": false,
+    "floats": false,
+    "building": false,
+    "jewellery": false,
+    "colour": "white"
+   }
+  },
+  {
+   "id": "bronze",
+   "name": "Bronze",
+   "pop": 50,
+   "tags": {
+    "source": "rock",
+    "manmade": true,
+    "metal": true,
+    "magnetic": false,
+    "transparent": false,
+    "conducts": true,
+    "flammable": false,
+    "flexible": false,
+    "clothes": false,
+    "floats": false,
+    "building": false,
+    "jewellery": false,
+    "colour": "brown"
+   }
+  },
+  {
+   "id": "diamond",
+   "name": "Diamond",
+   "pop": 50,
+   "tags": {
+    "source": "rock",
+    "manmade": false,
+    "metal": false,
+    "magnetic": false,
+    "transparent": true,
+    "conducts": false,
+    "flammable": false,
+    "flexible": false,
+    "clothes": false,
+    "floats": false,
+    "building": false,
+    "jewellery": true,
+    "colour": "clear"
+   }
+  },
+  {
+   "id": "bamboo",
+   "name": "Bamboo",
+   "pop": 50,
+   "tags": {
+    "source": "plant",
+    "manmade": false,
+    "metal": false,
+    "magnetic": false,
+    "transparent": false,
+    "conducts": false,
+    "flammable": true,
+    "flexible": true,
+    "clothes": false,
+    "floats": true,
+    "building": true,
+    "jewellery": false,
+    "colour": "brown"
+   }
+  },
+  {
+   "id": "linen",
+   "name": "Linen",
+   "aliases": [
+    "flax"
+   ],
+   "pop": 45,
+   "tags": {
+    "source": "plant",
+    "manmade": false,
+    "metal": false,
+    "magnetic": false,
+    "transparent": false,
+    "conducts": false,
+    "flammable": true,
+    "flexible": true,
+    "clothes": true,
+    "floats": false,
+    "building": false,
+    "jewellery": false,
+    "colour": "white"
+   }
+  },
+  {
+   "id": "granite",
+   "name": "Granite",
+   "pop": 45,
+   "tags": {
+    "source": "rock",
+    "manmade": false,
+    "metal": false,
+    "magnetic": false,
+    "transparent": false,
+    "conducts": false,
+    "flammable": false,
+    "flexible": false,
+    "clothes": false,
+    "floats": false,
+    "building": true,
+    "jewellery": false,
+    "colour": "grey"
+   }
+  },
+  {
+   "id": "brass",
+   "name": "Brass",
+   "pop": 45,
+   "tags": {
+    "source": "rock",
+    "manmade": true,
+    "metal": true,
+    "magnetic": false,
+    "transparent": false,
+    "conducts": true,
+    "flammable": false,
+    "flexible": false,
+    "clothes": false,
+    "floats": false,
+    "building": false,
+    "jewellery": false,
+    "colour": "yellow"
+   }
+  },
+  {
+   "id": "tin",
+   "name": "Tin",
+   "pop": 45,
+   "tags": {
+    "source": "rock",
+    "manmade": false,
+    "metal": true,
+    "magnetic": false,
+    "transparent": false,
+    "conducts": true,
+    "flammable": false,
+    "flexible": false,
+    "clothes": false,
+    "floats": false,
+    "building": false,
+    "jewellery": false,
+    "colour": "grey"
+   }
+  },
+  {
+   "id": "porcelain",
+   "name": "Porcelain",
+   "aliases": [
+    "china"
+   ],
+   "pop": 40,
+   "tags": {
+    "source": "rock",
+    "manmade": true,
+    "metal": false,
+    "magnetic": false,
+    "transparent": false,
+    "conducts": false,
+    "flammable": false,
+    "flexible": false,
+    "clothes": false,
+    "floats": false,
+    "building": false,
+    "jewellery": false,
+    "colour": "white"
+   }
+  },
+  {
+   "id": "lead",
+   "name": "Lead",
+   "pop": 40,
+   "tags": {
+    "source": "rock",
+    "manmade": false,
+    "metal": true,
+    "magnetic": false,
+    "transparent": false,
+    "conducts": true,
+    "flammable": false,
+    "flexible": false,
+    "clothes": false,
+    "floats": false,
+    "building": false,
+    "jewellery": false,
+    "colour": "grey"
+   }
+  },
+  {
+   "id": "titanium",
+   "name": "Titanium",
+   "pop": 40,
+   "tags": {
+    "source": "rock",
+    "manmade": false,
+    "metal": true,
+    "magnetic": false,
+    "transparent": false,
+    "conducts": true,
+    "flammable": false,
+    "flexible": false,
+    "clothes": false,
+    "floats": false,
+    "building": false,
+    "jewellery": true,
+    "colour": "grey"
+   }
+  },
+  {
+   "id": "platinum",
+   "name": "Platinum",
+   "pop": 40,
+   "tags": {
+    "source": "rock",
+    "manmade": false,
+    "metal": true,
+    "magnetic": false,
+    "transparent": false,
+    "conducts": true,
+    "flammable": false,
+    "flexible": false,
+    "clothes": false,
+    "floats": false,
+    "building": false,
+    "jewellery": true,
+    "colour": "grey"
+   }
+  },
+  {
+   "id": "sand",
+   "name": "Sand",
+   "pop": 40,
+   "tags": {
+    "source": "rock",
+    "manmade": false,
+    "metal": false,
+    "magnetic": false,
+    "transparent": false,
+    "conducts": false,
+    "flammable": false,
+    "flexible": false,
+    "clothes": false,
+    "floats": false,
+    "building": false,
+    "jewellery": false,
+    "colour": "yellow"
+   }
+  },
+  {
+   "id": "cork",
+   "name": "Cork",
+   "pop": 40,
+   "tags": {
+    "source": "plant",
+    "manmade": false,
+    "metal": false,
+    "magnetic": false,
+    "transparent": false,
+    "conducts": false,
+    "flammable": true,
+    "flexible": true,
+    "clothes": false,
+    "floats": true,
+    "building": false,
+    "jewellery": false,
+    "colour": "brown"
+   }
+  },
+  {
+   "id": "fur",
+   "name": "Fur",
+   "pop": 40,
+   "tags": {
+    "source": "animal",
+    "manmade": false,
+    "metal": false,
+    "magnetic": false,
+    "transparent": false,
+    "conducts": false,
+    "flammable": false,
+    "flexible": true,
+    "clothes": true,
+    "floats": false,
+    "building": false,
+    "jewellery": false,
+    "colour": "brown"
+   }
+  },
+  {
+   "id": "felt",
+   "name": "Felt",
+   "pop": 35,
+   "tags": {
+    "source": "animal",
+    "manmade": false,
+    "metal": false,
+    "magnetic": false,
+    "transparent": false,
+    "conducts": false,
+    "flammable": false,
+    "flexible": true,
+    "clothes": true,
+    "floats": false,
+    "building": false,
+    "jewellery": false,
+    "colour": "various"
+   }
+  },
+  {
+   "id": "lycra",
+   "name": "Lycra",
+   "aliases": [
+    "spandex",
+    "elastane"
+   ],
+   "pop": 35,
+   "tags": {
+    "source": "oil",
+    "manmade": true,
+    "metal": false,
+    "magnetic": false,
+    "transparent": false,
+    "conducts": false,
+    "flammable": true,
+    "flexible": true,
+    "clothes": true,
+    "floats": false,
+    "building": false,
+    "jewellery": false,
+    "colour": "various"
+   }
+  },
+  {
+   "id": "fleece",
+   "name": "Fleece",
+   "pop": 35,
+   "tags": {
+    "source": "oil",
+    "manmade": true,
+    "metal": false,
+    "magnetic": false,
+    "transparent": false,
+    "conducts": false,
+    "flammable": true,
+    "flexible": true,
+    "clothes": true,
+    "floats": false,
+    "building": false,
+    "jewellery": false,
+    "colour": "various"
+   }
+  },
+  {
+   "id": "cashmere",
+   "name": "Cashmere",
+   "pop": 35,
+   "tags": {
+    "source": "animal",
+    "manmade": false,
+    "metal": false,
+    "magnetic": false,
+    "transparent": false,
+    "conducts": false,
+    "flammable": false,
+    "flexible": true,
+    "clothes": true,
+    "floats": false,
+    "building": false,
+    "jewellery": false,
+    "colour": "white"
+   }
+  },
+  {
+   "id": "carbon-fibre",
+   "name": "Carbon fibre",
+   "aliases": [
+    "carbon fiber"
+   ],
+   "pop": 35,
+   "tags": {
+    "source": "oil",
+    "manmade": true,
+    "metal": false,
+    "magnetic": false,
+    "transparent": false,
+    "conducts": true,
+    "flammable": false,
+    "flexible": false,
+    "clothes": false,
+    "floats": false,
+    "building": false,
+    "jewellery": false,
+    "colour": "black"
+   }
+  },
+  {
+   "id": "polystyrene",
+   "name": "Polystyrene",
+   "aliases": [
+    "styrofoam",
+    "expanded polystyrene"
+   ],
+   "pop": 35,
+   "tags": {
+    "source": "oil",
+    "manmade": true,
+    "metal": false,
+    "magnetic": false,
+    "transparent": false,
+    "conducts": false,
+    "flammable": true,
+    "flexible": false,
+    "clothes": false,
+    "floats": true,
+    "building": false,
+    "jewellery": false,
+    "colour": "white"
+   }
+  },
+  {
+   "id": "pvc",
+   "name": "PVC",
+   "aliases": [
+    "vinyl"
+   ],
+   "pop": 35,
+   "tags": {
+    "source": "oil",
+    "manmade": true,
+    "metal": false,
+    "magnetic": false,
+    "transparent": false,
+    "conducts": false,
+    "flammable": false,
+    "flexible": true,
+    "clothes": false,
+    "floats": false,
+    "building": false,
+    "jewellery": false,
+    "colour": "various"
+   }
+  },
+  {
+   "id": "slate",
+   "name": "Slate",
+   "pop": 35,
+   "tags": {
+    "source": "rock",
+    "manmade": false,
+    "metal": false,
+    "magnetic": false,
+    "transparent": false,
+    "conducts": false,
+    "flammable": false,
+    "flexible": false,
+    "clothes": false,
+    "floats": false,
+    "building": true,
+    "jewellery": false,
+    "colour": "grey"
+   }
+  },
+  {
+   "id": "cement",
+   "name": "Cement",
+   "pop": 35,
+   "tags": {
+    "source": "rock",
+    "manmade": true,
+    "metal": false,
+    "magnetic": false,
+    "transparent": false,
+    "conducts": false,
+    "flammable": false,
+    "flexible": false,
+    "clothes": false,
+    "floats": false,
+    "building": true,
+    "jewellery": false,
+    "colour": "grey"
+   }
+  },
+  {
+   "id": "suede",
+   "name": "Suede",
+   "pop": 30,
+   "tags": {
+    "source": "animal",
+    "manmade": false,
+    "metal": false,
+    "magnetic": false,
+    "transparent": false,
+    "conducts": false,
+    "flammable": false,
+    "flexible": true,
+    "clothes": true,
+    "floats": false,
+    "building": false,
+    "jewellery": false,
+    "colour": "brown"
+   }
+  },
+  {
+   "id": "fibreglass",
+   "name": "Fibreglass",
+   "aliases": [
+    "fiberglass",
+    "glass fibre"
+   ],
+   "pop": 30,
+   "tags": {
+    "source": "rock",
+    "manmade": true,
+    "metal": false,
+    "magnetic": false,
+    "transparent": false,
+    "conducts": false,
+    "flammable": false,
+    "flexible": false,
+    "clothes": false,
+    "floats": false,
+    "building": false,
+    "jewellery": false,
+    "colour": "white"
+   }
+  },
+  {
+   "id": "acrylic",
+   "name": "Acrylic",
+   "aliases": [
+    "perspex",
+    "plexiglass"
+   ],
+   "pop": 30,
+   "tags": {
+    "source": "oil",
+    "manmade": true,
+    "metal": false,
+    "magnetic": false,
+    "transparent": true,
+    "conducts": false,
+    "flammable": true,
+    "flexible": false,
+    "clothes": false,
+    "floats": false,
+    "building": false,
+    "jewellery": false,
+    "colour": "clear"
+   }
+  },
+  {
+   "id": "plywood",
+   "name": "Plywood",
+   "pop": 30,
+   "tags": {
+    "source": "plant",
+    "manmade": true,
+    "metal": false,
+    "magnetic": false,
+    "transparent": false,
+    "conducts": false,
+    "flammable": true,
+    "flexible": false,
+    "clothes": false,
+    "floats": true,
+    "building": true,
+    "jewellery": false,
+    "colour": "brown"
+   }
+  },
+  {
+   "id": "limestone",
+   "name": "Limestone",
+   "pop": 30,
+   "tags": {
+    "source": "rock",
+    "manmade": false,
+    "metal": false,
+    "magnetic": false,
+    "transparent": false,
+    "conducts": false,
+    "flammable": false,
+    "flexible": false,
+    "clothes": false,
+    "floats": false,
+    "building": true,
+    "jewellery": false,
+    "colour": "white"
+   }
+  },
+  {
+   "id": "chalk",
+   "name": "Chalk",
+   "pop": 30,
+   "tags": {
+    "source": "rock",
+    "manmade": false,
+    "metal": false,
+    "magnetic": false,
+    "transparent": false,
+    "conducts": false,
+    "flammable": false,
+    "flexible": false,
+    "clothes": false,
+    "floats": false,
+    "building": false,
+    "jewellery": false,
+    "colour": "white"
+   }
+  },
+  {
+   "id": "asphalt",
+   "name": "Asphalt",
+   "aliases": [
+    "tarmac",
+    "bitumen"
+   ],
+   "pop": 30,
+   "tags": {
+    "source": "oil",
+    "manmade": true,
+    "metal": false,
+    "magnetic": false,
+    "transparent": false,
+    "conducts": false,
+    "flammable": true,
+    "flexible": false,
+    "clothes": false,
+    "floats": false,
+    "building": false,
+    "jewellery": false,
+    "colour": "black"
+   }
+  },
+  {
+   "id": "ivory",
+   "name": "Ivory",
+   "pop": 30,
+   "tags": {
+    "source": "animal",
+    "manmade": false,
+    "metal": false,
+    "magnetic": false,
+    "transparent": false,
+    "conducts": false,
+    "flammable": false,
+    "flexible": false,
+    "clothes": false,
+    "floats": false,
+    "building": false,
+    "jewellery": true,
+    "colour": "white"
+   }
+  },
+  {
+   "id": "pearl",
+   "name": "Pearl",
+   "aliases": [
+    "pearls"
+   ],
+   "pop": 30,
+   "tags": {
+    "source": "animal",
+    "manmade": false,
+    "metal": false,
+    "magnetic": false,
+    "transparent": false,
+    "conducts": false,
+    "flammable": false,
+    "flexible": false,
+    "clothes": false,
+    "floats": false,
+    "building": false,
+    "jewellery": true,
+    "colour": "white"
+   }
+  },
+  {
+   "id": "straw",
+   "name": "Straw",
+   "pop": 30,
+   "tags": {
+    "source": "plant",
+    "manmade": false,
+    "metal": false,
+    "magnetic": false,
+    "transparent": false,
+    "conducts": false,
+    "flammable": true,
+    "flexible": true,
+    "clothes": false,
+    "floats": true,
+    "building": true,
+    "jewellery": false,
+    "colour": "yellow"
+   }
+  },
+  {
+   "id": "plaster",
+   "name": "Plaster",
+   "pop": 30,
+   "tags": {
+    "source": "rock",
+    "manmade": true,
+    "metal": false,
+    "magnetic": false,
+    "transparent": false,
+    "conducts": false,
+    "flammable": false,
+    "flexible": false,
+    "clothes": false,
+    "floats": false,
+    "building": true,
+    "jewellery": false,
+    "colour": "white"
+   }
+  },
+  {
+   "id": "mdf",
+   "name": "MDF",
+   "pop": 25,
+   "tags": {
+    "source": "plant",
+    "manmade": true,
+    "metal": false,
+    "magnetic": false,
+    "transparent": false,
+    "conducts": false,
+    "flammable": true,
+    "flexible": false,
+    "clothes": false,
+    "floats": false,
+    "building": false,
+    "jewellery": false,
+    "colour": "brown"
+   }
+  },
+  {
+   "id": "sandstone",
+   "name": "Sandstone",
+   "pop": 25,
+   "tags": {
+    "source": "rock",
+    "manmade": false,
+    "metal": false,
+    "magnetic": false,
+    "transparent": false,
+    "conducts": false,
+    "flammable": false,
+    "flexible": false,
+    "clothes": false,
+    "floats": false,
+    "building": true,
+    "jewellery": false,
+    "colour": "yellow"
+   }
+  },
+  {
+   "id": "bone",
+   "name": "Bone",
+   "pop": 25,
+   "tags": {
+    "source": "animal",
+    "manmade": false,
+    "metal": false,
+    "magnetic": false,
+    "transparent": false,
+    "conducts": false,
+    "flammable": false,
+    "flexible": false,
+    "clothes": false,
+    "floats": false,
+    "building": false,
+    "jewellery": false,
+    "colour": "white"
+   }
+  },
+  {
+   "id": "feathers",
+   "name": "Feathers",
+   "aliases": [
+    "feather"
+   ],
+   "pop": 25,
+   "tags": {
+    "source": "animal",
+    "manmade": false,
+    "metal": false,
+    "magnetic": false,
+    "transparent": false,
+    "conducts": false,
+    "flammable": true,
+    "flexible": true,
+    "clothes": false,
+    "floats": true,
+    "building": false,
+    "jewellery": false,
+    "colour": "various"
+   }
+  },
+  {
+   "id": "hemp",
+   "name": "Hemp",
+   "pop": 25,
+   "tags": {
+    "source": "plant",
+    "manmade": false,
+    "metal": false,
+    "magnetic": false,
+    "transparent": false,
+    "conducts": false,
+    "flammable": true,
+    "flexible": true,
+    "clothes": true,
+    "floats": false,
+    "building": false,
+    "jewellery": false,
+    "colour": "brown"
+   }
+  },
+  {
+   "id": "wicker",
+   "name": "Wicker",
+   "aliases": [
+    "rattan"
+   ],
+   "pop": 25,
+   "tags": {
+    "source": "plant",
+    "manmade": false,
+    "metal": false,
+    "magnetic": false,
+    "transparent": false,
+    "conducts": false,
+    "flammable": true,
+    "flexible": true,
+    "clothes": false,
+    "floats": true,
+    "building": false,
+    "jewellery": false,
+    "colour": "brown"
+   }
+  },
+  {
+   "id": "graphite",
+   "name": "Graphite",
+   "pop": 25,
+   "tags": {
+    "source": "rock",
+    "manmade": false,
+    "metal": false,
+    "magnetic": false,
+    "transparent": false,
+    "conducts": true,
+    "flammable": false,
+    "flexible": false,
+    "clothes": false,
+    "floats": false,
+    "building": false,
+    "jewellery": false,
+    "colour": "black"
+   }
+  },
+  {
+   "id": "zinc",
+   "name": "Zinc",
+   "pop": 25,
+   "tags": {
+    "source": "rock",
+    "manmade": false,
+    "metal": true,
+    "magnetic": false,
+    "transparent": false,
+    "conducts": true,
+    "flammable": false,
+    "flexible": false,
+    "clothes": false,
+    "floats": false,
+    "building": false,
+    "jewellery": false,
+    "colour": "grey"
+   }
+  },
+  {
+   "id": "nickel",
+   "name": "Nickel",
+   "pop": 25,
+   "tags": {
+    "source": "rock",
+    "manmade": false,
+    "metal": true,
+    "magnetic": true,
+    "transparent": false,
+    "conducts": true,
+    "flammable": false,
+    "flexible": false,
+    "clothes": false,
+    "floats": false,
+    "building": false,
+    "jewellery": false,
+    "colour": "grey"
+   }
+  },
+  {
+   "id": "chrome",
+   "name": "Chrome",
+   "aliases": [
+    "chromium"
+   ],
+   "pop": 25,
+   "tags": {
+    "source": "rock",
+    "manmade": false,
+    "metal": true,
+    "magnetic": false,
+    "transparent": false,
+    "conducts": true,
+    "flammable": false,
+    "flexible": false,
+    "clothes": false,
+    "floats": false,
+    "building": false,
+    "jewellery": false,
+    "colour": "grey"
+   }
+  },
+  {
+   "id": "latex",
+   "name": "Latex",
+   "pop": 25,
+   "tags": {
+    "source": "plant",
+    "manmade": false,
+    "metal": false,
+    "magnetic": false,
+    "transparent": false,
+    "conducts": false,
+    "flammable": true,
+    "flexible": true,
+    "clothes": false,
+    "floats": false,
+    "building": false,
+    "jewellery": false,
+    "colour": "white"
+   }
+  },
+  {
+   "id": "silicone",
+   "name": "Silicone",
+   "pop": 25,
+   "tags": {
+    "source": "rock",
+    "manmade": true,
+    "metal": false,
+    "magnetic": false,
+    "transparent": false,
+    "conducts": false,
+    "flammable": false,
+    "flexible": true,
+    "clothes": false,
+    "floats": false,
+    "building": false,
+    "jewellery": false,
+    "colour": "various"
+   }
+  },
+  {
+   "id": "jute",
+   "name": "Jute",
+   "aliases": [
+    "hessian",
+    "burlap"
+   ],
+   "pop": 20,
+   "tags": {
+    "source": "plant",
+    "manmade": false,
+    "metal": false,
+    "magnetic": false,
+    "transparent": false,
+    "conducts": false,
+    "flammable": true,
+    "flexible": true,
+    "clothes": false,
+    "floats": false,
+    "building": false,
+    "jewellery": false,
+    "colour": "brown"
+   }
+  },
+  {
+   "id": "kevlar",
+   "name": "Kevlar",
+   "pop": 20,
+   "tags": {
+    "source": "oil",
+    "manmade": true,
+    "metal": false,
+    "magnetic": false,
+    "transparent": false,
+    "conducts": false,
+    "flammable": false,
+    "flexible": true,
+    "clothes": true,
+    "floats": false,
+    "building": false,
+    "jewellery": false,
+    "colour": "yellow"
+   }
+  },
+  {
+   "id": "amber",
+   "name": "Amber",
+   "pop": 20,
+   "tags": {
+    "source": "plant",
+    "manmade": false,
+    "metal": false,
+    "magnetic": false,
+    "transparent": false,
+    "conducts": false,
+    "flammable": true,
+    "flexible": false,
+    "clothes": false,
+    "floats": false,
+    "building": false,
+    "jewellery": true,
+    "colour": "orange"
+   }
+  },
+  {
+   "id": "jade",
+   "name": "Jade",
+   "pop": 20,
+   "tags": {
+    "source": "rock",
+    "manmade": false,
+    "metal": false,
+    "magnetic": false,
+    "transparent": false,
+    "conducts": false,
+    "flammable": false,
+    "flexible": false,
+    "clothes": false,
+    "floats": false,
+    "building": false,
+    "jewellery": true,
+    "colour": "green"
+   }
+  },
+  {
+   "id": "tweed",
+   "name": "Tweed",
+   "pop": 20,
+   "tags": {
+    "source": "animal",
+    "manmade": false,
+    "metal": false,
+    "magnetic": false,
+    "transparent": false,
+    "conducts": false,
+    "flammable": false,
+    "flexible": true,
+    "clothes": true,
+    "floats": false,
+    "building": false,
+    "jewellery": false,
+    "colour": "brown"
+   }
+  },
+  {
+   "id": "polythene",
+   "name": "Polythene",
+   "aliases": [
+    "polyethylene"
+   ],
+   "pop": 20,
+   "tags": {
+    "source": "oil",
+    "manmade": true,
+    "metal": false,
+    "magnetic": false,
+    "transparent": false,
+    "conducts": false,
+    "flammable": true,
+    "flexible": true,
+    "clothes": false,
+    "floats": true,
+    "building": false,
+    "jewellery": false,
+    "colour": "clear"
+   }
+  },
+  {
+   "id": "teflon",
+   "name": "Teflon",
+   "aliases": [
+    "ptfe"
+   ],
+   "pop": 15,
+   "tags": {
+    "source": "oil",
+    "manmade": true,
+    "metal": false,
+    "magnetic": false,
+    "transparent": false,
+    "conducts": false,
+    "flammable": false,
+    "flexible": false,
+    "clothes": false,
+    "floats": false,
+    "building": false,
+    "jewellery": false,
+    "colour": "white"
+   }
+  }
+ ]
+}

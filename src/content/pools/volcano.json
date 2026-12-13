@@ -1,0 +1,1274 @@
+{
+ "id": "volcano",
+ "title": "Volcanoes",
+ "rules": "A named volcano on Earth or elsewhere (Vesuvius, Mount Fuji, Olympus Mons). Volcanic islands count by the volcano's name. country = the country it's in (or the territory's country: Martinique is france, Montserrat is uk), antarctica, or mars. erupted = has erupted since 2000. heightm = its height above sea level in metres. island = stands on an island (Japan, Iceland, Hawaii and Sicily count). snow = its summit is snow-capped for much of the year. deadly = an eruption of it killed more than 1,000 people. ringoffire = on the Pacific Ring of Fire. highest = the highest mountain of its country (or planet). shape = cone (a steep cone), shield (a wide gentle dome), caldera (a huge collapsed crater), fissure (a long crack).",
+ "source": "Hand-made list: scripts/pools/lists/volcano.txt (npm run pool:list volcano)",
+ "built": "2026-12-13",
+ "answers": [
+  {
+   "id": "vesuvius",
+   "name": "Vesuvius",
+   "aliases": [
+    "mount vesuvius"
+   ],
+   "pop": 95,
+   "tags": {
+    "country": "italy",
+    "erupted": false,
+    "heightm": 1281,
+    "island": false,
+    "snow": false,
+    "deadly": true,
+    "ringoffire": false,
+    "highest": false,
+    "shape": "cone"
+   }
+  },
+  {
+   "id": "mount-etna",
+   "name": "Mount Etna",
+   "aliases": [
+    "etna"
+   ],
+   "pop": 90,
+   "tags": {
+    "country": "italy",
+    "erupted": true,
+    "heightm": 3357,
+    "island": true,
+    "snow": true,
+    "deadly": false,
+    "ringoffire": false,
+    "highest": false,
+    "shape": "cone"
+   }
+  },
+  {
+   "id": "mount-fuji",
+   "name": "Mount Fuji",
+   "aliases": [
+    "fuji",
+    "fujisan",
+    "mt fuji"
+   ],
+   "pop": 85,
+   "tags": {
+    "country": "japan",
+    "erupted": false,
+    "heightm": 3776,
+    "island": true,
+    "snow": true,
+    "deadly": false,
+    "ringoffire": true,
+    "highest": true,
+    "shape": "cone"
+   }
+  },
+  {
+   "id": "krakatoa",
+   "name": "Krakatoa",
+   "aliases": [
+    "krakatau",
+    "anak krakatau"
+   ],
+   "pop": 80,
+   "tags": {
+    "country": "indonesia",
+    "erupted": true,
+    "heightm": 813,
+    "island": true,
+    "snow": false,
+    "deadly": true,
+    "ringoffire": true,
+    "highest": false,
+    "shape": "caldera"
+   }
+  },
+  {
+   "id": "mount-st-helens",
+   "name": "Mount St. Helens",
+   "aliases": [
+    "st helens",
+    "mount saint helens",
+    "mt st helens"
+   ],
+   "pop": 80,
+   "tags": {
+    "country": "usa",
+    "erupted": true,
+    "heightm": 2549,
+    "island": false,
+    "snow": true,
+    "deadly": false,
+    "ringoffire": true,
+    "highest": false,
+    "shape": "cone"
+   }
+  },
+  {
+   "id": "kilimanjaro",
+   "name": "Kilimanjaro",
+   "aliases": [
+    "mount kilimanjaro"
+   ],
+   "pop": 70,
+   "tags": {
+    "country": "tanzania",
+    "erupted": false,
+    "heightm": 5895,
+    "island": false,
+    "snow": true,
+    "deadly": false,
+    "ringoffire": false,
+    "highest": true,
+    "shape": "cone"
+   }
+  },
+  {
+   "id": "mauna-loa",
+   "name": "Mauna Loa",
+   "pop": 60,
+   "tags": {
+    "country": "usa",
+    "erupted": true,
+    "heightm": 4169,
+    "island": true,
+    "snow": false,
+    "deadly": false,
+    "ringoffire": false,
+    "highest": false,
+    "shape": "shield"
+   }
+  },
+  {
+   "id": "eyjafjallajokull",
+   "name": "Eyjafjallajökull",
+   "aliases": [
+    "eyjafjallajokull"
+   ],
+   "pop": 55,
+   "tags": {
+    "country": "iceland",
+    "erupted": true,
+    "heightm": 1651,
+    "island": true,
+    "snow": true,
+    "deadly": false,
+    "ringoffire": false,
+    "highest": false,
+    "shape": "cone"
+   }
+  },
+  {
+   "id": "kilauea",
+   "name": "Kilauea",
+   "aliases": [
+    "kīlauea"
+   ],
+   "pop": 55,
+   "tags": {
+    "country": "usa",
+    "erupted": true,
+    "heightm": 1247,
+    "island": true,
+    "snow": false,
+    "deadly": false,
+    "ringoffire": false,
+    "highest": false,
+    "shape": "shield"
+   }
+  },
+  {
+   "id": "yellowstone",
+   "name": "Yellowstone",
+   "aliases": [
+    "yellowstone caldera",
+    "yellowstone supervolcano"
+   ],
+   "pop": 55,
+   "tags": {
+    "country": "usa",
+    "erupted": false,
+    "heightm": 2400,
+    "island": false,
+    "snow": false,
+    "deadly": false,
+    "ringoffire": false,
+    "highest": false,
+    "shape": "caldera"
+   }
+  },
+  {
+   "id": "mount-pinatubo",
+   "name": "Mount Pinatubo",
+   "aliases": [
+    "pinatubo"
+   ],
+   "pop": 45,
+   "tags": {
+    "country": "philippines",
+    "erupted": false,
+    "heightm": 1486,
+    "island": true,
+    "snow": false,
+    "deadly": false,
+    "ringoffire": true,
+    "highest": false,
+    "shape": "cone"
+   }
+  },
+  {
+   "id": "mount-rainier",
+   "name": "Mount Rainier",
+   "aliases": [
+    "rainier",
+    "tahoma"
+   ],
+   "pop": 45,
+   "tags": {
+    "country": "usa",
+    "erupted": false,
+    "heightm": 4392,
+    "island": false,
+    "snow": true,
+    "deadly": false,
+    "ringoffire": true,
+    "highest": false,
+    "shape": "cone"
+   }
+  },
+  {
+   "id": "olympus-mons",
+   "name": "Olympus Mons",
+   "pop": 45,
+   "tags": {
+    "country": "mars",
+    "erupted": false,
+    "heightm": 21900,
+    "island": false,
+    "snow": false,
+    "deadly": false,
+    "ringoffire": false,
+    "highest": true,
+    "shape": "shield"
+   }
+  },
+  {
+   "id": "mauna-kea",
+   "name": "Mauna Kea",
+   "pop": 40,
+   "tags": {
+    "country": "usa",
+    "erupted": false,
+    "heightm": 4207,
+    "island": true,
+    "snow": true,
+    "deadly": false,
+    "ringoffire": false,
+    "highest": false,
+    "shape": "shield"
+   }
+  },
+  {
+   "id": "stromboli",
+   "name": "Stromboli",
+   "pop": 40,
+   "tags": {
+    "country": "italy",
+    "erupted": true,
+    "heightm": 924,
+    "island": true,
+    "snow": false,
+    "deadly": false,
+    "ringoffire": false,
+    "highest": false,
+    "shape": "cone"
+   }
+  },
+  {
+   "id": "popocatepetl",
+   "name": "Popocatépetl",
+   "aliases": [
+    "popocatepetl",
+    "popo"
+   ],
+   "pop": 40,
+   "tags": {
+    "country": "mexico",
+    "erupted": true,
+    "heightm": 5426,
+    "island": false,
+    "snow": true,
+    "deadly": false,
+    "ringoffire": true,
+    "highest": false,
+    "shape": "cone"
+   }
+  },
+  {
+   "id": "santorini",
+   "name": "Santorini",
+   "aliases": [
+    "thera"
+   ],
+   "pop": 40,
+   "tags": {
+    "country": "greece",
+    "erupted": false,
+    "heightm": 367,
+    "island": true,
+    "snow": false,
+    "deadly": false,
+    "ringoffire": false,
+    "highest": false,
+    "shape": "caldera"
+   }
+  },
+  {
+   "id": "teide",
+   "name": "Teide",
+   "aliases": [
+    "mount teide",
+    "el teide"
+   ],
+   "pop": 40,
+   "tags": {
+    "country": "spain",
+    "erupted": false,
+    "heightm": 3715,
+    "island": true,
+    "snow": true,
+    "deadly": false,
+    "ringoffire": false,
+    "highest": true,
+    "shape": "cone"
+   }
+  },
+  {
+   "id": "mount-tambora",
+   "name": "Mount Tambora",
+   "aliases": [
+    "tambora"
+   ],
+   "pop": 35,
+   "tags": {
+    "country": "indonesia",
+    "erupted": false,
+    "heightm": 2850,
+    "island": true,
+    "snow": false,
+    "deadly": true,
+    "ringoffire": true,
+    "highest": false,
+    "shape": "caldera"
+   }
+  },
+  {
+   "id": "mount-pelee",
+   "name": "Mount Pelée",
+   "aliases": [
+    "mount pelee",
+    "pelee"
+   ],
+   "pop": 35,
+   "tags": {
+    "country": "france",
+    "erupted": false,
+    "heightm": 1397,
+    "island": true,
+    "snow": false,
+    "deadly": true,
+    "ringoffire": false,
+    "highest": false,
+    "shape": "cone"
+   }
+  },
+  {
+   "id": "cotopaxi",
+   "name": "Cotopaxi",
+   "pop": 35,
+   "tags": {
+    "country": "ecuador",
+    "erupted": true,
+    "heightm": 5897,
+    "island": false,
+    "snow": true,
+    "deadly": false,
+    "ringoffire": true,
+    "highest": false,
+    "shape": "cone"
+   }
+  },
+  {
+   "id": "hekla",
+   "name": "Hekla",
+   "pop": 30,
+   "tags": {
+    "country": "iceland",
+    "erupted": true,
+    "heightm": 1491,
+    "island": true,
+    "snow": true,
+    "deadly": false,
+    "ringoffire": false,
+    "highest": false,
+    "shape": "cone"
+   }
+  },
+  {
+   "id": "mount-erebus",
+   "name": "Mount Erebus",
+   "aliases": [
+    "erebus"
+   ],
+   "pop": 30,
+   "tags": {
+    "country": "antarctica",
+    "erupted": true,
+    "heightm": 3794,
+    "island": true,
+    "snow": true,
+    "deadly": false,
+    "ringoffire": false,
+    "highest": false,
+    "shape": "cone"
+   }
+  },
+  {
+   "id": "mount-hood",
+   "name": "Mount Hood",
+   "pop": 30,
+   "tags": {
+    "country": "usa",
+    "erupted": false,
+    "heightm": 3429,
+    "island": false,
+    "snow": true,
+    "deadly": false,
+    "ringoffire": true,
+    "highest": false,
+    "shape": "cone"
+   }
+  },
+  {
+   "id": "mount-merapi",
+   "name": "Mount Merapi",
+   "aliases": [
+    "merapi"
+   ],
+   "pop": 30,
+   "tags": {
+    "country": "indonesia",
+    "erupted": true,
+    "heightm": 2910,
+    "island": true,
+    "snow": false,
+    "deadly": true,
+    "ringoffire": true,
+    "highest": false,
+    "shape": "cone"
+   }
+  },
+  {
+   "id": "mount-ararat",
+   "name": "Mount Ararat",
+   "aliases": [
+    "ararat"
+   ],
+   "pop": 30,
+   "tags": {
+    "country": "turkey",
+    "erupted": false,
+    "heightm": 5137,
+    "island": false,
+    "snow": true,
+    "deadly": false,
+    "ringoffire": false,
+    "highest": true,
+    "shape": "cone"
+   }
+  },
+  {
+   "id": "chimborazo",
+   "name": "Chimborazo",
+   "pop": 25,
+   "tags": {
+    "country": "ecuador",
+    "erupted": false,
+    "heightm": 6263,
+    "island": false,
+    "snow": true,
+    "deadly": false,
+    "ringoffire": true,
+    "highest": true,
+    "shape": "cone"
+   }
+  },
+  {
+   "id": "mount-shasta",
+   "name": "Mount Shasta",
+   "pop": 25,
+   "tags": {
+    "country": "usa",
+    "erupted": false,
+    "heightm": 4322,
+    "island": false,
+    "snow": true,
+    "deadly": false,
+    "ringoffire": true,
+    "highest": false,
+    "shape": "cone"
+   }
+  },
+  {
+   "id": "mount-kenya",
+   "name": "Mount Kenya",
+   "pop": 25,
+   "tags": {
+    "country": "kenya",
+    "erupted": false,
+    "heightm": 5199,
+    "island": false,
+    "snow": true,
+    "deadly": false,
+    "ringoffire": false,
+    "highest": true,
+    "shape": "cone"
+   }
+  },
+  {
+   "id": "nyiragongo",
+   "name": "Nyiragongo",
+   "pop": 25,
+   "tags": {
+    "country": "drc",
+    "erupted": true,
+    "heightm": 3470,
+    "island": false,
+    "snow": false,
+    "deadly": false,
+    "ringoffire": false,
+    "highest": false,
+    "shape": "cone"
+   }
+  },
+  {
+   "id": "ruapehu",
+   "name": "Ruapehu",
+   "aliases": [
+    "mount ruapehu"
+   ],
+   "pop": 25,
+   "tags": {
+    "country": "new zealand",
+    "erupted": true,
+    "heightm": 2797,
+    "island": true,
+    "snow": true,
+    "deadly": false,
+    "ringoffire": true,
+    "highest": false,
+    "shape": "cone"
+   }
+  },
+  {
+   "id": "sakurajima",
+   "name": "Sakurajima",
+   "pop": 25,
+   "tags": {
+    "country": "japan",
+    "erupted": true,
+    "heightm": 1117,
+    "island": true,
+    "snow": false,
+    "deadly": false,
+    "ringoffire": true,
+    "highest": false,
+    "shape": "cone"
+   }
+  },
+  {
+   "id": "arenal",
+   "name": "Arenal",
+   "aliases": [
+    "arenal volcano"
+   ],
+   "pop": 25,
+   "tags": {
+    "country": "costa rica",
+    "erupted": true,
+    "heightm": 1670,
+    "island": false,
+    "snow": false,
+    "deadly": false,
+    "ringoffire": true,
+    "highest": false,
+    "shape": "cone"
+   }
+  },
+  {
+   "id": "mount-elbrus",
+   "name": "Mount Elbrus",
+   "aliases": [
+    "elbrus"
+   ],
+   "pop": 25,
+   "tags": {
+    "country": "russia",
+    "erupted": false,
+    "heightm": 5642,
+    "island": false,
+    "snow": true,
+    "deadly": false,
+    "ringoffire": false,
+    "highest": true,
+    "shape": "cone"
+   }
+  },
+  {
+   "id": "mayon",
+   "name": "Mayon",
+   "aliases": [
+    "mayon volcano"
+   ],
+   "pop": 25,
+   "tags": {
+    "country": "philippines",
+    "erupted": true,
+    "heightm": 2462,
+    "island": true,
+    "snow": false,
+    "deadly": true,
+    "ringoffire": true,
+    "highest": false,
+    "shape": "cone"
+   }
+  },
+  {
+   "id": "mount-tongariro",
+   "name": "Mount Tongariro",
+   "aliases": [
+    "tongariro",
+    "ngauruhoe",
+    "mount doom"
+   ],
+   "pop": 20,
+   "tags": {
+    "country": "new zealand",
+    "erupted": true,
+    "heightm": 1978,
+    "island": true,
+    "snow": true,
+    "deadly": false,
+    "ringoffire": true,
+    "highest": false,
+    "shape": "cone"
+   }
+  },
+  {
+   "id": "mount-agung",
+   "name": "Mount Agung",
+   "aliases": [
+    "agung"
+   ],
+   "pop": 20,
+   "tags": {
+    "country": "indonesia",
+    "erupted": true,
+    "heightm": 3031,
+    "island": true,
+    "snow": false,
+    "deadly": true,
+    "ringoffire": true,
+    "highest": false,
+    "shape": "cone"
+   }
+  },
+  {
+   "id": "soufriere-hills",
+   "name": "Soufrière Hills",
+   "aliases": [
+    "soufriere hills"
+   ],
+   "pop": 20,
+   "tags": {
+    "country": "uk",
+    "erupted": true,
+    "heightm": 915,
+    "island": true,
+    "snow": false,
+    "deadly": false,
+    "ringoffire": false,
+    "highest": false,
+    "shape": "cone"
+   }
+  },
+  {
+   "id": "taal",
+   "name": "Taal",
+   "aliases": [
+    "taal volcano"
+   ],
+   "pop": 20,
+   "tags": {
+    "country": "philippines",
+    "erupted": true,
+    "heightm": 311,
+    "island": true,
+    "snow": false,
+    "deadly": true,
+    "ringoffire": true,
+    "highest": false,
+    "shape": "caldera"
+   }
+  },
+  {
+   "id": "mount-bromo",
+   "name": "Mount Bromo",
+   "aliases": [
+    "bromo"
+   ],
+   "pop": 20,
+   "tags": {
+    "country": "indonesia",
+    "erupted": true,
+    "heightm": 2329,
+    "island": true,
+    "snow": false,
+    "deadly": false,
+    "ringoffire": true,
+    "highest": false,
+    "shape": "cone"
+   }
+  },
+  {
+   "id": "katla",
+   "name": "Katla",
+   "pop": 20,
+   "tags": {
+    "country": "iceland",
+    "erupted": false,
+    "heightm": 1512,
+    "island": true,
+    "snow": true,
+    "deadly": false,
+    "ringoffire": false,
+    "highest": false,
+    "shape": "caldera"
+   }
+  },
+  {
+   "id": "haleakala",
+   "name": "Haleakalā",
+   "aliases": [
+    "haleakala"
+   ],
+   "pop": 20,
+   "tags": {
+    "country": "usa",
+    "erupted": false,
+    "heightm": 3055,
+    "island": true,
+    "snow": false,
+    "deadly": false,
+    "ringoffire": false,
+    "highest": false,
+    "shape": "shield"
+   }
+  },
+  {
+   "id": "nevado-del-ruiz",
+   "name": "Nevado del Ruiz",
+   "aliases": [
+    "ruiz"
+   ],
+   "pop": 20,
+   "tags": {
+    "country": "colombia",
+    "erupted": true,
+    "heightm": 5321,
+    "island": false,
+    "snow": true,
+    "deadly": true,
+    "ringoffire": true,
+    "highest": false,
+    "shape": "cone"
+   }
+  },
+  {
+   "id": "campi-flegrei",
+   "name": "Campi Flegrei",
+   "aliases": [
+    "phlegraean fields"
+   ],
+   "pop": 20,
+   "tags": {
+    "country": "italy",
+    "erupted": false,
+    "heightm": 458,
+    "island": false,
+    "snow": false,
+    "deadly": false,
+    "ringoffire": false,
+    "highest": false,
+    "shape": "caldera"
+   }
+  },
+  {
+   "id": "pico-de-orizaba",
+   "name": "Pico de Orizaba",
+   "aliases": [
+    "orizaba",
+    "citlaltepetl"
+   ],
+   "pop": 20,
+   "tags": {
+    "country": "mexico",
+    "erupted": false,
+    "heightm": 5636,
+    "island": false,
+    "snow": true,
+    "deadly": false,
+    "ringoffire": true,
+    "highest": true,
+    "shape": "cone"
+   }
+  },
+  {
+   "id": "mount-unzen",
+   "name": "Mount Unzen",
+   "aliases": [
+    "unzen"
+   ],
+   "pop": 15,
+   "tags": {
+    "country": "japan",
+    "erupted": false,
+    "heightm": 1483,
+    "island": true,
+    "snow": false,
+    "deadly": true,
+    "ringoffire": true,
+    "highest": false,
+    "shape": "cone"
+   }
+  },
+  {
+   "id": "mount-aso",
+   "name": "Mount Aso",
+   "aliases": [
+    "aso"
+   ],
+   "pop": 15,
+   "tags": {
+    "country": "japan",
+    "erupted": true,
+    "heightm": 1592,
+    "island": true,
+    "snow": false,
+    "deadly": false,
+    "ringoffire": true,
+    "highest": false,
+    "shape": "caldera"
+   }
+  },
+  {
+   "id": "villarrica",
+   "name": "Villarrica",
+   "pop": 15,
+   "tags": {
+    "country": "chile",
+    "erupted": true,
+    "heightm": 2847,
+    "island": false,
+    "snow": true,
+    "deadly": false,
+    "ringoffire": true,
+    "highest": false,
+    "shape": "cone"
+   }
+  },
+  {
+   "id": "ojos-del-salado",
+   "name": "Ojos del Salado",
+   "pop": 15,
+   "tags": {
+    "country": "chile",
+    "erupted": false,
+    "heightm": 6893,
+    "island": false,
+    "snow": true,
+    "deadly": false,
+    "ringoffire": true,
+    "highest": true,
+    "shape": "cone"
+   }
+  },
+  {
+   "id": "mount-taranaki",
+   "name": "Mount Taranaki",
+   "aliases": [
+    "taranaki",
+    "mount egmont"
+   ],
+   "pop": 15,
+   "tags": {
+    "country": "new zealand",
+    "erupted": false,
+    "heightm": 2518,
+    "island": true,
+    "snow": true,
+    "deadly": false,
+    "ringoffire": true,
+    "highest": false,
+    "shape": "cone"
+   }
+  },
+  {
+   "id": "mount-cameroon",
+   "name": "Mount Cameroon",
+   "pop": 15,
+   "tags": {
+    "country": "cameroon",
+    "erupted": true,
+    "heightm": 4040,
+    "island": false,
+    "snow": false,
+    "deadly": false,
+    "ringoffire": false,
+    "highest": true,
+    "shape": "cone"
+   }
+  },
+  {
+   "id": "la-soufriere",
+   "name": "La Soufrière",
+   "aliases": [
+    "soufriere",
+    "la soufriere"
+   ],
+   "pop": 15,
+   "tags": {
+    "country": "saint vincent",
+    "erupted": true,
+    "heightm": 1234,
+    "island": true,
+    "snow": false,
+    "deadly": true,
+    "ringoffire": false,
+    "highest": true,
+    "shape": "cone"
+   }
+  },
+  {
+   "id": "mount-rinjani",
+   "name": "Mount Rinjani",
+   "aliases": [
+    "rinjani"
+   ],
+   "pop": 15,
+   "tags": {
+    "country": "indonesia",
+    "erupted": true,
+    "heightm": 3726,
+    "island": true,
+    "snow": false,
+    "deadly": false,
+    "ringoffire": true,
+    "highest": false,
+    "shape": "cone"
+   }
+  },
+  {
+   "id": "laki",
+   "name": "Laki",
+   "pop": 15,
+   "tags": {
+    "country": "iceland",
+    "erupted": false,
+    "heightm": 818,
+    "island": true,
+    "snow": false,
+    "deadly": true,
+    "ringoffire": false,
+    "highest": false,
+    "shape": "fissure"
+   }
+  },
+  {
+   "id": "grimsvotn",
+   "name": "Grímsvötn",
+   "aliases": [
+    "grimsvotn"
+   ],
+   "pop": 15,
+   "tags": {
+    "country": "iceland",
+    "erupted": true,
+    "heightm": 1725,
+    "island": true,
+    "snow": true,
+    "deadly": false,
+    "ringoffire": false,
+    "highest": false,
+    "shape": "caldera"
+   }
+  },
+  {
+   "id": "surtsey",
+   "name": "Surtsey",
+   "pop": 15,
+   "tags": {
+    "country": "iceland",
+    "erupted": false,
+    "heightm": 155,
+    "island": true,
+    "snow": false,
+    "deadly": false,
+    "ringoffire": false,
+    "highest": false,
+    "shape": "cone"
+   }
+  },
+  {
+   "id": "mount-baker",
+   "name": "Mount Baker",
+   "pop": 15,
+   "tags": {
+    "country": "usa",
+    "erupted": false,
+    "heightm": 3286,
+    "island": false,
+    "snow": true,
+    "deadly": false,
+    "ringoffire": true,
+    "highest": false,
+    "shape": "cone"
+   }
+  },
+  {
+   "id": "piton-de-la-fournaise",
+   "name": "Piton de la Fournaise",
+   "pop": 15,
+   "tags": {
+    "country": "france",
+    "erupted": true,
+    "heightm": 2632,
+    "island": true,
+    "snow": false,
+    "deadly": false,
+    "ringoffire": false,
+    "highest": false,
+    "shape": "shield"
+   }
+  },
+  {
+   "id": "vulcano",
+   "name": "Vulcano",
+   "pop": 15,
+   "tags": {
+    "country": "italy",
+    "erupted": false,
+    "heightm": 500,
+    "island": true,
+    "snow": false,
+    "deadly": false,
+    "ringoffire": false,
+    "highest": false,
+    "shape": "cone"
+   }
+  },
+  {
+   "id": "volcan-de-fuego",
+   "name": "Volcán de Fuego",
+   "aliases": [
+    "fuego",
+    "volcan de fuego"
+   ],
+   "pop": 15,
+   "tags": {
+    "country": "guatemala",
+    "erupted": true,
+    "heightm": 3763,
+    "island": false,
+    "snow": false,
+    "deadly": false,
+    "ringoffire": true,
+    "highest": false,
+    "shape": "cone"
+   }
+  },
+  {
+   "id": "taupo",
+   "name": "Taupo",
+   "aliases": [
+    "lake taupo"
+   ],
+   "pop": 15,
+   "tags": {
+    "country": "new zealand",
+    "erupted": false,
+    "heightm": 760,
+    "island": true,
+    "snow": false,
+    "deadly": false,
+    "ringoffire": true,
+    "highest": false,
+    "shape": "caldera"
+   }
+  },
+  {
+   "id": "mount-mazama",
+   "name": "Mount Mazama",
+   "aliases": [
+    "crater lake"
+   ],
+   "pop": 10,
+   "tags": {
+    "country": "usa",
+    "erupted": false,
+    "heightm": 2487,
+    "island": false,
+    "snow": true,
+    "deadly": false,
+    "ringoffire": true,
+    "highest": false,
+    "shape": "caldera"
+   }
+  },
+  {
+   "id": "lassen-peak",
+   "name": "Lassen Peak",
+   "aliases": [
+    "mount lassen"
+   ],
+   "pop": 10,
+   "tags": {
+    "country": "usa",
+    "erupted": false,
+    "heightm": 3189,
+    "island": false,
+    "snow": true,
+    "deadly": false,
+    "ringoffire": true,
+    "highest": false,
+    "shape": "cone"
+   }
+  },
+  {
+   "id": "ol-doinyo-lengai",
+   "name": "Ol Doinyo Lengai",
+   "pop": 10,
+   "tags": {
+    "country": "tanzania",
+    "erupted": true,
+    "heightm": 2962,
+    "island": false,
+    "snow": false,
+    "deadly": false,
+    "ringoffire": false,
+    "highest": false,
+    "shape": "cone"
+   }
+  },
+  {
+   "id": "fogo",
+   "name": "Fogo",
+   "aliases": [
+    "pico do fogo"
+   ],
+   "pop": 10,
+   "tags": {
+    "country": "cape verde",
+    "erupted": true,
+    "heightm": 2829,
+    "island": true,
+    "snow": false,
+    "deadly": false,
+    "ringoffire": false,
+    "highest": true,
+    "shape": "cone"
+   }
+  },
+  {
+   "id": "erta-ale",
+   "name": "Erta Ale",
+   "pop": 10,
+   "tags": {
+    "country": "ethiopia",
+    "erupted": true,
+    "heightm": 613,
+    "island": false,
+    "snow": false,
+    "deadly": false,
+    "ringoffire": false,
+    "highest": false,
+    "shape": "shield"
+   }
+  },
+  {
+   "id": "novarupta",
+   "name": "Novarupta",
+   "pop": 10,
+   "tags": {
+    "country": "usa",
+    "erupted": false,
+    "heightm": 841,
+    "island": false,
+    "snow": false,
+    "deadly": false,
+    "ringoffire": true,
+    "highest": false,
+    "shape": "cone"
+   }
+  },
+  {
+   "id": "pacaya",
+   "name": "Pacaya",
+   "pop": 10,
+   "tags": {
+    "country": "guatemala",
+    "erupted": true,
+    "heightm": 2552,
+    "island": false,
+    "snow": false,
+    "deadly": false,
+    "ringoffire": true,
+    "highest": false,
+    "shape": "cone"
+   }
+  },
+  {
+   "id": "mount-meru",
+   "name": "Mount Meru",
+   "pop": 10,
+   "tags": {
+    "country": "tanzania",
+    "erupted": false,
+    "heightm": 4562,
+    "island": false,
+    "snow": false,
+    "deadly": false,
+    "ringoffire": false,
+    "highest": false,
+    "shape": "cone"
+   }
+  },
+  {
+   "id": "rangitoto",
+   "name": "Rangitoto",
+   "pop": 10,
+   "tags": {
+    "country": "new zealand",
+    "erupted": false,
+    "heightm": 260,
+    "island": true,
+    "snow": false,
+    "deadly": false,
+    "ringoffire": false,
+    "highest": false,
+    "shape": "shield"
+   }
+  }
+ ]
+}

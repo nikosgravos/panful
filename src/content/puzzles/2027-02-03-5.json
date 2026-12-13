@@ -1,0 +1,50 @@
+{
+  "id": "tvdrama-ukcrime",
+  "area": "screen",
+  "prompt": "Name a TV drama",
+  "poolId": "tvdrama",
+  "difficulty": "hard",
+  "vein": "Short British crime dramas before 2015",
+  "filters": [
+    {
+      "rule": "No Emmy for best drama",
+      "test": {
+        "tag": "emmy",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Began before 2015",
+      "test": {
+        "tag": "year",
+        "op": "<",
+        "value": 2015
+      }
+    },
+    {
+      "rule": "A crime drama",
+      "test": {
+        "tag": "genre",
+        "op": "==",
+        "value": "crime"
+      }
+    },
+    {
+      "rule": "Made for British TV",
+      "test": {
+        "tag": "channel",
+        "op": "==",
+        "value": "uk"
+      }
+    },
+    {
+      "rule": "Fewer than five seasons",
+      "test": {
+        "tag": "seasons",
+        "op": "<",
+        "value": 5
+      }
+    }
+  ]
+}

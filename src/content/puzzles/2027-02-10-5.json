@@ -1,0 +1,50 @@
+{
+  "id": "dynasty-overthrown",
+  "area": "world",
+  "prompt": "Name a royal dynasty",
+  "poolId": "dynasty",
+  "difficulty": "hard",
+  "vein": "Long-lived toppled houses named after founders",
+  "filters": [
+    {
+      "rule": "Not ruled by emperors",
+      "test": {
+        "tag": "emperor",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Ruled 120 years or more",
+      "test": {
+        "tag": "duration",
+        "op": ">=",
+        "value": 120
+      }
+    },
+    {
+      "rule": "Ended by defeat or revolution",
+      "test": {
+        "tag": "overthrown",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "Named after a person",
+      "test": {
+        "tag": "namedperson",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "Took power in 1060 or later",
+      "test": {
+        "tag": "founded",
+        "op": ">=",
+        "value": 1060
+      }
+    }
+  ]
+}

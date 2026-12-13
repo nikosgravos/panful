@@ -1,0 +1,50 @@
+{
+  "id": "pokemon-loners",
+  "area": "games",
+  "prompt": "Name a Pokémon",
+  "poolId": "pokemon",
+  "difficulty": "easy",
+  "vein": "Wingless Gen 1 Pokémon that never evolve",
+  "filters": [
+    {
+      "rule": "Not an evolved form",
+      "test": {
+        "tag": "evolvedForm",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Not a starter Pokémon",
+      "test": {
+        "tag": "starter",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Doesn't evolve",
+      "test": {
+        "tag": "evolves",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "First seen in Red and Blue",
+      "test": {
+        "tag": "debutGen",
+        "op": "<",
+        "value": 2
+      }
+    },
+    {
+      "rule": "No wings",
+      "test": {
+        "tag": "wings",
+        "op": "==",
+        "value": false
+      }
+    }
+  ]
+}

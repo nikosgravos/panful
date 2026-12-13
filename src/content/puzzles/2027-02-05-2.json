@@ -1,0 +1,50 @@
+{
+  "id": "band-70s",
+  "area": "music",
+  "prompt": "Name a band or group",
+  "poolId": "band",
+  "difficulty": "easy",
+  "vein": "One-word 70s bands from outside the US",
+  "filters": [
+    {
+      "rule": "A band playing instruments",
+      "test": {
+        "tag": "vocalGroup",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Not from the USA",
+      "test": {
+        "tag": "country",
+        "op": "!=",
+        "value": "usa"
+      }
+    },
+    {
+      "rule": "A one-word name",
+      "test": {
+        "tag": "words",
+        "op": "==",
+        "value": 1
+      }
+    },
+    {
+      "rule": "Formed in the 1970s",
+      "test": {
+        "tag": "decade",
+        "op": "==",
+        "value": "1970s"
+      }
+    },
+    {
+      "rule": "Never won Eurovision",
+      "test": {
+        "tag": "eurovision",
+        "op": "==",
+        "value": false
+      }
+    }
+  ]
+}

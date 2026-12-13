@@ -1,0 +1,50 @@
+{
+  "id": "countrysinger-talent",
+  "area": "music",
+  "prompt": "Name a country singer",
+  "poolId": "countrysinger",
+  "difficulty": "hard",
+  "vein": "TV talent-show finds born since 1980",
+  "filters": [
+    {
+      "rule": "Not a Hall of Famer",
+      "test": {
+        "tag": "hof",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Born in 1980 or later",
+      "test": {
+        "tag": "born",
+        "op": ">=",
+        "value": 1980
+      }
+    },
+    {
+      "rule": "Not a film or TV actor",
+      "test": {
+        "tag": "actor",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Found fame on a TV talent show",
+      "test": {
+        "tag": "idol",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "Not born in Texas",
+      "test": {
+        "tag": "fromstate",
+        "op": "!=",
+        "value": "texas"
+      }
+    }
+  ]
+}

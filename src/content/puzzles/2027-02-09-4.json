@@ -1,0 +1,50 @@
+{
+  "id": "filmtheme-heroes",
+  "area": "music",
+  "prompt": "Name a famous film theme",
+  "poolId": "filmtheme",
+  "difficulty": "medium",
+  "vein": "Pre-1990 one-word hero themes by big composers",
+  "filters": [
+    {
+      "rule": "Film out before 1990",
+      "test": {
+        "tag": "year",
+        "op": "<",
+        "value": 1990
+      }
+    },
+    {
+      "rule": "Music only, no singing",
+      "test": {
+        "tag": "sung",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Williams, Elfman, Zimmer & co.",
+      "test": {
+        "tag": "composer",
+        "op": "!=",
+        "value": "other"
+      }
+    },
+    {
+      "rule": "A one-word title",
+      "test": {
+        "tag": "words",
+        "op": "==",
+        "value": 1
+      }
+    },
+    {
+      "rule": "Film named after its hero",
+      "test": {
+        "tag": "hero",
+        "op": "==",
+        "value": true
+      }
+    }
+  ]
+}

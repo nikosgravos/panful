@@ -1,0 +1,1314 @@
+{
+ "id": "pet",
+ "title": "Pets",
+ "rules": "An animal people keep as a pet at home or in the garden (Dog, Hamster, Goldfish, Parrot). Wild animals nobody keeps don't count. class = mammal, bird, fish, reptile, amphibian, invertebrate (insects, spiders, snails and crabs). legs = how many legs it walks on (a parrot has 2, a fish 0). fur = has a coat of fur or hair. cage = usually kept in a cage, hutch, tank or vivarium. water = lives in water. nocturnal = mostly active at night. lifespan = how many years it usually lives as a pet. walks = often taken for walks on a lead or harness. rodent = a rodent. size = tiny (fits in your hand), small (smaller than a cat), medium (cat to big dog), large (bigger than a person). farm = also kept on farms for food, milk, wool, eggs or honey. venomous = has a venomous bite or sting. eggs = its young hatch from eggs.",
+ "source": "Hand-made list: scripts/pools/lists/pet.txt (npm run pool:list pet)",
+ "built": "2026-12-13",
+ "answers": [
+  {
+   "id": "dog",
+   "name": "Dog",
+   "aliases": [
+    "puppy",
+    "dogs"
+   ],
+   "pop": 100,
+   "tags": {
+    "class": "mammal",
+    "legs": 4,
+    "fur": true,
+    "cage": false,
+    "water": false,
+    "nocturnal": false,
+    "lifespan": 12,
+    "walks": true,
+    "rodent": false,
+    "size": "medium",
+    "farm": false,
+    "venomous": false,
+    "eggs": false
+   }
+  },
+  {
+   "id": "cat",
+   "name": "Cat",
+   "aliases": [
+    "kitten",
+    "cats"
+   ],
+   "pop": 100,
+   "tags": {
+    "class": "mammal",
+    "legs": 4,
+    "fur": true,
+    "cage": false,
+    "water": false,
+    "nocturnal": false,
+    "lifespan": 15,
+    "walks": false,
+    "rodent": false,
+    "size": "medium",
+    "farm": false,
+    "venomous": false,
+    "eggs": false
+   }
+  },
+  {
+   "id": "hamster",
+   "name": "Hamster",
+   "aliases": [
+    "dwarf hamster"
+   ],
+   "pop": 85,
+   "tags": {
+    "class": "mammal",
+    "legs": 4,
+    "fur": true,
+    "cage": true,
+    "water": false,
+    "nocturnal": true,
+    "lifespan": 2,
+    "walks": false,
+    "rodent": true,
+    "size": "tiny",
+    "farm": false,
+    "venomous": false,
+    "eggs": false
+   }
+  },
+  {
+   "id": "rabbit",
+   "name": "Rabbit",
+   "aliases": [
+    "bunny"
+   ],
+   "pop": 85,
+   "tags": {
+    "class": "mammal",
+    "legs": 4,
+    "fur": true,
+    "cage": true,
+    "water": false,
+    "nocturnal": false,
+    "lifespan": 10,
+    "walks": false,
+    "rodent": false,
+    "size": "small",
+    "farm": false,
+    "venomous": false,
+    "eggs": false
+   }
+  },
+  {
+   "id": "goldfish",
+   "name": "Goldfish",
+   "aliases": [
+    "fish"
+   ],
+   "pop": 85,
+   "tags": {
+    "class": "fish",
+    "legs": 0,
+    "fur": false,
+    "cage": true,
+    "water": true,
+    "nocturnal": false,
+    "lifespan": 10,
+    "walks": false,
+    "rodent": false,
+    "size": "tiny",
+    "farm": false,
+    "venomous": false,
+    "eggs": true
+   }
+  },
+  {
+   "id": "guinea-pig",
+   "name": "Guinea pig",
+   "aliases": [
+    "cavy"
+   ],
+   "pop": 75,
+   "tags": {
+    "class": "mammal",
+    "legs": 4,
+    "fur": true,
+    "cage": true,
+    "water": false,
+    "nocturnal": false,
+    "lifespan": 6,
+    "walks": false,
+    "rodent": true,
+    "size": "small",
+    "farm": false,
+    "venomous": false,
+    "eggs": false
+   }
+  },
+  {
+   "id": "parrot",
+   "name": "Parrot",
+   "pop": 75,
+   "tags": {
+    "class": "bird",
+    "legs": 2,
+    "fur": false,
+    "cage": true,
+    "water": false,
+    "nocturnal": false,
+    "lifespan": 40,
+    "walks": false,
+    "rodent": false,
+    "size": "small",
+    "farm": false,
+    "venomous": false,
+    "eggs": true
+   }
+  },
+  {
+   "id": "budgie",
+   "name": "Budgie",
+   "aliases": [
+    "budgerigar",
+    "parakeet"
+   ],
+   "pop": 65,
+   "tags": {
+    "class": "bird",
+    "legs": 2,
+    "fur": false,
+    "cage": true,
+    "water": false,
+    "nocturnal": false,
+    "lifespan": 8,
+    "walks": false,
+    "rodent": false,
+    "size": "tiny",
+    "farm": false,
+    "venomous": false,
+    "eggs": true
+   }
+  },
+  {
+   "id": "turtle",
+   "name": "Turtle",
+   "aliases": [
+    "terrapin"
+   ],
+   "pop": 65,
+   "tags": {
+    "class": "reptile",
+    "legs": 4,
+    "fur": false,
+    "cage": true,
+    "water": true,
+    "nocturnal": false,
+    "lifespan": 30,
+    "walks": false,
+    "rodent": false,
+    "size": "small",
+    "farm": false,
+    "venomous": false,
+    "eggs": true
+   }
+  },
+  {
+   "id": "horse",
+   "name": "Horse",
+   "aliases": [
+    "pony",
+    "ponies"
+   ],
+   "pop": 65,
+   "tags": {
+    "class": "mammal",
+    "legs": 4,
+    "fur": true,
+    "cage": false,
+    "water": false,
+    "nocturnal": false,
+    "lifespan": 28,
+    "walks": false,
+    "rodent": false,
+    "size": "large",
+    "farm": true,
+    "venomous": false,
+    "eggs": false
+   }
+  },
+  {
+   "id": "mouse",
+   "name": "Mouse",
+   "aliases": [
+    "mice"
+   ],
+   "pop": 60,
+   "tags": {
+    "class": "mammal",
+    "legs": 4,
+    "fur": true,
+    "cage": true,
+    "water": false,
+    "nocturnal": true,
+    "lifespan": 2,
+    "walks": false,
+    "rodent": true,
+    "size": "tiny",
+    "farm": false,
+    "venomous": false,
+    "eggs": false
+   }
+  },
+  {
+   "id": "tortoise",
+   "name": "Tortoise",
+   "pop": 60,
+   "tags": {
+    "class": "reptile",
+    "legs": 4,
+    "fur": false,
+    "cage": true,
+    "water": false,
+    "nocturnal": false,
+    "lifespan": 80,
+    "walks": false,
+    "rodent": false,
+    "size": "small",
+    "farm": false,
+    "venomous": false,
+    "eggs": true
+   }
+  },
+  {
+   "id": "snake",
+   "name": "Snake",
+   "aliases": [
+    "python",
+    "corn snake",
+    "ball python"
+   ],
+   "pop": 60,
+   "tags": {
+    "class": "reptile",
+    "legs": 0,
+    "fur": false,
+    "cage": true,
+    "water": false,
+    "nocturnal": true,
+    "lifespan": 20,
+    "walks": false,
+    "rodent": false,
+    "size": "medium",
+    "farm": false,
+    "venomous": false,
+    "eggs": true
+   }
+  },
+  {
+   "id": "rat",
+   "name": "Rat",
+   "aliases": [
+    "rats"
+   ],
+   "pop": 55,
+   "tags": {
+    "class": "mammal",
+    "legs": 4,
+    "fur": true,
+    "cage": true,
+    "water": false,
+    "nocturnal": true,
+    "lifespan": 2,
+    "walks": false,
+    "rodent": true,
+    "size": "small",
+    "farm": false,
+    "venomous": false,
+    "eggs": false
+   }
+  },
+  {
+   "id": "gerbil",
+   "name": "Gerbil",
+   "pop": 50,
+   "tags": {
+    "class": "mammal",
+    "legs": 4,
+    "fur": true,
+    "cage": true,
+    "water": false,
+    "nocturnal": false,
+    "lifespan": 3,
+    "walks": false,
+    "rodent": true,
+    "size": "tiny",
+    "farm": false,
+    "venomous": false,
+    "eggs": false
+   }
+  },
+  {
+   "id": "lizard",
+   "name": "Lizard",
+   "pop": 50,
+   "tags": {
+    "class": "reptile",
+    "legs": 4,
+    "fur": false,
+    "cage": true,
+    "water": false,
+    "nocturnal": false,
+    "lifespan": 10,
+    "walks": false,
+    "rodent": false,
+    "size": "small",
+    "farm": false,
+    "venomous": false,
+    "eggs": true
+   }
+  },
+  {
+   "id": "chicken",
+   "name": "Chicken",
+   "aliases": [
+    "hen",
+    "chickens"
+   ],
+   "pop": 45,
+   "tags": {
+    "class": "bird",
+    "legs": 2,
+    "fur": false,
+    "cage": false,
+    "water": false,
+    "nocturnal": false,
+    "lifespan": 8,
+    "walks": false,
+    "rodent": false,
+    "size": "small",
+    "farm": true,
+    "venomous": false,
+    "eggs": true
+   }
+  },
+  {
+   "id": "bearded-dragon",
+   "name": "Bearded dragon",
+   "aliases": [
+    "beardie"
+   ],
+   "pop": 45,
+   "tags": {
+    "class": "reptile",
+    "legs": 4,
+    "fur": false,
+    "cage": true,
+    "water": false,
+    "nocturnal": false,
+    "lifespan": 10,
+    "walks": false,
+    "rodent": false,
+    "size": "small",
+    "farm": false,
+    "venomous": false,
+    "eggs": true
+   }
+  },
+  {
+   "id": "gecko",
+   "name": "Gecko",
+   "aliases": [
+    "leopard gecko"
+   ],
+   "pop": 45,
+   "tags": {
+    "class": "reptile",
+    "legs": 4,
+    "fur": false,
+    "cage": true,
+    "water": false,
+    "nocturnal": true,
+    "lifespan": 15,
+    "walks": false,
+    "rodent": false,
+    "size": "tiny",
+    "farm": false,
+    "venomous": false,
+    "eggs": true
+   }
+  },
+  {
+   "id": "canary",
+   "name": "Canary",
+   "pop": 45,
+   "tags": {
+    "class": "bird",
+    "legs": 2,
+    "fur": false,
+    "cage": true,
+    "water": false,
+    "nocturnal": false,
+    "lifespan": 10,
+    "walks": false,
+    "rodent": false,
+    "size": "tiny",
+    "farm": false,
+    "venomous": false,
+    "eggs": true
+   }
+  },
+  {
+   "id": "ferret",
+   "name": "Ferret",
+   "pop": 40,
+   "tags": {
+    "class": "mammal",
+    "legs": 4,
+    "fur": true,
+    "cage": true,
+    "water": false,
+    "nocturnal": false,
+    "lifespan": 8,
+    "walks": true,
+    "rodent": false,
+    "size": "small",
+    "farm": false,
+    "venomous": false,
+    "eggs": false
+   }
+  },
+  {
+   "id": "chinchilla",
+   "name": "Chinchilla",
+   "pop": 40,
+   "tags": {
+    "class": "mammal",
+    "legs": 4,
+    "fur": true,
+    "cage": true,
+    "water": false,
+    "nocturnal": true,
+    "lifespan": 15,
+    "walks": false,
+    "rodent": true,
+    "size": "small",
+    "farm": false,
+    "venomous": false,
+    "eggs": false
+   }
+  },
+  {
+   "id": "tarantula",
+   "name": "Tarantula",
+   "aliases": [
+    "spider"
+   ],
+   "pop": 40,
+   "tags": {
+    "class": "invertebrate",
+    "legs": 8,
+    "fur": false,
+    "cage": true,
+    "water": false,
+    "nocturnal": true,
+    "lifespan": 20,
+    "walks": false,
+    "rodent": false,
+    "size": "small",
+    "farm": false,
+    "venomous": true,
+    "eggs": true
+   }
+  },
+  {
+   "id": "frog",
+   "name": "Frog",
+   "aliases": [
+    "tree frog"
+   ],
+   "pop": 40,
+   "tags": {
+    "class": "amphibian",
+    "legs": 4,
+    "fur": false,
+    "cage": true,
+    "water": false,
+    "nocturnal": true,
+    "lifespan": 10,
+    "walks": false,
+    "rodent": false,
+    "size": "tiny",
+    "farm": false,
+    "venomous": false,
+    "eggs": true
+   }
+  },
+  {
+   "id": "betta",
+   "name": "Betta",
+   "aliases": [
+    "betta fish",
+    "siamese fighting fish",
+    "fighting fish"
+   ],
+   "pop": 40,
+   "tags": {
+    "class": "fish",
+    "legs": 0,
+    "fur": false,
+    "cage": true,
+    "water": true,
+    "nocturnal": false,
+    "lifespan": 3,
+    "walks": false,
+    "rodent": false,
+    "size": "tiny",
+    "farm": false,
+    "venomous": false,
+    "eggs": true
+   }
+  },
+  {
+   "id": "hedgehog",
+   "name": "Hedgehog",
+   "aliases": [
+    "pygmy hedgehog"
+   ],
+   "pop": 35,
+   "tags": {
+    "class": "mammal",
+    "legs": 4,
+    "fur": false,
+    "cage": true,
+    "water": false,
+    "nocturnal": true,
+    "lifespan": 5,
+    "walks": false,
+    "rodent": false,
+    "size": "small",
+    "farm": false,
+    "venomous": false,
+    "eggs": false
+   }
+  },
+  {
+   "id": "iguana",
+   "name": "Iguana",
+   "pop": 35,
+   "tags": {
+    "class": "reptile",
+    "legs": 4,
+    "fur": false,
+    "cage": true,
+    "water": false,
+    "nocturnal": false,
+    "lifespan": 15,
+    "walks": false,
+    "rodent": false,
+    "size": "medium",
+    "farm": false,
+    "venomous": false,
+    "eggs": true
+   }
+  },
+  {
+   "id": "chameleon",
+   "name": "Chameleon",
+   "pop": 35,
+   "tags": {
+    "class": "reptile",
+    "legs": 4,
+    "fur": false,
+    "cage": true,
+    "water": false,
+    "nocturnal": false,
+    "lifespan": 5,
+    "walks": false,
+    "rodent": false,
+    "size": "small",
+    "farm": false,
+    "venomous": false,
+    "eggs": true
+   }
+  },
+  {
+   "id": "axolotl",
+   "name": "Axolotl",
+   "pop": 35,
+   "tags": {
+    "class": "amphibian",
+    "legs": 4,
+    "fur": false,
+    "cage": true,
+    "water": true,
+    "nocturnal": false,
+    "lifespan": 12,
+    "walks": false,
+    "rodent": false,
+    "size": "small",
+    "farm": false,
+    "venomous": false,
+    "eggs": true
+   }
+  },
+  {
+   "id": "guppy",
+   "name": "Guppy",
+   "aliases": [
+    "guppies"
+   ],
+   "pop": 35,
+   "tags": {
+    "class": "fish",
+    "legs": 0,
+    "fur": false,
+    "cage": true,
+    "water": true,
+    "nocturnal": false,
+    "lifespan": 2,
+    "walks": false,
+    "rodent": false,
+    "size": "tiny",
+    "farm": false,
+    "venomous": false,
+    "eggs": false
+   }
+  },
+  {
+   "id": "koi",
+   "name": "Koi",
+   "aliases": [
+    "koi carp"
+   ],
+   "pop": 35,
+   "tags": {
+    "class": "fish",
+    "legs": 0,
+    "fur": false,
+    "cage": false,
+    "water": true,
+    "nocturnal": false,
+    "lifespan": 30,
+    "walks": false,
+    "rodent": false,
+    "size": "medium",
+    "farm": false,
+    "venomous": false,
+    "eggs": true
+   }
+  },
+  {
+   "id": "cockatiel",
+   "name": "Cockatiel",
+   "pop": 35,
+   "tags": {
+    "class": "bird",
+    "legs": 2,
+    "fur": false,
+    "cage": true,
+    "water": false,
+    "nocturnal": false,
+    "lifespan": 20,
+    "walks": false,
+    "rodent": false,
+    "size": "small",
+    "farm": false,
+    "venomous": false,
+    "eggs": true
+   }
+  },
+  {
+   "id": "stick-insect",
+   "name": "Stick insect",
+   "aliases": [
+    "stick insects"
+   ],
+   "pop": 30,
+   "tags": {
+    "class": "invertebrate",
+    "legs": 6,
+    "fur": false,
+    "cage": true,
+    "water": false,
+    "nocturnal": true,
+    "lifespan": 1,
+    "walks": false,
+    "rodent": false,
+    "size": "small",
+    "farm": false,
+    "venomous": false,
+    "eggs": true
+   }
+  },
+  {
+   "id": "hermit-crab",
+   "name": "Hermit crab",
+   "pop": 30,
+   "tags": {
+    "class": "invertebrate",
+    "legs": 10,
+    "fur": false,
+    "cage": true,
+    "water": false,
+    "nocturnal": true,
+    "lifespan": 10,
+    "walks": false,
+    "rodent": false,
+    "size": "tiny",
+    "farm": false,
+    "venomous": false,
+    "eggs": true
+   }
+  },
+  {
+   "id": "cockatoo",
+   "name": "Cockatoo",
+   "pop": 30,
+   "tags": {
+    "class": "bird",
+    "legs": 2,
+    "fur": false,
+    "cage": true,
+    "water": false,
+    "nocturnal": false,
+    "lifespan": 50,
+    "walks": false,
+    "rodent": false,
+    "size": "small",
+    "farm": false,
+    "venomous": false,
+    "eggs": true
+   }
+  },
+  {
+   "id": "macaw",
+   "name": "Macaw",
+   "pop": 30,
+   "tags": {
+    "class": "bird",
+    "legs": 2,
+    "fur": false,
+    "cage": true,
+    "water": false,
+    "nocturnal": false,
+    "lifespan": 50,
+    "walks": false,
+    "rodent": false,
+    "size": "medium",
+    "farm": false,
+    "venomous": false,
+    "eggs": true
+   }
+  },
+  {
+   "id": "duck",
+   "name": "Duck",
+   "pop": 30,
+   "tags": {
+    "class": "bird",
+    "legs": 2,
+    "fur": false,
+    "cage": false,
+    "water": false,
+    "nocturnal": false,
+    "lifespan": 10,
+    "walks": false,
+    "rodent": false,
+    "size": "small",
+    "farm": true,
+    "venomous": false,
+    "eggs": true
+   }
+  },
+  {
+   "id": "pig",
+   "name": "Pig",
+   "aliases": [
+    "mini pig",
+    "micro pig",
+    "pot-bellied pig"
+   ],
+   "pop": 30,
+   "tags": {
+    "class": "mammal",
+    "legs": 4,
+    "fur": true,
+    "cage": false,
+    "water": false,
+    "nocturnal": false,
+    "lifespan": 15,
+    "walks": false,
+    "rodent": false,
+    "size": "medium",
+    "farm": true,
+    "venomous": false,
+    "eggs": false
+   }
+  },
+  {
+   "id": "clownfish",
+   "name": "Clownfish",
+   "pop": 25,
+   "tags": {
+    "class": "fish",
+    "legs": 0,
+    "fur": false,
+    "cage": true,
+    "water": true,
+    "nocturnal": false,
+    "lifespan": 10,
+    "walks": false,
+    "rodent": false,
+    "size": "tiny",
+    "farm": false,
+    "venomous": false,
+    "eggs": true
+   }
+  },
+  {
+   "id": "lovebird",
+   "name": "Lovebird",
+   "aliases": [
+    "lovebirds"
+   ],
+   "pop": 25,
+   "tags": {
+    "class": "bird",
+    "legs": 2,
+    "fur": false,
+    "cage": true,
+    "water": false,
+    "nocturnal": false,
+    "lifespan": 15,
+    "walks": false,
+    "rodent": false,
+    "size": "tiny",
+    "farm": false,
+    "venomous": false,
+    "eggs": true
+   }
+  },
+  {
+   "id": "african-grey",
+   "name": "African grey",
+   "aliases": [
+    "african grey parrot"
+   ],
+   "pop": 25,
+   "tags": {
+    "class": "bird",
+    "legs": 2,
+    "fur": false,
+    "cage": true,
+    "water": false,
+    "nocturnal": false,
+    "lifespan": 50,
+    "walks": false,
+    "rodent": false,
+    "size": "small",
+    "farm": false,
+    "venomous": false,
+    "eggs": true
+   }
+  },
+  {
+   "id": "goat",
+   "name": "Goat",
+   "aliases": [
+    "pygmy goat"
+   ],
+   "pop": 25,
+   "tags": {
+    "class": "mammal",
+    "legs": 4,
+    "fur": true,
+    "cage": false,
+    "water": false,
+    "nocturnal": false,
+    "lifespan": 15,
+    "walks": false,
+    "rodent": false,
+    "size": "medium",
+    "farm": true,
+    "venomous": false,
+    "eggs": false
+   }
+  },
+  {
+   "id": "donkey",
+   "name": "Donkey",
+   "pop": 25,
+   "tags": {
+    "class": "mammal",
+    "legs": 4,
+    "fur": true,
+    "cage": false,
+    "water": false,
+    "nocturnal": false,
+    "lifespan": 30,
+    "walks": false,
+    "rodent": false,
+    "size": "large",
+    "farm": true,
+    "venomous": false,
+    "eggs": false
+   }
+  },
+  {
+   "id": "alpaca",
+   "name": "Alpaca",
+   "aliases": [
+    "llama"
+   ],
+   "pop": 25,
+   "tags": {
+    "class": "mammal",
+    "legs": 4,
+    "fur": true,
+    "cage": false,
+    "water": false,
+    "nocturnal": false,
+    "lifespan": 20,
+    "walks": false,
+    "rodent": false,
+    "size": "large",
+    "farm": true,
+    "venomous": false,
+    "eggs": false
+   }
+  },
+  {
+   "id": "sugar-glider",
+   "name": "Sugar glider",
+   "pop": 25,
+   "tags": {
+    "class": "mammal",
+    "legs": 4,
+    "fur": true,
+    "cage": true,
+    "water": false,
+    "nocturnal": true,
+    "lifespan": 12,
+    "walks": false,
+    "rodent": false,
+    "size": "tiny",
+    "farm": false,
+    "venomous": false,
+    "eggs": false
+   }
+  },
+  {
+   "id": "neon-tetra",
+   "name": "Neon tetra",
+   "aliases": [
+    "tetra"
+   ],
+   "pop": 20,
+   "tags": {
+    "class": "fish",
+    "legs": 0,
+    "fur": false,
+    "cage": true,
+    "water": true,
+    "nocturnal": false,
+    "lifespan": 5,
+    "walks": false,
+    "rodent": false,
+    "size": "tiny",
+    "farm": false,
+    "venomous": false,
+    "eggs": true
+   }
+  },
+  {
+   "id": "angelfish",
+   "name": "Angelfish",
+   "pop": 20,
+   "tags": {
+    "class": "fish",
+    "legs": 0,
+    "fur": false,
+    "cage": true,
+    "water": true,
+    "nocturnal": false,
+    "lifespan": 10,
+    "walks": false,
+    "rodent": false,
+    "size": "tiny",
+    "farm": false,
+    "venomous": false,
+    "eggs": true
+   }
+  },
+  {
+   "id": "finch",
+   "name": "Finch",
+   "aliases": [
+    "zebra finch"
+   ],
+   "pop": 20,
+   "tags": {
+    "class": "bird",
+    "legs": 2,
+    "fur": false,
+    "cage": true,
+    "water": false,
+    "nocturnal": false,
+    "lifespan": 7,
+    "walks": false,
+    "rodent": false,
+    "size": "tiny",
+    "farm": false,
+    "venomous": false,
+    "eggs": true
+   }
+  },
+  {
+   "id": "pigeon",
+   "name": "Pigeon",
+   "aliases": [
+    "dove"
+   ],
+   "pop": 20,
+   "tags": {
+    "class": "bird",
+    "legs": 2,
+    "fur": false,
+    "cage": true,
+    "water": false,
+    "nocturnal": false,
+    "lifespan": 15,
+    "walks": false,
+    "rodent": false,
+    "size": "small",
+    "farm": false,
+    "venomous": false,
+    "eggs": true
+   }
+  },
+  {
+   "id": "owl",
+   "name": "Owl",
+   "pop": 20,
+   "tags": {
+    "class": "bird",
+    "legs": 2,
+    "fur": false,
+    "cage": true,
+    "water": false,
+    "nocturnal": true,
+    "lifespan": 20,
+    "walks": false,
+    "rodent": false,
+    "size": "small",
+    "farm": false,
+    "venomous": false,
+    "eggs": true
+   }
+  },
+  {
+   "id": "monkey",
+   "name": "Monkey",
+   "aliases": [
+    "capuchin"
+   ],
+   "pop": 20,
+   "tags": {
+    "class": "mammal",
+    "legs": 4,
+    "fur": true,
+    "cage": true,
+    "water": false,
+    "nocturnal": false,
+    "lifespan": 30,
+    "walks": false,
+    "rodent": false,
+    "size": "medium",
+    "farm": false,
+    "venomous": false,
+    "eggs": false
+   }
+  },
+  {
+   "id": "scorpion",
+   "name": "Scorpion",
+   "pop": 20,
+   "tags": {
+    "class": "invertebrate",
+    "legs": 8,
+    "fur": false,
+    "cage": true,
+    "water": false,
+    "nocturnal": true,
+    "lifespan": 5,
+    "walks": false,
+    "rodent": false,
+    "size": "small",
+    "farm": false,
+    "venomous": true,
+    "eggs": false
+   }
+  },
+  {
+   "id": "snail",
+   "name": "Snail",
+   "aliases": [
+    "land snail",
+    "giant african land snail"
+   ],
+   "pop": 20,
+   "tags": {
+    "class": "invertebrate",
+    "legs": 0,
+    "fur": false,
+    "cage": true,
+    "water": false,
+    "nocturnal": true,
+    "lifespan": 5,
+    "walks": false,
+    "rodent": false,
+    "size": "tiny",
+    "farm": false,
+    "venomous": false,
+    "eggs": true
+   }
+  },
+  {
+   "id": "sheep",
+   "name": "Sheep",
+   "aliases": [
+    "lamb"
+   ],
+   "pop": 15,
+   "tags": {
+    "class": "mammal",
+    "legs": 4,
+    "fur": true,
+    "cage": false,
+    "water": false,
+    "nocturnal": false,
+    "lifespan": 12,
+    "walks": false,
+    "rodent": false,
+    "size": "medium",
+    "farm": true,
+    "venomous": false,
+    "eggs": false
+   }
+  },
+  {
+   "id": "cow",
+   "name": "Cow",
+   "aliases": [
+    "calf"
+   ],
+   "pop": 15,
+   "tags": {
+    "class": "mammal",
+    "legs": 4,
+    "fur": true,
+    "cage": false,
+    "water": false,
+    "nocturnal": false,
+    "lifespan": 20,
+    "walks": false,
+    "rodent": false,
+    "size": "large",
+    "farm": true,
+    "venomous": false,
+    "eggs": false
+   }
+  },
+  {
+   "id": "molly",
+   "name": "Molly",
+   "aliases": [
+    "mollies"
+   ],
+   "pop": 15,
+   "tags": {
+    "class": "fish",
+    "legs": 0,
+    "fur": false,
+    "cage": true,
+    "water": true,
+    "nocturnal": false,
+    "lifespan": 4,
+    "walks": false,
+    "rodent": false,
+    "size": "tiny",
+    "farm": false,
+    "venomous": false,
+    "eggs": false
+   }
+  },
+  {
+   "id": "ants",
+   "name": "Ants",
+   "aliases": [
+    "ant farm",
+    "ant"
+   ],
+   "pop": 15,
+   "tags": {
+    "class": "invertebrate",
+    "legs": 6,
+    "fur": false,
+    "cage": true,
+    "water": false,
+    "nocturnal": false,
+    "lifespan": 1,
+    "walks": false,
+    "rodent": false,
+    "size": "tiny",
+    "farm": false,
+    "venomous": false,
+    "eggs": true
+   }
+  },
+  {
+   "id": "degu",
+   "name": "Degu",
+   "pop": 10,
+   "tags": {
+    "class": "mammal",
+    "legs": 4,
+    "fur": true,
+    "cage": true,
+    "water": false,
+    "nocturnal": false,
+    "lifespan": 7,
+    "walks": false,
+    "rodent": true,
+    "size": "small",
+    "farm": false,
+    "venomous": false,
+    "eggs": false
+   }
+  },
+  {
+   "id": "bees",
+   "name": "Bees",
+   "aliases": [
+    "bee",
+    "honeybees"
+   ],
+   "pop": 10,
+   "tags": {
+    "class": "invertebrate",
+    "legs": 6,
+    "fur": false,
+    "cage": false,
+    "water": false,
+    "nocturnal": false,
+    "lifespan": 1,
+    "walks": false,
+    "rodent": false,
+    "size": "tiny",
+    "farm": true,
+    "venomous": true,
+    "eggs": true
+   }
+  }
+ ]
+}

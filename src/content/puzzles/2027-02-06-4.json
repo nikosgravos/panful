@@ -1,0 +1,50 @@
+{
+  "id": "platformer-odd2d",
+  "area": "games",
+  "prompt": "Name a platform game",
+  "poolId": "platformer",
+  "difficulty": "medium",
+  "vein": "Recent 2D platformers with strange heroes",
+  "filters": [
+    {
+      "rule": "Not a sequel",
+      "test": {
+        "tag": "sequel",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Not made in Japan",
+      "test": {
+        "tag": "fromcountry",
+        "op": "!=",
+        "value": "japan"
+      }
+    },
+    {
+      "rule": "Played side-on in 2D",
+      "test": {
+        "tag": "view",
+        "op": "!=",
+        "value": "3d"
+      }
+    },
+    {
+      "rule": "Hero isn't a human or animal",
+      "test": {
+        "tag": "hero",
+        "op": "==",
+        "value": "other"
+      }
+    },
+    {
+      "rule": "Out in 2015 or later",
+      "test": {
+        "tag": "year",
+        "op": ">=",
+        "value": 2015
+      }
+    }
+  ]
+}

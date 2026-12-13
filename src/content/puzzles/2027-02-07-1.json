@@ -1,0 +1,50 @@
+{
+  "id": "rapper-women",
+  "area": "music",
+  "prompt": "Name a rapper",
+  "poolId": "rapper",
+  "difficulty": "easy",
+  "vein": "Living solo women of rap outside the South",
+  "filters": [
+    {
+      "rule": "Never in a famous group",
+      "test": {
+        "tag": "memberGroup",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Not from the American South",
+      "test": {
+        "tag": "fromRegion",
+        "op": "!=",
+        "value": "south"
+      }
+    },
+    {
+      "rule": "Stage name isn't one word",
+      "test": {
+        "tag": "oneName",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Alive today",
+      "test": {
+        "tag": "alive",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "A woman",
+      "test": {
+        "tag": "gender",
+        "op": "==",
+        "value": "female"
+      }
+    }
+  ]
+}

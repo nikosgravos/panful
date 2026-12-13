@@ -1,0 +1,50 @@
+{
+  "id": "sea-freezing",
+  "area": "nature",
+  "prompt": "Name a sea",
+  "poolId": "sea",
+  "difficulty": "medium",
+  "vein": "Smaller European seas that freeze",
+  "filters": [
+    {
+      "rule": "A sea, not an ocean or gulf",
+      "test": {
+        "tag": "kind",
+        "op": "==",
+        "value": "sea"
+      }
+    },
+    {
+      "rule": "Has a European coast",
+      "test": {
+        "tag": "continents",
+        "op": "includes",
+        "value": "europe"
+      }
+    },
+    {
+      "rule": "Smaller than 550,000 km²",
+      "test": {
+        "tag": "areakm2",
+        "op": "<",
+        "value": 550000
+      }
+    },
+    {
+      "rule": "No colour in its name",
+      "test": {
+        "tag": "colourname",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Partly freezes every winter",
+      "test": {
+        "tag": "freezes",
+        "op": "==",
+        "value": true
+      }
+    }
+  ]
+}

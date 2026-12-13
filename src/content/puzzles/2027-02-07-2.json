@@ -1,0 +1,50 @@
+{
+  "id": "kidsbook-chapter",
+  "area": "culture",
+  "prompt": "Name a children's book",
+  "poolId": "kidsbook",
+  "difficulty": "easy",
+  "vein": "Old chapter books named after their hero",
+  "filters": [
+    {
+      "rule": "Not written in rhyme",
+      "test": {
+        "tag": "rhymes",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Title names the main character",
+      "test": {
+        "tag": "herotitle",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "Published before 1965",
+      "test": {
+        "tag": "year",
+        "op": "<",
+        "value": 1965
+      }
+    },
+    {
+      "rule": "Not a picture book",
+      "test": {
+        "tag": "picture",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Title of two or more words",
+      "test": {
+        "tag": "words",
+        "op": ">=",
+        "value": 2
+      }
+    }
+  ]
+}

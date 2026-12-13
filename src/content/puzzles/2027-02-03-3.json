@@ -1,0 +1,50 @@
+{
+  "id": "lake-deepfresh",
+  "area": "nature",
+  "prompt": "Name a lake",
+  "poolId": "lake",
+  "difficulty": "medium",
+  "vein": "Deep freshwater lakes outside Europe",
+  "filters": [
+    {
+      "rule": "Smaller than 21,500 km²",
+      "test": {
+        "tag": "areakm2",
+        "op": "<",
+        "value": 21500
+      }
+    },
+    {
+      "rule": "Not in Europe",
+      "test": {
+        "tag": "continent",
+        "op": "!=",
+        "value": "europe"
+      }
+    },
+    {
+      "rule": "At least 215 m deep",
+      "test": {
+        "tag": "depthm",
+        "op": ">=",
+        "value": 215
+      }
+    },
+    {
+      "rule": "Not a Great Lake",
+      "test": {
+        "tag": "greatlake",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Fresh water",
+      "test": {
+        "tag": "freshwater",
+        "op": "==",
+        "value": true
+      }
+    }
+  ]
+}

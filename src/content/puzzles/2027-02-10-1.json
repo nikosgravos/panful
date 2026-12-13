@@ -1,0 +1,50 @@
+{
+  "id": "fish-freshwater",
+  "area": "nature",
+  "prompt": "Name a fish",
+  "poolId": "fish",
+  "difficulty": "easy",
+  "vein": "Plain freshwater fish of cooler waters",
+  "filters": [
+    {
+      "rule": "Not a coral reef fish",
+      "test": {
+        "tag": "reef",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Not 1 to 3 metres long",
+      "test": {
+        "tag": "size",
+        "op": "!=",
+        "value": "big"
+      }
+    },
+    {
+      "rule": "Lives only in fresh water",
+      "test": {
+        "tag": "water",
+        "op": "==",
+        "value": "fresh"
+      }
+    },
+    {
+      "rule": "Not brightly coloured",
+      "test": {
+        "tag": "colourful",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Not from tropical waters",
+      "test": {
+        "tag": "tropical",
+        "op": "==",
+        "value": false
+      }
+    }
+  ]
+}

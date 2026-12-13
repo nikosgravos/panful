@@ -1,0 +1,1318 @@
+{
+ "id": "lake",
+ "title": "Lakes",
+ "rules": "A named lake, including big salt lakes called seas (Caspian Sea, Dead Sea) and man-made reservoirs (Lake Mead). Rivers and true seas don't count. continent = where it is: europe, asia, africa, namerica (North and Central America), samerica, oceania, antarctica. countries = how many countries border it. freshwater = fresh water, not salty or brackish. areakm2 = its surface area in square kilometres (usual size). depthm = its greatest depth in metres. reservoir = made by people with a dam. greatlake = one of North America's five Great Lakes. namedperson = named after a person (Victoria, Louise, Mead). alps = in the Alps.",
+ "source": "Hand-made list: scripts/pools/lists/lake.txt (npm run pool:list lake)",
+ "built": "2026-12-13",
+ "answers": [
+  {
+   "id": "lake-superior",
+   "name": "Lake Superior",
+   "aliases": [
+    "superior"
+   ],
+   "pop": 85,
+   "tags": {
+    "continent": "namerica",
+    "countries": 2,
+    "freshwater": true,
+    "areakm2": 82100,
+    "depthm": 406,
+    "reservoir": false,
+    "greatlake": true,
+    "namedperson": false,
+    "alps": false
+   }
+  },
+  {
+   "id": "loch-ness",
+   "name": "Loch Ness",
+   "pop": 85,
+   "tags": {
+    "continent": "europe",
+    "countries": 1,
+    "freshwater": true,
+    "areakm2": 56,
+    "depthm": 230,
+    "reservoir": false,
+    "greatlake": false,
+    "namedperson": false,
+    "alps": false
+   }
+  },
+  {
+   "id": "lake-michigan",
+   "name": "Lake Michigan",
+   "aliases": [
+    "michigan"
+   ],
+   "pop": 80,
+   "tags": {
+    "continent": "namerica",
+    "countries": 1,
+    "freshwater": true,
+    "areakm2": 58000,
+    "depthm": 281,
+    "reservoir": false,
+    "greatlake": true,
+    "namedperson": false,
+    "alps": false
+   }
+  },
+  {
+   "id": "lake-victoria",
+   "name": "Lake Victoria",
+   "aliases": [
+    "victoria"
+   ],
+   "pop": 80,
+   "tags": {
+    "continent": "africa",
+    "countries": 3,
+    "freshwater": true,
+    "areakm2": 59947,
+    "depthm": 84,
+    "reservoir": false,
+    "greatlake": false,
+    "namedperson": true,
+    "alps": false
+   }
+  },
+  {
+   "id": "lake-titicaca",
+   "name": "Lake Titicaca",
+   "aliases": [
+    "titicaca"
+   ],
+   "pop": 70,
+   "tags": {
+    "continent": "samerica",
+    "countries": 2,
+    "freshwater": true,
+    "areakm2": 8372,
+    "depthm": 281,
+    "reservoir": false,
+    "greatlake": false,
+    "namedperson": false,
+    "alps": false
+   }
+  },
+  {
+   "id": "lake-huron",
+   "name": "Lake Huron",
+   "aliases": [
+    "huron"
+   ],
+   "pop": 65,
+   "tags": {
+    "continent": "namerica",
+    "countries": 2,
+    "freshwater": true,
+    "areakm2": 59600,
+    "depthm": 229,
+    "reservoir": false,
+    "greatlake": true,
+    "namedperson": false,
+    "alps": false
+   }
+  },
+  {
+   "id": "lake-erie",
+   "name": "Lake Erie",
+   "aliases": [
+    "erie"
+   ],
+   "pop": 65,
+   "tags": {
+    "continent": "namerica",
+    "countries": 2,
+    "freshwater": true,
+    "areakm2": 25700,
+    "depthm": 64,
+    "reservoir": false,
+    "greatlake": true,
+    "namedperson": false,
+    "alps": false
+   }
+  },
+  {
+   "id": "lake-ontario",
+   "name": "Lake Ontario",
+   "aliases": [
+    "ontario"
+   ],
+   "pop": 65,
+   "tags": {
+    "continent": "namerica",
+    "countries": 2,
+    "freshwater": true,
+    "areakm2": 18960,
+    "depthm": 244,
+    "reservoir": false,
+    "greatlake": true,
+    "namedperson": false,
+    "alps": false
+   }
+  },
+  {
+   "id": "lake-baikal",
+   "name": "Lake Baikal",
+   "aliases": [
+    "baikal"
+   ],
+   "pop": 65,
+   "tags": {
+    "continent": "asia",
+    "countries": 1,
+    "freshwater": true,
+    "areakm2": 31500,
+    "depthm": 1642,
+    "reservoir": false,
+    "greatlake": false,
+    "namedperson": false,
+    "alps": false
+   }
+  },
+  {
+   "id": "caspian-sea",
+   "name": "Caspian Sea",
+   "aliases": [
+    "caspian"
+   ],
+   "pop": 65,
+   "tags": {
+    "continent": "asia",
+    "countries": 5,
+    "freshwater": false,
+    "areakm2": 371000,
+    "depthm": 1025,
+    "reservoir": false,
+    "greatlake": false,
+    "namedperson": false,
+    "alps": false
+   }
+  },
+  {
+   "id": "lake-geneva",
+   "name": "Lake Geneva",
+   "aliases": [
+    "lac leman",
+    "geneva"
+   ],
+   "pop": 60,
+   "tags": {
+    "continent": "europe",
+    "countries": 2,
+    "freshwater": true,
+    "areakm2": 580,
+    "depthm": 310,
+    "reservoir": false,
+    "greatlake": false,
+    "namedperson": false,
+    "alps": true
+   }
+  },
+  {
+   "id": "lake-como",
+   "name": "Lake Como",
+   "aliases": [
+    "como"
+   ],
+   "pop": 60,
+   "tags": {
+    "continent": "europe",
+    "countries": 1,
+    "freshwater": true,
+    "areakm2": 146,
+    "depthm": 425,
+    "reservoir": false,
+    "greatlake": false,
+    "namedperson": false,
+    "alps": true
+   }
+  },
+  {
+   "id": "dead-sea",
+   "name": "Dead Sea",
+   "pop": 60,
+   "tags": {
+    "continent": "asia",
+    "countries": 3,
+    "freshwater": false,
+    "areakm2": 605,
+    "depthm": 306,
+    "reservoir": false,
+    "greatlake": false,
+    "namedperson": false,
+    "alps": false
+   }
+  },
+  {
+   "id": "lake-tahoe",
+   "name": "Lake Tahoe",
+   "aliases": [
+    "tahoe"
+   ],
+   "pop": 55,
+   "tags": {
+    "continent": "namerica",
+    "countries": 1,
+    "freshwater": true,
+    "areakm2": 496,
+    "depthm": 501,
+    "reservoir": false,
+    "greatlake": false,
+    "namedperson": false,
+    "alps": false
+   }
+  },
+  {
+   "id": "lake-tanganyika",
+   "name": "Lake Tanganyika",
+   "aliases": [
+    "tanganyika"
+   ],
+   "pop": 50,
+   "tags": {
+    "continent": "africa",
+    "countries": 4,
+    "freshwater": true,
+    "areakm2": 32900,
+    "depthm": 1470,
+    "reservoir": false,
+    "greatlake": false,
+    "namedperson": false,
+    "alps": false
+   }
+  },
+  {
+   "id": "lake-garda",
+   "name": "Lake Garda",
+   "aliases": [
+    "garda"
+   ],
+   "pop": 50,
+   "tags": {
+    "continent": "europe",
+    "countries": 1,
+    "freshwater": true,
+    "areakm2": 370,
+    "depthm": 346,
+    "reservoir": false,
+    "greatlake": false,
+    "namedperson": false,
+    "alps": true
+   }
+  },
+  {
+   "id": "great-salt-lake",
+   "name": "Great Salt Lake",
+   "pop": 50,
+   "tags": {
+    "continent": "namerica",
+    "countries": 1,
+    "freshwater": false,
+    "areakm2": 4400,
+    "depthm": 10,
+    "reservoir": false,
+    "greatlake": false,
+    "namedperson": false,
+    "alps": false
+   }
+  },
+  {
+   "id": "lake-malawi",
+   "name": "Lake Malawi",
+   "aliases": [
+    "lake nyasa",
+    "malawi"
+   ],
+   "pop": 45,
+   "tags": {
+    "continent": "africa",
+    "countries": 3,
+    "freshwater": true,
+    "areakm2": 29600,
+    "depthm": 706,
+    "reservoir": false,
+    "greatlake": false,
+    "namedperson": false,
+    "alps": false
+   }
+  },
+  {
+   "id": "loch-lomond",
+   "name": "Loch Lomond",
+   "pop": 45,
+   "tags": {
+    "continent": "europe",
+    "countries": 1,
+    "freshwater": true,
+    "areakm2": 71,
+    "depthm": 190,
+    "reservoir": false,
+    "greatlake": false,
+    "namedperson": false,
+    "alps": false
+   }
+  },
+  {
+   "id": "lake-constance",
+   "name": "Lake Constance",
+   "aliases": [
+    "bodensee",
+    "constance"
+   ],
+   "pop": 40,
+   "tags": {
+    "continent": "europe",
+    "countries": 3,
+    "freshwater": true,
+    "areakm2": 536,
+    "depthm": 251,
+    "reservoir": false,
+    "greatlake": false,
+    "namedperson": false,
+    "alps": false
+   }
+  },
+  {
+   "id": "lake-louise",
+   "name": "Lake Louise",
+   "pop": 40,
+   "tags": {
+    "continent": "namerica",
+    "countries": 1,
+    "freshwater": true,
+    "areakm2": 0.8,
+    "depthm": 70,
+    "reservoir": false,
+    "greatlake": false,
+    "namedperson": true,
+    "alps": false
+   }
+  },
+  {
+   "id": "windermere",
+   "name": "Windermere",
+   "aliases": [
+    "lake windermere"
+   ],
+   "pop": 40,
+   "tags": {
+    "continent": "europe",
+    "countries": 1,
+    "freshwater": true,
+    "areakm2": 15,
+    "depthm": 66,
+    "reservoir": false,
+    "greatlake": false,
+    "namedperson": false,
+    "alps": false
+   }
+  },
+  {
+   "id": "lake-lucerne",
+   "name": "Lake Lucerne",
+   "aliases": [
+    "lucerne"
+   ],
+   "pop": 35,
+   "tags": {
+    "continent": "europe",
+    "countries": 1,
+    "freshwater": true,
+    "areakm2": 114,
+    "depthm": 214,
+    "reservoir": false,
+    "greatlake": false,
+    "namedperson": false,
+    "alps": true
+   }
+  },
+  {
+   "id": "aral-sea",
+   "name": "Aral Sea",
+   "aliases": [
+    "aral"
+   ],
+   "pop": 35,
+   "tags": {
+    "continent": "asia",
+    "countries": 2,
+    "freshwater": false,
+    "areakm2": 3300,
+    "depthm": 40,
+    "reservoir": false,
+    "greatlake": false,
+    "namedperson": false,
+    "alps": false
+   }
+  },
+  {
+   "id": "lake-balaton",
+   "name": "Lake Balaton",
+   "aliases": [
+    "balaton"
+   ],
+   "pop": 35,
+   "tags": {
+    "continent": "europe",
+    "countries": 1,
+    "freshwater": true,
+    "areakm2": 592,
+    "depthm": 12,
+    "reservoir": false,
+    "greatlake": false,
+    "namedperson": false,
+    "alps": false
+   }
+  },
+  {
+   "id": "lake-bled",
+   "name": "Lake Bled",
+   "aliases": [
+    "bled"
+   ],
+   "pop": 35,
+   "tags": {
+    "continent": "europe",
+    "countries": 1,
+    "freshwater": true,
+    "areakm2": 1.45,
+    "depthm": 30,
+    "reservoir": false,
+    "greatlake": false,
+    "namedperson": false,
+    "alps": true
+   }
+  },
+  {
+   "id": "lake-chad",
+   "name": "Lake Chad",
+   "aliases": [
+    "chad"
+   ],
+   "pop": 35,
+   "tags": {
+    "continent": "africa",
+    "countries": 4,
+    "freshwater": true,
+    "areakm2": 1350,
+    "depthm": 11,
+    "reservoir": false,
+    "greatlake": false,
+    "namedperson": false,
+    "alps": false
+   }
+  },
+  {
+   "id": "lake-mead",
+   "name": "Lake Mead",
+   "aliases": [
+    "mead"
+   ],
+   "pop": 35,
+   "tags": {
+    "continent": "namerica",
+    "countries": 1,
+    "freshwater": true,
+    "areakm2": 640,
+    "depthm": 162,
+    "reservoir": true,
+    "greatlake": false,
+    "namedperson": true,
+    "alps": false
+   }
+  },
+  {
+   "id": "crater-lake",
+   "name": "Crater Lake",
+   "pop": 35,
+   "tags": {
+    "continent": "namerica",
+    "countries": 1,
+    "freshwater": true,
+    "areakm2": 53,
+    "depthm": 594,
+    "reservoir": false,
+    "greatlake": false,
+    "namedperson": false,
+    "alps": false
+   }
+  },
+  {
+   "id": "lake-maggiore",
+   "name": "Lake Maggiore",
+   "aliases": [
+    "maggiore"
+   ],
+   "pop": 30,
+   "tags": {
+    "continent": "europe",
+    "countries": 2,
+    "freshwater": true,
+    "areakm2": 212,
+    "depthm": 372,
+    "reservoir": false,
+    "greatlake": false,
+    "namedperson": false,
+    "alps": true
+   }
+  },
+  {
+   "id": "lake-winnipeg",
+   "name": "Lake Winnipeg",
+   "aliases": [
+    "winnipeg"
+   ],
+   "pop": 30,
+   "tags": {
+    "continent": "namerica",
+    "countries": 1,
+    "freshwater": true,
+    "areakm2": 24514,
+    "depthm": 36,
+    "reservoir": false,
+    "greatlake": false,
+    "namedperson": false,
+    "alps": false
+   }
+  },
+  {
+   "id": "lake-nasser",
+   "name": "Lake Nasser",
+   "aliases": [
+    "nasser"
+   ],
+   "pop": 30,
+   "tags": {
+    "continent": "africa",
+    "countries": 2,
+    "freshwater": true,
+    "areakm2": 5250,
+    "depthm": 130,
+    "reservoir": true,
+    "greatlake": false,
+    "namedperson": true,
+    "alps": false
+   }
+  },
+  {
+   "id": "lake-powell",
+   "name": "Lake Powell",
+   "aliases": [
+    "powell"
+   ],
+   "pop": 30,
+   "tags": {
+    "continent": "namerica",
+    "countries": 1,
+    "freshwater": true,
+    "areakm2": 653,
+    "depthm": 178,
+    "reservoir": true,
+    "greatlake": false,
+    "namedperson": true,
+    "alps": false
+   }
+  },
+  {
+   "id": "lake-ladoga",
+   "name": "Lake Ladoga",
+   "aliases": [
+    "ladoga"
+   ],
+   "pop": 25,
+   "tags": {
+    "continent": "europe",
+    "countries": 1,
+    "freshwater": true,
+    "areakm2": 17700,
+    "depthm": 230,
+    "reservoir": false,
+    "greatlake": false,
+    "namedperson": false,
+    "alps": false
+   }
+  },
+  {
+   "id": "lough-neagh",
+   "name": "Lough Neagh",
+   "pop": 25,
+   "tags": {
+    "continent": "europe",
+    "countries": 1,
+    "freshwater": true,
+    "areakm2": 392,
+    "depthm": 25,
+    "reservoir": false,
+    "greatlake": false,
+    "namedperson": false,
+    "alps": false
+   }
+  },
+  {
+   "id": "lake-annecy",
+   "name": "Lake Annecy",
+   "aliases": [
+    "annecy"
+   ],
+   "pop": 25,
+   "tags": {
+    "continent": "europe",
+    "countries": 1,
+    "freshwater": true,
+    "areakm2": 27,
+    "depthm": 82,
+    "reservoir": false,
+    "greatlake": false,
+    "namedperson": false,
+    "alps": true
+   }
+  },
+  {
+   "id": "lake-okeechobee",
+   "name": "Lake Okeechobee",
+   "aliases": [
+    "okeechobee"
+   ],
+   "pop": 25,
+   "tags": {
+    "continent": "namerica",
+    "countries": 1,
+    "freshwater": true,
+    "areakm2": 1891,
+    "depthm": 4,
+    "reservoir": false,
+    "greatlake": false,
+    "namedperson": false,
+    "alps": false
+   }
+  },
+  {
+   "id": "great-bear-lake",
+   "name": "Great Bear Lake",
+   "pop": 25,
+   "tags": {
+    "continent": "namerica",
+    "countries": 1,
+    "freshwater": true,
+    "areakm2": 31153,
+    "depthm": 446,
+    "reservoir": false,
+    "greatlake": false,
+    "namedperson": false,
+    "alps": false
+   }
+  },
+  {
+   "id": "great-slave-lake",
+   "name": "Great Slave Lake",
+   "pop": 25,
+   "tags": {
+    "continent": "namerica",
+    "countries": 1,
+    "freshwater": true,
+    "areakm2": 27200,
+    "depthm": 614,
+    "reservoir": false,
+    "greatlake": false,
+    "namedperson": false,
+    "alps": false
+   }
+  },
+  {
+   "id": "lake-placid",
+   "name": "Lake Placid",
+   "aliases": [
+    "placid"
+   ],
+   "pop": 25,
+   "tags": {
+    "continent": "namerica",
+    "countries": 1,
+    "freshwater": true,
+    "areakm2": 8.9,
+    "depthm": 50,
+    "reservoir": false,
+    "greatlake": false,
+    "namedperson": false,
+    "alps": false
+   }
+  },
+  {
+   "id": "lake-champlain",
+   "name": "Lake Champlain",
+   "aliases": [
+    "champlain"
+   ],
+   "pop": 25,
+   "tags": {
+    "continent": "namerica",
+    "countries": 2,
+    "freshwater": true,
+    "areakm2": 1269,
+    "depthm": 122,
+    "reservoir": false,
+    "greatlake": false,
+    "namedperson": true,
+    "alps": false
+   }
+  },
+  {
+   "id": "lake-taupo",
+   "name": "Lake Taupo",
+   "aliases": [
+    "taupo"
+   ],
+   "pop": 25,
+   "tags": {
+    "continent": "oceania",
+    "countries": 1,
+    "freshwater": true,
+    "areakm2": 616,
+    "depthm": 186,
+    "reservoir": false,
+    "greatlake": false,
+    "namedperson": false,
+    "alps": false
+   }
+  },
+  {
+   "id": "lake-turkana",
+   "name": "Lake Turkana",
+   "aliases": [
+    "turkana",
+    "lake rudolf"
+   ],
+   "pop": 20,
+   "tags": {
+    "continent": "africa",
+    "countries": 2,
+    "freshwater": false,
+    "areakm2": 6405,
+    "depthm": 109,
+    "reservoir": false,
+    "greatlake": false,
+    "namedperson": false,
+    "alps": false
+   }
+  },
+  {
+   "id": "lake-volta",
+   "name": "Lake Volta",
+   "aliases": [
+    "volta"
+   ],
+   "pop": 20,
+   "tags": {
+    "continent": "africa",
+    "countries": 1,
+    "freshwater": true,
+    "areakm2": 8502,
+    "depthm": 75,
+    "reservoir": true,
+    "greatlake": false,
+    "namedperson": false,
+    "alps": false
+   }
+  },
+  {
+   "id": "lake-toba",
+   "name": "Lake Toba",
+   "aliases": [
+    "toba"
+   ],
+   "pop": 20,
+   "tags": {
+    "continent": "asia",
+    "countries": 1,
+    "freshwater": true,
+    "areakm2": 1130,
+    "depthm": 505,
+    "reservoir": false,
+    "greatlake": false,
+    "namedperson": false,
+    "alps": false
+   }
+  },
+  {
+   "id": "lake-eyre",
+   "name": "Lake Eyre",
+   "aliases": [
+    "kati thanda"
+   ],
+   "pop": 20,
+   "tags": {
+    "continent": "oceania",
+    "countries": 1,
+    "freshwater": false,
+    "areakm2": 9500,
+    "depthm": 6,
+    "reservoir": false,
+    "greatlake": false,
+    "namedperson": true,
+    "alps": false
+   }
+  },
+  {
+   "id": "lake-biwa",
+   "name": "Lake Biwa",
+   "aliases": [
+    "biwa"
+   ],
+   "pop": 20,
+   "tags": {
+    "continent": "asia",
+    "countries": 1,
+    "freshwater": true,
+    "areakm2": 670,
+    "depthm": 104,
+    "reservoir": false,
+    "greatlake": false,
+    "namedperson": false,
+    "alps": false
+   }
+  },
+  {
+   "id": "lake-ohrid",
+   "name": "Lake Ohrid",
+   "aliases": [
+    "ohrid"
+   ],
+   "pop": 20,
+   "tags": {
+    "continent": "europe",
+    "countries": 2,
+    "freshwater": true,
+    "areakm2": 358,
+    "depthm": 288,
+    "reservoir": false,
+    "greatlake": false,
+    "namedperson": false,
+    "alps": false
+   }
+  },
+  {
+   "id": "lake-nicaragua",
+   "name": "Lake Nicaragua",
+   "aliases": [
+    "cocibolca"
+   ],
+   "pop": 20,
+   "tags": {
+    "continent": "namerica",
+    "countries": 1,
+    "freshwater": true,
+    "areakm2": 8264,
+    "depthm": 26,
+    "reservoir": false,
+    "greatlake": false,
+    "namedperson": false,
+    "alps": false
+   }
+  },
+  {
+   "id": "lake-maracaibo",
+   "name": "Lake Maracaibo",
+   "aliases": [
+    "maracaibo"
+   ],
+   "pop": 20,
+   "tags": {
+    "continent": "samerica",
+    "countries": 1,
+    "freshwater": false,
+    "areakm2": 13210,
+    "depthm": 60,
+    "reservoir": false,
+    "greatlake": false,
+    "namedperson": false,
+    "alps": false
+   }
+  },
+  {
+   "id": "lake-zurich",
+   "name": "Lake Zurich",
+   "aliases": [
+    "zurich",
+    "zurichsee"
+   ],
+   "pop": 20,
+   "tags": {
+    "continent": "europe",
+    "countries": 1,
+    "freshwater": true,
+    "areakm2": 88,
+    "depthm": 136,
+    "reservoir": false,
+    "greatlake": false,
+    "namedperson": false,
+    "alps": false
+   }
+  },
+  {
+   "id": "lake-kariba",
+   "name": "Lake Kariba",
+   "aliases": [
+    "kariba"
+   ],
+   "pop": 20,
+   "tags": {
+    "continent": "africa",
+    "countries": 2,
+    "freshwater": true,
+    "areakm2": 5580,
+    "depthm": 97,
+    "reservoir": true,
+    "greatlake": false,
+    "namedperson": false,
+    "alps": false
+   }
+  },
+  {
+   "id": "lake-onega",
+   "name": "Lake Onega",
+   "aliases": [
+    "onega"
+   ],
+   "pop": 15,
+   "tags": {
+    "continent": "europe",
+    "countries": 1,
+    "freshwater": true,
+    "areakm2": 9700,
+    "depthm": 127,
+    "reservoir": false,
+    "greatlake": false,
+    "namedperson": false,
+    "alps": false
+   }
+  },
+  {
+   "id": "hallstatter-see",
+   "name": "Hallstätter See",
+   "aliases": [
+    "lake hallstatt",
+    "hallstatt",
+    "hallstatter see"
+   ],
+   "pop": 15,
+   "tags": {
+    "continent": "europe",
+    "countries": 1,
+    "freshwater": true,
+    "areakm2": 8.6,
+    "depthm": 125,
+    "reservoir": false,
+    "greatlake": false,
+    "namedperson": false,
+    "alps": true
+   }
+  },
+  {
+   "id": "inle-lake",
+   "name": "Inle Lake",
+   "aliases": [
+    "inle"
+   ],
+   "pop": 15,
+   "tags": {
+    "continent": "asia",
+    "countries": 1,
+    "freshwater": true,
+    "areakm2": 116,
+    "depthm": 4,
+    "reservoir": false,
+    "greatlake": false,
+    "namedperson": false,
+    "alps": false
+   }
+  },
+  {
+   "id": "lake-kivu",
+   "name": "Lake Kivu",
+   "aliases": [
+    "kivu"
+   ],
+   "pop": 15,
+   "tags": {
+    "continent": "africa",
+    "countries": 2,
+    "freshwater": true,
+    "areakm2": 2700,
+    "depthm": 475,
+    "reservoir": false,
+    "greatlake": false,
+    "namedperson": false,
+    "alps": false
+   }
+  },
+  {
+   "id": "lake-albert",
+   "name": "Lake Albert",
+   "aliases": [
+    "albert"
+   ],
+   "pop": 15,
+   "tags": {
+    "continent": "africa",
+    "countries": 2,
+    "freshwater": true,
+    "areakm2": 5300,
+    "depthm": 58,
+    "reservoir": false,
+    "greatlake": false,
+    "namedperson": true,
+    "alps": false
+   }
+  },
+  {
+   "id": "lake-van",
+   "name": "Lake Van",
+   "aliases": [
+    "van"
+   ],
+   "pop": 15,
+   "tags": {
+    "continent": "asia",
+    "countries": 1,
+    "freshwater": false,
+    "areakm2": 3755,
+    "depthm": 451,
+    "reservoir": false,
+    "greatlake": false,
+    "namedperson": false,
+    "alps": false
+   }
+  },
+  {
+   "id": "issyk-kul",
+   "name": "Issyk-Kul",
+   "aliases": [
+    "issyk kul"
+   ],
+   "pop": 15,
+   "tags": {
+    "continent": "asia",
+    "countries": 1,
+    "freshwater": false,
+    "areakm2": 6236,
+    "depthm": 668,
+    "reservoir": false,
+    "greatlake": false,
+    "namedperson": false,
+    "alps": false
+   }
+  },
+  {
+   "id": "lake-atitlan",
+   "name": "Lake Atitlán",
+   "aliases": [
+    "atitlan",
+    "lake atitlan"
+   ],
+   "pop": 15,
+   "tags": {
+    "continent": "namerica",
+    "countries": 1,
+    "freshwater": true,
+    "areakm2": 130,
+    "depthm": 340,
+    "reservoir": false,
+    "greatlake": false,
+    "namedperson": false,
+    "alps": false
+   }
+  },
+  {
+   "id": "vanern",
+   "name": "Vänern",
+   "aliases": [
+    "lake vanern",
+    "vanern"
+   ],
+   "pop": 15,
+   "tags": {
+    "continent": "europe",
+    "countries": 1,
+    "freshwater": true,
+    "areakm2": 5650,
+    "depthm": 106,
+    "reservoir": false,
+    "greatlake": false,
+    "namedperson": false,
+    "alps": false
+   }
+  },
+  {
+   "id": "lake-lugano",
+   "name": "Lake Lugano",
+   "aliases": [
+    "lugano"
+   ],
+   "pop": 15,
+   "tags": {
+    "continent": "europe",
+    "countries": 2,
+    "freshwater": true,
+    "areakm2": 49,
+    "depthm": 288,
+    "reservoir": false,
+    "greatlake": false,
+    "namedperson": false,
+    "alps": true
+   }
+  },
+  {
+   "id": "lake-vostok",
+   "name": "Lake Vostok",
+   "aliases": [
+    "vostok"
+   ],
+   "pop": 15,
+   "tags": {
+    "continent": "antarctica",
+    "countries": 0,
+    "freshwater": true,
+    "areakm2": 12500,
+    "depthm": 900,
+    "reservoir": false,
+    "greatlake": false,
+    "namedperson": false,
+    "alps": false
+   }
+  },
+  {
+   "id": "lake-pontchartrain",
+   "name": "Lake Pontchartrain",
+   "aliases": [
+    "pontchartrain"
+   ],
+   "pop": 15,
+   "tags": {
+    "continent": "namerica",
+    "countries": 1,
+    "freshwater": false,
+    "areakm2": 1630,
+    "depthm": 4,
+    "reservoir": false,
+    "greatlake": false,
+    "namedperson": true,
+    "alps": false
+   }
+  },
+  {
+   "id": "salton-sea",
+   "name": "Salton Sea",
+   "pop": 15,
+   "tags": {
+    "continent": "namerica",
+    "countries": 1,
+    "freshwater": false,
+    "areakm2": 890,
+    "depthm": 13,
+    "reservoir": false,
+    "greatlake": false,
+    "namedperson": false,
+    "alps": false
+   }
+  },
+  {
+   "id": "lake-peipus",
+   "name": "Lake Peipus",
+   "aliases": [
+    "peipus"
+   ],
+   "pop": 10,
+   "tags": {
+    "continent": "europe",
+    "countries": 2,
+    "freshwater": true,
+    "areakm2": 3555,
+    "depthm": 15,
+    "reservoir": false,
+    "greatlake": false,
+    "namedperson": false,
+    "alps": false
+   }
+  },
+  {
+   "id": "saimaa",
+   "name": "Saimaa",
+   "aliases": [
+    "lake saimaa"
+   ],
+   "pop": 10,
+   "tags": {
+    "continent": "europe",
+    "countries": 1,
+    "freshwater": true,
+    "areakm2": 4400,
+    "depthm": 85,
+    "reservoir": false,
+    "greatlake": false,
+    "namedperson": false,
+    "alps": false
+   }
+  },
+  {
+   "id": "lake-natron",
+   "name": "Lake Natron",
+   "aliases": [
+    "natron"
+   ],
+   "pop": 10,
+   "tags": {
+    "continent": "africa",
+    "countries": 1,
+    "freshwater": false,
+    "areakm2": 1040,
+    "depthm": 3,
+    "reservoir": false,
+    "greatlake": false,
+    "namedperson": false,
+    "alps": false
+   }
+  },
+  {
+   "id": "lake-retba",
+   "name": "Lake Retba",
+   "aliases": [
+    "pink lake"
+   ],
+   "pop": 10,
+   "tags": {
+    "continent": "africa",
+    "countries": 1,
+    "freshwater": false,
+    "areakm2": 3,
+    "depthm": 3,
+    "reservoir": false,
+    "greatlake": false,
+    "namedperson": false,
+    "alps": false
+   }
+  },
+  {
+   "id": "lake-wakatipu",
+   "name": "Lake Wakatipu",
+   "aliases": [
+    "wakatipu"
+   ],
+   "pop": 10,
+   "tags": {
+    "continent": "oceania",
+    "countries": 1,
+    "freshwater": true,
+    "areakm2": 291,
+    "depthm": 380,
+    "reservoir": false,
+    "greatlake": false,
+    "namedperson": false,
+    "alps": false
+   }
+  }
+ ]
+}

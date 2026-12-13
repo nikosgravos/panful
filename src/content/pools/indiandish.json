@@ -1,0 +1,1668 @@
+{
+ "id": "indiandish",
+ "title": "Indian dishes",
+ "rules": "A dish, bread, snack, sweet or drink from Indian cooking, British curry-house favourites included (Tikka masala, Naan, Samosa, Mango lassi). Plain spices don't count. course = what it is: main (curries and dals), rice, bread (flatbreads and dosas), snack, side, condiment, dessert, drink. veggie = vegetarian as usually made. heat = how hot it usually is: mild, medium, hot. creamy = made with cream, yoghurt, butter sauce or coconut milk. tandoor = cooked in a tandoor oven. region = where it comes from: north, south, east, west (India), all (all over India), britain (invented in British curry houses). lentils = lentils, chickpeas or beans are a main ingredient. rice = made with rice (rice batter counts). fried = deep-fried. paneer = contains paneer. chicken = usually made with chicken. namedplace = its name is a place (Madras, Bombay, Hyderabadi).",
+ "source": "Hand-made list: scripts/pools/lists/indiandish.txt (npm run pool:list indiandish)",
+ "built": "2026-12-13",
+ "answers": [
+  {
+   "id": "chicken-tikka-masala",
+   "name": "Chicken tikka masala",
+   "aliases": [
+    "tikka masala",
+    "ctm"
+   ],
+   "pop": 95,
+   "tags": {
+    "course": "main",
+    "veggie": false,
+    "heat": "medium",
+    "creamy": true,
+    "tandoor": true,
+    "region": "britain",
+    "lentils": false,
+    "rice": false,
+    "fried": false,
+    "paneer": false,
+    "chicken": true,
+    "namedplace": false
+   }
+  },
+  {
+   "id": "naan",
+   "name": "Naan",
+   "aliases": [
+    "naan bread",
+    "nan"
+   ],
+   "pop": 95,
+   "tags": {
+    "course": "bread",
+    "veggie": true,
+    "heat": "mild",
+    "creamy": false,
+    "tandoor": true,
+    "region": "north",
+    "lentils": false,
+    "rice": false,
+    "fried": false,
+    "paneer": false,
+    "chicken": false,
+    "namedplace": false
+   }
+  },
+  {
+   "id": "butter-chicken",
+   "name": "Butter chicken",
+   "aliases": [
+    "murgh makhani"
+   ],
+   "pop": 90,
+   "tags": {
+    "course": "main",
+    "veggie": false,
+    "heat": "mild",
+    "creamy": true,
+    "tandoor": true,
+    "region": "north",
+    "lentils": false,
+    "rice": false,
+    "fried": false,
+    "paneer": false,
+    "chicken": true,
+    "namedplace": false
+   }
+  },
+  {
+   "id": "korma",
+   "name": "Korma",
+   "aliases": [
+    "chicken korma"
+   ],
+   "pop": 85,
+   "tags": {
+    "course": "main",
+    "veggie": false,
+    "heat": "mild",
+    "creamy": true,
+    "tandoor": false,
+    "region": "north",
+    "lentils": false,
+    "rice": false,
+    "fried": false,
+    "paneer": false,
+    "chicken": true,
+    "namedplace": false
+   }
+  },
+  {
+   "id": "biryani",
+   "name": "Biryani",
+   "aliases": [
+    "biriyani",
+    "chicken biryani"
+   ],
+   "pop": 85,
+   "tags": {
+    "course": "rice",
+    "veggie": false,
+    "heat": "medium",
+    "creamy": false,
+    "tandoor": false,
+    "region": "north",
+    "lentils": false,
+    "rice": true,
+    "fried": false,
+    "paneer": false,
+    "chicken": true,
+    "namedplace": false
+   }
+  },
+  {
+   "id": "samosa",
+   "name": "Samosa",
+   "aliases": [
+    "samosas"
+   ],
+   "pop": 85,
+   "tags": {
+    "course": "snack",
+    "veggie": true,
+    "heat": "medium",
+    "creamy": false,
+    "tandoor": false,
+    "region": "north",
+    "lentils": false,
+    "rice": false,
+    "fried": true,
+    "paneer": false,
+    "chicken": false,
+    "namedplace": false
+   }
+  },
+  {
+   "id": "vindaloo",
+   "name": "Vindaloo",
+   "pop": 80,
+   "tags": {
+    "course": "main",
+    "veggie": false,
+    "heat": "hot",
+    "creamy": false,
+    "tandoor": false,
+    "region": "west",
+    "lentils": false,
+    "rice": false,
+    "fried": false,
+    "paneer": false,
+    "chicken": false,
+    "namedplace": false
+   }
+  },
+  {
+   "id": "onion-bhaji",
+   "name": "Onion bhaji",
+   "aliases": [
+    "bhaji",
+    "onion bhajis"
+   ],
+   "pop": 75,
+   "tags": {
+    "course": "snack",
+    "veggie": true,
+    "heat": "medium",
+    "creamy": false,
+    "tandoor": false,
+    "region": "west",
+    "lentils": false,
+    "rice": false,
+    "fried": true,
+    "paneer": false,
+    "chicken": false,
+    "namedplace": false
+   }
+  },
+  {
+   "id": "tandoori-chicken",
+   "name": "Tandoori chicken",
+   "pop": 75,
+   "tags": {
+    "course": "main",
+    "veggie": false,
+    "heat": "medium",
+    "creamy": false,
+    "tandoor": true,
+    "region": "north",
+    "lentils": false,
+    "rice": false,
+    "fried": false,
+    "paneer": false,
+    "chicken": true,
+    "namedplace": false
+   }
+  },
+  {
+   "id": "dal",
+   "name": "Dal",
+   "aliases": [
+    "daal",
+    "dhal",
+    "lentil curry",
+    "tarka dal"
+   ],
+   "pop": 70,
+   "tags": {
+    "course": "main",
+    "veggie": true,
+    "heat": "medium",
+    "creamy": false,
+    "tandoor": false,
+    "region": "all",
+    "lentils": true,
+    "rice": false,
+    "fried": false,
+    "paneer": false,
+    "chicken": false,
+    "namedplace": false
+   }
+  },
+  {
+   "id": "poppadoms",
+   "name": "Poppadoms",
+   "aliases": [
+    "poppadom",
+    "papadum",
+    "papad"
+   ],
+   "pop": 65,
+   "tags": {
+    "course": "side",
+    "veggie": true,
+    "heat": "mild",
+    "creamy": false,
+    "tandoor": false,
+    "region": "all",
+    "lentils": true,
+    "rice": false,
+    "fried": true,
+    "paneer": false,
+    "chicken": false,
+    "namedplace": false
+   }
+  },
+  {
+   "id": "pakora",
+   "name": "Pakora",
+   "aliases": [
+    "pakoras"
+   ],
+   "pop": 60,
+   "tags": {
+    "course": "snack",
+    "veggie": true,
+    "heat": "medium",
+    "creamy": false,
+    "tandoor": false,
+    "region": "north",
+    "lentils": false,
+    "rice": false,
+    "fried": true,
+    "paneer": false,
+    "chicken": false,
+    "namedplace": false
+   }
+  },
+  {
+   "id": "chicken-tikka",
+   "name": "Chicken tikka",
+   "pop": 60,
+   "tags": {
+    "course": "main",
+    "veggie": false,
+    "heat": "medium",
+    "creamy": false,
+    "tandoor": true,
+    "region": "north",
+    "lentils": false,
+    "rice": false,
+    "fried": false,
+    "paneer": false,
+    "chicken": true,
+    "namedplace": false
+   }
+  },
+  {
+   "id": "saag-paneer",
+   "name": "Saag paneer",
+   "aliases": [
+    "palak paneer",
+    "saag"
+   ],
+   "pop": 60,
+   "tags": {
+    "course": "main",
+    "veggie": true,
+    "heat": "mild",
+    "creamy": true,
+    "tandoor": false,
+    "region": "north",
+    "lentils": false,
+    "rice": false,
+    "fried": false,
+    "paneer": true,
+    "chicken": false,
+    "namedplace": false
+   }
+  },
+  {
+   "id": "chana-masala",
+   "name": "Chana masala",
+   "aliases": [
+    "chole",
+    "chickpea curry"
+   ],
+   "pop": 60,
+   "tags": {
+    "course": "main",
+    "veggie": true,
+    "heat": "medium",
+    "creamy": false,
+    "tandoor": false,
+    "region": "north",
+    "lentils": true,
+    "rice": false,
+    "fried": false,
+    "paneer": false,
+    "chicken": false,
+    "namedplace": false
+   }
+  },
+  {
+   "id": "pilau-rice",
+   "name": "Pilau rice",
+   "aliases": [
+    "pilau",
+    "pilaf",
+    "pulao"
+   ],
+   "pop": 60,
+   "tags": {
+    "course": "rice",
+    "veggie": true,
+    "heat": "mild",
+    "creamy": false,
+    "tandoor": false,
+    "region": "north",
+    "lentils": false,
+    "rice": true,
+    "fried": false,
+    "paneer": false,
+    "chicken": false,
+    "namedplace": false
+   }
+  },
+  {
+   "id": "dosa",
+   "name": "Dosa",
+   "aliases": [
+    "masala dosa",
+    "dosai"
+   ],
+   "pop": 60,
+   "tags": {
+    "course": "bread",
+    "veggie": true,
+    "heat": "mild",
+    "creamy": false,
+    "tandoor": false,
+    "region": "south",
+    "lentils": true,
+    "rice": true,
+    "fried": false,
+    "paneer": false,
+    "chicken": false,
+    "namedplace": false
+   }
+  },
+  {
+   "id": "chapati",
+   "name": "Chapati",
+   "aliases": [
+    "chapatti",
+    "roti"
+   ],
+   "pop": 60,
+   "tags": {
+    "course": "bread",
+    "veggie": true,
+    "heat": "mild",
+    "creamy": false,
+    "tandoor": false,
+    "region": "all",
+    "lentils": false,
+    "rice": false,
+    "fried": false,
+    "paneer": false,
+    "chicken": false,
+    "namedplace": false
+   }
+  },
+  {
+   "id": "madras",
+   "name": "Madras",
+   "aliases": [
+    "madras curry",
+    "chicken madras"
+   ],
+   "pop": 55,
+   "tags": {
+    "course": "main",
+    "veggie": false,
+    "heat": "hot",
+    "creamy": false,
+    "tandoor": false,
+    "region": "britain",
+    "lentils": false,
+    "rice": false,
+    "fried": false,
+    "paneer": false,
+    "chicken": true,
+    "namedplace": true
+   }
+  },
+  {
+   "id": "jalfrezi",
+   "name": "Jalfrezi",
+   "aliases": [
+    "chicken jalfrezi"
+   ],
+   "pop": 55,
+   "tags": {
+    "course": "main",
+    "veggie": false,
+    "heat": "hot",
+    "creamy": false,
+    "tandoor": false,
+    "region": "east",
+    "lentils": false,
+    "rice": false,
+    "fried": false,
+    "paneer": false,
+    "chicken": true,
+    "namedplace": false
+   }
+  },
+  {
+   "id": "rogan-josh",
+   "name": "Rogan josh",
+   "aliases": [
+    "lamb rogan josh"
+   ],
+   "pop": 55,
+   "tags": {
+    "course": "main",
+    "veggie": false,
+    "heat": "medium",
+    "creamy": true,
+    "tandoor": false,
+    "region": "north",
+    "lentils": false,
+    "rice": false,
+    "fried": false,
+    "paneer": false,
+    "chicken": false,
+    "namedplace": false
+   }
+  },
+  {
+   "id": "mango-chutney",
+   "name": "Mango chutney",
+   "aliases": [
+    "chutney"
+   ],
+   "pop": 55,
+   "tags": {
+    "course": "condiment",
+    "veggie": true,
+    "heat": "mild",
+    "creamy": false,
+    "tandoor": false,
+    "region": "all",
+    "lentils": false,
+    "rice": false,
+    "fried": false,
+    "paneer": false,
+    "chicken": false,
+    "namedplace": false
+   }
+  },
+  {
+   "id": "mango-lassi",
+   "name": "Mango lassi",
+   "aliases": [
+    "lassi"
+   ],
+   "pop": 55,
+   "tags": {
+    "course": "drink",
+    "veggie": true,
+    "heat": "mild",
+    "creamy": true,
+    "tandoor": false,
+    "region": "north",
+    "lentils": false,
+    "rice": false,
+    "fried": false,
+    "paneer": false,
+    "chicken": false,
+    "namedplace": false
+   }
+  },
+  {
+   "id": "masala-chai",
+   "name": "Masala chai",
+   "aliases": [
+    "chai",
+    "chai tea"
+   ],
+   "pop": 55,
+   "tags": {
+    "course": "drink",
+    "veggie": true,
+    "heat": "mild",
+    "creamy": false,
+    "tandoor": false,
+    "region": "all",
+    "lentils": false,
+    "rice": false,
+    "fried": false,
+    "paneer": false,
+    "chicken": false,
+    "namedplace": false
+   }
+  },
+  {
+   "id": "aloo-gobi",
+   "name": "Aloo gobi",
+   "pop": 50,
+   "tags": {
+    "course": "main",
+    "veggie": true,
+    "heat": "medium",
+    "creamy": false,
+    "tandoor": false,
+    "region": "north",
+    "lentils": false,
+    "rice": false,
+    "fried": false,
+    "paneer": false,
+    "chicken": false,
+    "namedplace": false
+   }
+  },
+  {
+   "id": "paratha",
+   "name": "Paratha",
+   "aliases": [
+    "parotta",
+    "aloo paratha"
+   ],
+   "pop": 50,
+   "tags": {
+    "course": "bread",
+    "veggie": true,
+    "heat": "mild",
+    "creamy": false,
+    "tandoor": false,
+    "region": "north",
+    "lentils": false,
+    "rice": false,
+    "fried": false,
+    "paneer": false,
+    "chicken": false,
+    "namedplace": false
+   }
+  },
+  {
+   "id": "garlic-naan",
+   "name": "Garlic naan",
+   "pop": 50,
+   "tags": {
+    "course": "bread",
+    "veggie": true,
+    "heat": "mild",
+    "creamy": false,
+    "tandoor": true,
+    "region": "north",
+    "lentils": false,
+    "rice": false,
+    "fried": false,
+    "paneer": false,
+    "chicken": false,
+    "namedplace": false
+   }
+  },
+  {
+   "id": "raita",
+   "name": "Raita",
+   "pop": 50,
+   "tags": {
+    "course": "condiment",
+    "veggie": true,
+    "heat": "mild",
+    "creamy": true,
+    "tandoor": false,
+    "region": "all",
+    "lentils": false,
+    "rice": false,
+    "fried": false,
+    "paneer": false,
+    "chicken": false,
+    "namedplace": false
+   }
+  },
+  {
+   "id": "gulab-jamun",
+   "name": "Gulab jamun",
+   "pop": 50,
+   "tags": {
+    "course": "dessert",
+    "veggie": true,
+    "heat": "mild",
+    "creamy": false,
+    "tandoor": false,
+    "region": "north",
+    "lentils": false,
+    "rice": false,
+    "fried": true,
+    "paneer": false,
+    "chicken": false,
+    "namedplace": false
+   }
+  },
+  {
+   "id": "bombay-potatoes",
+   "name": "Bombay potatoes",
+   "aliases": [
+    "bombay aloo"
+   ],
+   "pop": 45,
+   "tags": {
+    "course": "side",
+    "veggie": true,
+    "heat": "medium",
+    "creamy": false,
+    "tandoor": false,
+    "region": "britain",
+    "lentils": false,
+    "rice": false,
+    "fried": false,
+    "paneer": false,
+    "chicken": false,
+    "namedplace": true
+   }
+  },
+  {
+   "id": "balti",
+   "name": "Balti",
+   "pop": 45,
+   "tags": {
+    "course": "main",
+    "veggie": false,
+    "heat": "medium",
+    "creamy": false,
+    "tandoor": false,
+    "region": "britain",
+    "lentils": false,
+    "rice": false,
+    "fried": false,
+    "paneer": false,
+    "chicken": true,
+    "namedplace": false
+   }
+  },
+  {
+   "id": "kulfi",
+   "name": "Kulfi",
+   "pop": 45,
+   "tags": {
+    "course": "dessert",
+    "veggie": true,
+    "heat": "mild",
+    "creamy": true,
+    "tandoor": false,
+    "region": "north",
+    "lentils": false,
+    "rice": false,
+    "fried": false,
+    "paneer": false,
+    "chicken": false,
+    "namedplace": false
+   }
+  },
+  {
+   "id": "idli",
+   "name": "Idli",
+   "aliases": [
+    "idly"
+   ],
+   "pop": 40,
+   "tags": {
+    "course": "snack",
+    "veggie": true,
+    "heat": "mild",
+    "creamy": false,
+    "tandoor": false,
+    "region": "south",
+    "lentils": true,
+    "rice": true,
+    "fried": false,
+    "paneer": false,
+    "chicken": false,
+    "namedplace": false
+   }
+  },
+  {
+   "id": "paneer-tikka",
+   "name": "Paneer tikka",
+   "pop": 40,
+   "tags": {
+    "course": "snack",
+    "veggie": true,
+    "heat": "medium",
+    "creamy": false,
+    "tandoor": true,
+    "region": "north",
+    "lentils": false,
+    "rice": false,
+    "fried": false,
+    "paneer": true,
+    "chicken": false,
+    "namedplace": false
+   }
+  },
+  {
+   "id": "jalebi",
+   "name": "Jalebi",
+   "pop": 40,
+   "tags": {
+    "course": "dessert",
+    "veggie": true,
+    "heat": "mild",
+    "creamy": false,
+    "tandoor": false,
+    "region": "north",
+    "lentils": false,
+    "rice": false,
+    "fried": true,
+    "paneer": false,
+    "chicken": false,
+    "namedplace": false
+   }
+  },
+  {
+   "id": "pani-puri",
+   "name": "Pani puri",
+   "aliases": [
+    "golgappa",
+    "puchka"
+   ],
+   "pop": 40,
+   "tags": {
+    "course": "snack",
+    "veggie": true,
+    "heat": "hot",
+    "creamy": false,
+    "tandoor": false,
+    "region": "north",
+    "lentils": true,
+    "rice": false,
+    "fried": true,
+    "paneer": false,
+    "chicken": false,
+    "namedplace": false
+   }
+  },
+  {
+   "id": "seekh-kebab",
+   "name": "Seekh kebab",
+   "aliases": [
+    "sheekh kebab"
+   ],
+   "pop": 40,
+   "tags": {
+    "course": "snack",
+    "veggie": false,
+    "heat": "medium",
+    "creamy": false,
+    "tandoor": true,
+    "region": "north",
+    "lentils": false,
+    "rice": false,
+    "fried": false,
+    "paneer": false,
+    "chicken": false,
+    "namedplace": false
+   }
+  },
+  {
+   "id": "keema",
+   "name": "Keema",
+   "aliases": [
+    "keema matar"
+   ],
+   "pop": 35,
+   "tags": {
+    "course": "main",
+    "veggie": false,
+    "heat": "medium",
+    "creamy": false,
+    "tandoor": false,
+    "region": "north",
+    "lentils": false,
+    "rice": false,
+    "fried": false,
+    "paneer": false,
+    "chicken": false,
+    "namedplace": false
+   }
+  },
+  {
+   "id": "jeera-rice",
+   "name": "Jeera rice",
+   "aliases": [
+    "cumin rice"
+   ],
+   "pop": 35,
+   "tags": {
+    "course": "rice",
+    "veggie": true,
+    "heat": "mild",
+    "creamy": false,
+    "tandoor": false,
+    "region": "north",
+    "lentils": false,
+    "rice": true,
+    "fried": false,
+    "paneer": false,
+    "chicken": false,
+    "namedplace": false
+   }
+  },
+  {
+   "id": "sambar",
+   "name": "Sambar",
+   "aliases": [
+    "sambhar"
+   ],
+   "pop": 35,
+   "tags": {
+    "course": "side",
+    "veggie": true,
+    "heat": "medium",
+    "creamy": false,
+    "tandoor": false,
+    "region": "south",
+    "lentils": true,
+    "rice": false,
+    "fried": false,
+    "paneer": false,
+    "chicken": false,
+    "namedplace": false
+   }
+  },
+  {
+   "id": "peshwari-naan",
+   "name": "Peshwari naan",
+   "aliases": [
+    "peshwari"
+   ],
+   "pop": 35,
+   "tags": {
+    "course": "bread",
+    "veggie": true,
+    "heat": "mild",
+    "creamy": false,
+    "tandoor": true,
+    "region": "britain",
+    "lentils": false,
+    "rice": false,
+    "fried": false,
+    "paneer": false,
+    "chicken": false,
+    "namedplace": true
+   }
+  },
+  {
+   "id": "kheer",
+   "name": "Kheer",
+   "aliases": [
+    "rice pudding"
+   ],
+   "pop": 35,
+   "tags": {
+    "course": "dessert",
+    "veggie": true,
+    "heat": "mild",
+    "creamy": true,
+    "tandoor": false,
+    "region": "all",
+    "lentils": false,
+    "rice": true,
+    "fried": false,
+    "paneer": false,
+    "chicken": false,
+    "namedplace": false
+   }
+  },
+  {
+   "id": "pav-bhaji",
+   "name": "Pav bhaji",
+   "pop": 35,
+   "tags": {
+    "course": "main",
+    "veggie": true,
+    "heat": "medium",
+    "creamy": false,
+    "tandoor": false,
+    "region": "west",
+    "lentils": false,
+    "rice": false,
+    "fried": false,
+    "paneer": false,
+    "chicken": false,
+    "namedplace": false
+   }
+  },
+  {
+   "id": "dal-makhani",
+   "name": "Dal makhani",
+   "aliases": [
+    "dahl makhani"
+   ],
+   "pop": 35,
+   "tags": {
+    "course": "main",
+    "veggie": true,
+    "heat": "mild",
+    "creamy": true,
+    "tandoor": false,
+    "region": "north",
+    "lentils": true,
+    "rice": false,
+    "fried": false,
+    "paneer": false,
+    "chicken": false,
+    "namedplace": false
+   }
+  },
+  {
+   "id": "matar-paneer",
+   "name": "Matar paneer",
+   "aliases": [
+    "mutter paneer"
+   ],
+   "pop": 35,
+   "tags": {
+    "course": "main",
+    "veggie": true,
+    "heat": "medium",
+    "creamy": false,
+    "tandoor": false,
+    "region": "north",
+    "lentils": false,
+    "rice": false,
+    "fried": false,
+    "paneer": true,
+    "chicken": false,
+    "namedplace": false
+   }
+  },
+  {
+   "id": "paneer-butter-masala",
+   "name": "Paneer butter masala",
+   "aliases": [
+    "paneer makhani"
+   ],
+   "pop": 35,
+   "tags": {
+    "course": "main",
+    "veggie": true,
+    "heat": "mild",
+    "creamy": true,
+    "tandoor": false,
+    "region": "north",
+    "lentils": false,
+    "rice": false,
+    "fried": false,
+    "paneer": true,
+    "chicken": false,
+    "namedplace": false
+   }
+  },
+  {
+   "id": "phall",
+   "name": "Phall",
+   "aliases": [
+    "phaal"
+   ],
+   "pop": 30,
+   "tags": {
+    "course": "main",
+    "veggie": false,
+    "heat": "hot",
+    "creamy": false,
+    "tandoor": false,
+    "region": "britain",
+    "lentils": false,
+    "rice": false,
+    "fried": false,
+    "paneer": false,
+    "chicken": true,
+    "namedplace": false
+   }
+  },
+  {
+   "id": "dopiaza",
+   "name": "Dopiaza",
+   "pop": 30,
+   "tags": {
+    "course": "main",
+    "veggie": false,
+    "heat": "medium",
+    "creamy": false,
+    "tandoor": false,
+    "region": "north",
+    "lentils": false,
+    "rice": false,
+    "fried": false,
+    "paneer": false,
+    "chicken": true,
+    "namedplace": false
+   }
+  },
+  {
+   "id": "dhansak",
+   "name": "Dhansak",
+   "pop": 30,
+   "tags": {
+    "course": "main",
+    "veggie": false,
+    "heat": "medium",
+    "creamy": false,
+    "tandoor": false,
+    "region": "west",
+    "lentils": true,
+    "rice": false,
+    "fried": false,
+    "paneer": false,
+    "chicken": true,
+    "namedplace": false
+   }
+  },
+  {
+   "id": "bhuna",
+   "name": "Bhuna",
+   "pop": 30,
+   "tags": {
+    "course": "main",
+    "veggie": false,
+    "heat": "medium",
+    "creamy": false,
+    "tandoor": false,
+    "region": "east",
+    "lentils": false,
+    "rice": false,
+    "fried": false,
+    "paneer": false,
+    "chicken": true,
+    "namedplace": false
+   }
+  },
+  {
+   "id": "vada",
+   "name": "Vada",
+   "aliases": [
+    "medu vada"
+   ],
+   "pop": 30,
+   "tags": {
+    "course": "snack",
+    "veggie": true,
+    "heat": "mild",
+    "creamy": false,
+    "tandoor": false,
+    "region": "south",
+    "lentils": true,
+    "rice": false,
+    "fried": true,
+    "paneer": false,
+    "chicken": false,
+    "namedplace": false
+   }
+  },
+  {
+   "id": "puri",
+   "name": "Puri",
+   "aliases": [
+    "poori"
+   ],
+   "pop": 30,
+   "tags": {
+    "course": "bread",
+    "veggie": true,
+    "heat": "mild",
+    "creamy": false,
+    "tandoor": false,
+    "region": "all",
+    "lentils": false,
+    "rice": false,
+    "fried": true,
+    "paneer": false,
+    "chicken": false,
+    "namedplace": false
+   }
+  },
+  {
+   "id": "lime-pickle",
+   "name": "Lime pickle",
+   "aliases": [
+    "pickle",
+    "achar"
+   ],
+   "pop": 30,
+   "tags": {
+    "course": "condiment",
+    "veggie": true,
+    "heat": "hot",
+    "creamy": false,
+    "tandoor": false,
+    "region": "all",
+    "lentils": false,
+    "rice": false,
+    "fried": false,
+    "paneer": false,
+    "chicken": false,
+    "namedplace": false
+   }
+  },
+  {
+   "id": "ladoo",
+   "name": "Ladoo",
+   "aliases": [
+    "laddu",
+    "laddoo"
+   ],
+   "pop": 30,
+   "tags": {
+    "course": "dessert",
+    "veggie": true,
+    "heat": "mild",
+    "creamy": false,
+    "tandoor": false,
+    "region": "all",
+    "lentils": false,
+    "rice": false,
+    "fried": false,
+    "paneer": false,
+    "chicken": false,
+    "namedplace": false
+   }
+  },
+  {
+   "id": "halwa",
+   "name": "Halwa",
+   "aliases": [
+    "gajar halwa",
+    "carrot halwa"
+   ],
+   "pop": 30,
+   "tags": {
+    "course": "dessert",
+    "veggie": true,
+    "heat": "mild",
+    "creamy": false,
+    "tandoor": false,
+    "region": "north",
+    "lentils": false,
+    "rice": false,
+    "fried": false,
+    "paneer": false,
+    "chicken": false,
+    "namedplace": false
+   }
+  },
+  {
+   "id": "bhel-puri",
+   "name": "Bhel puri",
+   "aliases": [
+    "bhelpuri"
+   ],
+   "pop": 30,
+   "tags": {
+    "course": "snack",
+    "veggie": true,
+    "heat": "medium",
+    "creamy": false,
+    "tandoor": false,
+    "region": "west",
+    "lentils": false,
+    "rice": true,
+    "fried": false,
+    "paneer": false,
+    "chicken": false,
+    "namedplace": false
+   }
+  },
+  {
+   "id": "vada-pav",
+   "name": "Vada pav",
+   "pop": 30,
+   "tags": {
+    "course": "snack",
+    "veggie": true,
+    "heat": "medium",
+    "creamy": false,
+    "tandoor": false,
+    "region": "west",
+    "lentils": false,
+    "rice": false,
+    "fried": true,
+    "paneer": false,
+    "chicken": false,
+    "namedplace": false
+   }
+  },
+  {
+   "id": "rajma",
+   "name": "Rajma",
+   "aliases": [
+    "rajma chawal"
+   ],
+   "pop": 30,
+   "tags": {
+    "course": "main",
+    "veggie": true,
+    "heat": "medium",
+    "creamy": false,
+    "tandoor": false,
+    "region": "north",
+    "lentils": true,
+    "rice": false,
+    "fried": false,
+    "paneer": false,
+    "chicken": false,
+    "namedplace": false
+   }
+  },
+  {
+   "id": "malai-kofta",
+   "name": "Malai kofta",
+   "aliases": [
+    "kofta curry"
+   ],
+   "pop": 30,
+   "tags": {
+    "course": "main",
+    "veggie": true,
+    "heat": "mild",
+    "creamy": true,
+    "tandoor": false,
+    "region": "north",
+    "lentils": false,
+    "rice": false,
+    "fried": true,
+    "paneer": true,
+    "chicken": false,
+    "namedplace": false
+   }
+  },
+  {
+   "id": "kadai-chicken",
+   "name": "Kadai chicken",
+   "aliases": [
+    "karahi chicken",
+    "karahi"
+   ],
+   "pop": 30,
+   "tags": {
+    "course": "main",
+    "veggie": false,
+    "heat": "hot",
+    "creamy": false,
+    "tandoor": false,
+    "region": "north",
+    "lentils": false,
+    "rice": false,
+    "fried": false,
+    "paneer": false,
+    "chicken": true,
+    "namedplace": false
+   }
+  },
+  {
+   "id": "chicken-65",
+   "name": "Chicken 65",
+   "pop": 30,
+   "tags": {
+    "course": "snack",
+    "veggie": false,
+    "heat": "hot",
+    "creamy": false,
+    "tandoor": false,
+    "region": "south",
+    "lentils": false,
+    "rice": false,
+    "fried": true,
+    "paneer": false,
+    "chicken": true,
+    "namedplace": false
+   }
+  },
+  {
+   "id": "goan-fish-curry",
+   "name": "Goan fish curry",
+   "aliases": [
+    "fish curry"
+   ],
+   "pop": 30,
+   "tags": {
+    "course": "main",
+    "veggie": false,
+    "heat": "hot",
+    "creamy": true,
+    "tandoor": false,
+    "region": "west",
+    "lentils": false,
+    "rice": false,
+    "fried": false,
+    "paneer": false,
+    "chicken": false,
+    "namedplace": true
+   }
+  },
+  {
+   "id": "hyderabadi-biryani",
+   "name": "Hyderabadi biryani",
+   "pop": 30,
+   "tags": {
+    "course": "rice",
+    "veggie": false,
+    "heat": "medium",
+    "creamy": false,
+    "tandoor": false,
+    "region": "south",
+    "lentils": false,
+    "rice": true,
+    "fried": false,
+    "paneer": false,
+    "chicken": false,
+    "namedplace": true
+   }
+  },
+  {
+   "id": "aloo-tikki",
+   "name": "Aloo tikki",
+   "pop": 30,
+   "tags": {
+    "course": "snack",
+    "veggie": true,
+    "heat": "medium",
+    "creamy": false,
+    "tandoor": false,
+    "region": "north",
+    "lentils": false,
+    "rice": false,
+    "fried": false,
+    "paneer": false,
+    "chicken": false,
+    "namedplace": false
+   }
+  },
+  {
+   "id": "pasanda",
+   "name": "Pasanda",
+   "pop": 25,
+   "tags": {
+    "course": "main",
+    "veggie": false,
+    "heat": "mild",
+    "creamy": true,
+    "tandoor": false,
+    "region": "north",
+    "lentils": false,
+    "rice": false,
+    "fried": false,
+    "paneer": false,
+    "chicken": false,
+    "namedplace": false
+   }
+  },
+  {
+   "id": "lemon-rice",
+   "name": "Lemon rice",
+   "pop": 25,
+   "tags": {
+    "course": "rice",
+    "veggie": true,
+    "heat": "mild",
+    "creamy": false,
+    "tandoor": false,
+    "region": "south",
+    "lentils": false,
+    "rice": true,
+    "fried": false,
+    "paneer": false,
+    "chicken": false,
+    "namedplace": false
+   }
+  },
+  {
+   "id": "bhatura",
+   "name": "Bhatura",
+   "aliases": [
+    "chole bhature"
+   ],
+   "pop": 25,
+   "tags": {
+    "course": "bread",
+    "veggie": true,
+    "heat": "mild",
+    "creamy": false,
+    "tandoor": false,
+    "region": "north",
+    "lentils": false,
+    "rice": false,
+    "fried": true,
+    "paneer": false,
+    "chicken": false,
+    "namedplace": false
+   }
+  },
+  {
+   "id": "keema-naan",
+   "name": "Keema naan",
+   "pop": 25,
+   "tags": {
+    "course": "bread",
+    "veggie": false,
+    "heat": "mild",
+    "creamy": false,
+    "tandoor": true,
+    "region": "north",
+    "lentils": false,
+    "rice": false,
+    "fried": false,
+    "paneer": false,
+    "chicken": false,
+    "namedplace": false
+   }
+  },
+  {
+   "id": "rasgulla",
+   "name": "Rasgulla",
+   "aliases": [
+    "rasgolla",
+    "rosogolla"
+   ],
+   "pop": 25,
+   "tags": {
+    "course": "dessert",
+    "veggie": true,
+    "heat": "mild",
+    "creamy": false,
+    "tandoor": false,
+    "region": "east",
+    "lentils": false,
+    "rice": false,
+    "fried": false,
+    "paneer": false,
+    "chicken": false,
+    "namedplace": false
+   }
+  },
+  {
+   "id": "barfi",
+   "name": "Barfi",
+   "aliases": [
+    "burfi"
+   ],
+   "pop": 25,
+   "tags": {
+    "course": "dessert",
+    "veggie": true,
+    "heat": "mild",
+    "creamy": false,
+    "tandoor": false,
+    "region": "all",
+    "lentils": false,
+    "rice": false,
+    "fried": false,
+    "paneer": false,
+    "chicken": false,
+    "namedplace": false
+   }
+  },
+  {
+   "id": "kachori",
+   "name": "Kachori",
+   "pop": 25,
+   "tags": {
+    "course": "snack",
+    "veggie": true,
+    "heat": "medium",
+    "creamy": false,
+    "tandoor": false,
+    "region": "north",
+    "lentils": true,
+    "rice": false,
+    "fried": true,
+    "paneer": false,
+    "chicken": false,
+    "namedplace": false
+   }
+  },
+  {
+   "id": "pathia",
+   "name": "Pathia",
+   "aliases": [
+    "patia"
+   ],
+   "pop": 20,
+   "tags": {
+    "course": "main",
+    "veggie": false,
+    "heat": "hot",
+    "creamy": false,
+    "tandoor": false,
+    "region": "west",
+    "lentils": false,
+    "rice": false,
+    "fried": false,
+    "paneer": false,
+    "chicken": true,
+    "namedplace": false
+   }
+  },
+  {
+   "id": "uttapam",
+   "name": "Uttapam",
+   "pop": 20,
+   "tags": {
+    "course": "bread",
+    "veggie": true,
+    "heat": "mild",
+    "creamy": false,
+    "tandoor": false,
+    "region": "south",
+    "lentils": true,
+    "rice": true,
+    "fried": false,
+    "paneer": false,
+    "chicken": false,
+    "namedplace": false
+   }
+  },
+  {
+   "id": "rasam",
+   "name": "Rasam",
+   "pop": 20,
+   "tags": {
+    "course": "side",
+    "veggie": true,
+    "heat": "hot",
+    "creamy": false,
+    "tandoor": false,
+    "region": "south",
+    "lentils": false,
+    "rice": false,
+    "fried": false,
+    "paneer": false,
+    "chicken": false,
+    "namedplace": false
+   }
+  },
+  {
+   "id": "shahi-paneer",
+   "name": "Shahi paneer",
+   "pop": 20,
+   "tags": {
+    "course": "main",
+    "veggie": true,
+    "heat": "mild",
+    "creamy": true,
+    "tandoor": false,
+    "region": "north",
+    "lentils": false,
+    "rice": false,
+    "fried": false,
+    "paneer": true,
+    "chicken": false,
+    "namedplace": false
+   }
+  },
+  {
+   "id": "chettinad-chicken",
+   "name": "Chettinad chicken",
+   "aliases": [
+    "chettinad"
+   ],
+   "pop": 20,
+   "tags": {
+    "course": "main",
+    "veggie": false,
+    "heat": "hot",
+    "creamy": false,
+    "tandoor": false,
+    "region": "south",
+    "lentils": false,
+    "rice": false,
+    "fried": false,
+    "paneer": false,
+    "chicken": true,
+    "namedplace": true
+   }
+  },
+  {
+   "id": "shami-kebab",
+   "name": "Shami kebab",
+   "pop": 20,
+   "tags": {
+    "course": "snack",
+    "veggie": false,
+    "heat": "medium",
+    "creamy": false,
+    "tandoor": false,
+    "region": "north",
+    "lentils": true,
+    "rice": false,
+    "fried": false,
+    "paneer": false,
+    "chicken": false,
+    "namedplace": false
+   }
+  },
+  {
+   "id": "chicken-shashlik",
+   "name": "Chicken shashlik",
+   "aliases": [
+    "shashlik"
+   ],
+   "pop": 20,
+   "tags": {
+    "course": "main",
+    "veggie": false,
+    "heat": "medium",
+    "creamy": false,
+    "tandoor": true,
+    "region": "britain",
+    "lentils": false,
+    "rice": false,
+    "fried": false,
+    "paneer": false,
+    "chicken": true,
+    "namedplace": false
+   }
+  }
+ ]
+}

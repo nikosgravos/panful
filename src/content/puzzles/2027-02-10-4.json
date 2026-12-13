@@ -1,0 +1,50 @@
+{
+  "id": "indie-gentle",
+  "area": "games",
+  "prompt": "Name an indie game",
+  "poolId": "indie",
+  "difficulty": "medium",
+  "vein": "Peaceful non-American indies with animal heroes",
+  "filters": [
+    {
+      "rule": "Not made in the USA",
+      "test": {
+        "tag": "fromcountry",
+        "op": "!=",
+        "value": "usa"
+      }
+    },
+    {
+      "rule": "Not a platform game",
+      "test": {
+        "tag": "genre",
+        "op": "!=",
+        "value": "platformer"
+      }
+    },
+    {
+      "rule": "No fighting enemies",
+      "test": {
+        "tag": "combat",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Out before 2020",
+      "test": {
+        "tag": "year",
+        "op": "<",
+        "value": 2020
+      }
+    },
+    {
+      "rule": "The hero is an animal",
+      "test": {
+        "tag": "animalhero",
+        "op": "==",
+        "value": true
+      }
+    }
+  ]
+}

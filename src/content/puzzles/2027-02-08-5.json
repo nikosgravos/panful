@@ -1,0 +1,50 @@
+{
+  "id": "baseballer-mvps",
+  "area": "sport",
+  "prompt": "Name a baseball player",
+  "poolId": "baseballer",
+  "difficulty": "hard",
+  "vein": "Old Hall of Fame MVPs who weren't outfielders",
+  "filters": [
+    {
+      "rule": "Not an outfielder",
+      "test": {
+        "tag": "position",
+        "op": "!=",
+        "value": "outfield"
+      }
+    },
+    {
+      "rule": "Played for more than one club",
+      "test": {
+        "tag": "oneclub",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "In the Hall of Fame",
+      "test": {
+        "tag": "hof",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "Not a 1980–2004 star",
+      "test": {
+        "tag": "era",
+        "op": "!=",
+        "value": "late"
+      }
+    },
+    {
+      "rule": "Won a league MVP award",
+      "test": {
+        "tag": "mvp",
+        "op": "==",
+        "value": true
+      }
+    }
+  ]
+}

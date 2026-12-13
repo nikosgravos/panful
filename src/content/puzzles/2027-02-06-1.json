@@ -1,0 +1,50 @@
+{
+  "id": "cat-fluffy",
+  "area": "nature",
+  "prompt": "Name a cat",
+  "poolId": "cat",
+  "difficulty": "easy",
+  "vein": "Fluffy long-haired cats, wild or tame",
+  "filters": [
+    {
+      "rule": "Not dog-sized (lynx, serval)",
+      "test": {
+        "tag": "size",
+        "op": "!=",
+        "value": "medium"
+      }
+    },
+    {
+      "rule": "Not from Africa",
+      "test": {
+        "tag": "from",
+        "op": "!=",
+        "value": "africa"
+      }
+    },
+    {
+      "rule": "Not known for liking water",
+      "test": {
+        "tag": "water",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "No darker face, ears and tail",
+      "test": {
+        "tag": "colourpoint",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Long or very thick fur",
+      "test": {
+        "tag": "longHair",
+        "op": "==",
+        "value": true
+      }
+    }
+  ]
+}

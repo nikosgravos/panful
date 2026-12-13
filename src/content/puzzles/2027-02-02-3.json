@@ -1,0 +1,50 @@
+{
+  "id": "footballer-mids",
+  "area": "sport",
+  "prompt": "Name a footballer",
+  "poolId": "footballer",
+  "difficulty": "medium",
+  "vein": "Young Premier League midfielders, never Madrid",
+  "filters": [
+    {
+      "rule": "No Ballon d'Or",
+      "test": {
+        "tag": "ballonDor",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Played in the Premier League",
+      "test": {
+        "tag": "premierLeague",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "A midfielder",
+      "test": {
+        "tag": "position",
+        "op": "==",
+        "value": "midfielder"
+      }
+    },
+    {
+      "rule": "Never played for Real Madrid",
+      "test": {
+        "tag": "madrid",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Born in 1980 or later",
+      "test": {
+        "tag": "born",
+        "op": ">=",
+        "value": 1980
+      }
+    }
+  ]
+}

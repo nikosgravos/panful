@@ -1,0 +1,1134 @@
+{
+ "id": "themepark",
+ "title": "Theme parks",
+ "rules": "A real theme or amusement park (Disneyland, Alton Towers, Universal Studios Florida). Water parks, zoos and fairground rides don't count. country = the country it's in. owner = who runs it: disney, universal, sixflags (Cedar Fair parks included), merlin, seaworld (United Parks), other. opened = the year it opened. namedperson = its name includes a person or character (Disney, Dolly, Knott, Astérix). castle = has a fairy-tale or Hogwarts castle as a centrepiece. animals = has live animals as a main attraction. films = themed on movie studios (Universal, Warner Bros and Disney's studio parks). resortpark = one of two or more theme parks at the same resort.",
+ "source": "Hand-made list: scripts/pools/lists/themepark.txt (npm run pool:list themepark)",
+ "built": "2026-12-13",
+ "answers": [
+  {
+   "id": "disneyland",
+   "name": "Disneyland",
+   "aliases": [
+    "disneyland california",
+    "disneyland anaheim"
+   ],
+   "pop": 100,
+   "tags": {
+    "country": "usa",
+    "owner": "disney",
+    "opened": 1955,
+    "namedperson": true,
+    "castle": true,
+    "animals": false,
+    "films": false,
+    "resortpark": true
+   }
+  },
+  {
+   "id": "magic-kingdom",
+   "name": "Magic Kingdom",
+   "aliases": [
+    "disney world",
+    "walt disney world"
+   ],
+   "pop": 85,
+   "tags": {
+    "country": "usa",
+    "owner": "disney",
+    "opened": 1971,
+    "namedperson": false,
+    "castle": true,
+    "animals": false,
+    "films": false,
+    "resortpark": true
+   }
+  },
+  {
+   "id": "disneyland-paris",
+   "name": "Disneyland Paris",
+   "aliases": [
+    "euro disney",
+    "disneyland park paris"
+   ],
+   "pop": 75,
+   "tags": {
+    "country": "france",
+    "owner": "disney",
+    "opened": 1992,
+    "namedperson": true,
+    "castle": true,
+    "animals": false,
+    "films": false,
+    "resortpark": true
+   }
+  },
+  {
+   "id": "universal-studios-hollywood",
+   "name": "Universal Studios Hollywood",
+   "aliases": [
+    "universal hollywood"
+   ],
+   "pop": 70,
+   "tags": {
+    "country": "usa",
+    "owner": "universal",
+    "opened": 1964,
+    "namedperson": false,
+    "castle": true,
+    "animals": false,
+    "films": true,
+    "resortpark": false
+   }
+  },
+  {
+   "id": "universal-studios-florida",
+   "name": "Universal Studios Florida",
+   "aliases": [
+    "universal orlando",
+    "universal studios orlando"
+   ],
+   "pop": 70,
+   "tags": {
+    "country": "usa",
+    "owner": "universal",
+    "opened": 1990,
+    "namedperson": false,
+    "castle": false,
+    "animals": false,
+    "films": true,
+    "resortpark": true
+   }
+  },
+  {
+   "id": "epcot",
+   "name": "EPCOT",
+   "aliases": [
+    "epcot center"
+   ],
+   "pop": 60,
+   "tags": {
+    "country": "usa",
+    "owner": "disney",
+    "opened": 1982,
+    "namedperson": false,
+    "castle": false,
+    "animals": false,
+    "films": false,
+    "resortpark": true
+   }
+  },
+  {
+   "id": "alton-towers",
+   "name": "Alton Towers",
+   "pop": 60,
+   "tags": {
+    "country": "uk",
+    "owner": "merlin",
+    "opened": 1980,
+    "namedperson": false,
+    "castle": false,
+    "animals": false,
+    "films": false,
+    "resortpark": false
+   }
+  },
+  {
+   "id": "tokyo-disneyland",
+   "name": "Tokyo Disneyland",
+   "pop": 55,
+   "tags": {
+    "country": "japan",
+    "owner": "disney",
+    "opened": 1983,
+    "namedperson": true,
+    "castle": true,
+    "animals": false,
+    "films": false,
+    "resortpark": true
+   }
+  },
+  {
+   "id": "seaworld",
+   "name": "SeaWorld",
+   "aliases": [
+    "seaworld orlando",
+    "sea world"
+   ],
+   "pop": 55,
+   "tags": {
+    "country": "usa",
+    "owner": "seaworld",
+    "opened": 1964,
+    "namedperson": false,
+    "castle": false,
+    "animals": true,
+    "films": false,
+    "resortpark": false
+   }
+  },
+  {
+   "id": "legoland",
+   "name": "Legoland",
+   "aliases": [
+    "legoland windsor",
+    "legoland billund"
+   ],
+   "pop": 55,
+   "tags": {
+    "country": "denmark",
+    "owner": "merlin",
+    "opened": 1968,
+    "namedperson": false,
+    "castle": false,
+    "animals": false,
+    "films": false,
+    "resortpark": false
+   }
+  },
+  {
+   "id": "islands-of-adventure",
+   "name": "Islands of Adventure",
+   "aliases": [
+    "universal's islands of adventure"
+   ],
+   "pop": 50,
+   "tags": {
+    "country": "usa",
+    "owner": "universal",
+    "opened": 1999,
+    "namedperson": false,
+    "castle": true,
+    "animals": false,
+    "films": true,
+    "resortpark": true
+   }
+  },
+  {
+   "id": "disney-s-hollywood-studios",
+   "name": "Disney's Hollywood Studios",
+   "aliases": [
+    "hollywood studios",
+    "mgm studios"
+   ],
+   "pop": 50,
+   "tags": {
+    "country": "usa",
+    "owner": "disney",
+    "opened": 1989,
+    "namedperson": true,
+    "castle": false,
+    "animals": false,
+    "films": true,
+    "resortpark": true
+   }
+  },
+  {
+   "id": "disney-s-animal-kingdom",
+   "name": "Disney's Animal Kingdom",
+   "aliases": [
+    "animal kingdom"
+   ],
+   "pop": 50,
+   "tags": {
+    "country": "usa",
+    "owner": "disney",
+    "opened": 1998,
+    "namedperson": true,
+    "castle": false,
+    "animals": true,
+    "films": false,
+    "resortpark": true
+   }
+  },
+  {
+   "id": "thorpe-park",
+   "name": "Thorpe Park",
+   "pop": 45,
+   "tags": {
+    "country": "uk",
+    "owner": "merlin",
+    "opened": 1979,
+    "namedperson": false,
+    "castle": false,
+    "animals": false,
+    "films": false,
+    "resortpark": false
+   }
+  },
+  {
+   "id": "cedar-point",
+   "name": "Cedar Point",
+   "pop": 45,
+   "tags": {
+    "country": "usa",
+    "owner": "sixflags",
+    "opened": 1870,
+    "namedperson": false,
+    "castle": false,
+    "animals": false,
+    "films": false,
+    "resortpark": false
+   }
+  },
+  {
+   "id": "six-flags-magic-mountain",
+   "name": "Six Flags Magic Mountain",
+   "aliases": [
+    "magic mountain"
+   ],
+   "pop": 40,
+   "tags": {
+    "country": "usa",
+    "owner": "sixflags",
+    "opened": 1971,
+    "namedperson": false,
+    "castle": false,
+    "animals": false,
+    "films": false,
+    "resortpark": false
+   }
+  },
+  {
+   "id": "blackpool-pleasure-beach",
+   "name": "Blackpool Pleasure Beach",
+   "aliases": [
+    "pleasure beach"
+   ],
+   "pop": 40,
+   "tags": {
+    "country": "uk",
+    "owner": "other",
+    "opened": 1896,
+    "namedperson": false,
+    "castle": false,
+    "animals": false,
+    "films": false,
+    "resortpark": false
+   }
+  },
+  {
+   "id": "busch-gardens",
+   "name": "Busch Gardens",
+   "aliases": [
+    "busch gardens tampa"
+   ],
+   "pop": 40,
+   "tags": {
+    "country": "usa",
+    "owner": "seaworld",
+    "opened": 1959,
+    "namedperson": true,
+    "castle": false,
+    "animals": true,
+    "films": false,
+    "resortpark": false
+   }
+  },
+  {
+   "id": "dollywood",
+   "name": "Dollywood",
+   "pop": 40,
+   "tags": {
+    "country": "usa",
+    "owner": "other",
+    "opened": 1986,
+    "namedperson": true,
+    "castle": false,
+    "animals": false,
+    "films": false,
+    "resortpark": false
+   }
+  },
+  {
+   "id": "coney-island",
+   "name": "Coney Island",
+   "aliases": [
+    "luna park"
+   ],
+   "pop": 40,
+   "tags": {
+    "country": "usa",
+    "owner": "other",
+    "opened": 1895,
+    "namedperson": false,
+    "castle": false,
+    "animals": false,
+    "films": false,
+    "resortpark": false
+   }
+  },
+  {
+   "id": "europa-park",
+   "name": "Europa-Park",
+   "aliases": [
+    "europa park"
+   ],
+   "pop": 40,
+   "tags": {
+    "country": "germany",
+    "owner": "other",
+    "opened": 1975,
+    "namedperson": false,
+    "castle": false,
+    "animals": false,
+    "films": false,
+    "resortpark": false
+   }
+  },
+  {
+   "id": "efteling",
+   "name": "Efteling",
+   "pop": 40,
+   "tags": {
+    "country": "netherlands",
+    "owner": "other",
+    "opened": 1952,
+    "namedperson": false,
+    "castle": false,
+    "animals": false,
+    "films": false,
+    "resortpark": false
+   }
+  },
+  {
+   "id": "tivoli-gardens",
+   "name": "Tivoli Gardens",
+   "aliases": [
+    "tivoli"
+   ],
+   "pop": 40,
+   "tags": {
+    "country": "denmark",
+    "owner": "other",
+    "opened": 1843,
+    "namedperson": false,
+    "castle": false,
+    "animals": false,
+    "films": false,
+    "resortpark": false
+   }
+  },
+  {
+   "id": "tokyo-disneysea",
+   "name": "Tokyo DisneySea",
+   "aliases": [
+    "disneysea"
+   ],
+   "pop": 40,
+   "tags": {
+    "country": "japan",
+    "owner": "disney",
+    "opened": 2001,
+    "namedperson": true,
+    "castle": false,
+    "animals": false,
+    "films": false,
+    "resortpark": true
+   }
+  },
+  {
+   "id": "chessington",
+   "name": "Chessington",
+   "aliases": [
+    "chessington world of adventures"
+   ],
+   "pop": 35,
+   "tags": {
+    "country": "uk",
+    "owner": "merlin",
+    "opened": 1987,
+    "namedperson": false,
+    "castle": false,
+    "animals": true,
+    "films": false,
+    "resortpark": false
+   }
+  },
+  {
+   "id": "knott-s-berry-farm",
+   "name": "Knott's Berry Farm",
+   "aliases": [
+    "knotts"
+   ],
+   "pop": 35,
+   "tags": {
+    "country": "usa",
+    "owner": "sixflags",
+    "opened": 1940,
+    "namedperson": true,
+    "castle": false,
+    "animals": false,
+    "films": false,
+    "resortpark": false
+   }
+  },
+  {
+   "id": "epic-universe",
+   "name": "Epic Universe",
+   "aliases": [
+    "universal epic universe"
+   ],
+   "pop": 35,
+   "tags": {
+    "country": "usa",
+    "owner": "universal",
+    "opened": 2025,
+    "namedperson": false,
+    "castle": false,
+    "animals": false,
+    "films": true,
+    "resortpark": true
+   }
+  },
+  {
+   "id": "hong-kong-disneyland",
+   "name": "Hong Kong Disneyland",
+   "pop": 35,
+   "tags": {
+    "country": "china",
+    "owner": "disney",
+    "opened": 2005,
+    "namedperson": true,
+    "castle": true,
+    "animals": false,
+    "films": false,
+    "resortpark": false
+   }
+  },
+  {
+   "id": "shanghai-disneyland",
+   "name": "Shanghai Disneyland",
+   "pop": 35,
+   "tags": {
+    "country": "china",
+    "owner": "disney",
+    "opened": 2016,
+    "namedperson": true,
+    "castle": true,
+    "animals": false,
+    "films": false,
+    "resortpark": false
+   }
+  },
+  {
+   "id": "portaventura",
+   "name": "PortAventura",
+   "aliases": [
+    "port aventura"
+   ],
+   "pop": 35,
+   "tags": {
+    "country": "spain",
+    "owner": "other",
+    "opened": 1995,
+    "namedperson": false,
+    "castle": false,
+    "animals": false,
+    "films": false,
+    "resortpark": true
+   }
+  },
+  {
+   "id": "ferrari-world",
+   "name": "Ferrari World",
+   "pop": 35,
+   "tags": {
+    "country": "uae",
+    "owner": "other",
+    "opened": 2010,
+    "namedperson": true,
+    "castle": false,
+    "animals": false,
+    "films": false,
+    "resortpark": true
+   }
+  },
+  {
+   "id": "disney-california-adventure",
+   "name": "Disney California Adventure",
+   "aliases": [
+    "california adventure"
+   ],
+   "pop": 30,
+   "tags": {
+    "country": "usa",
+    "owner": "disney",
+    "opened": 2001,
+    "namedperson": true,
+    "castle": false,
+    "animals": false,
+    "films": false,
+    "resortpark": true
+   }
+  },
+  {
+   "id": "hersheypark",
+   "name": "Hersheypark",
+   "aliases": [
+    "hershey park"
+   ],
+   "pop": 30,
+   "tags": {
+    "country": "usa",
+    "owner": "other",
+    "opened": 1906,
+    "namedperson": true,
+    "castle": false,
+    "animals": false,
+    "films": false,
+    "resortpark": false
+   }
+  },
+  {
+   "id": "universal-studios-japan",
+   "name": "Universal Studios Japan",
+   "aliases": [
+    "usj"
+   ],
+   "pop": 30,
+   "tags": {
+    "country": "japan",
+    "owner": "universal",
+    "opened": 2001,
+    "namedperson": false,
+    "castle": true,
+    "animals": false,
+    "films": true,
+    "resortpark": false
+   }
+  },
+  {
+   "id": "phantasialand",
+   "name": "Phantasialand",
+   "pop": 30,
+   "tags": {
+    "country": "germany",
+    "owner": "other",
+    "opened": 1967,
+    "namedperson": false,
+    "castle": false,
+    "animals": false,
+    "films": false,
+    "resortpark": false
+   }
+  },
+  {
+   "id": "gardaland",
+   "name": "Gardaland",
+   "pop": 30,
+   "tags": {
+    "country": "italy",
+    "owner": "merlin",
+    "opened": 1975,
+    "namedperson": false,
+    "castle": false,
+    "animals": false,
+    "films": false,
+    "resortpark": false
+   }
+  },
+  {
+   "id": "parc-asterix",
+   "name": "Parc Astérix",
+   "aliases": [
+    "parc asterix",
+    "asterix park"
+   ],
+   "pop": 30,
+   "tags": {
+    "country": "france",
+    "owner": "other",
+    "opened": 1989,
+    "namedperson": true,
+    "castle": false,
+    "animals": false,
+    "films": false,
+    "resortpark": false
+   }
+  },
+  {
+   "id": "walt-disney-studios-park",
+   "name": "Walt Disney Studios Park",
+   "aliases": [
+    "disney adventure world"
+   ],
+   "pop": 25,
+   "tags": {
+    "country": "france",
+    "owner": "disney",
+    "opened": 2002,
+    "namedperson": true,
+    "castle": false,
+    "animals": false,
+    "films": true,
+    "resortpark": true
+   }
+  },
+  {
+   "id": "six-flags-great-adventure",
+   "name": "Six Flags Great Adventure",
+   "aliases": [
+    "great adventure"
+   ],
+   "pop": 25,
+   "tags": {
+    "country": "usa",
+    "owner": "sixflags",
+    "opened": 1974,
+    "namedperson": false,
+    "castle": false,
+    "animals": true,
+    "films": false,
+    "resortpark": false
+   }
+  },
+  {
+   "id": "kings-island",
+   "name": "Kings Island",
+   "pop": 25,
+   "tags": {
+    "country": "usa",
+    "owner": "sixflags",
+    "opened": 1972,
+    "namedperson": false,
+    "castle": false,
+    "animals": false,
+    "films": false,
+    "resortpark": false
+   }
+  },
+  {
+   "id": "puy-du-fou",
+   "name": "Puy du Fou",
+   "pop": 25,
+   "tags": {
+    "country": "france",
+    "owner": "other",
+    "opened": 1989,
+    "namedperson": false,
+    "castle": false,
+    "animals": false,
+    "films": false,
+    "resortpark": false
+   }
+  },
+  {
+   "id": "liseberg",
+   "name": "Liseberg",
+   "pop": 25,
+   "tags": {
+    "country": "sweden",
+    "owner": "other",
+    "opened": 1923,
+    "namedperson": false,
+    "castle": false,
+    "animals": false,
+    "films": false,
+    "resortpark": false
+   }
+  },
+  {
+   "id": "lotte-world",
+   "name": "Lotte World",
+   "pop": 25,
+   "tags": {
+    "country": "south korea",
+    "owner": "other",
+    "opened": 1989,
+    "namedperson": false,
+    "castle": false,
+    "animals": false,
+    "films": false,
+    "resortpark": false
+   }
+  },
+  {
+   "id": "everland",
+   "name": "Everland",
+   "pop": 25,
+   "tags": {
+    "country": "south korea",
+    "owner": "other",
+    "opened": 1976,
+    "namedperson": false,
+    "castle": false,
+    "animals": true,
+    "films": false,
+    "resortpark": false
+   }
+  },
+  {
+   "id": "six-flags-over-texas",
+   "name": "Six Flags Over Texas",
+   "pop": 20,
+   "tags": {
+    "country": "usa",
+    "owner": "sixflags",
+    "opened": 1961,
+    "namedperson": false,
+    "castle": false,
+    "animals": false,
+    "films": false,
+    "resortpark": false
+   }
+  },
+  {
+   "id": "canada-s-wonderland",
+   "name": "Canada's Wonderland",
+   "aliases": [
+    "canadas wonderland"
+   ],
+   "pop": 20,
+   "tags": {
+    "country": "canada",
+    "owner": "sixflags",
+    "opened": 1981,
+    "namedperson": false,
+    "castle": false,
+    "animals": false,
+    "films": false,
+    "resortpark": false
+   }
+  },
+  {
+   "id": "universal-studios-singapore",
+   "name": "Universal Studios Singapore",
+   "pop": 20,
+   "tags": {
+    "country": "singapore",
+    "owner": "universal",
+    "opened": 2010,
+    "namedperson": false,
+    "castle": false,
+    "animals": false,
+    "films": true,
+    "resortpark": false
+   }
+  },
+  {
+   "id": "prater",
+   "name": "Prater",
+   "aliases": [
+    "wurstelprater",
+    "vienna prater"
+   ],
+   "pop": 20,
+   "tags": {
+    "country": "austria",
+    "owner": "other",
+    "opened": 1766,
+    "namedperson": false,
+    "castle": false,
+    "animals": false,
+    "films": false,
+    "resortpark": false
+   }
+  },
+  {
+   "id": "warner-bros-world-abu-dhabi",
+   "name": "Warner Bros. World Abu Dhabi",
+   "aliases": [
+    "warner bros world"
+   ],
+   "pop": 20,
+   "tags": {
+    "country": "uae",
+    "owner": "other",
+    "opened": 2018,
+    "namedperson": true,
+    "castle": false,
+    "animals": false,
+    "films": true,
+    "resortpark": true
+   }
+  },
+  {
+   "id": "dreamworld",
+   "name": "Dreamworld",
+   "pop": 20,
+   "tags": {
+    "country": "australia",
+    "owner": "other",
+    "opened": 1981,
+    "namedperson": false,
+    "castle": false,
+    "animals": true,
+    "films": false,
+    "resortpark": false
+   }
+  },
+  {
+   "id": "warner-bros-movie-world",
+   "name": "Warner Bros. Movie World",
+   "aliases": [
+    "movie world"
+   ],
+   "pop": 20,
+   "tags": {
+    "country": "australia",
+    "owner": "other",
+    "opened": 1991,
+    "namedperson": true,
+    "castle": false,
+    "animals": false,
+    "films": true,
+    "resortpark": false
+   }
+  },
+  {
+   "id": "drayton-manor",
+   "name": "Drayton Manor",
+   "pop": 20,
+   "tags": {
+    "country": "uk",
+    "owner": "other",
+    "opened": 1950,
+    "namedperson": false,
+    "castle": false,
+    "animals": false,
+    "films": false,
+    "resortpark": false
+   }
+  },
+  {
+   "id": "paultons-park",
+   "name": "Paultons Park",
+   "aliases": [
+    "peppa pig world"
+   ],
+   "pop": 20,
+   "tags": {
+    "country": "uk",
+    "owner": "other",
+    "opened": 1983,
+    "namedperson": false,
+    "castle": false,
+    "animals": false,
+    "films": false,
+    "resortpark": false
+   }
+  },
+  {
+   "id": "legoland-california",
+   "name": "Legoland California",
+   "pop": 20,
+   "tags": {
+    "country": "usa",
+    "owner": "merlin",
+    "opened": 1999,
+    "namedperson": false,
+    "castle": false,
+    "animals": false,
+    "films": false,
+    "resortpark": false
+   }
+  },
+  {
+   "id": "carowinds",
+   "name": "Carowinds",
+   "pop": 15,
+   "tags": {
+    "country": "usa",
+    "owner": "sixflags",
+    "opened": 1973,
+    "namedperson": false,
+    "castle": false,
+    "animals": false,
+    "films": false,
+    "resortpark": false
+   }
+  },
+  {
+   "id": "silver-dollar-city",
+   "name": "Silver Dollar City",
+   "pop": 15,
+   "tags": {
+    "country": "usa",
+    "owner": "other",
+    "opened": 1960,
+    "namedperson": false,
+    "castle": false,
+    "animals": false,
+    "films": false,
+    "resortpark": false
+   }
+  },
+  {
+   "id": "kennywood",
+   "name": "Kennywood",
+   "pop": 15,
+   "tags": {
+    "country": "usa",
+    "owner": "other",
+    "opened": 1898,
+    "namedperson": true,
+    "castle": false,
+    "animals": false,
+    "films": false,
+    "resortpark": false
+   }
+  },
+  {
+   "id": "movie-park-germany",
+   "name": "Movie Park Germany",
+   "pop": 15,
+   "tags": {
+    "country": "germany",
+    "owner": "other",
+    "opened": 1996,
+    "namedperson": false,
+    "castle": false,
+    "animals": false,
+    "films": true,
+    "resortpark": false
+   }
+  },
+  {
+   "id": "heide-park",
+   "name": "Heide Park",
+   "pop": 15,
+   "tags": {
+    "country": "germany",
+    "owner": "merlin",
+    "opened": 1978,
+    "namedperson": false,
+    "castle": false,
+    "animals": false,
+    "films": false,
+    "resortpark": false
+   }
+  },
+  {
+   "id": "bakken",
+   "name": "Bakken",
+   "aliases": [
+    "dyrehavsbakken"
+   ],
+   "pop": 15,
+   "tags": {
+    "country": "denmark",
+    "owner": "other",
+    "opened": 1583,
+    "namedperson": false,
+    "castle": false,
+    "animals": false,
+    "films": false,
+    "resortpark": false
+   }
+  },
+  {
+   "id": "energylandia",
+   "name": "Energylandia",
+   "pop": 15,
+   "tags": {
+    "country": "poland",
+    "owner": "other",
+    "opened": 2014,
+    "namedperson": false,
+    "castle": false,
+    "animals": false,
+    "films": false,
+    "resortpark": false
+   }
+  },
+  {
+   "id": "fuji-q-highland",
+   "name": "Fuji-Q Highland",
+   "pop": 15,
+   "tags": {
+    "country": "japan",
+    "owner": "other",
+    "opened": 1968,
+    "namedperson": false,
+    "castle": false,
+    "animals": false,
+    "films": false,
+    "resortpark": false
+   }
+  },
+  {
+   "id": "chimelong-ocean-kingdom",
+   "name": "Chimelong Ocean Kingdom",
+   "aliases": [
+    "chimelong"
+   ],
+   "pop": 15,
+   "tags": {
+    "country": "china",
+    "owner": "other",
+    "opened": 2014,
+    "namedperson": false,
+    "castle": false,
+    "animals": true,
+    "films": false,
+    "resortpark": false
+   }
+  },
+  {
+   "id": "sea-world-gold-coast",
+   "name": "Sea World Gold Coast",
+   "aliases": [
+    "sea world australia"
+   ],
+   "pop": 15,
+   "tags": {
+    "country": "australia",
+    "owner": "other",
+    "opened": 1971,
+    "namedperson": false,
+    "castle": false,
+    "animals": true,
+    "films": false,
+    "resortpark": false
+   }
+  },
+  {
+   "id": "holiday-world",
+   "name": "Holiday World",
+   "pop": 10,
+   "tags": {
+    "country": "usa",
+    "owner": "other",
+    "opened": 1946,
+    "namedperson": false,
+    "castle": false,
+    "animals": false,
+    "films": false,
+    "resortpark": false
+   }
+  },
+  {
+   "id": "plopsaland",
+   "name": "Plopsaland",
+   "aliases": [
+    "plopsaland de panne"
+   ],
+   "pop": 10,
+   "tags": {
+    "country": "belgium",
+    "owner": "other",
+    "opened": 2000,
+    "namedperson": false,
+    "castle": false,
+    "animals": false,
+    "films": false,
+    "resortpark": false
+   }
+  },
+  {
+   "id": "beto-carrero-world",
+   "name": "Beto Carrero World",
+   "pop": 10,
+   "tags": {
+    "country": "brazil",
+    "owner": "other",
+    "opened": 1991,
+    "namedperson": true,
+    "castle": false,
+    "animals": true,
+    "films": false,
+    "resortpark": false
+   }
+  }
+ ]
+}

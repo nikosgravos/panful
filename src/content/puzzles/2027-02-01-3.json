@@ -1,0 +1,50 @@
+{
+  "id": "bird-brown",
+  "area": "nature",
+  "prompt": "Name a bird",
+  "poolId": "bird",
+  "difficulty": "medium",
+  "vein": "Tropical birds with red feathers",
+  "filters": [
+    {
+      "rule": "Doesn't swim or dive much",
+      "test": {
+        "tag": "swims",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Not a meat-eater",
+      "test": {
+        "tag": "eats",
+        "op": "!=",
+        "value": "meat"
+      }
+    },
+    {
+      "rule": "No long wading legs",
+      "test": {
+        "tag": "wader",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Has red feathers",
+      "test": {
+        "tag": "colours",
+        "op": "includes",
+        "value": "red"
+      }
+    },
+    {
+      "rule": "Lives in the tropics",
+      "test": {
+        "tag": "tropical",
+        "op": "==",
+        "value": true
+      }
+    }
+  ]
+}

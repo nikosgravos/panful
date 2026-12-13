@@ -1,0 +1,50 @@
+{
+  "id": "museum-london",
+  "area": "world",
+  "prompt": "Name a famous museum",
+  "poolId": "museum",
+  "difficulty": "easy",
+  "vein": "London museums named after people",
+  "filters": [
+    {
+      "rule": "Founded in 1820 or later",
+      "test": {
+        "tag": "founded",
+        "op": ">=",
+        "value": 1820
+      }
+    },
+    {
+      "rule": "In a capital city",
+      "test": {
+        "tag": "capital",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "In the UK",
+      "test": {
+        "tag": "country",
+        "op": "==",
+        "value": "uk"
+      }
+    },
+    {
+      "rule": "Not a natural history museum",
+      "test": {
+        "tag": "kind",
+        "op": "!=",
+        "value": "natural"
+      }
+    },
+    {
+      "rule": "Named after a person",
+      "test": {
+        "tag": "namedperson",
+        "op": "==",
+        "value": true
+      }
+    }
+  ]
+}

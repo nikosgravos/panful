@@ -1,0 +1,50 @@
+{
+  "id": "appetizer-battered",
+  "area": "food",
+  "prompt": "Name a starter or appetizer",
+  "poolId": "appetizer",
+  "difficulty": "easy",
+  "vein": "Hot battered bites with nothing inside",
+  "filters": [
+    {
+      "rule": "Not filled or stuffed",
+      "test": {
+        "tag": "stuffed",
+        "op": "==",
+        "value": false
+      }
+    },
+    {
+      "rule": "Served hot",
+      "test": {
+        "tag": "served",
+        "op": "==",
+        "value": "hot"
+      }
+    },
+    {
+      "rule": "In batter, bread or a wrapper",
+      "test": {
+        "tag": "dough",
+        "op": "==",
+        "value": true
+      }
+    },
+    {
+      "rule": "Not from Italy",
+      "test": {
+        "tag": "origin",
+        "op": "!=",
+        "value": "italy"
+      }
+    },
+    {
+      "rule": "No cheese in it",
+      "test": {
+        "tag": "cheese",
+        "op": "==",
+        "value": false
+      }
+    }
+  ]
+}
